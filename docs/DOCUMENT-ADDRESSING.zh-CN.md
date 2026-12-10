@@ -331,7 +331,7 @@
 
 `/api/filetree/getDocCreateTarget` 接收当前 `notebook` 与 `purpose: "document" | "reference" | "dailyNote"`，复用各业务现有的配置优先级，返回生效的 `target`、`docCreateTemplatePath` 和配置 `revision`。`target` 为带 `version` 的联合类型：旧模板返回 `{version: 1, notebook, path}`，新模板返回上文完整的版本 `2` 对象。返回字段 `docCreateTemplatePath` 表示该业务的有效正文模板：普通新建按现有继承规则选择，日记取 `DailyNoteTemplatePath`，块引用新建保持当前不自动应用正文模板的行为并返回空字符串。接口只读取配置，不执行模板、不猜测当前文档或当前日期；调用方随后提供上下文生成计划，并将来源、用途及 `revision` 放入提交条件。
 
-旧 `getDocCreateSavePath` 和 `getRefCreateSavePath` 在有效配置为旧模板时保持原响应；相应新对象生效时返回 `code: -1`、`data: {reason: "structuredTemplateRequired"}`。判断依据是配置来源及业务，不从显示路径猜测配置，也不读取已撤销的寻址模式。
+旧接口 `getDocCreateSavePath`、`getRefCreateSavePath` 和 `getShorthandSavePath` 需要管理员权限。文档和引用保存路径接口在有效配置为旧模板时保持原响应，相应新对象生效时返回 `code: -1`、`data: {reason: "structuredTemplateRequired"}`。判断依据是配置来源及业务，不从显示路径猜测配置，也不读取已撤销的寻址模式。
 
 ### 规划配置中的创建目标
 

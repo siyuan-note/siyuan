@@ -6,7 +6,7 @@
 		"id": "20211226121326-v5kpxfp",
 		"title": "主題",
 		"type": "doc",
-		"updated": "20261107142118"
+		"updated": "20261128154408"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230418093600-j6ii2qs",
-				"updated": "20230418093600"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230418093600-savcdrb",
-				"updated": "20230418093600"
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "有兩種方式自定義主題："
+					"Data": "想直接更換外觀，先安裝並選擇主題包；只調整少量樣式時，再使用 CSS 片段。JS 片段會改變應用行為，其停用與復原方式見下文。"
 				}
 			]
 		},
@@ -44,9 +44,37 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230418093600-pvpd2nw",
-				"updated": "20230418093600"
+				"updated": "20261128154408"
 			},
 			"Children": [
+				{
+					"ID": "20230418093600-axttrrp",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230418093600-axttrrp",
+						"updated": "20261128154408"
+					},
+					"Children": [
+						{
+							"ID": "20230418093600-3ogagqr",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230418093600-3ogagqr",
+								"updated": "20230418093600"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "主題包"
+								}
+							]
+						}
+					]
+				},
 				{
 					"ID": "20230418093600-3l1xco0",
 					"Type": "NodeListItem",
@@ -74,34 +102,459 @@
 							]
 						}
 					]
-				},
+				}
+			]
+		},
+		{
+			"ID": "20230418093635-7nkc3rv",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20230418093635-7nkc3rv",
+				"updated": "20261128154408"
+			},
+			"Children": [
 				{
-					"ID": "20230418093600-axttrrp",
+					"Type": "NodeText",
+					"Data": "主題包"
+				}
+			]
+		},
+		{
+			"ID": "20230418093635-r9dyxtr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20230418093635-r9dyxtr",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "主題包可以從社區集市下載或者手動安裝。"
+				}
+			]
+		},
+		{
+			"ID": "20211226121625-afma4ct",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20211226121625-afma4ct",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "社區集市"
+				}
+			]
+		},
+		{
+			"ID": "20211226121625-yv8muau",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20211226121625-yv8muau",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"ID": "20211226121625-vu61b5u",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20230418093600-axttrrp",
-						"updated": "20230418093600"
+						"id": "20211226121625-vu61b5u",
+						"updated": "20261016202635"
 					},
 					"Children": [
 						{
-							"ID": "20230418093600-3ogagqr",
+							"ID": "20211226121625-63qu17b",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20230418093600-3ogagqr",
-								"updated": "20230418093600"
+								"id": "20211226121625-63qu17b",
+								"updated": "20261016202635"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "主題包"
+									"Data": "在 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "設定"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "集市"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "主題"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 中在線瀏覽社區開發者貢獻的主題"
 								}
 							]
 						}
 					]
+				},
+				{
+					"ID": "20211226121625-2vzqih2",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20211226121625-2vzqih2",
+						"updated": "20211228125156"
+					},
+					"Children": [
+						{
+							"ID": "20211226121625-5aqcun6",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20211226121625-5aqcun6",
+								"updated": "20211228125156"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "選擇所需主題線上安裝或者更新"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-1u4xycl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128154110-1u4xycl",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "安裝後，在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "外觀"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "主題"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 選擇主題，檢查介面顏色和樣式是否已改變。下文的手動安裝和開發步驟僅在需要時使用。"
+				}
+			]
+		},
+		{
+			"ID": "20211226121625-9gvolt7",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20211226121625-9gvolt7",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "手動安裝"
+				}
+			]
+		},
+		{
+			"ID": "20211226121625-u23xqp9",
+			"Type": "NodeList",
+			"ListData": {
+				"Typ": 1
+			},
+			"Properties": {
+				"id": "20211226121625-u23xqp9",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"ID": "20211226121625-vjong8l",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "MS4=",
+						"Num": 1
+					},
+					"Properties": {
+						"id": "20211226121625-vjong8l"
+					},
+					"Children": [
+						{
+							"ID": "20211226121625-khx8p0a",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20211226121625-khx8p0a"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "從某處獲取主題並解壓"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20211226121625-oratfx2",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "Mi4=",
+						"Num": 2
+					},
+					"Properties": {
+						"id": "20211226121625-oratfx2"
+					},
+					"Children": [
+						{
+							"ID": "20211226121625-bmkfnlq",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20211226121625-bmkfnlq"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "設定"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "外觀"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "主題"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "打開主題文件夾"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20211226121625-821m3kl",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "My4=",
+						"Num": 3
+					},
+					"Properties": {
+						"id": "20211226121625-821m3kl"
+					},
+					"Children": [
+						{
+							"ID": "20211226121625-1dfljpj",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20211226121625-1dfljpj"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "將主題拷貝到該文件夾中"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20211226121625-8azw5px",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "NC4=",
+						"Num": 4
+					},
+					"Properties": {
+						"id": "20211226121625-8azw5px"
+					},
+					"Children": [
+						{
+							"ID": "20211226121625-qz7pauj",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20211226121625-qz7pauj"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "重啟後在 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "設定"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "外觀"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "主題"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 中選擇所需主題"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-4xs436q",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128154110-4xs436q",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "參考：集市篩選和排序"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261107023948-9mgy2ah",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261107023948-9mgy2ah",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "線上瀏覽插件、主題、圖示、範本和小工具時，點擊搜尋框左側的篩選圖示，在選單中分別或同時勾選 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "隱藏版本不支援的套件"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "隱藏平台不相容的套件"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。兩項預設不勾選，選擇會按套件類型儲存，僅影響線上清單，不影響已下載和更新清單。"
+				}
+			]
+		},
+		{
+			"ID": "20261107023948-cv5acqo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261107023948-cv5acqo",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "可選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "發布時間降序"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "發布時間升序"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。發布時間取集市記錄的首次收錄時間，缺失或無效的時間排在末尾。"
 				}
 			]
 		},
@@ -111,7 +564,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220806105512-qod53ij",
-				"updated": "20261024162311"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -119,21 +572,6 @@
 					"Data": "代碼片段"
 				}
 			]
-		},
-		{
-			"ID": "20261024162311-1zfqu7j",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024162311-1zfqu7j",
-				"updated": "20261024162311"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "類型與管理"
-				}
-			],
-			"HeadingLevel": 3
 		},
 		{
 			"ID": "20260614110327-nq24t6j",
@@ -227,230 +665,11 @@
 			]
 		},
 		{
-			"ID": "20261103081326-bde85eb",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261103081326-bde85eb",
-				"updated": "20261103081326"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "行動端關閉已修改的程式碼片段時會詢問是否儲存。點擊確定儲存變更，點擊取消放棄變更並關閉編輯器。在詢問對話框中返回、下拉或點擊遮罩，只會收起詢問並保留草稿，方便繼續編輯；儲存失敗時也會保留草稿供重試。"
-				}
-			]
-		},
-		{
-			"ID": "20260614110327-pc8qibe",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614110327-pc8qibe",
-				"updated": "20260614110327"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "片段管理："
-				}
-			]
-		},
-		{
-			"ID": "20260614110327-w6ouiii",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260614110327-w6ouiii",
-				"updated": "20260614110327"
-			},
-			"Children": [
-				{
-					"ID": "20260614110327-v9b9b3q",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614110327-v9b9b3q",
-						"updated": "20260614110327"
-					},
-					"Children": [
-						{
-							"ID": "20260614110327-ns0e6m7",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614110327-ns0e6m7",
-								"updated": "20260614110327"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "新增片段"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：在對應頁籤中點擊加號按鈕新增片段"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614110327-y17bxmr",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614110327-y17bxmr",
-						"updated": "20260614110327"
-					},
-					"Children": [
-						{
-							"ID": "20260614110327-aaeij3i",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614110327-aaeij3i",
-								"updated": "20260614110327"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "編輯/刪除"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：在片段面板中直接編輯內容或刪除整個片段"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614110327-j3fsbsm",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614110327-j3fsbsm",
-						"updated": "20260614110327"
-					},
-					"Children": [
-						{
-							"ID": "20260614110327-791v9hy",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614110327-791v9hy",
-								"updated": "20260614110327"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "單獨開關"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：每個片段可單獨啟用或停用"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614110327-puqm9v9",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614110327-puqm9v9",
-						"updated": "20260614110327"
-					},
-					"Children": [
-						{
-							"ID": "20260614110327-dp0wda1",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614110327-dp0wda1",
-								"updated": "20260614110327"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "全域開關"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：頁籤頂部有 CSS 和 JS 的全域總開關，關閉後該類型的所有片段都不生效"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614110327-ra4hu3c",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614110327-ra4hu3c",
-						"updated": "20260614110327"
-					},
-					"Children": [
-						{
-							"ID": "20260614110327-f095xo9",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614110327-f095xo9",
-								"updated": "20260614110327"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "搜尋"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：支援按片段名稱或內容搜尋"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20230418093635-7nkc3rv",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20230418093635-7nkc3rv",
-				"updated": "20261107023948"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "主題包"
-				}
-			]
-		},
-		{
 			"ID": "20261024162311-h9cpt6d",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024162311-h9cpt6d",
-				"updated": "20261024163429"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -468,7 +687,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024162311-ss3n4rx",
-				"updated": "20261024162311"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -486,7 +705,7 @@
 			},
 			"Properties": {
 				"id": "20230417141958-yemp12k",
-				"updated": "20261024160716"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -705,380 +924,217 @@
 			]
 		},
 		{
-			"ID": "20230418093635-r9dyxtr",
+			"ID": "20261024162311-1zfqu7j",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024162311-1zfqu7j",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "類型與管理"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261103081326-bde85eb",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20230418093635-r9dyxtr",
-				"updated": "20230418093635"
+				"id": "20261103081326-bde85eb",
+				"updated": "20261103081326"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "主題包可以從社區集市下載或者手動安裝。"
+					"Data": "行動端關閉已修改的程式碼片段時會詢問是否儲存。點擊確定儲存變更，點擊取消放棄變更並關閉編輯器。在詢問對話框中返回、下拉或點擊遮罩，只會收起詢問並保留草稿，方便繼續編輯；儲存失敗時也會保留草稿供重試。"
 				}
 			]
 		},
 		{
-			"ID": "20211226121625-afma4ct",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"ID": "20260614110327-pc8qibe",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20211226121625-afma4ct",
-				"updated": "20261107142118"
+				"id": "20260614110327-pc8qibe",
+				"updated": "20260614110327"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "社區集市"
+					"Data": "片段管理："
 				}
 			]
 		},
 		{
-			"ID": "20211226121625-yv8muau",
+			"ID": "20260614110327-w6ouiii",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
-				"id": "20211226121625-yv8muau",
-				"updated": "20261016202635"
+				"id": "20260614110327-w6ouiii",
+				"updated": "20260614110327"
 			},
 			"Children": [
 				{
-					"ID": "20211226121625-vu61b5u",
+					"ID": "20260614110327-v9b9b3q",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20211226121625-vu61b5u",
-						"updated": "20261016202635"
+						"id": "20260614110327-v9b9b3q",
+						"updated": "20260614110327"
 					},
 					"Children": [
 						{
-							"ID": "20211226121625-63qu17b",
+							"ID": "20260614110327-ns0e6m7",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20211226121625-63qu17b",
-								"updated": "20261016202635"
+								"id": "20260614110327-ns0e6m7",
+								"updated": "20260614110327"
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "在 "
-								},
-								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "設定"
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "新增片段"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "集市"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "主題"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 中在線瀏覽社區開發者貢獻的主題"
+									"Data": "：在對應頁籤中點擊加號按鈕新增片段"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20211226121625-2vzqih2",
+					"ID": "20260614110327-y17bxmr",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20211226121625-2vzqih2",
-						"updated": "20211228125156"
+						"id": "20260614110327-y17bxmr",
+						"updated": "20260614110327"
 					},
 					"Children": [
 						{
-							"ID": "20211226121625-5aqcun6",
+							"ID": "20260614110327-aaeij3i",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20211226121625-5aqcun6",
-								"updated": "20211228125156"
+								"id": "20260614110327-aaeij3i",
+								"updated": "20260614110327"
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "選擇所需主題線上安裝或者更新"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261107023948-9mgy2ah",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261107023948-9mgy2ah",
-				"updated": "20261107142118"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "線上瀏覽插件、主題、圖示、範本和小工具時，點擊搜尋框左側的篩選圖示，在選單中分別或同時勾選 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "隱藏版本不支援的套件"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 和 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "隱藏平台不相容的套件"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。兩項預設不勾選，選擇會按套件類型儲存，僅影響線上清單，不影響已下載和更新清單。"
-				}
-			]
-		},
-		{
-			"ID": "20261107023948-cv5acqo",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261107023948-cv5acqo",
-				"updated": "20261107023948"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "可選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "發布時間降序"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 或 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "發布時間升序"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。發布時間取集市記錄的首次收錄時間，缺失或無效的時間排在末尾。"
-				}
-			]
-		},
-		{
-			"ID": "20211226121625-9gvolt7",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20211226121625-9gvolt7",
-				"updated": "20230418093711"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "手動安裝"
-				}
-			]
-		},
-		{
-			"ID": "20211226121625-u23xqp9",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
-			"Properties": {
-				"id": "20211226121625-u23xqp9",
-				"updated": "20211226004500"
-			},
-			"Children": [
-				{
-					"ID": "20211226121625-vjong8l",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20211226121625-vjong8l"
-					},
-					"Children": [
-						{
-							"ID": "20211226121625-khx8p0a",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226121625-khx8p0a"
-							},
-							"Children": [
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "編輯/刪除"
+								},
 								{
 									"Type": "NodeText",
-									"Data": "從某處獲取主題並解壓"
+									"Data": "：在片段面板中直接編輯內容或刪除整個片段"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20211226121625-oratfx2",
+					"ID": "20260614110327-j3fsbsm",
 					"Type": "NodeListItem",
 					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
+						"BulletChar": 42,
+						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20211226121625-oratfx2"
+						"id": "20260614110327-j3fsbsm",
+						"updated": "20260614110327"
 					},
 					"Children": [
 						{
-							"ID": "20211226121625-bmkfnlq",
+							"ID": "20260614110327-791v9hy",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20211226121625-bmkfnlq"
+								"id": "20260614110327-791v9hy",
+								"updated": "20260614110327"
 							},
 							"Children": [
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "設定"
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "單獨開關"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "外觀"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "主題"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "打開主題文件夾"
+									"Data": "：每個片段可單獨啟用或停用"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20211226121625-821m3kl",
+					"ID": "20260614110327-puqm9v9",
 					"Type": "NodeListItem",
 					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "My4=",
-						"Num": 3
+						"BulletChar": 42,
+						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20211226121625-821m3kl"
+						"id": "20260614110327-puqm9v9",
+						"updated": "20260614110327"
 					},
 					"Children": [
 						{
-							"ID": "20211226121625-1dfljpj",
+							"ID": "20260614110327-dp0wda1",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20211226121625-1dfljpj"
+								"id": "20260614110327-dp0wda1",
+								"updated": "20260614110327"
 							},
 							"Children": [
 								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "全域開關"
+								},
+								{
 									"Type": "NodeText",
-									"Data": "將主題拷貝到該文件夾中"
+									"Data": "：頁籤頂部有 CSS 和 JS 的全域總開關，關閉後該類型的所有片段都不生效"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20211226121625-8azw5px",
+					"ID": "20260614110327-ra4hu3c",
 					"Type": "NodeListItem",
 					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NC4=",
-						"Num": 4
+						"BulletChar": 42,
+						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20211226121625-8azw5px"
+						"id": "20260614110327-ra4hu3c",
+						"updated": "20260614110327"
 					},
 					"Children": [
 						{
-							"ID": "20211226121625-qz7pauj",
+							"ID": "20260614110327-f095xo9",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20211226121625-qz7pauj"
+								"id": "20260614110327-f095xo9",
+								"updated": "20260614110327"
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "重啟後在 "
-								},
-								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "設定"
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "搜尋"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "外觀"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "主題"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 中選擇所需主題"
+									"Data": "：支援按片段名稱或內容搜尋"
 								}
 							]
 						}
@@ -1092,12 +1148,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226121625-vzxo6di",
-				"updated": "20230418094752"
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "開發"
+					"Data": "開發參考：製作主題包"
 				}
 			]
 		},

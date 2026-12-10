@@ -7,25 +7,23 @@
 		"id": "20261122113000-unyq5po",
 		"title": "Общие операции",
 		"type": "doc",
-		"updated": "20261122113000"
+		"updated": "20261128161308"
 	},
 	"Children": [
 		{
-			"ID": "20261122113000-se6kg64",
-			"Type": "NodeParagraph",
+			"ID": "20261128161308-63jrlkl",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20261122113000-se6kg64",
-				"updated": "20261122113000"
+				"id": "20261128161308-63jrlkl",
+				"updated": "20261128161308"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-vc9iauc",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Рабочее пространство"
+					"Type": "NodeText",
+					"Data": "Запись и организация"
 				}
-			]
+			],
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20261122113000-wvhe3v9",
@@ -130,62 +128,11 @@
 			]
 		},
 		{
-			"ID": "20261122113000-qpwlbsx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-qpwlbsx",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-hhra6d7",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "База данных"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-wxwt9tf",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-wxwt9tf",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-opvetg2",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Виджеты"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-auzk35k",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-auzk35k",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-maoruzg",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "плагинами"
-				}
-			]
-		},
-		{
 			"ID": "20261122113000-eqi2dq3",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-eqi2dq3",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -193,7 +140,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261122113000-mg7cuep",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "ресурсов"
+					"TextMarkTextContent": "Ресурсы"
 				}
 			]
 		},
@@ -266,6 +213,104 @@
 			]
 		},
 		{
+			"ID": "20261122113000-nd8nlpk",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-nd8nlpk",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-448rhte",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Горячие клавиши"
+				}
+			]
+		},
+		{
+			"ID": "20261128161308-xw1jtq8",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128161308-xw1jtq8",
+				"updated": "20261128161308"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Базы данных и повторение"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261122113000-qpwlbsx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-qpwlbsx",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-hhra6d7",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "База данных"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-xyeh4g2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-xyeh4g2",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-l7t5898",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Флеш-карточки"
+				}
+			]
+		},
+		{
+			"ID": "20261128161308-41wacj7",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128161308-41wacj7",
+				"updated": "20261128161308"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Рабочее пространство и сохранность данных"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261122113000-se6kg64",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-se6kg64",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-vc9iauc",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Рабочее пространство"
+				}
+			]
+		},
+		{
 			"ID": "20261122113000-3gmzikc",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -283,19 +328,68 @@
 			]
 		},
 		{
-			"ID": "20261122113000-xyeh4g2",
+			"ID": "20261122113000-803kise",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-xyeh4g2",
-				"updated": "20261122113000"
+				"id": "20261122113000-803kise",
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-l7t5898",
+					"TextMarkBlockRefID": "20261122113000-3uk67ci",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Флеш-карты"
+					"TextMarkTextContent": "Шифрование блокнотов"
+				}
+			]
+		},
+		{
+			"ID": "20261128161308-cjem4mg",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128161308-cjem4mg",
+				"updated": "20261128161308"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ИИ и расширения"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261122113000-wxwt9tf",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-wxwt9tf",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-opvetg2",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Виджеты"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-auzk35k",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-auzk35k",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-maoruzg",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Плагины"
 				}
 			]
 		},
@@ -317,21 +411,36 @@
 			]
 		},
 		{
-			"ID": "20261122113000-nd8nlpk",
+			"ID": "20261122113000-yzzn0pv",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-nd8nlpk",
-				"updated": "20261122113000"
+				"id": "20261122113000-yzzn0pv",
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-448rhte",
+					"TextMarkBlockRefID": "20261122113000-p07mwqn",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Горячая клавиша"
+					"TextMarkTextContent": "Секреты и переменные"
 				}
 			]
+		},
+		{
+			"ID": "20261128161308-3w43cvx",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128161308-3w43cvx",
+				"updated": "20261128161308"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Подключение, публикация и доступ"
+				}
+			],
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20261122113000-orawass",
@@ -385,6 +494,89 @@
 			]
 		},
 		{
+			"ID": "20261122113000-57011kc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-57011kc",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-m3widce",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Поделиться документом в сообществе"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-m3rp28p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-m3rp28p",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-pppdnqf",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Служба публикации"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-4furis1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-4furis1",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-r3g4gkl",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Сетевой прокси"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-2gdlrhh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-2gdlrhh",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-8q8xgxj",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Вход через OIDC"
+				}
+			]
+		},
+		{
+			"ID": "20261128161308-81tjhm8",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128161308-81tjhm8",
+				"updated": "20261128161308"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Справочник разработчика"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
 			"ID": "20261122113000-scfvlr2",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -419,40 +611,6 @@
 			]
 		},
 		{
-			"ID": "20261122113000-57011kc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-57011kc",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-m3widce",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Поделиться документом в сообществе"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-m3rp28p",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-m3rp28p",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-pppdnqf",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Служба публикации"
-				}
-			]
-		},
-		{
 			"ID": "20261122113000-vj3smqw",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -466,74 +624,6 @@
 					"TextMarkBlockRefID": "20261122113000-ytl8rub",
 					"TextMarkBlockRefSubtype": "d",
 					"TextMarkTextContent": "Интерфейс командной строки"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-4furis1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-4furis1",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-r3g4gkl",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Сетевой прокси"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-2gdlrhh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-2gdlrhh",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-8q8xgxj",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Вход через OIDC"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-yzzn0pv",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-yzzn0pv",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-p07mwqn",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Секреты и переменные"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-803kise",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-803kise",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-3uk67ci",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Шифрование блокнотов"
 				}
 			]
 		}

@@ -19,6 +19,7 @@ import (
 	"github.com/88250/lute/editor"
 	"github.com/88250/lute/parse"
 	"github.com/88250/lute/render"
+	"github.com/gin-gonic/gin"
 	"github.com/open-spaced-repetition/go-fsrs/v3"
 	"github.com/siyuan-note/siyuan/kernel/av"
 	"github.com/siyuan-note/siyuan/kernel/filesys"
@@ -62,6 +63,8 @@ type Block struct {
 
 	RiffCardID string    `json:"riffCardID"`
 	RiffCard   *RiffCard `json:"riffCard"`
+
+	DatabaseMirrors []SearchDatabaseMirror `json:"-"`
 
 	backlinkDocumentContext bool // 首段引用归并为文档上下文，与文档标题引用来源区分。
 }
@@ -625,8 +628,7 @@ func IsBlockFolded(id string) (isFolded, isRoot, isHidden bool) {
 
 // RecentUpdatedBlocks 返回全库最近更新的块。
 //
-// excludeBoxIDs 与 excludeDocIDs 在排序和截断前排除读者不可见的笔记本与文档，
-// 避免被隐藏的更新挤占固定窗口，泄露其活动。
+// 发布访问排除条件在排序和截断前应用于笔记本、文档路径和单独受限的块。
 func RecentUpdatedBlocks(excludeBoxIDs, excludeDocIDs []string) (ret []*Block) {
 	ret = []*Block{}
 
@@ -979,19 +981,22 @@ func AppendHeadingChildren(id, childrenDOM string) {
 	}
 }
 
-func GetHeadingChildrenDOM(id string, removeFoldAttr, forPublish bool) (ret string) {
+func GetHeadingChildrenDOM(id string, removeFoldAttr bool, access *BlockDOMPublishAccess) (ret string) {
 	tree, err := LoadTreeByBlockID(id)
 	if err != nil {
 		return
 	}
 	heading := treenode.GetNodeInTree(tree, id)
-	if nil == heading || ast.NodeHeading != heading.Type {
+	if !access.allowsNode(heading) || ast.NodeHeading != heading.Type {
 		return
 	}
 
+	if access != nil {
+		access.removeDeniedDescendants(tree.Root)
+	}
 	children := treenode.HeadingChildren(heading)
 	nodes := prepareHeadingChildrenDOMNodes(heading, children, removeFoldAttr)
-	if forPublish {
+	if access != nil {
 		clearPublishDOMMemos(nodes...)
 	}
 
@@ -1164,22 +1169,39 @@ func buildHeadingLevelTransaction(headings, foldedHeadings []*ast.Node, diff int
 }
 
 func GetBlockDOM(id string) (ret string) {
-	return GetBlockDOMInBox(id, "", false)
+	return GetBlockDOMInBox(id, "", nil)
+}
+
+type BlockDOMPublishAccess struct {
+	allowsRoot EmbedBlockAccessChecker
+	allowsID   func(string) bool
+	deniedIDs  []string
+}
+
+func (access *BlockDOMPublishAccess) allowsNode(node *ast.Node) bool {
+	if access != nil {
+		for n := node; n != nil && n.Type != ast.NodeDocument; n = treenode.HeadingParent(n) {
+			if n.IsBlock() && !access.allowsID(n.ID) {
+				return false
+			}
+		}
+	}
+	return node != nil
 }
 
 // GetBlockDOMInBox 渲染指定笔记本内的块 DOM。boxID 为空时仅查询普通全局库。
-func GetBlockDOMInBox(id, boxID string, forPublish bool) (ret string) {
+func GetBlockDOMInBox(id, boxID string, access *BlockDOMPublishAccess) (ret string) {
 	if "" == id {
 		return
 	}
 
-	doms := GetBlockDOMsInBox([]string{id}, boxID, forPublish)
+	doms := GetBlockDOMsInBox([]string{id}, boxID, access)
 	ret = doms[id]
 	return
 }
 
 // GetBlockDOMsInBox 渲染指定笔记本内的块 DOM。禁止在 boxID 未指定时遍历加密笔记本。
-func GetBlockDOMsInBox(ids []string, boxID string, forPublish bool) (ret map[string]string) {
+func GetBlockDOMsInBox(ids []string, boxID string, access *BlockDOMPublishAccess) (ret map[string]string) {
 	ret = map[string]string{}
 	if 0 == len(ids) {
 		return
@@ -1187,12 +1209,15 @@ func GetBlockDOMsInBox(ids []string, boxID string, forPublish bool) (ret map[str
 
 	luteEngine := NewLute()
 	for _, id := range ids {
+		if access != nil && !access.allowsRoot(id) {
+			continue
+		}
 		tree := loadTreeForBlockDOM(id, boxID)
 		if nil == tree {
 			continue
 		}
 		node := treenode.GetNodeInTree(tree, id)
-		if nil == node {
+		if !access.allowsNode(node) {
 			continue
 		}
 
@@ -1207,7 +1232,7 @@ func GetBlockDOMsInBox(ids []string, boxID string, forPublish bool) (ret map[str
 			return ast.WalkContinue
 		})
 
-		ret[id] = renderCleanBlockDOM(node, luteEngine, false, forPublish)
+		ret[id] = renderCleanBlockDOM(node, luteEngine, false, access)
 	}
 	return
 }
@@ -1215,19 +1240,17 @@ func GetBlockDOMsInBox(ids []string, boxID string, forPublish bool) (ret map[str
 // EmbedBlockAccessChecker 判断嵌入查询结果块是否允许返回。
 type EmbedBlockAccessChecker func(blockID string) bool
 
-// GetBlockDOMWithEmbedInBoxWithAccessChecker 按访问权限渲染指定笔记本内包含嵌入块的 DOM。
-func GetBlockDOMWithEmbedInBoxWithAccessChecker(id, boxID string, accessChecker EmbedBlockAccessChecker, forPublish bool) (ret string) {
+func GetBlockDOMWithEmbedInBox(id, boxID string, access *BlockDOMPublishAccess) (ret string) {
 	if "" == id {
 		return
 	}
 
-	doms := GetBlockDOMsWithEmbedInBoxWithAccessChecker([]string{id}, boxID, accessChecker, forPublish)
+	doms := GetBlockDOMsWithEmbedInBox([]string{id}, boxID, access)
 	ret = doms[id]
 	return
 }
 
-// GetBlockDOMsWithEmbedInBoxWithAccessChecker 按访问权限渲染指定笔记本内包含嵌入块的 DOM。
-func GetBlockDOMsWithEmbedInBoxWithAccessChecker(ids []string, boxID string, accessChecker EmbedBlockAccessChecker, forPublish bool) (ret map[string]string) {
+func GetBlockDOMsWithEmbedInBox(ids []string, boxID string, access *BlockDOMPublishAccess) (ret map[string]string) {
 	ret = map[string]string{}
 	if 0 == len(ids) {
 		return
@@ -1235,16 +1258,19 @@ func GetBlockDOMsWithEmbedInBoxWithAccessChecker(ids []string, boxID string, acc
 
 	luteEngine := NewLute()
 	for _, id := range ids {
+		if access != nil && !access.allowsRoot(id) {
+			continue
+		}
 		tree := loadTreeForBlockDOM(id, boxID)
 		if nil == tree {
 			continue
 		}
 		node := treenode.GetNodeInTree(tree, id)
-		if nil == node {
+		if !access.allowsNode(node) {
 			continue
 		}
 
-		resolveEmbedContentInBox(node, luteEngine, boxID, accessChecker, forPublish)
+		resolveEmbedContentInBox(node, luteEngine, boxID, access)
 
 		// 处理折叠标题
 		ast.Walk(node, func(n *ast.Node, entering bool) ast.WalkStatus {
@@ -1258,7 +1284,7 @@ func GetBlockDOMsWithEmbedInBoxWithAccessChecker(ids []string, boxID string, acc
 			return ast.WalkContinue
 		})
 
-		htmlContent := renderCleanBlockDOM(node, luteEngine, false, forPublish)
+		htmlContent := renderCleanBlockDOM(node, luteEngine, false, access)
 
 		htmlContent = processEmbedHTML(htmlContent)
 
@@ -1287,9 +1313,15 @@ func loadTreeForBlockDOM(id, boxID string) *parse.Tree {
 	return tree
 }
 
-func resolveEmbedContentInBox(n *ast.Node, luteEngine *lute.Lute, boxID string, accessChecker EmbedBlockAccessChecker, forPublish bool) {
+func resolveEmbedContentInBox(n *ast.Node, luteEngine *lute.Lute, boxID string, access *BlockDOMPublishAccess) {
 	ast.Walk(n, func(node *ast.Node, entering bool) ast.WalkStatus {
-		if !entering || ast.NodeBlockQueryEmbed != node.Type {
+		if !entering {
+			return ast.WalkContinue
+		}
+		if access != nil && node.IsBlock() && !access.allowsID(node.ID) {
+			return ast.WalkSkipChildren
+		}
+		if ast.NodeBlockQueryEmbed != node.Type {
 			return ast.WalkContinue
 		}
 
@@ -1304,7 +1336,9 @@ func resolveEmbedContentInBox(n *ast.Node, luteEngine *lute.Lute, boxID string, 
 
 		// 执行查询获取嵌入的块
 		sqlBlocks := sql.SelectBlocksRawStmtInBox(stmt, 1, Conf.Search.Load().Limit, boxID)
-		sqlBlocks = filterEmbedBlocksByAccess(sqlBlocks, accessChecker)
+		if access != nil {
+			sqlBlocks = filterEmbedBlocksByAccess(sqlBlocks, access.allowsRoot)
+		}
 
 		// 收集所有嵌入块的内容 HTML
 		var embedContents []string
@@ -1322,25 +1356,23 @@ func resolveEmbedContentInBox(n *ast.Node, luteEngine *lute.Lute, boxID string, 
 			var contentHTML string
 			if "d" == sqlBlock.Type {
 				// 文档块：直接使用原始 AST 节点渲染，保持原始的 data-node-id
-				contentHTML = renderCleanBlockDOM(subTree.Root, luteEngine, true, forPublish)
+				contentHTML = renderCleanBlockDOM(subTree.Root, luteEngine, true, access)
 			} else if "h" == sqlBlock.Type {
 				// 标题块：使用标题及其子块的原始 AST 节点渲染
 				h := treenode.GetNodeInTree(subTree, sqlBlock.ID)
-				if nil == h {
+				if !access.allowsNode(h) {
 					continue
 				}
 				headingNodes := cleanRenderNodes(append([]*ast.Node{h}, treenode.HeadingChildren(h)...), true)
-				if forPublish {
-					clearPublishDOMMemos(headingNodes...)
-				}
+				headingNodes = access.filterRenderNodes(headingNodes)
 				contentHTML = renderBlockDOMByNodes(headingNodes, luteEngine)
 			} else {
 				// 其他块：直接使用原始 AST 节点渲染
 				blockNode := treenode.GetNodeInTree(subTree, sqlBlock.ID)
-				if nil == blockNode {
+				if !access.allowsNode(blockNode) {
 					continue
 				}
-				contentHTML = renderCleanBlockDOM(blockNode, luteEngine, true, forPublish)
+				contentHTML = renderCleanBlockDOM(blockNode, luteEngine, true, access)
 			}
 
 			if contentHTML != "" {
@@ -1399,21 +1431,11 @@ func processEmbedHTML(htmlStr string) string {
 }
 
 func GetBlockKramdown(id, mode string) (ret string) {
-	return GetBlockKramdownFiltered(id, mode, nil)
-}
-
-// GetBlockKramdownFiltered 与 GetBlockKramdown 一致，并在导出前应用 IAL 过滤。
-func GetBlockKramdownFiltered(id, mode string, filterIAL func([][]string) [][]string) (ret string) {
-	return GetBlockKramdownInBoxFiltered(id, mode, "", filterIAL)
+	return GetBlockKramdownInBox(id, mode, "")
 }
 
 // GetBlockKramdownInBox 与 GetBlockKramdown 一致，但按 boxID 路由 blocktree 查询。
 func GetBlockKramdownInBox(id, mode, boxID string) (ret string) {
-	return GetBlockKramdownInBoxFiltered(id, mode, boxID, nil)
-}
-
-// GetBlockKramdownInBoxFiltered 与 GetBlockKramdownInBox 一致，并在导出前应用 IAL 过滤。
-func GetBlockKramdownInBoxFiltered(id, mode, boxID string, filterIAL func([][]string) [][]string) (ret string) {
 	if "" == id {
 		return
 	}
@@ -1424,25 +1446,26 @@ func GetBlockKramdownInBoxFiltered(id, mode, boxID string, filterIAL func([][]st
 	}
 
 	luteEngine := NewLute()
-	return getBlockKramdown0Filtered(tree, id, mode, luteEngine, filterIAL)
+	return getBlockKramdown0(tree, id, mode, luteEngine)
 }
 
 func GetBlockKramdowns(ids []string, mode string) (ret map[string]string) {
-	return GetBlockKramdownsFiltered(ids, mode, nil)
-}
-
-// GetBlockKramdownsFiltered 与 GetBlockKramdowns 一致，并在导出前应用 IAL 过滤。
-func GetBlockKramdownsFiltered(ids []string, mode string, filterIAL func([][]string) [][]string) (ret map[string]string) {
-	return GetBlockKramdownsInBoxFiltered(ids, mode, "", filterIAL)
+	return GetBlockKramdownsInBox(ids, mode, "")
 }
 
 // GetBlockKramdownsInBox 与 GetBlockKramdowns 一致，但按 boxID 路由 blocktree 查询。
 func GetBlockKramdownsInBox(ids []string, mode, boxID string) (ret map[string]string) {
-	return GetBlockKramdownsInBoxFiltered(ids, mode, boxID, nil)
+	return getBlockKramdownsInBox(ids, mode, boxID, nil, nil)
 }
 
-// GetBlockKramdownsInBoxFiltered 与 GetBlockKramdownsInBox 一致，并在导出前应用 IAL 过滤。
-func GetBlockKramdownsInBoxFiltered(ids []string, mode, boxID string, filterIAL func([][]string) [][]string) (ret map[string]string) {
+func GetPublishedBlockKramdownsInBox(c *gin.Context, ids []string, mode, boxID string) map[string]string {
+	publishAccess := GetPublishAccess()
+	return getBlockKramdownsInBox(ids, mode, boxID, newBlockDOMPublishAccess(c, boxID, publishAccess), func(ial [][]string) [][]string {
+		return FilterBlockIALByPublishAccess(c, publishAccess, ial)
+	})
+}
+
+func getBlockKramdownsInBox(ids []string, mode, boxID string, access *BlockDOMPublishAccess, filterIAL func([][]string) [][]string) (ret map[string]string) {
 	ret = make(map[string]string, len(ids))
 	if 0 == len(ids) {
 		return
@@ -1450,48 +1473,60 @@ func GetBlockKramdownsInBoxFiltered(ids []string, mode, boxID string, filterIAL 
 
 	luteEngine := NewLute()
 	for _, id := range ids {
+		if access != nil && !access.allowsRoot(id) {
+			continue
+		}
 		// 节点会被移走，tree 不能共享，需重新加载
 		tree, err := loadTreeByBlockIDInBox(id, boxID)
 		if err != nil {
 			continue
 		}
-		ret[id] = getBlockKramdown0Filtered(tree, id, mode, luteEngine, filterIAL)
+		node := treenode.GetNodeInTree(tree, id)
+		if access != nil {
+			if !access.allowsNode(node) {
+				continue
+			}
+			access.removeDeniedDescendants(node)
+		}
+		ret[id] = getBlockKramdown0Filtered(tree, node, mode, luteEngine, filterIAL)
 	}
 	return
 }
 
 func getBlockKramdown0(tree *parse.Tree, id, mode string, luteEngine *lute.Lute) (ret string) {
-	return getBlockKramdown0Filtered(tree, id, mode, luteEngine, nil)
+	return getBlockKramdown0Filtered(tree, treenode.GetNodeInTree(tree, id), mode, luteEngine, nil)
 }
 
-func getBlockKramdown0Filtered(tree *parse.Tree, id, mode string, luteEngine *lute.Lute, filterIAL func([][]string) [][]string) (ret string) {
-	if nil != filterIAL {
-		// 就地过滤目标子树，避免导出父块时子块 IAL 仍带出编辑器专属备注；调用方需传入独立解析的树
-		if node := treenode.GetNodeInTree(tree, id); nil != node {
-			ast.Walk(node, func(n *ast.Node, entering bool) ast.WalkStatus {
-				if !entering {
-					return ast.WalkContinue
-				}
-				if ast.NodeKramdownBlockIAL == n.Type {
-					if ial := parse.Tokens2IAL(n.Tokens); nil != ial {
-						n.Tokens = parse.IAL2Tokens(filterIAL(ial))
-					}
-					return ast.WalkContinue
-				}
-				if nil != n.KramdownIAL {
-					n.KramdownIAL = filterIAL(n.KramdownIAL)
-				}
-				return ast.WalkContinue
-			})
-		}
-	}
-	addCanonicalBlockIALNodes(tree, false)
-	node := treenode.GetNodeInTree(tree, id)
-	if nil == node {
+func getBlockKramdown0Filtered(tree *parse.Tree, node *ast.Node, mode string, luteEngine *lute.Lute, filterIAL func([][]string) [][]string) (ret string) {
+	if node == nil {
 		return
 	}
+	if nil != filterIAL {
+		// 就地过滤目标子树的行内备注和块属性，调用方需传入独立解析的树
+		ast.Walk(node, func(n *ast.Node, entering bool) ast.WalkStatus {
+			if !entering {
+				return ast.WalkContinue
+			}
+			if n.IsTextMarkType("inline-memo") {
+				n.TextMarkInlineMemoContent = ""
+			}
+			if ast.NodeKramdownBlockIAL == n.Type {
+				if ial := parse.Tokens2IAL(n.Tokens); nil != ial {
+					n.Tokens = parse.IAL2Tokens(filterIAL(ial))
+				}
+				return ast.WalkContinue
+			}
+			if nil != n.KramdownIAL {
+				n.KramdownIAL = filterIAL(n.KramdownIAL)
+			}
+			return ast.WalkContinue
+		})
+	}
+	addCanonicalBlockIALNodes(tree, false)
 	root := &ast.Node{Type: ast.NodeDocument}
-	root.AppendChild(node.Next) // IAL
+	if ial := node.Next; ial != nil && ial.Type == ast.NodeKramdownBlockIAL {
+		root.AppendChild(ial)
+	}
 	root.PrependChild(node)
 	if "md" == mode {
 		// `/api/block/getBlockKramdown` link/image URLs are no longer encoded with spaces https://github.com/siyuan-note/siyuan/issues/15611
@@ -1789,7 +1824,7 @@ func getBlock(id string, tree *parse.Tree) (ret *Block, err error) {
 	return
 }
 
-func getEmbeddedBlock(trees map[string]*parse.Tree, sqlBlock *sql.Block, headingMode int, breadcrumb bool) (block *Block, blockPaths []*BlockPath) {
+func getEmbeddedBlock(trees map[string]*parse.Tree, sqlBlock *sql.Block, headingMode int, breadcrumb, forPublish bool) (block *Block, blockPaths []*BlockPath) {
 	tree, _ := trees[sqlBlock.RootID]
 	if nil == tree {
 		if IsEncryptedBox(sqlBlock.Box) {
@@ -1832,6 +1867,9 @@ func getEmbeddedBlock(trees map[string]*parse.Tree, sqlBlock *sql.Block, heading
 	luteEngine := NewLute()
 	luteEngine.RenderOptions.ProtyleContenteditable = true
 	visibleNodes := cleanRenderNodes(nodes, true)
+	if forPublish {
+		clearPublishDOMMemos(visibleNodes...)
+	}
 	dom := renderBlockDOMByNodes(visibleNodes, luteEngine)
 	content := renderBlockContentByNodes(visibleNodes)
 	block = newEmbeddedBlock(def, b, dom, content)
@@ -1842,7 +1880,9 @@ func getEmbeddedBlock(trees map[string]*parse.Tree, sqlBlock *sql.Block, heading
 		ialStr = strings.TrimSuffix(ialStr, "}")
 		ial := parse.Tokens2IAL([]byte(ialStr))
 		for _, kv := range ial {
-			block.IAL[kv[0]] = kv[1]
+			if !forPublish || kv[0] != "memo" {
+				block.IAL[kv[0]] = kv[1]
+			}
 		}
 	}
 

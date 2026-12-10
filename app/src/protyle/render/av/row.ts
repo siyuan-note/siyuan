@@ -30,6 +30,7 @@ import {escapeAriaLabel, escapeAttr, escapeHtmlTextAndAttr} from "../../../util/
 import {getCompressURL} from "../../../util/image";
 import {
     getAVSelectStat,
+    getAVPreviousItemID,
     getAVSelectedItemInfos,
     getAVSelectedItemPoints,
     getAvBodyData,
@@ -40,7 +41,7 @@ import {
 } from "./virtualScroll";
 import {getCardCoverHTML, getCardCoverSource} from "./cover";
 import {getCardFieldsClass} from "./gallery/cardLayout";
-import {getAVFilteredTipContext} from "./filteredTip";
+import {getAVFilteredTipContext, getAVViewID} from "./filteredTip";
 import {clearAVItemSelectionState} from "./selectionState";
 import {renderAVRichTextElements} from "./richText";
 
@@ -957,17 +958,21 @@ export const deleteRow = (blockElement: HTMLElement, protyle: IProtyle,
         srcIDs: blockIds,
         avID,
         blockID: blockElement.dataset.nodeId,
+        context: {cascadeSubItems: true},
     }, {
         action: "doUpdateUpdated",
         id: blockElement.dataset.nodeId,
         data: newUpdated,
     }], undoOperations);
-    const selectedIDs = new Set(selectedItems.map(item => item.itemID));
-    blockElement.querySelectorAll<HTMLElement>(".av__row[data-id], .av__gallery-item[data-id], .av__calendar-item[data-id]").forEach(item => {
-        if (selectedIDs.has(item.dataset.id)) {
-            item.remove();
-        }
-    });
+    // 父子条目由内核按完整子树刷新，当前视图可能只显示部分后代。
+    if (!getAVData(blockElement)?.subItems?.enabled) {
+        const selectedIDs = new Set(blockIds);
+        blockElement.querySelectorAll<HTMLElement>(".av__row[data-id], .av__gallery-item[data-id], .av__calendar-item[data-id]").forEach(item => {
+            if (selectedIDs.has(item.dataset.id)) {
+                item.remove();
+            }
+        });
+    }
     clearSelect(["row", "galleryItem"], blockElement);
     if (blockElement.dataset.avType !== "calendar") {
         stickyRow(blockElement, protyle.contentElement, "all");
@@ -976,13 +981,39 @@ export const deleteRow = (blockElement: HTMLElement, protyle: IProtyle,
     blockElement.setAttribute("updated", newUpdated);
 };
 
+export const insertSiblingRow = (protyle: IProtyle, blockElement: HTMLElement, rowElement: HTMLElement, above: boolean) => {
+    const body = rowElement?.closest<HTMLElement>(".av__body");
+    const rowID = rowElement?.dataset.id;
+    if (protyle.disabled || !body || !rowID) {
+        return false;
+    }
+    const parentID = rowElement.dataset.parentId;
+    const nested = parentID !== undefined;
+    const maintainOrder = nested && !getAVData(blockElement)?.view.sorts?.length;
+    insertRows({
+        blockElement,
+        protyle,
+        count: 1,
+        parentID,
+        groupID: body.dataset.groupId || "",
+        previousID: above ? getAVPreviousItemID(body, rowID) : rowID,
+        sibling: maintainOrder ? {id: rowID, above} : undefined,
+        animate: !nested,
+        openFilteredItem: false,
+    });
+    return true;
+};
+
 export const insertRows = (options: {
     blockElement: HTMLElement,
     protyle: IProtyle,
     count: number,
     previousID: string,
     groupID?: string,
-    parentID?: string
+    parentID?: string,
+    sibling?: {id: string, above: boolean},
+    animate?: boolean,
+    openFilteredItem?: boolean,
 }) => {
     const avID = options.blockElement.getAttribute("data-av-id");
     const srcIDs: string[] = [];
@@ -999,7 +1030,8 @@ export const insertRows = (options: {
         });
     });
     const newUpdated = dayjs().format("YYYYMMDDHHmmss");
-    transaction(options.protyle, [{
+    const viewID = getAVViewID(options.blockElement);
+    const operations: IOperation[] = [{
         action: "insertAttrViewBlock",
         avID,
         parentID: options.parentID,
@@ -1007,14 +1039,29 @@ export const insertRows = (options: {
         srcs,
         blockID: options.blockElement.dataset.nodeId,
         groupID: options.groupID,
-        viewID: options.blockElement.getAttribute(Constants.CUSTOM_SY_AV_VIEW) ||
-            options.blockElement.querySelector(".layout-tab-bar .item--focus")?.getAttribute("data-id") || "",
-        context: getAVFilteredTipContext("target", options.protyle, true),
-    }, {
+        viewID,
+        context: getAVFilteredTipContext("target", options.protyle, options.openFilteredItem ?? true),
+    }];
+    if (options.sibling) {
+        // 树形分组有独立排序，使用同父项作为锚点，避免分页和后代行影响插入位置。
+        operations.push({
+            action: "reparentAttrViewItems",
+            avID,
+            blockID: options.blockElement.dataset.nodeId,
+            viewID,
+            groupID: options.groupID,
+            parentID: options.parentID,
+            previousID: options.sibling.above ? undefined : options.sibling.id,
+            nextID: options.sibling.above ? options.sibling.id : undefined,
+            srcIDs,
+        });
+    }
+    operations.push({
         action: "doUpdateUpdated",
         id: options.blockElement.dataset.nodeId,
         data: newUpdated,
-    }], [{
+    });
+    transaction(options.protyle, operations, [{
         action: "removeAttrViewBlock",
         srcIDs,
         avID,
@@ -1023,6 +1070,10 @@ export const insertRows = (options: {
         id: options.blockElement.dataset.nodeId,
         data: options.blockElement.getAttribute("updated")
     }]);
+    options.blockElement.setAttribute("updated", newUpdated);
+    if (options.animate === false) {
+        return;
+    }
     if (["gallery", "kanban"].includes(options.blockElement.getAttribute("data-av-type"))) {
         insertGalleryItemAnimation({
             blockElement: options.blockElement,
@@ -1040,7 +1091,6 @@ export const insertRows = (options: {
             groupID: options.groupID
         });
     }
-    options.blockElement.setAttribute("updated", newUpdated);
 };
 
 export const duplicateRows = (blockElement: HTMLElement, protyle: IProtyle, rowIDs: string[]) => {

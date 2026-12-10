@@ -7,7 +7,7 @@
 		"id": "20211226122549-jktxego",
 		"title": "快捷鍵",
 		"type": "doc",
-		"updated": "20261112025427"
+		"updated": "20261205203940"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260928091747-a3qlogr",
-				"updated": "20261024163013"
+				"updated": "20261205203940"
 			},
 			"Children": [
 				{
@@ -30,12 +30,48 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024161440-yr4nuky",
-				"updated": "20261024161440"
+				"updated": "20261205203940"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "下表列出預設快捷鍵；設定過自訂快捷鍵後，請以設定介面為準。斜線兩側分別表示 Windows/Linux 和 macOS 按鍵，行動端使用外接鍵盤時以支援的操作為準。"
+					"Data": "下表列出預設快捷鍵；設定過自訂快捷鍵後，請以設定介面為準。斜線兩側分別表示 Windows/Linux 和 macOS 按鍵，行動端使用外接鍵盤時以支援的操作為準。在 macOS 上，使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編輯"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "撤銷"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編輯"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "重做"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可撤銷或重做正文編輯器或目前輸入框中的編輯。"
 				}
 			]
 		},
@@ -81,93 +117,17 @@
 			]
 		},
 		{
-			"ID": "20261015193140-98at8pv",
-			"Type": "NodeParagraph",
+			"ID": "20211226122652-0t4c1qf",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20261015193140-98at8pv",
-				"updated": "20261024163013"
+				"id": "20211226122652-0t4c1qf",
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "快速鍵"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "編輯器"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "元素"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中為 Note、Tip、Important、Warning、Caution 五種提示區塊分別設定快捷鍵，預設均未綁定，行動端連接外接鍵盤後也可使用。行為參考引述區塊快捷鍵：轉換目前區塊或選取的區塊，無法轉換時插入空提示區塊。在提示區塊內，使用不同類型的快捷鍵會切換類型；使用相同類型的快捷鍵時，若僅有一個未摺疊子區塊則取消提示區塊，若有多個子區塊或子區塊已摺疊則在目前子區塊後插入空提示區塊。"
-				}
-			]
-		},
-		{
-			"ID": "20261011091952-z1utga6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261011091952-z1utga6",
-				"updated": "20261011091952"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "快速鍵"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "通用"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中設定「上一筆資料庫項目」和「下一筆資料庫項目」，可在目前預覽中依來源檢視的篩選和排序切換項目。預設未綁定快速鍵，行動裝置連接外接鍵盤後也可使用。從資料庫檢視開啟預覽時可切換項目，到達首尾後不再繼續切換。"
+					"Data": "通用"
 				}
 			]
 		},
@@ -218,21 +178,6 @@
 				{
 					"Type": "NodeText",
 					"Data": " 關閉彈窗。"
-				}
-			]
-		},
-		{
-			"ID": "20211226122652-0t4c1qf",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20211226122652-0t4c1qf",
-				"updated": "20261024164629"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "通用"
 				}
 			]
 		},
@@ -3592,6 +3537,62 @@
 			]
 		},
 		{
+			"ID": "20261128162543-h0k7dxb",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128162543-h0k7dxb",
+				"updated": "20261128162543"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "資料庫項目導覽"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261011091952-z1utga6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261011091952-z1utga6",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "快速鍵"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "通用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中設定「上一筆資料庫項目」和「下一筆資料庫項目」，可在目前預覽中依來源檢視的篩選和排序切換項目。預設未綁定快速鍵，行動裝置連接外接鍵盤後也可使用。從資料庫檢視開啟預覽時可切換項目，到達首尾後不再繼續切換。"
+				}
+			]
+		},
+		{
 			"ID": "20211226122652-3q2xsbj",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
@@ -4494,7 +4495,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122652-htptsmh",
-				"updated": "20261024163013"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -4509,7 +4510,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226122652-xp1hi60",
-				"updated": "20261024163013"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -4529,7 +4530,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20240112151141-ggglv0f",
-				"updated": "20261112025427"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -5592,7 +5593,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "快速制卡"
+									"Data": "製卡"
 								}
 							]
 						},
@@ -6271,7 +6272,13 @@
 						},
 						{
 							"Type": "NodeTableCell",
-							"Data": "td"
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "聚焦區塊時直接正常複習該區塊及其子區塊，一般文件檢視複習整篇"
+								}
+							]
 						}
 					]
 				},
@@ -7295,7 +7302,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "選中游標至頁末內容"
+									"Data": "選取游標至區塊末尾的內容"
 								}
 							]
 						},
@@ -12070,7 +12077,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226122652-wez4zj6",
-				"updated": "20261024163013"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -12743,12 +12750,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260924173802-11vvysw",
-				"updated": "20261024163013"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "選取列表或一個或多個列表項目後，使用上方的標題快捷鍵，也可以透過 "
+					"Data": "要把清單項目改為小標題，先選取整份清單或需要轉換的項目，再按上表的標題快捷鍵。也可在桌面端或行動裝置上選擇 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -12775,7 +12782,21 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " （或其他標題層級），會移除所選列表項的項目符號或覈取方塊，並將首個區塊轉換為獨立標題。後續段落和子列表保持順序，未選項仍保留為列表。選取整個列表時只處理直屬列表項。要將首個區塊轉換為一般段落，請使用段落快捷鍵，或選擇 "
+					"Data": "，或選擇其他標題層級。所選項目的第一個段落或標題會脫離清單成為獨立標題，後續段落與子清單維持原有順序。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-9ing3p0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-9ing3p0",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "要改成一般段落，使用段落快捷鍵或 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -12802,11 +12823,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，這也會移除既有標題格式。區塊 ID、資料庫關聯和欄位值均會保留。首個區塊既非段落也非標題的列表項會略過。行動端使用相同的區塊選單。僅將游標放在段落或標題內時，快捷鍵只轉換該區塊，不取消外圍列表。"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "如需僅移除列表結構並保留標題等內容區塊類型，請選擇 "
+					"Data": "。只想移除項目符號、保留標題等原有格式時，選擇 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -12833,7 +12850,21 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。可操作整個列表或選取的列表項，保留子列表、內容區塊 ID、資料庫關聯和欄位值，行動端同樣適用。"
+					"Data": "。這些操作會保留區塊 ID、資料庫繫結與欄位值。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-6hm26pr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-6hm26pr",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "選取整份清單時，轉為標題或段落只處理直屬項目，第一個區塊既非段落也非標題的項目會略過。若只將游標放在文字中使用快捷鍵，則只轉換目前區塊，外層清單仍會保留。"
 				}
 			]
 		},
@@ -13286,7 +13317,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260921105011-z0oyw36",
-				"updated": "20261026090134"
+				"updated": "20261128035041"
 			},
 			"HeadingLevel": 3,
 			"Children": [
@@ -14198,7 +14229,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261020162345-8p35hlz",
-				"updated": "20261020162345"
+				"updated": "20261128035041"
 			},
 			"Children": [
 				{
@@ -14239,7 +14270,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 離開多選模式。複製和剪下包含選取節點的完整子樹，父子同時選取時只複製一次；副本保留節點樣式、分支內部的連接和完整概要。根節點不能剪下；剪貼簿寫入失敗或僅支援純文字時，原節點會保留。"
+					"Data": " 離開多選模式。複製和剪下包含選取節點的完整子樹，父子同時選取時只複製一次；副本保留節點樣式、分支內部的連接和完整概要。根節點不能剪下；剪貼簿寫入失敗或僅支援純文字時，原節點會保留。用滑鼠從任一已選節點開始拖曳，即可移動整組。拖到目標節點中央可成為其子節點，拖到上方或下方可成為同層節點。父子同時選取時只移動整個父分支一次，整批移動可一次復原。"
 				}
 			]
 		},
@@ -14367,7 +14398,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226122652-x2dmpab",
-				"updated": "20261024163013"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -14427,7 +14458,7 @@
 			"Properties": {
 				"colgroup": "|",
 				"id": "20211226122652-n2r88dm",
-				"updated": "20261024163013"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -14560,7 +14591,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在左邊插入一行"
+									"Data": "在左邊插入一欄"
 								}
 							]
 						},
@@ -14604,7 +14635,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在右邊插入一行"
+									"Data": "在右邊插入一欄"
 								}
 							]
 						},
@@ -14648,7 +14679,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "當前行上移"
+									"Data": "目前列上移"
 								}
 							]
 						},
@@ -14710,7 +14741,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "當前行下移"
+									"Data": "目前列下移"
 								}
 							]
 						},
@@ -14772,7 +14803,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "當前列左移"
+									"Data": "目前欄左移"
 								}
 							]
 						},
@@ -14834,7 +14865,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "當前列右移"
+									"Data": "目前欄右移"
 								}
 							]
 						},
@@ -14949,7 +14980,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "刪除行"
+									"Data": "刪除欄"
 								}
 							]
 						},
@@ -14992,103 +15023,6 @@
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "⇧⌘-"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "將游標移動到上一個元素"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Tab"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧⇥"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "將游標移動到下一個元素"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Tab"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇥"
 								},
 								{
 									"Type": "NodeText",
@@ -15154,7 +15088,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "儲存格一般內容：切換儲存格；列表或程式碼：縮排或取消縮排"
+									"Data": "在一般儲存格移到下一格或上一格；在清單或程式碼中增加或減少縮排"
 								}
 							]
 						},
@@ -15193,6 +15127,34 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-7bn2jq7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201172039-7bn2jq7",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128153026-7bcss75",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "編輯表格"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " · "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226122008-8glkpvq",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "會後分工範例"
 				}
 			]
 		},
@@ -15493,12 +15455,62 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260128160937-uvbwubc",
-				"updated": "20260811122156"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "提示區塊"
+				}
+			]
+		},
+		{
+			"ID": "20261015193140-98at8pv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261015193140-98at8pv",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "可在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "快速鍵"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編輯器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "元素"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中為 Note、Tip、Important、Warning、Caution 五種提示區塊分別設定快捷鍵，預設均未綁定，行動端連接外接鍵盤後也可使用。行為參考引述區塊快捷鍵：轉換目前區塊或選取的區塊，無法轉換時插入空提示區塊。在提示區塊內，使用不同類型的快捷鍵會切換類型；使用相同類型的快捷鍵時，若僅有一個未摺疊子區塊則取消提示區塊，若有多個子區塊或子區塊已摺疊則在目前子區塊後插入空提示區塊。"
 				}
 			]
 		},
@@ -17194,7 +17206,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220619002039-klsrtup",
-				"updated": "20261030123846"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -19747,12 +19759,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220902195608-jh61ukq",
-				"updated": "20260918223821"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "上传资源文件"
+					"Data": "上傳資源檔案"
 				}
 			]
 		},

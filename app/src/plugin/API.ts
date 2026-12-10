@@ -1,9 +1,11 @@
-import {createDesktopConfirmDialog} from "../dialog/confirmDialog";
+import {confirmDialog, createDesktopConfirmDialog, type IConfirmDialogOptions} from "../dialog/confirmDialog";
+import {openMobileSheetDialog, resolveMobileSheetOptions, type MobileSheetOptions} from "../dialog/adaptiveDialog";
 import {openColorPicker} from "../colorPicker";
 import {openDatePicker} from "../datePicker";
 import {Plugin} from "./index";
 import {hideMessage, showMessage} from "../dialog/message";
 import {Dialog} from "../dialog";
+import {flashcardTabQuery, type IFlashcardTabOptions} from "../card/flashcardTab";
 import {openPluginInputDialog} from "../dialog/inputDialog";
 import {fetchGet, fetchPost, fetchSyncPost} from "../util/fetch";
 import {getBackend, getFrontend} from "../util/functions";
@@ -102,11 +104,7 @@ openTab = (options: {
         path: string,
     },
     search?: Config.IUILayoutTabSearchConfig
-    card?: {
-        type: TCardType,
-        id?: string, //  cardType 为 all 时不传，否则传文档或笔记本 id
-        title?: string //  cardType 为 all 时不传，否则传文档或笔记本名称
-    },
+    card?: IFlashcardTabOptions,
     custom?: {
         title: string,
         icon: string,
@@ -180,6 +178,7 @@ openTab = (options: {
         });
     }
     if (options.card) {
+        const query = flashcardTabQuery(options.card);
         return openFile({
             app: options.app,
             keepCursor: options.keepCursor,
@@ -191,6 +190,12 @@ openTab = (options: {
                 title: window.siyuan.languages.spaceRepetition,
                 data: {
                     cardType: options.card.type,
+                    review: {
+                        reviewMode: options.card.reviewMode || "normal",
+                        reviewSetIDs: options.card.reviewSetIDs,
+                        cardIDs: options.card.cardIDs ? Array.from(new Set(options.card.cardIDs)) : undefined,
+                        query,
+                    },
                     id: options.card.id || "",
                     title: options.card.title,
                 },
@@ -408,17 +413,27 @@ const isBottomDockVisible = () => {
     /// #endif
 };
 
-// 插件 API 保持位置参数与桌面行为，与内部统一后的 options 调用形态解耦。
-const confirmForPlugin = (title: string, text: string,
-                          confirmCallback?: (dialog?: Dialog) => void,
-                          cancelCallback?: (dialog: Dialog) => void,
-                          isDelete = false,
-                          extraAction?: {label: string, callback: () => void},
-                          confirmLabel?: string) => {
+type PluginConfirmDialogOptions = Pick<IConfirmDialogOptions,
+    "title" | "text" | "confirm" | "cancel" | "isDelete" | "extraAction" | "confirmLabel" | "cancelLabel"
+> & {mobileSheet?: boolean | MobileSheetOptions};
+
+function confirmForPlugin(options: PluginConfirmDialogOptions): Dialog;
+function confirmForPlugin(title: string, text: string, confirmCallback?: (dialog?: Dialog) => void,
+    cancelCallback?: (dialog: Dialog) => void, isDelete?: boolean,
+    extraAction?: {label: string, callback: () => void}, confirmLabel?: string): Dialog;
+function confirmForPlugin(title: string | PluginConfirmDialogOptions, text?: string,
+    confirmCallback?: (dialog?: Dialog) => void, cancelCallback?: (dialog: Dialog) => void, isDelete = false,
+    extraAction?: {label: string, callback: () => void}, confirmLabel?: string): Dialog {
+    if (typeof title === "object" && title !== null) {
+        const mobileSheet = resolveMobileSheetOptions(title.mobileSheet);
+        const options = {...title, mobileSheet};
+        return mobileSheet ? confirmDialog(options) : createDesktopConfirmDialog(options);
+    }
     return createDesktopConfirmDialog({
-        title, text, confirm: confirmCallback, cancel: cancelCallback, isDelete, extraAction, confirmLabel,
+        title: typeof title === "string" ? title : "", text,
+        confirm: confirmCallback, cancel: cancelCallback, isDelete, extraAction, confirmLabel,
     });
-};
+}
 
 const createAPI = () => ({
     openColorPicker,
@@ -445,6 +460,7 @@ const createAPI = () => ({
     ProtyleMethod,
     Plugin,
     Dialog,
+    openMobileSheetDialog,
     openInputDialog: openPluginInputDialog,
     Menu,
     Setting,

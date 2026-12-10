@@ -6,7 +6,7 @@
 		"id": "20260613211020-87z3rss",
 		"title": "内容统计",
 		"type": "doc",
-		"updated": "20261016191345"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -239,12 +239,35 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613211910-hehof5u",
-				"updated": "20261016191345"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "统计项说明"
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-vq41fqg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201183337-vq41fqg",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在桌面端输入并选中 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "思源 PDF"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，看编辑器底部的状态栏。字符数是 5，字数是 3。「思」和「源」各算一个字，三个连续的英文字母 PDF 合算一个词，空格不计。取消选中后，状态栏会再次显示整篇文档的统计。"
 				}
 			]
 		},
@@ -258,7 +281,7 @@
 			"Properties": {
 				"colgroup": "|",
 				"id": "20260613211910-saj0fin",
-				"updated": "20261016191345"
+				"updated": "20261128171300"
 			},
 			"Children": [
 				{
@@ -339,7 +362,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "中文字数：每个汉字计 1 个字，连续英文字母整体计 1 个字"
+									"Data": "词数：连续的 ASCII 字符片段按 1 词计算，非 ASCII 字符按每个字符 1 词计算；空白用于分隔"
 								}
 							]
 						}

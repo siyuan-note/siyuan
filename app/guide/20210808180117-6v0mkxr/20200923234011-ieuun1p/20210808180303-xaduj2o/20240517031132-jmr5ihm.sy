@@ -6,7 +6,7 @@
 		"id": "20240517031132-jmr5ihm",
 		"title": "Publish service",
 		"type": "doc",
-		"updated": "20261024163013"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -39,328 +39,61 @@
 			]
 		},
 		{
-			"ID": "20260315160303-vbqukj8",
+			"ID": "20260315160303-piyz4rj",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20260315160303-vbqukj8",
-				"updated": "20261024163013"
+				"id": "20260315160303-piyz4rj",
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "tag",
+					"TextMarkTextContent": "Note"
+				},
+				{
 					"Type": "NodeText",
-					"Data": "Usage"
+					"Data": "​"
 				}
 			]
 		},
 		{
-			"ID": "20260315160303-5spvi7o",
+			"ID": "20260315160303-b2t92la",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
-				"id": "20260315160303-5spvi7o",
-				"updated": "20261024163013"
+				"id": "20260315160303-b2t92la",
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
-					"ID": "20260315160303-g9yfha5",
+					"ID": "20260315160303-zlheijx",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20260315160303-g9yfha5",
-						"updated": "20261024163013"
+						"id": "20260315160303-zlheijx",
+						"updated": "20261128154408"
 					},
 					"Children": [
 						{
-							"ID": "20260315160303-mosilo4",
+							"ID": "20260315160303-z9g657o",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260315160303-mosilo4",
-								"updated": "20261024163013"
+								"id": "20260315160303-z9g657o",
+								"updated": "20261128154110"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Open "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Settings"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Publish"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to access the publishing service configuration panel"
+									"Data": "Check access control below before enabling the service. Ordinary notebooks without restrictions are public by default. Hidden only removes an item from the directory; anyone with its link can still access it. Encrypted notebooks are not published, even when unlocked"
 								}
 							]
 						}
 					]
-				},
-				{
-					"ID": "20260315160303-zqg7nqj",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260315160303-zqg7nqj",
-						"updated": "20260315160303"
-					},
-					"Children": [
-						{
-							"ID": "20260315160303-ecemvi6",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260315160303-ecemvi6",
-								"updated": "20260315160327"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Set the "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Service Port"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260315160303-27cpoh4",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260315160303-27cpoh4",
-						"updated": "20260918190000"
-					},
-					"Children": [
-						{
-							"ID": "20260315160303-pber85t",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260315160303-pber85t",
-								"updated": "20260918190000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "The default port number is "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "6808"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ". When deploying with Docker and enabling the publish service, add "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "-p 6808:6808"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to the container creation command in addition to the hosting port mapping. Docker uses host-port:container-port mappings; if you change the publish service port, update the container port accordingly and use the host port to access the service. Use a fixed publish service port rather than 0"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260315160303-1tk6z1l",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260315160303-1tk6z1l",
-						"updated": "20260315160303"
-					},
-					"Children": [
-						{
-							"ID": "20260315160303-c0lep91",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260315160303-c0lep91",
-								"updated": "20260315160329"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "If the port number is set to "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "0"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​, a random port will be used"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260315160303-d2xmsd9",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260315160303-d2xmsd9",
-						"updated": "20260315160303"
-					},
-					"Children": [
-						{
-							"ID": "20260315160303-gibkmda",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260315160303-gibkmda",
-								"updated": "20260315160329"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Toggle on the "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Publish Service"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ switch"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260315160303-u4zmpim",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260315160303-u4zmpim",
-						"updated": "20260426175821"
-					},
-					"Children": [
-						{
-							"ID": "20260315160303-o4t761o",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260315160303-o4t761o",
-								"updated": "20260613195413"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Toggle on the "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Service Basic Authentication"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ switch and add "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Authentication Accounts"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​: This utilizes the "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "a",
-									"TextMarkAHref": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication#basic_authentication_scheme",
-									"TextMarkTextContent": "Basic authentication scheme"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to authenticate visitors. Visitors must correctly enter the username and password configured in the "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Authentication Accounts"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ section before they can view the published content"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261122110827-2ye0v69",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122110827-2ye0v69",
-				"updated": "20261122110827"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In the published view, document word and character counts cover the document itself. Content from query embeds is excluded."
-				}
-			]
-		},
-		{
-			"ID": "20261122115437-uy7h2ma",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122115437-uy7h2ma",
-				"updated": "20261122115437"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The publish service applies access rules to backlinks and database names. The custom emoji catalog lists only emoji referenced by documents the reader can access."
 				}
 			]
 		},
@@ -370,7 +103,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613195415-pbh6hjr",
-				"updated": "20261016191345"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -384,12 +117,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613195415-80h81pg",
-				"updated": "20260613195415"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Set access levels for notebooks and documents when publishing, enabling granular permission management. Access control and Basic auth are two independent mechanisms: Basic auth is a global lock — when enabled, all visitors must enter a unified password; access control is set per notebook/document and can be used alone or combined."
+					"Data": "Set up Basic authentication to require one shared password for the whole published site. To control which notes visitors can open, set the access levels below for notebooks or documents. You can use both together: visitors sign in to the site first, then the notebook and document rules apply."
 				}
 			]
 		},
@@ -721,61 +454,357 @@
 			]
 		},
 		{
-			"ID": "20260315160303-piyz4rj",
+			"ID": "20260315160303-vbqukj8",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20260315160303-piyz4rj",
-				"updated": "20261016202856"
+				"id": "20260315160303-vbqukj8",
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Note"
-				},
-				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": "Usage"
 				}
 			]
 		},
 		{
-			"ID": "20260315160303-b2t92la",
+			"ID": "20260315160303-5spvi7o",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
-				"id": "20260315160303-b2t92la",
-				"updated": "20261016202856"
+				"id": "20260315160303-5spvi7o",
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
-					"ID": "20260315160303-zlheijx",
+					"ID": "20260315160303-g9yfha5",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20260315160303-zlheijx",
-						"updated": "20261016202856"
+						"id": "20260315160303-g9yfha5",
+						"updated": "20261024163013"
 					},
 					"Children": [
 						{
-							"ID": "20260315160303-z9g657o",
+							"ID": "20260315160303-mosilo4",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260315160303-z9g657o",
-								"updated": "20261016202856"
+								"id": "20260315160303-mosilo4",
+								"updated": "20261024163013"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Once the publishing service is enabled, visitors have access to the entire workspace content by default; please ensure that your workspace does not contain any sensitive information"
+									"Data": "Open "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Settings"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Publish"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " to access the publishing service configuration panel"
 								}
 							]
 						}
 					]
+				},
+				{
+					"ID": "20260315160303-zqg7nqj",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260315160303-zqg7nqj",
+						"updated": "20260315160303"
+					},
+					"Children": [
+						{
+							"ID": "20260315160303-ecemvi6",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260315160303-ecemvi6",
+								"updated": "20260315160327"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Set the "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Service Port"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260315160303-27cpoh4",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260315160303-27cpoh4",
+						"updated": "20260918190000"
+					},
+					"Children": [
+						{
+							"ID": "20260315160303-pber85t",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260315160303-pber85t",
+								"updated": "20260918190000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "The default port number is "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "6808"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ". When deploying with Docker and enabling the publish service, add "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "-p 6808:6808"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " to the container creation command in addition to the hosting port mapping. Docker uses host-port:container-port mappings; if you change the publish service port, update the container port accordingly and use the host port to access the service. Use a fixed publish service port rather than 0"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260315160303-1tk6z1l",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260315160303-1tk6z1l",
+						"updated": "20260315160303"
+					},
+					"Children": [
+						{
+							"ID": "20260315160303-c0lep91",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260315160303-c0lep91",
+								"updated": "20260315160329"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "If the port number is set to "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "0"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​, a random port will be used"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260315160303-u4zmpim",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260315160303-u4zmpim",
+						"updated": "20261128154408"
+					},
+					"Children": [
+						{
+							"ID": "20260315160303-o4t761o",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260315160303-o4t761o",
+								"updated": "20260613195413"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Toggle on the "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Service Basic Authentication"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​ switch and add "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Authentication Accounts"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​: This utilizes the "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication#basic_authentication_scheme",
+									"TextMarkTextContent": "Basic authentication scheme"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " to authenticate visitors. Visitors must correctly enter the username and password configured in the "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Authentication Accounts"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​ section before they can view the published content"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260315160303-d2xmsd9",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260315160303-d2xmsd9",
+						"updated": "20260315160303"
+					},
+					"Children": [
+						{
+							"ID": "20260315160303-gibkmda",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260315160303-gibkmda",
+								"updated": "20260315160329"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Toggle on the "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Publish Service"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​ switch"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-gcp8usq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128154110-gcp8usq",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "After enabling the service, open its address as a visitor in a separate browser session. Check that intended documents are readable, protected content requires authentication and forbidden content cannot be accessed before sharing the address. Do not substitute a session that has already authenticated for this check."
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-jqe0qby",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128154110-jqe0qby",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Reference: published display and search"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261122110827-2ye0v69",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122110827-2ye0v69",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In the published view, document word and character counts cover the document itself. Content from query embeds is excluded."
+				}
+			]
+		},
+		{
+			"ID": "20261122115437-uy7h2ma",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122115437-uy7h2ma",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The publish service applies access rules to backlinks and database names. The custom emoji catalog lists only emoji referenced by documents the reader can access. Block and inline memos stay private in published documents, query embeds, and backlink previews. Backlink and mention filters use reader-visible content. Published documents, outlines, export previews, and search omit blocks disabled for publishing and the sections under disabled headings. Full-text and block reference search use visible text and omit block memos, inline memos, and raw block attributes. Full-text, semantic, and block reference search exclude database blocks for publish readers. Readers see the annotated text in an export preview. The inline memo itself stays private, even when memo export is enabled."
 				}
 			]
 		}

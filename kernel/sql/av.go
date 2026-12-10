@@ -71,6 +71,10 @@ func NewAttributeViewRenderContext() *AttributeViewRenderContext {
 	return &AttributeViewRenderContext{templateErrors: map[string]*attributeViewTemplateRenderError{}}
 }
 
+func (context *AttributeViewRenderContext) isHistoricalAttributeView(avID string) bool {
+	return context != nil && avID != "" && context.HistoricalAttributeViewID == avID
+}
+
 func (context *AttributeViewRenderContext) statBlock(id string) *util.BlockStatResult {
 	if context == nil {
 		return filesys.StatBlock(id)
@@ -624,13 +628,14 @@ func generateAttrViewItems(attrView *av.AttributeView, view *av.View) (ret map[s
 	return
 }
 
-func filterNotFoundAttrViewItems(keyValuesMap map[string][]*av.KeyValues) {
-	var notFound []string
+func filterNotFoundAttrViewItems(attrView *av.AttributeView, keyValuesMap map[string][]*av.KeyValues, renderContext *AttributeViewRenderContext) {
+	historical := renderContext.isHistoricalAttributeView(attrView.ID)
 	var toCheckBlockIDs []string
-	for blockID, keyValues := range keyValuesMap {
+	boundBlockIDsByItem := map[string]string{}
+	for itemID, keyValues := range keyValuesMap {
 		blockValue := getBlockValue(keyValues)
 		if nil == blockValue || nil == blockValue.Block {
-			notFound = append(notFound, blockID)
+			delete(keyValuesMap, itemID)
 			continue
 		}
 
@@ -639,20 +644,20 @@ func filterNotFoundAttrViewItems(keyValuesMap map[string][]*av.KeyValues) {
 		}
 
 		if "" == blockValue.Block.ID {
-			notFound = append(notFound, blockID)
+			delete(keyValuesMap, itemID)
 			continue
 		}
 
-		toCheckBlockIDs = append(toCheckBlockIDs, blockValue.Block.ID)
-	}
-	checkRet := treenode.ExistBlockTrees(toCheckBlockIDs)
-	for blockID, exist := range checkRet {
-		if !exist {
-			notFound = append(notFound, blockID)
+		if !historical {
+			boundBlockIDsByItem[itemID] = blockValue.Block.ID
+			toCheckBlockIDs = append(toCheckBlockIDs, blockValue.Block.ID)
 		}
 	}
-	for _, blockID := range notFound {
-		delete(keyValuesMap, blockID)
+	existingBlocks := treenode.ExistBlockTrees(toCheckBlockIDs)
+	for itemID, blockID := range boundBlockIDsByItem {
+		if !existingBlocks[blockID] {
+			delete(keyValuesMap, itemID)
+		}
 	}
 }
 

@@ -11,6 +11,9 @@ import (
 	"encoding/base64"
 	"net/http"
 	"strings"
+	"sync"
+	"sync/atomic"
+	"time"
 
 	"github.com/88250/gulu"
 	ginSessions "github.com/gin-contrib/sessions"
@@ -20,6 +23,36 @@ import (
 )
 
 var desktopSessionID = rand.Text()
+
+var (
+	accessAuthCodeLock   sync.RWMutex
+	accessAuthCodeUpdate sync.Mutex
+	accessAuthCodeEpoch  atomic.Uint64
+)
+
+func AccessAuthCodeEpoch() uint64 {
+	return accessAuthCodeEpoch.Load()
+}
+
+func CurrentAccessAuthCode() string {
+	accessAuthCodeLock.RLock()
+	defer accessAuthCodeLock.RUnlock()
+	return Conf.AccessAuthCode
+}
+
+func UpdateAccessAuthCode(code string) {
+	accessAuthCodeUpdate.Lock()
+	defer accessAuthCodeUpdate.Unlock()
+	accessAuthCodeLock.Lock()
+	if Conf.AccessAuthCode == code {
+		accessAuthCodeLock.Unlock()
+		return
+	}
+	Conf.AccessAuthCode = code
+	accessAuthCodeEpoch.Add(1)
+	accessAuthCodeLock.Unlock()
+	util.CloseInvalidPushChannels()
+}
 
 // BindDesktopSession 将未记住的本机桌面登录绑定到本次内核启动；窗口隐藏及退出取消不改变绑定。
 func BindDesktopSession(c *gin.Context, workspaceSession *util.WorkspaceSession, rememberMe bool) {
@@ -37,7 +70,7 @@ func isWorkspaceSessionCurrent(workspaceSession *util.WorkspaceSession) bool {
 }
 
 func IsAccessAuthRequired() bool {
-	return Conf.AccessAuthCode != "" || Conf.GetOIDC().Enabled
+	return CurrentAccessAuthCode() != "" || Conf.GetOIDC().Enabled
 }
 
 func IsWorkspaceSessionAuthenticated(workspaceSession *util.WorkspaceSession) bool {
@@ -45,9 +78,13 @@ func IsWorkspaceSessionAuthenticated(workspaceSession *util.WorkspaceSession) bo
 }
 
 func IsAccessCodeSessionAuthenticated(workspaceSession *util.WorkspaceSession) bool {
-	version := accessAuthCodeVersion(Conf.AccessAuthCode)
+	version := accessAuthCodeVersion(CurrentAccessAuthCode())
 	return isWorkspaceSessionCurrent(workspaceSession) && version != "" &&
-		hmac.Equal([]byte(workspaceSession.AccessAuthCodeVersion), []byte(version))
+		hmac.Equal([]byte(workspaceSession.AccessAuthCodeVersion), []byte(version)) && isWorkspaceSessionActive(workspaceSession)
+}
+
+func isWorkspaceSessionActive(session *util.WorkspaceSession) bool {
+	return revokedWorkspaceSessions.allows(authRevocationPath(), workspaceSessionRevocationKey(session), time.Now())
 }
 
 // SetAccessCodeSession 将会话绑定到指定的锁屏密码，会话只保存密码的 HMAC 摘要。
@@ -69,7 +106,8 @@ func accessAuthCodeVersion(accessAuthCode string) string {
 }
 
 func IsOIDCSessionAuthenticated(workspaceSession *util.WorkspaceSession) bool {
-	return isWorkspaceSessionCurrent(workspaceSession) && IsOIDCSessionVersionCurrent(workspaceSession.OIDCSessionVersion)
+	return isWorkspaceSessionCurrent(workspaceSession) && IsOIDCSessionVersionCurrent(workspaceSession.OIDCSessionVersion) &&
+		isWorkspaceSessionActive(workspaceSession)
 }
 
 func IsOIDCSessionVersionCurrent(version string) bool {
@@ -78,9 +116,7 @@ func IsOIDCSessionVersionCurrent(version string) bool {
 
 func applyAuthenticatedSession(c *gin.Context, workspaceSession *util.WorkspaceSession, rememberMe bool) {
 	workspaceSession.OIDCSessionVersion = oidcSessionVersion()
-	if workspaceSession.AuthSessionID == "" {
-		workspaceSession.AuthSessionID = rand.Text()
-	}
+	workspaceSession.AuthSessionID = rand.Text()
 	BindDesktopSession(c, workspaceSession, rememberMe)
 	maxAge := 0
 	if rememberMe {

@@ -247,11 +247,12 @@ type SystemArgon2Params struct {
 }
 
 type SystemOnboarding struct {
-	State      string `json:"state" api:"optional,nullable"`
-	NewUser    bool   `json:"newUser" api:"optional,nullable"`
-	Dismissed  bool   `json:"dismissed" api:"optional,nullable"`
-	NotebookID string `json:"notebookID" api:"optional,nullable"`
-	DocumentID string `json:"documentID" api:"optional,nullable"`
+	ChooseAppearance bool   `json:"chooseAppearance,omitempty" api:"optional,nullable"`
+	State            string `json:"state" api:"optional,nullable"`
+	NewUser          bool   `json:"newUser" api:"optional,nullable"`
+	Dismissed        bool   `json:"dismissed" api:"optional,nullable"`
+	NotebookID       string `json:"notebookID" api:"optional,nullable"`
+	DocumentID       string `json:"documentID" api:"optional,nullable"`
 }
 
 type SystemFont struct {

@@ -10,6 +10,28 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/av"
 )
 
+func TestFillAttributeViewBaseValueRefreshesStoredCurrencyDisplay(t *testing.T) {
+	for _, test := range []struct {
+		format av.NumberFormat
+		stored string
+		want   string
+	}{
+		{av.NumberFormatCHF, "CHF-1\u00a0234,50", "-1'234.50\u00a0CHF"},
+		{av.NumberFormatEUR, "€-1.234,50", "-1.234,50\u00a0€"},
+		{av.NumberFormatUSD, "$-1,234.50", "-$1,234.50"},
+		{av.NumberFormatILS, "ILS₪-1,234.50", "-₪1,234.50"},
+	} {
+		t.Run(string(test.format), func(t *testing.T) {
+			number := &av.ValueNumber{Content: -1234.5, IsNotEmpty: true, Format: test.format, FormattedContent: test.stored}
+			base := &av.BaseValue{ValueType: av.KeyTypeNumber, Value: &av.Value{Type: av.KeyTypeNumber, Number: number}}
+			fillAttributeViewBaseValue(base, "amount", "entry", test.format, "", "", false)
+			if number.FormattedContent != test.want || number.Content != -1234.5 || !number.IsNotEmpty {
+				t.Fatalf("rendered amount = %+v, want %q with unchanged value", number, test.want)
+			}
+		})
+	}
+}
+
 func TestFillAttributeViewKeyValuesSkipsMissingKey(t *testing.T) {
 	const existingKeyID = "20260806000000-existing"
 	attrView := &av.AttributeView{

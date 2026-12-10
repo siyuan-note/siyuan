@@ -8,7 +8,7 @@
 		"id": "20240530101000-ynpmvl7",
 		"title": "フラッシュカード",
 		"type": "doc",
-		"updated": "20261103094358"
+		"updated": "20261209170516"
 	},
 	"Children": [
 		{
@@ -17,7 +17,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614194342-abyxmop",
-				"updated": "20261024161440"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -31,7 +31,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614194342-xzu9gq7",
-				"updated": "20261024161440"
+				"updated": "20261128140431"
 			},
 			"Children": [
 				{
@@ -41,12 +41,226 @@
 			]
 		},
 		{
+			"ID": "20261201172039-4wm55t4",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20261201172039-4wm55t4",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"ID": "20261201172039-slpffdj",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261201172039-slpffdj",
+						"updated": "20261201172039"
+					},
+					"Children": [
+						{
+							"ID": "20261201172039-h7aldoy",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201172039-h7aldoy",
+								"updated": "20261201172039"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261128115453-a146arr",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "画像の答えを隠すには？"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261201172039-tkbq75o",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261201172039-tkbq75o",
+						"updated": "20261201172039"
+					},
+					"Children": [
+						{
+							"ID": "20261201172039-8en6h1f",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201172039-8en6h1f",
+								"updated": "20261201172039"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261201155052-1acrff4",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "今日だけカードを復習から外すには？"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261201172039-a21j4ve",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261201172039-a21j4ve",
+						"updated": "20261201172039"
+					},
+					"Children": [
+						{
+							"ID": "20261201172039-7mvci0b",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201172039-7mvci0b",
+								"updated": "20261201172039"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261128141000-onzanr6",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "復習の記録を残したまま答えを直すには？"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-y7vq5d9",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128140431-y7vq5d9",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "最初の復習を完了する"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128140431-wme6s7v",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-wme6s7v",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "通常のノートブックにある編集可能なドキュメントで、「中国の首都は？」などの見出しを作り、その下の段落に「北京」と書きます。既定のルールでは見出しが問題、その下の内容が答えになります。ルールを変更している場合は、先に下記のカード作成ルールを確認してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-whusfda",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-whusfda",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "見出しのブロックアイコンメニューで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "カード作成"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ブロックフラッシュカード"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選択します。元のブロックの横に黄色の縦線が表示されれば、カードが作成されています。"
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-znchf17",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-znchf17",
+				"updated": "20261128165216"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ドキュメントメニューの "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "フラッシュカード"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "現在のドキュメントのカードを復習"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選び、現在のドキュメント内のカードだけを復習します。答えを思い出してから 答えを表示 を選び、実際の記憶に応じて評価します。評価後は次のカードへ進み、復習対象がなくなったら練習を終えます。"
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-gbzelqr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-gbzelqr",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128033010-5jnxyh1",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "ブロック、カードソース、フラッシュカード"
+				}
+			]
+		},
+		{
 			"ID": "20260614194342-wa0impz",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614194342-wa0impz",
-				"updated": "20261024163013"
+				"updated": "20261205091508"
 			},
 			"Children": [
 				{
@@ -61,7 +275,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614194342-ubj6k3j",
-				"updated": "20261024163013"
+				"updated": "20261202175101"
 			},
 			"Children": [
 				{
@@ -124,7 +338,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 要素は穴埋めの答えとして認識されます"
+									"Data": " 要素は穴埋めの答えとして扱われます。ドキュメント全体からカードを作成した場合は、ドキュメントのタイトルにあるマークも穴埋めの対象になります"
 								}
 							]
 						}
@@ -309,12 +523,147 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614194342-czeu6ff",
-				"updated": "20260614194342"
+				"updated": "20261201105926"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "カードを作成するには：ブロックアイコンメニューから「クイックカード作成」を選択します。"
+					"Data": "ブロックアイコンメニューで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "カード作成"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ブロックフラッシュカード"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選びます。作成すると、元のブロックの横に黄色の縦線が表示されます。カードソース方式では、同じブロックで「ブロックフラッシュカード」をもう一度選ぶと、クイック作成したカードソースが取り消されます。再度作成すると、元のカード、復習予定、履歴が復元されます。同じブロックで手動作成したカードソースは残ります。複数のブロックを選んだ場合は、すべてのクイックカードソースが有効なら一括で取り消し、そうでなければ不足分を作成または復元します。ドキュメント全体をブロックフラッシュカードにすると、復習時に本文の上にドキュメントのタイトルが表示されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261128115453-a146arr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128115453-a146arr",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "空の段落で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を入力し、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "画像オクルージョン"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選んで画像を挿入します。画像はドラッグや貼り付けでも追加できます。覚えたい名称を枠で囲んで保存し、復習時は枠を開く前に答えを思い出してみましょう。"
+				}
+			]
+		},
+		{
+			"ID": "20261128115453-l4156z6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128115453-l4156z6",
+				"updated": "20261202175101"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "元のブロックの横にあるフラッシュカードアイコンから、カードのプレビュー、個別の一時停止や再開、カードソースの詳細設定を開けます。「一時停止」を選んだカードは、手動で再開するまで復習の対象から外れます。問答カードのソースでは、正方向・逆方向・双方向の切り替えもできます。同じブロックを使って高度なカードソースを作るには「新規作成」を選びます。アイコンのメニューに複数のソースがある場合は、ブロックを再利用したいソースを先に選びます。リストと最初の段落のアイコンが同じ位置にある場合、アイコンに対象ブロックの数が表示されます。アイコンのメニューでは、同じ番号のカードの種類は同じブロックに属します。"
+				}
+			]
+		},
+		{
+			"ID": "20261128033010-5jnxyh1",
+			"Type": "NodeHeading",
+			"HeadingLevel": 4,
+			"Properties": {
+				"id": "20261128033010-5jnxyh1",
+				"updated": "20261201110352"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ブロック、カードソース、フラッシュカード"
+				}
+			]
+		},
+		{
+			"ID": "20261128033010-wej8vdp",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128033010-wej8vdp",
+				"updated": "20261128033010"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ブロックはノートの内容です。カードソースはブロックを参照し、カード作成の設定を保持します。本文は複製しません。1 つのカードソースは複数のブロックを参照でき、同じブロックを別のカードソースから参照することもできます。たとえば「中国の首都」と「北京」の 2 つのブロックから双方向の問答カードを作ると、1 つのカードソースから正方向と逆方向の 2 枚が生成されます。穴埋めや画像遮蔽などの種類は、カードを作るときにカードソースに対して選びます。元のノートを編集するとカードの内容も更新されますが、評価や復習の進捗はカードごとに記録されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261128033010-agwjk3y",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128033010-agwjk3y",
+				"updated": "20261128033010"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "デッキに入るのはカードソースではなく、個々のカードです。正方向のカードを「地理」、逆方向のカードを「答えから問いを思い出す」、両方を「試験前の復習」に入れられます。同じカードが複数のデッキに入っていても、復習の進捗は共通です。"
+				}
+			]
+		},
+		{
+			"ID": "20261128033010-oigr965",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128033010-oigr965",
+				"updated": "20261128033010"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "フラッシュカードのタグはノートのタグとは別です。カードソースに「首都」タグを付けると 2 枚とも継承します。逆方向のカードだけに「間違えやすい」タグを付けても、正方向のカードには影響しません。タグでカードを絞り込むときは、カードソースから継承したタグもカードに直接付けたタグも対象になります。ソースブロックの横にあるフラッシュカードのアイコンを押し、「カードソースのタグ」を選ぶと編集できます。既存のソースの詳細編集画面でも変更できます。カード管理では、ソースごとに表示すると、ソース行のその他メニューから開けます。タグ画面では、タグ名やパスで検索できます。結果の右側にある編集ボタンでタグを変更し、選択済みのタグの × で選択を解除できます。個別カードのタグ画面では、「カード元から継承」の右側にある情報アイコンを選ぶと、直接付けたタグと継承したタグの編集方法を確認できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261128033010-os1do2i",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128033010-os1do2i",
+				"updated": "20261201110352"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "カードで指定したプリセットが優先され、次にカードソースで指定したプリセットが使われます。どちらも未指定の場合、組み込みカードは主参照ブロックの現在の文書、最も近い設定済みの上位文書、ノートブック、ワークスペースの既定値の順に従います。ブロックの移動後は次回の評価から新しいプリセットを使い、既存の期日と復習履歴は変わりません。デッキではプリセットを指定しません。元のブロック横のフラッシュカードアイコンから、カードソースのスケジュールプリセットを変更できます。"
 				}
 			]
 		},
@@ -324,7 +673,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614194342-fwtjfyw",
-				"updated": "20260804230000"
+				"updated": "20261205091508"
 			},
 			"Children": [
 				{
@@ -353,7 +702,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260614194342-5mdvvbq",
-				"updated": "20260614194342"
+				"updated": "20261128165439"
 			},
 			"Children": [
 				{
@@ -365,7 +714,7 @@
 					},
 					"Properties": {
 						"id": "20260614194342-vrl25pc",
-						"updated": "20260614194342"
+						"updated": "20261128165439"
 					},
 					"Children": [
 						{
@@ -373,12 +722,30 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260614194342-lxq5016",
-								"updated": "20260614194342"
+								"updated": "20261128165216"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "ドキュメントパネルでドキュメントを右クリックして「フラッシュカード - 間隔反復」を選択すると、そのドキュメントと子ドキュメントのカードを復習します"
+									"Data": "ドキュメントパネルで文書を右クリックし、 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "フラッシュカード"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "現在のドキュメントのカードを復習"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " を選んで、その文書内のカードを復習します"
 								}
 							]
 						}
@@ -393,7 +760,7 @@
 					},
 					"Properties": {
 						"id": "20260614194342-q03p61e",
-						"updated": "20260614194342"
+						"updated": "20261128165439"
 					},
 					"Children": [
 						{
@@ -401,12 +768,39 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260614194342-z0ffjb7",
-								"updated": "20260614194342"
+								"updated": "20261128165216"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "エディタでドキュメントブロックアイコンの「フラッシュカード - 間隔反復」をクリックすると、現在のドキュメントと子ドキュメントのカードを復習します"
+									"Data": "ドキュメントメニューの "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "フラッシュカード"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "- "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "カスタム復習"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " で通常復習か強化復習を選びます。"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "子ドキュメントのブロックを含める"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " をオフにすると現在のドキュメントだけを復習します"
 								}
 							]
 						}
@@ -421,7 +815,7 @@
 					},
 					"Properties": {
 						"id": "20260614194342-781l7xo",
-						"updated": "20260614194342"
+						"updated": "20261128165439"
 					},
 					"Children": [
 						{
@@ -429,12 +823,30 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260614194342-0xrzgbf",
-								"updated": "20260614194342"
+								"updated": "20261128165216"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "ノートブックを右クリックして「フラッシュカード - 間隔反復」を選択すると、そのノートブック内の全ドキュメントのカードを復習します"
+									"Data": "ノートブックを右クリックし、 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "フラッシュカード"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "このノートブックのカードを復習"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " を選んで、そのノートブックのカードを復習します"
 								}
 							]
 						}
@@ -449,7 +861,7 @@
 					},
 					"Properties": {
 						"id": "20260614194342-rcrnnre",
-						"updated": "20260614194342"
+						"updated": "20261128165439"
 					},
 					"Children": [
 						{
@@ -457,12 +869,30 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260614194342-1n3zxb6",
-								"updated": "20260614194342"
+								"updated": "20261128165216"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "上部メインメニューの「フラッシュカード」をクリックすると、全ノートブックの期限到来カードを復習します"
+									"Data": "メインメニューの "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "フラッシュカード"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "- "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "復習"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " から新しい復習を始めます"
 								}
 							]
 						}
@@ -471,16 +901,66 @@
 			]
 		},
 		{
-			"ID": "20260614194342-4coyfp4",
+			"ID": "20261204000000-z7e6v2c",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260614194342-4coyfp4",
-				"updated": "20260804230000"
+				"id": "20261204000000-z7e6v2c",
+				"updated": "20261204000000"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "復習を開始すると、画面に保留中のカードが1枚ずつ表示されます。各カードは最初に問題面を表示し、「答えを表示」をクリックするか "
+					"Data": "デスクトップでは "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ショートカット"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "エディタ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "一般"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で 「このドキュメントと子ドキュメントのカードを復習」にショートカットを割り当てられます。エディター内、またはドキュメントツリーで文書を選択した状態で使えます。"
+				}
+			]
+		},
+		{
+			"ID": "20260614194342-4coyfp4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614194342-4coyfp4",
+				"updated": "20261204223723"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "復習を開始すると、画面に保留中のカードが1枚ずつ表示されます。通常のカードを復習またはプレビューするときは、カード内のタブ名を選ぶと内容を切り替えられます。ブロックカードの復習時や保存済みカードのプレビュー時には、SQL クエリ埋め込みブロックの検索結果がカード内に表示されます。各カードは最初に問題面を表示し、「答えを表示」をクリックするか "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -498,7 +978,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で答え面を表示して、自分の理解度に応じて評価します："
+					"Data": " で答え面を表示します。通常の復習では、理解度に応じて評価します："
 				}
 			]
 		},
@@ -817,7 +1297,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614194342-ulwyhdw",
-				"updated": "20260804230000"
+				"updated": "20261128173559"
 			},
 			"Children": [
 				{
@@ -840,7 +1320,190 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " でも「良い」評価を直接トリガーできます。評価はカードの復習間隔に直接影響します——高い評価は次回復習までの時間を延長し、低い評価は短縮します。システムは FSRS アルゴリズムを使用して、各ユーザーの評価履歴に基づいて復習スケジュールを自動的に最適化します。"
+					"Data": " はフォーカス中のボタンを実行します。カードにフォーカスしている場合は「普通」で評価します。評価はカードの復習間隔に直接影響します——高い評価は次回復習までの時間を延長し、低い評価は短縮します。システムは FSRS アルゴリズムを使用して、各ユーザーの評価履歴に基づいて復習スケジュールを自動的に最適化します。通常の復習では、各評価ボタンに次回までの目安が表示されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261205120000-d5b6ce0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205120000-d5b6ce0",
+				"updated": "20261205120000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "強化復習の評価は2種類です。「もう一度」（"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "J"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "A"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）でカードが今回の復習の後方に戻り、「普通」（"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "3"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "L"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "D"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）で完了します。「難しい」と「簡単」のショートカットは無効です。強化復習は FSRS の予定や停止状態を変更しません。"
+				}
+			]
+		},
+		{
+			"ID": "20261205120000-5148155",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205120000-5148155",
+				"updated": "20261205120000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "強化復習を始めるときに今回だけの並べ替え順を選べます。条件に合うカードを最大500枚読み込み、上限を超えたときは読み込んだ枚数と合計枚数を表示します。"
+				}
+			]
+		},
+		{
+			"ID": "20261205120000-b326620",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205120000-b326620",
+				"updated": "20261205120000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "通常の復習で短期学習カードだけが残ると、既定ではカウントダウンが続きます。待ち時間に、該当するカードがあれば "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編集待ち"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " や "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "苦手なカードをもう一度練習"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を開けます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "今すぐ先に学習"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選ぶと、今回の短期学習カードに早めに解答できます。予定は実際の解答時刻で更新されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261128173559-oz1vrt4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128173559-oz1vrt4",
+				"updated": "20261205091508"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "復習画面のカウンターには、新規カード、既存カードの順に進捗が表示され、その後ろに情報アイコンが表示されます。セッション開始時の状態でグループ分けされ、そのセッション中に評価しても元のグループに属します。デスクトップでは枚数にカーソルを合わせ、モバイルではタップすると内訳を確認できます。デスクトップではクリックすると枚数の表示を切り替えられます。"
+				}
+			]
+		},
+		{
+			"ID": "20261128141000-onzanr6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128141000-onzanr6",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "復習中に答えの誤りに気づいたら、鉛筆ボタン（"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編集"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）で元のノートを開き、訂正して保存します。同じカードに新しい答えが表示され、これまでの復習記録も残ります。カードの解答欄は、その回の自分の答えを入力する場所です。"
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-arh7pdq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201172039-arh7pdq",
+				"updated": "20261203143242"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "元のブロックを1つだけ表示するブロックカードや、1段落の穴埋めカード（順序付きも含む）は、すべての答えを開いて本文を直接編集し、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "復習を続ける"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で保存することもできます。鉛筆ボタンで複数のブロックを編集するときは、すべての参照元ブロックがカードの順番で同じウィンドウに表示され、その場で編集できます。解答をすべて表示した後は、カード上の参照元ブロックをダブルクリックして、そのブロックだけを編集することもできます。参照元が1つのときは、デスクトップではポップアップ、モバイルではドロワーが開きます。パンくずリストから元の文書や親ブロックを開けます。デスクトップではポップアップ外の復習画面をクリックすると保存して閉じます。"
 				}
 			]
 		},
@@ -849,12 +1512,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261103094358-f7cdef6",
-				"updated": "20261103094358"
+				"updated": "20261203143242"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "モバイルでカードやページ、復習範囲を切り替えたり、評価の送信、期限の設定、カードのリセットや削除を行ったりするときは、現在の編集内容の保存を待ちます。保存に失敗した場合は現在のカードと下書きが保持されるため、接続が回復してから操作をやり直せます。"
+					"Data": "モバイルでは復習パネルが画面下部から開きます。左上のボタンで復習の進捗とパンくずリストの表示を切り替えられます。解答を表示すると現在のモードの評価ボタンが並び、キューの操作はその下に表示されます。モバイルでカードやページ、復習範囲を切り替えたり、評価の送信、期限の設定、カードのリセットや削除を行ったりするときは、現在の編集内容の保存を待ちます。保存に失敗した場合は現在のカードと下書きが保持されるため、接続が回復してから操作をやり直せます。"
 				}
 			]
 		},
@@ -870,6 +1533,52 @@
 				{
 					"Type": "NodeText",
 					"Data": "設定"
+				}
+			]
+		},
+		{
+			"ID": "20261206093000-bz5n3p3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206093000-bz5n3p3",
+				"updated": "20261206093000"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "フラッシュカード"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "復習"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "スケジュールプリセット"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で目標記憶率、1日の上限、FSRS の詳細設定を変更できます。同じプリセットを使うデッキは1日の枠を共有します。0 を設定した種類のカードは当日割り当てられません。デッキの上限は各セッションに適用され、設定の標準セッション上限はデッキ外の復習と新規デッキに使われます。組み込みの既定プリセットは編集できます。新規プリセットはその値を引き継ぎ、既定の重みへ戻す操作は保存時に反映されます。"
 				}
 			]
 		},
@@ -902,7 +1611,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "strong",
-					"TextMarkTextContent": "新規カード上限"
+					"TextMarkTextContent": "新規カードの標準セッション上限"
 				},
 				{
 					"Type": "NodeText",
@@ -911,7 +1620,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "strong",
-					"TextMarkTextContent": "旧カード上限"
+					"TextMarkTextContent": "復習カードの標準セッション上限"
 				},
 				{
 					"Type": "NodeText",
@@ -1024,7 +1733,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614194342-wgheguv",
-				"updated": "20260614194342"
+				"updated": "20261128165439"
 			},
 			"Children": [
 				{
@@ -1044,7 +1753,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260614194342-uf7skpp",
-				"updated": "20260614194342"
+				"updated": "20261128165439"
 			},
 			"Children": [
 				{
@@ -1084,7 +1793,7 @@
 					},
 					"Properties": {
 						"id": "20260614194342-j38rmaz",
-						"updated": "20260614194342"
+						"updated": "20261128165439"
 					},
 					"Children": [
 						{
@@ -1092,16 +1801,1375 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260614194342-kcsttan",
-								"updated": "20260614194342"
+								"updated": "20261128165216"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "カードデッキは推奨されません。この機能は廃止されており、解決できない問題が発生する可能性があります"
+									"Data": "デッキで復習するカードを整理できます。デッキのルールに従うを選ぶと手動での追加・除外が解除され、絞り込み条件に従います。条件がない場合はそのデッキからカードが外れますが、カード、復習スケジュール、復習履歴は保持されます。デッキの選択時にまだデッキがない場合は、新規作成して保存した後、デッキを選んで追加を確認します。同じカードを複数のデッキに含めても、復習スケジュールと履歴は共有されます。デッキを削除しても、カードや復習履歴は削除されません"
 								}
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261001005456-xm8gmgw",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261001005456-xm8gmgw",
+				"updated": "20261202200234"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "AnkiConnect"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261001005456-9t79fyg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261001005456-9t79fyg",
+				"updated": "20261128165216"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "フラッシュカード"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "AnkiConnect"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で API を有効にし、カードのフィールドを保存する開いている通常のノートブックを選びます。クライアントが作成するデッキは思源でもデッキとして表示されます。暗号化ノートブックには対応していません。"
+				}
+			]
+		},
+		{
+			"ID": "20261001005456-mtc5ipa",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261001005456-mtc5ipa",
+				"updated": "20261001005456"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Aictionary などのクライアントで API の完全な URL を http://127.0.0.1:6806/api/flashcard/ankiConnect に設定し、環境に応じてホストとポートを変更します。Basic は Front と Back フィールドを使用します。Basic (and reversed card)、Cloze、およびテンプレートを保持したインポート済み Anki モデルも利用できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261001005456-2n5m8ib",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261001005456-2n5m8ib",
+				"updated": "20261001005456"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "リクエストには key、Authorization ヘッダー、または URL の token パラメーターで思源の API トークンを指定します。「ローカルからのキーなしアクセスを許可」は、信頼できるローカルのネイティブクライアント専用の独立した任意設定で、アクセス認証コードが設定されていても利用できます。ブラウザーのクロスオリジンリクエストとリモートクライアントには認証が必要です。"
+				}
+			]
+		},
+		{
+			"ID": "20261001005456-gqxnkxx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261001005456-gqxnkxx",
+				"updated": "20261202200234"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "モデルとデッキの照会、デッキの作成、重複確認、個別および一括ノート作成、ノート検索、フィールド更新、メディア保存に対応します。更新時には既存のカード ID と復習履歴を保持します。APKG のインポートまたは AnkiConnect で作成したノートでは、フィールドがモデルの順序で上から下に並びます。プレビューと復習にはカードの表面と裏面のテンプレートが使われます。HTML は思源のブロックに変換され、スクリプトと独自のスタイルは削除されます。メディアは Base64 データまたは HTTP URL に対応し、ローカルファイルのパス、AnkiWeb 同期、Anki の復習操作には対応していません。ノート検索ではテキスト、フィールド、deck、note、tag、nid、および論理式を使用できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-scofm4k",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128140431-scofm4k",
+				"updated": "20261209170516"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "必要なときに参照"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128142554-8cd3v5j",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142554-8cd3v5j",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "カード作成の参照"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128140431-tbqkiy9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-tbqkiy9",
+				"updated": "20261128165216"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ブロックアイコンやドキュメントタイトルのメニューで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "カード作成"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を開き、カードの種類を選択します。質問と回答のカードを作るには、2 つ以上のブロックを選択します。既存のカードは元のブロックの "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "カードソース"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " バッジから管理できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-1nmsbok",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-1nmsbok",
+				"updated": "20261128142554"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "画像のツールバーやメニューから画像オクルージョンを開くと、既存のマスクを編集できます。同じ画像にカードソースが複数ある場合は、編集するソースを選択します。本文では画像にポインターを置くかツールバーにフォーカスすると輪郭が表示されます。タッチ画面ではカードソースのバッジをタップして「画像のマスクを表示」を選択します。"
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-cthih5w",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-cthih5w",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "隠したい部分にマスクを描きます。最初は長方形が選ばれています。楕円や多角形も使えます。マスクをドラッグすると移動し、ハンドルをドラッグするとサイズが変わります。既存のマスクの内側から描き始めるには、Alt（macOS は Option）を押します。"
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-cmk2sjs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201172039-cmk2sjs",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "マスクを選ぶと、自己採点用の答えを追加できます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ブロックをリンク"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で現在の文書から解説を選ぶか、通常のノートブックを検索します。検索欄にフォーカスしたまま上下の矢印キーで候補を強調表示し、Enter でリンクできます。デスクトップでは、ブロックアイコンにポインターを置くと内容をプレビューできます。右側のボタンでリンクを解除できます。マスクを開くと答えを照合し、解説の表示や参照元への移動ができます。最後のマスクを開いてからカードを評価します。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-qua4rqz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-qua4rqz",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "複数のマスクをまとめて選ぶには「範囲選択」で囲むか、各マスクのチェックボックスまたは Shift＋クリックを使います。マスク横のツールバーから結合、分割、削除、復習範囲の設定ができます。数字はグループ番号です。同じグループを順に開く場合は、最後にまとめて評価します。破線のグループは一時停止中です。ツールバーや設定で再開し、保存してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-031n7p5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-031n7p5",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "キャンバスにフォーカスがあるときは、V で選択、R で長方形、O で楕円、P で多角形に切り替えます。スペースを押しながら移動し、Ctrl+A（macOS は Command+A）で全選択できます。Esc を押すと、まず描画や選択が解除されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-nm7u302",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-nm7u302",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ローカル OCR を設定している場合、認識した文字列からマスクを作り、その文字列を解答に使えます。元画像を変更するには画像の置き換えを選んで保存します。マスクと復習履歴は引き継がれます。"
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-6b7mym9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-6b7mym9",
+				"updated": "20261128142554"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "選択したマスクにヒントを入力すると問題面に表示されます。全マスクを囲む復習範囲を設定すると、復習中も拡大時もその範囲だけを表示します。「画像全体を表示」で解除できます。「復習時に他のマスクを隠す」で、他の領域をヒントとして表示するか選べます。新規画像ソースの保存時に選んだ値は、次回の新規作成に使われます。"
+				}
+			]
+		},
+		{
+			"ID": "20261128142554-6ud9loe",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142554-6ud9loe",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "テキストを選択し、グループ穴埋めを選びます。有効なカードを含む穴埋めカードソースが段落に一つ以下の場合は、その場で新しいグループを作成します。複数ある場合は、編集するソースを選びます。使用中のハイライトが本文から削除されている場合は、カード作成画面で残りのハイライトと新しいグループを確認してから保存します。既存のハイライトも使用できます。作成直後の通知から取り消しや調整ができます。"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-a3d98fe",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261204105418-a3d98fe",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "デスクトップでは、テキストの選択中に Alt+Z（macOS では Option+Z）でグループ化穴埋めを作成できます。ショートカットは "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ショートカット"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "エディタ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "要素"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "グループ化穴埋め"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で変更できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-1186e2e",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261204105418-1186e2e",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "スラッシュメニューで一問一答、複数行、入力回答、単一選択、複数選択を選ぶと、既定の設定でカードが作成されます。テキストのある段落を分割する場合は Enter で確認できます。選択問題では最初の選択肢が既定の正解です。空の段落では選択された問題の仮テキストを、問題だけがある場合は答えの仮テキストをそのまま入力して置き換えられます。通知の「調整」で今回作成したカードソースを開きます。「元に戻す」を選ぶとソースが削除され、編集していない仮の段落や分割が元に戻ります。本文を編集した場合、ソースだけが削除され、本文は保持されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261128142554-c7zuqc8",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142554-c7zuqc8",
+				"updated": "20261204121414"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "モバイルでのカード作成"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128140431-xkmavxd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-xkmavxd",
+				"updated": "20261128142554"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "モバイルツールバー設定の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "テキスト未選択"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "カード作成"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を有効にします。通常のノートブックの編集可能な本文で押すと、カーソル位置のブロックの種類選択メニューが開きます。暗号化ノートブックでは利用できません。"
+				}
+			]
+		},
+		{
+			"ID": "20261128142554-igev1oi",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142554-igev1oi",
+				"updated": "20261205153300"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "復習の表示デスクトップで Tab キーを押すと、復習ボタンにフォーカスが移り、操作のヒントが表示されます。使用できるショートカットはボタンのヒントやメニューに表示されます。R キーで表示中の面を読み上げ、Z キーでカードをこのセッションのキューの末尾へ移動します。"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128100000-outlnja",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128100000-outlnja",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "復習中はワークスペースのアウトラインを開くと、表示中のカードの元文書の見出しを確認できます。デスクトップではアウトラインのショートカット（既定は Windows で Alt+2、macOS で Control+2）を使えます。復習ダイアログやモバイルでは「その他」メニューからも開けます。カードに表示中の見出しを選ぶとカード内を移動し、それ以外の見出しは元文書で開きます。まだ表示されていない見出しやマスクされた見出しは番号で表示されます。復習を終了すると通常のアウトラインに戻ります。ワークスペースのアウトラインがない独立ウィンドウでは、この操作は利用できません。"
+				}
+			]
+		},
+		{
+			"ID": "20261128173559-lldeuki",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128173559-lldeuki",
+				"updated": "20261204003143"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "左下の矢印を押すと、今回のセッションの評価を新しい順に取り消せます。取り消せる評価がないときは矢印が無効になります。通常の画像はダブルクリックで拡大表示できます。フラグの既定名は色の名前です。カスタム名を消去すると色の名前に戻ります。復習中にタグのダイアログからタグを作成できます。確定すると、選んだタグが現在のカードに付きます。"
+				}
+			]
+		},
+		{
+			"ID": "20261128173559-8buufob",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128173559-8buufob",
+				"updated": "20261128173559"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "単一または複数のデッキやカード管理から強化復習を始めるときは、停止中、一時除外中、一時停止中のカードを含めるかどうかを選べます。復習メニューでは、デスクトップで情報アイコンにカーソルを合わせるか、モバイルで情報アイコンをタップすると、操作の説明を確認できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261128173559-n9tx7la",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128173559-n9tx7la",
+				"updated": "20261205223321"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "復習画面のツールバーでは、フラグやタグを設定したり、後で編集するカードに印を付けたりできます。右上には編集、読み上げ、その他の操作があります。デスクトップでは全画面ボタンの左の「開く」から復習画面の表示先を選べます。右下のスケジュールメニューの隣にある矢印で、期日を変えずに現在のカードをこのセッションの最後に移動できます。スケジュールメニューでは、今回だけスキップする、期限を設定する、スケジュールをリセットする操作を選べます。右上のその他の操作では、他のデッキも含めて同じ出典のカードを一時除外、一時停止、リセット、または削除できます。確定する前に、処理されるカードの枚数と、未解決の競合のためにスキップされる枚数を確認してください。ソース自体を削除するには「カードソースを削除」を選び、対象のカードと各カードの復習回数を確認してから確定します。このカードソースを削除すると、そこから生成されたすべてのカードが復習の対象から外れます。ソースを復元すると、元の復習履歴とスケジュールが引き継がれます。評価により同じ出典のカードが一時除外されると通知が表示されます。 復習中、すべての答えを表示した後は E で編集でき、T で後で編集するカードに指定できます。編集中やメモ入力中は Ctrl+Enter（macOS では Cmd+Enter）で保存して復習に戻ります。編集欄の外で Esc を押すと、編集中の画面が先に閉じます。苦手カードの通知には、直前に評価したカードと、後で編集、一時停止または再開の操作が表示されます。再開しても評価とスケジュールは維持されます。復習の終了画面には、編集待ちのカード数が表示されます。"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "編集待ちの一覧では、カード横の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "エディターで開く"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " からカードソースのブロックに移動できます。モバイルでは、カード行の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "詳細"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "エディターで開く"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選びます。一覧を開き直すと、絞り込み条件とスクロール位置が復元されます。対応が終わったら "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編集完了"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選ぶと、編集待ちの印が外れます。デスクトップでは、編集待ちダイアログのタイトルバーで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "新しいタブで開く"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選ぶと、カードソースを開いた後も、一覧タブに戻って元のスクロール位置から作業を続けられます。"
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-0qmjcom",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-0qmjcom",
+				"updated": "20261201111234"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "画像の復習では、「他の範囲を表示」で他のグループのマスクを外せます。現在のグループは答えを開くまで隠れたままです。ズームボタン、または Ctrl（Mac では Command）を押しながらスクロールして拡大・縮小し、拡大後はドラッグして移動できます。デスクトップでは、画像を表示に合わせた状態でクリックすると全画面になり、Esc で戻ると手動ズームがリセットされます。答えを開いた直後の範囲には細い輪郭線が残ります。Space で答えを開き、数字キーで評価します。自動フォーカスの設定は端末に保存されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-hku2bmc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-hku2bmc",
+				"updated": "20261128142554"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "復習ツールバーでダイアログ、タブ、分割表示を切り替えます。デスクトップアプリでは現在の復習を独立ウィンドウに移動することもできます。"
+				}
+			]
+		},
+		{
+			"ID": "20261128142554-s7yt6io",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142554-s7yt6io",
+				"updated": "20261209170516"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "管理と対象範囲"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128173559-2daw5lg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128173559-2daw5lg",
+				"updated": "20261128173559"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ブロックメニューから、そのブロックと子孫ブロックのカードを復習または管理できます。見出しではその節全体が対象になります。デスクトップでは、ブロックをフォーカス表示して Alt+F（macOS では ⌥F）を押すと、そのブロックと子孫ブロックの通常復習を直接開始できます。通常の文書表示では文書全体を復習します。カード管理にはよく使う状態の絞り込みがあります。"
+				}
+			]
+		},
+		{
+			"ID": "20261128173559-sm8xqn2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128173559-sm8xqn2",
+				"updated": "20261128173559"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "幅の広いデスクトップ画面では、カード名をクリックすると右側に元のブロックが表示されます。下部のボタンで復習を一時停止したり再開したりできます。行のプレビューボタンでカードを確認できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261128165216-qgnrarw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128165216-qgnrarw",
+				"updated": "20261207170327"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "メインメニューの「フラッシュカード」では、ワークスペース全体のカード管理、デッキ管理、スケジュールプリセット、統計、Anki パッケージのインポートを利用できます。"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "メインメニューの "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "フラッシュカード"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "優先デッキを復習"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選ぶと、優先デッキを復習します。デスクトップの既定のショートカット Alt+0 と Ctrl+Tab の切り替え一覧の「フラッシュカード」も同じ動作です。優先デッキが未設定か利用できない場合は、すべてのカードを復習します。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "前回の復習を再開"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で未完了の復習を再開できます。モバイルでは、下部バーのフラッシュカードボタンで未完了の復習を再開できます。未完了の復習がなければ、優先デッキを開き、利用できる優先デッキがない場合はすべてのカードを復習します。"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "デスクトップでツールバーのフラッシュカードアイコンを右クリックすると、すべてのカードの復習、デッキの選択、後で編集するカードを開く操作ができます。同じメニューの「優先デッキ」で指定したデッキは、アイコンを左クリックするとすぐに復習できます。利用できる優先デッキがなければデッキの選択画面が開きます。途中で閉じた復習は、デッキの選択画面、ツールバーの右クリックメニュー、カード管理の「前回の復習を再開」から続けられます。前回の順序と進捗を復元し、現在も復習できるカードを確認します。「新しいタブで開く」を選ぶと、ドキュメントを切り替えてもカード管理や統計を開いたままにできます。カード管理ウィンドウの右上に「新しいタブで開く」アイコンがあります。ツールバーの「無効です」で無効なカードを検出し、「競合しています」で競合を確認できます。画面が狭い場合は、「詳細」メニューに「無効なフラッシュカードを検出」と「競合しています」があります。閉じたノートブックのカードは、カード管理でソースが欠落していると表示されることがあります。削除する前に「無効なフラッシュカードを検出」で確認してください。閉じたノートブックは別に表示され、欠落が確認されたカードソースのみ削除できます。サイドバーのフラグとタグの見出しの横にある設定ボタンから、フラグの名前を変更したり、カードのタグを作成、改名、移動、削除したりできます。削除の確認画面には、タグが取り除かれるカードとカードソースの件数が表示されます。削除する前に、子タグを移動または削除し、一覧に表示された動的デッキの絞り込み条件を変更してください。ワークスペース全体を復習するには、メインメニューの "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "フラッシュカード"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "すべてのカードを復習"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選ぶか、コマンドパレットで同じコマンドを検索します。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ショートカット"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " でこのコマンドにショートカットを割り当てられます。既定の割り当てはありません。"
+				}
+			]
+		},
+		{
+			"ID": "20261208100000-e230722",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261208100000-e230722",
+				"updated": "20261208100000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "メインメニューの "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "フラッシュカード"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "フラッシュカードを管理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選ぶか、コマンドパレットで同じコマンドを検索します。ショートカットは "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ショートカット"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "一般"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "フラッシュカードを管理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で設定できます。既定の割り当てはありません。カード管理のサイドバーで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "デッキ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " の横にある設定ボタンを押すと、デッキを管理できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261205120156-maszw5x",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205120156-maszw5x",
+				"updated": "20261205120156"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "モバイルではメインメニューの "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "フラッシュカード"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "- "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "デッキを選択"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " から、1 つまたは複数のデッキをまとめて復習できます。ノートブックメニューの "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "カスタム復習"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で復習モードを選べます。ブロックの復習では "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "子ブロックを含める"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " をオフにして範囲を絞れます。通常復習の期限が来たカードがなくても、強化できるカードがあれば "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "現在の範囲を強化復習"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で同じ画面と範囲のまま続けられます。"
+				}
+			]
+		},
+		{
+			"ID": "20261130171500-352a848",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261130171500-352a848",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "カード管理では、テーブル表示とカード表示を切り替えられます。「解答を表示」で、独立した解答の概要を表示または非表示にできます。検索のほか、デッキ、タグ、フラグ、復習状態で絞り込めます。タグを展開すると子タグを表示できます。下にスクロールすると続きを読み込みます。デスクトップの幅が広いテーブルでは、列見出しをドラッグして順序を、見出しの端をドラッグして列幅を変更できます。横にスクロールしても、各行の操作ボタンは表の端で使えます。デスクトップで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "新しいタブで開く"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選ぶと、ワークスペースのタブでカードを管理できます。"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "「リーチ」の絞り込みは統計と同じ基準を使います。忘却回数が現在のスケジュールプリセットのしきい値に達したカードが対象になり、Leech タグが付いていないカードも含まれます。"
+				}
+			]
+		},
+		{
+			"ID": "20261130171500-edec1af",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261130171500-edec1af",
+				"updated": "20261130171500"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "フラッシュカードの統計では、有効なカード、特定のデッキ、または削除済みカードを含むすべての復習履歴を選べます。追加されたカードは作成日ごとに集計されます。日付範囲は復習カレンダーと保持率に適用され、学習傾向と予測の期間は個別に調整できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-0qi0ts2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-0qi0ts2",
+				"updated": "20261128142554"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "デッキ名の横にはデッキ内のカード総数が表示されます。カードの状態、フラグ、タグの横には、読み込み済みの結果に含まれるカード数が表示されます。≥ は、さらに結果を読み込めることを示します。管理一覧では問題と答えが同じ列に表示されます。親ブロックはカードの詳細で確認できます。デスクトップのコンパクトモードでは、状態とフラグが複数列に並び、各項目の下に枚数が表示されます。画面が狭いときは、フィルターの見出しをタップするとそのグループが開き、前のグループが閉じます。カードソースによるグループ化を解除すると、復習データや作成日時で並べ替えられます。初めて作成日時を選んだときは新しいカードが先に表示されます。一覧を開き直しても、並べ替えの項目と順序は保持されます。削除済みカードは既定で非表示ですが、「生成状態」で確認できます。モバイルでは "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "詳細"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ナビゲーション"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "フラッシュカード"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " から操作を選びます。管理ドロワーでは一覧をスクロールすると次のカードが読み込まれます。上部のハンドルを下にドラッグするとドロワーを閉じられます。"
+				}
+			]
+		},
+		{
+			"ID": "20261128165216-ldxwyx2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128165216-ldxwyx2",
+				"updated": "20261209170516"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "カード管理では、開いた場所ごとに前回の絞り込みが記憶されます。デッキを選んでいないときは、ツールバーの「保存」で現在の絞り込みに名前を付けてデッキとして保存できます。カード管理と動的デッキでは、タグの照合方法を「いずれかに一致」「すべてに一致」「いずれにも一致しない」から選べます。「いずれにも一致しない」では、選んだタグが一つも付いていないカードが対象になり、タグのないカードも含まれます。元のブロックの横にあるフラッシュカードのマークをクリックし、「カードソースを削除」を選ぶと、そのソースと生成されたカードを削除できます。確認画面で対象カードと復習回数を確認してください。マークを含む段落または見出しを一つだけ参照するブロックカードとインライン穴埋めカードでは、ブロック横のフラッシュカードのマークか、カードソース行のその他の操作から「復習方法を変更」を選びます。すべてのマークを一緒に表示するか、個別に復習するかを選ぶと、引き継ぐか復元する枚数、新規作成する枚数、復習から外す枚数が表示されます。ソースのタグとプリセットは保持され、新しい問題は新規カードとして始まります。元の方法に戻すと、対応するカードのスケジュールと復習履歴が復元されます。既存のブロックフラッシュカードの復習方法は、カード作成メニューやブロック横のフラッシュカードのマークから「高度」を開くか、カード管理でカードソースを編集すると確認できます。マークのある段落や見出しでは、ここでマークの復習方法も変更できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-l27opjo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-l27opjo",
+				"updated": "20261128165216"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ドキュメントのカードメニューから現在のドキュメントのカードを管理できます。管理画面のツールバーで子ドキュメントを含めると範囲が広がります。ドキュメント設定はそのまま利用できます。ドキュメントメニューには子ドキュメントを含めた復習と統計もあります。ノートブックメニューではノートブック全体の復習、復習モードの選択、管理、統計、設定が利用できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261128165216-6rxbdm2",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128165216-6rxbdm2",
+				"updated": "20261203112606"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "選択と一括操作"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128165216-0mkf6bq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128165216-0mkf6bq",
+				"updated": "20261203111349"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "まず読み込み済みのカードをすべて選択します。残りの結果も対象にする場合は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "条件に一致するカードをすべて選択"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選びます。絞り込みや並べ替えを変更すると選択が解除されます。ツールバーの管理メニューから一括操作を選べます。デスクトップでは選択済みのカードを右クリックすると一括メニューが、未選択のカードを右クリックするとそのカードのメニューが開きます。競合のあるカードはスキップされます。リセットや削除の前に件数を確認してください。デスクトップでは "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を押しながら読み込み済みの別のカードをクリックすると、2 枚の間の範囲を選択できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261206150000-4791632",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206150000-4791632",
+				"updated": "20261206150000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ブロックメニューから現在のブロックと子ブロックのカードを管理できます。子ブロックを含める設定をオフにすると範囲を絞れます。複数ブロックを選択した場合、管理や削除は選択したブロックに適用されます。削除には確認が必要です。カードのマークから "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "カード管理で表示"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " または "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "すべてカード管理で表示"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選べます。"
+				}
+			]
+		},
+		{
+			"ID": "20261206150000-cde1e53",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206150000-cde1e53",
+				"updated": "20261206150000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "カード一覧には有効な学習優先度が表示されます。カードソースごとのグループ化を解除すると、優先度で並べ替えられます。詳細には適用中のスケジュール設定と継承されたタグが表示されます。上部の絞り込み条件は個別に解除でき、状態欄から今日が期限のカードや今日復習したカードを表示できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261206150000-2fa081a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206150000-2fa081a",
+				"updated": "20261206150000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "復習中は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "U"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で期日を設定し、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で確定できます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "B"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で現在のカードを管理画面に表示できます。また、その他のメニューから今回の復習キューを表示できます。間隔反復では、管理画面を開いた時点のキューの順番が使われます。今回の復習キュー順を選び直し、グループ化を解除すると元の順番に戻ります。新しい間隔反復で既定の並び順を使う場合、同じ優先度のカードは学習中・再学習中、復習期限に達した既習カード、新規カードの順に並びます。解答をまだ表示していない場合、管理画面でも最初は非表示です。ドキュメントブロックから作成したカードを復習するとき、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "E"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を押すとその場で原文を編集できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-1acrff4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-1acrff4",
+				"updated": "20261203112606"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "復習中に "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "詳細"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を開きます。今日だけ休みたい場合は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "埋める"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選ぶと、翌日から通常の復習の対象に戻ります。自分で再開する日を決めたい場合は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "一時停止"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選びます。一時停止するのは表示中のカードだけで、元のノートや他のカード、これまでの復習記録は残ります。"
+				}
+			]
+		},
+		{
+			"ID": "20261201173238-b1nthh7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201173238-b1nthh7",
+				"updated": "20261203111349"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "まだ復習の期日が来ていないカードも、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "メインメニュー"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "フラッシュカード"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "フラッシュカードを管理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " から探せます。その1枚だけにチェックを付け、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "管理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "復習状態"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で一時停止を選びます。"
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-oktkeiq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201172039-oktkeiq",
+				"updated": "20261203111349"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "再開するときは、カード管理で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "保留中のカード"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " に絞り込み、その1枚だけにチェックを付け、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "管理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "復習状態"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "復習を再開"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選びます。一時停止中の一覧からそのカードが消えます。"
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-jo9w14y",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201172039-jo9w14y",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "同じソースのカードを一時停止"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は一覧に表示されていないカードも含め、同じソースから作成されたすべてのカードに適用されます。確定前に枚数を確認してください。修正したいカードには "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "後で編集"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を設定できます。既存のコメントは残ります。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-nfhtgc0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-nfhtgc0",
+				"updated": "20261204114824"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "カードの削除はカードライブラリ全体に反映されます。ソース、同じソースから作ったほかのカード、復習履歴は残ります。削除やリセットを確定する前に、対象のカード枚数を確認してください。復習中は「その他」から現在のカードの履歴を確認したり、そのカードを削除して次へ進んだりできます。文書ツリーまたは文書タイトルのメニューで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "フラッシュカード"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "フラッシュカードを削除"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選ぶと、選択した文書のカードの削除を確認できます。子文書のカードも削除するには、子文書も選択してください。確認画面には削除するカードの枚数と、未解決の競合があるためスキップされる枚数が表示されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261128165216-68d9ygp",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128165216-68d9ygp",
+				"updated": "20261128165216"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "表示設定と競合の比較"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128165216-is0f80h",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128165216-is0f80h",
+				"updated": "20261128165216"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "表示モードの設定は次に開く復習に適用され、進行中のセッションを別のウィンドウやタブへ移動するものではありません。競合の比較では、認識できるフィールドの違いだけを強調します。フィールドの欠落は空の値やゼロと区別されます。JSON を展開して完全なバージョンを確認してください。強調表示がなくても、バージョンが同一とは限りません。"
+				}
+			]
+		},
+		{
+			"ID": "20261128165216-6yayhlj",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128165216-6yayhlj",
+				"updated": "20261128165216"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "保存前のプレビュー"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128165216-kvdzqud",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128165216-kvdzqud",
+				"updated": "20261128165216"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "高度なカード編集画面では保存前に静的カードをプレビューできます。この操作ではカードを保存せず、スケジュールや復習履歴も変更しません。プラグイン、動的な誤答選択肢、本文に未保存の新しい穴埋めマークは未対応で、ボタンに理由を表示します。下書きプレビューでは周辺の文脈を省略し、開いている暗号化されていないソースノートブックの読み取り専用スナップショットを使用します。"
+				}
+			]
+		},
+		{
+			"ID": "20261128165216-y6qa38l",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128165216-y6qa38l",
+				"updated": "20261128165216"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "手順の順序とテンプレートの参照"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128165216-ff6vd6j",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128165216-ff6vd6j",
+				"updated": "20261128165216"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "順序付きカードは管理画面のカードメニューから手順の並べ替えを選び、内容を確認して上下に移動し保存できます。手順を展開すると全文を確認でき、キャンセルすると未保存の順序を破棄します。カードの識別情報、学習予定、履歴は保持されます。内容を識別できない場合は並べ替えできません。元の内容が変わった場合は再読み込みしてから保存してください。再読み込みは未保存の順序を破棄します。カードメニューのテンプレートを表示では、名前、回答方式、テンプレートとカード元の有効状態、型と名前空間の宣言、保存済み設定の全体を確認できます。閲覧専用でテンプレート、スクリプト、スタイルは実行しません。宣言は作者の認証やプラグインの利用可否を保証しません。"
 				}
 			]
 		}

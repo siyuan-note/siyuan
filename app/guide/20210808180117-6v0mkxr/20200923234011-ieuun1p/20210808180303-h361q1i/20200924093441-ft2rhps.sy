@@ -8,9 +8,77 @@
 		"title": "Formatting elements",
 		"title-img": "background-color:#269;background-image: linear-gradient(white 2px, transparent 2px),linear-gradient(90deg, white 2px, transparent 2px),linear-gradient(rgba(255,255,255,.3) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.3) 1px, transparent 1px);background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;background-position:-2px -2px, -2px -2px, -1px -1px, -1px -1px;",
 		"type": "doc",
-		"updated": "20261111233241"
+		"updated": "20261203221303"
 	},
 	"Children": [
+		{
+			"ID": "20261128155719-vo76vls",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128155719-vo76vls",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "This page shows how different formats look in a note. Use the links below to jump to text styles, tables, or mind maps. Examples of diagrams drawn from code are at the end."
+				}
+			]
+		},
+		{
+			"ID": "20261128155719-rxlrxm3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128155719-rxlrxm3",
+				"updated": "20261128155719"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Jump to: "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210104091509-sg4pt12",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Inline elements"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210104091509-qr9enpx",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Table"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210104091509-v1x69oc",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Mindmaps: common tasks and reference"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128155719-9lzragf",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Reference: programmatic diagrams and music"
+				}
+			]
+		},
 		{
 			"ID": "20210104091509-sg4pt12",
 			"Type": "NodeHeading",
@@ -23,6 +91,20 @@
 				{
 					"Type": "NodeText",
 					"Data": "Inline elements"
+				}
+			]
+		},
+		{
+			"ID": "20261208111929-w8zq5dy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261208111929-w8zq5dy",
+				"updated": "20261208111929"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On the mobile layout, touch and hold a word to select it, then drag the selection handles to adjust the range. Use the toolbar above the keyboard to apply formatting such as bold or italics."
 				}
 			]
 		},
@@ -841,7 +923,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " followed by a letter 😄 😆 😵 😭 😰 😅 😢 😤 😍 😌👍 👎 💯 👏 🔔 🎁 ❓ 💣 ❤️ ☕️ 🌀 🙇 💋 🙏 💢"
+									"Data": " followed by a letter. Use the up and down arrow keys to move between rows 😄 😆 😵 😭 😰 😅 😢 😤 😍 😌👍 👎 💯 👏 🔔 🎁 ❓ 💣 ❤️ ☕️ 🌀 🙇 💋 🙏 💢"
 								}
 							]
 						}
@@ -2062,17 +2144,1356 @@
 			]
 		},
 		{
+			"ID": "20210604230145-zsjeri5",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20210604230145-zsjeri5",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Blockquote"
+				}
+			]
+		},
+		{
+			"ID": "20210604230152-vpxtzjj",
+			"Type": "NodeBlockquote",
+			"Properties": {
+				"id": "20210604230152-vpxtzjj",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeBlockquoteMarker",
+					"Data": ">"
+				},
+				{
+					"ID": "20210604230153-s8x7oko",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20210604230153-s8x7oko",
+						"updated": "20261201155052"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "Use a blockquote to set a quotation apart from your own notes. To link to a passage that already exists in your notebook, see "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20200924101256-f8b1sbi",
+							"TextMarkBlockRefSubtype": "d",
+							"TextMarkTextContent": "Reference content blocks"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "."
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20251209212851-yo274kb",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20251209212851-yo274kb",
+				"updated": "20251211094305"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Callout block"
+				}
+			]
+		},
+		{
+			"ID": "20261206103200-8p3r2nv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206103200-8p3r2nv",
+				"updated": "20261206103200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the empty paragraph at the end of a callout to continue writing below it."
+				}
+			]
+		},
+		{
+			"ID": "20251211094305-py67twd",
+			"Type": "NodeCallout",
+			"Properties": {
+				"id": "20251211094305-py67twd",
+				"updated": "20251211094305"
+			},
+			"CalloutType": "NOTE",
+			"CalloutTitle": "Note",
+			"CalloutIcon": "✏️",
+			"Children": [
+				{
+					"ID": "20251211094305-ow2t21o",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20251211094305-ow2t21o",
+						"updated": "20251211094305"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "Highlights information that users should take into account, even when skimming."
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20251211094305-7j529td",
+			"Type": "NodeCallout",
+			"Properties": {
+				"id": "20251211094305-7j529td",
+				"updated": "20251211094305"
+			},
+			"CalloutType": "TIP",
+			"CalloutTitle": "Tip",
+			"CalloutIcon": "💡",
+			"Children": [
+				{
+					"ID": "20251211094305-49y1j3r",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20251211094305-49y1j3r",
+						"updated": "20251211094305"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "Optional information to help a user be more successful."
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20251211094305-6tapwrt",
+			"Type": "NodeCallout",
+			"Properties": {
+				"id": "20251211094305-6tapwrt",
+				"updated": "20251211094305"
+			},
+			"CalloutType": "IMPORTANT",
+			"CalloutTitle": "Important",
+			"CalloutIcon": "❗",
+			"Children": [
+				{
+					"ID": "20251211094305-pmwapsh",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20251211094305-pmwapsh",
+						"updated": "20251211094305"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "Crucial information necessary for users to succeed."
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20251211094305-kq893ph",
+			"Type": "NodeCallout",
+			"Properties": {
+				"id": "20251211094305-kq893ph",
+				"updated": "20251211094305"
+			},
+			"CalloutType": "WARNING",
+			"CalloutTitle": "Warning",
+			"CalloutIcon": "⚠️",
+			"Children": [
+				{
+					"ID": "20251211094305-2622twh",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20251211094305-2622twh",
+						"updated": "20251211094305"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "Critical content demanding immediate user attention due to potential risks."
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20251211094305-bmbbwkp",
+			"Type": "NodeCallout",
+			"Properties": {
+				"id": "20251211094305-bmbbwkp",
+				"updated": "20251211094305"
+			},
+			"CalloutType": "CAUTION",
+			"CalloutTitle": "Caution",
+			"CalloutIcon": "🚨",
+			"Children": [
+				{
+					"ID": "20251211094305-tmokbr0",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20251211094305-tmokbr0",
+						"updated": "20251211094305"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "Negative potential consequences of an action."
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20260905124213-top2oxl",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20260905124213-top2oxl",
+				"updated": "20261024164212"
+			},
+			"HeadingLevel": 2,
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Tabbed container"
+				}
+			]
+		},
+		{
+			"ID": "20260905124213-swdj34k",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260905124213-swdj34k",
+				"updated": "20260905124213"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Type / and choose Tabbed container to create two tabs. Click a title to switch tabs; double-click it or use the tab menu to edit it. Titles support the same inline formatting as callouts, and tab content can contain nested tabbed containers."
+				}
+			]
+		},
+		{
+			"ID": "20260905124213-zh5dvu9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260905124213-zh5dvu9",
+				"updated": "20261024164212"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use the menu beside the tabs to add, duplicate, delete or reorder tabs and choose a top or left layout. The active tab and layout are saved and synced with the document. In a locked document, the last tab viewed is saved in the local workspace without changing the document default."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-k8zan0u",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-k8zan0u",
+				"updated": "20261024164212"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Published pages, read-only kernels and encrypted notebooks keep this position only for the current session. Removing the tab layout preserves every title and its content in order."
+				}
+			]
+		},
+		{
+			"ID": "20261003234156-ki04gzc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261003234156-ki04gzc",
+				"updated": "20261003234156"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use a tab item's menu to choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Zoom in"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Only that item and its title are displayed, and backlinks follow that item. Whether backlinks include its child blocks follows the existing setting. Choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Exit focus"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to restore the full tab group. Nested tab groups inside the focused item can still be switched normally."
+				}
+			]
+		},
+		{
+			"ID": "20260905124213-kvygzam",
+			"Type": "NodeTabs",
+			"Properties": {
+				"id": "20260905124213-kvygzam",
+				"updated": "20260905124213",
+				"tabs-active-id": "20260905124213-i84zxk7",
+				"tabs-position": "top"
+			},
+			"Children": [
+				{
+					"ID": "20260905124213-i84zxk7",
+					"Type": "NodeTabItem",
+					"Properties": {
+						"id": "20260905124213-i84zxk7",
+						"updated": "20260905124213"
+					},
+					"TabItemTitle": "Option one",
+					"Children": [
+						{
+							"ID": "20260905124213-zp9buah",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260905124213-zp9buah",
+								"updated": "20260905124213"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "This is the first tab content."
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260905124213-jjarsdb",
+					"Type": "NodeTabItem",
+					"Properties": {
+						"id": "20260905124213-jjarsdb",
+						"updated": "20260905124213"
+					},
+					"TabItemTitle": "Option two",
+					"Children": [
+						{
+							"ID": "20260905124213-d4ogy30",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260905124213-d4ogy30",
+								"updated": "20260905124213"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "This is the second tab content."
+								}
+							]
+						},
+						{
+							"ID": "20260905124213-h42tupr",
+							"Type": "NodeTabs",
+							"Properties": {
+								"id": "20260905124213-h42tupr",
+								"updated": "20260905124213",
+								"tabs-active-id": "20260905124213-458mbf6",
+								"tabs-position": "left"
+							},
+							"Children": [
+								{
+									"ID": "20260905124213-458mbf6",
+									"Type": "NodeTabItem",
+									"Properties": {
+										"id": "20260905124213-458mbf6",
+										"updated": "20260905124213"
+									},
+									"TabItemTitle": "Nested tabs",
+									"Children": [
+										{
+											"ID": "20260905124213-exqp25u",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260905124213-exqp25u",
+												"updated": "20260905124213"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "This is the first tab content."
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20210104091509-606oli4",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20210104091509-606oli4",
+				"updated": "20261024163828"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Code block"
+				}
+			]
+		},
+		{
+			"ID": "20210104091509-wae7knn",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20210104091509-wae7knn",
+				"updated": "20261024163828"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Write the language name immediately after the opening ``` fence to enable syntax highlighting, for example:"
+				}
+			]
+		},
+		{
+			"ID": "20210104091509-v2agp4t",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20210104091509-v2agp4t",
+				"updated": "20210415200922"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Demonstrate Go code highlighting"
+				}
+			]
+		},
+		{
+			"ID": "20210104091509-7jdx2zj",
+			"Type": "NodeCodeBlock",
+			"IsFencedCodeBlock": true,
+			"CodeBlockFenceChar": 96,
+			"CodeBlockFenceLen": 3,
+			"CodeBlockOpenFence": "YGBg",
+			"CodeBlockInfo": "Z28=",
+			"CodeBlockCloseFence": "YGBg",
+			"Properties": {
+				"id": "20210104091509-7jdx2zj"
+			},
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```",
+					"CodeBlockFenceLen": 3
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker",
+					"CodeBlockInfo": "Z28="
+				},
+				{
+					"ID": "20220307092214-ame28qb",
+					"Type": "NodeCodeBlockCode",
+					"Data": "package main\n\nimport \"fmt\"\n\nfunc main() {\nfmt.Println(\"Hello, World\")\n}\n",
+					"Properties": {
+						"id": "20220307092214-ame28qb"
+					}
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```",
+					"CodeBlockFenceLen": 3
+				}
+			]
+		},
+		{
+			"ID": "20210104091509-yzs0dlz",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20210104091509-yzs0dlz",
+				"updated": "20261024163828"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Demo Java highlighting"
+				}
+			]
+		},
+		{
+			"ID": "20210104091509-686b9xi",
+			"Type": "NodeCodeBlock",
+			"IsFencedCodeBlock": true,
+			"CodeBlockFenceChar": 96,
+			"CodeBlockFenceLen": 3,
+			"CodeBlockOpenFence": "YGBg",
+			"CodeBlockInfo": "amF2YQ==",
+			"CodeBlockCloseFence": "YGBg",
+			"Properties": {
+				"id": "20210104091509-686b9xi"
+			},
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```",
+					"CodeBlockFenceLen": 3
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker",
+					"CodeBlockInfo": "amF2YQ=="
+				},
+				{
+					"ID": "20220307092214-m4qj7wx",
+					"Type": "NodeCodeBlockCode",
+					"Data": "public class HelloWorld {\n\n    public static void main(String[] args) {\n        System.out.println(\"Hello World!\");\n    }\n\n}\n",
+					"Properties": {
+						"id": "20220307092214-m4qj7wx"
+					}
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```",
+					"CodeBlockFenceLen": 3
+				}
+			]
+		},
+		{
+			"ID": "20210104091509-3a5p9xt",
+			"Type": "NodeBlockquote",
+			"Properties": {
+				"id": "20210104091509-3a5p9xt",
+				"updated": "20261024163828"
+			},
+			"Children": [
+				{
+					"Type": "NodeBlockquoteMarker",
+					"Data": "> "
+				},
+				{
+					"ID": "20210104091509-ozjt2fc",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20210104091509-ozjt2fc",
+						"updated": "20261024163828"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "Tip: Language names support the following: "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "code",
+							"TextMarkTextContent": "ruby"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "​, "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "code",
+							"TextMarkTextContent": "python"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "​, "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "code",
+							"TextMarkTextContent": "js"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "​, "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "code",
+							"TextMarkTextContent": "html"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "​, "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "code",
+							"TextMarkTextContent": "erb"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "​, "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "code",
+							"TextMarkTextContent": "css"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "​, "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "code",
+							"TextMarkTextContent": "coffee"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "​, "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "code",
+							"TextMarkTextContent": "bash"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "​, "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "code",
+							"TextMarkTextContent": "json"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "​, "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "code",
+							"TextMarkTextContent": "yml"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "​, "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "code",
+							"TextMarkTextContent": "xml"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "​ ..."
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20260616221442-2iocv82",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260616221442-2iocv82",
+				"updated": "20260809232000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Additionally, code block language supports "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan-template"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​ and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "template"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​, both equivalent. Using them enables syntax highlighting for "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20201204184532-3qm9l8n",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "SiYuan template"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " syntax. When exporting as a template, the code block is not exported as a code block, but converted to plain paragraph text instead."
+				}
+			]
+		},
+		{
+			"ID": "20210104091509-qr9enpx",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20210104091509-qr9enpx",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Table"
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-trytxm8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201183337-trytxm8",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A regular table works for listing tasks and owners in meeting notes. To filter by owner, group by status, or show the same tasks on a board, use a "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128140431-405ue8g",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "database"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-t8di4mc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201172039-t8di4mc",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To record who will do what after a meeting, put each action in the first column and its owner in the second. In your own meeting note, type "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Table"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", and fill in two columns as shown below. When an owner changes, edit that name."
+				}
+			]
+		},
+		{
+			"ID": "20210104091509-kjhoeyo",
+			"Type": "NodeTable",
+			"TableAligns": [
+				0,
+				0
+			],
+			"Properties": {
+				"id": "20210104091509-kjhoeyo",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Action item"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Owner"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Check the meeting decision"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Alex"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Update the project plan"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Sam"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Send the meeting notes"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Jo"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-t6l8t48",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201172039-t6l8t48",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128153026-wq0dl71",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Edit a table"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " · "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210106154319-jeh8w1g",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Table shortcuts"
+				}
+			]
+		},
+		{
+			"ID": "20220312004745-onue5ab",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20220312004745-onue5ab",
+				"updated": "20220312122833"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "HTML block"
+				}
+			]
+		},
+		{
+			"ID": "20220312004751-frosojs",
+			"Type": "NodeHTMLBlock",
+			"Data": "<div>\n<ruby>\n你<rt>nǐ</rt>\n　好<rt>　hǎo</rt>\n　世<rt>　shì</rt>\n　界<rt>　jiè</rt>\n</ruby><br>\nHello World\n</div>",
+			"Properties": {
+				"id": "20220312004751-frosojs",
+				"updated": "20220828102624"
+			}
+		},
+		{
+			"ID": "20220312122714-jgaetrv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20220312122714-jgaetrv",
+				"updated": "20240427231204"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Please refer to "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240427231112-lcwev4m",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "HTML Block Notes"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " for more details."
+				}
+			]
+		},
+		{
+			"ID": "20210604230313-t41l7jd",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20210604230313-t41l7jd",
+				"updated": "20220312004843"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Thematic break"
+				}
+			]
+		},
+		{
+			"ID": "20210604230332-t9wwcol",
+			"Type": "NodeThematicBreak",
+			"Properties": {
+				"id": "20210604230332-t9wwcol",
+				"updated": "20210604230332"
+			}
+		},
+		{
+			"ID": "20210104091509-5te4mca",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20210104091509-5te4mca",
+				"updated": "20210415200947"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Mathematical formula"
+				}
+			]
+		},
+		{
+			"ID": "20261027172226-6hnjkr0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261027172226-6hnjkr0",
+				"updated": "20261027172226"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "When pasting or importing Markdown, SiYuan recognizes "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "\\(...\\)"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " as inline math and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "\\[...\\]"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in a separate paragraph as block math by default. Pasted HTML supports the same delimiters. Code is preserved, and Markdown exports continue to use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "$"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "$$"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261027172226-neji60s",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261027172226-neji60s",
+				"updated": "20261027172226"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "You can disable this in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Editor"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Behavior"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " with “Recognize LaTeX math delimiters when pasting and importing”. Disabling it affects subsequent pastes and imports; formulas already converted remain unchanged."
+				}
+			]
+		},
+		{
+			"ID": "20210104091509-oizpd0y",
+			"Type": "NodeMathBlock",
+			"Properties": {
+				"id": "20210104091509-oizpd0y",
+				"updated": "20230328091244"
+			},
+			"Children": [
+				{
+					"Type": "NodeMathBlockOpenMarker"
+				},
+				{
+					"Type": "NodeMathBlockContent",
+					"Data": "\\frac{1}{\n  \\Bigl(\\sqrt{\\phi \\sqrt{5}}-\\phi\\Bigr) e^{\n  \\frac{2\\pi}{5}}} = 1+\\frac{e^{-2\\pi}} {1+\\frac{e^{-4\\pi}} {\n    1+\\frac{e^{-6\\pi}}\n    {1+\\frac{e^{-8\\pi}}{1+\\cdots}}\n  }\n}"
+				},
+				{
+					"Type": "NodeMathBlockCloseMarker"
+				}
+			]
+		},
+		{
+			"ID": "20210604230350-ql890l0",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20210604230350-ql890l0",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "IFrame"
+				}
+			]
+		},
+		{
+			"ID": "20220909095329-0tocxte",
+			"Type": "NodeIFrame",
+			"Data": "<iframe src=\"https://player.bilibili.com/player.html?bvid=BV1ov41187qM&amp;page=1&amp;high_quality=1&amp;as_wide=1&amp;allowfullscreen=true&amp;aid=247401039&amp;cid=319662466&amp;autoplay=0\" data-src=\"//player.bilibili.com/player.html?aid=247401039&amp;bvid=BV1ov41187qM&amp;cid=319662466&amp;page=1\" scrolling=\"no\" border=\"0\" frameborder=\"no\" framespacing=\"0\" allowfullscreen=\"true\" style=\"width: 981px; height: 440px;\" sandbox=\"allow-top-navigation-by-user-activation allow-same-origin allow-forms allow-scripts allow-popups\"></iframe>",
+			"Properties": {
+				"id": "20220909095329-0tocxte",
+				"updated": "20220909095329"
+			}
+		},
+		{
+			"ID": "20261002002136-2v39dr6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002002136-2v39dr6",
+				"updated": "20261128155719"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Drag the right, bottom or bottom-right handle to change width, height or both. Touch dragging is supported. Changing one dimension leaves the other unchanged."
+				}
+			]
+		},
+		{
+			"ID": "20210608121322-k9l5wuv",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20210608121322-k9l5wuv",
+				"updated": "20210608121326"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Video"
+				}
+			]
+		},
+		{
+			"ID": "20220909095340-rr23xv7",
+			"Type": "NodeVideo",
+			"Data": "<video controls=\"controls\" src=\"assets/formatting_elements-20210607225733-o1keasx.mp4\" style=\"width: 640px; height: 327px;\"></video>",
+			"Properties": {
+				"id": "20220909095340-rr23xv7",
+				"updated": "20220909095340"
+			}
+		},
+		{
+			"ID": "20261109120000-065e12a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261109120000-065e12a",
+				"updated": "20261109120000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Drag the handles just outside the right, bottom, or bottom-right corner of the video to resize it proportionally. Touch dragging is also supported. The handles leave the native playback controls accessible."
+				}
+			]
+		},
+		{
+			"ID": "20210608121327-5vbk32w",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20210608121327-5vbk32w",
+				"updated": "20210608121331"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Audio"
+				}
+			]
+		},
+		{
+			"ID": "20210608121458-7rrz8f2",
+			"Type": "NodeAudio",
+			"Data": "<audio controls=\"controls\" src=\"assets/record1623077643753-20210607225403-7cg1jkq.wav\"></audio>",
+			"Properties": {
+				"id": "20210608121458-7rrz8f2",
+				"updated": "20210608121458"
+			}
+		},
+		{
+			"ID": "20260928090424-08cios0",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260928090424-08cios0",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Automatic text direction"
+				}
+			]
+		},
+		{
+			"ID": "20260928090424-voiqqta",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260928090424-voiqqta",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On desktop and mobile, enable "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Appearance"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Automatic text direction"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " below Right to Left (RTL). This option is off by default. Paragraphs and headings use their first strong directional character to choose RTL or LTR; numbers, punctuation, and emoji at the beginning do not decide the direction."
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-sdzy54w",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-sdzy54w",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Manual block and inline directions take priority. Each list item, including nested items, independently follows the direction of its own first text block: checkboxes, bullets, numbers, and indentation move to the corresponding side. Manual list directions take priority. Table column order keeps its existing setting. Preview and HTML/PDF export also use automatic text direction."
+				}
+			]
+		},
+		{
+			"ID": "20261110200000-db26feb",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261110200000-db26feb",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Editing colors"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261110200000-b9cb565",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261110200000-b9cb565",
+				"updated": "20261128155719"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Enter a 3- or 6-digit HEX value (with or without #), or RGB integers from 0 to 255. Direct input remains available if the system picker is unavailable; invalid or incomplete input cannot be applied. Closing the system picker only updates the draft: confirm in SiYuan to apply it. Inline-style and database colors are confirmed with their parent panel; cancelling that panel discards the edits. Background gradients and dynamic icons use their own color editors: confirm to apply, or cancel or close to discard. Quick palettes still apply a selection directly."
+				}
+			]
+		},
+		{
 			"ID": "20210104091509-v1x69oc",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091509-v1x69oc",
-				"updated": "20261111233241"
+				"updated": "20261128155719"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Mind map block"
+					"Data": "Mindmaps: common tasks and reference"
 				}
 			]
 		},
@@ -2081,7 +3502,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261012014859-9tz0em8",
-				"updated": "20261012014859"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -2102,1269 +3523,11 @@
 			]
 		},
 		{
-			"ID": "20261023003049-1oqzzuq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261023003049-1oqzzuq",
-				"updated": "20261023003049"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The bottom node menu provides "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Delete"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Copy"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Cut"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Paste"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " directly. "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Paste"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " adds child nodes; "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "More"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " retains the sibling paste option. Hover over or tap "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Color"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to open the styles and style management panel above the bar. Unsupported actions are disabled."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-f51bzy4",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024161816-f51bzy4",
-				"updated": "20261031115926"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Canvas navigation"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261018163000-gjcy3xw",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261018163000-gjcy3xw",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Mind maps initially leave the mouse wheel and one-finger swipes to document scrolling. Click the map on desktop or tap it once on mobile to activate canvas interaction. On mobile, use the Hand Tool for one-finger panning, or double-tap a node to edit it. Turn off the Hand Tool to select or drag nodes."
-				}
-			]
-		},
-		{
-			"ID": "20261103001150-j9f1qhb",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261103001150-j9f1qhb",
-				"updated": "20261103001150"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "On desktop, hold Alt (⌥ on macOS) and click a block reference or SiYuan block link in a mind map to open it in a right split. Hold Shift and click to open it in a bottom split."
-				}
-			]
-		},
-		{
-			"ID": "20261028111611-1147a49",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028111611-1147a49",
-				"updated": "20261031115926"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "On mobile, use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "More"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Undo"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " or "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "More"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Redo"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to undo or redo when the keyboard is closed or a mind map is full screen. The editing toolbar also provides these actions. They share the document history and can affect changes outside the mind map. Menu items without available history are disabled; read-only documents do not offer these actions."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-m2f0ujc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-m2f0ujc",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "An active canvas has a highlighted border. Use the wheel or drag with the right mouse button to pan; the Hand Tool also allows left-button panning. Ordinary left dragging on blank canvas does not pan. Active one-finger gestures pan the canvas on touch screens. At the pan boundary, input stays with the canvas instead of scrolling the document."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-82afeip",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-82afeip",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Click outside the map, move keyboard focus outside it, or press Esc on the canvas to return to reading. Full-screen maps stay active until you exit full screen."
-				}
-			]
-		},
-		{
-			"ID": "20261019142953-4rt40w7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261019142953-4rt40w7",
-				"updated": "20261024212002"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Resizing the document canvas preserves its center and zoom. Full-screen entry keeps the zoom and centers the view when the document canvas is shorter than the full-screen viewport; otherwise it preserves the visible top edge, accounting for document scrolling. By default, leaving fullscreen restores the document view and reading position saved on entry; node content edits are retained."
-				}
-			]
-		},
-		{
-			"ID": "20261024194010-0bhyie7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024194010-0bhyie7",
-				"updated": "20261025114801"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In fullscreen, click "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Document layout"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to edit the document view. The solid frame includes dashed horizontal and vertical center guides and a faint dot grid to help judge position and scale. The fixed frame has the same size as the document viewport on entry. It is centered when the fullscreen viewport is taller, or aligned to the top center otherwise, and follows window resizing. Pan and zoom the map beneath the frame, then exit fullscreen with this mode still enabled to apply the framed view to the document. Click the button again to cancel the pending view change. Locking the canvas also cancels an unapplied view change."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-37ywd8s",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-37ywd8s",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The alignment updates as the window height changes. Full-screen panning and zooming remain temporary; exiting restores the previous document view and reading position. Node edits still take effect."
-				}
-			]
-		},
-		{
-			"ID": "20261020165811-dthghbx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261020165811-dthghbx",
-				"updated": "20261020165811"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Hover over or tap the zoom percentage in the toolbar to open the zoom panel. Use the slider to adjust zoom. Click "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Reset"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to restore 100%, or "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Fit to canvas"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to adjust the zoom and center the whole map."
-				}
-			]
-		},
-		{
-			"ID": "20261018163000-cvdncjc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261018163000-cvdncjc",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Without activating the canvas, hold Ctrl (Command on macOS) while using the mouse wheel to zoom around the pointer, or hold the same key and drag with the right mouse button to pan temporarily. You can also hold the middle mouse button and drag to pan temporarily without switching to the hand tool; release it to stop."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-jcc2o9a",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-jcc2o9a",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Temporary panning preserves keyboard focus and node selection. On a touch screen, use two fingers to zoom and pan. These gestures preserve the current reading or active state. A saved view lock still disables editing, zooming, and panning; activate the canvas after unlocking when needed."
-				}
-			]
-		},
-		{
-			"ID": "20260928143000-4j2cxng",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260928143000-4j2cxng",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Use Lock view in the mind map toolbar to prevent editing, zooming and panning. Swiping or using the mouse wheel over the map then scrolls the document. Use Unlock view to resume interaction. The lock state is saved with the block."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-4szpxtc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-4szpxtc",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "When directly embedding a complete mind map block or a document containing it, unlock the map to edit its nodes and styles. Changes update the source block and other embedded copies. Read-only and history previews remain non-editable."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-00aln26",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024161816-00aln26",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Edit nodes"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261105113000-0e7c2f1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261105113000-0e7c2f1",
-				"updated": "20261105113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Select a single node outside text editing, then drag its left or right edge handle to adjust its width with a mouse or touch. Dragging previews the result; releasing saves one undoable change. Press Esc or cancel the pointer operation to restore the original width. Read-only and locked views hide these handles. The bottom width panel still supports precise values and restoring automatic width."
-				}
-			]
-		},
-		{
-			"ID": "20261022181804-c0rm54w",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022181804-c0rm54w",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Select one or more nodes and hover over or tap "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Width"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " in the bottom node menu. The panel opens above the bar. The slider starts centered on the current width; move left to narrow or right to widen the selected nodes."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-vrnts6z",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-vrnts6z",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Dragging previews the result, and releasing saves one undoable change. You can also enter a pixel width. "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Restore original widths"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " returns each selected node to its width when this panel was opened, including automatic widths. "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Default"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", or clearing the number field, fits the width to the content."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-tllgy59",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-tllgy59",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Widening a node can keep a long inline formula on one line. Widths are saved with the document and support undo and redo."
-				}
-			]
-		},
-		{
-			"ID": "20261003225941-mxlfdrn",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261003225941-mxlfdrn",
-				"updated": "20261024133605"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Hold "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Alt"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " ("
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "⌥"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " on macOS) and click a node's fold button to fold or expand sibling branches under the same parent. If any sibling branch is expanded, all are folded; otherwise, all are expanded. Deeper folding states are preserved. A normal click only toggles the current node. Expansion and folding use a short transition for nodes and lines. The animation follows the system's reduced motion preference."
-				}
-			]
-		},
-		{
-			"ID": "20260930234403-jmgkoqd",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260930234403-jmgkoqd",
-				"updated": "20261017003253"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "While editing a node, type "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "/"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " and choose “Insert image or file” to upload a local image. You can also paste clipboard images. Images are stored as document attachments. The virtual center title used for multiple top-level nodes remains plain text. Double-click an image in a node to preview it at a larger size without entering node editing first."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-kuq9j6z",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024161816-kuq9j6z",
-				"updated": "20261024195223"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Appearance and connectors"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261017110432-mq248cg",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261017110432-mq248cg",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In the mind map toolbar, use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "More"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Appearance"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Connector style"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to select Curved fork, Orthogonal, Curved fan, or Rounded orthogonal. The choice applies to the whole map, is saved with the document, and supports undo and redo."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-wf4frxv",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-wf4frxv",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "It changes parent-child connectors without moving nodes or changing relationship lines. Shared trunks cannot be selected separately; with a palette enabled, they follow their parent branch color. Horizontal branches can still be selected and colored individually. SiYuan-format HTML and PDF previews use the saved style."
-				}
-			]
-		},
-		{
-			"ID": "20261110224000-x8g1zmq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261110224000-x8g1zmq",
-				"updated": "20261110224000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Select one or more nodes. In the selection toolbar, use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "More"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Connector style"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to override the connector from each selected node’s parent. Use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "More"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Node shape"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to choose Underline, Rectangle, or Capsule. Choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Default"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to use the map’s connector style or the theme’s node shape again. These changes are saved with the document and support undo and redo."
-				}
-			]
-		},
-		{
-			"ID": "20261017113512-rxzvh9f",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261017113512-rxzvh9f",
-				"updated": "20261022102848"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "More"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Default connector style for new maps"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " you can choose the style used when creating a map or converting a list or tabs to a map for the first time. This preference is saved locally in the current workspace and is not included in cloud sync. Changing it does not affect existing maps. Copies, imports, and maps converted to lists or tabs and back retain their original style."
-				}
-			]
-		},
-		{
-			"ID": "20261022102848-11epv5y",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022102848-11epv5y",
-				"updated": "20261024195223"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "More"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Appearance"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Theme"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to choose from 47 color themes for the current map. Root and first-level nodes use colored backgrounds with white text; deeper nodes use transparent backgrounds, with black or white text chosen automatically for the canvas color. Branch lines inherit their first-level color and use a consistent width. In orthogonal and rounded styles, overlapping root trunk segments are painted in node order, with later branches covering earlier ones."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-gukhw19",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-gukhw19",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Theme text and lines adapt to the canvas brightness. Reordering branches preserves their assigned colors. New nodes follow the map's palette automatically. Manual colors, font sizes, and font weights take precedence. Choosing Default removes the palette while preserving manual colors and the canvas background."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-89rv8gd",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-89rv8gd",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Existing maps keep their saved colors; select the theme again to apply the new layered style. The theme does not change node content, structure, or folding states."
-				}
-			]
-		},
-		{
-			"ID": "20261022102848-3decujr",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022102848-3decujr",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "More"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Appearance"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Canvas background"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to choose a solid canvas background, or Default to follow the application theme. Use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "More"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Appearance"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Clear manual colors"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to remove manual colors from nodes, hierarchy lines, relationship lines, and summaries so that palette or default colors apply again."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-colf627",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-colf627",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "This does not reset the canvas background or other formatting. Appearance changes are saved with the document, support undo and redo, and are included in SiYuan-format HTML and PDF previews."
-				}
-			]
-		},
-		{
-			"ID": "20261022102848-5nohuq1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022102848-5nohuq1",
-				"updated": "20261022132341"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Select multiple nodes, then use the bottom palette to change their text and background colors together. The branch line palette changes the incoming hierarchy lines of the selected nodes. Each batch change can be undone in one step. Choose Default in a palette to restore the theme or default colors. On touch screens, use the Multi-select button in the top toolbar to select the nodes."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-b13pkc3",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024161816-b13pkc3",
-				"updated": "20261111233241"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Relationship lines"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261024161816-gm84aoo",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-gm84aoo",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Select a starting node, click the connect button in the bottom node menu, then choose a target node to create a relationship line. Use it for connections outside the parent-child hierarchy."
-				}
-			]
-		},
-		{
-			"ID": "20261111232017-bvhuk7q",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261111232017-bvhuk7q",
-				"updated": "20261111232017"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "New relationships use a free Bézier curve that can cross above other nodes. Existing relationships keep automatic obstacle avoidance until you change their path. Node editing and controls remain accessible."
-				}
-			]
-		},
-		{
-			"ID": "20261111232017-xz95pen",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261111232017-xz95pen",
-				"updated": "20261111232017"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Select a relationship and open "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Relationship appearance"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Path"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " in the bottom settings to choose automatic obstacle avoidance, a straight line, a Bézier curve, or a rounded orthogonal line. Free paths can cross nodes; automatic paths avoid nodes and controls. Switching paths retains the adjustments for each shape."
-				}
-			]
-		},
-		{
-			"ID": "20261111232017-ncxbpae",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261111232017-ncxbpae",
-				"updated": "20261111232017"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Drag either of the two curve handles to adjust curvature in any direction, or drag a rounded line’s segment handle perpendicular to the segment. Straight lines only have endpoint handles. Mouse and touch adjustments are saved once on release and support undo and redo."
-				}
-			]
-		},
-		{
-			"ID": "20261111232017-wc8bhox",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261111232017-wc8bhox",
-				"updated": "20261111232017"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Relationship appearance"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Line pattern"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to choose a solid line, short dashes, long dashes, or dots for each relationship. Dashes and dots reduce visual interference but can still overlap text. The saved appearance also applies to SiYuan-format HTML and PDF previews."
-				}
-			]
-		},
-		{
-			"ID": "20261001015635-my9v7og",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261001015635-my9v7og",
-				"updated": "20261012014859"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Select a relation line and use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Arrow direction"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " in the bottom settings to choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Forward arrow"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " (start to end, the default), "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Reverse arrow"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " (end to start), "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Arrows at both ends"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", or "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "No arrows"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Changing direction preserves the connected nodes, label, and manual path, supports undo and redo, and does not affect parent-child lines."
-				}
-			]
-		},
-		{
-			"ID": "20261001015635-yca6fy3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261001015635-yca6fy3",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "On a selected relation, the hollow circle marks the start and the filled circle marks the end, regardless of arrow direction. Drag either circle along any of its node’s four edges to position the connection point, or onto another valid node to reconnect. Mouse and touch dragging are supported. Releasing saves one undoable change."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-fcd022g",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-fcd022g",
-				"updated": "20261111232017"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Dropping on blank space, an invalid target, the opposite endpoint’s node, or an existing same-direction connection cancels the change. In automatic obstacle avoidance mode, a position that cannot avoid nodes or controls is also rejected. Connection points remain automatic until adjusted; adjusted positions follow the node as its text size or layout changes."
-				}
-			]
-		},
-		{
-			"ID": "20261001051950-ow14bv7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261001051950-ow14bv7",
-				"updated": "20261111232017"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In the bottom relation settings, choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Restore automatic connection points"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to reset both connection points while keeping the manually adjusted intermediate path. Double-clicking a curve or path-segment handle restores the current shape’s default path and preserves the connection points. Labels, styles, and arrow direction are unchanged."
-				}
-			]
-		},
-		{
-			"ID": "20261001051950-ue75z7f",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261001051950-ue75z7f",
-				"updated": "20261111232017"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "With automatic obstacle avoidance, if a layout change blocks the saved manual path, the line temporarily uses an automatic path while retaining the specified connection points. If those connection points are also unavailable, it temporarily uses automatic connection points."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-87uvr34",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-87uvr34",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "A notice identifies which setting cannot be used. Saved settings are retained and restored when the layout permits. Read-only views and exports use the same drawing rules without adjustment handles; read-only views also show fallback notices."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-udolwsg",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024161816-udolwsg",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Canvas size"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261001015635-3w0f58c",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261001015635-3w0f58c",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Hover over the outer frame to reveal the small handles along the edges. Drag the handle at the center of the right edge to change width, the one at the center of the bottom edge to change height, or the rounded bottom-right handle to change both."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-c0l62ko",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-c0l62ko",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "On touch devices, drag the handles directly. This changes the block size in the document, not the canvas zoom. Releasing saves one undoable change; press "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Esc"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " or cancel the touch gesture to restore the original size. The block menu’s width and height settings remain available."
-				}
-			]
-		},
-		{
-			"ID": "20261001015635-8tls0r0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261001015635-8tls0r0",
-				"updated": "20261012014859"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Resize handles are hidden in read-only, locked, and full-screen views. A mind map directly inside a super block has only the bottom height handle; use the super block’s column divider to change its width."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-xo714c2",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024161816-xo714c2",
-				"updated": "20261027231810"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Summaries"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20260926151827-kkcg79g",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260926151827-kkcg79g",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Select one or more nodes, then click "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Summary"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " in the bottom node menu to create summaries immediately, without selecting again or confirming. Selecting nodes alone does not preview or create summaries. On desktop, drag on blank canvas or Ctrl/Command-click nodes; on touch screens, enable "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Multi-select"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " in the top toolbar, then tap nodes."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-x08ucs7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-x08ucs7",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Consecutive selected siblings form one summary; separate ranges and different parents form separate summaries, without including unselected nodes. Selected ancestors take precedence over their descendants. Groups may contain a single node, and nested summaries are supported. Existing identical summaries are skipped; crossing ranges disable creation, with the reason available on the button."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-t1o8rer",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-t1o8rer",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The bracket encloses the visible subtree and inner summaries. All groups are created in one undoable operation, then the first new summary is revealed and its text is focused for editing. Unavailable node actions are disabled. Esc on the canvas leaves multi-select mode."
-				}
-			]
-		},
-		{
-			"ID": "20260926151827-2f033n1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260926151827-2f033n1",
-				"updated": "20261027231810"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Double-click the summary text to edit it. Enter saves and Esc cancels. You can change its color or delete it using the bottom toolbar; Delete also removes the selected summary. These changes support undo and redo."
-				}
-			]
-		},
-		{
-			"ID": "20260926151827-z49ph4y",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260926151827-z49ph4y",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Converting to a list hides the summary but preserves its data; converting back restores it. Nodes inserted inside the range are included automatically. Removing or moving members out shrinks the range; one remaining member keeps the summary, while removing all members removes it. Summary text is an annotation, not an independently searchable or referenceable block."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-c5yttu1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-c5yttu1",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "SiYuan-format HTML and PDF previews display summaries. Deleting an inner summary preserves the nodes and the outer summary. Nested configurations require a newer client; older clients preserve the configuration and display the source list instead of the mind map."
-				}
-			]
-		},
-		{
 			"ID": "20261024161816-udkldmt",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024161816-udkldmt",
-				"updated": "20261024161816"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -3379,7 +3542,7 @@
 			"Type": "NodeMindmap",
 			"Properties": {
 				"id": "20210104091509-ilh76fd",
-				"updated": "20260923221935",
+				"updated": "20261128160200",
 				"custom-sy-list-mindmap-data": "{\"version\":1,\"nodes\":{},\"relations\":[]}"
 			},
 			"ListData": {
@@ -4535,1119 +4698,64 @@
 			]
 		},
 		{
-			"ID": "20210604230145-zsjeri5",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210604230145-zsjeri5",
-				"updated": "20251209212851"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Blockquote"
-				}
-			]
-		},
-		{
-			"ID": "20210604230152-vpxtzjj",
-			"Type": "NodeBlockquote",
-			"Properties": {
-				"id": "20210604230152-vpxtzjj",
-				"updated": "20251209212850"
-			},
-			"Children": [
-				{
-					"Type": "NodeBlockquoteMarker",
-					"Data": ">"
-				},
-				{
-					"ID": "20210604230153-s8x7oko",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20210604230153-s8x7oko",
-						"updated": "20210604230216"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "Note that it is not a content block ref, but a block quote (Blockquote)."
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20251209212851-yo274kb",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20251209212851-yo274kb",
-				"updated": "20251211094305"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Callout block"
-				}
-			]
-		},
-		{
-			"ID": "20251211094305-py67twd",
-			"Type": "NodeCallout",
-			"Properties": {
-				"id": "20251211094305-py67twd",
-				"updated": "20251211094305"
-			},
-			"CalloutType": "NOTE",
-			"CalloutTitle": "Note",
-			"CalloutIcon": "✏️",
-			"Children": [
-				{
-					"ID": "20251211094305-ow2t21o",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20251211094305-ow2t21o",
-						"updated": "20251211094305"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "Highlights information that users should take into account, even when skimming."
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20251211094305-7j529td",
-			"Type": "NodeCallout",
-			"Properties": {
-				"id": "20251211094305-7j529td",
-				"updated": "20251211094305"
-			},
-			"CalloutType": "TIP",
-			"CalloutTitle": "Tip",
-			"CalloutIcon": "💡",
-			"Children": [
-				{
-					"ID": "20251211094305-49y1j3r",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20251211094305-49y1j3r",
-						"updated": "20251211094305"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "Optional information to help a user be more successful."
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20251211094305-6tapwrt",
-			"Type": "NodeCallout",
-			"Properties": {
-				"id": "20251211094305-6tapwrt",
-				"updated": "20251211094305"
-			},
-			"CalloutType": "IMPORTANT",
-			"CalloutTitle": "Important",
-			"CalloutIcon": "❗",
-			"Children": [
-				{
-					"ID": "20251211094305-pmwapsh",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20251211094305-pmwapsh",
-						"updated": "20251211094305"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "Crucial information necessary for users to succeed."
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20251211094305-kq893ph",
-			"Type": "NodeCallout",
-			"Properties": {
-				"id": "20251211094305-kq893ph",
-				"updated": "20251211094305"
-			},
-			"CalloutType": "WARNING",
-			"CalloutTitle": "Warning",
-			"CalloutIcon": "⚠️",
-			"Children": [
-				{
-					"ID": "20251211094305-2622twh",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20251211094305-2622twh",
-						"updated": "20251211094305"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "Critical content demanding immediate user attention due to potential risks."
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20251211094305-bmbbwkp",
-			"Type": "NodeCallout",
-			"Properties": {
-				"id": "20251211094305-bmbbwkp",
-				"updated": "20251211094305"
-			},
-			"CalloutType": "CAUTION",
-			"CalloutTitle": "Caution",
-			"CalloutIcon": "🚨",
-			"Children": [
-				{
-					"ID": "20251211094305-tmokbr0",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20251211094305-tmokbr0",
-						"updated": "20251211094305"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "Negative potential consequences of an action."
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260905124213-top2oxl",
+			"ID": "20261024161816-f51bzy4",
 			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20260905124213-top2oxl",
-				"updated": "20261024164212"
-			},
-			"HeadingLevel": 2,
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Tabbed container"
-				}
-			]
-		},
-		{
-			"ID": "20260905124213-swdj34k",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260905124213-swdj34k",
-				"updated": "20260905124213"
+				"id": "20261024161816-f51bzy4",
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Type / and choose Tabbed container to create two tabs. Click a title to switch tabs; double-click it or use the tab menu to edit it. Titles support the same inline formatting as callouts, and tab content can contain nested tabbed containers."
+					"Data": "Canvas navigation"
 				}
-			]
-		},
-		{
-			"ID": "20260905124213-zh5dvu9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260905124213-zh5dvu9",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Use the menu beside the tabs to add, duplicate, delete or reorder tabs and choose a top or left layout. The active tab and layout are saved and synced with the document. In a locked document, the last tab viewed is saved in the local workspace without changing the document default."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-k8zan0u",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-k8zan0u",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Published pages, read-only kernels and encrypted notebooks keep this position only for the current session. Removing the tab layout preserves every title and its content in order."
-				}
-			]
-		},
-		{
-			"ID": "20261003234156-ki04gzc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261003234156-ki04gzc",
-				"updated": "20261003234156"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Use a tab item's menu to choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Zoom in"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Only that item and its title are displayed, and backlinks follow that item. Whether backlinks include its child blocks follows the existing setting. Choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Exit focus"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to restore the full tab group. Nested tab groups inside the focused item can still be switched normally."
-				}
-			]
-		},
-		{
-			"ID": "20260905124213-kvygzam",
-			"Type": "NodeTabs",
-			"Properties": {
-				"id": "20260905124213-kvygzam",
-				"updated": "20260905124213",
-				"tabs-active-id": "20260905124213-i84zxk7",
-				"tabs-position": "top"
-			},
-			"Children": [
-				{
-					"ID": "20260905124213-i84zxk7",
-					"Type": "NodeTabItem",
-					"Properties": {
-						"id": "20260905124213-i84zxk7",
-						"updated": "20260905124213"
-					},
-					"TabItemTitle": "Option one",
-					"Children": [
-						{
-							"ID": "20260905124213-zp9buah",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260905124213-zp9buah",
-								"updated": "20260905124213"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "This is the first tab content."
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260905124213-jjarsdb",
-					"Type": "NodeTabItem",
-					"Properties": {
-						"id": "20260905124213-jjarsdb",
-						"updated": "20260905124213"
-					},
-					"TabItemTitle": "Option two",
-					"Children": [
-						{
-							"ID": "20260905124213-d4ogy30",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260905124213-d4ogy30",
-								"updated": "20260905124213"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "This is the second tab content."
-								}
-							]
-						},
-						{
-							"ID": "20260905124213-h42tupr",
-							"Type": "NodeTabs",
-							"Properties": {
-								"id": "20260905124213-h42tupr",
-								"updated": "20260905124213",
-								"tabs-active-id": "20260905124213-458mbf6",
-								"tabs-position": "left"
-							},
-							"Children": [
-								{
-									"ID": "20260905124213-458mbf6",
-									"Type": "NodeTabItem",
-									"Properties": {
-										"id": "20260905124213-458mbf6",
-										"updated": "20260905124213"
-									},
-									"TabItemTitle": "Nested tabs",
-									"Children": [
-										{
-											"ID": "20260905124213-exqp25u",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260905124213-exqp25u",
-												"updated": "20260905124213"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "This is the first tab content."
-												}
-											]
-										}
-									]
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20210104091509-606oli4",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210104091509-606oli4",
-				"updated": "20261024163828"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Code block"
-				}
-			]
-		},
-		{
-			"ID": "20210104091509-wae7knn",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210104091509-wae7knn",
-				"updated": "20261024163828"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Write the language name immediately after the opening ``` fence to enable syntax highlighting, for example:"
-				}
-			]
-		},
-		{
-			"ID": "20210104091509-v2agp4t",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20210104091509-v2agp4t",
-				"updated": "20210415200922"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Demonstrate Go code highlighting"
-				}
-			]
-		},
-		{
-			"ID": "20210104091509-7jdx2zj",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"CodeBlockFenceChar": 96,
-			"CodeBlockFenceLen": 3,
-			"CodeBlockOpenFence": "YGBg",
-			"CodeBlockInfo": "Z28=",
-			"CodeBlockCloseFence": "YGBg",
-			"Properties": {
-				"id": "20210104091509-7jdx2zj"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```",
-					"CodeBlockFenceLen": 3
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "Z28="
-				},
-				{
-					"ID": "20220307092214-ame28qb",
-					"Type": "NodeCodeBlockCode",
-					"Data": "package main\n\nimport \"fmt\"\n\nfunc main() {\nfmt.Println(\"Hello, World\")\n}\n",
-					"Properties": {
-						"id": "20220307092214-ame28qb"
-					}
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```",
-					"CodeBlockFenceLen": 3
-				}
-			]
-		},
-		{
-			"ID": "20210104091509-yzs0dlz",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20210104091509-yzs0dlz",
-				"updated": "20261024163828"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Demo Java highlighting"
-				}
-			]
-		},
-		{
-			"ID": "20210104091509-686b9xi",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"CodeBlockFenceChar": 96,
-			"CodeBlockFenceLen": 3,
-			"CodeBlockOpenFence": "YGBg",
-			"CodeBlockInfo": "amF2YQ==",
-			"CodeBlockCloseFence": "YGBg",
-			"Properties": {
-				"id": "20210104091509-686b9xi"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```",
-					"CodeBlockFenceLen": 3
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "amF2YQ=="
-				},
-				{
-					"ID": "20220307092214-m4qj7wx",
-					"Type": "NodeCodeBlockCode",
-					"Data": "public class HelloWorld {\n\n    public static void main(String[] args) {\n        System.out.println(\"Hello World!\");\n    }\n\n}\n",
-					"Properties": {
-						"id": "20220307092214-m4qj7wx"
-					}
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```",
-					"CodeBlockFenceLen": 3
-				}
-			]
-		},
-		{
-			"ID": "20210104091509-3a5p9xt",
-			"Type": "NodeBlockquote",
-			"Properties": {
-				"id": "20210104091509-3a5p9xt",
-				"updated": "20261024163828"
-			},
-			"Children": [
-				{
-					"Type": "NodeBlockquoteMarker",
-					"Data": "> "
-				},
-				{
-					"ID": "20210104091509-ozjt2fc",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20210104091509-ozjt2fc",
-						"updated": "20261024163828"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "Tip: Language names support the following: "
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "ruby"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "​, "
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "python"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "​, "
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "js"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "​, "
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "html"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "​, "
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "erb"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "​, "
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "css"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "​, "
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "coffee"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "​, "
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "bash"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "​, "
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "json"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "​, "
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "yml"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "​, "
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "xml"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "​ ..."
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260616221442-2iocv82",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260616221442-2iocv82",
-				"updated": "20260809232000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Additionally, code block language supports "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "siyuan-template"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "template"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​, both equivalent. Using them enables syntax highlighting for "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20201204184532-3qm9l8n",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "SiYuan template"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " syntax. When exporting as a template, the code block is not exported as a code block, but converted to plain paragraph text instead."
-				}
-			]
-		},
-		{
-			"ID": "20210104091509-qr9enpx",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210104091509-qr9enpx",
-				"updated": "20261101195702"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Table"
-				}
-			]
-		},
-		{
-			"ID": "20260908091355-rch0007",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260908091355-rch0007",
-				"updated": "20261106130000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Table cells support paragraphs, headings, lists, blockquotes, code, and math without manual conversion. Existing Markdown-looking text stays literal, and existing bold text, links, and other inline formatting are preserved. Standalone divider markers such as --- stay as text. Use the slash or plus menu to insert images, create a document and reference it, or apply inline styles."
-				}
-			]
-		},
-		{
-			"ID": "20260908091355-rch0008",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260908091355-rch0008",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Click a cell to edit it. After creating a table, type directly without clicking again. "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " creates a new paragraph, continues a list item, or inserts a line break in code according to the normal editor rules. "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift+Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " inserts a soft line break within a paragraph. "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Tab"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift+Tab"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " switch cells; lists and code blocks retain their indentation and outdent behavior."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-etaou6w",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-etaou6w",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Close suggestions, then press "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Escape"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " or click outside the cell to finish editing and save automatically. Copying a table as plain text preserves blank lines between paragraphs within a cell."
-				}
-			]
-		},
-		{
-			"ID": "20260908091355-rch0009",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260908091355-rch0009",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Internal paragraphs and list items have no independent block IDs. References to existing blocks, images, and existing inline formatting are supported. Nested tables, databases, super blocks, tabs, callouts, query embeds, thematic breaks, executable diagrams, audio, video, widgets, HTML, and custom blocks are not supported."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-4j6syup",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-4j6syup",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "If pasted content contains an unsupported block, the entire paste is rejected with a message listing the unsupported types; existing content stays unchanged. Standard Markdown exports readable inline content, while HTML, PDF, and Word preserve rich text layout."
-				}
-			]
-		},
-		{
-			"ID": "20261022190543-c7n71wx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022190543-c7n71wx",
-				"updated": "20261101195702"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Drag the lower edge of a row to adjust its height. On mobile, tap a horizontal cell boundary first, then drag the handle. The height is a minimum: content can still expand the row. Select the row and choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Auto-fit row height"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " from its menu to restore automatic height. Row heights are saved with the document; standard Markdown export does not guarantee that they are retained. Resizing a row or column clears the cell selection and shows the size above and to the left of the pointer. On desktop, pausing over a divider shows a guide that follows the boundary during dragging."
-				}
-			]
-		},
-		{
-			"ID": "20210104091509-kjhoeyo",
-			"Type": "NodeTable",
-			"TableAligns": [
-				0,
-				0
 			],
-			"Properties": {
-				"id": "20210104091509-kjhoeyo",
-				"updated": "20210104091509"
-			},
-			"Children": [
-				{
-					"Type": "NodeTableHead",
-					"Data": "thead",
-					"Children": [
-						{
-							"Type": "NodeTableRow",
-							"Data": "tr",
-							"Children": [
-								{
-									"Type": "NodeTableCell",
-									"Data": "th",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "header 1"
-										}
-									]
-								},
-								{
-									"Type": "NodeTableCell",
-									"Data": "th",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "header 2"
-										}
-									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "cell 1"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "cell 2"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "cell 3"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "cell 4"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "cell 5"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "cell 6"
-								}
-							]
-						}
-					]
-				}
-			]
+			"HeadingLevel": 3
 		},
 		{
-			"ID": "20220312004745-onue5ab",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20220312004745-onue5ab",
-				"updated": "20220312122833"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "HTML block"
-				}
-			]
-		},
-		{
-			"ID": "20220312004751-frosojs",
-			"Type": "NodeHTMLBlock",
-			"Data": "<div>\n<ruby>\n你<rt>nǐ</rt>\n　好<rt>　hǎo</rt>\n　世<rt>　shì</rt>\n　界<rt>　jiè</rt>\n</ruby><br>\nHello World\n</div>",
-			"Properties": {
-				"id": "20220312004751-frosojs",
-				"updated": "20220828102624"
-			}
-		},
-		{
-			"ID": "20220312122714-jgaetrv",
+			"ID": "20261018163000-gjcy3xw",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20220312122714-jgaetrv",
-				"updated": "20240427231204"
+				"id": "20261018163000-gjcy3xw",
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Please refer to "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240427231112-lcwev4m",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "HTML Block Notes"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " for more details."
+					"Data": "Mind maps initially leave the mouse wheel and one-finger swipes to document scrolling. Click the map on desktop or tap it once on mobile to activate canvas interaction. On mobile, use the Hand Tool for one-finger panning, or double-tap a node to edit it. Turn off the Hand Tool to select or drag nodes."
 				}
 			]
 		},
 		{
-			"ID": "20210604230313-t41l7jd",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210604230313-t41l7jd",
-				"updated": "20220312004843"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Thematic break"
-				}
-			]
-		},
-		{
-			"ID": "20210604230332-t9wwcol",
-			"Type": "NodeThematicBreak",
-			"Properties": {
-				"id": "20210604230332-t9wwcol",
-				"updated": "20210604230332"
-			}
-		},
-		{
-			"ID": "20210104091509-5te4mca",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210104091509-5te4mca",
-				"updated": "20210415200947"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Mathematical formula"
-				}
-			]
-		},
-		{
-			"ID": "20261027172226-6hnjkr0",
+			"ID": "20261024161816-82afeip",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261027172226-6hnjkr0",
-				"updated": "20261027172226"
+				"id": "20261024161816-82afeip",
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When pasting or importing Markdown, SiYuan recognizes "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "\\(...\\)"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " as inline math and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "\\[...\\]"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " in a separate paragraph as block math by default. Pasted HTML supports the same delimiters. Code is preserved, and Markdown exports continue to use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "$"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "$$"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
+					"Data": "Click outside the map, move keyboard focus outside it, or press Esc on the canvas to return to reading. Full-screen maps stay active until you exit full screen."
 				}
 			]
 		},
 		{
-			"ID": "20261027172226-neji60s",
+			"ID": "20261028111611-1147a49",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261027172226-neji60s",
-				"updated": "20261027172226"
+				"id": "20261028111611-1147a49",
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "You can disable this in "
+					"Data": "On mobile, use "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
+					"TextMarkTextContent": "More"
 				},
 				{
 					"Type": "NodeText",
@@ -5656,7 +4764,16 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Editor"
+					"TextMarkTextContent": "Undo"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
 				},
 				{
 					"Type": "NodeText",
@@ -5665,141 +4782,1287 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Behavior"
+					"TextMarkTextContent": "Redo"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " with “Recognize LaTeX math delimiters when pasting and importing”. Disabling it affects subsequent pastes and imports; formulas already converted remain unchanged."
+					"Data": " to undo or redo when the keyboard is closed or a mind map is full screen. The editing toolbar also provides these actions. They share the document history and can affect changes outside the mind map. Menu items without available history are disabled; read-only documents do not offer these actions."
 				}
 			]
 		},
 		{
-			"ID": "20210104091509-oizpd0y",
-			"Type": "NodeMathBlock",
-			"Properties": {
-				"id": "20210104091509-oizpd0y",
-				"updated": "20230328091244"
-			},
-			"Children": [
-				{
-					"Type": "NodeMathBlockOpenMarker"
-				},
-				{
-					"Type": "NodeMathBlockContent",
-					"Data": "\\frac{1}{\n  \\Bigl(\\sqrt{\\phi \\sqrt{5}}-\\phi\\Bigr) e^{\n  \\frac{2\\pi}{5}}} = 1+\\frac{e^{-2\\pi}} {1+\\frac{e^{-4\\pi}} {\n    1+\\frac{e^{-6\\pi}}\n    {1+\\frac{e^{-8\\pi}}{1+\\cdots}}\n  }\n}"
-				},
-				{
-					"Type": "NodeMathBlockCloseMarker"
-				}
-			]
-		},
-		{
-			"ID": "20210604230350-ql890l0",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210604230350-ql890l0",
-				"updated": "20261002002136"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "IFrame"
-				}
-			]
-		},
-		{
-			"ID": "20220909095329-0tocxte",
-			"Type": "NodeIFrame",
-			"Data": "<iframe src=\"https://player.bilibili.com/player.html?bvid=BV1ov41187qM&amp;page=1&amp;high_quality=1&amp;as_wide=1&amp;allowfullscreen=true&amp;aid=247401039&amp;cid=319662466&amp;autoplay=0\" data-src=\"//player.bilibili.com/player.html?aid=247401039&amp;bvid=BV1ov41187qM&amp;cid=319662466&amp;page=1\" scrolling=\"no\" border=\"0\" frameborder=\"no\" framespacing=\"0\" allowfullscreen=\"true\" style=\"width: 981px; height: 440px;\" sandbox=\"allow-top-navigation-by-user-activation allow-same-origin allow-forms allow-scripts allow-popups\"></iframe>",
-			"Properties": {
-				"id": "20220909095329-0tocxte",
-				"updated": "20220909095329"
-			}
-		},
-		{
-			"ID": "20261002002136-2v39dr6",
+			"ID": "20260928143000-4j2cxng",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261002002136-2v39dr6",
-				"updated": "20261002002136"
+				"id": "20260928143000-4j2cxng",
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Hover over the block to reveal the small handles along its edges. Drag the handle at the center of the right edge to change width, the one at the center of the bottom edge to change height, or the rounded bottom-right handle to change both. On touch devices, drag the handles directly; changing one dimension preserves the other."
+					"Data": "Use Lock view in the mind map toolbar to prevent editing, zooming and panning. Swiping or using the mouse wheel over the map then scrolls the document. Use Unlock view to resume interaction. The lock state is saved with the block."
 				}
 			]
 		},
 		{
-			"ID": "20210608121322-k9l5wuv",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210608121322-k9l5wuv",
-				"updated": "20210608121326"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Video"
-				}
-			]
-		},
-		{
-			"ID": "20220909095340-rr23xv7",
-			"Type": "NodeVideo",
-			"Data": "<video controls=\"controls\" src=\"assets/formatting_elements-20210607225733-o1keasx.mp4\" style=\"width: 640px; height: 327px;\"></video>",
-			"Properties": {
-				"id": "20220909095340-rr23xv7",
-				"updated": "20220909095340"
-			}
-		},
-		{
-			"ID": "20261109120000-065e12a",
+			"ID": "20261024164212-4szpxtc",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261109120000-065e12a",
-				"updated": "20261109120000"
+				"id": "20261024164212-4szpxtc",
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Drag the handles just outside the right, bottom, or bottom-right corner of the video to resize it proportionally. Touch dragging is also supported. The handles leave the native playback controls accessible."
+					"Data": "When directly embedding a complete mind map block or a document containing it, unlock the map to edit its nodes and styles. Changes update the source block and other embedded copies. Read-only and history previews remain non-editable."
 				}
 			]
 		},
 		{
-			"ID": "20210608121327-5vbk32w",
+			"ID": "20261128155719-iymyd1n",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20210608121327-5vbk32w",
-				"updated": "20210608121331"
+				"id": "20261128155719-iymyd1n",
+				"updated": "20261128155719"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Audio"
+					"Data": "Reference: canvas views and gestures"
+				}
+			],
+			"HeadingLevel": 4
+		},
+		{
+			"ID": "20261103001150-j9f1qhb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261103001150-j9f1qhb",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On desktop, hold Alt (⌥ on macOS) and click a block reference or SiYuan block link in a mind map to open it in a right split. Hold Shift and click to open it in a bottom split."
 				}
 			]
 		},
 		{
-			"ID": "20210608121458-7rrz8f2",
-			"Type": "NodeAudio",
-			"Data": "<audio controls=\"controls\" src=\"assets/record1623077643753-20210607225403-7cg1jkq.wav\"></audio>",
+			"ID": "20261024161816-m2f0ujc",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20210608121458-7rrz8f2",
-				"updated": "20210608121458"
-			}
+				"id": "20261024161816-m2f0ujc",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "An active canvas has a highlighted border. Use the wheel or drag with the right mouse button to pan; the Hand Tool also allows left-button panning. Ordinary left dragging on blank canvas does not pan. Active one-finger gestures pan the canvas on touch screens. At the pan boundary, input stays with the canvas instead of scrolling the document."
+				}
+			]
+		},
+		{
+			"ID": "20261019142953-4rt40w7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261019142953-4rt40w7",
+				"updated": "20261128155719"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Resizing the canvas in the document preserves its center and zoom. Entering full screen keeps the zoom level."
+				}
+			]
+		},
+		{
+			"ID": "20261024194010-0bhyie7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024194010-0bhyie7",
+				"updated": "20261128155719"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In full screen, click "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Document layout"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to preview the document view inside the frame. Adjust the pan or zoom, then leave full screen with this mode enabled to apply that view to the document. Clicking the button again or locking the canvas cancels unapplied view adjustments."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-37ywd8s",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-37ywd8s",
+				"updated": "20261128155719"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "By default, full-screen panning and zooming are temporary: leaving full screen restores the document view and reading position. Node content edits are retained."
+				}
+			]
+		},
+		{
+			"ID": "20261020165811-dthghbx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261020165811-dthghbx",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Hover over or tap the zoom percentage in the toolbar to open the zoom panel. Use the slider to adjust zoom. Click "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Reset"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to restore 100%, or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Fit to canvas"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to adjust the zoom and center the whole map."
+				}
+			]
+		},
+		{
+			"ID": "20261018163000-cvdncjc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261018163000-cvdncjc",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Without activating the canvas, hold Ctrl (Command on macOS) while using the mouse wheel to zoom around the pointer, or hold the same key and drag with the right mouse button to pan temporarily. You can also hold the middle mouse button and drag to pan temporarily without switching to the hand tool; release it to stop."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-jcc2o9a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-jcc2o9a",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Temporary panning preserves keyboard focus and node selection. On a touch screen, use two fingers to zoom and pan. These gestures preserve the current reading or active state. A saved view lock still disables editing, zooming, and panning; activate the canvas after unlocking when needed."
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-00aln26",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024161816-00aln26",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Edit nodes"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261023003049-1oqzzuq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261023003049-1oqzzuq",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The bottom node menu provides "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Delete"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Copy"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Cut"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Paste"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " directly. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Paste"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " adds child nodes; "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " retains the sibling paste option. Hover over or tap "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Color"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to open the styles and style management panel above the bar. Unsupported actions are disabled."
+				}
+			]
+		},
+		{
+			"ID": "20260930234403-jmgkoqd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260930234403-jmgkoqd",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "While editing a node, type "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and choose “Insert image or file” to upload a local image. You can also paste clipboard images. Images are stored as document attachments. The virtual center title used for multiple top-level nodes remains plain text. Double-click an image in a node to preview it at a larger size without entering node editing first."
+				}
+			]
+		},
+		{
+			"ID": "20261128155719-dv7s46d",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128155719-dv7s46d",
+				"updated": "20261128155719"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Reference: node width and folding"
+				}
+			],
+			"HeadingLevel": 4
+		},
+		{
+			"ID": "20261105113000-0e7c2f1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261105113000-0e7c2f1",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Select a single node outside text editing, then drag its left or right edge handle to adjust its width with a mouse or touch. Dragging previews the result; releasing saves one undoable change. Press Esc or cancel the pointer operation to restore the original width. Read-only and locked views hide these handles. The bottom width panel still supports precise values and restoring automatic width."
+				}
+			]
+		},
+		{
+			"ID": "20261022181804-c0rm54w",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022181804-c0rm54w",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Select one or more nodes and hover over or tap "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Width"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the bottom node menu. The panel opens above the bar. The slider starts centered on the current width; move left to narrow or right to widen the selected nodes."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-vrnts6z",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-vrnts6z",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Dragging previews the result, and releasing saves one undoable change. You can also enter a pixel width. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Restore original widths"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " returns each selected node to its width when this panel was opened, including automatic widths. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Default"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", or clearing the number field, fits the width to the content."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-tllgy59",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-tllgy59",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Widening a node can keep a long inline formula on one line. Widths are saved with the document and support undo and redo."
+				}
+			]
+		},
+		{
+			"ID": "20261003225941-mxlfdrn",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261003225941-mxlfdrn",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Hold "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌥"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on macOS) and click a node's fold button to fold or expand sibling branches under the same parent. If any sibling branch is expanded, all are folded; otherwise, all are expanded. Deeper folding states are preserved. A normal click only toggles the current node. Expansion and folding use a short transition for nodes and lines. The animation follows the system's reduced motion preference."
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-kuq9j6z",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024161816-kuq9j6z",
+				"updated": "20261203192730"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Appearance and connectors"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261017110432-mq248cg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261017110432-mq248cg",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In the mind map toolbar, use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Appearance"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Connector style"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to select Curved fork, Orthogonal, Curved fan, or Rounded orthogonal. The choice applies to the whole map, is saved with the document, and supports undo and redo."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-wf4frxv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-wf4frxv",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "It changes parent-child connectors without moving nodes or changing relationship lines. Shared trunks cannot be selected separately; with a palette enabled, they follow their parent branch color. Horizontal branches can still be selected and colored individually. SiYuan-format HTML and PDF previews use the saved style."
+				}
+			]
+		},
+		{
+			"ID": "20261110224000-x8g1zmq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261110224000-x8g1zmq",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Select one or more nodes. In the selection toolbar, use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Connector style"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to override the connector from each selected node’s parent. Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Node shape"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to choose Underline, Rectangle, or Capsule. Choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Default"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to use the map’s connector style or the theme’s node shape again. These changes are saved with the document and support undo and redo."
+				}
+			]
+		},
+		{
+			"ID": "20261017113512-rxzvh9f",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261017113512-rxzvh9f",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Default connector style for new maps"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " you can choose the style used when creating a map or converting a list or tabs to a map for the first time. This preference is saved locally in the current workspace and is not included in cloud sync. Changing it does not affect existing maps. Copies, imports, and maps converted to lists or tabs and back retain their original style."
+				}
+			]
+		},
+		{
+			"ID": "20261203221303-2snvxty",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261203221303-2snvxty",
+				"updated": "20261203221303"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Default shape for new nodes"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to choose a shape for new child and sibling nodes. Choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Follow theme"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to use the map’s theme. The preference is saved in the current workspace and applies when you add nodes by hand."
+				}
+			]
+		},
+		{
+			"ID": "20261022102848-11epv5y",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022102848-11epv5y",
+				"updated": "20261128155719"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Choose a palette for the current map in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Appearance"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Theme"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". It coordinates node and branch colors and adjusts text contrast to the canvas background. Manually set font color, size and weight take precedence; node positions, content and folding remain unchanged."
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-gukhw19",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-gukhw19",
+				"updated": "20261203192730"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Theme text and lines adapt to the canvas brightness. Reordering branches preserves their assigned colors. New nodes follow the map's palette automatically. Manual colors, font sizes, and font weights take precedence. Choosing Default removes the palette while preserving manual colors and the canvas background. New mind maps use the last theme selected in this workspace."
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-89rv8gd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-89rv8gd",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Existing maps keep their saved colors; select the theme again to apply the new layered style. The theme does not change node content, structure, or folding states."
+				}
+			]
+		},
+		{
+			"ID": "20261022102848-3decujr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022102848-3decujr",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Appearance"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Canvas background"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to choose a solid canvas background, or Default to follow the application theme. Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Appearance"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Clear manual colors"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to remove manual colors from nodes, hierarchy lines, relationship lines, and summaries so that palette or default colors apply again."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-colf627",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-colf627",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "This does not reset the canvas background or other formatting. Appearance changes are saved with the document, support undo and redo, and are included in SiYuan-format HTML and PDF previews."
+				}
+			]
+		},
+		{
+			"ID": "20261022102848-5nohuq1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022102848-5nohuq1",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Select multiple nodes, then use the bottom palette to change their text and background colors together. The branch line palette changes the incoming hierarchy lines of the selected nodes. Each batch change can be undone in one step. Choose Default in a palette to restore the theme or default colors. On touch screens, use the Multi-select button in the top toolbar to select the nodes."
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-b13pkc3",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024161816-b13pkc3",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Relationship lines"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261024161816-gm84aoo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-gm84aoo",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Select a starting node, click the connect button in the bottom node menu, then choose a target node to create a relationship line. Use it for connections outside the parent-child hierarchy."
+				}
+			]
+		},
+		{
+			"ID": "20261128155719-zkokqyx",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128155719-zkokqyx",
+				"updated": "20261128155719"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Reference: relationship appearance and paths"
+				}
+			],
+			"HeadingLevel": 4
+		},
+		{
+			"ID": "20261111232017-bvhuk7q",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261111232017-bvhuk7q",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "New relationships use a free Bézier curve that can cross above other nodes. Existing relationships keep automatic obstacle avoidance until you change their path. Node editing and controls remain accessible."
+				}
+			]
+		},
+		{
+			"ID": "20261111232017-xz95pen",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261111232017-xz95pen",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Select a relationship and open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Relationship appearance"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Path"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the bottom settings to choose automatic obstacle avoidance, a straight line, a Bézier curve, or a rounded orthogonal line. Free paths can cross nodes; automatic paths avoid nodes and controls. Switching paths retains the adjustments for each shape."
+				}
+			]
+		},
+		{
+			"ID": "20261111232017-ncxbpae",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261111232017-ncxbpae",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Drag either of the two curve handles to adjust curvature in any direction, or drag a rounded line’s segment handle perpendicular to the segment. Straight lines only have endpoint handles. Mouse and touch adjustments are saved once on release and support undo and redo."
+				}
+			]
+		},
+		{
+			"ID": "20261111232017-wc8bhox",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261111232017-wc8bhox",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Relationship appearance"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Line pattern"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to choose a solid line, short dashes, long dashes, or dots for each relationship. Dashes and dots reduce visual interference but can still overlap text. The saved appearance also applies to SiYuan-format HTML and PDF previews."
+				}
+			]
+		},
+		{
+			"ID": "20261001015635-my9v7og",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261001015635-my9v7og",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Select a relation line and use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Arrow direction"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the bottom settings to choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Forward arrow"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " (start to end, the default), "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Reverse arrow"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " (end to start), "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Arrows at both ends"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "No arrows"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Changing direction preserves the connected nodes, label, and manual path, supports undo and redo, and does not affect parent-child lines."
+				}
+			]
+		},
+		{
+			"ID": "20261001015635-yca6fy3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261001015635-yca6fy3",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On a selected relation, the hollow circle marks the start and the filled circle marks the end, regardless of arrow direction. Drag either circle along any of its node’s four edges to position the connection point, or onto another valid node to reconnect. Mouse and touch dragging are supported. Releasing saves one undoable change."
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-fcd022g",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-fcd022g",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Dropping on blank space, an invalid target, the opposite endpoint’s node, or an existing same-direction connection cancels the change. In automatic obstacle avoidance mode, a position that cannot avoid nodes or controls is also rejected. Connection points remain automatic until adjusted; adjusted positions follow the node as its text size or layout changes."
+				}
+			]
+		},
+		{
+			"ID": "20261001051950-ow14bv7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261001051950-ow14bv7",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In the bottom relation settings, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Restore automatic connection points"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to reset both connection points while keeping the manually adjusted intermediate path. Double-clicking a curve or path-segment handle restores the current shape’s default path and preserves the connection points. Labels, styles, and arrow direction are unchanged."
+				}
+			]
+		},
+		{
+			"ID": "20261001051950-ue75z7f",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261001051950-ue75z7f",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "With automatic obstacle avoidance, if a layout change blocks the saved manual path, the line temporarily uses an automatic path while retaining the specified connection points. If those connection points are also unavailable, it temporarily uses automatic connection points."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-87uvr34",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-87uvr34",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A notice identifies which setting cannot be used. Saved settings are retained and restored when the layout permits. Read-only views and exports use the same drawing rules without adjustment handles; read-only views also show fallback notices."
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-udolwsg",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024161816-udolwsg",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Canvas size"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261001015635-3w0f58c",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261001015635-3w0f58c",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Hover over the outer frame to reveal the small handles along the edges. Drag the handle at the center of the right edge to change width, the one at the center of the bottom edge to change height, or the rounded bottom-right handle to change both."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-c0l62ko",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-c0l62ko",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On touch devices, drag the handles directly. This changes the block size in the document, not the canvas zoom. Releasing saves one undoable change; press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Esc"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or cancel the touch gesture to restore the original size. The block menu’s width and height settings remain available."
+				}
+			]
+		},
+		{
+			"ID": "20261001015635-8tls0r0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261001015635-8tls0r0",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Resize handles are hidden in read-only, locked, and full-screen views. A mind map directly inside a super block has only the bottom height handle; use the super block’s column divider to change its width."
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-xo714c2",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024161816-xo714c2",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Summaries"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20260926151827-kkcg79g",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260926151827-kkcg79g",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Select one or more nodes, then click "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Summary"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the bottom node menu to create summaries immediately, without selecting again or confirming. Selecting nodes alone does not preview or create summaries. On desktop, drag on blank canvas or Ctrl/Command-click nodes; on touch screens, enable "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Multi-select"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the top toolbar, then tap nodes."
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-x08ucs7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-x08ucs7",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Consecutive selected siblings form one summary; separate ranges and different parents form separate summaries, without including unselected nodes. Selected ancestors take precedence over their descendants. Groups may contain a single node, and nested summaries are supported. Existing identical summaries are skipped; crossing ranges disable creation, with the reason available on the button."
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-t1o8rer",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-t1o8rer",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The bracket encloses the visible subtree and inner summaries. All groups are created in one undoable operation, then the first new summary is revealed and its text is focused for editing. Unavailable node actions are disabled. Esc on the canvas leaves multi-select mode."
+				}
+			]
+		},
+		{
+			"ID": "20260926151827-2f033n1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260926151827-2f033n1",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Double-click the summary text to edit it. Enter saves and Esc cancels. You can change its color or delete it using the bottom toolbar; Delete also removes the selected summary. These changes support undo and redo."
+				}
+			]
+		},
+		{
+			"ID": "20260926151827-z49ph4y",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260926151827-z49ph4y",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Converting to a list hides the summary but preserves its data; converting back restores it. Nodes inserted inside the range are included automatically. Removing or moving members out shrinks the range; one remaining member keeps the summary, while removing all members removes it. Summary text is an annotation, not an independently searchable or referenceable block."
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-c5yttu1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-c5yttu1",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "SiYuan-format HTML and PDF previews display summaries. Deleting an inner summary preserves the nodes and the outer summary. Nested configurations require a newer client; older clients preserve the configuration and display the source list instead of the mind map."
+				}
+			]
+		},
+		{
+			"ID": "20261128155719-9lzragf",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128155719-9lzragf",
+				"updated": "20261128155719"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Reference: programmatic diagrams and music"
+				}
+			],
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20210104091509-oihpzcz",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091509-oihpzcz",
-				"updated": "20261018213321"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -5904,10 +6167,10 @@
 		{
 			"ID": "20210104091509-fim1ztl",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091509-fim1ztl",
-				"updated": "20210415200957"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -5980,10 +6243,10 @@
 		{
 			"ID": "20210104091509-gjag91d",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091509-gjag91d",
-				"updated": "20210415200959"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -6050,10 +6313,10 @@
 		{
 			"ID": "20211221131201-rvtulhv",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211221131201-rvtulhv",
-				"updated": "20211221131239"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -6120,10 +6383,10 @@
 		{
 			"ID": "20211221131201-red5ubq",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211221131201-red5ubq",
-				"updated": "20211221131331"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -6190,10 +6453,10 @@
 		{
 			"ID": "20211221131201-extvbqp",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211221131201-extvbqp",
-				"updated": "20211221131304"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -6256,10 +6519,10 @@
 		{
 			"ID": "20211221131201-2w053g4",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211221131201-2w053g4",
-				"updated": "20211221131318"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -6326,10 +6589,10 @@
 		{
 			"ID": "20260820124102-zenumle",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260820124102-zenumle",
-				"updated": "20260820124102"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -6392,10 +6655,10 @@
 		{
 			"ID": "20260820124102-tidyen1",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260820124102-tidyen1",
-				"updated": "20260820124102"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -6477,10 +6740,10 @@
 		{
 			"ID": "20210104091509-hlh01sn",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091509-hlh01sn",
-				"updated": "20261016111305"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -6744,10 +7007,10 @@
 		{
 			"ID": "20210104091509-j6xq9xm",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091509-j6xq9xm",
-				"updated": "20260804235500"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -6841,10 +7104,10 @@
 		{
 			"ID": "20210104091509-p75cyqy",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091509-p75cyqy",
-				"updated": "20210415201008"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -6911,10 +7174,10 @@
 		{
 			"ID": "20210104091509-3e348ea",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091509-3e348ea",
-				"updated": "20251203220553"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -6987,10 +7250,10 @@
 		{
 			"ID": "20210201203412-n26xya3",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210201203412-n26xya3",
-				"updated": "20210415201012"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -7057,105 +7320,6 @@
 				{
 					"Type": "NodeText",
 					"Data": " for the syntax."
-				}
-			]
-		},
-		{
-			"ID": "20260928090424-08cios0",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260928090424-08cios0",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Automatic text direction"
-				}
-			]
-		},
-		{
-			"ID": "20260928090424-voiqqta",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260928090424-voiqqta",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "On desktop and mobile, enable "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Appearance"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Automatic text direction"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " below Right to Left (RTL). This option is off by default. Paragraphs and headings use their first strong directional character to choose RTL or LTR; numbers, punctuation, and emoji at the beginning do not decide the direction."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-sdzy54w",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-sdzy54w",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Manual block and inline directions take priority. Each list item, including nested items, independently follows the direction of its own first text block: checkboxes, bullets, numbers, and indentation move to the corresponding side. Manual list directions take priority. Table column order keeps its existing setting. Preview and HTML/PDF export also use automatic text direction."
-				}
-			]
-		},
-		{
-			"ID": "20261110200000-db26feb",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261110200000-db26feb",
-				"updated": "20261110200000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Editing colors"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261110200000-b9cb565",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261110200000-b9cb565",
-				"updated": "20261110200000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Color fields support three- or six-digit HEX (with or without #) and integer RGB values from 0 to 255. The original color and draft are shown separately. The system or browser provides graphical color selection; HEX/RGB inputs remain available when graphical selection is unavailable. Incomplete, invalid or composing input cannot be applied. Closing the native panel only updates the draft; use the SiYuan editor’s confirmation or cancellation to decide whether to apply it. Inline styles and database colors use their parent panel’s confirmation, and cancelling that panel discards its drafts. Background gradients and dynamic icons use a separate color editor, which opens as a bottom sheet on mobile. Use Confirm to apply the draft; Cancel or dismissing the sheet discards it. Existing quick color palettes still apply directly."
 				}
 			]
 		}

@@ -6,7 +6,7 @@ import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {compile, Logger} from "sass";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, createSourceFile, forEachChild, isMethodDeclaration, transpileModule} from "typescript";
 
 const browserCases = async (sources: Record<string, string>, css: string,
                             themeLabels: {language: string, labels: Record<string, string>}[]) => {
@@ -161,6 +161,50 @@ const browserCases = async (sources: Record<string, string>, css: string,
         menu.remove();
         menu.element.remove();
     };
+
+    Object.assign(window.siyuan.languages, {tag: "Tag", close: "Close", new: "New"});
+    Object.assign(window, {Lute: {UnEscapeHTMLStr: (value: string) => value}});
+    const {hasClosestByClassName} = load("protyle/util/hasClosest");
+    const tagTrigger = document.createElement("button");
+    document.body.append(tagTrigger);
+    for (const touch of [false, true]) {
+        mobile = touch;
+        const tagMenu = createMenu();
+        const tags: string[] = [];
+        const picker = new Function("toggleMenu", "Menu", "markMenuInnerScroll", "isMobile", "fetchPost",
+            "hasClosestByClassName", "upDownHint", "escapeHtml", sources[touch ? "mobileTagPicker" : "desktopTagPicker"])(
+            ({build}: {build: (menu: unknown, session: {show: (show: () => void) => void}) => void}) =>
+                build(undefined, {show: show => show()}), PluginMenu, markMenuInnerScroll, () => mobile,
+            (_url: string, {k}: {k: string}, callback: (result: unknown) => void) => {
+                queueMicrotask(() => callback({data: {k, tags: k ? [] : ["Existing"]}}));
+            }, hasClosestByClassName, () => {}, (value: string) => value);
+        picker.getTags = () => tags;
+        picker.addTags = (tag: string, _protyle: unknown, saved: () => void) => {
+            tags.push(tag);
+            saved();
+        };
+        picker.openTag({}, tagTrigger);
+        await settle();
+        const close = tagMenu.element.querySelector<HTMLButtonElement>('button[data-type="close"]');
+        check.equal(Boolean(close), touch, "only the mobile tag sheet has a Close button");
+        if (touch) {
+            check.equal(close.textContent, "Close");
+            check.ok(tagMenu.element.classList.contains("b3-menu--sheet"));
+            tagMenu.element.querySelector<HTMLElement>(".b3-list-item").click();
+            check.ok(tagMenu.element.querySelector(".b3-menu__checked"), "selected tags are marked with the sheet still open");
+            const search = tagMenu.element.querySelector("input");
+            search.value = "Unsubmitted";
+            search.dispatchEvent(new Event("input"));
+            await settle();
+            close.click();
+            await settle();
+            check.ok(tagMenu.element.classList.contains("fn__none"), "Close dismisses the sheet");
+            check.deepEqual(tags, ["Existing"], "closing does not submit text in the search field");
+        }
+        dispose(tagMenu);
+    }
+    tagTrigger.remove();
+    mobile = false;
 
     const {embedBreadcrumbMenu}: typeof import("../protyle/gutter/embedBreadcrumbMenu") = load("protyle/gutter/embedBreadcrumbMenu");
     Object.assign(window.siyuan.languages, {embedBlockBreadcrumb: "Breadcrumb", embedBlockBreadcrumbParentPath: "Parent path",
@@ -496,6 +540,15 @@ const browserCases = async (sources: Record<string, string>, css: string,
     await nativePointer("mouseDown", nativeX, nativeY);
     await nativePointer("mouseUp", nativeX, nativeY);
     check.equal(clicked, Number(nativeHit.textContent.trim().replace("Mouse item ", "")), "Native click selects the visible item");
+    const beforeSideways = followingItems.scrollTop;
+    for (let step = 1; step <= 8; step++) {
+        await nativePointer("mouseMove", nativeX + step * 3, nativeY + step);
+        await settle();
+    }
+    check.equal(followingItems.scrollTop, beforeSideways, "Moving sideways across an overflowing menu keeps its items stationary");
+    await nativePointer("mouseMove", nativeX + 24, nativeY + 30);
+    await settle();
+    check.ok(followingItems.scrollTop > beforeSideways, "Deliberate vertical movement resumes scrolling after moving sideways");
     dispose(following);
 
     const abovePointer = createMenu();
@@ -531,19 +584,78 @@ const browserCases = async (sources: Record<string, string>, css: string,
     mouseSubmenus.popup({x: 40, y: 40});
     await settle();
     const mouseParent = mouseSubmenus.element.lastElementChild.firstElementChild;
-    mouseParent.dispatchEvent(new MouseEvent("mouseover", {bubbles: true}));
+    const parentRect = mouseParent.getBoundingClientRect();
+    const parentX = parentRect.left + parentRect.width / 2;
+    const parentY = parentRect.top + parentRect.height / 2;
+    await nativePointer("mouseMove", parentX, parentY);
+    await settle();
     const mouseSubmenu = mouseParent.querySelector<HTMLElement>(".b3-menu__submenu");
     const mouseChildren = mouseSubmenu.lastElementChild as HTMLElement;
+    const mouseRootItems = mouseSubmenus.element.lastElementChild as HTMLElement;
+    const childX = mouseChildren.getBoundingClientRect().left + 16;
+    for (let step = 1; step <= 5; step++) {
+        await nativePointer("mouseMove", parentX + (childX - parentX) * step / 5, parentY + step);
+        await settle();
+    }
+    check.equal(mouseRootItems.scrollTop, 0, "Moving toward a hover submenu keeps its parent stationary");
+    check.ok(mouseChildren.contains(document.elementFromPoint(Math.round(childX), Math.round(parentY + 5))),
+        "The pointer can enter the open submenu");
     pointer(mouseChildren, .3);
     pointer(mouseChildren, .65);
     check.ok(mouseChildren.scrollTop > 0, "Submenus support movement across their own visible area");
-    const mouseRootItems = mouseSubmenus.element.lastElementChild as HTMLElement;
     check.equal(mouseRootItems.scrollTop, 0, "Moving within a submenu leaves its parent stationary");
     pointer(mouseRootItems, .3);
     pointer(mouseRootItems, .65);
     check.ok(mouseRootItems.scrollTop > 0);
     check.equal(mouseParent.classList.contains("b3-menu__item--show"), false, "Scrolling the parent closes its detached submenu");
     dispose(mouseSubmenus);
+
+    const clickMenu = createMenu();
+    addItems(clickMenu, 5);
+    clickMenu.addItem({
+        type: "readonly",
+        label: "Click to open",
+        click: opener => {
+            let submenu = opener.querySelector<HTMLElement>(":scope > .b3-menu__submenu");
+            if (!submenu) {
+                submenu = document.createElement("div");
+                submenu.className = "b3-menu__submenu";
+                submenu.innerHTML = '<div class="b3-menu__items"></div>';
+                for (let i = 0; i < 80; i++) {
+                    submenu.firstElementChild.append(new MenuItem({label: `Action ${i}`}, clickMenu).element);
+                }
+                opener.append(submenu);
+            }
+            if (opener.classList.toggle("b3-menu__item--show")) clickMenu.showSubMenu(submenu);
+            return true;
+        },
+    });
+    addItems(clickMenu, 60);
+    clickMenu.popup({x: 40, y: 40});
+    await settle();
+    const clickItems = clickMenu.element.lastElementChild as HTMLElement;
+    const clickOpener = clickItems.children[5] as HTMLElement;
+    const clickRect = clickOpener.getBoundingClientRect();
+    const clickX = clickRect.left + clickRect.width / 2;
+    const clickY = clickRect.top + clickRect.height / 2;
+    await nativePointer("mouseMove", clickX, clickY - 4);
+    await nativePointer("mouseDown", clickX, clickY - 4);
+    await nativePointer("mouseUp", clickX, clickY - 4);
+    await settle();
+    await nativePointer("mouseMove", clickX, clickY - 3);
+    await settle();
+    await nativePointer("mouseMove", clickX, clickY + 5);
+    await settle();
+    check.equal(clickItems.scrollTop, 0, "A submenu opened by clicking pauses its overflowing parent");
+    const clickChildren = clickOpener.querySelector<HTMLElement>(".b3-menu__items");
+    pointer(clickChildren, .3);
+    pointer(clickChildren, .65);
+    check.ok(clickChildren.scrollTop > 0, "The clicked submenu can still scroll independently");
+    clickOpener.click();
+    pointer(clickItems, .3);
+    pointer(clickItems, .65);
+    check.ok(clickItems.scrollTop > 0, "The parent scrolls again when the clicked submenu closes");
+    dispose(clickMenu);
 
     const lazyMouse = createMenu();
     for (let i = 0; i < 60; i++) {
@@ -815,7 +927,11 @@ const browserCases = async (sources: Record<string, string>, css: string,
     const {AgentSessionPanel} = load("layout/dock/agent/AgentSessionPanel");
     const trigger = document.createElement("button");
     document.body.append(trigger);
-    const sessions = new AgentSessionPanel(trigger, document.body, () => "", () => "Untitled", {onRename: async () => {}});
+    const deletedSessions: string[] = [];
+    const sessions = new AgentSessionPanel(trigger, document.body, () => "", () => "Untitled", {
+        onRename: async () => {},
+        onDelete: async (id: string) => { deletedSessions.push(id); },
+    });
     await sessions.render();
     const sessionRoot = document.querySelector<HTMLElement>(".agent-session-popup");
     sessionRoot.style.cssText = "position:fixed;left:40px;top:60px;width:300px";
@@ -842,13 +958,42 @@ const browserCases = async (sources: Record<string, string>, css: string,
     check.equal(sessionItems.scrollTop, renameScroll, "Renaming a session keeps the whole result list stationary");
     rename.blur();
     await settle();
-    const more = sessionItems.querySelector<HTMLElement>(".agent-session-more");
-    more.click();
+    const sessionRect = sessionItems.getBoundingClientRect();
+    const sessionX = sessionRect.left + sessionRect.width / 2;
+    const sessionY = sessionRect.top + sessionRect.height / 3;
+    await nativePointer("mouseMove", sessionX, sessionY);
+    await settle();
+    const more = document.elementFromPoint(sessionX, sessionY).closest(".b3-list-item")?.querySelector<HTMLElement>(".agent-session-more");
+    check.ok(more, "The session action is on a visible row");
+    const moreRect = more.getBoundingClientRect();
+    const moreX = moreRect.left + moreRect.width / 2;
+    const moreY = moreRect.top + moreRect.height / 2;
+    await nativePointer("mouseMove", moreX, moreY);
+    await nativePointer("mouseDown", moreX, moreY);
+    await nativePointer("mouseUp", moreX, moreY);
+    await settle();
     const sessionSubmenu = more.querySelector<HTMLElement>(".b3-menu__items");
     const beforeSubmenu = sessionItems.scrollTop;
+    await nativePointer("mouseMove", moreX - 1, moreY + 1);
+    await settle();
+    await nativePointer("mouseMove", moreX - 3, moreY + 9);
+    await settle();
+    check.equal(sessionItems.scrollTop, beforeSubmenu, "The session list stays stationary while approaching an open action submenu");
     pointer(sessionSubmenu, .3);
     pointer(sessionSubmenu, .7);
     check.equal(sessionItems.scrollTop, beforeSubmenu, "Session action submenus do not scroll their parent list");
+    const deleteRect = sessionSubmenu.querySelector('[data-action="delete"]').getBoundingClientRect();
+    const deleteX = deleteRect.left + deleteRect.width / 2;
+    const deleteY = deleteRect.top + deleteRect.height / 2;
+    await nativePointer("mouseMove", deleteX, deleteY);
+    await nativePointer("mouseDown", deleteX, deleteY);
+    await nativePointer("mouseUp", deleteX, deleteY);
+    await settle();
+    check.deepEqual(deletedSessions, [more.dataset.id], "Clicking the submenu acts on the original session");
+    const afterSubmenu = sessionItems.scrollTop;
+    pointer(sessionItems, .3);
+    pointer(sessionItems, .7);
+    check.notEqual(sessionItems.scrollTop, afterSubmenu, "The result list scrolls again when the action submenu closes");
     sessions.destroy();
     trigger.remove();
 
@@ -988,6 +1133,24 @@ test("menus adapt to layout changes and optional whole-menu mouse scrolling", {
         providerSource.indexOf("const showTestResult =")), {
         compilerOptions: {target: ScriptTarget.ES2021, module: ModuleKind.CommonJS},
     }).outputText;
+    const background = readFileSync(path.join(__dirname, "../protyle/header/Background.ts"), "utf8");
+    const {parse} = require("ifdef-loader/preprocessor");
+    for (const mobile of [false, true]) {
+        const source = createSourceFile("Background.ts", parse(background, {MOBILE: mobile, BROWSER: true}), ScriptTarget.Latest, true);
+        let openTag: string;
+        const findOpenTag = (node: import("typescript").Node) => {
+            if (isMethodDeclaration(node) && node.name.getText(source) === "openTag") {
+                openTag = node.getText(source);
+            }
+            forEachChild(node, findOpenTag);
+        };
+        findOpenTag(source);
+        assert.ok(openTag);
+        sources[mobile ? "mobileTagPicker" : "desktopTagPicker"] = transpileModule(
+            `class TagPicker {${openTag}} return new TagPicker();`, {
+                compilerOptions: {target: ScriptTarget.ES2021},
+            }).outputText;
+    }
     const css = ["component/_menu.scss", "component/_list.scss", "component/_text-field.scss", "util/_function.scss",
         "business/_av.scss", "business/_av-calendar.scss", "business/_ai_agent.scss", "pdf/_pdf.scss",
         "protyle/_mindmap-view.scss"].map(name =>

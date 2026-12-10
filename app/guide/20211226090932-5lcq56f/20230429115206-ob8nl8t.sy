@@ -7,7 +7,7 @@
 		"id": "20230429115206-ob8nl8t",
 		"title": "術語表",
 		"type": "doc",
-		"updated": "20261024163828"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -68,7 +68,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230429115345-lqayfnx",
-				"updated": "20261024163013"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -560,7 +560,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614111457-xqubcvr",
-				"updated": "20261024163013"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -574,7 +574,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260614111457-8yf6tx8",
-				"updated": "20261024163013"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -586,12 +586,12 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20260614111457-javkesq",
-						"updated": "20261024163013"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "虛擬引用是一種自動發現潛在參照關係的技術，無需使用者手動建立即可在文字中標識可能存在關聯的內容區塊。"
+							"Data": "如果筆記裡某個詞和已有區塊的命名、別名或引用文字相符，思源可以用虛線標出這個詞，提示你還有相關筆記可看。"
 						}
 					]
 				}
@@ -602,48 +602,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614111457-xntm6ad",
-				"updated": "20261024163013"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在思源中，虛擬引用基於內容區塊的命名、別名和錨文字進行自動探測，在編輯器中以虛線底線標識。滑鼠懸浮可預覽對應的內容區塊，點擊可轉換為正式的區塊引用。可在 "
+					"Data": "在桌面端，將滑鼠移到虛線上可預覽相符的區塊；在行動裝置上，點選即可開啟相符的區塊。設定方式請參閱"
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "編輯器"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "雙向連結"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226122814-r1rdpcx",
+					"TextMarkBlockRefSubtype": "d",
 					"TextMarkTextContent": "虛擬引用"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中開啟或關閉。"
+					"Data": "。"
 				}
 			]
 		},
@@ -653,7 +628,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230429115527-wfbg55f",
-				"updated": "20230429115527"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -668,7 +643,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429115527-yhcnfl4",
-				"updated": "20230429115527"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -682,7 +657,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429115527-mm605dn",
-				"updated": "20230429115611"
+				"updated": "20261128162031"
 			},
 			"Children": [
 				{
@@ -699,6 +674,10 @@
 				{
 					"Type": "NodeText",
 					"Data": "。建議普通用戶使用密碼短語生成，相同的密碼短語可在其他設備上生成相同的密鑰，以方便初始化資料同步。"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 這是資料倉庫的密鑰，不是加密筆記本的主密碼；兩類復原資料應分別保管。"
 				}
 			]
 		},
@@ -824,7 +803,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230429115527-imhpeay",
-				"updated": "20261024163828"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -897,7 +876,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429115527-oih6gdv",
-				"updated": "20230429115527"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -955,7 +934,7 @@
 			"HeadingLevel": 4,
 			"Properties": {
 				"id": "20230429115527-4qzwtni",
-				"updated": "20230429115527"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -969,12 +948,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429115527-0v1vlao",
-				"updated": "20230429115527"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "用於加載 PDF。"
+					"Data": "在這裡閱讀 PDF、加上標註，或將標註引用複製到筆記中。"
 				}
 			]
 		},
@@ -984,7 +963,7 @@
 			"HeadingLevel": 4,
 			"Properties": {
 				"id": "20230429115527-w2w1b9g",
-				"updated": "20230429115527"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -998,12 +977,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429115527-gkhm2ak",
-				"updated": "20230429115527"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "將搜索界面在分頁中打開，直接這樣用戶就可以同時使用其他分頁，不會被搜索窗口遮擋其他工作。"
+					"Data": "將搜尋結果留在一個分頁裡，切換到文件寫筆記，再切回來繼續尋找。"
 				}
 			]
 		},
@@ -1013,7 +992,7 @@
 			"HeadingLevel": 4,
 			"Properties": {
 				"id": "20230429115527-4jd4m98",
-				"updated": "20230429115527"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -1027,12 +1006,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429115527-aw8shk7",
-				"updated": "20230429115527"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "將間隔重複界面在分頁中打開。"
+					"Data": "在獨立分頁中複習閃卡。切到其他文件後，可以回到原來的複習進度。"
 				}
 			]
 		},
@@ -1289,7 +1268,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614111508-7otqkx3",
-				"updated": "20260614111508"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -1331,12 +1310,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614111508-sef3t3q",
-				"updated": "20260730184353"
+				"updated": "20261128162031"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在思源中，閃卡是基於內容區塊的間隔重複複習功能。可將內容區塊製作為閃卡，系統根據複習表現自動安排下次複習時間。"
+					"Data": "在思源中，可以從內容區塊製作閃卡，也可使用卡源和範本產生不同題型。系統依每張卡的評分安排下次複習；概念和首次製卡步驟見閃卡章節。"
 				}
 			]
 		},

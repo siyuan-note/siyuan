@@ -7,7 +7,7 @@
 		"id": "20240530101000-uxno1yp",
 		"title": "コンテンツブロックの参照",
 		"type": "doc",
-		"updated": "20261024164212"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -17,7 +17,7 @@
 			"Properties": {
 				"ID": "20240530101000-3mutq27",
 				"id": "20240530101000-ggy8jav",
-				"updated": "20261024164212"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -32,12 +32,26 @@
 			"Properties": {
 				"ID": "20240530101000-dfzn09m",
 				"id": "20240530101000-l17d6vk",
-				"updated": "20261024163828"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ブロック参照は既存の内容へのリンクで、同じノートを異なる文脈から利用できます。クリックできるアンカーテキストとして表示され、マウスカーソルを合わせると参照先のブロックをプレビューできます。エディター内のブロック参照やブロックリンクを開くと、折りたたまれた見出し自体、リスト項目、または表示されている先頭の段落には、文書全体の中で移動して前後の文脈を保ちます。上位ブロックの折りたたみによって隠れている参照先は、フォーカスモードで開きます。"
+					"Data": "たとえば、プロジェクト計画に議事録の決定事項への参照を挿入すると、いつでも元の文章に戻れます。クリックできる文字列をアンカーテキストと呼びます。デスクトップでは、そこにポインターを合わせると参照先をプレビューできます。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-0hca8ya",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-0hca8ya",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "折りたたんだ見出し、リスト項目、またはその表示中の先頭段落への参照をクリックすると、文書内のその位置に移動します。参照先が上位ブロックの折りたたみで隠れている場合は、参照先にフォーカスして表示します。"
 				}
 			]
 		},
@@ -46,7 +60,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163828-8mhlmac",
-				"updated": "20261024163828"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -61,12 +75,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024163828-rxliabj",
-				"updated": "20261024163828"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "エディタで "
+					"Data": "プロジェクト計画の引用したい位置に "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -75,16 +89,30 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を入力し、キーワードでブロックを検索します。上下の矢印キーで候補を選び、"
+					"Data": " と入力し、会議の決定事項に含まれる特徴的な語句を続けます。スマートフォンでは候補から決定事項が書かれた段落をタップします。キーボードでは上下の矢印キーで選び、"
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Enter"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で参照を挿入します。"
+					"Data": " を押して挿入します。"
+				}
+			]
+		},
+		{
+			"ID": "20261128142011-0ra8nlb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-0ra8nlb",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "挿入した参照はクリックできる文字として表示されます。開いて元のブロックへ移動できることを確認してください。参照はノートの複製を作るものではありません。まずここまで操作し、必要に応じて下記のアンカーテキストや補完規則を設定します。"
 				}
 			]
 		},
@@ -170,100 +198,11 @@
 			]
 		},
 		{
-			"ID": "20261024163828-9lzz6r7",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024163828-9lzz6r7",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "自動で閉じる括弧と補完"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261014130425-0xqno1c",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261014130425-0xqno1c",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "エディター"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "双方向リンク"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "[[ または 【【 を自動で閉じる"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で自動補完を有効にできます。初期状態では無効です。有効にすると、[[ または 【【 を入力した際にカーソルの後ろへ対応する ]] または 】】 が挿入されます。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-6vyazgj",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-6vyazgj",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "閉じ括弧を2回入力すると閉じ括弧を飛び越えて参照を確定します。Enter で候補を選択した場合も閉じ括弧が置き換えられます。空の [[]] または 【【】】 内で Backspace を押すと括弧全体が削除されます。"
-				}
-			]
-		},
-		{
-			"ID": "20261014130425-xs624bu",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261014130425-xs624bu",
-				"updated": "20261014223520"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "]] または 】】 で参照を確定する際は、タイトルが完全一致するドキュメント、大文字と小文字を区別せず一致するドキュメント、該当するデイリーノートの順に参照先を探します。該当するものがなければ、参照時の新規作成先として設定した場所にドキュメントを作成します。インラインコード、コードブロック、インライン数式では動作しません。入力メソッドの文字は確定後に処理され、入力メソッドが補完した閉じ括弧は保持されます。"
-				}
-			]
-		},
-		{
 			"ID": "20261123123905-urvdebh",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261123123905-urvdebh",
-				"updated": "20261123123905"
+				"updated": "20261128041434"
 			},
 			"Children": [
 				{
@@ -278,12 +217,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261123123905-mxv3173",
-				"updated": "20261123123905"
+				"updated": "20261128041434"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ブロック参照とデータベースの関連付けの確認に時間がかかる場合は、進行状況のダイアログで「キャンセル」を選ぶと、削除や切り取りを中止できます。"
+					"Data": "この確認は既定でオフです。参照されているブロックやデータベースにバインドされたブロックを削除または切り取る前に通知するには、エディタの設定で「削除または切り取り前にブロック参照を確認」をオンにします。ブロック参照とデータベースの関連付けの確認に時間がかかる場合は、進行状況のダイアログで「キャンセル」を選ぶと、削除や切り取りを中止できます。"
 				}
 			]
 		},
@@ -483,90 +422,6 @@
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20261022133332-0jxmx6d",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261022133332-0jxmx6d",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "データベースのフィールドでバックリンクを絞り込む"
-				}
-			]
-		},
-		{
-			"ID": "20261022133332-do55tkp",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022133332-do55tkp",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "バックリンクパネルまたは下部のバックリンクで "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "バックリンク元を絞り込む"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "データベースのフィールド"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を開き、参照元ブロックが登録されているデータベースを選択して、フィールド条件を組み合わせます。選択したデータベースにバインドされ、条件を満たす参照元のみが表示されます。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-bvzggba",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-bvzggba",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "フィールド条件を設定しない場合は、そのデータベースにバインドされた参照元がすべて表示されます。データベースの元のビューのフィルタやメンションは変更されません。デスクトップ版とモバイル版の両方で利用できます。"
-				}
-			]
-		},
-		{
-			"ID": "20261022133332-68vgkre",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022133332-68vgkre",
-				"updated": "20261022133332"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "データベースのメニューで "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "リセット"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を選択すると、データベースの条件だけを解除できます。他の参照元フィルタは保持されます。"
 				}
 			]
 		},
@@ -986,13 +841,201 @@
 			]
 		},
 		{
+			"ID": "20261128142011-bdb3cho",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142011-bdb3cho",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "参照の設定と構文"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261024163828-9lzz6r7",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163828-9lzz6r7",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "自動で閉じる括弧と補完"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261014130425-0xqno1c",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261014130425-0xqno1c",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "エディター"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "双方向リンク"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "[[ または 【【 を自動で閉じる"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で自動補完を有効にできます。初期状態では無効です。有効にすると、[[ または 【【 を入力した際にカーソルの後ろへ対応する ]] または 】】 が挿入されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-6vyazgj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-6vyazgj",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "閉じ括弧を2回入力すると閉じ括弧を飛び越えて参照を確定します。Enter で候補を選択した場合も閉じ括弧が置き換えられます。空の [[]] または 【【】】 内で Backspace を押すと括弧全体が削除されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261014130425-xs624bu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261014130425-xs624bu",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "]] または 】】 で参照を確定する際は、タイトルが完全一致するドキュメント、大文字と小文字を区別せず一致するドキュメント、該当するデイリーノートの順に参照先を探します。該当するものがなければ、参照時の新規作成先として設定した場所にドキュメントを作成します。インラインコード、コードブロック、インライン数式では動作しません。入力メソッドの文字は確定後に処理され、入力メソッドが補完した閉じ括弧は保持されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261022133332-0jxmx6d",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261022133332-0jxmx6d",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "データベースのフィールドでバックリンクを絞り込む"
+				}
+			]
+		},
+		{
+			"ID": "20261022133332-do55tkp",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022133332-do55tkp",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "バックリンクパネルまたは下部のバックリンクで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "バックリンク元を絞り込む"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "データベースのフィールド"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を開き、参照元ブロックが登録されているデータベースを選択して、フィールド条件を組み合わせます。選択したデータベースにバインドされ、条件を満たす参照元のみが表示されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-bvzggba",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-bvzggba",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "フィールド条件を設定しない場合は、そのデータベースにバインドされた参照元がすべて表示されます。データベースの元のビューのフィルタやメンションは変更されません。デスクトップ版とモバイル版の両方で利用できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261022133332-68vgkre",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022133332-68vgkre",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "データベースのメニューで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "リセット"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選択すると、データベースの条件だけを解除できます。他の参照元フィルタは保持されます。"
+				}
+			]
+		},
+		{
 			"ID": "20240530101000-ycwkmzo",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"ID": "20240530101000-mhi5yzq",
 				"id": "20240530101000-ycwkmzo",
-				"updated": "20261024163013"
+				"updated": "20261128142011"
 			},
 			"Children": [
 				{
@@ -1158,11 +1201,11 @@
 		{
 			"ID": "20240530101000-hczvgbx",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"ID": "20240530101000-jzo2uyn",
 				"id": "20240530101000-hczvgbx",
-				"updated": "20240530101000"
+				"updated": "20261128142011"
 			},
 			"Children": [
 				{

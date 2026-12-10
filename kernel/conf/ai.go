@@ -67,6 +67,7 @@ const MaxAgentSessionTimeout = 3600
 type Agent struct {
 	StreamingMarkdown   bool              `json:"streamingMarkdown"` // 智能体流式输出时渲染 Markdown
 	ModelID             string            `json:"modelId"`
+	BuiltinDefault      *BuiltinAIDefault `json:"builtinDefault,omitempty"`
 	SessionTimeout      int               `json:"sessionTimeout"`
 	StreamIdleTimeout   int               `json:"streamIdleTimeout"`
 	ConfirmTimeout      int               `json:"confirmTimeout"`
@@ -109,11 +110,30 @@ const (
 // are kept here (instead of on Model) to mirror Agent and to decouple scenario
 // behavior from the model registry. See https://github.com/siyuan-note/siyuan/issues/17797
 type Editing struct {
-	ModelID             string  `json:"modelId"`
-	ReasoningEffort     string  `json:"reasoningEffort"`
-	MaxHistoryMessages  int     `json:"maxHistoryMessages"`  // Max number of prior turns kept as context
-	Temperature         float64 `json:"temperature"`         // Alignment with Agent.Temperature
-	MaxCompletionTokens int     `json:"maxCompletionTokens"` // Alignment with Agent.MaxCompletionTokens
+	ModelID             string            `json:"modelId"`
+	BuiltinDefault      *BuiltinAIDefault `json:"builtinDefault,omitempty"`
+	ReasoningEffort     string            `json:"reasoningEffort"`
+	MaxHistoryMessages  int               `json:"maxHistoryMessages"`  // Max number of prior turns kept as context
+	Temperature         float64           `json:"temperature"`         // Alignment with Agent.Temperature
+	MaxCompletionTokens int               `json:"maxCompletionTokens"` // Alignment with Agent.MaxCompletionTokens
+}
+
+// BuiltinAIDefault 保存当前工作空间主动选择的按量付费模型，不提供发送授权。
+type BuiltinAIDefault struct {
+	ModelID       string `json:"modelId"`
+	UserID        string `json:"userId"`
+	CloudRegion   int    `json:"cloudRegion"`
+	WorkspaceDir  string `json:"workspaceDir"`
+	DeviceID      string `json:"deviceId"`
+	StatusVersion uint64 `json:"statusVersion"`
+}
+
+func normalizeBuiltinAIDefault(value *BuiltinAIDefault) *BuiltinAIDefault {
+	if value == nil || value.ModelID != builtinDeepSeekModelID || value.CloudRegion != 0 ||
+		value.UserID == "" || value.WorkspaceDir == "" || value.DeviceID == "" {
+		return nil
+	}
+	return value
 }
 
 func IsAIReasoningEffort(value string) bool {
@@ -751,6 +771,7 @@ func (ai *AI) Normalize() {
 		ai.Agent.MaxCompletionTokens = max(0, ai.Agent.MaxCompletionTokens)
 	}
 	ai.pruneOrphanedMCPCapabilityPolicies()
+	ai.Agent.BuiltinDefault = normalizeBuiltinAIDefault(ai.Agent.BuiltinDefault)
 	if ai.Editing == nil {
 		ai.Editing = defaultEditing()
 	} else {
@@ -771,6 +792,7 @@ func (ai *AI) Normalize() {
 			ai.Editing.MaxHistoryMessages = 64
 		}
 	}
+	ai.Editing.BuiltinDefault = normalizeBuiltinAIDefault(ai.Editing.BuiltinDefault)
 	if ai.ImageGeneration == nil {
 		ai.ImageGeneration = defaultImageGeneration()
 	}

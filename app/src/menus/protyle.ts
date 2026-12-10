@@ -1,3 +1,4 @@
+import {canCreateFlashcardFromImage, createFlashcardFromImage} from "../card/flashcardV2ImageEntry";
 import {createImageOCRMenu} from "./imageOCRMenu";
 import {toggleMenu, IMenuSession} from "./menuToggle";
 import {escapeHtmlTextAndAttr} from "../util/escape";
@@ -14,6 +15,7 @@ import {
 } from "../protyle/util/hasClosest";
 import {MenuItem} from "./Menu";
 import {getTableCellVerticalAlignmentMenus, setTableCellStyle} from "../protyle/util/tableControl";
+import {createTableHeightMenu} from "../protyle/util/tableHeight";
 import {focusBlock, focusByOffset, focusByWbr, getEditorRange, selectAll} from "../protyle/util/selection";
 import {focusByRange} from "../protyle/util/selectionOffsets";
 import {getViewFoldOccurrenceID, hasViewFoldContext, setViewFoldTransient} from "../protyle/util/viewFold";
@@ -1593,6 +1595,14 @@ export const imgMenu = (protyle: IProtyle, range: Range, assetElement: HTMLEleme
         getMediaAssetExportItems(dataSrc).forEach(item => window.siyuan.menus.menu.append(new MenuItem(item).element));
         window.siyuan.menus.menu.append(new MenuItem(writeAssetToClipboard(dataSrc)).element);
     }
+    if (!protyle.disabled && canCreateFlashcardFromImage(imgElement)) {
+        window.siyuan.menus.menu.append(new MenuItem({
+            id: "flashcardImageOcclusion",
+            icon: "iconRiffCard",
+            label: window.siyuan.languages.flashcardImageOcclusion,
+            click: () => createFlashcardFromImage(imgElement),
+        }).element);
+    }
     window.siyuan.menus.menu.append(new MenuItem({
         id: "copyAsPNG",
         label: window.siyuan.languages.copyAsPNG,
@@ -1621,12 +1631,16 @@ export const imgMenu = (protyle: IProtyle, range: Range, assetElement: HTMLEleme
     window.siyuan.menus.menu.element.setAttribute("data-from", popoverElement ? popoverElement.dataset.level + "popover" : "app");
     if (!protyle.disabled) {
         const textElements = window.siyuan.menus.menu.element.querySelectorAll("textarea");
+        const initialValues = [textElements[0].value, textElements[1].value, textElements[2].value];
         if (textElements[0].value) {
             textElements[1].select();
         } else {
             textElements[0].select();
         }
         window.siyuan.menus.menu.removeCB = async () => {
+            if (initialValues.every((value, index) => value === textElements[index].value)) {
+                return;
+            }
             const newSrc = textElements[0].value;
             if (src !== newSrc && newSrc.startsWith("data:image/")) {
                 let base64Src: Array<string | undefined>;
@@ -2393,6 +2407,7 @@ export const tableMenu = (protyle: IProtyle, nodeElement: Element, cellElement: 
     const otherMenus: IMenu[] = [];
     const colIndex = getColIndex(cellElement);
     const tableElement = nodeElement.querySelector("table");
+    const fitWidth = nodeElement.getAttribute(Constants.CUSTOM_SY_TABLE_FIT_WIDTH) === "true";
     if (cellElement.rowSpan > 1 || cellElement.colSpan > 1) {
         otherMenus.push({
             id: "cancelMerged",
@@ -2416,7 +2431,7 @@ export const tableMenu = (protyle: IProtyle, nodeElement: Element, cellElement: 
         otherMenus.push({
             id: "useDefaultWidth",
             label: window.siyuan.languages.useDefaultWidth,
-            disabled: isDefaultTableColumnWidth(thMatchElement.style.width, thMatchElement.style.minWidth),
+            disabled: fitWidth || isDefaultTableColumnWidth(thMatchElement.style.width, thMatchElement.style.minWidth),
             click: () => {
                 const html = nodeElement.outerHTML;
                 thMatchElement.style.width = "";
@@ -2430,7 +2445,7 @@ export const tableMenu = (protyle: IProtyle, nodeElement: Element, cellElement: 
             id: "distributeAllColWidths",
             icon: "iconScale",
             label: window.siyuan.languages.distributeAllColWidths,
-            disabled: columns.length < 2,
+            disabled: fitWidth || columns.length < 2,
             click: () => {
                 const html = nodeElement.outerHTML;
                 const width = getDistributedTableColumnWidth(columns.map(column =>
@@ -2445,7 +2460,7 @@ export const tableMenu = (protyle: IProtyle, nodeElement: Element, cellElement: 
         otherMenus.push({
             id: "useDefaultWidthForAllColumns",
             label: window.siyuan.languages.useDefaultWidthForAllColumns,
-            disabled: columns.length === 0 || columns.every(column =>
+            disabled: fitWidth || columns.length === 0 || columns.every(column =>
                 isDefaultTableColumnWidth(column.style.width, column.style.minWidth)),
             click: () => {
                 const html = nodeElement.outerHTML;
@@ -2456,6 +2471,33 @@ export const tableMenu = (protyle: IProtyle, nodeElement: Element, cellElement: 
                 updateTransaction(protyle, nodeElement, html);
             }
         });
+    }
+    otherMenus.push({
+        id: "tableFitWidth",
+        label: window.siyuan.languages.tableFitWidth,
+        checked: fitWidth,
+        click: () => {
+            const id = nodeElement.getAttribute("data-node-id");
+            if (!id || !nodeElement.isConnected || protyle.disabled) {
+                return;
+            }
+            const name = Constants.CUSTOM_SY_TABLE_FIT_WIDTH;
+            const prior = nodeElement.getAttribute(name) || "";
+            const next = prior === "true" ? "" : "true";
+            if (next) {
+                nodeElement.setAttribute(name, next);
+            } else {
+                nodeElement.removeAttribute(name);
+            }
+            transaction(protyle, [{action: "setAttrs", id, data: JSON.stringify({[name]: next})}],
+                [{action: "setAttrs", id, data: JSON.stringify({[name]: prior})}]);
+        }
+    });
+    if (!alignWholeTable) {
+        const height = createTableHeightMenu(protyle, [nodeElement]);
+        if (height) {
+            otherMenus.push({...height, id: "tableHeight"});
+        }
     }
     const isPinHead = nodeElement.getAttribute("custom-pinthead");
     otherMenus.push({

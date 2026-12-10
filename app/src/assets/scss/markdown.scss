@@ -45,6 +45,22 @@ button {
   display: none;
 }
 
+.markdown-editor .language-mermaid[hidden],
+.markdown-editor .language-graphviz[hidden] {
+  display: none;
+}
+
+.markdown-diagram {
+  display: block;
+  white-space: normal;
+
+  &::part(image) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+}
+
 .markdown-app {
   -webkit-tap-highlight-color: var(--b3-list-hover);
   height: 100%;

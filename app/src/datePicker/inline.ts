@@ -1,5 +1,5 @@
-import {createDateField} from "./field";
-import {IDateConstraints, isDatePickerType, normalizeTimeDraft, validateDateValue} from "./model";
+import {bindDateSegments, commitTimeInput, createDateField, getDateInputDraft, getTimeInputValue, setDateInputDraft} from "./field";
+import {IDateConstraints, isDatePickerType, validateDateValue} from "./model";
 
 interface IInlineDateState {
     value: string;
@@ -30,12 +30,14 @@ const getDateTimeDraft = (value: string, normalizeDate?: (value: string) => stri
 };
 const readInlineDateValue = (input: HTMLInputElement, normalizeDate?: (value: string) => string) => {
     const type = getInlineDateType(input);
-    if (type === "date") { return normalizeDate?.(input.value) ?? input.value; }
-    if (type !== "datetime-local") { return input.value; }
-    const value = getDateTimeDraft(input.value, normalizeDate);
+    const draft = getDateInputDraft(input);
+    if (type === "date") { return normalizeDate?.(draft) ?? draft; }
+    if (type !== "datetime-local") { return draft; }
+    const value = getDateTimeDraft(draft, normalizeDate);
     const split = splitInputs.get(input);
     if (!split || value.includes("T")) { return value; }
-    return value || split.time.value ? `${value}T${normalizeTimeDraft(split.time.value)}` : "";
+    const time = getTimeInputValue(split.time);
+    return value || time ? `${value}T${time}` : "";
 };
 export const getInlineDateValue = (input: HTMLInputElement) =>
     readInlineDateValue(input, dateDraftNormalizers.get(input));
@@ -48,20 +50,20 @@ export const setInlineDateValue = (input: HTMLInputElement, value: string) => {
         const date = separator < 0 ? normalized : normalized.substring(0, separator);
         const time = separator < 0 ? "" : normalized.substring(separator + 1);
         for (const [target, draft] of [[input, date], [split.time, time]] as const) {
-            if (target.value === draft) { continue; }
+            if (getDateInputDraft(target) === draft) { continue; }
             const selection = target.ownerDocument.activeElement === target ?
                 [target.selectionStart, target.selectionEnd, target.selectionDirection] as const : undefined;
-            target.value = draft;
+            setDateInputDraft(target, draft);
             if (selection) { target.setSelectionRange(...selection); }
         }
         return;
     }
     const display = type === "datetime-local" && validateDateValue(normalized, {type, step: "any"}) === "valid" ?
         normalized.replace("T", " ") : value;
-    if (input.value === display) { return; }
+    if (getDateInputDraft(input) === display) { return; }
     const selection = input.type === "text" && input.ownerDocument.activeElement === input ?
         [input.selectionStart, input.selectionEnd, input.selectionDirection] as const : undefined;
-    input.value = display;
+    setDateInputDraft(input, display);
     if (selection) { input.setSelectionRange(...selection); }
 };
 export const validateInlineDateInput = (input: HTMLInputElement, message = input.ownerDocument.defaultView.siyuan?.languages.invalid || "Invalid") => {
@@ -131,7 +133,7 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
             let value = field.commit();
             if (value !== undefined) {
                 const split = splitInputs.get(input);
-                if (split && kind === "select") { value = `${value.split("T")[0]}T${split.time.value}`; }
+                if (split && kind === "select") { value = `${value.split("T")[0]}T${getDateInputDraft(split.time)}`; }
                 writing = true;
                 const changed = getInlineDateValue(input) !== value;
                 setInlineDateValue(input, value);
@@ -226,11 +228,12 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
             element.append(dateField, timeField);
             splitInputs.set(input, {time, element});
             setInlineDateValue(input, value);
+            const releaseTimeSegments = bindDateSegments(time, true, () => input);
             const reportDescriptor = Object.getOwnPropertyDescriptor(input, "reportValidity");
             const reportValidity = input.reportValidity.bind(input);
             Object.defineProperty(input, "reportValidity", {configurable: true, value: () =>
-                validateDateValue(options.normalizeDateDraft?.(input.value) ?? input.value, {type: "date"}) === "valid" &&
-                    input.value && !time.validity.valid ?
+                validateDateValue(options.normalizeDateDraft?.(getDateInputDraft(input)) ?? getDateInputDraft(input), {type: "date"}) === "valid" &&
+                    getDateInputDraft(input) && !time.validity.valid ?
                     time.reportValidity() : reportValidity()});
             let forwarding = false;
             let changed = false;
@@ -265,14 +268,15 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
             };
             const onLeave = (event: FocusEvent) => {
                 if (element.contains(event.relatedTarget as Node) || !changed) { return; }
-                if (!composing.has(input)) { time.value = normalizeTimeDraft(time.value); }
+                if (!composing.has(input)) { commitTimeInput(time); }
                 changed = false;
                 forward("change");
             };
             const onFocus = () => activate(input);
             const onKey = (event: KeyboardEvent) => {
                 event.stopPropagation();
-                if (event.key === "Tab") { return; }
+                if (event.defaultPrevented || event.key !== "Enter" && event.key !== "Escape" &&
+                    !(event.altKey && event.key === "ArrowDown")) { return; }
                 const forwarded = new view.KeyboardEvent("keydown", {key: event.key, code: event.code,
                     altKey: event.altKey, ctrlKey: event.ctrlKey, shiftKey: event.shiftKey,
                     metaKey: event.metaKey, isComposing: event.isComposing, bubbles: true, cancelable: true});
@@ -292,6 +296,7 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
             time.addEventListener("compositionend", onComposition);
             splitReleases.set(input, () => {
                 const value = readInlineDateValue(input);
+                releaseTimeSegments();
                 if (input.parentElement === dateField) { element.replaceWith(input); }
                 else { element.remove(); }
                 splitInputs.delete(input);
@@ -353,7 +358,7 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
             }
             if (event.key === "Enter") {
                 const time = splitInputs.get(input)?.time;
-                if (time) { time.value = normalizeTimeDraft(time.value); }
+                if (time) { commitTimeInput(time); }
                 validateInput(input);
             }
             if (event.key === " " && getInlineDateType(input) !== "datetime-local" || event.altKey && event.key === "ArrowDown") {
@@ -367,7 +372,7 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
                 (!field || event.type !== "change" || getInlineDateValue(input) !== renderedValue)) { render(); }
             const part = editingParts.get(input);
             editingParts.delete(input);
-            options.onChange?.(input, {value: getInlineDateValue(input), draft: input.value, valid,
+            options.onChange?.(input, {value: getInlineDateValue(input), draft: getDateInputDraft(input), valid,
                 kind: event.type === "change" ? "change" : "input", part});
         };
         const startComposition = () => { composing.add(input); composingInputs.add(input); validateInput(input); };
@@ -382,7 +387,10 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
         input.addEventListener("change", change, true);
         input.addEventListener("compositionstart", startComposition);
         input.addEventListener("compositionend", endComposition);
+        const releaseSegments = getInlineDateType(input) === "time" ? undefined :
+            bindDateSegments(input, false, () => splitInputs.get(input)?.time);
         releases.push(() => {
+            releaseSegments?.();
             input.removeEventListener("focus", focus);
             input.removeEventListener("keydown", key, true);
             input.removeEventListener("input", change, true);

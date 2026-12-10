@@ -7,7 +7,7 @@
 		"id": "20240530101000-bpj42r0",
 		"title": "テーマ",
 		"type": "doc",
-		"updated": "20261107142118"
+		"updated": "20261128154408"
 	},
 	"Children": [
 		{
@@ -17,7 +17,7 @@
 			"Properties": {
 				"ID": "20240530101000-xm2cpmo",
 				"id": "20240530101000-51zq99v",
-				"updated": "20240530101000"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -32,12 +32,12 @@
 			"Properties": {
 				"ID": "20240530101000-avi2g75",
 				"id": "20240530101000-vayts14",
-				"updated": "20240530101000"
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "テーマをカスタマイズするには以下の 2 つの方法があります:"
+					"Data": "外観を変えるには、まずテーマパックをインストールして選択します。スタイルを少し調整する場合は CSS スニペットを使います。JS スニペットはアプリの動作を変えるため、無効化と復元についての説明も確認してください。"
 				}
 			]
 		},
@@ -48,9 +48,39 @@
 			"Properties": {
 				"ID": "20240530101000-2h7ryur",
 				"id": "20240530101000-h8x7nw4",
-				"updated": "20240530101000"
+				"updated": "20261128154408"
 			},
 			"Children": [
+				{
+					"ID": "20240530101000-5smkcju",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"ID": "20240530101000-oktfnzy",
+						"id": "20240530101000-5smkcju",
+						"updated": "20261128154408"
+					},
+					"Children": [
+						{
+							"ID": "20240530101000-dkjn83n",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"ID": "20240530101000-rzmftj0",
+								"id": "20240530101000-dkjn83n",
+								"updated": "20240530101000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "テーマパック"
+								}
+							]
+						}
+					]
+				},
 				{
 					"ID": "20240530101000-n9fv2ir",
 					"Type": "NodeListItem",
@@ -80,36 +110,521 @@
 							]
 						}
 					]
-				},
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-e1rqa5t",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"ID": "20240530101000-75geurh",
+				"id": "20240530101000-e1rqa5t",
+				"updated": "20261128154408"
+			},
+			"Children": [
 				{
-					"ID": "20240530101000-5smkcju",
+					"Type": "NodeText",
+					"Data": "テーマパック"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-pn8rlmc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-1c2bszz",
+				"id": "20240530101000-pn8rlmc",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "テーマパックはコミュニティマーケットプレイスからダウンロードするか手動でインストールできます。"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-foh7a5f",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"ID": "20240530101000-pj2qt5j",
+				"id": "20240530101000-foh7a5f",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "コミュニティマーケットプレイス"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-c64pear",
+			"Type": "NodeList",
+			"ListData": {
+				"Tight": true,
+				"BulletChar": 42,
+				"Padding": 2,
+				"Marker": "Kg==",
+				"Num": -1
+			},
+			"Properties": {
+				"ID": "20240530101000-4lh6wae",
+				"id": "20240530101000-c64pear",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"ID": "20240530101000-awu4146",
 					"Type": "NodeListItem",
+					"Data": "*",
 					"ListData": {
+						"Tight": true,
 						"BulletChar": 42,
-						"Marker": "Kg=="
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
 					},
 					"Properties": {
-						"ID": "20240530101000-oktfnzy",
-						"id": "20240530101000-5smkcju",
+						"ID": "20240530101000-oc2opvc",
+						"id": "20240530101000-awu4146",
+						"updated": "20261016202856"
+					},
+					"Children": [
+						{
+							"ID": "20240530101000-41iytpk",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"ID": "20240530101000-26noejm",
+								"id": "20240530101000-41iytpk",
+								"updated": "20261016202856"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "設定"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "マーケットプレイス"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "テーマ"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " から、コミュニティの開発者が作成したテーマを閲覧できます"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20240530101000-wpk42ta",
+					"Type": "NodeListItem",
+					"Data": "*",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"ID": "20240530101000-19tg0sd",
+						"id": "20240530101000-wpk42ta",
 						"updated": "20240530101000"
 					},
 					"Children": [
 						{
-							"ID": "20240530101000-dkjn83n",
+							"ID": "20240530101000-j4ljkpp",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"ID": "20240530101000-rzmftj0",
-								"id": "20240530101000-dkjn83n",
+								"ID": "20240530101000-ds5unj8",
+								"id": "20240530101000-j4ljkpp",
 								"updated": "20240530101000"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "テーマパック"
+									"Data": "必要なテーマを選択してインストールやアップデートができます"
 								}
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-kgw7de9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128154110-kgw7de9",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "インストール後、 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "スタイル"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "テーマ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " でテーマを選び、画面の色やスタイルを確認します。手動インストールや開発の手順は必要な場合だけ参照してください。"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-ei4f29x",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"ID": "20240530101000-1gm1l6d",
+				"id": "20240530101000-ei4f29x",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "手動インストール"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-yenj3fj",
+			"Type": "NodeList",
+			"ListData": {
+				"Typ": 1,
+				"Tight": true,
+				"Start": 1,
+				"Delimiter": 46,
+				"Padding": 3,
+				"Marker": "MQ==",
+				"Num": 1
+			},
+			"Properties": {
+				"ID": "20240530101000-p5bs87t",
+				"id": "20240530101000-yenj3fj",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"ID": "20240530101000-d90e3o2",
+					"Type": "NodeListItem",
+					"Data": "1",
+					"ListData": {
+						"Typ": 1,
+						"Tight": true,
+						"Start": 1,
+						"Delimiter": 46,
+						"Padding": 3,
+						"Marker": "MQ==",
+						"Num": 1
+					},
+					"Properties": {
+						"ID": "20240530101000-4n532py",
+						"id": "20240530101000-d90e3o2",
+						"updated": "20240530101000"
+					},
+					"Children": [
+						{
+							"ID": "20240530101000-cwi184w",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"ID": "20240530101000-69gshp3",
+								"id": "20240530101000-cwi184w",
+								"updated": "20240530101000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "テーマを入手して解凍します"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20240530101000-2fp34g8",
+					"Type": "NodeListItem",
+					"Data": "2",
+					"ListData": {
+						"Typ": 1,
+						"Tight": true,
+						"Start": 2,
+						"Delimiter": 46,
+						"Padding": 3,
+						"Marker": "Mg==",
+						"Num": 2
+					},
+					"Properties": {
+						"ID": "20240530101000-ybolo9o",
+						"id": "20240530101000-2fp34g8",
+						"updated": "20261024163013"
+					},
+					"Children": [
+						{
+							"ID": "20240530101000-n82uhqw",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"ID": "20240530101000-7lu4j3i",
+								"id": "20240530101000-n82uhqw",
+								"updated": "20261024163013"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": ""
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "設定"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "スタイル"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "テーマ"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "テーマフォルダを開く"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " を選択します"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20240530101000-ti8mah6",
+					"Type": "NodeListItem",
+					"Data": "3",
+					"ListData": {
+						"Typ": 1,
+						"Tight": true,
+						"Start": 3,
+						"Delimiter": 46,
+						"Padding": 3,
+						"Marker": "Mw==",
+						"Num": 3
+					},
+					"Properties": {
+						"ID": "20240530101000-qnlxak8",
+						"id": "20240530101000-ti8mah6",
+						"updated": "20240530101000"
+					},
+					"Children": [
+						{
+							"ID": "20240530101000-guamjxp",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"ID": "20240530101000-ylbw1s6",
+								"id": "20240530101000-guamjxp",
+								"updated": "20240530101000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "このフォルダにテーマをコピーします"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20240530101000-s7kf4bl",
+					"Type": "NodeListItem",
+					"Data": "4",
+					"ListData": {
+						"Typ": 1,
+						"Tight": true,
+						"Start": 4,
+						"Delimiter": 46,
+						"Padding": 3,
+						"Marker": "NA==",
+						"Num": 4
+					},
+					"Properties": {
+						"ID": "20240530101000-p0arthv",
+						"id": "20240530101000-s7kf4bl",
+						"updated": "20261024163013"
+					},
+					"Children": [
+						{
+							"ID": "20240530101000-96amlnm",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"ID": "20240530101000-rkjqmwo",
+								"id": "20240530101000-96amlnm",
+								"updated": "20261024163013"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "SiYuan を再起動し、"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "設定"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "スタイル"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "テーマ"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " からインストールしたテーマを選択します"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-gg0kaqr",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128154110-gg0kaqr",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "参考：マーケットプレイスの絞り込みと並べ替え"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261107023948-l706i82",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261107023948-l706i82",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "オンラインのプラグイン、テーマ、アイコン、テンプレート、ウィジェット一覧では、検索欄の左にあるフィルターアイコンをクリックしてメニューを開き、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "新しいアプリバージョンが必要なパッケージを非表示"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " と "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "プラットフォームに非対応のパッケージを非表示"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を個別に、または同時に有効にできます。どちらも初期状態では無効で、選択はパッケージの種類ごとに保存されます。ダウンロード済み一覧と更新一覧には影響しません。"
+				}
+			]
+		},
+		{
+			"ID": "20261107023948-5adgukx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261107023948-5adgukx",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "公開日時 (新しい順)"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " または "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "公開日時 (古い順)"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選ぶと、マーケットプレイスに記録された初回掲載日時で並べ替えられます。日時が欠けているか無効なパッケージは末尾に表示されます。"
 				}
 			]
 		},
@@ -120,7 +635,7 @@
 			"Properties": {
 				"ID": "20240530101000-qlk99nz",
 				"id": "20240530101000-jscq707",
-				"updated": "20261024162311"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -128,21 +643,6 @@
 					"Data": "コードスニペット"
 				}
 			]
-		},
-		{
-			"ID": "20261024162311-ebyrbt6",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024162311-ebyrbt6",
-				"updated": "20261024162311"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "種類と管理"
-				}
-			],
-			"HeadingLevel": 3
 		},
 		{
 			"ID": "20260614110343-mwu2dgv",
@@ -236,231 +736,11 @@
 			]
 		},
 		{
-			"ID": "20261103081326-e5d1163",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261103081326-e5d1163",
-				"updated": "20261103081326"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "モバイルで変更済みのコードスニペットを閉じると、保存の確認が表示されます。確認すると変更を保存し、キャンセルすると変更を破棄してエディターを閉じます。確認画面で戻る操作、下方向へのスワイプ、または画面の外側のタップを行うと、確認だけが閉じ、下書きを保持して編集を続けられます。保存に失敗した場合も、下書きを保持して再試行できます。"
-				}
-			]
-		},
-		{
-			"ID": "20260614110343-8aisjsu",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614110343-8aisjsu",
-				"updated": "20260614110343"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "スニペット管理："
-				}
-			]
-		},
-		{
-			"ID": "20260614110343-lw1ds54",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260614110343-lw1ds54",
-				"updated": "20260614110343"
-			},
-			"Children": [
-				{
-					"ID": "20260614110343-7y7pdjp",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614110343-7y7pdjp",
-						"updated": "20260614110343"
-					},
-					"Children": [
-						{
-							"ID": "20260614110343-w70lyzh",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614110343-w70lyzh",
-								"updated": "20260614110343"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "新規スニペット"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：対応するタブでプラスボタンをクリックして新規スニペットを追加"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614110343-9ffxu3j",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614110343-9ffxu3j",
-						"updated": "20260614110343"
-					},
-					"Children": [
-						{
-							"ID": "20260614110343-1nmk4kg",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614110343-1nmk4kg",
-								"updated": "20260614110343"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "編集/削除"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：スニペットパネルで内容を直接編集またはスニペット全体を削除"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614110343-1k00pyg",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614110343-1k00pyg",
-						"updated": "20260614110343"
-					},
-					"Children": [
-						{
-							"ID": "20260614110343-hebgx23",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614110343-hebgx23",
-								"updated": "20260614110343"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "個別トグル"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：各スニペットは個別に有効/無効を切り替え可能"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614110343-lu5y5x9",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614110343-lu5y5x9",
-						"updated": "20260614110343"
-					},
-					"Children": [
-						{
-							"ID": "20260614110343-d8kgwt1",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614110343-d8kgwt1",
-								"updated": "20260614110343"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "グローバルトグル"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：タブの上部にCSSとJSのグローバルトグルがあり、オフにするとそのタイプのすべてのスニペットが無効になります"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614110343-p8dxftu",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614110343-p8dxftu",
-						"updated": "20260614110343"
-					},
-					"Children": [
-						{
-							"ID": "20260614110343-3vycuuq",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614110343-3vycuuq",
-								"updated": "20260614110343"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "検索"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：スニペット名や内容で検索可能"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-e1rqa5t",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-75geurh",
-				"id": "20240530101000-e1rqa5t",
-				"updated": "20261107023948"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "テーマパック"
-				}
-			]
-		},
-		{
 			"ID": "20261024162311-zujc9ex",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024162311-zujc9ex",
-				"updated": "20261024163429"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -478,7 +758,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024162311-jtlcdws",
-				"updated": "20261024162311"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -496,7 +776,7 @@
 			},
 			"Properties": {
 				"id": "20240530101000-xcqie6f",
-				"updated": "20261024160716"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -724,441 +1004,217 @@
 			]
 		},
 		{
-			"ID": "20240530101000-pn8rlmc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-1c2bszz",
-				"id": "20240530101000-pn8rlmc",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "テーマパックはコミュニティマーケットプレイスからダウンロードするか手動でインストールできます。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-foh7a5f",
+			"ID": "20261024162311-ebyrbt6",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
 			"Properties": {
-				"ID": "20240530101000-pj2qt5j",
-				"id": "20240530101000-foh7a5f",
-				"updated": "20261107142118"
+				"id": "20261024162311-ebyrbt6",
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "コミュニティマーケットプレイス"
+					"Data": "種類と管理"
 				}
-			]
+			],
+			"HeadingLevel": 3
 		},
 		{
-			"ID": "20240530101000-c64pear",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 42,
-				"Padding": 2,
-				"Marker": "Kg==",
-				"Num": -1
-			},
-			"Properties": {
-				"ID": "20240530101000-4lh6wae",
-				"id": "20240530101000-c64pear",
-				"updated": "20261016202856"
-			},
-			"Children": [
-				{
-					"ID": "20240530101000-awu4146",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"ID": "20240530101000-oc2opvc",
-						"id": "20240530101000-awu4146",
-						"updated": "20261016202856"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-41iytpk",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-26noejm",
-								"id": "20240530101000-41iytpk",
-								"updated": "20261016202856"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "設定"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "マーケットプレイス"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "テーマ"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " から、コミュニティの開発者が作成したテーマを閲覧できます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-wpk42ta",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"ID": "20240530101000-19tg0sd",
-						"id": "20240530101000-wpk42ta",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-j4ljkpp",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-ds5unj8",
-								"id": "20240530101000-j4ljkpp",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "必要なテーマを選択してインストールやアップデートができます"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261107023948-l706i82",
+			"ID": "20261103081326-e5d1163",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261107023948-l706i82",
-				"updated": "20261107142118"
+				"id": "20261103081326-e5d1163",
+				"updated": "20261103081326"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "オンラインのプラグイン、テーマ、アイコン、テンプレート、ウィジェット一覧では、検索欄の左にあるフィルターアイコンをクリックしてメニューを開き、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "新しいアプリバージョンが必要なパッケージを非表示"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " と "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "プラットフォームに非対応のパッケージを非表示"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を個別に、または同時に有効にできます。どちらも初期状態では無効で、選択はパッケージの種類ごとに保存されます。ダウンロード済み一覧と更新一覧には影響しません。"
+					"Data": "モバイルで変更済みのコードスニペットを閉じると、保存の確認が表示されます。確認すると変更を保存し、キャンセルすると変更を破棄してエディターを閉じます。確認画面で戻る操作、下方向へのスワイプ、または画面の外側のタップを行うと、確認だけが閉じ、下書きを保持して編集を続けられます。保存に失敗した場合も、下書きを保持して再試行できます。"
 				}
 			]
 		},
 		{
-			"ID": "20261107023948-5adgukx",
+			"ID": "20260614110343-8aisjsu",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261107023948-5adgukx",
-				"updated": "20261107023948"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "公開日時 (新しい順)"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " または "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "公開日時 (古い順)"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を選ぶと、マーケットプレイスに記録された初回掲載日時で並べ替えられます。日時が欠けているか無効なパッケージは末尾に表示されます。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-ei4f29x",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"ID": "20240530101000-1gm1l6d",
-				"id": "20240530101000-ei4f29x",
-				"updated": "20261024163013"
+				"id": "20260614110343-8aisjsu",
+				"updated": "20260614110343"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "手動インストール"
+					"Data": "スニペット管理："
 				}
 			]
 		},
 		{
-			"ID": "20240530101000-yenj3fj",
+			"ID": "20260614110343-lw1ds54",
 			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1,
-				"Tight": true,
-				"Start": 1,
-				"Delimiter": 46,
-				"Padding": 3,
-				"Marker": "MQ==",
-				"Num": 1
-			},
+			"ListData": {},
 			"Properties": {
-				"ID": "20240530101000-p5bs87t",
-				"id": "20240530101000-yenj3fj",
-				"updated": "20261024163013"
+				"id": "20260614110343-lw1ds54",
+				"updated": "20260614110343"
 			},
 			"Children": [
 				{
-					"ID": "20240530101000-d90e3o2",
+					"ID": "20260614110343-7y7pdjp",
 					"Type": "NodeListItem",
-					"Data": "1",
 					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 1,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "MQ==",
-						"Num": 1
+						"BulletChar": 42,
+						"Marker": "Kg=="
 					},
 					"Properties": {
-						"ID": "20240530101000-4n532py",
-						"id": "20240530101000-d90e3o2",
-						"updated": "20240530101000"
+						"id": "20260614110343-7y7pdjp",
+						"updated": "20260614110343"
 					},
 					"Children": [
 						{
-							"ID": "20240530101000-cwi184w",
+							"ID": "20260614110343-w70lyzh",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"ID": "20240530101000-69gshp3",
-								"id": "20240530101000-cwi184w",
-								"updated": "20240530101000"
+								"id": "20260614110343-w70lyzh",
+								"updated": "20260614110343"
 							},
 							"Children": [
 								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "新規スニペット"
+								},
+								{
 									"Type": "NodeText",
-									"Data": "テーマを入手して解凍します"
+									"Data": "：対応するタブでプラスボタンをクリックして新規スニペットを追加"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20240530101000-2fp34g8",
+					"ID": "20260614110343-9ffxu3j",
 					"Type": "NodeListItem",
-					"Data": "2",
 					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 2,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "Mg==",
-						"Num": 2
+						"BulletChar": 42,
+						"Marker": "Kg=="
 					},
 					"Properties": {
-						"ID": "20240530101000-ybolo9o",
-						"id": "20240530101000-2fp34g8",
-						"updated": "20261024163013"
+						"id": "20260614110343-9ffxu3j",
+						"updated": "20260614110343"
 					},
 					"Children": [
 						{
-							"ID": "20240530101000-n82uhqw",
+							"ID": "20260614110343-1nmk4kg",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"ID": "20240530101000-7lu4j3i",
-								"id": "20240530101000-n82uhqw",
-								"updated": "20261024163013"
+								"id": "20260614110343-1nmk4kg",
+								"updated": "20260614110343"
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": ""
-								},
-								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "設定"
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "編集/削除"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "スタイル"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "テーマ"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "テーマフォルダを開く"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " を選択します"
+									"Data": "：スニペットパネルで内容を直接編集またはスニペット全体を削除"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20240530101000-ti8mah6",
+					"ID": "20260614110343-1k00pyg",
 					"Type": "NodeListItem",
-					"Data": "3",
 					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 3,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "Mw==",
-						"Num": 3
+						"BulletChar": 42,
+						"Marker": "Kg=="
 					},
 					"Properties": {
-						"ID": "20240530101000-qnlxak8",
-						"id": "20240530101000-ti8mah6",
-						"updated": "20240530101000"
+						"id": "20260614110343-1k00pyg",
+						"updated": "20260614110343"
 					},
 					"Children": [
 						{
-							"ID": "20240530101000-guamjxp",
+							"ID": "20260614110343-hebgx23",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"ID": "20240530101000-ylbw1s6",
-								"id": "20240530101000-guamjxp",
-								"updated": "20240530101000"
+								"id": "20260614110343-hebgx23",
+								"updated": "20260614110343"
 							},
 							"Children": [
 								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "個別トグル"
+								},
+								{
 									"Type": "NodeText",
-									"Data": "このフォルダにテーマをコピーします"
+									"Data": "：各スニペットは個別に有効/無効を切り替え可能"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20240530101000-s7kf4bl",
+					"ID": "20260614110343-lu5y5x9",
 					"Type": "NodeListItem",
-					"Data": "4",
 					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 4,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "NA==",
-						"Num": 4
+						"BulletChar": 42,
+						"Marker": "Kg=="
 					},
 					"Properties": {
-						"ID": "20240530101000-p0arthv",
-						"id": "20240530101000-s7kf4bl",
-						"updated": "20261024163013"
+						"id": "20260614110343-lu5y5x9",
+						"updated": "20260614110343"
 					},
 					"Children": [
 						{
-							"ID": "20240530101000-96amlnm",
+							"ID": "20260614110343-d8kgwt1",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"ID": "20240530101000-rkjqmwo",
-								"id": "20240530101000-96amlnm",
-								"updated": "20261024163013"
+								"id": "20260614110343-d8kgwt1",
+								"updated": "20260614110343"
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "SiYuan を再起動し、"
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "グローバルトグル"
 								},
+								{
+									"Type": "NodeText",
+									"Data": "：タブの上部にCSSとJSのグローバルトグルがあり、オフにするとそのタイプのすべてのスニペットが無効になります"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260614110343-p8dxftu",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260614110343-p8dxftu",
+						"updated": "20260614110343"
+					},
+					"Children": [
+						{
+							"ID": "20260614110343-3vycuuq",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260614110343-3vycuuq",
+								"updated": "20260614110343"
+							},
+							"Children": [
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "設定"
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "検索"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "スタイル"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "テーマ"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " からインストールしたテーマを選択します"
+									"Data": "：スニペット名や内容で検索可能"
 								}
 							]
 						}
@@ -1173,12 +1229,12 @@
 			"Properties": {
 				"ID": "20240530101000-m92cdqb",
 				"id": "20240530101000-dik7qz7",
-				"updated": "20261024163013"
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "開発"
+					"Data": "開発者向け参考：テーマの制作"
 				}
 			]
 		},

@@ -134,7 +134,7 @@ func StartKernel(container, appDir, workspaceBaseDir, timezoneID, localIPs, lang
 		model.BootSyncData()
 		model.CleanupEmptyPluginStorageDirs()
 		model.InitBoxes()
-		model.LoadFlashcards()
+		model.StartFlashcardLoading()
 		util.LoadAssetsTexts()
 
 		util.SetBooted()
@@ -209,6 +209,11 @@ func SetTimezone(container, appDir, timezoneID *C.char) {
 //export DisableFeature
 func DisableFeature(feature *C.char) {
 	util.DisableFeature(C.GoString(feature))
+}
+
+//export SetAIModelPolicy
+func SetAIModelPolicy(policy *C.char) {
+	util.SetAIModelPolicy(C.GoString(policy))
 }
 
 //export FilepathBase

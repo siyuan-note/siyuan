@@ -6,7 +6,7 @@
 		"id": "20220415232231-pqcizol",
 		"title": "Query syntax",
 		"type": "doc",
-		"updated": "20261024163828"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220415232239-abvrkg2",
-				"updated": "20261024163429"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -29,12 +29,59 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220415232239-xvsiw7v",
-				"updated": "20261024161058"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose Query syntax in global search to combine conditions with "
+					"Data": "In two separate paragraphs, write “Meeting minutes approved” and “Meeting minutes draft”. In global search, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Query Syntax"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and enter "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "minutes NOT draft"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Of these two paragraphs, only the first appears because the second contains the excluded word “draft”."
+				}
+			]
+		},
+		{
+			"ID": "20220415232239-rrjlw3p",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20220415232239-rrjlw3p",
+				"updated": "20261128162556"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Queries"
+				}
+			]
+		},
+		{
+			"ID": "20220415232239-37vz7jx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20220415232239-37vz7jx",
+				"updated": "20261128162556"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A query consists of multiple phrases, which can be combined into a new query by the operators "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -61,36 +108,252 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". For example, "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "foo NOT bar"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " finds content containing "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "foo"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " but not "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "bar"
-				},
-				{
-					"Type": "NodeText",
 					"Data": "."
 				}
 			]
+		},
+		{
+			"ID": "20220415232838-yxo6xjb",
+			"Type": "NodeTable",
+			"TableAligns": [
+				0,
+				0
+			],
+			"Properties": {
+				"colgroup": "|",
+				"id": "20220415232838-yxo6xjb",
+				"updated": "20261128162556"
+			},
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Operator"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Function"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "<query1> AND <query2>"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Matches if both query1 and query2 match"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "<query1> OR <query2>"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Matches if either query1 or query2 match"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "<query1> NOT <query2>"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Matches if query1 matches and query2 does not match"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20220415232239-muzrygb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20220415232239-muzrygb",
+				"updated": "20261128162556"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use parentheses "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "()"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to combine query priorities, for example:"
+				}
+			]
+		},
+		{
+			"ID": "20220415232239-3z0w5v1",
+			"Type": "NodeCodeBlock",
+			"IsFencedCodeBlock": true,
+			"Properties": {
+				"id": "20220415232239-3z0w5v1",
+				"updated": "20261128162556"
+			},
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```"
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker",
+					"CodeBlockInfo": "c3Fs"
+				},
+				{
+					"Type": "NodeCodeBlockCode",
+					"Data": "-- NOT takes precedence over OR; use parentheses to make grouping explicit.\n-- Matches documents that contain at least one instance of either \"one\" or \"two\", but do not contain any instances of token \"three\".\n'(one OR two) NOT three'\n\n-- Match all documents that contain the token \"two\" but not \"three\", or contain the token \"one\".\n'one OR (two NOT three)'\n"
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```"
+				}
+			]
+		},
+		{
+			"ID": "20220415232239-sjz7nbl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20220415232239-sjz7nbl",
+				"updated": "20261128162556"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Multiple phrases separated by spaces use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "AND"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " by default, for example:"
+				}
+			]
+		},
+		{
+			"ID": "20220415232239-axj842d",
+			"Type": "NodeCodeBlock",
+			"IsFencedCodeBlock": true,
+			"Properties": {
+				"id": "20220415232239-axj842d",
+				"updated": "20261128162556"
+			},
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```"
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker",
+					"CodeBlockInfo": "c3Fs"
+				},
+				{
+					"Type": "NodeCodeBlockCode",
+					"Data": "'one two three'         -- 'one AND two AND three'\n'three \"one two\"'       -- 'three AND \"one two\"'\n'NEAR(one two) three'   -- 'NEAR(one two) AND three'\n'one OR two three'      -- 'one OR two AND three'\n\n'(one OR two) three'    -- Syntax error!\n'func(one two)'         -- Syntax error!\n"
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```"
+				}
+			]
+		},
+		{
+			"ID": "20261128161308-8w27cu2",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128161308-8w27cu2",
+				"updated": "20261128161308"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Reference: string and phrase rules"
+				}
+			],
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20220415232239-bf83mru",
@@ -229,12 +492,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220415232239-91we456",
-				"updated": "20261024161058"
+				"updated": "20261128161308"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The following sections explain strings and phrases, then show how to combine them into queries."
+					"Data": "Use the following string and phrase rules when you need quotes, special characters or adjacent-word matching."
 				}
 			]
 		},
@@ -642,301 +905,17 @@
 			]
 		},
 		{
-			"ID": "20220415232239-rrjlw3p",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20220415232239-rrjlw3p",
-				"updated": "20261016111305"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Queries"
-				}
-			]
-		},
-		{
-			"ID": "20220415232239-37vz7jx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220415232239-37vz7jx",
-				"updated": "20220415232239"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "A query consists of multiple phrases, which can be combined into a new query by the operators "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "AND"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "OR"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "NOT"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
-			"ID": "20220415232838-yxo6xjb",
-			"Type": "NodeTable",
-			"TableAligns": [
-				0,
-				0
-			],
-			"Properties": {
-				"colgroup": "|",
-				"id": "20220415232838-yxo6xjb",
-				"updated": "20220415233221"
-			},
-			"Children": [
-				{
-					"Type": "NodeTableHead",
-					"Data": "thead",
-					"Children": [
-						{
-							"Type": "NodeTableRow",
-							"Data": "tr",
-							"Children": [
-								{
-									"Type": "NodeTableCell",
-									"Data": "th",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "Operator"
-										}
-									]
-								},
-								{
-									"Type": "NodeTableCell",
-									"Data": "th",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "Function"
-										}
-									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "<query1> AND <query2>"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Matches if both query1 and query2 match"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "<query1> OR <query2>"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Matches if either query1 or query2 match"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "<query1> NOT <query2>"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Matches if query1 matches and query2 does not match"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20220415232239-muzrygb",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220415232239-muzrygb",
-				"updated": "20220415232239"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Use parentheses "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "()"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to combine query priorities, for example:"
-				}
-			]
-		},
-		{
-			"ID": "20220415232239-3z0w5v1",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"id": "20220415232239-3z0w5v1",
-				"updated": "20261016111305"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```"
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "c3Fs"
-				},
-				{
-					"Type": "NodeCodeBlockCode",
-					"Data": "-- NOT takes precedence over OR; use parentheses to make grouping explicit.\n-- Matches documents that contain at least one instance of either \"one\" or \"two\", but do not contain any instances of token \"three\".\n'(one OR two) NOT three'\n\n-- Match all documents that contain the token \"two\" but not \"three\", or contain the token \"one\".\n'one OR (two NOT three)'\n"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```"
-				}
-			]
-		},
-		{
-			"ID": "20220415232239-sjz7nbl",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220415232239-sjz7nbl",
-				"updated": "20220415232239"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Multiple phrases separated by spaces use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "AND"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " by default, for example:"
-				}
-			]
-		},
-		{
-			"ID": "20220415232239-axj842d",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"id": "20220415232239-axj842d",
-				"updated": "20220502163624"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```"
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "c3Fs"
-				},
-				{
-					"Type": "NodeCodeBlockCode",
-					"Data": "'one two three'         -- 'one AND two AND three'\n'three \"one two\"'       -- 'three AND \"one two\"'\n'NEAR(one two) three'   -- 'NEAR(one two) AND three'\n'one OR two three'      -- 'one OR two AND three'\n\n'(one OR two) three'    -- Syntax error!\n'func(one two)'         -- Syntax error!\n"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```"
-				}
-			]
-		},
-		{
 			"ID": "20220415233433-mnuypxn",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220415233433-mnuypxn",
-				"updated": "20261024161058"
+				"updated": "20261128161308"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Technical implementation"
+					"Data": "Reference: SQL and FTS queries"
 				}
 			]
 		},

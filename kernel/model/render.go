@@ -6,6 +6,7 @@ package model
 
 import (
 	"bytes"
+	"context"
 	"maps"
 	"regexp"
 	"strconv"
@@ -280,16 +281,92 @@ func cleanRenderNode(node *ast.Node, visibleOnly bool) *ast.Node {
 	return nodes[0]
 }
 
-func renderCleanBlockDOM(node *ast.Node, luteEngine *lute.Lute, visibleOnly, forPublish bool) string {
-	node = cleanRenderNode(node, visibleOnly)
-	if forPublish {
-		clearPublishDOMMemos(node)
+func (access *BlockDOMPublishAccess) filterRenderNodes(nodes []*ast.Node) []*ast.Node {
+	if access == nil || len(nodes) == 0 {
+		return nodes
 	}
-	return luteEngine.RenderNodeBlockDOM(node)
+	root := nodes[0].Parent
+	access.removeDeniedDescendants(root)
+	ret := nodes[:0]
+	for node := root.FirstChild; node != nil; node = node.Next {
+		ret = append(ret, node)
+	}
+	clearPublishDOMMemos(ret...)
+	return ret
+}
+
+func (access *BlockDOMPublishAccess) removeDeniedDescendants(node *ast.Node) {
+	for child := node.FirstChild; child != nil; {
+		next := child.Next
+		if child.IsBlock() && !access.allowsID(child.ID) {
+			if child.Type == ast.NodeHeading {
+				if children := treenode.HeadingChildren(child); len(children) > 0 {
+					next = children[len(children)-1].Next
+				}
+			}
+			if next != nil && next.Type == ast.NodeKramdownBlockIAL {
+				next = next.Next
+			}
+			for child != next {
+				following := child.Next
+				child.Unlink()
+				child = following
+			}
+		} else {
+			access.removeDeniedDescendants(child)
+		}
+		child = next
+	}
+}
+
+func renderCleanBlockDOM(node *ast.Node, luteEngine *lute.Lute, visibleOnly bool, access *BlockDOMPublishAccess) string {
+	nodes := access.filterRenderNodes(cleanRenderNodes([]*ast.Node{node}, visibleOnly))
+	if len(nodes) == 0 {
+		return ""
+	}
+	return luteEngine.RenderNodeBlockDOM(nodes[0])
 }
 
 func renderVisibleBlockDOMByNodes(nodes []*ast.Node, luteEngine *lute.Lute) string {
 	return renderBlockDOMByNodes(cleanRenderNodes(nodes, true), luteEngine)
+}
+
+func fillFlashcardSourceMarkers(nodes []*ast.Node, rootID string) string {
+	pending := flashcardStartup.Load() != nil
+	blocks := map[string]*ast.Node{}
+	var blockIDs []string
+	if rootID != "" {
+		blockIDs = append(blockIDs, rootID)
+	}
+	for _, node := range nodes {
+		ast.Walk(node, func(n *ast.Node, entering bool) ast.WalkStatus {
+			if entering && n.IsBlock() && n.ID != "" {
+				blocks[n.ID] = n
+				blockIDs = append(blockIDs, n.ID)
+			}
+			return ast.WalkContinue
+		})
+	}
+	if pending {
+		for _, block := range blocks {
+			block.SetIALAttr(nodeAttrFlashcardSource, flashcardSourcePending)
+		}
+		return flashcardSourcePending
+	}
+	ids := FlashcardSourceBlockIDs(context.Background(), blockIDs)
+	if ids == nil {
+		return ""
+	}
+	active := make(map[string]bool, len(ids))
+	for _, id := range ids {
+		active[id] = true
+	}
+	for id, block := range blocks {
+		if marker := flashcardSourceMarker(active[id], block.IALAttr(NodeAttrRiffDecks) != ""); marker != "" {
+			block.SetIALAttr(nodeAttrFlashcardSource, marker)
+		}
+	}
+	return flashcardSourceMarker(active[rootID], true)
 }
 
 func renderBlockDOMByNodes(nodes []*ast.Node, luteEngine *lute.Lute) string {
@@ -340,6 +417,10 @@ func renderBlockContentByNodes(nodes []*ast.Node) string {
 }
 
 func resolveEmbedR(n *ast.Node, blockEmbedMode int, luteEngine *lute.Lute, resolved *[]string, depth *int, accessChecker ...EmbedBlockAccessChecker) {
+	resolveEmbedWithPublishAccess(n, blockEmbedMode, luteEngine, resolved, depth, nil, accessChecker...)
+}
+
+func resolveEmbedWithPublishAccess(n *ast.Node, blockEmbedMode int, luteEngine *lute.Lute, resolved *[]string, depth *int, access *BlockDOMPublishAccess, accessChecker ...EmbedBlockAccessChecker) {
 	var children []*ast.Node
 	if ast.NodeHeading == n.Type {
 		children = append(children, n)
@@ -399,6 +480,12 @@ func resolveEmbedR(n *ast.Node, blockEmbedMode int, luteEngine *lute.Lute, resol
 				subTree, _ := LoadTreeByBlockID(sqlBlock.ID)
 				if nil == subTree {
 					continue
+				}
+				if access != nil {
+					if !access.allowsNode(treenode.GetNodeInTree(subTree, sqlBlock.ID)) {
+						continue
+					}
+					access.removeDeniedDescendants(subTree.Root)
 				}
 
 				var md string
@@ -536,7 +623,7 @@ func resolveEmbedR(n *ast.Node, blockEmbedMode int, luteEngine *lute.Lute, resol
 						return ast.WalkContinue
 					}
 
-					resolveEmbedR(insert, blockEmbedMode, luteEngine, resolved, depth, accessChecker...)
+					resolveEmbedWithPublishAccess(insert, blockEmbedMode, luteEngine, resolved, depth, access, accessChecker...)
 					*depth--
 				}
 			}
@@ -550,10 +637,9 @@ func resolveEmbedR(n *ast.Node, blockEmbedMode int, luteEngine *lute.Lute, resol
 	}
 }
 
-func renderBlockMarkdownR(id string, rendered *[]string, boxIDs ...string) (ret []*ast.Node) {
-	boxID := ""
-	if len(boxIDs) > 0 {
-		boxID = boxIDs[0]
+func renderBlockMarkdownR(id string, rendered *[]string, boxID string, access *BlockDOMPublishAccess) (ret []*ast.Node) {
+	if access != nil && !access.allowsRoot(id) {
+		return
 	}
 	renderedID := id
 	if boxID != "" {
@@ -580,8 +666,11 @@ func renderBlockMarkdownR(id string, rendered *[]string, boxIDs ...string) (ret 
 		return
 	}
 	node := treenode.GetNodeInTree(t, b.ID)
-	if nil == node {
+	if !access.allowsNode(node) {
 		return
+	}
+	if access != nil {
+		access.removeDeniedDescendants(t.Root)
 	}
 
 	var children []*ast.Node
@@ -616,7 +705,7 @@ func renderBlockMarkdownR(id string, rendered *[]string, boxIDs ...string) (ret 
 					sqlBlocks = sql.SelectBlocksRawStmt(stmt, 1, confSearchSnapshot.Limit)
 				}
 				for _, sqlBlock := range sqlBlocks {
-					subNodes := renderBlockMarkdownR(sqlBlock.ID, rendered, boxID)
+					subNodes := renderBlockMarkdownR(sqlBlock.ID, rendered, boxID, access)
 					for _, subNode := range subNodes {
 						inserts = append(inserts, subNode)
 					}

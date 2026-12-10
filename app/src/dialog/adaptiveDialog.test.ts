@@ -62,6 +62,33 @@ test("explicit mobile geometry binds once; desktop is untouched", () => {
     assert.equal(desktopDialog.options, original);
     assert.equal(desktop.stats().bindings, 0);
 });
+test("the plugin sheet factory returns a Dialog and uses mobile guards only in the mobile frontend", async () => {
+    const mobile = setup();
+    const reasons: string[] = [];
+    const options = {content: "", width: "420px", mobileSheet: {
+        initiallyExpanded: true,
+        beforeClose: async (reason: string) => {
+            reasons.push(reason);
+            return reason !== "back";
+        },
+    }};
+    const dialog = mobile.openMobileSheetDialog(options);
+    assert.ok(dialog instanceof mobile.Base);
+    assert.equal(dialog.options.width, "100vw");
+    assert.equal(mobile.stats().initiallyExpanded, true);
+    assert.equal(await mobile.requestDialogClose(dialog, "back"), false);
+    assert.equal(await mobile.drag(), true);
+    assert.deepEqual(reasons, ["back", "drag"]);
+    assert.equal(mobile.stats().disposals, 1);
+
+    const desktop = setup(false);
+    const centered = desktop.openMobileSheetDialog(options);
+    assert.equal(centered.constructor, desktop.Base);
+    assert.equal(centered.options.width, "420px");
+    assert.equal(await desktop.requestDialogClose(centered, "back"), true);
+    assert.deepEqual(reasons, ["back", "drag"]);
+    assert.equal(desktop.stats().bindings, 0);
+});
 test("the top mobile sheet accepts drag gestures", () => {
     const mobile = setup();
     new mobile.AdaptiveDialog({content: ""});

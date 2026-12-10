@@ -8,6 +8,8 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+
+	"github.com/siyuan-note/filelock"
 )
 
 // CopyPath 把源路径复制到目标路径，目录递归复制。
@@ -45,6 +47,8 @@ func CopyFile(src, dst string) error {
 	if err := os.MkdirAll(filepath.Dir(dst), 0755); err != nil {
 		return err
 	}
+	unlock := filelock.LockPaths(src, dst)
+	defer unlock()
 	srcF, err := os.Open(src)
 	if err != nil {
 		return err

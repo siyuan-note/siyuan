@@ -356,22 +356,18 @@ var copyFile = contractHandler(apicontract.CopyFile, func(c *gin.Context, reques
 
 var getFile = contractHandler(apicontract.GetFile, func(c *gin.Context, request apicontract.FilePathRequest) apicontract.Response[apicontract.BinaryContent] {
 	filePath := request.Path
+	readOnly := model.IsReadOnlyRoleContext(c)
 	if !model.IsAdminRoleContext(c) {
 		c.Header("Cache-Control", "private, no-store")
 		if file, handled, err := model.OpenPublishPackageFile(c, filePath); handled {
 			if err != nil {
 				return apicontract.Failure[apicontract.BinaryContent](http.StatusForbidden, http.StatusText(http.StatusForbidden))
 			}
-			defer file.Close()
-			data, readErr := io.ReadAll(file)
-			if readErr != nil {
-				return apicontract.Failure[apicontract.BinaryContent](http.StatusInternalServerError, http.StatusText(http.StatusInternalServerError))
+			if readOnly && strings.EqualFold(filepath.Ext(filePath), ".sy") {
+				_ = file.Close()
+				return apicontract.Failure[apicontract.BinaryContent](http.StatusForbidden, http.StatusText(http.StatusForbidden))
 			}
-			contentType := mime.TypeByExtension(filepath.Ext(filePath))
-			if contentType == "" {
-				contentType = mimetype.Detect(data).String()
-			}
-			return apicontract.SuccessBinary(contentType, data)
+			return rawFileResponse(c, file)
 		}
 	}
 
@@ -412,9 +408,9 @@ var getFile = contractHandler(apicontract.GetFile, func(c *gin.Context, request 
 		}
 	}
 
-	if model.IsReadOnlyRoleContext(c) {
+	if readOnly {
 		publishAccess := model.GetPublishAccess()
-		if !model.CheckAbsPathAccessableByPublishAccess(c, fileAbsPath, publishAccess) {
+		if strings.EqualFold(filepath.Ext(fileAbsPath), ".sy") || !model.CheckAbsPathAccessableByPublishAccess(c, fileAbsPath, publishAccess) {
 			return apicontract.Failure[apicontract.BinaryContent](http.StatusForbidden, http.StatusText(http.StatusForbidden))
 		}
 	}
@@ -445,23 +441,47 @@ var getFile = contractHandler(apicontract.GetFile, func(c *gin.Context, request 
 	if info.IsDir() {
 		return apicontract.Failure[apicontract.BinaryContent](http.StatusConflict, "path is a directory")
 	}
-	data, err := util.ReadUserFile(fileAbsPath)
+	if !info.Mode().IsRegular() {
+		return apicontract.Failure[apicontract.BinaryContent](http.StatusForbidden, http.StatusText(http.StatusForbidden))
+	}
+	// 文件锁只覆盖打开文件，避免慢速下载阻塞工作空间写入。
+	filelock.Lock(fileAbsPath)
+	file, err := os.Open(fileAbsPath)
+	filelock.Unlock(fileAbsPath)
 	if err != nil {
-		logging.LogErrorf("read file [%s] failed: %s", fileAbsPath, err)
+		logging.LogErrorf("open file [%s] failed: %s", fileAbsPath, err)
 		return apicontract.Failure[apicontract.BinaryContent](http.StatusInternalServerError, err.Error())
 	}
-
-	contentType := mime.TypeByExtension(filepath.Ext(fileAbsPath))
-	if "" == contentType {
-		if m := mimetype.Detect(data); nil != m {
-			contentType = m.String()
-		}
-	}
-	if "" == contentType {
-		contentType = "application/octet-stream"
-	}
-	return apicontract.SuccessBinary(contentType, data)
+	return rawFileResponse(c, file)
 })
+
+func rawFileResponse(c *gin.Context, file *os.File) apicontract.Response[apicontract.BinaryContent] {
+	info, err := file.Stat()
+	if err != nil {
+		_ = file.Close()
+		logging.LogErrorf("stat open file [%s] failed: %s", file.Name(), err)
+		return apicontract.Failure[apicontract.BinaryContent](http.StatusInternalServerError, http.StatusText(http.StatusInternalServerError))
+	}
+	if !info.Mode().IsRegular() {
+		_ = file.Close()
+		return apicontract.Failure[apicontract.BinaryContent](http.StatusForbidden, http.StatusText(http.StatusForbidden))
+	}
+	// Windows 文件锁可能在读取时才报错，先预读文件头以保留 JSON 错误响应。
+	prefix := make([]byte, min(info.Size(), 4096))
+	if _, err := file.ReadAt(prefix, 0); err != nil {
+		_ = file.Close()
+		logging.LogErrorf("read file header [%s] failed: %s", file.Name(), err)
+		return apicontract.Failure[apicontract.BinaryContent](http.StatusInternalServerError, http.StatusText(http.StatusInternalServerError))
+	}
+	contentType := mime.TypeByExtension(filepath.Ext(file.Name()))
+	if contentType == "" {
+		contentType = mimetype.Detect(prefix).String()
+	}
+	c.Header("Content-Disposition", "attachment")
+	c.Header("Content-Security-Policy", "sandbox; default-src 'none'; frame-ancestors 'none'")
+	c.Header("X-Content-Type-Options", "nosniff")
+	return apicontract.SuccessBinaryReader(contentType, info.Size(), file)
+}
 
 // refuseToAccess 判定该路径不可访问，返回 nil 表示允许。
 // 敏感文件与无发布访问权限的文件均以 HTTP 403 拒绝。

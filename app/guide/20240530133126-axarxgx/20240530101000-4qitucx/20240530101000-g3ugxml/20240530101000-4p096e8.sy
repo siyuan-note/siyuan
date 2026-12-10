@@ -7,7 +7,7 @@
 		"id": "20240530101000-4p096e8",
 		"title": "ワークスペース",
 		"type": "doc",
-		"updated": "20261105180144"
+		"updated": "20261128144423"
 	},
 	"Children": [
 		{
@@ -17,7 +17,7 @@
 			"Properties": {
 				"ID": "20240530101000-gqs8hs9",
 				"id": "20240530101000-oh486c7",
-				"updated": "20240530101000"
+				"updated": "20261128144608"
 			},
 			"Children": [
 				{
@@ -42,16 +42,16 @@
 			]
 		},
 		{
-			"ID": "20261105180144-m4p9j2c",
+			"ID": "20261128144423-hf95esw",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261105180144-m4p9j2c",
-				"updated": "20261105180144"
+				"id": "20261128144423-hf95esw",
+				"updated": "20261128144423"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "デスクトップでウィンドウを閉じる操作や終了要求が 15 秒間完了せず、その後 1 秒以内にも画面が応答しない場合、システムダイアログで待機の継続または終了を選択できます。終了すると、まだカーネルへ送信されていない画面上の編集が失われる可能性があります。ローカルカーネルの通常終了が成功した場合にのみウィンドウを閉じます。失敗した場合はウィンドウを保持し、再試行できます。リモート接続を閉じてもリモートカーネルは停止しません。トレイやアプリケーションの終了操作にも対応し、応答できるウィンドウでは通常の保存、確認、同期の処理を続けます。"
+					"Data": "用途ごとにデータ・履歴・設定を分けたい場合は、ワークスペースを分けます。同じデータの中で分類するだけなら、まずノートブックやドキュメントを使ってください。ワークスペースを切り替えても、元の内容が移動先へ移されるわけではありません。"
 				}
 			]
 		},
@@ -134,7 +134,7 @@
 			"Properties": {
 				"ID": "20240530101000-dy3las4",
 				"id": "20240530101000-c9x0nlh",
-				"updated": "20261016112115"
+				"updated": "20261128144608"
 			},
 			"Children": [
 				{
@@ -150,7 +150,7 @@
 			"Properties": {
 				"ID": "20240530101000-dhcolxj",
 				"id": "20240530101000-y2rv8ja",
-				"updated": "20261016112115"
+				"updated": "20261128144608"
 			},
 			"Children": [
 				{
@@ -163,7 +163,7 @@
 					"Properties": {
 						"ID": "20240530101000-req2wqr",
 						"id": "20240530101000-zwpmazv",
-						"updated": "20261016112115"
+						"updated": "20261128144608"
 					},
 					"Children": [
 						{
@@ -178,65 +178,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "デスクトップ版では画面左上にあるドロップダウンメニューから複数のワークスペースを開けます"
-								}
-							]
-						},
-						{
-							"ID": "20240530101000-bthacdl",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240530101000-bthacdl",
-								"updated": "20261016112115"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "複数のワークスペースを頻繁に起動する必要がある場合は、それぞれのワークスペースに対して異なる起動プログラムを作成し、起動パラメータ "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--workspace=&quot;ワークスペースの絶対パス&quot;"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " または "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--workspace &quot;ワークスペースの絶対パス&quot;"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ (パスを囲むには"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "&quot;"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​を使用してください)を指定することを検討してください。たとえば、Windows で SiYuan のショートカットをいくつか作成して、各ショートカットのプロパティを開き、\"ショートカット\" タブの \"リンク先\" の後に "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--workspace=&quot;F:\\SiYuan&quot;"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ のようにワークスペースのパスを追記します。さらに、"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--port=ポート番号"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ を指定することでカーネルがリッスンするポートを指定できます"
 								}
 							]
 						}
@@ -280,33 +221,38 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "設定"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "アプリ"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
 									"TextMarkTextContent": "ワークスペース"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " でワークスペースを切り替えられます"
+									"Data": " で切り替え先を選び、確認します。アプリの終了後に開き直すと、選んだワークスペースが開きます。同じグループの "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "管理"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " から、ワークスペースを開いたり、新規作成したり、削除したりできます。開くボタンと新規作成ボタンは一覧の上部にあり、削除ボタンは各行にあります"
 								}
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261128144423-bb93qke",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128144423-bb93qke",
+				"updated": "20261128144423"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "開く、または切り替える操作の後は、ワークスペース名とドキュメントツリーが目的のものか確認してから編集を続けてください。モバイルでは切り替えを確認した後、アプリを開き直します。"
 				}
 			]
 		},
@@ -556,18 +502,121 @@
 			]
 		},
 		{
+			"ID": "20261128144423-z16yjti",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128144423-z16yjti",
+				"updated": "20261128144423"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "終了時に応答しない場合"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261105180144-m4p9j2c",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261105180144-m4p9j2c",
+				"updated": "20261128144423"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "デスクトップの終了時にウィンドウが長時間応答しない場合、システムダイアログで待機の継続または終了を選べます。終了すると、まだカーネルに送信されていない編集が失われることがあります。ローカルカーネルの通常終了が成功した場合にのみウィンドウが閉じ、失敗した場合は開いたまま再試行できます。リモート接続を閉じてもリモートカーネルは停止しません。応答しているウィンドウは通常の保存・確認・同期の処理を行います。"
+				}
+			]
+		},
+		{
+			"ID": "20261128144423-zhjpvpf",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128144423-zhjpvpf",
+				"updated": "20261128144423"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "参考：ワークスペースの起動方法"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20240530101000-bthacdl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20240530101000-bthacdl",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "複数のワークスペースを頻繁に起動する必要がある場合は、それぞれのワークスペースに対して異なる起動プログラムを作成し、起動パラメータ "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--workspace=&quot;ワークスペースの絶対パス&quot;"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " または "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--workspace &quot;ワークスペースの絶対パス&quot;"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​ (パスを囲むには"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "&quot;"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​を使用してください)を指定することを検討してください。たとえば、Windows で SiYuan のショートカットをいくつか作成して、各ショートカットのプロパティを開き、\"ショートカット\" タブの \"リンク先\" の後に "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--workspace=&quot;F:\\SiYuan&quot;"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​ のようにワークスペースのパスを追記します。さらに、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--port=ポート番号"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​ を指定することでカーネルがリッスンするポートを指定できます"
+				}
+			]
+		},
+		{
 			"ID": "20240530101000-1mozynr",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"ID": "20240530101000-j4ly8y7",
 				"id": "20240530101000-1mozynr",
-				"updated": "20260918195936"
+				"updated": "20261128144423"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ファイルシステムの構造"
+					"Data": "参考：ワークスペースのフォルダ"
 				}
 			]
 		},

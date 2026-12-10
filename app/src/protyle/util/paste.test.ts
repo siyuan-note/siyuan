@@ -484,6 +484,7 @@ describe("restricted cell selected text paste", () => {
             "../toolbar/util": {resolveLinkDest: (value: string) => value.startsWith("assets/") ? value : lute.GetLinkDest(value)},
             "../render/av/richTextValue": {getAVRichTextSafeURL},
             "./normalizeText": {removeZWJ: (value: string) => value},
+            "./queryEmbedClipboard": {neutralizePastedJSEmbedHTML: (value: string) => value},
             "./insertHTML": {insertHTML: (value: string) => inserted.push(value)},
             "../../dialog/message": {showMessage: (value: string) => messages.push(value)},
             "../../util/escape": {escapeHtml: (value: string) => value},
@@ -493,7 +494,7 @@ describe("restricted cell selected text paste", () => {
             DOMParser: class {parseFromString() {
                 return {querySelector: (): null => null, querySelectorAll: (): Element[] => [], body: {innerHTML: ""}};
             }},
-            Lute: {Sanitize: (value: string) => value},
+            Lute: {Sanitize: (value: string) => value}, URL,
             window: {siyuan: {config: {editor: {mathDelimiterCompatibility: true}},
                 languages: {cellPasteUnsupported: "Unsupported: ${x}"}}},
         });
@@ -522,7 +523,7 @@ describe("restricted cell selected text paste", () => {
         assert.deepEqual(result.inserted, []);
     });
 
-    for (const url of ["https://example.com", "assets/document.pdf"]) {
+    for (const url of ["https://example.com", "https://www.baidu.com/s?wd=_version_", "assets/document.pdf"]) {
         it(`attaches ${url} without replacing the selected text`, async () => {
             const result = await runPaste(url);
             assert.equal(result.marks[0].type, "a");

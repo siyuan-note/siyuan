@@ -67,3 +67,20 @@ test("mobile search ignores out-of-order fold checks and callbacks from an older
     state.opens[0].after({});
     assert.equal(state.highlights.length, 0);
 });
+
+test("mobile search opens the selected mirror and highlights the representative's matched words", () => {
+    const state = setup();
+    state.open({}, {
+        dataset: {mirrorId: "other-mirror", notebookId: "other-notebook"},
+        closest(selector: string) {
+            assert.equal(selector, '[data-type="search-item"]');
+            return {keywords: ["Giffgaff"]};
+        },
+    });
+    state.folds[0](false);
+    assert.equal(state.opens[0].id, "other-mirror");
+    assert.equal(state.opens[0].notebookID, "other-notebook");
+    const editor = {id: "opened-mirror"};
+    state.opens[0].after(editor);
+    assert.deepEqual(state.highlights, [{protyle: editor, id: "other-mirror", keywords: ["Giffgaff"]}]);
+});

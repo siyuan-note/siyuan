@@ -5,6 +5,8 @@
 package api
 
 import (
+	"context"
+
 	"github.com/gin-gonic/gin"
 	"github.com/siyuan-note/siyuan/kernel/apicontract"
 	"github.com/siyuan-note/siyuan/kernel/conf"
@@ -68,13 +70,50 @@ func overviewAIMemoryContract(c *gin.Context, q apicontract.EmptyRequest) apicon
 var translateAIMemory = contractHandler(apicontract.AIMemoryTranslate, translateAIMemoryContract)
 
 func translateAIMemoryContract(c *gin.Context, q apicontract.AIMemoryTranslateRequest) apicontract.Response[apicontract.AIMemoryTranslateData] {
-	return memoryResponse(model.TranslateAIMemoryOverview(c.Request.Context(), q))
+	ctx, err := withBuiltinMemoryRound(c, q.BuiltinRequestKey)
+	if err != nil {
+		return memoryResponse(apicontract.AIMemoryTranslateData{}, err)
+	}
+	return memoryResponse(model.TranslateAIMemoryOverview(ctx, q))
 }
 
 var maintainAIMemory = contractHandler(apicontract.AIMemoryMaintain, maintainAIMemoryContract)
 
 func maintainAIMemoryContract(c *gin.Context, q apicontract.AIMemoryMaintainRequest) apicontract.Response[apicontract.AIMemoryTaskStarted] {
-	return memoryResponse(model.StartAIMemory(c.Request.Context(), q, false))
+	ctx, err := withBuiltinMemoryRound(c, q.BuiltinRequestKey)
+	if err != nil {
+		return memoryResponse(apicontract.AIMemoryTaskStarted{}, err)
+	}
+	return memoryResponse(model.StartAIMemory(ctx, q, false))
+}
+
+func withBuiltinMemoryRound(c *gin.Context, requestKey string) (context.Context, error) {
+	ctx := c.Request.Context()
+	cfg := model.Conf.LoadAI()
+	if !model.UsesBuiltinMemoryModel(cfg) {
+		if requestKey != "" {
+			return ctx, &model.BuiltinAICloudError{Reason: "STATUS_CHANGED"}
+		}
+		return ctx, nil
+	}
+	if util.ReadOnly || !model.ValidBuiltinAIRequestKey(requestKey) {
+		return ctx, &model.BuiltinAICloudError{Reason: "FORBIDDEN"}
+	}
+	round, err := builtinAIRoundForAccount(ctx, cfg.Memory.ReasoningEffort)
+	if err != nil {
+		return ctx, err
+	}
+	return model.ContextWithBuiltinMemoryRound(ctx, round), nil
+}
+
+var builtinAIAuthorizeMemory = contractHandler(apicontract.AIBuiltinAuthorizeMemory, builtinAIAuthorizeMemoryContract)
+
+func builtinAIAuthorizeMemoryContract(c *gin.Context, req apicontract.AIBuiltinAutomationRequest) apicontract.Response[apicontract.Null] {
+	round, err := builtinAIRoundForAccount(c.Request.Context(), req.ReasoningEffort)
+	if err == nil {
+		err = model.SaveBuiltinAutomaticMemoryScope(round)
+	}
+	return memoryResponse(apicontract.Null{}, err)
 }
 
 var taskAIMemory = contractHandler(apicontract.AIMemoryTask, taskAIMemoryContract)
@@ -94,7 +133,11 @@ var capabilitiesAIMemory = contractHandler(apicontract.AIMemoryCapabilities, cap
 func capabilitiesAIMemoryContract(c *gin.Context, q apicontract.EmptyRequest) apicontract.Response[apicontract.AIMemoryCapabilitiesData] {
 	efforts := []string{}
 	cfg := model.Conf.LoadAI()
-	if cfg != nil {
+	if model.UsesBuiltinMemoryModel(cfg) {
+		if _, err := model.CurrentBuiltinAICloudSession(); err == nil {
+			efforts = append(efforts, "none", "low", "high", "max")
+		}
+	} else if cfg != nil {
 		p, m, err := cfg.GetMemoryModel()
 		if err == nil {
 			efforts = append(efforts, conf.MemoryReasoningEfforts(p, m)...)

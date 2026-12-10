@@ -8,19 +8,27 @@ import "html"
 
 // RenderOAuthCallbackPage 渲染 OAuth 和 OIDC 共用的回调结果页面。
 func RenderOAuthCallbackPage(lang, title, message string, success bool) []byte {
-	return renderOAuthCallbackPage(lang, title, message, success, "")
+	return renderOAuthCallbackPage(lang, title, message, success, "", false)
 }
 
 // RenderOAuthRedirectPage 在同源结果页加载后进入已校验的站内目标，结束身份提供方的重定向链。
 func RenderOAuthRedirectPage(lang, title, target string) []byte {
-	return renderOAuthCallbackPage(lang, title, "", true, target)
+	return renderOAuthCallbackPage(lang, title, "SiYuan", true, target, true)
 }
 
-func renderOAuthCallbackPage(lang, title, message string, success bool, target string) []byte {
+// RenderOAuthCallbackLinkPage 等待用户点击后打开客户端。
+func RenderOAuthCallbackLinkPage(lang, title, label, target string) []byte {
+	return renderOAuthCallbackPage(lang, title, label, true, target, false)
+}
+
+func renderOAuthCallbackPage(lang, title, message string, success bool, target string, autoRedirect bool) []byte {
 	navigation, content := "", html.EscapeString(message)
 	if target != "" {
-		navigation = `<meta http-equiv="refresh" content="0;url=` + html.EscapeString(target) + `">`
-		content = `<a href="` + html.EscapeString(target) + `">SiYuan</a>`
+		target = html.EscapeString(target)
+		if autoRedirect {
+			navigation = `<meta http-equiv="refresh" content="0;url=` + target + `">`
+		}
+		content = `<a href="` + target + `">` + content + `</a>`
 	}
 	markClass, mark := " mark--error", "!"
 	if success {

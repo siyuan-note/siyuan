@@ -12,17 +12,26 @@ import {getDocByScroll, saveScroll} from "../../protyle/scroll/saveScroll";
 import {registerEditorSave} from "../../protyle/util/editorSave";
 import {hasAVEditorSession} from "../../protyle/render/av/editorSession";
 import {closeAVCellEditor} from "../../protyle/render/av/cellEditor";
+import type {App} from "../../index";
+
+interface ReferenceOrigin {
+    app: App;
+    rootID?: string;
+    notebookID?: string;
+    isCurrent: () => boolean;
+    restoreScroll?: () => void;
+    onClose?: () => void;
+    readOnly?: boolean;
+    title?: string;
+    focusOnOpen?: boolean;
+    bindKeys?: (element: HTMLElement, close: () => void) => void;
+}
 
 interface ReferenceSheet {
     dialog: MobileEditorDialog;
     editor: Protyle;
-    source: IProtyle;
-    sourceRootID: string;
-    sourceNotebookID: string;
-    sourceBlockID: string;
+    origin: ReferenceOrigin;
     targetRootID: string;
-    scrollTop: number;
-    scrollLeft: number;
     disposeEditor: () => void;
     flush: () => Promise<void>;
     replace: () => Promise<void>;
@@ -42,9 +51,9 @@ export const removeMobileReferenceSheet = (options: {notebookId?: string, rootID
     // 失效尚未完成的加载，避免锁定后迟到的响应重新显示内容。
     openVersion++;
     const sheet = current;
-    if (!sheet || !((options.notebookId && [sheet.sourceNotebookID, sheet.editor.protyle.notebookId]
+    if (!sheet || !((options.notebookId && [sheet.origin.notebookID, sheet.editor.protyle.notebookId]
         .includes(options.notebookId)) || options.rootIDs?.some(id =>
-        [sheet.sourceRootID, sheet.targetRootID, sheet.editor.protyle.block.rootID].includes(id)))) {
+        [sheet.origin.rootID, sheet.targetRootID, sheet.editor.protyle.block.rootID].includes(id)))) {
         return;
     }
     current = undefined;
@@ -76,19 +85,31 @@ export const refreshMobileReferenceSheet = (rootIDs: string[], updateReadonly: b
     }).catch(error => showMessage(escapeHtml(String(error))));
 };
 
-export const openMobileReference = async (protyle: IProtyle, blockId: string) => {
+export const openMobileReference = (protyle: IProtyle, blockId: string) => {
+    // 嵌套引用替换当前抽屉，始终保留最初的来源和阅读位置。
+    if (current?.editor.protyle === protyle) {
+        return openMobileReferencedBlock(current.origin, blockId);
+    }
+    const {rootID, id} = protyle.block;
+    const notebookID = protyle.notebookId;
+    const {scrollTop, scrollLeft} = protyle.contentElement;
+    const isCurrent = () => protyle.element.isConnected && protyle.block.rootID === rootID &&
+        protyle.notebookId === notebookID && protyle.block.id === id;
+    return openMobileReferencedBlock({
+        app: protyle.app, rootID, notebookID, isCurrent,
+        restoreScroll: () => {
+            if (isCurrent()) {
+                protyle.contentElement.scrollTop = scrollTop;
+                protyle.contentElement.scrollLeft = scrollLeft;
+            }
+        },
+    }, blockId);
+};
+
+export const openMobileReferencedBlock = async (origin: ReferenceOrigin, blockId: string) => {
     const version = ++openVersion;
-    // 嵌套引用替换当前抽屉，始终保留最初的文档及阅读位置。
     const previous = current;
-    const origin = previous?.editor.protyle === protyle ? previous : undefined;
-    const source = origin?.source || protyle;
-    const sourceRootID = origin?.sourceRootID || source.block.rootID;
-    const sourceNotebookID = origin?.sourceNotebookID || source.notebookId;
-    const sourceBlockID = origin?.sourceBlockID || source.block.id;
-    const scrollTop = origin?.scrollTop ?? source.contentElement.scrollTop;
-    const scrollLeft = origin?.scrollLeft ?? source.contentElement.scrollLeft;
-    const isValid = () => version === openVersion && source.element.isConnected &&
-        source.block.rootID === sourceRootID && source.notebookId === sourceNotebookID && source.block.id === sourceBlockID;
+    const isValid = () => version === openVersion && origin.isCurrent();
     window.siyuan.menus.menu.remove();
     activeBlur(true);
     try {
@@ -110,16 +131,10 @@ export const openMobileReference = async (protyle: IProtyle, blockId: string) =>
         }
         let disposed = false;
         let replacing = false;
-        const restoreScroll = () => {
-            if (source.element.isConnected && source.block.rootID === sourceRootID &&
-                source.notebookId === sourceNotebookID && source.block.id === sourceBlockID) {
-                source.contentElement.scrollTop = scrollTop;
-                source.contentElement.scrollLeft = scrollLeft;
-            }
-        };
+        let notifyClose = false;
         const MobileEditorDialog = getMobileEditorDialog();
         const dialog = new MobileEditorDialog({
-            title: window.siyuan.languages.viewRefContent,
+            title: origin.title ?? window.siyuan.languages.viewRefContent,
             content: '<div class="mobile-reference-editor fn__flex-1"></div>',
             width: "100vw",
             hideCloseIcon: true,
@@ -130,24 +145,32 @@ export const openMobileReference = async (protyle: IProtyle, blockId: string) =>
                 if (current === sheet) {
                     current = undefined;
                 }
-                restoreScroll();
+                origin.restoreScroll?.();
+                if (notifyClose && origin.isCurrent()) {
+                    origin.onClose?.();
+                }
             },
         });
         dialog.element.classList.add("mobile-reference-dialog");
-        const editor = new Protyle(protyle.app, dialog.element.querySelector(".mobile-reference-editor"), {
+        origin.bindKeys?.(dialog.element, () => { void dialog.close(); });
+        const action: TProtyleAction[] = [blockId === response.data.rootID ? Constants.CB_GET_CONTEXT : Constants.CB_GET_ALL];
+        if (origin.focusOnOpen) { action.push(Constants.CB_GET_FOCUS); }
+        const editor = new Protyle(origin.app, dialog.element.querySelector(".mobile-reference-editor"), {
             blockId,
             rootId: response.data.rootID,
             notebookId: response.data.box,
             databaseAttr: true,
-            action: [blockId === response.data.rootID ? Constants.CB_GET_CONTEXT : Constants.CB_GET_ALL],
+            action,
             render: {
                 scroll: true,
-                gutter: true,
+                gutter: !origin.readOnly,
                 breadcrumb: false,
                 title: blockId === response.data.rootID,
                 background: false,
             },
+            ...(origin.readOnly ? {mode: "preview" as const} : {}),
             typewriterMode: false,
+            after: origin.readOnly ? editor => editor.disable() : undefined,
         });
         const saveGuard = registerEditorSave(editor.protyle);
         const childWaiters = new Set<() => void>();
@@ -169,8 +192,7 @@ export const openMobileReference = async (protyle: IProtyle, blockId: string) =>
                 editor.protyle.element.addEventListener("av-editor-close", finish);
             });
         };
-        const sheet: ReferenceSheet = {dialog, editor, source, sourceRootID, sourceNotebookID, sourceBlockID,
-            targetRootID: response.data.rootID, scrollTop, scrollLeft,
+        const sheet: ReferenceSheet = {dialog, editor, origin, targetRootID: response.data.rootID,
             replace: async () => {
                 replacing = true;
                 try {
@@ -221,6 +243,7 @@ export const openMobileReference = async (protyle: IProtyle, blockId: string) =>
                 dialog.element.removeAttribute("inert");
                 throw error;
             }
+            notifyClose = !replacing;
             sheet.disposeEditor();
             if (current === sheet) {
                 current = undefined;
@@ -230,7 +253,7 @@ export const openMobileReference = async (protyle: IProtyle, blockId: string) =>
         const resize = () => {
             const viewport = getVisibleViewportBounds();
             dialog.element.classList.toggle("mobile-reference-dialog--compact", viewport.bottom - viewport.top < 400);
-            restoreScroll();
+            origin.restoreScroll?.();
         };
         const disposeSheet = bindBottomSheetDialog(dialog, () => dialog.close(), resize, undefined, {canStart: () => !dialog.isClosePending()});
     } catch (error) {

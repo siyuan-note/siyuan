@@ -16,18 +16,45 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/model"
 )
 
-var aiOCR = contractHandler(apicontract.AIOCR, func(c *gin.Context, request apicontract.AssetPathRequest) apicontract.Response[apicontract.AssetTextData] {
+var aiOCR = contractHandler(apicontract.AIOCR, aiOCRContract)
+
+func aiOCRContract(c *gin.Context, request apicontract.AIOCRAssetRequest) apicontract.Response[apicontract.AssetTextData] {
 	ctx, cancel := context.WithTimeout(c.Request.Context(), 2*time.Minute)
 	defer cancel()
-	text, err := model.AIOCRAsset(ctx, request.Path)
+	var text string
+	var err error
+	if request.ModelID == model.BuiltinAIModelID {
+		image, loadErr := model.BuiltinAIOCRImage(ctx, request.Path)
+		if loadErr != nil {
+			return apicontract.FailureWithTimeout[apicontract.AssetTextData](-1, loadErr.Error(), 7000)
+		}
+		round, scopeErr := builtinAIDirectRound(ctx, request.BuiltinRequestKey, "high")
+		if scopeErr != nil {
+			return apicontract.FailureWithTimeout[apicontract.AssetTextData](-1, scopeErr.Error(), 7000)
+		}
+		text, err = model.AIOCRBuiltinAsset(ctx, request.Path, image, round)
+	} else if request.ModelID == "" {
+		text, err = model.AIOCRAsset(ctx, request.Path)
+	} else {
+		return apicontract.FailureWithTimeout[apicontract.AssetTextData](-1, "MODEL_UNAVAILABLE", 7000)
+	}
 	if err != nil {
 		return apicontract.FailureWithTimeout[apicontract.AssetTextData](-1, err.Error(), 7000)
 	}
 	return apicontract.Success(apicontract.AssetTextData{Text: text})
-})
+}
 
 var getOCRConfig = contractHandler(apicontract.GetOCRConfig, func(c *gin.Context, request apicontract.EmptyRequest) apicontract.Response[apicontract.OCRConfigData] {
 	value := model.Conf.GetOCR()
+	if value.AIModelID == model.BuiltinAIModelID {
+		visible, automatic := model.BuiltinOCRAvailability(c.Request.Context(), value.ReasoningEffort)
+		if !visible {
+			value.AIModelID = ""
+		}
+		if !automatic {
+			value.Auto = false
+		}
+	}
 	models := []apicontract.OCRModel{}
 	for _, id := range model.OCRModels() {
 		models = append(models, ocrModelPayload(id))

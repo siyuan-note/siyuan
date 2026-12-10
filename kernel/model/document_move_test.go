@@ -97,8 +97,16 @@ func TestDocumentMoveAcrossNotebooksPreservesMetadata(t *testing.T) {
 	}
 	source := newHPathTestDoc(t, sourceBox.ID, "/", "Source", 1)
 	child := newHPathTestDoc(t, sourceBox.ID, "/"+source.ID, "Child", 1)
+	leaf := child
+	for range 5 {
+		leaf = newHPathTestDoc(t, sourceBox.ID, leaf.Path, "Descendant", 1)
+	}
+	target := newHPathTestDoc(t, other.ID, "/", "Target", 1)
+	if err := MoveDocs([]string{source.Path}, other.ID, target.Path, nil); err == nil || err.Error() != Conf.Language(118) {
+		t.Fatalf("moving to depth eight should fail with the depth limit: %v", err)
+	}
 	if err := MoveDocs([]string{source.Path}, other.ID, "/", nil); err != nil {
-		t.Fatal(err)
+		t.Fatalf("moving to depth seven should succeed: %v", err)
 	}
 	document, err := treenode.GetDocumentPath(other.ID, source.ID, other.ID, 1)
 	if err != nil || document.Title.Text != "Source" || document.ParentID != nil {
@@ -119,5 +127,9 @@ func TestDocumentMoveAcrossNotebooksPreservesMetadata(t *testing.T) {
 	childDocument, err := treenode.GetDocumentPath(other.ID, child.ID, other.ID, 1)
 	if err != nil || childDocument.Depth != 2 || childDocument.ParentID == nil || *childDocument.ParentID != source.ID {
 		t.Fatalf("descendant metadata was not moved: %+v, %v", childDocument, err)
+	}
+	leafDocument, err := treenode.GetDocumentPath(other.ID, leaf.ID, other.ID, 1)
+	if err != nil || leafDocument.Depth != 7 || leafDocument.Path != leaf.Path {
+		t.Fatalf("deepest descendant metadata was not moved: %+v, %v", leafDocument, err)
 	}
 }

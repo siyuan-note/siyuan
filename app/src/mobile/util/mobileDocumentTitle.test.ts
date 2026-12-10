@@ -28,6 +28,7 @@ const browserCases = async (sources: Record<string, string>) => {
         "../../util/pathName": {getDocDisplayName: (text: string, empty: boolean) => empty ? "Untitled" : text},
         "../../util/hostCapabilities": {sanitizeKernelHTML: (html: string) => html},
         "../render/mathRender": {mathRender: () => Promise.resolve()},
+        "../../card/flashcardV2Badge": {renderFlashcardV2Badge: () => {}},
         "../../protyle/render/autoDirection": {setTitleAutoDirection: () => {}},
     };
     const load = (source: string) => {
@@ -142,6 +143,14 @@ const browserCases = async (sources: Record<string, string>) => {
     check.equal(getComputedStyle(editable.querySelector('[data-type="strong"]')).fontWeight, "700", "explicit bold marks remain bold");
     check.equal(editable.querySelector('[data-type="code"]').getClientRects().length, 1,
         "inline title editing does not wrap code when the toolbar is narrow");
+
+    check.ok(inline.scrollWidth > inline.clientWidth, "a long title overflows the scroll container");
+    inline.scrollLeft = inline.scrollWidth;
+    check.ok(inline.scrollLeft > 0, "the outer title editor scrolls horizontally");
+    const end = textBounds(editable.querySelector('[data-type="mark"]'));
+    const viewport = inline.getBoundingClientRect();
+    check.ok(end.left >= viewport.left && end.right <= viewport.right + 1, "the end of the title is visible after scrolling");
+    inline.scrollLeft = 0;
     Object.assign(runtime.siyuan, {zIndex: 10, languages: {}});
     Object.assign(runtime, {innerHeight: window.innerHeight, innerWidth: window.innerWidth, visualViewport: window.visualViewport});
     modules["../layout/getTopBarHeight"] = {getTopBarHeight: () => 0};
@@ -154,6 +163,7 @@ const browserCases = async (sources: Record<string, string>) => {
         const rect = range.getBoundingClientRect();
         return {left: rect.left, top: rect.top};
     }};
+    modules["./BlockType"] = {isAVCellBlockTypeEditor: () => false};
     const {Toolbar} = load(sources.toolbar);
     const contentToolbar = Object.assign(Object.create(Toolbar.prototype), {subElement: document.createElement("div"),
         element: document.createElement("div"), LINE_HEIGHT: 30, clearSubElement() { this.subElement.replaceChildren(); }});

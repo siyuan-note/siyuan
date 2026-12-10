@@ -1552,6 +1552,10 @@ func (tx *Transaction) doDelete0(operation *Operation, tree *parse.Tree) (delete
 
 	parent := node.Parent
 	tx.markListItemFoldCandidate(parent, tree)
+	updated := util.CurrentTimeSecondsStr()
+	for _, ancestor := range treenode.ParentNodesWithHeadings(node) {
+		ancestor.SetIALAttr("updated", updated)
+	}
 	if nil != node.Next && ast.NodeKramdownBlockIAL == node.Next.Type && bytes.Contains(node.Next.Tokens, []byte(node.ID)) {
 		// 列表块撤销状态异常 https://github.com/siyuan-note/siyuan/issues/3985
 		node.Next.Unlink()
@@ -2158,6 +2162,9 @@ func (tx *Transaction) processGlobalAssets(tree *parse.Tree) {
 }
 
 func (tx *Transaction) doUpdate(operation *Operation) (ret *TxErr) {
+	if operation.reviewMarkIDs != nil {
+		return tx.prepareFlashcardReviewMarks(operation)
+	}
 	id := operation.ID
 	updateData, ok := operation.Data.(string)
 	if !ok || "" == updateData {
@@ -2755,6 +2762,7 @@ func (tx *Transaction) normalizeListItemFolds() (ret *TxErr) {
 }
 
 type Operation struct {
+	reviewMarkIDs            []string
 	relationDetailConfig     *attributeViewRelationDetailSnapshot
 	relationDetailConfigUndo bool
 	relationDetailContext    *AttributeViewRelationContext

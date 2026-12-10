@@ -6,16 +6,92 @@
 		"id": "20230422120504-ns837kr",
 		"title": "Data Availability Guarantee",
 		"type": "doc",
-		"updated": "20261024163013"
+		"updated": "20261201155052"
 	},
 	"Children": [
+		{
+			"ID": "20261128142011-w8md43t",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142011-w8md43t",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Choose what to protect or recover"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128142011-x2gdib3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-x2gdib3",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For an accidental change to one document, start with file history. To restore a broader data state, check the scope of a snapshot. Automatic saving, history, and snapshots serve different purposes; none replaces an independent backup kept off the device."
+				}
+			]
+		},
+		{
+			"ID": "20261128142011-fk47zll",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-fk47zll",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Recovery steps and scope:"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210615213222-vs5tzbd",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Data history"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20220708103401-mgydrfg",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Data backup"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260907120000-cryen01",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Encrypted Notebook"
+				}
+			]
+		},
 		{
 			"ID": "20230422120505-6clcdod",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230422120505-6clcdod",
-				"updated": "20261024161440"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -208,12 +284,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230422120505-p4nj9au",
-				"updated": "20230422120505"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Through these efforts, we have tried our best to ensure the availability of data on the local device. But please note that the premise of these guarantees is that the device disk is free from failures and accidents."
+					"Data": "A disk failure can take out your notes and the history and snapshots stored on the same disk. Keep a backup on another device or storage medium."
 				}
 			]
 		},
@@ -223,7 +299,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230422120505-kest28r",
-				"updated": "20261024163013"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -237,20 +313,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230422120505-put393c",
-				"updated": "20230422122519"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "It is not enough to improve the availability of data on the local device, because the "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "cloud"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " "
+					"Data": "If "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -261,15 +329,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " is one of the rigid requirements. "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "Data synchronization"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " will affect local device data, so we should try our best to ensure the availability of data after synchronization:"
+					"Data": " leaves your notes in an unexpected state, use the following options to inspect and recover an earlier version:"
 				}
 			]
 		},
@@ -495,7 +555,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230422120505-nki8wlu",
-				"updated": "20261016111431"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -509,12 +569,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230422120505-t9ql366",
-				"updated": "20230422122731"
+				"updated": "20261128142011"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Through the above safeguards, we hope you will no longer have too many concerns about data availability, please feel free to use it."
+					"Data": "Regularly check that backups exist, cover the dates you need, and have the keys required for recovery. If something goes wrong, preserve your current data before following the appropriate recovery procedure."
 				}
 			]
 		},
@@ -537,12 +597,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230422120505-8v46db1",
-				"updated": "20230422120505"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Welcome to give us more feedback and suggestions, data availability is the top priority, and we look forward to continuously improving it with everyone's efforts."
+					"Data": "Periodically try recovering a document and one of its attachments from a backup. Restore to a separate location so you can check the copy while keeping your current notes intact."
 				}
 			]
 		}

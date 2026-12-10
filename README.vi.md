@@ -293,6 +293,7 @@ Sử dụng NGINX reverse proxy để ẩn cổng 6806. Xin lưu ý:
 - Cấu hình proxy ngược WebSocket cho `/ws`
 - Hãy giữ nguyên tiêu đề `Host` ban đầu (bao gồm cả cổng) cho cả các yêu cầu thông thường lẫn các yêu cầu `/ws`. Trong NGINX, hãy cấu hình `proxy_set_header Host $http_host;` tại cả hai vị trí proxy. Nếu sử dụng `$host`, các cổng không tiêu chuẩn (ví dụ: `8443`) sẽ bị loại bỏ; điều này có thể khiến quá trình xác thực  `Origin` thất bại, dẫn đến tình trạng trang web bị treo ở màn hình logo và liên tục tải lại, các phản hồi API trả về mã `401`, hoặc kết nối WebSocket bị lỗi.
 - Hãy thiết lập `proxy_set_header X-Forwarded-For $remote_addr;` trong cả hai vị trí proxy để hệ thống nhận được địa chỉ thực của máy khách (client). Tuyệt đối không chuyển tiếp nguyên trạng tiêu đề `X-Forwarded-For` do phía gọi cung cấp, vì nếu làm vậy, một máy khách từ xa có thể bị hệ thống nhầm lẫn là quản trị viên cục bộ.
+- Nếu proxy kết nối với kernel từ địa chỉ IP không phải địa chỉ loopback, hãy đặt `SIYUAN_TRUSTED_PROXY_IPS` trong môi trường kernel thành địa chỉ IP của proxy rồi khởi động lại SiYuan. Phân tách nhiều địa chỉ IP của proxy bằng dấu phẩy
 
 #### Lưu ý
 

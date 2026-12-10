@@ -6,7 +6,7 @@
 		"id": "20260613155453-sncbsow",
 		"title": "フィールドタイプ",
 		"type": "doc",
-		"updated": "20261122113840"
+		"updated": "20261202160705"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613155453-m8ocpbs",
-				"updated": "20261024163013"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -1330,35 +1330,43 @@
 			]
 		},
 		{
-			"ID": "20260613155453-xx5ni40",
-			"Type": "NodeBlockquote",
+			"ID": "20260613155453-6mat9xa",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20260613155453-xx5ni40",
-				"updated": "20260613155453"
+				"id": "20260613155453-6mat9xa",
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
-					"Type": "NodeBlockquoteMarker",
-					"Data": "> "
+					"Type": "NodeHeadingC8hMarker",
+					"Data": "## "
 				},
 				{
-					"ID": "20260613155453-zpj6fxo",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20260613155453-zpj6fxo",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "strong",
-							"TextMarkTextContent": "テンプレート構文リファレンス"
-						}
-					]
-				},
+					"Type": "NodeText",
+					"Data": "アドバイス"
+				}
+			]
+		},
+		{
+			"ID": "20260613155453-0o2rj30",
+			"Type": "NodeList",
+			"ListData": {
+				"Tight": true,
+				"BulletChar": 45,
+				"Padding": 2,
+				"Marker": "LQ==",
+				"Num": -1
+			},
+			"Properties": {
+				"id": "20260613155453-0o2rj30",
+				"updated": "20261128162557"
+			},
+			"Children": [
 				{
-					"ID": "20260613155453-k0a8cix",
-					"Type": "NodeList",
+					"ID": "20260613155453-d11pn41",
+					"Type": "NodeListItem",
+					"Data": "-",
 					"ListData": {
 						"Tight": true,
 						"BulletChar": 45,
@@ -1367,290 +1375,411 @@
 						"Num": -1
 					},
 					"Properties": {
-						"id": "20260613155453-k0a8cix",
+						"id": "20260613155453-d11pn41",
 						"updated": "20260613155453"
 					},
 					"Children": [
 						{
-							"ID": "20260613155453-vhkzb5w",
-							"Type": "NodeListItem",
-							"Data": "-",
-							"ListData": {
-								"Tight": true,
-								"BulletChar": 45,
-								"Padding": 2,
-								"Marker": "LQ==",
-								"Num": -1
-							},
+							"ID": "20260613155453-yb7f3gu",
+							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260613155453-vhkzb5w",
+								"id": "20260613155453-yb7f3gu",
 								"updated": "20260613155453"
 							},
 							"Children": [
 								{
-									"ID": "20260613155453-n82b420",
-									"Type": "NodeParagraph",
-									"Properties": {
-										"id": "20260613155453-n82b420",
-										"updated": "20260613155453"
-									},
-									"Children": [
-										{
-											"Type": "NodeTextMark",
-											"TextMarkType": "code",
-											"TextMarkTextContent": ".action{.フィールド名}"
-										},
-										{
-											"Type": "NodeText",
-											"Data": " フィールドのフォーマットされた値を取得。すべてのフィールドタイプで使用可能"
-										}
-									]
+									"Type": "NodeText",
+									"Data": "コンテンツブロックをレコード本体としてバインド → システムが"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "主キー"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "フィールドを自動生成。ブロックをデータベースにドラッグするかブロックアイコンメニューでバインド"
 								}
 							]
-						},
+						}
+					]
+				},
+				{
+					"ID": "20260613155453-ekdrnf5",
+					"Type": "NodeListItem",
+					"Data": "-",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 45,
+						"Padding": 2,
+						"Marker": "LQ==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260613155453-ekdrnf5",
+						"updated": "20260613155453"
+					},
+					"Children": [
 						{
-							"ID": "20260613155453-a4e1oy4",
-							"Type": "NodeListItem",
-							"Data": "-",
-							"ListData": {
-								"Tight": true,
-								"BulletChar": 45,
-								"Padding": 2,
-								"Marker": "LQ==",
-								"Num": -1
-							},
+							"ID": "20260613155453-8gfva0o",
+							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260613155453-a4e1oy4",
+								"id": "20260613155453-8gfva0o",
 								"updated": "20260613155453"
 							},
 							"Children": [
 								{
-									"ID": "20260613155453-csf55vc",
-									"Type": "NodeParagraph",
-									"Properties": {
-										"id": "20260613155453-csf55vc",
-										"updated": "20260613155453"
-									},
-									"Children": [
-										{
-											"Type": "NodeTextMark",
-											"TextMarkType": "code",
-											"TextMarkTextContent": ".action{.フィールド名_str}"
-										},
-										{
-											"Type": "NodeText",
-											"Data": " マルチセレクトの値をカンマ区切り文字列に変換。"
-										},
-										{
-											"Type": "NodeTextMark",
-											"TextMarkType": "strong",
-											"TextMarkTextContent": "マルチセレクトのみ"
-										}
-									]
+									"Type": "NodeText",
+									"Data": "金額/在庫/評価を記録して統計 → "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "数値"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "、ロールアップフィールドと組み合わせて合計/平均"
 								}
 							]
-						},
+						}
+					]
+				},
+				{
+					"ID": "20260613155453-y3jka2z",
+					"Type": "NodeListItem",
+					"Data": "-",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 45,
+						"Padding": 2,
+						"Marker": "LQ==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260613155453-y3jka2z",
+						"updated": "20260613155453"
+					},
+					"Children": [
 						{
-							"ID": "20260613155453-kjale62",
-							"Type": "NodeListItem",
-							"Data": "-",
-							"ListData": {
-								"Tight": true,
-								"BulletChar": 45,
-								"Padding": 2,
-								"Marker": "LQ==",
-								"Num": -1
-							},
+							"ID": "20260613155453-zh0hujh",
+							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260613155453-kjale62",
+								"id": "20260613155453-zh0hujh",
 								"updated": "20260613155453"
 							},
 							"Children": [
 								{
-									"ID": "20260613155453-w1cgfrg",
-									"Type": "NodeParagraph",
-									"Properties": {
-										"id": "20260613155453-w1cgfrg",
-										"updated": "20260613155453"
-									},
-									"Children": [
-										{
-											"Type": "NodeTextMark",
-											"TextMarkType": "code",
-											"TextMarkTextContent": ".action{.フィールド名_end}"
-										},
-										{
-											"Type": "NodeText",
-											"Data": " 日付フィールドの終了日を取得。"
-										},
-										{
-											"Type": "NodeTextMark",
-											"TextMarkType": "strong",
-											"TextMarkTextContent": "日付のみ"
-										}
-									]
+									"Type": "NodeText",
+									"Data": "ステータスワークフロー（Todo/進行中/完了）を記録 → "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "セレクト"
 								}
 							]
-						},
+						}
+					]
+				},
+				{
+					"ID": "20260613155453-wgvrzeo",
+					"Type": "NodeListItem",
+					"Data": "-",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 45,
+						"Padding": 2,
+						"Marker": "LQ==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260613155453-wgvrzeo",
+						"updated": "20260613155453"
+					},
+					"Children": [
 						{
-							"ID": "20260613155453-b2vny6r",
-							"Type": "NodeListItem",
-							"Data": "-",
-							"ListData": {
-								"Tight": true,
-								"BulletChar": 45,
-								"Padding": 2,
-								"Marker": "LQ==",
-								"Num": -1
-							},
+							"ID": "20260613155453-4sngwux",
+							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260613155453-b2vny6r",
+								"id": "20260613155453-4sngwux",
 								"updated": "20260613155453"
 							},
 							"Children": [
 								{
-									"ID": "20260613155453-tx8su2r",
-									"Type": "NodeParagraph",
-									"Properties": {
-										"id": "20260613155453-tx8su2r",
-										"updated": "20260613155453"
-									},
-									"Children": [
-										{
-											"Type": "NodeTextMark",
-											"TextMarkType": "code",
-											"TextMarkTextContent": ".action{.フィールド名_created}"
-										},
-										{
-											"Type": "NodeText",
-											"Data": " 主キーフィールドにバインドされたブロックの作成日時を取得。"
-										},
-										{
-											"Type": "NodeTextMark",
-											"TextMarkType": "strong",
-											"TextMarkTextContent": "主キーのみ"
-										}
-									]
+									"Type": "NodeText",
+									"Data": "複数タグ分類（一つの記事が複数カテゴリに属する）→ "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "マルチセレクト"
 								}
 							]
-						},
+						}
+					]
+				},
+				{
+					"ID": "20260613155453-sfp8kj3",
+					"Type": "NodeListItem",
+					"Data": "-",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 45,
+						"Padding": 2,
+						"Marker": "LQ==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260613155453-sfp8kj3",
+						"updated": "20260613155453"
+					},
+					"Children": [
 						{
-							"ID": "20260613155453-rwcghlv",
-							"Type": "NodeListItem",
-							"Data": "-",
-							"ListData": {
-								"Tight": true,
-								"BulletChar": 45,
-								"Padding": 2,
-								"Marker": "LQ==",
-								"Num": -1
-							},
+							"ID": "20260613155453-osrayb8",
+							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260613155453-rwcghlv",
+								"id": "20260613155453-osrayb8",
 								"updated": "20260613155453"
 							},
 							"Children": [
 								{
-									"ID": "20260613155453-j1wwkv4",
-									"Type": "NodeParagraph",
-									"Properties": {
-										"id": "20260613155453-j1wwkv4",
-										"updated": "20260613155453"
-									},
-									"Children": [
-										{
-											"Type": "NodeTextMark",
-											"TextMarkType": "code",
-											"TextMarkTextContent": ".action{.フィールド名_raw}"
-										},
-										{
-											"Type": "NodeText",
-											"Data": " フィールドの生の値オブジェクトを取得。すべてのフィールドタイプで使用可能"
-										}
-									]
+									"Type": "NodeText",
+									"Data": "他データベースのデータと関連付け → "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "リレーション"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "、"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "ロールアップ"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "と組み合わせてクロステーブル統計"
 								}
 							]
-						},
+						}
+					]
+				},
+				{
+					"ID": "20260613155453-qdkdj31",
+					"Type": "NodeListItem",
+					"Data": "-",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 45,
+						"Padding": 2,
+						"Marker": "LQ==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260613155453-qdkdj31",
+						"updated": "20260613155453"
+					},
+					"Children": [
 						{
-							"ID": "20260613155453-1inf0ne",
-							"Type": "NodeListItem",
-							"Data": "-",
-							"ListData": {
-								"Tight": true,
-								"BulletChar": 45,
-								"Padding": 2,
-								"Marker": "LQ==",
-								"Num": -1
-							},
+							"ID": "20260613155453-ao0ghhl",
+							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260613155453-1inf0ne",
+								"id": "20260613155453-ao0ghhl",
 								"updated": "20260613155453"
 							},
 							"Children": [
 								{
-									"ID": "20260613155453-nv01hia",
-									"Type": "NodeParagraph",
-									"Properties": {
-										"id": "20260613155453-nv01hia",
-										"updated": "20260613155453"
-									},
-									"Children": [
-										{
-											"Type": "NodeTextMark",
-											"TextMarkType": "code",
-											"TextMarkTextContent": ".action{index . \"entryCreated\"}"
-										},
-										{
-											"Type": "NodeText",
-											"Data": " と "
-										},
-										{
-											"Type": "NodeTextMark",
-											"TextMarkType": "code",
-											"TextMarkTextContent": ".action{index . \"entryUpdated\"}"
-										},
-										{
-											"Type": "NodeText",
-											"Data": " は行バインドブロックの作成/更新日時にアクセス"
-										}
-									]
+									"Type": "NodeText",
+									"Data": "エントリの時間情報を自動記録 → "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "作成日時"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " + "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "更新日時"
 								}
 							]
-						},
+						}
+					]
+				},
+				{
+					"ID": "20260613155453-v6h1zhk",
+					"Type": "NodeListItem",
+					"Data": "-",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 45,
+						"Padding": 2,
+						"Marker": "LQ==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260613155453-v6h1zhk",
+						"updated": "20261016191345"
+					},
+					"Children": [
 						{
-							"ID": "20260613155453-5tx990w",
-							"Type": "NodeListItem",
-							"Data": "-",
-							"ListData": {
-								"Tight": true,
-								"BulletChar": 45,
-								"Padding": 2,
-								"Marker": "LQ==",
-								"Num": -1
-							},
+							"ID": "20260613155453-i8nekrn",
+							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260613155453-5tx990w",
+								"id": "20260613155453-i8nekrn",
+								"updated": "20261016191345"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "現在の行位置を表示したい → "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "行番号"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260613155453-0zorg9j",
+					"Type": "NodeListItem",
+					"Data": "-",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 45,
+						"Padding": 2,
+						"Marker": "LQ==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260613155453-0zorg9j",
+						"updated": "20260613155453"
+					},
+					"Children": [
+						{
+							"ID": "20260613155453-bca3gc3",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260613155453-bca3gc3",
 								"updated": "20260613155453"
 							},
 							"Children": [
 								{
-									"ID": "20260613155453-s1crvm3",
-									"Type": "NodeParagraph",
-									"Properties": {
-										"id": "20260613155453-s1crvm3",
-										"updated": "20260613155453"
-									},
-									"Children": [
-										{
-											"Type": "NodeTextMark",
-											"TextMarkType": "code",
-											"TextMarkTextContent": ".action{index .id_mod \"フィールドID\"}"
-										},
-										{
-											"Type": "NodeText",
-											"Data": " フィールドIDでフォーマットされた値にアクセス"
-										}
-									]
+									"Type": "NodeText",
+									"Data": "スクリーンショット/添付ファイルのアップロード → "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "アセット"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260613155453-lmlp653",
+					"Type": "NodeListItem",
+					"Data": "-",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 45,
+						"Padding": 2,
+						"Marker": "LQ==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260613155453-lmlp653",
+						"updated": "20261016191345"
+					},
+					"Children": [
+						{
+							"ID": "20260613155453-qloc83r",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260613155453-qloc83r",
+								"updated": "20261016191345"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "同じエントリの他のフィールドから内容を動的に計算 → "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "テンプレートフィールド"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "。新規エントリにデフォルト値を事前入力 → 項目テンプレート"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260613155453-orzugww",
+					"Type": "NodeListItem",
+					"Data": "-",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 45,
+						"Padding": 2,
+						"Marker": "LQ==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260613155453-orzugww",
+						"updated": "20260613155453"
+					},
+					"Children": [
+						{
+							"ID": "20260613155453-1b5sqhd",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260613155453-1b5sqhd",
+								"updated": "20260613155453"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "クリック可能なリンク/メール/電話 → "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "URL"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "/"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "メール"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "/"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "電話"
 								}
 							]
 						}
@@ -2132,7 +2261,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613155453-u24im6o",
-				"updated": "20261122113840"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -2160,16 +2289,16 @@
 			]
 		},
 		{
-			"ID": "20261111015242-vx0thw8",
+			"ID": "20261128162031-iqty9nd",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261111015242-vx0thw8",
-				"updated": "20261122113840"
+				"id": "20261128162031-iqty9nd",
+				"updated": "20261128162031"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "日付と時刻は別々の入力欄に入力します。両者の間に区切り文字を入力する必要はありません。期間の開始と終了には、それぞれ一組の入力欄があります。時刻は3桁または4桁の数字でも入力でき、930 は 09:30、1234 は 12:34 として、確定時または入力欄からフォーカスを移した時に整形されます。不完全な時刻や範囲外の時刻は保存できません。グレゴリオ暦の日付入力欄にフォーカスすると、現在のメニューやダイアログ内にカレンダーが表示され、日付や時刻を直接入力することもできます。データベースのグレゴリオ暦の日付フィールドには、2027-11-22、2027-8-6、2027.8.6、2027/11/22、2027年11月22日、20271122 の形式で入力または貼り付けができます。ハイフン区切りの日付では、年、月、日のいずれかにカーソルを置き、上下の矢印キーでその部分の値を変更できます。選択中の部分は左右の矢印キーで切り替えられ、年または月を入力し終えると次の部分が選択されます。終了日を有効にしたとき、終了日の入力欄が空であれば、現在の開始日時が入ります。日付の入力が完了すると、カレンダーで該当の日付が選択されます。期間を編集する場合は、開始または終了の入力欄にフォーカスして、共通のカレンダーで編集する日付を切り替えます。今日を選択したり日付をクリックしたりでき、入力欄または各画面のクリア操作で日付を消去できます。年月表示をクリックすると編集欄が開き、年には数字のみ入力できます。表示する年月を切り替えるだけでは日付は保存されません。カレンダーでは矢印キーでフォーカスを移動し、PageUp と PageDown で月を、Shift を併用すると年を切り替えます。Enter でフォーカス中の日付を選択します。年月の編集中に Escape を押すと未確定の変更を取り消して編集欄を閉じ、それ以外では現在のメニューやダイアログの動作に従います。日付、時刻、期間の保存は、各画面の編集操作や確認ボタンで行います。旧暦の年月日は同じ画面内で旧暦の選択肢を使用します。"
+					"Data": "日付セルをクリックし、日付を選択または入力します。必要に応じて時刻や終了日を有効にします。日付と時刻は別々に入力し、期間では開始と終了をそれぞれ設定します。現在の画面の確認操作で保存し、セルに表示された日付や期間を確認してください。不完全な時刻や範囲外の時刻は保存できません。カレンダーの月を切り替えるだけでは保存されません。入力形式とキーボード操作は章末のリファレンスを参照してください。"
 				}
 			]
 		},
@@ -2256,7 +2385,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "：セルをクリックして日付ピッカーを表示。共通の日付ピッカーは、画面の言語や地域設定にかかわらず、常に月曜日を左端、日曜日を右端に表示します。月名と曜日名は引き続き各言語で表示されます。日付グリッドでは、Home で現在の週の月曜日、End で日曜日に移動し、月や年をまたぐ移動にも対応します。データベースのカレンダービューでは、ビューごとの週の開始曜日設定が維持されます"
+									"Data": "：セルをクリックして日付ピッカーを表示。年月の見出しをクリックすると 12 か月が表示され、見出しで年を入力できます。月を切り替えると同じ日付に、同じ日がない場合は月末にフォーカスが移ります。日付を選択すると入力欄が更新されます。共通の日付ピッカーは、画面の言語や地域設定にかかわらず、常に月曜日を左端、日曜日を右端に表示します。月名と曜日名は引き続き各言語で表示されます。日付グリッドでは、Home で現在の週の月曜日、End で日曜日に移動し、月や年をまたぐ移動にも対応します。確定ボタンのある日付ピッカーでは、日付をダブルクリックするか、日付にフォーカスして Enter を押すと確定できます。データベースのカレンダービューでは、ビューごとの週の開始曜日設定が維持されます"
 								}
 							]
 						}
@@ -4010,7 +4139,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "：画像はサムネイルプレビュー、その他のファイルはタイプアイコンとファイル名を表示。クリックで開くかダウンロード"
+									"Data": "：画像はサムネイルプレビュー、その他のファイルはタイプアイコンとファイル名を表示。クリックで開くかダウンロード。読み取り専用のドキュメントでは、表のセル内の添付ファイルを右クリックまたは長押しすると、リンクのコピーやワークスペース内のファイルのエクスポートが可能。共有やギャラリーへの保存の可否は端末による"
 								}
 							]
 						}
@@ -4171,7 +4300,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "：セルをクリックし、対象データベースのレコードリストから一つまたは複数のレコードを検索・選択"
+								"Data": "：セルをクリックし、対象データベースのレコードリストから一つまたは複数のレコードを検索・選択。列見出しをクリックすると候補を並べ替えられます。前回使用した列と並べ替えの方向はリレーションフィールドごとに記憶され、SiYuanを再起動しても復元されます"
 								}
 							]
 						}
@@ -4372,7 +4501,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613155453-5319umm",
-				"updated": "20260613155453"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -4411,7 +4540,7 @@
 			},
 			"Properties": {
 				"id": "20260613155453-pr0qeis",
-				"updated": "20260613155453"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -4757,7 +4886,7 @@
 					},
 					"Properties": {
 						"id": "20260613155453-xuqvsah",
-						"updated": "20260613155453"
+						"updated": "20261128162557"
 					},
 					"Children": [
 						{
@@ -4765,17 +4894,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260613155453-rb8isbk",
-								"updated": "20260613155453"
+								"updated": "20261128162031"
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "注意事項"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：リレーションフィールドが削除されると、対応するロールアップフィールドも削除されます"
+									"Data": "注意事項：リレーションフィールドを削除しても、依存するロールアップフィールドは自動削除されません。削除前に依存関係を確認し、削除後は有効なリレーションを再設定してください。以前の表示を有効な計算結果として扱わないでください。"
 								}
 							]
 						}
@@ -5749,460 +5873,403 @@
 			]
 		},
 		{
-			"ID": "20260613155453-6mat9xa",
+			"ID": "20261128162031-flb4a1d",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20260613155453-6mat9xa",
-				"updated": "20261016191345"
+				"id": "20261128162031-flb4a1d",
+				"updated": "20261128162031"
 			},
 			"Children": [
 				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
+					"Type": "NodeText",
+					"Data": "リファレンス：テンプレート変数"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20260613155453-xx5ni40",
+			"Type": "NodeBlockquote",
+			"Properties": {
+				"id": "20260613155453-xx5ni40",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeBlockquoteMarker",
+					"Data": "> "
 				},
 				{
-					"Type": "NodeText",
-					"Data": "アドバイス"
+					"ID": "20260613155453-zpj6fxo",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20260613155453-zpj6fxo",
+						"updated": "20260613155453"
+					},
+					"Children": [
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "strong",
+							"TextMarkTextContent": "テンプレート構文リファレンス"
+						}
+					]
+				},
+				{
+					"ID": "20260613155453-k0a8cix",
+					"Type": "NodeList",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 45,
+						"Padding": 2,
+						"Marker": "LQ==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260613155453-k0a8cix",
+						"updated": "20260613155453"
+					},
+					"Children": [
+						{
+							"ID": "20260613155453-vhkzb5w",
+							"Type": "NodeListItem",
+							"Data": "-",
+							"ListData": {
+								"Tight": true,
+								"BulletChar": 45,
+								"Padding": 2,
+								"Marker": "LQ==",
+								"Num": -1
+							},
+							"Properties": {
+								"id": "20260613155453-vhkzb5w",
+								"updated": "20260613155453"
+							},
+							"Children": [
+								{
+									"ID": "20260613155453-n82b420",
+									"Type": "NodeParagraph",
+									"Properties": {
+										"id": "20260613155453-n82b420",
+										"updated": "20260613155453"
+									},
+									"Children": [
+										{
+											"Type": "NodeTextMark",
+											"TextMarkType": "code",
+											"TextMarkTextContent": ".action{.フィールド名}"
+										},
+										{
+											"Type": "NodeText",
+											"Data": " フィールドのフォーマットされた値を取得。すべてのフィールドタイプで使用可能"
+										}
+									]
+								}
+							]
+						},
+						{
+							"ID": "20260613155453-a4e1oy4",
+							"Type": "NodeListItem",
+							"Data": "-",
+							"ListData": {
+								"Tight": true,
+								"BulletChar": 45,
+								"Padding": 2,
+								"Marker": "LQ==",
+								"Num": -1
+							},
+							"Properties": {
+								"id": "20260613155453-a4e1oy4",
+								"updated": "20260613155453"
+							},
+							"Children": [
+								{
+									"ID": "20260613155453-csf55vc",
+									"Type": "NodeParagraph",
+									"Properties": {
+										"id": "20260613155453-csf55vc",
+										"updated": "20260613155453"
+									},
+									"Children": [
+										{
+											"Type": "NodeTextMark",
+											"TextMarkType": "code",
+											"TextMarkTextContent": ".action{.フィールド名_str}"
+										},
+										{
+											"Type": "NodeText",
+											"Data": " マルチセレクトの値をカンマ区切り文字列に変換。"
+										},
+										{
+											"Type": "NodeTextMark",
+											"TextMarkType": "strong",
+											"TextMarkTextContent": "マルチセレクトのみ"
+										}
+									]
+								}
+							]
+						},
+						{
+							"ID": "20260613155453-kjale62",
+							"Type": "NodeListItem",
+							"Data": "-",
+							"ListData": {
+								"Tight": true,
+								"BulletChar": 45,
+								"Padding": 2,
+								"Marker": "LQ==",
+								"Num": -1
+							},
+							"Properties": {
+								"id": "20260613155453-kjale62",
+								"updated": "20260613155453"
+							},
+							"Children": [
+								{
+									"ID": "20260613155453-w1cgfrg",
+									"Type": "NodeParagraph",
+									"Properties": {
+										"id": "20260613155453-w1cgfrg",
+										"updated": "20260613155453"
+									},
+									"Children": [
+										{
+											"Type": "NodeTextMark",
+											"TextMarkType": "code",
+											"TextMarkTextContent": ".action{.フィールド名_end}"
+										},
+										{
+											"Type": "NodeText",
+											"Data": " 日付フィールドの終了日を取得。"
+										},
+										{
+											"Type": "NodeTextMark",
+											"TextMarkType": "strong",
+											"TextMarkTextContent": "日付のみ"
+										}
+									]
+								}
+							]
+						},
+						{
+							"ID": "20260613155453-b2vny6r",
+							"Type": "NodeListItem",
+							"Data": "-",
+							"ListData": {
+								"Tight": true,
+								"BulletChar": 45,
+								"Padding": 2,
+								"Marker": "LQ==",
+								"Num": -1
+							},
+							"Properties": {
+								"id": "20260613155453-b2vny6r",
+								"updated": "20260613155453"
+							},
+							"Children": [
+								{
+									"ID": "20260613155453-tx8su2r",
+									"Type": "NodeParagraph",
+									"Properties": {
+										"id": "20260613155453-tx8su2r",
+										"updated": "20260613155453"
+									},
+									"Children": [
+										{
+											"Type": "NodeTextMark",
+											"TextMarkType": "code",
+											"TextMarkTextContent": ".action{.フィールド名_created}"
+										},
+										{
+											"Type": "NodeText",
+											"Data": " 主キーフィールドにバインドされたブロックの作成日時を取得。"
+										},
+										{
+											"Type": "NodeTextMark",
+											"TextMarkType": "strong",
+											"TextMarkTextContent": "主キーのみ"
+										}
+									]
+								}
+							]
+						},
+						{
+							"ID": "20260613155453-rwcghlv",
+							"Type": "NodeListItem",
+							"Data": "-",
+							"ListData": {
+								"Tight": true,
+								"BulletChar": 45,
+								"Padding": 2,
+								"Marker": "LQ==",
+								"Num": -1
+							},
+							"Properties": {
+								"id": "20260613155453-rwcghlv",
+								"updated": "20260613155453"
+							},
+							"Children": [
+								{
+									"ID": "20260613155453-j1wwkv4",
+									"Type": "NodeParagraph",
+									"Properties": {
+										"id": "20260613155453-j1wwkv4",
+										"updated": "20260613155453"
+									},
+									"Children": [
+										{
+											"Type": "NodeTextMark",
+											"TextMarkType": "code",
+											"TextMarkTextContent": ".action{.フィールド名_raw}"
+										},
+										{
+											"Type": "NodeText",
+											"Data": " フィールドの生の値オブジェクトを取得。すべてのフィールドタイプで使用可能"
+										}
+									]
+								}
+							]
+						},
+						{
+							"ID": "20260613155453-1inf0ne",
+							"Type": "NodeListItem",
+							"Data": "-",
+							"ListData": {
+								"Tight": true,
+								"BulletChar": 45,
+								"Padding": 2,
+								"Marker": "LQ==",
+								"Num": -1
+							},
+							"Properties": {
+								"id": "20260613155453-1inf0ne",
+								"updated": "20260613155453"
+							},
+							"Children": [
+								{
+									"ID": "20260613155453-nv01hia",
+									"Type": "NodeParagraph",
+									"Properties": {
+										"id": "20260613155453-nv01hia",
+										"updated": "20260613155453"
+									},
+									"Children": [
+										{
+											"Type": "NodeTextMark",
+											"TextMarkType": "code",
+											"TextMarkTextContent": ".action{index . \"entryCreated\"}"
+										},
+										{
+											"Type": "NodeText",
+											"Data": " と "
+										},
+										{
+											"Type": "NodeTextMark",
+											"TextMarkType": "code",
+											"TextMarkTextContent": ".action{index . \"entryUpdated\"}"
+										},
+										{
+											"Type": "NodeText",
+											"Data": " は行バインドブロックの作成/更新日時にアクセス"
+										}
+									]
+								}
+							]
+						},
+						{
+							"ID": "20260613155453-5tx990w",
+							"Type": "NodeListItem",
+							"Data": "-",
+							"ListData": {
+								"Tight": true,
+								"BulletChar": 45,
+								"Padding": 2,
+								"Marker": "LQ==",
+								"Num": -1
+							},
+							"Properties": {
+								"id": "20260613155453-5tx990w",
+								"updated": "20260613155453"
+							},
+							"Children": [
+								{
+									"ID": "20260613155453-s1crvm3",
+									"Type": "NodeParagraph",
+									"Properties": {
+										"id": "20260613155453-s1crvm3",
+										"updated": "20260613155453"
+									},
+									"Children": [
+										{
+											"Type": "NodeTextMark",
+											"TextMarkType": "code",
+											"TextMarkTextContent": ".action{index .id_mod \"フィールドID\"}"
+										},
+										{
+											"Type": "NodeText",
+											"Data": " フィールドIDでフォーマットされた値にアクセス"
+										}
+									]
+								}
+							]
+						}
+					]
 				}
 			]
 		},
 		{
-			"ID": "20260613155453-0o2rj30",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 45,
-				"Padding": 2,
-				"Marker": "LQ==",
-				"Num": -1
-			},
+			"ID": "20261128162031-ieq5io4",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20260613155453-0o2rj30",
-				"updated": "20261016191345"
+				"id": "20261128162031-ieq5io4",
+				"updated": "20261202160705"
 			},
 			"Children": [
 				{
-					"ID": "20260613155453-d11pn41",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-d11pn41",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-yb7f3gu",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-yb7f3gu",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "コンテンツブロックをレコード本体としてバインド → システムが"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "主キー"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "フィールドを自動生成。ブロックをデータベースにドラッグするかブロックアイコンメニューでバインド"
-								}
-							]
-						}
-					]
-				},
+					"Type": "NodeText",
+					"Data": "リファレンス：日付入力とキーボード操作"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261111015242-vx0thw8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261111015242-vx0thw8",
+				"updated": "20261201155052"
+			},
+			"Children": [
 				{
-					"ID": "20260613155453-ekdrnf5",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-ekdrnf5",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-8gfva0o",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-8gfva0o",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "金額/在庫/評価を記録して統計 → "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "数値"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "、ロールアップフィールドと組み合わせて合計/平均"
-								}
-							]
-						}
-					]
-				},
+					"Type": "NodeText",
+					"Data": "日付欄ではカレンダーから日を選ぶか、2027-8-6、2027/8/6、2027.8.6、2027年8月6日、20270806 のように入力します。隣の時刻欄に 930 と入力すると 09:30 になります。期間を指定するには終了日を有効にし、開始欄と終了欄を切り替えて選びます。初めの終了日時には開始日時が入ります。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-4cki53d",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-4cki53d",
+				"updated": "20261202160705"
+			},
+			"Children": [
 				{
-					"ID": "20260613155453-y3jka2z",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-y3jka2z",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-zh0hujh",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-zh0hujh",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ステータスワークフロー（Todo/進行中/完了）を記録 → "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "セレクト"
-								}
-							]
-						}
-					]
-				},
+					"Type": "NodeText",
+					"Data": "年、月、日の順に数字を続けて入力できます。時刻を有効にすると、日の入力後に時へ移動します。時刻を3桁だけ入力して確定すると、123 は 01:23 として保存されます。入力中も年、月、日の桁幅は一定です。最後の部分に2桁がある状態で数字を追加すると、新しい日付または時刻が有効な場合は先頭の数字が押し出されます。上下キーで現在の部分を調整し、各部分をクリックすると選択できます。左右キー、Tab、Shift+Tab で部分を切り替え、Backspace または Delete で選択中の部分を消去します。カレンダーでは矢印キーで移動し、PageUp と PageDown で月を、Shift を押しながら同じキーで年を切り替えます。Enter で日を選択します。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-40f7evs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-40f7evs",
+				"updated": "20261201155052"
+			},
+			"Children": [
 				{
-					"ID": "20260613155453-wgvrzeo",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-wgvrzeo",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-4sngwux",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-4sngwux",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "複数タグ分類（一つの記事が複数カテゴリに属する）→ "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "マルチセレクト"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-sfp8kj3",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-sfp8kj3",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-osrayb8",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-osrayb8",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "他データベースのデータと関連付け → "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "リレーション"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "、"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "ロールアップ"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "と組み合わせてクロステーブル統計"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-qdkdj31",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-qdkdj31",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-ao0ghhl",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-ao0ghhl",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "エントリの時間情報を自動記録 → "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "作成日時"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " + "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "更新日時"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-v6h1zhk",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-v6h1zhk",
-						"updated": "20261016191345"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-i8nekrn",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-i8nekrn",
-								"updated": "20261016191345"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "現在の行位置を表示したい → "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "行番号"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-0zorg9j",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-0zorg9j",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-bca3gc3",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-bca3gc3",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "スクリーンショット/添付ファイルのアップロード → "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "アセット"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-lmlp653",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-lmlp653",
-						"updated": "20261016191345"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-qloc83r",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-qloc83r",
-								"updated": "20261016191345"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "同じエントリの他のフィールドから内容を動的に計算 → "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "テンプレートフィールド"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "。新規エントリにデフォルト値を事前入力 → 項目テンプレート"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-orzugww",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-orzugww",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-1b5sqhd",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-1b5sqhd",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "クリック可能なリンク/メール/電話 → "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "URL"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "/"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "メール"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "/"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "電話"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "年月をクリックすると別の月に移動できます。年月の編集中は Esc で変更を取り消せます。月を移動しただけでは選択済みの日付は変わりません。時刻を最後まで入力し、パネルの操作に従って確定します。日付を消すときはクリアを、旧暦で指定するときは同じパネルの旧暦の項目を使います。"
 				}
 			]
 		},

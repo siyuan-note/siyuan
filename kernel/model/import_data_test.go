@@ -20,6 +20,7 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
+	"github.com/siyuan-note/dejavu"
 	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/filesys"
 	"github.com/siyuan-note/siyuan/kernel/util"
@@ -67,7 +68,11 @@ func dataImportTestZip(t *testing.T, root string) string {
 	}
 	writer := zip.NewWriter(output)
 	if err = archiveWalk(root, func(name, p string) error {
-		entry, createErr := writer.Create("data/" + name)
+		info, statErr := os.Stat(p)
+		if statErr != nil {
+			return statErr
+		}
+		entry, createErr := writer.CreateHeader(&zip.FileHeader{Name: "data/" + name, Modified: info.ModTime()})
 		if createErr != nil {
 			return createErr
 		}
@@ -176,6 +181,143 @@ func TestDataImportCanSkipEveryFile(t *testing.T) {
 	after, err := archiveDirectoryFiles(util.DataDir)
 	if err != nil || !reflect.DeepEqual(before, after) {
 		t.Fatalf("all-skipped import changed active data: %v", err)
+	}
+}
+
+func TestDataImportWithoutZipTimestampUsesExtractionTime(t *testing.T) {
+	var archive bytes.Buffer
+	writer := zip.NewWriter(&archive)
+	entry, err := writer.Create("data/ordinary.txt")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = entry.Write([]byte("ordinary")); err != nil {
+		t.Fatal(err)
+	}
+	if err = writer.Close(); err != nil {
+		t.Fatal(err)
+	}
+	dir := t.TempDir()
+	p := filepath.Join(dir, "data.zip")
+	if err = os.WriteFile(p, archive.Bytes(), 0600); err != nil {
+		t.Fatal(err)
+	}
+	before := time.Now().Truncate(time.Second)
+	if err = extractDataImport(p, filepath.Join(dir, "incoming")); err != nil {
+		t.Fatal(err)
+	}
+	info, err := os.Stat(filepath.Join(dir, "incoming", "ordinary.txt"))
+	if err != nil || info.ModTime().Before(before) {
+		t.Fatalf("entry without timestamp acquired a historical time: %v, %v", info, err)
+	}
+}
+
+func TestDataImportPreservesSnapshotFileTimesAndIndexesChangedContent(t *testing.T) {
+	t.Run("prepared", func(t *testing.T) {
+		testDataImportSnapshotFileTimes(t, func(p string) error {
+			plan, err := PrepareDataImport(p)
+			if err != nil {
+				return err
+			}
+			_, err = CommitDataImport(plan.ID, "skip", "")
+			return err
+		})
+	})
+	t.Run("legacy", func(t *testing.T) {
+		testDataImportSnapshotFileTimes(t, ImportData)
+	})
+}
+
+func TestLegacyDataImportPreservesLocalCryptoRecovery(t *testing.T) {
+	kek := dataImportTestWorkspace(t)
+	defer zeroAndClear(kek)
+	backupBefore, err := os.ReadFile(dataCryptoBackupPath())
+	if err != nil {
+		t.Fatal(err)
+	}
+	Conf.m.Lock()
+	Conf.NotebookCrypto = conf.NewNotebookCrypto()
+	Conf.m.Unlock()
+
+	source := t.TempDir()
+	if err = writeDataImportJSON(filepath.Join(source, ".siyuan", filepath.Base(dataCryptoBackupPath())), conf.NewNotebookCrypto()); err != nil {
+		t.Fatal(err)
+	}
+	if err = os.WriteFile(filepath.Join(source, "attachment.txt"), []byte("ordinary backup content"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if err = ImportData(dataImportTestZip(t, source)); err != nil {
+		t.Fatal(err)
+	}
+	if _, err = os.Stat(filepath.Join(util.DataDir, "attachment.txt")); err != nil {
+		t.Fatal(err)
+	}
+	backupAfter, err := os.ReadFile(dataCryptoBackupPath())
+	if err != nil || !bytes.Equal(backupBefore, backupAfter) || Conf.NotebookCrypto.Enabled {
+		t.Fatalf("legacy import changed the local recovery state: %v", err)
+	}
+	_, recovered, err := deriveNotebookCryptoBackupCandidate("import-password")
+	defer zeroAndClear(recovered)
+	if err != nil || !bytes.Equal(recovered, kek) {
+		t.Fatalf("existing encrypted notebook recovery failed: %v", err)
+	}
+}
+
+func testDataImportSnapshotFileTimes(t *testing.T, importArchive func(string) error) {
+	t.Helper()
+	dataImportTestWorkspace(t)
+	newRepo := func() *dejavu.Repo {
+		repo, err := dejavu.NewRepo(util.DataDir, util.RepoDir, util.HistoryDir, util.TempDir, "test", "test", "test", bytes.Repeat([]byte{1}, 32), nil, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return repo
+	}
+	stamp := time.Unix(1700000100, 0)
+	source := t.TempDir()
+	write := func(root, name, content string) {
+		p := filepath.Join(root, name)
+		if err := os.WriteFile(p, []byte(content), 0600); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.Chtimes(p, stamp, stamp); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write(util.DataDir, "attachment.txt", "keep")
+	write(util.DataDir, "changed.txt", "old!")
+	repo := newRepo()
+	before, err := repo.Index("before", false, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = os.Remove(filepath.Join(util.DataDir, "attachment.txt")); err != nil {
+		t.Fatal(err)
+	}
+	write(source, "attachment.txt", "keep")
+	write(source, "changed.txt", "new!")
+	if err = importArchive(dataImportTestZip(t, source)); err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"attachment.txt", "changed.txt"} {
+		info, statErr := os.Stat(filepath.Join(util.DataDir, name))
+		if statErr != nil || !info.ModTime().Equal(stamp) {
+			t.Fatalf("import lost archive time for %s: %v, %v", name, info, statErr)
+		}
+	}
+	repo = newRepo()
+	after, err := repo.Index("after", false, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	diff, err := repo.DiffIndex(after.ID, before.ID)
+	if err != nil || len(diff.UpdatesLeft) != 1 || diff.UpdatesLeft[0].Path != "/changed.txt" || len(diff.AddsLeft)+len(diff.RemovesRight) != 0 {
+		t.Fatalf("unexpected import diff: %+v, %v", diff, err)
+	}
+	for id, expected := range map[string]string{before.ID: "old!", after.ID: "new!"} {
+		if actual := repoSnapshotTestContent(t, repo, id, "/changed.txt"); actual != expected {
+			t.Fatalf("snapshot has %q, want %q", actual, expected)
+		}
 	}
 }
 
@@ -833,6 +975,10 @@ func TestDataImportTransactionFailureAndRestartRecovery(t *testing.T) {
 			if err := os.WriteFile(filepath.Join(util.DataDir, "a.txt"), []byte("old"), 0600); err != nil {
 				t.Fatal(err)
 			}
+			stamp := time.Unix(1700000100, 123000000)
+			if err := os.Chtimes(filepath.Join(util.DataDir, "a.txt"), stamp, stamp); err != nil {
+				t.Fatal(err)
+			}
 			before, err := archiveDirectoryFiles(util.DataDir)
 			if err != nil {
 				t.Fatal(err)
@@ -848,6 +994,10 @@ func TestDataImportTransactionFailureAndRestartRecovery(t *testing.T) {
 				err = applyDataImport(directory, install, func(source, target string) error {
 					writes++
 					if writes == 3 {
+						// 恢复事务只依赖原件和回滚材料，即使快照缓存无法读取也能恢复。
+						if err := os.MkdirAll(filepath.Join(util.RepoDir, "file-state-v1.json"), 0700); err != nil {
+							t.Fatal(err)
+						}
 						if crash {
 							panic(crashed)
 						}
@@ -866,6 +1016,10 @@ func TestDataImportTransactionFailureAndRestartRecovery(t *testing.T) {
 			after, err := archiveDirectoryFiles(util.DataDir)
 			if err != nil || !reflect.DeepEqual(before, after) {
 				t.Fatalf("rollback did not restore original bytes: %v", err)
+			}
+			info, err := os.Stat(filepath.Join(util.DataDir, "a.txt"))
+			if err != nil || !info.ModTime().Equal(stamp) {
+				t.Fatalf("rollback lost original modification time: %v, %v", info, err)
 			}
 		})
 	}

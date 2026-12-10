@@ -9,6 +9,7 @@ import (
 	"errors"
 	"fmt"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/siyuan-note/dejavu"
@@ -17,10 +18,17 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
-// 用户取消、本地编辑竞态和等待确认同步来源不属于云端连续失败。
+var syncCheckoutRetryAt atomic.Int64
+
+// 未响应窗口稍后重试，独立于编辑和远端通知触发的同步调度。
 func recordAutoSyncFailure(err error) {
-	if errors.Is(err, context.Canceled) || errors.Is(err, dejavu.ErrIndexFileChanged) || errors.Is(err, errSyncCheckoutBusy) ||
-		errors.Is(err, dejavu.ErrSyncSourceChanged) || errors.Is(err, dejavu.ErrSyncSourcePreviewChanged) {
+	if errors.Is(err, errSyncCheckoutTimeout) {
+		syncCheckoutRetryAt.Store(time.Now().Add(fixSyncInterval).UnixMilli())
+		return
+	}
+	if errors.Is(err, context.Canceled) || errors.Is(err, dejavu.ErrIndexFileChanged) || errors.Is(err, errSyncCheckoutBusy) || errors.Is(err, errSyncCheckoutUnsaved) ||
+		errors.Is(err, dejavu.ErrSyncSourceChanged) || errors.Is(err, dejavu.ErrSyncSourcePreviewChanged) ||
+		errors.Is(err, dejavu.ErrCloudSyncChanged) {
 		return
 	}
 	autoSyncErrCount.Add(1)
@@ -69,6 +77,7 @@ func notifyAutoSyncPaused() bool {
 
 // resetAutoSyncErrors 在同步成功后清除失败计数和该轮暂停提示。
 func resetAutoSyncErrors() {
+	syncCheckoutRetryAt.Store(0)
 	autoSyncPauseNotice.Lock()
 	defer autoSyncPauseNotice.Unlock()
 	autoSyncErrCount.Store(0)

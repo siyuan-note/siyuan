@@ -6,7 +6,7 @@
 		"id": "20211226120147-ib6yy3i",
 		"title": "內容區塊類型",
 		"type": "doc",
-		"updated": "20261120112341"
+		"updated": "20261204214035"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120227-2s70boj",
-				"updated": "20261016111305"
+				"updated": "20261201174003"
 			},
 			"Children": [
 				{
@@ -49,7 +49,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20211226120227-nx8tlf5",
-				"updated": "20261016111305"
+				"updated": "20261201174003"
 			},
 			"Children": [
 				{
@@ -357,7 +357,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "代碼區塊"
+									"Data": "程式碼區塊"
 								}
 							]
 						},
@@ -1503,7 +1503,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120227-esm6f20",
-				"updated": "20261101144749"
+				"updated": "20261201174003"
 			},
 			"Children": [
 				{
@@ -1721,12 +1721,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226120227-qnm1gay",
-				"updated": "20260730184353"
+				"updated": "20261201174003"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "代碼區塊"
+					"Data": "程式碼區塊"
 				}
 			]
 		},
@@ -1767,7 +1767,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226120227-fe8klj7",
-				"updated": "20261024162311"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -1782,99 +1782,72 @@
 		},
 		{
 			"ID": "20211226120227-m1sjqms",
-			"Type": "NodeTable",
-			"TableAligns": [
-				0,
-				0
-			],
+			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226120227-m1sjqms",
-				"updated": "20211225225612"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
-					"Type": "NodeTableHead",
-					"Data": "thead",
-					"Children": [
-						{
-							"Type": "NodeTableRow",
-							"Data": "tr",
-							"Children": [
-								{
-									"Type": "NodeTableCell",
-									"Data": "th",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "行一"
-										}
-									]
-								},
-								{
-									"Type": "NodeTableCell",
-									"Data": "th",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "行二"
-										}
-									]
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "在段落中輸入 "
 				},
 				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "行一列一"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "行二列一"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
 				},
 				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "行一列二"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "行二列二"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "，選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "表格"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 插入表格。"
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-9m5bw6i",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128153026-9m5bw6i",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226122008-8glkpvq",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "會後分工範例"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " · "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226122652-x2dmpab",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "表格快捷鍵"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " · "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128153026-e68cjii",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "調整表格尺寸與顯示"
 				}
 			]
 		},
@@ -1966,61 +1939,120 @@
 			]
 		},
 		{
-			"ID": "20261120112341-he6kw3p",
-			"Type": "NodeParagraph",
+			"ID": "20261128153026-7bcss75",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20261120112341-he6kw3p",
-				"updated": "20261120112341"
+				"id": "20261128153026-7bcss75",
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "開啟區塊選單，選擇 "
+					"Data": "編輯與選取表格內容"
+				}
+			],
+			"HeadingLevel": 4
+		},
+		{
+			"ID": "20261201172039-ylkx4k6",
+			"Type": "NodeHeading",
+			"HeadingLevel": 5,
+			"Properties": {
+				"id": "20261201172039-ylkx4k6",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在儲存格中書寫"
+				}
+			]
+		},
+		{
+			"ID": "20260908091355-rch0001",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260908091355-rch0001",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "儲存格預設支援編輯段落、標題、列表、引述、程式碼和公式，無需手動轉換。既有文字中的 Markdown 標記保持原樣，原有粗體、連結等格式也會保留。單獨輸入 --- 等分隔線標記時，標記會以文字保留。可透過斜線選單或加號選單插入圖片、新增文件並引用，以及設定行內樣式。"
+				}
+			]
+		},
+		{
+			"ID": "20260908091355-rch0002",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260908091355-rch0002",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "點擊儲存格即可編輯；新增表格後可直接輸入，無需再次點擊。"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "表格區塊"
+					"TextMarkTextContent": "Enter"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
+					"Data": " 依正文編輯規則建立新段落、繼續列表項目或在程式碼區塊內換行。"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "固定標題欄"
+					"TextMarkTextContent": "Shift+Enter"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，橫向捲動時第一欄會保持可見。可同時啟用 "
+					"Data": " 在段落內插入軟換行。"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "固定標題列"
+					"TextMarkTextContent": "Tab"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，縱向捲動時也能看到表頭。橫跨第一欄和後續欄的合併儲存格隨表格整體捲動。可視區域過窄時，第一欄會暫時隨表格捲動。使用 "
+					"Data": " 和 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "標題列背景"
+					"TextMarkTextContent": "Shift+Tab"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 或 "
+					"Data": " 切換儲存格；列表和程式碼區塊保留對應的縮排與取消縮排操作。關閉提示後按 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "標題欄背景"
+					"TextMarkTextContent": "Escape"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 可切換對應的背景和粗體。"
+					"Data": " 或點擊儲存格外結束編輯，內容自動儲存。將表格複製為文字時，會保留儲存格內段落之間的空行。"
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-jx054xz",
+			"Type": "NodeHeading",
+			"HeadingLevel": 5,
+			"Properties": {
+				"id": "20261201172039-jx054xz",
+				"updated": "20261204214035"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "選取儲存格及調整列與欄"
 				}
 			]
 		},
@@ -2029,12 +2061,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261017142635-6swexeg",
-				"updated": "20261017170001"
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "行動端點選儲存格可編輯文字。長按尚未進入編輯的儲存格可進入區域選取，也可使用鍵盤工具列的區塊選單。拖曳選取範圍的兩個角點控點可擴大或縮小範圍，拖到可視區域邊緣可自動捲動表格。滑動儲存格內容仍用於捲動；編輯文字時，長按仍用於選字。"
+					"Data": "行動端點選儲存格編輯文字；長按未編輯的儲存格，或使用鍵盤工具列的區塊選單，可選取區域。拖曳選取範圍角點調整範圍，到可視區域邊緣可自動捲動。正在編輯文字時，長按仍用於選字。"
 				}
 			]
 		},
@@ -2043,12 +2075,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261017142635-qpn3xky",
-				"updated": "20261017174053"
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "點選儲存格後，其所在列和欄的邊框上會顯示藍色點陣控點。點選欄上方或列左側的控點可選取整欄或整列。在頂部工具列開啟「多選」後，可點選增減不連續的儲存格、列或欄。透過「更多」可合併儲存格、設定樣式和對齊，或批次操作所選列欄；點選「關閉」退出選取。"
+					"Data": "點選欄上方或列左側的控點可選取整欄或整列；在頂部工具列啟用「多選」可增減不連續選取。在「更多」中合併儲存格、設定樣式／對齊或操作列欄，點「關閉」退出選取。"
 				}
 			]
 		},
@@ -2057,12 +2089,55 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261017142635-5ds55er",
-				"updated": "20261017171205"
+				"updated": "20261204214035"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "點選任一列的欄分隔線使其醒目顯示，再橫向拖曳醒目顯示的線調整欄寬；縱向滑動仍用於捲動表格，點選線外退出調整。選取欄後可透過「更多」依內容自動調整或平均分配欄寬。點選表格邊緣的加號可新增列欄，拖曳邊緣控制項可批次新增列欄或移除末尾的空白列欄。縮小表格時會保留非空內容和合併儲存格。表格超出可視寬度時，新增欄及右下角控制項會停靠在可視區域右側；桌面端將滑鼠移到該邊緣，行動端點選儲存格即可顯示。新增欄仍附加到整張表格末尾，操作完成後會自動捲動顯示。右側操作留白隨表格內容捲動，僅在末尾出現。"
+					"Data": "點欄分隔線後橫向拖曳可調欄寬，縱向滑動仍捲動表格；點線外結束調整。選取欄後，可在「更多」中依內容自動調整或平均分配欄寬。在表格選單中勾選「配合頁面寬度」後，表格會隨編輯區寬度變化，長文字會換行。欄數較多時仍可橫向捲動。關閉此選項即可復原原有欄寬並手動調整。"
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-wbosejp",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128153026-wbosejp",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "點表格下邊緣的浮動加號新增列，點右邊緣的浮動加號新增欄。桌面端的游標停在儲存格的「更多」按鈕上時，邊緣的新增控制項會隱藏。拖曳邊緣控制項可批次新增或移除末尾空白列欄，非空內容和合併儲存格保留。表格很寬時，在可視區域右側尋找新增欄控制項；桌面懸停邊緣或行動端點選儲存格可顯示。新增欄仍在整張表格末尾。"
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-s8uujbw",
+			"Type": "NodeHeading",
+			"HeadingLevel": 5,
+			"Properties": {
+				"id": "20261201172039-s8uujbw",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "貼上、複製與匯出"
+				}
+			]
+		},
+		{
+			"ID": "20260908091355-rch0003",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260908091355-rch0003",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "內部段落和列表項目沒有獨立區塊 ID，支援引用既有區塊。圖片及原有行級格式可以保留。不支援巢狀表格、資料庫、超級區塊、頁籤、提示區塊、查詢嵌入、分隔線、可執行圖表、音訊、影片、掛件、HTML 和自訂區塊。貼上內容包含不支援的區塊時，會拒絕整次貼上並提示不支援的類型，原有內容不變。標準 Markdown 匯出為可讀的行級內容，HTML、PDF 和 Word 匯出保留富文字排版。"
 				}
 			]
 		},
@@ -2890,7 +2965,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226120227-7tg2ytf",
-				"updated": "20260730184353"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2908,7 +2983,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20211226120227-v86rn3p",
-				"updated": "20211225225659"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2920,12 +2995,21 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20211226120227-ujfxv1r",
-						"updated": "20260730184353"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "注意不是內容區塊引用，而是引述區塊（Blockquote）。"
+							"Data": "若要摘錄一段原話，在空段落開頭輸入 "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "code",
+							"TextMarkTextContent": ">"
+						},
+						{
+							"Type": "NodeText",
+							"Data": " 和一個空格，再寫入引文。"
 						}
 					]
 				}
@@ -3023,7 +3107,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "頁籤區塊將內容分組顯示，點擊標題切換，拖曳標題排序，按兩下標題重新命名。支援頂部或左側配置，編輯模式的選取狀態會儲存並同步；鎖定編輯的文件會在本機記住閱讀位置，不修改預設頁籤。"
+					"Data": "頁籤區塊將內容分組顯示，點擊標題切換，拖曳標題排序，按兩下標題重新命名。拖曳區塊時，在頁籤標題上停留片刻即可切換至該頁籤。支援頂部或左側配置，編輯模式的選取狀態會儲存並同步；鎖定編輯的文件會在本機記住閱讀位置，不修改預設頁籤。"
 				}
 			]
 		},
@@ -3357,7 +3441,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226120227-ub34qwj",
-				"updated": "20261101144749"
+				"updated": "20261128153037"
 			},
 			"Children": [
 				{
@@ -3392,30 +3476,44 @@
 			]
 		},
 		{
-			"ID": "20261023112115-fwzt0ts",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261023112115-fwzt0ts",
-				"updated": "20261023133001"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "文檔標題預設允許包含半形斜線 /，無需設定開關。例如，A/B 可以是一篇文檔的標題，與 A 下的子文檔 B 不同。既有標題和文檔連結保持不變，／ 和 %2F 仍按原文字面顯示。建立文件副本時會保留標題格式，並在標題末尾新增副本後綴。空標題保持為空，不新增後綴，也不受介面語言影響。連同子文件建立副本時，僅副本根文件新增後綴。"
-				}
-			]
-		},
-		{
 			"ID": "20261025133233-dxjkfxm",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261025133233-dxjkfxm",
-				"updated": "20261107131528"
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "文檔標題支援全部原生行內元素，包括組合文字樣式、圖片、超連結、標籤、區塊引用、行內公式、備註及檔案註解引用。可在文檔上方或行動端頂端列直接編輯完整標題；行動端新增文檔後直接聚焦頂端列輸入。透過重新命名操作，桌面端開啟置中對話框，行動端開啟底部抽屜，均使用獨立的單行富文字輸入區，不顯示文檔區塊圖示和角標。輸入區使用介面字型大小和共用輸入框主題背景，長標題可橫向捲動。開啟抽屜後會自動聚焦標題並叫出鍵盤。抽屜隨鍵盤上方的可見區域調整高度。鎖定編輯時，仍可從文檔樹選單重新命名文檔，也可選取文檔後按 F2 重新命名。重新命名對話框中的變更僅在點選確定後儲存，關閉對話框或下拉收起抽屜會取消本次變更。文檔樹、頁籤和桌面端頁籤下拉清單顯示標題中的行內樣式與圖片，普通文字標題按普通文字顯示。系統視窗標題和正文麵包屑顯示純文字摘要。筆記本文件同樣支援富文字標題，筆記本名稱隨標題的純文字內容（包括圖片替代文字）更新。啟用筆記本文件後，從筆記本重新命名入口也可編輯完整標題。標題只包含行內元素，任務清單標記按普通文字顯示。導覽預覽使用介面字型大小，不隨標題內設定的字型大小變化。將從思源複製的區塊貼到文檔標題時，保留行內內容與格式，區塊之間以空格分隔，並移除標題層級等區塊屬性。將網頁文字貼到標題時，區塊之間以空格分隔，保留超連結與基本行內格式，文字外觀依照貼到段落時的規則處理。貼上內容中的換行會轉為空格。文檔標題不支援軟換行，Shift+Enter 也不會插入換行，貼上操作可以復原。資料庫主鍵富文字仍支援軟換行，綁定文檔的主鍵欄位也一樣；編輯主鍵文字不等於編輯文檔標題。"
+					"Data": "文檔標題支援文字樣式、圖片、連結、標籤、區塊引用、行內公式、備註及檔案註解引用等行內元素。可直接編輯文檔上方或行動端頂端列的標題，也可從文檔樹重新命名；選取文檔後按 F2 同樣可用，鎖定正文編輯時仍可重新命名。在重新命名對話框中，確認才儲存，關閉則取消本次變更。在行動端頂端列編輯較長的標題時，可左右滑動查看及編輯超出可視範圍的文字。"
+				}
+			]
+		},
+		{
+			"ID": "20261025133233-wuaruwh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261025133233-wuaruwh",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在文檔上方的標題中，Enter 進入正文；在重新命名對話框中，Enter 確認變更。Shift+Enter 不會插入標題換行。行內格式快捷鍵可用，區塊轉換快捷鍵不適用於標題。"
+				}
+			]
+		},
+		{
+			"ID": "20261025133233-e083exh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261025133233-e083exh",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "其他編輯器修改標題時，目前輸入會保留。可先檢視最新標題，再選擇儲存自己的標題；支援富文字剪貼簿時，也可複製目前輸入並載入最新標題。"
 				}
 			]
 		},
@@ -3448,76 +3546,27 @@
 			]
 		},
 		{
-			"ID": "20261025133233-x7u32te",
+			"ID": "20261128153026-glvuocp",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261025133233-x7u32te",
-				"updated": "20261025133233"
+				"id": "20261128153026-glvuocp",
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "筆記本名稱也可保留半形 /，仍使用純文字。名稱中的斜線不產生層級，匯出時會產生適合檔案系統的名稱，不修改已儲存的名稱。"
-				}
-			]
-		},
-		{
-			"ID": "20261025133233-e083exh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261025133233-e083exh",
-				"updated": "20261025133233"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "其他編輯器修改標題時，目前輸入會保留。可先檢視最新標題，再選擇儲存自己的標題；支援富文字剪貼簿時，也可複製目前輸入並載入最新標題。"
-				}
-			]
-		},
-		{
-			"ID": "20261025133233-wuaruwh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261025133233-wuaruwh",
-				"updated": "20261025133233"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在標題編輯器中，"
+					"Data": " "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128153026-in84pty",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "文檔標題參考：複製與顯示"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 進入正文，"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift+Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 插入標題內換行。原有行內格式快捷鍵同樣可用，區塊轉換快捷鍵不適用於標題。"
-				}
-			]
-		},
-		{
-			"ID": "20261023112115-2wpc8r5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261023112115-2wpc8r5",
-				"updated": "20261023112115"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "顯示路徑用於閱讀；需要定位某篇文檔時，請使用文檔連結或區塊引用。依賴拆分標題路徑定位文檔的外掛需要支援結構化定址。"
+					"Data": "。"
 				}
 			]
 		},
@@ -3904,6 +3953,220 @@
 				"id": "20211226120227-gz5syjf",
 				"updated": "20211226120227"
 			}
+		},
+		{
+			"ID": "20261128153026-e68cjii",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128153026-e68cjii",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "表格參考：尺寸與顯示"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261120112341-he6kw3p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261120112341-he6kw3p",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "開啟區塊選單，選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "表格區塊"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "固定標題欄"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，橫向捲動時第一欄會保持可見。可同時啟用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "固定標題列"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，縱向捲動時也能看到表頭。橫跨第一欄和後續欄的合併儲存格隨表格整體捲動。可視區域過窄時，第一欄會暫時隨表格捲動。使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "標題列背景"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "標題欄背景"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可切換對應的背景和粗體。"
+				}
+			]
+		},
+		{
+			"ID": "20261127165000-a7e6a7d",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261127165000-a7e6a7d",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在區塊選單中選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "高度"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，用像素值或視窗高度比例設定表格的可視高度。設定隨表格儲存，切換固定標題列不會清除；選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "預設"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可恢復預設配置，一般表格隨內容展開，固定標題列的表格使用預設捲動高度。支援復原和重做。"
+				}
+			]
+		},
+		{
+			"ID": "20261022190543-6w6ibfu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022190543-6w6ibfu",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "拖曳列的下邊界調整最小列高，內容增加時會自動撐開；行動端先點按儲存格水平邊界，再拖曳控制點。選取列後用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "自動調整列高"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 恢復自動高度。列高隨文件儲存，標準 Markdown 匯出不保證保留；調整列欄尺寸會清除儲存格選取範圍。"
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-in84pty",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128153026-in84pty",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "文檔標題參考：複製與顯示"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261023112115-fwzt0ts",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261023112115-fwzt0ts",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "文檔標題預設允許包含半形斜線 /，無需設定開關。例如，A/B 可以是一篇文檔的標題，與 A 下的子文檔 B 不同。既有標題和文檔連結保持不變，／ 和 %2F 仍按原文字面顯示。建立文件副本時會保留標題格式，並在標題末尾新增副本後綴。空標題保持為空，不新增後綴，也不受介面語言影響。連同子文件建立副本時，僅副本根文件新增後綴。"
+				}
+			]
+		},
+		{
+			"ID": "20261025133233-x7u32te",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261025133233-x7u32te",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "筆記本名稱也可保留半形 /，仍使用純文字。名稱中的斜線不產生層級，匯出時會產生適合檔案系統的名稱，不修改已儲存的名稱。"
+				}
+			]
+		},
+		{
+			"ID": "20261023112115-2wpc8r5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261023112115-2wpc8r5",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "顯示路徑用於閱讀；需要定位某篇文檔時，請使用文檔連結或區塊引用。依賴拆分標題路徑定位文檔的外掛需要支援結構化定址。"
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-f2cbjf5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128153026-f2cbjf5",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "文檔樹、頁籤和桌面頁籤下拉清單顯示標題樣式與圖片，系統視窗標題和正文導覽路徑使用純文字摘要。啟用筆記本文件後，可從筆記本重新命名入口編輯完整標題；筆記本名稱跟隨標題的純文字內容，包括圖片替代文字。"
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-aeph2w1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128153026-aeph2w1",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "向標題貼上思源區塊時保留行內內容與格式，移除標題層級等區塊屬性，區塊間以空格分隔。網頁貼上保留連結與基本行內格式，外觀沿用段落貼上規則；換行轉為空格，貼上可以復原。標題僅支援行內元素，任務清單標記視為普通文字。資料庫主鍵富文字仍可軟換行，即使綁定文檔也是如此；編輯主鍵不等於編輯文檔標題。"
+				}
+			]
 		}
 	]
 }

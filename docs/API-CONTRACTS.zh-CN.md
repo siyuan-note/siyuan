@@ -28,6 +28,8 @@
 
 生成器从同一组 Go 类型生成 `app/src/types/api/index.d.ts` 和 `kernel/apicontract/schema.json`。后者包含共享的 `$defs` 和每个端点的请求、响应 schema，测试使用同一套 schema 检查实际 HTTP 响应。类型声明不会在运行时验证 JSON，CI 中的处理函数测试负责验证序列化结果。
 
+共享字段解码器最多递归绑定 32 层对象和数组，绑定时累计解析的输入最多为 128 MiB。在限制内仍按原有兼容规则解析请求。超过任一限制会在进入处理函数前停止解码，允许忽略类型错误的字段也会执行此限制。
+
 输入和输出分别处理。`json` tag 控制线协议字段名；请求字段默认必填，`api:"optional"` 表示可缺省，`nullable` 表示接受 `null`，指针保留可空语义。输出字段的 `omitempty` 只控制输出省略，不推导请求必填性。嵌入结构体展平，递归类型通过引用表示；接口联合、常量字段和自定义编解码需要显式建模。未支持的类型、字段冲突和未知 JSON tag 会使生成失败，不会降级为 `any`。
 
 数组、字典和嵌套结构体递归检查请求约束，字符串数组中的 `null` 不会被转换为空字符串，批量属性中的 `null` 值仍表示删除属性。标签树单独定义递归传输结构；前端共享树节点中的笔记本和文档路径字段为可选，反映标签节点不返回这些字段的实际行为。
@@ -148,7 +150,7 @@ HTML 剪贴板转换保留字面反斜杠和标记字符，并在关闭 Markdown
 
 `RawSSEOptions` 和 `RawWebSocketOptions` 声明以字节为载荷的广播协议，通过 `ValidateRawSSEEvent` 和 `ValidateRawWebSocketFrame` 单独校验事件及帧元数据；JSON 事件与 RPC 消息保留各自既有校验。原始 WebSocket 的错误由升级器写出，不使用 `RejectWebSocket`。
 
-JSON SSE 接口通过 `SSEOptions` 和 `SSEEvent` 声明各事件名称及载荷。`StreamSSE` 在请求上下文内执行原有流生命周期，取消与清理仍在该生命周期内完成。HTTP 校验区分 `text/event-stream` 与声明过的流建立前 JSON 错误，`ValidateSSEEvent` 单独校验各事件的 JSON 载荷。生成声明包含事件类型。`fetchPost` 和 `fetchGet` 将完整流缓冲为文本，`fetchSyncPost` 仍解析 JSON，因此不用于读取事件流。
+JSON SSE 接口通过 `SSEOptions` 和 `SSEEvent` 声明各事件名称及载荷。`StreamSSE` 在请求上下文内执行原有流生命周期，取消与清理仍在该生命周期内完成。HTTP 校验区分 `text/event-stream` 与声明过的流建立前 JSON 错误。声明 `DataOnError` 的 JSON SSE 接口以声明的数据类型返回流建立前的业务错误。`ValidateSSEEvent` 单独校验各事件的 JSON 载荷。生成声明包含事件类型。`fetchPost` 和 `fetchGet` 将完整流缓冲为文本，`fetchSyncPost` 仍解析 JSON，因此不用于读取事件流。
 
 允许空 HTTP 响应的端点通过 `EmptyResponseStatuses` 列出允许状态，并返回 `EmptyHTTPResponse`；其他响应继续使用各自声明的结构。`RedirectHTTPContent` 保留标准重定向状态、Location 响应头和转义后的 HTML 正文。`RawBody` 将未读取的原始请求流留给协议处理函数。`ProxyOptions` 区分 HTTP 字节、EventSource 字节和 WebSocket 帧，保留上游状态，不将其解释为内核业务错误码。代理准入错误与中间件信封分别校验。`ANY` 注册仍按一条记录检查覆盖率，生成元数据时展开为路由器的九种 HTTP 方法。响应校验保留 JSON 数字精度，包括超过浮点范围的证书整数，不改变请求侧的数字转换。
 

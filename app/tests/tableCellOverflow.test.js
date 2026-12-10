@@ -24,8 +24,14 @@ const prepareCell = ({editing, fontSize, align, content, inline = true}) => {
         `<thead><tr><th></th><th style="text-align:${align}">${cell}</th></tr></thead></table></div>` +
         "</div></div></div></div>";
     const table = document.querySelector("table");
+    if (inline) {
+        // 用紧行高让常用字符的笔画越过行盒，不依赖平台字体对生僻字符的字形度量。
+        table.querySelector("th:last-child .p > [contenteditable]").style.lineHeight = "0.4em";
+    }
     const rect = table.getBoundingClientRect();
-    return {x: Math.floor(rect.x), y: Math.floor(rect.y), width: Math.ceil(rect.width), height: Math.ceil(rect.height)};
+    const x = Math.floor(rect.left);
+    const y = Math.max(0, Math.floor(rect.top - fontSize));
+    return {x, y, width: Math.ceil(rect.right) - x, height: Math.ceil(rect.bottom + fontSize) - y};
 };
 
 const checkContentLayout = () => {
@@ -96,7 +102,7 @@ const runElectron = async () => {
                     for (const fontSize of [32, 64]) {
                         for (const align of ["left", "center", "right"]) {
                             const label = `${entry}/${theme}/${editing ? "editing" : "preview"}/${fontSize}/${align}`;
-                            const rect = await evaluate(prepareCell, {editing, fontSize, align, content: "ɖʐ ɖʐ"});
+                            const rect = await evaluate(prepareCell, {editing, fontSize, align, content: "Hg Hg"});
                             const actual = await capture(rect);
                             const selectors = ".table__cell-rich, .table__cell-editor, .table__cell-editor .protyle-wysiwyg";
                             const visibleKey = await win.webContents.insertCSS(`${selectors} {overflow: visible !important}`);

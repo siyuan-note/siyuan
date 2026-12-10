@@ -7,7 +7,7 @@
 		"id": "20240530101000-7yv4y5z",
 		"title": "ウィンドウとタブ",
 		"type": "doc",
-		"updated": "20261024164212"
+		"updated": "20261128144715"
 	},
 	"Children": [
 		{
@@ -45,7 +45,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260809170000-5b80d49",
-				"updated": "20261024164212"
+				"updated": "20261128144608"
 			},
 			"Children": [
 				{
@@ -60,7 +60,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613204552-v3apeie",
-				"updated": "20261016111305"
+				"updated": "20261128144715"
 			},
 			"Children": [
 				{
@@ -70,434 +70,42 @@
 			]
 		},
 		{
-			"ID": "20260613204552-bxaw5cp",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20261128144423-j8dxrhp",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260613204552-bxaw5cp",
-				"updated": "20261016111305"
+				"id": "20261128144423-j8dxrhp",
+				"updated": "20261128144423"
 			},
 			"Children": [
 				{
-					"ID": "20260613204552-foq02w2",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204552-foq02w2",
-						"updated": "20260613204552"
-					},
-					"Children": [
-						{
-							"ID": "20260613204552-kc2wd19",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204552-kc2wd19",
-								"updated": "20260613204552"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "新規タブ"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：ドキュメントパネルでドキュメントをクリックすると新規タブで開きます"
-								}
-							]
-						}
-					]
-				},
+					"Type": "NodeText",
+					"Data": "ドキュメントツリーで文書をクリックするとタブが開き、開いているタブをクリックすると文書を切り替えられます。閉じる場合はタブのメニューで「閉じる」を選びます。2つの文書を見比べる場合は、以下の分割操作で並べて表示します。"
+				}
+			]
+		},
+		{
+			"ID": "20261128144423-gov80zz",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128144423-gov80zz",
+				"updated": "20261128144715"
+			},
+			"Children": [
 				{
-					"ID": "20260613204552-6u1bt08",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204552-6u1bt08",
-						"updated": "20260810212846"
-					},
-					"Children": [
-						{
-							"ID": "20260613204552-wkavag8",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204552-wkavag8",
-								"updated": "20260810212846"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "閉じる：タブを右クリックして「閉じる」を選択するか、"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "W"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "W"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " を使用します"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204552-ue4khl6",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204552-ue4khl6",
-						"updated": "20260810212846"
-					},
-					"Children": [
-						{
-							"ID": "20260613204552-9hot4kx",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204552-9hot4kx",
-								"updated": "20260810212846"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "再度開く："
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "T"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "T"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " を使用して、最後に閉じたタブを再度開きます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204552-wvncepl",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204552-wvncepl",
-						"updated": "20261016111305"
-					},
-					"Children": [
-						{
-							"ID": "20260613204552-pcf6xlh",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204552-pcf6xlh",
-								"updated": "20261016111305"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "切り替え："
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "["
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "["
-								},
-								{
-									"Type": "NodeText",
-									"Data": " で前のタブに切り替え、"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "]"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "]"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " で次のタブに切り替えます。"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "1-8"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "1-8"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " で 1 番目から 8 番目のタブに移動し、"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "9"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "9"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " で最後のタブに移動できます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204552-wm7bqie",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204552-wm7bqie",
-						"updated": "20260613204552"
-					},
-					"Children": [
-						{
-							"ID": "20260613204552-sj6m6xa",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204552-sj6m6xa",
-								"updated": "20260613204552"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "ドラッグ"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：タブはドラッグによる並べ替えが可能で、自由に位置を調整できます"
-								}
-							]
-						}
-					]
-				},
+					"Type": "NodeText",
+					"Data": "文書の階層を変更する"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128144423-hs6kh6e",
+			"Type": "NodeList",
+			"Properties": {
+				"id": "20261128144423-hs6kh6e",
+				"updated": "20261128144423"
+			},
+			"Children": [
 				{
 					"ID": "20260903130000-p2g7k4s",
 					"Type": "NodeListItem",
@@ -507,7 +115,7 @@
 					},
 					"Properties": {
 						"id": "20260903130000-p2g7k4s",
-						"updated": "20260903130000"
+						"updated": "20261128144608"
 					},
 					"Children": [
 						{
@@ -515,7 +123,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260903130000-m8d1v6q",
-								"updated": "20260903130000"
+								"updated": "20261128144608"
 							},
 							"Children": [
 								{
@@ -540,19 +148,20 @@
 						}
 					]
 				}
-			]
+			],
+			"ListData": {}
 		},
 		{
-			"ID": "20261119012733-f6114a4",
+			"ID": "20261128144423-xhj4iye",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261119012733-f6114a4",
-				"updated": "20261119012733"
+				"id": "20261128144423-xhj4iye",
+				"updated": "20261128144423"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Windows、macOS、Linux でタブをトップバーに統合している場合は、ウィンドウ操作ボタンの隣にある空白をドラッグしてウィンドウを移動できます。アプリ内の機能を全画面表示にするとこの空白は非表示になり、全画面表示を解除すると元に戻ります。"
+					"Data": "ドロップしたら、ドキュメントツリーで目的の階層や親文書の下に移動したか確認してください。この操作は文書の位置を変更します。画面上のタブの順序だけを変えたい場合は、タブ自体をドラッグします。"
 				}
 			]
 		},
@@ -562,7 +171,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613204552-u19ss69",
-				"updated": "20261024163013"
+				"updated": "20261128144715"
 			},
 			"Children": [
 				{
@@ -752,7 +361,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613204552-rgjszv1",
-				"updated": "20260809232000"
+				"updated": "20261128144715"
 			},
 			"Children": [
 				{
@@ -839,17 +448,488 @@
 			]
 		},
 		{
-			"ID": "20260922155242-vua2yiz",
+			"ID": "20260613204552-tm8kqnq",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
-				"id": "20260922155242-vua2yiz",
-				"updated": "20261024161816"
+				"id": "20260613204552-tm8kqnq",
+				"updated": "20261128144715"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "新しいウィンドウのレイアウト"
+					"Data": "ナビゲーション"
+				}
+			]
+		},
+		{
+			"ID": "20260613204552-by321c5",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20260613204552-by321c5",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"ID": "20260613204552-b975c9p",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260613204552-b975c9p",
+						"updated": "20260613204552"
+					},
+					"Children": [
+						{
+							"ID": "20260613204552-7o4uc9s",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260613204552-7o4uc9s",
+								"updated": "20260613204552"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "進む/戻る"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "：ツールバーの進む/戻るボタンで閲覧履歴間を素早く移動"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260613204552-kfxsbje",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260613204552-kfxsbje",
+						"updated": "20260810212846"
+					},
+					"Children": [
+						{
+							"ID": "20260613204552-1fkwwcp",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260613204552-1fkwwcp",
+								"updated": "20260810212846"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "最近のドキュメント："
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "E"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "E"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " で最近のドキュメント一覧を開きます"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260613204552-3x3yqyk",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260613204552-3x3yqyk",
+						"updated": "20260613204552"
+					},
+					"Children": [
+						{
+							"ID": "20260613204552-iklhgzf",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260613204552-iklhgzf",
+								"updated": "20260613204552"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "ドキュメントの位置特定"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "：ドキュメントパネル上部の位置特定ボタンをクリックすると、現在開いているドキュメントをドキュメントパネル内で素早く特定"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260613204552-5007mjq",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260613204552-5007mjq",
+						"updated": "20260810212846"
+					},
+					"Children": [
+						{
+							"ID": "20260613204552-kkiwecr",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260613204552-kkiwecr",
+								"updated": "20260810212846"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "タブの切り替え："
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Tab"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌃"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Tab"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " で次の編集タブに切り替えます"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261021161724-g2sq8su",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261021161724-g2sq8su",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "デスクトップ版の最近のドキュメント一覧で、最近閲覧した、開いた、または閉じたドキュメントを選び、下部の「消去」ボタンを押して確認すると、この3種類の履歴をまとめて消去できます。モバイル版では一覧上部のごみ箱ボタンを使用します。"
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-v8kvnzt",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-v8kvnzt",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "消去するのは現在のワークスペースのローカル履歴のみで、ドキュメント、最近作成・更新されたドキュメントの一覧、タブの進む・戻る履歴は保持され、これら2つの一覧では消去は使用できません。その後の閲覧、開く、閉じる操作は再び記録され、消去前から開いていたタブを閉じる場合も記録されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261110180000-d57ccd2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261110180000-d57ccd2",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "通常、ドキュメントを再度開くと前回の閲覧位置に戻ります。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ドキュメント"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "前回の閲覧位置を復元"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を無効にすると先頭から開きます。ブロックリンク、検索結果、タブの復元、戻る・進む操作では指定された位置を維持します。"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "このドキュメントのみ全体設定を上書きするには、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "その他"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ドキュメントを開く位置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で「デフォルト」（全体設定に従う）、「前回の閲覧位置を復元」、「先頭から開く」を選択します。この設定はドキュメントと同期されますが、閲覧位置は各クライアントで個別に記録されます。"
+				}
+			]
+		},
+		{
+			"ID": "20260809170000-4b69882",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260809170000-4b69882",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "モバイル版"
+				}
+			]
+		},
+		{
+			"ID": "20260809170000-af2044f",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260809170000-af2044f",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "モバイル版でも複数のタブを使用できます。画面上部のタブボタンをタップするとタブ一覧が開きます。"
+				}
+			]
+		},
+		{
+			"ID": "20260809170000-367a7cf",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20260809170000-367a7cf",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"ID": "20260809170000-6f0e0f2",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260809170000-6f0e0f2",
+						"updated": "20260809232000"
+					},
+					"Children": [
+						{
+							"ID": "20260809170000-e847104",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260809170000-e847104",
+								"updated": "20260809232000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "切り替え：一覧でタブをタップして切り替えます"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260809170000-eb6e1d1",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260809170000-eb6e1d1",
+						"updated": "20260809232000"
+					},
+					"Children": [
+						{
+							"ID": "20260809170000-19227c8",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260809170000-19227c8",
+								"updated": "20260809232000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "ナビゲーション：一覧の戻るボタンと進むボタンで閲覧履歴を移動します"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260809170000-6aa5633",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260809170000-6aa5633",
+						"updated": "20260809232000"
+					},
+					"Children": [
+						{
+							"ID": "20260809170000-bd25054",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260809170000-bd25054",
+								"updated": "20260809232000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "新規作成：一覧の新規ドキュメントボタンでドキュメントを作成して開きます"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260809170000-4071cd6",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260809170000-4071cd6",
+						"updated": "20260809232000"
+					},
+					"Children": [
+						{
+							"ID": "20260809170000-8862cf1",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260809170000-8862cf1",
+								"updated": "20260809232000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "閉じる：各タブのカードから個別に閉じるか、メニューからすべてのタブを閉じます"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20260613204554-fzmwd6k",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613204554-fzmwd6k",
+				"updated": "20261128144608"
+			}
+		},
+		{
+			"ID": "20260922155242-vua2yiz",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260922155242-vua2yiz",
+				"updated": "20261128144423"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "デスクトップ：ウィンドウのレイアウトを保存・復元する"
 				}
 			]
 		},
@@ -1095,293 +1175,27 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024161816-10uoywv",
-				"updated": "20261024161816"
+				"updated": "20261128144423"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "名前変更ダイアログのタイトルはそれぞれ "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "メインウィンドウのレイアウト"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " と "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "新しいウィンドウのレイアウト"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で、キャンセルと確認のボタンが表示されます。レイアウトを削除しても、ドキュメント、添付ファイル、開いているウィンドウは保持されます。検索欄は上部に固定され、その下の一覧だけをスクロールできます。"
-				}
-			]
-		},
-		{
-			"ID": "20260613204552-tm8kqnq",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613204552-tm8kqnq",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ナビゲーション"
-				}
-			]
-		},
-		{
-			"ID": "20260613204552-by321c5",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613204552-by321c5",
-				"updated": "20260810212846"
-			},
-			"Children": [
-				{
-					"ID": "20260613204552-b975c9p",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204552-b975c9p",
-						"updated": "20260613204552"
-					},
-					"Children": [
-						{
-							"ID": "20260613204552-7o4uc9s",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204552-7o4uc9s",
-								"updated": "20260613204552"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "進む/戻る"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：ツールバーの進む/戻るボタンで閲覧履歴間を素早く移動"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204552-kfxsbje",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204552-kfxsbje",
-						"updated": "20260810212846"
-					},
-					"Children": [
-						{
-							"ID": "20260613204552-1fkwwcp",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204552-1fkwwcp",
-								"updated": "20260810212846"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "最近のドキュメント："
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "E"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "E"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " で最近のドキュメント一覧を開きます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204552-3x3yqyk",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204552-3x3yqyk",
-						"updated": "20260613204552"
-					},
-					"Children": [
-						{
-							"ID": "20260613204552-iklhgzf",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204552-iklhgzf",
-								"updated": "20260613204552"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "ドキュメントの位置特定"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：ドキュメントパネル上部の位置特定ボタンをクリックすると、現在開いているドキュメントをドキュメントパネル内で素早く特定"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204552-5007mjq",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204552-5007mjq",
-						"updated": "20260810212846"
-					},
-					"Children": [
-						{
-							"ID": "20260613204552-kkiwecr",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204552-kkiwecr",
-								"updated": "20260810212846"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "タブの切り替え："
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Tab"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌃"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Tab"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " で次の編集タブに切り替えます"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261021161724-g2sq8su",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261021161724-g2sq8su",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "デスクトップ版の最近のドキュメント一覧で、最近閲覧した、開いた、または閉じたドキュメントを選び、下部の「消去」ボタンを押して確認すると、この3種類の履歴をまとめて消去できます。モバイル版では一覧上部のごみ箱ボタンを使用します。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-v8kvnzt",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-v8kvnzt",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "消去するのは現在のワークスペースのローカル履歴のみで、ドキュメント、最近作成・更新されたドキュメントの一覧、タブの進む・戻る履歴は保持され、これら2つの一覧では消去は使用できません。その後の閲覧、開く、閉じる操作は再び記録され、消去前から開いていたタブを閉じる場合も記録されます。"
+					"Data": "レイアウトを削除すると保存済みのレイアウト記録だけが削除され、ドキュメント・添付ファイル・開いているウィンドウは保持されます。"
 				}
 			]
 		},
 		{
 			"ID": "20260930192450-sbtyvdc",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260930192450-sbtyvdc",
-				"updated": "20261024161816"
+				"updated": "20261128144715"
 			},
 			"Children": [
 				{
 					"Type": "NodeHeadingC8hMarker",
-					"Data": "### "
+					"Data": "## "
 				},
 				{
 					"Type": "NodeText",
@@ -1477,150 +1291,444 @@
 			]
 		},
 		{
-			"ID": "20260809170000-4b69882",
+			"ID": "20261128144423-f29qxa7",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20260809170000-4b69882",
-				"updated": "20260810212846"
+				"id": "20261128144423-f29qxa7",
+				"updated": "20261128144423"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "モバイル版"
+					"Data": "参考：タブのショートカットとウィンドウの移動"
 				}
-			]
+			],
+			"HeadingLevel": 2
 		},
 		{
-			"ID": "20260809170000-af2044f",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260809170000-af2044f",
-				"updated": "20260810212846"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "モバイル版でも複数のタブを使用できます。画面上部のタブボタンをタップするとタブ一覧が開きます。"
-				}
-			]
-		},
-		{
-			"ID": "20260809170000-367a7cf",
+			"ID": "20260613204552-bxaw5cp",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
-				"id": "20260809170000-367a7cf",
-				"updated": "20260809232000"
+				"id": "20260613204552-bxaw5cp",
+				"updated": "20261128144608"
 			},
 			"Children": [
 				{
-					"ID": "20260809170000-6f0e0f2",
+					"ID": "20260613204552-foq02w2",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20260809170000-6f0e0f2",
-						"updated": "20260809232000"
+						"id": "20260613204552-foq02w2",
+						"updated": "20260613204552"
 					},
 					"Children": [
 						{
-							"ID": "20260809170000-e847104",
+							"ID": "20260613204552-kc2wd19",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260809170000-e847104",
-								"updated": "20260809232000"
+								"id": "20260613204552-kc2wd19",
+								"updated": "20260613204552"
 							},
 							"Children": [
 								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "新規タブ"
+								},
+								{
 									"Type": "NodeText",
-									"Data": "切り替え：一覧でタブをタップして切り替えます"
+									"Data": "：ドキュメントパネルでドキュメントをクリックすると新規タブで開きます"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20260809170000-eb6e1d1",
+					"ID": "20260613204552-6u1bt08",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20260809170000-eb6e1d1",
-						"updated": "20260809232000"
+						"id": "20260613204552-6u1bt08",
+						"updated": "20260810212846"
 					},
 					"Children": [
 						{
-							"ID": "20260809170000-19227c8",
+							"ID": "20260613204552-wkavag8",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260809170000-19227c8",
-								"updated": "20260809232000"
+								"id": "20260613204552-wkavag8",
+								"updated": "20260810212846"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "ナビゲーション：一覧の戻るボタンと進むボタンで閲覧履歴を移動します"
+									"Data": "閉じる：タブを右クリックして「閉じる」を選択するか、"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "W"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "W"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " を使用します"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20260809170000-6aa5633",
+					"ID": "20260613204552-ue4khl6",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20260809170000-6aa5633",
-						"updated": "20260809232000"
+						"id": "20260613204552-ue4khl6",
+						"updated": "20260810212846"
 					},
 					"Children": [
 						{
-							"ID": "20260809170000-bd25054",
+							"ID": "20260613204552-9hot4kx",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260809170000-bd25054",
-								"updated": "20260809232000"
+								"id": "20260613204552-9hot4kx",
+								"updated": "20260810212846"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "新規作成：一覧の新規ドキュメントボタンでドキュメントを作成して開きます"
+									"Data": "再度開く："
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Shift"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "T"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⇧"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "T"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " を使用して、最後に閉じたタブを再度開きます。履歴が容量の上限を超える場合は、新しい履歴が優先されます"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20260809170000-4071cd6",
+					"ID": "20260613204552-wvncepl",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20260809170000-4071cd6",
-						"updated": "20260809232000"
+						"id": "20260613204552-wvncepl",
+						"updated": "20261016111305"
 					},
 					"Children": [
 						{
-							"ID": "20260809170000-8862cf1",
+							"ID": "20260613204552-pcf6xlh",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260809170000-8862cf1",
-								"updated": "20260809232000"
+								"id": "20260613204552-pcf6xlh",
+								"updated": "20261016111305"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "閉じる：各タブのカードから個別に閉じるか、メニューからすべてのタブを閉じます"
+									"Data": "切り替え："
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Shift"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "["
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⇧"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "["
+								},
+								{
+									"Type": "NodeText",
+									"Data": " で前のタブに切り替え、"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Shift"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⇧"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " で次のタブに切り替えます。"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "1-8"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "1-8"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " で 1 番目から 8 番目のタブに移動し、"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "9"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "9"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " で最後のタブに移動できます"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260613204552-wm7bqie",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260613204552-wm7bqie",
+						"updated": "20260613204552"
+					},
+					"Children": [
+						{
+							"ID": "20260613204552-sj6m6xa",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260613204552-sj6m6xa",
+								"updated": "20260613204552"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "ドラッグ"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "：タブはドラッグによる並べ替えが可能で、自由に位置を調整できます"
 								}
 							]
 						}
@@ -1629,73 +1737,16 @@
 			]
 		},
 		{
-			"ID": "20260613204554-fzmwd6k",
+			"ID": "20261119012733-f6114a4",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260613204554-fzmwd6k",
-				"updated": "20260613204554"
-			}
-		},
-		{
-			"ID": "20261110180000-d57ccd2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261110180000-d57ccd2",
-				"updated": "20261110180000"
+				"id": "20261119012733-f6114a4",
+				"updated": "20261128144608"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "通常、ドキュメントを再度開くと前回の閲覧位置に戻ります。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "ドキュメント"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "前回の閲覧位置を復元"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を無効にすると先頭から開きます。ブロックリンク、検索結果、タブの復元、戻る・進む操作では指定された位置を維持します。"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "このドキュメントのみ全体設定を上書きするには、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "その他"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "ドキュメントを開く位置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で「デフォルト」（全体設定に従う）、「前回の閲覧位置を復元」、「先頭から開く」を選択します。この設定はドキュメントと同期されますが、閲覧位置は各クライアントで個別に記録されます。"
+					"Data": "Windows、macOS、Linux でタブをトップバーに統合している場合は、新しいタブを開くボタンの右側にある空白をドラッグしてウィンドウを移動できます。この空白が狭い場合は、ウィンドウ操作ボタンの隣にドラッグ領域が表示されます。全画面表示中はこの追加のドラッグ領域が非表示になります。フリーフォームウィンドウに対応する HarmonyOS デバイスでは、デスクトップレイアウトのトップバーとシステムのウィンドウ操作ボタンが同じ行に表示されます。通常サイズのウィンドウでは、システムボタンの左側にある空白をドラッグするとウィンドウを移動できます。"
 				}
 			]
 		}

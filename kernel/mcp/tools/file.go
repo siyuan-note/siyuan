@@ -23,6 +23,7 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/util"
 
 	"github.com/88250/gulu"
+	"github.com/siyuan-note/filelock"
 	"github.com/siyuan-note/logging"
 )
 
@@ -309,7 +310,9 @@ func fileRead(args map[string]any) (CallToolResult, error) {
 	if err != nil {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: err.Error()}}, IsError: true}, nil
 	}
+	filelock.Lock(abs)
 	data, err := os.ReadFile(abs)
+	filelock.Unlock(abs)
 	if err != nil {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "read file failed: " + err.Error()}}, IsError: true}, nil
 	}
@@ -969,6 +972,8 @@ func grepGuardedFile(path string, re *regexp.Regexp, context int, results *[]*gu
 		return
 	}
 
+	filelock.Lock(path)
+	defer filelock.Unlock(path)
 	f, err := os.Open(path)
 	if err != nil {
 		return

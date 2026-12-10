@@ -6,7 +6,7 @@
 		"id": "20261122113000-siqzy6l",
 		"title": "Напоминания в WeChat",
 		"type": "doc",
-		"updated": "20261122113000"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -39,12 +39,123 @@
 			]
 		},
 		{
+			"ID": "20261122113000-esivmpx",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261122113000-esivmpx",
+				"updated": "20261128160201"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "tag",
+					"TextMarkTextContent": "Примечание"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-6vgjs75",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20261122113000-6vgjs75",
+				"updated": "20261128160201"
+			},
+			"Children": [
+				{
+					"ID": "20261122113000-kyilzwz",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-kyilzwz",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-n3ihtsx",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-n3ihtsx",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Погрешность времени напоминания составляет около 10 секунд"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-iqwu2hw",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-iqwu2hw",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-fu8we7t",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-fu8we7t",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Блок содержимого отправляется в облако в открытом виде; отправляется только текст, без файлов ресурсов"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-d5w01w7",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-d5w01w7",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-11vuqgg",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-11vuqgg",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Не настраивайте напоминания с незаконным или конфиденциальным содержимым, иначе аккаунт будет заблокирован навсегда с соответствующей юридической ответственностью"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"ID": "20261122113000-4ko1mkj",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-4ko1mkj",
-				"updated": "20261122113000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -61,7 +172,7 @@
 			},
 			"Properties": {
 				"id": "20261122113000-bojrcug",
-				"updated": "20261122113000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -115,7 +226,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-otpmzpq",
-						"updated": "20261122113000"
+						"updated": "20261126172446"
 					},
 					"Children": [
 						{
@@ -123,7 +234,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-x0yz3ad",
-								"updated": "20261122113000"
+								"updated": "20261126172446"
 							},
 							"Children": [
 								{
@@ -134,10 +245,6 @@
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "B3log Open Source"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ""
 								}
 							]
 						},
@@ -223,7 +330,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-udgqnqv",
-						"updated": "20261122113000"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -231,123 +338,26 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-msbsq9o",
-								"updated": "20261122113000"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Настройте напоминание в SiYuan через меню значка блока"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-esivmpx",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-esivmpx",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Примечание"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-6vgjs75",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-6vgjs75",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-kyilzwz",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-kyilzwz",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-n3ihtsx",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-n3ihtsx",
-								"updated": "20261122113000"
-							},
-							"Children": [
+									"Data": "Откройте меню значка нужного блока, выберите "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Напоминание WeChat"
+								},
 								{
 									"Type": "NodeText",
-									"Data": "Погрешность времени напоминания составляет около 10 секунд"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-iqwu2hw",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-iqwu2hw",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-fu8we7t",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-fu8we7t",
-								"updated": "20261122113000"
-							},
-							"Children": [
+									"Data": ", задайте дату и время в будущем и подтвердите. Чтобы отменить напоминание, снова откройте это окно и выберите "
+								},
 								{
-									"Type": "NodeText",
-									"Data": "Блок содержимого отправляется в облако в открытом виде; отправляется только текст, без файлов ресурсов"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-d5w01w7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-d5w01w7",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-11vuqgg",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-11vuqgg",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Не настраивайте напоминания с незаконным или конфиденциальным содержимым, иначе аккаунт будет заблокирован навсегда с соответствующей юридической ответственностью"
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Удалить"
 								}
 							]
 						}

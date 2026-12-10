@@ -27,6 +27,10 @@ func memoryModelProtocol(provider *conf.Provider) string {
 }
 
 func memoryCompleteStage(ctx context.Context, cfg *conf.AI, stage, prompt string) (string, error) {
+	if UsesBuiltinMemoryModel(cfg) {
+		op, _ := ctx.Value(builtinMemoryOperationContextKey{}).(*builtinMemoryOperation)
+		return op.runStage(ctx, cfg, stage, prompt)
+	}
 	return memoryComplete(context.WithValue(ctx, memoryModelStageKey{}, stage), cfg, prompt)
 }
 

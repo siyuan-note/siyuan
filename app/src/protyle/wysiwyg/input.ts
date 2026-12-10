@@ -1,3 +1,5 @@
+import {restoreFlashcardV2Badges} from "../../card/flashcardV2Badge";
+import {renderImageActions} from "../render/imageActions";
 import {focusBlock, focusByOffset, focusByWbr, getEditorRange} from "../util/selection";
 import {getSelectionOffset} from "../util/selectionOffsets";
 import {Constants} from "../../constants";
@@ -5,6 +7,7 @@ import dayjs from "dayjs";
 import {transaction, turnsIntoOneTransaction, turnsOneInto, updateTransaction, wrapBlockInBlockquote} from "./transaction";
 import {mathRender} from "../render/mathRender";
 import {highlightRender} from "../render/highlightRender";
+import {renderTableCellRichElements} from "../render/tableCellRich";
 import {restoreInlineElementBoundaryHTML} from "../util/inlineElementBoundary";
 import {suspendLongTextRuns} from "../util/longTextWrap";
 import {getTableCellRichContext} from "../util/tableCellRichContext";
@@ -249,9 +252,11 @@ const inputBlock = async (protyle: IProtyle, blockElement: HTMLElement, range: R
                 editElement.innerHTML = renderedTitleElement.innerHTML;
                 blockElement.dataset.tabsEditing = "true";
             } else {
-                blockElement.insertAdjacentHTML("afterend", html);
-                blockElement = blockElement.nextElementSibling as HTMLElement;
-                blockElement.previousElementSibling.remove();
+                const source = blockElement;
+                source.insertAdjacentHTML("afterend", html);
+                blockElement = source.nextElementSibling as HTMLElement;
+                source.remove();
+                restoreFlashcardV2Badges(source, [blockElement]);
             }
             mathRender(blockElement);
             blockElement.querySelectorAll('[data-type~="block-ref"][data-subtype="d"]').forEach(refItem => {
@@ -263,6 +268,7 @@ const inputBlock = async (protyle: IProtyle, blockElement: HTMLElement, range: R
             });
             if (!editElement.classList.contains("tab-item-title")) {
                 html = blockElement.outerHTML;
+                renderImageActions(blockElement);
             }
         }
         focusByWbr(protyle.wysiwyg.element, range);
@@ -498,18 +504,19 @@ const inputBlock = async (protyle: IProtyle, blockElement: HTMLElement, range: R
         const sourcePreviousID = getPreviousBlockSibling(blockElement)?.getAttribute("data-node-id");
         blockElement.insertAdjacentHTML("afterend", html);
         blockElement = blockElement.nextElementSibling as HTMLElement;
-        blockElement.previousElementSibling.remove();
+        sourceElement.remove();
+        const replacements: HTMLElement[] = [];
+        let replacement = blockElement;
+        for (let index = 0; index < tempElement.content.childElementCount; index++) {
+            replacements.push(replacement);
+            replacement = replacement.nextElementSibling as HTMLElement;
+        }
+        restoreFlashcardV2Badges(sourceElement, replacements);
         blockElement.setAttribute(Constants.ATTRIBUTE_EDITING, "true");
         if (tempElement.content.childElementCount > 1 &&
             sourceParentElement.getAttribute("data-type") === "NodeSuperBlock" &&
             sourceParentElement.getAttribute("data-sb-layout") === "col") {
-            const selectsElement: HTMLElement[] = [];
-            let replacementElement = blockElement;
-            for (let index = 0; index < tempElement.content.childElementCount; index++) {
-                selectsElement.push(replacementElement);
-                replacementElement = replacementElement.nextElementSibling as HTMLElement;
-            }
-            const widthSourceElement = selectsElement.find(element => element.dataset.nodeId === id) || blockElement;
+            const widthSourceElement = replacements.find(element => element.dataset.nodeId === id) || blockElement;
             widthSourceElement.style.width = sourceElement.style.width;
             widthSourceElement.style.flex = sourceElement.style.flex;
             // 解析分块保持在原列中，包装与输入共用事务，并在恢复光标前完成节点移动。
@@ -517,7 +524,7 @@ const inputBlock = async (protyle: IProtyle, blockElement: HTMLElement, range: R
             superBlockOperations = {
                 ...await turnsIntoOneTransaction({
                     protyle,
-                    selectsElement,
+                    selectsElement: replacements,
                     type: "BlocksMergeSuperBlock",
                     level: "row",
                     unfocus: true,
@@ -581,6 +588,9 @@ const inputBlock = async (protyle: IProtyle, blockElement: HTMLElement, range: R
                         });
                     }
                 });
+                if (realType === "NodeTable") {
+                    renderTableCellRichElements(realElement);
+                }
                 mathRender(realElement);
                 if (index === tempElement.content.childElementCount - 1) {
                     // https://github.com/siyuan-note/siyuan/issues/11156
@@ -612,6 +622,7 @@ const inputBlock = async (protyle: IProtyle, blockElement: HTMLElement, range: R
             }
             // https://github.com/siyuan-note/siyuan/issues/14766
             html += itemHTML || realElement.outerHTML;
+            renderImageActions(realElement);
         });
     } else if (blockElement.getAttribute("data-type") === "NodeCodeBlock") {
         editElement.parentElement.removeAttribute("data-render");

@@ -14,9 +14,12 @@ import {toggleMenu} from "../../menus/menuToggle";
 import {refreshSettingConfigAfter} from "../../config/setting/sync";
 import {aiConfigApi} from "../../config/tabs/ai/aiRuntime";
 import {remountOpenSettingTab} from "../../config/setting/mount";
+import {subscribeBuiltinAIAccount} from "../builtinAccount";
+import {BuiltinAISendCancelled} from "../builtinDisclosure";
+import {getBuiltinAIDefault, getBuiltinAISelectionScope, isBuiltinAIModelID} from "../builtinSelection";
 
 // 当前页面重新打开管理器时继续查询后台任务，关闭窗口不取消模型处理。
-let activeMemoryTask = "";
+let activeMemoryTask: {id: string; scope: string};
 
 export const openMemoryManager = () => {
     const lang = window.siyuan.languages;
@@ -28,7 +31,9 @@ export const openMemoryManager = () => {
     let clearing = false;
     let running = false;
     let discovering = true;
-    let taskId = activeMemoryTask;
+    let builtinScope = getBuiltinAISelectionScope();
+    let taskOwner = activeMemoryTask?.scope || "";
+    let taskId = activeMemoryTask && (!taskOwner || taskOwner === builtinScope) ? activeMemoryTask.id : "";
     let inputRevision = 0;
     let submittedInput: {id: string; text: string; revision: number};
     let taskGeneration = 0;
@@ -56,7 +61,10 @@ export const openMemoryManager = () => {
 <div class="memory-manager__hint" data-memory-translation-status role="status" aria-live="polite" aria-label="${escapeHtml(lang.loading)}" hidden><span class="b3-loading b3-loading--small" aria-hidden="true"></span></div>
 <div class="memory-manager__content b3-typography" data-memory-overview aria-label="${escapeHtml(lang.aiMemoryOverview)}"></div>
 <input type="text" class="b3-text-field fn__block" data-memory-task-input aria-label="${escapeHtml(lang.aiMemoryOrganize)}" placeholder="${escapeHtml(lang.aiMemoryTaskInputTip)}">
-<div class="memory-manager__actions"><button type="button" class="b3-button" data-memory-action="maintain"><span class="b3-loading b3-loading--small" data-memory-loading aria-hidden="true" hidden></span>${escapeHtml(lang.aiMemoryOrganize)}</button></div>
+<div class="memory-manager__actions">
+<button type="button" class="b3-button" data-memory-action="maintain"><span class="b3-loading b3-loading--small" data-memory-loading aria-hidden="true" hidden></span>${escapeHtml(lang.aiMemoryOrganize)}</button>
+<button type="button" class="b3-button b3-button--outline b3-button--touch" data-memory-action="translate" hidden>${escapeHtml(lang.aiTranslate)}</button>
+</div>
 </div>`,
         beforeClose: () => {
             if (submitting || clearing) { return false; }
@@ -70,6 +78,7 @@ export const openMemoryManager = () => {
             overviewGeneration++;
             window.clearTimeout(taskTimer);
             window.clearTimeout(overviewTimer);
+            stopWatch?.();
             abortTranslations();
             translations.clear();
         },
@@ -81,6 +90,7 @@ export const openMemoryManager = () => {
     const input = root.querySelector<HTMLInputElement>("[data-memory-task-input]");
     const more = root.querySelector<HTMLButtonElement>("[data-memory-more]");
     const maintain = root.querySelector<HTMLButtonElement>('[data-memory-action="maintain"]');
+    const translate = root.querySelector<HTMLButtonElement>('[data-memory-action="translate"]');
     const overview = root.querySelector<HTMLElement>("[data-memory-overview]");
     const translationStatus = root.querySelector<HTMLElement>("[data-memory-translation-status]");
     const reportedErrors = new Set<string>();
@@ -92,40 +102,52 @@ export const openMemoryManager = () => {
         }
     };
     const retryDelay = (attempt: number) => Math.min(30000, 1000 * 2 ** Math.min(attempt, 5));
+    const modelReady = (id: string) => !!id && (isBuiltinAIModelID(id) ? getBuiltinAIDefault("memory") === id :
+        memoryModelOptions(window.siyuan.config.ai?.providers || [], id).some(model => model.id === id && !model.unavailable));
     const updateModel = () => {
         const ai = window.siyuan.config.ai;
         const id = ai?.memory?.modelId || "";
-        const ready = !!id && memoryModelOptions(ai?.providers || [], id).some(model => model.id === id && !model.unavailable);
+        const ready = modelReady(id);
         maintain.title = ready ? "" : `${lang.aiSelectModel} (${lang.config} - ${lang.ai} - ${lang.aiMemory})`;
-        if (!ready) { reportError(maintain.title, "model"); }
+        if (!ready && !isBuiltinAIModelID(id)) { reportError(maintain.title, "model"); }
         maintain.disabled = isReadOnly() || !ready || submitting || running || discovering || clearing;
         more.disabled = isReadOnly() || submitting || clearing;
         maintain.setAttribute("aria-busy", String(submitting || running || clearing));
         root.querySelector<HTMLElement>("[data-memory-loading]").hidden = !submitting && !running && !clearing;
         input.disabled = isReadOnly() || submitting || clearing;
+        translate.hidden = !isBuiltinAIModelID(id) || !ready || !builtinScope || isReadOnly() || !ai.memory.enabled ||
+            !overviewSource.trim() || !window.siyuan.config.lang;
         return ready;
     };
-    const translateOverview = async (memory: string, generation: number) => {
+    const translateOverview = async (memory: string, generation: number, explicit = false) => {
         const config = window.siyuan.config;
         const language = config.lang;
         const modelId = config.ai?.memory?.modelId;
         const reasoningEffort = config.ai?.memory?.reasoningEffort;
         const providers = config.ai?.providers;
+        const managed = isBuiltinAIModelID(modelId);
+        const scope = managed ? getBuiltinAISelectionScope() : "";
         if (translationProviders !== providers) {
             abortTranslations();
             translations.clear();
             translationProviders = providers;
         }
         if (!memory.trim() || !language || isReadOnly() || !config.ai?.memory?.enabled ||
-            !memoryModelOptions(config.ai?.providers || [], modelId || "").some(model => model.id === modelId && !model.unavailable)) {
+            !modelReady(modelId) || (managed && !scope)) {
             abortTranslations();
             translationStatus.hidden = true;
             renderMemoryOverview(overview, memory);
             return;
         }
-        const key = JSON.stringify([memory, language, modelId, reasoningEffort]);
+        const key = JSON.stringify([memory, language, modelId, reasoningEffort, scope]);
         abortTranslations(key);
+        if (managed && !explicit && !translations.has(key)) {
+            translationStatus.hidden = true;
+            renderMemoryOverview(overview, memory);
+            return;
+        }
         translationStatus.hidden = false;
+        if (managed) translate.disabled = true;
         // 同一次打开期间保留成功和失败结果，概览重查不重复发起付费翻译。
         if (!translations.has(key)) {
             if (translations.size >= 32) {
@@ -137,7 +159,13 @@ export const openMemoryManager = () => {
             const entry: Translation = {controller, settled: false, promise: undefined};
             entry.promise = (async () => {
                 try {
-                    const response = await fetchSyncPost("/api/ai/memory/translate", {memory, language}, undefined, false, controller.signal);
+                    const body = {memory, language};
+                    if (managed && (scope !== getBuiltinAISelectionScope() || controller.signal.aborted ||
+                        getBuiltinAIDefault("memory") !== modelId || overviewSource !== memory)) {
+                        throw new BuiltinAISendCancelled();
+                    }
+                    const response = await fetchSyncPost("/api/ai/memory/translate", managed ? {...body, builtinRequestKey: genUUID()} : body,
+                        undefined, false, controller.signal);
                     if (response.code !== 0) { throw new Error(response.msg); }
                     if (response.data.language !== language || typeof response.data.memory !== "string") { throw new Error(lang.embeddingFailed); }
                     return {memory: response.data.memory};
@@ -147,32 +175,38 @@ export const openMemoryManager = () => {
         }
         const entry = translations.get(key);
         const result = await entry.promise;
+        if (managed) translate.disabled = false;
         if (closed || generation !== overviewGeneration || overviewSource !== memory) { return; }
         translationStatus.hidden = true;
         if (window.siyuan.config.lang !== language || window.siyuan.config.ai?.providers !== providers ||
             window.siyuan.config.ai?.memory?.reasoningEffort !== reasoningEffort ||
-            window.siyuan.config.ai?.memory?.modelId !== modelId) {
+            window.siyuan.config.ai?.memory?.modelId !== modelId || (managed && scope !== getBuiltinAISelectionScope())) {
             renderMemoryOverview(overview, memory);
             return;
         }
         if (result.error) {
-            if (!entry.controller.signal.aborted) {
+            if (managed) translations.delete(key);
+            if (!entry.controller.signal.aborted && !(result.error instanceof BuiltinAISendCancelled)) {
                 renderMemoryOverview(overview, memory);
                 reportError(result.error, "translation");
             }
             return;
         }
         if (!isReadOnly() && window.siyuan.config.ai?.memory?.enabled && window.siyuan.config.ai.memory.modelId === modelId &&
-            memoryModelOptions(window.siyuan.config.ai.providers || [], modelId).some(model => model.id === modelId && !model.unavailable)) {
+            modelReady(modelId)) {
             renderMemoryOverview(overview, result.memory);
         } else {
             renderMemoryOverview(overview, memory);
         }
     };
+    translate.addEventListener("click", () => {
+        if (!translate.hidden && !translate.disabled) void translateOverview(overviewSource, overviewGeneration, true);
+    });
     const refreshOverview = async () => {
         window.clearTimeout(overviewTimer);
         const generation = ++overviewGeneration;
         overview.textContent = "";
+        translate.hidden = true;
         translationStatus.hidden = false;
         try {
             const response = await fetchSyncPost("/api/ai/memory/overview", {}, undefined, false);
@@ -181,6 +215,7 @@ export const openMemoryManager = () => {
             overviewFailures = 0;
             // 过期概览不能继续显示为当前事实，等待后台重新生成后再展示。
             overviewSource = response.data.stale ? "" : response.data.memory;
+            updateModel();
             if (response.data.stale) {
                 overview.textContent = "";
                 translationStatus.hidden = true;
@@ -203,8 +238,9 @@ export const openMemoryManager = () => {
         }
     };
     const clearTask = () => {
-        if (activeMemoryTask === taskId) { activeMemoryTask = ""; }
+        if (activeMemoryTask?.id === taskId && activeMemoryTask.scope === taskOwner) { activeMemoryTask = undefined; }
         taskId = "";
+        taskOwner = "";
         running = false;
         updateModel();
     };
@@ -213,7 +249,7 @@ export const openMemoryManager = () => {
         const generation = ++taskGeneration;
         try {
             const response = await fetchSyncPost("/api/ai/memory/task", {taskId}, undefined, false);
-            if (closed || clearing || generation !== taskGeneration) { return; }
+            if (closed || clearing || generation !== taskGeneration || (taskOwner && taskOwner !== getBuiltinAISelectionScope())) { return; }
             if (response.code !== 0) {
                 if (response.msg === "memory task unavailable; retry explicitly") {
                     reportError(response.msg, "result");
@@ -269,7 +305,8 @@ export const openMemoryManager = () => {
             const task = tasks.find(item => ["queued", "running"].includes(item.state));
             if (task) {
                 taskId = task.taskId;
-                activeMemoryTask = taskId;
+                taskOwner = isBuiltinAIModelID(window.siyuan.config.ai.memory?.modelId) ? getBuiltinAISelectionScope() : "";
+                activeMemoryTask = {id: taskId, scope: taskOwner};
                 running = true;
                 void poll();
             }
@@ -295,6 +332,9 @@ export const openMemoryManager = () => {
         const text = input.value;
         if (!text.trim()) { return; }
         const operationId = operation.operationFor(text, genUUID);
+        const modelId = window.siyuan.config.ai.memory?.modelId;
+        const managed = isBuiltinAIModelID(modelId);
+        const scope = managed ? getBuiltinAISelectionScope() : "";
         submittedInput = {id: operationId, text, revision: inputRevision};
         reportedErrors.clear();
         submitting = true;
@@ -302,9 +342,15 @@ export const openMemoryManager = () => {
         window.clearTimeout(taskTimer);
         updateModel();
         void (async () => {
+            let submitted = false;
             try {
-                const response = await fetchSyncPost("/api/ai/memory/maintain", {text, operationId}, undefined, false);
-                if (closed) { return; }
+                const body = {text, operationId};
+                if (closed || (managed && (!scope || scope !== getBuiltinAISelectionScope() ||
+                    getBuiltinAIDefault("memory") !== modelId))) { return; }
+                submitted = true;
+                const response = await fetchSyncPost("/api/ai/memory/maintain", managed ? {...body, builtinRequestKey: operationId} : body,
+                    undefined, false);
+                if (closed || (managed && scope !== getBuiltinAISelectionScope())) { return; }
                 if (response.code !== 0) {
                     // A rejected changed request has not started; the next explicit click needs a new identity.
                     if (response.msg === "memory task input changed; start a new task") { operation.committed(); }
@@ -313,16 +359,19 @@ export const openMemoryManager = () => {
                 }
                 taskId = response.data.taskId;
                 submittedInput.id = taskId;
-                activeMemoryTask = taskId;
+                taskOwner = scope;
+                activeMemoryTask = {id: taskId, scope: taskOwner};
                 running = true;
                 taskFailures = 0;
                 void poll();
             } catch (error) {
-                if (closed) { return; }
+                if (closed || error instanceof BuiltinAISendCancelled || (managed && scope !== getBuiltinAISelectionScope())) { return; }
                 reportError(error);
+                if (!submitted) { return; }
                 // 提交回包丢失时按提交身份查询，避免用户重复付费处理。
                 taskId = operationId;
-                activeMemoryTask = taskId;
+                taskOwner = scope;
+                activeMemoryTask = {id: taskId, scope: taskOwner};
                 running = true;
                 taskTimer = window.setTimeout(() => { void poll(); }, retryDelay(1));
             } finally {
@@ -351,7 +400,7 @@ export const openMemoryManager = () => {
                     disabled = true;
                     const ai = window.siyuan.config.ai;
                     aiConfigApi.apply({...ai, memory: {...ai.memory, enabled: false}});
-                    activeMemoryTask = "";
+                    activeMemoryTask = undefined;
                     taskId = "";
                 }
                 cleared = response.data.cleared && response.data.disabled;
@@ -367,7 +416,7 @@ export const openMemoryManager = () => {
             running = false;
             discovering = false;
             if (cleared) {
-                activeMemoryTask = "";
+                activeMemoryTask = undefined;
                 taskId = "";
                 taskDirty = false;
                 submittedInput = undefined;
@@ -411,7 +460,23 @@ export const openMemoryManager = () => {
             session.show(() => menu.popup({x: rect.right, y: rect.bottom, isLeft: true}));
         }});
     });
-    updateModel();
+    const stopWatch = subscribeBuiltinAIAccount(() => {
+        const scope = getBuiltinAISelectionScope();
+        if (builtinScope !== scope) {
+            builtinScope = scope;
+            abortTranslations();
+            translations.clear();
+            if (overviewSource) renderMemoryOverview(overview, overviewSource);
+            translationStatus.hidden = true;
+            if (taskOwner && taskOwner !== scope) {
+                taskGeneration++;
+                window.clearTimeout(taskTimer);
+                clearTask();
+                operation.committed();
+            }
+        }
+        updateModel();
+    });
     void refreshOverview();
     if (taskId) {
         discovering = false;

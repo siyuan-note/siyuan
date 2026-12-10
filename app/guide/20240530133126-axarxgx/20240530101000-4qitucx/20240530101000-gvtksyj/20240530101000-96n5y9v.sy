@@ -7,7 +7,7 @@
 		"id": "20240530101000-96n5y9v",
 		"title": "コンテンツブロックの紹介",
 		"type": "doc",
-		"updated": "20261024160716"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -17,7 +17,7 @@
 			"Properties": {
 				"ID": "20240530101000-dtkix1p",
 				"id": "20240530101000-6twvrmm",
-				"updated": "20261024160716"
+				"updated": "20261128144608"
 			},
 			"Children": [
 				{
@@ -27,35 +27,16 @@
 			]
 		},
 		{
-			"ID": "20240530101000-jysl0s6",
+			"ID": "20261128142011-a5adnxo",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"ID": "20240530101000-8hhg459",
-				"id": "20240530101000-jysl0s6",
-				"updated": "20261024160716"
+				"id": "20261128142011-a5adnxo",
+				"updated": "20261128142011"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "コンテンツブロックは、SiYuan で個別に編集、参照、整理できるコンテンツの単位です。各ブロックには、プログラムが自動生成する一意の ID があります。たとえば "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "20200825000000-a1b2c3d"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " は、14 桁のタイムスタンプ（"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "YYYYMMDDHHMMSS"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）、ハイフン、7 文字のランダムな英小文字または数字で構成されます。"
+					"Data": "本文の一段落が一つのコンテンツブロックです。個別に移動したり、属性を設定したり、別のノートから参照できます。ドキュメントは複数のブロックを含み、それ自体も参照できます。まず段落、見出し、リストから始めましょう。ブロック ID の形式を覚える必要はありません。"
 				}
 			]
 		},
@@ -66,7 +47,7 @@
 			"Properties": {
 				"ID": "20240530101000-at8899i",
 				"id": "20240530101000-abjdtfa",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -81,12 +62,12 @@
 			"Properties": {
 				"ID": "20240530101000-yvxmi71",
 				"id": "20240530101000-r951ojk",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "最も一般的なブロックは、本文を書くための段落です。各段落は独立したブロックなので、個別に移動したり、属性を設定したり、別の場所から参照したりできます。"
+					"Data": "本文で新しい段落を始めると、段落ブロックができます。たとえば議事録では、議題ごとに段落を分けられます。"
 				}
 			]
 		},
@@ -96,12 +77,12 @@
 			"Properties": {
 				"ID": "20240530101000-tgz6wto",
 				"id": "20240530101000-zacsv9a",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "見出し、リスト、テーブル、引用などのブロックは、それぞれ異なる構造を表します。見出しは章や節を区切り、順序なしリストは関連する項目をまとめ、順序付きリストは手順や順序を示します。適切な種類を選ぶと、見た目だけでなく内容の関係も伝わりやすくなります。"
+					"Data": "見出しで章を分け、箇条書きで要点を並べ、番号付きリストで手順を示せます。値を比較するには表、原文を引用するには引用ブロックが向いています。"
 				}
 			]
 		},
@@ -138,7 +119,7 @@
 			"Properties": {
 				"ID": "20240530101000-7b4udkk",
 				"id": "20240530101000-qqf6y4r",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -153,12 +134,12 @@
 			"Properties": {
 				"ID": "20240530101000-wu8n3rj",
 				"id": "20240530101000-m226k80",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ドキュメントは複数のブロックで構成されます。リストや引用など、ほかのブロックを含められる種類をコンテナブロックと呼びます。"
+					"Data": "ほかのブロックをまとめるブロックをコンテナブロックと呼びます。たとえば引用ブロックには複数の段落を、リストには複数の項目を入れられます。"
 				}
 			]
 		},
@@ -195,7 +176,7 @@
 			"Properties": {
 				"ID": "20240530101000-8pqai5f",
 				"id": "20240530101000-48s3dyy",
-				"updated": "20261024160716"
+				"updated": "20261128144608"
 			},
 			"Children": [
 				{
@@ -279,64 +260,6 @@
 				{
 					"Type": "NodeText",
 					"Data": " を有効にすると、名前、エイリアス、メモがエディタに表示されます。ドキュメントブロックに名前またはメモを設定すると、ドキュメントツリーでそのドキュメントにマウスカーソルを合わせて確認できます。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-gnopzk9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-qvn6ih2",
-				"id": "20240530101000-gnopzk9",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-1vvnhju",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "埋め込みコンテンツブロック"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "を使用すると、名前とメモを検索して要約できます。以下は、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "短い"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ というキーワードを含むメモを持つコンテンツブロックをリストする例です:"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-jpeddkv",
-			"Type": "NodeBlockQueryEmbed",
-			"Properties": {
-				"id": "20240530101000-jpeddkv",
-				"style": "height: 64px;",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeOpenBrace"
-				},
-				{
-					"Type": "NodeOpenBrace"
-				},
-				{
-					"Type": "NodeBlockQueryEmbedScript",
-					"Data": "SELECT * FROM blocks WHERE memo LIKE '%短い%'"
-				},
-				{
-					"Type": "NodeCloseBrace"
-				},
-				{
-					"Type": "NodeCloseBrace"
 				}
 			]
 		},
@@ -482,6 +405,112 @@
 				"ID": "20240530101000-wvedwub",
 				"id": "20240530101000-2i0daz8"
 			}
+		},
+		{
+			"ID": "20261128142011-ze850mw",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142011-ze850mw",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ブロック ID とクエリの参照"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20240530101000-jysl0s6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-8hhg459",
+				"id": "20240530101000-jysl0s6",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "コンテンツブロックは、SiYuan で個別に編集、参照、整理できるコンテンツの単位です。各ブロックには、プログラムが自動生成する一意の ID があります。たとえば "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "20200825000000-a1b2c3d"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は、14 桁のタイムスタンプ（"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "YYYYMMDDHHMMSS"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）、ハイフン、7 文字のランダムな英小文字または数字で構成されます。"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-gnopzk9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-qvn6ih2",
+				"id": "20240530101000-gnopzk9",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-1vvnhju",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "埋め込みコンテンツブロック"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "を使用すると、名前とメモを検索して要約できます。以下は、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "短い"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​ というキーワードを含むメモを持つコンテンツブロックをリストする例です:"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-jpeddkv",
+			"Type": "NodeBlockQueryEmbed",
+			"Properties": {
+				"id": "20240530101000-jpeddkv",
+				"style": "height: 64px;",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeOpenBrace"
+				},
+				{
+					"Type": "NodeOpenBrace"
+				},
+				{
+					"Type": "NodeBlockQueryEmbedScript",
+					"Data": "SELECT * FROM blocks WHERE memo LIKE '%短い%'"
+				},
+				{
+					"Type": "NodeCloseBrace"
+				},
+				{
+					"Type": "NodeCloseBrace"
+				}
+			]
 		}
 	]
 }

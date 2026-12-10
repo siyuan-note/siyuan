@@ -8,6 +8,8 @@ import {isPaidUser} from "../util/needSubscribe";
 import {parseUriInfo, setNoteBook} from "../util/pathName";
 import type {App} from "../index";
 import {getHostCapabilities} from "../util/hostCapabilities";
+import {config as configApi} from "../config/util/configApi";
+import {ENTRY_PROFILE_FULL, ENTRY_PROFILE_SIMPLE, type TEntryVisibilityTemplate} from "../config/entryVisibility/runtime";
 /// #if MOBILE
 import {AdaptiveDialog} from "../dialog/adaptiveDialog";
 import {openMobileFileById} from "../mobile/editor";
@@ -39,6 +41,9 @@ const shouldShowOnboarding = () => {
         window.siyuan.config.onboarding.documentID &&
         !window.siyuan.config.onboarding.dismissed;
 };
+
+const shouldOfferAppearance = () => shouldShowOnboarding() && window.siyuan.config.onboarding.chooseAppearance &&
+    !window.siyuan.config.readonly && !window.siyuan.isPublish;
 
 let pendingLoginHandler: (() => void) | undefined;
 let pendingSyncHandler: (() => void) | undefined;
@@ -110,6 +115,53 @@ const loginAndSync = (app: App, openSyncSettings?: () => void) => {
 
 const onboardingTitle = () => `&#x1F389; ${window.siyuan.languages.onboardingWelcome}`;
 
+const onboardingAppearance = (mobile = false) => {
+    if (!shouldOfferAppearance()) {
+        return "";
+    }
+    const {languages} = window.siyuan;
+    const choice = (profile: TEntryVisibilityTemplate, label: string, tip: string, icons: string[]) =>
+        `<button type="button" class="b3-button b3-button--outline b3-button--wrap onboarding__profile${mobile ? " b3-button--touch" : ""}"
+    data-type="appearance" data-profile="${profile}">
+    <span class="onboarding__preview" aria-hidden="true">
+        <span class="onboarding__preview-dock">${icons.map(icon => `<svg><use xlink:href="#${icon}"></use></svg>`).join("")}</span>
+        <span class="onboarding__preview-editor"><span></span><span></span><span></span></span>
+    </span>
+    <span>${label}</span>
+    <span class="ft__smaller">${tip}</span>
+</button>`;
+    return `<fieldset class="onboarding__appearance">
+    <legend>${languages.onboardingAppearance}</legend>
+    <div class="onboarding__profiles">
+        ${choice(ENTRY_PROFILE_SIMPLE, languages.entrySimple, languages.entrySimpleTip, ["iconFile", "iconSearch"])}
+        ${choice(ENTRY_PROFILE_FULL, languages.entryFull, languages.entryFullTip, ["iconFile", "iconSearch", "iconBookmark", "iconTag"])}
+    </div>
+    <div class="onboarding__appearance-tip">${languages.onboardingAppearanceTip}</div>
+    <div class="onboarding__appearance-error" role="alert" hidden>${languages.confirmActionFailed}</div>
+</fieldset>`;
+};
+
+const chooseOnboardingAppearance = async (button: HTMLButtonElement) => {
+    const profile = button.dataset.profile;
+    const fieldset = button.closest<HTMLFieldSetElement>("fieldset");
+    if (!shouldOfferAppearance() || !fieldset || fieldset.disabled ||
+        (profile !== ENTRY_PROFILE_SIMPLE && profile !== ENTRY_PROFILE_FULL)) {
+        return;
+    }
+    fieldset.disabled = true;
+    const error = fieldset.querySelector<HTMLElement>(".onboarding__appearance-error");
+    error.hidden = true;
+    try {
+        if (window.siyuan.config.appearance.entryVisibility.active !== profile) {
+            await configApi.set("appearance.entryVisibility.active", profile);
+        }
+        dismissOnboarding();
+    } catch {
+        fieldset.disabled = false;
+        error.hidden = false;
+    }
+};
+
 const onboardingActions = (mobile = false) => {
     const buttonClass = `b3-button b3-button--outline fn__block${mobile ? " b3-button--touch b3-button--wrap" : ""}`;
     return `${getHostCapabilities().documentImportExport ? `<button type="button" class="${buttonClass}" data-type="import">
@@ -130,6 +182,9 @@ const bindOnboardingActions = (app: App, element: HTMLElement, openSyncSettings?
             return;
         }
         switch (target.dataset.type) {
+            case "appearance":
+                void chooseOnboardingAppearance(target);
+                break;
             case "close":
                 dismissOnboarding();
                 break;
@@ -159,13 +214,18 @@ const renderDesktopOnboarding = (app: App) => {
         return;
     }
     const element = document.createElement("section");
-    element.className = "onboarding";
+    const appearance = onboardingAppearance();
+    element.className = appearance ? "onboarding onboarding--appearance" : "onboarding";
     element.innerHTML = `<button type="button" class="onboarding__close" data-type="close" aria-label="${window.siyuan.languages.close}">
     <svg><use xlink:href="#iconCloseRound"></use></svg>
 </button>
 <div class="onboarding__title">${onboardingTitle()}</div>
 <div class="onboarding__desc">${window.siyuan.languages.onboardingDescription}</div>
-${onboardingActions()}`;
+${appearance}
+${onboardingActions()}
+${appearance ? `<button type="button" class="b3-button b3-button--text b3-button--wrap fn__block" data-type="close">
+    ${window.siyuan.languages.onboardingSkipAppearance}
+</button>` : ""}`;
     bindOnboardingActions(app, element);
     let containerElement = document.body;
     const editorContainerElement = document.querySelector(".layout__center") as HTMLElement;
@@ -206,14 +266,18 @@ export const openDesktopOnboarding = (app: App) => {
 /// #if MOBILE
 const renderMobileOnboarding = (app: App) => {
     if (!shouldShowOnboarding() || mobileOnboardingDialog || mobileOnboardingInSettings) return;
+    const appearance = onboardingAppearance(true);
     const dialog = new AdaptiveDialog({
         title: onboardingTitle(),
         content: `<div class="b3-dialog__content onboarding-sheet__content">
     <p>${window.siyuan.languages.onboardingDescription}</p>
+    ${appearance}
     ${onboardingActions(true)}
 </div>
 <div class="b3-dialog__action">
-    <button type="button" class="b3-button b3-button--cancel" data-type="close">${window.siyuan.languages.close}</button>
+    <button type="button" class="b3-button b3-button--cancel b3-button--wrap" data-type="close">
+        ${appearance ? window.siyuan.languages.onboardingSkipAppearance : window.siyuan.languages.close}
+    </button>
 </div>`,
         destroyCallback: options => {
             mobileOnboardingDialog = undefined;

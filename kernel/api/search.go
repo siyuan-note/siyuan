@@ -306,6 +306,7 @@ var searchRefBlock = contractHandler(apicontract.SearchRefBlock, func(c *gin.Con
 	// 加密笔记本内的块引搜索走 InBox 版（只搜该 box 自己的加密 db，阻止跨加密边界引用）
 	var blocks []*model.Block
 	var newDoc bool
+	isReadOnlyRole := model.IsReadOnlyRoleContext(c)
 	if params.ExactDocTitle {
 		boxID := ""
 		if notebook != "" && model.IsEncryptedBox(notebook) {
@@ -315,12 +316,17 @@ var searchRefBlock = contractHandler(apicontract.SearchRefBlock, func(c *gin.Con
 		if err != nil {
 			return apicontract.SearchRefBlock.FailureWithData(-1, err.Error(), echo)
 		}
+	} else if isReadOnlyRole {
+		denyAll, excludeBoxIDs, excludeDocIDs := model.GetPublishAccessSearchExclusion(c)
+		blocks = []*model.Block{}
+		if !denyAll {
+			blocks, newDoc = model.SearchRefBlockForPublish(id, rootID, keyword, beforeLen, isSquareBrackets, isDatabase, excludeBoxIDs, excludeDocIDs)
+		}
 	} else if notebook != "" && model.IsEncryptedBox(notebook) {
 		blocks, newDoc = model.SearchRefBlockInBox(id, rootID, keyword, beforeLen, isSquareBrackets, isDatabase, notebook)
 	} else {
 		blocks, newDoc = model.SearchRefBlock(id, rootID, keyword, beforeLen, isSquareBrackets, isDatabase)
 	}
-	isReadOnlyRole := model.IsReadOnlyRoleContext(c)
 	if isReadOnlyRole {
 		publishAccess := model.GetPublishAccess()
 		blocks = model.FilterBlocksByPublishAccess(c, publishAccess, blocks)
@@ -356,9 +362,6 @@ var fullTextSearchBlock = contractHandler(apicontract.FullTextSearchBlock, func(
 		return apicontract.Success(&apicontract.FullTextSearchBlockData{SearchBlocksData: apicontract.SearchBlocksData{Blocks: []*apicontract.SearchBlock{}}})
 	}
 
-	var blocks []*model.Block
-	var matchedBlockCount, matchedRootCount, pageCount int
-	var docMode bool
 	searchHPath := true
 	if request.SearchHPath != nil {
 		searchHPath = *request.SearchHPath
@@ -373,46 +376,31 @@ var fullTextSearchBlock = contractHandler(apicontract.FullTextSearchBlock, func(
 		}
 		excludeBoxIDs, excludeDocIDs = deniedBoxIDs, deniedDocIDs
 	}
+	options := model.BlockSearchOptions{
+		Context:              c.Request.Context(),
+		Query:                query,
+		Boxes:                boxes,
+		Paths:                paths,
+		Types:                types,
+		SubTypes:             subTypes,
+		Method:               method,
+		OrderBy:              orderBy,
+		GroupBy:              groupBy,
+		Page:                 page,
+		PageSize:             pageSize,
+		SearchHPath:          new(searchHPath),
+		ExcludeBoxIDs:        excludeBoxIDs,
+		ExcludeDocIDs:        excludeDocIDs,
+		PublicFieldsOnly:     isReadOnlyRole,
+		MergeDatabaseMirrors: request.MergeDatabaseMirrors && !isReadOnlyRole,
+	}
 	if notebook != "" && model.IsEncryptedBox(notebook) {
 		if err := holdEncryptedBoxRequest(c, notebook); err != nil {
 			return apicontract.Failure[*apicontract.FullTextSearchBlockData](-1, err.Error())
 		}
-		blocks, matchedBlockCount, matchedRootCount, pageCount, docMode = model.FullTextSearchBlock(model.BlockSearchOptions{
-			Context:       c.Request.Context(),
-			Query:         query,
-			Boxes:         boxes,
-			Paths:         paths,
-			Types:         types,
-			SubTypes:      subTypes,
-			Method:        method,
-			OrderBy:       orderBy,
-			GroupBy:       groupBy,
-			Page:          page,
-			PageSize:      pageSize,
-			BoxID:         notebook,
-			SearchHPath:   new(searchHPath),
-			ExcludeBoxIDs: excludeBoxIDs,
-			ExcludeDocIDs: excludeDocIDs,
-		})
-	} else {
-		blocks, matchedBlockCount, matchedRootCount, pageCount, docMode = model.FullTextSearchBlock(model.BlockSearchOptions{
-			Context:       c.Request.Context(),
-			Query:         query,
-			Boxes:         boxes,
-			Paths:         paths,
-			Types:         types,
-			SubTypes:      subTypes,
-			Method:        method,
-			OrderBy:       orderBy,
-			GroupBy:       groupBy,
-			Page:          page,
-			PageSize:      pageSize,
-			BoxID:         "",
-			SearchHPath:   new(searchHPath),
-			ExcludeBoxIDs: excludeBoxIDs,
-			ExcludeDocIDs: excludeDocIDs,
-		})
+		options.BoxID = notebook
 	}
+	blocks, matchedBlockCount, matchedRootCount, pageCount, docMode := model.FullTextSearchBlock(options)
 	if c.Request.Context().Err() != nil {
 		return apicontract.Success[*apicontract.FullTextSearchBlockData](nil)
 	}
@@ -426,7 +414,24 @@ var fullTextSearchBlock = contractHandler(apicontract.FullTextSearchBlock, func(
 	} else {
 		contracts = searchBlockContracts(blocks)
 	}
-	return apicontract.Success(&apicontract.FullTextSearchBlockData{SearchBlocksData: apicontract.SearchBlocksData{Blocks: contracts, MatchedBlockCount: matchedBlockCount, MatchedRootCount: matchedRootCount, PageCount: pageCount}, DocMode: docMode})
+	var databaseMirrors map[string][]apicontract.SearchDatabaseMirror
+	for _, block := range blocks {
+		if len(block.DatabaseMirrors) == 0 {
+			continue
+		}
+		if databaseMirrors == nil {
+			databaseMirrors = make(map[string][]apicontract.SearchDatabaseMirror)
+		}
+		for _, mirror := range block.DatabaseMirrors {
+			databaseMirrors[block.ID] = append(databaseMirrors[block.ID], apicontract.SearchDatabaseMirror{
+				ID: mirror.ID, RootID: mirror.RootID, Box: mirror.Box, HPath: mirror.HPath,
+			})
+		}
+	}
+	return apicontract.Success(&apicontract.FullTextSearchBlockData{
+		SearchBlocksData: apicontract.SearchBlocksData{Blocks: contracts, MatchedBlockCount: matchedBlockCount, MatchedRootCount: matchedRootCount, PageCount: pageCount},
+		DocMode:          docMode, DatabaseMirrors: databaseMirrors,
+	})
 })
 
 func parseSearchBlockRequest(request apicontract.SearchBlockRequest) (page, pageSize int, query string, paths, boxes []string, types, subTypes map[string]bool, method, orderBy, groupBy int) {
@@ -461,20 +466,19 @@ func parseSearchBlockRequest(request apicontract.SearchBlockRequest) (page, page
 var semanticSearchBlock = contractHandler(apicontract.SemanticSearchBlock, func(c *gin.Context, request apicontract.SearchBlockRequest) apicontract.Response[apicontract.SearchBlocksData] {
 	page, pageSize, query, paths, boxes, types, subTypes, _, _, _ := parseSearchBlockRequest(request)
 
-	var excludeBoxIDs, excludeDocIDs []string
+	var blocks []*model.Block
+	var matchedBlockCount, matchedRootCount, pageCount int
 	isReadOnlyRole := model.IsReadOnlyRoleContext(c)
 	if isReadOnlyRole {
 		denyAll, deniedBoxIDs, deniedDocIDs := model.GetPublishAccessSearchExclusion(c)
 		if denyAll {
 			return apicontract.Success(apicontract.SearchBlocksData{Blocks: []*apicontract.SearchBlock{}})
 		}
-		excludeBoxIDs, excludeDocIDs = deniedBoxIDs, deniedDocIDs
-	}
-
-	blocks, matchedBlockCount, matchedRootCount, pageCount := model.SemanticSearchBlock(query, boxes, paths, types, subTypes, page, pageSize, excludeBoxIDs, excludeDocIDs)
-	if isReadOnlyRole {
+		blocks, matchedBlockCount, matchedRootCount, pageCount = model.SemanticSearchBlockForPublish(query, boxes, paths, types, subTypes, page, pageSize, deniedBoxIDs, deniedDocIDs)
 		publishAccess := model.GetPublishAccess()
 		blocks = model.FilterBlocksByPublishAccess(c, publishAccess, blocks)
+	} else {
+		blocks, matchedBlockCount, matchedRootCount, pageCount = model.SemanticSearchBlock(query, boxes, paths, types, subTypes, page, pageSize, nil, nil)
 	}
 	var contracts []*apicontract.SearchBlock
 	if isReadOnlyRole {

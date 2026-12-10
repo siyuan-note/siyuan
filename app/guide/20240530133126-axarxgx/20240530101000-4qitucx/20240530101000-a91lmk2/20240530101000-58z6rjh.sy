@@ -7,7 +7,7 @@
 		"id": "20240530101000-58z6rjh",
 		"title": "SQL インデックステーブル",
 		"type": "doc",
-		"updated": "20261024163828"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -104,13 +104,54 @@
 			]
 		},
 		{
+			"ID": "20261201155052-3ymhpw4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-3ymhpw4",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "たとえば最近編集した文書を 5 件探すには、グローバル検索で SQL を選び、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SELECT * FROM blocks WHERE type = 'd' ORDER BY updated DESC LIMIT 5"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " と入力します。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "type = 'd'"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は文書だけを選ぶ条件で、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "updated"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は下表にある更新日時です。"
+				}
+			]
+		},
+		{
 			"ID": "20240530101000-dgjyf1m",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"ID": "20240530101000-vygoylv",
 				"id": "20240530101000-dgjyf1m",
-				"updated": "20261016111305"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -135,7 +176,7 @@
 				"ID": "20240530101000-56ov1cd",
 				"colgroup": "|",
 				"id": "20240530101000-nfyqf19",
-				"updated": "20261016111305"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -695,7 +736,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "並べ替え用 (値が小さいほど値が小さいほど上位にソートされます)"
+									"Data": "並べ替え用 (値が小さいほど上位にソートされます)"
 								}
 							]
 						}

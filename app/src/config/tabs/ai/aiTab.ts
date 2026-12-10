@@ -17,6 +17,7 @@ import {
 import {
     genProviderCardsHtml,
     mountProviderCards,
+    mountBuiltinAIProviderCard,
     genGroupedModelPickerHtml,
     mountGroupedModelPicker,
 } from "./aiProviderUi";
@@ -38,6 +39,8 @@ import {genMcpOAuthHtml, mountMcpOAuth} from "./mcpOAuthUi";
 import {registerAiWebGroup} from "./aiWeb";
 import {registerAiMemoryGroup} from "./aiMemory";
 import {getReasoningEffortOptions} from "../../../ai/reasoningEffort";
+import {isDisabledFeature} from "../../../protyle/util/compatibility";
+import {aiConfigApi} from "./aiRuntime";
 
 const registerAiProvidersGroup = (tab: SettingTabBuilder) => {
     const group = tab.group("providers", window.siyuan.languages.apiProvider);
@@ -389,6 +392,37 @@ const registerAiRerankGroup = (tab: SettingTabBuilder) => {
 };
 
 export const registerAiTab = (tab: SettingTabBuilder) => {
+    if (isDisabledFeature("ai-unrestricted-providers")) {
+        const provider = window.siyuan.config.ai.providers[0];
+        const group = tab.group("providers", window.siyuan.languages.apiProvider);
+        group.slot({
+            key: "builtinAI",
+            keywords: [window.siyuan.languages.aiBuiltinProvider],
+            html: () => "<div data-builtin-ai-wallet></div>",
+            afterMount: root => mountBuiltinAIProviderCard(root),
+        });
+        if (provider) {
+            group.textBlock("deepSeekApiKey", {
+                title: window.siyuan.languages.apiKey,
+                desc: `${provider.displayName} · ${provider.models[0].name} · ${provider.baseURL}`,
+                mode: "input-password",
+                spellcheck: false,
+                readConfig: () => window.siyuan.config.ai.providers[0]?.apiKey || "",
+                save: (value) => aiConfigApi.patch("providers", [{...provider, apiKey: value}]),
+            });
+        }
+        for (const scene of ["editing", "agent"] as const) {
+            const modelGroup = tab.group(scene, window.siyuan.languages[scene === "editing" ? "aiEdit" : "agentChat"]);
+            modelGroup.slot({
+                key: `${scene}ModelPicker`,
+                keywords: getModelPickerKeywords(scene),
+                html: () => genGroupedModelPickerHtml(scene),
+                afterMount: root => { mountGroupedModelPicker(root, scene); },
+            });
+        }
+        registerAiMemoryGroup(tab, true);
+        return;
+    }
     registerAiProvidersGroup(tab);
     registerAiEditingGroup(tab);
     registerAiAgentGroup(tab);

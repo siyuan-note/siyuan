@@ -74,10 +74,10 @@ const fixture = (text = "\u200b\n", collapsed = false, inside = true) => {
         "../../protyle/util/hasClosest": {hasClosestBlock: () => blockTouch ? element : null,
             hasClosestByAttribute: (target: typeof element, name: string) =>
                 name === "data-prevent-swipe" && target.dataset.preventSwipe === "true" ? target : null,
-            hasClosestByClassName: (): null => null},
+            hasClosestByClassName: (): null => null, isInEmbedBlock: () => false},
         "../../protyle/util/compatibility": {isIPhone: () => false, isIOSDevice: () => nativeMenu,
             isInAndroid: () => false, isInHarmony: () => false},
-        "../../protyle/wysiwyg/nativeTextMenu": {usesNativeTextMenu: () => nativeMenu},
+        "../../protyle/wysiwyg/nativeTextMenu": {usesNativeTextMenu: () => nativeMenu, shouldUseNativeTextMenu: () => nativeMenu},
         "../../protyle/util/selection": {getRangeByPoint: () => range},
         "./blockSelection": {getMobileBlockSelectionElement: (value: unknown) => value},
         "./touchGesture": touchGesture,
@@ -116,6 +116,21 @@ const fixture = (text = "\u200b\n", collapsed = false, inside = true) => {
         multiSelectCount: () => multiSelectCount,
         hideKeyboard: () => { keyboardHidden = true; }, focusCount: () => focusCount, blurCount: () => blurCount};
 };
+
+test("tapping a document title during body multi-selection leaves the native title click available", () => {
+    const f = fixture("title", true);
+    const title = Object.assign(f.element, {
+        closest: (selector: string) => selector.includes(".protyle-title__input") ? f.element : null,
+    });
+    f.editor.protyle.toolbar.showMultiSelectMode();
+    f.startBlankTouch(title);
+    const previousBlurCount = f.blurCount();
+    f.exports.handleTouchEnd({target: title, timeStamp: 1100, changedTouches: [{clientX: 100, clientY: 100}],
+        stopImmediatePropagation: () => assert.fail("title taps must propagate"),
+        preventDefault: () => assert.fail("title taps must generate a click")});
+    assert.equal(f.selection.rangeCount, 1);
+    assert.equal(f.blurCount(), previousBlurCount);
+});
 
 test("video resize handles own the touch gesture without blurring playback or entering block selection", () => {
     for (const finish of ["handleTouchUp", "handleTouchCancel"]) {

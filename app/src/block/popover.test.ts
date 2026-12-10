@@ -87,6 +87,19 @@ const browserCases = async (source: string, keyboardSource: string) => {
     const suspend = () => api.suspendBlockPopover(root, new PointerEvent("pointerdown"));
     api.initBlockPopover({});
 
+    const controls = document.createElement("div");
+    controls.innerHTML = '<button class="ariaLabel" aria-label="Read%20aloud" data-tooltip-shortcut="R"><svg></svg></button>' +
+        '<button data-tooltip-shortcut="1 / J / A"><span>Again</span></button>';
+    document.body.append(controls);
+    controls.querySelector("svg").dispatchEvent(new MouseEvent("mouseover", {bubbles: true}));
+    check.equal(tooltip, "Read aloud · R");
+    controls.querySelector("span").dispatchEvent(new MouseEvent("mouseover", {bubbles: true}));
+    check.equal(tooltip, "1 / J / A");
+    controls.querySelector("button").classList.add("b3-tooltips");
+    controls.querySelector("svg").dispatchEvent(new MouseEvent("mouseover", {bubbles: true}));
+    check.equal(tooltip, "", "CSS tooltips do not also display a floating tooltip");
+    controls.remove();
+
     // 按下前已排队的悬停任务必须取消，结束交互也不补开。
     hover();
     let resume = suspend();
@@ -198,6 +211,19 @@ const browserCases = async (source: string, keyboardSource: string) => {
     await Promise.resolve();
     check.match(tooltip, /OCR text:<br>&lt;script> &amp; text<br>second line$/);
     check.match(tooltip, /2 MiB/);
+    const imageContainer = image.parentElement;
+    for (const selector of ["data-flashcard-face", "card__v2-preview", "card__v2-image-preview-scroll"]) {
+        const card = document.createElement("div");
+        if (selector.startsWith("data-")) { card.setAttribute(selector, ""); }
+        else { card.className = selector; }
+        imageContainer.before(card);
+        card.appendChild(imageContainer);
+        image.dispatchEvent(new MouseEvent("mouseover", {bubbles: true}));
+        check.equal(tooltip, "");
+        check.equal(assetRequests.length, 1);
+        check.equal(ocrRequests.length, 1);
+        card.replaceWith(imageContainer);
+    }
     image.dispatchEvent(new MouseEvent("mouseover", {bubbles: true}));
     document.body.dispatchEvent(new MouseEvent("mouseover", {bubbles: true}));
     check.equal(assetRequests[1].signal.aborted, true);
@@ -456,14 +482,20 @@ const getKeyboardSource = () => {
     ].join("\n"), {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
 };
 
-test("mindmap interactions release modifiers and preserve hover preferences and pinned panels", {
+test("desktop popovers preserve hover tooltips, mindmap modifiers and pinned panels", {
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 20000,
 }, async () => {
+    const tooltipPath = path.join(__dirname, "../dialog/tooltip.ts");
+    const tooltipSource = createSourceFile(tooltipPath, readFileSync(tooltipPath, "utf8"), ScriptTarget.Latest, true);
+    const controlTooltip = tooltipSource.statements.find(statement => isVariableStatement(statement) &&
+        statement.declarationList.declarations.some(declaration => declaration.name.getText(tooltipSource) === "controlTooltip"));
+    assert.ok(controlTooltip);
     const source = ["../protyle/util/hasClosest.ts", "../protyle/wysiwyg/listContext.ts", "../util/escape.ts", "../protyle/render/imageTitle.ts", "../protyle/render/imageTooltip.ts", "panelOwnership.ts", "popoverLifecycle.ts", "popover.ts"].map(file => transpileModule(
         readFileSync(path.join(__dirname, file), "utf8").replace(/^import [\s\S]*?;\r?\n/gm, "").replace(/^export /gm, ""),
         {compilerOptions: {target: ScriptTarget.ES2021}},
-    ).outputText).join("\n");
+    ).outputText).concat(transpileModule(controlTooltip.getText(tooltipSource).replace(/^export /, ""),
+        {compilerOptions: {target: ScriptTarget.ES2021}}).outputText).join("\n");
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-popover-test-"));
     const script = path.join(temporary, "run.cjs");
     writeFileSync(script, `const {app, BrowserWindow} = require("electron");

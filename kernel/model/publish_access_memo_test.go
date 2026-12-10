@@ -48,7 +48,7 @@ func TestGetBlockKramdownFilterRemovesChildMemo(t *testing.T) {
 	)
 	kramdown := "- item one\n{: id=\"20261120000010-item1\" memo=\"" + canary + "\" custom-key=\"value\"}\n"
 
-	listInTree := func(t *testing.T, value string) *parse.Tree {
+	listInTree := func(t *testing.T, value string) (*parse.Tree, *ast.Node) {
 		t.Helper()
 		tree := parse.Parse("", []byte(value), util.NewLute().ParseOptions)
 		var list *ast.Node
@@ -62,10 +62,11 @@ func TestGetBlockKramdownFilterRemovesChildMemo(t *testing.T) {
 			t.Fatal("fixture has no list block")
 		}
 		list.ID = listID
-		return tree
+		return tree, list
 	}
 
-	reader := getBlockKramdown0Filtered(listInTree(t, kramdown), listID, "md", util.NewLute(), func(ial [][]string) [][]string {
+	tree, list := listInTree(t, kramdown)
+	reader := getBlockKramdown0Filtered(tree, list, "md", util.NewLute(), func(ial [][]string) [][]string {
 		return FilterBlockIALByPublishAccess(nil, PublishAccess{}, ial)
 	})
 	if strings.Contains(reader, canary) {
@@ -74,7 +75,8 @@ func TestGetBlockKramdownFilterRemovesChildMemo(t *testing.T) {
 	if !strings.Contains(reader, "item one") || !strings.Contains(reader, "custom-key") {
 		t.Fatalf("reader kramdown lost visible content or ordinary IAL: %s", reader)
 	}
-	admin := getBlockKramdown0Filtered(listInTree(t, kramdown), listID, "md", util.NewLute(), nil)
+	tree, list = listInTree(t, kramdown)
+	admin := getBlockKramdown0Filtered(tree, list, "md", util.NewLute(), nil)
 	if !strings.Contains(admin, canary) {
 		t.Fatalf("administrator kramdown lost child memo: %s", admin)
 	}

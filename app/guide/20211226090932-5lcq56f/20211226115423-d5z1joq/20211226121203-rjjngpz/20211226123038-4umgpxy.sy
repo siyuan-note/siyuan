@@ -6,7 +6,7 @@
 		"id": "20211226123038-4umgpxy",
 		"title": "資料文件",
 		"type": "doc",
-		"updated": "20261122235513"
+		"updated": "20261205113603"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226123051-arn57f1",
-				"updated": "20261016111305"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -44,56 +44,6 @@
 				{
 					"Type": "NodeText",
 					"Data": " 文件夾下。"
-				}
-			]
-		},
-		{
-			"ID": "20260820101322-k3v7qem",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260820101322-k3v7qem",
-				"updated": "20260820133158"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在桌面端，可在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "編輯器"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "行為"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "資源開啟方式"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中設定按一下、Ctrl+按一下 / ⌘按一下、Alt+按一下和 Shift+按一下資源檔案時的開啟方式。"
 				}
 			]
 		},
@@ -128,12 +78,26 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226123051-ddr3yub",
-				"updated": "20261106023628"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "插入圖片或文件"
+				}
+			]
+		},
+		{
+			"ID": "20261128144007-dmxgsgs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128144007-dmxgsgs",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "先把一張圖片加入筆記：在可編輯正文中插入或拖入圖片，選擇「複製為資源文件並插入」。看到圖片後，開啟預覽檢查內容。這樣儲存的是工作空間內的資源副本；下方列出了貼上方式及平台限制。"
 				}
 			]
 		},
@@ -282,6 +246,70 @@
 			]
 		},
 		{
+			"ID": "20261128144007-d37np5g",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128144007-d37np5g",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果選擇 file:// 本機絕對路徑，只會插入指向原檔案的連結，不會將檔案複製到工作空間。移動、刪除原檔案或換到沒有該路徑的裝置後，連結可能無法開啟；需要隨筆記儲存的檔案應複製為資源文件。"
+				}
+			]
+		},
+		{
+			"ID": "20261130150444-93f788f",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261130150444-93f788f",
+				"updated": "20261205113603"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "桌面端使用系統預設應用程式開啟檔案或資料夾前會顯示完整路徑並要求確認。可在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編輯器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "行為"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "使用系統預設應用程式開啟本機檔案前確認"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 選擇「僅確認高風險或無法識別的檔案」，讓識別成功的純文字、Markdown、JSON 和 JSON Lines、C/C++、Go、Rust、Java、C# 原始碼、Office、PDF、圖片、音訊、影片和字幕檔案直接開啟。可識別的 Office 97–2003 檔案（.doc、.xls 和 .ppt）也可直接開啟。副檔名在免確認範圍內的零位元組檔案也會直接開啟。含 HTML 標記的 Markdown 檔案仍需確認。指向網路共用的檔案連結會被封鎖。"
+				}
+			]
+		},
+		{
 			"ID": "20220824172728-jc3gsl1",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -375,148 +403,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "插入已有資源時，關鍵字也會比對圖片標題、提示文字及已有的 OCR 文字。同一圖片在不同文件中的標題或提示文字可以不同，任一引用符合即可找到該資源。此全域搜尋不包含加密筆記本的資源。"
-				}
-			]
-		},
-		{
-			"ID": "20260930092043-i4ib04g",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260930092043-i4ib04g",
-				"updated": "20261016013311"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "開啟 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "編輯器"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "圖片"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "顯示圖片檔名"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 後，本機圖片上方會顯示檔名，隱藏資源路徑和隨機碼，保留副檔名。按一下檔名開啟重新命名對話框，確認後會更新所有引用此資源檔案的連結，取消則保留原名稱。唯讀檢視和加密筆記本不支援透過圖片檔名重新命名。"
-				}
-			]
-		},
-		{
-			"ID": "20260930092955-yhn9ixh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260930092955-yhn9ixh",
-				"updated": "20261016013311"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "開啟 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "編輯器"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "圖片"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "顯示圖片提示文字"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 後，圖片描述會顯示在標題下方。即使關閉此選項，滑鼠懸停圖片時也會同時顯示標題和提示文字。描述仍使用圖片原有的提示文字，插入資源時可以搜尋。"
-				}
-			]
-		},
-		{
-			"ID": "20260930093600-c7ee53e",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260930093600-c7ee53e",
-				"updated": "20260930093600"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "滑鼠懸停圖片可查看檔名、格式、已載入圖片的原始尺寸、標題和提示文字，無標題的圖片也會顯示這些資訊。本機工作空間圖片還會顯示可取得的檔案大小。網路圖片和加密筆記本圖片不顯示檔案大小。"
-				}
-			]
-		},
-		{
-			"ID": "20261120223328-e7a2761",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261120223328-e7a2761",
-				"updated": "20261120223328"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在行動裝置上預覽圖片時，雙指捏合或張開可縮放圖片。點兩下圖片可放大至初始顯示大小的兩倍，再點兩下可恢復初始檢視。底部工具列可旋轉圖片或重置檢視。有多張圖片時，可使用底部工具列的上一張和下一張按鈕切換。"
-				}
-			]
-		},
-		{
-			"ID": "20261105133656-802e0oo",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261105133656-802e0oo",
-				"updated": "20261106023628"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在文件或資料庫的圖片預覽中，點擊底部工具列的「複製圖片位址」可複製目前圖片位址。複製成功後會顯示「已複製」；複製失敗時會顯示剪貼簿錯誤提示。本機資源保留 assets/... 路徑，方便在文件和資料庫中搜尋定位。"
 				}
 			]
 		},
@@ -815,12 +701,26 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226123051-5250xg7",
-				"updated": "20261112034624"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "清理未引用資料"
+				}
+			]
+		},
+		{
+			"ID": "20261128144007-u0rxmvf",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128144007-u0rxmvf",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "清理前先儲存可用備份，並確認清單中的檔案確實不再需要。「未引用」不等於「無用」：外掛或其他工具仍可能使用這些檔案，請先按下方規則排除。誤刪後的復原入口見本節，不應因為有復原功能就省略檢查。"
 				}
 			]
 		},
@@ -2283,7 +2183,237 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，先選擇上傳、連結、資料、內置或隨機，再選擇圖片、確認連結或點擊隨機後儲存題頭圖。關閉選單或取消選擇不會修改文件，也不會匯入圖片。要重複使用現有圖片而不再次上傳，請選擇「資料」。隨機會從內置圖片中隨機選擇並匯入一張圖片，也可在題頭圖操作列中點擊隨機來更換現有題頭圖，圖片可能重複。內置圖片清單無法使用時，隨機使用 CSS 圖案。"
+					"Data": "，先選擇上傳、連結、資料、內置或隨機，再選擇圖片、確認連結或點擊隨機後儲存題頭圖。關閉選單或取消選擇不會修改文件，也不會匯入圖片。要重複使用現有圖片而不再次上傳，請選擇「資料」。在桌面端，也可以將工作空間全域資源資料夾或其子資料夾中的圖片拖到一般筆記本的文件封面圖區域，直接引用原圖。隨機會從內置圖片中隨機選擇並匯入一張圖片，也可在題頭圖操作列中點擊隨機來更換現有題頭圖，圖片可能重複。內置圖片清單無法使用時，隨機使用 CSS 圖案。"
+				}
+			]
+		},
+		{
+			"ID": "20261128144007-mdlfbg6",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128144007-mdlfbg6",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "參考：圖片顯示、預覽與開啟方式"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20260820101322-k3v7qem",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260820101322-k3v7qem",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在桌面端，可在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編輯器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "行為"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "資源開啟方式"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中設定按一下、Ctrl+按一下 / ⌘按一下、Alt+按一下和 Shift+按一下資源檔案時的開啟方式。"
+				}
+			]
+		},
+		{
+			"ID": "20260930092043-i4ib04g",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260930092043-i4ib04g",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "開啟 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編輯器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "圖片"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "顯示圖片檔名"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 後，本機圖片上方會顯示檔名，隱藏資源路徑和隨機碼，保留副檔名。按一下檔名開啟重新命名對話框，確認後會更新所有引用此資源檔案的連結，取消則保留原名稱。唯讀檢視和加密筆記本不支援透過圖片檔名重新命名。"
+				}
+			]
+		},
+		{
+			"ID": "20261128134618-ldzatua",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128134618-ldzatua",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在同一組中開啟 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "在圖片上方顯示標題"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 即可將標題放在圖片上方。開啟「顯示圖片檔名」時，標題仍顯示在圖片下方。"
+				}
+			]
+		},
+		{
+			"ID": "20260930092955-yhn9ixh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260930092955-yhn9ixh",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "開啟 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編輯器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "圖片"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "顯示圖片提示文字"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 後，圖片描述會顯示在標題下方。即使關閉此選項，滑鼠懸停圖片時也會同時顯示標題和提示文字。描述仍使用圖片原有的提示文字，插入資源時可以搜尋。"
+				}
+			]
+		},
+		{
+			"ID": "20260930093600-c7ee53e",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260930093600-c7ee53e",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "滑鼠懸停圖片可查看檔名、格式、已載入圖片的原始尺寸、標題和提示文字，無標題的圖片也會顯示這些資訊。本機工作空間圖片還會顯示可取得的檔案大小。網路圖片和加密筆記本圖片不顯示檔案大小。"
+				}
+			]
+		},
+		{
+			"ID": "20261120223328-e7a2761",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261120223328-e7a2761",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在行動裝置上預覽圖片時，雙指捏合或張開可縮放圖片。點兩下圖片可放大至初始顯示大小的兩倍，再點兩下可恢復初始檢視。底部工具列可旋轉圖片或重置檢視。有多張圖片時，可使用底部工具列的上一張和下一張按鈕切換。"
+				}
+			]
+		},
+		{
+			"ID": "20261105133656-802e0oo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261105133656-802e0oo",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在文件或資料庫的圖片預覽中，點擊底部工具列的「複製圖片位址」可複製目前圖片位址。複製成功後會顯示「已複製」；複製失敗時會顯示剪貼簿錯誤提示。本機資源保留 assets/... 路徑，方便在文件和資料庫中搜尋定位。"
 				}
 			]
 		}

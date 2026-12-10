@@ -6,7 +6,7 @@
 		"id": "20230304000547-ibldj1z",
 		"title": "Artificial Intelligence",
 		"type": "doc",
-		"updated": "20261029135500"
+		"updated": "20261205215444"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170000-qss2syl",
-				"updated": "20261024164212"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -39,16 +39,31 @@
 			]
 		},
 		{
-			"ID": "20261015225720-okoj5kh",
-			"Type": "NodeParagraph",
+			"ID": "20261205212628-a71ad18",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20261015225720-okoj5kh",
-				"updated": "20261024164212"
+				"id": "20261205212628-a71ad18",
+				"updated": "20261205212628"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To use a ChatGPT account, open its provider configuration in "
+					"Data": "Use SiYuan DeepSeek"
+				}
+			]
+		},
+		{
+			"ID": "20261205212628-0887587",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205212628-0887587",
+				"updated": "20261205212628"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If your LD246 account has access to SiYuan DeepSeek, open "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -62,25 +77,199 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Artificial Intelligence"
+					"TextMarkTextContent": "AI"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and select and save an account for this workspace on the current device. Credentials and account bindings stay on this device and are excluded from conf.json and settings exports."
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Model providers"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and open the SiYuan DeepSeek card to see your balance, prices, usage, and bills. Hover over or tap the usage charts to see the figures for each day. Recharge through LD246 or use the App Store purchase on native iOS. Recharge history shows credited orders. If the Alipay payment window expires, check the payment status in Alipay. If the iOS app cannot load the App Store price, tap Retry to reload it."
 				}
 			]
 		},
 		{
-			"ID": "20261024164212-mi8ljln",
+			"ID": "20261205212628-fcacecc",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261024164212-mi8ljln",
-				"updated": "20261024164212"
+				"id": "20261205212628-fcacecc",
+				"updated": "20261205212628"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Sign in and select an account separately on each device. Copying configuration then preserves the destination device’s bindings for existing providers. Select an account again after adding a provider or moving the workspace directory. After upgrading, select an account once more; existing sign-in credentials are retained."
+					"Data": "Choose siyuan-dsf in a supported model selector. In Agent, clicking Send forwards the message and relevant conversation context to DeepSeek. Intelligent editing sends the material and the current editing context to DeepSeek. Charges use verified usage, using gift credit first. The next recharge pays off any outstanding debt. SiYuan remembers the last model selected in the editor and Agent separately. The managed model selection belongs to the current account and workspace. In the Memory settings, select the paid model and approve the background sending scope before enabling automatic organization. Choose Translate in the memory overview to start a paid translation."
+				}
+			]
+		},
+		{
+			"ID": "20261205215444-7fe41af",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205215444-7fe41af",
+				"updated": "20261205215444"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To use SiYuan DeepSeek for automatic image recognition, open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "OCR"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and select the AI provider and the SiYuan pay-as-you-go model. Turn on automatic recognition and approve its sending scope before images are sent in the background."
+				}
+			]
+		},
+		{
+			"ID": "20260804170015-z4c0bhs",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804170015-z4c0bhs",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Note"
+				}
+			]
+		},
+		{
+			"ID": "20260804170016-pam6xty",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20260804170016-pam6xty",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"ID": "20260804170017-q91bhac",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170017-q91bhac",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170018-zmt2yvz",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170018-zmt2yvz",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Document text, images, or queries may be sent to the configured API provider"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170019-w8bodih",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170019-w8bodih",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170020-dm5734f",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170020-dm5734f",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "External API calls may incur charges"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170021-ap0ekfa",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170021-ap0ekfa",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170022-oo2oq10",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170022-oo2oq10",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Keep API keys secure and verify the target and content before applying AI-generated changes"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261126162137-o6y04h8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261126162137-o6y04h8",
+				"updated": "20261205212628"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "AI features are unavailable in Android builds for mainland China app stores, the native HarmonyOS app, and the mainland China App Store edition."
 				}
 			]
 		},
@@ -90,67 +279,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170002-24z0hpx",
-				"updated": "20261016202856"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "AI editing"
-				}
-			]
-		},
-		{
-			"ID": "20260804170003-yv7k3qb",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804170003-yv7k3qb",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "AI editing processes selected text for tasks such as continuation, summarization, translation, and polishing. Enter a one-time instruction in the top field and select Use to run it without saving it as a custom action. On desktop, Enter runs the instruction and Shift+Enter inserts a new line; on mobile, use the Use button. The separate search field filters common and saved actions. To save an instruction for reuse, choose Custom action... and save it there. On mobile, the result panel displays the AI-generated label in its header."
-				}
-			]
-		},
-		{
-			"ID": "20261123193455-ifou442",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261123193455-ifou442",
-				"updated": "20261123193455"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Artificial Intelligence"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "AI Edit"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", choose the default model and reasoning effort for AI editing. The Default effort leaves the choice to the model. Changing either option in the result panel regenerates the current task with that selection."
 				}
 			]
 		},
@@ -162,7 +296,7 @@
 			},
 			"Properties": {
 				"id": "20260804170004-9yg5i8j",
-				"updated": "20261016202856"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -235,7 +369,7 @@
 					},
 					"Properties": {
 						"id": "20260804170007-dt1vz1z",
-						"updated": "20260804180000"
+						"updated": "20261128145920"
 					},
 					"Children": [
 						{
@@ -243,12 +377,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260804170008-nqia67b",
-								"updated": "20260804180000"
+								"updated": "20261128145745"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Select the model used by the editor in "
+									"Data": "Choose the default model for this editing task in "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -271,7 +405,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Editor"
+									"TextMarkTextContent": "AI Edit"
 								}
 							]
 						}
@@ -291,7 +425,7 @@
 					},
 					"Properties": {
 						"id": "20260804170009-l87zz79",
-						"updated": "20261016202856"
+						"updated": "20261128145920"
 					},
 					"Children": [
 						{
@@ -299,21 +433,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260804170010-wxcjvxu",
-								"updated": "20261016202856"
+								"updated": "20261128145745"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "/AI writing"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to open the writing dialog. For AI editing, select text and choose "
+									"Data": "Select a short passage you can send to the provider. Choose "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -322,11 +447,48 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " in the selection toolbar or choose it from the block menu. Copy the result, insert it after the source, retry, or stop generation. AI editing includes source block IDs and sends nearby text as context when editing a selection. Drag the header to move the panel or drag its lower-right corner to resize it. Double-click the header to restore its default size and follow the source again. On mobile, drag the top edge of the bottom panel to adjust its height. To revise the result, choose Continue in Agent Chat. The new session includes the original request, its source text, and the result. While the source editor is open, you can insert a later reply at the original location"
+									"Data": " in the selection toolbar or block menu, enter “Summarize this passage in one sentence,” and select "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Use"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ". Check that the result preserves the meaning before copying it or inserting it after the source block. Retry or stop if needed. The model receives source block IDs and, for a selection, nearby text as context"
 								}
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-9oa3sei",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145745-9oa3sei",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To start writing from a blank position, use /AI writing to open the writing dialog."
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-b6dkvin",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145745-b6dkvin",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To revise the result further, choose Continue in Agent Chat. The new session receives the original request, source text and existing result. While the source editor remains open, you can insert a later reply at the original location."
 				}
 			]
 		},
@@ -531,31 +693,237 @@
 			]
 		},
 		{
-			"ID": "20260804170015-z4c0bhs",
+			"ID": "20261128145745-976na7t",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20260804170015-z4c0bhs",
-				"updated": "20260804180000"
+				"id": "20261128145745-976na7t",
+				"updated": "20261128145745"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Note"
+					"Data": "Reference: reusable actions, models and accounts"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20260804170003-yv7k3qb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170003-yv7k3qb",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "AI editing processes selected text for tasks such as continuation, summarization, translation, and polishing. Enter a one-time instruction in the top field and select Use to run it without saving it as a custom action. On desktop, Enter runs the instruction and Shift+Enter inserts a new line; on mobile, use the Use button. The separate search field filters common and saved actions. To save an instruction for reuse, choose Custom action... and save it there. On mobile, the result panel displays the AI-generated label in its header."
 				}
 			]
 		},
 		{
-			"ID": "20260804170016-pam6xty",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20261123193455-ifou442",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260804170016-pam6xty",
-				"updated": "20260804180000"
+				"id": "20261123193455-ifou442",
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
-					"ID": "20260804170017-q91bhac",
+					"Type": "NodeText",
+					"Data": "In "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Artificial Intelligence"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "AI Edit"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", choose the default model and reasoning effort for AI editing. The Default effort leaves the choice to the model. Changing either option in the result panel regenerates the current task with that selection."
+				}
+			]
+		},
+		{
+			"ID": "20261015225720-okoj5kh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261015225720-okoj5kh",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To use a ChatGPT account, open its provider configuration in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Artificial Intelligence"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and select and save an account for this workspace on the current device. Credentials and account bindings stay on this device and are excluded from conf.json and settings exports."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-mi8ljln",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-mi8ljln",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Sign in and select an account separately on each device. Copying configuration then preserves the destination device’s bindings for existing providers. Select an account again after adding a provider or moving the workspace directory. After upgrading, select an account once more; existing sign-in credentials are retained."
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-36c460d",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261204105418-36c460d",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Environment variables"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-fde4426",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261204105418-fde4426",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Set these variables in the kernel process environment. SiYuan uses them at startup to initialize a workspace that has no saved AI configuration. To change an existing workspace, use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Artificial Intelligence"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-6230eee",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261204105418-6230eee",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Provider and AI editing"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-379378c",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261204105418-379378c",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Both "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OPENAI_API_BASE_URL"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " (OpenAI-compatible API base URL) and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OPENAI_API_MODEL"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " (model name) must be set to add a provider. Set "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OPENAI_API_KEY"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " if the provider requires an API key."
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-beb4ad5",
+			"Type": "NodeList",
+			"ListData": {
+				"Typ": 1
+			},
+			"Properties": {
+				"id": "20261204105418-beb4ad5",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"ID": "20261204105418-a92c7df",
 					"Type": "NodeListItem",
 					"ListData": {
 						"Tight": true,
@@ -565,28 +933,33 @@
 						"Num": -1
 					},
 					"Properties": {
-						"id": "20260804170017-q91bhac",
-						"updated": "20260804180000"
+						"id": "20261204105418-a92c7df",
+						"updated": "20261204105418"
 					},
 					"Children": [
 						{
-							"ID": "20260804170018-zmt2yvz",
+							"ID": "20261204105418-80182e5",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260804170018-zmt2yvz",
-								"updated": "20260804180000"
+								"id": "20261204105418-80182e5",
+								"updated": "20261204105418"
 							},
 							"Children": [
 								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_API_TIMEOUT"
+								},
+								{
 									"Type": "NodeText",
-									"Data": "Document text, images, or queries may be sent to the configured API provider"
+									"Data": " sets the provider request timeout in seconds. The default is 120 seconds and the maximum is 600 seconds"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20260804170019-w8bodih",
+					"ID": "20261204105418-c29cb8e",
 					"Type": "NodeListItem",
 					"ListData": {
 						"Tight": true,
@@ -596,28 +969,133 @@
 						"Num": -1
 					},
 					"Properties": {
-						"id": "20260804170019-w8bodih",
-						"updated": "20260804180000"
+						"id": "20261204105418-c29cb8e",
+						"updated": "20261204105418"
 					},
 					"Children": [
 						{
-							"ID": "20260804170020-dm5734f",
+							"ID": "20261204105418-4268582",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260804170020-dm5734f",
-								"updated": "20260804180000"
+								"id": "20261204105418-4268582",
+								"updated": "20261204105418"
 							},
 							"Children": [
 								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_API_MAX_TOKENS"
+								},
+								{
 									"Type": "NodeText",
-									"Data": "External API calls may incur charges"
+									"Data": ", "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_API_TEMPERATURE"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ", and "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_API_MAX_CONTEXTS"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " set the AI editing output token limit, temperature, and number of prior messages retained as context"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-3f291d1",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261204105418-3f291d1",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "AI agent"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-fcdf41c",
+			"Type": "NodeList",
+			"ListData": {
+				"Typ": 1
+			},
+			"Properties": {
+				"id": "20261204105418-fcdf41c",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"ID": "20261204105418-8b43be7",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20261204105418-8b43be7",
+						"updated": "20261204105418"
+					},
+					"Children": [
+						{
+							"ID": "20261204105418-a8b5a1f",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261204105418-a8b5a1f",
+								"updated": "20261204105418"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_AGENT_TIMEOUT"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ", "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_AGENT_STREAM_IDLE_TIMEOUT"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ", and "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_AGENT_CONFIRM_TIMEOUT"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " set the total session timeout, stream idle timeout, and wait time for confirmation or an answer to an agent question, in seconds"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20260804170021-ap0ekfa",
+					"ID": "20261204105418-f020ca5",
 					"Type": "NodeListItem",
 					"ListData": {
 						"Tight": true,
@@ -627,25 +1105,140 @@
 						"Num": -1
 					},
 					"Properties": {
-						"id": "20260804170021-ap0ekfa",
-						"updated": "20260804180000"
+						"id": "20261204105418-f020ca5",
+						"updated": "20261204105418"
 					},
 					"Children": [
 						{
-							"ID": "20260804170022-oo2oq10",
+							"ID": "20261204105418-f821f7d",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260804170022-oo2oq10",
-								"updated": "20260804180000"
+								"id": "20261204105418-f821f7d",
+								"updated": "20261204105418"
 							},
 							"Children": [
 								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_AGENT_MAX_RETRIES"
+								},
+								{
 									"Type": "NodeText",
-									"Data": "Keep API keys secure and verify the target and content before applying AI-generated changes"
+									"Data": " and "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_AGENT_MAX_TOOL_CALL_ROUNDS"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " set the maximum number of retries and tool-call rounds"
 								}
 							]
 						}
 					]
+				},
+				{
+					"ID": "20261204105418-45dc7e1",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20261204105418-45dc7e1",
+						"updated": "20261204105418"
+					},
+					"Children": [
+						{
+							"ID": "20261204105418-2a2a97a",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261204105418-2a2a97a",
+								"updated": "20261204105418"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_AGENT_TEMPERATURE"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " and "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_AGENT_MAX_COMPLETION_TOKENS"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " set the temperature and output token limit"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-4db385e",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261204105418-4db385e",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Semantic search"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-5fad52b",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261204105418-5fad52b",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Set "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OPENAI_EMBEDDING_BASE_URL"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " (API base URL), "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OPENAI_EMBEDDING_MODEL"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " (model name), and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OPENAI_EMBEDDING_API_KEY"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " (API key) together to initialize the embedding configuration. Enable semantic search in settings. While it is enabled, the base URL or model can also fall back to its environment variable if the corresponding setting is empty."
 				}
 			]
 		}

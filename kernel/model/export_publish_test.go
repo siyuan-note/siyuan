@@ -148,7 +148,7 @@ func TestExportEmbedFilteredByPublishAccess(t *testing.T) {
 	if strings.Contains(markdown, canary) {
 		t.Fatalf("publish reader received private embed content: %s", markdown)
 	}
-	stdHTML := ExportPreview(publicID, false, nil, accessChecker)
+	stdHTML := ExportPreview(publicID, false, RoleReader, nil, accessChecker)
 	if strings.Contains(stdHTML, canary) {
 		t.Fatalf("publish reader received private embed content in preview: %s", stdHTML)
 	}

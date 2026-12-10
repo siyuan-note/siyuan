@@ -19,6 +19,11 @@ func visibleConf(c *gin.Context) (masked *model.AppConf, isPublish bool, err err
 	if err != nil {
 		return nil, false, err
 	}
+	policy := util.CurrentAIModelPolicy()
+	masked.AI.Store(masked.AI.Load().EffectiveAI(policy))
+	if system := masked.System.Load(); system != nil {
+		system.DisabledFeatures = util.AIModelPolicyFeatures(system.DisabledFeatures, policy)
+	}
 	if !masked.Sync.Load().Enabled || (0 == masked.Sync.Load().Provider && !model.IsSubscriber()) {
 		masked.Sync.Load().Stat = model.Conf.Language(53)
 	}
@@ -28,6 +33,11 @@ func visibleConf(c *gin.Context) (masked *model.AppConf, isPublish bool, err err
 	isPublish = model.IsReadOnlyRole(role)
 	if isPublish {
 		masked.ReadOnly = true
+		if fileTree := masked.FileTree.Load(); fileTree != nil {
+			fileTree.RefCreateSaveBox, fileTree.RefCreateSavePath = "", ""
+			fileTree.DocCreateSaveBox, fileTree.DocCreateSavePath, fileTree.DocCreateTemplatePath = "", "", ""
+			fileTree.ShorthandSaveBox, fileTree.ShorthandSavePath = "", ""
+		}
 	}
 	if !model.IsValidRole(role, []model.Role{model.RoleAdministrator}) {
 		model.HideConfSecret(masked)

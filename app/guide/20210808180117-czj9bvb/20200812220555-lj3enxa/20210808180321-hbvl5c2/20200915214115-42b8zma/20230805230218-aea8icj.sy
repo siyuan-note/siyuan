@@ -6,7 +6,7 @@
 		"id": "20230805230218-aea8icj",
 		"title": "搜索资源文件内容",
 		"type": "doc",
-		"updated": "20250903162923"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -14,12 +14,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230818101510-yjc0r0h",
-				"updated": "20230821123142"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
+					"Data": "要找附件里的一句话，在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -28,7 +28,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 界面右上角可以将搜索功能切换到 "
+					"Data": " 界面右上角切换到 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -37,7 +37,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​，目前支持如下格式的资源文件内容搜索："
+					"Data": "，输入记得的几个词。这个入口搜索文件正文；可搜索的格式和大小限制见下文。"
 				}
 			]
 		},
@@ -489,7 +489,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "​（每个工作簿最多索引 4 MiB 的提取文本）"
 								}
 							]
 						}

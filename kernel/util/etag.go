@@ -49,13 +49,29 @@ func GetEtag(filename string) (etag string, err error) {
 	}
 	defer filelock.CloseFile(f)
 
+	return etagFromFile(f)
+}
+
+// 后台索引读取的资源可能正由外部程序独占，打开失败时由调用方跳过本次更新。
+func GetEtagWithoutFatal(filename string) (string, error) {
+	filelock.Lock(filename)
+	defer filelock.Unlock(filename)
+
+	f, err := os.Open(filename)
+	if err != nil {
+		return "", err
+	}
+	defer f.Close()
+	return etagFromFile(f)
+}
+
+func etagFromFile(f *os.File) (string, error) {
 	fi, err := f.Stat()
 	if err != nil {
-		return
+		return "", err
 	}
 
-	etag, err = GetEtagByHandle(f, fi.Size())
-	return
+	return GetEtagByHandle(f, fi.Size())
 }
 
 const (

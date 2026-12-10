@@ -6,7 +6,7 @@
 		"id": "20260907120000-crytw01",
 		"title": "加密筆記本",
 		"type": "doc",
-		"updated": "20261017144106"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -39,177 +39,11 @@
 			]
 		},
 		{
-			"ID": "20260908120000-twuse01",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20260908120000-twuse01",
-				"updated": "20260908150000"
-			},
-			"HeadingLevel": 2,
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "使用情境"
-				}
-			]
-		},
-		{
-			"ID": "20260908120000-twuse02",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260908120000-twuse02",
-				"updated": "20260908150000"
-			},
-			"Children": [
-				{
-					"ID": "20260908120000-twuse03",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260908120000-twuse03",
-						"updated": "20260908120000"
-					},
-					"Children": [
-						{
-							"ID": "20260908120000-twuse04",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260908120000-twuse04",
-								"updated": "20260908120000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "個人隱私資料：儲存日記、醫療記錄、財務資訊、證件資料等不希望以明文留在磁碟上的內容"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260908120000-twuse05",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260908120000-twuse05",
-						"updated": "20260908120000"
-					},
-					"Children": [
-						{
-							"ID": "20260908120000-twuse06",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260908120000-twuse06",
-								"updated": "20260908120000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "工作機密資料：儲存專案規劃、會議記錄、客戶資料、研究材料和其他需要限制本機存取的內容"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260908120000-twuse07",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260908120000-twuse07",
-						"updated": "20260908120000"
-					},
-					"Children": [
-						{
-							"ID": "20260908120000-twuse08",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260908120000-twuse08",
-								"updated": "20260908120000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "敏感知識庫與 AI 輔助：解鎖後使用 AI 進行摘要、問答、潤飾和整理；使用雲端 AI 服務時，相關內容可能傳送給所設定的服務供應商，請依隱私需求選擇模型和部署方式"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260908150000-twrev01",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260908150000-twrev01",
-						"updated": "20260908150000"
-					},
-					"Children": [
-						{
-							"ID": "20260908150000-twrev02",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260908150000-twrev02",
-								"updated": "20260908150000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "裝置與備份防護：在裝置遺失、遭竊或備份媒體外洩時，降低他人直接讀取鎖定筆記本內容的風險"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260908120000-twuse09",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260908120000-twuse09",
-						"updated": "20260908120000"
-					},
-					"Children": [
-						{
-							"ID": "20260908120000-twuse10",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260908120000-twuse10",
-								"updated": "20260908120000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "多裝置與長期保存：透過資料同步使用加密後的持久化資料，並配合主密碼和金鑰備份在其他裝置上復原存取"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
 			"ID": "20260907120000-tw00003",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-tw00003",
-				"updated": "20260908150000"
+				"updated": "20261128145920"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -225,7 +59,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260907120000-tw00004",
-				"updated": "20260908150000"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -367,34 +201,6 @@
 							]
 						}
 					]
-				},
-				{
-					"ID": "20260908150000-twrev07",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260908150000-twrev07",
-						"updated": "20260908150000"
-					},
-					"Children": [
-						{
-							"ID": "20260908150000-twrev08",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260908150000-twrev08",
-								"updated": "20260908150000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "主密碼派生通常需要約 1 秒，解鎖時還會重建專用索引，大型筆記本可能需要更久；上傳大型資料文件會占用更多記憶體，瀏覽資料文件時每次請求都需要重新解密"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
@@ -403,7 +209,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-tw00011",
-				"updated": "20260908150000"
+				"updated": "20261128145920"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -615,7 +421,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "輸入筆記本名稱和主密碼。建立完成後，筆記本會直接開啟"
+									"Data": "輸入筆記本名稱和主密碼。主密碼為空時，「確定」按鈕無法使用。建立完成後，筆記本會直接開啟"
 								}
 							]
 						}
@@ -624,11 +430,25 @@
 			]
 		},
 		{
+			"ID": "20261128145745-n0gp5ik",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145745-n0gp5ik",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "建立後先寫一則不敏感的測試筆記，再關閉該筆記本。重新開啟時應要求輸入主密碼；解鎖後確認測試內容仍在，再放入正式資料。同時確認能找到獨立儲存的金鑰備份。"
+				}
+			]
+		},
+		{
 			"ID": "20260907120000-tw00022",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-tw00022",
-				"updated": "20260908150000"
+				"updated": "20261128145920"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -644,7 +464,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260907120000-tw00023",
-				"updated": "20260908150000"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -669,7 +489,34 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在文件面板中點擊已關閉的加密筆記本，輸入主密碼即可解鎖並開啟。每個加密筆記本分別解鎖"
+									"Data": "在文件面板中點擊已關閉的加密筆記本，輸入主密碼即可解鎖並開啟。每個加密筆記本分別解鎖。預設從「已關閉的筆記本」開啟，也可在 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "設定"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "鑑權"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "加密筆記本"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 中開啟「鎖定後仍在文件樹顯示」，直接從原位置解鎖"
 								}
 							]
 						}
@@ -684,7 +531,7 @@
 					},
 					"Properties": {
 						"id": "20260907120000-tw00026",
-						"updated": "20260908150000"
+						"updated": "20261128145920"
 					},
 					"Children": [
 						{
@@ -692,12 +539,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260907120000-tw00027",
-								"updated": "20260908150000"
+								"updated": "20261128145745"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "關閉加密筆記本即鎖定。關閉前會先儲存尚未寫入的編輯和檔案歷史；鎖定會停止新的內容存取，等待或取消進行中的任務，撤銷應用程式管理的金鑰存取並關閉資料庫連線，並盡力清理應用程式管理的明文快取、暫存檔案和存取權杖"
+									"Data": "關閉加密筆記本即鎖定。關閉前會儲存尚未寫入的編輯和檔案歷史，等待或取消進行中的任務；鎖定後停止新的內容存取，並盡力清理應用程式管理的明文快取與暫存檔案"
 								}
 							]
 						}
@@ -771,6 +618,96 @@
 				{
 					"Type": "NodeText",
 					"Data": " 中設定自動鎖定的閒置分鐘數。目前工作空間中的介面操作會重新整理所有已解鎖加密筆記本的計時，背景同步、索引等任務不會自動重新整理；設定為 0 表示停用自動鎖定。"
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-9um0gkm",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145745-9um0gkm",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "依情況選擇復原入口"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128145745-hm1hrt1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145745-hm1hrt1",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "誤改或誤刪內容：先保留目前資料，使用檔案歷史或快照，並確認復原範圍。加密內容須先解鎖；復原已刪除筆記本還需要相符的金鑰與主密碼。 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226122707-8cr09co",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "資料歷史"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-x0yfcle",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145745-x0yfcle",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "本機金鑰設定遺失，但仍持有相符的主密碼與金鑰備份：匯入金鑰備份後再解鎖；匯入金鑰無法找回主密碼。 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260907120000-tw00031",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "主密碼和金鑰備份"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-unopvo6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145745-unopvo6",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "目前無法解鎖：可先封存密文與復原材料。封存不能解密內容；移出會影響同步裝置。只有找回相符的舊密碼與金鑰後，才能依獨立工作空間的流程復原。 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260925180231-gsybyqh",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "無法解鎖的筆記本的封存與復原"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -1043,7 +980,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261017144106-wmu7o58",
-				"updated": "20261017144106"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -1052,6 +989,20 @@
 				}
 			],
 			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261017144106-4r0arxr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261017144106-4r0arxr",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "掃描僅針對目前的加密筆記本，任何文件或資料庫讀取失敗都會中止清理。刪除前完整備份資源密文，可在解鎖後透過資料歷史的資源檔案清理記錄復原；歷史受保留天數限制。全域清理繼續排除加密筆記本。"
+				}
+			]
 		},
 		{
 			"ID": "20261017144106-kqu3kct",
@@ -1099,21 +1050,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，檢視掃描結果，勾選需要清理的資源，再確認刪除。桌面端也可以在筆記本上按滑鼠右鍵開啟同一選單。"
-				}
-			]
-		},
-		{
-			"ID": "20261017144106-4r0arxr",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261017144106-4r0arxr",
-				"updated": "20261017144106"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "掃描僅針對目前的加密筆記本，任何文件或資料庫讀取失敗都會中止清理。刪除前完整備份資源密文，可在解鎖後透過資料歷史的資源檔案清理記錄復原；歷史受保留天數限制。全域清理繼續排除加密筆記本。"
+					"Data": "。點選檔名即可預覽，再點一次關閉預覽。點選檔案旁的複製按鈕可複製資源位址，以便在同一筆記本中重新引用。使用檔案旁的刪除按鈕或清單頂端的「全部刪除」，然後確認。桌面端也可以在筆記本上按滑鼠右鍵開啟同一選單。"
 				}
 			]
 		},
@@ -1465,6 +1402,20 @@
 				{
 					"Type": "NodeText",
 					"Data": "復原會先驗證金鑰及密文，全部通過後再寫入資料，筆記本仍保持鎖定。相關歷史一併復原，封存檔中的倉庫快照會作為筆記本刪除歷史提供復原。損毀的封存檔、錯誤密碼及不支援的版本不會覆寫既有資料。封存不能取代遺失的密碼或復原材料。"
+				}
+			]
+		},
+		{
+			"ID": "20261130150444-d6f7a1a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261130150444-d6f7a1a",
+				"updated": "20261130150444"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "復原封存檔時會先用復原金鑰驗證主密碼，再解開封存檔。工作空間所在磁碟須容納兩份解開後的資料，並保留磁碟預留空間。"
 				}
 			]
 		},
@@ -1896,6 +1847,226 @@
 					]
 				}
 			]
+		},
+		{
+			"ID": "20260908120000-twuse01",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20260908120000-twuse01",
+				"updated": "20261128145920"
+			},
+			"HeadingLevel": 2,
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "使用情境"
+				}
+			]
+		},
+		{
+			"ID": "20260908120000-twuse02",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20260908120000-twuse02",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"ID": "20260908120000-twuse03",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260908120000-twuse03",
+						"updated": "20260908120000"
+					},
+					"Children": [
+						{
+							"ID": "20260908120000-twuse04",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260908120000-twuse04",
+								"updated": "20260908120000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "個人隱私資料：儲存日記、醫療記錄、財務資訊、證件資料等不希望以明文留在磁碟上的內容"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260908120000-twuse05",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260908120000-twuse05",
+						"updated": "20260908120000"
+					},
+					"Children": [
+						{
+							"ID": "20260908120000-twuse06",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260908120000-twuse06",
+								"updated": "20260908120000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "工作機密資料：儲存專案規劃、會議記錄、客戶資料、研究材料和其他需要限制本機存取的內容"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260908120000-twuse07",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260908120000-twuse07",
+						"updated": "20260908120000"
+					},
+					"Children": [
+						{
+							"ID": "20260908120000-twuse08",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260908120000-twuse08",
+								"updated": "20260908120000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "敏感知識庫與 AI 輔助：解鎖後使用 AI 進行摘要、問答、潤飾和整理；使用雲端 AI 服務時，相關內容可能傳送給所設定的服務供應商，請依隱私需求選擇模型和部署方式"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260908150000-twrev01",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260908150000-twrev01",
+						"updated": "20260908150000"
+					},
+					"Children": [
+						{
+							"ID": "20260908150000-twrev02",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260908150000-twrev02",
+								"updated": "20260908150000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "裝置與備份防護：在裝置遺失、遭竊或備份媒體外洩時，降低他人直接讀取鎖定筆記本內容的風險"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260908120000-twuse09",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260908120000-twuse09",
+						"updated": "20260908120000"
+					},
+					"Children": [
+						{
+							"ID": "20260908120000-twuse10",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260908120000-twuse10",
+								"updated": "20260908120000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "多裝置與長期保存：透過資料同步使用加密後的持久化資料，並配合主密碼和金鑰備份在其他裝置上復原存取"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-h377o68",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145745-h377o68",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "參考：解鎖與資源處理負荷"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128145745-bj3pnw2",
+			"Type": "NodeList",
+			"Properties": {
+				"id": "20261128145745-bj3pnw2",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"ID": "20260908150000-twrev07",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260908150000-twrev07",
+						"updated": "20261201155052"
+					},
+					"Children": [
+						{
+							"ID": "20260908150000-twrev08",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260908150000-twrev08",
+								"updated": "20261201155052"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "解鎖後，思源需要準備供搜尋使用的索引。筆記越多，等待時間可能越長。開啟附件時也需要解密，上傳大檔案會佔用較多記憶體"
+								}
+							]
+						}
+					]
+				}
+			],
+			"ListData": {}
 		}
 	]
 }

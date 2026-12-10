@@ -7,7 +7,7 @@ import * as remote from "@electron/remote/main";
 import {createConsole, createWriteLog} from "../shared/logging";
 import {toError} from "../shared/errors";
 import {getArgFrom} from "../shared/argv";
-import {findDeepLink} from "../shared/builtinArgs";
+import {findDeepLink, isDesktopOIDCHandoff} from "../shared/builtinArgs";
 import {readAppCrashInfo} from "../shared/crashHistory";
 import {applyStartupSwitches, forwardCommandLineSwitches, rejectUnsafeRemoteSwitches} from "./startupSwitches";
 import {createKernelBoot} from "../kernel/kernelBoot";
@@ -53,13 +53,14 @@ const bootstrap = (): void => {
     installRuntime();
 
     // 兼容模式会原地剔除受管开关，且必须早于单实例锁、建窗与内核启动。
-    const launchArguments = process.argv.slice();
+    const processArguments = process.argv.slice();
     initializeLinuxInputMethod({
         platform: process.platform,
         settingFile: paths.linuxInputMethodSettingPath,
-        launchArguments,
+        launchArguments: processArguments,
         env: process.env,
     });
+    const launchArguments = processArguments.filter(arg => !isDesktopOIDCHandoff(arg));
     // 进程身份里的 userData 决定单实例锁的落点，必须早于取锁。
     initializeProcessIdentity();
 

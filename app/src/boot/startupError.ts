@@ -60,7 +60,7 @@ export const guardStartup = <T>(callback: (value: T) => unknown) => (value: T) =
     return Promise.resolve().then(() => callback(value)).catch(reportStartupError);
 };
 
-export const installStartupError = (target: Window, version: string, timeout = 30000) => {
+export const installStartupError = (target: Window, version: string, timeout = 30000, closeWindow?: () => void) => {
     const document = target.document;
     let language = resolveStartupLanguage(target.navigator.languages || [target.navigator.language]);
     let stage: TStartupStage = "page";
@@ -78,21 +78,20 @@ export const installStartupError = (target: Window, version: string, timeout = 3
             loading.id = "loading";
             document.body.appendChild(loading);
         }
-        loading.className = "b3-dialog b3-dialog--open startup-error";
-        loading.style.removeProperty("z-index");
+        loading.className = "startup-error b3-dialog--open";
         loading.setAttribute("role", "alertdialog");
         loading.setAttribute("aria-modal", "true");
         loading.setAttribute("aria-labelledby", "startupErrorTitle");
         loading.lang = language;
         loading.dir = ["ar", "he"].includes(language) ? "rtl" : "ltr";
         const container = document.createElement("div");
-        container.className = "b3-dialog__container startup-error__container";
+        container.className = "startup-error__container";
         const title = document.createElement("div");
         title.id = "startupErrorTitle";
-        title.className = "b3-dialog__header";
+        title.className = "startup-error__header";
         title.textContent = strings.startupFailed;
         const content = document.createElement("div");
-        content.className = "b3-dialog__content";
+        content.className = "startup-error__content";
         const phase = document.createElement("p");
         phase.textContent = strings.startupStage.replace("${stage}", strings[stageKeys[failure.stage]]);
         const details = document.createElement("pre");
@@ -102,15 +101,15 @@ export const installStartupError = (target: Window, version: string, timeout = 3
         details.textContent = `SiYuan ${version}\nstage=${failure.stage}\nlanguage=${language}\n${target.navigator.userAgent}\n\n${failure.error}`;
         content.append(phase, details);
         const actions = document.createElement("div");
-        actions.className = "b3-dialog__action startup-error__actions";
+        actions.className = "startup-error__actions";
         const reload = document.createElement("button");
         reload.type = "button";
-        reload.className = "b3-button startup-error__button";
+        reload.className = "startup-error__button";
         reload.textContent = strings.startupReload;
         reload.addEventListener("click", () => target.location.reload());
         const copy = document.createElement("button");
         copy.type = "button";
-        copy.className = "b3-button b3-button--outline startup-error__button";
+        copy.className = "startup-error__button startup-error__button--outline";
         copy.textContent = strings.startupCopy;
         copy.addEventListener("click", async () => {
             const selection = target.getSelection();
@@ -135,9 +134,19 @@ export const installStartupError = (target: Window, version: string, timeout = 3
             copy.textContent = copied ? strings.copied : strings.startupCopyFailed;
         });
         actions.append(reload, copy);
+        const elements: HTMLElement[] = [details, reload, copy];
+        if (closeWindow) {
+            title.className += " startup-error__drag";
+            const close = document.createElement("button");
+            close.type = "button";
+            close.className = "startup-error__button startup-error__button--outline";
+            close.textContent = strings.close;
+            close.addEventListener("click", closeWindow);
+            actions.appendChild(close);
+            elements.push(close);
+        }
         container.addEventListener("keydown", (event: KeyboardEvent) => {
             if (event.key !== "Tab") return;
-            const elements: HTMLElement[] = [details, reload, copy];
             const index = elements.indexOf(document.activeElement as HTMLElement);
             event.preventDefault();
             elements[(index + (event.shiftKey ? -1 : 1) + elements.length) % elements.length].focus();

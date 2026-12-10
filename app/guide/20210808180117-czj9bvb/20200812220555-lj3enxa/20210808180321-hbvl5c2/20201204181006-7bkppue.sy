@@ -6,7 +6,7 @@
 		"id": "20201204181006-7bkppue",
 		"title": "模板片段",
 		"type": "doc",
-		"updated": "20261103231923"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -65,7 +65,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024161058-ondpuxv",
-				"updated": "20261024161058"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -74,6 +74,20 @@
 				}
 			],
 			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128144007-oohw2sg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128144007-oohw2sg",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "第一次使用可以先做一个会议记录模板：在普通文档中写好“议题”“讨论”“待办”三段，再按下面的方法导出为模板。这一步不需要编写函数。"
+				}
+			]
 		},
 		{
 			"ID": "20261024161058-3p1qllh",
@@ -113,7 +127,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091309-h71ogwf",
-				"updated": "20250115153028"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -159,11 +173,25 @@
 			]
 		},
 		{
+			"ID": "20261128144007-drp4ii0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128144007-drp4ii0",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在另一篇可编辑文档中将光标放到要插入的位置，搜索刚保存的模板并插入。看到这三段内容出现在光标处后，再填写本次会议记录。若模板包含数据库，请先阅读下面的副本模式；联网模板的授权说明在本章参考部分。"
+				}
+			]
+		},
+		{
 			"ID": "20260922175505-xgufvef",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260922175505-xgufvef",
-				"updated": "20260922175505"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -192,12 +220,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260922175505-trnfvug",
-				"updated": "20260922175505"
+				"updated": "20261128144007"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面窗口足够宽时，源码与预览左右排列；窄窗口和移动端的预览位于源码下方。预览上下文用于选择运行模板时使用哪个文档的信息，预览不会修改该文档。"
+					"Data": "预览上下文决定模板执行时使用哪篇文档的信息；预览不会修改该文档。检查预览后再将模板插入正文。"
 				}
 			]
 		},
@@ -230,12 +258,41 @@
 			]
 		},
 		{
-			"ID": "20210104091309-fhb549c",
+			"ID": "20260904022100-7ay9g5b",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20210104091309-fhb549c",
-				"updated": "20261030043635"
+				"id": "20260904022100-7ay9g5b",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "保存模板中的数据库"
+				}
+			]
+		},
+		{
+			"ID": "20260904022100-t5w801p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260904022100-t5w801p",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "将文档保存为模板时，“模板中的数据库”会对文档内所有数据库块统一应用一种模式。“创建完整副本”为默认选项：每次使用模板都会创建独立数据库，之后不再与源数据库同步，并会移除块级上下文筛选。“创建镜像副本”会保留现有数据库引用和上下文筛选：插入的数据库块与源数据库共享数据和视图配置。引用模式要求目标文档能在同一加密边界内访问源数据库，否则模板插入会失败。将引用的共享任务数据库与数据库块“上下文筛选”中的“项目”关联字段组合使用（包含任一 - 当前文档），可让同一个项目模板在每个项目文档中只显示关联到该项目的任务。"
+				}
+			]
+		},
+		{
+			"ID": "20260830143000-tplcn01",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260830143000-tplcn01",
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -244,7 +301,281 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "编写模板"
+					"Data": "创建子文档树"
+				}
+			]
+		},
+		{
+			"ID": "20260830143000-tplcn02",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260830143000-tplcn02",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "仅在编辑器中手动插入模板时，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "createDocTree"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 才会生效。模板渲染完成后，思源会先显示计划创建的完整子文档树，确认后才创建；取消不会插入模板或创建文档。同一父文档下即使已有同名文档也会始终新建，不会复用或覆盖。一次撤销会同时移除本次插入的模板内容和本次创建的所有子文档。单次计划最多创建 128 个文档，声明的子文档树最多 16 层；实际文件树深度仍受“允许创建深度大于 7 层的子文档”设置限制。"
+				}
+			]
+		},
+		{
+			"ID": "20260830143000-tplcn03",
+			"Type": "NodeCodeBlock",
+			"IsFencedCodeBlock": true,
+			"Properties": {
+				"id": "20260830143000-tplcn03",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```"
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker",
+					"CodeBlockInfo": "dGVtcGxhdGU="
+				},
+				{
+					"Type": "NodeCodeBlockCode",
+					"Data": ".action{define \"child-review\"}\n## 复盘\n.action{end}\n\n.action{createDocTree (list\n  (dict \"title\" \"资料\" \"template\" \"children/material.md\"\n    \"children\" (list (dict \"title\" \"摘录\")))\n  (dict \"title\" \"复盘\" \"define\" \"child-review\")\n)}\n\n.action{range $doc := renderDocRef \"children\" .id}\n- ((.action{$doc.RootID} \".action{$doc.HPath}\"))\n.action{end}\n"
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```"
+				}
+			]
+		},
+		{
+			"ID": "20261024161058-djqf5g2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161058-djqf5g2",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "运行此示例前，请在当前模板包中创建 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "children/material.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。它是示例引用的子文档内容模板；也可以将该路径改为已有的模板路径。"
+				}
+			]
+		},
+		{
+			"ID": "20260830143000-tplcn04",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260830143000-tplcn04",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "每个子文档内容模板都以该子文档为上下文，可使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".title"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".id"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".parentID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".rootID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".hPath"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20260830143000-tplcn07",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260830143000-tplcn07",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "renderDocRef \"children\" <id>"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 返回创建计划中的静态子文档描述列表；"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "renderDocRef \"id\" <id>"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 根据文档 ID 返回指向计划文档的静态块引用文本，不依赖标题或可读路径；"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "renderDocRef \"path\" <hPath>"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 为按可读路径查询的兼容入口。"
+				}
+			]
+		},
+		{
+			"ID": "20260830143000-tplcn05",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260830143000-tplcn05",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "每个节点可通过 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "define"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 使用当前模板文件中的命名模板，或通过 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "template"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 引用相对于当前模板包的外部模板。任一外部模板缺失或无法解析时，整个操作都会取消，不会插入内容或创建部分子文档。"
+				}
+			]
+		},
+		{
+			"ID": "20260830143000-tplcn06",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260830143000-tplcn06",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "createDocTree"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 不会在自动应用的内容模板中执行，例如新建文档、日记和数据库条目使用的内容模板。本期不包含数据库或资源打包，也不支持将整个文档子树导出为模板。"
+				}
+			]
+		},
+		{
+			"ID": "20210131162925-p51ey8q",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20210131162925-p51ey8q",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "上架模板集市"
+				}
+			]
+		},
+		{
+			"ID": "20221114172717-fu9oalt",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20221114172717-fu9oalt",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "请参考"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "https://github.com/siyuan-note/bazaar",
+					"TextMarkTextContent": "社区集市仓库"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20210104091309-fhb549c",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20210104091309-fhb549c",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "参考：变量、函数与联网模板"
 				}
 			]
 		},
@@ -1888,11 +2219,85 @@
 			]
 		},
 		{
+			"ID": "20210104091309-2p68yju",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20210104091309-2p68yju",
+				"updated": "20261128144715"
+			},
+			"Children": [
+				{
+					"Type": "NodeHeadingC8hMarker",
+					"Data": "### "
+				},
+				{
+					"Type": "NodeText",
+					"Data": "一个示例"
+				}
+			]
+		},
+		{
+			"ID": "20210104091309-9ppkq6j",
+			"Type": "NodeCodeBlock",
+			"IsFencedCodeBlock": true,
+			"Properties": {
+				"id": "20210104091309-9ppkq6j",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```"
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker",
+					"CodeBlockInfo": "dGVtcGxhdGU="
+				},
+				{
+					"Type": "NodeCodeBlockCode",
+					"Data": ".action{ $before := (div (now.Sub (toDate \"2006-01-02\" \"2020-02-19\")).Hours 24) }\n.action{ $after := (div ((toDate \"2006-01-02\" \"2048-02-19\").Sub now).Hours 24) }\n今天是 `.action{ now | date \"2006-01-02\" }`。\n\n* 距离 `2020-02-19` 已经过去 `.action{ $before }` 天\n* 距离 `2048-02-19` 还剩 `.action{ $after }` 天\n"
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```"
+				}
+			]
+		},
+		{
+			"ID": "20210104091309-06sv04x",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20210104091309-06sv04x",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "$before"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "$after"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 定义了两个变量，分别记录当前日期距离 2020 年和 2048 年的天数。"
+				}
+			]
+		},
+		{
 			"ID": "20261030003500-xwa7tv2",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261030003500-xwa7tv2",
-				"updated": "20261030043635"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2022,12 +2427,40 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261103231923-zeeo38h",
-				"updated": "20261107230000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "拒绝数据库模板字段联网后，本次执行中该字段版本的所有行都拒绝后续请求，不保存永久拒绝。自动更新时，模板及其引用的输入未变会复用本行成功结果；编辑无关字段、新增行或主键绑定块，仅在已有行的模板输入变化时才重新计算。手动刷新或重新打开会重新求值。动态访问整行数据时按整行判断依赖，读取其他块或 SQL 查询结果的模板保守重算。结果仅存于有容量限制的内存缓存，笔记本锁定或撤销许可时清除，缓存淘汰后会重新计算，不会定时刷新。首次打开时先显示数据库结构和可显示的原始行，模板字段显示加载状态；筛选、分组、统计、日历或嵌套条目依赖模板结果时，先显示结构，求值完成后再显示准确行集。仅排序依赖模板时，先显示条目，查询完成后再确定顺序。排序和数据库搜索复用当前成功快照，包括外部查询模板；行输入变化或手动刷新仍重新求值。打开模板单元格编辑器仅读取源码，源码未加载时关闭不会将查询结果保存成整列模板。"
+					"Data": "如果拒绝某个数据库模板字段联网，本次运行中该字段的其他行也会跳过联网。下次运行仍可重新选择。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-kxbn1rs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-kxbn1rs",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "模板字段不会定时更新。修改它用到的数据、手动刷新或重新打开数据库时，思源会重新计算。通常只改无关字段会沿用已有结果；读取整行、其他块或 SQL 查询的模板可能需要重新计算。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-7ogpeqs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-7ogpeqs",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "打开数据库时，模板字段可能先显示为加载中。如果筛选、分组、统计或排序依赖模板，请等计算完成后再核对结果。"
 				}
 			]
 		},
@@ -2042,386 +2475,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "网络失败、拒绝访问和 HTTP 非成功状态通过 error 返回，可用 ok 分支显示备用内容。超过总额度或执行中断时，不会插入结果。新建日记中断后，已创建的文档仍保留，不会自动重试正文模板。数据库属性面板使用相同的联网确认和模板许可。打开字段编辑器不会取数，保存修改后重新计算。普通 HTTP 模板解析或求值错误显示在出错字段中，不影响其他字段显示；取消执行或锁定笔记本后仍丢弃结果。"
-				}
-			]
-		},
-		{
-			"ID": "20260904022100-7ay9g5b",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260904022100-7ay9g5b",
-				"updated": "20260904091600"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "保存模板中的数据库"
-				}
-			]
-		},
-		{
-			"ID": "20260904022100-t5w801p",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260904022100-t5w801p",
-				"updated": "20260904091600"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "将文档保存为模板时，“模板中的数据库”会对文档内所有数据库块统一应用一种模式。“创建完整副本”为默认选项：每次使用模板都会创建独立数据库，之后不再与源数据库同步，并会移除块级上下文筛选。“创建镜像副本”会保留现有数据库引用和上下文筛选：插入的数据库块与源数据库共享数据和视图配置。引用模式要求目标文档能在同一加密边界内访问源数据库，否则模板插入会失败。将引用的共享任务数据库与数据库块“上下文筛选”中的“项目”关联字段组合使用（包含任一 - 当前文档），可让同一个项目模板在每个项目文档中只显示关联到该项目的任务。"
-				}
-			]
-		},
-		{
-			"ID": "20260830143000-tplcn01",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260830143000-tplcn01",
-				"updated": "20261024161058"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "创建子文档树"
-				}
-			]
-		},
-		{
-			"ID": "20260830143000-tplcn02",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260830143000-tplcn02",
-				"updated": "20260830143000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "仅在编辑器中手动插入模板时，"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "createDocTree"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 才会生效。模板渲染完成后，思源会先显示计划创建的完整子文档树，确认后才创建；取消不会插入模板或创建文档。同一父文档下即使已有同名文档也会始终新建，不会复用或覆盖。一次撤销会同时移除本次插入的模板内容和本次创建的所有子文档。单次计划最多创建 128 个文档，声明的子文档树最多 16 层；实际文件树深度仍受“允许创建深度大于 7 层的子文档”设置限制。"
-				}
-			]
-		},
-		{
-			"ID": "20260830143000-tplcn03",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"id": "20260830143000-tplcn03",
-				"updated": "20260830143000"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```"
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "dGVtcGxhdGU="
-				},
-				{
-					"Type": "NodeCodeBlockCode",
-					"Data": ".action{define \"child-review\"}\n## 复盘\n.action{end}\n\n.action{createDocTree (list\n  (dict \"title\" \"资料\" \"template\" \"children/material.md\"\n    \"children\" (list (dict \"title\" \"摘录\")))\n  (dict \"title\" \"复盘\" \"define\" \"child-review\")\n)}\n\n.action{range $doc := renderDocRef \"children\" .id}\n- ((.action{$doc.RootID} \".action{$doc.HPath}\"))\n.action{end}\n"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```"
-				}
-			]
-		},
-		{
-			"ID": "20261024161058-djqf5g2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161058-djqf5g2",
-				"updated": "20261024161058"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "运行此示例前，请在当前模板包中创建 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "children/material.md"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。它是示例引用的子文档内容模板；也可以将该路径改为已有的模板路径。"
-				}
-			]
-		},
-		{
-			"ID": "20260830143000-tplcn04",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260830143000-tplcn04",
-				"updated": "20260830143000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "每个子文档内容模板都以该子文档为上下文，可使用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".title"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".id"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".parentID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".rootID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 和 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".hPath"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
-				}
-			]
-		},
-		{
-			"ID": "20260830143000-tplcn07",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260830143000-tplcn07",
-				"updated": "20261023030419"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "renderDocRef \"children\" <id>"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 返回创建计划中的静态子文档描述列表；"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "renderDocRef \"id\" <id>"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 根据文档 ID 返回指向计划文档的静态块引用文本，不依赖标题或可读路径；"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "renderDocRef \"path\" <hPath>"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 为按可读路径查询的兼容入口。"
-				}
-			]
-		},
-		{
-			"ID": "20260830143000-tplcn05",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260830143000-tplcn05",
-				"updated": "20260830143000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "每个节点可通过 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "define"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 使用当前模板文件中的命名模板，或通过 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "template"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 引用相对于当前模板包的外部模板。任一外部模板缺失或无法解析时，整个操作都会取消，不会插入内容或创建部分子文档。"
-				}
-			]
-		},
-		{
-			"ID": "20260830143000-tplcn06",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260830143000-tplcn06",
-				"updated": "20260830143000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "createDocTree"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 不会在自动应用的内容模板中执行，例如新建文档、日记和数据库条目使用的内容模板。本期不包含数据库或资源打包，也不支持将整个文档子树导出为模板。"
-				}
-			]
-		},
-		{
-			"ID": "20210104091309-2p68yju",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210104091309-2p68yju",
-				"updated": "20250801152724"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "一个示例"
-				}
-			]
-		},
-		{
-			"ID": "20210104091309-9ppkq6j",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"id": "20210104091309-9ppkq6j",
-				"updated": "20250801152724"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```"
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "dGVtcGxhdGU="
-				},
-				{
-					"Type": "NodeCodeBlockCode",
-					"Data": ".action{ $before := (div (now.Sub (toDate \"2006-01-02\" \"2020-02-19\")).Hours 24) }\n.action{ $after := (div ((toDate \"2006-01-02\" \"2048-02-19\").Sub now).Hours 24) }\n今天是 `.action{ now | date \"2006-01-02\" }`。\n\n* 距离 `2020-02-19` 已经过去 `.action{ $before }` 天\n* 距离 `2048-02-19` 还剩 `.action{ $after }` 天\n"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```"
-				}
-			]
-		},
-		{
-			"ID": "20210104091309-06sv04x",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210104091309-06sv04x"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "$before"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 和 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "$after"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 定义了两个变量，分别记录当前日期距离 2020 年和 2048 年的天数。"
-				}
-			]
-		},
-		{
-			"ID": "20210131162925-p51ey8q",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210131162925-p51ey8q",
-				"updated": "20261030030559"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "上架模板集市"
-				}
-			]
-		},
-		{
-			"ID": "20221114172717-fu9oalt",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20221114172717-fu9oalt",
-				"updated": "20260809232000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "请参考"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "a",
-					"TextMarkAHref": "https://github.com/siyuan-note/bazaar",
-					"TextMarkTextContent": "社区集市仓库"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
 				}
 			]
 		}

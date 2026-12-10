@@ -20,6 +20,7 @@ import {
     isPluginTopBarEntryKey,
 } from "../../plugin/topBarKey";
 import {MOBILE_TOOLBAR_CONTEXT_KEYS} from "./mobileToolbarContext";
+import {FLASHCARD_SLASH_TYPES} from "../../card/flashcardV2AuthoringTypes";
 import type {IBreadcrumbButtonCatalogEntry} from "../../plugin/breadcrumbButtonRegistry";
 
 export {getPluginDockEntryKey} from "../../plugin/dockKey";
@@ -148,6 +149,18 @@ const importChildren = () => [
     node("importMarkdownFolder", () => `Markdown ${window.siyuan.languages.folder}`),
 ];
 
+const flashcardCreationEntry = (simple = true) => node("addToDeck", lang("configGroupCardCreation"), simple, [
+    node("quickMakeCard", lang("flashcardBlockCard"), simple),
+    node("basic", lang("flashcardQA"), simple),
+    node("advanced", lang("configGroupAdvanced"), simple),
+]);
+
+const flashcardDocumentScopeEntries = () => [
+    node("flashcardReviewDocumentTree", lang("flashcardCustomReview"), false),
+    node("flashcardStatisticsDocumentTree", lang("flashcardStatisticsDocumentTree"), false),
+    node("flashcardScopeSettings", lang("flashcardDocumentSettings"), false),
+];
+
 const docTreeCommon = (multi = false) => [
     node("copy", lang("copy"), true, [...copyChildren(), node("duplicate", lang("duplicateCopy")),
         ...(!multi ? [node("duplicateTree", lang("duplicateDocTree"))] : [])]),
@@ -155,11 +168,11 @@ const docTreeCommon = (multi = false) => [
     node("addToDatabase", lang("addToDatabase"), false),
     node("delete", lang("delete")),
     node("riffCard", lang("riffCard"), false, [
-        node("spaceRepetition", lang("spaceRepetition")),
-        node("manage", lang("manage")),
-        node("quickMakeCard", lang("quickMakeCard")),
+        node("spaceRepetition", lang("flashcardReviewDocument")),
+        node("manage", lang("flashcardManageDocument")),
+        ...(!multi ? flashcardDocumentScopeEntries() : []),
         node("removeCard", lang("removeCard")),
-        node("addToDeck", lang("addToDeck")),
+        flashcardCreationEntry(),
     ]),
     node("openBy", lang("openBy"), true, openChildren()),
     node("export", lang("export"), true, multi ? [
@@ -294,7 +307,7 @@ const gutterWidth = () => node("width", lang("width"), true, [
     node("default", lang("default")),
 ]);
 
-const gutterHeight = () => node("height", lang("height"), true, [
+const gutterHeight = (id = "height") => node(id, lang("height"), true, [
     node("heightInput", lang("entryPixelHeight")),
     node("height_25%", literal("25%")),
     node("height_33%", literal("33%")),
@@ -313,6 +326,7 @@ const gutterTable = () => node("table", lang("tableBlock"), true, [
     node("useDefaultWidth", lang("useDefaultWidth")),
     node("distributeAllColWidths", lang("distributeAllColWidths")),
     node("useDefaultWidthForAllColumns", lang("useDefaultWidthForAllColumns")),
+    node("tableFitWidth", lang("tableFitWidth")),
     node("pinTableHead", lang("pinTableHead")),
     node("unpinTableHead", lang("unpinTableHead")),
     node("pinTableHeaderColumn", lang("pinTableHeaderColumn")),
@@ -372,9 +386,9 @@ const gutterMultiple = () => [
     gutterWidth(),
     gutterHeight(),
     separator("separator_quickMakeCard"),
-    node("quickMakeCard", lang("quickMakeCard"), false),
     node("removeCard", lang("removeCard"), false),
-    node("addToDeck", lang("addToDeck"), false),
+    node("flashcardManageSelectedBlocks", lang("flashcardManageSelectedBlocks"), false),
+    flashcardCreationEntry(false),
 ];
 
 const gutterSingle = () => [
@@ -511,9 +525,10 @@ const gutterSingle = () => [
     gutterHeight(),
     separator("separator_4"),
     node("wechatReminder", lang("wechatReminder"), false),
-    node("quickMakeCard", lang("quickMakeCard"), false),
     node("removeCard", lang("removeCard"), false),
-    node("addToDeck", lang("addToDeck"), false),
+    flashcardCreationEntry(false),
+    node("flashcardReviewSubtree", lang("flashcardReviewSubtree"), false),
+    node("flashcardManageSubtree", lang("flashcardManageSubtree"), false),
     separator("separator_5"),
     node("updateAndCreatedAt", () => `${window.siyuan.languages.modifiedAt} / ${window.siyuan.languages.createdAt}`, false),
 ];
@@ -524,7 +539,9 @@ export const SLASH_MENU_FREQUENT_PATH = `${SLASH_MENU_ROOT_PATH}.frequent`;
 // 共享工具栏声明决定目录默认顺序，块类型位于首位，字体和字号位于外观之前。
 // 移动端操作按钮复用统一声明，复制和剪切由悬浮工具栏提供，显隐和排序使用已有配置标识。
 const toolbarBuiltinChildren = [
-    ...MOBILE_TOOLBAR_ACTIONS.map(item => node(getMobileToolbarActionKey(item.name), lang(item.lang), true)),
+    ...MOBILE_TOOLBAR_ACTIONS.map(item => node(getMobileToolbarActionKey(item.name), lang(item.lang),
+        item.defaultVisible !== false, undefined, undefined, item.defaultVisible === false ?
+            {defaultVisible: () => false, customDefaultVisible: false} : undefined)),
     separator("mobile-separator"),
     ...DESKTOP_TOOLBAR_ENTRIES.map((item) => {
         if (item.separator) {
@@ -546,7 +563,7 @@ const toolbarBuiltinNodeMap = new Map(toolbarBuiltinChildren.map((item) => [item
 const mobileToolbarContexts = (children: IEntryCatalogNode[]) => MOBILE_TOOLBAR_CONTEXT_KEYS.map((key) => {
     const selection = key === "mobile-selection";
     const entries = children.filter(item => item.type === "separator" || item.key.startsWith("plugin:") ||
-        (selection ? MOBILE_TOOLBAR_NAMES.includes(item.key) && item.key !== "block-type" :
+        (selection ? MOBILE_TOOLBAR_NAMES.includes(item.key) :
             item.key.startsWith("mobile-") || ["block-type", "block-ref"].includes(item.key)))
         .map(item => !selection && item.key === "block-ref" ? {...item,
             defaultVisible: () => false, customDefaultVisible: false} : item);
@@ -565,6 +582,7 @@ const slashMenuBuiltinChildren = [
     node("database", lang("database")),
     node("newFileRef", lang("newFileRef")),
     node("newSubDocRef", lang("newSubDocRef")),
+    ...FLASHCARD_SLASH_TYPES.map(({id, label}) => node(id, lang(label), false)),
     separator("separator_1"),
     node("heading1", lang("heading1")),
     node("heading2", lang("heading2")),
@@ -769,6 +787,21 @@ export const entryCatalog: IEntryCatalogSection[] = [
     statusBarCatalogSection,
     dockCatalogSection,
     {
+        key: "mainMenu",
+        label: lang("mainMenu"),
+        sortable: false,
+        children: [node("riffCard", lang("riffCard"), true, [
+            node("spaceRepetition", lang("flashcardReviewPreferredDeck")),
+            node("flashcardReviewAll", lang("flashcardReviewAll")),
+            node("resumeReview", lang("flashcardResumePreviousReview")),
+            node("manage", lang("flashcardManageCards")),
+            node("reviewSets", lang("flashcardManageDecks")),
+            node("presets", lang("flashcardPreset")),
+            node("statistics", lang("flashcardStatistics")),
+            node("anki", lang("flashcardImportAnki")),
+        ])],
+    },
+    {
         key: "docTree.panel",
         label: location(lang("entryDocPanel"), lang("more")),
         children: [
@@ -790,7 +823,13 @@ export const entryCatalog: IEntryCatalogSection[] = [
             node("pinDoc", lang("pinDoc")),
             node("unpinDoc", lang("unpinDoc")),
             node("sort", lang("sort"), true, sortChildren("sortByFiletree")),
-            node("riffCard", lang("riffCard"), false),
+            node("riffCard", lang("riffCard"), false, [
+                node("spaceRepetition", lang("flashcardReviewNotebook")),
+                node("flashcardSessionMode", lang("flashcardCustomReview"), false),
+                node("manage", lang("flashcardManageNotebook")),
+                node("statistics", lang("flashcardStatistics"), false),
+                node("flashcardScopeSettings", lang("flashcardNotebookSettings"), false),
+            ]),
             node("search", lang("search")),
             node("replace", lang("replace")),
             node("cleanUnusedAssets", lang("cleanUnusedAssets")),
@@ -876,11 +915,11 @@ export const entryCatalog: IEntryCatalogSection[] = [
             node("attr", lang("attr")),
             node("wechatReminder", lang("wechatReminder"), false),
             node("riffCard", lang("riffCard"), false, [
-                node("spaceRepetition", lang("spaceRepetition"), false),
-                node("manage", lang("manage"), false),
-                node("quickMakeCard", lang("quickMakeCard"), false),
+                node("spaceRepetition", lang("flashcardReviewDocument"), false),
+                node("manage", lang("flashcardManageDocument"), false),
+                ...flashcardDocumentScopeEntries(),
                 node("removeCard", lang("removeCard"), false),
-                node("addToDeck", lang("addToDeck"), false),
+                flashcardCreationEntry(false),
             ]),
             node("search", lang("search")),
             node("transferBlockRef", lang("transferBlockRef")),
@@ -962,6 +1001,7 @@ export const entryCatalog: IEntryCatalogSection[] = [
         children: [
             node("ocrText", lang("ocrResult"), false, undefined, false),
             node("copyAsPNG", lang("copyAsPNG"), false, undefined, false),
+            node("flashcardImageOcclusion", lang("flashcardImageOcclusion"), false, undefined, false),
         ],
     },
     {
@@ -1008,6 +1048,8 @@ export const entryCatalog: IEntryCatalogSection[] = [
             node("more", lang("more"), true, [
                 node("cancelMerged", lang("cancelMerged")),
                 node("useDefaultWidth", lang("useDefaultWidth")),
+                node("tableFitWidth", lang("tableFitWidth")),
+                gutterHeight("tableHeight"),
                 node("pinTableHead", lang("pinTableHead")),
                 node("unpinTableHead", lang("unpinTableHead")),
                 node("pinTableHeaderColumn", lang("pinTableHeaderColumn")),
@@ -1076,6 +1118,7 @@ export const entryCatalog: IEntryCatalogSection[] = [
             node("shareAsset", lang("shareAsset")),
             node("saveToGallery", lang("saveToGallery")),
             node("copyFile", lang("copyFile"), false),
+            node("flashcardImageOcclusion", lang("flashcardImageOcclusion"), false),
             node("copyAsPNG", lang("copyAsPNG"), false),
         ],
     },

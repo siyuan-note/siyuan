@@ -18,13 +18,14 @@ import (
 
 var onboardingLock sync.Mutex
 
-func prepareOnboardingForEmptyWorkspace(onboarding *conf.Onboarding, readOnly bool, notebookCount int) bool {
+func prepareOnboardingForEmptyWorkspace(onboarding *conf.Onboarding, readOnly bool, notebookCount int, chooseAppearance bool) bool {
 	if readOnly || notebookCount > 0 {
 		return false
 	}
 	onboarding.State = conf.OnboardingPending
 	onboarding.NewUser = true
 	onboarding.Dismissed = false
+	onboarding.ChooseAppearance = chooseAppearance
 	onboarding.NotebookID = ""
 	onboarding.DocumentID = ""
 	return true
@@ -44,10 +45,11 @@ func reconcileOnboarding(onboarding *conf.Onboarding, boxes []*Box, documentExis
 	}
 	if onboarding.NotebookID != "" && !notebookExists {
 		if len(boxes) == 0 {
-			return prepareOnboardingForEmptyWorkspace(onboarding, false, 0)
+			return prepareOnboardingForEmptyWorkspace(onboarding, false, 0, false)
 		}
 		onboarding.State = conf.OnboardingCompleted
 		onboarding.NewUser = false
+		onboarding.ChooseAppearance = false
 		onboarding.NotebookID = ""
 		onboarding.DocumentID = ""
 		return true
@@ -55,9 +57,10 @@ func reconcileOnboarding(onboarding *conf.Onboarding, boxes []*Box, documentExis
 	if onboarding.State == conf.OnboardingCompleted && (!notebookExists || onboarding.DocumentID == "" || !documentExists) {
 		if !notebookExists {
 			if len(boxes) == 0 {
-				return prepareOnboardingForEmptyWorkspace(onboarding, false, 0)
+				return prepareOnboardingForEmptyWorkspace(onboarding, false, 0, false)
 			}
 			onboarding.NewUser = false
+			onboarding.ChooseAppearance = false
 			onboarding.NotebookID = ""
 		} else {
 			onboarding.State = conf.OnboardingNotebookCreated
@@ -106,6 +109,7 @@ func EnsureOnboarding() (ret *conf.Onboarding, notebookCreated bool, err error) 
 			} else {
 				onboarding.State = conf.OnboardingCompleted
 				onboarding.NewUser = false
+				onboarding.ChooseAppearance = false
 				save()
 				return cloneOnboarding(onboarding), false, nil
 			}
@@ -158,7 +162,7 @@ func TriggerOnboardingIfEmpty() {
 	publish := Conf.Publish.Load()
 	publishEnabled := publish != nil && publish.Enable
 	onboarding := cloneOnboarding(Conf.Onboarding.Load())
-	if !prepareOnboardingForEmptyWorkspace(onboarding, util.ReadOnly || publishEnabled, len(boxes)) {
+	if !prepareOnboardingForEmptyWorkspace(onboarding, util.ReadOnly || publishEnabled, len(boxes), false) {
 		return
 	}
 	UpdateOnboardingConf(func(value *conf.Onboarding) { *value = *onboarding })
@@ -171,7 +175,10 @@ func DismissOnboarding() *conf.Onboarding {
 	onboardingLock.Lock()
 	defer onboardingLock.Unlock()
 
-	UpdateOnboardingConf(func(s *conf.Onboarding) { s.Dismissed = true })
+	UpdateOnboardingConf(func(s *conf.Onboarding) {
+		s.Dismissed = true
+		s.ChooseAppearance = false
+	})
 	return cloneOnboarding(Conf.Onboarding.Load())
 }
 

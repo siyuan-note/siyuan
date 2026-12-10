@@ -50,7 +50,8 @@ import {embedBreadcrumbMenu} from "./embedBreadcrumbMenu";
 import {embedOpenMenu} from "./embedOpenMenu";
 import {embedConversionMenu} from "./embedConversion";
 import {toggleListMindmap} from "../render/listMindmap";
-import {getBlockHeightTarget, setBlockHeight} from "./height";
+import {createBlockHeightMenu, getBlockHeightTarget, setBlockHeight} from "./height";
+import {createTableHeightMenu} from "../util/tableHeight";
 import {orderGutterTurnIntoItems} from "./turnIntoMenu";
 import {
     getContenteditableElement,
@@ -82,7 +83,8 @@ import {mathRender} from "../render/mathRender";
 import {duplicateBlock} from "../wysiwyg/commonHotkey";
 import {isEncryptedBox, movePathTo, useShell} from "../../util/pathName";
 import {hintMoveBlock} from "../hint/extend";
-import {makeCard, quickMakeCard} from "../../card/makeCard";
+import {flashcardCreationMenu} from "../../card/makeCard";
+import {confirmFlashcardV2RemovalByBlocks, openFlashcardV2BlockScope, openFlashcardV2ManagementByBlocks} from "../../card/flashcardV2";
 import {transferBlockRef} from "../../menus/block";
 import {isMobile} from "../../util/functions";
 import {AIActions} from "../../ai/actions";
@@ -92,9 +94,8 @@ import {hideTooltip} from "../../dialog/tooltip";
 import {appearanceMenu, limitRecentFontStyleRows} from "../toolbar/Font";
 import {setPosition} from "../../util/setPosition";
 import {emitOpenMenu} from "../../plugin/EventBus";
-import {insertAttrViewBlockAnimation} from "../render/av/row";
+import {insertSiblingRow} from "../render/av/row";
 import {getAVSelectedItemPoints} from "../render/av/virtualScroll";
-import {getAVFilteredTipContext, getAVViewID} from "../render/av/filteredTip";
 import {avContextmenu, duplicateCompletely} from "../render/av/action";
 import {genCellValueByElement} from "../render/av/cell";
 import {getPlainText} from "../util/paste";
@@ -503,11 +504,10 @@ export class Gutter {
                 return;
             }
             if (buttonElement.dataset.type === "NodeAttributeViewRowMenu" || buttonElement.dataset.type === "NodeAttributeViewRow") {
-                const rowElement = Array.from(protyle.wysiwyg.element.querySelectorAll(`.av[data-node-id="${buttonElement.dataset.nodeId}"] .av__row[data-id="${buttonElement.dataset.rowId}"]`)).find((item: HTMLElement) => {
-                    if (!isInEmbedBlock(item)) {
-                        return true;
-                    }
-                });
+                const rowElement = Array.from(protyle.wysiwyg.element.querySelectorAll<HTMLElement>(
+                    `.av[data-node-id="${buttonElement.dataset.nodeId}"] .av__row[data-id="${buttonElement.dataset.rowId}"]`
+                )).find(item => !isInEmbedBlock(item) && (item.closest<HTMLElement>(".av__body")?.dataset.groupId || "") ===
+                    (buttonElement.dataset.groupId || ""));
                 if (!rowElement) {
                     hideElements(["gutter"], protyle);
                     return;
@@ -517,45 +517,7 @@ export class Gutter {
                     return;
                 }
                 if (buttonElement.dataset.type === "NodeAttributeViewRow") {
-                    const avID = blockElement.getAttribute("data-av-id");
-                    const srcIDs = [Lute.NewNodeID()];
-                    const previousID = event.altKey ? (rowElement.previousElementSibling.getAttribute("data-id") || "") : buttonElement.dataset.rowId;
-                    const newUpdated = dayjs().format("YYYYMMDDHHmmss");
-                    const groupID = rowElement.parentElement.getAttribute("data-group-id");
-                    transaction(protyle, [{
-                        action: "insertAttrViewBlock",
-                        avID,
-                        previousID,
-                        srcs: [{
-                            itemID: Lute.NewNodeID(),
-                            id: srcIDs[0],
-                            isDetached: true,
-                            content: ""
-                        }],
-                        blockID: id,
-                        groupID,
-                        viewID: getAVViewID(blockElement),
-                        context: getAVFilteredTipContext("target", protyle),
-                    }, {
-                        action: "doUpdateUpdated",
-                        id,
-                        data: newUpdated,
-                    }], [{
-                        action: "removeAttrViewBlock",
-                        srcIDs,
-                        avID,
-                    }, {
-                        action: "doUpdateUpdated",
-                        id,
-                        data: blockElement.getAttribute("updated")
-                    }]);
-                    insertAttrViewBlockAnimation({protyle, blockElement, srcIDs, previousId: previousID, groupID});
-                    if (event.altKey) {
-                        this.element.querySelectorAll("button").forEach(item => {
-                            item.dataset.rowId = srcIDs[0];
-                        });
-                    }
-                    blockElement.setAttribute("updated", newUpdated);
+                    insertSiblingRow(protyle, blockElement, rowElement, event.altKey);
                 } else {
                     if (!protyle.disabled && event.shiftKey) {
                         const primaryCell = rowElement.querySelector<HTMLElement>('[data-dtype="block"]');
@@ -1484,32 +1446,23 @@ export class Gutter {
                 id: "separator_quickMakeCard",
                 type: "separator"
             }).element);
-            const allCardsMade = !selectsElement.some(item => !(item.getAttribute(Constants.CUSTOM_RIFF_DECKS) || "").includes(Constants.QUICK_DECK_ID) && item.getAttribute("data-type") !== "NodeThematicBreak");
+            const ids = selectsElement.filter((item) => item.getAttribute("data-type") !== "NodeThematicBreak")
+                .map((item) => item.getAttribute("data-node-id"));
             window.siyuan.menus.menu.append(new MenuItem({
-                id: allCardsMade ? "removeCard" : "quickMakeCard",
-                label: allCardsMade ? window.siyuan.languages.removeCard : window.siyuan.languages.quickMakeCard,
-                accelerator: window.siyuan.config.keymap.editor.general.quickMakeCard.custom,
-                icon: "iconRiffCard",
+                id: "removeCard",
+                label: window.siyuan.languages.removeCard,
+                icon: "iconTrashcan",
                 click() {
-                    quickMakeCard(protyle, selectsElement);
+                    confirmFlashcardV2RemovalByBlocks(ids);
                 }
             }).element);
             window.siyuan.menus.menu.append(new MenuItem({
-                id: "addToDeck",
-                label: window.siyuan.languages.addToDeck,
-                icon: "iconRiffCard",
-                ignore: !window.siyuan.config.flashcard.deck,
-                click() {
-                    const ids: string[] = [];
-                    selectsElement.forEach(item => {
-                        if (item.getAttribute("data-type") === "NodeThematicBreak") {
-                            return;
-                        }
-                        ids.push(item.getAttribute("data-node-id"));
-                    });
-                    makeCard(protyle.app, ids);
-                }
+                id: "flashcardManageSelectedBlocks",
+                label: window.siyuan.languages.flashcardManageSelectedBlocks,
+                icon: "iconList",
+                click: () => openFlashcardV2ManagementByBlocks(ids, window.siyuan.languages.flashcardManageSelectedBlocks),
             }).element);
+            window.siyuan.menus.menu.append(new MenuItem(flashcardCreationMenu(ids)).element);
         }
 
         if (protyle) {
@@ -2987,24 +2940,26 @@ export class Gutter {
             }).element);
         }
         if (type !== "NodeThematicBreak" && !window.siyuan.config.readonly && !isEncryptedBox(protyle.notebookId)) {
-            const isCardMade = (nodeElement.getAttribute(Constants.CUSTOM_RIFF_DECKS) || "").includes(Constants.QUICK_DECK_ID);
             window.siyuan.menus.menu.append(new MenuItem({
-                id: isCardMade ? "removeCard" : "quickMakeCard",
-                icon: "iconRiffCard",
-                label: isCardMade ? window.siyuan.languages.removeCard : window.siyuan.languages.quickMakeCard,
-                accelerator: window.siyuan.config.keymap.editor.general.quickMakeCard.custom,
+                id: "removeCard",
+                icon: "iconTrashcan",
+                label: window.siyuan.languages.removeCard,
                 click() {
-                    quickMakeCard(protyle, [nodeElement]);
+                    confirmFlashcardV2RemovalByBlocks([id]);
                 }
             }).element);
+            window.siyuan.menus.menu.append(new MenuItem(flashcardCreationMenu([id])).element);
             window.siyuan.menus.menu.append(new MenuItem({
-                id: "addToDeck",
-                label: window.siyuan.languages.addToDeck,
-                ignore: !window.siyuan.config.flashcard.deck,
-                icon: "iconRiffCard",
-                click() {
-                    makeCard(protyle.app, [id]);
-                }
+                id: "flashcardReviewSubtree",
+                icon: "iconPlay",
+                label: window.siyuan.languages.flashcardReviewSubtree,
+                click: () => openFlashcardV2BlockScope(protyle.app, id, type, "review"),
+            }).element);
+            window.siyuan.menus.menu.append(new MenuItem({
+                id: "flashcardManageSubtree",
+                icon: "iconList",
+                label: window.siyuan.languages.flashcardManageSubtree,
+                click: () => openFlashcardV2BlockScope(protyle.app, id, type, "manage"),
             }).element);
             window.siyuan.menus.menu.append(new MenuItem({id: "separator_5", type: "separator"}).element);
         }
@@ -3383,86 +3338,28 @@ export class Gutter {
     }
 
     private genHeights(nodeElements: Element[], protyle: IProtyle) {
-        if (nodeElements.length === 0 || nodeElements.some(item => !getBlockHeightTarget(item as HTMLElement))) {
+        if (nodeElements.length === 0) {
             return;
         }
-        const getHeight = (item: HTMLElement) => {
-            const target = getBlockHeightTarget(item);
-            return target.element.style[target.property] ||
-                (["NodeIFrame", "NodeWidget"].includes(item.dataset.type) ? item.querySelector("iframe")?.style.height || "" : "");
-        };
-        const setHeight = setBlockHeight;
-        let rangeElement: HTMLInputElement;
-        const firstElement = nodeElements[0] as HTMLElement;
-        const firstHeight = getHeight(firstElement);
-        const styles: IMenu[] = [{
-            id: "heightInput",
-            iconHTML: "",
-            type: "readonly",
-            label: `<div class="fn__flex"><input class="b3-text-field fn__flex-1" value="${firstHeight.endsWith("px") ? parseInt(firstHeight) : ""}" type="number" min="1" style="margin: 4px 8px 4px 0" placeholder="${window.siyuan.languages.height}"><span class="fn__flex-center">px</span></div>`,
-            bind: (element) => {
-                const inputElement = element.querySelector("input");
-                inputElement.addEventListener("input", () => {
-                    const heightValue = inputElement.value ? inputElement.value + "px" : "";
-                    nodeElements.forEach((item: HTMLElement) => {
-                        setHeight(item, heightValue);
-                    });
-                    rangeElement.value = "0";
-                    rangeElement.parentElement.setAttribute("aria-label", heightValue || window.siyuan.languages.default);
-                });
-                this.updateNodeElements(nodeElements, protyle, inputElement);
+        if (nodeElements.some(item => item.getAttribute("data-type") === "NodeTable")) {
+            const tableMenu = createTableHeightMenu(protyle, nodeElements);
+            if (tableMenu) {
+                window.siyuan.menus.menu.append(new MenuItem(tableMenu).element);
             }
-        }];
-        ["25%", "33%", "50%", "67%", "75%", "100%"].forEach((item) => {
-            styles.push({
-                id: "height_" + item,
-                iconHTML: "",
-                label: item,
-                click: () => {
-                    this.genClick(nodeElements, protyle, (e: HTMLElement) => {
-                        setHeight(e, parseInt(item) + "vh");
-                    });
-                }
-            });
-        });
-        styles.push({
-            id: "separator_1",
-            type: "separator"
-        });
-        const height = firstHeight.endsWith("vh") ? parseInt(firstHeight) : 0;
-        window.siyuan.menus.menu.append(new MenuItem({
-            id: "height",
-            icon: "iconHeight",
-            label: window.siyuan.languages.height,
-            submenu: styles.concat([{
-                id: "heightDrag",
-                iconHTML: "",
-                type: "readonly",
-                label: `<div style="margin: 4px 0;" aria-label="${firstHeight ? firstHeight.replace("vh", "%") : window.siyuan.languages.default}" class="b3-tooltips b3-tooltips__n"><input style="box-sizing: border-box" value="${height}" class="b3-slider fn__block" max="100" min="1" step="1" type="range"></div>`,
-                bind: (element) => {
-                    rangeElement = element.querySelector("input");
-                    rangeElement.addEventListener("input", () => {
-                        nodeElements.forEach((e: HTMLElement) => {
-                            setHeight(e, rangeElement.value + "vh");
-                        });
-                        rangeElement.parentElement.setAttribute("aria-label", `${rangeElement.value}%`);
-                    });
-                    this.updateNodeElements(nodeElements, protyle, rangeElement);
-                }
-            }, {
-                id: "separator_2",
-                type: "separator"
-            }, {
-                id: "default",
-                iconHTML: "",
-                label: window.siyuan.languages.default,
-                click: () => {
-                    this.genClick(nodeElements, protyle, (e: HTMLElement) => {
-                        setHeight(e, "");
-                    });
-                }
-            }]),
-        }).element);
+            return;
+        }
+        if (nodeElements.some(item => !getBlockHeightTarget(item as HTMLElement))) {
+            return;
+        }
+        const first = nodeElements[0] as HTMLElement;
+        const target = getBlockHeightTarget(first);
+        const height = target.element.style[target.property] ||
+            (["NodeIFrame", "NodeWidget"].includes(first.dataset.type) ? first.querySelector("iframe")?.style.height || "" : "");
+        const menu = createBlockHeightMenu(height,
+            value => nodeElements.forEach((item: HTMLElement) => setBlockHeight(item, value)),
+            value => this.genClick(nodeElements, protyle, item => setBlockHeight(item, value)),
+            input => this.updateNodeElements(nodeElements, protyle, input));
+        window.siyuan.menus.menu.append(new MenuItem(menu).element);
     }
 
     private appendAddToDatabaseMenu(protyle: IProtyle, nodeElement: Element) {
@@ -4117,7 +4014,6 @@ data-type="fold"${viewOccurrenceID ? ` data-view-occurrence-id="${encodeURICompo
     }
 }
 
-// 将选中的块以区块引用形式追加到智能体会话发送框末尾，等价于拖拽块到发送框或在框内搜索选块。
 export const addBlockToAgent = async (blockIds: string[]) => {
     const ids = blockIds.filter(Boolean);
     if (ids.length === 0) {
@@ -4139,5 +4035,5 @@ export const addBlockToAgent = async (blockIds: string[]) => {
     }));
     const {openEditorAgent} = await import("../../ai/editorAgent");
     const chat = await openEditorAgent(window.siyuan.ws.app);
-    chat?.insertBlockMentions(mentions);
+    await chat?.insertBlockMentions(mentions);
 };

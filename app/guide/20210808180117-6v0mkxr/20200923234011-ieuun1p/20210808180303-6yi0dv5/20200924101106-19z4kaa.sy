@@ -6,7 +6,7 @@
 		"id": "20200924101106-19z4kaa",
 		"title": "What is a Content Block",
 		"type": "doc",
-		"updated": "20261024163828"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210118101709-5a7bzl0",
-				"updated": "20261024160716"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -29,34 +29,16 @@
 			]
 		},
 		{
-			"ID": "20210118101709-9lqij9d",
+			"ID": "20261128142011-5nyyoye",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20210118101709-9lqij9d",
-				"updated": "20261024160716"
+				"id": "20261128142011-5nyyoye",
+				"updated": "20261128142011"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "A content block is a unit of content that you can edit, reference, and organize independently in SiYuan. Each block has an automatically generated, globally unique ID, such as "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "20200825000000-a1b2c3d"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". It consists of a 14-digit timestamp ("
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "YYYYMMDDHHMMSS"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "), a hyphen, and seven random lowercase letters or digits."
+					"Data": "A paragraph is a content block: you can move it, set its attributes, or reference it from another note. A document contains multiple blocks and can itself be referenced. Start with paragraphs, headings, and lists; you do not need to memorize the block ID format."
 				}
 			]
 		},
@@ -66,7 +48,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091535-aqraylz",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -84,12 +66,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104091535-6ark8fi",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Paragraphs are the most common block type and hold the body of your text. Each paragraph is a separate block that you can move, assign attributes to, or reference from elsewhere."
+					"Data": "When writing body text, starting a new paragraph creates a paragraph block. In meeting notes, for example, you can give each topic its own paragraph."
 				}
 			]
 		},
@@ -98,12 +80,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104091535-vhbubwx",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Headings, lists, tables, and blockquotes express different structures. Headings divide content into sections, unordered lists group related items, and ordered lists present steps or a sequence. Choosing a suitable type makes both the layout and the meaning clearer."
+					"Data": "Use headings for sections, bullet lists for related points, and numbered lists for steps. Use a table to compare values or a blockquote to set off a quotation."
 				}
 			]
 		},
@@ -138,7 +120,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091535-sbufc1h",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -156,12 +138,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104091535-2ybzqz1",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "A document is made up of content blocks. Types that can contain other blocks, such as lists and blockquotes, are called container blocks."
+					"Data": "A container block holds other blocks. For example, a blockquote can hold several quoted paragraphs, and a list holds list items."
 				}
 			]
 		},
@@ -196,7 +178,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210118104710-tmyyac4",
-				"updated": "20261024163828"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -282,71 +264,11 @@
 			]
 		},
 		{
-			"ID": "20210118104710-b71o7og",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210118104710-b71o7og",
-				"updated": "20261024163828"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "You can use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20201117112518-dott91x",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Embed content blocks"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to search and summarize the naming and memo, such as listing the content blocks that contain the keyword "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "short"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " in the memo:"
-				}
-			]
-		},
-		{
-			"ID": "20210118104710-ymm678p",
-			"Type": "NodeBlockQueryEmbed",
-			"Data": "{{SELECT * FROM blocks WHERE memo LIKE '%short%'}}\n",
-			"Properties": {
-				"id": "20210118104710-ymm678p"
-			},
-			"Children": [
-				{
-					"Type": "NodeOpenBrace"
-				},
-				{
-					"Type": "NodeOpenBrace"
-				},
-				{
-					"Type": "NodeBlockQueryEmbedScript",
-					"Data": "SELECT * FROM blocks WHERE memo LIKE '%short%'"
-				},
-				{
-					"Type": "NodeCloseBrace"
-				},
-				{
-					"Type": "NodeCloseBrace"
-				}
-			]
-		},
-		{
 			"ID": "20230419153621-jw11s0z",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230419153621-jw11s0z",
-				"updated": "20230419153625"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -370,7 +292,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230419153621-c80sc5z",
-				"updated": "20261024160716"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -465,6 +387,113 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261128142011-xfcrjzb",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142011-xfcrjzb",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Block ID and query reference"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20210118101709-9lqij9d",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20210118101709-9lqij9d",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A content block is a unit of content that you can edit, reference, and organize independently in SiYuan. Each block has an automatically generated, globally unique ID, such as "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "20200825000000-a1b2c3d"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". It consists of a 14-digit timestamp ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "YYYYMMDDHHMMSS"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "), a hyphen, and seven random lowercase letters or digits."
+				}
+			]
+		},
+		{
+			"ID": "20210118104710-b71o7og",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20210118104710-b71o7og",
+				"updated": "20261024163828"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "You can use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20201117112518-dott91x",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Embed content blocks"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to search and summarize the naming and memo, such as listing the content blocks that contain the keyword "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "short"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the memo:"
+				}
+			]
+		},
+		{
+			"ID": "20210118104710-ymm678p",
+			"Type": "NodeBlockQueryEmbed",
+			"Data": "{{SELECT * FROM blocks WHERE memo LIKE '%short%'}}\n",
+			"Properties": {
+				"id": "20210118104710-ymm678p"
+			},
+			"Children": [
+				{
+					"Type": "NodeOpenBrace"
+				},
+				{
+					"Type": "NodeOpenBrace"
+				},
+				{
+					"Type": "NodeBlockQueryEmbedScript",
+					"Data": "SELECT * FROM blocks WHERE memo LIKE '%short%'"
+				},
+				{
+					"Type": "NodeCloseBrace"
+				},
+				{
+					"Type": "NodeCloseBrace"
 				}
 			]
 		}

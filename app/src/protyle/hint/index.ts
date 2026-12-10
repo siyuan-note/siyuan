@@ -21,6 +21,7 @@ import {focusByRange, getSelectionOffset} from "../util/selectionOffsets";
 import {genHintItemHTML, hintEmbed, hintRef, hintSlash, hintTag} from "./extend";
 import {searchRef} from "./searchRef";
 import {getSlashEntryKey, TSlashMenuItem} from "./slashMenu";
+import {FLASHCARD_SLASH_TYPES} from "../../card/flashcardV2AuthoringTypes";
 import {getFrequentSlashItems, recordSlashExecution} from "./frequentSlashStorage";
 import {escapeAttr} from "../../util/escape";
 import {createDailyNoteReference} from "./dailyNote";
@@ -77,7 +78,8 @@ import {genIconHTML} from "../render/util";
 import {updateAttrViewCellAnimation} from "../render/av/action";
 import {getAVBindingCell, getAVBindingOperations} from "../render/av/binding";
 import {bindCreatedAVDocument} from "../render/av/bindCreatedDocument";
-import {isRangeInEditor} from "../../util/newFileSelection";
+import {focusBlockReference} from "../../util/blockReferenceFocus";
+import {createNewFileSelectionContext, isNewFileSelectionValid, isRangeInEditor} from "../../util/newFileSelection";
 import {genCellValueByElement} from "../render/av/cell";
 import {getAVBindingCandidateSubtype} from "../render/av/cellValue";
 import {setFold} from "../util/blockFold";
@@ -1372,22 +1374,30 @@ ${genHintItemHTML(item)}
             const prefix = choosePath ? "((newFileAtPath " : "((newFile ";
             const fileNames = value.substring(prefix.length + 1, value.length - 4).split(`"${Constants.ZWSP}'`);
             const realFileName = fileNames.length === 1 ? fileNames[0] : fileNames[1];
-            const insertRef = (id: string, insertRange: Range) => {
+            const context = createNewFileSelectionContext(protyle, range, undoContext);
+            if (!context) {
+                return;
+            }
+            const insertRef = (id: string) => {
+                if (!isNewFileSelectionValid(protyle, context)) {
+                    return;
+                }
                 // https://github.com/siyuan-note/siyuan/issues/10133
-                protyle.toolbar.range = insertRange;
+                protyle.toolbar.range = context.range;
                 const refElement = protyle.toolbar.setInlineMark(protyle, "block-ref", "range", {
                     type: "id",
                     color: `${id}${Constants.ZWSP}${refIsS ? "s" : "d"}${Constants.ZWSP}${getBlockRefAnchorText(refIsS ? fileNames[0] : realFileName)}`
-                }, true, undoContext);
-                if (refElement[0]) {
+                }, false, undoContext);
+                if (refElement?.[0]?.lastChild) {
                     protyle.toolbar.range.setEnd(refElement[0].lastChild, refElement[0].lastChild.textContent.length);
+                    protyle.toolbar.range.collapse(false);
+                    focusBlockReference(protyle, protyle.toolbar.range);
                 }
-                protyle.toolbar.range.collapse(false);
             };
             if (choosePath) {
                 newFileByRefHintAtPath(protyle, realFileName, range, insertRef);
             } else {
-                newFileByRefHint(protyle, realFileName, (id) => insertRef(id, range));
+                newFileByRefHint(protyle, realFileName, insertRef);
             }
             return;
         }
@@ -1421,11 +1431,12 @@ ${genHintItemHTML(item)}
             const refElement = protyle.toolbar.setInlineMark(protyle, "block-ref", "range", {
                 type: "id",
                 color: `${tempElement.getAttribute("data-id")}${Constants.ZWSP}${tempElement.getAttribute("data-subtype")}${Constants.ZWSP}${tempElement.textContent}`
-            }, true, undoContext);
-            if (refElement[0]) {
+            }, false, undoContext);
+            if (refElement?.[0]?.lastChild) {
                 protyle.toolbar.range.setEnd(refElement[0].lastChild, refElement[0].lastChild.textContent.length);
+                protyle.toolbar.range.collapse(false);
+                focusBlockReference(protyle, protyle.toolbar.range);
             }
-            protyle.toolbar.range.collapse(false);
             return;
         } else if (this.splitChar === ":") {
             addEmoji(value);
@@ -1443,6 +1454,26 @@ ${genHintItemHTML(item)}
             blockRender(protyle, protyle.wysiwyg.element);
             return;
         } else if (this.splitChar === "/" || this.splitChar === "、") {
+            const cardMode = value.startsWith("flashcard:") ?
+                FLASHCARD_SLASH_TYPES.find(item => value === "flashcard:" + item.mode)?.mode : undefined;
+            if (cardMode) {
+                const savedRange = range.cloneRange();
+                const currentHTML = nodeElement.outerHTML;
+                if (cardMode === "imageOcclusion") {
+                    void import("../../card/flashcardV2ImageUpload").then(({openFlashcardV2ImageUpload}) => {
+                        if (nodeElement.isConnected && nodeElement.outerHTML === currentHTML) {
+                            openFlashcardV2ImageUpload(protyle, nodeElement, savedRange);
+                        }
+                    });
+                } else {
+                    void import("../../card/flashcardV2Authoring").then(({runFlashcardSlashCommand}) => {
+                        if (nodeElement.isConnected && nodeElement.outerHTML === currentHTML) {
+                            runFlashcardSlashCommand(protyle, nodeElement, savedRange, cardMode);
+                        }
+                    });
+                }
+                return;
+            }
             if (slashEntryKey && value !== Constants.ZWSP + 3) {
                 recordSlashExecution(slashEntryKey);
             }

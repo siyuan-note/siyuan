@@ -6,7 +6,7 @@
 		"id": "20260804171004-aiagt03",
 		"title": "AI Agent",
 		"type": "doc",
-		"updated": "20261115103438"
+		"updated": "20261203225327"
 	},
 	"Children": [
 		{
@@ -39,12 +39,193 @@
 			]
 		},
 		{
+			"ID": "20260804170112-w9zbdxl",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804170112-w9zbdxl",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Note"
+				}
+			]
+		},
+		{
+			"ID": "20260804170113-5l896il",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20260804170113-5l896il",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"ID": "20260804170114-22zfdnd",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170114-22zfdnd",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170115-wf1ytsf",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170115-wf1ytsf",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "The agent is unavailable in Publish Service and read-only mode"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170116-qlvpohs",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170116-qlvpohs",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170117-o7bxiri",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170117-o7bxiri",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "The model must correctly support tool calling; tool calling, reasoning, and image understanding vary between models"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170118-zyjcbh5",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170118-zyjcbh5",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170119-i8htajw",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170119-i8htajw",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Document or image data may be sent to API providers or external MCP services and may incur charges"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170120-in91thh",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170120-in91thh",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170121-24ajw75",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170121-24ajw75",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "The agent may misunderstand requests or generate inaccurate content; review confirmation cards before important changes and verify the results afterward"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170122-mc89cix",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170122-mc89cix",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170123-hngsqb6",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170123-hngsqb6",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Do not expose unnecessary passwords or API keys in messages, skills, or MCP configuration"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"ID": "20260804170025-2kdbnc8",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170025-2kdbnc8",
-				"updated": "20261024164212"
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
@@ -122,202 +303,12 @@
 			]
 		},
 		{
-			"ID": "20260804180002-imgen01",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804180002-imgen01",
-				"updated": "20260804180002"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The agent can analyze images in documents; image understanding depends on the current model. To generate images, configure a model that supports image output in "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Artificial Intelligence"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Image Generation"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". If you use MiniMax-H3-Image or MiniMax-H3-Image-Highspeed with MiniMax’s official API, set the image generation timeout to 600 seconds as MiniMax recommends."
-				}
-			]
-		},
-		{
-			"ID": "20260926163337-6d5c7t2",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260926163337-6d5c7t2",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Custom instructions"
-				}
-			]
-		},
-		{
-			"ID": "20260926163337-o09flio",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260926163337-o09flio",
-				"updated": "20260926163337"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Edit persistent preferences in "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Artificial Intelligence"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Agent"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Custom instructions"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", such as writing style, citation habits, and note organization rules. Desktop and mobile use the same workspace instructions."
-				}
-			]
-		},
-		{
-			"ID": "20260926163337-lzrrvoq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260926163337-lzrrvoq",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Instructions are stored in data/storage/ai/AGENTS.md inside the workspace as UTF-8 text, up to 32 KiB. The file syncs with the workspace when data sync is enabled and no sync ignore rule excludes it. You can also edit the file directly with a text editor."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-vhlrtdj",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-vhlrtdj",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "A missing or empty file adds no custom instructions. The old data/ai/AGENTS.md remains readable and moves to the new location when you save in settings. Update any sync ignore rules for the old path before saving."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-kjec0ei",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-kjec0ei",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "If both files exist with different contents, merge them into the new file and remove the old file before continuing."
-				}
-			]
-		},
-		{
-			"ID": "20260926163337-5cpn50j",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260926163337-5cpn50j",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Saved changes take effect on the next conversation turn. Tool calls and context compaction in an ongoing turn keep the snapshot read at the start of that turn. Instructions count toward the model context."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-4h9t814",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-4h9t814",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Your current message can override general preferences, but instructions cannot bypass tool permissions, approvals, or access controls. Notebook and document inheritance are not supported, and notes or attachments with the same name are not loaded automatically."
-				}
-			]
-		},
-		{
-			"ID": "20260926163337-7q90dky",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260926163337-7q90dky",
-				"updated": "20260926163337"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Read failures, invalid encoding, or oversized content display an error and stop the turn without overwriting or truncating the original file. If another window or sync changes the file before you save, copy your unsaved edits, reopen the editor, and merge the changes before saving."
-				}
-			]
-		},
-		{
 			"ID": "20260804170027-iffmsq0",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170027-iffmsq0",
-				"updated": "20261115062149"
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
@@ -374,12 +365,41 @@
 			]
 		},
 		{
+			"ID": "20261128151227-ahmbg9x",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151227-ahmbg9x",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Complete a first summary"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128151227-s6j4yi9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128151227-s6j4yi9",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Open an ordinary note, use [[ in the input to reference a passage, and send: “Summarize this in three points. Reply in the conversation without changing the note.” Compare the reply with the source and click the reference to check its origin. To write the result back, specify the target document and location, then review the confirmation card and the saved content."
+				}
+			]
+		},
+		{
 			"ID": "20260804170030-erx2voe",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804170030-erx2voe",
-				"updated": "20260804180000"
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
@@ -410,7 +430,7 @@
 			},
 			"Properties": {
 				"id": "20260804170032-9kyaxol",
-				"updated": "20260804180000"
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
@@ -427,7 +447,7 @@
 					},
 					"Properties": {
 						"id": "20260804170033-k16ss3h",
-						"updated": "20260804180000"
+						"updated": "20261128151248"
 					},
 					"Children": [
 						{
@@ -435,12 +455,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260804170034-czfr9ay",
-								"updated": "20260804180000"
+								"updated": "20261128151227"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Drag blocks from a document into the agent input to insert block references"
+									"Data": "Drag blocks from a document into the agent input to insert block references."
 								}
 							]
 						}
@@ -538,7 +558,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804170039-x813t3f",
-				"updated": "20261115103438"
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
@@ -593,211 +613,12 @@
 			]
 		},
 		{
-			"ID": "20261122191701-0o75l48",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122191701-0o75l48",
-				"updated": "20261122191701"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Select text in a note and choose Quote in Agent Chat. On desktop, the first quote from an editor opens the floating Agent Chat panel. If the panel is hidden when you add another quote, a brief notification shows the total number of quotes in the draft. A note excerpt includes the starting and ending block IDs and selection offsets. To quote a chat message, use its quote button. To quote a passage, release the mouse button or lift your finger after selecting it, then choose Quote text next to the selection. Quotes appear inline with your instructions. You can add several, remove them individually, and click a sent quote to return to its source."
-				}
-			]
-		},
-		{
-			"ID": "20261122191702-d2ctxp8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122191702-d2ctxp8",
-				"updated": "20261122191702"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Choose Quick phrases beside the input to send a phrase with the current draft. Agent Chat and AI Edit share custom actions. Use Manage to add, edit, or delete them. In a template, {{input}} stands for the draft."
-				}
-			]
-		},
-		{
-			"ID": "20261115062149-v84vob9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261115062149-v84vob9",
-				"updated": "20261115062149"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "On desktop and mobile, you can keep composing while a local session runs. Sending at this time queues a snapshot of the message and its references; review the queue above the input and cancel individual messages there. Messages send in order after a normal response ends, using the current model and approval settings. Stopping, an error, or switching sessions pauses the queue; return to that session and use the queue's send button to continue. Queued messages stay only in the current frontend's memory and are lost on refresh or exit. A session running in another instance allows drafting but does not accept queued messages here."
-				}
-			]
-		},
-		{
-			"ID": "20261115062149-nb4deva",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261115062149-nb4deva",
-				"updated": "20261115062149"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "When the app loses focus or is hidden, pending approvals, unanswered questions, and normally completed replies can trigger system notifications. Delivery depends on the client and system notification permissions. Locking the screen or losing the connection does not guarantee that a task will continue."
-				}
-			]
-		},
-		{
-			"ID": "20261115103438-l8lubnb",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261115103438-l8lubnb",
-				"updated": "20261115103438"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "On Windows desktop, while SiYuan is running, clicking a pending-confirmation notification restores its original workspace window, opens the corresponding agent session, and highlights the approval or question card. Clicking only navigates; it never sends a draft or approves an operation. Drafts and unfinished message edits are kept when switching away and restored when you return. If an image is still uploading, navigation waits for it to finish. Handled, expired, or missing targets display a notice and do not regain approval controls. This does not support starting an exited app or notification navigation in mobile clients or browsers."
-				}
-			]
-		},
-		{
-			"ID": "20261111083018-c643006",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261111083018-c643006",
-				"updated": "20261111084137"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Within the current conversation turn, the agent checks repeated calls involving eligible built-in reads, as well as calls that fail or return empty results, using a window of the 10 most recent eligible calls. When the same tool with the same arguments returns the same result 3 times, the model is prompted to change strategy; at 5 occurrences, tool use stops. A changed result for the same target resets that target’s count; successful writes or user interaction reset the observation window. This protection covers a limited range of repeated calls and cannot detect every lack of progress."
-				}
-			]
-		},
-		{
-			"ID": "20261111083018-6202b92",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261111083018-6202b92",
-				"updated": "20261111083018"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "After the tool call round limit is reached or repeated calls cause a stop, if the model provides no valid text reply, the system displays and saves an explicit interruption notice stating that the task may still be incomplete. Stopping tool use does not mean the task is complete and does not undo completed actions."
-				}
-			]
-		},
-		{
-			"ID": "20261122115000-5j2n0xw",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122115000-5j2n0xw",
-				"updated": "20261122115000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In the Android app, tap Insert image below the input to open the system photo picker when available. Tap Choose image from files next to it to browse folders. Both options let you select multiple PNG, JPEG, GIF, or WebP images."
-				}
-			]
-		},
-		{
-			"ID": "20261022182404-71cve53",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022182404-71cve53",
-				"updated": "20261027140312"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The input grows automatically as you add text and images, then scrolls when it reaches the height available in the panel. On desktop, hover over the input to reveal the small handle at the top; it remains visible on touch screens."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-w2e9juj",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-w2e9juj",
-				"updated": "20261027140312"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Drag the handle upward or downward to set a fixed height for the current message, even when the input is empty. The minimum height fits a complete line of text, and the maximum depends on the available panel space. Sending a message returns the cleared input to its initial height and restores automatic sizing for the next message. Double-click the handle to restore automatic sizing while composing. Space above and below the content makes the first and last lines easier to inspect."
-				}
-			]
-		},
-		{
-			"ID": "20261022182404-jbp15g8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022182404-jbp15g8",
-				"updated": "20261024153700"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "With the height handle focused, press "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "↑"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " or "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "↓"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to increase or decrease the height, "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Home"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " for the minimum, or "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "End"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " for the maximum available height. Press "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Esc"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " during a drag to cancel it."
-				}
-			]
-		},
-		{
 			"ID": "20260804170041-m6wpz84",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804170041-m6wpz84",
-				"updated": "20261024164212"
+				"updated": "20261202180048"
 			},
 			"Children": [
 				{
@@ -811,12 +632,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170042-d73n5cg",
-				"updated": "20261024164212"
+				"updated": "20261202180048"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Local-only reads and searches usually run immediately. Operations that create, modify, move, delete or import data, or send network requests, display confirmation cards according to capability settings. The cards identify possible local writes, data egress and external charges. Online search, web fetching, the cloud inbox and online Bazaar queries send requests externally; direct web fetching and HTTP requests may also save downloads in the workspace. A cost flag means a paid service may be involved, not that every call necessarily incurs a charge. Downloading on-demand assets or preparing a snapshot before a write may also contact the sync provider and write local resources. If local writes, data egress or charges are added after confirmation, the call is stopped and must be confirmed again with the current configuration."
+					"Data": "Local-only reads and searches usually run immediately. Operations that create, modify, move, delete or import data, or send network requests, display confirmation cards according to capability settings. The cards identify possible local writes, data egress and external charges. Check the action and its parameters first. Expand the raw parameters to inspect the full JSON. Click a block ID to open the corresponding block. Online search, web fetching, the cloud inbox and online Bazaar queries send requests externally; direct web fetching and HTTP requests may also save downloads in the workspace. A cost flag means a paid service may be involved, not that every call necessarily incurs a charge. Downloading on-demand assets or preparing a snapshot before a write may also contact the sync provider and write local resources. If local writes, data egress or charges are added after confirmation, the call is stopped and must be confirmed again with the current configuration."
 				}
 			]
 		},
@@ -862,7 +683,64 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", confirm that the task scope and tools are trusted: ordinary writes will no longer be confirmed individually, while the forced confirmations above remain in effect."
+					"Data": ", confirm that the task scope and tools are trusted: ordinary writes will no longer be confirmed individually, while the forced confirmations above remain in effect. New sessions begin with the last mode selected in the approval menu next to the input. Permission granted from an approval card applies only to the current session."
+				}
+			]
+		},
+		{
+			"ID": "20260804170109-sbl6g5j",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804170109-sbl6g5j",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Data snapshots and rollback"
+				}
+			]
+		},
+		{
+			"ID": "20260804170110-f3ewu2w",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170110-f3ewu2w",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Before the first write to workspace data in a task turn, the agent automatically creates a data snapshot, with at most one snapshot per turn. Initialize a local data repository key before requesting workspace writes; no cloud account is required. Without a key, the agent reports this prerequisite before requesting write confirmation, and read operations remain available. If the automatic snapshot fails, the write is blocked. Select Restore draft on the error card to bring the original message, references, and attachments back to the input for review before sending. If the result is not acceptable, use the rollback action on the snapshot notice in the session."
+				}
+			]
+		},
+		{
+			"ID": "20260804170111-loi92zi",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170111-loi92zi",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The snapshot covers workspace data, but not changes made to external systems by external MCP services or plugins. Regenerating an answer, stopping a task, or deleting a session also does not automatically undo completed write operations."
+				}
+			]
+		},
+		{
+			"ID": "20261128151227-0tg97eo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128151227-0tg97eo",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For document or database changes, identify the target, location, and content to preserve, and ask the agent to read the existing content first. Open the target afterward to check the result. If an addition has an unknown outcome, check whether it was saved before retrying to avoid duplicates. The key and snapshot prerequisites above apply to the first write; external-system changes are outside that snapshot."
 				}
 			]
 		},
@@ -953,12 +831,278 @@
 			]
 		},
 		{
+			"ID": "20260804170057-8amo72d",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804170057-8amo72d",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Examples"
+				}
+			]
+		},
+		{
+			"ID": "20260804170058-j5x2ifw",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20260804170058-j5x2ifw",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"ID": "20260804170059-3y3lb5z",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170059-3y3lb5z",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170100-bj6cr8i",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170100-bj6cr8i",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Search recent meeting notes, summarize the action items, and write them to the specified project document"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170101-miajwkl",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170101-miajwkl",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170102-q3nbeyq",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170102-q3nbeyq",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Create a structured summary from the selected blocks while preserving the key conclusions"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170103-61f1wna",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170103-61f1wna",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170104-vjgg5qe",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170104-vjgg5qe",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Create today's daily note and add three tasks for today"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170105-t9vxrzb",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170105-t9vxrzb",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170106-657jrfr",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170106-657jrfr",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Review the images in the current document and write a short description for each one"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170107-7eio0wk",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170107-7eio0wk",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170108-8j31k9r",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170108-8j31k9r",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Check the current document using my writing-guidelines skill and list the required changes"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261010113646-aewwqju",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261010113646-aewwqju",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "SQL queries, search and dynamic embeds"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261010113646-f4xjowe",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261010113646-f4xjowe",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Ask the agent to query notes by block type, inline formatting, ancestry or combined conditions, and summarize the results."
+				}
+			]
+		},
+		{
+			"ID": "20261010172554-3btkysw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261010172554-3btkysw",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For example: “Count the tasks updated in the past week” or “Find unfinished task items in the project documents.”"
+				}
+			]
+		},
+		{
+			"ID": "20261010172554-6q4hhil",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261010172554-6q4hhil",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Ask to show results in the search window to inspect and locate them, or create a dynamic SQL embed to keep displaying matching blocks in a document. Statistical results can be used in an answer but cannot be displayed directly as embedded blocks."
+				}
+			]
+		},
+		{
+			"ID": "20261010172554-kw579hi",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261010172554-kw579hi",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "When changing an existing embed, describe the query changes and ask to keep the existing block and display settings."
+				}
+			]
+		},
+		{
+			"ID": "20261010173100-8r4pamm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261010173100-8r4pamm",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Unlock an encrypted notebook before querying it and specify which notebook to use. Its embeds can query only content in that notebook."
+				}
+			]
+		},
+		{
 			"ID": "20260804170050-oqdi4d2",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170050-oqdi4d2",
-				"updated": "20261102182306"
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
@@ -1096,274 +1240,17 @@
 			]
 		},
 		{
-			"ID": "20261102182306-o2wjkat",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261102182306-o2wjkat",
-				"updated": "20261102182306"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Installing external skills"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261102182306-5s5zhgw",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261102182306-5s5zhgw",
-				"updated": "20261102182306"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "owner/repo"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "npx skills add owner/repo -g"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", and repository URLs such as "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "https://github.com/owner/repo"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " install from the whole repository. SiYuan tries "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "main"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", then "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "master"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " if the download fails. The command form only extracts the repository name: it does not execute the command or apply filters such as "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--skill"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
-			"ID": "20261102182306-kd6xeav",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261102182306-kd6xeav",
-				"updated": "20261102182306"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "A branch-level tree URL such as "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "https://github.com/owner/repo/tree/dev"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " installs repository skills at that reference. A subdirectory tree URL such as "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "https://github.com/owner/repo/tree/main/skills/example"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " installs only skills within that directory: one for a single-skill directory, or the skills within a collection. Branch names containing "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "/"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " are supported; resolution prefers the longest valid reference prefix and also supports tags and commit references. A missing directory or a directory without skills produces an error instead of installing the whole repository."
-				}
-			]
-		},
-		{
-			"ID": "20261102182306-r8b3o09",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261102182306-r8b3o09",
-				"updated": "20261102182306"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Repository archives and release ZIP URLs such as "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "https://github.com/owner/repo/releases/download/v1.0/skills.zip"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " are extracted and searched recursively for skill directories containing "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "SKILL.md"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". A collection can install multiple skills at once. Once a skill directory is found, its contents are not searched for additional skills; the directory and its supporting resources are copied together. Downloads are limited to 10 MB; subdirectory tree installation still downloads the repository archive."
-				}
-			]
-		},
-		{
-			"ID": "20261102182306-9i2vl41",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261102182306-9i2vl41",
-				"updated": "20261102182306"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "A blob URL such as "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "https://github.com/owner/repo/blob/main/skills/example/SKILL.md"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " or a raw URL such as "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "https://raw.githubusercontent.com/owner/repo/main/skills/example/SKILL.md"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " installs only that "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "SKILL.md"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", without supporting scripts or references. Single-file installation requires "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "name"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " in Front Matter. Use the skill directory tree URL or a ZIP when supporting resources are needed."
-				}
-			]
-		},
-		{
-			"ID": "20261102182306-seehzv8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261102182306-seehzv8",
-				"updated": "20261102182306"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Installation writes to the workspace skill directory by skill name. ZIP installation replaces the entire directory of an existing skill with the same name. A blob/raw single-file installation overwrites only its "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "SKILL.md"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", preserving other existing files. Back up local changes before reinstalling."
-				},
-				{
-					"Type": "NodeText",
-					"Data": " The installer stores installation records outside skill directories in data/storage/ai/agent/skills.json. The skill list reports the sanitized source URL, resolved repository reference and subdirectory when available, a full commit SHA only when known, installation time, SiYuan version, and a deterministic SHA-256 snapshot of all regular files and their relative paths. The digest describes the directory immediately after installation, not its current integrity or trustworthiness. For a single-file installation, sourceScope is manifest-only: the URL identifies only SKILL.md, while the digest also includes retained resources whose origin is not established by this installation. ZIP installation uses directory scope. Records follow skill directory renames and are removed on deletion; older or manually created skills without records show unknown. An interrupted replacement may leave the source unknown rather than retain an incorrect binding. Copy the entire workspace, including this record file, when migrating. These records do not enable, update, or approve a skill automatically."
-				}
-			]
-		},
-		{
-			"ID": "20261102182306-545dgka",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261102182306-545dgka",
-				"updated": "20261102182306"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "There is currently no command to check for skill updates. Compare versions with the upstream source yourself, then reinstall when appropriate."
-				}
-			]
-		},
-		{
 			"ID": "20260804170054-1c4wqjk",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170054-1c4wqjk",
-				"updated": "20261102193434"
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "MCP services"
-				}
-			]
-		},
-		{
-			"ID": "20261026182137-wjxw9c7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261026182137-wjxw9c7",
-				"updated": "20261102193434"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "External MCP tools load on demand. The agent initially receives only a service list and loads a service's tool definitions when needed; those tools become available in the next model request. You can name the service you want to use in your message. Loading lasts only for the current user request and its tool rounds; the next user message starts unloaded. Multiple services can be loaded without a fixed count limit, and the model can unload services it no longer needs to save context. Disabled tools stay unavailable and execution approval policies still apply. Disable the built-in mcp tool in agent capability settings to send all external tool definitions again; re-enable it to restore on-demand loading. Use the exact service ID, rather than its display name, when calling the mcp discovery tool. Calling it with action=list and no server lists available service IDs; failure messages distinguish a service name, an unknown ID, a disabled service, connection or tool availability issues, and capability policy restrictions."
 				}
 			]
 		},
@@ -1635,87 +1522,807 @@
 			]
 		},
 		{
-			"ID": "20261010113646-aewwqju",
+			"ID": "20261008115720-pkk1ilo",
 			"Type": "NodeHeading",
+			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20261010113646-aewwqju",
-				"updated": "20261012014859"
+				"id": "20261008115720-pkk1ilo",
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SQL queries, search and dynamic embeds"
+					"Data": "CSS/JS snippets"
+				}
+			]
+		},
+		{
+			"ID": "20261008115720-m2rknxh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261008115720-m2rknxh",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Ask the AI agent to list, read, create, update, enable, disable, or delete CSS/JS snippets. For example: “Create a disabled CSS snippet that increases the interface font size so I can review it.”"
+				}
+			]
+		},
+		{
+			"ID": "20261008115720-p1ri8ae",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261008115720-p1ri8ae",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Every snippet change requires confirmation, even when session-wide or automatic approval is enabled. Review the proposed code and the current snippet shown in the confirmation card. New snippets are disabled and excluded from publishing by default. The agent preserves the global CSS/JS switches and existing publishing settings."
+				}
+			]
+		},
+		{
+			"ID": "20261008115720-7g8jtun",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261008115720-7g8jtun",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Enabling JavaScript or updating an enabled JavaScript snippet can execute code in connected windows. Disabling or deleting a snippet does not undo code that has already run; restarting the frontend may be necessary. If a snippet changes while you are reviewing it, the operation is rejected and the agent must read it again before requesting confirmation."
+				}
+			]
+		},
+		{
+			"ID": "20261008125238-rndmbrz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261008125238-rndmbrz",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "You can search snippet names and code, rename snippets, or request changes to part of a snippet. If snippets change while the management dialog is open, saving is rejected and your draft is retained; copy your edits, reopen the dialog, and merge them with the latest snippets."
+				}
+			]
+		},
+		{
+			"ID": "20261128151227-14y965o",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151227-14y965o",
+				"updated": "20261203225327"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Reference and advanced settings"
 				}
 			],
 			"HeadingLevel": 2
 		},
 		{
-			"ID": "20261010113646-f4xjowe",
-			"Type": "NodeParagraph",
+			"ID": "20260926163337-6d5c7t2",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
 			"Properties": {
-				"id": "20261010113646-f4xjowe",
-				"updated": "20261012014859"
+				"id": "20260926163337-6d5c7t2",
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Ask the agent to query notes by block type, inline formatting, ancestry or combined conditions, and summarize the results."
+					"Data": "Custom instructions"
 				}
 			]
 		},
 		{
-			"ID": "20261010172554-3btkysw",
+			"ID": "20260926163337-o09flio",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261010172554-3btkysw",
-				"updated": "20261012014859"
+				"id": "20260926163337-o09flio",
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "For example: “Count the tasks updated in the past week” or “Find unfinished task items in the project documents.”"
+					"Data": "Edit persistent preferences in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Artificial Intelligence"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Agent"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Custom instructions"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", such as writing style, citation habits, and note organization rules. Desktop and mobile use the same workspace instructions."
 				}
 			]
 		},
 		{
-			"ID": "20261010172554-6q4hhil",
+			"ID": "20260926163337-lzrrvoq",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261010172554-6q4hhil",
-				"updated": "20261012014859"
+				"id": "20260926163337-lzrrvoq",
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Ask to show results in the search window to inspect and locate them, or create a dynamic SQL embed to keep displaying matching blocks in a document. Statistical results can be used in an answer but cannot be displayed directly as embedded blocks."
+					"Data": "Instructions are stored in data/storage/ai/AGENTS.md inside the workspace as UTF-8 text, up to 32 KiB. The file syncs with the workspace when data sync is enabled and no sync ignore rule excludes it. You can also edit the file directly with a text editor."
 				}
 			]
 		},
 		{
-			"ID": "20261010172554-kw579hi",
+			"ID": "20261024164212-vhlrtdj",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261010172554-kw579hi",
-				"updated": "20261012014859"
+				"id": "20261024164212-vhlrtdj",
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When changing an existing embed, describe the query changes and ask to keep the existing block and display settings."
+					"Data": "A missing or empty file adds no custom instructions. The old data/ai/AGENTS.md remains readable and moves to the new location when you save in settings. Update any sync ignore rules for the old path before saving."
 				}
 			]
 		},
 		{
-			"ID": "20261010173100-8r4pamm",
+			"ID": "20261024164212-kjec0ei",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261010173100-8r4pamm",
-				"updated": "20261012014859"
+				"id": "20261024164212-kjec0ei",
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Unlock an encrypted notebook before querying it and specify which notebook to use. Its embeds can query only content in that notebook."
+					"Data": "If both files exist with different contents, merge them into the new file and remove the old file before continuing."
+				}
+			]
+		},
+		{
+			"ID": "20260926163337-5cpn50j",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260926163337-5cpn50j",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Saved changes take effect on the next conversation turn. Tool calls and context compaction in an ongoing turn keep the snapshot read at the start of that turn. Instructions count toward the model context."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-4h9t814",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-4h9t814",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Your current message can override general preferences, but instructions cannot bypass tool permissions, approvals, or access controls. Notebook and document inheritance are not supported, and notes or attachments with the same name are not loaded automatically."
+				}
+			]
+		},
+		{
+			"ID": "20260926163337-7q90dky",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260926163337-7q90dky",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Read failures, invalid encoding, or oversized content display an error and stop the turn without overwriting or truncating the original file. If another window or sync changes the file before you save, copy your unsaved edits, reopen the editor, and merge the changes before saving."
+				}
+			]
+		},
+		{
+			"ID": "20261128151227-zx2rvza",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151227-zx2rvza",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Image input and generation"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20260804180002-imgen01",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804180002-imgen01",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The agent can analyze images in documents; image understanding depends on the current model. To generate images, configure a model that supports image output in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Artificial Intelligence"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Image Generation"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". If you use MiniMax-H3-Image or MiniMax-H3-Image-Highspeed with MiniMax’s official API, set the image generation timeout to 600 seconds as MiniMax recommends."
+				}
+			]
+		},
+		{
+			"ID": "20261122115000-5j2n0xw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122115000-5j2n0xw",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In the Android app, tap Insert image below the input to open the system photo picker when available. Tap Choose image from files next to it to browse folders. Both options let you select multiple PNG, JPEG, GIF, or WebP images."
+				}
+			]
+		},
+		{
+			"ID": "20261128151227-du54z2g",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151227-du54z2g",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Input, queue, and notification reference"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261122191701-0o75l48",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122191701-0o75l48",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Select text in a note and choose Quote in Agent Chat. On desktop, the first quote from an editor opens the floating Agent Chat panel. If the panel is hidden when you add another quote, a brief notification shows the total number of quotes in the draft. A note excerpt includes the starting and ending block IDs and selection offsets. To quote a chat message, use its quote button. To quote a passage, release the mouse button or lift your finger after selecting it, then choose Quote text next to the selection. Quotes appear inline with your instructions. You can add several, remove them individually, and click a sent quote to return to its source. Supported formatting, including strikethrough and highlighting, is sent to the agent with the quote."
+				}
+			]
+		},
+		{
+			"ID": "20261122191702-d2ctxp8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122191702-d2ctxp8",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Open Quick phrases beside the input and choose a phrase to combine it with your draft. Review the result before sending. On desktop, Ctrl-click a phrase (Command-click on macOS) to send it immediately. Agent Chat and AI Edit share custom actions. Use Manage to add, edit, or delete them. In a template, {{input}} stands for the draft."
+				}
+			]
+		},
+		{
+			"ID": "20261115062149-v84vob9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261115062149-v84vob9",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On desktop and mobile, you can keep composing while a local session runs. Sending at this time queues a snapshot of the message and its references; review the queue above the input and cancel individual messages there. Messages send in order after a normal response ends, using the current model and approval settings. Stopping, an error, or switching sessions pauses the queue; return to that session and use the queue's send button to continue. Queued messages stay only in the current frontend's memory and are lost on refresh or exit. A session running in another instance allows drafting but does not accept queued messages here."
+				}
+			]
+		},
+		{
+			"ID": "20261115062149-nb4deva",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261115062149-nb4deva",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "When the app loses focus or is hidden, pending approvals, unanswered questions, and normally completed replies can trigger system notifications. Delivery depends on the client and system notification permissions. Locking the screen or losing the connection does not guarantee that a task will continue."
+				}
+			]
+		},
+		{
+			"ID": "20261115103438-l8lubnb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261115103438-l8lubnb",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On Windows desktop, while SiYuan is running, clicking a pending-confirmation notification restores its original workspace window, opens the corresponding agent session, and highlights the approval or question card. Clicking only navigates; it never sends a draft or approves an operation. Drafts and unfinished message edits are kept when switching away and restored when you return. If an image is still uploading, navigation waits for it to finish. Handled, expired, or missing targets display a notice and do not regain approval controls. This does not support starting an exited app or notification navigation in mobile clients or browsers."
+				}
+			]
+		},
+		{
+			"ID": "20261111083018-c643006",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261111083018-c643006",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Repeated reads, failures, or empty results can trigger protection that stops tool use. This reduces some unproductive repetition but does not guarantee completion. After an interruption, check what has already been done before changing the request."
+				}
+			]
+		},
+		{
+			"ID": "20261111083018-6202b92",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261111083018-6202b92",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "After the tool call round limit is reached or repeated calls cause a stop, if the model provides no valid text reply, the system displays and saves an explicit interruption notice stating that the task may still be incomplete. Stopping tool use does not mean the task is complete and does not undo completed actions."
+				}
+			]
+		},
+		{
+			"ID": "20261022182404-71cve53",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022182404-71cve53",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The input grows with its content. Drag the top handle to set a fixed height, or double-click it to restore automatic sizing. The handle appears on hover on desktop and stays visible on touch screens."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-w2e9juj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-w2e9juj",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The next message returns to automatic sizing after sending. Available panel space limits the height."
+				}
+			]
+		},
+		{
+			"ID": "20261022182404-jbp15g8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022182404-jbp15g8",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "With the height handle focused, press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "↑"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "↓"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to increase or decrease the height, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Home"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " for the minimum, or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "End"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " for the maximum available height. Press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Esc"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " during a drag to cancel it."
+				}
+			]
+		},
+		{
+			"ID": "20261102182306-o2wjkat",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261102182306-o2wjkat",
+				"updated": "20261203225327"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Reference: installing external skills"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261102182306-5s5zhgw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102182306-5s5zhgw",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "owner/repo"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "npx skills add owner/repo -g"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", and repository URLs such as "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "https://github.com/owner/repo"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " install from the whole repository. SiYuan tries "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "main"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", then "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "master"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " if the download fails. The command form only extracts the repository name: it does not execute the command or apply filters such as "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--skill"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261102182306-kd6xeav",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102182306-kd6xeav",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A branch-level tree URL such as "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "https://github.com/owner/repo/tree/dev"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " installs repository skills at that reference. A subdirectory tree URL such as "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "https://github.com/owner/repo/tree/main/skills/example"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " installs only skills within that directory: one for a single-skill directory, or the skills within a collection. Branch names containing "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " are supported; resolution prefers the longest valid reference prefix and also supports tags and commit references. A missing directory or a directory without skills produces an error instead of installing the whole repository."
+				}
+			]
+		},
+		{
+			"ID": "20261102182306-r8b3o09",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102182306-r8b3o09",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Repository archives and release ZIP URLs such as "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "https://github.com/owner/repo/releases/download/v1.0/skills.zip"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " are extracted and searched recursively for skill directories containing "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SKILL.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". A collection can install multiple skills at once. Once a skill directory is found, its contents are not searched for additional skills; the directory and its supporting resources are copied together. Downloads are limited to 10 MB; subdirectory tree installation still downloads the repository archive."
+				}
+			]
+		},
+		{
+			"ID": "20261102182306-9i2vl41",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102182306-9i2vl41",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A blob URL such as "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "https://github.com/owner/repo/blob/main/skills/example/SKILL.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or a raw URL such as "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "https://raw.githubusercontent.com/owner/repo/main/skills/example/SKILL.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " installs only that "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SKILL.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", without supporting scripts or references. Single-file installation requires "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "name"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in Front Matter. Use the skill directory tree URL or a ZIP when supporting resources are needed."
+				}
+			]
+		},
+		{
+			"ID": "20261102182306-seehzv8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102182306-seehzv8",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Back up local changes before reinstalling: ZIP installation replaces the entire same-named skill directory, while blob/raw installation overwrites only SKILL.md and keeps other files. Source and digest records describe installation-time content, not current integrity or trust. A single-file install cannot establish the origin of retained resources; old skills or interrupted installations may show unknown. Copy the entire workspace when migrating, including installation records in data/storage/ai/agent/skills.json. These records do not automatically enable, update, or approve skills."
+				}
+			]
+		},
+		{
+			"ID": "20261102182306-545dgka",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102182306-545dgka",
+				"updated": "20261203225327"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To check for local changes before reinstalling, ask the agent to compare the skill with its installation record. Use the exact workspace directory name for skill.status. The result is clean if the file paths and contents match, dirty if they differ, or unknown if there is no usable installation digest. When the installation record contains file digests, the check lists added, modified, and deleted files. For a single-file installation, this list covers SKILL.md only. The status still reflects the entire directory. Older records with only a directory digest show digest-only. Ask the agent to run skill.check-update to query GitHub for the current upstream commit. Give the workspace skill directory name to check one installation or omit it to check all GitHub installations. Results show up-to-date for a matching commit, outdated for a different commit, pinned for a fixed commit, or unknown when the comparison is unavailable."
+				}
+			]
+		},
+		{
+			"ID": "20261128151227-bqdwx06",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151227-bqdwx06",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "MCP - Reference and advanced settings"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261026182137-wjxw9c7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261026182137-wjxw9c7",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The agent loads tools from external MCP services as a task needs them. Name a service in your message to request it. Tool selection starts afresh with each message. Disabled tools stay unavailable, and actions that require confirmation still prompt you."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-fcparax",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-fcparax",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To troubleshoot a connection, call the built-in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "mcp"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " tool with "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "action=list"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and omit "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "server"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Use a service ID from the result in subsequent queries. To send the full tool list to the model every time, disable this built-in tool in the agent’s capability settings."
 				}
 			]
 		},
@@ -1724,15 +2331,15 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261106140529-48za467",
-				"updated": "20261106140529"
+				"updated": "20261128151227"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Document and database writes"
+					"Data": "Reference: document and database tool parameters"
 				}
 			],
-			"HeadingLevel": 2
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261106140529-2axxwlu",
@@ -1791,55 +2398,12 @@
 			]
 		},
 		{
-			"ID": "20260804170109-sbl6g5j",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804170109-sbl6g5j",
-				"updated": "20260804205607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Data snapshots and rollback"
-				}
-			]
-		},
-		{
-			"ID": "20260804170110-f3ewu2w",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804170110-f3ewu2w",
-				"updated": "20260804205607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Before the first write to workspace data in a task turn, the agent automatically creates a data snapshot, with at most one snapshot per turn. Initialize a local data repository key before requesting workspace writes; no cloud account is required. Without a key, the agent reports this prerequisite before requesting write confirmation, and read operations remain available. If the automatic snapshot fails, the write is blocked. Select Restore draft on the error card to bring the original message, references, and attachments back to the input for review before sending. If the result is not acceptable, use the rollback action on the snapshot notice in the session."
-				}
-			]
-		},
-		{
-			"ID": "20260804170111-loi92zi",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804170111-loi92zi",
-				"updated": "20260804205607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The snapshot covers workspace data, but not changes made to external systems by external MCP services or plugins. Regenerating an answer, stopping a task, or deleting a session also does not automatically undo completed write operations."
-				}
-			]
-		},
-		{
 			"ID": "20261115153000-9d2f24d",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261115153000-9d2f24d",
-				"updated": "20261115153000"
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
@@ -1859,439 +2423,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "When repeatedly packaging a managed plugin project, successful packaging keeps up to 8 recent archives with a total size of at most 256 MiB. After the new archive, download copy, and project metadata are saved, older archives and their matching download copies are removed as needed. The current archive is always retained. Source files and code recovery checkpoints are not removed. If publication fails, existing archives are preserved; if cleanup fails, the new archive is retained and an error is reported."
-				}
-			]
-		},
-		{
-			"ID": "20261008115720-pkk1ilo",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261008115720-pkk1ilo",
-				"updated": "20261012014859"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "CSS/JS snippets"
-				}
-			]
-		},
-		{
-			"ID": "20261008115720-m2rknxh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261008115720-m2rknxh",
-				"updated": "20261012014859"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Ask the AI agent to list, read, create, update, enable, disable, or delete CSS/JS snippets. For example: “Create a disabled CSS snippet that increases the interface font size so I can review it.”"
-				}
-			]
-		},
-		{
-			"ID": "20261008115720-p1ri8ae",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261008115720-p1ri8ae",
-				"updated": "20261008115720"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Every snippet change requires confirmation, even when session-wide or automatic approval is enabled. Review the proposed code and the current snippet shown in the confirmation card. New snippets are disabled and excluded from publishing by default. The agent preserves the global CSS/JS switches and existing publishing settings."
-				}
-			]
-		},
-		{
-			"ID": "20261008115720-7g8jtun",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261008115720-7g8jtun",
-				"updated": "20261008115720"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Enabling JavaScript or updating an enabled JavaScript snippet can execute code in connected windows. Disabling or deleting a snippet does not undo code that has already run; restarting the frontend may be necessary. If a snippet changes while you are reviewing it, the operation is rejected and the agent must read it again before requesting confirmation."
-				}
-			]
-		},
-		{
-			"ID": "20261008125238-rndmbrz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261008125238-rndmbrz",
-				"updated": "20261012014859"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "You can search snippet names and code, rename snippets, or request changes to part of a snippet. If snippets change while the management dialog is open, saving is rejected and your draft is retained; copy your edits, reopen the dialog, and merge them with the latest snippets."
-				}
-			]
-		},
-		{
-			"ID": "20260804170057-8amo72d",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804170057-8amo72d",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Examples"
-				}
-			]
-		},
-		{
-			"ID": "20260804170058-j5x2ifw",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260804170058-j5x2ifw",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"ID": "20260804170059-3y3lb5z",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170059-3y3lb5z",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170100-bj6cr8i",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170100-bj6cr8i",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Search recent meeting notes, summarize the action items, and write them to the specified project document"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170101-miajwkl",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170101-miajwkl",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170102-q3nbeyq",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170102-q3nbeyq",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Create a structured summary from the selected blocks while preserving the key conclusions"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170103-61f1wna",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170103-61f1wna",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170104-vjgg5qe",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170104-vjgg5qe",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Create today's daily note and add three tasks for today"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170105-t9vxrzb",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170105-t9vxrzb",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170106-657jrfr",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170106-657jrfr",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Review the images in the current document and write a short description for each one"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170107-7eio0wk",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170107-7eio0wk",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170108-8j31k9r",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170108-8j31k9r",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Check the current document using my writing-guidelines skill and list the required changes"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260804170112-w9zbdxl",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804170112-w9zbdxl",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Note"
-				}
-			]
-		},
-		{
-			"ID": "20260804170113-5l896il",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260804170113-5l896il",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"ID": "20260804170114-22zfdnd",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170114-22zfdnd",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170115-wf1ytsf",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170115-wf1ytsf",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "The agent is unavailable in Publish Service and read-only mode"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170116-qlvpohs",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170116-qlvpohs",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170117-o7bxiri",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170117-o7bxiri",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "The model must correctly support tool calling; tool calling, reasoning, and image understanding vary between models"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170118-zyjcbh5",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170118-zyjcbh5",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170119-i8htajw",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170119-i8htajw",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Document or image data may be sent to API providers or external MCP services and may incur charges"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170120-in91thh",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170120-in91thh",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170121-24ajw75",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170121-24ajw75",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "The agent may misunderstand requests or generate inaccurate content; review confirmation cards before important changes and verify the results afterward"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170122-mc89cix",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170122-mc89cix",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170123-hngsqb6",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170123-hngsqb6",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Do not expose unnecessary passwords or API keys in messages, skills, or MCP configuration"
-								}
-							]
-						}
-					]
 				}
 			]
 		}

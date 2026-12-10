@@ -287,6 +287,7 @@ func TestFilterAttributeViewBacklinksByPublishAccess(t *testing.T) {
 		sourceItemID  = "20260730140005-sourcei"
 		targetItemID  = "20260730140006-targeti"
 		relationKeyID = "20260730140007-relkey1"
+		mirrorID      = "20260730140008-mirror1"
 	)
 
 	oldDataDir := util.DataDir
@@ -307,6 +308,8 @@ func TestFilterAttributeViewBacklinksByPublishAccess(t *testing.T) {
 
 	targetTree := treenode.NewTree(boxID, "/"+targetDocID+".sy", "/Target", "Target")
 	sourceTree := treenode.NewTree(boxID, "/"+sourceDocID+".sy", "/Source", "Source")
+	mirror := &ast.Node{Type: ast.NodeAttributeView, ID: mirrorID}
+	sourceTree.Root.AppendChild(mirror)
 	treenode.UpsertBlockTree(targetTree)
 	treenode.UpsertBlockTree(sourceTree)
 	av.UpsertBlockRel(targetAvID, targetDocID)
@@ -363,6 +366,28 @@ func TestFilterAttributeViewBacklinksByPublishAccess(t *testing.T) {
 			}
 		})
 	}
+	t.Run("only readable mirror IDs are returned", func(t *testing.T) {
+		backlinks := newBacklinks()
+		backlink := backlinks.Items[0]
+		backlink.BlockIDs = []string{mirrorID, sourceDocID}
+		backlink.DatabaseBlockID = mirrorID
+		for _, access := range []PublishAccess{
+			{{ID: mirrorID, Visible: true, Disable: true}},
+			{{ID: mirrorID, Visible: true, Password: "mirror password"}},
+		} {
+			filtered := FilterAttributeViewBacklinksByPublishAccess(c, access, backlinks)
+			if filtered.Total != 1 || len(filtered.Items) != 1 {
+				t.Fatalf("visible mirror was lost: %+v", filtered)
+			}
+			item := filtered.Items[0]
+			if item.DatabaseBlockID != sourceDocID || len(item.BlockIDs) != 1 || item.BlockIDs[0] != sourceDocID || item.DatabasePath != sourceTree.HPath {
+				t.Fatalf("unexpected filtered mirrors: %+v", item)
+			}
+		}
+		if backlink.DatabaseBlockID != mirrorID || len(backlink.BlockIDs) != 2 {
+			t.Fatalf("source backlinks were mutated: %+v", backlink)
+		}
+	})
 }
 
 func TestFilterBlockAttributeViewKeysByPublishAccess(t *testing.T) {
@@ -982,10 +1007,10 @@ func TestCheckAttributeViewItemIDAccessableByPublishAccess(t *testing.T) {
 	c, _ := gin.CreateTestContext(httptest.NewRecorder())
 	c.Request = httptest.NewRequest(http.MethodGet, "/", nil)
 
-	if !checkAttributeViewItemIDAccessableByPublishAccess(c, PublishAccess{}, attrView, "detached-item") {
+	if !CheckAttributeViewItemIDAccessableByPublishAccess(c, PublishAccess{}, attrView, "detached-item") {
 		t.Fatal("detached attribute view item should remain accessible")
 	}
-	if checkAttributeViewItemIDAccessableByPublishAccess(c, PublishAccess{}, attrView, "missing-item") {
+	if CheckAttributeViewItemIDAccessableByPublishAccess(c, PublishAccess{}, attrView, "missing-item") {
 		t.Fatal("attribute view item without a primary value should not expose assets")
 	}
 
@@ -1060,6 +1085,9 @@ func TestCheckAttributeViewBlockTreesAccessableByPublishAccess(t *testing.T) {
 
 	protectedAccess := PublishAccess{{ID: protectedID, Visible: true, Password: protectedPassword}}
 	protectedTrees := map[string]*treenode.BlockTree{protectedID: newBlockTree(protectedID)}
+	if checkAttributeViewBlockTreesAccessableByPublishAccess(c, PublishAccess{{ID: protectedID, Visible: false}}, protectedTrees) {
+		t.Fatal("attribute view with only an unlisted mirror should not be discoverable")
+	}
 	if checkAttributeViewBlockTreesAccessableByPublishAccess(c, protectedAccess, protectedTrees) {
 		t.Fatal("attribute view with only a protected mirror should require authorization")
 	}

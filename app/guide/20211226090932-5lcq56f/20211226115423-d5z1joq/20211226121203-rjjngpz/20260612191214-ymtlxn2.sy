@@ -6,7 +6,7 @@
 		"id": "20260612191214-ymtlxn2",
 		"title": "命令列",
 		"type": "doc",
-		"updated": "20261122174034"
+		"updated": "20261128162543"
 	},
 	"Children": [
 		{
@@ -410,6 +410,189 @@
 								{
 									"Type": "NodeCodeBlockFenceCloseMarker",
 									"Data": "```"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20260618123823-6bt9dt0",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260618123823-6bt9dt0",
+				"updated": "20261128162543"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "執行前：範圍與備份"
+				}
+			]
+		},
+		{
+			"ID": "20260618123823-mm2gj6c",
+			"Type": "NodeList",
+			"ListData": {
+				"Typ": 1
+			},
+			"Properties": {
+				"id": "20260618123823-mm2gj6c",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"ID": "20260618123823-rsbcpt6",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "MS4=",
+						"Num": 1
+					},
+					"Properties": {
+						"id": "20260618123823-rsbcpt6",
+						"updated": "20261016112115"
+					},
+					"Children": [
+						{
+							"ID": "20260618123823-o0s9ivx",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260618123823-o0s9ivx",
+								"updated": "20261016112115"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "支援時使用 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--dry-run"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 預演變更；預演成功不保證實際執行成功"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260618123823-fs13kb9",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "Mi4=",
+						"Num": 2
+					},
+					"Properties": {
+						"id": "20260618123823-fs13kb9",
+						"updated": "20260618123823"
+					},
+					"Children": [
+						{
+							"ID": "20260618123823-xkn2teh",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260618123823-xkn2teh",
+								"updated": "20260618123823"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "批次操作前建議先建立快照或匯出備份，便於回滾"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261016112115-ndwtjod",
+					"Type": "NodeListItem",
+					"Properties": {
+						"id": "20261016112115-ndwtjod",
+						"updated": "20261016112115"
+					},
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "Mi4=",
+						"Num": 2
+					},
+					"Children": [
+						{
+							"ID": "20261016112115-4bmhcj7",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261016112115-4bmhcj7",
+								"updated": "20261016112115"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "單次 CLI 指令不支援加密筆記本及其區塊、原始檔案、歷史和快照檔案內容，即使已在應用中解鎖也不支援。工作空間中只要存在加密筆記本，"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "export data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 就會被拒絕。請透過應用內的 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "設定"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "應用"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "資料"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "匯出 Data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 匯出資料封存檔，依 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20260907120000-crytw01",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "加密筆記本"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 說明復原，並分開保管相符的金鑰備份和主密碼"
 								}
 							]
 						}
@@ -1624,200 +1807,12 @@
 			]
 		},
 		{
-			"ID": "20260618123823-6bt9dt0",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260618123823-6bt9dt0",
-				"updated": "20261016112115"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				}
-			]
-		},
-		{
-			"ID": "20260618123823-mm2gj6c",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
-			"Properties": {
-				"id": "20260618123823-mm2gj6c",
-				"updated": "20261016112115"
-			},
-			"Children": [
-				{
-					"ID": "20260618123823-rsbcpt6",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20260618123823-rsbcpt6",
-						"updated": "20261016112115"
-					},
-					"Children": [
-						{
-							"ID": "20260618123823-o0s9ivx",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260618123823-o0s9ivx",
-								"updated": "20261016112115"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "支援時使用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--dry-run"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 預演變更；預演成功不保證實際執行成功"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260618123823-fs13kb9",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20260618123823-fs13kb9",
-						"updated": "20260618123823"
-					},
-					"Children": [
-						{
-							"ID": "20260618123823-xkn2teh",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260618123823-xkn2teh",
-								"updated": "20260618123823"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "批次操作前建議先建立快照或匯出備份，便於回滾"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261016112115-ndwtjod",
-					"Type": "NodeListItem",
-					"Properties": {
-						"id": "20261016112115-ndwtjod",
-						"updated": "20261016112115"
-					},
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Children": [
-						{
-							"ID": "20261016112115-4bmhcj7",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261016112115-4bmhcj7",
-								"updated": "20261016112115"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "單次 CLI 指令不支援加密筆記本及其區塊、原始檔案、歷史和快照檔案內容，即使已在應用中解鎖也不支援。工作空間中只要存在加密筆記本，"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "export data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 就會被拒絕。請透過應用內的 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "設定"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "應用"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "資料"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "匯出 Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 匯出資料封存檔，依 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20260907120000-crytw01",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "加密筆記本"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 說明復原，並分開保管相符的金鑰備份和主密碼"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
 			"ID": "20260618123823-higd400",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260618123823-higd400",
-				"updated": "20261101194733"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -7056,7 +7051,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123823-j69nhj0",
-				"updated": "20260618123823"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -7070,12 +7065,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260618123823-c2pnemp",
-				"updated": "20260618123823"
+				"updated": "20261128162543"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "檢視和管理文件的歷史版本。"
+					"Data": "檢視和管理文件歷史版本。先用 history get 檢查目標內容，再執行 history rollback；回復會改寫對應的目前資料。history clear 會清空全部歷史，清理前先確認不再需要這些還原點，並保留目前資料的備份。"
 				}
 			]
 		},
@@ -7606,7 +7601,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123823-u9bugi8",
-				"updated": "20260618123823"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -7620,12 +7615,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260618123823-yxoummw",
-				"updated": "20260618123823"
+				"updated": "20261128162543"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "建立和管理工作空間快照，支援回滾和檔案級復原。"
+					"Data": "建立和管理工作空間快照。repo checkout 回復到所選快照，repo file rollback 只還原指定檔案；先預覽或比較內容，並備份需要保留的目前資料。repo purge 清理舊快照，會減少可用的還原點。"
 				}
 			]
 		},
@@ -9083,7 +9078,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123823-hday5ze",
-				"updated": "20260618123823"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -9117,7 +9112,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20260618123823-mtm7gk4",
-				"updated": "20260618123823"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -9210,7 +9205,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "取得所有自訂屬性"
+									"Data": "取得區塊的內建屬性與自訂屬性"
 								}
 							]
 						}

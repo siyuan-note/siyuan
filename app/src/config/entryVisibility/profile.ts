@@ -52,6 +52,33 @@ export type TEntryVisibilityImportProfile = {
 export const isEntryVisibilityImportVersionSupported = (version: number, currentVersion: number) =>
     Number.isInteger(version) && version >= 1 && version <= currentVersion;
 
+// 将块闪卡移入制卡菜单，沿用旧入口的显隐及同级菜单顺序。
+const migrateFlashcardCreationMenu = (profile: Pick<Config.IEntryVisibilityProfile, "entries" | "orders" | "defaults">) => {
+    const {entries, orders, defaults} = profile;
+    for (const parent of ["gutter.single", "gutter.multi", "docTree.document.riffCard", "docTree.multi.riffCard", "document.title.riffCard"]) {
+        const legacy = parent + ".quickMakeCard";
+        const target = parent + ".addToDeck";
+        const blockCard = target + ".quickMakeCard";
+        const defaultVisible = defaults !== "simple" || parent.startsWith("docTree.");
+        const blockVisible = entries[legacy] ?? defaultVisible;
+        if (legacy in entries) {
+            entries[blockCard] ??= entries[legacy];
+            delete entries[legacy];
+        }
+        if (!(entries[target] ?? defaultVisible) && blockVisible) {
+            entries[target] = true;
+            entries[target + ".basic"] = false;
+            entries[target + ".advanced"] = false;
+        }
+        const order = orders[parent];
+        if (order?.includes("quickMakeCard")) {
+            const position = order.includes("addToDeck") ? -1 : order.indexOf("quickMakeCard");
+            orders[parent] = order.flatMap((key, index) => index === position ? ["addToDeck"] :
+                key === "quickMakeCard" ? [] : [key]);
+        }
+    }
+};
+
 // 将图表高度配置合并到公共高度入口，保留已有公共配置及插件顺序。
 export const migrateChartHeightMenu = (profile: Pick<Config.IEntryVisibilityProfile, "entries" | "orders">) => {
     const legacy = "gutter.single.chart.height";
@@ -177,8 +204,27 @@ export const normalizeEntryVisibilityImportProfile = (
         migrateTaskStatusMenu({entries, orders});
     }
     migrateChartHeightMenu({entries, orders});
+    for (const parent of ["docTree.document.riffCard", "document.title.riffCard"]) {
+        const legacyKey = "flashcardManageDocumentTree";
+        const legacy = `${parent}.${legacyKey}`;
+        const target = `${parent}.manage`;
+        const legacyFirst = entries[legacy] === true && entries[target] === false;
+        if (legacy in entries) {
+            if (legacyFirst) { entries[target] = true; }
+            delete entries[legacy];
+        }
+        const order = orders[parent];
+        if (order?.includes(legacyKey)) {
+            const useLegacyPosition = legacyFirst || !order.includes("manage");
+            orders[parent] = order.flatMap(key => key === legacyKey ? (useLegacyPosition ? ["manage"] : []) :
+                key === "manage" && useLegacyPosition ? [] : [key]);
+        }
+    }
     const defaults = version >= 7 && (profile.defaults === "simple" || profile.defaults === "full")
         ? profile.defaults : undefined;
+    if (version < 8) {
+        migrateFlashcardCreationMenu({entries, orders, defaults});
+    }
     if (!defaults) {
         entries["editor.slash.menu.frequent"] ??= true;
     }

@@ -48,9 +48,9 @@ const setup = (mobile = false, readonly = false, encrypted = false) => {
         "../../layout/dock/util": {openOutline: record("outline"), openBacklink: record("backlinks"), openGraph: record("graphView")},
         "../../util/pathName": {getDocDisplayName: (name: string, empty: boolean) => empty ? globals.window.siyuan.languages._kernel[16] : name, isEncryptedBox: () => encrypted, pathPosix: () => posix,
             getNotebookName: () => "Notebook", getDisplayName: (value: string) => value.replace(/\.sy$/, ""), useShell: record("folder")},
-        "../../card/makeCard": {makeCard: record("makeCard"), quickMakeCard: record("quickMakeCard")},
-        "../../card/openCard": {openCardByData: record("spaceRepetition")},
-        "../../card/viewCards": {viewCards: record("manage")},
+        "../../card/openCard": {openCardByScope: record("spaceRepetition")},
+        "../../card/flashcardV2": {openFlashcardV2ManagementByRoots: record("manage"),
+            confirmFlashcardV2RemovalByRoots: record("remove")},
         "../../plugin/EventBus": {emitOpenMenu: (event: typeof events[number]) => {
             events.push(event); menu.append({id: "plugin"}); menu.append({id: "separator_pluginBottom", type: "separator"});
         }},
@@ -99,6 +99,17 @@ const setup = (mobile = false, readonly = false, encrypted = false) => {
         }).outputText, {exports, require: (name: string) => dependencies[name] || {}, ...globals});
         return exports;
     };
+    const cardExports: Record<string, unknown> = {};
+    runInNewContext(transpileModule(readFileSync("src/card/makeCard.ts", "utf8"), {
+        compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
+    }).outputText, {
+        exports: cardExports,
+        require: (name: string) => name === "../util/fetch" ? {fetchPost: record("blockCard")} : name === "./flashcardV2" ? {
+            openFlashcardV2DocumentTree: record("tree"), openFlashcardV2ScopeSettings: record("settings"),
+        } : {},
+        ...globals,
+    });
+    dependencies["../../card/makeCard"] = cardExports;
     const documentModule = load("documentMenu") as typeof import("./documentMenu");
     dependencies["../../menus/menuToggle"] = loadMenuToggle(globals);
     dependencies["./documentMenu"] = documentModule;
@@ -181,18 +192,31 @@ test("copy document uses persisted numbering without an additional prompt", asyn
     }
 });
 
-test("graph flashcards keep response data and use document IDs with reversible operations", async () => {
+test("graph flashcards use the selected document for review, management, and card creation", async () => {
     const menu = setup();
     menu.open();
     const cardItems = menu.items.find(item => item.id === "riffCard").submenu as IMenu[];
     await cardItems.find(item => item.id === "spaceRepetition").click(null, null);
-    assert.equal(menu.calls.find(call => call.name === "spaceRepetition").args[1], menu.cardData);
+    assert.deepEqual(menu.calls.find(call => call.name === "spaceRepetition").args,
+        [menu.options.app, "doc", menu.options.id, "Document"]);
     await cardItems.find(item => item.id === "manage").click(null, null);
-    assert.equal(menu.calls.find(call => call.name === "manage").args[2], "Notebook/Document");
-    await cardItems.find(item => item.id === "quickMakeCard").click(null, null);
-    const transaction = menu.calls.find(call => call.name === "transaction");
-    assert.equal(JSON.stringify(transaction.args[1]), JSON.stringify([{action: "addFlashcards", deckID: "quick", blockIDs: [menu.options.id]}]));
-    assert.equal(JSON.stringify(transaction.args[2]), JSON.stringify([{action: "removeFlashcards", deckID: "quick", blockIDs: [menu.options.id]}]));
+    assert.equal(JSON.stringify(menu.calls.find(call => call.name === "manage").args),
+        JSON.stringify([[menu.options.id], "Document"]));
+    await cardItems.find(item => item.id === "flashcardReviewDocumentTree").click(null, null);
+    assert.ok(!cardItems.some(item => item.id === "flashcardManageDocumentTree"));
+    await cardItems.find(item => item.id === "flashcardStatisticsDocumentTree").click(null, null);
+    assert.deepEqual(menu.calls.filter(call => call.name === "tree").map(call => call.args),
+        [[menu.options.app, menu.options.id, "review"], [menu.options.app, menu.options.id, "statistics"]]);
+    await cardItems.find(item => item.id === "flashcardScopeSettings").click(null, null);
+    assert.deepEqual(menu.calls.find(call => call.name === "settings").args, ["document", menu.options.id]);
+    assert.ok(!cardItems.some(item => item.id === "quickMakeCard"));
+    const creation = cardItems.find(item => item.id === "addToDeck").submenu as IMenu[];
+    await creation.find(item => item.id === "quickMakeCard").click(null, null);
+    assert.equal(menu.calls.find(call => call.name === "blockCard").args[0], "/api/flashcard/getMigrationStatus");
+    await cardItems.find(item => item.id === "removeCard").click(null, null);
+    assert.equal(JSON.stringify(menu.calls.find(call => call.name === "remove").args[0]),
+        JSON.stringify([menu.options.id]));
+    assert.equal(menu.calls.filter(call => call.name === "manage").length, 1);
 });
 
 for (const mobile of [false, true]) {

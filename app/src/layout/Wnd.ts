@@ -1,5 +1,6 @@
 import {toggleMenu} from "../menus/menuToggle";
 import {copyDocumentTitlePreview} from "../protyle/header/documentTitlePreview";
+import {getFlashcardV2InlineEditor} from "../card/flashcardV2InlineEditor";
 import {Layout} from "./index";
 import {genUUID} from "../util/genID";
 import {
@@ -54,19 +55,18 @@ import {newCenterEmptyTab, resizeTabs, setTabPosition} from "./tabUtil";
 import {setPosition} from "../util/setPosition";
 import {clearOBG} from "./dock/util";
 import {recordBeforeResizeTop, restoreBeforeResizeTop} from "../protyle/util/resize";
-import {isPhablet, sanitizeClosedTabs, setStorageVal} from "../protyle/util/compatibility";
+import {isPhablet, setStorageVal} from "../protyle/util/compatibility";
 import {setTitle} from "../util/processTitle";
 import {dragOverScroll} from "../boot/globalEvent/dragover";
 import {
     clearDocumentTabMovePreview,
     clearTabDragPreview,
-    clearTabHoverSwitch,
     findDefaultTabNextId,
     findNextTabId,
     getDocumentTabMovePosition,
-    reorderTabItems,
-    scheduleTabHoverSwitch
+    reorderTabItems
 } from "./tabDrag";
+import {clearTabHoverSwitch, scheduleTabHoverSwitch} from "../util/tabHoverSwitch";
 import {parseDocumentTreeDragData} from "../util/fileTreeMove";
 import {pathPosix} from "../util/pathName";
 import {flushDocumentTitleBeforeClose} from "../protyle/header/documentTitleClose";
@@ -1036,17 +1036,14 @@ export class Wnd {
                 flushClosingWindowTab(item.model.editor);
             }
             /// #endif
-            window.siyuan.storage[Constants.LOCAL_CLOSED_TABS] =
-                sanitizeClosedTabs(window.siyuan.storage[Constants.LOCAL_CLOSED_TABS]);
+            const storedTabs = window.siyuan.storage[Constants.LOCAL_CLOSED_TABS];
+            const closedTabs = Array.isArray(storedTabs) ? storedTabs.slice() : [];
             if (item.headElement && !isSensitiveTab(item) && !isCustomTabUninstalled(item)) {
                 const tabJSON = {};
                 layoutToJSON(item, tabJSON);
-                window.siyuan.storage[Constants.LOCAL_CLOSED_TABS].push(tabJSON);
+                closedTabs.push(tabJSON);
             }
-            while (window.siyuan.storage[Constants.LOCAL_CLOSED_TABS].length > Constants.SIZE_UNDO) {
-                window.siyuan.storage[Constants.LOCAL_CLOSED_TABS].shift();
-            }
-            setStorageVal(Constants.LOCAL_CLOSED_TABS, window.siyuan.storage[Constants.LOCAL_CLOSED_TABS]);
+            setStorageVal(Constants.LOCAL_CLOSED_TABS, closedTabs);
             if (item.model instanceof Custom && item.model.beforeDestroy) {
                 try {
                     item.model.beforeDestroy();
@@ -1152,7 +1149,7 @@ export class Wnd {
     };
 
     // 源已关闭或删除时立即清理明文，不能再等待该源上的保存和上传。
-    // Pending title saves resolve to the close result; other paths remain synchronous.
+    // Pending editor saves resolve to the close result.
     public removeTab(id: string, isBatchClose = false, animate = true, isSaveLayout = true, sourceRemoved = false,
                      canClose?: () => boolean): boolean | Promise<boolean> {
         for (let index = 0; index < this.children.length; index++) {
@@ -1164,6 +1161,19 @@ export class Wnd {
                 }
                 if (canClose?.() === false) {
                     return false;
+                }
+                if (item.model instanceof Custom && item.model.type === "siyuan-card") {
+                    const model = item.model;
+                    const editor = getFlashcardV2InlineEditor(item.panelElement);
+                    if (editor) {
+                        return editor.close(false).then(saved => {
+                            if (!saved || !this.children.includes(item) || item.model !== model || canClose?.() === false) {
+                                return false;
+                            }
+                            this.removeTabAction(id, isBatchClose, animate, isSaveLayout);
+                            return true;
+                        });
+                    }
                 }
                 if ((item.model instanceof Editor) && item.model.editor?.protyle) {
                     if (item.model.editor.isUploading()) {

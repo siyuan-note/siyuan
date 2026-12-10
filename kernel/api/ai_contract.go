@@ -6,6 +6,7 @@ package api
 
 import (
 	"encoding/json"
+
 	"github.com/gin-gonic/gin"
 	"github.com/siyuan-note/siyuan/kernel/agent"
 	"github.com/siyuan-note/siyuan/kernel/apicontract"
@@ -15,8 +16,12 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
-func aiProviderAdmission(c *gin.Context) *apicontract.Response[apicontract.Null] {
-	if model.Conf.AI.Load().HasAnyProvider() {
+func aiProviderAdmission(_ *gin.Context) *apicontract.Response[apicontract.Null] {
+	if model.Conf.LoadAI().HasAnyProvider() {
+		return nil
+	}
+	// 内置 AI 会话只允许继续解码，实际发送仍须按模型选择和发送授权校验。
+	if _, err := model.CurrentBuiltinAICloudSession(); err == nil {
 		return nil
 	}
 	response := apicontract.Failure[apicontract.Null](-1, model.Conf.Language(193))

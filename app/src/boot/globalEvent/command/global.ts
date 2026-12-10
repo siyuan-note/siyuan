@@ -36,7 +36,8 @@ import {Constants} from "../../../constants";
 import {editorConfigApi} from "../../../config/tabs/editorRuntime";
 import {lockScreen} from "../../../dialog/processSystem";
 import {newFile} from "../../../util/newFile";
-import {openCard} from "../../../card/openCard";
+import {openAllFlashcards, openCard} from "../../../card/openCard";
+import {openFlashcardV2Management} from "../../../card/flashcardV2";
 import {syncGuide} from "../../../sync/syncGuide";
 import {unsplitCurrentWnd, unsplitWnd} from "../../../menus/tab";
 import {openFile} from "../../../editor/util";
@@ -169,16 +170,14 @@ export const globalCommand = (command: string, app: App, range?: Range, openOnly
             openRecentDocs(openOnly);
             return true;
         case "recentClosed": {
-            const closedTabsLength = window.siyuan.storage[Constants.LOCAL_CLOSED_TABS].length;
-            window.siyuan.storage[Constants.LOCAL_CLOSED_TABS] =
-                sanitizeClosedTabs(window.siyuan.storage[Constants.LOCAL_CLOSED_TABS]);
-            if (closedTabsLength !== window.siyuan.storage[Constants.LOCAL_CLOSED_TABS].length) {
-                setStorageVal(Constants.LOCAL_CLOSED_TABS, window.siyuan.storage[Constants.LOCAL_CLOSED_TABS]);
+            const storedTabs = window.siyuan.storage[Constants.LOCAL_CLOSED_TABS];
+            const closedTabs = sanitizeClosedTabs(storedTabs);
+            const closeData = closedTabs[closedTabs.length - 1];
+            if (closeData || closedTabs !== storedTabs) {
+                setStorageVal(Constants.LOCAL_CLOSED_TABS, closedTabs.slice(0, -1));
             }
-            if (window.siyuan.storage[Constants.LOCAL_CLOSED_TABS].length > 0) {
-                const closeData = window.siyuan.storage[Constants.LOCAL_CLOSED_TABS].pop();
-                setStorageVal(Constants.LOCAL_CLOSED_TABS, window.siyuan.storage[Constants.LOCAL_CLOSED_TABS]);
-                const childData = closeData.children as ILayoutJSON;
+            if (closeData) {
+                const childData = closeData.children;
                 if (childData.instance === "Search") {
                     openFile({
                         app,
@@ -474,7 +473,13 @@ export const globalCommand = (command: string, app: App, range?: Range, openOnly
             newFile(app);
             return true;
         case "riffCard":
-            openCard(app, openOnly);
+            openCard(app, false, openOnly);
+            return true;
+        case "flashcardReviewAll":
+            openAllFlashcards(app, openOnly);
+            return true;
+        case "flashcardManageCards":
+            openFlashcardV2Management();
             return true;
         case "selectOpen1":
             selectOpenTab();

@@ -66,9 +66,10 @@ export const previewDiagram = (diagramElement: HTMLElement) => {
     }
     return addScript(`${Constants.PROTYLE_CDN}/js/html-to-image.min.js?v=1.11.13`, "protyleHtml2image").then(async () => {
         const type = diagramElement.getAttribute("data-subtype");
+        // 在图表块内匹配渲染容器，避免只读编辑器使工具栏图标也匹配。
         const renderElement = type === "echarts" ?
             diagramElement.querySelector("canvas") :
-            diagramElement.querySelector('[contenteditable="false"] svg');
+            diagramElement.querySelector(':scope [contenteditable="false"] > svg');
         if (!renderElement) {
             return;
         }

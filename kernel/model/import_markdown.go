@@ -9,6 +9,7 @@ import (
 	"crypto/rand"
 	"fmt"
 	"io"
+	"io/fs"
 	"net/url"
 	"os"
 	"path"
@@ -31,13 +32,54 @@ import (
 const markdownImportBatchDocuments = 32
 const markdownImportBatchBytes = 8 * 1024 * 1024
 
-func rewriteMarkdownHTMLImageAssets(tree *parse.Tree, sourceDir, boxID, assetDir string, assetsDone map[string]string) {
-	var source *os.Root
-	defer func() {
-		if source != nil {
-			source.Close()
+// 按导入时打开的目录句柄解析和读取文件，路径变动不能将读取重定向到目录之外。
+func readMarkdownImportFile(source *os.Root, filename string) ([]byte, error) {
+	rel, err := filepath.Rel(source.Name(), filename)
+	if err != nil {
+		return nil, err
+	}
+	if !filepath.IsLocal(rel) {
+		return nil, fs.ErrPermission
+	}
+	info, err := source.Stat(rel)
+	if err != nil {
+		return nil, err
+	}
+	if !info.Mode().IsRegular() {
+		return nil, fs.ErrPermission
+	}
+	file, err := source.Open(rel)
+	if err != nil {
+		return nil, err
+	}
+	defer file.Close()
+	actual, err := file.Stat()
+	if err != nil {
+		return nil, err
+	}
+	if !actual.Mode().IsRegular() || !os.SameFile(info, actual) {
+		return nil, fs.ErrPermission
+	}
+	return io.ReadAll(file)
+}
+
+func markdownImportHasDocuments(source fs.FS, dir string) (found bool) {
+	if err := fs.WalkDir(source, dir, func(name string, entry fs.DirEntry, err error) error {
+		if err != nil {
+			return err
 		}
-	}()
+		if entry.Type().IsRegular() && (strings.HasSuffix(name, ".md") || strings.HasSuffix(name, ".markdown")) {
+			found = true
+			return fs.SkipAll
+		}
+		return nil
+	}); err != nil {
+		logging.LogErrorf("scan Markdown import directory [%s] failed: %s", dir, err)
+	}
+	return
+}
+
+func rewriteMarkdownHTMLImageAssets(tree *parse.Tree, source *os.Root, sourceDir, boxID, assetDir string, assetsDone map[string]string) {
 	encrypted := IsEncryptedBox(boxID)
 	rewrite := func(src string) string {
 		link, err := url.Parse(strings.TrimSpace(src))
@@ -52,22 +94,14 @@ func rewriteMarkdownHTMLImageAssets(tree *parse.Tree, sourceDir, boxID, assetDir
 		if err != nil {
 			return src
 		}
-		if source == nil {
-			source, err = os.OpenRoot(sourceDir)
-			if err != nil {
-				return src
-			}
-		}
-		info, err := source.Stat(rel)
-		if err != nil || !info.Mode().IsRegular() {
-			return src
-		}
 		abs := filepath.Join(sourceDir, rel)
 		name := assetsDone[abs]
 		if name == "" {
-			data, err := source.ReadFile(rel)
+			data, err := readMarkdownImportFile(source, abs)
 			if err != nil {
-				logging.LogErrorf("read asset [%s] failed: %s", abs, err)
+				if !os.IsNotExist(err) {
+					logging.LogErrorf("read asset [%s] failed: %s", abs, err)
+				}
 				return src
 			}
 			name, err = storeAssetForBox(boxID, assetDir, util.FilterUploadFileName(filepath.Base(rel)), data)

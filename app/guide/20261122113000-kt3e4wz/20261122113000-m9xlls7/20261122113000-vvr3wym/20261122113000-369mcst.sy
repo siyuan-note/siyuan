@@ -6,7 +6,7 @@
 		"id": "20261122113000-369mcst",
 		"title": "Цитирование блоков контента",
 		"type": "doc",
-		"updated": "20261122171459"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-dgnw045",
-				"updated": "20261122113000"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -33,12 +33,26 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-exy1pwf",
-				"updated": "20261122113000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Ссылка на блок позволяет ссылаться на существующее содержимое и использовать одну заметку в разных контекстах."
+					"Data": "Например, вставьте в план проекта ссылку на решение из протокола встречи. По ней можно вернуться к исходной записи. Видимые слова ссылки называют текстом ссылки. На компьютере наведите на них указатель для предпросмотра."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-benkggx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-benkggx",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Ссылка на свёрнутый заголовок, свёрнутый пункт списка или его видимый первый абзац открывает это место в документе. Если целевой блок скрыт внутри свёрнутого родительского блока, SiYuan покажет его в режиме фокуса."
 				}
 			]
 		},
@@ -47,7 +61,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261122113000-les5pqn",
-				"updated": "20261122113000"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -62,12 +76,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-ci1etnu",
-				"updated": "20261122113000"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Введите в редакторе "
+					"Data": "В плане проекта введите "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -76,16 +90,30 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " и продолжайте ввод ключевых слов для поиска блока. Выберите вариант стрелками вверх/вниз и нажмите "
+					"Data": " в месте ссылки, а затем несколько характерных слов из решения встречи. На телефоне коснитесь в списке абзаца с этим решением. С клавиатуры выберите его стрелками вверх или вниз и нажмите "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Enter"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " для вставки ссылки."
+					"Data": " для вставки."
+				}
+			]
+		},
+		{
+			"ID": "20261128142011-jebdait",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-jebdait",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Вставленная ссылка отображается как текст, который можно открыть. Проверьте, что он ведёт к исходному блоку: ссылка не создаёт вторую копию заметки. После этого при необходимости настройте текст ссылки и правила дополнения ниже."
 				}
 			]
 		},
@@ -109,7 +137,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261122113000-8zpv6wi",
-				"updated": "20261122113000"
+				"updated": "20261128144608"
 			},
 			"Children": [
 				{
@@ -124,7 +152,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-uw71xmr",
-				"updated": "20261122113000"
+				"updated": "20261128142011"
 			},
 			"Children": [
 				{
@@ -157,85 +185,10 @@
 				{
 					"Type": "NodeText",
 					"Data": ", указав корень блокнота или родительский документ."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-d5mimho",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261122113000-d5mimho",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Автозакрытие и автодополнение"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261122113000-xnenvda",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-xnenvda",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "В "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Настройки"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Редактор"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Двусторонние ссылки"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Автозакрытие [[ или 【【"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " можно включить автозакрытие (по умолчанию выключено)."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-7wswlwz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-7wswlwz",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "При вводе ]] или 】】 сначала выполняется поиск документа с точным совпадением заголовка."
+					"Data": " После подтверждения документ создаётся в выбранном месте, а ссылка вставляется в исходную позицию. Выбор действует только для этого создания и не меняет путь по умолчанию. Отмена не создаёт документ. На компьютере и мобильном устройстве это также доступно при привязке записи базы данных: привязка меняется только после успешного создания."
 				}
 			]
 		},
@@ -244,7 +197,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261123123905-hex6yuc",
-				"updated": "20261123123905"
+				"updated": "20261128041434"
 			},
 			"Children": [
 				{
@@ -259,12 +212,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261123123905-vqws36w",
-				"updated": "20261123123905"
+				"updated": "20261128041434"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Если проверка ссылок на блоки и привязок к базам данных затянулась, нажмите «Отмена» в окне проверки, чтобы прервать удаление или вырезание."
+					"Data": "Эта проверка по умолчанию выключена. Чтобы получать предупреждение перед удалением или вырезанием блоков, на которые есть ссылки или которые привязаны к базе данных, включите в настройках редактора «Проверять ссылки на блоки перед удалением или вырезанием». Если проверка ссылок на блоки и привязок к базам данных затянулась, нажмите «Отмена» в окне проверки, чтобы прервать удаление или вырезание."
 				}
 			]
 		},
@@ -274,7 +227,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-1ttga9q",
-				"updated": "20261122113000"
+				"updated": "20261126172446"
 			},
 			"Children": [
 				{
@@ -388,7 +341,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-s4vm82x",
-				"updated": "20261122113000"
+				"updated": "20261126172446"
 			},
 			"Children": [
 				{
@@ -400,7 +353,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-5i2joug",
-						"updated": "20261122113000"
+						"updated": "20261126150544"
 					},
 					"Children": [
 						{
@@ -408,7 +361,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-b23c0cb",
-								"updated": "20261122113000"
+								"updated": "20261126150544"
 							},
 							"Children": [
 								{
@@ -432,7 +385,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "Обратные ссылки"
+									"Data": "обратных ссылок"
 								},
 								{
 									"Type": "NodeText",
@@ -451,7 +404,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-f7ofg9q",
-						"updated": "20261122113000"
+						"updated": "20261126172446"
 					},
 					"Children": [
 						{
@@ -459,7 +412,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-abd00jz",
-								"updated": "20261122113000"
+								"updated": "20261126172446"
 							},
 							"Children": [
 								{
@@ -471,93 +424,19 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": отображение в виде текстового списка для текущего "
+									"Data": ": обратные ссылки на текущий "
 								},
 								{
 									"Type": "NodeText",
-									"Data": "блоками контента"
+									"Data": "блок контента"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " "
-								},
-								{
-									"Type": "NodeText",
-									"Data": "Обратные ссылки"
+									"Data": " в виде текстового списка"
 								}
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-5jnhfvr",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-5jnhfvr",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Фильтрация обратных ссылок по полям базы данных"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-eeo3q98",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-eeo3q98",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "На панели обратных ссылок или в нижней панели откройте "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Фильтровать источники обратных ссылок"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Поля базы данных"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", выберите базу данных и задайте условия фильтрации."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-f4h770h",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-f4h770h",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "В меню базы данных выберите "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Сбросить"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " для очистки условий базы данных."
 				}
 			]
 		},
@@ -567,12 +446,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-pvaomg1",
-				"updated": "20261122171459"
+				"updated": "20261126195512"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Текст якоря"
+					"Data": "Текст ссылки на блок"
 				}
 			]
 		},
@@ -581,12 +460,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-dziavco",
-				"updated": "20261122113000"
+				"updated": "20261126195512"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Текст якоря — это текст, отображаемый при рендеринге ссылки; он бывает статическим и динамическим:"
+					"Data": "У ссылки на блок может быть статический или динамический текст:"
 				}
 			]
 		},
@@ -596,7 +475,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-xchweed",
-				"updated": "20261122113000"
+				"updated": "20261126195512"
 			},
 			"Children": [
 				{
@@ -608,7 +487,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-j6w5p3p",
-						"updated": "20261122113000"
+						"updated": "20261126195512"
 					},
 					"Children": [
 						{
@@ -616,12 +495,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-u7fuj9r",
-								"updated": "20261122113000"
+								"updated": "20261126195512"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Статический текст якоря: не меняется при изменении исходного блока"
+									"Data": "Статический текст ссылки: не меняется при изменении исходного блока"
 								}
 							]
 						}
@@ -636,7 +515,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-a9gy403",
-						"updated": "20261122113000"
+						"updated": "20261126195512"
 					},
 					"Children": [
 						{
@@ -644,12 +523,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-l7jhm5i",
-								"updated": "20261122113000"
+								"updated": "20261127094542"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Динамический текст якоря: обновляется вместе с исходным блоком; максимальную длину можно задать в "
+									"Data": "Динамический текст ссылки: обновляется вместе с исходным блоком; максимальную длину можно задать в "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -672,7 +551,16 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Максимальная длина динамического текста якоря ссылки блока"
+									"TextMarkTextContent": "Двусторонние ссылки"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Максимальная длина динамического текста ссылки на блок"
 								},
 								{
 									"Type": "NodeText",
@@ -698,12 +586,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-eqyu3lx",
-				"updated": "20261122113000"
+				"updated": "20261126195512"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Изменить текст якоря можно следующими способами:"
+					"Data": "Изменить текст ссылки можно следующими способами:"
 				}
 			]
 		},
@@ -713,7 +601,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-po061o9",
-				"updated": "20261122113000"
+				"updated": "20261126195512"
 			},
 			"Children": [
 				{
@@ -725,7 +613,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-7rn788x",
-						"updated": "20261122113000"
+						"updated": "20261126195512"
 					},
 					"Children": [
 						{
@@ -733,7 +621,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-bfyxm4l",
-								"updated": "20261122113000"
+								"updated": "20261127094542"
 							},
 							"Children": [
 								{
@@ -742,15 +630,11 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "Ссылки"
+									"Data": "ссылки"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " и измените текст — это сделает текст якоря "
-								},
-								{
-									"Type": "NodeText",
-									"Data": "Ссылки"
+									"Data": " и измените текст — это сделает текст ссылки "
 								},
 								{
 									"Type": "NodeText",
@@ -769,7 +653,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-ar7yafp",
-						"updated": "20261122113000"
+						"updated": "20261126195512"
 					},
 					"Children": [
 						{
@@ -777,7 +661,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-anlbxd6",
-								"updated": "20261122113000"
+								"updated": "20261126195512"
 							},
 							"Children": [
 								{
@@ -786,11 +670,11 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "Ссылки"
+									"Data": "ссылки"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " и измените текст якоря в контекстном меню — он также станет статическим"
+									"Data": " и измените текст ссылки в контекстном меню — он также станет статическим"
 								}
 							]
 						}
@@ -805,7 +689,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-yzidehm",
-						"updated": "20261122113000"
+						"updated": "20261126195512"
 					},
 					"Children": [
 						{
@@ -813,7 +697,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-ectfade",
-								"updated": "20261122113000"
+								"updated": "20261126195512"
 							},
 							"Children": [
 								{
@@ -822,11 +706,11 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "Ссылки"
+									"Data": "ссылки"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " и очистите текст якоря в меню — тогда будет использоваться динамический текст якоря"
+									"Data": " и очистите текст ссылки в меню — тогда будет использоваться динамический текст ссылки"
 								}
 							]
 						}
@@ -839,12 +723,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-ypti56w",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "В "
+					"Data": "После ввода "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -853,7 +737,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ В списке результатов поиска:"
+					"Data": "​ в списке результатов поиска:"
 				}
 			]
 		},
@@ -863,7 +747,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-gw83gdp",
-				"updated": "20261122171459"
+				"updated": "20261126195512"
 			},
 			"Children": [
 				{
@@ -875,7 +759,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-bkwqlwz",
-						"updated": "20261122171459"
+						"updated": "20261126195512"
 					},
 					"Children": [
 						{
@@ -883,7 +767,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-zlueogl",
-								"updated": "20261122171459"
+								"updated": "20261126195512"
 							},
 							"Children": [
 								{
@@ -906,7 +790,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ использует динамический текст якоря"
+									"Data": "​ использует динамический текст ссылки"
 								}
 							]
 						}
@@ -921,7 +805,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-fr8b4qy",
-						"updated": "20261122171459"
+						"updated": "20261126195512"
 					},
 					"Children": [
 						{
@@ -929,12 +813,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-dmmguek",
-								"updated": "20261122171459"
+								"updated": "20261126195512"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Удерживайте "
+									"Data": "Нажатие "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -970,7 +854,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ использует статический текст якоря"
+									"Data": "​ использует статический текст ссылки"
 								}
 							]
 						}
@@ -979,26 +863,41 @@
 			]
 		},
 		{
-			"ID": "20261122113000-rluut83",
+			"ID": "20261128142011-y2r1oik",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20261122113000-rluut83",
-				"updated": "20261122113000"
+				"id": "20261128142011-y2r1oik",
+				"updated": "20261128142011"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Фильтр"
+					"Data": "Настройки и синтаксис ссылок"
 				}
-			]
+			],
+			"HeadingLevel": 2
 		},
 		{
-			"ID": "20261122113000-jrro521",
+			"ID": "20261122113000-d5mimho",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261122113000-d5mimho",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Автозакрытие и автодополнение"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261122113000-xnenvda",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-jrro521",
-				"updated": "20261122113000"
+				"id": "20261122113000-xnenvda",
+				"updated": "20261128144608"
 			},
 			"Children": [
 				{
@@ -1021,6 +920,176 @@
 				},
 				{
 					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Двусторонние ссылки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Автозакрытие [[ или 【【"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " можно включить автозакрытие (по умолчанию выключено)."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-7wswlwz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-7wswlwz",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "При вводе ]] или 】】 сначала выполняется поиск документа с точным совпадением заголовка."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " Затем проверяется совпадение без учёта регистра и подходящий дневник; при отсутствии совпадений документ создаётся в настроенном месте. Встроенный код, блоки кода и встроенные формулы исключены. Текст метода ввода обрабатывается после подтверждения."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-5jnhfvr",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261122113000-5jnhfvr",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Фильтрация обратных ссылок по полям базы данных"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-eeo3q98",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-eeo3q98",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "На панели обратных ссылок или в нижней панели откройте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Фильтровать источники обратных ссылок"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Поля базы данных"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", выберите базу данных и задайте условия фильтрации."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " Отображаются только источники, привязанные к выбранной базе и отвечающие условиям. Без условий показаны все источники, привязанные к этой базе. Фильтры исходного представления базы и упоминания не меняются. Доступно на компьютере и мобильном устройстве."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-f4h770h",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-f4h770h",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "В меню базы данных выберите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Сбросить"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " для очистки условий базы данных."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " Остальные фильтры источников сохраняются."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-rluut83",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261122113000-rluut83",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Фильтр"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-jrro521",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-jrro521",
+				"updated": "20261126150544"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "В "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Редактор"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Двусторонние ссылки"
+				},
+				{
+					"Type": "NodeText",
 					"Data": " включите "
 				},
 				{
@@ -1040,7 +1109,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-ci5f100",
-				"updated": "20261122113000"
+				"updated": "20261126172446"
 			},
 			"Children": [
 				{
@@ -1052,7 +1121,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-e9rdhlo",
-						"updated": "20261122113000"
+						"updated": "20261126172446"
 					},
 					"Children": [
 						{
@@ -1060,7 +1129,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-pwth63x",
-								"updated": "20261122113000"
+								"updated": "20261126172446"
 							},
 							"Children": [
 								{
@@ -1074,7 +1143,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​​ Поиск среди "
+									"Data": "​​ поиск выполняется среди "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1082,10 +1151,6 @@
 									"TextMarkBlockRefID": "20261122113000-heqg3qd",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "всех типов блоков"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для поиска"
 								}
 							]
 						}
@@ -1100,7 +1165,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-p4o1rnh",
-						"updated": "20261122113000"
+						"updated": "20261126150544"
 					},
 					"Children": [
 						{
@@ -1108,7 +1173,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-gliyun8",
-								"updated": "20261122113000"
+								"updated": "20261126150544"
 							},
 							"Children": [
 								{
@@ -1122,7 +1187,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ Поиск только среди "
+									"Data": "​ поиск выполняется только среди "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1140,10 +1205,10 @@
 		{
 			"ID": "20261122113000-ovrjzx4",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-ovrjzx4",
-				"updated": "20261122113000"
+				"updated": "20261128142011"
 			},
 			"Children": [
 				{
@@ -1157,7 +1222,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-6gxpiep",
-				"updated": "20261122113000"
+				"updated": "20261126195512"
 			},
 			"Children": [
 				{
@@ -1176,11 +1241,11 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "((id \"текст якоря\"))"
+					"TextMarkTextContent": "((id \"текст ссылки\"))"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": "."
 				}
 			]
 		},
@@ -1190,7 +1255,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-r32ynnb",
-				"updated": "20261122113000"
+				"updated": "20261126195512"
 			},
 			"Children": [
 				{
@@ -1202,7 +1267,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-7l07kxe",
-						"updated": "20261122113000"
+						"updated": "20261126195512"
 					},
 					"Children": [
 						{
@@ -1210,12 +1275,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-uk15ba4",
-								"updated": "20261122113000"
+								"updated": "20261126195512"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "При использовании "
+									"Data": "В "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1224,7 +1289,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " оборачивает статический текст якоря"
+									"Data": " заключают статический текст ссылки"
 								}
 							]
 						}
@@ -1239,7 +1304,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-mypo3qd",
-						"updated": "20261122113000"
+						"updated": "20261126195512"
 					},
 					"Children": [
 						{
@@ -1247,12 +1312,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-3ngsupi",
-								"updated": "20261122113000"
+								"updated": "20261126195512"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "При использовании "
+									"Data": "В "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1261,7 +1326,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " оборачивает динамический текст якоря (перезаписывается при перестроении индекса)"
+									"Data": " заключают динамический текст ссылки (он перезаписывается при перестроении индекса)"
 								}
 							]
 						}
@@ -1274,16 +1339,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-omi00ft",
-				"updated": "20261122113000"
+				"updated": "20261126172446"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Прямое использование синтаксиса в основном применяется для создания через внешние инструменты или API"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "Ссылки"
+					"Data": "Этот синтаксис применяется в основном для создания ссылок через внешние инструменты или API"
 				},
 				{
 					"Type": "NodeText",
@@ -1296,11 +1357,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ для вызова"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "Ссылки"
+					"Data": "​ для вызова "
 				},
 				{
 					"Type": "NodeText",
@@ -1308,11 +1365,11 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "Ссылки"
+					"Data": " ссылок"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": "."
 				}
 			]
 		}

@@ -10,11 +10,11 @@ import (
 	"path"
 	"sort"
 	"strings"
-	"unicode"
 	"unicode/utf8"
 
 	"github.com/88250/lute/ast"
 	"github.com/siyuan-note/siyuan/kernel/filesys"
+	"github.com/siyuan-note/siyuan/kernel/search"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
 	"github.com/siyuan-note/siyuan/kernel/util"
 	"golang.org/x/text/unicode/norm"
@@ -60,15 +60,7 @@ func exportDocumentFileName(title, id string) string {
 }
 
 func exportPathComparison(name string) string {
-	return strings.Map(func(r rune) rune {
-		minimum := r
-		for folded := unicode.SimpleFold(r); folded != r; folded = unicode.SimpleFold(folded) {
-			if folded < minimum {
-				minimum = folded
-			}
-		}
-		return minimum
-	}, norm.NFC.String(name))
+	return search.FoldCase(norm.NFC.String(name))
 }
 
 // allocateExportDocumentPaths 先分配完整映射，文件与目录在同一命名空间预留，结果不依赖遍历顺序或正文哈希。

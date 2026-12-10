@@ -5,7 +5,6 @@
 package api
 
 import (
-	"io"
 	"sort"
 	"strings"
 	"time"
@@ -635,7 +634,7 @@ var importNotebookCryptoBackup = contractHandler(apicontract.ImportNotebookCrypt
 		return apicontract.Failure[apicontract.Null](-1, err.Error())
 	}
 	defer f.Close()
-	data, err := io.ReadAll(f)
+	data, err := readConfigData(f, maxConfigUploadBytes)
 	if err != nil {
 		return apicontract.Failure[apicontract.Null](-1, err.Error())
 	}
@@ -644,4 +643,4 @@ var importNotebookCryptoBackup = contractHandler(apicontract.ImportNotebookCrypt
 		return apicontract.Failure[apicontract.Null](-1, err.Error())
 	}
 	return apicontract.Success(apicontract.Null{})
-})
+}, limitConfigUpload[apicontract.Null])

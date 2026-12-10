@@ -6,6 +6,7 @@ import {paths, state} from "../shared/runtime";
 import {APP_PAGE, CHECK_AUTH_PAGE} from "../shared/pagePaths";
 import {getWindowByContentId} from "../window/windowLookup";
 import {getWindowPathname} from "../window/windowNavigation";
+import {setAppMenuHistorySupport} from "../window/appMenu";
 import {
     getCurrentBootWindow, getWindowKernelTarget, isHandshaken, markActiveWindow, markHandshaken,
 } from "../window/windowRegistry";
@@ -50,7 +51,11 @@ const registerAppEventIpc = (): void => {
     });
 
     // 前端在首次初始化时登记窗口，之后焦点、最大化与全屏变化都通过同一个事件回传。
-    electron.ipcMain.on(Channel.SIYUAN_EVENT, (event) => {
+    electron.ipcMain.on(Channel.SIYUAN_EVENT, (event, options?: {appMenuHistory?: boolean}) => {
+        const frame = event.senderFrame;
+        if (frame && frame === event.sender.mainFrame) {
+            setAppMenuHistorySupport(frame, options?.appMenuHistory === true);
+        }
         if (isHandshaken(event.sender.id)) {
             return;
         }

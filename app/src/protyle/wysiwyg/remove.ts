@@ -44,6 +44,7 @@ import {zoomOut} from "../../menus/protyle";
 import {preventScroll} from "../scroll/preventScroll";
 import {hideElements} from "../ui/hideElements";
 import {Constants} from "../../constants";
+import {restoreFlashcardV2Badges} from "../../card/flashcardV2Badge";
 import {scrollCenter} from "../../util/highlightById";
 import {isMobile} from "../../util/functions";
 import {mathRender} from "../render/mathRender";
@@ -55,6 +56,7 @@ import {fetchSyncPost} from "../../util/fetch";
 import {setFold} from "../util/blockFold";
 import {highlightRender} from "../render/highlightRender";
 import {processRender} from "../util/processCode";
+import {renderImageActions} from "../render/imageActions";
 import {avRender} from "../render/av/render";
 import {blockRender} from "../render/blockRender";
 import dayjs from "dayjs";
@@ -84,6 +86,7 @@ import {
     setBlockSelectionModeElement
 } from "./blockSelection";
 import {countBlockWord} from "../../layout/status";
+import {waitForPendingTransactions} from "../util/transactionQueue";
 import {
     getSemanticInlineVisibleText,
     getTextWithoutSemanticMarkers,
@@ -1091,12 +1094,30 @@ export const removeBlock = async (protyle: IProtyle, blockElement: Element, rang
                 return false;
             }
         }
+        const editorElement = protyle.wysiwyg.element;
+        const candidateElements = Array.from(new Set(selectElements.map(item => getTopAloneElement(item))));
+        const focusedID = protyle.block.id;
+        const focusedElement = protyle.block.showAll && focusedID !== protyle.block.rootID && !protyle.lite &&
+            !protyle.options.backlinkData && !focusedOrderOperations && candidateElements.find(item =>
+                item.parentElement === editorElement && item.getAttribute("data-node-id") === focusedID &&
+                !(item.getAttribute("data-type") === "NodeHeading" && item.getAttribute("fold") === "1") &&
+                !getPreviousBlockSibling(item));
+        let focusedPreviousID = "";
+        if (focusedElement) {
+            // 聚焦入口前的相邻块不在当前视图中，撤销插入需要按正文中的顺序定位。
+            await waitForPendingTransactions(protyle);
+            const position = await fetchSyncPost("/api/block/getBlockRelevantIDs", {id: focusedID, notebook: protyle.notebookId});
+            if (position.code !== 0 || !position.data?.parentID || protyle.block.id !== focusedID ||
+                selectElements.some(item => !item.isConnected || !item.classList.contains("protyle-wysiwyg--select"))) {
+                return false;
+            }
+            focusedPreviousID = position.data.previousID;
+        }
         protyle.observerLoad?.disconnect();
         // 删除后，防止滚动条滚动后调用 get 请求，因为返回的请求已查找不到内容块了
         preventScroll(protyle);
         const deletes: IOperation[] = [];
         const inserts: IOperation[] = [];
-        const candidateElements = Array.from(new Set(selectElements.map(item => getTopAloneElement(item))));
         const tabsRemoval = captureTabsRemoval(candidateElements);
         const selectionCandidate = getDeleteSelectionCandidate(candidateElements, type,
             getPreviousBlock, getNextBlock);
@@ -1168,7 +1189,8 @@ export const removeBlock = async (protyle: IProtyle, blockElement: Element, rang
                     data = protyle.lute.SpinBlockDOM(data);
                 }
                 const previousBlockElement = getPreviousBlockSibling(topElement);
-                let previousID = previousBlockElement ? previousBlockElement.getAttribute("data-node-id") : "";
+                let previousID = previousBlockElement?.getAttribute("data-node-id") ||
+                    (topParentElement === editorElement ? focusedPreviousID : "");
                 if (focusedOrderOperations && id === focusedOrderedListItem.getAttribute("data-node-id")) {
                     previousID = focusedOrderOperations.previousID || "";
                 }
@@ -1221,9 +1243,10 @@ export const removeBlock = async (protyle: IProtyle, blockElement: Element, rang
         });
         if (sideElement) {
             if (protyle.block.showAll && sideElement.classList.contains("protyle-wysiwyg") && protyle.wysiwyg.element.childElementCount === 0) {
-                const focusID = protyle.block.parent2ID;
+                const focusID = protyle.block.parent2ID || protyle.block.rootID;
                 setTimeout(() => {
-                    if (document.contains(protyle.element) && protyle.wysiwyg.element.childElementCount === 0) {
+                    if (focusID && document.contains(protyle.element) &&
+                        protyle.block.showAll && protyle.block.id === focusedID && editorElement.childElementCount === 0) {
                         zoomOut({
                             protyle,
                             id: focusID,
@@ -1393,7 +1416,8 @@ export const removeBlock = async (protyle: IProtyle, blockElement: Element, rang
             if (!document.contains(protyle.element)) {
                 return;
             }
-            if (protyle.wysiwyg.element.lastElementChild.getAttribute("data-eof") !== "2" &&
+            const lastBlock = protyle.wysiwyg.element.lastElementChild;
+            if (lastBlock && lastBlock.getAttribute("data-eof") !== "2" &&
                 !protyle.scroll.element.classList.contains("fn__none") &&
                 protyle.contentElement.scrollHeight - protyle.contentElement.scrollTop < protyle.contentElement.clientHeight * 2
             ) {
@@ -1806,9 +1830,11 @@ export const removeBlock = async (protyle: IProtyle, blockElement: Element, rang
             }
         }
         // 图片前删除到上一个文字块时，图片前有 zwsp
-        previousLastElement.insertAdjacentHTML("afterend",  protyle.lute.SpinBlockDOM(previousLastElement.outerHTML));
-        previousLastElement = previousLastElement.nextElementSibling as HTMLElement;
-        previousLastElement.previousElementSibling.remove();
+        const source = previousLastElement;
+        source.insertAdjacentHTML("afterend", protyle.lute.SpinBlockDOM(source.outerHTML));
+        previousLastElement = source.nextElementSibling as HTMLElement;
+        source.remove();
+        restoreFlashcardV2Badges(source, [previousLastElement]);
         mathRender(getPreviousBlock(removeElement) as HTMLElement);
         const removeParentElement = removeElement.parentElement;
         // https://github.com/siyuan-note/siyuan/issues/12327
@@ -1828,6 +1854,7 @@ export const removeBlock = async (protyle: IProtyle, blockElement: Element, rang
             data: previousLastElement.outerHTML,
             id: previousId,
         });
+        renderImageActions(previousLastElement);
     }
     if (undoFocusContext && undoOperations[0]) {
         undoOperations[0].context = undoFocusContext;

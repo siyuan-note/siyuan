@@ -7,7 +7,7 @@
 		"id": "20261122113000-ml05o5k",
 		"title": "Оптимизация производительности",
 		"type": "doc",
-		"updated": "20261122113000"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-vb7sqy0",
-				"updated": "20261122113000"
+				"updated": "20261128160512"
 			},
 			"Children": [
 				{
@@ -30,12 +30,26 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-xmd6npg",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Производительность зависит от оборудования, нагрузки на систему, объёма данных и структуры содержимого. При тормозах сначала определите, что именно работает медленно — запуск, поиск, редактирование или сеть, а затем настройте соответствующие параметры ниже."
+					"Data": "Производительность зависит от оборудования, нагрузки на систему, объёма данных и структуры содержимого. При замедлении работы сначала определите, что именно работает медленно — запуск, поиск, редактирование или сеть, а затем настройте соответствующие параметры ниже."
+				}
+			]
+		},
+		{
+			"ID": "20261128160510-jmve3fd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128160510-jmve3fd",
+				"updated": "20261128160510"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Выберите операцию, при которой замедление воспроизводится. Меняйте по одному параметру и сравнивайте результат на том же документе и действии. Если улучшения нет, верните прежнюю настройку: несколько одновременных изменений затрудняют поиск причины."
 				}
 			]
 		},
@@ -45,116 +59,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-ngjajfo",
-				"updated": "20261122113000"
+				"updated": "20261128160512"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Общая производительность"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-3e99bic",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-3e99bic",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-dviutdj",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-dviutdj",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-mjl9z55",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-mjl9z55",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Количество и размер блоков содержимого: влияют на раскрытие документов, поиск и запись данных; фактическое влияние зависит также от оборудования и структуры содержимого, поэтому нельзя судить только по числу блоков"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-rkpf2sg",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-rkpf2sg",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-tg29xfv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-tg29xfv",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Системная среда: текущая нагрузка на операционную систему влияет на общую производительность"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-ywd6noy",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-ywd6noy",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-edlttaw",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-edlttaw",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Сетевая среда: при использовании через "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Сетевое обслуживание"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ качество сети влияет на время отклика запросов"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
@@ -178,7 +88,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-t67z9yp",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -190,7 +100,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-ixf21me",
-						"updated": "20261122113000"
+						"updated": "20261126150544"
 					},
 					"Children": [
 						{
@@ -198,7 +108,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-8ahqhrm",
-								"updated": "20261122113000"
+								"updated": "20261126150544"
 							},
 							"Children": [
 								{
@@ -221,7 +131,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ — его закрытие уменьшит количество индексов в базе данных и повысит производительность"
+									"Data": "​ — его закрытие уменьшит объём индекса и повысит производительность"
 								}
 							]
 						}
@@ -379,7 +289,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-kgw7nkt",
-				"updated": "20261122113000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -389,12 +299,408 @@
 			]
 		},
 		{
+			"ID": "20261122113000-shtepb8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-shtepb8",
+				"updated": "20261122113000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Рекомендации по оптимизации:"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-awumoza",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20261122113000-awumoza",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"ID": "20261122113000-vtbq36v",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-vtbq36v",
+						"updated": "20261201155052"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-lkp5hyn",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-lkp5hyn",
+								"updated": "20261201155052"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Если ввод в длинном абзаце замедляется, начните новый абзац клавишей Enter там, где меняется тема. Shift+Enter переносит строку внутри того же блока"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-7bcmthd",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-7bcmthd",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-cryvpje",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-cryvpje",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Уменьшите "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Количество динамически загружаемых блоков"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​, особенно при большом количестве блоков формул, кода или диаграмм. Для этого параметра нет точного оптимального значения — ориентируйтесь на собственные ощущения после настройки"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-psan4id",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-psan4id",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-wh12hbx",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-wh12hbx",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Используйте фокусировку на блоке содержимого, чтобы уменьшить объём одновременно отображаемого в редакторе материала"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-b3ovqbn",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-b3ovqbn",
+						"updated": "20261126150544"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-giznu19",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-giznu19",
+								"updated": "20261126150544"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "В настольной версии поддержка специальных возможностей по умолчанию отключена, чтобы уменьшить задержки при редактировании или вставке длинных текстов в некоторых средах; если вам нужны программы чтения с экрана и другие вспомогательные инструменты, включите её в "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Настройки"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Приложение"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Общие"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Поддержка специальных возможностей"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ". Эта настройка применяется ко всем рабочим пространствам на устройстве; после изменения необходимо полностью закрыть и перезапустить SiYuan. Если после включения появятся задержки, попробуйте отключить её и перезапустить для сравнения"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-0s4iga6",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261122113000-0s4iga6",
+				"updated": "20261126150544"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Оптимизация индекса"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-npr6z8z",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-npr6z8z",
+				"updated": "20261126150544"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Рекомендуется регулярно выполнять оптимизацию индекса: "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Приложение"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Обслуживание"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Оптимизация индекса"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261128160510-vlhk847",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128160510-vlhk847",
+				"updated": "20261128160510"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Справочник: факторы производительности"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128160510-ahb7op2",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128160510-ahb7op2",
+				"updated": "20261128160510"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Факторы общей производительности"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261122113000-3e99bic",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20261122113000-3e99bic",
+				"updated": "20261128160512"
+			},
+			"Children": [
+				{
+					"ID": "20261122113000-dviutdj",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-dviutdj",
+						"updated": "20261126150544"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-mjl9z55",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-mjl9z55",
+								"updated": "20261126150544"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Количество и размер блоков содержимого: влияют на открытие документов, поиск и запись данных; фактическое влияние зависит также от оборудования и структуры содержимого, поэтому нельзя судить только по числу блоков"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-rkpf2sg",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-rkpf2sg",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-tg29xfv",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-tg29xfv",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Системная среда: текущая нагрузка на операционную систему влияет на общую производительность"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-ywd6noy",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-ywd6noy",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-edlttaw",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-edlttaw",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Сетевая среда: при использовании через "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Сетевое обслуживание"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​ качество сети влияет на время отклика запросов"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261128160510-2uyp1jv",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128160510-2uyp1jv",
+				"updated": "20261128160510"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Факторы производительности редактора"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
 			"ID": "20261122113000-kvlqsnu",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-kvlqsnu",
-				"updated": "20261122113000"
+				"updated": "20261128160512"
 			},
 			"Children": [
 				{
@@ -508,253 +814,6 @@
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-shtepb8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-shtepb8",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Рекомендации по оптимизации:"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-awumoza",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-awumoza",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-vtbq36v",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-vtbq36v",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-lkp5hyn",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-lkp5hyn",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Избегайте чрезмерного использования мягких переносов строк: хотя без них увеличивается число блоков, это уменьшает размер каждого блока абзаца и предотвращает тормоза редактора"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-7bcmthd",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-7bcmthd",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-cryvpje",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-cryvpje",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Уменьшите "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Количество динамически загружаемых блоков"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​, особенно при большом количестве блоков формул, кода или диаграмм. Для этого параметра нет точного оптимального значения — ориентируйтесь на собственные ощущения после настройки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-psan4id",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-psan4id",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-wh12hbx",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-wh12hbx",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Используйте фокусировку на блоке содержимого, чтобы уменьшить объём одновременно отображаемого в редакторе материала"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-b3ovqbn",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-b3ovqbn",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-giznu19",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-giznu19",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "В настольной версии поддержка специальных возможностей по умолчанию отключена, чтобы уменьшить тормоза при редактировании или вставке длинных текстов в некоторых средах; если вам нужны программы чтения с экрана и другие вспомогательные инструменты, включите её в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Приложение"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Общие"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Поддержка специальных возможностей"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ". Эта настройка применяется ко всем рабочим пространствам на устройстве; после изменения необходимо полностью закрыть и перезапустить SiYuan. Если после включения появятся тормоза, попробуйте отключить её и перезапустить для сравнения"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-0s4iga6",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-0s4iga6",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Оптимизация индекса"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-npr6z8z",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-npr6z8z",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Рекомендуется регулярно выполнять оптимизацию индекса: "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Настройки"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Приложение"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Обслуживание"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Оптимизация индекса"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
 				}
 			]
 		}

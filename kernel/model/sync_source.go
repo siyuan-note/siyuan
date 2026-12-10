@@ -80,7 +80,7 @@ func GetSyncSourceState() (ret apicontract.SyncSourceState, err error) {
 		return ret, err
 	}
 	changed, err := repo.SyncSourceChanged()
-	if err != nil || !changed {
+	if err != nil || !changed && Conf.Sync.Load().Mode != 3 {
 		return ret, err
 	}
 	remote, err := repo.GetCloudLatest(newSyncContext())
@@ -95,7 +95,7 @@ func GetSyncSourceState() (ret apicontract.SyncSourceState, err error) {
 		return ret, err
 	}
 	defer checkout.finish(repo, &err)
-	if _, err = repo.IndexWithOptions("Preview changed sync source", false, nil, dejavu.IndexOptions{FullCheck: true}); err != nil {
+	if _, err = repo.IndexWithOptions("Preview one-way sync", false, nil, dejavu.IndexOptions{FullCheck: true}); err != nil {
 		return ret, err
 	}
 	preview, err := repo.PreviewSyncSource(remote, newSyncContext())
@@ -106,10 +106,13 @@ func GetSyncSourceState() (ret apicontract.SyncSourceState, err error) {
 	if err != nil {
 		return ret, err
 	}
-	ret = apicontract.SyncSourceState{Pending: remote.ID != "", Source: syncSourceIdentity(Conf.Sync.Load().Provider, c),
+	ret = apicontract.SyncSourceState{Pending: changed && remote.ID != "", Source: syncSourceIdentity(Conf.Sync.Load().Provider, c),
 		LocalID: preview.LocalID, CloudID: remote.ID, LocalFiles: preview.LocalFiles, CloudFiles: len(remote.Files),
 		CloudCreated: remote.Created, CloudDevice: remote.SystemName, UploadFiles: preview.UploadFiles,
 		OverwriteFiles: preview.OverwriteFiles, RemoveFiles: preview.RemoveFiles}
+	if remote.ID == "" {
+		ret.RemoveFiles = 0
+	}
 	if ret.CloudDevice == "" {
 		ret.CloudDevice = remote.SystemID
 	}
@@ -130,7 +133,7 @@ func indexRepoForSourceDecision(repo *dejavu.Repo, upload bool) (err error) {
 	if err = processAssetDownloadRecovery(repo, true); err != nil {
 		return
 	}
-	_, err = repo.IndexWithOptions("[Sync] Confirm changed source", true, newSyncContext(), dejavu.IndexOptions{FullCheck: true})
+	_, err = repo.IndexWithOptions("[Sync] Confirm one-way sync", true, repoProgressContext(repo, newSyncContext()), dejavu.IndexOptions{FullCheck: true})
 	return
 }
 

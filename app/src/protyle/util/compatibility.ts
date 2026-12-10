@@ -435,12 +435,8 @@ export const writeClipboardData = async (data: IClipboardWriteData, options: ICl
     const fallbackToPlainText = options.fallbackToPlainText !== false;
     try {
         if (isInAndroid()) {
-            if (textSiyuan) {
-                window.JSAndroid.writeSiYuanHTMLClipboard(textPlain, textHTML, textSiyuan);
-                return {status: "rich"};
-            }
-            if (textHTML) {
-                window.JSAndroid.writeHTMLClipboard(textPlain, textHTML);
+            if (textHTML || textSiyuan) {
+                window.JSAndroid.writeHTMLClipboard(textPlain, buildWebClipboardHTML(textHTML, textSiyuan));
                 return {status: "rich"};
             }
             window.JSAndroid.writeClipboard(textPlain);
@@ -880,8 +876,7 @@ export const getLocalStorage = (cb: () => void, onError?: (error: unknown) => vo
         }
         const closedTabs = window.siyuan.storage[Constants.LOCAL_CLOSED_TABS];
         const sanitizedClosedTabs = sanitizeClosedTabs(closedTabs);
-        if (sanitizedClosedTabs.length !== closedTabs.length) {
-            window.siyuan.storage[Constants.LOCAL_CLOSED_TABS] = sanitizedClosedTabs;
+        if (sanitizedClosedTabs !== closedTabs) {
             setStorageVal(Constants.LOCAL_CLOSED_TABS, sanitizedClosedTabs);
         }
         cb();
@@ -923,11 +918,61 @@ export const isSensitiveLayoutData = (data?: {
     return false;
 };
 
-export const sanitizeClosedTabs = (tabs: Array<{children?: Parameters<typeof isSensitiveLayoutData>[0]}>) => {
+type ClosedTab = Pick<ILayoutJSON, "title" | "icon" | "docIcon"> & {
+    children?: Omit<ILayoutJSON, "databaseRow"> & {databaseRow?: {notebookID: string}};
+};
+
+const CLOSED_TABS_MAX_BYTES = 8 * 1024 * 1024;
+
+const compactClosedEditor = (tab: ClosedTab): ClosedTab => {
+    const {instance, notebookId, blockId, rootId, mode, action, databaseRow} = tab.children;
+    const reopenData: ClosedTab["children"] = {instance, notebookId, blockId, rootId, mode, action};
+    if (databaseRow) {
+        reopenData.databaseRow = {notebookID: databaseRow.notebookID};
+    }
+    // 恢复文档只需要打开参数，保留数据库所属笔记本用于加密检查。
+    if (Object.keys(tab.children).every(key => Object.hasOwn(reopenData, key)) &&
+        (!databaseRow || Object.keys(databaseRow).every(key => key === "notebookID"))) {
+        return tab;
+    }
+    return {...tab, children: reopenData};
+};
+
+export const sanitizeClosedTabs = (tabs: ClosedTab[]) => {
     if (!Array.isArray(tabs)) {
         return [];
     }
-    return tabs.filter((tab) => !isSensitiveLayoutData(tab.children));
+    const retained: ClosedTab[] = [];
+    const encoder = new TextEncoder();
+    let bytes = 2;
+    for (let index = tabs.length - 1; index >= 0 && retained.length < Constants.SIZE_UNDO; index--) {
+        const tab = tabs[index];
+        if (!tab?.children || isSensitiveLayoutData(tab.children)) {
+            continue;
+        }
+        const entry = tab.children.instance === "Editor" ? compactClosedEditor(tab) : tab;
+        let serialized: string;
+        try {
+            serialized = JSON.stringify(entry);
+        } catch {
+            // 插件自定义数据无法序列化时，仍允许关闭页签。
+            continue;
+        }
+        if (!serialized || serialized.length > CLOSED_TABS_MAX_BYTES - 2) {
+            continue;
+        }
+        const entryBytes = encoder.encode(serialized).byteLength;
+        if (entryBytes > CLOSED_TABS_MAX_BYTES - 2) {
+            continue;
+        }
+        bytes += entryBytes + (retained.length ? 1 : 0);
+        if (bytes > CLOSED_TABS_MAX_BYTES) {
+            break;
+        }
+        retained.push(entry);
+    }
+    retained.reverse();
+    return retained.length === tabs.length && retained.every((tab, index) => tab === tabs[index]) ? tabs : retained;
 };
 
 const sanitizeSearchConfig = (config: Config.IUILayoutTabSearchConfig) => {
@@ -952,19 +997,17 @@ const sanitizeFilesPaths = (filesPaths: IFilesPath[]) => {
 };
 
 export const setStorageVal = (key: string, val: any, cb?: () => void, timeout = 0) => {
+    let storageVal = val;
+    if (key === Constants.LOCAL_CLOSED_TABS) {
+        storageVal = window.siyuan.storage[key] = sanitizeClosedTabs(val);
+    }
     if (window.siyuan.config.readonly || window.siyuan.isPublish) {
         return;
     }
-    let storageVal = val;
     if (key === Constants.LOCAL_SEARCHDATA) {
-        storageVal = sanitizeSearchConfig(val);
+        storageVal = window.siyuan.storage[key] = sanitizeSearchConfig(val);
     } else if (key === Constants.LOCAL_FILESPATHS) {
-        storageVal = sanitizeFilesPaths(val);
-    } else if (key === Constants.LOCAL_CLOSED_TABS) {
-        storageVal = sanitizeClosedTabs(val);
-    }
-    if ([Constants.LOCAL_SEARCHDATA, Constants.LOCAL_FILESPATHS, Constants.LOCAL_CLOSED_TABS].includes(key)) {
-        window.siyuan.storage[key] = storageVal;
+        storageVal = window.siyuan.storage[key] = sanitizeFilesPaths(val);
     }
     return fetchPost("/api/storage/setLocalStorageVal", {
         app: Constants.SIYUAN_APPID,

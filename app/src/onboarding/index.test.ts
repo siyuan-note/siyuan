@@ -9,12 +9,16 @@ import type {App} from "../index";
 const preprocess: (source: string, options: {MOBILE: boolean}) => string = require("ifdef-loader/preprocessor").parse;
 const source = readFileSync("src/onboarding/index.ts", "utf8");
 
-const setup = ({mobile = true, documentImportExport = true} = {}) => {
-    const config = {onboarding: {newUser: true, dismissed: false, state: "completed", documentID: "doc", notebookID: "box"}};
+const setup = ({mobile = true, documentImportExport = true, chooseAppearance = false, activeProfile = "full", newUser = true,
+    readonly = false, isPublish = false} = {}) => {
+    const config = {readonly, onboarding: {newUser, dismissed: false, state: "completed", documentID: "doc", notebookID: "box", chooseAppearance},
+        appearance: {entryVisibility: {active: activeProfile}}};
     const app = {} as App;
     const events = new EventTarget();
     const window = Object.assign(events, {
-        siyuan: {config, user: false, languages: {onboardingWelcome: "Welcome", onboardingDescription: "First notebook", close: "Close"}},
+        siyuan: {config, user: false, isPublish, languages: {onboardingWelcome: "Welcome", onboardingDescription: "First notebook", close: "Close",
+            onboardingAppearance: "Choose your interface", onboardingAppearanceTip: "Change this later",
+            onboardingSkipAppearance: "Skip and start writing", entrySimple: "Simple", entryFull: "Full"}},
         setTimeout: (callback: () => void) => callback(),
     });
     const entries: string[] = [];
@@ -23,13 +27,20 @@ const setup = ({mobile = true, documentImportExport = true} = {}) => {
     let finishDocument: (opened: boolean) => void;
     let returnFromSettings: () => void;
     let finishImport: () => void;
+    let finishAppearanceSave: (saved: boolean) => void;
     class Surface {
         dataset: Record<string, string> = {};
         className = "";
         innerHTML = "";
-        private listener: (event: {target: {closest: () => {dataset: {type: string}}}}) => void;
+        error = {hidden: true};
+        appearance = {disabled: false, querySelector: () => this.error};
+        private listener: (event: {target: {closest: () => {
+            dataset: {type: string, profile?: string}, closest: () => typeof this.appearance,
+        }}}) => void;
         addEventListener(_name: string, listener: typeof this.listener) { this.listener = listener; }
-        click(type: string) { this.listener({target: {closest: () => ({dataset: {type}})}}); }
+        click(type: string, profile?: string) {
+            this.listener({target: {closest: () => ({dataset: {type, profile}, closest: () => this.appearance})}});
+        }
         remove() { desktopCard = undefined; }
     }
     class DialogFixture {
@@ -59,6 +70,20 @@ const setup = ({mobile = true, documentImportExport = true} = {}) => {
     };
     const dependencies = {
         Constants: {CB_GET_CONTEXT: "context", CB_GET_FOCUSFIRST: "focus"}, AdaptiveDialog: DialogFixture,
+        ENTRY_PROFILE_SIMPLE: "simple", ENTRY_PROFILE_FULL: "full",
+        config: {set: (path: string, profile: string) => {
+            entries.push(`${path}=${profile}`);
+            return new Promise<void>((resolve, reject) => {
+                finishAppearanceSave = saved => {
+                    if (saved) {
+                        config.appearance.entryVisibility.active = profile;
+                        resolve();
+                    } else {
+                        reject(new Error("save failed"));
+                    }
+                };
+            });
+        }},
         fetchPost: (url: string) => entries.push(url), getHostCapabilities: () => ({documentImportExport}),
         isPaidUser: () => window.siyuan.user, getAllTabs: (): [] => [], parseUriInfo: () => ({}),
         openFileById: async ({id}: {id: string}) => { entries.push(id); },
@@ -86,6 +111,17 @@ const setup = ({mobile = true, documentImportExport = true} = {}) => {
     const tick = () => new Promise<void>(resolve => setImmediate(resolve));
     return {api, app, config, entries, dialogs, window, tick, card: () => desktopCard,
         openInitial: async () => { api.openMobileOnboarding(app); finishDocument(true); await tick(); },
+        openAppearance: async () => {
+            if (mobile) {
+                api.openMobileOnboarding(app);
+                finishDocument(true);
+                await tick();
+                return {surface: dialogs[0].element, html: dialogs[0].options.content};
+            }
+            api.openDesktopOnboarding(app);
+            return {surface: desktopCard, html: desktopCard.innerHTML};
+        },
+        finishAppearance: (saved: boolean) => finishAppearanceSave(saved),
         completeDocument: () => finishDocument(true), back: () => returnFromSettings(), importDone: () => finishImport()};
 };
 
@@ -157,4 +193,66 @@ test("onboarding keeps the import and guide actions and the desktop welcome card
     assert.equal(desktop.dialogs.length, 0);
     desktop.card().click("guide");
     assert.deepEqual(desktop.entries, ["doc", "guide", "/api/system/dismissOnboarding"]);
+});
+
+test("new-workspace onboarding offers both profiles, applies the chosen profile, and closes after saving", async () => {
+    for (const mobile of [false, true]) {
+        const f = setup({mobile, chooseAppearance: true});
+        const {html, surface} = await f.openAppearance();
+        assert.match(html, /data-profile="simple"/);
+        assert.match(html, /data-profile="full"/);
+        assert.match(html, /Skip and start writing/);
+        surface.click("appearance", "simple");
+        surface.click("appearance", "full");
+        assert.equal(surface.appearance.disabled, true);
+        assert.deepEqual(f.entries, ["doc", "appearance.entryVisibility.active=simple"]);
+        assert.equal(f.config.onboarding.dismissed, false);
+        f.finishAppearance(true);
+        await f.tick();
+        assert.equal(f.config.appearance.entryVisibility.active, "simple");
+        assert.equal(f.config.onboarding.dismissed, true);
+        assert.deepEqual(f.entries, ["doc", "appearance.entryVisibility.active=simple", "/api/system/dismissOnboarding"]);
+    }
+});
+
+test("skipping or choosing the active profile starts writing without a settings write", async () => {
+    for (const mobile of [false, true]) {
+        for (const action of ["close", "appearance"]) {
+            const f = setup({mobile, chooseAppearance: true});
+            const {surface} = await f.openAppearance();
+            surface.click(action, "full");
+            assert.equal(f.config.appearance.entryVisibility.active, "full");
+            assert.equal(f.config.onboarding.dismissed, true);
+            assert.deepEqual(f.entries, ["doc", "/api/system/dismissOnboarding"]);
+        }
+    }
+});
+
+test("a failed appearance save leaves the selection open and can be retried", async () => {
+    const f = setup({mobile: false, chooseAppearance: true});
+    const {surface} = await f.openAppearance();
+    surface.click("appearance", "simple");
+    f.finishAppearance(false);
+    await f.tick();
+    assert.equal(surface.error.hidden, false);
+    assert.equal(surface.appearance.disabled, false);
+    assert.equal(f.config.onboarding.dismissed, false);
+    surface.click("appearance", "simple");
+    f.finishAppearance(true);
+    await f.tick();
+    assert.equal(f.config.onboarding.dismissed, true);
+});
+
+test("the welcome actions stay available without offering appearance on existing or restricted workspaces", async () => {
+    for (const options of [{chooseAppearance: false}, {chooseAppearance: true, readonly: true}, {chooseAppearance: true, isPublish: true}]) {
+        for (const mobile of [false, true]) {
+            const f = setup({...options, mobile});
+            const {html} = await f.openAppearance();
+            assert.doesNotMatch(html, /data-type="appearance"/);
+            assert.match(html, /data-type="guide"/);
+        }
+    }
+    const f = setup({mobile: false, newUser: false});
+    f.api.openDesktopOnboarding(f.app);
+    assert.equal(f.card(), undefined);
 });

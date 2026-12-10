@@ -10,7 +10,9 @@ import {addSubItemsMenu} from "./subItems";
 import {Menu} from "../../../plugin/Menu";
 import {toggleMenu} from "../../../menus/menuToggle";
 import {hasClosestByClassName} from "../../util/hasClosest";
-import {getAVHost, getAVRelationHost} from "./host";
+import {getAVHost, getAVHostIdentity, getAVRelationHost} from "./host";
+import {AV_CELL_EDITOR_CLOSE_EVENT} from "./cellEditor";
+import {AdaptiveDialog} from "../../../dialog/adaptiveDialog";
 import {transaction} from "../../wysiwyg/transaction";
 import {openEditorTab} from "../../../menus/util";
 import {openFileAttr} from "../../../menus/commonMenuItem";
@@ -89,6 +91,7 @@ import {openLink} from "../../../editor/openLink";
 import {
     getAVRichTextBlockDOM,
     getAVRichTextLute,
+    getAVRichTextPreviewHTML,
     getAVRichTextSafeURL,
     getAVTextSource,
     renderAVRichTextElements
@@ -348,26 +351,13 @@ const openAVEditFieldMenu = (protyle: IProtyle, blockElement: HTMLElement, ancho
     }
 };
 
-export const avClick = (protyle: IProtyle, event: MouseEvent & { target: HTMLElement }) => {
-    const templateInteractiveElement = getAVTemplateInteractiveElement(event.target);
-    if (templateInteractiveElement) {
-        if (isAVTemplateLink(templateInteractiveElement)) {
-            const link = templateInteractiveElement.getAttribute("data-href") ||
-                templateInteractiveElement.getAttribute("href");
-            if (link) {
-                openLink(protyle.app, link, event, event.ctrlKey || event.metaKey);
-                event.preventDefault();
-            }
-        }
-        event.stopPropagation();
-        return true;
-    }
-    const richTextElement = event.target.closest<HTMLElement>(".av__celltext--rich");
+const followAVRichTextLink = (protyle: IProtyle, event: MouseEvent, target: HTMLElement) => {
+    const richTextElement = target.closest<HTMLElement>(".av__celltext--rich");
     if (richTextElement) {
-        const blockRefElement = event.target.closest<HTMLElement>('[data-type~="block-ref"][data-id]');
-        const fileAnnotationElement = event.target.closest<HTMLElement>('[data-type~="file-annotation-ref"][data-id]');
-        const tagElement = event.target.closest<HTMLElement>('[data-type~="tag"]');
-        const linkElement = event.target.closest<HTMLElement>('[data-type~="a"][data-href], a[href]');
+        const blockRefElement = target.closest<HTMLElement>('[data-type~="block-ref"][data-id]');
+        const fileAnnotationElement = target.closest<HTMLElement>('[data-type~="file-annotation-ref"][data-id]');
+        const tagElement = target.closest<HTMLElement>('[data-type~="tag"]');
+        const linkElement = target.closest<HTMLElement>('[data-type~="a"][data-href], a[href]');
         let href = "";
         if (blockRefElement && richTextElement.contains(blockRefElement)) {
             href = getAVRichTextSafeURL(`siyuan://blocks/${blockRefElement.dataset.id}`);
@@ -400,6 +390,69 @@ export const avClick = (protyle: IProtyle, event: MouseEvent & { target: HTMLEle
             return true;
         }
     }
+    return false;
+};
+
+const openReadonlyAVText = (protyle: IProtyle, blockElement: HTMLElement, cellElement: HTMLElement) => {
+    if (cellElement.dataset.dtype !== "text" || cellElement.querySelector(".av__celltext--template")) {
+        return false;
+    }
+    const source = getAVTextSource(genCellValueByElement("text", cellElement));
+    if (!source.content) {
+        return false;
+    }
+    const previewAttributes = source.kind === "rich" ?
+        ' class="av__celltext--rich" data-protyle-lite-render="safe"' : ' class="av__cell-plain-preview"';
+    const dialog = new AdaptiveDialog({
+        title: window.siyuan.languages.text,
+        width: "640px",
+        height: "min(560px, 75dvh)",
+        content: `<div class="b3-dialog__content b3-typography b3-typography--default" tabindex="0">
+    <div data-av-cell-preview${previewAttributes}></div>
+</div>`,
+        destroyCallback: () => observer.disconnect(),
+    });
+    dialog.element.dataset.avBlockId = getAVHostIdentity(blockElement);
+    dialog.element.dataset.avRichtextEditor = "true";
+    const preview = dialog.element.querySelector<HTMLElement>("[data-av-cell-preview]");
+    if (source.kind === "rich") {
+        preview.innerHTML = getAVRichTextPreviewHTML(source.content);
+        renderAVRichTextElements(preview);
+        preview.addEventListener("click", event => followAVRichTextLink(protyle, event, event.target as HTMLElement));
+    } else {
+        preview.textContent = source.content;
+    }
+    const invalidate = () => {
+        preview.replaceChildren();
+        dialog.invalidate();
+    };
+    dialog.element.addEventListener(AV_CELL_EDITOR_CLOSE_EVENT, invalidate);
+    const observer = new MutationObserver(() => {
+        if (!blockElement.isConnected) {
+            invalidate();
+        }
+    });
+    observer.observe(document.body, {childList: true, subtree: true});
+    return true;
+};
+
+export const avClick = (protyle: IProtyle, event: MouseEvent & { target: HTMLElement }) => {
+    const templateInteractiveElement = getAVTemplateInteractiveElement(event.target);
+    if (templateInteractiveElement) {
+        if (isAVTemplateLink(templateInteractiveElement)) {
+            const link = templateInteractiveElement.getAttribute("data-href") ||
+                templateInteractiveElement.getAttribute("href");
+            if (link) {
+                openLink(protyle.app, link, event, event.ctrlKey || event.metaKey);
+                event.preventDefault();
+            }
+        }
+        event.stopPropagation();
+        return true;
+    }
+    if (followAVRichTextLink(protyle, event, event.target)) {
+        return true;
+    }
     if (isOnlyMeta(event)) {
         return false;
     }
@@ -415,6 +468,14 @@ export const avClick = (protyle: IProtyle, event: MouseEvent & { target: HTMLEle
     }
 
     const viewType = blockElement.getAttribute("data-av-type") as TAVView;
+    if (protyle.disabled && cellElement && isTableLikeView(viewType) &&
+        !window.siyuan.isPublish && !protyle.options.history?.created && !protyle.options.history?.snapshot &&
+        !event.shiftKey && !event.altKey && !event.ctrlKey && !event.metaKey && !event.target.closest("button") &&
+        getSelection()?.isCollapsed && openReadonlyAVText(protyle, blockElement, cellElement)) {
+        event.preventDefault();
+        event.stopPropagation();
+        return true;
+    }
     let target = event.target;
     while (target && !target.isEqualNode(blockElement)) {
         const type = target.getAttribute("data-type");

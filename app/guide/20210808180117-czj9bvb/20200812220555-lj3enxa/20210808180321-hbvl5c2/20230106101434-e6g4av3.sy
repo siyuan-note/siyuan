@@ -6,7 +6,7 @@
 		"id": "20230106101434-e6g4av3",
 		"title": "工作空间",
 		"type": "doc",
-		"updated": "20261105180144"
+		"updated": "20261128144423"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230106101434-otjrwff",
-				"updated": "20230106102148"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -39,16 +39,16 @@
 			]
 		},
 		{
-			"ID": "20261105180144-xp0kbf6",
+			"ID": "20261128144423-ktjk8bk",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261105180144-xp0kbf6",
-				"updated": "20261105180144"
+				"id": "20261128144423-ktjk8bk",
+				"updated": "20261128144423"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面端关闭窗口或退出应用的请求持续 15 秒未完成，且窗口在随后 1 秒内仍无响应时，会显示系统对话框，可继续等待或确认退出。退出可能丢失界面中尚未发送到内核的编辑。本机内核正常退出成功后才关闭窗口；失败时保留窗口，可再次尝试。关闭远程连接不会停止远程内核。托盘和应用退出入口同样支持此恢复方式；仍有响应的窗口继续按正常流程保存、确认和同步。"
+					"Data": "需要把不同用途的数据、历史和配置分开时，使用不同工作空间；只是在同一批数据中分类，可以先使用笔记本和文档。切换工作空间不会把原空间的内容搬到目标空间。"
 				}
 			]
 		},
@@ -124,7 +124,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230109113547-eg7zbrh",
-				"updated": "20261016112115"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -139,7 +139,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230106104300-j6nj9t2",
-				"updated": "20261016112115"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -151,7 +151,7 @@
 					},
 					"Properties": {
 						"id": "20230109113554-izjti9n",
-						"updated": "20261016112115"
+						"updated": "20261128144607"
 					},
 					"Children": [
 						{
@@ -165,65 +165,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "桌面端可以在顶栏左侧下拉菜单中打开多个工作空间"
-								}
-							]
-						},
-						{
-							"ID": "20230109113909-5dp3vml",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230109113909-5dp3vml",
-								"updated": "20261016112115"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "如果你的多个工作空间需要经常启动，可以考虑为每个工作空间创建不同的启动入口并指定启动参数 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--workspace=&quot;工作空间绝对路径&quot;"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 或 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--workspace &quot;工作空间绝对路径&quot;"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​（请使用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "&quot;"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 将路径包裹起来）。比如 Windows 系统上可以复制多个快捷方式，并在每个快捷方式 - 属性 - 目标后跟随工作空间路径参数，例如 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--workspace=&quot;F:\\SiYuan&quot;"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​。除此以外，还可以通过 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--port=12345"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 来指定内核监听的端口"
 								}
 							]
 						}
@@ -251,7 +192,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "移动端可以在 "
+									"Data": "移动端在 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -265,33 +206,38 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "设置"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "应用"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
 									"TextMarkTextContent": "工作空间"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中切换不同的工作空间"
+									"Data": " 中点选目标空间并确认切换。应用关闭后，重新打开即可进入目标空间。在同一分组点 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "管理"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 可打开、新建或移除工作空间。打开和新建按钮在列表上方，移除按钮在对应的工作空间行内"
 								}
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261128144423-g15hm6g",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128144423-g15hm6g",
+				"updated": "20261128144423"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "打开或切换后，先核对当前工作空间名称和文档树是否是预期的内容，再继续编辑。移动端确认切换后需要重新打开应用。"
 				}
 			]
 		},
@@ -541,17 +487,120 @@
 			]
 		},
 		{
+			"ID": "20261128144423-z7qb6oz",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128144423-z7qb6oz",
+				"updated": "20261128144423"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "退出无响应时"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261105180144-xp0kbf6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261105180144-xp0kbf6",
+				"updated": "20261128144423"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "桌面端退出时，如果窗口长时间无响应，系统会询问继续等待或确认退出。确认退出可能丢失尚未发送到内核的编辑；本机内核正常退出成功后才关闭窗口，失败时窗口保留，可重试。关闭远程连接不会停止远程内核。仍有响应的窗口按正常流程保存、确认和同步。"
+				}
+			]
+		},
+		{
+			"ID": "20261128144423-laadm6z",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128144423-laadm6z",
+				"updated": "20261128144423"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "参考：为工作空间设置启动入口"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20230109113909-5dp3vml",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20230109113909-5dp3vml",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果你的多个工作空间需要经常启动，可以考虑为每个工作空间创建不同的启动入口并指定启动参数 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--workspace=&quot;工作空间绝对路径&quot;"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--workspace &quot;工作空间绝对路径&quot;"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​（请使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "&quot;"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​ 将路径包裹起来）。比如 Windows 系统上可以复制多个快捷方式，并在每个快捷方式 - 属性 - 目标后跟随工作空间路径参数，例如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--workspace=&quot;F:\\SiYuan&quot;"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​。除此以外，还可以通过 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--port=12345"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​ 来指定内核监听的端口"
+				}
+			]
+		},
+		{
 			"ID": "20230106104118-wtvw42w",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230106104118-wtvw42w",
-				"updated": "20260918195936"
+				"updated": "20261128144423"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "文件系统结构"
+					"Data": "参考：工作空间目录"
 				}
 			]
 		},

@@ -6,7 +6,7 @@
 		"id": "20200922102318-oz84yu3",
 		"title": "主题",
 		"type": "doc",
-		"updated": "20261107142118"
+		"updated": "20261128154408"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230418093311-dtukze4",
-				"updated": "20230418093313"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230418093313-fueu0yj",
-				"updated": "20230418093332"
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "有两种方式自定义主题："
+					"Data": "想直接更换外观，先安装并选择主题包；只调整少量样式时，再使用 CSS 片段。JS 片段会改变应用行为，其停用与恢复方式见下文。"
 				}
 			]
 		},
@@ -44,9 +44,37 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230418093332-aum07c0",
-				"updated": "20230418093337"
+				"updated": "20261128154408"
 			},
 			"Children": [
+				{
+					"ID": "20230418093335-4grt4ej",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230418093335-4grt4ej",
+						"updated": "20261128154408"
+					},
+					"Children": [
+						{
+							"ID": "20230418093335-hr6njpv",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230418093335-hr6njpv",
+								"updated": "20230418093337"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "主题包"
+								}
+							]
+						}
+					]
+				},
 				{
 					"ID": "20230418093333-9d0zaqr",
 					"Type": "NodeListItem",
@@ -74,34 +102,496 @@
 							]
 						}
 					]
-				},
+				}
+			]
+		},
+		{
+			"ID": "20201225202158-ujxvje1",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20201225202158-ujxvje1",
+				"updated": "20261128154408"
+			},
+			"Children": [
 				{
-					"ID": "20230418093335-4grt4ej",
+					"Type": "NodeText",
+					"Data": "主题包"
+				}
+			]
+		},
+		{
+			"ID": "20230418093505-9hxv3vu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20230418093505-9hxv3vu",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "主题包可以从社区集市下载或者手动安装。"
+				}
+			]
+		},
+		{
+			"ID": "20201225215903-j4268ow",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20201225215903-j4268ow",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "社区集市"
+				}
+			]
+		},
+		{
+			"ID": "20201225215906-gvitxza",
+			"Type": "NodeList",
+			"ListData": {
+				"Tight": true,
+				"BulletChar": 42,
+				"Padding": 2,
+				"Marker": "Kg==",
+				"Num": -1
+			},
+			"Properties": {
+				"id": "20201225215906-gvitxza",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"ID": "20201225215955-syy5xzl",
 					"Type": "NodeListItem",
+					"Data": "*",
 					"ListData": {
+						"Tight": true,
 						"BulletChar": 42,
-						"Marker": "Kg=="
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
 					},
 					"Properties": {
-						"id": "20230418093335-4grt4ej",
-						"updated": "20230418093337"
+						"id": "20201225215955-syy5xzl",
+						"updated": "20261016202635"
 					},
 					"Children": [
 						{
-							"ID": "20230418093335-hr6njpv",
+							"ID": "20210131160321-j0wwiky",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20230418093335-hr6njpv",
-								"updated": "20230418093337"
+								"id": "20210131160321-j0wwiky",
+								"updated": "20261016202635"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "主题包"
+									"Data": "在 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "设置"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "集市"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "主题"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 中在线浏览社区开发者贡献的主题"
 								}
 							]
 						}
 					]
+				},
+				{
+					"ID": "20201225220022-g74mq39",
+					"Type": "NodeListItem",
+					"Data": "*",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20201225220022-g74mq39"
+					},
+					"Children": [
+						{
+							"ID": "20210131160321-bk8a32k",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210131160321-bk8a32k"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "选择所需主题在线安装或者更新"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-h22ib8d",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128154110-h22ib8d",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "安装后，在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "外观"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "主题"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 选择主题，检查界面颜色和样式是否已改变。下文的手动安装和开发步骤仅在需要时使用。"
+				}
+			]
+		},
+		{
+			"ID": "20201225212421-oqvirjy",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20201225212421-oqvirjy",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "手动安装"
+				}
+			]
+		},
+		{
+			"ID": "20201225202158-r2c12lh",
+			"Type": "NodeList",
+			"ListData": {
+				"Typ": 1,
+				"Tight": true,
+				"Start": 1,
+				"Delimiter": 46,
+				"Padding": 3,
+				"Marker": "MQ==",
+				"Num": 1
+			},
+			"Properties": {
+				"id": "20201225202158-r2c12lh",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"ID": "20201225202158-mje47zp",
+					"Type": "NodeListItem",
+					"Data": "1",
+					"ListData": {
+						"Typ": 1,
+						"Tight": true,
+						"Start": 1,
+						"Delimiter": 46,
+						"Padding": 3,
+						"Marker": "MQ==",
+						"Num": 1
+					},
+					"Properties": {
+						"id": "20201225202158-mje47zp"
+					},
+					"Children": [
+						{
+							"ID": "20210131160321-hynjjwp",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210131160321-hynjjwp"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "从某处获取主题并解压"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20201225202158-qtlln5c",
+					"Type": "NodeListItem",
+					"Data": "2",
+					"ListData": {
+						"Typ": 1,
+						"Tight": true,
+						"Start": 2,
+						"Delimiter": 46,
+						"Padding": 3,
+						"Marker": "Mg==",
+						"Num": 2
+					},
+					"Properties": {
+						"id": "20201225202158-qtlln5c"
+					},
+					"Children": [
+						{
+							"ID": "20210131160321-x3781u8",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210131160321-x3781u8",
+								"updated": "20210512161340"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "设置"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "外观"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "主题"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "打开主题文件夹"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20201225202158-yonlrzp",
+					"Type": "NodeListItem",
+					"Data": "3",
+					"ListData": {
+						"Typ": 1,
+						"Tight": true,
+						"Start": 3,
+						"Delimiter": 46,
+						"Padding": 3,
+						"Marker": "Mw==",
+						"Num": 3
+					},
+					"Properties": {
+						"id": "20201225202158-yonlrzp"
+					},
+					"Children": [
+						{
+							"ID": "20210131160321-0tmh9cg",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210131160321-0tmh9cg",
+								"updated": "20210302223416"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "将主题拷贝到该文件夹中"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20201225202158-9n28pkl",
+					"Type": "NodeListItem",
+					"Data": "4",
+					"ListData": {
+						"Typ": 1,
+						"Tight": true,
+						"Start": 4,
+						"Delimiter": 46,
+						"Padding": 3,
+						"Marker": "NA==",
+						"Num": 4
+					},
+					"Properties": {
+						"id": "20201225202158-9n28pkl"
+					},
+					"Children": [
+						{
+							"ID": "20210131160321-tybjaag",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210131160321-tybjaag",
+								"updated": "20210512161249"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "重启后在 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "设置"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "外观"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "主题"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 中选择所需主题"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-84rk3e5",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128154110-84rk3e5",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "参考：集市筛选和排序"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261107023948-th6r631",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261107023948-th6r631",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在线浏览插件、主题、图标、模板和挂件时，点击搜索框左侧的筛选图标，在菜单中分别或同时勾选 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "隐藏版本不支持的包"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "隐藏平台不兼容的包"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。两项默认不勾选，选择会按包类型保存，仅影响在线列表，不影响已下载和更新列表。"
+				}
+			]
+		},
+		{
+			"ID": "20261107023948-one75ce",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261107023948-one75ce",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "可选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "发布时间降序"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "发布时间升序"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。发布时间取集市记录的首次收录时间，缺失或无效的时间排在末尾。"
 				}
 			]
 		},
@@ -111,7 +601,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220806104349-3cpwtum",
-				"updated": "20261024163429"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -119,21 +609,6 @@
 					"Data": "代码片段"
 				}
 			]
-		},
-		{
-			"ID": "20261024162311-tmefu1b",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024162311-tmefu1b",
-				"updated": "20261024163429"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "类型与管理"
-				}
-			],
-			"HeadingLevel": 3
 		},
 		{
 			"ID": "20260614110216-a0tmxyt",
@@ -225,6 +700,280 @@
 					]
 				}
 			]
+		},
+		{
+			"ID": "20261024162311-7871k77",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024162311-7871k77",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "禁用 CSS 片段会移除其样式。JS 片段已执行的操作不会因关闭开关而自动撤销；需要清除运行效果时，请禁用后重新加载界面。"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 片段已经写入的数据需要另行恢复。"
+				}
+			]
+		},
+		{
+			"ID": "20261024162311-zm7szcq",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024162311-zm7szcq",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "编写 CSS 片段"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20220806104355-9smwbwz",
+			"Type": "NodeList",
+			"ListData": {
+				"Typ": 1
+			},
+			"Properties": {
+				"id": "20220806104355-9smwbwz",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"ID": "20220806104408-dzqx5tq",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "MS4=",
+						"Num": 1
+					},
+					"Properties": {
+						"id": "20220806104408-dzqx5tq",
+						"updated": "20261016202635"
+					},
+					"Children": [
+						{
+							"ID": "20220806104408-6buoa98",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20220806104408-6buoa98",
+								"updated": "20261016202635"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "打开 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "设置"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "外观"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "代码片段"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "设置"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "，选择 CSS 页签"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20230417141127-5xeqn2w",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "Mi4=",
+						"Num": 2
+					},
+					"Properties": {
+						"id": "20230417141127-5xeqn2w",
+						"updated": "20230417141127"
+					},
+					"Children": [
+						{
+							"ID": "20230417141127-ykva27k",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230417141127-ykva27k",
+								"updated": "20230417141132"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "填入标题"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20220806104453-r93vur1",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "My4=",
+						"Num": 3
+					},
+					"Properties": {
+						"id": "20220806104453-r93vur1",
+						"updated": "20261024160716"
+					},
+					"Children": [
+						{
+							"ID": "20220806104453-w1275cy",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20220806104453-w1275cy",
+								"updated": "20230417141054"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "根据主题和 theme.css 中的变量参照如下写法进行编码后填入代码片段中"
+								}
+							]
+						},
+						{
+							"ID": "20230417140641-qkwfqkh",
+							"Type": "NodeCodeBlock",
+							"IsFencedCodeBlock": true,
+							"Properties": {
+								"id": "20230417140641-qkwfqkh",
+								"updated": "20261024160716"
+							},
+							"Children": [
+								{
+									"Type": "NodeCodeBlockFenceOpenMarker",
+									"Data": "```"
+								},
+								{
+									"Type": "NodeCodeBlockFenceInfoMarker",
+									"CodeBlockInfo": "Y3Nz"
+								},
+								{
+									"Type": "NodeCodeBlockCode",
+									"Data": "html[data-light-theme=\"daylight\"][data-theme-mode=\"light\"] {\n    --b3-theme-primary: red;\n}\n\nhtml[data-dark-theme=\"midnight\"][data-theme-mode=\"dark\"] {\n    --b3-theme-primary: blue;\n}\n"
+								},
+								{
+									"Type": "NodeCodeBlockFenceCloseMarker",
+									"Data": "```"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20220806104553-x0zop0s",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "NC4=",
+						"Num": 4
+					},
+					"Properties": {
+						"id": "20220806104553-x0zop0s",
+						"updated": "20220806104606"
+					},
+					"Children": [
+						{
+							"ID": "20220806104553-fnd0qjf",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20220806104553-fnd0qjf",
+								"updated": "20230417141206"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "开启该代码片段"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20230417141206-1re3sk4",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "NS4=",
+						"Num": 5
+					},
+					"Properties": {
+						"id": "20230417141206-1re3sk4",
+						"updated": "20230417141216"
+					},
+					"Children": [
+						{
+							"ID": "20230417141206-wv1436f",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230417141206-wv1436f",
+								"updated": "20230417141216"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "点击确定按钮"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261024162311-tmefu1b",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024162311-tmefu1b",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "类型与管理"
+				}
+			],
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261103081326-ff86abf",
@@ -455,709 +1204,17 @@
 			]
 		},
 		{
-			"ID": "20261024162311-7871k77",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024162311-7871k77",
-				"updated": "20261024163429"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "禁用 CSS 片段会移除其样式。JS 片段已执行的操作不会因关闭开关而自动撤销；需要清除运行效果时，请禁用后重新加载界面。"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 片段已经写入的数据需要另行恢复。"
-				}
-			]
-		},
-		{
-			"ID": "20261024162311-zm7szcq",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024162311-zm7szcq",
-				"updated": "20261024162311"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "编写 CSS 片段"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20220806104355-9smwbwz",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
-			"Properties": {
-				"id": "20220806104355-9smwbwz",
-				"updated": "20261024160716"
-			},
-			"Children": [
-				{
-					"ID": "20220806104408-dzqx5tq",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20220806104408-dzqx5tq",
-						"updated": "20261016202635"
-					},
-					"Children": [
-						{
-							"ID": "20220806104408-6buoa98",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220806104408-6buoa98",
-								"updated": "20261016202635"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "打开 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "设置"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "外观"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "代码片段"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "设置"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "，选择 CSS 页签"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230417141127-5xeqn2w",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20230417141127-5xeqn2w",
-						"updated": "20230417141127"
-					},
-					"Children": [
-						{
-							"ID": "20230417141127-ykva27k",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230417141127-ykva27k",
-								"updated": "20230417141132"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "填入标题"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220806104453-r93vur1",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "My4=",
-						"Num": 3
-					},
-					"Properties": {
-						"id": "20220806104453-r93vur1",
-						"updated": "20261024160716"
-					},
-					"Children": [
-						{
-							"ID": "20220806104453-w1275cy",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220806104453-w1275cy",
-								"updated": "20230417141054"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "根据主题和 theme.css 中的变量参照如下写法进行编码后填入代码片段中"
-								}
-							]
-						},
-						{
-							"ID": "20230417140641-qkwfqkh",
-							"Type": "NodeCodeBlock",
-							"IsFencedCodeBlock": true,
-							"Properties": {
-								"id": "20230417140641-qkwfqkh",
-								"updated": "20261024160716"
-							},
-							"Children": [
-								{
-									"Type": "NodeCodeBlockFenceOpenMarker",
-									"Data": "```"
-								},
-								{
-									"Type": "NodeCodeBlockFenceInfoMarker",
-									"CodeBlockInfo": "Y3Nz"
-								},
-								{
-									"Type": "NodeCodeBlockCode",
-									"Data": "html[data-light-theme=\"daylight\"][data-theme-mode=\"light\"] {\n    --b3-theme-primary: red;\n}\n\nhtml[data-dark-theme=\"midnight\"][data-theme-mode=\"dark\"] {\n    --b3-theme-primary: blue;\n}\n"
-								},
-								{
-									"Type": "NodeCodeBlockFenceCloseMarker",
-									"Data": "```"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220806104553-x0zop0s",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NC4=",
-						"Num": 4
-					},
-					"Properties": {
-						"id": "20220806104553-x0zop0s",
-						"updated": "20220806104606"
-					},
-					"Children": [
-						{
-							"ID": "20220806104553-fnd0qjf",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220806104553-fnd0qjf",
-								"updated": "20230417141206"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "开启该代码片段"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230417141206-1re3sk4",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NS4=",
-						"Num": 5
-					},
-					"Properties": {
-						"id": "20230417141206-1re3sk4",
-						"updated": "20230417141216"
-					},
-					"Children": [
-						{
-							"ID": "20230417141206-wv1436f",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230417141206-wv1436f",
-								"updated": "20230417141216"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "点击确定按钮"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20201225202158-ujxvje1",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20201225202158-ujxvje1",
-				"updated": "20261107023948"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "主题包"
-				}
-			]
-		},
-		{
-			"ID": "20230418093505-9hxv3vu",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230418093505-9hxv3vu",
-				"updated": "20230418093505"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "主题包可以从社区集市下载或者手动安装。"
-				}
-			]
-		},
-		{
-			"ID": "20201225215903-j4268ow",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20201225215903-j4268ow",
-				"updated": "20261107142118"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "社区集市"
-				}
-			]
-		},
-		{
-			"ID": "20201225215906-gvitxza",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 42,
-				"Padding": 2,
-				"Marker": "Kg==",
-				"Num": -1
-			},
-			"Properties": {
-				"id": "20201225215906-gvitxza",
-				"updated": "20261016202635"
-			},
-			"Children": [
-				{
-					"ID": "20201225215955-syy5xzl",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20201225215955-syy5xzl",
-						"updated": "20261016202635"
-					},
-					"Children": [
-						{
-							"ID": "20210131160321-j0wwiky",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210131160321-j0wwiky",
-								"updated": "20261016202635"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "设置"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "集市"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "主题"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 中在线浏览社区开发者贡献的主题"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20201225220022-g74mq39",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20201225220022-g74mq39"
-					},
-					"Children": [
-						{
-							"ID": "20210131160321-bk8a32k",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210131160321-bk8a32k"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "选择所需主题在线安装或者更新"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261107023948-th6r631",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261107023948-th6r631",
-				"updated": "20261107142118"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在线浏览插件、主题、图标、模板和挂件时，点击搜索框左侧的筛选图标，在菜单中分别或同时勾选 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "隐藏版本不支持的包"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 和 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "隐藏平台不兼容的包"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。两项默认不勾选，选择会按包类型保存，仅影响在线列表，不影响已下载和更新列表。"
-				}
-			]
-		},
-		{
-			"ID": "20261107023948-one75ce",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261107023948-one75ce",
-				"updated": "20261107023948"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "可选择 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "发布时间降序"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 或 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "发布时间升序"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。发布时间取集市记录的首次收录时间，缺失或无效的时间排在末尾。"
-				}
-			]
-		},
-		{
-			"ID": "20201225212421-oqvirjy",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20201225212421-oqvirjy",
-				"updated": "20230418093408"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "手动安装"
-				}
-			]
-		},
-		{
-			"ID": "20201225202158-r2c12lh",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1,
-				"Tight": true,
-				"Start": 1,
-				"Delimiter": 46,
-				"Padding": 3,
-				"Marker": "MQ==",
-				"Num": 1
-			},
-			"Properties": {
-				"id": "20201225202158-r2c12lh"
-			},
-			"Children": [
-				{
-					"ID": "20201225202158-mje47zp",
-					"Type": "NodeListItem",
-					"Data": "1",
-					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 1,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "MQ==",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20201225202158-mje47zp"
-					},
-					"Children": [
-						{
-							"ID": "20210131160321-hynjjwp",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210131160321-hynjjwp"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "从某处获取主题并解压"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20201225202158-qtlln5c",
-					"Type": "NodeListItem",
-					"Data": "2",
-					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 2,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "Mg==",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20201225202158-qtlln5c"
-					},
-					"Children": [
-						{
-							"ID": "20210131160321-x3781u8",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210131160321-x3781u8",
-								"updated": "20210512161340"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "设置"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "外观"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "主题"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "打开主题文件夹"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20201225202158-yonlrzp",
-					"Type": "NodeListItem",
-					"Data": "3",
-					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 3,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "Mw==",
-						"Num": 3
-					},
-					"Properties": {
-						"id": "20201225202158-yonlrzp"
-					},
-					"Children": [
-						{
-							"ID": "20210131160321-0tmh9cg",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210131160321-0tmh9cg",
-								"updated": "20210302223416"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "将主题拷贝到该文件夹中"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20201225202158-9n28pkl",
-					"Type": "NodeListItem",
-					"Data": "4",
-					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 4,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "NA==",
-						"Num": 4
-					},
-					"Properties": {
-						"id": "20201225202158-9n28pkl"
-					},
-					"Children": [
-						{
-							"ID": "20210131160321-tybjaag",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210131160321-tybjaag",
-								"updated": "20210512161249"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "重启后在 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "设置"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "外观"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "主题"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 中选择所需主题"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
 			"ID": "20201225202158-c0ipfiy",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201225202158-c0ipfiy",
-				"updated": "20261016202635"
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "开发"
+					"Data": "开发参考：制作主题包"
 				}
 			]
 		},

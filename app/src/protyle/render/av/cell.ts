@@ -56,7 +56,7 @@ import {
     mergeAVBatchRelationValue,
     setAVBatchDisplayValue
 } from "./batchValue";
-import {genAVDragFillValue, rebindAVCellValue} from "./dragFillValue";
+import {createAVDragFillOperation, genAVDragFillValue, rebindAVCellValue} from "./dragFillValue";
 import {
     getAVRichTextPreviewHTML,
     getAVTextCopyContent,
@@ -72,7 +72,7 @@ import {bindAnchoredInputPosition} from "../../../dialog/anchoredInputPosition";
 import {createAVLocationFromText, createAVLocationReplacement, getAVLocationDisplayText, getAVLocationText, isAVLocationEmpty} from "./locationValue";
 import {openAVLocationEditor} from "./locationEditor";
 import {showMessage} from "../../../dialog/message";
-import {isAVContinuousInputKey, prepareAVContinuousInput, selectsNextAVCellOnEnter} from "./continuousInput";
+import {isAVContinuousInputKey, isAVTextConfirmKey, prepareAVContinuousInput, selectsNextAVCellOnEnter} from "./continuousInput";
 
 export {cellValueIsEmpty} from "./cellValue";
 
@@ -648,7 +648,7 @@ const createCellInputTarget = (protyle: IProtyle, blockElement: HTMLElement,
     const avID = blockElement.dataset.avId;
     const hostID = getAVHostIdentity(blockElement);
     const rootID = protyle.block.rootID;
-    const attributeCell = (type === "select" || type === "mSelect" || type === "date" || type === "relation") &&
+    const attributeCell = (type === "select" || type === "mSelect" || type === "date" || type === "relation" || type === "mAsset") &&
         cellElements.every(element => element.classList.contains("custom-attr__avvalue") && !element.dataset.avBatchOriginalValue);
     const cellOwner = getAVCellEditorOwner(blockElement);
     const ownerElement = attributeCell ?
@@ -801,6 +801,8 @@ export const popTextCell = (protyle: IProtyle, cellElements: HTMLElement[], type
     }
     const viewType = blockElement.getAttribute("data-av-type") as TAVView;
     let cellRect = cellElements[0].getBoundingClientRect();
+    const allowSingleCellConfirm = type === "text" && cellElements.length === 1 && isTableLikeView(viewType) &&
+        !hasClosestByClassName(cellElements[0], "custom-attr");
     const contentElement = hasClosestByClassName(blockElement, "protyle-content", true);
     if (isTableLikeView(viewType) && options?.scrollIntoView !== false) {
         cellScrollIntoView(blockElement, cellElements[0], false);
@@ -870,6 +872,7 @@ export const popTextCell = (protyle: IProtyle, cellElements: HTMLElement[], type
                 anchorElement: cellElements[0],
                 value: stableCells[0].cell.value,
                 stableCells,
+                allowSingleCellConfirm,
                 initialInput: options?.initialInput,
                 onSave: async (value, nodeElement, selectedCells) => {
                     await updateCellsValue(protyle, nodeElement, value, undefined, undefined, undefined,
@@ -1100,8 +1103,7 @@ export const popTextCell = (protyle: IProtyle, cellElements: HTMLElement[], type
             if (electronUndo(event)) {
                 return;
             }
-            const textConfirm = type === "text" && event.key === "Enter" && (event.ctrlKey || event.metaKey) &&
-                event.keyCode !== 229 && !event.shiftKey && !event.altKey;
+            const textConfirm = type === "text" && isAVTextConfirmKey(event);
             if (type !== "template" && (type !== "text" && isAVContinuousInputKey(event, true) || textConfirm)) {
                 const selectNextCell = selectsNextAVCellOnEnter(type) && !getAVCellSelection(blockElement)?.input;
                 const next = prepareAVContinuousInput(protyle, blockElement, cellElements, cell => {
@@ -1111,7 +1113,7 @@ export const popTextCell = (protyle: IProtyle, cellElements: HTMLElement[], type
                         popTextCell(protyle, [cell]);
                     }
                 }, type === "text");
-                if (next) {
+                if (next || (textConfirm && allowSingleCellConfirm)) {
                     event.preventDefault();
                     event.stopPropagation();
                     if (event.repeat) return;
@@ -1119,7 +1121,7 @@ export const popTextCell = (protyle: IProtyle, cellElements: HTMLElement[], type
                     inputElement.disabled = true;
                     try {
                         const saved = await updateCellValueByInput(protyle, type, blockElement, cellElements, true, inputTarget, true);
-                        if (saved) next();
+                        if (saved) next?.();
                     } catch (error) {
                         console.error(error);
                         if (avMaskElement.isConnected) showMessage(window.siyuan.languages.settingsPendingSaveError);
@@ -1759,7 +1761,8 @@ export const renderCell = (cellValue: IAVCellValue, rowIndex = 0, showIcon = tru
         }
         text = `<div class="av__cellprimary">${text}</div>`;
     } else if (cellValue.type === "number") {
-        text = `<span class="av__celltext" data-content="${cellValue?.number.isNotEmpty ? cellValue?.number.content : ""}">${cellValue?.number.formattedContent || cellValue?.number.content || ""}</span>`;
+        const {content, formattedContent, isNotEmpty} = cellValue.number;
+        text = `<span class="av__celltext" data-content="${escapeHtmlTextAndAttr(isNotEmpty ? content : "")}">${escapeHtmlTextAndAttr(formattedContent || content || "")}</span>`;
     } else if (cellValue.type === "mSelect" || cellValue.type === "select") {
         cellValue?.mSelect?.forEach((item, index) => {
             if (cellValue.type === "select" && index > 0) {
@@ -1777,7 +1780,7 @@ export const renderCell = (cellValue: IAVCellValue, rowIndex = 0, showIcon = tru
         });
     } else if (cellValue.type === "date") {
         const dataValue = cellValue ? cellValue.date : null;
-        text = `<span class="av__celltext" data-value='${JSON.stringify(dataValue)}'>`;
+        text = `<span class="av__celltext" data-value="${escapeHtmlTextAndAttr(JSON.stringify(dataValue))}">`;
         if (dataValue && dataValue.isNotEmpty) {
             text += escapeHtml(formatDateDisplay(dataValue.content, dateFormat, dataValue.isNotTime));
         }
@@ -1787,7 +1790,7 @@ export const renderCell = (cellValue: IAVCellValue, rowIndex = 0, showIcon = tru
         text += "</span>";
     } else if (isAVTimestampType(cellValue.type)) {
         const dataValue = cellValue ? cellValue[cellValue.type as "date"] : null;
-        text = `<span class="av__celltext" data-value='${JSON.stringify(dataValue)}'>`;
+        text = `<span class="av__celltext" data-value="${escapeHtmlTextAndAttr(JSON.stringify(dataValue))}">`;
         if (dataValue && dataValue.isNotEmpty) {
             text += escapeHtml(dataValue.formattedContent || formatDateValue(dataValue, dateFormat));
         }
@@ -1835,19 +1838,19 @@ export const renderCell = (cellValue: IAVCellValue, rowIndex = 0, showIcon = tru
         }
     }
 
+    const copyButton = `<button class="av__cell-action ariaLabel" type="button" data-position="4north" aria-label="${window.siyuan.languages.copy}" data-type="copy"><svg><use xlink:href="#iconCopy"></use></svg></button>`;
     if (cellValue.type === "block") {
         const bindLabel = cellValue.isDetached ? window.siyuan.languages.bind : window.siyuan.languages.rebind;
         const updateIcon = cellValue.isDetached ? "iconRef" : "iconRefresh";
-        text = `<span class="av__primary-container">${text}<span class="av__row-actions"><button class="av__row-action av__cell-action ariaLabel" type="button" data-position="4north" aria-label="${window.siyuan.languages.openBy}" data-type="av-row-open"><svg><use xlink:href="#iconOpen"></use></svg></button><button class="av__row-action av__cell-action ariaLabel" type="button" data-position="4north" aria-label="${bindLabel}" data-type="av-row-update"><svg><use xlink:href="#${updateIcon}"></use></svg></button><button class="av__row-action av__row-more av__cell-action ariaLabel" type="button" data-position="4north" aria-label="${window.siyuan.languages.more}" aria-haspopup="menu" data-type="av-row-more"><svg><use xlink:href="#iconMore"></use></svg></button></span></span>`;
+        return `<span class="av__primary-container">${text}<span class="av__row-actions"><button class="av__row-action av__cell-action ariaLabel" type="button" data-position="4north" aria-label="${window.siyuan.languages.openBy}" data-type="av-row-open"><svg><use xlink:href="#iconOpen"></use></svg></button><button class="av__row-action av__cell-action ariaLabel" type="button" data-position="4north" aria-label="${bindLabel}" data-type="av-row-update"><svg><use xlink:href="#${updateIcon}"></use></svg></button><button class="av__row-action av__row-more av__cell-action ariaLabel" type="button" data-position="4north" aria-label="${window.siyuan.languages.more}" aria-haspopup="menu" data-type="av-row-more"><svg><use xlink:href="#iconMore"></use></svg></button>${showCopy && cellValue.block?.content ? copyButton : ""}</span></span>`;
     }
 
     if (showCopy && cellValue.type === "rollup" && text) {
         text += `<button class="av__cell-action ariaLabel" type="button" data-position="4north" aria-label="${window.siyuan.languages.copy}" data-type="copy" data-rollup-value="${escapeAttr(encodeURIComponent(JSON.stringify(cellValue.rollup?.contents || [])))}"><svg><use xlink:href="#iconCopy"></use></svg></button>`;
-    } else if (showCopy && ((((isAVTextType(cellValue.type) && cellValue.type !== "block") || isAVDateType(cellValue.type)) && cellValue[cellValue.type as "url"]?.content) ||
+    } else if (showCopy && (((isAVTextType(cellValue.type) || isAVDateType(cellValue.type)) && cellValue[cellValue.type as "url"]?.content) ||
         cellValue.type === "lineNumber" || (cellValue.type === "location" && !isAVLocationEmpty(cellValue.location)) ||
-        (cellValue.type === "number" && cellValue.number?.isNotEmpty) ||
-        (cellValue.type === "block" && cellValue.block?.content))) {
-        text += `<button class="av__cell-action ariaLabel" type="button" data-position="4north" aria-label="${window.siyuan.languages.copy}" data-type="copy"><svg><use xlink:href="#iconCopy"></use></svg></button>`;
+        (cellValue.type === "number" && cellValue.number?.isNotEmpty))) {
+        text += copyButton;
     }
     return text;
 };
@@ -1910,13 +1913,13 @@ const renderRollup = (cellValue: IAVCellValue, showIcon: boolean) => {
             text = `${renderAVBlockIcon(cellValue, showIcon)}<span data-type="block-ref" data-id="${cellValue.block?.id}" data-subtype="${getAVBlockRefSubtype(cellValue)}" class="av__celltext av__celltext--ref">${escapeHtmlTextAndAttr(cellValue.block?.content || window.siyuan.languages.untitled)}</span>`;
         }
     } else if (cellValue.type === "number") {
-        text = cellValue?.number.formattedContent || cellValue?.number.content.toString() || "";
+        text = escapeHtmlTextAndAttr(cellValue.number.formattedContent || cellValue.number.content);
     } else if (cellValue.type === "checkbox") {
         text += `<svg class="av__checkbox"><use xlink:href="#icon${cellValue?.checkbox?.checked ? "Check" : "Uncheck"}"></use></svg><span class="fn__space"></span>`;
     } else if (isAVDateType(cellValue.type)) {
         const dataValue = cellValue ? cellValue[cellValue.type as "date"] : null;
-        if (dataValue.formattedContent) {
-            text = dataValue.formattedContent;
+        if (dataValue?.formattedContent) {
+            text = escapeHtml(dataValue.formattedContent);
         } else {
             if (dataValue && dataValue.isNotEmpty) {
                 text = formatDateDisplay(dataValue.content, "", dataValue.isNotTime);
@@ -2022,8 +2025,8 @@ export const dragFillCellsValue = (protyle: IProtyle, nodeElement: HTMLElement, 
                 }
                 const operation = {avID: nodeElement.dataset.avId, blockID, valueID: target.cell.id,
                     keyID: target.colID, rowID: target.rowID};
-                doOperations.push(createAVCellUpdateOperation({...operation, data: value}));
-                undoOperations.push(createAVCellUpdateOperation({...operation, data: oldValue}));
+                doOperations.push(createAVDragFillOperation({...operation, data: value}));
+                undoOperations.push(createAVDragFillOperation({...operation, data: oldValue}));
                 // 范围可以跨越未挂载的行列，先同步模型，再更新当前显示的同一条目。
                 updateAVCachedCellValue(data.view, target.rowID, target.colID, value);
                 updateAttrViewCellInOtherElements(protyle, nodeElement.dataset.avId, target.rowID, target.colID, value);
@@ -2078,15 +2081,8 @@ export const dragFillCellsValue = (protyle: IProtyle, nodeElement: HTMLElement, 
                 data.isDetached = true;
                 delete data.block.id;
             }
-            doOperations.push({
-                action: "updateAttrViewCell",
-                id: item.id,
-                avID,
-                blockID,
-                keyID,
-                rowID,
-                data
-            });
+            const operation = {avID, blockID, valueID: item.id, keyID, rowID};
+            doOperations.push(createAVDragFillOperation({...operation, data}));
             const contentElement = item.element.querySelector(".av__cellcontent") || item.element;
             contentElement.innerHTML = renderCell(data, 0, getAVCellShowIcon(iconView, data.type), "table", undefined,
                 item.element.dataset.dateFormat as TAVDateFormat);
@@ -2095,15 +2091,7 @@ export const dragFillCellsValue = (protyle: IProtyle, nodeElement: HTMLElement, 
             updateAVSelectedCellValue(nodeElement, rowID, keyID, data);
             delete item.colId;
             delete item.element;
-            undoOperations.push({
-                action: "updateAttrViewCell",
-                id: item.id,
-                avID,
-                blockID,
-                keyID,
-                rowID,
-                data: item
-            });
+            undoOperations.push(createAVDragFillOperation({...operation, data: item}));
         });
     });
     focusBlock(nodeElement);

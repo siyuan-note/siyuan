@@ -7,7 +7,7 @@
 		"id": "20240530101000-mrlr6e9",
 		"title": "インデックスから除外",
 		"type": "doc",
-		"updated": "20261016202856"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -17,7 +17,7 @@
 			"Properties": {
 				"ID": "20240530101000-i1yve3t",
 				"id": "20240530101000-e2zx50s",
-				"updated": "20240530101000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -32,12 +32,23 @@
 			"Properties": {
 				"ID": "20240530101000-8hk8gwl",
 				"id": "20240530101000-wlwkdbt",
-				"updated": "20240530101000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ドキュメントのデータをデータベースにインデックス化せず、データを完全に検索不可能にしてデータベースのサイズを削減します。"
+					"Data": "ノートブックに残したいものの検索する必要がない文書は、インデックスから除外できます。特定の検索結果だけを非表示にしたい場合は「"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-h0cp5vx",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "検索から除外"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "」をご覧ください。"
 				}
 			]
 		},
@@ -48,7 +59,7 @@
 			"Properties": {
 				"ID": "20240530101000-xgjmbei",
 				"id": "20240530101000-ky4bdz8",
-				"updated": "20261016202856"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -200,12 +211,48 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240530101000-6wnsued",
-				"updated": "20241001012007"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "構成ファイルを変更して保存した後、手動でインデックスを再構築する必要があります。"
+					"Data": "設定ファイルを保存し、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "アプリ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "メンテナンス"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "インデックスの再構築"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を実行します。文書を再び検索対象にするには、該当するルールを削除して保存し、もう一度インデックスを再構築します。"
 				}
 			]
 		}

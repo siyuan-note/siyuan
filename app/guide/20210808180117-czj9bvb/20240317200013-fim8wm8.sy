@@ -7,7 +7,7 @@
 		"id": "20240317200013-fim8wm8",
 		"title": "扩展开发",
 		"type": "doc",
-		"updated": "20261016202635"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20240317200016-xvywk4p",
-				"updated": "20260804235500"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -28,7 +28,7 @@
 					},
 					"Properties": {
 						"id": "20240317200558-4v1hex5",
-						"updated": "20260804235500"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -36,7 +36,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240317200558-gwf2uwd",
-								"updated": "20260804235500"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
@@ -48,7 +48,13 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 样例项目 GitHub repo: siyuan-note/theme-sample"
+									"Data": "示例项目："
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://github.com/siyuan-note/theme-sample",
+									"TextMarkTextContent": "siyuan-note/theme-sample"
 								}
 							]
 						}
@@ -63,7 +69,7 @@
 					},
 					"Properties": {
 						"id": "20240317200705-tk4ayhp",
-						"updated": "20260804235500"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -71,7 +77,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240317200705-q5dnsn1",
-								"updated": "20260804235500"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
@@ -83,7 +89,13 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 样例项目 GitHub repo: siyuan-note/icon-sample"
+									"Data": "示例项目："
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://github.com/siyuan-note/icon-sample",
+									"TextMarkTextContent": "siyuan-note/icon-sample"
 								}
 							]
 						}
@@ -98,7 +110,7 @@
 					},
 					"Properties": {
 						"id": "20240317200724-tsalfh6",
-						"updated": "20260804235500"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -106,7 +118,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240317200724-b2jtxr5",
-								"updated": "20260804235500"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
@@ -118,7 +130,13 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 样例项目 GitHub repo: siyuan-note/widget-sample"
+									"Data": "示例项目："
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://github.com/siyuan-note/widget-sample",
+									"TextMarkTextContent": "siyuan-note/widget-sample"
 								}
 							]
 						}
@@ -133,7 +151,7 @@
 					},
 					"Properties": {
 						"id": "20240317200744-xhlofif",
-						"updated": "20260804235500"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -141,7 +159,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240317200744-9x0xxvl",
-								"updated": "20260804235500"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
@@ -153,7 +171,13 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 样例项目 GitHub repo: siyuan-note/plugin-sample"
+									"Data": "示例项目："
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://github.com/siyuan-note/plugin-sample",
+									"TextMarkTextContent": "siyuan-note/plugin-sample"
 								}
 							]
 						}
@@ -168,7 +192,7 @@
 					},
 					"Properties": {
 						"id": "20240317200746-2zoowq8",
-						"updated": "20260804235500"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -176,7 +200,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240317200746-v3zvzqi",
-								"updated": "20260804235500"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
@@ -188,7 +212,13 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 样例项目 GitHub repo: siyuan-note/template-sample"
+									"Data": "示例项目："
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://github.com/siyuan-note/template-sample",
+									"TextMarkTextContent": "siyuan-note/template-sample"
 								}
 							]
 						}
@@ -203,7 +233,7 @@
 					},
 					"Properties": {
 						"id": "20240317201413-gnqg9wp",
-						"updated": "20260804235500"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -211,30 +241,22 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240317201413-0l5jsoe",
-								"updated": "20260804235500"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "集市仓库 GitHub repo: siyuan-note/bazaar"
+									"Data": "集市仓库："
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://github.com/siyuan-note/bazaar",
+									"TextMarkTextContent": "siyuan-note/bazaar"
 								}
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20261107234500-gpvukun",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261107234500-gpvukun",
-				"updated": "20261107234500"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "移动端主题可以通过 #keyboardToolbar.keyboard--sheet-open 为应用同时显示键盘工具栏与底部菜单或对话框抽屉的状态设置样式。该状态以应用显隐为准，不受此类派生的主题样式影响。工具栏隐藏或所有抽屉关闭后会移除该类。"
 				}
 			]
 		},
@@ -508,6 +530,118 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261209090000-sh2191h",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261209090000-sh2191h",
+				"updated": "20261209090000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "插件的移动端底部抽屉"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261209090000-sh2191p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261209090000-sh2191p",
+				"updated": "20261209090000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "从 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 导入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "openMobileSheetDialog"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，可以在移动端打开承载自定义内容的底部抽屉。确认框和输入框可在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "confirm"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "openInputDialog"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 的选项中传入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "mobileSheet: true"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。桌面端显示普通对话框。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "new Dialog(...)"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和未显式启用抽屉的调用保持原有显示方式。"
+				}
+			]
+		},
+		{
+			"ID": "20261128154354-3yxp25o",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128154354-3yxp25o",
+				"updated": "20261128154354"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "移动主题参考"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261107234500-gpvukun",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261107234500-gpvukun",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "移动端主题可以通过 #keyboardToolbar.keyboard--sheet-open 为应用同时显示键盘工具栏与底部菜单或对话框抽屉的状态设置样式。该状态以应用显隐为准，不受此类派生的主题样式影响。工具栏隐藏或所有抽屉关闭后会移除该类。"
 				}
 			]
 		}

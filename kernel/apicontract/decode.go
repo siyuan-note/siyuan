@@ -14,6 +14,17 @@ import (
 	"strings"
 )
 
+const (
+	maxRequestDecodeDepth = 32
+	maxRequestDecodeBytes = 128 << 20
+)
+
+var errRequestDecodeBudget = errors.New("request JSON exceeds the decoding limit")
+
+type requestDecoder struct {
+	remainingBytes int
+}
+
 // Decode 按精确的 JSON 字段名绑定请求，缺失、null 和兼容转换由字段声明控制。
 func (e Endpoint[Request, Data]) Decode(reader io.Reader) (request Request, err error) {
 	if e.definition.Body == NoBody || e.definition.Body == RawBody {
@@ -26,14 +37,15 @@ func (e Endpoint[Request, Data]) Decode(reader io.Reader) (request Request, err 
 		return e.decodeRequest(reader)
 	}
 	if e.definition.Body == StructJSONBody {
-		err = json.NewDecoder(reader).Decode(&request)
+		err = decodeSingleJSON(reader, &request)
 		if err != nil {
 			err = fmt.Errorf("Parses request [%s] failed: %s", e.definition.Path, err)
 		}
 		return
 	}
 	var fields map[string]json.RawMessage
-	err = json.NewDecoder(reader).Decode(&fields)
+	decoder := json.NewDecoder(reader)
+	err = decoder.Decode(&fields)
 	if err != nil {
 		if e.definition.Body == LegacyOptionalBody {
 			return request, nil
@@ -44,12 +56,30 @@ func (e Endpoint[Request, Data]) Decode(reader io.Reader) (request Request, err 
 		err = legacyJSONObjectError(err)
 		return request, fmt.Errorf("Parses request [%s] failed: %s", e.definition.Path, err)
 	}
+	if err = requireJSONEnd(decoder); err != nil {
+		return request, fmt.Errorf("Parses request [%s] failed: %s", e.definition.Path, err)
+	}
 	value := reflect.ValueOf(&request).Elem()
 	if value.Kind() != reflect.Struct {
 		return request, fmt.Errorf("request contract must be a struct")
 	}
 	err = decodeRequestFields(value, fields)
 	return request, err
+}
+
+func decodeSingleJSON(reader io.Reader, value any) error {
+	decoder := json.NewDecoder(reader)
+	if err := decoder.Decode(value); err != nil {
+		return err
+	}
+	return requireJSONEnd(decoder)
+}
+
+func requireJSONEnd(decoder *json.Decoder) error {
+	if _, err := decoder.Token(); err != io.EOF {
+		return errors.New("unexpected data after the JSON value")
+	}
+	return nil
 }
 
 // 原始字段映射的类型错误沿用历史解析目标，避免内部原始值类型进入接口文案。
@@ -65,6 +95,11 @@ func legacyJSONObjectError(err error) error {
 }
 
 func decodeRequestFields(value reflect.Value, fields map[string]json.RawMessage) error {
+	decoder := requestDecoder{remainingBytes: maxRequestDecodeBytes}
+	return decoder.fields(value, fields, 0)
+}
+
+func (decoder *requestDecoder) fields(value reflect.Value, fields map[string]json.RawMessage, depth int) error {
 	for i := 0; i < value.NumField(); i++ {
 		field := value.Type().Field(i)
 		name, _, _ := strings.Cut(field.Tag.Get("json"), ",")
@@ -75,7 +110,7 @@ func decodeRequestFields(value reflect.Value, fields map[string]json.RawMessage)
 			if field.Type.Kind() != reflect.Struct {
 				return fmt.Errorf("unsupported embedded request field: %s", field.Name)
 			}
-			if err := decodeRequestFields(value.Field(i), fields); err != nil {
+			if err := decoder.fields(value.Field(i), fields, depth); err != nil {
 				return err
 			}
 			continue
@@ -122,10 +157,10 @@ func decodeRequestFields(value reflect.Value, fields map[string]json.RawMessage)
 				}
 			}
 		} else {
-			decodeErr = decodeRequestValue(raw, value.Field(i))
+			decodeErr = decoder.value(raw, value.Field(i), depth)
 		}
 		if decodeErr != nil {
-			if has("ignoretype") {
+			if has("ignoretype") && !errors.Is(decodeErr, errRequestDecodeBudget) {
 				continue
 			}
 			return fmt.Errorf("Field [%s] has an invalid type: %w", name, decodeErr)
@@ -174,8 +209,13 @@ func decodeRequestFields(value reflect.Value, fields map[string]json.RawMessage)
 	return nil
 }
 
-// decodeRequestValue 递归绑定复合参数，避免数组元素和嵌套字段绕过空值及必填检查。
 func decodeRequestValue(raw json.RawMessage, value reflect.Value) error {
+	decoder := requestDecoder{remainingBytes: maxRequestDecodeBytes}
+	return decoder.value(raw, value, 0)
+}
+
+// value 递归绑定复合参数，每次重读子对象或数组前扣除本次解析字节数。
+func (decoder *requestDecoder) value(raw json.RawMessage, value reflect.Value, depth int) error {
 	if value.Type() == reflect.TypeFor[JSONValue]() || value.Type() == reflect.TypeFor[PublishDataValue]() {
 		return json.Unmarshal(raw, value.Addr().Interface())
 	}
@@ -191,26 +231,35 @@ func decodeRequestValue(raw json.RawMessage, value reflect.Value) error {
 	switch value.Kind() {
 	case reflect.Pointer:
 		value.Set(reflect.New(value.Type().Elem()))
-		return decodeRequestValue(raw, value.Elem())
+		return decoder.value(raw, value.Elem(), depth)
 	case reflect.Struct:
+		if err := decoder.take(len(raw), depth); err != nil {
+			return err
+		}
 		var fields map[string]json.RawMessage
 		if err := json.Unmarshal(raw, &fields); err != nil {
 			return err
 		}
-		return decodeRequestFields(value, fields)
+		return decoder.fields(value, fields, depth+1)
 	case reflect.Slice:
+		if err := decoder.take(len(raw), depth); err != nil {
+			return err
+		}
 		var entries []json.RawMessage
 		if err := json.Unmarshal(raw, &entries); err != nil {
 			return err
 		}
 		value.Set(reflect.MakeSlice(value.Type(), len(entries), len(entries)))
 		for i, entry := range entries {
-			if err := decodeRequestValue(entry, value.Index(i)); err != nil {
+			if err := decoder.value(entry, value.Index(i), depth+1); err != nil {
 				return fmt.Errorf("element [%d]: %w", i, err)
 			}
 		}
 		return nil
 	case reflect.Map:
+		if err := decoder.take(len(raw), depth); err != nil {
+			return err
+		}
 		var entries map[string]json.RawMessage
 		if err := json.Unmarshal(raw, &entries); err != nil {
 			return err
@@ -218,7 +267,7 @@ func decodeRequestValue(raw json.RawMessage, value reflect.Value) error {
 		value.Set(reflect.MakeMapWithSize(value.Type(), len(entries)))
 		for key, entry := range entries {
 			child := reflect.New(value.Type().Elem()).Elem()
-			if err := decodeRequestValue(entry, child); err != nil {
+			if err := decoder.value(entry, child, depth+1); err != nil {
 				return fmt.Errorf("entry [%s]: %w", key, err)
 			}
 			value.SetMapIndex(reflect.ValueOf(key).Convert(value.Type().Key()), child)
@@ -227,4 +276,12 @@ func decodeRequestValue(raw json.RawMessage, value reflect.Value) error {
 	default:
 		return json.Unmarshal(raw, value.Addr().Interface())
 	}
+}
+
+func (decoder *requestDecoder) take(size, depth int) error {
+	if depth >= maxRequestDecodeDepth || size > decoder.remainingBytes {
+		return errRequestDecodeBudget
+	}
+	decoder.remainingBytes -= size
+	return nil
 }

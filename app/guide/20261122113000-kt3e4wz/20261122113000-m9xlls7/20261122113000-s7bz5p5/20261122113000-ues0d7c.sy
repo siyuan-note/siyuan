@@ -6,7 +6,7 @@
 		"id": "20261122113000-ues0d7c",
 		"title": "Темы",
 		"type": "doc",
-		"updated": "20261122113000"
+		"updated": "20261128154408"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-un7zbkr",
-				"updated": "20261122113000"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-hd1noc1",
-				"updated": "20261122113000"
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Существует два способа настройки темы:"
+					"Data": "Чтобы изменить оформление, сначала установите и выберите тему. Для небольших изменений стиля используйте CSS-фрагмент. JS-фрагменты меняют поведение приложения; ниже описаны их отключение и восстановление данных."
 				}
 			]
 		},
@@ -44,9 +44,37 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-shb2exw",
-				"updated": "20261122113000"
+				"updated": "20261128154408"
 			},
 			"Children": [
+				{
+					"ID": "20261122113000-goq1u8t",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-goq1u8t",
+						"updated": "20261128154408"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-jjcc18g",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-jjcc18g",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Пакеты тем"
+								}
+							]
+						}
+					]
+				},
 				{
 					"ID": "20261122113000-dnaefly",
 					"Type": "NodeListItem",
@@ -74,34 +102,503 @@
 							]
 						}
 					]
-				},
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-aw6aw1l",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261122113000-aw6aw1l",
+				"updated": "20261128154408"
+			},
+			"Children": [
 				{
-					"ID": "20261122113000-goq1u8t",
+					"Type": "NodeText",
+					"Data": "Пакеты тем"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-cnp2zek",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-cnp2zek",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Пакеты тем можно загрузить из маркета сообщества или установить вручную."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-42ny9xb",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261122113000-42ny9xb",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Маркет сообщества"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-2gz6hzx",
+			"Type": "NodeList",
+			"ListData": {
+				"Tight": true,
+				"BulletChar": 42,
+				"Padding": 2,
+				"Marker": "Kg==",
+				"Num": -1
+			},
+			"Properties": {
+				"id": "20261122113000-2gz6hzx",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"ID": "20261122113000-jyq9ge9",
 					"Type": "NodeListItem",
+					"Data": "*",
 					"ListData": {
+						"Tight": true,
 						"BulletChar": 42,
-						"Marker": "Kg=="
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
 					},
 					"Properties": {
-						"id": "20261122113000-goq1u8t",
+						"id": "20261122113000-jyq9ge9",
+						"updated": "20261126150544"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-ejswm35",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-ejswm35",
+								"updated": "20261126150544"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "В "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Настройки"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Магазин"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Тема"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " просматривайте темы, созданные разработчиками сообщества"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-lqqif94",
+					"Type": "NodeListItem",
+					"Data": "*",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20261122113000-lqqif94",
 						"updated": "20261122113000"
 					},
 					"Children": [
 						{
-							"ID": "20261122113000-jjcc18g",
+							"ID": "20261122113000-d7vqo8q",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20261122113000-jjcc18g",
+								"id": "20261122113000-d7vqo8q",
 								"updated": "20261122113000"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Пакеты тем"
+									"Data": "Выберите нужную тему для онлайн-установки или обновления"
 								}
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-nu8r40a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128154110-nu8r40a",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "После установки выберите тему в "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Внешний вид"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Тема"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и проверьте цвета и оформление интерфейса. Обращайтесь к ручной установке и разработке ниже только при необходимости."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-beiuxy2",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261122113000-beiuxy2",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Ручная установка"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-9nwk9fz",
+			"Type": "NodeList",
+			"ListData": {
+				"Typ": 1,
+				"Tight": true,
+				"Start": 1,
+				"Delimiter": 46,
+				"Padding": 3,
+				"Marker": "MQ==",
+				"Num": 1
+			},
+			"Properties": {
+				"id": "20261122113000-9nwk9fz",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"ID": "20261122113000-skfaclk",
+					"Type": "NodeListItem",
+					"Data": "1",
+					"ListData": {
+						"Typ": 1,
+						"Tight": true,
+						"Start": 1,
+						"Delimiter": 46,
+						"Padding": 3,
+						"Marker": "MQ==",
+						"Num": 1
+					},
+					"Properties": {
+						"id": "20261122113000-skfaclk",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-408hcc1",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-408hcc1",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Получите тему из стороннего источника и распакуйте архив"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-h4pcits",
+					"Type": "NodeListItem",
+					"Data": "2",
+					"ListData": {
+						"Typ": 1,
+						"Tight": true,
+						"Start": 2,
+						"Delimiter": 46,
+						"Padding": 3,
+						"Marker": "Mg==",
+						"Num": 2
+					},
+					"Properties": {
+						"id": "20261122113000-h4pcits",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-c6cg94s",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-c6cg94s",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Настройки"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Внешний вид"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Тема"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Открыть папку тем"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-tdp849k",
+					"Type": "NodeListItem",
+					"Data": "3",
+					"ListData": {
+						"Typ": 1,
+						"Tight": true,
+						"Start": 3,
+						"Delimiter": 46,
+						"Padding": 3,
+						"Marker": "Mw==",
+						"Num": 3
+					},
+					"Properties": {
+						"id": "20261122113000-tdp849k",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-w1h7rfh",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-w1h7rfh",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Скопируйте тему в эту папку"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-8c4nkj6",
+					"Type": "NodeListItem",
+					"Data": "4",
+					"ListData": {
+						"Typ": 1,
+						"Tight": true,
+						"Start": 4,
+						"Delimiter": 46,
+						"Padding": 3,
+						"Marker": "NA==",
+						"Num": 4
+					},
+					"Properties": {
+						"id": "20261122113000-8c4nkj6",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-itmlxob",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-itmlxob",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "После перезапуска в разделе "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Настройки"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Внешний вид"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Тема"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " выберите нужную тему"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-iigrfpu",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128154110-iigrfpu",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Справка: фильтры и сортировка маркета"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261122113000-essa575",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-essa575",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "При онлайн-просмотре плагинов, тем, иконок, шаблонов и виджетов нажмите на значок фильтра слева от строки поиска и отметьте в меню по отдельности или вместе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Скрыть пакеты, требующие более новой версии приложения"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Скрыть пакеты, несовместимые с платформой"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". По умолчанию оба пункта не отмечены; выбор сохраняется отдельно для каждого типа пакетов и влияет только на онлайн-список, не затрагивая списки загруженных пакетов и обновлений."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-kgk21c5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-kgk21c5",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Можно выбрать "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Дата публикации (сначала новые)"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " или "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Дата публикации (сначала старые)"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Дата публикации определяется по времени первого добавления в каталог маркета; пакеты с отсутствующей или некорректной датой размещаются в конце списка."
 				}
 			]
 		},
@@ -111,7 +608,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-c1nx8jj",
-				"updated": "20261122113000"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -119,21 +616,6 @@
 					"Data": "Фрагменты кода"
 				}
 			]
-		},
-		{
-			"ID": "20261122113000-7aasl8t",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261122113000-7aasl8t",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Типы и управление"
-				}
-			],
-			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261122113000-7fn6ro6",
@@ -225,6 +707,280 @@
 					]
 				}
 			]
+		},
+		{
+			"ID": "20261122113000-limmw1h",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-limmw1h",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Отключение CSS-фрагмента удаляет его стили. Действия, уже выполненные JS-фрагментом, не отменяются автоматически при выключении переключателя; чтобы сбросить эффект его работы, отключите фрагмент и перезагрузите интерфейс."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " Данные, уже записанные фрагментом, необходимо восстанавливать отдельно."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-k4w3awz",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261122113000-k4w3awz",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Написание CSS-фрагмента"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261122113000-7j18z4i",
+			"Type": "NodeList",
+			"ListData": {
+				"Typ": 1
+			},
+			"Properties": {
+				"id": "20261122113000-7j18z4i",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"ID": "20261122113000-hdloony",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "MS4=",
+						"Num": 1
+					},
+					"Properties": {
+						"id": "20261122113000-hdloony",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-ibzmqzh",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-ibzmqzh",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Откройте "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Настройки"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Внешний вид"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Фрагмент кода"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Настройки"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ", выберите вкладку CSS"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-ck4sng4",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "Mi4=",
+						"Num": 2
+					},
+					"Properties": {
+						"id": "20261122113000-ck4sng4",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-3yx6nkq",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-3yx6nkq",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Введите название"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-vredmoj",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "My4=",
+						"Num": 3
+					},
+					"Properties": {
+						"id": "20261122113000-vredmoj",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-hy9kplv",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-hy9kplv",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Напишите код, ориентируясь на переменные темы и theme.css по приведённому ниже образцу, и вставьте его во фрагмент кода"
+								}
+							]
+						},
+						{
+							"ID": "20261122113000-tse65es",
+							"Type": "NodeCodeBlock",
+							"IsFencedCodeBlock": true,
+							"Properties": {
+								"id": "20261122113000-tse65es",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeCodeBlockFenceOpenMarker",
+									"Data": "```"
+								},
+								{
+									"Type": "NodeCodeBlockFenceInfoMarker",
+									"CodeBlockInfo": "Y3Nz"
+								},
+								{
+									"Type": "NodeCodeBlockCode",
+									"Data": "html[data-light-theme=\"daylight\"][data-theme-mode=\"light\"] {\n    --b3-theme-primary: red;\n}\n\nhtml[data-dark-theme=\"midnight\"][data-theme-mode=\"dark\"] {\n    --b3-theme-primary: blue;\n}\n"
+								},
+								{
+									"Type": "NodeCodeBlockFenceCloseMarker",
+									"Data": "```"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-g4cq1b5",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "NC4=",
+						"Num": 4
+					},
+					"Properties": {
+						"id": "20261122113000-g4cq1b5",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-ksrwejf",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-ksrwejf",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Включите этот фрагмент кода"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-il73hoq",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "NS4=",
+						"Num": 5
+					},
+					"Properties": {
+						"id": "20261122113000-il73hoq",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-t2q6kpk",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-t2q6kpk",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Нажмите кнопку «ОК»"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-7aasl8t",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261122113000-7aasl8t",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Типы и управление"
+				}
+			],
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261122113000-efa220l",
@@ -455,717 +1211,17 @@
 			]
 		},
 		{
-			"ID": "20261122113000-limmw1h",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-limmw1h",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Отключение CSS-фрагмента удаляет его стили. Действия, уже выполненные JS-фрагментом, не отменяются автоматически при выключении переключателя; чтобы сбросить эффект его работы, отключите фрагмент и перезагрузите интерфейс."
-				},
-				{
-					"Type": "NodeText",
-					"Data": " — данные, уже записанные фрагментом, необходимо восстанавливать отдельно."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-k4w3awz",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261122113000-k4w3awz",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Написание CSS-фрагмента"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261122113000-7j18z4i",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
-			"Properties": {
-				"id": "20261122113000-7j18z4i",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-hdloony",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20261122113000-hdloony",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-ibzmqzh",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-ibzmqzh",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Откройте "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Внешний вид"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Фрагмент кода"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ", выберите вкладку CSS"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-ck4sng4",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20261122113000-ck4sng4",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-3yx6nkq",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-3yx6nkq",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Введите название"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-vredmoj",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "My4=",
-						"Num": 3
-					},
-					"Properties": {
-						"id": "20261122113000-vredmoj",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-hy9kplv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-hy9kplv",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Напишите код, ориентируясь на переменные темы и theme.css по приведённому ниже образцу, и вставьте его во фрагмент кода"
-								}
-							]
-						},
-						{
-							"ID": "20261122113000-tse65es",
-							"Type": "NodeCodeBlock",
-							"IsFencedCodeBlock": true,
-							"Properties": {
-								"id": "20261122113000-tse65es",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeCodeBlockFenceOpenMarker",
-									"Data": "```"
-								},
-								{
-									"Type": "NodeCodeBlockFenceInfoMarker",
-									"CodeBlockInfo": "Y3Nz"
-								},
-								{
-									"Type": "NodeCodeBlockCode",
-									"Data": "html[data-light-theme=\"daylight\"][data-theme-mode=\"light\"] {\n    --b3-theme-primary: red;\n}\n\nhtml[data-dark-theme=\"midnight\"][data-theme-mode=\"dark\"] {\n    --b3-theme-primary: blue;\n}\n"
-								},
-								{
-									"Type": "NodeCodeBlockFenceCloseMarker",
-									"Data": "```"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-g4cq1b5",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NC4=",
-						"Num": 4
-					},
-					"Properties": {
-						"id": "20261122113000-g4cq1b5",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-ksrwejf",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-ksrwejf",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Включите этот фрагмент кода"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-il73hoq",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NS4=",
-						"Num": 5
-					},
-					"Properties": {
-						"id": "20261122113000-il73hoq",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-t2q6kpk",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-t2q6kpk",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Нажмите кнопку «ОК»"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-aw6aw1l",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-aw6aw1l",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Пакеты тем"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-cnp2zek",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-cnp2zek",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Пакеты тем можно загрузить из маркета сообщества или установить вручную."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-42ny9xb",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261122113000-42ny9xb",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Маркет сообщества"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-2gz6hzx",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 42,
-				"Padding": 2,
-				"Marker": "Kg==",
-				"Num": -1
-			},
-			"Properties": {
-				"id": "20261122113000-2gz6hzx",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-jyq9ge9",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-jyq9ge9",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-ejswm35",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-ejswm35",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "В "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Магазин"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Тема"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "» просматривайте онлайн темы, созданные разработчиками сообщества"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-lqqif94",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-lqqif94",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-d7vqo8q",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-d7vqo8q",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Выберите нужную тему для онлайн-установки или обновления"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-essa575",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-essa575",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "При онлайн-просмотре плагинов, тем, иконок, шаблонов и виджетов нажмите на значок фильтра слева от строки поиска и отметьте в меню по отдельности или вместе "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Скрыть пакеты, требующие более новой версии приложения"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " и "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Скрыть пакеты, несовместимые с платформой"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". По умолчанию оба пункта не отмечены; выбор сохраняется отдельно для каждого типа пакетов и влияет только на онлайн-список, не затрагивая списки загруженных пакетов и обновлений."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-kgk21c5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-kgk21c5",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Можно выбрать "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Дата публикации (сначала новые)"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " или "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Дата публикации (сначала старые)"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Дата публикации определяется по времени первого добавления в каталог маркета; пакеты с отсутствующей или некорректной датой размещаются в конце списка."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-beiuxy2",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261122113000-beiuxy2",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Ручная установка"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-9nwk9fz",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1,
-				"Tight": true,
-				"Start": 1,
-				"Delimiter": 46,
-				"Padding": 3,
-				"Marker": "MQ==",
-				"Num": 1
-			},
-			"Properties": {
-				"id": "20261122113000-9nwk9fz",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-skfaclk",
-					"Type": "NodeListItem",
-					"Data": "1",
-					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 1,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "MQ==",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20261122113000-skfaclk",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-408hcc1",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-408hcc1",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Получите тему из стороннего источника и распакуйте архив"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-h4pcits",
-					"Type": "NodeListItem",
-					"Data": "2",
-					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 2,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "Mg==",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20261122113000-h4pcits",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-c6cg94s",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-c6cg94s",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Внешний вид"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Тема"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Открыть папку тем"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-tdp849k",
-					"Type": "NodeListItem",
-					"Data": "3",
-					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 3,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "Mw==",
-						"Num": 3
-					},
-					"Properties": {
-						"id": "20261122113000-tdp849k",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-w1h7rfh",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-w1h7rfh",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Скопируйте тему в эту папку"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-8c4nkj6",
-					"Type": "NodeListItem",
-					"Data": "4",
-					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 4,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "NA==",
-						"Num": 4
-					},
-					"Properties": {
-						"id": "20261122113000-8c4nkj6",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-itmlxob",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-itmlxob",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "После перезапуска в разделе "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Внешний вид"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Тема"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " выберите нужную тему"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
 			"ID": "20261122113000-uq0p0no",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-uq0p0no",
-				"updated": "20261122113000"
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Разработка"
+					"Data": "Справка для разработчиков: создание темы"
 				}
 			]
 		},
@@ -1812,7 +1868,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-yxh0oyg",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -1826,7 +1882,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-s8f3rdy",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -1841,7 +1897,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": "."
 				}
 			]
 		}

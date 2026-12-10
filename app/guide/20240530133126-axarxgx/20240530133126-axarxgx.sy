@@ -8,7 +8,7 @@
 		"id": "20240530133126-axarxgx",
 		"title": "SiYuan ユーザーガイド",
 		"type": "doc",
-		"updated": "20240530133126"
+		"updated": "20261128160510"
 	},
 	"Children": [
 		{
@@ -16,8 +16,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260722113934-k7o1x52",
-				"updated": "20260722113934"
-			}
+				"updated": "20261128160510"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "初めて使うときや、目的別に操作を探すときは、こちらから始めてください： "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-4qitucx",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "スタートガイド"
+				}
+			]
 		}
 	]
 }

@@ -48,7 +48,7 @@ body {margin:0;font-family:Arial,sans-serif}
     let cases = 0;
     for (const appearance of themes) {
         theme.textContent = appearance;
-        for (const kind of ["document-title", "notebook-title", "body"]) {
+        for (const kind of ["document-title", "notebook-title", "av-cell", "body"]) {
             for (const multipleClick of [false, true]) {
                 for (const fontSize of [16, 32, 48]) {
                     document.body.innerHTML = '<div id="toolbar"></div><div class="protyle fixture-owner"><div class="fixture-content"></div></div>';
@@ -56,6 +56,7 @@ body {margin:0;font-family:Arial,sans-serif}
                     const content = owner.querySelector<HTMLElement>(".fixture-content")!;
                     const host = document.createElement("div");
                     if (kind !== "body") host.className = "protyle protyle-title__rich protyle-lite-fragment";
+                    if (kind === "av-cell") host.classList.replace("protyle-title__rich", "av__richtext-host");
                     host.innerHTML = '<div class="protyle-wysiwyg"><div class="fixture-text" data-type="NodeParagraph" contenteditable="true"><span>Small </span><strong>Selected text</strong></div></div>';
                     content.append(host);
                     const editable = host.querySelector<HTMLElement>(".fixture-text")!;
@@ -125,7 +126,7 @@ body {margin:0;font-family:Arial,sans-serif}
     return cases;
 };
 
-test("selection toolbars avoid complete title and body selections at different fonts and zoom levels", {timeout: 45000}, async () => {
+test("selection toolbars avoid title, database cell and body selections at different fonts and zoom levels", {timeout: 45000}, async () => {
     const source = (file: string) => transpileModule(readFileSync(join(__dirname, file), "utf8"), {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText;
@@ -160,7 +161,7 @@ app.whenReady().then(async()=>{
             ["--ozone-platform=headless", "--ozone-override-screen-size=1920,1080", script] : [script];
         const result = await promisify(execFile)(require("electron") as unknown as string, args,
             {env, windowsHide: true, timeout: 40000});
-        assert.match(result.stdout, /Selection toolbar cases passed: 108/);
+        assert.match(result.stdout, /Selection toolbar cases passed: 144/);
     } finally {
         assert.equal(resolve(directory, ".."), resolve(tmpdir()));
         assert.ok(directory.startsWith(join(tmpdir(), "siyuan-selection-toolbar-")));

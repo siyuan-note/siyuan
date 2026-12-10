@@ -9,7 +9,7 @@
 		"id": "20240530101000-xsbxokr",
 		"title": "ショートカット",
 		"type": "doc",
-		"updated": "20261112025427"
+		"updated": "20261205203940"
 	},
 	"Children": [
 		{
@@ -18,7 +18,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260928091747-t67pljp",
-				"updated": "20261024161440"
+				"updated": "20261205203940"
 			},
 			"Children": [
 				{
@@ -32,12 +32,48 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024161440-ntq613d",
-				"updated": "20261024161440"
+				"updated": "20261205203940"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "表にはデフォルトのショートカットを示します。変更した場合は設定画面の割り当てを確認してください。スラッシュの前は Windows/Linux、後は macOS のキーです。モバイルの外付けキーボードは、対応する操作で利用できます。"
+					"Data": "表にはデフォルトのショートカットを示します。変更した場合は設定画面の割り当てを確認してください。スラッシュの前は Windows/Linux、後は macOS のキーです。モバイルの外付けキーボードは、対応する操作で利用できます。macOS では、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編集"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "元に戻す"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " または "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編集"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "やり直し"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で、本文エディターやフォーカス中の入力欄での編集を元に戻したり、やり直したりできます。"
 				}
 			]
 		},
@@ -79,85 +115,18 @@
 			]
 		},
 		{
-			"ID": "20261015193140-d0uhm3q",
-			"Type": "NodeParagraph",
+			"ID": "20240530101000-9imgmgf",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20261015193140-d0uhm3q",
-				"updated": "20261015193140"
+				"ID": "20240530101000-0wo4ch4",
+				"id": "20240530101000-9imgmgf",
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "ショートカット"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "エディタ"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "要素"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で、Note、Tip、Important、Warning、Caution の各コールアウトブロックに個別のショートカットを設定できます。初期状態ではすべて未割り当てで、モバイル端末でも外付けキーボードで使用できます。引用ブロックと同様に、現在または選択中のブロックを変換し、変換できない場合は空のコールアウトを挿入します。コールアウト内で別の種類のショートカットを押すと種類を切り替えます。同じ種類の場合、折りたたまれていない子ブロックが一つだけならコールアウトを解除し、子ブロックが複数あるか折りたたまれている場合は現在の子ブロックの後に空のコールアウトを挿入します。"
-				}
-			]
-		},
-		{
-			"ID": "20261011091952-yanstq2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261011091952-yanstq2",
-				"updated": "20261011091952"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "ショートカット"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "一般"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で「前のデータベース項目」と「次のデータベース項目」を設定すると、現在のプレビュー内で元のビューの絞り込みと並び順に従って項目を切り替えられます。初期状態ではショートカットは未割り当てです。モバイル端末でも外付けキーボードで利用できます。データベースのビューからプレビューを開いた場合に利用でき、先頭と末尾では切り替えを停止します。"
+					"Data": "一般"
 				}
 			]
 		},
@@ -208,22 +177,6 @@
 				{
 					"Type": "NodeText",
 					"Data": " を押すとダイアログが閉じます。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-9imgmgf",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-0wo4ch4",
-				"id": "20240530101000-9imgmgf",
-				"updated": "20261024163013"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "一般"
 				}
 			]
 		},
@@ -3583,6 +3536,58 @@
 			]
 		},
 		{
+			"ID": "20261128162543-bvax3n7",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128162543-bvax3n7",
+				"updated": "20261128162543"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "データベース項目の移動"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261011091952-yanstq2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261011091952-yanstq2",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ショートカット"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "一般"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で「前のデータベース項目」と「次のデータベース項目」を設定すると、現在のプレビュー内で元のビューの絞り込みと並び順に従って項目を切り替えられます。初期状態ではショートカットは未割り当てです。モバイル端末でも外付けキーボードで利用できます。データベースのビューからプレビューを開いた場合に利用でき、先頭と末尾では切り替えを停止します。"
+				}
+			]
+		},
+		{
 			"ID": "20240530101000-fibh6bk",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
@@ -4448,7 +4453,7 @@
 			"Properties": {
 				"ID": "20240530101000-twmuxke",
 				"id": "20240530101000-675gu9g",
-				"updated": "20261024163013"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -5576,7 +5581,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "クイックカード作成"
+									"Data": "カード作成"
 								}
 							]
 						},
@@ -6277,7 +6282,13 @@
 						},
 						{
 							"Type": "NodeTableCell",
-							"Data": "td"
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "フォーカス中のブロックとその子孫を通常復習。通常の文書表示では文書全体が対象"
+								}
+							]
 						}
 					]
 				},
@@ -11991,7 +12002,7 @@
 			"Properties": {
 				"ID": "20240530101000-xpeqztf",
 				"id": "20240530101000-emapwbq",
-				"updated": "20261024163013"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -12674,12 +12685,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260924173802-3l46zgy",
-				"updated": "20261024163013"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "リストまたは1つ以上のリスト項目を選択し、上の見出しショートカットを使うか、"
+					"Data": "リスト項目を見出しにするには、リスト全体または対象項目を選び、上の表の見出しショートカットを使います。デスクトップでもモバイルでも "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -12706,7 +12717,21 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " （または別の見出しレベル）を選ぶと、選択した項目の箇条書き記号やチェックボックスが取り除かれ、最初のブロックが独立した見出しになります。後続の段落と子リストの順序は保たれ、選択していない項目はリストのまま残ります。リスト全体を選択した場合は直下の項目だけが対象です。最初のブロックを通常の段落にするには、段落のショートカットを使うか、"
+					"Data": " などからレベルを選べます。選んだ項目の先頭の段落または見出しがリストから独立した見出しになり、後続の段落や子リストの順序は保たれます。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-x66ks6a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-x66ks6a",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "通常の段落にするには、段落のショートカットか "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -12733,11 +12758,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を選びます。この操作では既存の見出し書式も解除されます。ブロック ID、データベースとの関連付け、フィールド値は保持されます。最初のブロックが段落でも見出しでもない項目はスキップされます。モバイルでも同じブロックメニューを利用できます。段落や見出し内にカーソルを置くだけの場合、ショートカットはそのブロックだけを変換し、外側のリストは解除しません。"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "見出しなどのブロックの種類を保ったままリスト構造だけを解除するには、"
+					"Data": " を使います。見出しなどの種類を保ったままリストだけ外すには "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -12764,7 +12785,21 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を選びます。リスト全体または選択したリスト項目が対象となり、子リスト、内容ブロックの ID、データベースとの関連付け、フィールド値は保持されます。モバイルでも利用できます。"
+					"Data": " を選びます。ブロック ID、データベースとの紐付け、フィールド値は引き継がれます。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-vh2rk21",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-vh2rk21",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "リスト全体を選んで見出しや段落に変換すると、直下の項目が対象になります。段落や見出しで始まらない項目はスキップされます。カーソルを文字の中に置いただけの場合は、そのブロックだけが変換され、外側のリストは残ります。"
 				}
 			]
 		},
@@ -13240,7 +13275,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260921105011-icqlkb6",
-				"updated": "20261026090134"
+				"updated": "20261128162557"
 			},
 			"HeadingLevel": 3,
 			"Children": [
@@ -13269,12 +13304,16 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261018200107-euyzteb",
-				"updated": "20261018200107"
+				"updated": "20261128162543"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "マウスの中央ボタンを押しながらドラッグしても一時的に移動でき、離すと終了します。手のひらツールへの切り替えは不要です。Ctrl（macOS では Command）を押しながらマウスの右ボタンでキャンバスをドラッグすると、キーボードフォーカスや閲覧状態を変えずに一時的に移動できます。その後も通常のホイール操作で文書をスクロールできます。表示ロック中は使えません。通常モードでは空白部分を左ボタンでドラッグしてもキャンバスは移動しません。手のひらツールでは左ボタンでのドラッグも使えます。"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " タッチ操作では、まずマップをタップしてキャンバスを操作できる状態にします。ノードや空白部分から指1本ですばやくドラッグすると表示を移動できます。ノード自体を移動するには、枠が表示されるまで長押ししてからドラッグします。キャンバスを操作できる状態にする前の指1本のスワイプは、文書のスクロールになります。"
 				}
 			]
 		},
@@ -14134,7 +14173,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261020162345-6y84piz",
-				"updated": "20261020162345"
+				"updated": "20261128035041"
 			},
 			"Children": [
 				{
@@ -14175,7 +14214,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を押すと、このモードを終了します。コピーと切り取りには子ツリー全体が含まれ、親と子を同時に選択しても重複しません。ノードのスタイル、分岐内の関連線、範囲全体が含まれる要約も保持します。ルートノードは切り取れません。クリップボードへの書き込みが失敗した場合やプレーンテキストしか扱えない環境では、元のノードを残します。"
+					"Data": " を押すと、このモードを終了します。コピーと切り取りには子ツリー全体が含まれ、親と子を同時に選択しても重複しません。ノードのスタイル、分岐内の関連線、範囲全体が含まれる要約も保持します。ルートノードは切り取れません。クリップボードへの書き込みが失敗した場合やプレーンテキストしか扱えない環境では、元のノードを残します。マウスで選択済みのノードをドラッグすると、選択したノードをまとめて移動できます。移動先ノードの中央にドロップすると子ノードに、上下にドロップすると同じ階層のノードになります。親と子を同時に選択した場合は親の枝ごと一度だけ移動し、移動全体を一度の操作で元に戻せます。"
 				}
 			]
 		},
@@ -14304,7 +14343,7 @@
 			"Properties": {
 				"ID": "20240530101000-uqhtil9",
 				"id": "20240530101000-9x0xqew",
-				"updated": "20261024163013"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -14386,7 +14425,7 @@
 			"Properties": {
 				"colgroup": "|",
 				"id": "20240530101000-prxsqyv",
-				"updated": "20261024163013"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -14958,103 +14997,6 @@
 				},
 				{
 					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "カーソルを前の要素に移動"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Tab"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧⇥"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "カーソルを次の要素に移動"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Tab"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇥"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
 					"Children": [
 						{
 							"Type": "NodeTableCell",
@@ -15138,7 +15080,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "通常の内容ではセル移動、リストやコードではインデント／アウトデント"
+									"Data": "通常は次または前のセルへ移動。リストやコードではインデントを増減"
 								}
 							]
 						},
@@ -15154,6 +15096,34 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-umstnhm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201172039-umstnhm",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128153026-me0hnn9",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "表を編集する"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " · "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-hen4g1y",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "会議の分担表の例"
 				}
 			]
 		},
@@ -15454,12 +15424,58 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260128161450-iiz9i7p",
-				"updated": "20260811122156"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "コールアウトブロック"
+				}
+			]
+		},
+		{
+			"ID": "20261015193140-d0uhm3q",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261015193140-d0uhm3q",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ショートカット"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "エディタ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "要素"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で、Note、Tip、Important、Warning、Caution の各コールアウトブロックに個別のショートカットを設定できます。初期状態ではすべて未割り当てで、モバイル端末でも外付けキーボードで使用できます。引用ブロックと同様に、現在または選択中のブロックを変換し、変換できない場合は空のコールアウトを挿入します。コールアウト内で別の種類のショートカットを押すと種類を切り替えます。同じ種類の場合、折りたたまれていない子ブロックが一つだけならコールアウトを解除し、子ブロックが複数あるか折りたたまれている場合は現在の子ブロックの後に空のコールアウトを挿入します。"
 				}
 			]
 		},
@@ -17243,7 +17259,7 @@
 			"Properties": {
 				"ID": "20240530101000-vrk49kt",
 				"id": "20240530101000-lika2qh",
-				"updated": "20261030123846"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -17734,7 +17750,7 @@
 			"Properties": {
 				"ID": "20240530101000-8otxr1l",
 				"id": "20240530101000-tfqze2e",
-				"updated": "20260811122156"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -17764,7 +17780,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20240530101000-6s8hlcg",
-				"updated": "20260811122156"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -17972,7 +17988,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "すべての子孫を折りたたみ/展開"
+									"Data": "同階層の項目をすべて折りたたみ/展開"
 								}
 							]
 						},

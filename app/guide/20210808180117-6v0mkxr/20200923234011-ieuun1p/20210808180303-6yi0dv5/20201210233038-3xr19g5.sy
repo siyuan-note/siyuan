@@ -6,7 +6,7 @@
 		"id": "20201210233038-3xr19g5",
 		"title": "Conversion of Document and Heading",
 		"type": "doc",
-		"updated": "20261016202856"
+		"updated": "20261128144007"
 	},
 	"Children": [
 		{
@@ -14,16 +14,13 @@
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20210104091550-oyzs64s"
+				"id": "20210104091550-oyzs64s",
+				"updated": "20261128144007"
 			},
 			"Children": [
 				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
 					"Type": "NodeText",
-					"Data": "Correspondence between Document and Heading"
+					"Data": "Choose a conversion for your organizing task"
 				}
 			]
 		},
@@ -31,12 +28,13 @@
 			"ID": "20210104091550-stqtr5k",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20210104091550-stqtr5k"
+				"id": "20210104091550-stqtr5k",
+				"updated": "20261128144007"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The heading block and the document block have a natural correspondence, because:"
+					"Data": "Convert a document, heading or list item to merge a note into a longer document or make a section into a separate document. The drag workflows below are for desktop. The drop position affects heading levels, so check the destination first."
 				}
 			]
 		},
@@ -51,7 +49,8 @@
 				"Num": -1
 			},
 			"Properties": {
-				"id": "20210104091550-c9m7yo3"
+				"id": "20210104091550-c9m7yo3",
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -66,7 +65,8 @@
 						"Num": -1
 					},
 					"Properties": {
-						"id": "20210104091550-kfphjkv"
+						"id": "20210104091550-kfphjkv",
+						"updated": "20261128144607"
 					},
 					"Children": [
 						{
@@ -74,12 +74,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20210302223904-ak8zul2",
-								"updated": "20210302223906"
+								"updated": "20261128144007"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Each document block has a name"
+									"Data": "Document to heading: merge a whole document into another document"
 								}
 							]
 						}
@@ -97,19 +97,21 @@
 						"Num": -1
 					},
 					"Properties": {
-						"id": "20210104091550-cod7uyo"
+						"id": "20210104091550-cod7uyo",
+						"updated": "20261128144607"
 					},
 					"Children": [
 						{
 							"ID": "20210302223904-3rbkt5r",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20210302223904-3rbkt5r"
+								"id": "20210302223904-3rbkt5r",
+								"updated": "20261128144007"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Each heading block also has a name"
+									"Data": "Heading or list item to document: move content into a separate document"
 								}
 							]
 						}
@@ -136,7 +138,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091550-5sh49go",
-				"updated": "20260426175843"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -269,7 +271,7 @@
 			},
 			"Properties": {
 				"id": "20210104091550-zq0ph0f",
-				"updated": "20240415092701"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -345,7 +347,8 @@
 						"Num": -1
 					},
 					"Properties": {
-						"id": "20210104091550-cumad9i"
+						"id": "20210104091550-cumad9i",
+						"updated": "20261128144607"
 					},
 					"Children": [
 						{
@@ -372,7 +375,8 @@
 								"Num": -1
 							},
 							"Properties": {
-								"id": "20210104091550-rbvitpg"
+								"id": "20210104091550-rbvitpg",
+								"updated": "20261128144607"
 							},
 							"Children": [
 								{
@@ -387,19 +391,21 @@
 										"Num": -1
 									},
 									"Properties": {
-										"id": "20210104091550-q8xxl8s"
+										"id": "20210104091550-q8xxl8s",
+										"updated": "20261128144607"
 									},
 									"Children": [
 										{
 											"ID": "20210302223904-z5rbkfi",
 											"Type": "NodeParagraph",
 											"Properties": {
-												"id": "20210302223904-z5rbkfi"
+												"id": "20210302223904-z5rbkfi",
+												"updated": "20261128144607"
 											},
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "For the above situation 1: For example, if the original document contains the first, second, and third level headings, and the insertion position is a second-level heading, the heading block after the document block conversion will be a second-level heading. Level 3 headings will become Level 2, 3, and 4 headings"
+													"Data": "For the above situation 1: For example, if the original document contains the first, second, and third level headings, and the insertion position is a second-level heading, the heading block after the document block conversion will be a second-level heading. The original level 1, 2, and 3 headings will become Level 2, 3, and 4 headings"
 												}
 											]
 										}

@@ -4,9 +4,9 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20211226120802-77aj0is",
-		"title": "内容區塊屬性",
+		"title": "內容區塊屬性",
 		"type": "doc",
-		"updated": "20261024163828"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120833-vqd5cic",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -29,12 +29,142 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226120833-clw47h2",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "屬性以鍵值對（key-value）的形式儲存內容區塊的附加資訊，便於命名、分類和查詢。屬性分為內建屬性和自訂屬性。"
+					"Data": "可以用屬性替區塊命名、加上別名，或記錄進度。每項屬性都有名稱和值，例如「進度」的值可以是 30。下方列出內建屬性，也說明如何新增自己的屬性。"
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-2kib6as",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128153026-2kib6as",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "為一個區塊新增屬性"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128153026-6f96cfe",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128153026-6f96cfe",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "開啟目標區塊的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "區塊標選單"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "屬性"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。先試著為一個段落填寫命名或別名，再重新開啟面板檢查結果；屬性描述的是這個區塊，不會取代正文。需要依進度篩選時，在自訂屬性中新增 progress，值填 30，再新增 priority，值填 2。儲存後依下方查詢範例使用 custom-progress 和 custom-priority。"
+				}
+			]
+		},
+		{
+			"ID": "20211226120833-347kbz5",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20211226120833-347kbz5",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "自定義屬性"
+				}
+			]
+		},
+		{
+			"ID": "20211226120833-a02rthr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20211226120833-a02rthr",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "透過 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "區塊標選單"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "屬性"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 設定自訂屬性。屬性名稱須以小寫英文字母開頭，可包含小寫英文字母、數字和連字號（-），例如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "doing"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "day1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "project-id"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。輸入的大寫字母會自動轉為小寫。儲存後，思源會在屬性名稱前自動加上 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "custom-"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 前綴，以區別於內建屬性。"
 				}
 			]
 		},
@@ -271,6 +401,21 @@
 			]
 		},
 		{
+			"ID": "20261128153026-0epmi9d",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128153026-0epmi9d",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "參考：別名儲存與排序"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
 			"ID": "20261024163828-km0u42c",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -294,100 +439,17 @@
 			]
 		},
 		{
-			"ID": "20211226120833-347kbz5",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20211226120833-347kbz5",
-				"updated": "20261024160716"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "自定義屬性"
-				}
-			]
-		},
-		{
-			"ID": "20211226120833-a02rthr",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20211226120833-a02rthr",
-				"updated": "20261024160716"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "透過 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "區塊標選單"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "屬性"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 設定自訂屬性。屬性名稱須以小寫英文字母開頭，可包含小寫英文字母、數字和連字號（-），例如 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "doing"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "day1"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "project-id"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。輸入的大寫字母會自動轉為小寫。儲存後，思源會在屬性名稱前自動加上 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "custom-"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 前綴，以區別於內建屬性。"
-				}
-			]
-		},
-		{
 			"ID": "20211226120833-srr6kys",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120833-srr6kys",
-				"updated": "20260730184353"
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "根據屬性查詢內容區塊"
+					"Data": "參考：依屬性查詢"
 				}
 			]
 		},

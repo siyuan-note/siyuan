@@ -618,6 +618,24 @@
     box-sizing: border-box;
     position: relative;
 
+    &__cleanup {
+      overflow: hidden;
+
+      > .config-assets__list,
+      > .config-assets__preview {
+        min-height: 0;
+      }
+
+      > .config-assets__preview > img {
+        max-width: 100%;
+        object-fit: contain;
+      }
+
+      .b3-list-item--hide-action:focus-within > .b3-list-item__action {
+        display: flex;
+      }
+    }
+
     &__list {
       overflow: auto;
       flex: 1;
@@ -730,6 +748,11 @@
       background: transparent;
       cursor: pointer;
 
+      &[data-type="add"]:focus-within:not(:hover)::after {
+        opacity: 0;
+        transform: translateY(50%) scale(.8);
+      }
+
       &--active {
         color: var(--b3-theme-primary);
       }
@@ -784,6 +807,12 @@
 
     div.config-keymap__row > .b3-list-item__text {
       padding-left: 0;
+    }
+
+    &__description {
+      display: block;
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
   }
 
@@ -1948,4 +1977,144 @@
   max-height: 160px;
   object-fit: contain;
   margin: 8px 0;
+}
+.config-ai-wallet {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+
+  &__card {
+    margin-bottom: 16px;
+  }
+
+  &__provider-icon {
+    position: relative;
+    align-self: center;
+  }
+
+  &__provider-icon > &__provider-badge {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    box-sizing: border-box;
+    width: 34px;
+    height: 34px;
+    padding: 4px;
+    border: 1px solid var(--b3-border-color);
+    border-radius: 50%;
+    background-color: var(--b3-theme-background);
+    object-fit: contain;
+  }
+
+  &__sections {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+    margin: 8px var(--b3-ui-config-padding, 24px);
+
+    h2 {
+      margin: 0 16px 12px;
+    }
+  }
+
+  &__overview {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__balance {
+    margin-top: 8px;
+    font-size: 1.5em;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  &__metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+    gap: 8px;
+  }
+
+  &__metric {
+    display: grid;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  &__list {
+    display: grid;
+    gap: 12px;
+    margin: 8px 0;
+  }
+
+  &__table {
+    overflow-x: auto;
+
+    &.b3-typography table {
+      width: 100%;
+      text-align: start;
+      margin: 0;
+      border: 0;
+    }
+
+    &.b3-typography table th,
+    &.b3-typography table td {
+      vertical-align: middle;
+      white-space: nowrap;
+      border: 0;
+    }
+
+    td {
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  &__usage-overview,
+  &__chart-grid {
+    display: grid;
+    gap: 8px;
+  }
+
+  &__usage-overview {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  }
+
+  &__usage-overview:empty {
+    display: none;
+  }
+
+  &__chart-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  }
+
+  &__chart-panel {
+    position: relative;
+    min-width: 0;
+  }
+
+  &__chart {
+    min-width: 0;
+    height: clamp(144px, 18vw, 176px);
+    margin-top: 8px;
+  }
+
+  &__chart-data {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }

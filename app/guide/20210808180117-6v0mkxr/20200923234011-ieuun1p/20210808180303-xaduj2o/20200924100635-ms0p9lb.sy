@@ -6,9 +6,23 @@
 		"id": "20200924100635-ms0p9lb",
 		"title": "Bookmark and Tag",
 		"type": "doc",
-		"updated": "20261116220110"
+		"updated": "20261128142011"
 	},
 	"Children": [
+		{
+			"ID": "20261128142011-xk9ukjw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-xk9ukjw",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use a bookmark to keep a particular block close at hand, or tags to group content by topic. The sections below cover adding, finding, and removing them. Removing a bookmark leaves the block intact."
+				}
+			]
+		},
 		{
 			"ID": "20210104091414-c8862yg",
 			"Type": "NodeHeading",
@@ -98,7 +112,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091414-qp10fn0",
-				"updated": "20261116220110"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -108,6 +122,20 @@
 				{
 					"Type": "NodeText",
 					"Data": "Tag"
+				}
+			]
+		},
+		{
+			"ID": "20261128142011-733ztwa",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-733ztwa",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Before using #Tag# syntax, enable inline tag syntax in the editor settings. Put one # on each side of the name; these delimiters are not part of the tag name."
 				}
 			]
 		},
@@ -224,66 +252,34 @@
 			]
 		},
 		{
-			"ID": "20261118205131-c06a361",
+			"ID": "20261124191611-a6d0w2k",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261118205131-c06a361",
-				"updated": "20261118205131"
+				"id": "20261124191611-a6d0w2k",
+				"updated": "20261124191611"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the tag panel, choose "
+					"Data": "On mobile, tap "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Sort"
+					"TextMarkTextContent": "Add tag"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
+					"Data": " in the document header to open the tag picker. A checkmark shows which tags are applied to the document. Tap "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Custom Sorting"
+					"TextMarkTextContent": "Close"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to reorder sibling tags by dragging their rows. On mobile, touch and hold a row before dragging it. The custom order is saved with your workspace data. If you delete a tag from the tag panel and later recreate it, it appears after sibling tags with a saved position. Clear the tag filter before reordering."
-				}
-			]
-		},
-		{
-			"ID": "20261118220329-d6b4aaa",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261118220329-d6b4aaa",
-				"updated": "20261118220329"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In the tag panel, choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Sort"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Recently added"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to order tags at each level by their latest addition to a document or content block. Tags with no recorded addition time appear last."
+					"Data": " after adding tags."
 				}
 			]
 		},
@@ -503,6 +499,85 @@
 				{
 					"Type": "NodeText",
 					"Data": "​."
+				}
+			]
+		},
+		{
+			"ID": "20261128142011-5x06mo6",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142011-5x06mo6",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Tag sorting reference"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261118205131-c06a361",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261118205131-c06a361",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In the tag panel, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Sort"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Custom Sorting"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to reorder sibling tags by dragging their rows. On mobile, touch and hold a row before dragging it. The custom order is saved with your workspace data. If you delete a tag from the tag panel and later recreate it, it appears after sibling tags with a saved position. Clear the tag filter before reordering."
+				}
+			]
+		},
+		{
+			"ID": "20261118220329-d6b4aaa",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261118220329-d6b4aaa",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In the tag panel, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Sort"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Recently added"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to order tags at each level by their latest addition to a document or content block. Tags with no recorded addition time appear last."
 				}
 			]
 		}

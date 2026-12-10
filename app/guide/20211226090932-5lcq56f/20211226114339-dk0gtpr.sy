@@ -7,7 +7,7 @@
 		"id": "20211226114339-dk0gtpr",
 		"title": "隱私政策和用戶協議",
 		"type": "doc",
-		"updated": "20250620101417"
+		"updated": "20261128160020"
 	},
 	"Children": [
 		{
@@ -15,14 +15,14 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20250620101405-wco6pfv",
-				"updated": "20250620101410"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
 					"TextMarkAHref": "https://b3log.org/siyuan/en/privacy.html",
-					"TextMarkTextContent": "隱私政策"
+					"TextMarkTextContent": "隱私政策（英文）"
 				}
 			]
 		},
@@ -31,14 +31,14 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20250620101405-zgdv26u",
-				"updated": "20250620101414"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
 					"TextMarkAHref": "https://b3log.org/siyuan/en/eula.html",
-					"TextMarkTextContent": "用戶協議"
+					"TextMarkTextContent": "用戶協議（英文）"
 				}
 			]
 		},

@@ -14,9 +14,10 @@ import (
 
 // Memory 总开关控制使用和自动对话采集；笔记仅供明确整理，并持续复核既有来源。
 type Memory struct {
-	Enabled         bool   `json:"enabled"`
-	ModelID         string `json:"modelId"`
-	ReasoningEffort string `json:"reasoningEffort"`
+	Enabled         bool              `json:"enabled"`
+	ModelID         string            `json:"modelId"`
+	ReasoningEffort string            `json:"reasoningEffort"`
+	BuiltinDefault  *BuiltinAIDefault `json:"builtinDefault,omitempty"`
 }
 
 func defaultMemory() *Memory { return &Memory{} }
@@ -25,6 +26,10 @@ func defaultMemory() *Memory { return &Memory{} }
 func (memory *Memory) Normalize() {
 	memory.ModelID = strings.TrimSpace(memory.ModelID)
 	memory.ReasoningEffort = strings.ToLower(strings.TrimSpace(memory.ReasoningEffort))
+	memory.BuiltinDefault = normalizeBuiltinAIDefault(memory.BuiltinDefault)
+	if memory.BuiltinDefault != nil && memory.BuiltinDefault.ModelID != memory.ModelID {
+		memory.BuiltinDefault = nil
+	}
 }
 
 // GetMemoryModel 只接受用户选择的稳定模型 ID，不接受旧名称或首个可用模型回退。

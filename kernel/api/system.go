@@ -487,9 +487,11 @@ var exportConf = contractHandler(apicontract.SystemExportConf, func(c *gin.Conte
 		}
 		clonedConf.Appearance.Load().GlobalFontFamilies = fonts
 	}
-	if clonedConf.AI.Load() != nil {
-		clonedConf.AI.Load().ClearChatGPTAccountIDs()
+	if ai := clonedConf.AI.Load(); ai != nil {
+		ai.ClearChatGPTAccountIDs()
+		preserveLocalBuiltinAIChoices(ai, nil)
 	}
+	preserveLocalBuiltinOCRChoice(clonedConf.OCR.Load(), nil)
 	if nil != clonedConf.Editor.Load() {
 		clonedConf.Editor.Load().Emoji = []string{}
 		fonts := make([]*conf.EditorFont, 0, len(clonedConf.Editor.Load().FontFamilies))
@@ -517,6 +519,7 @@ var exportConf = contractHandler(apicontract.SystemExportConf, func(c *gin.Conte
 	clonedConf.UserData = ""
 	clonedConf.AccessAuthCode = ""
 	if nil != clonedConf.System.Load() {
+		clonedConf.System.Load().CopyLocalPathsFrom(&conf.System{})
 		clonedConf.System.Load().NetworkProxy = &conf.NetworkProxy{}
 		clonedConf.System.Load().ID = ""
 		clonedConf.System.Load().Name = ""
@@ -620,82 +623,10 @@ var importConf = contractHandler(apicontract.SystemImportConf, func(c *gin.Conte
 		return
 	}
 
-	f := files[0]
-	fh, err := f.Open()
+	data, err := readConfigPackage(files[0])
 	if err != nil {
-		logging.LogErrorf("read upload file failed: %s", err)
-		ret = apicontract.Failure[apicontract.Null](-1, err.Error())
-		return
+		return apicontract.Failure[apicontract.Null](-1, err.Error())
 	}
-
-	data, err := io.ReadAll(fh)
-	fh.Close()
-	if err != nil {
-		logging.LogErrorf("read upload file failed: %s", err)
-		ret = apicontract.Failure[apicontract.Null](-1, err.Error())
-		return
-	}
-
-	importDir := filepath.Join(util.TempDir, "import")
-	if err = os.MkdirAll(importDir, 0755); err != nil {
-		logging.LogErrorf("import conf failed: %s", err)
-		ret = apicontract.Failure[apicontract.Null](-1, err.Error())
-		return
-	}
-
-	writePath := filepath.Join(importDir, f.Filename)
-	if !gulu.File.IsSubPath(importDir, writePath) {
-		logging.LogErrorf("import path [%s] is not sub path of import dir [%s]", writePath, importDir)
-		ret = apicontract.Failure[apicontract.Null](-1, "import path is not sub path of import dir")
-		return
-	}
-
-	if err = os.WriteFile(writePath, data, 0644); err != nil {
-		logging.LogErrorf("import conf failed: %s", err)
-		ret = apicontract.Failure[apicontract.Null](-1, err.Error())
-		return
-	}
-
-	tmpDir := filepath.Join(importDir, "conf")
-	os.RemoveAll(tmpDir)
-	if strings.HasSuffix(strings.ToLower(writePath), ".zip") {
-		if err = gulu.Zip.Unzip(writePath, tmpDir); err != nil {
-			logging.LogErrorf("import conf failed: %s", err)
-			ret = apicontract.Failure[apicontract.Null](-1, err.Error())
-			return
-		}
-	} else if strings.HasSuffix(strings.ToLower(writePath), ".json") {
-		if err = gulu.File.CopyFile(writePath, filepath.Join(tmpDir, f.Filename)); err != nil {
-			logging.LogErrorf("import conf failed: %s", err)
-			ret = apicontract.Failure[apicontract.Null](-1, err.Error())
-		}
-	} else {
-		logging.LogErrorf("invalid conf package")
-		ret = apicontract.Failure[apicontract.Null](-1, "invalid conf package")
-		return
-	}
-
-	entries, err := os.ReadDir(tmpDir)
-	if err != nil {
-		logging.LogErrorf("import conf failed: %s", err)
-		ret = apicontract.Failure[apicontract.Null](-1, err.Error())
-		return
-	}
-
-	if 1 != len(entries) {
-		logging.LogErrorf("invalid conf package")
-		ret = apicontract.Failure[apicontract.Null](-1, "invalid conf package")
-		return
-	}
-
-	writePath = filepath.Join(tmpDir, entries[0].Name())
-	data, err = os.ReadFile(writePath)
-	if err != nil {
-		logging.LogErrorf("import conf failed: %s", err)
-		ret = apicontract.Failure[apicontract.Null](-1, err.Error())
-		return
-	}
-
 	importedConf := model.NewAppConf()
 	if err = gulu.JSON.UnmarshalJSON(data, importedConf); err != nil {
 		logging.LogErrorf("import conf failed: %s", err)
@@ -713,16 +644,15 @@ var importConf = contractHandler(apicontract.SystemImportConf, func(c *gin.Conte
 		ret = apicontract.Failure[apicontract.Null](-1, err.Error())
 		return
 	}
-	if nil != importedConf.System.Load() && nil != model.Conf.System.Load(
-	// 更新通道是应用级全局设置，导入工作空间配置时保持不变。
-	) {
-
-		importedConf.System.Load().UpdateChannel = model.Conf.System.Load().UpdateChannel
-		// 网络代理依赖本机环境，导入设置时保持不变。
-		importedConf.System.Load().NetworkProxy = model.Conf.System.Load().NetworkProxy
-	}
-
 	model.NormalizeAppConf(importedConf)
+	preserveLocalBuiltinAIChoices(importedConf.AI.Load(), model.Conf.AI.Load())
+	if current := model.Conf.System.Load(); current != nil {
+		system := importedConf.System.Load()
+		system.CopyLocalPathsFrom(current)
+		system.ID = current.ID
+		system.UpdateChannel = current.UpdateChannel
+		system.NetworkProxy = current.NetworkProxy
+	}
 	if err = model.LoadChatGPTAccountBindings(importedConf.AI.Load()); err != nil {
 		return apicontract.Failure[apicontract.Null](-1, err.Error())
 	}
@@ -745,7 +675,9 @@ var importConf = contractHandler(apicontract.SystemImportConf, func(c *gin.Conte
 		model.Conf.Appearance.Store(appearance)
 	}
 	if importOCR {
-		model.Conf.OCR.Store(importedConf.OCR.Load())
+		ocr := importedConf.OCR.Load()
+		preserveLocalBuiltinOCRChoice(ocr, model.Conf.OCR.Load())
+		model.Conf.OCR.Store(ocr)
 	}
 	if importSnippet {
 		model.Conf.Snippet.Store(importedConf.Snippet.Load())
@@ -770,7 +702,46 @@ var importConf = contractHandler(apicontract.SystemImportConf, func(c *gin.Conte
 
 	logging.LogInfof("imported conf")
 	return
-})
+}, limitConfigUpload[apicontract.Null])
+
+// preserveLocalBuiltinAIChoices 使付费模型选择仅留在原工作空间；导出时不提供本地配置。
+func preserveLocalBuiltinAIChoices(next, local *conf.AI) {
+	if next.Agent != nil {
+		next.Agent.BuiltinDefault = nil
+		if local != nil && local.Agent != nil {
+			next.Agent.BuiltinDefault = local.Agent.BuiltinDefault
+		}
+	}
+	if next.Editing != nil {
+		next.Editing.BuiltinDefault = nil
+		if local != nil && local.Editing != nil {
+			next.Editing.BuiltinDefault = local.Editing.BuiltinDefault
+		}
+	}
+	if local != nil && local.Memory != nil && local.Memory.ModelID == model.BuiltinAIModelID {
+		memory := *local.Memory
+		next.Memory = &memory
+	} else if next.Memory != nil && next.Memory.ModelID == model.BuiltinAIModelID {
+		next.Memory.ModelID = ""
+		next.Memory.ReasoningEffort = ""
+		next.Memory.Enabled = false
+		next.Memory.BuiltinDefault = nil
+	}
+}
+
+func preserveLocalBuiltinOCRChoice(next, local *conf.OCR) {
+	if next == nil {
+		return
+	}
+	if local != nil && local.Provider == "ai" && local.AIModelID == model.BuiltinAIModelID {
+		next.Provider, next.AIModelID, next.ReasoningEffort, next.Auto = local.Provider, local.AIModelID, local.ReasoningEffort, local.Auto
+	} else if next.AIModelID == model.BuiltinAIModelID {
+		next.AIModelID, next.ReasoningEffort = "", ""
+		if next.Provider == "ai" {
+			next.Provider, next.Auto = conf.NewOCR().Provider, false
+		}
+	}
+}
 
 func preserveImportedAISecrets(imported, current *conf.AI) {
 	if imported == nil || current == nil {
@@ -912,7 +883,7 @@ var setAccessAuthCode = contractHandler(apicontract.SystemSetAccessAuthCode, fun
 	aac := request.AccessAuthCode
 	masked := model.MaskedAccessAuthCode == aac
 	if masked {
-		aac = model.Conf.AccessAuthCode
+		aac = model.CurrentAccessAuthCode()
 	}
 
 	originalLen := len(aac)
@@ -950,8 +921,13 @@ var setAccessAuthCode = contractHandler(apicontract.SystemSetAccessAuthCode, fun
 	workspaceSession := util.GetWorkspaceSession(session)
 	if !model.IsWorkspaceSessionAuthenticated(workspaceSession) {
 		model.BindDesktopSession(c, workspaceSession, false)
+		workspaceSession.AuthSessionID = ""
 	}
-	model.Conf.AccessAuthCode = aac
+	if masked {
+		aac = model.CurrentAccessAuthCode()
+	} else {
+		model.UpdateAccessAuthCode(aac)
+	}
 	model.Conf.Save()
 
 	model.SetAccessCodeSession(workspaceSession, aac)

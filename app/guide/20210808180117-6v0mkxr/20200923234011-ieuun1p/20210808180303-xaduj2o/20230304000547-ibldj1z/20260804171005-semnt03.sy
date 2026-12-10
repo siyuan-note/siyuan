@@ -6,7 +6,7 @@
 		"id": "20260804171005-semnt03",
 		"title": "Semantic Search",
 		"type": "doc",
-		"updated": "20261027103144"
+		"updated": "20261128150301"
 	},
 	"Children": [
 		{
@@ -39,12 +39,131 @@
 			]
 		},
 		{
+			"ID": "20260804170150-wvw9ksq",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804170150-wvw9ksq",
+				"updated": "20261128150301"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Before enabling"
+				}
+			]
+		},
+		{
+			"ID": "20260804170151-jscczjw",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20260804170151-jscczjw",
+				"updated": "20261128150307"
+			},
+			"Children": [
+				{
+					"ID": "20260804170152-ec6x47u",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170152-ec6x47u",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170153-n3jnw6b",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170153-n3jnw6b",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Document text is sent to the embedding provider while indexing, and query text is sent when searching"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170154-imu1ey7",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170154-imu1ey7",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170155-f2ewneh",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170155-f2ewneh",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Embedding and rerank API calls may incur charges, and indexing a large workspace may take a long time"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170156-zs7d1vu",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170156-zs7d1vu",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170157-94ygxt1",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170157-94ygxt1",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Semantic search is unavailable for encrypted notebooks"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"ID": "20260804170126-6x70vu9",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170126-6x70vu9",
-				"updated": "20261027103144"
+				"updated": "20261128150307"
 			},
 			"Children": [
 				{
@@ -59,7 +178,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804170127-3fpyace",
-				"updated": "20261027103144"
+				"updated": "20261128150307"
 			},
 			"Children": [
 				{
@@ -119,92 +238,16 @@
 			]
 		},
 		{
-			"ID": "20260804170129-j6gqedu",
+			"ID": "20261128150301-11a13o7",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260804170129-j6gqedu",
-				"updated": "20261027103144"
+				"id": "20261128150301-11a13o7",
+				"updated": "20261128150301"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Set vector dimensions to 0 to use the model default. Specify another value only when the target model supports custom dimensions. Search uses only vectors with the same service address, model and configured dimensions as the query, and checks their actual dimensions. Incompatible vectors and older vectors whose source cannot be verified are retained but excluded from search; changing settings or upgrading does not automatically rebuild them. Use the rebuild embedding index action below to recalculate them when needed; this sends model requests and may incur charges."
-				}
-			]
-		},
-		{
-			"ID": "20260804170130-y6xqvqi",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260804170130-y6xqvqi",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Rerank model"
-				}
-			]
-		},
-		{
-			"ID": "20260804170131-56r9zeg",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804170131-56r9zeg",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The rerank model is optional. When enabled, it scores the candidates retrieved by vector search again to improve result ordering. A larger candidate count can improve accuracy but also increases latency and cost."
-				}
-			]
-		},
-		{
-			"ID": "20260804170132-b16r2xu",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804170132-b16r2xu",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "How to use"
-				}
-			]
-		},
-		{
-			"ID": "20260804170133-5hntadu",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804170133-5hntadu",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Open full-text search, select "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Semantic Search"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " under "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Search Method"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", and describe the content in natural language. Notebook, path, and block-type filters remain available."
+					"Data": "Keep vector dimensions at 0 to use the model default. Enter another value only if the model supports custom dimensions. See index maintenance below after changing the model or dimensions."
 				}
 			]
 		},
@@ -290,6 +333,67 @@
 				{
 					"Type": "NodeText",
 					"Data": " to view indexed, pending, failed, ignored by length, and ignored by configuration counts. Building the initial index may take a long time."
+				}
+			]
+		},
+		{
+			"ID": "20260804170132-b16r2xu",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804170132-b16r2xu",
+				"updated": "20261128150307"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "How to use"
+				}
+			]
+		},
+		{
+			"ID": "20260804170133-5hntadu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170133-5hntadu",
+				"updated": "20261128150307"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Open full-text search, select "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Semantic Search"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Search Method"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", and describe the content in natural language. Notebook, path, and block-type filters remain available."
+				}
+			]
+		},
+		{
+			"ID": "20261128150301-xj5o45c",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128150301-xj5o45c",
+				"updated": "20261128150301"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For your first search, check indexing progress and wait for the content you need to be indexed. Describe the topic of a known note in one sentence, then check whether related content appears. If there are no results, check filters, indexing progress, and failed blocks before rebuilding the index repeatedly."
 				}
 			]
 		},
@@ -535,122 +639,71 @@
 			]
 		},
 		{
-			"ID": "20260804170150-wvw9ksq",
+			"ID": "20261128150301-h80926i",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20260804170150-wvw9ksq",
-				"updated": "20260804205607"
+				"id": "20261128150301-h80926i",
+				"updated": "20261128150301"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Note"
+					"Data": "Reference: models and search limits"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20260804170129-j6gqedu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170129-j6gqedu",
+				"updated": "20261128150307"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Set vector dimensions to 0 to use the model default. Specify another value only when the target model supports custom dimensions. Search uses only vectors with the same service address, model and configured dimensions as the query, and checks their actual dimensions. Incompatible vectors and older vectors whose source cannot be verified are retained but excluded from search; changing settings or upgrading does not automatically rebuild them. Use the rebuild embedding index action below to recalculate them when needed; this sends model requests and may incur charges."
 				}
 			]
 		},
 		{
-			"ID": "20260804170151-jscczjw",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20260804170130-y6xqvqi",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
 			"Properties": {
-				"id": "20260804170151-jscczjw",
-				"updated": "20260804205607"
+				"id": "20260804170130-y6xqvqi",
+				"updated": "20261128150307"
 			},
 			"Children": [
 				{
-					"ID": "20260804170152-ec6x47u",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170152-ec6x47u",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170153-n3jnw6b",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170153-n3jnw6b",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Document text is sent to the embedding provider while indexing, and query text is sent when searching"
-								}
-							]
-						}
-					]
-				},
+					"Type": "NodeText",
+					"Data": "Rerank model"
+				}
+			]
+		},
+		{
+			"ID": "20260804170131-56r9zeg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170131-56r9zeg",
+				"updated": "20261128150307"
+			},
+			"Children": [
 				{
-					"ID": "20260804170154-imu1ey7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170154-imu1ey7",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170155-f2ewneh",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170155-f2ewneh",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Embedding and rerank API calls may incur charges, and indexing a large workspace may take a long time"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170156-zs7d1vu",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170156-zs7d1vu",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170157-94ygxt1",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170157-94ygxt1",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Semantic search is unavailable for encrypted notebooks"
-								}
-							]
-						}
-					]
-				},
+					"Type": "NodeText",
+					"Data": "The rerank model is optional. When enabled, it scores the candidates retrieved by vector search again to improve result ordering. A larger candidate count can improve accuracy but also increases latency and cost."
+				}
+			]
+		},
+		{
+			"ID": "20261128150301-trwzskv",
+			"Type": "NodeList",
+			"Properties": {
+				"id": "20261128150301-trwzskv",
+				"updated": "20261128150301"
+			},
+			"Children": [
 				{
 					"ID": "20260804170158-o82u7dm",
 					"Type": "NodeListItem",
@@ -663,7 +716,7 @@
 					},
 					"Properties": {
 						"id": "20260804170158-o82u7dm",
-						"updated": "20260804205607"
+						"updated": "20261128150307"
 					},
 					"Children": [
 						{
@@ -671,7 +724,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260804170159-vvzba62",
-								"updated": "20260804205607"
+								"updated": "20261128150307"
 							},
 							"Children": [
 								{
@@ -694,7 +747,7 @@
 					},
 					"Properties": {
 						"id": "20260804170200-w0ctfbf",
-						"updated": "20260804180000"
+						"updated": "20261128150307"
 					},
 					"Children": [
 						{
@@ -702,7 +755,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260804170201-9ac1zff",
-								"updated": "20260804180000"
+								"updated": "20261128150307"
 							},
 							"Children": [
 								{
@@ -713,7 +766,8 @@
 						}
 					]
 				}
-			]
+			],
+			"ListData": {}
 		}
 	]
 }

@@ -6,7 +6,7 @@
 		"id": "20201222100222-q47d64s",
 		"title": "Type filtering",
 		"type": "doc",
-		"updated": "20261016111305"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260913020024-b527599",
-				"updated": "20260913020024"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -52,12 +52,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260913020024-t1ymzbn",
-				"updated": "20260913020024"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Selecting a parent selects all its subtypes; clearing it clears the group. Selecting any subtype enables its parent, and clearing the last subtype disables the parent. An enabled parent with no subtype restriction appears with all its subtypes selected."
+					"Data": "Select a group to search all its subtypes. To narrow the search, expand the group and select only the subtypes you want. Clearing the last subtype also clears the group."
 				}
 			]
 		},

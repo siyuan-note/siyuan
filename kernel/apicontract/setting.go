@@ -42,10 +42,12 @@ type SettingAI struct {
 // modelId 与 reasoningEffort 初始为空，未知模型仅支持默认推理设置；具体能力由内核返回。
 // 省略字段保留当前值，null 恢复该字段默认值；配置变化使旧维护任务在提交前失效。
 // enabled 同时控制后续成功提交会话中的用户原话采集，不采集助手输出。
+// builtinDefault 仅保存显式选用的内置模型及账号绑定；后台处理使用另外授权。
 type SettingMemory struct {
-	Enabled         bool   `json:"enabled" api:"optional,nullable"`
-	ModelID         string `json:"modelId" api:"optional,nullable"`
-	ReasoningEffort string `json:"reasoningEffort" api:"optional,nullable"`
+	Enabled         bool                     `json:"enabled" api:"optional,nullable"`
+	ModelID         string                   `json:"modelId" api:"optional,nullable"`
+	ReasoningEffort string                   `json:"reasoningEffort" api:"optional,nullable"`
+	BuiltinDefault  *SettingBuiltinAIDefault `json:"builtinDefault" api:"optional,nullable"`
 }
 
 // SettingAIWeb 初始搜索为 exa，抓取为 direct；可分别选择 deepseek，共用独立 API 密钥。
@@ -132,6 +134,7 @@ type SettingAgent struct {
 	// 默认关闭，保存在 conf.json；升级不读取前端旧键，重置普通设置时随 AI 配置保留。
 	StreamingMarkdown   bool                     `json:"streamingMarkdown" api:"optional,nullable"`
 	ModelID             string                   `json:"modelId" api:"optional,nullable"`
+	BuiltinDefault      *SettingBuiltinAIDefault `json:"builtinDefault" api:"optional,nullable"`
 	SessionTimeout      int                      `json:"sessionTimeout" api:"optional,nullable"`
 	StreamIdleTimeout   int                      `json:"streamIdleTimeout" api:"optional,nullable"`
 	ConfirmTimeout      int                      `json:"confirmTimeout" api:"optional,nullable"`
@@ -161,11 +164,23 @@ type SettingAgentSkills struct {
 }
 
 type SettingEditing struct {
-	ReasoningEffort     string  `json:"reasoningEffort" api:"optional,nullable"`
-	ModelID             string  `json:"modelId" api:"optional,nullable"`
-	MaxHistoryMessages  int     `json:"maxHistoryMessages" api:"optional,nullable"`
-	Temperature         float64 `json:"temperature" api:"optional,nullable"`
-	MaxCompletionTokens int     `json:"maxCompletionTokens" api:"optional,nullable"`
+	ReasoningEffort     string                   `json:"reasoningEffort" api:"optional,nullable"`
+	ModelID             string                   `json:"modelId" api:"optional,nullable"`
+	BuiltinDefault      *SettingBuiltinAIDefault `json:"builtinDefault" api:"optional,nullable"`
+	MaxHistoryMessages  int                      `json:"maxHistoryMessages" api:"optional,nullable"`
+	Temperature         float64                  `json:"temperature" api:"optional,nullable"`
+	MaxCompletionTokens int                      `json:"maxCompletionTokens" api:"optional,nullable"`
+}
+
+// SettingBuiltinAIDefault 绑定按量付费模型默认选择到本工作空间与账号，初始未设置。每次发送仍须授权。
+// 省略保留已有选择，null 清除。与当前账号、账户状态版本、地区或设备不匹配时不使用。
+type SettingBuiltinAIDefault struct {
+	ModelID       string `json:"modelId"`
+	UserID        string `json:"userId"`
+	CloudRegion   int    `json:"cloudRegion"`
+	WorkspaceDir  string `json:"workspaceDir"`
+	DeviceID      string `json:"deviceId"`
+	StatusVersion uint64 `json:"statusVersion"`
 }
 
 type SettingImageGeneration struct {
@@ -223,22 +238,30 @@ type SettingVariable struct {
 }
 
 type SettingFlashcard struct {
-	NewCardLimit     int     `json:"newCardLimit" api:"optional,nullable"`
-	ReviewCardLimit  int     `json:"reviewCardLimit" api:"optional,nullable"`
-	Mark             bool    `json:"mark" api:"optional,nullable"`
-	List             bool    `json:"list" api:"optional,nullable"`
-	Blockquote       bool    `json:"blockquote" api:"optional,nullable"`
-	Callout          bool    `json:"callout" api:"optional,nullable"`
-	SuperBlock       bool    `json:"superBlock" api:"optional,nullable"`
-	Heading          bool    `json:"heading" api:"optional,nullable"`
-	Deck             bool    `json:"deck" api:"optional,nullable"`
-	ReviewMode       int     `json:"reviewMode" api:"optional,nullable"`
-	RequestRetention float64 `json:"requestRetention" api:"optional,nullable"`
-	MaximumInterval  int     `json:"maximumInterval" api:"optional,nullable"`
-	Weights          string  `json:"weights" api:"optional,nullable"`
+	AnkiConnectEnabled         bool   `json:"ankiConnectEnabled" api:"optional,nullable"`
+	AnkiConnectLocalWithoutKey bool   `json:"ankiConnectLocalWithoutKey" api:"optional,nullable"`
+	AnkiConnectNotebook        string `json:"ankiConnectNotebook" api:"optional,nullable"`
+	// 新建图片遮挡卡默认盖住其他区域，null 恢复默认值。已有卡源使用各自的复习设置。
+	ShowOtherImageMasks bool `json:"showOtherImageMasks" api:"optional,nullable"`
+	// 空字符串或 null 清除首选卡包，顶栏左键打开卡包选择器。
+	PreferredReviewSetID string  `json:"preferredReviewSetID" api:"optional,nullable"`
+	OpenMode             int     `json:"openMode" api:"optional,nullable"`
+	NewCardLimit         int     `json:"newCardLimit" api:"optional,nullable"`
+	ReviewCardLimit      int     `json:"reviewCardLimit" api:"optional,nullable"`
+	Mark                 bool    `json:"mark" api:"optional,nullable"`
+	List                 bool    `json:"list" api:"optional,nullable"`
+	Blockquote           bool    `json:"blockquote" api:"optional,nullable"`
+	Callout              bool    `json:"callout" api:"optional,nullable"`
+	SuperBlock           bool    `json:"superBlock" api:"optional,nullable"`
+	Heading              bool    `json:"heading" api:"optional,nullable"`
+	Deck                 bool    `json:"deck" api:"optional,nullable"`
+	ReviewMode           int     `json:"reviewMode" api:"optional,nullable"`
+	RequestRetention     float64 `json:"requestRetention" api:"optional,nullable"`
+	MaximumInterval      int     `json:"maximumInterval" api:"optional,nullable"`
+	Weights              string  `json:"weights" api:"optional,nullable"`
 }
 
-// SettingEditor 描述编辑器配置。displayImgName、displayImgAlt、blockGutterMode 和 pageScrollButtons 默认关闭，
+// SettingEditor 描述编辑器配置。displayImgName、displayImgTitleAbove、displayImgAlt、blockGutterMode 和 pageScrollButtons 默认关闭，
 // null 表示回到默认值，其他非布尔类型拒绝更新。
 type SettingEditor struct {
 	AllowSVGScript             bool                 `json:"allowSVGScript" api:"optional,nullable"`
@@ -259,6 +282,7 @@ type SettingEditor struct {
 	BlockGutterMode            bool                 `json:"blockGutterMode" api:"optional,nullable"`
 	DisplayNetImgMark          bool                 `json:"displayNetImgMark" api:"optional,nullable"`
 	DisplayImgName             bool                 `json:"displayImgName" api:"optional,nullable"`
+	DisplayImgTitleAbove       bool                 `json:"displayImgTitleAbove" api:"optional,nullable"`
 	DisplayImgAlt              bool                 `json:"displayImgAlt" api:"optional,nullable"`
 	// 新建数据库视图的主键内容图标默认开关，默认 true；不修改已有视图，null 恢复默认值。
 	DatabaseShowIcon *bool `json:"databaseShowIcon" api:"optional,nullable"`
@@ -277,6 +301,7 @@ type SettingEditor struct {
 	VirtualBlockRefInclude          string            `json:"virtualBlockRefInclude" api:"optional,nullable"`
 	CheckBlockRef                   *bool             `json:"checkBlockRef" api:"optional,nullable"`
 	BlockRefDynamicAnchorTextMaxLen int               `json:"blockRefDynamicAnchorTextMaxLen" api:"optional,nullable"`
+	LocalFileOpenConfirmation       string            `json:"localFileOpenConfirmation" api:"optional,nullable,enum=all|risky-or-unknown"`
 	AssetOpen                       *SettingAssetOpen `json:"assetOpen" api:"optional,nullable"`
 	PlantUMLServePath               string            `json:"plantUMLServePath" api:"optional,nullable"`
 	FullWidth                       bool              `json:"fullWidth" api:"optional,nullable"`
@@ -331,6 +356,10 @@ type SettingEditor struct {
 	// 文档顶部与独立条目面板的字段布局：0 单栏，1 双栏按行（默认），2 双栏按列；空间不足时使用单栏。
 	// 省略保留当前值，null 或越界整数恢复默认，按列时按可见字段数量均分，奇数时左栏多一个。
 	DatabaseAttrLayout *int `json:"databaseAttrLayout" api:"optional,nullable"`
+
+	// 手动添加思维导图节点的形状支持 theme、underline、rectangle 和 capsule。
+	// theme（默认）沿用导图主题，未知字符串或 null 恢复默认，省略保留当前值。
+	MindmapDefaultNodeShape string `json:"mindmapDefaultNodeShape" api:"optional,nullable"`
 }
 
 type SettingEditorFont struct {
@@ -427,6 +456,9 @@ type SettingFileTree struct {
 	Sort                     int   `json:"sort" api:"optional,nullable"`
 	RecentDocsMaxListCount   int   `json:"recentDocsMaxListCount" api:"optional,nullable"`
 	NoSplitScreenWhenOpenTab bool  `json:"noSplitScreenWhenOpenTab" api:"optional,nullable"`
+
+	// ShowLockedNotebooks 控制锁定的加密笔记本是否在文档树保留解锁入口，默认关闭。省略保留当前值，null 恢复默认值。
+	ShowLockedNotebooks *bool `json:"showLockedNotebooks" api:"optional,nullable"`
 }
 
 type SettingSearch struct {

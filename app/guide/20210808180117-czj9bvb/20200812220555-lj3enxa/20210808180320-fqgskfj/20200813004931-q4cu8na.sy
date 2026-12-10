@@ -6,7 +6,7 @@
 		"id": "20200813004931-q4cu8na",
 		"title": "什么是内容块",
 		"type": "doc",
-		"updated": "20261024160716"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210118100623-i00rgj0",
-				"updated": "20261024160716"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -29,34 +29,16 @@
 			]
 		},
 		{
-			"ID": "20210118100631-nhy9fe2",
+			"ID": "20261128142011-uqrazhc",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20210118100631-nhy9fe2",
-				"updated": "20261024160716"
+				"id": "20261128142011-uqrazhc",
+				"updated": "20261128142011"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "内容块是思源中可独立编辑、引用和组织的内容单元。每个内容块都有程序自动生成的全局唯一 ID，例如 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "20200825000000-a1b2c3d"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。ID 由 14 位时间戳（"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "YYYYMMDDHHMMSS"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）、连字符和 7 位随机小写英文字母或数字组成。"
+					"Data": "一段正文就是一个内容块：可以单独移动、设置属性，或从另一篇笔记引用它。文档由多个块组成，文档本身也可以被引用。先从段落、标题和列表开始，不必记住块 ID 的格式。"
 				}
 			]
 		},
@@ -66,7 +48,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104090752-2n7t087",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -84,12 +66,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104090752-98ivtnt",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "最常见的内容块是段落，用于书写正文。每个段落都是独立的内容块，可以单独移动、设置属性或被其他内容引用。"
+					"Data": "写正文时，每另起一段就得到一个段落块。例如，一页会议记录可以为每个议题各写一段。"
 				}
 			]
 		},
@@ -98,12 +80,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104090752-7efgvis",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "标题、列表、表格和块引用等类型用于表达不同的内容结构。标题划分章节，无序列表组织并列项目，有序列表表示步骤或顺序。选择合适的类型，既能改善排版，也能让内容的层次更清楚。"
+					"Data": "用标题划分章节，用无序列表罗列要点，用有序列表记录步骤。需要对照几组数据时可以用表格，摘录原话时可以用引述块。"
 				}
 			]
 		},
@@ -138,7 +120,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104090752-qxk7yz6",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -156,12 +138,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104090752-cg21nhc",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "一篇文档由多个内容块组成。能包含其他内容块的类型称为容器块，例如列表和块引用。"
+					"Data": "有些块可以容纳其他块，称为容器块。例如，引述块可以包含好几段摘录，列表可以包含多个列表项。"
 				}
 			]
 		},
@@ -196,7 +178,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210118101911-tbt6kkp",
-				"updated": "20261024160716"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -282,71 +264,11 @@
 			]
 		},
 		{
-			"ID": "20210118103020-bjtu89u",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210118103020-bjtu89u",
-				"updated": "20210512154754"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "可使用"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20201117101902-2ewjjum",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "嵌入内容块"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "对命名和备注进行搜索汇总，比如列出备注中包含 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "简短"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 关键字的内容块："
-				}
-			]
-		},
-		{
-			"ID": "20210118103059-q92s3lt",
-			"Type": "NodeBlockQueryEmbed",
-			"Data": "{{SELECT * FROM blocks WHERE memo LIKE '%简短%'}}\n",
-			"Properties": {
-				"id": "20210118103059-q92s3lt"
-			},
-			"Children": [
-				{
-					"Type": "NodeOpenBrace"
-				},
-				{
-					"Type": "NodeOpenBrace"
-				},
-				{
-					"Type": "NodeBlockQueryEmbedScript",
-					"Data": "SELECT * FROM blocks WHERE memo LIKE '%简短%'"
-				},
-				{
-					"Type": "NodeCloseBrace"
-				},
-				{
-					"Type": "NodeCloseBrace"
-				}
-			]
-		},
-		{
 			"ID": "20210127204409-yjgww90",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210127204409-yjgww90",
-				"updated": "20230419153442"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -370,7 +292,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230419153207-l40wjv2",
-				"updated": "20261024160716"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -464,6 +386,113 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261128142011-k5btbfq",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142011-k5btbfq",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "块 ID 与查询参考"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20210118100631-nhy9fe2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20210118100631-nhy9fe2",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "内容块是思源中可独立编辑、引用和组织的内容单元。每个内容块都有程序自动生成的全局唯一 ID，例如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "20200825000000-a1b2c3d"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。ID 由 14 位时间戳（"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "YYYYMMDDHHMMSS"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）、连字符和 7 位随机小写英文字母或数字组成。"
+				}
+			]
+		},
+		{
+			"ID": "20210118103020-bjtu89u",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20210118103020-bjtu89u",
+				"updated": "20210512154754"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "可使用"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20201117101902-2ewjjum",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "嵌入内容块"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "对命名和备注进行搜索汇总，比如列出备注中包含 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "简短"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 关键字的内容块："
+				}
+			]
+		},
+		{
+			"ID": "20210118103059-q92s3lt",
+			"Type": "NodeBlockQueryEmbed",
+			"Data": "{{SELECT * FROM blocks WHERE memo LIKE '%简短%'}}\n",
+			"Properties": {
+				"id": "20210118103059-q92s3lt"
+			},
+			"Children": [
+				{
+					"Type": "NodeOpenBrace"
+				},
+				{
+					"Type": "NodeOpenBrace"
+				},
+				{
+					"Type": "NodeBlockQueryEmbedScript",
+					"Data": "SELECT * FROM blocks WHERE memo LIKE '%简短%'"
+				},
+				{
+					"Type": "NodeCloseBrace"
+				},
+				{
+					"Type": "NodeCloseBrace"
 				}
 			]
 		}

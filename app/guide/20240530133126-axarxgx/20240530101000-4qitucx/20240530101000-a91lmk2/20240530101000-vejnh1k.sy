@@ -7,7 +7,7 @@
 		"id": "20240530101000-vejnh1k",
 		"title": "クエリ構文",
 		"type": "doc",
-		"updated": "20261024163828"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -17,7 +17,7 @@
 			"Properties": {
 				"ID": "20240530101000-tyyk26i",
 				"id": "20240530101000-omyfbt2",
-				"updated": "20261024161058"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -31,12 +31,61 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240530101000-cdbpnhl",
-				"updated": "20261024161058"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "グローバル検索で「クエリ構文」を選ぶと、"
+					"Data": "別々の段落に「会議の議事録を確認」と「会議の議事録の下書き」と書きます。グローバル検索で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "クエリ構文"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選び、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "議事録 NOT 下書き"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " と入力します。この2段落のうち表示されるのは1つ目です。2つ目には除外する語「下書き」が含まれています。"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-afrxy9q",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"ID": "20240530101000-twrdids",
+				"id": "20240530101000-afrxy9q",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "クエリ"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-2ez62mp",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-fgcf89f",
+				"id": "20240530101000-2ez62mp",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "クエリは複数のフレーズで構成され、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -45,7 +94,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "、"
+					"Data": "​、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -54,7 +103,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "、"
+					"Data": "​、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -63,36 +112,285 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で条件を組み合わせられます。たとえば "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "foo NOT bar"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " は、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "foo"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を含み、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "bar"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を含まないコンテンツを検索します。"
+					"Data": "​ 演算子を使って組み合わせることができます。"
 				}
 			]
+		},
+		{
+			"ID": "20240530101000-8hc6p2p",
+			"Type": "NodeTable",
+			"TableAligns": [
+				0,
+				0
+			],
+			"Properties": {
+				"ID": "20240530101000-qfft1kq",
+				"colgroup": "|",
+				"id": "20240530101000-8hc6p2p",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "演算子"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "説明"
+										},
+										{
+											"Type": "NodeBr",
+											"Data": "br"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "​"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "&lt;query1&gt; AND &lt;query2&gt;"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "query1 と query2 の両方にマッチする場合"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "​"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "&lt;query1&gt; OR &lt;query2&gt;"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "query1 または query2 のいずれかにマッチする場合"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "​"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "&lt;query1&gt; NOT &lt;query2&gt;"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "query1 にマッチし query2 にマッチしない場合"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-5k9v3md",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-ek2292x",
+				"id": "20240530101000-5k9v3md",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "カッコ "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "()"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​ を使用してクエリの優先順位を指定します:"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-4fbhmqz",
+			"Type": "NodeCodeBlock",
+			"IsFencedCodeBlock": true,
+			"Properties": {
+				"ID": "20240530101000-tc5p4t0",
+				"id": "20240530101000-4fbhmqz",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```"
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker",
+					"CodeBlockInfo": "c3Fs"
+				},
+				{
+					"Type": "NodeCodeBlockCode",
+					"Data": "-- NOT は OR より優先されます。括弧でグループを明示してください。\n-- \"one\" または \"two\" のいずれかひとつを含み、\"three\" を含まないドキュメントにマッチします\n'(one OR two) NOT three'\n\n-- \"one\" を含むすべてのドキュメント、または \"two\" を含み \"three\" を含まないドキュメントにマッチします\n'one OR (two NOT three)'\n"
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-bdet9ju",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-fj0ul93",
+				"id": "20240530101000-bdet9ju",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "スペースで区切られた複数のフレーズはデフォルトで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "AND"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​ で結合されます:"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-zkldc3i",
+			"Type": "NodeCodeBlock",
+			"IsFencedCodeBlock": true,
+			"Properties": {
+				"ID": "20240530101000-bfjv9cg",
+				"id": "20240530101000-zkldc3i",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```"
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker",
+					"CodeBlockInfo": "c3Fs"
+				},
+				{
+					"Type": "NodeCodeBlockCode",
+					"Data": "'one two three'         -- 'one AND two AND three'\n'three \"one two\"'       -- 'three AND \"one two\"'\n'NEAR(one two) three'   -- 'NEAR(one two) AND three'\n'one OR two three'      -- 'one OR two AND three'\n\n'(one OR two) three'    -- 構文エラー！ (括弧の後には明示的な AND が必要です)\n'func(one two)'         -- 構文エラー！ (func 関数はサポートされていません)\n"
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```"
+				}
+			]
+		},
+		{
+			"ID": "20261128161308-ki0law7",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128161308-ki0law7",
+				"updated": "20261128161308"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "リファレンス：文字列とフレーズの規則"
+				}
+			],
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20240530101000-eilt3un",
@@ -259,12 +557,12 @@
 			"Properties": {
 				"ID": "20240530101000-4hw0pz5",
 				"id": "20240530101000-cby4sig",
-				"updated": "20261024161058"
+				"updated": "20261128161308"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "まず文字列とフレーズを説明し、続いてクエリの組み合わせ方を紹介します。"
+					"Data": "引用符、特殊文字、隣接する語の一致が必要な場合は、以下の文字列とフレーズの規則を参照してください。"
 				}
 			]
 		},
@@ -697,337 +995,18 @@
 			]
 		},
 		{
-			"ID": "20240530101000-afrxy9q",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-twrdids",
-				"id": "20240530101000-afrxy9q",
-				"updated": "20261016111305"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "クエリ"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-2ez62mp",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-fgcf89f",
-				"id": "20240530101000-2ez62mp",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "クエリは複数のフレーズで構成され、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "AND"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "OR"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "NOT"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ 演算子を使って組み合わせることができます。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-8hc6p2p",
-			"Type": "NodeTable",
-			"TableAligns": [
-				0,
-				0
-			],
-			"Properties": {
-				"ID": "20240530101000-qfft1kq",
-				"colgroup": "|",
-				"id": "20240530101000-8hc6p2p",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTableHead",
-					"Data": "thead",
-					"Children": [
-						{
-							"Type": "NodeTableRow",
-							"Data": "tr",
-							"Children": [
-								{
-									"Type": "NodeTableCell",
-									"Data": "th",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "演算子"
-										}
-									]
-								},
-								{
-									"Type": "NodeTableCell",
-									"Data": "th",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "説明"
-										},
-										{
-											"Type": "NodeBr",
-											"Data": "br"
-										}
-									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "&lt;query1&gt; AND &lt;query2&gt;"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "query1 と query2 の両方にマッチする場合"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "&lt;query1&gt; OR &lt;query2&gt;"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "query1 または query2 のいずれかにマッチする場合"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "&lt;query1&gt; NOT &lt;query2&gt;"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "query1 にマッチし query2 にマッチしない場合"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-5k9v3md",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-ek2292x",
-				"id": "20240530101000-5k9v3md",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "カッコ "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "()"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ を使用してクエリの優先順位を指定します:"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-4fbhmqz",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"ID": "20240530101000-tc5p4t0",
-				"id": "20240530101000-4fbhmqz",
-				"updated": "20261016111305"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```"
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "c3Fs"
-				},
-				{
-					"Type": "NodeCodeBlockCode",
-					"Data": "-- NOT は OR より優先されます。括弧でグループを明示してください。\n-- \"one\" または \"two\" のいずれかひとつを含み、\"three\" を含まないドキュメントにマッチします\n'(one OR two) NOT three'\n\n-- \"one\" を含むすべてのドキュメント、または \"two\" を含み \"three\" を含まないドキュメントにマッチします\n'one OR (two NOT three)'\n"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-bdet9ju",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-fj0ul93",
-				"id": "20240530101000-bdet9ju",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "スペースで区切られた複数のフレーズはデフォルトで "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "AND"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ で結合されます:"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-zkldc3i",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"ID": "20240530101000-bfjv9cg",
-				"id": "20240530101000-zkldc3i",
-				"updated": "20261016111305"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```"
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "c3Fs"
-				},
-				{
-					"Type": "NodeCodeBlockCode",
-					"Data": "'one two three'         -- 'one AND two AND three'\n'three \"one two\"'       -- 'three AND \"one two\"'\n'NEAR(one two) three'   -- 'NEAR(one two) AND three'\n'one OR two three'      -- 'one OR two AND three'\n\n'(one OR two) three'    -- 構文エラー！ (括弧の後には明示的な AND が必要です)\n'func(one two)'         -- 構文エラー！ (func 関数はサポートされていません)\n"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```"
-				}
-			]
-		},
-		{
 			"ID": "20240530101000-xs3ijea",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"ID": "20240530101000-lk1pndp",
 				"id": "20240530101000-xs3ijea",
-				"updated": "20261024161058"
+				"updated": "20261128161308"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "技術的な実装"
+					"Data": "リファレンス：SQL と FTS のクエリ"
 				}
 			]
 		},

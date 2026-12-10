@@ -6,7 +6,7 @@
 		"id": "20230805232920-5fdco36",
 		"title": "搜索資源文件內容",
 		"type": "doc",
-		"updated": "20250903162952"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -14,12 +14,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230818102501-pyzoppc",
-				"updated": "20230821123201"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
+					"Data": "想找附件裡的一句話，在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -28,7 +28,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 界面右上角可以將搜索功能切換到 "
+					"Data": " 介面右上角切換至 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -37,7 +37,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​，目前支持如下格式的資源文件內容搜索："
+					"Data": "，輸入記得的幾個詞。這個入口會搜尋檔案內文；支援的格式與大小限制見下文。"
 				}
 			]
 		},
@@ -489,7 +489,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "​（每個活頁簿最多索引 4 MiB 的擷取文字）"
 								}
 							]
 						}

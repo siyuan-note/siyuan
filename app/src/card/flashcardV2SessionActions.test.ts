@@ -1,0 +1,289 @@
+import * as assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {test} from "node:test";
+import {runInNewContext} from "node:vm";
+import {createSourceFile, forEachChild, isCallExpression, ModuleKind, ScriptTarget, transpileModule, type Node} from "typescript";
+
+const harness = (id: string, buried = false) => {
+    const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
+    const file = createSourceFile("session.ts", source, ScriptTarget.Latest);
+    let action = "";
+    const find = (node: Node) => {
+        if (isCallExpression(node) && node.expression.getText(file) === "menu.addItem" &&
+            node.arguments[0]?.getText(file).includes('id: "' + id + '"')) {
+            action = node.getText(file);
+            return;
+        }
+        forEachChild(node, find);
+    };
+    find(file);
+    assert.ok(action, id);
+    const helpers = source.slice(source.indexOf("const resetCurrentCard ="), source.indexOf("const setCurrentDue ="));
+    const script = transpileModule(helpers + action, {
+        compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
+    }).outputText;
+    let item: {icon?: string, label: string, click: () => void | Promise<void>};
+    let confirm: () => void;
+    let query: (response: unknown) => void;
+    let queryData: {query: {root: {field: string, value: string}}, options: {includeConflicts: boolean}};
+    let message = "";
+    let notice = "";
+    const mutations: Array<{ids: string[], action: string}> = [];
+    const history: string[] = [];
+    const current = {card: {id: "card", sourceID: "source"}};
+    const recordMutation = (ids: string[], action: string) => mutations.push({ids, action});
+    const state = {
+        current, queue: [current], index: 0, sessionFinished: false, requestPending: false,
+        buried, buryLabel: buried ? "Unbury" : "Bury",
+        dialog: {element: {isConnected: true, dataset: {}}},
+        lang: {flashcardReviewHistory: "Review history", flashcardReviewRemoveCard: "Remove card", selected: "Selected"},
+        canUseReviewActions: () => !state.requestPending && !state.sessionFinished,
+        require: (path: string) => {
+            assert.equal(path, "./flashcardV2");
+            return {confirmFlashcardSourceRemoval: (id: string, saved: () => void, _signal: unknown, canRemove: () => boolean) => {
+                assert.equal(id, "source");
+                confirm = () => { if (canRemove()) { saved(); } };
+            }};
+        },
+        notifyFlashcardV2ReviewChange: (type: string) => history.push(type),
+        skipManagedSessionCards: (ids: string[], action: string) => mutations.push({ids, action}),
+        reviewActionTip: () => ({}), nextLocalDay: () => 86400000,
+        escapeHtml: (value: string) => value,
+        showMessage: (value: string) => { notice = value; },
+        openFlashcardV2CardHistory: (id: string) => history.push(id),
+        window: {siyuan: {config: {readonly: false}, languages: {reset: "Reset", resetCardTip: "Reset ${x}",
+            flashcardSuspendSource: "Suspend source", flashcardSourceActionCounts: "Process ${affected}, skip ${skipped} due to conflicts",
+            flashcardLoadFailed: "Load failed", emptyContent: "Empty"}}},
+        menu: {addItem: (value: typeof item) => { item = value; }},
+        confirmDialog: (options: {text: string, confirm: () => void}) => {
+            message = options.text;
+            confirm = options.confirm;
+        },
+        manageAndSkip: recordMutation,
+        manageWithoutSkipping: recordMutation,
+        fetchPost: (_url: string, payload: typeof queryData, callback: typeof query) => {
+            queryData = payload; query = callback; return Promise.resolve();
+        },
+    };
+    runInNewContext(script, state);
+    return {state, mutations, history, item: () => item, click: () => item.click(), confirm: () => confirm(), message: () => message,
+        notice: () => notice, queryData: () => queryData,
+        query: (ids: string[], conflicted: string[] = [], unknown: string[] = []) => query({data: {cards: ids.map(id => ({
+            card: {id, generationStatus: id === "deleted" ? "deleted" : "active"},
+            hasUnresolvedConflict: unknown.includes(id) ? undefined : conflicted.includes(id),
+        }))}})};
+};
+
+test("returning from management restores undo and discards history for excluded cards", async () => {
+    const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
+    const undo = source.slice(source.indexOf("const updateUndoButton ="), source.indexOf("const canUseReviewActions ="));
+    const sync = source.slice(source.indexOf("const syncAfterManagement ="), source.indexOf("const openManagement ="));
+    const script = transpileModule(undo + sync + "syncAfterManagement();", {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText;
+    for (const excluded of [false, true]) {
+        const reviewed = {card: {id: "graded"}, sessionCard: {status: "reviewed"}, reviewState: {stateRevisionID: "graded-rev"}};
+        const current = {card: {id: "next"}, sessionCard: {status: "queued"}, reviewState: {stateRevisionID: "next-rev"}};
+        const undoButton = {disabled: true};
+        const reviewHistory: {cardID: string, affectedSiblingIDs: string[]}[] = [{cardID: "graded", affectedSiblingIDs: []}];
+        await runInNewContext(script, {
+            queue: [reviewed, current], index: 1, undoButton, reviewHistory, requestPending: false,
+            managementVisited: true, closeManagementActivity: undefined, retryManagedSkip: undefined,
+            reviewDisposed: false, sessionFinished: false, reveals: 0, transferredAnswer: undefined,
+            canUseReviewActions: () => true, window: {siyuan: {config: {readonly: false}}},
+            answerInputs: (): never[] => [], sessionID: "study", managementLifecycle: new AbortController(),
+            flashcardV2ReviewDay: () => ({}), fetchSyncPost: async () => ({
+                code: 0, data: {cards: [{...reviewed, undoBlocked: excluded}, current]},
+            }),
+            refreshFlashcardV2Queue: (): void => {}, notifyDailyLimit: (): void => {}, renderCurrent: (): void => {},
+            console, AbortController,
+        });
+        assert.equal(undoButton.disabled, excluded);
+        assert.equal(reviewHistory.length, excluded ? 0 : 1);
+    }
+});
+
+test("review bury and unbury share the clock icon and keep their respective actions", () => {
+    for (const buried of [false, true]) {
+        const h = harness("flashcardV2Bury", buried);
+        assert.equal(h.item().icon, "iconClock");
+        assert.equal(h.item().label, buried ? "Unbury" : "Bury");
+        h.click();
+        assert.equal(h.mutations[0].action, buried ? "unbury" : "bury");
+        assert.deepEqual(Array.from(h.mutations[0].ids), ["card"]);
+    }
+});
+
+test("review reset requires confirmation and refuses a stale card or ended session", () => {
+    for (const stale of [false, true]) {
+        const h = harness("flashcardV2Reset");
+        h.click();
+        assert.equal(h.message(), "Reset 1");
+        assert.equal(h.mutations.length, 0);
+        if (stale) { h.state.sessionFinished = true; }
+        h.confirm();
+        assert.equal(h.mutations.length, stale ? 0 : 1);
+    }
+    const h = harness("flashcardV2Reset");
+    h.click();
+    h.state.queue = [{card: {id: "another", sourceID: "source"}}];
+    h.confirm();
+    assert.equal(h.mutations.length, 0);
+});
+
+test("review history opens only the card that owns the current menu", () => {
+    const h = harness("flashcardV2ReviewHistory");
+    h.click();
+    assert.deepEqual(h.history, ["card"]);
+    h.state.queue = [{card: {id: "another", sourceID: "source"}}];
+    h.click();
+    assert.deepEqual(h.history, ["card"]);
+});
+
+test("removing a card requires confirmation and affects only that card", () => {
+    const h = harness("flashcardV2RemoveCard");
+    h.click();
+    assert.equal(h.message(), "Selected 1");
+    assert.equal(h.mutations.length, 0);
+    h.confirm();
+    assert.deepEqual(Array.from(h.mutations[0].ids), ["card"]);
+    assert.equal(h.mutations[0].action, "remove");
+
+    const stale = harness("flashcardV2RemoveCard");
+    stale.click();
+    stale.state.queue = [{card: {id: "another", sourceID: "source"}}];
+    stale.confirm();
+    assert.equal(stale.mutations.length, 0);
+});
+
+test("confirmed source removal skips only that source in the active queue", async () => {
+    const h = harness("flashcardV2RemoveSource");
+    h.state.queue.push({card: {id: "sibling", sourceID: "source"}}, {card: {id: "other", sourceID: "different"}});
+    await h.click();
+    assert.equal(h.mutations.length, 0);
+    h.state.window.siyuan.config.readonly = true;
+    h.confirm();
+    assert.equal(h.mutations.length, 0);
+    h.state.window.siyuan.config.readonly = false;
+    h.state.index = 2;
+    h.confirm();
+    assert.equal(h.mutations.length, 0);
+    h.state.index = 0;
+    h.confirm();
+    assert.deepEqual(h.history, ["flashcard-review-card-removed"]);
+    assert.equal(h.mutations[0].action, "sourceRemoved");
+    assert.deepEqual(Array.from(h.mutations[0].ids), ["card", "sibling"]);
+});
+
+for (const [id, action] of [["BurySource", "bury"], ["SuspendSource", "suspend"], ["ResetSource", "reset"], ["RemoveSourceCards", "remove"]]) {
+    test("source " + action + " confirms the number of remaining cards across decks", () => {
+        const h = harness("flashcardV2" + id);
+        h.click();
+        assert.equal(h.queryData().query.root.field, "sourceID");
+        assert.equal(h.queryData().query.root.value, "source");
+        assert.equal(h.queryData().options.includeConflicts, true);
+        h.query(["card", "sibling-outside-current-deck", "conflicted", "deleted"], ["conflicted", "deleted"]);
+        assert.equal(h.message(), "Process 2, skip 1 due to conflicts");
+        assert.equal(h.mutations.length, 0);
+        h.confirm();
+        assert.deepEqual(Array.from(h.mutations[0].ids), ["card", "sibling-outside-current-deck"]);
+        assert.equal(h.mutations[0].action, action);
+    });
+}
+
+test("source actions explain when every card is skipped and refuse unknown conflict status", () => {
+    const h = harness("flashcardV2ResetSource");
+    h.click();
+    h.query(["card", "sibling"], ["card", "sibling"]);
+    assert.equal(h.notice(), "Process 0, skip 2 due to conflicts");
+    assert.equal(h.message(), "");
+    h.click();
+    h.query(["card"], [], ["card"]);
+    assert.equal(h.notice(), "Load failed");
+    assert.equal(h.message(), "");
+    assert.deepEqual(h.mutations, []);
+});
+
+test("source actions respect read-only mode before lookup and confirmation", () => {
+    const h = harness("flashcardV2RemoveSourceCards");
+    h.state.window.siyuan.config.readonly = true;
+    h.click();
+    assert.equal(h.queryData(), undefined);
+    h.state.window.siyuan.config.readonly = false;
+    h.click();
+    h.query(["card"]);
+    h.state.window.siyuan.config.readonly = true;
+    h.confirm();
+    assert.equal(h.mutations.length, 0);
+});
+
+test("late source lookup cannot act after switching cards or closing the session", () => {
+    const h = harness("flashcardV2SuspendSource");
+    h.click();
+    h.state.dialog.element.isConnected = false;
+    h.query(["card"]);
+    assert.equal(h.message(), "");
+    assert.equal(h.state.requestPending, false);
+    assert.equal(h.mutations.length, 0);
+    const stale = harness("flashcardV2SuspendSource");
+    stale.click();
+    stale.query(["card"]);
+    stale.state.queue = [{card: {id: "another", sourceID: "source"}}];
+    stale.confirm();
+    assert.equal(stale.mutations.length, 0);
+});
+
+test("review action hints open explanations without passing the click to the menu action", () => {
+    const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
+    const start = source.indexOf("const reviewActionTip =");
+    const end = source.indexOf("const openPendingEditList =", start);
+    const script = transpileModule(source.slice(start, end) + '\nreviewActionTip("Skip", "Only this session");', {
+        compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
+    }).outputText;
+    for (const mobile of [false, true]) {
+        let click: (event: {preventDefault(): void; stopPropagation(): void}) => void;
+        let close: () => void;
+        let prevented = false;
+        let stopped = false;
+        let dismissed = false;
+        const messages: string[] = [];
+        const icon = {addEventListener: (type: string, callback: typeof click) => {
+            assert.equal(type, "click");
+            click = callback;
+        }};
+        const options = runInNewContext(script, {
+            isMobile: () => mobile, escapeHtml: (value: string) => value,
+            window: {siyuan: {languages: {close: "Close"}}},
+            showTooltip: (text: string, target: unknown) => {
+                assert.equal(target, icon);
+                messages.push(text);
+            },
+            AdaptiveDialog: class {
+                element = {querySelector: () => ({addEventListener: (_type: string, callback: typeof close) => { close = callback; }})};
+                constructor({title, content}: {title: string, content: string}) {
+                    assert.equal(title, "Skip");
+                    assert.match(content, /Close/);
+                    messages.push(content.match(/>Only this session</)[0].slice(1, -1));
+                }
+                destroy() { dismissed = true; }
+            },
+        }) as IMenu;
+        assert.equal(options.action, "iconInfo");
+        assert.equal(options.actionLabel, "Only this session");
+        options.bind({
+            setAttribute: (attribute: string, value: string) => {
+                assert.equal(attribute, "aria-description");
+                assert.equal(value, "Only this session");
+            },
+            querySelector: () => icon,
+        } as unknown as HTMLElement);
+        click({preventDefault: () => { prevented = true; }, stopPropagation: () => { stopped = true; }});
+        assert.deepEqual(messages, ["Only this session"]);
+        assert.equal(prevented, true);
+        assert.equal(stopped, true);
+        if (mobile) {
+            close();
+            assert.equal(dismissed, true);
+        }
+    }
+});

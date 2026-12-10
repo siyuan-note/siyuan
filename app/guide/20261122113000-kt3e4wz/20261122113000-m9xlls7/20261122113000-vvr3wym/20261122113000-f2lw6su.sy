@@ -6,7 +6,7 @@
 		"id": "20261122113000-f2lw6su",
 		"title": "Что такое блок контента",
 		"type": "doc",
-		"updated": "20261122113000"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-dsst9r0",
-				"updated": "20261122113000"
+				"updated": "20261128144608"
 			},
 			"Children": [
 				{
@@ -29,34 +29,16 @@
 			]
 		},
 		{
-			"ID": "20261122113000-olekzta",
+			"ID": "20261128142011-4e0shof",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-olekzta",
-				"updated": "20261122113000"
+				"id": "20261128142011-4e0shof",
+				"updated": "20261128142011"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Блок контента — это единица содержимого в SiYuan, которую можно независимо редактировать, цитировать и организовывать. Каждый блок имеет автоматически сгенерированный глобально уникальный ID, например "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "20261122113000-zm774i1"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". ID состоит из 14-значной метки времени ("
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "YYYYMMDDHHMMSS"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "), дефиса и 7 случайных строчных латинских букв или цифр."
+					"Data": "Абзац текста — это блок содержимого: его можно отдельно перемещать, настраивать его свойства и цитировать из другой заметки. Документ состоит из блоков, и на сам документ тоже можно сослаться. Начните с абзацев, заголовков и списков; запоминать формат ID не требуется."
 				}
 			]
 		},
@@ -66,7 +48,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-vfroqny",
-				"updated": "20261122113000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -84,12 +66,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-mvfzkhv",
-				"updated": "20261122113000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Самый распространённый блок — абзац, используемый для основного текста. Каждый абзац является независимым блоком."
+					"Data": "Каждый новый абзац основного текста образует отдельный блок. Например, в протоколе встречи можно выделить по абзацу на каждый вопрос."
 				}
 			]
 		},
@@ -98,12 +80,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-zb91knp",
-				"updated": "20261122113000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Заголовки, списки, таблицы и блоки цитат выражают различные структуры содержимого."
+					"Data": "Заголовки делят текст на разделы, маркированный список собирает тезисы, а нумерованный задаёт порядок действий. Для сравнения значений подойдёт таблица, для выдержки из текста — блок цитаты."
 				}
 			]
 		},
@@ -112,12 +94,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-ic8alae",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Особенности и правила вложенности каждого типа см. в "
+					"Data": "Особенности и правила вложенности каждого типа описаны в разделе "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -128,7 +110,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": "."
 				}
 			]
 		},
@@ -138,7 +120,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-zr50zj6",
-				"updated": "20261122113000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -156,12 +138,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-qia8dw6",
-				"updated": "20261122113000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Документ состоит из нескольких блоков. Типы, способные содержать другие блоки, называются контейнерными блоками (например, списки и цитаты)."
+					"Data": "Блок, который вмещает другие блоки, называется контейнером. Например, внутри блока цитаты может быть несколько абзацев, а внутри списка — несколько пунктов."
 				}
 			]
 		},
@@ -196,7 +178,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-ob7oz0z",
-				"updated": "20261122113000"
+				"updated": "20261128144608"
 			},
 			"Children": [
 				{
@@ -282,72 +264,11 @@
 			]
 		},
 		{
-			"ID": "20261122113000-rh4ov3g",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-rh4ov3g",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Можно использовать"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-asl0p10",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "встроенные блоки контента"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "для поиска и сводки по именам и примечаниям, например, вывести блоки, примечание которых содержит "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "кратко"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " ключевое слово:"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-2j6te0u",
-			"Type": "NodeBlockQueryEmbed",
-			"Data": "{{SELECT * FROM blocks WHERE memo LIKE '%короткую%'}}\n",
-			"Properties": {
-				"id": "20261122113000-2j6te0u",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeOpenBrace"
-				},
-				{
-					"Type": "NodeOpenBrace"
-				},
-				{
-					"Type": "NodeBlockQueryEmbedScript",
-					"Data": "SELECT * FROM blocks WHERE memo LIKE '%короткую%'"
-				},
-				{
-					"Type": "NodeCloseBrace"
-				},
-				{
-					"Type": "NodeCloseBrace"
-				}
-			]
-		},
-		{
 			"ID": "20261122113000-qc1fhnq",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-qc1fhnq",
-				"updated": "20261122113000"
+				"updated": "20261128144608"
 			},
 			"Children": [
 				{
@@ -361,7 +282,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​："
+					"Data": "​:"
 				}
 			]
 		},
@@ -371,7 +292,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-e479pkb",
-				"updated": "20261122113000"
+				"updated": "20261128144608"
 			},
 			"Children": [
 				{
@@ -466,6 +387,114 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261128142011-wywlqqh",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142011-wywlqqh",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Справка по ID блоков и запросам"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261122113000-olekzta",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-olekzta",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Блок контента — это единица содержимого в SiYuan, которую можно независимо редактировать, цитировать и организовывать. Каждый блок имеет автоматически сгенерированный глобально уникальный ID, например "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "20261122113000-zm774i1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". ID состоит из 14-значной метки времени ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "YYYYMMDDHHMMSS"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "), дефиса и 7 случайных строчных латинских букв или цифр."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-rh4ov3g",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-rh4ov3g",
+				"updated": "20261126150544"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Можно использовать "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-asl0p10",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "встроенные блоки контента"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " для поиска по именам и примечаниям, например, чтобы вывести блоки, примечание которых содержит ключевое слово "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "короткую"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ":"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-2j6te0u",
+			"Type": "NodeBlockQueryEmbed",
+			"Data": "{{SELECT * FROM blocks WHERE memo LIKE '%короткую%'}}\n",
+			"Properties": {
+				"id": "20261122113000-2j6te0u",
+				"updated": "20261122113000"
+			},
+			"Children": [
+				{
+					"Type": "NodeOpenBrace"
+				},
+				{
+					"Type": "NodeOpenBrace"
+				},
+				{
+					"Type": "NodeBlockQueryEmbedScript",
+					"Data": "SELECT * FROM blocks WHERE memo LIKE '%короткую%'"
+				},
+				{
+					"Type": "NodeCloseBrace"
+				},
+				{
+					"Type": "NodeCloseBrace"
 				}
 			]
 		}

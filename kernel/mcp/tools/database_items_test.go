@@ -137,3 +137,76 @@ func TestDatabaseBatchLimitsAndDuplicates(t *testing.T) {
 		}
 	}
 }
+
+func TestDatabaseSubItemsLifecycle(t *testing.T) {
+	view := databaseItemsTestView(t)
+	viewID := view.Views[0].ID
+	call := func(action string, args map[string]any, wantError bool) any {
+		t.Helper()
+		args["action"], args["id"] = action, view.ID
+		result, err := databaseHandler(args)
+		if err != nil || result.IsError != wantError {
+			t.Fatalf("%s: result=%+v, err=%v", action, result, err)
+		}
+		return result.StructuredContent
+	}
+	call("sub_items_set", map[string]any{"subItemsEnabled": true, "viewID": viewID}, false)
+	add := func(parentID string) string {
+		t.Helper()
+		call("item_add", map[string]any{"detached": true, "parentItemID": parentID}, false)
+		stored, err := av.ParseAttributeView(view.ID)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, cell := range stored.KeyValues[0].Values {
+			if cell.BlockID != parentID {
+				return cell.BlockID
+			}
+		}
+		t.Fatal("missing database item")
+		return ""
+	}
+	parent := add("")
+	child := add(parent)
+	checkParent := func(want string) {
+		t.Helper()
+		stored, err := av.ParseAttributeView(view.ID)
+		if err != nil {
+			t.Fatal(err)
+		}
+		hierarchy, err := stored.BuildSubItemsIndex()
+		if err != nil || hierarchy.Parents[child] != want {
+			t.Fatalf("hierarchy = %+v, err = %v, want parent %q", hierarchy, err, want)
+		}
+	}
+	checkParent(parent)
+	result, err := databaseRender(map[string]any{"id": view.ID, "viewID": viewID, "nested": map[string]any{"expandedIDs": []string{parent}}})
+	if err != nil || result.IsError {
+		t.Fatalf("nested render: %+v, %v", result, err)
+	}
+	raw, err := json.Marshal(result.StructuredContent)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var rendered struct {
+		Data struct {
+			View struct {
+				Rows []struct {
+					ID        string
+					Hierarchy *av.ItemHierarchy
+				}
+			}
+		}
+	}
+	if err = json.Unmarshal(raw, &rendered); err != nil {
+		t.Fatal(err)
+	}
+	rows := rendered.Data.View.Rows
+	if len(rows) != 2 || rows[1].ID != child || rows[1].Hierarchy == nil || rows[1].Hierarchy.ParentID != parent {
+		t.Fatalf("unexpected nested rows: %s", raw)
+	}
+	call("items_reparent", map[string]any{"itemIDs": []any{parent}, "parentItemID": child}, true)
+	checkParent(parent)
+	call("items_reparent", map[string]any{"itemIDs": []any{child}, "parentItemID": ""}, false)
+	checkParent("")
+}

@@ -623,6 +623,7 @@ if (response.code === 0 && response.data) {
     * `data.candidatesTruncated`：是否还有更多候选
     * `data.nameConditions`：唯一匹配及第一个缺失名称，创建时回传可检查查询后发生的变化
     * 错误返回 `code: -1`，可能包含 `data.reason`；错误不表示文档缺失
+    * 如果当前工作空间中没有请求的笔记本 ID，或该笔记本已关闭，`data` 可能为 `null`。调用 `/api/notebook/lsNotebooks` 可核对该 ID 是否在列表中，若在，再查看其 `closed` 字段
 
 导入 `/Notes/2026-10-30/Article` 时，父标题段为 `["Notes", "2026-10-30"]`，最终标题为 `"Article"`：
 
@@ -1235,6 +1236,7 @@ if (response.code === 0 && response.data) {
 ### 更新块
 
 * `/api/block/updateBlock`
+* 更新内容块时，将该块及其祖先块（包括所属文档）的 `updated` 设为当前时间。目标块在传入内容中携带的 `updated` 会被覆盖。
 * 参数
 
   ```json
@@ -1279,6 +1281,7 @@ if (response.code === 0 && response.data) {
 ### 删除块
 
 * `/api/block/deleteBlock`
+* 删除内容块时，将其仍存在的祖先块（包括所属文档）的 `updated` 设为当前时间。
 * 参数
 
   ```json
@@ -1426,6 +1429,7 @@ if (response.code === 0 && response.data) {
   ```
 
 * 确定性：返回的 Kramdown 会规范化块级 IAL 属性顺序；块内容和属性未变化时，属性顺序保持稳定
+* 在 `md` 和 `textmark` 模式下，返回给发布读者的 Kramdown 均会省略无权访问的子块、块备注和行内备注内容
 
 ### 获取子块
 
@@ -1509,6 +1513,7 @@ if (response.code === 0 && response.data) {
 
     * `id`：块 ID
     * `attrs`：块属性，自定义属性必须以 `custom-` 作为前缀
+    * 为纯文本标题写入非空的 `title` 时，会清除无标题标记；若目标是笔记本文档，还会同步笔记本名称
 * 返回值
 
   ```json
@@ -1724,6 +1729,7 @@ if (response.code === 0 && response.data) {
 ### 获取文件
 
 * `/api/file/getFile`
+* 发布读者可通过文档接口查看已发布的文档。使用此接口读取原始 `.sy` 文件时，HTTP 状态为 202，错误码为 403。
 * 参数
 
   ```json
@@ -1734,7 +1740,7 @@ if (response.code === 0 && response.data) {
     * `path`：工作空间路径下的文件路径
 * 返回值
 
-    * 响应状态码 `200`: 文件内容
+    * 响应状态码 `200`：文件内容，保留原有媒体类型并以附件形式返回
     * 响应状态码 `202`: 异常信息
 
       ```json
@@ -2231,6 +2237,10 @@ if (response.code === 0 && response.data) {
 ### 渲染
 
 * `/api/av/renderAttributeView`
+
+临时筛选受请求的嵌套深度和大小限制。超过限制的请求会在渲染前被拒绝。
+
+发布读者未指定 `blockID` 时，数据库须至少有一个可发现且读者有权访问的数据库块。统计仅使用该读者有权访问的行和关联值。读者无权访问目标条目时，定位状态返回 `itemNotFound`。
 
 普通 HTTP 模板解析或求值错误在对应字段中返回，数据库仍可显示；取消、笔记本锁定和执行超限仍终止渲染。
 

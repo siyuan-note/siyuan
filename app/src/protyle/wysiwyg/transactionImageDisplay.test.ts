@@ -7,12 +7,16 @@ import {test} from "node:test";
 import {promisify} from "node:util";
 import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
 
-const browserCases = (transactionSource: string, displaySource: string, luteSource: string, hostSource: string) => {
+const browserCases = (transactionSource: string, displaySource: string, luteSource: string, hostSource: string, badgeSource: string) => {
     const check: typeof assert = require("node:assert/strict");
     new Function(luteSource)();
     const lute = Lute.New();
     const config = {editor: {displayImgName: true, displayImgAlt: true}, fileTree: {openFilesUseCurrentTab: false}};
-    Object.assign(window, {siyuan: {config, languages: {rename: "Rename"}}});
+    Object.assign(window, {siyuan: {config, languages: {rename: "Rename", riffCard: "Flashcards"}}});
+    const constants = {ATTRIBUTE_EDITING: "data-editing", DATA_FLASHCARD_SOURCE: "data-flashcard-source"};
+    const badge = {} as typeof import("../../card/flashcardV2Badge");
+    const badgeDependencies = {Constants: constants, isEncryptedBox: () => false};
+    new Function("exports", "require", badgeSource)(badge, () => badgeDependencies);
     const getAssetExtension = (value: string) => require("node:path").posix.extname(value);
     const displayDependencies = {
         getAssetExtension,
@@ -24,12 +28,18 @@ const browserCases = (transactionSource: string, displaySource: string, luteSour
     const renderImageDisplay = new Function(...Object.keys(displayDependencies), displaySource +
         "\nreturn renderImageDisplay;")(...Object.values(displayDependencies));
     let queued = 0;
+    let rendered: Element;
     const identity = (html: string) => html;
     const dependencies = {
         getTagRemovalChanges: (): [] => [],
         hasReferenceRemoval: () => false,
         renderImageDisplay,
-        Constants: {ATTRIBUTE_EDITING: "data-editing"},
+        Constants: constants,
+        restoreFlashcardV2Badges: badge.restoreFlashcardV2Badges,
+        captureBlockSelectionModeState: (): undefined => undefined,
+        disposeCustomBlocksInElement: () => {},
+        restoreBlockSelectionModeState: (): undefined => undefined,
+        highlightRender: () => {},
         prepareViewFoldTransaction: (_protyle: unknown, doOperations: unknown, undoOperations: unknown) =>
             ({doOperations, undoOperations}),
         getProtyleTransactionOwner: (): undefined => undefined,
@@ -46,7 +56,7 @@ const browserCases = (transactionSource: string, displaySource: string, luteSour
         syncTrackedRanges: () => {},
         queueTransaction: () => queued++,
         queueTransactionBatch: () => queued++,
-        processRender: () => { throw new Error("Local image edits must preserve the current DOM"); },
+        processRender: (element: Element) => { rendered = element; },
     };
     const host = {} as typeof import("../render/av/host");
     new Function("exports", "require", hostSource)(host, () => ({}));
@@ -55,7 +65,10 @@ const browserCases = (transactionSource: string, displaySource: string, luteSour
         name === "../render/av/host" ? host : dependencies);
     const root = document.createElement("div");
     root.className = "protyle-wysiwyg";
-    document.body.append(root);
+    const editor = document.createElement("div");
+    editor.className = "protyle";
+    editor.append(root);
+    document.body.append(editor);
     const protyle = {wysiwyg: {element: root}, options: {}, undo: {add: () => {}}, lite: false} as unknown as IProtyle;
     const imageMarkdown = "![description](assets/example-20260930090000-abcdefg.png \"caption\")";
 
@@ -80,6 +93,7 @@ const browserCases = (transactionSource: string, displaySource: string, luteSour
         const previousQueued = queued;
         exports.transaction(protyle, operations);
         check.equal(queued, previousQueued + 1);
+        check.equal(rendered, undefined, "local insertion needs no full render");
         check.equal(root.querySelectorAll(".img__name").length, root.querySelectorAll(".img img").length);
         root.querySelectorAll(".img__name").forEach(name => check.equal(name.textContent, "example.png"));
         root.querySelectorAll(".img__alt").forEach(alt => check.equal(alt.textContent, "description"));
@@ -103,6 +117,7 @@ const browserCases = (transactionSource: string, displaySource: string, luteSour
         block.setAttribute("data-editing", "true");
         exports.transaction(protyle, [{action: "update", id: block.getAttribute("data-node-id"), data: block.outerHTML}]);
         check.equal(root.firstElementChild, block);
+        check.equal(rendered, undefined, "local image edits must preserve the current DOM");
         check.equal(getSelection().anchorNode, editable);
     };
     update();
@@ -116,10 +131,24 @@ const browserCases = (transactionSource: string, displaySource: string, luteSour
     update();
     check.equal(block.querySelector(".img__name"), null);
     check.equal(block.querySelector(".img__alt"), null);
+    const mirror = block.cloneNode(true) as HTMLElement;
+    mirror.setAttribute(constants.DATA_FLASHCARD_SOURCE, "true");
+    root.append(mirror);
+    badge.renderFlashcardV2Badge(mirror);
+    check.ok(mirror.querySelector("[data-flashcard-badge]"));
+    block.setAttribute(constants.ATTRIBUTE_EDITING, "true");
+    exports.transaction(protyle, [{action: "update", id: block.getAttribute("data-node-id"), data: block.outerHTML}]);
+    check.equal(root.firstElementChild, block);
+    check.equal(getSelection().anchorNode, editable);
+    const replacement = root.lastElementChild;
+    check.notEqual(replacement, mirror);
+    check.equal(replacement.getAttribute(constants.DATA_FLASHCARD_SOURCE), "true");
+    check.ok(replacement.querySelector("[data-flashcard-badge]"));
+    check.equal(rendered, root);
     return "Image transaction cases passed";
 };
 
-test("local image insertions and updates display names and descriptions before submission", {
+test("local image updates preserve the editing DOM and restore the badge on replaced copies", {
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 45000,
 }, async () => {
@@ -133,10 +162,13 @@ test("local image insertions and updates display names and descriptions before s
     const hostSource = transpileModule(readFileSync(path.join(__dirname, "../render/av/host.ts"), "utf8"), {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText;
+    const badgeSource = transpileModule(readFileSync(path.join(__dirname, "../../card/flashcardV2Badge.ts"), "utf8"), {
+        compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
+    }).outputText;
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-image-transaction-test-"));
     const script = path.join(temporary, "run.cjs");
     const code = "(() => { try { const __name = value => value; return (" + browserCases.toString() + ")(" +
-        JSON.stringify(transactionSource) + "," + JSON.stringify(displaySource) + "," + JSON.stringify(luteSource) + "," + JSON.stringify(hostSource) +
+        [transactionSource, displaySource, luteSource, hostSource, badgeSource].map(value => JSON.stringify(value)).join(",") +
         "); } catch (error) { return error.stack; } })()";
     writeFileSync(script, `const {app, BrowserWindow} = require("electron");
 app.setPath("userData", ${JSON.stringify(path.join(temporary, "profile"))});

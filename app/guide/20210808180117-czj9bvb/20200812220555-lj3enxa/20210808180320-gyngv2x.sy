@@ -7,9 +7,66 @@
 		"id": "20210808180320-gyngv2x",
 		"title": "搜索进阶",
 		"type": "doc",
-		"updated": "20261118224805"
+		"updated": "20261203143030"
 	},
 	"Children": [
+		{
+			"ID": "20261128140431-kj7yc3f",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128140431-kj7yc3f",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "先找回一段笔记"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128140431-7wave7j",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-7wave7j",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "桌面端默认用 Ctrl+P（macOS 为 Cmd+P）打开全局搜索；移动端点搜索图标。先选关键字方式，输入笔记里记得的一段文字，再打开一条命中结果，确认是否是要找的内容。"
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-ye30aov",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-ye30aov",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "只查当前文档时，使用当前文档查找（桌面默认 Ctrl+F，macOS 为 Cmd+F），并检查面板中的路径范围。需要查附件内部文字时，使用资源文件内容搜索。SQL 等进阶方式的范围限制不同，使用前阅读下面的说明。"
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-pva4gmm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-pva4gmm",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "要替换文字时，先限定范围并检查命中结果，再展开替换。执行前阅读替换的影响与恢复说明；不要把全部替换当成只处理当前显示的一页。"
+				}
+			]
+		},
 		{
 			"ID": "20260613193351-207nxog",
 			"Type": "NodeHeading",
@@ -40,174 +97,16 @@
 			]
 		},
 		{
-			"ID": "20261009182324-ljls7op",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261009182324-ljls7op",
-				"updated": "20261114162405"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "各搜索方式的控件范围"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261009182324-wscenpu",
+			"ID": "20261130093000-avmshcn",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261009182324-wscenpu",
-				"updated": "20261026182843"
+				"id": "20261130093000-avmshcn",
+				"updated": "20261130093000"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "关键字与查询语法搜索支持块类型、笔记本和文档路径筛选、包含子文档，以及排序、分组和替换。按内容顺序排序仅在按文档分组时可用。直接输入块 ID 时，同样遵循笔记本、文档路径、块类型、子类型和忽略条件。关键字模式的多词搜索会按字面量匹配 %、_ 和反斜杠。按文档分组只整理当前页的结果，不改变当前搜索方式的分页单位；按块分页时，同一文档的命中块可能分布在多页。"
-				}
-			]
-		},
-		{
-			"ID": "20261114162405-1c3c4bf",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261114162405-1c3c4bf",
-				"updated": "20261115223610"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在搜索面板中通过 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "分组结果"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 选择 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "默认展开"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 或 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "默认折叠"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。默认展开，仅在按文档分组时生效。新搜索与刷新结果时会应用此偏好，仍可手动展开或折叠分组。桌面端仍会预览第一条结果，使用键盘导航时会展开选中结果所在的分组。"
-				}
-			]
-		},
-		{
-			"ID": "20261118224805-wwex1jx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261118224805-wwex1jx",
-				"updated": "20261118224805"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "如果单行搜索结果中的首处高亮会被截掉，列表会省略部分前文，让命中内容出现在可见区域。"
-				}
-			]
-		},
-		{
-			"ID": "20261009182324-4yld8po",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261009182324-4yld8po",
-				"updated": "20261009182324"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "正则搜索支持相同的筛选、分组和替换，以及按类型、创建时间和更新时间排序。不支持按相关度排序；按内容顺序仅用于文档分组内的结果。"
-				}
-			]
-		},
-		{
-			"ID": "20261009182324-i0gjmmp",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261009182324-i0gjmmp",
-				"updated": "20261009182324"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "SQL 搜索使用语句中指定的筛选条件和结果顺序。面板中的块类型、路径筛选，包括当前文档范围与包含子文档选项，不会生效，也不支持替换。仍可按文档分组；分组后可按类型、创建时间、更新时间与内容顺序整理结果，但不支持按相关度排序。"
-				}
-			]
-		},
-		{
-			"ID": "20261010113646-r0h5r0j",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261010113646-r0h5r0j",
-				"updated": "20261113013235"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "桌面端和移动端的 SQL 搜索支持粘贴多行语句并保留注释。SQL 模式下按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 换行；请保留 -- 行注释后的换行，避免后续语句被视为注释。其他搜索方式使用单行输入，粘贴的换行以及从 SQL 切换后留在输入框中的换行会转为空格。搜索窗口需要完整块字段，例如 SELECT b.* FROM blocks b；仅选择部分字段或统计结果应交给智能体的 sql.query。"
-				}
-			]
-		},
-		{
-			"ID": "20261009182324-mayn7w7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261009182324-mayn7w7",
-				"updated": "20261009182324"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "语义搜索支持块类型、笔记本和文档路径筛选，以及包含子文档。结果按语义相关性排列，不支持面板中的排序、分组和替换。"
-				}
-			]
-		},
-		{
-			"ID": "20261009182324-o78o1c9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261009182324-o78o1c9",
-				"updated": "20261009182324"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "当前搜索方式不支持的控件会禁用并显示说明提示。SQL 与语义搜索会隐藏替换输入行，但保留已输入文本和展开状态，切回支持替换的方式时恢复显示。桌面端通过搜索界面中的按钮保存和重置查询条件，移动端通过更多菜单操作。排序和分组选项会在重新打开搜索时记忆，也包含在保存的查询条件中；桌面端结果布局单独记忆。取消按文档分组时，按原文内容排序会切换为按类型排序，其他排序方式保持不变。"
+					"Data": "使用单个关键字搜索内容块且选择不分组时，同一个数据库的镜像命中会合并为一条结果。点击「其他镜像」可展开本次命中的其他文档，再点击文档可打开其中的数据库块。"
 				}
 			]
 		},
@@ -264,7 +163,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613193351-4der7qg",
-				"updated": "20261024163013"
+				"updated": "20261203143030"
 			},
 			"Children": [
 				{
@@ -278,7 +177,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613193351-wl9s0lb",
-				"updated": "20261024163013"
+				"updated": "20261203143030"
 			},
 			"Children": [
 				{
@@ -310,7 +209,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中配置。默认关闭，即搜索 "
+					"Data": " 中配置。默认关闭，用关键字搜索 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -328,7 +227,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 结果相同。开启后搜索将严格区分大小写。切换该选项后需等待索引重建完成方可生效。"
+					"Data": "​ 结果相同。启用后，关键字搜索会区分大小写。切换该选项后，需等待索引重建完成才会生效。正则搜索由表达式控制大小写，例如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "(?i)hello"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可以匹配 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Hello"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -749,6 +666,193 @@
 					"TextMarkBlockRefID": "20240119205543-hknwwrl",
 					"TextMarkBlockRefSubtype": "d",
 					"TextMarkTextContent": "忽略搜索"
+				}
+			]
+		},
+		{
+			"ID": "20261128142554-buea8ec",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142554-buea8ec",
+				"updated": "20261128142554"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "搜索方式与控件参考"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261009182324-ljls7op",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261009182324-ljls7op",
+				"updated": "20261128142554"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "各搜索方式的控件范围"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261009182324-wscenpu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261009182324-wscenpu",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "关键字与查询语法搜索支持块类型、笔记本和文档路径筛选、包含子文档，以及排序、分组和替换。按内容顺序排序仅在按文档分组时可用。直接输入块 ID 时，同样遵循笔记本、文档路径、块类型、子类型和忽略条件。关键字模式的多词搜索会按字面量匹配 %、_ 和反斜杠。按文档分组只整理当前页的结果，不改变当前搜索方式的分页单位；按块分页时，同一文档的命中块可能分布在多页。"
+				}
+			]
+		},
+		{
+			"ID": "20261114162405-1c3c4bf",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261114162405-1c3c4bf",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在搜索面板中通过 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "分组结果"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "默认展开"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "默认折叠"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。默认展开，仅在按文档分组时生效。新搜索与刷新结果时会应用此偏好，仍可手动展开或折叠分组。桌面端仍会预览第一条结果，使用键盘导航时会展开选中结果所在的分组。"
+				}
+			]
+		},
+		{
+			"ID": "20261118224805-wwex1jx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261118224805-wwex1jx",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果单行搜索结果中的首处高亮会被截掉，列表会省略部分前文，让命中内容出现在可见区域。"
+				}
+			]
+		},
+		{
+			"ID": "20261009182324-4yld8po",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261009182324-4yld8po",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "正则搜索支持相同的筛选、分组和替换，以及按类型、创建时间和更新时间排序。不支持按相关度排序；按内容顺序仅用于文档分组内的结果。"
+				}
+			]
+		},
+		{
+			"ID": "20261009182324-i0gjmmp",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261009182324-i0gjmmp",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "SQL 搜索使用语句中指定的筛选条件和结果顺序。面板中的块类型、路径筛选，包括当前文档范围与包含子文档选项，不会生效，也不支持替换。仍可按文档分组；分组后可按类型、创建时间、更新时间与内容顺序整理结果，但不支持按相关度排序。"
+				}
+			]
+		},
+		{
+			"ID": "20261010113646-r0h5r0j",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261010113646-r0h5r0j",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "桌面端和移动端的 SQL 搜索支持粘贴多行语句并保留注释。SQL 模式下按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 换行；请保留 -- 行注释后的换行，避免后续语句被视为注释。其他搜索方式使用单行输入，粘贴的换行以及从 SQL 切换后留在输入框中的换行会转为空格。搜索窗口需要完整块字段，例如 SELECT b.* FROM blocks b；仅选择部分字段或统计结果应交给智能体的 sql.query。"
+				}
+			]
+		},
+		{
+			"ID": "20261009182324-mayn7w7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261009182324-mayn7w7",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "语义搜索支持块类型、笔记本和文档路径筛选，以及包含子文档。结果按语义相关性排列，不支持面板中的排序、分组和替换。"
+				}
+			]
+		},
+		{
+			"ID": "20261009182324-o78o1c9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261009182324-o78o1c9",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "当前搜索方式不支持的控件会禁用并显示说明提示。SQL 与语义搜索会隐藏替换输入行，但保留已输入文本和展开状态，切回支持替换的方式时恢复显示。桌面端通过搜索界面中的按钮保存和重置查询条件，移动端通过更多菜单操作。排序和分组选项会在重新打开搜索时记忆，也包含在保存的查询条件中；桌面端结果布局单独记忆。取消按文档分组时，按原文内容排序会切换为按类型排序，其他排序方式保持不变。"
 				}
 			]
 		}

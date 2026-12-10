@@ -107,6 +107,12 @@ func validateOCRSetting(value *conf.OCR) error {
 			return err
 		}
 	}
+	if value.Provider == "ai" && value.AIModelID == BuiltinAIModelID {
+		if value.Auto && !HasBuiltinAutomaticOCRScope(value.ReasoningEffort) {
+			return &BuiltinAICloudError{Reason: "FORBIDDEN"}
+		}
+		return nil
+	}
 	previous := Conf.OCR.Load()
 	if value.Provider == "ai" && (previous == nil || previous.AIModelID == "" || previous.AIModelID != value.AIModelID) {
 		provider, model := getOCRAIModel(*value)
@@ -119,7 +125,7 @@ func validateOCRSetting(value *conf.OCR) error {
 
 func (config *AppConf) SetOCR(value conf.OCR) error {
 	previous := config.OCR.Load()
-	if value.Provider == "ai" && (previous == nil || previous.Provider != "ai") {
+	if value.Provider == "ai" && value.AIModelID != BuiltinAIModelID && (previous == nil || previous.Provider != "ai") {
 		value.Auto = false
 	}
 	_, err := ApplyConfSection("ocr", &value)
@@ -129,7 +135,15 @@ func (config *AppConf) SetOCR(value conf.OCR) error {
 func ocrSectionSpec() *SectionSpec[*conf.OCR] {
 	spec := newSectionSpec("ocr", &Conf.OCR, conf.NormalizeOCR,
 		Reaction[*conf.OCR]{Name: "provider", Changed: func(old, next *conf.OCR) bool { return old.Provider != next.Provider || old.Model != next.Model }, Apply: func(old, next *conf.OCR) { go nativePaddle.Close() }},
-		Reaction[*conf.OCR]{Name: "retry", Changed: func(old, next *conf.OCR) bool { return automaticOCRRetryConfig(*old) != automaticOCRRetryConfig(*next) }, Apply: func(old, next *conf.OCR) { ocrRetry.reset() }})
+		Reaction[*conf.OCR]{Name: "retry", Changed: func(old, next *conf.OCR) bool { return automaticOCRRetryConfig(*old) != automaticOCRRetryConfig(*next) }, Apply: func(old, next *conf.OCR) { ocrRetry.reset() }},
+		Reaction[*conf.OCR]{Name: "builtinScope", Changed: func(old, next *conf.OCR) bool {
+			return old.Provider == "ai" && old.AIModelID == BuiltinAIModelID && old.Auto &&
+				(next.Provider != "ai" || next.AIModelID != BuiltinAIModelID || !next.Auto)
+		}, Apply: func(old, next *conf.OCR) {
+			if err := RevokeBuiltinAutomaticOCRScope(); err != nil {
+				logging.LogWarnf("revoke automatic AI OCR authorization: %s", err)
+			}
+		}})
 	spec.Validate = func(value *conf.OCR) []Issue {
 		if err := validateOCRSetting(value); err != nil {
 			return []Issue{{Field: "ocr", Severity: "error", Message: err.Error()}}
@@ -180,6 +194,14 @@ func IsEncryptedOCRAsset(path string) bool {
 // OCRAsset 与自动任务共用内核识别和存储流程，失败时保留已有结果。
 func OCRAsset(ctx context.Context, path string) (string, []map[string]string, error) {
 	return ocrAsset(ctx, path, Conf.GetOCR(), false)
+}
+
+func OCRAssetLocal(ctx context.Context, path string) (string, []map[string]string, error) {
+	value := Conf.GetOCR()
+	if value.Provider == "ai" {
+		return "", nil, errors.New("a local OCR provider is required")
+	}
+	return ocrAsset(ctx, path, value, false)
 }
 
 func ocrAsset(ctx context.Context, path string, value conf.OCR, automatic bool) (_ string, _ []map[string]string, resultErr error) {
@@ -443,6 +465,9 @@ func OCRProviderAvailable(id string) bool {
 		value := Conf.GetOCR()
 		if value.Provider != "ai" {
 			return len(OCRAIModels()) > 0
+		}
+		if value.AIModelID == BuiltinAIModelID {
+			return value.Auto && HasBuiltinAutomaticOCRScope(value.ReasoningEffort)
 		}
 		provider, model := getOCRAIModel(value)
 		return provider != nil && model != nil

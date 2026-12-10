@@ -6,7 +6,7 @@
 		"id": "20210612224500-ywcms1m",
 		"title": "内容块属性",
 		"type": "doc",
-		"updated": "20261024163828"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210612224500-ftupo06",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -29,12 +29,142 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210613000111-kj7vhlk",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "属性以键值对（key-value）的形式保存内容块的附加信息，便于命名、分类和查询。属性分为内置属性和自定义属性。"
+					"Data": "可以用属性给内容块起名、加别名，或记下进度。每项属性都有名称和值，例如「进度」的值可以是 30。下文列出了思源自带的属性，也介绍了怎样添加自己的属性。"
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-e1omzlx",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128153026-e1omzlx",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "给一个块添加属性"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128153026-cok68oc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128153026-cok68oc",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "打开目标块的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "块标菜单"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "属性"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。先试着为一个段落填写命名或别名，再重新打开面板检查结果；属性描述的是这个块，不会替换正文。需要按进度筛选时，在自定义属性中添加 progress，值填 30，再添加 priority，值填 2。保存后按下方查询示例使用 custom-progress 和 custom-priority。"
+				}
+			]
+		},
+		{
+			"ID": "20210613004117-1jnl9m0",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20210613004117-1jnl9m0",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "自定义属性"
+				}
+			]
+		},
+		{
+			"ID": "20210613004135-7td7u1o",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20210613004135-7td7u1o",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "通过 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "块标菜单"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "属性"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 设置自定义属性。属性名须以小写英文字母开头，可包含小写英文字母、数字和连字符（-），例如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "doing"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "day1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "project-id"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。输入的大写字母会自动转为小写。保存后，思源会在属性名前自动添加 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "custom-"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 前缀，以区别于内置属性。"
 				}
 			]
 		},
@@ -270,6 +400,21 @@
 			]
 		},
 		{
+			"ID": "20261128153026-zwbpo32",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128153026-zwbpo32",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "参考：别名保存与排序"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
 			"ID": "20261024163828-x8bkwsu",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -293,100 +438,17 @@
 			]
 		},
 		{
-			"ID": "20210613004117-1jnl9m0",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210613004117-1jnl9m0",
-				"updated": "20261024160716"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "自定义属性"
-				}
-			]
-		},
-		{
-			"ID": "20210613004135-7td7u1o",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210613004135-7td7u1o",
-				"updated": "20261024160716"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "通过 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "块标菜单"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "属性"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 设置自定义属性。属性名须以小写英文字母开头，可包含小写英文字母、数字和连字符（-），例如 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "doing"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "day1"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "project-id"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。输入的大写字母会自动转为小写。保存后，思源会在属性名前自动添加 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "custom-"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 前缀，以区别于内置属性。"
-				}
-			]
-		},
-		{
 			"ID": "20210613105627-xbzpkz0",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210613105627-xbzpkz0",
-				"updated": "20210613105851"
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "根据属性查询内容块"
+					"Data": "参考：按属性查询"
 				}
 			]
 		},

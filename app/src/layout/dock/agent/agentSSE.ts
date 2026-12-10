@@ -1,6 +1,22 @@
 import type {AIReference} from "../../../types/api";
 import {fetchWithAppId} from "../../../util/fetchWithAppId";
 import {buildAgentConfirmEvent, IToolEffects} from "./agentConfirmEvent";
+import {BuiltinAIError, getBuiltinAISession, refreshBuiltinAIAccount} from "../../../ai/builtinAccount";
+import {BuiltinAISendCancelled} from "../../../ai/builtinDisclosure";
+import {genUUID} from "../../../util/genID";
+import {isBuiltinAIModelID} from "../../../ai/builtinSelection";
+import {cancelBuiltinAIRequest, lookupBuiltinAIRequest, trackBuiltinAIRequest} from "../../../ai/builtinPending";
+import {CLOUD_USER_CHANGED_EVENT} from "../../../config/tabs/cloudUser";
+
+export const AGENT_USER_STOP = "agent-user-stop";
+
+export interface BuiltinAgentTitleScope {
+    session: string;
+    snapshotId: string;
+    builtinRequestKey: string;
+    model: string;
+    message: string;
+}
 
 export type {IToolEffects} from "./agentConfirmEvent";
 
@@ -128,10 +144,29 @@ export async function fetchAgentSSE(
     userEntryID?: string,
     contentRevision?: number,
     blockHTML?: string,
-): Promise<void> {
+): Promise<BuiltinAgentTitleScope | void> {
     let errorReported = false;
+    let paidKey: string;
+    let paidSession: string;
+    let paidSnapshot: string;
+    let cancellation: Promise<void>;
+    let paidNetwork: AbortController;
+    const paidRequests = new Set<string>();
+    const canDispatch = () => !signal?.aborted && !paidNetwork?.signal.aborted &&
+        (!paidKey || paidSession === getBuiltinAISession());
+    const forwardAbort = () => {
+        const abort = () => paidNetwork.abort(signal?.reason);
+        if (signal?.reason?.message === AGENT_USER_STOP && paidSession === getBuiltinAISession()) {
+            cancellation = cancelBuiltinAIRequest(paidKey, paidSession).finally(abort);
+        } else {
+            abort();
+        }
+    };
+    const abortOnAccountChange = () => {
+        if (paidSession !== getBuiltinAISession()) paidNetwork.abort();
+    };
     const reportError = async (err: Error) => {
-        if (errorReported) {
+        if (errorReported || (paidKey && !canDispatch())) {
             return;
         }
         errorReported = true;
@@ -152,6 +187,15 @@ export async function fetchAgentSSE(
         if (userEntryID) { body.userEntryID = userEntryID; }
         if (typeof contentRevision === "number") { body.contentRevision = contentRevision; }
         if (blockHTML !== undefined) { body.blockHTML = blockHTML; }
+        if (isBuiltinAIModelID(model)) {
+            paidSession = getBuiltinAISession();
+            if (!paidSession || signal?.aborted) throw new BuiltinAISendCancelled();
+            paidKey = genUUID();
+            paidNetwork = new AbortController();
+            signal?.addEventListener("abort", forwardAbort, {once: true});
+            window.addEventListener(CLOUD_USER_CHANGED_EVENT, abortOnAccountChange);
+            body.builtinRequestKey = paidKey;
+        }
 
         const response = await fetchWithAppId("/api/ai/agent/chat", {
             method: "POST",
@@ -161,10 +205,17 @@ export async function fetchAgentSSE(
                 "X-SiYuan-App-ID": Constants.SIYUAN_APPID,
             },
             body: JSON.stringify(body),
-            signal: signal,
+            signal: paidNetwork?.signal || signal,
         });
 
         if (!response.ok) {
+            if (paidKey) {
+                const failure = await response.json().catch((): null => null);
+                if (failure?.data?.reason || failure?.msg === "INSUFFICIENT_FUNDS") {
+                    await reportError(new BuiltinAIError(failure.msg, failure.data?.reason || failure.msg));
+                    return;
+                }
+            }
             // 409 表示该会话正在其他实例对话中（实例级互斥）。优先用后端返回的 msg，否则用 i18n 兜底。
             let msg = window.siyuan.languages._kernel[28];
             if (response.status === 409) {
@@ -188,7 +239,9 @@ export async function fetchAgentSSE(
                 const text = await response.text();
                 const data = text ? JSON.parse(text) : null;
                 const errMsg = (data && (data.msg || data.message)) || window.siyuan.languages._kernel[28];
-                await reportError(new AgentHttpError(errMsg, response.status));
+                const err = paidKey && (data?.data?.reason || errMsg === "INSUFFICIENT_FUNDS")
+                    ? new BuiltinAIError(errMsg, data?.data?.reason || errMsg) : new AgentHttpError(errMsg, response.status);
+                await reportError(err);
             } catch (e) {
                 await reportError(new Error(window.siyuan.languages._kernel[28]));
             }
@@ -205,6 +258,39 @@ export async function fetchAgentSSE(
         let buffer = "";
         let currentEvent = "";
         let terminalReceived = false;
+        let done = false;
+        const onPayload = async (event: string, text: string) => {
+            let data: Record<string, unknown>;
+            try {
+                data = JSON.parse(text);
+                if (!data || typeof data !== "object") return;
+            } catch {
+                return;
+            }
+            if (event === "builtin_request") {
+                const key = data.requestKey;
+                if (paidKey && paidSession === getBuiltinAISession() && typeof key === "string" &&
+                    key.length > 0 && key.length <= 96 && !paidRequests.has(key)) {
+                    if (key === paidKey && typeof data.titleSnapshotId === "string") {
+                        paidSnapshot = data.titleSnapshotId;
+                    }
+                    paidRequests.add(key);
+                    void trackBuiltinAIRequest(key)?.catch((): void => {});
+                }
+                return;
+            }
+            if (!canDispatch()) return;
+            let result: ISSEResult;
+            try {
+                result = buildSSEResult(event, data);
+            } catch {
+                return;
+            }
+            if (!result) return;
+            await onEvent(result);
+            done ||= result.type === "done";
+            terminalReceived ||= result.type === "done" || result.type === "error" || result.type === "interrupted";
+        };
 
         while (true) {
             const readResult = await reader.read();
@@ -223,17 +309,7 @@ export async function fetchAgentSSE(
                 } else if (line.indexOf("data:") === 0) {
                     const dataStr = line.slice(5).trim();
                     if (currentEvent && dataStr) {
-                        let result: ISSEResult | null = null;
-                        try {
-                            result = buildSSEResult(currentEvent, JSON.parse(dataStr));
-                        } catch (e) {
-                            // skip malformed data
-                        }
-                        if (result) {
-                            await onEvent(result);
-                            terminalReceived = result.type === "done" || result.type === "error" ||
-                                result.type === "interrupted" || terminalReceived;
-                        }
+                        await onPayload(currentEvent, dataStr);
                     }
                     currentEvent = "";
                 }
@@ -246,24 +322,25 @@ export async function fetchAgentSSE(
             if (line.indexOf("data:") === 0 && currentEvent) {
                 const dataStr = line.slice(5).trim();
                 if (dataStr) {
-                    let result: ISSEResult | null = null;
-                    try {
-                        result = buildSSEResult(currentEvent, JSON.parse(dataStr));
-                    } catch (e) {
-                        // skip malformed data
-                    }
-                    if (result) {
-                        await onEvent(result);
-                        terminalReceived = result.type === "done" || result.type === "error" ||
-                            result.type === "interrupted" || terminalReceived;
-                    }
+                    await onPayload(currentEvent, dataStr);
                 }
             }
         }
-        if (!terminalReceived && !signal?.aborted) {
+        if (!terminalReceived && canDispatch()) {
             await reportError(new Error(window.siyuan.languages._kernel[28]));
         }
+        if (done && paidKey && paidSnapshot && canDispatch()) {
+            const state = await lookupBuiltinAIRequest(paidKey).catch((): undefined => undefined);
+            if (state?.terminal && state.billingState === "SETTLED" && canDispatch()) {
+                return {session: paidSession, snapshotId: paidSnapshot, builtinRequestKey: paidKey + ":title", model, message};
+            }
+        }
     } catch (err) {
+        if (err instanceof BuiltinAISendCancelled || err instanceof BuiltinAIError) {
+            await reportError(err);
+            return;
+        }
+        if (signal?.aborted || paidNetwork?.signal.aborted) return;
         const e = err as Error;
         if (e.name !== "AbortError") {
             const msg = e.message.toLowerCase();
@@ -272,6 +349,16 @@ export async function fetchAgentSSE(
             } else {
                 await reportError(new Error(window.siyuan.languages._kernel[28]));
             }
+        }
+    } finally {
+        if (paidNetwork) {
+            signal?.removeEventListener("abort", forwardAbort);
+            window.removeEventListener(CLOUD_USER_CHANGED_EVENT, abortOnAccountChange);
+        }
+        await cancellation;
+        if (paidKey && paidSession === getBuiltinAISession()) {
+            void Promise.allSettled([...paidRequests].map(lookupBuiltinAIRequest));
+            void refreshBuiltinAIAccount();
         }
     }
 }

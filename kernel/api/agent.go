@@ -6,15 +6,19 @@ package api
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"net/http"
+	"strconv"
 	"sync"
 	"time"
 
 	"github.com/88250/gulu"
 	"github.com/gin-gonic/gin"
+	"github.com/sashabaranov/go-openai"
 	"github.com/siyuan-note/siyuan/kernel/agent"
 	"github.com/siyuan-note/siyuan/kernel/apicontract"
 	"github.com/siyuan-note/siyuan/kernel/conf"
@@ -43,12 +47,98 @@ type runningSession struct {
 	turnID    string
 	committed bool
 	terminal  bool
+	builtin   *builtinAgentOperation
+}
+
+type builtinAgentOperation struct {
+	initial    model.BuiltinAIRound
+	currentKey string
+	steps      uint64
+	stopped    bool
+	cancel     context.CancelCauseFunc
+}
+
+type builtinAgentRoundNotice struct {
+	key     string
+	flushed chan struct{}
 }
 
 var sessionsMu sync.Mutex
 var runningSessions = map[string]*runningSession{}
 
+func (operation *builtinAgentOperation) nextRound() (model.BuiltinAIRound, error) {
+	sessionsMu.Lock()
+	defer sessionsMu.Unlock()
+	if operation.stopped {
+		return model.BuiltinAIRound{}, context.Canceled
+	}
+	round := operation.initial
+	operation.steps++
+	// 每个模型步骤独立受理。同一操作重放时复用相同步骤的键。
+	if operation.steps > 1 {
+		key := sha256.Sum256([]byte(round.RequestKey + "\\x00" + strconv.FormatUint(operation.steps, 10)))
+		round.RequestKey = hex.EncodeToString(key[:])
+	}
+	requestKey := round.RequestKey
+	session := round.Session
+	operation.currentKey = requestKey
+	round.BeforeSend = func() error {
+		if err := operation.checkRound(requestKey); err != nil {
+			return err
+		}
+		if err := session.TrackBuiltinAIRequest(requestKey); err != nil {
+			return err
+		}
+		return operation.checkRound(requestKey)
+	}
+	return round, nil
+}
+
+func (operation *builtinAgentOperation) checkRound(requestKey string) error {
+	sessionsMu.Lock()
+	defer sessionsMu.Unlock()
+	if operation.stopped || operation.currentKey != requestKey {
+		return context.Canceled
+	}
+	return nil
+}
+
+func findBuiltinAgentOperationLocked(session model.BuiltinAICloudSession, app, key string) *builtinAgentOperation {
+	for _, running := range runningSessions {
+		op := running.builtin
+		if !running.terminal && op != nil && running.app == app && op.initial.Session == session && op.initial.RequestKey == key {
+			return op
+		}
+	}
+	return nil
+}
+
+func stopBuiltinAgentOperation(session model.BuiltinAICloudSession, app, key string) (string, context.CancelCauseFunc) {
+	sessionsMu.Lock()
+	defer sessionsMu.Unlock()
+	op := findBuiltinAgentOperationLocked(session, app, key)
+	if op == nil {
+		return key, nil
+	}
+	op.stopped = true
+	if op.currentKey != "" {
+		key = op.currentKey
+	}
+	return key, op.cancel
+}
+
 var agentChat = contractHandler(apicontract.AIAgentChat, agentChatContract, aiProviderAdmission)
+
+func resolveAgentProvider(cfg *conf.AI, modelID string) (*conf.Provider, *conf.Model) {
+	switch modelID {
+	case model.BuiltinAIModelID:
+		return model.BuiltinAIProviderModel()
+	case "":
+		return cfg.GetAgentModel()
+	default:
+		return cfg.GetModel(modelID)
+	}
+}
 
 func agentChatContract(c *gin.Context, request apicontract.AIAgentChatRequest) apicontract.Response[apicontract.Null] {
 	confAISnapshot := model.Conf.LoadAI()
@@ -57,18 +147,72 @@ func agentChatContract(c *gin.Context, request apicontract.AIAgentChatRequest) a
 	if err != nil {
 		return apicontract.Failure[apicontract.Null](-1, err.Error())
 	}
-	modelID := req.Model
-	var selectedProvider *conf.Provider
-	var selectedModel *conf.Model
-	if modelID != "" {
-		selectedProvider, selectedModel = confAISnapshot.GetModel(modelID)
-	} else {
-		selectedProvider, selectedModel = confAISnapshot.GetAgentModel()
-	}
-	if nil == selectedProvider || nil == selectedModel {
+	selectedProvider, selectedModel := resolveAgentProvider(confAISnapshot, req.Model)
+	if selectedProvider == nil || selectedModel == nil {
 		return apicontract.Failure[apicontract.Null](-1, model.Conf.Language(193))
 	}
-	client := model.NewAIProviderClient(selectedProvider, selectedModel.Name)
+	var managedRound model.BuiltinAIRound
+	var managedHistory agent.BuiltinAIHistory
+	managed := req.Model == model.BuiltinAIModelID
+	if managed {
+		if !model.ValidBuiltinAIRequestKey(request.BuiltinRequestKey) {
+			return apicontract.Failure[apicontract.Null](-1, "INVALID_REQUEST")
+		}
+		managedRound, err = builtinAIRoundForAccount(c.Request.Context(), req.ReasoningEffort)
+		if err != nil {
+			return apicontract.Failure[apicontract.Null](-1, model.BuiltinAIErrorReason(err))
+		}
+		managedRound.RequestKey = request.BuiltinRequestKey
+		managedHistory, err = builtinAIAgentHistory(c, request)
+		if err != nil {
+			return apicontract.Failure[apicontract.Null](-1, model.BuiltinAIErrorReason(err))
+		}
+	}
+	running := &runningSession{app: c.GetHeader("X-SiYuan-App-ID")}
+	var noticeCh chan builtinAgentRoundNotice
+	var client *util.AIClient
+	if managed {
+		operation := &builtinAgentOperation{initial: managedRound}
+		running.builtin = operation
+		noticeCh = make(chan builtinAgentRoundNotice)
+		client = model.NewBuiltinAIProviderClient(func(ctx context.Context, modelRequest openai.ChatCompletionRequest) (model.BuiltinAIRound, error) {
+			if err := ctx.Err(); err != nil {
+				return model.BuiltinAIRound{}, err
+			}
+			round, err := operation.nextRound()
+			if err != nil {
+				return model.BuiltinAIRound{}, err
+			}
+			beforeSend := round.BeforeSend
+			round.BeforeSend = func() error {
+				if !managedHistory.AllowsImages(modelRequest.Messages) {
+					return &model.BuiltinAICloudError{Reason: "STATUS_CHANGED"}
+				}
+				if err := beforeSend(); err != nil {
+					return err
+				}
+				if _, err := model.CheckEncryptedBoxSendScope(ctx, managedHistory.AllowedNotebookIDs); err != nil {
+					return &model.BuiltinAICloudError{Reason: "FORBIDDEN"}
+				}
+				return nil
+			}
+			// 先交付该轮原键，断流后界面可用它查询结算。
+			notice := builtinAgentRoundNotice{key: round.RequestKey, flushed: make(chan struct{})}
+			select {
+			case noticeCh <- notice:
+			case <-ctx.Done():
+				return model.BuiltinAIRound{}, ctx.Err()
+			}
+			select {
+			case <-notice.flushed:
+				return round, ctx.Err()
+			case <-ctx.Done():
+				return model.BuiltinAIRound{}, ctx.Err()
+			}
+		})
+	} else {
+		client = model.NewAIProviderClient(selectedProvider, selectedModel.Name)
+	}
 
 	confirmTimeout := resolveAgentConfirmTimeout(confAISnapshot.Agent.ConfirmTimeout)
 	maxRetries := max(confAISnapshot.Agent.MaxRetries, 0)
@@ -83,7 +227,7 @@ func agentChatContract(c *gin.Context, request apicontract.AIAgentChatRequest) a
 		streamIdleTimeout = 120 * time.Second
 	}
 
-	app := c.GetHeader("X-SiYuan-App-ID")
+	app := running.app
 
 	// 实例级互斥：同一 session 同时只允许一个活跃流。
 	// 检查和占用在同一把锁内完成，成功占用后才启动 Agent goroutine。
@@ -92,9 +236,21 @@ func agentChatContract(c *gin.Context, request apicontract.AIAgentChatRequest) a
 		sessionsMu.Unlock()
 		return apicontract.AIAgentChat.WithHTTPStatus(apicontract.Failure[apicontract.Null](-1, "session is busy in another instance"), http.StatusConflict)
 	}
-	ctx, cancel := context.WithCancelCause(c.Request.Context())
+	if managed && findBuiltinAgentOperationLocked(managedRound.Session, app, managedRound.RequestKey) != nil {
+		sessionsMu.Unlock()
+		return apicontract.AIAgentChat.WithHTTPStatus(apicontract.Failure[apicontract.Null](-1, "REQUEST_IN_PROGRESS"), http.StatusConflict)
+	}
+	parent := c.Request.Context()
+	if managed {
+		parent = encryptedBoxRequestScope(c)
+	}
+	ctx, cancel := context.WithCancelCause(parent)
 	ctx = util.ContextWithOpenAIResponsesBaseURL(ctx, selectedProvider.BaseURL)
-	running := &runningSession{app: app}
+	if managed {
+		ctx = agent.ContextWithBuiltinAIHistory(ctx, managedHistory)
+		maxRetries = 0
+		running.builtin.cancel = cancel
+	}
 	runningSessions[req.SessionID] = running
 	sessionsMu.Unlock()
 	return apicontract.StreamSSE[apicontract.Null](func(_ http.ResponseWriter, _ *http.Request) {
@@ -148,6 +304,18 @@ func agentChatContract(c *gin.Context, request apicontract.AIAgentChatRequest) a
 				if err := writeAgentSSE(c, event); err != nil {
 					return
 				}
+			case notice := <-noticeCh:
+				data := apicontract.AISSEBuiltinRequest{RequestKey: notice.key}
+				if notice.key == managedRound.RequestKey && request.Message != "" && managedRound.Session.Current() {
+					digest := builtinAITitleSourceDigest(request.Message, managedHistory.ResolvedMessage)
+					data.TitleSnapshotID = storeBuiltinAITitle(c, managedRound, digest)
+				}
+				if err := flushAgentSSE(c, func() error {
+					return writeSSEEvent(c, "builtin_request", data)
+				}); err != nil {
+					return
+				}
+				close(notice.flushed)
 			case <-c.Request.Context().Done():
 				return
 			case <-deadline:
@@ -285,23 +453,26 @@ func lsCapabilitiesContract(c *gin.Context, req apicontract.EmptyRequest) apicon
 var agentChatTitle = contractHandler(apicontract.AIAgentTitle, agentChatTitleContract)
 
 func agentChatTitleContract(c *gin.Context, req apicontract.AITitleRequest) apicontract.Response[string] {
-	confAISnapshot := model.Conf.LoadAI()
-
-	modelID := req.Model
-	var selectedProvider *conf.Provider
-	var selectedModel *conf.Model
-	if modelID != "" {
-		selectedProvider, selectedModel = confAISnapshot.GetModel(modelID)
-	} else {
-		selectedProvider, selectedModel = confAISnapshot.GetAgentModel()
-	}
-	if nil == selectedProvider || nil == selectedModel {
+	selectedProvider, selectedModel := resolveAgentProvider(model.Conf.LoadAI(), req.Model)
+	if selectedProvider == nil || selectedModel == nil {
 		return apicontract.Failure[string](-1, "no AI provider configured")
 	}
-	client := model.NewAIProviderClient(selectedProvider, selectedModel.Name)
-
-	title := agent.GenerateTitle(client, selectedProvider.BaseURL, selectedProvider.Protocol, selectedModel.Name,
-		req.Message, req.Language)
+	message := req.Message
+	var client *util.AIClient
+	if req.Model == model.BuiltinAIModelID {
+		round, err := consumeBuiltinAITitle(c, req)
+		if err != nil {
+			return apicontract.Failure[string](-1, model.BuiltinAIErrorReason(err))
+		}
+		client = model.NewBuiltinAIProviderClient(func(context.Context, openai.ChatCompletionRequest) (model.BuiltinAIRound, error) {
+			return round, nil
+		})
+		message = model.Conf.Variables.Load().Resolve(message)
+	} else {
+		client = model.NewAIProviderClient(selectedProvider, selectedModel.Name)
+	}
+	title := agent.GenerateTitle(c.Request.Context(), client, selectedProvider.BaseURL, selectedProvider.Protocol, selectedModel.Name,
+		message, req.Language)
 	return apicontract.Success(title)
 }
 
@@ -592,6 +763,10 @@ func writeSSEError(c *gin.Context, message string) error {
 }
 
 func writeAgentSSE(c *gin.Context, event agent.AgentEvent) error {
+	return flushAgentSSE(c, func() error { return writeSSE(c, event) })
+}
+
+func flushAgentSSE(c *gin.Context, write func() error) error {
 	writer := http.ResponseWriter(c.Writer)
 	if unwrapper, ok := writer.(interface{ Unwrap() http.ResponseWriter }); ok {
 		// Gin 的 Flush 不返回底层错误，使用原始 writer 的 FlushError 识别断流。
@@ -603,7 +778,7 @@ func writeAgentSSE(c *gin.Context, event agent.AgentEvent) error {
 		return err
 	}
 	defer controller.SetWriteDeadline(time.Time{})
-	if err := writeSSE(c, event); err != nil {
+	if err := write(); err != nil {
 		return err
 	}
 	c.Writer.WriteHeaderNow()

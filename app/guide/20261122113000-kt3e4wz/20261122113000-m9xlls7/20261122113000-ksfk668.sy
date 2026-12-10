@@ -7,9 +7,397 @@
 		"id": "20261122113000-ksfk668",
 		"title": "Редактор",
 		"type": "doc",
-		"updated": "20261122113000"
+		"updated": "20261128142325"
 	},
 	"Children": [
+		{
+			"ID": "20261128142325-o4odxto",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142325-o4odxto",
+				"updated": "20261128142325"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Сначала напишите, затем оформите"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128142325-8o5t556",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142325-8o5t556",
+				"updated": "20261128142325"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Напишите предложение в документе и добавьте второй абзац. На компьютере введите / и выберите заголовок или список. На мобильном устройстве используйте панель редактирования или сначала включите слеш-меню по инструкции ниже. Проверьте вид заголовка, абзацев или списка и продолжайте писать."
+				}
+			]
+		},
+		{
+			"ID": "20261128142325-tsu02p5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142325-tsu02p5",
+				"updated": "20261128142325"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Для перемещения абзаца и изменения типа блока откройте «Выбор и операции с блоками содержимого», для оформления слов — «Элементы форматирования». Подробные правила схем меню приведены в справке в конце главы."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-nye9p47",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-nye9p47",
+				"updated": "20261122113000"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-vajyl16",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Элементы форматирования"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-0kp17j3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-0kp17j3",
+				"updated": "20261122113000"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-1wdonhz",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Выбор и операции с блоками содержимого"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-m1tgasp",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-m1tgasp",
+				"updated": "20261122113000"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-vrxoxii",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Оптимизация форматирования"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-un3ne06",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-un3ne06",
+				"updated": "20261122113000"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-ltz5kix",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Смешанное форматирование заголовков и списков"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-0nb8cha",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-0nb8cha",
+				"updated": "20261122113000"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-n1ghrlh",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Автономный редактор Markdown"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-cofugyx",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261122113000-cofugyx",
+				"updated": "20261126150544"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Проверка орфографии"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-7xzhhng",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-7xzhhng",
+				"updated": "20261122113000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "В "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Редактор"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Проверка орфографии"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " включите эту функцию. Орфографические ошибки подчёркиваются волнистой линией."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-xlmcdl6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-xlmcdl6",
+				"updated": "20261126150544"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "На компьютере: нажмите правой кнопкой мыши на подчёркнутое слово и выберите вариант исправления в меню SiYuan или добавьте слово в словарь. Используйте обычный клик правой кнопкой без удержания "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-vty87lb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-vty87lb",
+				"updated": "20261122113000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "В браузере: включите проверку орфографии в настройках браузера и выберите язык. В Chrome удерживайте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и нажмите правой кнопкой мыши на подчёркнутое слово для вызова встроенного меню браузера."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-jiy6s1p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-jiy6s1p",
+				"updated": "20261122113000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Момент запуска проверки орфографии зависит от среды выполнения."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-gmse5nz",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261122113000-gmse5nz",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Настройка слеш-меню и панели инструментов"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-lcotswr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-lcotswr",
+				"updated": "20261128142325"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "На мобильном устройстве откройте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Внешний вид"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Видимость и порядок меню и кнопок"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", отредактируйте пользовательскую схему и выберите категорию меню «/»."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " По умолчанию меню включено на компьютере и выключено на мобильном устройстве. Включите общий переключатель, сохраните и активируйте схему. После этого ввод / показывает варианты блоков, а выбранный вариант вставляется в исходную позицию курсора."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-ssb210h",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261122113000-ssb210h",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Обратные ссылки внизу документа"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261122113000-0bm0qse",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-0bm0qse",
+				"updated": "20261128142325"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Как на настольных, так и на мобильных устройствах в разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Редактор"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Двусторонние ссылки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Показывать панель обратных ссылок внизу документа"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " включите эту функцию, чтобы просматривать обратные ссылки и упоминания в конце документа."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " Панель загружается по мере приближения к ней, появляется после загрузки конца документа и скрывается при отсутствии результатов."
+				}
+			]
+		},
+		{
+			"ID": "20261128142325-egxpqdq",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142325-egxpqdq",
+				"updated": "20261128142325"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Справка по схемам меню и возможностям редактора"
+				}
+			],
+			"HeadingLevel": 2
+		},
 		{
 			"ID": "20261122113000-uvekc9a",
 			"Type": "NodeList",
@@ -22,7 +410,7 @@
 			},
 			"Properties": {
 				"id": "20261122113000-uvekc9a",
-				"updated": "20261122113000"
+				"updated": "20261128144608"
 			},
 			"Children": [
 				{
@@ -188,268 +576,11 @@
 			]
 		},
 		{
-			"ID": "20261122113000-nye9p47",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-nye9p47",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-vajyl16",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Элементы форматирования"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-0kp17j3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-0kp17j3",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-1wdonhz",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Выбор и операции с блоками содержимого"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-m1tgasp",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-m1tgasp",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-vrxoxii",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Оптимизация форматирования"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-un3ne06",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-un3ne06",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-ltz5kix",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Смешанное форматирование заголовков и списков"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-0nb8cha",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-0nb8cha",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-n1ghrlh",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Автономный редактор Markdown"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-cofugyx",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-cofugyx",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Проверка орфографии"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-7xzhhng",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-7xzhhng",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "В "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Настройки"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Редактор"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Проверка орфографии"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " включите эту функцию. Орфографические ошибки подчёркиваются волнистой линией."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-xlmcdl6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-xlmcdl6",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "На компьютере: нажмите правой кнопкой мыши на подчёркнутое слово и выберите вариант исправления в меню SiYuan или добавьте слово в словарь. Используйте обычный клик правой кнопкой без удержания "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-vty87lb",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-vty87lb",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "В браузере: включите проверку орфографии в настройках браузера и выберите язык. В Chrome удерживайте "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " и нажмите правой кнопкой мыши на подчёркнутое слово для вызова встроенного меню браузера."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-jiy6s1p",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-jiy6s1p",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Момент запуска проверки орфографии зависит от среды выполнения."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-gmse5nz",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-gmse5nz",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Настройка слеш-меню и панели инструментов"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-lcotswr",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-lcotswr",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "На мобильном устройстве откройте "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Настройки"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Внешний вид"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Видимость и порядок меню и кнопок"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", отредактируйте пользовательскую схему и выберите категорию меню «/»."
-				}
-			]
-		},
-		{
 			"ID": "20261122113000-3cn6f5o",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261122113000-3cn6f5o",
-				"updated": "20261122113000"
+				"updated": "20261128142325"
 			},
 			"Children": [
 				{
@@ -464,12 +595,16 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-4qxzvdq",
-				"updated": "20261122113000"
+				"updated": "20261128142325"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Новые рабочие области по умолчанию используют полную схему. Встроенные схемы доступны только для чтения; их можно скопировать, настроить и активировать."
+					"Data": "При первом открытии новой пустой рабочей области можно выбрать простую или полную схему на экране приветствия. Если пропустить выбор, можно сразу начать писать с полной схемой. Встроенные схемы доступны только для чтения; их можно скопировать, настроить и активировать."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " Схемы сохраняются только на этом устройстве и не синхронизируются. В пользовательской схеме можно менять видимость и порядок; перед сортировкой очистите поиск, затем сохраните и активируйте схему. В новых схемах на основе простой или полной неизменённые настройки следуют будущим значениям по умолчанию; явно изменённые настройки сохраняют ваш выбор."
 				}
 			]
 		},
@@ -478,12 +613,16 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-5mddb29",
-				"updated": "20261122113000"
+				"updated": "20261128142325"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Старые схемы сохраняют прежнее поведение видимости."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " Копирование схемы или создание на основе текущей сохраняет её наследование и явные настройки. Порядок в новых схемах на основе простой или полной следует обновлениям, пока уровень не настроен вручную."
 				}
 			]
 		},
@@ -492,12 +631,16 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-gz5rvfo",
-				"updated": "20261122113000"
+				"updated": "20261128142325"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "После очистки поиска можно нажать значок сброса для сброса порядка на уровне."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " Подтверждение сохраняет изменения, отмена их отбрасывает. Сброс порядка сохраняет видимость и расположение элементов в доке; сброшенные уровни снова следуют будущему порядку по умолчанию."
 				}
 			]
 		},
@@ -506,7 +649,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-3qkfls3",
-				"updated": "20261122113000"
+				"updated": "20261128142325"
 			},
 			"Children": [
 				{
@@ -538,7 +681,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", отредактируйте пользовательскую схему и выберите "
+					"Data": ", отредактируйте пользовательскую схему и выберите категорию "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -556,7 +699,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " категорию, чтобы скрыть в списке кандидатов "
+					"Data": ", чтобы скрыть в списке кандидатов "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -565,7 +708,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "、"
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -584,71 +727,10 @@
 				{
 					"Type": "NodeText",
 					"Data": "; по умолчанию отображаются все три пункта."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-ssb210h",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261122113000-ssb210h",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Обратные ссылки внизу документа"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261122113000-0bm0qse",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-0bm0qse",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Как на настольных, так и на мобильных устройствах в разделе "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Настройки"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Редактор"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Двусторонние ссылки"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Показывать панель обратных ссылок внизу документа"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " включите эту функцию, чтобы просматривать обратные ссылки и упоминания в конце документа."
+					"Data": " Изменения вступают в силу после сохранения и активации схемы."
 				}
 			]
 		}

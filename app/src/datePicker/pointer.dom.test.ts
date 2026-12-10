@@ -40,8 +40,8 @@ test("native pointer activation completes before month editing changes the ancho
             handle.result.then((value: unknown) => { state.result = value; state.resolutions++; });
             state.root = state.siyuan.dialogs.at(-1).element;
             state.root.querySelector(".date-picker__month-toggle").click();
-            state.year = state.root.querySelector(".date-picker__month-editor input");
-            if (draft) { state.year.value = draft; state.year.dispatchEvent(new InputEvent("input", {bubbles: true, data: draft})); }
+            state.year = state.root.querySelector(".date-picker__year");
+            if (draft) { state.year.focus(); state.year.value = draft; state.year.dispatchEvent(new InputEvent("input", {bubbles: true, data: draft})); }
             state.close = () => handle.destroy();
         };
         state.inspect = () => ({result: state.result, resolutions: state.resolutions,
@@ -52,17 +52,37 @@ test("native pointer activation completes before month editing changes the ancho
     }, sources, css, {width: 900, height: 700, interact: async win => {
         const run = (source: string) => win.webContents.executeJavaScript(source);
         const tick = (time = 60) => new Promise<void>(resolve => setTimeout(resolve, time));
-        const click = async (selector: string) => {
+        const click = async (selector: string, twice = false) => {
             const point = await run(`(()=>{const r=root.querySelector(${JSON.stringify(selector)}).getBoundingClientRect();return {x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)}})()`);
             win.webContents.sendInputEvent({type: "mouseMove", ...point});
             win.webContents.sendInputEvent({type: "mouseDown", button: "left", clickCount: 1, ...point});
             await tick(200);
             win.webContents.sendInputEvent({type: "mouseUp", button: "left", clickCount: 1, ...point});
             await tick();
+            if (twice) {
+                if ((await run("inspect()")).resolutions !== 0) { throw new Error("First click must only select"); }
+                win.webContents.sendInputEvent({type: "mouseDown", button: "left", clickCount: 2, ...point});
+                win.webContents.sendInputEvent({type: "mouseUp", button: "left", clickCount: 2, ...point});
+                await tick();
+            }
         };
         const equal = (actual: unknown, expected: unknown, message: string) => {
             if (JSON.stringify(actual) !== JSON.stringify(expected)) { throw new Error(message + ": " + JSON.stringify({actual, expected})); }
         };
+        await run('openCase(40,"",true)'); await tick();
+        await click('[data-month="3"]');
+        equal((await run("inspect()")).value, "2024-02-28", "A native month click never selects a day");
+        equal(await run("document.activeElement.dataset.date"), "2024-03-28", "A native month click focuses the same day");
+        equal((await run("inspect()")).resolutions, 0, "Auto-confirm requires selecting a day");
+        await click('[data-date="2024-03-28"]');
+        equal((await run("inspect()")).result?.value, "2024-03-28", "A native day click confirms the focused date");
+        for (const date of ["2024-02-29", "2024-03-01"]) {
+            await run('openCase(40,"",false); root.querySelector(".date-picker__month-toggle").click()'); await tick();
+            await click(`[data-date="${date}"]`, true);
+            const state = await run("inspect()");
+            equal(state.result, {type: "confirm", value: date, changed: true}, "Double-click confirms the displayed date");
+            equal(state.resolutions, 1, "Double-click resolves once");
+        }
         for (const top of [40, 650]) {
             for (const draft of ["", "2030"]) {
                 await run(`openCase(${top},${JSON.stringify(draft)},true)`); await tick();
@@ -75,7 +95,7 @@ test("native pointer activation completes before month editing changes the ancho
             }
             for (const action of ["today", "clear", "next", "confirm", "confirm-preview", "cancel"]) {
                 await run(`openCase(${top},"${action === "confirm-preview" ? "2030" : ""}",${action === "today" || action === "clear"})`); await tick();
-                const selector = action === "today" ? ".date-picker__navigation > button:nth-child(2)" :
+                const selector = action === "today" ? ".date-picker__navigation > button:first-of-type" :
                     action === "clear" ? '[data-action="clear"]' : action === "next" ? '[aria-label="Next"]' :
                         `[data-action="${action === "confirm-preview" ? "confirm" : action}"]`;
                 await click(selector);
@@ -95,8 +115,10 @@ test("native pointer activation completes before month editing changes the ancho
             }
         }
         await run('openCase(40,"2030",false)'); await tick();
-        win.webContents.sendInputEvent({type: "keyDown", keyCode: "Tab"});
-        win.webContents.sendInputEvent({type: "keyUp", keyCode: "Tab"}); await tick();
+        for (let tabs = 0; tabs < 6 && !await run("document.activeElement.dataset.date"); tabs++) {
+            win.webContents.sendInputEvent({type: "keyDown", keyCode: "Tab"});
+            win.webContents.sendInputEvent({type: "keyUp", keyCode: "Tab"}); await tick();
+        }
         equal(await run('root.querySelector(".date-picker__month-toggle").getAttribute("aria-expanded")'), "false",
             "Keyboard Tab leaving the editor collapses it");
         equal(await run('document.activeElement.dataset.date?.startsWith("2030-")'), true, "Tab reaches the displayed year calendar");

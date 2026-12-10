@@ -1,4 +1,7 @@
 import type {SettingTabBuilder} from "../setting/builder";
+import {isBrowser, isMobile} from "../../util/functions";
+import {openFlashcardV2Presets} from "../../card/flashcardV2";
+import {resolveFlashcardOpenMode} from "../../card/flashcardOpenMode";
 
 /** 闪卡 Tab：各组注册实现（由 setting/tabs.ts 调用） */
 const registerFlashcardCreationGroup = (tab: SettingTabBuilder) => {
@@ -33,57 +36,66 @@ const registerFlashcardCreationGroup = (tab: SettingTabBuilder) => {
 const registerFlashcardReviewGroup = (tab: SettingTabBuilder) => {
     const group = tab.group("review", window.siyuan.languages.configGroupReview);
 
-    group.select("flashcard.reviewMode", {
-        title: window.siyuan.languages.reviewMode,
-        desc: window.siyuan.languages.reviewModeTip,
-        options: [
-            {value: 0, label: window.siyuan.languages.reviewMode0},
-            {value: 1, label: window.siyuan.languages.reviewMode1},
-            {value: 2, label: window.siyuan.languages.reviewMode2},
-        ],
+    if (!isMobile()) {
+        group.select("flashcard.openMode", {
+            title: window.siyuan.languages.flashcardOpenMode,
+            readConfig: () => resolveFlashcardOpenMode(window.siyuan.config.flashcard.openMode, false, isBrowser()),
+            options: [
+                {value: 0, label: window.siyuan.languages.flashcardOpenDialog},
+                {value: 1, label: window.siyuan.languages.openInNewTab},
+                {value: 2, label: window.siyuan.languages.insertRight},
+                ...(!isBrowser() ? [{value: 3, label: window.siyuan.languages.openByNewWindow}] : []),
+            ],
+        });
+    }
+
+    group.button({
+        id: "openFlashcardSchedulingPresets",
+        title: window.siyuan.languages.flashcardPreset,
+        label: window.siyuan.languages.openBy,
+        icon: "iconSettings",
+        afterMount: (root) => {
+            const button = root.querySelector<HTMLButtonElement>("#openFlashcardSchedulingPresets");
+            if (!button) { return; }
+            button.disabled = window.siyuan.config.readonly;
+            button.addEventListener("click", () => openFlashcardV2Presets(button));
+        },
     });
     group.number("flashcard.newCardLimit", {
-        title: window.siyuan.languages.flashcardNewCardLimit,
-        desc: window.siyuan.languages.flashcardNewCardLimitTip,
+        title: window.siyuan.languages.flashcardDefaultSessionNewLimit,
+        desc: window.siyuan.languages.flashcardDefaultSessionLimitTip,
         min: 0,
     });
     group.number("flashcard.reviewCardLimit", {
-        title: window.siyuan.languages.flashcardReviewCardLimit,
-        desc: window.siyuan.languages.flashcardReviewCardLimitTip,
+        title: window.siyuan.languages.flashcardDefaultSessionReviewLimit,
+        desc: window.siyuan.languages.flashcardDefaultSessionLimitTip,
         min: 0,
-    });
-    group.number("flashcard.requestRetention", {
-        title: window.siyuan.languages.flashcardFSRSParamRequestRetention,
-        desc: window.siyuan.languages.flashcardFSRSParamRequestRetentionTip,
-        min: 0.01,
-        max: 0.99,
-        step: "0.01",
-    });
-    group.number("flashcard.maximumInterval", {
-        title: window.siyuan.languages.flashcardFSRSParamMaximumInterval,
-        desc: window.siyuan.languages.flashcardFSRSParamMaximumIntervalTip,
-        min: 1,
-        max: 36500,
-    });
-    group.textBlock("flashcard.weights", {
-        spellcheck: false,
-        title: window.siyuan.languages.flashcardFSRSParamWeights,
-        desc: window.siyuan.languages.flashcardFSRSParamWeightsTip,
-        mode: "input-text",
     });
 };
 
-const registerFlashcardOthersGroup = (tab: SettingTabBuilder) => {
-    const group = tab.group("others", window.siyuan.languages.configGroupOthers);
-
-    group.switch("flashcard.deck", {
-        title: window.siyuan.languages.flashcardDeck,
-        desc: window.siyuan.languages.flashcardDeckTip,
+const registerAnkiConnectGroup = (tab: SettingTabBuilder) => {
+    const group = tab.group("ankiConnect", window.siyuan.languages.ankiConnect);
+    group.switch("flashcard.ankiConnectEnabled", {
+        title: window.siyuan.languages.ankiConnect,
+        desc: window.siyuan.languages.ankiConnectTip.replace("${url}", `${window.location.origin}/api/flashcard/ankiConnect`),
+    });
+    group.switch("flashcard.ankiConnectLocalWithoutKey", {
+        title: window.siyuan.languages.ankiConnectLocalWithoutKey,
+        desc: window.siyuan.languages.ankiConnectLocalWithoutKeyTip,
+    });
+    group.select("flashcard.ankiConnectNotebook", {
+        title: window.siyuan.languages.targetNotebook,
+        desc: window.siyuan.languages.ankiConnectNotebookTip,
+        options: [
+            {value: "", label: window.siyuan.languages.ankiConnectNotebookUnset},
+            ...(window.siyuan.notebooks || []).filter((notebook) => !notebook.closed && !notebook.encrypted)
+                .map((notebook) => ({value: notebook.id, label: notebook.name})),
+        ],
     });
 };
 
 export const registerFlashcardTab = (tab: SettingTabBuilder) => {
     registerFlashcardCreationGroup(tab);
     registerFlashcardReviewGroup(tab);
-    registerFlashcardOthersGroup(tab);
+    registerAnkiConnectGroup(tab);
 };

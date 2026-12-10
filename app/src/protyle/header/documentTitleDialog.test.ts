@@ -533,6 +533,7 @@ for (const mobile of [false, true]) {
             disabledProtyle: (protyle: IProtyle) => { protyle.disabled = true; },
             shouldReloadForEmbedConversion: () => false, handleViewFoldSourceOperation: () => false,
             invalidateTrackedRangesByOperations() {}, invalidateViewFoldRequests() {}, escapeHtmlTextAndAttr: (value: string) => value,
+            renderFlashcardV2Badge() {},
             getBlockSelectionStatusIDs: (): string[] => [], isUndoViewportPreserved: () => false, applyViewFoldStates() {},
             queueHeadingNumberRefresh() {}, refreshHeadingFoldIndicators() {}, shouldReloadForHeadingBatch: () => false,
         }) as typeof import("../wysiwyg/transaction");

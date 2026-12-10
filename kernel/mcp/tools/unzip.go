@@ -94,6 +94,9 @@ func extractGuardedArchive(zipAbs, destAbs string) error {
 		return err
 	}
 	defer reader.Close()
+	if err = util.CheckArchiveExpansion(reader.File); err != nil {
+		return err
+	}
 
 	// 成员名与其最终输出路径成对保存，两次遍历使用同一份判定输入
 	type archiveMember struct {

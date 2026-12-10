@@ -18,9 +18,9 @@ import {createConfiguredDocument} from "../../util/configuredDocument";
 import type {App} from "../../index";
 import {getCloudURL} from "../../config/util/about";
 import {hasClosestByClassName} from "../../protyle/util/hasClosest";
-import {escapeHtml, escapeMarkdownPlainText} from "../../util/escape";
+import {escapeHtml, escapeHtmlTextAndAttr, escapeMarkdownPlainText} from "../../util/escape";
 import {emitOpenMenu} from "../../plugin/EventBus";
-import {sanitizeKernelHTML} from "../../util/hostCapabilities";
+import {isExternalURLAllowed, sanitizeKernelHTML} from "../../util/hostCapabilities";
 import {showMessage} from "../../dialog/message";
 
 export class Inbox extends Model {
@@ -208,47 +208,50 @@ export class Inbox extends Model {
     }
 
     private genDetail(data: IInbox) {
+        const title = escapeHtmlTextAndAttr(data.shorthandTitle);
+        const content = window.DOMPurify.sanitize(data.shorthandContent, {USE_PROFILES: {html: true}, ALLOW_DATA_ATTR: false});
+        const href = isExternalURLAllowed(data.shorthandURL, true) ? escapeHtmlTextAndAttr(data.shorthandURL) : "";
         let linkHTML = "";
         /// #if MOBILE
-        if (data.shorthandURL) {
-            linkHTML = `<a href="${data.shorthandURL}" target="_blank">
+        if (href) {
+            linkHTML = `<a href="${href}" target="_blank" rel="noopener noreferrer">
         <svg class="toolbar__icon" style="float: left"><use xlink:href="#iconLink"></use></svg>
     </a>`;
         }
         return sanitizeKernelHTML(`<div class="toolbar">
     <svg data-type="back" class="toolbar__icon"><use xlink:href="#iconLeft"></use></svg>
-    <span data-type="back" class="toolbar__text fn__flex-1">${data.shorthandTitle}</span>
+    <span data-type="back" class="toolbar__text fn__flex-1">${title}</span>
     ${linkHTML}
 </div>
 <div class="b3-typography b3-typography--default" style="padding: 0 8px calc(8px + var(--android-navigation-bar-height, 0px))">
-${data.shorthandContent}
+${content}
 </div>`);
         /// #else
-        if (data.shorthandURL) {
-            linkHTML = `<span class="fn__space"></span><a href="${data.shorthandURL}" target="_blank" class="block__icon block__icon--show ariaLabel" data-position="north" aria-label="${window.siyuan.languages.link}">
+        if (href) {
+            linkHTML = `<span class="fn__space"></span><a href="${href}" target="_blank" rel="noopener noreferrer" class="block__icon block__icon--show ariaLabel" data-position="north" aria-label="${window.siyuan.languages.link}">
         <svg><use xlink:href="#iconLink"></use></svg>
     </a>`;
         }
         return sanitizeKernelHTML(`<div class="block__icons">
     <div class="block__logo fn__pointer fn__flex-1" data-type="back">
-        <svg class="block__logoicon"><use xlink:href="#iconLeft"></use></svg><span class="ft__breakword">${data.shorthandTitle}</span>
+        <svg class="block__logoicon"><use xlink:href="#iconLeft"></use></svg><span class="ft__breakword">${title}</span>
     </div>
     ${linkHTML}
 </div>
 <div class="b3-typography b3-typography--default" style="padding: 0 8px 8px;user-select: text" data-type="textMenu">
-${data.shorthandContent}
+${content}
 </div>`);
         /// #endif
     }
 
     private genItemHTML(item: IInbox) {
-        return sanitizeKernelHTML(`<li style="padding-left: 0" data-id="${item.oId}" class="b3-list-item">
+        return sanitizeKernelHTML(`<li style="padding-left: 0" data-id="${escapeHtmlTextAndAttr(item.oId)}" class="b3-list-item">
     <span data-type="select" class="b3-list-item__action">
         <svg><use xlink:href="#icon${this.selectIds.includes(item.oId) ? "Check" : "Uncheck"}"></use></svg>
     </span>
     <span class="fn__space--small"></span>
-    <span class="b3-list-item__text" title="${item.shorthandTitle}${item.shorthandTitle === item.shorthandDesc ? "" : "\n" + item.shorthandDesc}">${item.shorthandTitle}</span>
-    <span class="b3-list-item__meta">${item.hCreated}</span>
+    <span class="b3-list-item__text" title="${escapeHtmlTextAndAttr(item.shorthandTitle)}${item.shorthandTitle === item.shorthandDesc ? "" : "\n" + escapeHtmlTextAndAttr(item.shorthandDesc)}">${escapeHtmlTextAndAttr(item.shorthandTitle)}</span>
+    <span class="b3-list-item__meta">${escapeHtmlTextAndAttr(item.hCreated)}</span>
 </li>`);
     }
 

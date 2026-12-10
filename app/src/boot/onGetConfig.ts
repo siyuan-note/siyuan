@@ -1,5 +1,8 @@
 import {adjustLayout, exportLayout, JSONToLayout, resetLayout, resizeTopBar} from "../layout/util";
 import {resizeTabs, setTabPosition} from "../layout/tabUtil";
+/// #if BROWSER
+import {initHarmonyWindowControls} from "./harmonyWindowControls";
+/// #endif
 import {applyPlatformClasses, initWindowOpenOverride, isMac, setStorageVal, updateHotkeyTip} from "../protyle/util/compatibility";
 /// #if !BROWSER
 import {initNativeDialogOverride} from "../protyle/util/compatibility";
@@ -11,6 +14,7 @@ import {afterExport} from "../protyle/export/util";
 import {savePDF} from "../protyle/export/savePDF";
 import {onWindowsMsg} from "../window/onWindowsMsg";
 import {applyWindowState, initWindowControls} from "./windowControls";
+import {dispatchEditorHistory} from "../protyle/undo/menuHistory";
 /// #endif
 import {Constants} from "../constants";
 import {appearanceConfigApi} from "../config/tabs/appearanceRuntime";
@@ -152,6 +156,9 @@ export const onGetConfig = async (isStart: boolean, app: App) => {
             });
         }, Constants.TIMEOUT_RESIZE);
     });
+    /// #if BROWSER
+    initHarmonyWindowControls();
+    /// #endif
     await Promise.all([layoutReady, windowReady, inlineStyleReady]);
     adjustLayout();
 };
@@ -185,8 +192,13 @@ export const initWindow = async (app: App) => {
         });
     };
 
-    ipcRenderer.send(Constants.SIYUAN_EVENT);
     ipcRenderer.on(Constants.SIYUAN_EVENT, (event, cmd) => {
+        if (cmd === "undo" || cmd === "redo") {
+            if (!dispatchEditorHistory(cmd)) {
+                ipcRenderer.send(Constants.SIYUAN_CMD, cmd);
+            }
+            return;
+        }
         applyWindowState(cmd);
         if (cmd === "focus") {
             // 由于 https://github.com/siyuan-note/siyuan/issues/10060 和新版 electron 应用切出再切进会保持光标，故移除 focus
@@ -200,6 +212,8 @@ export const initWindow = async (app: App) => {
         }
     });
     if (!isWindow()) {
+        void import("../card/flashcardV2ManagementWindow").then(({bindFlashcardManagementMainWindow}) =>
+            bindFlashcardManagementMainWindow());
         ipcRenderer.on(Constants.SIYUAN_OPEN_URL, (event, url) => {
             processSiYuanUri(app, url);
         });
@@ -223,6 +237,7 @@ export const initWindow = async (app: App) => {
             winOnClose(close);
         }
     });
+    ipcRenderer.send(Constants.SIYUAN_EVENT, {appMenuHistory: true});
     ipcRenderer.on(Constants.SIYUAN_SEND_WINDOWS, (e, ipcData: IWebSocketData) => {
         onWindowsMsg(ipcData);
     });
@@ -249,6 +264,7 @@ export const initWindow = async (app: App) => {
         const msgId = showMessage(window.siyuan.languages.exporting, -1);
         window.siyuan.storage[Constants.LOCAL_EXPORTPDF] = {
             titleImage: ipcData.titleImage !== false,
+            addTitle: ipcData.addTitle ?? window.siyuan.storage[Constants.LOCAL_EXPORTPDF]?.addTitle,
             removeAssets: ipcData.removeAssets,
             keepFold: ipcData.keepFold,
             mergeSubdocs: ipcData.mergeSubdocs,

@@ -29,7 +29,7 @@ type anthropicRequest struct {
 	Model        string             `json:"model"`
 	MaxTokens    int                `json:"max_tokens"`
 	Messages     []anthropicMessage `json:"messages"`
-	System       []json.RawMessage  `json:"system,omitempty"`
+	System       []anthropicSystem  `json:"system,omitempty"`
 	Stream       bool               `json:"stream,omitempty"`
 	Temperature  *float32           `json:"temperature,omitempty"`
 	Tools        []anthropicTool    `json:"tools,omitempty"`
@@ -37,12 +37,24 @@ type anthropicRequest struct {
 	Thinking     *anthropicThinking `json:"thinking,omitempty"`
 	OutputConfig map[string]string  `json:"output_config,omitempty"`
 	Stop         []string           `json:"stop_sequences,omitempty"`
+	CacheControl *anthropicCache    `json:"cache_control,omitempty"`
+}
+
+type anthropicCache struct {
+	Type string `json:"type"`
+}
+
+type anthropicSystem struct {
+	Type         string          `json:"type"`
+	Text         string          `json:"text"`
+	CacheControl *anthropicCache `json:"cache_control,omitempty"`
 }
 
 type anthropicTool struct {
-	Name        string `json:"name"`
-	Description string `json:"description,omitempty"`
-	InputSchema any    `json:"input_schema"`
+	Name         string          `json:"name"`
+	Description  string          `json:"description,omitempty"`
+	InputSchema  any             `json:"input_schema"`
+	CacheControl *anthropicCache `json:"cache_control,omitempty"`
 }
 
 type anthropicThinking struct {
@@ -137,6 +149,22 @@ func (c *AIClient) anthropicRequest(ctx context.Context, method, resource string
 	return resp, nil
 }
 
+func (c *AIClient) anthropicMessagesRequest(ctx context.Context, payload anthropicRequest) (*http.Response, error) {
+	endpoint, err := url.Parse(strings.TrimSpace(c.baseURL))
+	// 只对官方入口启用缓存，兼容服务可能不支持自动缓存字段。
+	if err == nil && endpoint.Scheme == "https" && strings.EqualFold(endpoint.Hostname(), "api.anthropic.com") &&
+		(endpoint.Port() == "" || endpoint.Port() == "443") && len(payload.Tools) > 0 {
+		cache := &anthropicCache{Type: "ephemeral"}
+		// 保留稳定前缀的断点，并让服务端在会话增长时移动消息断点。
+		payload.Tools[len(payload.Tools)-1].CacheControl = cache
+		if len(payload.System) > 0 {
+			payload.System[len(payload.System)-1].CacheControl = cache
+		}
+		payload.CacheControl = cache
+	}
+	return c.anthropicRequest(ctx, http.MethodPost, "messages", payload)
+}
+
 func anthropicError(data []byte, status int) error {
 	var envelope struct {
 		Error struct {
@@ -187,7 +215,9 @@ func buildAnthropicRequest(ctx context.Context, request openai.ChatCompletionReq
 		if tool.Type != openai.ToolTypeFunction || tool.Function == nil {
 			return ret, errors.New("Anthropic Messages only supports function tools in this client")
 		}
-		ret.Tools = append(ret.Tools, anthropicTool{tool.Function.Name, tool.Function.Description, tool.Function.Parameters})
+		ret.Tools = append(ret.Tools, anthropicTool{
+			Name: tool.Function.Name, Description: tool.Function.Description, InputSchema: tool.Function.Parameters,
+		})
 	}
 	if request.ToolChoice != nil {
 		switch choice := request.ToolChoice.(type) {
@@ -209,7 +239,7 @@ func buildAnthropicRequest(ctx context.Context, request openai.ChatCompletionReq
 		if message.Role == openai.ChatMessageRoleSystem || message.Role == "developer" {
 			if message.Content != "" {
 				if len(ret.Messages) == 0 {
-					ret.System = append(ret.System, anthropicText(message.Content))
+					ret.System = append(ret.System, anthropicSystem{Type: "text", Text: message.Content})
 				} else {
 					ret.appendMessage("user", []json.RawMessage{anthropicText(message.Content)})
 				}
@@ -503,7 +533,7 @@ func createAnthropicCompletion(ctx context.Context, client *AIClient, request op
 	if err != nil {
 		return openai.ChatCompletionResponse{}, err
 	}
-	resp, err := client.anthropicRequest(ctx, http.MethodPost, "messages", payload)
+	resp, err := client.anthropicMessagesRequest(ctx, payload)
 	if err != nil {
 		return openai.ChatCompletionResponse{}, err
 	}

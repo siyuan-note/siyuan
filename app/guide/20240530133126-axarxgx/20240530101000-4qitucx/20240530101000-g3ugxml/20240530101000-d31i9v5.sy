@@ -7,7 +7,7 @@
 		"id": "20240530101000-d31i9v5",
 		"title": "インポートとエクスポート",
 		"type": "doc",
-		"updated": "20261104002100"
+		"updated": "20261201183747"
 	},
 	"Children": [
 		{
@@ -17,12 +17,40 @@
 			"Properties": {
 				"ID": "20240530101000-058gztf",
 				"id": "20240530101000-ouqp9ym",
-				"updated": "20261024164212"
+				"updated": "20261201183747"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "インポート"
+				}
+			]
+		},
+		{
+			"ID": "20261128144007-a69i3bh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128144007-a69i3bh",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "目的に合わせて形式を選びます。一般的なノートの取り込みには Markdown、ブロック属性やアセットを保持した SiYuan 文書の取り込みには .sy.zip、既存の Data エクスポートを現在のワークスペースに取り込む場合は Data を使います。Data は同じパスのファイルを上書きすることがあるため、実行前に注意事項を確認してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261201183305-ccj4o8n",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201183305-ccj4o8n",
+				"updated": "20261201183305"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "設定を引き継ぐには「設定のインポート」を選びます。確定する前にキャンセルできます。インポートすると現在の設定が上書きされます。テーマ、アイコン、プラグインとその設定、コードスニペットは別途移行してください。インポートが完了したらアプリを手動で起動し直してください。"
 				}
 			]
 		},
@@ -33,7 +61,7 @@
 			"Properties": {
 				"ID": "20240530101000-yv1nqub",
 				"id": "20240530101000-3sblps4",
-				"updated": "20261024163013"
+				"updated": "20261128144608"
 			},
 			"Children": [
 				{
@@ -48,26 +76,12 @@
 			"Properties": {
 				"ID": "20240530101000-ol3e31k",
 				"id": "20240530101000-gtpeavm",
-				"updated": "20261024161440"
+				"updated": "20261128144007"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Markdown のファイルやフォルダをインポートできます。他のアプリから移行する場合は、Markdown でエクスポートするか、対応する専用インポーターを使ってください。事前にアセットのパスと拡張構文を確認してください。"
-				}
-			]
-		},
-		{
-			"ID": "20261002211013-0k8wpj6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261002211013-0k8wpj6",
-				"updated": "20261002211013"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Markdown をインポートすると、[^note]: 形式の脚注定義は独立した番号付きリスト項目に、本文中の [^note] は上付きのブロック参照に変換されます。参照をクリックすると定義を開くことができ、定義のバックリンクから参照元のブロックに戻れます。脚注内の複数の段落は同じリスト項目内に保持されます。定義のない脚注はブロック参照に変換されません。コード例とエスケープされた脚注構文は、そのままのテキストとして保持されます。"
+					"Data": "ドキュメントツリーで取り込み先のノートブックまたはドキュメントのメニューを開き、インポートから Markdown の項目を選びます。デスクトップのローカルファイル用の項目ではファイルまたはフォルダを選べます。アーカイブには Markdown .zip を使います。本文のファイルだけでなく、画像などのアセットも相対的なフォルダ構成を保って準備してください。ローカルアセットは、選択したフォルダ内に置いてください。単一ファイルを取り込む場合は、その Markdown ファイルが入っているフォルダ内に置きます。取り込み先で文書を開き、本文・画像・リンクを確認してから元の資料を整理します。"
 				}
 			]
 		},
@@ -209,7 +223,7 @@
 			"Properties": {
 				"ID": "20240530101000-m3iop7z",
 				"id": "20240530101000-ya71y3y",
-				"updated": "20261024164212"
+				"updated": "20261201183747"
 			},
 			"Children": [
 				{
@@ -219,17 +233,31 @@
 			]
 		},
 		{
+			"ID": "20240530101000-3x80zxy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20240530101000-3x80zxy",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "実行前に現在のデータをバックアップし、元のアーカイブを保管してください。Data のインポートは現在のワークスペースに書き込み、上書きを選ぶと同じパスの既存ファイルを置き換えます。Data のエクスポート対象は data フォルダであり、設定や履歴リポジトリを含むワークスペース全体のコピーではありません。"
+				}
+			]
+		},
+		{
 			"ID": "20240530101000-742re4h",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"ID": "20240530101000-jmu8i9e",
 				"id": "20240530101000-742re4h",
-				"updated": "20260809232000"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "デスクトップとモバイルのどちらでも、"
+					"Data": "デスクトップまたはモバイルで "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -247,16 +275,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " からデータをインポートおよびエクスポートできます。このエクスポートでは、"
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "ワークスペース/data/"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "データ"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " フォルダー全体がコピーされ、ZIP アーカイブとして作成されます。"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "インポート Data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を開き、思源の Data エクスポートで作成した ZIP ファイルを選びます。"
 				}
 			]
 		},
@@ -266,30 +303,30 @@
 			"Properties": {
 				"ID": "20240530101000-leapim6",
 				"id": "20240530101000-57k5fbq",
-				"updated": "20240530101000"
+				"updated": "20261201183747"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": "同じ設定画面の "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "インポート Data"
+					"TextMarkTextContent": "エクスポート Data"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 機能は、上記の方法でエクスポートされたアーカイブの処理のみをサポートします。インポートされたデータは、アーカイブ内のファイルパスに従って現在の "
+					"Data": " で、現在のワークスペースの "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "workspace/data/"
+					"TextMarkTextContent": "data/"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ フォルダにコピーされます:"
+					"Data": " フォルダー全体を ZIP にまとめられます。すでに Data アーカイブがある場合は、確定前に次の範囲を確認してください："
 				}
 			]
 		},
@@ -300,7 +337,7 @@
 			"Properties": {
 				"ID": "20240530101000-2vri4lt",
 				"id": "20240530101000-s0mdp8w",
-				"updated": "20240530101000"
+				"updated": "20261128144608"
 			},
 			"Children": [
 				{
@@ -373,7 +410,7 @@
 					"Properties": {
 						"ID": "20240530101000-7tqruw2",
 						"id": "20240530101000-54kmig0",
-						"updated": "20240530101000"
+						"updated": "20261128144608"
 					},
 					"Children": [
 						{
@@ -382,39 +419,16 @@
 							"Properties": {
 								"ID": "20240530101000-6tgro8h",
 								"id": "20240530101000-myse8ej",
-								"updated": "20240530101000"
+								"updated": "20261128144007"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "既存のファイルは何も処理しない"
+									"Data": "アーカイブには含まれず、取り込み先のワークスペースだけにあるファイルは保持される"
 								}
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-3x80zxy",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240530101000-3x80zxy",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意事項"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​: 既存のデータが上書きされて復元できなくなる可能性があるため、インポートの実行は十分注意して行ってください。"
 				}
 			]
 		},
@@ -443,6 +457,35 @@
 				{
 					"Type": "NodeText",
 					"Data": "暗号化された内容のインポートには、互換性のあるマスターパスワードが必要です。パスワード変更前のバックアップは、互換性のある履歴キーを使用して読み取ることができ、現在のパスワードは元に戻りません。暗号化状態やデータキーが異なるノートブックは直接結合できません。上書きは同じパスのファイルを置き換え、取り込み先だけにあるファイルを保持し、削除を伝播しません。取り込まれた暗号化ノートブックはロックされたままなので、再度ロックを解除してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-627fddx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201183337-627fddx",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "画面の再読み込み後、取り込んだ文書とその添付ファイルを開き、本文と画像を確認します。競合をスキップした場合は、インポート結果と照らし合わせて、どのノートブックが元のままかを確認してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-86bhbeb",
+			"Type": "NodeHeading",
+			"HeadingLevel": 4,
+			"Properties": {
+				"id": "20261201183337-86bhbeb",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Data のインポートが中断されたら？"
 				}
 			]
 		},
@@ -533,12 +576,26 @@
 			"Properties": {
 				"ID": "20240530101000-muh0lww",
 				"id": "20240530101000-jiji166",
-				"updated": "20261024163013"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "エクスポート"
+				}
+			]
+		},
+		{
+			"ID": "20261128144007-ysg3prk",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128144007-ysg3prk",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "読むための共有には PDF、他のエディタでの編集には Markdown・HTML・Word、ブロック属性を保持した SiYuan 間の移動には .sy.zip を選びます。出力されたファイルを開き、内容とアセットを確認してください。子ドキュメントや関連ドキュメントも必要な場合は、先に以下の範囲設定を確認します。"
 				}
 			]
 		},
@@ -549,7 +606,7 @@
 			"Properties": {
 				"ID": "20240530101000-j0qj7jj",
 				"id": "20240530101000-76aygoj",
-				"updated": "20261024163013"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -563,30 +620,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240530101000-9rwwmuv",
-				"updated": "20250115150934"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "コンテンツを選択してショートカット "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "C"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ を使用すると、クリップボードに標準的な Markdown テキストがコピーされます。"
+					"Data": "本文を選んで Ctrl+C（macOS は Cmd+C）を押します。プレーンテキストのエディターに貼り付けると、通常は Markdown になります。書式付きテキストに対応するアプリでは書式も貼り付けられます。"
 				}
 			]
 		},
@@ -596,12 +635,12 @@
 			"Properties": {
 				"ID": "20240530101000-v8rvgoz",
 				"id": "20240530101000-lft59vs",
-				"updated": "20261024163013"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "HTML コンテンツをコピーする必要がある場合は、エディタ右上の "
+					"Data": "エクスポート時のレイアウトをコピーするには、エディター右上の "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -610,7 +649,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ メニューから "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -628,7 +667,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 選んでからコピーしてください。"
+					"Data": " を開き、プレビュー内で必要な範囲を選んでコピーします。"
 				}
 			]
 		},
@@ -639,7 +678,7 @@
 			"Properties": {
 				"ID": "20240530101000-wqqvu5b",
 				"id": "20240530101000-4nyaeqm",
-				"updated": "20261024163013"
+				"updated": "20261128144608"
 			},
 			"Children": [
 				{
@@ -696,7 +735,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20240530101000-krjdyfw",
-				"updated": "20240530101000"
+				"updated": "20261128144608"
 			},
 			"Children": [
 				{
@@ -708,7 +747,7 @@
 					},
 					"Properties": {
 						"id": "20240530101000-rorhd9l",
-						"updated": "20240530101000"
+						"updated": "20261128144608"
 					},
 					"Children": [
 						{
@@ -722,34 +761,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "Markdown"
-								}
-							]
-						},
-						{
-							"ID": "20261108001000-2b8324a",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261108001000-2b8324a",
-								"updated": "20261108001000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "設定"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "エクスポート"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " の「Markdown エクスポートに見出しの自動番号を含める」は初期状態でオフです。文書やエディタの設定を変更せずに、Markdown のコピーとエクスポートでは番号を省略します。オンにすると、文書の自動番号が有効な場合に Markdown 出力に番号を含めます。コピーは保存済みの設定に従い、番号の確認画面は表示しません。他のエクスポート形式には影響しません。"
 								}
 							]
 						}
@@ -907,6 +918,49 @@
 			]
 		},
 		{
+			"ID": "20261128144007-c29roy8",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128144007-c29roy8",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "参考：エクスポートのレイアウト設定"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261108001000-2b8324a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261108001000-2b8324a",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "エクスポート"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " の「Markdown エクスポートに見出しの自動番号を含める」は初期状態でオフです。文書やエディタの設定を変更せずに、Markdown のコピーとエクスポートでは番号を省略します。オンにすると、文書の自動番号が有効な場合に Markdown 出力に番号を含めます。コピーは保存済みの設定に従い、番号の確認画面は表示しません。他のエクスポート形式には影響しません。"
+				}
+			]
+		},
+		{
 			"ID": "20261015174914-g5qqzk2",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -930,7 +984,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "PDF のエクスポートにも独立した「題頭画像をエクスポート」スイッチがあります。初期状態ではオンで、画像のエクスポートとは別に選択が保存されます。ドキュメントのタイトルや本文の画像には影響しません。デスクトップでは PDF のプレビューウィンドウで設定し、エクスポート時に保存されます。モバイルでは印刷設定ダイアログで設定し、確認時に保存されます。"
+					"Data": "PDF のエクスポートにも独立した「題頭画像をエクスポート」スイッチがあります。初期状態ではオンで、画像のエクスポートとは別に選択が保存されます。ドキュメントのタイトルや本文の画像には影響しません。デスクトップでは PDF のプレビューウィンドウで設定し、エクスポート時に保存されます。モバイルでは印刷設定ダイアログで設定し、確認時に保存されます。デスクトップで次に PDF をエクスポートするときは、「ドキュメントのタイトルを追加」の前回の選択も引き継がれます。"
 				}
 			]
 		},
@@ -1033,6 +1087,35 @@
 				{
 					"Type": "NodeText",
 					"Data": " には、エクスポート処理を行うためのオプションがいくつか用意されています。詳細は画面上の案内をご覧ください。"
+				}
+			]
+		},
+		{
+			"ID": "20261128144007-1f5tz21",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128144007-1f5tz21",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "参考：Markdown の変換規則"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261002211013-0k8wpj6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002211013-0k8wpj6",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Markdown をインポートすると、[^note]: 形式の脚注定義は独立した番号付きリスト項目に、本文中の [^note] は上付きのブロック参照に変換されます。参照をクリックすると定義を開くことができ、定義のバックリンクから参照元のブロックに戻れます。脚注内の複数の段落は同じリスト項目内に保持されます。定義のない脚注はブロック参照に変換されません。コード例とエスケープされた脚注構文は、そのままのテキストとして保持されます。"
 				}
 			]
 		}

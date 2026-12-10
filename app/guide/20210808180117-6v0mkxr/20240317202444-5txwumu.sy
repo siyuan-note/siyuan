@@ -7,7 +7,7 @@
 		"id": "20240317202444-5txwumu",
 		"title": "Extension development",
 		"type": "doc",
-		"updated": "20261024163828"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20240317202544-xj5ch3g",
-				"updated": "20260804235500"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -28,7 +28,7 @@
 					},
 					"Properties": {
 						"id": "20240317202544-c5z54x1",
-						"updated": "20260804235500"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -36,7 +36,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240317202544-0hekcrm",
-								"updated": "20260804235500"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
@@ -48,7 +48,13 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " Sample project GitHub repo: siyuan-note/theme-sample"
+									"Data": " sample project: "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://github.com/siyuan-note/theme-sample",
+									"TextMarkTextContent": "siyuan-note/theme-sample"
 								}
 							]
 						}
@@ -63,7 +69,7 @@
 					},
 					"Properties": {
 						"id": "20240317202544-b8jcmff",
-						"updated": "20260804235500"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -71,7 +77,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240317202544-v0hh22d",
-								"updated": "20260804235500"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
@@ -83,7 +89,13 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " Sample project GitHub repo: siyuan-note/icon-sample"
+									"Data": " sample project: "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://github.com/siyuan-note/icon-sample",
+									"TextMarkTextContent": "siyuan-note/icon-sample"
 								}
 							]
 						}
@@ -98,7 +110,7 @@
 					},
 					"Properties": {
 						"id": "20240317202544-umh6dog",
-						"updated": "20260804235500"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -106,7 +118,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240317202544-8f0b1zo",
-								"updated": "20260804235500"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
@@ -118,7 +130,13 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " Sample project GitHub repo: siyuan-note/widget-sample"
+									"Data": " sample project: "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://github.com/siyuan-note/widget-sample",
+									"TextMarkTextContent": "siyuan-note/widget-sample"
 								}
 							]
 						}
@@ -133,7 +151,7 @@
 					},
 					"Properties": {
 						"id": "20240317202544-avlrd3r",
-						"updated": "20260804235500"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -141,7 +159,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240317202544-w7tf3lc",
-								"updated": "20260804235500"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
@@ -153,7 +171,13 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " Sample project GitHub repo: siyuan-note/plugin-sample"
+									"Data": " sample project: "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://github.com/siyuan-note/plugin-sample",
+									"TextMarkTextContent": "siyuan-note/plugin-sample"
 								}
 							]
 						}
@@ -168,7 +192,7 @@
 					},
 					"Properties": {
 						"id": "20240317202544-fcp6rlc",
-						"updated": "20260804235500"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -176,7 +200,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240317202544-5enqxgk",
-								"updated": "20260804235500"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
@@ -188,7 +212,13 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " Sample project GitHub repo: siyuan-note/template-sample"
+									"Data": " sample project: "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://github.com/siyuan-note/template-sample",
+									"TextMarkTextContent": "siyuan-note/template-sample"
 								}
 							]
 						}
@@ -203,7 +233,7 @@
 					},
 					"Properties": {
 						"id": "20240317202544-g1fapz8",
-						"updated": "20260804235500"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -211,30 +241,22 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240317202544-eztxfoj",
-								"updated": "20260804235500"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Marketplace GitHub repo: siyuan-note/bazaar"
+									"Data": "Marketplace repository: "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://github.com/siyuan-note/bazaar",
+									"TextMarkTextContent": "siyuan-note/bazaar"
 								}
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20261107234500-fnmilo5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261107234500-fnmilo5",
-				"updated": "20261107234500"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Mobile themes can use #keyboardToolbar.keyboard--sheet-open to style the keyboard toolbar while the app shows the keyboard toolbar together with a bottom menu or dialog sheet. This state follows application visibility, not styles derived from this class. The class is removed when the toolbar is hidden or all sheets are closed."
 				}
 			]
 		},
@@ -517,6 +539,118 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261209090000-sh2190h",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261209090000-sh2190h",
+				"updated": "20261209090000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Mobile bottom sheets for plugins"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261209090000-sh2190p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261209090000-sh2190p",
+				"updated": "20261209090000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Import "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "openMobileSheetDialog"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " from "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to open a bottom sheet with custom content. For a confirmation or input dialog, pass "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "mobileSheet: true"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the options for "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "confirm"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "openInputDialog"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Desktop frontends use the regular dialog. Calls to "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "new Dialog(...)"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and calls without the opt-in keep their existing presentation."
+				}
+			]
+		},
+		{
+			"ID": "20261128154354-531rrqx",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128154354-531rrqx",
+				"updated": "20261128154354"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Mobile theme reference"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261107234500-fnmilo5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261107234500-fnmilo5",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Mobile themes can use #keyboardToolbar.keyboard--sheet-open to style the keyboard toolbar while the app shows the keyboard toolbar together with a bottom menu or dialog sheet. This state follows application visibility, not styles derived from this class. The class is removed when the toolbar is hidden or all sheets are closed."
 				}
 			]
 		}

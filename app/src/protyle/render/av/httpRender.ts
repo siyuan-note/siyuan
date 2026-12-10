@@ -5,10 +5,33 @@ import type {RenderAttributeViewRequestInput} from "../../../types/api";
 export type AVAutomaticRefresh = boolean | "presentation";
 const loadingOwners = new WeakMap<HTMLElement, symbol>();
 
+const waitForVisibleAV = (owner: HTMLElement, signal: AbortSignal) => new Promise<void>(resolve => {
+    const finish = () => {
+        observer.disconnect();
+        signal.removeEventListener("abort", finish);
+        resolve();
+    };
+    const observer = new ResizeObserver(() => {
+        if (!owner.closest(".fn__none")) {
+            finish();
+        }
+    });
+    signal.addEventListener("abort", finish, {once: true});
+    observer.observe(owner);
+});
+
 // 首屏先返回无需联网的字段与条目；完成宿主渲染后才执行需要确认的请求。
 export const fetchAVRender = async (request: RenderAttributeViewRequestInput, signal: AbortSignal,
                                     owner: HTMLElement, isCurrent: () => boolean,
                                     preview: (data: IAV) => Promise<void>) => {
+    // 后台页签可见后再发起自动渲染，避免模板请求因载体隐藏而丢掉数据库更新。
+    if (request.automaticRefresh && !signal.aborted && owner.closest(".fn__none")) {
+        await waitForVisibleAV(owner, signal);
+    }
+    if (signal.aborted || !isCurrent()) {
+        const cancelled: {code: -1; msg: string; data: null} = {code: -1, msg: "", data: null};
+        return cancelled;
+    }
     const firstRender = !owner.querySelector(".av__header") && !window.siyuan.isPublish;
     if (!firstRender) {
         return fetchSyncPost("/api/av/renderAttributeView", request, undefined, false, signal);

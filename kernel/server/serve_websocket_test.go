@@ -18,6 +18,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/gorilla/websocket"
 	"github.com/olahol/melody"
+	"github.com/siyuan-note/siyuan/kernel/apicontract"
 	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/model"
 	"github.com/siyuan-note/siyuan/kernel/util"
@@ -74,6 +75,98 @@ func TestWebSocketDesktopSessionAuthentication(t *testing.T) {
 	}
 }
 
+func TestWebSocketClosesExpiredAccessSessions(t *testing.T) {
+	oldStore, oldWorkspace, oldConfDir := sessionStore, util.WorkspaceDir, util.ConfDir
+	t.Cleanup(func() { sessionStore, util.WorkspaceDir, util.ConfDir = oldStore, oldWorkspace, oldConfDir })
+	sessionStore = cookie.NewStore([]byte("websocket-rotation-test-key"))
+	util.WorkspaceDir, util.ConfDir = "rotation-test", t.TempDir()
+	srv := newWebSocketTestServer(t)
+	model.Conf.CookieKey = "websocket-rotation-config-key"
+	model.InitPublishAccounts()
+	model.Conf.Publish.Load().Auth.Accounts = []*conf.BasicAuthAccount{{Username: "rotation-reader", Password: "reader-pass"}}
+	model.InitPublishAccounts()
+	account := model.GetBasicAuthAccount("rotation-reader")
+	if account == nil || account.Token == "" {
+		t.Fatal("expected a publish-reader session")
+	}
+	publish := dialWebSocket(t, srv, "publish-during-rotation", http.Header{
+		model.XAuthTokenKey: []string{account.Token},
+	})
+	waitWebSocketSession(t, publish, "publish-during-rotation")
+
+	requireClosed := func(conn *websocket.Conn) {
+		t.Helper()
+		if err := conn.SetReadDeadline(time.Now().Add(3 * time.Second)); err != nil {
+			t.Fatal(err)
+		}
+		_, _, err := conn.ReadMessage()
+		if !websocket.IsCloseError(err, websocket.ClosePolicyViolation) {
+			t.Fatalf("expected the server to close an expired session: %v", err)
+		}
+	}
+	cookieForCurrentCode := func() *http.Cookie {
+		t.Helper()
+		app := gin.New()
+		app.Use(ginSessions.Sessions(util.SessionCookieName, sessionStore))
+		app.GET("/fixture", func(c *gin.Context) {
+			state := util.GetSession(c)
+			model.SetAccessCodeSession(util.GetWorkspaceSession(state), model.CurrentAccessAuthCode())
+			if err := state.Save(c); err != nil {
+				t.Fatal(err)
+			}
+		})
+		recorder := httptest.NewRecorder()
+		app.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/fixture", nil))
+		cookies := recorder.Result().Cookies()
+		if len(cookies) != 1 {
+			t.Fatal("expected a test session cookie")
+		}
+		return cookies[0]
+	}
+	decodeHeader := func(cookie *http.Cookie) http.Header {
+		return http.Header{"Cookie": []string{cookie.Name + "=" + cookie.Value}}
+	}
+
+	local := dialWebSocket(t, srv, "local-before-password", nil)
+	waitWebSocketSession(t, local, "local-before-password")
+	model.UpdateAccessAuthCode("first-password")
+	requireClosed(local)
+
+	first := dialWebSocket(t, srv, "first-password", decodeHeader(cookieForCurrentCode()))
+	waitWebSocketSession(t, first, "first-password")
+	model.UpdateAccessAuthCode("second-password")
+	requireClosed(first)
+
+	currentCookie := cookieForCurrentCode()
+	current := dialWebSocket(t, srv, "second-password", decodeHeader(currentCookie))
+	waitWebSocketSession(t, current, "second-password")
+	model.UpdateAccessAuthCode("second-password")
+	waitWebSocketSession(t, current, "second-password")
+
+	app := gin.New()
+	app.Use(ginSessions.Sessions(util.SessionCookieName, sessionStore))
+	app.POST("/logout", func(c *gin.Context) {
+		c.JSON(http.StatusOK, model.LogoutAuth(c, apicontract.EmptyRequest{}))
+	})
+	request := httptest.NewRequest(http.MethodPost, "/logout", nil)
+	request.AddCookie(currentCookie)
+	app.ServeHTTP(httptest.NewRecorder(), request)
+	for {
+		var event util.Result
+		err := current.ReadJSON(&event)
+		if err != nil {
+			if !websocket.IsCloseError(err, websocket.ClosePolicyViolation) {
+				t.Fatalf("expected the server to close the logged-out session: %v", err)
+			}
+			break
+		}
+		if event.Cmd != "logoutAuth" {
+			t.Fatalf("unexpected logout event: %#v", event)
+		}
+	}
+	waitWebSocketSession(t, publish, "publish-during-rotation")
+}
+
 func TestWebSocketRejectsMalformedMessages(t *testing.T) {
 	server := melody.New()
 	defer server.Close()
@@ -125,6 +218,31 @@ func TestWebSocketRejectsMalformedMessages(t *testing.T) {
 }
 
 // newWebSocketTestServer 启动真实的 /ws 接入处理器，用于认证与来源放行策略测试。
+func TestAuthPageWebSocketKeepsAliveWithoutApplicationMessages(t *testing.T) {
+	srv := newWebSocketTestServer(t)
+	url := "ws" + strings.TrimPrefix(srv.URL, "http") + "/ws?app=siyuan-test&id=auth&type=auth"
+	connection, _, err := websocket.DefaultDialer.Dial(url, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer connection.Close()
+	if err = connection.SetReadDeadline(time.Now().Add(5 * time.Second)); err != nil {
+		t.Fatal(err)
+	}
+
+	var pong string
+	connection.SetPongHandler(func(data string) error {
+		pong = data
+		return connection.WriteMessage(websocket.TextMessage, []byte("hello"))
+	})
+	if err = connection.WriteControl(websocket.PingMessage, []byte("keepalive"), time.Now().Add(time.Second)); err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err = connection.ReadMessage(); !websocket.IsCloseError(err, websocket.CloseMessageTooBig) || pong != "keepalive" {
+		t.Fatalf("expected pong and application message rejection, pong %q, error %v", pong, err)
+	}
+}
+
 func newWebSocketTestServer(t *testing.T) *httptest.Server {
 	t.Helper()
 
@@ -138,6 +256,7 @@ func newWebSocketTestServer(t *testing.T) *httptest.Server {
 	gin.SetMode(gin.ReleaseMode)
 	engine := gin.New()
 	serveWebSocket(engine)
+	t.Cleanup(func() { util.AuthWebSocketServer.Close() })
 	srv := httptest.NewServer(engine)
 	t.Cleanup(srv.Close)
 	return srv

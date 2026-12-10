@@ -6,7 +6,7 @@
 		"id": "20201004184819-nj8ibyg",
 		"title": "在浏览器上使用",
 		"type": "doc",
-		"updated": "20261117222105"
+		"updated": "20261128145745"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104090909-6pyfjgx",
-				"updated": "20261024161816"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -23,6 +23,21 @@
 					"Data": "浏览器用法"
 				}
 			]
+		},
+		{
+			"ID": "20261128145745-arqmkop",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145745-arqmkop",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在本机浏览器打开"
+				}
+			],
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20221025092410-jsrv6gc",
@@ -84,11 +99,141 @@
 			]
 		},
 		{
+			"ID": "20261128145745-76qtf8s",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145745-76qtf8s",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "登录后应看到该内核工作空间中的笔记本和文档。浏览器使用的是同一份服务器数据；关闭网页不会替你关闭内核，继续访问时需要内核保持运行。"
+				}
+			]
+		},
+		{
+			"ID": "20210104090909-9x9sqe8",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20210104090909-9x9sqe8",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeHeadingC8hMarker",
+					"Data": "### "
+				},
+				{
+					"Type": "NodeText",
+					"Data": "锁屏密码"
+				}
+			]
+		},
+		{
+			"ID": "20210104090909-20f2hvi",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20210104090909-20f2hvi",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "鉴权"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "登录与令牌"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "锁屏密码"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中配置锁屏密码。留空表示不启用密码登录；正常的非本地访问仍需要密码或有效的 OIDC 配置。请先完成鉴权配置，再将内核开放给其他设备。更换锁屏密码会断开仍依赖旧密码的连接。锁屏或退出登录会使当前登录会话失效，同一会话的其他窗口也需要重新登录。"
+				}
+			]
+		},
+		{
+			"ID": "20261117222105-dfzwve3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261117222105-dfzwve3",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "桌面端的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "跟随系统锁屏"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 仅支持 Windows 和 macOS。Linux 请在锁定系统前，通过工作空间菜单中的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "锁屏"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 手动锁定思源。"
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-1p9h7ho",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145745-1p9h7ho",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在同一局域网的另一台设备打开"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
 			"ID": "20221025092746-xsahzmh",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20221025092746-xsahzmh",
-				"updated": "20261016112115"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -149,9 +294,24 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 替换为内核所在电脑的局域网 IP，保留显示的端口，并在防火墙中允许该端口。公网访问可采用以下部署方式："
+					"Data": " 替换为内核所在电脑的局域网 IP，保留显示的端口，并在防火墙中允许该端口。"
 				}
 			]
+		},
+		{
+			"ID": "20261128145745-k3z27k5",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145745-k3z27k5",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "公网部署与桌面客户端"
+				}
+			],
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20210104090909-dcl5tif",
@@ -279,103 +439,71 @@
 			]
 		},
 		{
-			"ID": "20210104090909-9x9sqe8",
+			"ID": "20260804120001-oidclog",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
-				"id": "20210104090909-9x9sqe8",
-				"updated": "20261024161816"
+				"id": "20260804120001-oidclog",
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "### "
-				},
-				{
 					"Type": "NodeText",
-					"Data": "锁屏密码"
+					"Data": "OIDC 登录"
 				}
 			]
 		},
 		{
-			"ID": "20210104090909-20f2hvi",
+			"ID": "20260804190500-oidcrf1",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20210104090909-20f2hvi",
-				"updated": "20261016112115"
+				"id": "20260804190500-oidcrf1",
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
+					"Data": "有关提供商、回调地址、准入规则、多端登录、Docker 配置和排障的完整说明，请参阅 "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "设置"
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804190000-oidccn1",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "OIDC 登录"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "鉴权"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "登录与令牌"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "锁屏密码"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中配置锁屏密码。留空表示不启用密码登录；正常的非本地访问仍需要密码或有效的 OIDC 配置。请先完成鉴权配置，再将内核开放给其他设备。"
+					"Data": "。"
 				}
 			]
 		},
 		{
-			"ID": "20261117222105-dfzwve3",
-			"Type": "NodeParagraph",
+			"ID": "20261128145745-g6czqd3",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20261117222105-dfzwve3",
-				"updated": "20261117222105"
+				"id": "20261128145745-g6czqd3",
+				"updated": "20261128145745"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面端的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "跟随系统锁屏"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 仅支持 Windows 和 macOS。Linux 请在锁定系统前，通过工作空间菜单中的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "锁屏"
-				},
+					"Data": "参考：锁屏壁纸"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261022093855-9wxe3u5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022093855-9wxe3u5",
+				"updated": "20261128145920"
+			},
+			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": " 手动锁定思源。"
+					"Data": "壁纸保存在当前工作空间，不参与笔记同步，也不包含在设置导出中。登录前任何能够访问认证页的人都能看到这张图片，请勿选择含敏感信息的图片。"
 				}
 			]
 		},
@@ -453,60 +581,6 @@
 				{
 					"Type": "NodeText",
 					"Data": " 返回壁纸和时间，已输入的密码与验证码会保留。进入和返回均有简短过渡动画；系统开启减少动态效果时直接切换。"
-				}
-			]
-		},
-		{
-			"ID": "20261022093855-9wxe3u5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022093855-9wxe3u5",
-				"updated": "20261022093855"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "壁纸保存在当前工作空间，不参与笔记同步，也不包含在设置导出中。登录前任何能够访问认证页的人都能看到这张图片，请勿选择含敏感信息的图片。"
-				}
-			]
-		},
-		{
-			"ID": "20260804120001-oidclog",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260804120001-oidclog",
-				"updated": "20260804193000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "OIDC 登录"
-				}
-			]
-		},
-		{
-			"ID": "20260804190500-oidcrf1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804190500-oidcrf1",
-				"updated": "20260804193000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "有关提供商、回调地址、准入规则、多端登录、Docker 配置和排障的完整说明，请参阅 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260804190000-oidccn1",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "OIDC 登录"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
 				}
 			]
 		}

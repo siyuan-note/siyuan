@@ -6,7 +6,7 @@
 		"id": "20240517031052-mgoxs16",
 		"title": "發布服務",
 		"type": "doc",
-		"updated": "20261024163013"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -39,328 +39,61 @@
 			]
 		},
 		{
-			"ID": "20260315160433-v2hgbex",
+			"ID": "20260315160433-5d9dgnh",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20260315160433-v2hgbex",
-				"updated": "20261024163013"
+				"id": "20260315160433-5d9dgnh",
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "tag",
+					"TextMarkTextContent": "注意"
+				},
+				{
 					"Type": "NodeText",
-					"Data": "使用方式"
+					"Data": "​"
 				}
 			]
 		},
 		{
-			"ID": "20260315160433-ubgzvn4",
+			"ID": "20260315160433-012nc4v",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
-				"id": "20260315160433-ubgzvn4",
-				"updated": "20261024163013"
+				"id": "20260315160433-012nc4v",
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
-					"ID": "20260315160433-m3d3qdm",
+					"ID": "20260315160433-2rwnz89",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20260315160433-m3d3qdm",
-						"updated": "20261024163013"
+						"id": "20260315160433-2rwnz89",
+						"updated": "20261128154408"
 					},
 					"Children": [
 						{
-							"ID": "20260315160433-qzryic8",
+							"ID": "20260315160433-n3df8b8",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260315160433-qzryic8",
-								"updated": "20261024163013"
+								"id": "20260315160433-n3df8b8",
+								"updated": "20261128154110"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "開啟 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "設定"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "發布"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 進入發布服務的設定面板"
+									"Data": "啟用前先檢查下方的存取控制。沒有限制的一般筆記本預設公開；「隱藏」只是不列入目錄，持有連結仍可存取。加密筆記本即使已解鎖也不會發布"
 								}
 							]
 						}
 					]
-				},
-				{
-					"ID": "20260315160433-sfupo7m",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260315160433-sfupo7m",
-						"updated": "20260315160433"
-					},
-					"Children": [
-						{
-							"ID": "20260315160433-6mcva5h",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260315160433-6mcva5h",
-								"updated": "20260315160433"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "設定 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "服務連接埠號碼"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260315160433-f69yncp",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260315160433-f69yncp",
-						"updated": "20260918190000"
-					},
-					"Children": [
-						{
-							"ID": "20260315160433-u476kdm",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260315160433-u476kdm",
-								"updated": "20260918190000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "預設的連接埠號碼為 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "6808"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "。透過 Docker 部署並啟用發布服務時，除了伺服連接埠映射外，還需在建立容器的指令中加入 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "-p 6808:6808"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "。Docker 連接埠映射格式為主機連接埠:容器連接埠；若修改發布服務連接埠，應同步調整容器連接埠，存取時使用主機連接埠。請使用固定的發布服務連接埠，不要設定為 0"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260315160433-9ux3z9x",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260315160433-9ux3z9x",
-						"updated": "20260315160433"
-					},
-					"Children": [
-						{
-							"ID": "20260315160433-5yugsq3",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260315160433-5yugsq3",
-								"updated": "20260315160433"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "若連接埠號碼設定為 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "0"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 將使用隨機連接埠"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260315160433-ukwzxly",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260315160433-ukwzxly",
-						"updated": "20260315160433"
-					},
-					"Children": [
-						{
-							"ID": "20260315160433-4znycrz",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260315160433-4znycrz",
-								"updated": "20260315160433"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "開啟 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "發布服務"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 開關"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260315160433-twduxmc",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260315160433-twduxmc",
-						"updated": "20260426231912"
-					},
-					"Children": [
-						{
-							"ID": "20260315160433-w89wf5m",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260315160433-w89wf5m",
-								"updated": "20260613195449"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "開啟 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "服務 Basic 認證"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 開關並新增 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "認證帳戶"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​：將使用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "a",
-									"TextMarkAHref": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication#basic_authentication_scheme",
-									"TextMarkTextContent": "Basic 驗證方案"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "對訪客進行認證。訪客在瀏覽發佈內容前必須正確輸入 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "認證帳戶"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 中設定的使用者名稱與密碼"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261122110827-cbef6hb",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122110827-cbef6hb",
-				"updated": "20261122110827"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在發布頁面中，文件的字數和字元數只統計文件本身，查詢嵌入區塊中的內容不計入統計。"
-				}
-			]
-		},
-		{
-			"ID": "20261122115437-p0m3xvj",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122115437-p0m3xvj",
-				"updated": "20261122115437"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "發佈服務依存取權限提供反向連結與資料庫名稱。自訂表情目錄僅列出讀者有權存取的文件所引用的表情。"
 				}
 			]
 		},
@@ -370,7 +103,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613195451-38ecvdn",
-				"updated": "20261016191345"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -384,12 +117,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613195451-7vs8ufl",
-				"updated": "20260613195451"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可對筆記本和文件設定發佈時的訪問級別，實現細粒度的權限管理。訪問控制與 Basic 認證是兩套獨立機制：Basic 認證是全域鎖，開啟後所有訪問者都需輸入統一密碼；訪問控制按筆記本/文件粒度分別設定，可單獨或疊加使用。"
+					"Data": "若要讓整個發布站台共用一個入口密碼，請設定 Basic 驗證。若要決定訪客能查看哪些內容，請為筆記本或文件設定下列存取層級。兩者可以同時使用：訪客先通過站台驗證，再依筆記本與文件的規則存取。"
 				}
 			]
 		},
@@ -721,61 +454,357 @@
 			]
 		},
 		{
-			"ID": "20260315160433-5d9dgnh",
+			"ID": "20260315160433-v2hgbex",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20260315160433-5d9dgnh",
-				"updated": "20260315160433"
+				"id": "20260315160433-v2hgbex",
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
-				},
-				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": "使用方式"
 				}
 			]
 		},
 		{
-			"ID": "20260315160433-012nc4v",
+			"ID": "20260315160433-ubgzvn4",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
-				"id": "20260315160433-012nc4v",
-				"updated": "20260315160433"
+				"id": "20260315160433-ubgzvn4",
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
-					"ID": "20260315160433-2rwnz89",
+					"ID": "20260315160433-m3d3qdm",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20260315160433-2rwnz89",
+						"id": "20260315160433-m3d3qdm",
+						"updated": "20261024163013"
+					},
+					"Children": [
+						{
+							"ID": "20260315160433-qzryic8",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260315160433-qzryic8",
+								"updated": "20261024163013"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "開啟 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "設定"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "發布"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 進入發布服務的設定面板"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260315160433-sfupo7m",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260315160433-sfupo7m",
 						"updated": "20260315160433"
 					},
 					"Children": [
 						{
-							"ID": "20260315160433-n3df8b8",
+							"ID": "20260315160433-6mcva5h",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260315160433-n3df8b8",
+								"id": "20260315160433-6mcva5h",
 								"updated": "20260315160433"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "開啟發布服務後，訪客預設可取得整個工作空間的內容，請確保工作空間中不包含敏感資訊"
+									"Data": "設定 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "服務連接埠號碼"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​"
 								}
 							]
 						}
 					]
+				},
+				{
+					"ID": "20260315160433-f69yncp",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260315160433-f69yncp",
+						"updated": "20260918190000"
+					},
+					"Children": [
+						{
+							"ID": "20260315160433-u476kdm",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260315160433-u476kdm",
+								"updated": "20260918190000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "預設的連接埠號碼為 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "6808"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "。透過 Docker 部署並啟用發布服務時，除了伺服連接埠映射外，還需在建立容器的指令中加入 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "-p 6808:6808"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "。Docker 連接埠映射格式為主機連接埠:容器連接埠；若修改發布服務連接埠，應同步調整容器連接埠，存取時使用主機連接埠。請使用固定的發布服務連接埠，不要設定為 0"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260315160433-9ux3z9x",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260315160433-9ux3z9x",
+						"updated": "20260315160433"
+					},
+					"Children": [
+						{
+							"ID": "20260315160433-5yugsq3",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260315160433-5yugsq3",
+								"updated": "20260315160433"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "若連接埠號碼設定為 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "0"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​ 將使用隨機連接埠"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260315160433-twduxmc",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260315160433-twduxmc",
+						"updated": "20261128154408"
+					},
+					"Children": [
+						{
+							"ID": "20260315160433-w89wf5m",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260315160433-w89wf5m",
+								"updated": "20260613195449"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "開啟 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "服務 Basic 認證"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​ 開關並新增 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "認證帳戶"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​：將使用 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication#basic_authentication_scheme",
+									"TextMarkTextContent": "Basic 驗證方案"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "對訪客進行認證。訪客在瀏覽發佈內容前必須正確輸入 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "認證帳戶"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​ 中設定的使用者名稱與密碼"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260315160433-ukwzxly",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260315160433-ukwzxly",
+						"updated": "20260315160433"
+					},
+					"Children": [
+						{
+							"ID": "20260315160433-4znycrz",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260315160433-4znycrz",
+								"updated": "20260315160433"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "開啟 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "發布服務"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​ 開關"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-rzabjun",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128154110-rzabjun",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "啟用後，用另一瀏覽器工作階段以訪客身分開啟發布位址，確認預期文件可讀、受保護內容需要認證、禁止的內容無法存取，再分享位址。不要用已通過認證的工作階段代替這一步檢查。"
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-kftb012",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128154110-kftb012",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "參考：發布頁面的顯示與搜尋"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261122110827-cbef6hb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122110827-cbef6hb",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在發布頁面中，文件的字數和字元數只統計文件本身，查詢嵌入區塊中的內容不計入統計。"
+				}
+			]
+		},
+		{
+			"ID": "20261122115437-p0m3xvj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122115437-p0m3xvj",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "發佈服務依存取權限提供反向連結與資料庫名稱。自訂表情目錄僅列出讀者有權存取的文件所引用的表情。發佈文件、查詢嵌入和反向連結預覽會隱藏區塊備註和行級備註。反向連結和提及篩選僅比對讀者可見的內容。發佈文件、大綱、匯出預覽和搜尋會排除禁止發佈的區塊及受限標題下的內容。全文搜尋與區塊引用搜尋只比對可見文字，並排除區塊備註、行級備註和原始區塊屬性。發布讀者的全文搜尋、語意搜尋與區塊引用搜尋均排除資料庫區塊。即使啟用了匯出行級備註，讀者在匯出預覽中也只能看到加上標註的正文，無法看到備註內容。"
 				}
 			]
 		}

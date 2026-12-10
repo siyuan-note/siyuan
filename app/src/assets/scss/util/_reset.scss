@@ -115,7 +115,8 @@ body {
     :where(html[data-frontend="desktop-window"]) & {
       .fullscreen {
         & > .protyle-breadcrumb,
-        & > .block__icons {
+        & > .block__icons,
+        & > .card__v2-session-header {
           padding-right: calc(var(--b3-fullscreen-controls-width) + 8px);
         }
 
@@ -129,14 +130,16 @@ body {
   &.body--window {
     .fullscreen {
       & > .protyle-breadcrumb,
-      & > .block__icons {
+      & > .block__icons,
+      & > .card__v2-session-header {
         padding-right: 42px;
       }
     }
 
     &:not(.body--mac) .fullscreen {
       & > .protyle-breadcrumb,
-      & > .block__icons {
+      & > .block__icons,
+      & > .card__v2-session-header {
         padding-right: 168px;
       }
     }
@@ -148,6 +151,10 @@ body {
 
   &.body--fullscreen {
     --b3-toolbar-left-mac: 5px;
+  }
+
+  &.body--mac:not(.body--toolbar-hide) .fullscreen > .card__v2-session-header {
+    padding-left: var(--b3-toolbar-left-mac);
   }
 
   &.body--maximize,
@@ -163,7 +170,8 @@ body {
 
   &:not(.body--toolbar-hide):not(.body--window) {
     .fullscreen > .protyle-breadcrumb,
-    .fullscreen > .block__icons {
+    .fullscreen > .block__icons,
+    .fullscreen > .card__v2-session-header {
       min-height: var(--b3-ui-toolbar-height, 32px);
     }
   }
@@ -240,7 +248,8 @@ body {
     }
 
     .fullscreen > .protyle-breadcrumb,
-    .fullscreen > .block__icons {
+    .fullscreen > .block__icons,
+    .fullscreen > .card__v2-session-header {
       padding-left: var(--b3-toolbar-left-mac);
     }
 

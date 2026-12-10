@@ -6,7 +6,7 @@
 		"id": "20210721112159-9p645xm",
 		"title": "Storage",
 		"type": "doc",
-		"updated": "20261024163013"
+		"updated": "20261128154110"
 	},
 	"Children": [
 		{
@@ -166,7 +166,7 @@
 			"Properties": {
 				"id": "20210721112229-fp97j3c",
 				"title": "End-to-end Encryption",
-				"updated": "20220708103533"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -180,12 +180,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220703223157-9xwnaxy",
-				"updated": "20220703223157"
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Data synchronization is transmitted through end-to-end encryption, and the cloud does not store any plaintext data."
+					"Data": "Sync and backup data are encrypted locally before upload; the cloud does not store plaintext for these two categories. This does not apply to assets hosting for distribution to other platforms. Do not treat assets hosting as an encrypted backup."
 				}
 			]
 		},

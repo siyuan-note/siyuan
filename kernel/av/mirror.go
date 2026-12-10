@@ -83,6 +83,13 @@ func GetBlockRels() (ret map[string][]string) {
 	return
 }
 
+// GetBlockRelsInBox 只读取本次查询所用存储边界内的镜像索引。
+func GetBlockRelsInBox(boxID string) map[string][]string {
+	AttributeViewBlocksLock.Lock()
+	defer AttributeViewBlocksLock.Unlock()
+	return readMirrorBlocks(boxID)
+}
+
 // GetBlockRelsByAVIDs 读取指定属性视图的数据库块关系，读取失败时返回错误。
 func GetBlockRelsByAVIDs(avIDs []string) (ret map[string][]string, err error) {
 	AttributeViewBlocksLock.Lock()

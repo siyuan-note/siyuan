@@ -108,6 +108,17 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
     constrainedRoot.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape", bubbles: true}));
     equal(await constrained.result, {type: "cancel", reason: "escape"}); await tick();
 
+    const keyboard = open({value: "2024-02-03", min: "2024-02-01", max: "2024-02-10", step: "2"});
+    const press = (key: string, options: KeyboardEventInit = {}) => document.activeElement.dispatchEvent(
+        new KeyboardEvent("keydown", {key, bubbles: true, cancelable: true, ...options}));
+    press("ArrowRight"); press("Enter");
+    equal((document.activeElement as HTMLElement).dataset.date, "2024-02-04", "Unavailable day stays focused");
+    press("ArrowRight"); press("Enter", {isComposing: true}); press("Enter", {repeat: true});
+    equal(texts(current())[0].value, "2024-02-03", "IME and held Enter leave the draft untouched");
+    press("Enter");
+    equal(await keyboard.result, {type: "confirm", value: "2024-02-05", changed: true});
+    await tick();
+
     const stepped = open({value: "2024-02-03", min: "2024-02-01", max: "2024-02-10", step: "2"});
     const steppedRoot = current();
     document.activeElement.dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowRight", bubbles: true, cancelable: true}));
@@ -117,10 +128,11 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
     equal(texts(steppedRoot)[0].value, "2024-02-03", "unavailable day cannot be selected");
     document.activeElement.dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowRight", bubbles: true, cancelable: true}));
     equal((document.activeElement as HTMLElement).dataset.date, "2024-02-05");
-    const year = steppedRoot.querySelector<HTMLInputElement>(".date-picker__month-editor input");
+    const year = steppedRoot.querySelector<HTMLInputElement>(".date-picker__year");
     steppedRoot.querySelector<HTMLButtonElement>(".date-picker__month-toggle").click();
-    equal(document.activeElement, year, "Month heading opens the year editor");
+    equal((document.activeElement as HTMLButtonElement).dataset.month, "2", "The month heading focuses the current month");
     equal(steppedRoot.querySelector(".date-picker__month-toggle").getAttribute("aria-expanded"), "true");
+    year.focus();
     year.value = "2025";
     year.dispatchEvent(new KeyboardEvent("keydown", {key: "Enter", bubbles: true, cancelable: true}));
     ok(current() === steppedRoot, "year navigation must not accept the date");
@@ -128,13 +140,14 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
     ok(steppedRoot.querySelector('[data-date="2025-02-03"]'));
     equal(texts(steppedRoot)[0].value, "2024-02-03");
     steppedRoot.querySelector<HTMLButtonElement>(".date-picker__month-toggle").click();
+    year.focus();
     year.value = "2030";
     year.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape", bubbles: true, cancelable: true}));
     ok(current() === steppedRoot, "First Escape only exits month editing");
     equal(year.value, "2025", "Escape discards the uncommitted year draft");
     stepped.destroy(); await stepped.result; await tick();
     const future = open({type: "datetime-local", value: "", min: "2099-05-01 10:00"});
-    equal(current().querySelector<HTMLInputElement>(".date-picker__month-editor input").value, "2099");
+    equal(current().querySelector<HTMLInputElement>(".date-picker__year").value, "2099");
     click(current(), '[data-date="2099-05-01"]');
     equal(texts(current())[1].value, "10:00"); future.destroy(); await future.result; await tick();
 

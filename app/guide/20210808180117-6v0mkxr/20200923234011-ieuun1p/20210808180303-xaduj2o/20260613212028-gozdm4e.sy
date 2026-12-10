@@ -6,7 +6,7 @@
 		"id": "20260613212028-gozdm4e",
 		"title": "Content Statistics",
 		"type": "doc",
-		"updated": "20261016191345"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -239,12 +239,35 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613212037-l0gd4ec",
-				"updated": "20261016191345"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Stat Item Descriptions"
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-ko4xba6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201183337-ko4xba6",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On desktop, type and select "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "思源 PDF"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and look at the status bar. It counts 5 characters and 3 words. Each Chinese character counts as one word, the three letters in PDF form one word, and the space adds to neither count. Clear the selection to see the totals for the document again."
 				}
 			]
 		},
@@ -258,7 +281,7 @@
 			"Properties": {
 				"colgroup": "|",
 				"id": "20260613212037-u0vyr2d",
-				"updated": "20261016191345"
+				"updated": "20261128171300"
 			},
 			"Children": [
 				{
@@ -339,7 +362,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Each Chinese character counts as 1; each consecutive sequence of English letters counts as 1"
+									"Data": "Word count: each continuous ASCII run counts as one word; each non-ASCII character counts as one word. Whitespace separates runs"
 								}
 							]
 						}

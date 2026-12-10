@@ -13,6 +13,93 @@ const classList = () => {
         remove: (...names: string[]) => names.forEach(name => values.delete(name)), contains: (name: string) => values.has(name)};
 };
 
+test("document review uses its own title and keeps its document filter", () => {
+    const calls: unknown[][] = [];
+    const {openCardByScope} = loadModule<typeof import("./openCard")>("src/card/openCard.ts", {
+        require: () => ({
+            fetchPost: (_url: string, _data: unknown, callback: (response: unknown) => void) =>
+                callback({data: {state: "Active"}}),
+            openFlashcardV2ReviewSession: (...args: unknown[]) => calls.push(args),
+            flashcardV2LocationQuery: (field: string, value: string) => ({field, value}),
+        }),
+        window: {siyuan: {config: {}, languages: {riffCard: "Flashcards"}}},
+    });
+    const app = {} as Parameters<typeof openCardByScope>[0];
+    openCardByScope(app, "doc", "doc-id", "Some document");
+    openCardByScope(app, "notebook", "box-id", "Some notebook");
+    assert.deepEqual(JSON.parse(JSON.stringify(calls.map(call => call.slice(1)))), [
+        ["", "Some document", {reviewMode: "normal", query: {field: "rootID", value: "doc-id"}}],
+        ["", "Some notebook", {reviewMode: "normal", query: {field: "notebookID", value: "box-id"}}],
+    ]);
+});
+
+const globalReviewFixture = (migration = "Active") => {
+    const requests: string[] = [];
+    const reviews: string[] = [];
+    const dialogs: {element: {getAttribute: () => string; hasAttribute: () => boolean}}[] = [];
+    let deliverStatus: () => void;
+    const {openAllFlashcards, openCard} = loadModule<typeof import("./openCard")>("src/card/openCard.ts", {
+        require: () => ({
+            Constants: {DIALOG_OPENCARD: "review"},
+            fetchPost: (url: string, _data: unknown, callback: (response: unknown) => void) => {
+                requests.push(url);
+                if (url === "/api/flashcard/getMigrationStatus") {
+                    deliverStatus = () => callback({data: {state: migration}});
+                }
+            },
+            openFlashcardV2ReviewPicker: (_app: unknown, mode: string) => reviews.push(mode),
+        }),
+        window: {siyuan: {config: {}, dialogs}},
+    });
+    const app = {} as Parameters<typeof openCard>[0];
+    return {requests, reviews, dialogs, open: (picker?: boolean, openOnly?: boolean) => openCard(app, picker, openOnly),
+        openAll: (openOnly = false) => openAllFlashcards(app, openOnly), deliverStatus: () => deliverStatus()};
+};
+
+test("menu and global shortcut both start a new review through the preferred deck or all cards", () => {
+    for (const openOnly of [false, true]) {
+        const fixture = globalReviewFixture();
+        fixture.open(false, openOnly);
+        fixture.deliverStatus();
+        assert.deepEqual(fixture.reviews, ["preferredOrAll"]);
+        assert.deepEqual(fixture.requests, ["/api/flashcard/getMigrationStatus"]);
+    }
+});
+
+test("open-only review checks for a dialog before and after the migration lookup", () => {
+    const fixture = globalReviewFixture();
+    fixture.open(false, true);
+    fixture.dialogs.push({element: {getAttribute: () => "review", hasAttribute: () => false}});
+    fixture.deliverStatus();
+    fixture.open(false, true);
+    assert.deepEqual(fixture.requests, ["/api/flashcard/getMigrationStatus"]);
+    assert.deepEqual(fixture.reviews, []);
+});
+
+test("explicit review of all cards bypasses the preferred deck and works before migration", () => {
+    const active = globalReviewFixture();
+    active.openAll(true);
+    active.deliverStatus();
+    assert.deepEqual(active.reviews, ["all"]);
+    const legacy = globalReviewFixture("Legacy");
+    legacy.openAll();
+    legacy.deliverStatus();
+    assert.deepEqual(legacy.requests, ["/api/flashcard/getMigrationStatus", "/api/riff/getRiffDueCards"]);
+    assert.deepEqual(legacy.reviews, []);
+});
+
+test("the toolbar picker and legacy review use their respective entry points", () => {
+    const picker = globalReviewFixture();
+    picker.open(true);
+    picker.deliverStatus();
+    assert.deepEqual(picker.reviews, ["preferredOrChoose"]);
+    const legacy = globalReviewFixture("Legacy");
+    legacy.open();
+    legacy.deliverStatus();
+    assert.deepEqual(legacy.requests, ["/api/flashcard/getMigrationStatus", "/api/riff/getRiffDueCards"]);
+    assert.deepEqual(legacy.reviews, []);
+});
+
 test("flashcard review opens the mobile drawer at full height with a close guard", async () => {
     type DialogOptions = ConstructorParameters<typeof import("../dialog/adaptiveDialog").AdaptiveDialog>[0];
     let options: DialogOptions;
@@ -36,6 +123,7 @@ test("flashcard review opens the mobile drawer at full height with a close guard
 });
 
 const createReview = async () => {
+    let now = 100;
     const requests: Array<{url: string, payload: Record<string, unknown>, callback: (response: unknown) => void, resolve: () => void}> = [];
     const menuItems = new Map<string, IMenu>();
     const removals: Array<{resolve: () => void, reject: (error: Error) => void}> = [];
@@ -70,7 +158,7 @@ const createReview = async () => {
     const exports: Record<string, unknown> = {};
     runInNewContext(transpileModule(readFileSync(__dirname + "/openCard.ts", "utf8"), {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
-    }).outputText, {exports, require: (specifier: string) => {
+    }).outputText, {exports, performance: {now: () => now}, require: (specifier: string) => {
         if (specifier.endsWith("menuToggle")) return menuToggle;
         if (specifier === "./flashcardMode") return {...flashcardMode, hasFlashcardAnswer: () => true};
         if (specifier === "./fetchDueCards") return loadModule("src/card/fetchDueCards.ts", {
@@ -84,7 +172,7 @@ const createReview = async () => {
     await bind({app: {plugins: []} as unknown as Parameters<typeof bind>[0]["app"], element: element as unknown as Element,
         cardsData: {cards: [card]} as unknown as ICardData, cardType: "all"});
     const press = (detail: string) => click({detail, target: {}, preventDefault: () => {}, stopPropagation: () => {}});
-    return {requests, actions, press, menuItems, removals,
+    return {requests, actions, press, menuItems, removals, setTime: (value: number) => { now = value; },
         more: () => click({detail: 0, target: {type: "more", closest: (): null => null, setAttribute() {},
             getBoundingClientRect: () => ({})}, preventDefault: () => {}, stopPropagation: () => {}}),
         confirmDue: () => confirmDue("7", {element: {querySelector: () => ({})}}),
@@ -112,6 +200,19 @@ test("loading flashcards ignore reveal, rating, skip and previous keys before re
     assert.equal(h.requests.filter(request => request.url.endsWith("reviewRiffCard")).length, 0);
     h.press(" ");
     assert.equal(h.requests.filter(request => request.url.endsWith("reviewRiffCard")).length, 1);
+});
+
+test("legacy review submits elapsed time while skips submit zero", async () => {
+    const h = await createReview();
+    await h.complete();
+    h.setTime(1350);
+    h.press(" ");
+    h.press("3");
+    assert.equal(h.requests.at(-1).url, "/api/riff/reviewRiffCard");
+    assert.equal(h.requests.at(-1).payload.durationMS, 1250);
+    h.press("0");
+    assert.equal(h.requests.at(-1).url, "/api/riff/skipReviewRiffCard");
+    assert.equal(h.requests.at(-1).payload.durationMS, 0);
 });
 
 test("reset review synchronizes the rebuilt card ID before rating, skipping or setting due time", async () => {

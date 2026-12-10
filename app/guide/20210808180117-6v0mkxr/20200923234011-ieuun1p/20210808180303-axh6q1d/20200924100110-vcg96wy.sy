@@ -6,7 +6,7 @@
 		"id": "20200924100110-vcg96wy",
 		"title": "Icon",
 		"type": "doc",
-		"updated": "20261016202856"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230418095541-fpmceu9",
-				"updated": "20261016202856"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -29,12 +29,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230418095541-d6duesn",
-				"updated": "20230418095541"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Icon packs can be downloaded from the community marketplace or installed manually."
+					"Data": "An icon pack changes the symbols used in toolbars, panels, and menus. To change the colors or styling of the interface, see "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20200924095938-a9p5450",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Theme"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -44,7 +55,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230418095541-bsc11b6",
-				"updated": "20261016202856"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -144,6 +155,47 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-npu31ve",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128154110-npu31ve",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "After installation, choose the pack in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Appearance"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Icon"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and check that the toolbar icons have changed. Installation and selection are enough to use a pack; the creation steps below are developer reference."
 				}
 			]
 		},
@@ -367,16 +419,13 @@
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20210104091404-c14ff87"
+				"id": "20210104091404-c14ff87",
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
 					"Type": "NodeText",
-					"Data": "Development"
+					"Data": "Developer reference: create an icon pack"
 				}
 			]
 		},

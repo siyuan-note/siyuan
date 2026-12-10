@@ -8,6 +8,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"sort"
 	"sync/atomic"
 	"time"
 
@@ -23,6 +24,35 @@ import (
 var syncCheckoutRevision atomic.Int64
 
 var errSyncCheckoutBusy = errors.New("sync checkout write admission is busy")
+var errSyncCheckoutTimeout = errors.New("sync checkout preparing: window confirmation timed out")
+var errSyncCheckoutUnsaved = errors.New("sync checkout preparing: window could not save pending edits")
+
+// 仓库事件仅更新发起操作的任务，其他仓库的快照或资源下载仍使用各自的消息通道。
+func repoProgressContext(repo *dejavu.Repo, ctx map[string]any) map[string]any {
+	activeSyncCheckout.Lock()
+	defer activeSyncCheckout.Unlock()
+	if task := activeSyncCheckout.task; task != nil && task.repo == repo {
+		ctx["syncCheckoutTask"] = task
+	}
+	return ctx
+}
+
+func pushRepoProgress(ctx map[string]any, message string) {
+	if task, ok := ctx["syncCheckoutTask"].(*syncCheckoutTask); ok {
+		task.Lock()
+		if !task.indexing && task.phase != "done" && (task.message != message || task.progress.Path != "") {
+			task.progress = dejavu.CheckoutProgress{}
+			task.sentProgress = dejavu.CheckoutProgress{}
+			task.message = message
+			// 后台上传沿用解除编辑保护时的版本，窗口只需刷新一次已改动的文档。
+			if task.phase != "background" {
+				task.revision = syncCheckoutRevision.Add(1)
+			}
+		}
+		task.Unlock()
+	}
+	util.ContextPushMsg(ctx, message)
+}
 
 func (task *syncCheckoutTask) beginIndexing() {
 	task.Lock()
@@ -30,7 +60,7 @@ func (task *syncCheckoutTask) beginIndexing() {
 	task.indexing = true
 	task.message = Conf.Language(436)
 	task.revision = syncCheckoutRevision.Add(1)
-	task.broadcastLocked(0)
+	task.broadcastLocked(syncCheckoutProgressOnly)
 }
 
 func updateSyncCheckoutIndexMessage(message string) {
@@ -59,7 +89,7 @@ func GetSyncCheckout(appID, clientID string) apicontract.SyncCheckoutSnapshot {
 	if task := activeSyncCheckout.task; task != nil {
 		task.Lock()
 		defer task.Unlock()
-		state := task.snapshotLocked()
+		state := task.snapshotLocked(true)
 		result.Revision = state.Revision
 		for session, client := range task.clients {
 			app, _ := session.Get("app")
@@ -74,13 +104,16 @@ func GetSyncCheckout(appID, clientID string) apicontract.SyncCheckoutSnapshot {
 	return result
 }
 
-func (task *syncCheckoutTask) snapshotLocked() apicontract.SyncCheckoutState {
+func (task *syncCheckoutTask) snapshotLocked(includeRoots bool) apicontract.SyncCheckoutState {
 	state := apicontract.SyncCheckoutState{TaskID: task.id, Revision: task.revision, Phase: task.phase,
 		Blocking: task.phase != "background" && task.phase != "done", Canceling: task.canceling,
 		Current: task.progress.Written, Total: task.progress.Size, Message: task.message,
 		UpsertRootIDs: []string{}, RemoveRootIDs: []string{}}
 	if task.indexing {
 		state.Current, state.Total = 0, 0
+	}
+	if !includeRoots {
+		return state
 	}
 	roots := map[string]bool{}
 	if task.phase == "background" || task.phase == "done" {
@@ -199,18 +232,29 @@ func (task *syncCheckoutTask) prepareWriteProtection(deferForRecovery bool) erro
 		select {
 		case saved := <-task.confirmations:
 			if !saved {
-				return checkoutPrepareRetry()
+				return errSyncCheckoutUnsaved
 			}
 		case <-ctx.Done():
 			if task.ctx.Err() != nil {
 				return task.ctx.Err()
 			}
-			return checkoutPrepareRetry()
+			task.Lock()
+			var pending []string
+			for session, client := range task.clients {
+				if !client.confirmed {
+					app, _ := session.Get("app")
+					id, _ := session.Get("id")
+					pending = append(pending, fmt.Sprintf("app=%q id=%q", app, id))
+				}
+			}
+			task.Unlock()
+			sort.Strings(pending)
+			return fmt.Errorf("%w: %v", errSyncCheckoutTimeout, pending)
 		}
 	}
 	for _, current := range util.SessionsByType("main") {
 		if task.clients[current] == nil {
-			return checkoutPrepareRetry()
+			return errSyncCheckoutBusy
 		}
 	}
 	// 等待同步锁的写请求会持有读租约，不能反向等待；此次应用稍后重试。
@@ -231,10 +275,6 @@ func (task *syncCheckoutTask) prepareWriteProtection(deferForRecovery bool) erro
 	}
 	task.push()
 	return task.ctx.Err()
-}
-
-func checkoutPrepareRetry() error {
-	return fmt.Errorf("%w: %s", dejavu.ErrIndexFileChanged, util.I18nTerm(Conf.Lang, "settingsPendingSaveError"))
 }
 
 // completeApply 在后续上传开始前完成本批索引恢复，并允许前端刷新后继续编辑。
@@ -286,6 +326,8 @@ func (task *syncCheckoutTask) completeApply() {
 	}
 	task.phase, task.revision = "background", syncCheckoutRevision.Add(1)
 	task.indexing = false
+	task.progress, task.sentProgress = dejavu.CheckoutProgress{}, dejavu.CheckoutProgress{}
+	task.message = Conf.Language(81)
 	task.broadcastLocked(0)
 	task.Unlock()
 }

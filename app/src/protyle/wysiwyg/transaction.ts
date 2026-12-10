@@ -26,6 +26,7 @@ import {
     getTopAloneElement
 } from "./getBlock";
 import {Constants} from "../../constants";
+import {renderFlashcardV2Badge, restoreFlashcardV2Badges} from "../../card/flashcardV2Badge";
 import {CALLOUT_PRESETS, type ICalloutPreset} from "./calloutType";
 import {blockRender} from "../render/blockRender";
 import {renderBlockDirection, syncBlockDirection} from "../render/blockDirection";
@@ -210,12 +211,21 @@ const syncBlockAttrs = (element: Element, operation: Extract<IOperation, {action
     const hasStyle = Object.prototype.hasOwnProperty.call(attrs, "style");
     const hasMindmapView = Object.prototype.hasOwnProperty.call(attrs, Constants.CUSTOM_SY_LIST_MINDMAP);
     const hasMindmapMetadata = Object.prototype.hasOwnProperty.call(attrs, Constants.CUSTOM_SY_LIST_MINDMAP_DATA);
+    const tableAttrs = [Constants.CUSTOM_SY_TABLE_HEIGHT, Constants.CUSTOM_SY_TABLE_FIT_WIDTH]
+        .filter(name => Object.prototype.hasOwnProperty.call(attrs, name));
     const tabsAttrs = ["tabs-active-id", "tabs-position", "tabs-task"]
         .filter(name => Object.prototype.hasOwnProperty.call(attrs, name));
-    if (!hasFold && !hasStyle && !hasMindmapView && !hasMindmapMetadata && tabsAttrs.length === 0) {
+    if (!hasFold && !hasStyle && !hasMindmapView && !hasMindmapMetadata && tableAttrs.length === 0 && tabsAttrs.length === 0) {
         return;
     }
     element.querySelectorAll(`[data-node-id="${operation.id}"]`).forEach(item => {
+        tableAttrs.forEach(name => {
+            if (attrs[name]) {
+                item.setAttribute(name, attrs[name]);
+            } else {
+                item.removeAttribute(name);
+            }
+        });
         if (hasMindmapMetadata) {
             if (attrs[Constants.CUSTOM_SY_LIST_MINDMAP_DATA]) {
                 item.setAttribute(Constants.CUSTOM_SY_LIST_MINDMAP_DATA, attrs[Constants.CUSTOM_SY_LIST_MINDMAP_DATA]);
@@ -348,6 +358,7 @@ const promiseTransaction = (options: {
                     const replacementElement = item.nextElementSibling;
                     item.remove();
                     if (replacementElement) {
+                        restoreFlashcardV2Badges(item, [replacementElement]);
                         restoredSelectionModeElement = restoreBlockSelectionModeState(protyle.wysiwyg.element,
                             replacementElement, selectionModeState) || restoredSelectionModeElement;
                     }
@@ -890,10 +901,12 @@ const updateBlock = (updateElements: Element[], protyle: IProtyle, operation: Ex
             // 图标撤销后无法渲染
             protyle.lute.SpinBlockDOM(operation.data) : operation.data;
         const selectionModeState = captureBlockSelectionModeState(item);
-        disposeCustomBlocksInElement(item);
-        item.insertAdjacentHTML("afterend", getVisibleFoldHeadingHTML(data));
-        item = item.nextElementSibling;
-        item.previousElementSibling.remove();
+        const source = item;
+        disposeCustomBlocksInElement(source);
+        source.insertAdjacentHTML("afterend", getVisibleFoldHeadingHTML(data));
+        item = source.nextElementSibling;
+        source.remove();
+        restoreFlashcardV2Badges(source, [item], !isUndo);
         const restoredSelectionModeElement = restoreBlockSelectionModeState(protyle.wysiwyg.element, item,
             selectionModeState);
 
@@ -1181,6 +1194,7 @@ export const onTransaction = (protyle: IProtyle, operations: IOperation[], isUnd
                         protyle.title.element.removeAttribute(Constants.CUSTOM_RIFF_DECKS);
                     }
                     protyle.title.element.querySelector(".protyle-attr").innerHTML = nodeAttrHTML;
+                    renderFlashcardV2Badge(protyle.title.element);
                 }
                 protyle.wysiwyg.renderCustom(attrsResult);
                 if (data.new[Constants.CUSTOM_SY_FULLWIDTH] !== data.old[Constants.CUSTOM_SY_FULLWIDTH]) {
@@ -1259,6 +1273,7 @@ export const onTransaction = (protyle: IProtyle, operations: IOperation[], isUnd
                     nodeAttrHTML += refElement.outerHTML;
                 }
                 attrElement.innerHTML = nodeAttrHTML + Constants.ZWSP;
+                renderFlashcardV2Badge(item);
                 if (data.new["custom-heading-level"] !== data.old["custom-heading-level"] &&
                     item.getAttribute("data-type") === "NodeBlockQueryEmbed") {
                     renderEmbedHeadings(item);

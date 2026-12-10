@@ -9,7 +9,7 @@ import {hasClosestByAttribute, hasClosestByClassName, isInEmbedBlock} from "../.
 import {hideTooltip} from "../../dialog/tooltip";
 import {hideAllElements} from "../../protyle/ui/hideElements";
 import {dragOverScroll, stopScrollAnimation} from "./dragover";
-import {clearTabHoverSwitch} from "../../layout/tabDrag";
+import {clearTabHoverSwitch} from "../../util/tabHoverSwitch";
 import {setWebViewFocusable} from "../../mobile/util/mobileAppUtil";
 import {cancelManualTouch, initTouchDragBridge, isLastPointerMouse} from "../../util/touchDragBridge";
 import {isWindow} from "../../util/functions";
@@ -109,7 +109,8 @@ export const initWindowEvent = (app: App) => {
         }
         const isDocumentTab = event.dataTransfer.types.includes(Constants.SIYUAN_DROP_DOCUMENT_TAB);
         const tabBarElement = hasClosestByClassName(event.target, "layout-tab-bar");
-        if (!tabBarElement && event.dataTransfer.types.includes(Constants.SIYUAN_DROP_BLOCK)) {
+        if (!tabBarElement && event.dataTransfer.types.includes(Constants.SIYUAN_DROP_BLOCK) &&
+            !hasClosestByClassName(event.target, "tabs-list")) {
             clearTabHoverSwitch();
         }
         if (event.dataTransfer.types.includes(Constants.SIYUAN_DROP_TAB) && (!isDocumentTab || tabBarElement)) {
@@ -200,8 +201,7 @@ export const initWindowEvent = (app: App) => {
         }
         let scrollElement;
         if (scrollTarget && scrollTarget.classList.contains("sy__file")) {
-            scrollElement = (event.target as Element).closest(".file-tree__pins-list") ||
-                scrollTarget.querySelector(".file-tree__items");
+            scrollElement = scrollTarget.querySelector("[data-file-tree-scroll]");
         } else if (scrollTarget && scrollTarget.classList.contains("protyle")) {
             scrollElement = scrollTarget.querySelector(".protyle-content");
         }

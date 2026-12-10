@@ -13,6 +13,7 @@ import {toggleDevTools} from "./devToolsDock";
 import type {
     BrowserWindow as ElectronBrowserWindow,
     MenuItemConstructorOptions,
+    WebFrameMain,
 } from "electron";
 import {Channel} from "../shared/channels";
 
@@ -59,15 +60,39 @@ const getFeedbackUrl = (lang: string): string => "zh-CN" === lang
     ? "https://ld246.com/article/1649901726096"
     : "https://liuyun.io/article/1686530886208";
 
-const withHotkey = (hotkey?: string,
-    overrideRoleDefault = false): {accelerator?: string; registerAccelerator?: boolean} => {
-    if (typeof hotkey !== "string" || !hotkey.length) {
-        // 空快捷键：自定义项不注册加速键；role 项需显式覆盖系统默认加速键
-        return overrideRoleDefault ? {accelerator: "", registerAccelerator: false} : {};
-    }
-    const acc = hotKey2Electron(hotkey);
-    return acc ? {accelerator: acc} : (overrideRoleDefault ? {accelerator: "", registerAccelerator: false} : {});
+const withHotkey = (hotkey?: string): {accelerator?: string} => {
+    const accelerator = typeof hotkey === "string" && hotKey2Electron(hotkey);
+    return accelerator ? {accelerator} : {};
 };
+
+const editorHistoryFrames = new WeakSet<WebFrameMain>();
+
+const setAppMenuHistorySupport = (frame: WebFrameMain, supported: boolean): void => {
+    if (supported) {
+        editorHistoryFrames.add(frame);
+    } else {
+        editorHistoryFrames.delete(frame);
+    }
+};
+
+const historyMenuItem = (action: "undo" | "redo", label: string, hotkey?: string): MenuItemConstructorOptions => ({
+    label,
+    ...withHotkey(hotkey),
+    click: (_item, window) => {
+        const contents = electron.webContents.getFocusedWebContents() ??
+            (window instanceof electron.BrowserWindow && !window.isDestroyed() ? window.webContents : undefined);
+        if (!contents || contents.isDestroyed()) {
+            return;
+        }
+        // 未声明支持的窗口或框架（包括较旧的远程前端）仍使用原生编辑历史。
+        const frame = contents.mainFrame;
+        if (editorHistoryFrames.has(frame) && (!contents.focusedFrame || contents.focusedFrame === frame)) {
+            contents.send(Channel.SIYUAN_EVENT, action);
+        } else {
+            contents[action]();
+        }
+    },
+});
 
 // Windows 的菜单栏不可见，但菜单项快捷键仍然生效，这里改用自定义菜单项把开发者工具停在底部。
 const getDevToolsMenuItem = (label: string, platform: NodeJS.Platform): MenuItemConstructorOptions => {
@@ -119,8 +144,8 @@ const buildMacAppMenuTemplate = (sync: AppMenuSync, languages: MenuLanguages,
     role: "editMenu",
     label: languages.edit || "Edit",
     submenu: [
-        {role: "undo", label: languages.undo || "Undo", ...withHotkey(sync.hotkey.undo, true)},
-        {role: "redo", label: languages.redo || "Redo", ...withHotkey(sync.hotkey.redo, true)},
+        historyMenuItem("undo", languages.undo || "Undo", sync.hotkey.undo),
+        historyMenuItem("redo", languages.redo || "Redo", sync.hotkey.redo),
         {type: "separator"},
         {role: "cut", label: languages.cut || "Cut"},
         {role: "copy", label: languages.copy || "Copy"},
@@ -275,4 +300,5 @@ export {
     resolveStartupMenuLanguage,
     setStartupApplicationMenu,
     applyMacAppMenu,
+    setAppMenuHistorySupport,
 };

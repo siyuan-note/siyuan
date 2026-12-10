@@ -7,7 +7,7 @@
 		"id": "20240530101000-to5uvpi",
 		"title": "PDF 注釈",
 		"type": "doc",
-		"updated": "20261027103930"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614112611-ydoehak",
-				"updated": "20261027103930"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -30,26 +30,162 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614112611-0wtch1l",
-				"updated": "20260614112611"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源はPDFファイルのプレビューと注釈をサポートしています。PDF内のテキストや領域にマークを付け、注釈参照をドキュメントにコピーすることで、文献読書とノート作成の双方向連携を実現します。"
+					"Data": "PDF を読みながら文章にハイライトを付けたり、図を範囲指定したりできます。注釈への参照を読書ノートに貼り付けておくと、後からクリックして PDF の該当箇所に戻れます。"
 				}
 			]
 		},
 		{
-			"ID": "20261027103930-tbpnc0f",
-			"Type": "NodeParagraph",
+			"ID": "20261201183337-vdat2ys",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20261027103930-tbpnc0f",
-				"updated": "20261027103930"
+				"id": "20261201183337-vdat2ys",
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "同じ PDF を複数のビューアーで開いている場合、異なる注釈への変更は保存時に統合されます。同じ注釈が別のビューアーですでに変更または削除されていると、古い状態に基づく保存は拒否され、PDF を開き直すよう表示されます。必要な未保存の変更を確認してコピーしてから、PDF を開き直して最新の注釈を読み込み、編集を続けてください。"
+					"Data": "PDF の一文をノートで引用する"
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-7h1n9bn",
+			"Type": "NodeList",
+			"ListData": {
+				"Typ": 1,
+				"Delimiter": 46,
+				"Start": 1
+			},
+			"Properties": {
+				"id": "20261201183337-7h1n9bn",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"ID": "20261201183337-0b5jryd",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Num": 1,
+						"Marker": "MS4="
+					},
+					"Properties": {
+						"id": "20261201183337-0b5jryd",
+						"updated": "20261201183337"
+					},
+					"Children": [
+						{
+							"ID": "20261201183337-3vmdv38",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201183337-3vmdv38",
+								"updated": "20261201183337"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "思源の文書に添付した PDF を開きます"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261201183337-olqeqtt",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Num": 2,
+						"Marker": "Mi4="
+					},
+					"Properties": {
+						"id": "20261201183337-olqeqtt",
+						"updated": "20261201183337"
+					},
+					"Children": [
+						{
+							"ID": "20261201183337-0jki97k",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201183337-0jki97k",
+								"updated": "20261201183337"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "一文を選び、表示されたツールバーで色を選びます。選んだ文に色が付き、注釈への参照がコピーされます"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261201183337-e26qzry",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Num": 3,
+						"Marker": "My4="
+					},
+					"Properties": {
+						"id": "20261201183337-e26qzry",
+						"updated": "20261201183337"
+					},
+					"Children": [
+						{
+							"ID": "20261201183337-0yg9c7x",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201183337-0yg9c7x",
+								"updated": "20261201183337"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "読書ノートに切り替え、引用したい位置に貼り付けます"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261201183337-2xfkbwe",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Num": 4,
+						"Marker": "NC4="
+					},
+					"Properties": {
+						"id": "20261201183337-2xfkbwe",
+						"updated": "20261201183337"
+					},
+					"Children": [
+						{
+							"ID": "20261201183337-r2a4sn2",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201183337-r2a4sn2",
+								"updated": "20261201183337"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "貼り付けた参照を押し、PDF が元の文に戻って該当箇所が強調表示されることを確認します"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -59,7 +195,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614112611-gzxk32l",
-				"updated": "20260614112611"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -144,7 +280,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614112611-0hlnngu",
-				"updated": "20260614112611"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -158,12 +294,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614112611-fnnkdp6",
-				"updated": "20260614112611"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "PDFプレビューでテキストや領域に注釈を付け、注釈参照をドキュメントにコピーして、読書とノート作成をシームレスに連携できます。"
+					"Data": "選択できる文字にはハイライトを付けられます。図表やスキャンしたページなど、文字を選択できない箇所には範囲注釈を使います。"
 				}
 			]
 		},
@@ -493,7 +629,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614112611-mwv5999",
-				"updated": "20260614112612"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -646,6 +782,35 @@
 				{
 					"Type": "NodeText",
 					"Data": "ドキュメント内の注釈参照のアンカーテキストは編集可能で、右クリックで表示テキストの変更やプレーンテキストへの変換が可能です。"
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-bnpcqs7",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261201183337-bnpcqs7",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "PDF を開き直すよう求められたら？"
+				}
+			]
+		},
+		{
+			"ID": "20261027103930-tbpnc0f",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261027103930-tbpnc0f",
+				"updated": "20261027103930"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "同じ PDF を複数のビューアーで開いている場合、異なる注釈への変更は保存時に統合されます。同じ注釈が別のビューアーですでに変更または削除されていると、古い状態に基づく保存は拒否され、PDF を開き直すよう表示されます。必要な未保存の変更を確認してコピーしてから、PDF を開き直して最新の注釈を読み込み、編集を続けてください。"
 				}
 			]
 		},

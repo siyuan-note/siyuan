@@ -447,7 +447,7 @@ func syncAdmission(boot, exit, byHand bool) (bool, string) {
 	if util.IsExiting.Load() {
 		return false, ""
 	}
-	if !boot && !exit && !byHand && bootSyncScheduled.Load() {
+	if !boot && !exit && !byHand && (bootSyncScheduled.Load() || time.Now().UnixMilli() < syncCheckoutRetryAt.Load()) {
 		return false, ""
 	}
 	confSyncReadSnapshot := Conf.LoadSync()
@@ -801,7 +801,11 @@ func validateSyncLocal(local *conf.Local) error {
 	return nil
 }
 
-func SetSyncProviderWebDAV(webdav *conf.WebDAV) (err error) {
+func SetSyncProviderWebDAV(webdav *conf.WebDAV) error {
+	return SetSyncProviderWebDAVWithDirectory(webdav, nil)
+}
+
+func SetSyncProviderWebDAVWithDirectory(webdav *conf.WebDAV, cloudName *string) (err error) {
 	release := lockAssetSourceChange()
 	defer release()
 	if err = validateSyncWebDAV(webdav); err != nil {
@@ -821,8 +825,18 @@ func SetSyncProviderWebDAV(webdav *conf.WebDAV) (err error) {
 	webdav.Password = strings.TrimSpace(webdav.Password)
 	webdav.Timeout = util.NormalizeTimeout(webdav.Timeout)
 	webdav.ConcurrentReqs = util.NormalizeConcurrentReqs(webdav.ConcurrentReqs, conf.ProviderWebDAV)
-	if Conf.Sync.Load().Provider == conf.ProviderWebDAV && (Conf.Sync.Load().WebDAV == nil ||
-		Conf.Sync.Load().WebDAV.Endpoint != webdav.Endpoint || Conf.Sync.Load().WebDAV.Username != webdav.Username) {
+	old := Conf.Sync.Load()
+	if cloudName != nil {
+		if old.Provider != conf.ProviderWebDAV {
+			return errors.New(Conf.Language(131))
+		}
+		if !cloud.IsValidCloudDirName(*cloudName) {
+			return errors.New(Conf.Language(37))
+		}
+	}
+	if old.Provider == conf.ProviderWebDAV && (old.WebDAV == nil ||
+		old.WebDAV.Endpoint != webdav.Endpoint || old.WebDAV.Username != webdav.Username ||
+		(cloudName != nil && old.CloudName != *cloudName)) {
 		if err = requireCompleteAssetDownloads(); err != nil {
 			return
 		}
@@ -831,7 +845,12 @@ func SetSyncProviderWebDAV(webdav *conf.WebDAV) (err error) {
 		}
 	}
 
-	UpdateSyncConf(func(s *conf.Sync) { s.WebDAV = webdav })
+	UpdateSyncConf(func(s *conf.Sync) {
+		s.WebDAV = webdav
+		if cloudName != nil {
+			s.CloudName = *cloudName
+		}
+	})
 	refreshLANSyncManager()
 	return
 }
@@ -1018,10 +1037,16 @@ func formatRepoErrorMsg(err error) string {
 		}
 	} else if errors.Is(err, dejavu.ErrCloudLocked) {
 		msg = Conf.Language(189)
+	} else if errors.Is(err, dejavu.ErrCloudSyncChanged) {
+		msg = Conf.Language(478)
 	} else if errors.Is(err, dejavu.ErrRepoFatal) {
 		msg = Conf.Language(23)
 	} else if errors.Is(err, errSyncCheckoutBusy) {
 		msg = Conf.Language(239)
+	} else if errors.Is(err, errSyncCheckoutTimeout) {
+		msg = Conf.Language(479)
+	} else if errors.Is(err, errSyncCheckoutUnsaved) {
+		msg = util.I18nTerm(Conf.Lang, "settingsPendingSaveError")
 	} else if errors.Is(err, dejavu.ErrIndexFileChanged) {
 		// 同步索引期间工作空间文件被修改，明确提示用户稍后重试 https://ld246.com/article/1789052153692
 		msg = Conf.Language(384)

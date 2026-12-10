@@ -67,7 +67,11 @@ func (tx *Transaction) prepareAttributeViewItemRemoval(op *Operation) error {
 		}
 		return tx.replayAttributeViewItemConfiguration(op.attributeViewItems, false)
 	}
+	cascade, _ := op.Context["cascadeSubItems"].(bool)
 	if tx.isReplay || !tx.fromAPI || len(tx.UndoOperations) == 0 {
+		if cascade {
+			return errors.New("database subtree removal requires an undoable transaction")
+		}
 		return nil
 	}
 	current, err := avParseView(op.AvID, op.BlockID)
@@ -100,7 +104,6 @@ func (tx *Transaction) prepareAttributeViewItemRemoval(op *Operation) error {
 	// 合并同一批删除的逆操作，先恢复所有主键，再恢复条目间关联。
 	matched := map[*Operation]bool{}
 	var inverse *Operation
-	var srcs []map[string]any
 	inverseByID := map[string][]*Operation{}
 	for _, undo := range tx.UndoOperations {
 		if undo.Action != "insertAttrViewBlock" || undo.AvID != op.AvID || len(undo.Srcs) != 1 {
@@ -126,6 +129,9 @@ func (tx *Transaction) prepareAttributeViewItemRemoval(op *Operation) error {
 			}
 		}
 		if match == nil {
+			if cascade && current.HasSubItems() {
+				return errors.New("database subtree removal requires undo for the selected entries")
+			}
 			return nil
 		}
 		matched[match] = true
@@ -135,6 +141,28 @@ func (tx *Transaction) prepareAttributeViewItemRemoval(op *Operation) error {
 				state.BlockID = match.BlockID
 			}
 		}
+	}
+	var index *av.SubItemsIndex
+	if current.HasSubItems() {
+		index, err = current.BuildSubItemsIndex()
+		if err != nil {
+			return err
+		}
+		if cascade {
+			// 按完整父子关系扩展删除集合，折叠、筛选和分页不会影响撤销范围。
+			for i := 0; i < len(state.ItemIDs); i++ {
+				for _, child := range index.Children[state.ItemIDs[i]] {
+					if !selectedIDs[child] {
+						state.ItemIDs = append(state.ItemIDs, child)
+						selectedIDs[child] = true
+					}
+				}
+			}
+		}
+	}
+	srcs := make([]map[string]any, 0, len(state.ItemIDs))
+	for _, id := range state.ItemIDs {
+		primary := primaryValues[id]
 		src := map[string]any{"itemID": id, "id": id, "isDetached": primary.IsDetached}
 		if primary.Block != nil {
 			src["content"] = primary.Block.Content
@@ -171,25 +199,17 @@ func (tx *Transaction) prepareAttributeViewItemRemoval(op *Operation) error {
 	if err = json.Unmarshal(data, state); err != nil {
 		return err
 	}
-	if current.HasSubItems() {
-		index, indexErr := current.BuildSubItemsIndex()
-		if indexErr != nil {
-			return indexErr
-		}
+	if index != nil {
 		state.SubItemsParents, state.SubItemsPromoted = map[string]string{}, map[string]string{}
 		state.SubItemsRemovedOrders = map[string][]string{}
-		removed := map[string]bool{}
-		for _, id := range state.ItemIDs {
-			removed[id] = true
-		}
 		ancestors := map[string]string{}
 		for id, parent := range index.Parents {
-			if removed[id] {
+			if selectedIDs[id] {
 				continue
 			}
 			previous := parent
 			path := []string{}
-			for removed[parent] {
+			for selectedIDs[parent] {
 				if cached, ok := ancestors[parent]; ok {
 					parent = cached
 					break
@@ -205,7 +225,7 @@ func (tx *Transaction) prepareAttributeViewItemRemoval(op *Operation) error {
 			}
 		}
 		for key, order := range state.Orders {
-			state.SubItemsRemovedOrders[key] = index.OrderAfterRemoval(order, removed)
+			state.SubItemsRemovedOrders[key] = index.OrderAfterRemoval(order, selectedIDs)
 		}
 	}
 	if err = tx.prepareAttributeViewItemMutation(current, state); err != nil {
@@ -441,7 +461,10 @@ func (tx *Transaction) restoreAttributeViewItems(op *Operation) error {
 		return err
 	}
 	for _, kv := range state.Keys {
-		dest, _ := current.GetKeyValues(kv.Key.ID)
+		dest, lookupErr := current.GetKeyValues(kv.Key.ID)
+		if lookupErr != nil {
+			return lookupErr
+		}
 		for _, value := range kv.Values {
 			dest.Values = append(dest.Values, value.Clone())
 		}

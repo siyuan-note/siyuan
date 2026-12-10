@@ -6,7 +6,7 @@
 		"id": "20260614104715-xe51jlk",
 		"title": "ネットワークプロキシ",
 		"type": "doc",
-		"updated": "20261022120655"
+		"updated": "20261128160020"
 	},
 	"Children": [
 		{
@@ -44,7 +44,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614104730-7u2gg5k",
-				"updated": "20261022120655"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -105,7 +105,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260614104730-16ja8ya",
-				"updated": "20261022120655"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -131,62 +131,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "プロトコル：直接接続（プロキシ不使用）、システムプロキシを使用、HTTP、HTTPS、SOCKS5 から選択します。直接接続とシステムプロキシではホストとポートの入力は不要です"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261016112115-s6u6kl7",
-					"Type": "NodeListItem",
-					"Properties": {
-						"id": "20261016112115-s6u6kl7",
-						"updated": "20261022120655"
-					},
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Children": [
-						{
-							"ID": "20261016112115-ezc3mdr",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261016112115-ezc3mdr",
-								"updated": "20261022120655"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "システムモードは、対応する OS 設定またはカーネル起動時に継承したプロキシ環境変数を使用します。カーネルは Windows、Linux GNOME、Linux KDE、macOS の手動プロキシを読み取り、Linux と macOS では明示的なプロキシ環境変数を優先します。これらの読み取り処理は自動 PAC 設定に対応せず、Windows と macOS の自動検出にも対応しません。その他の OS では OS 設定を読み取らず、起動時のプロキシ環境を保持します"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261022120655-cbp7kzj",
-					"Type": "NodeListItem",
-					"Properties": {
-						"id": "20261022120655-cbp7kzj",
-						"updated": "20261022120655"
-					},
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Children": [
-						{
-							"ID": "20261022120655-td5nltm",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261022120655-td5nltm",
-								"updated": "20261022120655"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "macOS は手動の HTTP、HTTPS、SOCKS5 プロキシに対応しています。除外リストは NO_PROXY ルールに変換され、IP アドレス、CIDR 範囲（169.254/16 を含む）、ドメイン、*. で始まるドメインパターン、10.* などの IPv4 末尾のワイルドカードに対応しています。「単純なホスト名を除外」とその他のワイルドカードパターンには対応していないため、明示的な除外項目を使用してください。読み取りや変換に失敗すると、カーネルは警告を記録し、起動時のプロキシ環境を保持します。macOS のシステムプロキシを変更した後は、カーネルを再起動するか、別のプロキシモードに切り替えてからシステムモードに戻してください"
 								}
 							]
 						}
@@ -283,12 +227,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614104730-fwszfos",
-				"updated": "20260614104730"
+				"updated": "20261128160020"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "設定後に確認をクリックすると即座に反映され、再起動は不要です。"
+					"Data": "思源内でプロキシ設定を変更した場合は、確認すると再起動せずに適用されます。macOS のシステムプロキシを変更した場合は、以下の説明に従って再読み込みしてください。"
 				}
 			]
 		},
@@ -437,6 +381,88 @@
 								{
 									"Type": "NodeText",
 									"Data": "SiYuan が管理するプロキシクライアントを通したその他の通信。外部ブラウザ、プラグイン、stdio 子プロセスは独自のプロキシ設定を使用する場合があります"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261128160020-k57xhjn",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128160020-k57xhjn",
+				"updated": "20261128160020"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "リファレンス：システムプロキシの対応環境と再読み込み"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128160020-osj83ju",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20261128160020-osj83ju",
+				"updated": "20261128160020"
+			},
+			"Children": [
+				{
+					"ID": "20261016112115-s6u6kl7",
+					"Type": "NodeListItem",
+					"Properties": {
+						"id": "20261016112115-s6u6kl7",
+						"updated": "20261128160200"
+					},
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Children": [
+						{
+							"ID": "20261016112115-ezc3mdr",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261016112115-ezc3mdr",
+								"updated": "20261128160200"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "システムモードは、対応する OS 設定またはカーネル起動時に継承したプロキシ環境変数を使用します。カーネルは Windows、Linux GNOME、Linux KDE、macOS の手動プロキシを読み取り、Linux と macOS では明示的なプロキシ環境変数を優先します。これらの読み取り処理は自動 PAC 設定に対応せず、Windows と macOS の自動検出にも対応しません。その他の OS では OS 設定を読み取らず、起動時のプロキシ環境を保持します"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261022120655-cbp7kzj",
+					"Type": "NodeListItem",
+					"Properties": {
+						"id": "20261022120655-cbp7kzj",
+						"updated": "20261128160200"
+					},
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Children": [
+						{
+							"ID": "20261022120655-td5nltm",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261022120655-td5nltm",
+								"updated": "20261128160200"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "macOS は手動の HTTP、HTTPS、SOCKS5 プロキシに対応しています。除外リストは NO_PROXY ルールに変換され、IP アドレス、CIDR 範囲（169.254/16 を含む）、ドメイン、*. で始まるドメインパターン、10.* などの IPv4 末尾のワイルドカードに対応しています。「単純なホスト名を除外」とその他のワイルドカードパターンには対応していないため、明示的な除外項目を使用してください。読み取りや変換に失敗すると、カーネルは警告を記録し、起動時のプロキシ環境を保持します。macOS のシステムプロキシを変更した後は、カーネルを再起動するか、別のプロキシモードに切り替えてからシステムモードに戻してください"
 								}
 							]
 						}

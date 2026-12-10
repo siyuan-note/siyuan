@@ -7,7 +7,7 @@
 		"id": "20200813004551-gm0pbn1",
 		"title": "快捷键",
 		"type": "doc",
-		"updated": "20261112025427"
+		"updated": "20261205203940"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260928091747-w9nonqj",
-				"updated": "20261024161440"
+				"updated": "20261205203940"
 			},
 			"Children": [
 				{
@@ -30,12 +30,48 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024161440-mb672hv",
-				"updated": "20261024161440"
+				"updated": "20261205203940"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "下表列出默认快捷键；设置过自定义快捷键后，请以设置界面为准。斜线两侧分别表示 Windows/Linux 和 macOS 按键，移动端使用外接键盘时以支持的操作为准。"
+					"Data": "下表列出默认快捷键；设置过自定义快捷键后，请以设置界面为准。斜线两侧分别表示 Windows/Linux 和 macOS 按键，移动端使用外接键盘时以支持的操作为准。在 macOS 上，使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "编辑"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "撤销"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "编辑"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "重做"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可撤销或重做正文编辑器或当前输入框中的编辑。"
 				}
 			]
 		},
@@ -81,93 +117,17 @@
 			]
 		},
 		{
-			"ID": "20261015193140-2q8kvoa",
-			"Type": "NodeParagraph",
+			"ID": "20240112150737-e41yt1y",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20261015193140-2q8kvoa",
-				"updated": "20261015193140"
+				"id": "20240112150737-e41yt1y",
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "设置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "快捷键"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "编辑器"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "元素"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中为 Note、Tip、Important、Warning、Caution 五种提示块分别设置快捷键，默认均未绑定，移动端连接外接键盘后也可使用。行为参考引述块快捷键：转换当前块或选中的块，无法转换时插入空提示块。在提示块内，使用不同类型的快捷键会切换类型；使用相同类型的快捷键时，若仅有一个未折叠子块则取消提示块，若有多个子块或子块已折叠则在当前子块后插入空提示块。"
-				}
-			]
-		},
-		{
-			"ID": "20261011091952-vdfybuu",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261011091952-vdfybuu",
-				"updated": "20261011091952"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "设置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "快捷键"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "通用"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中设置「上一条数据库条目」和「下一条数据库条目」，可在当前预览中按来源视图的筛选和排序切换条目。默认未绑定快捷键，移动端连接外接键盘后也可使用。从数据库视图打开预览时可切换条目，到达首尾后不再继续切换。"
+					"Data": "通用"
 				}
 			]
 		},
@@ -218,21 +178,6 @@
 				{
 					"Type": "NodeText",
 					"Data": " 关闭弹窗。"
-				}
-			]
-		},
-		{
-			"ID": "20240112150737-e41yt1y",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20240112150737-e41yt1y",
-				"updated": "20261024163013"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "通用"
 				}
 			]
 		},
@@ -3598,12 +3543,68 @@
 			]
 		},
 		{
+			"ID": "20261128162543-knz29xu",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128162543-knz29xu",
+				"updated": "20261128162543"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "数据库条目导航"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261011091952-vdfybuu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261011091952-vdfybuu",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "快捷键"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "通用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中设置「上一条数据库条目」和「下一条数据库条目」，可在当前预览中按来源视图的筛选和排序切换条目。默认未绑定快捷键，移动端连接外接键盘后也可使用。从数据库视图打开预览时可切换条目，到达首尾后不再继续切换。"
+				}
+			]
+		},
+		{
 			"ID": "20210826183308-g4ck02v",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210826183308-g4ck02v",
-				"updated": "20261026142807"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -3673,6 +3674,69 @@
 				{
 					"Type": "NodeText",
 					"Data": "在桌面端文档树中，Home 和 End 分别选择已展开文档树的第一行和最后一行。按住 Shift 再按上、下方向键或 Home、End 可扩展选区，包括屏幕外的条目。定位文档时会自动加载目标所在位置。"
+				}
+			]
+		},
+		{
+			"ID": "20261110180000-673fb24",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261110180000-673fb24",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "普通重新打开文档默认恢复上次浏览位置。关闭 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "文档"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "恢复上次浏览位置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 后从文档开头打开。块链接、搜索结果、恢复页签和前进后退仍定位到指定位置。"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "如需为当前文档单独设置，请在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "文档打开位置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中选择「默认」（跟随全局设置）、「恢复上次浏览位置」或「从文档开头打开」。该偏好随文档同步，实际阅读位置仍由各客户端分别记录。"
 				}
 			]
 		},
@@ -4500,7 +4564,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201227133317-rkh4bji",
-				"updated": "20261024163013"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -5579,7 +5643,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "快速制卡"
+									"Data": "制卡"
 								}
 							]
 						},
@@ -6258,7 +6322,13 @@
 						},
 						{
 							"Type": "NodeTableCell",
-							"Data": "td"
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "聚焦块时直接正常复习该块及其子块，普通文档视图复习整篇"
+								}
+							]
 						}
 					]
 				},
@@ -12004,7 +12074,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20201227133317-n64nfza",
-				"updated": "20261024163013"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -12677,12 +12747,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260924173802-r3fq7uc",
-				"updated": "20261024163013"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "选中列表或一个或多个列表项后，使用上方的标题快捷键，也可以通过 "
+					"Data": "把列表项变成小标题时，先选中整个列表或需要转换的列表项，再按上表的标题快捷键。也可在桌面端或移动端选择 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -12709,7 +12779,21 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " （或其他标题级别），会移除所选列表项的项目符号或复选框，并将首块转换为独立标题。后续段落和子列表保持顺序，未选项仍保留为列表。选择整个列表时只处理直属列表项。要将首块转换为普通段落，请使用段落快捷键，或选择 "
+					"Data": "，或选择其他标题级别。所选项的第一个段落或标题会脱离列表成为独立标题，后续段落和子列表保持原有顺序。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-v5xibrh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-v5xibrh",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "要转成普通段落，使用段落快捷键或 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -12736,11 +12820,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，这也会移除已有标题格式。块 ID、数据库关联和字段值均会保留。首块既非段落也非标题的列表项会跳过。移动端使用同一块菜单。仅将光标放在段落或标题内时，快捷键只转换该块，不取消外围列表。"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "如需仅移除列表结构并保留标题等内容块类型，请选择 "
+					"Data": "。只想去掉列表符号、保留原有标题等格式时，选择 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -12767,7 +12847,21 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。可操作整个列表或选中的列表项，保留子列表、内容块 ID、数据库关联和字段值，移动端同样适用。"
+					"Data": "。这些操作会保留块 ID、数据库关联和字段值。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-vt9thpw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-vt9thpw",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "选中整个列表时，转换标题或段落只处理直属列表项，首块既非段落也非标题的项会跳过。仅将光标放在一段文字中使用快捷键，则只转换当前块，外层列表仍在。"
 				}
 			]
 		},
@@ -13226,7 +13320,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260921105011-hmrchvc",
-				"updated": "20261026090134"
+				"updated": "20261128035041"
 			},
 			"HeadingLevel": 3,
 			"Children": [
@@ -14226,7 +14320,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261020162345-u2w43bx",
-				"updated": "20261020162345"
+				"updated": "20261128035041"
 			},
 			"Children": [
 				{
@@ -14267,7 +14361,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 退出多选模式。复制和剪切包含选中节点的完整子树，父子同时选中时只复制一次；副本保留节点样式、分支内部的连接和完整概括。根节点不能剪切；剪贴板写入失败或仅支持纯文本时，原节点会保留。"
+					"Data": " 退出多选模式。复制和剪切包含选中节点的完整子树，父子同时选中时只复制一次；副本保留节点样式、分支内部的连接和完整概括。根节点不能剪切；剪贴板写入失败或仅支持纯文本时，原节点会保留。用鼠标从任一已选节点起拖，即可移动整组。拖到目标节点中间可成为其子节点，拖到上方或下方可成为同级节点。父子同时选中时只移动整个父分支一次，整批移动可一次撤销。"
 				}
 			]
 		},
@@ -14395,7 +14489,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20201227133317-xpgtzbg",
-				"updated": "20261024163013"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -14455,7 +14549,7 @@
 			"Properties": {
 				"colgroup": "|",
 				"id": "20201227133317-v7clw0j",
-				"updated": "20261024163013"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -15031,103 +15125,6 @@
 				},
 				{
 					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "将光标移动到上一个元素"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Tab"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧⇥"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "将光标移动到下一个元素"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Tab"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇥"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
 					"Children": [
 						{
 							"Type": "NodeTableCell",
@@ -15182,7 +15179,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "单元格普通内容：切换单元格；列表或代码：缩进或取消缩进"
+									"Data": "普通单元格内移到下一格或上一格；在列表或代码中增加或减少缩进"
 								}
 							]
 						},
@@ -15221,6 +15218,34 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-1cj8pzd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201172039-1cj8pzd",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128153026-cosvme9",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "编辑表格"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " · "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210104091228-1bq55o9",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "会议分工示例"
 				}
 			]
 		},
@@ -15521,12 +15546,62 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260128160714-suekyvu",
-				"updated": "20260811122156"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "提示块"
+				}
+			]
+		},
+		{
+			"ID": "20261015193140-2q8kvoa",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261015193140-2q8kvoa",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "可在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "快捷键"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "编辑器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "元素"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中为 Note、Tip、Important、Warning、Caution 五种提示块分别设置快捷键，默认均未绑定，移动端连接外接键盘后也可使用。行为参考引述块快捷键：转换当前块或选中的块，无法转换时插入空提示块。在提示块内，使用不同类型的快捷键会切换类型；使用相同类型的快捷键时，若仅有一个未折叠子块则取消提示块，若有多个子块或子块已折叠则在当前子块后插入空提示块。"
 				}
 			]
 		},
@@ -19993,7 +20068,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-c07964a",
-				"updated": "20261101145217"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -20342,69 +20417,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "。"
-				}
-			]
-		},
-		{
-			"ID": "20261110180000-673fb24",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261110180000-673fb24",
-				"updated": "20261110180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "普通重新打开文档默认恢复上次浏览位置。关闭 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "设置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "文档"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "恢复上次浏览位置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 后从文档开头打开。块链接、搜索结果、恢复页签和前进后退仍定位到指定位置。"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "如需为当前文档单独设置，请在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "文档打开位置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中选择「默认」（跟随全局设置）、「恢复上次浏览位置」或「从文档开头打开」。该偏好随文档同步，实际阅读位置仍由各客户端分别记录。"
 				}
 			]
 		}

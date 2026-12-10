@@ -631,7 +631,7 @@ func getAssetsDir(boxLocalPath, docDirLocalPath string) (assets string) {
 // 不轻信传入的 boxID（调用方可能未传，或 assetsDirPath 指向加密笔记本但 id 为空）。
 // 加密笔记本必须已解锁（DEK 在内存）才写入；加密但未解锁返回错误（fail-closed，避免明文落盘）。
 // 非加密笔记本按 reader 直接写（走 filelock.WriteFileByReader 原路径，保留锁语义）。
-func writeAssetFile(writePath string, src io.Reader, boxID, originalName string) (err error) {
+func writeAssetFile(writePath string, src io.ReadSeeker, boxID, originalName string) (err error) {
 	// 从 writePath 反查真实 boxID，与传入 boxID 交叉校验
 	pathBoxID := util.BoxIDFromDataPath(writePath)
 	// 传入 boxID 与路径 box 都非空但不一致：路径指向另一个 box，拒绝（防跨 box 写入）
@@ -654,16 +654,31 @@ func writeAssetFile(writePath string, src io.Reader, boxID, originalName string)
 			// 加密笔记本未解锁：拒绝写入，避免明文落盘（深度防御，见 issue #18034）
 			return dekErr
 		}
-		// 已解锁的加密 box：全读 → 加密 → 落盘
-		raw, readErr := io.ReadAll(src)
-		if readErr != nil {
-			return readErr
+		start, err := src.Seek(0, io.SeekCurrent)
+		if err != nil {
+			return err
 		}
-		enc, encErr := EncryptAsset(actualBoxID, filepath.Base(writePath), originalName, dek, raw)
-		if encErr != nil {
-			return encErr
+		end, err := src.Seek(0, io.SeekEnd)
+		if err != nil {
+			return err
 		}
-		return filelock.WriteFile(writePath, enc)
+		if end < start {
+			return errors.New("invalid asset size")
+		}
+		if _, err = src.Seek(start, io.SeekStart); err != nil {
+			return err
+		}
+		// 密文按块写入带锁的临时文件，完整写入后才替换目标。
+		reader, writer := io.Pipe()
+		done := make(chan struct{})
+		go func() {
+			defer close(done)
+			writer.CloseWithError(encryptAssetToWriter(writer, src, end-start, actualBoxID, filepath.Base(writePath), originalName, dek))
+		}()
+		err = filelock.WriteFileByReader(writePath, reader)
+		reader.CloseWithError(err)
+		<-done
+		return err
 	}
 	return filelock.WriteFileByReader(writePath, src)
 }

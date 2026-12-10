@@ -12,13 +12,14 @@ func RequiresAI(path string) bool {
 }
 
 type AIEditorChatRequest struct {
-	ModelID         string            `json:"modelId" api:"optional,nullable"`
-	ReasoningEffort *string           `json:"reasoningEffort" api:"optional,nullable"`
-	TaskID          string            `json:"taskID" api:"optional,nullable"`
-	IDs             []string          `json:"ids" api:"optional,nullable"`
-	Input           string            `json:"input" api:"optional,nullable"`
-	Action          string            `json:"action" api:"optional,nullable"`
-	History         []AIEditorMessage `json:"history" api:"optional,nullable"`
+	BuiltinRequestKey string            `json:"builtinRequestKey,omitempty" api:"optional"`
+	ModelID           string            `json:"modelId" api:"optional,nullable"`
+	ReasoningEffort   *string           `json:"reasoningEffort" api:"optional,nullable"`
+	TaskID            string            `json:"taskID" api:"optional,nullable"`
+	IDs               []string          `json:"ids" api:"optional,nullable"`
+	Input             string            `json:"input" api:"optional,nullable"`
+	Action            string            `json:"action" api:"optional,nullable"`
+	History           []AIEditorMessage `json:"history" api:"optional,nullable"`
 }
 
 type AIConfirmRequest struct {
@@ -38,9 +39,11 @@ type AIQuestionRequest struct {
 }
 
 type AITitleRequest struct {
-	Message  string `json:"message" api:"optional,nullable"`
-	Model    string `json:"model" api:"optional,nullable"`
-	Language string `json:"language" api:"optional,nullable"`
+	BuiltinSnapshotID string `json:"snapshotId,omitempty" api:"optional"`
+	BuiltinRequestKey string `json:"builtinRequestKey,omitempty" api:"optional"`
+	Message           string `json:"message" api:"optional,nullable"`
+	Model             string `json:"model" api:"optional,nullable"`
+	Language          string `json:"language" api:"optional,nullable"`
 }
 
 type AISessionsRequest struct {
@@ -187,11 +190,14 @@ type AICapabilityAction struct {
 }
 
 type AIMessageRequest struct {
+	AIBuiltinSelection
 	Msg string `json:"msg" api:"trim"`
 }
 type AIActionRequest struct {
-	IDs    []string `json:"ids"`
-	Action string   `json:"action"`
+	AIBuiltinSelection
+	IDs        []string `json:"ids"`
+	Action     string   `json:"action"`
+	Background bool     `json:"background" api:"optional,nullable"`
 }
 type AIEditorActionSaveRequest struct {
 	ID     string `json:"id" api:"optional,nullable"`
@@ -210,11 +216,13 @@ type AIProviderRequest struct {
 }
 
 // AIModelRequest 在列出模型后执行所选协议的最小生成请求，清单包含模型本身不代表测试成功。
+// 明确选择内置模型时提交 modelTest 的授权快照和稳定请求键，model 须为 deepseek-flash。
 // Gemini Interactions 测试使用 store=false、流式响应及有限输出预算，必须收到已校验的终止事件。
 // 测试允许无上游错误且不含工具调用的 incomplete 响应，避免思考耗尽测试预算导致误判；正常生成仍报错。
 type AIModelRequest struct {
 	Model string `json:"model" api:"trim"`
 	AIProviderRequest
+	AIBuiltinSelection
 }
 type AIModelTestData struct {
 	Available []string `json:"available"`

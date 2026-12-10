@@ -2201,6 +2201,16 @@ export const keydown = (protyle: IProtyle, editorElement: HTMLElement) => {
             return;
         }
 
+        if (!event.repeat && !event.isComposing &&
+            matchHotKey(window.siyuan.config.keymap.editor.insert.flashcardClozeCards, event) &&
+            protyle.toolbar.getFlashcardClozeBlock(protyle, range)) {
+            protyle.toolbar.createFlashcardCloze(protyle, range);
+            hideElements(["toolbar"], protyle);
+            event.preventDefault();
+            event.stopPropagation();
+            protyle.wysiwyg.preventKeyup = true;
+            return true;
+        }
         if ((!nodeElement.classList.contains("code-block") || isCrossBlock) && !event.repeat) {
             let findToolbar = false;
             protyle.options.toolbar.find((menuItem: IMenuItem) => {

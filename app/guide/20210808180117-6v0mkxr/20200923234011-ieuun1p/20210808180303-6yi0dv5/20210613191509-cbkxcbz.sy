@@ -6,7 +6,7 @@
 		"id": "20210613191509-cbkxcbz",
 		"title": "Content block attributes",
 		"type": "doc",
-		"updated": "20261024163828"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210613191548-b394bll",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -29,12 +29,142 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210613191548-o34mmas",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Attributes store additional information about a block as key-value pairs. Use them to name, organize, and query blocks. Attributes can be built-in or custom."
+					"Data": "Use attributes to name a block, give it an alias, or track progress. Each attribute has a name and a value. For example, a progress attribute might have the value 30. You can use the built-in attributes below or add your own."
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-9x2hrhp",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128153026-9x2hrhp",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Add attributes to a block"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128153026-7kz2s1t",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128153026-7kz2s1t",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Open the target's "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Block icon menu"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Attributes"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Try setting a name or alias on a paragraph and reopen the panel to check it; attributes describe the block without replacing its text. To filter by progress, add the custom attribute progress with value 30 and priority with value 2. After saving, use custom-progress and custom-priority in the query example below."
+				}
+			]
+		},
+		{
+			"ID": "20210613191548-65gd8yo",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20210613191548-65gd8yo",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Custom attributes"
+				}
+			]
+		},
+		{
+			"ID": "20251201102224-5uvilvm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20251201102224-5uvilvm",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Set custom attributes through "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Block icon menu"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Attributes"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Names must start with a lowercase English letter and may contain lowercase English letters, digits, and hyphens (-), such as "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "doing"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "day1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "project-id"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Uppercase input is converted to lowercase. SiYuan adds the "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "custom-"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " prefix when saving to distinguish custom attributes from built-in ones."
 				}
 			]
 		},
@@ -274,6 +404,21 @@
 			]
 		},
 		{
+			"ID": "20261128153026-w4equd1",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128153026-w4equd1",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Reference: saving and ordering aliases"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
 			"ID": "20261024163828-86vg1pz",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -297,100 +442,17 @@
 			]
 		},
 		{
-			"ID": "20210613191548-65gd8yo",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210613191548-65gd8yo",
-				"updated": "20261024160716"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Custom attributes"
-				}
-			]
-		},
-		{
-			"ID": "20251201102224-5uvilvm",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20251201102224-5uvilvm",
-				"updated": "20261024160716"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Set custom attributes through "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Block icon menu"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Attributes"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Names must start with a lowercase English letter and may contain lowercase English letters, digits, and hyphens (-), such as "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "doing"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "day1"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", or "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "project-id"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Uppercase input is converted to lowercase. SiYuan adds the "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "custom-"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " prefix when saving to distinguish custom attributes from built-in ones."
-				}
-			]
-		},
-		{
 			"ID": "20210613191548-ihlwok9",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210613191548-ihlwok9",
-				"updated": "20210613191548"
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Query content blocks based on attributes"
+					"Data": "Reference: querying attributes"
 				}
 			]
 		},

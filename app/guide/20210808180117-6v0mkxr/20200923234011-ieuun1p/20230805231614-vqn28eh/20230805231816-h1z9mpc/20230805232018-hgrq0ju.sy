@@ -6,7 +6,7 @@
 		"id": "20230805232018-hgrq0ju",
 		"title": "Connect with third-party cloud storage",
 		"type": "doc",
-		"updated": "20261024163429"
+		"updated": "20261128161308"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614133312-hkct1ni",
-				"updated": "20260614133312"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -158,7 +158,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20260614133312-b58qzau",
-				"updated": "20260614133312"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -295,9 +295,12 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "No network needed, syncs directly to a local directory"
+									"Data": "Reads and writes a specified local directory; network mounts still depend on the network"
 								}
-							]
+							],
+							"Properties": {
+								"updated": "20261128161308"
+							}
 						},
 						{
 							"Type": "NodeTableCell",
@@ -328,12 +331,141 @@
 			]
 		},
 		{
+			"ID": "20260614133312-xub7fhv",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260614133312-xub7fhv",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "tag",
+					"TextMarkTextContent": "Note"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​"
+				}
+			]
+		},
+		{
+			"ID": "20260614133312-lmoq2rm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614133312-lmoq2rm",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To ensure data sync availability, please ensure:"
+				}
+			]
+		},
+		{
+			"ID": "20260614133312-3en7m5c",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20260614133312-3en7m5c",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"ID": "20260614133312-2wucnot",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260614133312-2wucnot",
+						"updated": "20260614133312"
+					},
+					"Children": [
+						{
+							"ID": "20260614133312-77orkpi",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260614133312-77orkpi",
+								"updated": "20260614133312"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Multi-device system time is consistent, with an error within one minute"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260614133312-5wos8bo",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260614133312-5wos8bo",
+						"updated": "20260614133312"
+					},
+					"Children": [
+						{
+							"ID": "20260614133312-crzjx3r",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260614133312-crzjx3r",
+								"updated": "20260614133312"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Stable network (e.g., in mainland China, do not use services outside mainland China)"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260614133312-iexh1wb",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260614133312-iexh1wb",
+						"updated": "20260614133312"
+					},
+					"Children": [
+						{
+							"ID": "20260614133312-5qg2ivu",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260614133312-5qg2ivu",
+								"updated": "20260614133312"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Do not enable CDN"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"ID": "20260614133312-7558xic",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614133312-7558xic",
-				"updated": "20261024163429"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -588,131 +720,41 @@
 			]
 		},
 		{
-			"ID": "20260614133312-xub7fhv",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260614133312-xub7fhv",
-				"updated": "20260614133312"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Note"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				}
-			]
-		},
-		{
-			"ID": "20260614133312-lmoq2rm",
+			"ID": "20261128161308-bvy46bv",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260614133312-lmoq2rm",
-				"updated": "20260614133312"
+				"id": "20261128161308-bvy46bv",
+				"updated": "20261128161308"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To ensure data sync availability, please ensure:"
+					"Data": "Connecting third-party storage is a paid feature. Select a provider and enter its connection details, then follow Data sync for enabling sync, encryption keys and multiple devices. After the first sync, check the documents and assets on another device."
 				}
 			]
 		},
 		{
-			"ID": "20260614133312-3en7m5c",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20261128161308-n5uwv8z",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260614133312-3en7m5c",
-				"updated": "20260614133312"
+				"id": "20261128161308-n5uwv8z",
+				"updated": "20261128161308"
 			},
 			"Children": [
 				{
-					"ID": "20260614133312-2wucnot",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614133312-2wucnot",
-						"updated": "20260614133312"
-					},
-					"Children": [
-						{
-							"ID": "20260614133312-77orkpi",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614133312-77orkpi",
-								"updated": "20260614133312"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Multi-device system time is consistent, with an error within one minute"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "Continue with: "
 				},
 				{
-					"ID": "20260614133312-5wos8bo",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614133312-5wos8bo",
-						"updated": "20260614133312"
-					},
-					"Children": [
-						{
-							"ID": "20260614133312-crzjx3r",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614133312-crzjx3r",
-								"updated": "20260614133312"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Stable network (e.g., in mainland China, do not use services outside mainland China)"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210721112206-mhr9wxi",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Data sync"
 				},
 				{
-					"ID": "20260614133312-iexh1wb",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614133312-iexh1wb",
-						"updated": "20260614133312"
-					},
-					"Children": [
-						{
-							"ID": "20260614133312-5qg2ivu",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614133312-5qg2ivu",
-								"updated": "20260614133312"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Do not enable CDN"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		}

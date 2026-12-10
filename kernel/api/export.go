@@ -537,11 +537,10 @@ var exportPreviewHTML = contractHandler(apicontract.ExportPreviewHTML, func(c *g
 	// 导出 PDF 预览时点击块引转换后的脚注跳转不正确 https://github.com/siyuan-note/siyuan/issues/5894
 	content = strings.ReplaceAll(content, "http://"+util.LocalHost+":"+util.ServerPort+"/#", "#")
 
-	// Add `data-doc-type` and attribute when exporting image and PDF https://github.com/siyuan-note/siyuan/issues/9497
 	attrs := map[string]string{}
 	var typ string
 	if nil != node {
-		attrs = parse.IAL2Map(node.KramdownIAL)
+		attrs = model.FilterHandlerIALAttrs(parse.IAL2Map(node.KramdownIAL))
 		typ = node.Type.String()
 	}
 
@@ -689,22 +688,20 @@ var exportPreview = contractHandler(apicontract.ExportPreview, func(c *gin.Conte
 		}
 	}
 
-	isReadOnlyRole := model.IsReadOnlyRoleContext(c)
+	role := model.GetGinContextRole(c)
+	isReadOnlyRole := model.IsReadOnlyRole(role)
 	avPublishFilter := model.NewAVExportPublishFilter(c)
-	var publishAccess model.PublishAccess
-	var accessChecker model.EmbedBlockAccessChecker
+	var stdHTML string
 	if isReadOnlyRole {
-		publishAccess = model.GetPublishAccess()
-		accessChecker = func(blockID string) bool {
-			return model.CheckBlockIdAccessableByPublishAccess(c, publishAccess, blockID)
-		}
-	}
-	stdHTML := model.ExportPreview(id, fillCSSVar, avPublishFilter, accessChecker)
-	if isReadOnlyRole {
+		publishAccess := model.GetPublishAccess()
+		access := model.NewBlockDOMPublishAccess(c, "")
+		stdHTML = model.ExportPreviewForPublish(id, fillCSSVar, role, avPublishFilter, access)
 		bt := treenode.GetBlockTree(id)
 		if bt != nil {
 			stdHTML = model.FilterContentByPublishAccess(c, publishAccess, bt.BoxID, bt.Path, stdHTML, true)
 		}
+	} else {
+		stdHTML = model.ExportPreview(id, fillCSSVar, role, avPublishFilter)
 	}
 	return apicontract.Success(apicontract.ExportPreviewData{HTML: stdHTML, FillCSSVar: fillCSSVar})
 })

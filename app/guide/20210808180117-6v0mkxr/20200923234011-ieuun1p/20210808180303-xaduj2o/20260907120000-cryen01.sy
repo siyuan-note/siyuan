@@ -6,7 +6,7 @@
 		"id": "20260907120000-cryen01",
 		"title": "Encrypted Notebook",
 		"type": "doc",
-		"updated": "20261024164212"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -39,177 +39,11 @@
 			]
 		},
 		{
-			"ID": "20260908120000-enuse01",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20260908120000-enuse01",
-				"updated": "20260908150000"
-			},
-			"HeadingLevel": 2,
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Use cases"
-				}
-			]
-		},
-		{
-			"ID": "20260908120000-enuse02",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260908120000-enuse02",
-				"updated": "20260908150000"
-			},
-			"Children": [
-				{
-					"ID": "20260908120000-enuse03",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260908120000-enuse03",
-						"updated": "20260908120000"
-					},
-					"Children": [
-						{
-							"ID": "20260908120000-enuse04",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260908120000-enuse04",
-								"updated": "20260908120000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Personal information: Store journals, medical records, financial information, identity documents, and other content that should not remain as plaintext on disk"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260908120000-enuse05",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260908120000-enuse05",
-						"updated": "20260908120000"
-					},
-					"Children": [
-						{
-							"ID": "20260908120000-enuse06",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260908120000-enuse06",
-								"updated": "20260908120000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Confidential work: Store project plans, meeting notes, client information, research materials, and other content that requires restricted local access"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260908120000-enuse07",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260908120000-enuse07",
-						"updated": "20260908120000"
-					},
-					"Children": [
-						{
-							"ID": "20260908120000-enuse08",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260908120000-enuse08",
-								"updated": "20260908120000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Sensitive knowledge bases with AI assistance: After unlocking, use AI for summaries, question answering, rewriting, and organization; when using a cloud AI service, relevant content may be sent to the configured provider, so choose a model and deployment method that meet your privacy requirements"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260908150000-enrev01",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260908150000-enrev01",
-						"updated": "20260908150000"
-					},
-					"Children": [
-						{
-							"ID": "20260908150000-enrev02",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260908150000-enrev02",
-								"updated": "20260908150000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Device and backup protection: Reduce the risk of someone directly reading locked notebook content if a device is lost or stolen or backup media is exposed"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260908120000-enuse09",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260908120000-enuse09",
-						"updated": "20260908120000"
-					},
-					"Children": [
-						{
-							"ID": "20260908120000-enuse10",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260908120000-enuse10",
-								"updated": "20260908120000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Multi-device and long-term storage: Sync encrypted persistent data and use the master password together with a key backup to restore access on another device"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
 			"ID": "20260907120000-en00003",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-en00003",
-				"updated": "20260908150000"
+				"updated": "20261128145920"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -225,7 +59,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260907120000-en00004",
-				"updated": "20260908150000"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -367,34 +201,6 @@
 							]
 						}
 					]
-				},
-				{
-					"ID": "20260908150000-enrev07",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260908150000-enrev07",
-						"updated": "20260908150000"
-					},
-					"Children": [
-						{
-							"ID": "20260908150000-enrev08",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260908150000-enrev08",
-								"updated": "20260908150000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Master-password derivation usually takes about one second, and unlocking also rebuilds dedicated indexes, so large notebooks may take longer; uploading large assets uses more memory, and every request to view an asset requires decryption"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
@@ -403,7 +209,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-en00011",
-				"updated": "20260908150000"
+				"updated": "20261128145920"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -615,7 +421,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Enter a notebook name and the master password. The notebook opens when creation finishes"
+									"Data": "Enter a notebook name and the master password. Confirm is disabled while the master password field is empty. The notebook opens when creation finishes"
 								}
 							]
 						}
@@ -624,11 +430,25 @@
 			]
 		},
 		{
+			"ID": "20261128145745-9a36z4e",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145745-9a36z4e",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Create a nonsensitive test note, then close the new notebook. Opening it again should ask for the master password. Unlock it and check that the test content is still there before adding your real material. Also confirm that you can locate your independently stored key backup."
+				}
+			]
+		},
+		{
 			"ID": "20260907120000-en00022",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-en00022",
-				"updated": "20260908150000"
+				"updated": "20261128145920"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -644,7 +464,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260907120000-en00023",
-				"updated": "20260908150000"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -669,7 +489,30 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Click a closed encrypted notebook in the document panel and enter the master password to unlock and open it. Each encrypted notebook is unlocked separately"
+									"Data": "Click a closed encrypted notebook in the document panel and enter the master password to unlock and open it. Each encrypted notebook is unlocked separately. Locked notebooks appear under Closed notebooks by default. To unlock them in place, enable “Show locked notebooks in the document tree” under "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Settings"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Authentication"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Encrypted Notebook"
 								}
 							]
 						}
@@ -684,7 +527,7 @@
 					},
 					"Properties": {
 						"id": "20260907120000-en00026",
-						"updated": "20260908150000"
+						"updated": "20261128145920"
 					},
 					"Children": [
 						{
@@ -692,12 +535,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260907120000-en00027",
-								"updated": "20260908150000"
+								"updated": "20261128145745"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Closing an encrypted notebook locks it. SiYuan first saves unwritten edits and file history; locking then stops new content access, waits for or cancels in-flight work, revokes application-managed key access, closes database connections, and cleans application-managed plaintext caches, temporary files, and access tokens on a best-effort basis"
+									"Data": "Closing an encrypted notebook locks it. SiYuan saves unwritten edits and file history, waits for or cancels ongoing work, stops new content access, and makes a best-effort cleanup of application-managed plaintext caches and temporary files"
 								}
 							]
 						}
@@ -771,6 +614,96 @@
 				{
 					"Type": "NodeText",
 					"Data": ". User interface activity in the current workspace refreshes the timer for every unlocked encrypted notebook; background synchronization, indexing, and other tasks do not. Set it to 0 to disable auto-lock."
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-0y8xliz",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145745-0y8xliz",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Choose a recovery path"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128145745-v8133xz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145745-v8133xz",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Accidental edits or deletion: preserve the current data first, then use file history or snapshots after checking their scope. Unlock encrypted content first; restoring a deleted notebook also requires its matching key and master password. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210615213222-vs5tzbd",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Data history"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-6wq9np9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145745-6wq9np9",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Local key configuration is lost, but you have the matching master password and key backup: import the key backup, then unlock the notebook. Importing a key cannot recover a forgotten password. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260907120000-en00031",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Master password and key backup"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-c3fsblu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145745-c3fsblu",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "You cannot unlock it now: archive the ciphertext and recovery material for safekeeping. Archiving does not decrypt it, and removal affects synced devices. Only after finding the matching old password and key should you restore into a separate workspace as described below. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260925180231-tsba9iv",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Archive and recover locked notebooks"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -1057,7 +990,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261017144106-ls2hwxk",
-				"updated": "20261017144106"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -1066,6 +999,20 @@
 				}
 			],
 			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261017144106-0r98a62",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261017144106-0r98a62",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The scan covers only the current encrypted notebook. If any document or database cannot be read, cleanup stops. Assets are fully backed up as ciphertext before deletion and can be restored after unlocking through the asset cleanup records in Data history, subject to the history retention period. Global cleanup continues to exclude encrypted notebooks."
+				}
+			]
 		},
 		{
 			"ID": "20261017144106-4haij5x",
@@ -1113,21 +1060,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", review the scan results, select the assets to clean up, and confirm deletion. On desktop, right-clicking the notebook opens the same menu."
-				}
-			]
-		},
-		{
-			"ID": "20261017144106-0r98a62",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261017144106-0r98a62",
-				"updated": "20261017144106"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The scan covers only the current encrypted notebook. If any document or database cannot be read, cleanup stops. Assets are fully backed up as ciphertext before deletion and can be restored after unlocking through the asset cleanup records in Data history, subject to the history retention period. Global cleanup continues to exclude encrypted notebooks."
+					"Data": ". Select a file to preview it, or select it again to close the preview. Use the copy button next to a file to copy its address for reuse in the same notebook. Use the delete button next to a file or Delete all at the top of the list, then confirm. On desktop, right-clicking the notebook opens the same menu."
 				}
 			]
 		},
@@ -1493,6 +1426,20 @@
 				{
 					"Type": "NodeText",
 					"Data": "Restoration verifies the key and ciphertext before writing data and keeps the notebooks locked. Related history is restored; archived repository snapshots appear as notebook deletion history. Damaged archives, incorrect passwords, and unsupported versions do not overwrite existing data. Archiving cannot replace a lost password or missing recovery material."
+				}
+			]
+		},
+		{
+			"ID": "20261130150444-44c4c04",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261130150444-44c4c04",
+				"updated": "20261130150444"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Restoration checks the master password against the recovery key before extracting the archive. The workspace drive needs enough free space for two copies of the extracted data and a disk reserve."
 				}
 			]
 		},
@@ -1924,6 +1871,226 @@
 					]
 				}
 			]
+		},
+		{
+			"ID": "20260908120000-enuse01",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20260908120000-enuse01",
+				"updated": "20261128145920"
+			},
+			"HeadingLevel": 2,
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use cases"
+				}
+			]
+		},
+		{
+			"ID": "20260908120000-enuse02",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20260908120000-enuse02",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"ID": "20260908120000-enuse03",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260908120000-enuse03",
+						"updated": "20260908120000"
+					},
+					"Children": [
+						{
+							"ID": "20260908120000-enuse04",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260908120000-enuse04",
+								"updated": "20260908120000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Personal information: Store journals, medical records, financial information, identity documents, and other content that should not remain as plaintext on disk"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260908120000-enuse05",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260908120000-enuse05",
+						"updated": "20260908120000"
+					},
+					"Children": [
+						{
+							"ID": "20260908120000-enuse06",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260908120000-enuse06",
+								"updated": "20260908120000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Confidential work: Store project plans, meeting notes, client information, research materials, and other content that requires restricted local access"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260908120000-enuse07",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260908120000-enuse07",
+						"updated": "20260908120000"
+					},
+					"Children": [
+						{
+							"ID": "20260908120000-enuse08",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260908120000-enuse08",
+								"updated": "20260908120000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Sensitive knowledge bases with AI assistance: After unlocking, use AI for summaries, question answering, rewriting, and organization; when using a cloud AI service, relevant content may be sent to the configured provider, so choose a model and deployment method that meet your privacy requirements"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260908150000-enrev01",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260908150000-enrev01",
+						"updated": "20260908150000"
+					},
+					"Children": [
+						{
+							"ID": "20260908150000-enrev02",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260908150000-enrev02",
+								"updated": "20260908150000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Device and backup protection: Reduce the risk of someone directly reading locked notebook content if a device is lost or stolen or backup media is exposed"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260908120000-enuse09",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260908120000-enuse09",
+						"updated": "20260908120000"
+					},
+					"Children": [
+						{
+							"ID": "20260908120000-enuse10",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260908120000-enuse10",
+								"updated": "20260908120000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Multi-device and long-term storage: Sync encrypted persistent data and use the master password together with a key backup to restore access on another device"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-td7wcmn",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145745-td7wcmn",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Reference: unlocking and asset-processing overhead"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128145745-r5br1d1",
+			"Type": "NodeList",
+			"Properties": {
+				"id": "20261128145745-r5br1d1",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"ID": "20260908150000-enrev07",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260908150000-enrev07",
+						"updated": "20261201155052"
+					},
+					"Children": [
+						{
+							"ID": "20260908150000-enrev08",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260908150000-enrev08",
+								"updated": "20261201155052"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "After you unlock a notebook, SiYuan prepares its search index. A notebook with many notes may take longer to open. Attachments are decrypted when opened, and uploading large files uses more memory"
+								}
+							]
+						}
+					]
+				}
+			],
+			"ListData": {}
 		}
 	]
 }

@@ -3,10 +3,11 @@ import {join} from "node:path";
 import test from "node:test";
 import {browserSources, canRunBrowser, runBrowserCase} from "../../../datePicker/test/browser";
 
-for (const [name, excludeSelected, attributePanel] of [
+for (const [name, excludeSelected, attributePanel, rememberSort] of [
     ["relation selection preserves pages and position with stable offsets", false, false],
     ["relation selection preserves pages and position with shifting offsets", true, false],
     ["attribute relation search and edits survive panel replacement", false, true],
+    ["relation candidate sort persists per source field and recovers from a deleted sort column", false, false, true],
 ] as const) {
     test(name, {
         timeout: 45000, skip: !canRunBrowser,
@@ -15,6 +16,7 @@ for (const [name, excludeSelected, attributePanel] of [
             relationPosition: join(__dirname, "relationPosition.ts"), relationKeyboard: join(__dirname, "relationKeyboard.ts")});
         sources.excludeSelected = JSON.stringify(excludeSelected);
         sources.attributePanel = JSON.stringify(attributePanel);
+        sources.rememberSort = JSON.stringify(!!rememberSort);
         const result = await runBrowserCase(async source => {
             const equal = (actual: unknown, expected: unknown, message: string) => {
                 if (JSON.stringify(actual) !== JSON.stringify(expected)) {
@@ -34,20 +36,24 @@ for (const [name, excludeSelected, attributePanel] of [
             const creations: any[] = [];
             let finishDocumentSelection: () => void;
             const attributePanel = JSON.parse(source.attributePanel);
+            const persisted: Record<string, unknown> = {};
+            const storagePrefix = "local-av-relation-sort-";
             const escape = (text: string) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
-            Object.assign(window, {siyuan: {languages: {untitled: "Untitled", newRowInRelation: "Create ${y} in ${x}"}},
+            Object.assign(window, {siyuan: {languages: {untitled: "Untitled", newRowInRelation: "Create ${y} in ${x}"}, storage: {}, config: {}},
                 Lute: {NewNodeID: () => "pending-item"}});
             const modules: Record<string, any> = {
                 "../../../util/fetch": {
-                    fetchPost: (_url: string, data: any, callback: (value: any) => void,
-                        _headers: unknown, _error: unknown, signal: AbortSignal) => new Promise<void>(resolve => {
-                        requests.push({data, signal, finish: (response: any) => { callback(response); resolve(); }});
-                    }),
-                    fetchSyncPost: async (_url: string, data: unknown) => {
+                    fetchPost: (_url: string, data: {key: string}) => { delete persisted[data.key]; },
+                    fetchSyncPost: (url: string, data: unknown, _headers: unknown, _process: boolean, signal: AbortSignal) => {
+                        if (url === "/api/av/getAttributeViewRelationCandidates") {
+                            return new Promise(resolve => { requests.push({data, signal, finish: resolve}); });
+                        }
                         creations.push(data);
-                        return {code: 0, data: {itemID: "created-item", content: "New relation", isDetached: true}};
+                        return Promise.resolve({code: 0, data: {itemID: "created-item", content: "New relation", isDetached: true}});
                     },
                 },
+                "../../../util/processMessage": {processMessage: (response: {code: number}) => response.code === 0},
+                "../../util/compatibility": {setStorageVal: (key: string, value: unknown) => { persisted[key] = value; }},
                 "../../../util/documentSelectionRequest": {
                     fetchWithDocumentSelection: async (fetch: () => Promise<unknown>, options: {isValid: () => boolean}) => {
                         await new Promise<void>(resolve => { finishDocumentSelection = resolve; });
@@ -59,7 +65,7 @@ for (const [name, excludeSelected, attributePanel] of [
                     hasClosestByAttribute: (element: HTMLElement, name: string, value: string) => element.closest(`[${name}="${value}"]`)},
                 "../../../layout/getTopBarHeight": {getTopBarHeight: () => 0},
                 "../../../util/setPosition": {setPosition: () => {}},
-                "../../../constants": {Constants: {TIMEOUT_LOAD: 5, TIMEOUT_INPUT: 5}},
+                "../../../constants": {Constants: {TIMEOUT_LOAD: 5, TIMEOUT_INPUT: 5, LOCAL_AV_RELATION_SORT_PREFIX: storagePrefix}},
                 "./host": {getAVRelationHost: (): undefined => undefined, getAVHostBlockID: (block: HTMLElement) => block.dataset.nodeId,
                     getAVHostIdentity: (block: HTMLElement) => block.dataset.nodeId, canEditAVHost: () => true},
                 "./columnWidth": {getAVColumnTextMeasurer: () => () => 20, getAVTableFitWidths: () => ({primary: "500px"}),
@@ -102,6 +108,7 @@ for (const [name, excludeSelected, attributePanel] of [
             if (JSON.parse(source.excludeSelected)) {
                 menu.insertAdjacentHTML("afterbegin", '<div class="toolbar">Mobile handle</div>');
             }
+            const menuHTML = menu.innerHTML;
             const block = document.createElement("div");
             block.innerHTML = '<div data-row-id="source-row" data-col-id="relation"></div>';
             block.dataset.nodeId = "carrier";
@@ -159,6 +166,48 @@ for (const [name, excludeSelected, attributePanel] of [
                 byID(id).classList.add("b3-menu__item--current");
             };
             await respond();
+            if (JSON.parse(source.rememberSort)) {
+                const storageKey = storagePrefix + "source:relation";
+                const header = () => menu.querySelector<HTMLElement>('[role="columnheader"]');
+                header().click();
+                await respond();
+                header().click();
+                await respond();
+                equal(persisted[storageKey], {targetAVID: "target", column: "primary", order: "DESC"}, "The last clicked order is persisted");
+                close();
+                menu.remove();
+
+                const openMenu = (keyID = "relation", targetAVID = "target") => {
+                    const reopened = document.createElement("div");
+                    reopened.className = "b3-menu";
+                    reopened.innerHTML = menuHTML;
+                    Object.assign(reopened.querySelector<HTMLElement>(".av__relation").dataset, {keyId: keyID, avId: targetAVID});
+                    document.body.append(reopened);
+                    const dispose = bindRelationEvent({...options, menuElement: reopened});
+                    return {reopened, close: () => { dispose(); reopened.remove(); }};
+                };
+                window.siyuan.storage = JSON.parse(JSON.stringify(persisted));
+                const restored = openMenu();
+                equal(requests.at(-1).data.sort, {column: "primary", order: "DESC"}, "A restart restores the sort in the first request");
+                await respond();
+                equal(restored.reopened.querySelector('[role="columnheader"]').getAttribute("aria-sort"), "descending", "The header shows the restored order");
+                restored.close();
+
+                for (const [keyID, targetAVID] of [["other", "target"], ["relation", "new-target"]]) {
+                    const other = openMenu(keyID, targetAVID);
+                    equal(requests.at(-1).data.sort, undefined, "A different source field or target starts with the default order");
+                    other.close();
+                }
+                window.siyuan.storage[storageKey] = persisted[storageKey] = {targetAVID: "target", column: "removed", order: "ASC"};
+                const stale = openMenu();
+                await respond(requests.at(-1), -1);
+                equal([requests.at(-1).data.page, requests.at(-1).data.sort], [1, undefined], "A deleted column retries with the default order");
+                await respond();
+                equal(persisted[storageKey], undefined, "The stale sort is removed from storage");
+                equal(stale.reopened.querySelector('[role="columnheader"]').getAttribute("aria-sort"), "none", "The fallback renders candidates");
+                stale.close();
+                return "relation pagination passed";
+            }
             if (attributePanel) {
                 const search = async (keyword: string) => {
                     input.value = keyword;

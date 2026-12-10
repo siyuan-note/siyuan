@@ -34,7 +34,8 @@ const browserCases = async (source: string, queueSource: string, editorSource: s
     const dependencies = {
         Constants: {ZWSP: "\u200b", ATTRIBUTE_EDITING: "data-editing"},
         dayjs: () => ({format: () => "20260924120000"}), isMobile: () => mobile, isIOSDevice: () => mobile,
-        normalizeSemanticInlineElements: noop, removeEmptySemanticInlineElement: noop,
+        normalizeSemanticInlineElements: noop, removeEmptySemanticInlineElement: noop, restoreFlashcardV2Badges: noop,
+        renderImageActions: noop,
         getSemanticMarkerPrefixLengthForNode: () => 0, getTextWithoutSemanticMarkers: (node: Node) => node.textContent,
         turnIntoTaskList: () => false, headingTurnIntoList: () => false, isProtyleListItemFirstParagraph: () => false,
         matchHotKey: (binding: {custom?: string}, event: KeyboardEvent) => !!binding?.custom &&
@@ -1133,7 +1134,8 @@ const browserCases = async (source: string, queueSource: string, editorSource: s
         for (const running of [false, true]) {
             for (const text of ["", "**pending**"]) {
                 const {owner, queue, element, wysiwyg, table, range} = fixture();
-                api.setTableCellRich(table.querySelectorAll("th")[2], "first\n\nsecond");
+                api.setTableCellRich(table.querySelectorAll("th")[2], "- [x] Done");
+                api.renderTableCellRichElements(table);
                 api.insertRow(owner, range, table.querySelector("th"), table, count);
                 const inserted = table.querySelector("td");
                 inserted.textContent = text;
@@ -1166,6 +1168,8 @@ const browserCases = async (source: string, queueSource: string, editorSource: s
                 check.equal(current.rows[0].cells[0].textContent, "Hello");
                 check.ok(current.rows[0].cells[0].querySelector('[data-type="strong"]'));
                 check.ok(current.rows[0].cells[2].hasAttribute("data-sy-table-cell-rich"));
+                check.ok(current.rows[0].cells[2].querySelector('.li[data-subtype="t"] > .protyle-action--task'),
+                    "input that replaces the table restores the existing task list preview");
                 const host = current.rows[1].cells[0].querySelector(".table__cell-editor");
                 check.ok(host?.isConnected, "pending input finishes before mounting, including after table replacement");
                 check.equal(host.querySelector(".protyle-wysiwyg").textContent.replace(/\u200b/g, ""), text ? "pending" : "");
@@ -1338,6 +1342,10 @@ test("table cell editors preserve input, viewport and alignment, and consume tab
         statement.declarationList.declarations.some(declaration =>
             declaration.name.getText(list) === "setTaskListItemMarker"))
         .map(statement => statement.getText(list)).join("\n");
+    const tableHeight = createSourceFile("tableHeight.ts", read("../util/tableHeight.ts"), ScriptTarget.Latest, true);
+    const scrollTableRow = tableHeight.statements.filter(isVariableStatement).find(statement =>
+        statement.declarationList.declarations.some(declaration => declaration.name.getText(tableHeight) === "scrollTableRowIntoView"));
+    assert.ok(scrollTableRow);
     const source = ["../util/longTextWrap.ts", "../util/inlineElementBoundary.ts", "../toolbar/fontFamilyCore.ts",
         "../../util/escape.ts", "../util/tableVirtualizationDOM.ts", "setLute.ts", "../wysiwyg/codeBlockUtil.ts", "av/richTextValue.ts", "av/richText.ts",
         "../wysiwyg/taskListMarker.ts", "../util/tableCellRichLute.ts", "../util/tableCellRichValue.ts", "../util/tableCellRich.ts",
@@ -1345,13 +1353,17 @@ test("table cell editors preserve input, viewport and alignment, and consume tab
         "../util/tableSelection.ts", "../util/tableRowHeight.ts", "../wysiwyg/tableVirtualization.ts",
         "../util/hasClosest.ts", "../wysiwyg/getBlock.ts", "../util/table.ts", "../wysiwyg/blockquote.ts",
         "../wysiwyg/input.ts", "../wysiwyg/nativeTextMenu.ts", "tableCellRich.ts"]
-        .map(file => compile(read(file))).join("\n") + "\n" + compile(selectionSource) + "\n" + compile(taskSource);
+        .map(file => compile(read(file))).join("\n") + "\n" + compile(selectionSource) + "\n" + compile(taskSource) +
+        "\n" + compile(scrollTableRow.getText(tableHeight));
     const wysiwyg = createSourceFile("wysiwyg.ts", read("../wysiwyg/index.ts"), ScriptTarget.Latest, true);
     const tableControl = createSourceFile("tableControl.ts", read("../util/tableControl.ts"), ScriptTarget.Latest, true);
     const columnResize = tableControl.statements.find(isClassDeclaration).members.find(member =>
         member.name?.getText(tableControl) === "startColumnResize");
-    assert.ok(columnResize);
-    const columnResizeSource = compile("class ColumnResizeController {" + columnResize.getText(tableControl) + "}");
+    const isTableFitWidth = tableControl.statements.filter(isVariableStatement).find(statement =>
+        statement.declarationList.declarations.some(declaration => declaration.name.getText(tableControl) === "isTableFitWidth"));
+    assert.ok(columnResize && isTableFitWidth);
+    const columnResizeSource = compile(isTableFitWidth.getText(tableControl) +
+        "\nclass ColumnResizeController {" + columnResize.getText(tableControl) + "}");
     const members = wysiwyg.statements.find(isClassDeclaration).members.filter(member =>
         ["inputTimeout", "pendingInputTimeouts", "runningInputTasks", "scheduleInput", "runInput", "flushPendingInput"]
             .includes(member.name?.getText(wysiwyg)));

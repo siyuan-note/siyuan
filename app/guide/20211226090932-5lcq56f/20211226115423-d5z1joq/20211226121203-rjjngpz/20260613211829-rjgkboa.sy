@@ -6,7 +6,7 @@
 		"id": "20260613211829-rjgkboa",
 		"title": "內容統計",
 		"type": "doc",
-		"updated": "20261016191345"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -239,12 +239,35 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613211901-0c24oh4",
-				"updated": "20261016191345"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "統計項說明"
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-bzh0fb5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201183337-bzh0fb5",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在桌面端輸入並選取 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "思源 PDF"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，查看編輯器底部的狀態列。字元數是 5，字數是 3。「思」和「源」各算一個字，PDF 的三個英文字母合算一個詞，空格不計。取消選取後，狀態列會再次顯示整份文件的統計。"
 				}
 			]
 		},
@@ -258,7 +281,7 @@
 			"Properties": {
 				"colgroup": "|",
 				"id": "20260613211901-ehsm39v",
-				"updated": "20261016191345"
+				"updated": "20261128171300"
 			},
 			"Children": [
 				{
@@ -339,7 +362,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "中文：每個漢字計 1 個字；英文：連續英文字母整體計 1 個字"
+									"Data": "詞數：連續的 ASCII 字元片段計為 1 詞，非 ASCII 字元每個計為 1 詞；空白用於分隔"
 								}
 							]
 						}

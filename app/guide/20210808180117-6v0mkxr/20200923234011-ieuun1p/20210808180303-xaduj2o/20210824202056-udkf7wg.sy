@@ -6,7 +6,7 @@
 		"id": "20210824202056-udkf7wg",
 		"title": "Widgets",
 		"type": "doc",
-		"updated": "20261024161440"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210824202107-oi62h64",
-				"updated": "20261024161440"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -29,46 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210824202107-faidvkw",
-				"updated": "20261024161440"
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Widgets are small web-based tools embedded in a document. The SiYuan kernel serves their files, the editor displays them in an "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "iframe"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", and they can use APIs to read or write data."
-				}
-			]
-		},
-		{
-			"ID": "20230512195321-tin4qpv",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230512195321-tin4qpv",
-				"updated": "20230512195357"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Compared with "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20230506205948-yah52eb",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "plugins"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", a widget is a kind of content block, which follows the indexing and rendering rules of the block. The widget is mainly oriented to content block extension, not to program function extension."
+					"Data": "Widgets are small tools inserted into documents as content blocks. They can read or write data through APIs."
 				}
 			]
 		},
@@ -78,7 +44,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210824202107-3zt4469",
-				"updated": "20261016191345"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -92,21 +58,39 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210824202107-cmsetzk",
-				"updated": "20261016191345"
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The widgets are installed through the widget marketplace. After installation, the widgets will be placed in the "
+					"Data": "Install a widget in "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "workspace/data/widgets/"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ folder. In the editor, use the slash menu to trigger the call search. After selecting the widget you need, the widget will be inserted into the document in the form of a widget block."
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Marketplace"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Widget"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". In an empty paragraph, type /, find and select the widget. Once its block appears in the document, follow the widget's own instructions to use it."
 				}
 			]
 		},
@@ -115,22 +99,76 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261002002136-7ap8ig7",
-				"updated": "20261002002136"
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Hover over the block to reveal the small handles along its edges. Drag the handle at the center of the right edge to change width, the one at the center of the bottom edge to change height, or the rounded bottom-right handle to change both. On touch devices, drag the handles directly; changing one dimension preserves the other."
+					"Data": "Drag the right, bottom or bottom-right handle to change width, height or both. Hover to reveal the handles, or drag them directly on a touch screen. Changing one dimension preserves the other."
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-ibyt07a",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128154110-ibyt07a",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Developer reference"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128154110-2u6g0ih",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128154110-2u6g0ih",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Widget files are installed in workspace/data/widgets/. The SiYuan kernel serves them and the editor displays them in an iframe."
+				}
+			]
+		},
+		{
+			"ID": "20230512195321-tin4qpv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20230512195321-tin4qpv",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A widget lives in a document and is useful for an interactive tool inside a note. To add an application menu command or a sidebar panel, see "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20230506205948-yah52eb",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Plugins"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
 		{
 			"ID": "20211222095842-700ar7j",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211222095842-700ar7j",
-				"updated": "20260809232000"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{

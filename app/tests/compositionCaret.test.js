@@ -96,6 +96,7 @@ const rendererSource = () => {
         };
         const isMobile = () => false, fixAdjacentTags = () => {};
         const normalizeSemanticInlineElements = () => {}, removeEmptySemanticInlineElement = () => {};
+        const restoreFlashcardV2Badges = () => {}, renderImageActions = () => {};
         const normalizeInlineFontFamilyStyle = value => value, restoreInlineElementBoundaryHTML = value => value;
         const turnIntoTaskList = () => false, headingTurnIntoList = () => false;
         const getBlockquoteContext = () => undefined, isProtyleListItemFirstParagraph = () => false;
@@ -137,7 +138,7 @@ const rendererSource = () => {
             let isComposition = false, beforeInputCompositionHandled = false;
             let recoveredComposition = false, compositionSnapshot;
             let lineBreakUndoContext, forwardDeleteUndoContext;
-            let compositionRange, crossBlockComposition;
+            let compositionRange, crossBlockComposition, inlineMathComposition;
             let compositionInputText = "";
             const isAfterInlineMath = ${isAfterInlineMath};
             const pending = [];

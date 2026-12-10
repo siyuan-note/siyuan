@@ -20,6 +20,45 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
+func TestBuiltinAISettingsStayInTheirOriginalWorkspace(t *testing.T) {
+	local := conf.NewAI()
+	local.Agent.BuiltinDefault = &conf.BuiltinAIDefault{
+		ModelID: model.BuiltinAIModelID, UserID: "local", WorkspaceDir: "/local", DeviceID: "device",
+	}
+	local.Memory.ModelID, local.Memory.Enabled = model.BuiltinAIModelID, true
+	local.Memory.BuiltinDefault = local.Agent.BuiltinDefault
+	imported := conf.NewAI()
+	imported.Agent.BuiltinDefault = &conf.BuiltinAIDefault{
+		ModelID: model.BuiltinAIModelID, UserID: "other", WorkspaceDir: "/other", DeviceID: "device",
+	}
+	imported.Editing.BuiltinDefault = imported.Agent.BuiltinDefault
+	imported.Memory.ModelID, imported.Memory.Enabled = model.BuiltinAIModelID, false
+	imported.Memory.BuiltinDefault = imported.Agent.BuiltinDefault
+	preserveLocalBuiltinAIChoices(imported, local)
+	if imported.Agent.BuiltinDefault != local.Agent.BuiltinDefault || imported.Editing.BuiltinDefault != nil ||
+		imported.Memory.ModelID != model.BuiltinAIModelID || !imported.Memory.Enabled ||
+		imported.Memory.BuiltinDefault != local.Memory.BuiltinDefault {
+		t.Fatalf("import did not preserve target managed preferences: %+v", imported)
+	}
+	preserveLocalBuiltinAIChoices(imported, nil)
+	if imported.Agent.BuiltinDefault != nil || imported.Memory.ModelID != "" || imported.Memory.Enabled ||
+		imported.Memory.BuiltinDefault != nil || local.Agent.BuiltinDefault == nil || !local.Memory.Enabled {
+		t.Fatalf("export did not scrub copied preferences: %+v", imported)
+	}
+	localOCR := &conf.OCR{Provider: "ai", AIModelID: model.BuiltinAIModelID, ReasoningEffort: "high", Auto: true}
+	importedOCR := &conf.OCR{Provider: "paddleocr", ShowEmpty: true}
+	preserveLocalBuiltinOCRChoice(importedOCR, localOCR)
+	if importedOCR.Provider != "ai" || importedOCR.AIModelID != model.BuiltinAIModelID ||
+		!importedOCR.Auto || !importedOCR.ShowEmpty {
+		t.Fatalf("import did not preserve the local OCR configuration: %+v", importedOCR)
+	}
+	preserveLocalBuiltinOCRChoice(importedOCR, nil)
+	if importedOCR.Provider != conf.NewOCR().Provider || importedOCR.AIModelID != "" ||
+		importedOCR.ReasoningEffort != "" || importedOCR.Auto || !importedOCR.ShowEmpty {
+		t.Fatalf("export did not scrub the managed OCR settings: %+v", importedOCR)
+	}
+}
+
 func TestContractSetAccessAuthCodeDesktopSession(t *testing.T) {
 	oldConf, oldReadonly, oldContainer, oldDir := model.Conf, util.ReadOnly, util.Container, util.WorkspaceDir
 	t.Cleanup(func() {

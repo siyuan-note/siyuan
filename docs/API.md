@@ -623,6 +623,7 @@ Resolves titles under a specified starting location without creating documents. 
     * `data.candidatesTruncated`: Whether more candidates exist
     * `data.nameConditions`: Unique matches and the first missing name; pass these conditions when creating to check for intervening changes
     * Errors return `code: -1` and may include `data.reason`; an error does not mean that the document is missing
+    * If the notebook ID is unknown in the current workspace or the notebook is closed, `data` can be `null`. Use `/api/notebook/lsNotebooks` to check whether the requested ID is present and, if so, inspect its `closed` flag
 
 To import `/Notes/2026-10-30/Article`, use parent segments `["Notes", "2026-10-30"]` and final title `"Article"`:
 
@@ -1237,6 +1238,7 @@ Block insert, prepend, append and update operations validate block IDs throughou
 ### Update a block
 
 * `/api/block/updateBlock`
+* Updating a content block sets its `updated` timestamp and those of its ancestors, including the document, to the current time. For the target block, this replaces any `updated` value supplied in the content.
 * Parameters
 
   ```json
@@ -1281,6 +1283,7 @@ Block insert, prepend, append and update operations validate block IDs throughou
 ### Delete a block
 
 * `/api/block/deleteBlock`
+* Deleting a content block sets the `updated` timestamps of its surviving ancestors, including the document, to the current time.
 * Parameters
 
   ```json
@@ -1429,6 +1432,7 @@ Block insert, prepend, append and update operations validate block IDs throughou
   ```
 
 * Determinism: The returned Kramdown canonicalizes block-level IAL attribute ordering; the order remains stable while the block content and attributes are unchanged
+* Kramdown returned to publish readers omits inaccessible descendant blocks and block and inline memo content in both `md` and `textmark` modes
 
 ### Get child blocks
 
@@ -1512,6 +1516,7 @@ Block insert, prepend, append and update operations validate block IDs throughou
 
     * `id`: Block ID
     * `attrs`: Block attributes, custom attributes must be prefixed with `custom-`
+    * A non-empty `title` clears the untitled marker for a plain document title. For a plain notebook document title, it also updates the notebook name
 * Return value
 
   ```json
@@ -1727,6 +1732,7 @@ Without a live interactive window, `httpGet` returns `interaction_required` and 
 ### Get file
 
 * `/api/file/getFile`
+* Publish readers can view published documents through the document API. This endpoint returns HTTP 202 with error code 403 for raw `.sy` file requests.
 * Parameters
 
   ``json {
@@ -1736,7 +1742,7 @@ Without a live interactive window, `httpGet` returns `interaction_required` and 
     * `path`: the file path under the workspace path
 * Return value
 
-    * Response status code `200`: File content
+    * Response status code `200`: File content with the original media type and an attachment disposition
     * Response status code `202`: Exception information
 
       ```json
@@ -2235,6 +2241,10 @@ The field types (`keyType`) are:
 ### Render
 
 * `/api/av/renderAttributeView`
+
+Temporary filters are decoded within the request nesting and size limits. Requests that exceed the limits are rejected before rendering.
+
+For publish readers, requests without `blockID` require at least one discoverable and accessible block containing the database. Calculations use only the rows and related values the reader is allowed to access. A target item the reader cannot access returns `itemNotFound`.
 
 Ordinary HTTP template parsing or evaluation errors are returned in the affected field while the database remains available; cancellation, notebook locking, and execution limits still terminate rendering.
 

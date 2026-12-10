@@ -7,7 +7,7 @@
 		"id": "20240530101000-1vvnhju",
 		"title": "埋め込みコンテンツブロック",
 		"type": "doc",
-		"updated": "20261030073929"
+		"updated": "20261128153026"
 	},
 	"Children": [
 		{
@@ -17,7 +17,7 @@
 			"Properties": {
 				"ID": "20240530101000-1ws77tk",
 				"id": "20240530101000-c8571y7",
-				"updated": "20261024163828"
+				"updated": "20261128153037"
 			},
 			"Children": [
 				{
@@ -109,6 +109,214 @@
 			]
 		},
 		{
+			"ID": "20240530101000-liqp77v",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"ID": "20240530101000-kdlm913",
+				"id": "20240530101000-liqp77v",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "未完了のタスクをまとめる"
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-ejiutt8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128153026-ejiutt8",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "通常のノートに未完了のタスク項目を用意し、別の空の段落に以下のクエリを一行で入力します。結果にそのタスクが含まれるか確認してください。表示されない場合は、タスクが未完了で、クエリが markdown フィールドを使っているか確認します。結果は一致する内容を表示するもので、元のタスクを移動する操作ではありません。"
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-g980c0d",
+			"Type": "NodeCodeBlock",
+			"Properties": {
+				"id": "20261128153026-g980c0d",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```"
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker",
+					"CodeBlockInfo": ""
+				},
+				{
+					"Type": "NodeCodeBlockCode",
+					"Data": "{{ SELECT * FROM blocks WHERE markdown LIKE '%[ ]%' AND subtype = 't' AND type = 'i' }}\n"
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```"
+				}
+			],
+			"IsFencedCodeBlock": true
+		},
+		{
+			"ID": "20240530101000-vr6lrkq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-0w531jg",
+				"id": "20240530101000-vr6lrkq",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "未完了のタスクリスト項目を取得するには "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "content"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​ フィールドではなく "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "markdown"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​ フィールドを使用する必要があります:"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-oqhotgw",
+			"Type": "NodeBlockQueryEmbed",
+			"Properties": {
+				"ID": "20240530101000-db1tgin",
+				"id": "20240530101000-oqhotgw",
+				"style": "height: 221px;",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeOpenBrace"
+				},
+				{
+					"Type": "NodeOpenBrace"
+				},
+				{
+					"Type": "NodeBlockQueryEmbedScript",
+					"Data": "SELECT * FROM blocks WHERE markdown LIKE '%[ ]%' AND subtype = 't' AND type = 'i'"
+				},
+				{
+					"Type": "NodeCloseBrace"
+				},
+				{
+					"Type": "NodeCloseBrace"
+				}
+			]
+		},
+		{
+			"ID": "20261028115947-h3xetry",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261028115947-h3xetry",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "埋め込み結果の変換"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261028115947-axdlvdv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028115947-axdlvdv",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "埋め込みブロックのブロックメニューで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "埋め込みブロック"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "通常のブロックに変換"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選ぶと、現在の結果を表示順に独立したコピーへ変換します。書式と子ブロックは、折りたたまれた内容も含めて保持されます。見出しの内容は埋め込みの表示モードに従い、元の見出しレベルを保持します。内容内の参照、入れ子の埋め込み、データベースはそれぞれの動作を保ち、関連データ全体が固定されるわけではありません。挿入した見出しには通常の文書の折りたたみ規則が適用され、後続の内容も折りたたみ範囲に含まれる場合があります。"
+				}
+			]
+		},
+		{
+			"ID": "20261028115947-6a8z303",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028115947-6a8z303",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "埋め込みブロック"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ブロック参照に変換"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選ぶと、現在の結果ごとに表示順で動的なブロック参照を作成します。これらの参照は引き続き元のブロックに依存します。どちらの変換も元に戻せます。結果がない場合や、JavaScript がブロック結果を返さず独自の内容だけを表示している場合は変換できません。"
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-yqthui1",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128153026-yqthui1",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "参考：SQL クエリ例"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
 			"ID": "20261024163828-ts7hngu",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -126,11 +334,11 @@
 		{
 			"ID": "20240530101000-f3y73rq",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"ID": "20240530101000-32r7es9",
 				"id": "20240530101000-f3y73rq",
-				"updated": "20261016111305"
+				"updated": "20261128153037"
 			},
 			"Children": [
 				{
@@ -393,12 +601,12 @@
 			"Properties": {
 				"ID": "20240530101000-9mmcc4k",
 				"id": "20240530101000-jd6u3d9",
-				"updated": "20260809232000"
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ケース 1"
+					"Data": "最近更新された段落"
 				}
 			]
 		},
@@ -451,12 +659,12 @@
 			"Properties": {
 				"ID": "20240530101000-eiazno1",
 				"id": "20240530101000-wi5nstx",
-				"updated": "20261016111305"
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ケース 2"
+					"Data": "タグでまとめる"
 				}
 			]
 		},
@@ -526,12 +734,12 @@
 			"Properties": {
 				"ID": "20240530101000-jascxkh",
 				"id": "20240530101000-6bufkjz",
-				"updated": "20240530101000"
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ケース 3"
+					"Data": "ランダムに振り返る"
 				}
 			]
 		},
@@ -578,169 +786,17 @@
 			]
 		},
 		{
-			"ID": "20240530101000-liqp77v",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"ID": "20240530101000-kdlm913",
-				"id": "20240530101000-liqp77v",
-				"updated": "20260612202513"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ケース 4"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-vr6lrkq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-0w531jg",
-				"id": "20240530101000-vr6lrkq",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "未完了のタスクリスト項目を取得するには "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "content"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ フィールドではなく "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "markdown"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ フィールドを使用する必要があります:"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-oqhotgw",
-			"Type": "NodeBlockQueryEmbed",
-			"Properties": {
-				"ID": "20240530101000-db1tgin",
-				"id": "20240530101000-oqhotgw",
-				"style": "height: 221px;",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeOpenBrace"
-				},
-				{
-					"Type": "NodeOpenBrace"
-				},
-				{
-					"Type": "NodeBlockQueryEmbedScript",
-					"Data": "SELECT * FROM blocks WHERE markdown LIKE '%[ ]%' AND subtype = 't' AND type = 'i'"
-				},
-				{
-					"Type": "NodeCloseBrace"
-				},
-				{
-					"Type": "NodeCloseBrace"
-				}
-			]
-		},
-		{
-			"ID": "20261028115947-h3xetry",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261028115947-h3xetry",
-				"updated": "20261028115947"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "埋め込み結果の変換"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261028115947-axdlvdv",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028115947-axdlvdv",
-				"updated": "20261030073929"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "埋め込みブロックのブロックメニューで "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "埋め込みブロック"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "通常のブロックに変換"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を選ぶと、現在の結果を表示順に独立したコピーへ変換します。書式と子ブロックは、折りたたまれた内容も含めて保持されます。見出しの内容は埋め込みの表示モードに従い、元の見出しレベルを保持します。内容内の参照、入れ子の埋め込み、データベースはそれぞれの動作を保ち、関連データ全体が固定されるわけではありません。挿入した見出しには通常の文書の折りたたみ規則が適用され、後続の内容も折りたたみ範囲に含まれる場合があります。"
-				}
-			]
-		},
-		{
-			"ID": "20261028115947-6a8z303",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028115947-6a8z303",
-				"updated": "20261028115947"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "埋め込みブロック"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "ブロック参照に変換"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を選ぶと、現在の結果ごとに表示順で動的なブロック参照を作成します。これらの参照は引き続き元のブロックに依存します。どちらの変換も元に戻せます。結果がない場合や、JavaScript がブロック結果を返さず独自の内容だけを表示している場合は変換できません。"
-				}
-			]
-		},
-		{
 			"ID": "20260612202513-yhlrbpu",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260612202513-yhlrbpu",
-				"updated": "20261024162311"
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "埋め込みブロックでJavaScriptを実行する"
+					"Data": "詳細参考：JavaScript の埋め込み"
 				}
 			]
 		},
@@ -763,7 +819,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ プレフィックスを使用してJavaScriptコードを実行し、埋め込むブロックを動的に決定できます。SQLクエリでは対応できない複雑なケースに適しています。"
+					"Data": "​ プレフィックスを使用してJavaScriptコードを実行し、埋め込むブロックを動的に決定できます。SQLクエリでは対応できない複雑なケースに適しています。JavaScript クエリの埋め込みブロックを文書に貼り付けると、ソースコードが通常のコードブロックとして挿入されます。"
 				}
 			]
 		},

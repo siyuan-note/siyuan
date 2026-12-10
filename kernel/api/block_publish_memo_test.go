@@ -58,6 +58,7 @@ func TestReaderRenderWithoutMemos(t *testing.T) {
 
 	model.Conf = model.NewAppConf()
 	model.Conf.Lang = "en"
+	model.Conf.Appearance.Store(conf.NewAppearance())
 	model.Conf.FileTree.Store(conf.NewFileTree())
 	model.Conf.Sync.Store(conf.NewSync())
 	model.Conf.Search.Store(conf.NewSearch())
@@ -73,18 +74,20 @@ func TestReaderRenderWithoutMemos(t *testing.T) {
 	defer sql.CloseDatabase()
 
 	const (
-		boxID       = "20261117000000-boxmemo"
-		docID       = "20261117000001-docmemo"
-		headingID   = "20261117000002-headmem"
-		paragraphID = "20261117000003-parmemo"
-		quoteID     = "20261117000004-bqtmemo"
-		embedDocID  = "20261117000005-embdocs"
-		embedID     = "20261117000006-embmemo"
-		visibleText = "visible paragraph text"
-		memoLabel   = "annotated label"
-		inlineMemo  = "private inline note"
-		blockMemo   = "private paragraph note"
-		quoteMemo   = "private blockquote note"
+		boxID        = "20261117000000-boxmemo"
+		docID        = "20261117000001-docmemo"
+		headingID    = "20261117000002-headmem"
+		paragraphID  = "20261117000003-parmemo"
+		quoteID      = "20261117000004-bqtmemo"
+		embedDocID   = "20261117000005-embdocs"
+		embedID      = "20261117000006-embmemo"
+		refDocID     = "20261117000007-refmemo"
+		mentionDocID = "20261117000008-mentmem"
+		visibleText  = "visible paragraph text"
+		memoLabel    = "annotated label"
+		inlineMemo   = "private inline note"
+		blockMemo    = "private paragraph note"
+		quoteMemo    = "private blockquote note"
 	)
 
 	box := &model.Box{ID: boxID}
@@ -108,6 +111,8 @@ func TestReaderRenderWithoutMemos(t *testing.T) {
 		TextMarkTextContent:       memoLabel,
 		TextMarkInlineMemoContent: inlineMemo,
 	})
+	paragraph.AppendChild(&ast.Node{Type: ast.NodeTextMark, TextMarkType: "block-ref",
+		TextMarkBlockRefID: refDocID, TextMarkBlockRefSubtype: "s", TextMarkTextContent: "reference document"})
 	quote := &ast.Node{Type: ast.NodeBlockquote, ID: quoteID}
 	quote.SetIALAttr("memo", quoteMemo)
 	quote.AppendChild(&ast.Node{Type: ast.NodeBlockquoteMarker, Tokens: []byte(">")})
@@ -118,10 +123,21 @@ func TestReaderRenderWithoutMemos(t *testing.T) {
 	embedTree := treenode.NewTree(boxID, "/"+embedDocID+".sy", "/"+embedDocID, embedDocID)
 	embedTree.Root.FirstChild.Unlink()
 	embed := &ast.Node{Type: ast.NodeBlockQueryEmbed, ID: embedID}
-	embed.AppendChild(&ast.Node{Type: ast.NodeBlockQueryEmbedScript,
-		Tokens: []byte(fmt.Sprintf("SELECT * FROM blocks WHERE id IN ('%s', '%s', '%s')", docID, headingID, paragraphID))})
+	embedStmt := fmt.Sprintf("SELECT * FROM blocks WHERE id IN ('%s', '%s', '%s')", docID, headingID, paragraphID)
+	embed.AppendChild(&ast.Node{Type: ast.NodeBlockQueryEmbedScript, Tokens: []byte(embedStmt)})
 	embedTree.Root.AppendChild(embed)
-	for _, document := range []*parse.Tree{tree, embedTree} {
+	refTree := treenode.NewTree(boxID, "/"+refDocID+".sy", "/references", "references")
+	refTree.Root.FirstChild.AppendChild(&ast.Node{
+		Type: ast.NodeTextMark, TextMarkType: "block-ref", TextMarkBlockRefID: paragraphID,
+		TextMarkBlockRefSubtype: "s", TextMarkTextContent: "reference",
+	})
+	mentionTree := treenode.NewTree(boxID, "/"+mentionDocID+".sy", "/mentions", "mentions")
+	mentionParagraph := mentionTree.Root.FirstChild
+	mentionParagraph.SetIALAttr("memo", blockMemo)
+	mentionParagraph.AppendChild(&ast.Node{Type: ast.NodeText, Tokens: []byte("mentions references in public text")})
+	mentionParagraph.AppendChild(&ast.Node{Type: ast.NodeTextMark, TextMarkType: "inline-memo",
+		TextMarkTextContent: memoLabel, TextMarkInlineMemoContent: inlineMemo})
+	for _, document := range []*parse.Tree{tree, embedTree, refTree, mentionTree} {
 		if _, err := filesys.WriteTree(document); err != nil {
 			t.Fatalf("write tree: %v", err)
 		}
@@ -130,7 +146,7 @@ func TestReaderRenderWithoutMemos(t *testing.T) {
 	}
 	sql.FlushQueue()
 
-	if err := model.SetPublishAccess(model.PublishAccess{{ID: docID, Visible: true}, {ID: embedDocID, Visible: true}}); err != nil {
+	if err := model.SetPublishAccess(model.PublishAccess{{ID: docID, Visible: true}, {ID: embedDocID, Visible: true}, {ID: refDocID, Visible: true}, {ID: mentionDocID, Visible: true}}); err != nil {
 		t.Fatalf("set publish access: %v", err)
 	}
 
@@ -170,6 +186,43 @@ func TestReaderRenderWithoutMemos(t *testing.T) {
 	}
 
 	docBody := fmt.Sprintf(`{"id":%q}`, docID)
+	for _, enabled := range []bool{true, false} {
+		export := conf.NewExport()
+		export.InlineMemo = enabled
+		model.Conf.Export.Store(export)
+		for _, tc := range []struct {
+			role     model.Role
+			wantMemo bool
+		}{
+			{model.RoleReader, false},
+			{model.RoleVisitor, false},
+			{model.RoleEditor, enabled},
+			{model.RoleAdministrator, enabled},
+		} {
+			response := post(tc.role, "/api/export/preview", docBody, exportPreview)
+			data, _ := response["data"].(map[string]any)
+			html, _ := data["html"].(string)
+			if response["code"] != float64(0) || !strings.Contains(html, visibleText) || !strings.Contains(html, memoLabel) ||
+				strings.Contains(html, inlineMemo) != tc.wantMemo {
+				t.Fatalf("unexpected preview for role %v with inline memo export %t: %v", tc.role, enabled, response)
+			}
+			if model.Conf.LoadExport().InlineMemo != enabled {
+				t.Fatal("preview changed the workspace inline memo preference")
+			}
+		}
+	}
+
+	export := conf.NewExport()
+	export.InlineMemo = true
+	export.BlockRefMode = 4
+	model.Conf.Export.Store(export)
+	footnoteResponse := post(model.RoleReader, "/api/export/preview", fmt.Sprintf(`{"id":%q}`, refDocID), exportPreview)
+	footnoteData, _ := footnoteResponse["data"].(map[string]any)
+	footnoteHTML, _ := footnoteData["html"].(string)
+	if footnoteResponse["code"] != float64(0) || !strings.Contains(footnoteHTML, memoLabel) || strings.Contains(footnoteHTML, inlineMemo) {
+		t.Fatalf("unexpected reader preview of a referenced paragraph in a footnote: %v", footnoteResponse)
+	}
+
 	blockBody := fmt.Sprintf(`{"id":%q}`, quoteID)
 	blocksBody := fmt.Sprintf(`{"ids":[%q,%q]}`, quoteID, paragraphID)
 	headingBody := fmt.Sprintf(`{"id":%q,"removeFoldAttr":true}`, headingID)
@@ -201,6 +254,43 @@ func TestReaderRenderWithoutMemos(t *testing.T) {
 	readerCheck("getBlockDOMWithEmbed (query results)", embedResponse, embedDOM)
 	if count := strings.Count(embedDOM, visibleText); count != 3 {
 		t.Fatalf("expected document, heading and paragraph query results, got %d: %s", count, embedDOM)
+	}
+
+	for _, endpoint := range []struct {
+		path, body string
+		handler    gin.HandlerFunc
+	}{
+		{"/api/search/searchEmbedBlock", fmt.Sprintf(`{"embedBlockID":%q,"stmt":%q,"excludeIDs":[]}`, embedID, embedStmt), searchEmbedBlock},
+		{"/api/search/getEmbedBlock", fmt.Sprintf(`{"embedBlockID":%q,"includeIDs":[%q]}`, embedID, paragraphID), getEmbedBlock},
+		{"/api/ref/getBacklinkDoc", fmt.Sprintf(`{"defID":%q,"refTreeID":%q,"keyword":"visible"}`, refDocID, docID), getBacklinkDoc},
+		{"/api/ref/getBackmentionDoc", fmt.Sprintf(`{"defID":%q,"refTreeID":%q,"keyword":"public"}`, refDocID, mentionDocID), getBackmentionDoc},
+	} {
+		for _, role := range []model.Role{model.RoleReader, model.RoleVisitor, model.RoleAdministrator} {
+			response := post(role, endpoint.path, endpoint.body, endpoint.handler)
+			data := fmt.Sprint(response["data"])
+			if response["code"] != float64(0) || !strings.Contains(data, memoLabel) ||
+				strings.Contains(data, inlineMemo) != (role == model.RoleAdministrator) ||
+				strings.Contains(data, blockMemo) != (role == model.RoleAdministrator) {
+				t.Fatalf("%s role %v returned unexpected block content: %v", endpoint.path, role, response)
+			}
+		}
+	}
+
+	for _, role := range []model.Role{model.RoleReader, model.RoleAdministrator} {
+		list := post(role, "/api/ref/getGlobalBacklinks", fmt.Sprintf(`{"id":%q,"sort":1,"containChildren":false,"keyword":"visible"}`, refDocID), getGlobalBacklinks)
+		data, _ := list["data"].(map[string]any)
+		snapshot, _ := data["snapshot"].(string)
+		if list["code"] != float64(0) || snapshot == "" {
+			t.Fatalf("global backlink list role %v: %v", role, list)
+		}
+		body := fmt.Sprintf(`{"id":%q,"sort":1,"containChildren":false,"keyword":"visible","snapshot":%q,"ids":[%q]}`, refDocID, snapshot, paragraphID)
+		response := post(role, "/api/ref/getGlobalBacklinkContexts", body, getGlobalBacklinkContexts)
+		preview := fmt.Sprint(response["data"])
+		if response["code"] != float64(0) || !strings.Contains(preview, memoLabel) ||
+			strings.Contains(preview, inlineMemo) != (role == model.RoleAdministrator) ||
+			strings.Contains(preview, blockMemo) != (role == model.RoleAdministrator) {
+			t.Fatalf("global backlink context role %v: %v", role, response)
+		}
 	}
 
 	getHeadingChildrenDOMResponse := post(model.RoleReader, "/api/block/getHeadingChildrenDOM", headingBody, getHeadingChildrenDOM)

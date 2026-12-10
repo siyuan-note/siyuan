@@ -10,8 +10,7 @@
     <script src="../../protyle/js/pdf/pdf.min.mjs?v=6.4.299-siyuan.1" type="module"></script>
 </head>
 <body class="fn__flex-column" aria-busy="true">
-<div id="loading" class="b3-dialog b3-dialog--open app-loading" role="status">
-    <div class="b3-dialog__scrim" style="background-color: #1e1e1e"></div>
+<div id="loading" class="app-loading b3-dialog--open" role="status">
     <img style="position: absolute;width: 24vh;" src="../../icon.svg">
     <button id="loadingRefresh"
             style="display: none;position: absolute;bottom: 16px;background: transparent;border: 1px solid #4285f4;color: #4285f4;border-radius: 6px;line-height: 20px;padding: 4px 8px;">

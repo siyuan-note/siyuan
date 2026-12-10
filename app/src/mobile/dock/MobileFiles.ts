@@ -1,6 +1,6 @@
 import {renderDocTreeRow, renderDocTreeRowHTML} from "../../layout/dock/docTree/row";
 import {updateNotebookBreadcrumbIcon} from "../../protyle/breadcrumb/iconRefresh";
-import {getDocTreeItem, isEncryptedDocTreeItem, notebookTreeItem} from "../../layout/dock/docTree/rowData";
+import {getDocTreeItem, isEncryptedDocTreeItem, notebookTreeItem, partitionNotebookTree} from "../../layout/dock/docTree/rowData";
 import {DocTreeController, getActiveDocTreeController} from "../../layout/dock/docTree/DocTreeController";
 import {refreshImportedDocTree} from "../../layout/dock/docTree/importRefresh";
 import type {IDocTreeItem} from "../../layout/dock/docTree/types";
@@ -43,14 +43,15 @@ import {emitToPlugins} from "../../plugin/EventBusCore";
 export class MobileFiles extends Model {
     public element: HTMLElement;
     public docTree: DocTreeController;
+    private scrollElement: HTMLElement;
 
     public getSelectedItems(): {id: string, path: string, notebookId: string}[] {
-        const controller = getActiveDocTreeController(this.element.parentElement) || this.docTree;
+        const controller = getActiveDocTreeController(this.scrollElement.parentElement) || this.docTree;
         return getDocTreeActionItems(controller.getSelectedItems()).map(({id, path, notebookId}) => ({id, path, notebookId}));
     }
 
     public getSelectionElements(): NodeListOf<HTMLElement> {
-        return (getActiveDocTreeController(this.element.parentElement) || this.docTree).getSelectionElements();
+        return (getActiveDocTreeController(this.scrollElement.parentElement) || this.docTree).getSelectionElements();
     }
 
     private saveStateTimeout: number;
@@ -79,7 +80,10 @@ export class MobileFiles extends Model {
         pointerY: number;
         isDragging: boolean;
         ghostElement: HTMLElement;
-        startTime: number;
+        mouse: boolean;
+        armed: boolean;
+        scrollTop: number;
+        lastMotionTime: number;
         source?: IDocTreeItem;
         selectionVersion?: number;
     };
@@ -102,7 +106,7 @@ export class MobileFiles extends Model {
     <svg data-type="publish-access" class="toolbar__icon${window.siyuan.config.readonly || !window.siyuan.config.publish.enable ? " fn__none" : ""}"><use xlink:href="#iconEye"></use></svg>
     <svg data-type="sort" class="toolbar__icon${window.siyuan.config.readonly ? " fn__none" : ""}"><use xlink:href="#iconSort"></use></svg>
 </div>
-<div class="fn__flex-1"></div>
+<div class="fn__flex-1" data-file-tree-scroll><div><div class="file-tree__items"></div></div></div>
 <ul class="b3-list b3-list--background fn__flex-column" style="min-height: auto;height:42px;transition: height .2s cubic-bezier(0, 0, .2, 1) 0ms">
     <li class="b3-list-item" data-type="toggle">
         <span class="b3-list-item__toggle">
@@ -114,9 +118,10 @@ export class MobileFiles extends Model {
     <ul class="fn__none fn__flex-1"></ul>
 </ul>`;
         this.actionsElement = filesElement.firstElementChild as HTMLElement;
-        this.element = this.actionsElement.nextElementSibling as HTMLElement;
+        this.scrollElement = this.actionsElement.nextElementSibling as HTMLElement;
+        this.element = this.scrollElement.querySelector(".file-tree__items");
         this.docTree = new DocTreeController({
-            element: this.element, renderRow: item => this.renderTreeRow(item),
+            element: this.element, scrollElement: this.scrollElement, renderRow: item => this.renderTreeRow(item),
             onSelectionChange: () => {
                 if (this.docTree?.getSelectedItems().length) { this.pinnedDocs?.clearSelection(); }
                 this.updateMultiSelect();
@@ -128,14 +133,14 @@ export class MobileFiles extends Model {
                 if (this.touchDragState?.isDragging) { this.updateTouchDrop(this.touchDragState); }
             },
         });
-        this.element.addEventListener("scroll", () => {
+        this.scrollElement.addEventListener("scroll", () => {
             window.clearTimeout(this.saveStateTimeout);
             this.saveStateTimeout = window.setTimeout(() => this.getOpenPaths(), 250);
         }, {passive: true});
         this.pinnedDocs = new PinnedDocs(app, this.element, (id, notebook) => {
             openMobileFileById(app, id, [Constants.CB_GET_SCROLL], undefined, notebook);
         }, true);
-        this.closeElement = this.element.nextElementSibling as HTMLElement;
+        this.closeElement = this.scrollElement.nextElementSibling as HTMLElement;
         this.selectionElement = document.createElement("div");
         this.selectionElement.className = "protyle-util fn__none";
         this.selectionElement.style.cssText = "position:relative;margin:8px;flex-shrink:0";
@@ -168,6 +173,14 @@ export class MobileFiles extends Model {
         }, {capture: true, passive: true});
         filesElement.addEventListener("click", (event: MouseEvent & { target: HTMLElement }) => {
             let target = event.target as HTMLElement;
+            const item = this.docTree.getItemFromElement(target);
+            if (item?.unavailable && item.kind === "notebook") {
+                this.parentDocClick.cancel();
+                event.preventDefault();
+                event.stopPropagation();
+                if (!window.siyuan.config.readonly) openEncryptedNotebook(this.app, item.notebookId, item.name);
+                return;
+            }
             const parentTitle = target.closest<HTMLElement>(".b3-list-item__text");
             const parentRow = parentTitle?.parentElement;
             const isParentTitle = window.siyuan.config.fileTree.parentDocTitleClickMode !== 0 &&
@@ -368,7 +381,10 @@ export class MobileFiles extends Model {
         filesElement.addEventListener("touchstart", (event: TouchEvent) => {
             if (this.multiSelect) return;
             if (window.siyuan.config.readonly) return;
-            if (event.touches.length !== 1) return;
+            if (event.touches.length !== 1) {
+                if (this.touchDragState) this.cancelTouchDrag();
+                return;
+            }
 
             const touch = event.touches[0];
             const target = touch.target as HTMLElement;
@@ -390,19 +406,35 @@ export class MobileFiles extends Model {
                 pointerX: touch.clientX,
                 pointerY: touch.clientY,
                 ghostElement: null,
-                startTime: Date.now() - (isMousePointerTouchEvent(event) ? Constants.TIMEOUT_LONGPRESS : 0),
+                mouse: isMousePointerTouchEvent(event),
+                armed: false,
+                scrollTop: this.scrollElement.scrollTop,
+                lastMotionTime: Number.NEGATIVE_INFINITY,
             };
-            if (!isMousePointerTouchEvent(event)) {
+            if (!this.touchDragState.mouse) {
                 const state = this.touchDragState;
                 window.setTimeout(() => {
                     if (this.touchDragState !== state) {
                         return;
                     }
-                    this.startTouchDrag(state, state.startX, state.startY, true);
+                    // A scroll or recent drift during the hold owns this whole gesture.
+                    if (this.scrollElement.scrollTop !== state.scrollTop ||
+                        performance.now() - state.lastMotionTime < Constants.TIMEOUT_TOUCH_DRAG_STILLNESS) {
+                        this.touchDragState = null;
+                        return;
+                    }
+                    if (!this.docTree.getItemFromElement(state.selectedElement)) {
+                        this.touchDragState = null;
+                        return;
+                    }
+                    state.armed = true;
+                    state.startX = state.pointerX;
+                    state.startY = state.pointerY;
+                    this.signalTouchDragHold();
                 }, Constants.TIMEOUT_LONGPRESS);
             }
         }, {passive: false});
-        this.element.addEventListener("scroll", () => {
+        this.scrollElement.addEventListener("scroll", () => {
             if (this.touchDragState && !this.touchDragState.isDragging) {
                 this.touchDragState = null;
             }
@@ -411,18 +443,33 @@ export class MobileFiles extends Model {
         filesElement.addEventListener("touchmove", (event: TouchEvent) => {
             const state = this.touchDragState;
             if (!state) return;
+            if (event.touches.length !== 1 || (!state.mouse && !event.cancelable)) {
+                this.cancelTouchDrag();
+                return;
+            }
             const touch = event.touches[0];
             if (!state.isDragging) {
-                if (Date.now() - state.startTime < Constants.TIMEOUT_LONGPRESS &&
-                    (Math.abs(touch.clientX - state.startX) > 5 || Math.abs(touch.clientY - state.startY) > 5)) {
-                    this.touchDragState = null;
+                const pastThreshold = Math.abs(touch.clientX - state.startX) >= Constants.SIZE_DRAG_THRESHOLD ||
+                    Math.abs(touch.clientY - state.startY) >= Constants.SIZE_DRAG_THRESHOLD;
+                if (state.mouse || state.armed) {
+                    if (!pastThreshold) {
+                        // Reserve the first armed movement before WebKit commits to native panning.
+                        // Keep the drag preview hidden until movement crosses the threshold.
+                        if (state.armed) event.preventDefault();
+                        return;
+                    }
+                    this.startTouchDrag(state, touch.clientX, touch.clientY);
+                } else {
+                    // Real touches can only start dragging through the stationary hold timer, never on a late move.
+                    if (pastThreshold) {
+                        this.touchDragState = null;
+                    } else if (Math.abs(touch.clientX - state.pointerX) >= 1 || Math.abs(touch.clientY - state.pointerY) >= 1) {
+                        state.pointerX = touch.clientX;
+                        state.pointerY = touch.clientY;
+                        state.lastMotionTime = performance.now();
+                    }
                     return;
                 }
-                if (Math.abs(touch.clientX - state.startX) < Constants.SIZE_DRAG_THRESHOLD &&
-                    Math.abs(touch.clientY - state.startY) < Constants.SIZE_DRAG_THRESHOLD) return;
-                this.startTouchDrag(state, touch.clientX, touch.clientY, !isMousePointerTouchEvent(event));
-                event.preventDefault();
-                event.stopPropagation();
             }
 
             if (state.isDragging) {
@@ -435,7 +482,7 @@ export class MobileFiles extends Model {
                 state.ghostElement.style.top = `${touch.clientY}px`;
 
                 // 手指接近列表上下边缘时自动滚动，避免拖拽时触不到屏外目标
-                dragOverScroll({clientY: touch.clientY} as MouseEvent, this.element.getBoundingClientRect(), this.element);
+                dragOverScroll({clientY: touch.clientY} as MouseEvent, this.scrollElement.getBoundingClientRect(), this.scrollElement);
 
                 this.updateTouchDrop(state);
             }
@@ -467,7 +514,7 @@ export class MobileFiles extends Model {
                 await this.pinnedDocs.drop([source.id], state.pointerX, state.pointerY);
                 return;
             }
-            if (!target || target.id === source.id) { return; }
+            if (!target || target.unavailable || target.id === source.id) { return; }
             if (source.kind === "notebook") {
                 if (target.kind === "notebook" && window.siyuan.config.fileTree.sort === 6) {
                     await fetchSyncPost("/api/notebook/reorder", getRelativeReorderRequest([source.id], target.id, after));
@@ -540,7 +587,7 @@ export class MobileFiles extends Model {
         this.pinnedDocs.clearDrop();
         const row = target?.closest<HTMLElement>("li[data-tree-key]");
         const item = this.docTree.getItemFromElement(row);
-        if (!item || item.occurrenceKey === source.occurrenceKey ||
+        if (!item || item.unavailable || item.occurrenceKey === source.occurrenceKey ||
             (source.kind === "notebook" && item.kind !== "notebook")) { return; }
         if (source.kind === "document" && item.kind === "notebook") {
             row.classList.add("dragover");
@@ -566,7 +613,15 @@ export class MobileFiles extends Model {
         return source;
     }
 
-    private startTouchDrag(state: MobileFiles["touchDragState"], clientX: number, clientY: number, vibrate = false) {
+    private signalTouchDragHold() {
+        if (window.webkit?.messageHandlers.vibrate) {
+            window.webkit.messageHandlers.vibrate.postMessage("");
+        } else if (navigator.vibrate) {
+            navigator.vibrate(Constants.TIMEOUT_VIBRATION_DURATION);
+        }
+    }
+
+    private startTouchDrag(state: MobileFiles["touchDragState"], clientX: number, clientY: number) {
         if (state.isDragging) {
             return;
         }
@@ -584,13 +639,6 @@ export class MobileFiles extends Model {
         document.body.append(ghostElement);
         state.ghostElement = ghostElement;
         state.selectedElement.style.opacity = "0.38";
-        if (vibrate) {
-            if (window.webkit?.messageHandlers.vibrate) {
-                window.webkit.messageHandlers.vibrate.postMessage("");
-            } else if (navigator.vibrate) {
-                navigator.vibrate(Constants.TIMEOUT_VIBRATION_DURATION);
-            }
-        }
     }
 
     private clearDragIndicators = () => {
@@ -653,18 +701,14 @@ export class MobileFiles extends Model {
     public init(init = true) {
         if (this.disposed) { return; }
         this.pinnedDocs?.scheduleRefresh();
-        const notebooks = window.siyuan.notebooks;
-        this.docTree.setRoots(notebooks.filter(item => !item.closed).map(item => ({
-            id: item.id, notebookId: item.id, path: "/", name: item.name, kind: "notebook",
-            subFileCount: item.subFileCount || 0, effectiveSortMode: item.sortMode, notebook: item,
-        })));
-        const closed = notebooks.filter(item => item.closed);
+        const {roots, closed} = partitionNotebookTree(window.siyuan.notebooks, window.siyuan.config.fileTree.showLockedNotebooks);
+        this.docTree.setRoots(roots);
         this.closeElement.lastElementChild.innerHTML = closed.map(item => this.genNotebook(item)).join("");
         this.closeElement.querySelector(".counter").textContent = String(closed.length);
         this.closeElement.classList.toggle("fn__none", closed.length === 0);
         if (init) {
             void restoreDocTreeState(this.docTree);
-            const hasOpen = notebooks.some(item => !item.closed);
+            const hasOpen = roots.length > 0;
             this.closeElement.style.height = hasOpen ? "42px" : "40%";
             this.closeElement.querySelector("svg").classList.toggle("b3-list-item__arrow--open", !hasOpen);
             this.closeElement.lastElementChild.classList.toggle("fn__none", hasOpen);

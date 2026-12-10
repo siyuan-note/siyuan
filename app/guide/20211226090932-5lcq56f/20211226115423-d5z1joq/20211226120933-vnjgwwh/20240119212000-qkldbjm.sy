@@ -6,7 +6,7 @@
 		"id": "20240119212000-qkldbjm",
 		"title": "忽略搜尋",
 		"type": "doc",
-		"updated": "20261024162311"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240119212033-qqfglhx",
-				"updated": "20240119212033"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240119212033-ryqu9u6",
-				"updated": "20240119212033"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "忽略搜尋指的是搜尋時過濾掉某些不需要的結果。"
+					"Data": "例如，可以在全域搜尋中隱藏某個筆記本的內容，同時保留插入區塊引用時的搜尋結果。兩種搜尋各有自己的篩選規則，文件仍會編入索引。"
 				}
 			]
 		},
@@ -44,7 +44,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240119212033-a0oemkx",
-				"updated": "20261024162311"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -157,38 +157,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240119212033-ju37jxr",
-				"updated": "20261016111305"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "這些 ignore 設定檔中的每一行必須是一條完整的 SQL 過濾條件，多行使用 AND 組合，例如："
-				}
-			]
-		},
-		{
-			"ID": "20240119212033-1xy7a3a",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"id": "20240119212033-1xy7a3a",
-				"updated": "20261024160716"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```"
+					"Data": "依想隱藏的範圍選擇下方一條規則，把範例路徑或 ID 換成自己的，再將該行貼到對應的設定檔。每行都是完整的 SQL 篩選條件。若填入多行，思源會用 "
 				},
 				{
-					"Type": "NodeCodeBlockFenceInfoMarker"
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "AND"
 				},
 				{
-					"Type": "NodeCodeBlockCode",
-					"Data": "path NOT LIKE '/20200923234011-ieuun1p%'\nbox != '20210808180117-czj9bvb'\nid != '20200923234011-ieuun1p'"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```"
+					"Type": "NodeText",
+					"Data": " 組合，所有規則都會生效。"
 				}
 			]
 		},
@@ -198,7 +181,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20241001010716-fqaer08",
-				"updated": "20261024162311"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -210,7 +193,7 @@
 					},
 					"Properties": {
 						"id": "20241001010716-q1lumgt",
-						"updated": "20261024162311"
+						"updated": "20261201183337"
 					},
 					"Children": [
 						{
@@ -218,26 +201,56 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20241001010716-h04et95",
-								"updated": "20261024162311"
+								"updated": "20261201183337"
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "path NOT LIKE '/20200923234011-ieuun1p%'"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：忽略該文檔及其子文檔中的內容區塊。"
+									"Data": "隱藏一份文件及其子文件。把引號中從 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": "path"
+									"TextMarkTextContent": "/"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 使用文檔 ID 路徑，不包含筆記本 ID；請替換為實際的文檔路徑前綴"
+									"Data": " 開始、到 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "%"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 之前的部分換成文件的完整 ID 路徑。巢狀文件須包含上層文件 ID，路徑中不含筆記本 ID"
+								}
+							]
+						},
+						{
+							"ID": "20240119212033-1xy7a3a",
+							"Type": "NodeCodeBlock",
+							"IsFencedCodeBlock": true,
+							"Properties": {
+								"id": "20240119212033-1xy7a3a",
+								"updated": "20261201183337"
+							},
+							"Children": [
+								{
+									"Type": "NodeCodeBlockFenceOpenMarker",
+									"Data": "```"
+								},
+								{
+									"Type": "NodeCodeBlockFenceInfoMarker"
+								},
+								{
+									"Type": "NodeCodeBlockCode",
+									"Data": "path NOT LIKE '/20200923234011-ieuun1p%'\n"
+								},
+								{
+									"Type": "NodeCodeBlockFenceCloseMarker",
+									"Data": "```"
 								}
 							]
 						}
@@ -252,7 +265,7 @@
 					},
 					"Properties": {
 						"id": "20241001010716-g9sbbwn",
-						"updated": "20241001011758"
+						"updated": "20261201183337"
 					},
 					"Children": [
 						{
@@ -260,21 +273,38 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20241001010716-5dui527",
-								"updated": "20260730184353"
+								"updated": "20261201183337"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "隱藏整個筆記本。把引號內的值換成該筆記本的 ID"
+								}
+							]
+						},
+						{
+							"ID": "20261201183337-4o85xir",
+							"Type": "NodeCodeBlock",
+							"IsFencedCodeBlock": true,
+							"Properties": {
+								"id": "20261201183337-4o85xir",
+								"updated": "20261201183337"
+							},
+							"Children": [
+								{
+									"Type": "NodeCodeBlockFenceOpenMarker",
+									"Data": "```"
 								},
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "box != '20210808180117-czj9bvb'"
+									"Type": "NodeCodeBlockFenceInfoMarker"
 								},
 								{
-									"Type": "NodeText",
-									"Data": "​：忽略 data/20210808180117-czj9bvb 筆記本下的內容區塊搜索"
+									"Type": "NodeCodeBlockCode",
+									"Data": "box != '20210808180117-czj9bvb'\n"
+								},
+								{
+									"Type": "NodeCodeBlockFenceCloseMarker",
+									"Data": "```"
 								}
 							]
 						}
@@ -289,7 +319,7 @@
 					},
 					"Properties": {
 						"id": "20241001010716-wl4wgdi",
-						"updated": "20241001011824"
+						"updated": "20261201183337"
 					},
 					"Children": [
 						{
@@ -297,21 +327,38 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20241001010716-7y5034n",
-								"updated": "20260730184353"
+								"updated": "20261201183337"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "只隱藏一個區塊。把引號內的值換成該區塊的 ID"
+								}
+							]
+						},
+						{
+							"ID": "20261201183337-m9wlfzm",
+							"Type": "NodeCodeBlock",
+							"IsFencedCodeBlock": true,
+							"Properties": {
+								"id": "20261201183337-m9wlfzm",
+								"updated": "20261201183337"
+							},
+							"Children": [
+								{
+									"Type": "NodeCodeBlockFenceOpenMarker",
+									"Data": "```"
 								},
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "id != '20200923234011-ieuun1p'"
+									"Type": "NodeCodeBlockFenceInfoMarker"
 								},
 								{
-									"Type": "NodeText",
-									"Data": "​：忽略 id 為 20200923234011-ieuun1p 的內容區塊搜索"
+									"Type": "NodeCodeBlockCode",
+									"Data": "id != '20200923234011-ieuun1p'\n"
+								},
+								{
+									"Type": "NodeCodeBlockFenceCloseMarker",
+									"Data": "```"
 								}
 							]
 						}
@@ -324,12 +371,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240202105512-12u06gl",
-				"updated": "20241001010914"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "設定文件修改儲存後需要等待 30 秒才會生效。"
+					"Data": "儲存後請等約 30 秒。例如，只在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "searchignore"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 隱藏了封存筆記本，可以挑一段獨有的文字，先用全域搜尋查一次，再輸入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "(("
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 以相同文字查找引用。全域搜尋應隱藏該段落，引用候選清單中仍能找到它。移除規則並儲存即可恢復顯示。"
 				}
 			]
 		}

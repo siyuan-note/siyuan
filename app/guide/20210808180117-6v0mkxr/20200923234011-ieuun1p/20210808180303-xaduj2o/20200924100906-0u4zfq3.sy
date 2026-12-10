@@ -6,7 +6,7 @@
 		"id": "20200924100906-0u4zfq3",
 		"title": "Window and Tab",
 		"type": "doc",
-		"updated": "20261024164212"
+		"updated": "20261128144715"
 	},
 	"Children": [
 		{
@@ -44,7 +44,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260809170000-fdf0e30",
-				"updated": "20261024164212"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -59,7 +59,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613204526-advo9ec",
-				"updated": "20261016111305"
+				"updated": "20261128144715"
 			},
 			"Children": [
 				{
@@ -69,430 +69,42 @@
 			]
 		},
 		{
-			"ID": "20260613204526-0sc1qhb",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20261128144423-t4s5j9m",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260613204526-0sc1qhb",
-				"updated": "20261016111305"
+				"id": "20261128144423-t4s5j9m",
+				"updated": "20261128144423"
 			},
 			"Children": [
 				{
-					"ID": "20260613204526-1qs6oeg",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204526-1qs6oeg",
-						"updated": "20260613204526"
-					},
-					"Children": [
-						{
-							"ID": "20260613204526-l2fgbpu",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204526-l2fgbpu",
-								"updated": "20260613204526"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "New Tab"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": Click a document in the doc tree to open it in a new tab"
-								}
-							]
-						}
-					]
-				},
+					"Type": "NodeText",
+					"Data": "Click a document in the document tree to open a tab, then click an open tab to switch documents. To close a tab, choose Close in its menu. To compare two documents, use the split-view steps below to show them side by side."
+				}
+			]
+		},
+		{
+			"ID": "20261128144423-9ti2vyd",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128144423-9ti2vyd",
+				"updated": "20261128144715"
+			},
+			"Children": [
 				{
-					"ID": "20260613204526-hfumoz5",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204526-hfumoz5",
-						"updated": "20260810212846"
-					},
-					"Children": [
-						{
-							"ID": "20260613204526-5ckrdhz",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204526-5ckrdhz",
-								"updated": "20260810212846"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Close: Right-click a tab and select \"Close\", or use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "W"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "W"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204526-lwpyh8t",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204526-lwpyh8t",
-						"updated": "20260810212846"
-					},
-					"Children": [
-						{
-							"ID": "20260613204526-hvbm473",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204526-hvbm473",
-								"updated": "20260810212846"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Reopen: Use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "T"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "T"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to reopen the most recently closed tab"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204526-07fob1g",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204526-07fob1g",
-						"updated": "20261016111305"
-					},
-					"Children": [
-						{
-							"ID": "20260613204526-t8vdi56",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204526-t8vdi56",
-								"updated": "20261016111305"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Switch: Use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "["
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "["
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to switch to the previous tab, and use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "]"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "]"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to switch to the next tab; use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "1-8"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "1-8"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to jump to tabs 1 through 8; use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "9"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "9"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to jump to the last tab"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204526-w88aosw",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204526-w88aosw",
-						"updated": "20260613204526"
-					},
-					"Children": [
-						{
-							"ID": "20260613204526-hl8qcrx",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204526-hl8qcrx",
-								"updated": "20260613204526"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Drag"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": Tabs can be dragged to reorder, allowing flexible arrangement of tab positions"
-								}
-							]
-						}
-					]
-				},
+					"Type": "NodeText",
+					"Data": "Move a document within the hierarchy"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128144423-00avhmu",
+			"Type": "NodeList",
+			"Properties": {
+				"id": "20261128144423-00avhmu",
+				"updated": "20261128144423"
+			},
+			"Children": [
 				{
 					"ID": "20260903130000-7sj2m4e",
 					"Type": "NodeListItem",
@@ -502,7 +114,7 @@
 					},
 					"Properties": {
 						"id": "20260903130000-7sj2m4e",
-						"updated": "20260903130000"
+						"updated": "20261128144607"
 					},
 					"Children": [
 						{
@@ -510,7 +122,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260903130000-v8q1n5c",
-								"updated": "20260903130000"
+								"updated": "20261128144607"
 							},
 							"Children": [
 								{
@@ -535,19 +147,20 @@
 						}
 					]
 				}
-			]
+			],
+			"ListData": {}
 		},
 		{
-			"ID": "20261119012733-83ff6f1",
+			"ID": "20261128144423-yl422t7",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261119012733-83ff6f1",
-				"updated": "20261119012733"
+				"id": "20261128144423-yl422t7",
+				"updated": "20261128144423"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On Windows, macOS, and Linux, when tabs are merged into the top bar, drag the gap beside the window controls to move the window. The gap is hidden while a feature is in full screen and returns when you exit full screen."
+					"Data": "After dropping, check the document tree to confirm that the document is at the intended level or under the intended parent. This changes the document’s location. To rearrange only the tabs on screen, drag the tab itself."
 				}
 			]
 		},
@@ -557,7 +170,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613204526-buhhsds",
-				"updated": "20261024163013"
+				"updated": "20261128144715"
 			},
 			"Children": [
 				{
@@ -743,7 +356,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613204526-3udxrs0",
-				"updated": "20260809232000"
+				"updated": "20261128144715"
 			},
 			"Children": [
 				{
@@ -830,17 +443,502 @@
 			]
 		},
 		{
-			"ID": "20260922155242-zq7j067",
+			"ID": "20260613204526-tboolrb",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
-				"id": "20260922155242-zq7j067",
-				"updated": "20261024164212"
+				"id": "20260613204526-tboolrb",
+				"updated": "20261128144715"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "New window layouts"
+					"Data": "Navigation"
+				}
+			]
+		},
+		{
+			"ID": "20260613204526-ufgq4p7",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20260613204526-ufgq4p7",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"ID": "20260613204526-466o50b",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260613204526-466o50b",
+						"updated": "20260613204526"
+					},
+					"Children": [
+						{
+							"ID": "20260613204526-cdk5ia9",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260613204526-cdk5ia9",
+								"updated": "20260613204526"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "Forward/Back"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ": Use the forward and back buttons in the toolbar to quickly jump between browsing history"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260613204526-19js40n",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260613204526-19js40n",
+						"updated": "20260810212846"
+					},
+					"Children": [
+						{
+							"ID": "20260613204526-8srns6n",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260613204526-8srns6n",
+								"updated": "20260810212846"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Recent Documents: Use "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "E"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "E"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " to open the recent documents list"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260613204526-k6xo9gc",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260613204526-k6xo9gc",
+						"updated": "20260613204526"
+					},
+					"Children": [
+						{
+							"ID": "20260613204526-7l1d5tp",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260613204526-7l1d5tp",
+								"updated": "20260613204526"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "Locate Document"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ": Click the locate button at the top of the doc tree to quickly navigate to the currently open document in the doc tree"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260613204526-12wa0f9",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260613204526-12wa0f9",
+						"updated": "20260810212846"
+					},
+					"Children": [
+						{
+							"ID": "20260613204526-thzdfc0",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260613204526-thzdfc0",
+								"updated": "20260810212846"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Tab Switch: Use "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Tab"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌃"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Tab"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " to switch to the next editing tab"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261021161724-4je25jy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261021161724-4je25jy",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In the desktop recent documents list, select recently viewed, opened, or closed documents and click Clear at the bottom to clear all three types of records after confirmation; on mobile, use the trash button at the top of the list."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-nfpsyef",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-nfpsyef",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "This clears only the local records in the current workspace; documents, recent creation and modification lists, and tab navigation history are kept, and the clear action is unavailable in those two lists."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-gzf6c6h",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-gzf6c6h",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "New browsing, opening, or closing activity will be recorded again, including closing a tab that was already open."
+				}
+			]
+		},
+		{
+			"ID": "20261110180000-f03f95e",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261110180000-f03f95e",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Ordinary document reopening restores the last reading position by default. Disable "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Document"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Restore last reading position"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to reopen at the beginning. Block links, search results, restored tabs and navigation history keep their target positions."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " To override the global preference for this document, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Document opening position"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Select Default (follow the global setting), Restore last reading position, or Open at the beginning. This preference travels with the document; saved reading positions remain local to each client."
+				}
+			]
+		},
+		{
+			"ID": "20260809170000-6df6960",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260809170000-6df6960",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Mobile"
+				}
+			]
+		},
+		{
+			"ID": "20260809170000-d10393b",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260809170000-d10393b",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Mobile also supports multiple tabs. Tap the tabs button at the top of the screen to open the tab overview."
+				}
+			]
+		},
+		{
+			"ID": "20260809170000-38f6e49",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20260809170000-38f6e49",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"ID": "20260809170000-06e5aff",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260809170000-06e5aff",
+						"updated": "20260809232000"
+					},
+					"Children": [
+						{
+							"ID": "20260809170000-9f07708",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260809170000-9f07708",
+								"updated": "20260809232000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Switch: Tap a tab in the overview to switch to it"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260809170000-bae31e3",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260809170000-bae31e3",
+						"updated": "20260809232000"
+					},
+					"Children": [
+						{
+							"ID": "20260809170000-5174759",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260809170000-5174759",
+								"updated": "20260809232000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Navigate: Use the back and forward buttons in the overview to move through browsing history"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260809170000-a2b0569",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260809170000-a2b0569",
+						"updated": "20260809232000"
+					},
+					"Children": [
+						{
+							"ID": "20260809170000-dafbedb",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260809170000-dafbedb",
+								"updated": "20260809232000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Create: Use the new-document button in the overview to create and open a document"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260809170000-45979e8",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260809170000-45979e8",
+						"updated": "20260809232000"
+					},
+					"Children": [
+						{
+							"ID": "20260809170000-5ebb86a",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260809170000-5ebb86a",
+								"updated": "20260809232000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Close: Close an individual tab from its card, or use the menu to close all tabs"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20260613204604-9nmigbp",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613204604-9nmigbp",
+				"updated": "20261128144607"
+			}
+		},
+		{
+			"ID": "20260922155242-zq7j067",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260922155242-zq7j067",
+				"updated": "20261128144423"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Desktop: save and restore window layouts"
 				}
 			]
 		},
@@ -1086,307 +1184,27 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024164212-ayx85bi",
-				"updated": "20261024164212"
+				"updated": "20261128144423"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Rename dialogs are titled "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Main window layouts"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " or "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "New window layouts"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " and provide Cancel and Confirm buttons. Deleting a layout keeps its documents, attachments, and open window. The search field stays at the top while the list scrolls below it."
-				}
-			]
-		},
-		{
-			"ID": "20260613204526-tboolrb",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613204526-tboolrb",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Navigation"
-				}
-			]
-		},
-		{
-			"ID": "20260613204526-ufgq4p7",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613204526-ufgq4p7",
-				"updated": "20260810212846"
-			},
-			"Children": [
-				{
-					"ID": "20260613204526-466o50b",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204526-466o50b",
-						"updated": "20260613204526"
-					},
-					"Children": [
-						{
-							"ID": "20260613204526-cdk5ia9",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204526-cdk5ia9",
-								"updated": "20260613204526"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Forward/Back"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": Use the forward and back buttons in the toolbar to quickly jump between browsing history"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204526-19js40n",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204526-19js40n",
-						"updated": "20260810212846"
-					},
-					"Children": [
-						{
-							"ID": "20260613204526-8srns6n",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204526-8srns6n",
-								"updated": "20260810212846"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Recent Documents: Use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "E"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "E"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to open the recent documents list"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204526-k6xo9gc",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204526-k6xo9gc",
-						"updated": "20260613204526"
-					},
-					"Children": [
-						{
-							"ID": "20260613204526-7l1d5tp",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204526-7l1d5tp",
-								"updated": "20260613204526"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Locate Document"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": Click the locate button at the top of the doc tree to quickly navigate to the currently open document in the doc tree"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204526-12wa0f9",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204526-12wa0f9",
-						"updated": "20260810212846"
-					},
-					"Children": [
-						{
-							"ID": "20260613204526-thzdfc0",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204526-thzdfc0",
-								"updated": "20260810212846"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Tab Switch: Use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Tab"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌃"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Tab"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to switch to the next editing tab"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261021161724-4je25jy",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261021161724-4je25jy",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In the desktop recent documents list, select recently viewed, opened, or closed documents and click Clear at the bottom to clear all three types of records after confirmation; on mobile, use the trash button at the top of the list."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-nfpsyef",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-nfpsyef",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "This clears only the local records in the current workspace; documents, recent creation and modification lists, and tab navigation history are kept, and the clear action is unavailable in those two lists."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-gzf6c6h",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-gzf6c6h",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "New browsing, opening, or closing activity will be recorded again, including closing a tab that was already open."
+					"Data": "Deleting a layout removes its saved layout record; documents, attachments and the open window are kept."
 				}
 			]
 		},
 		{
 			"ID": "20260930192450-5l394sc",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260930192450-5l394sc",
-				"updated": "20261024161816"
+				"updated": "20261128144715"
 			},
 			"Children": [
 				{
 					"Type": "NodeHeadingC8hMarker",
-					"Data": "### "
+					"Data": "## "
 				},
 				{
 					"Type": "NodeText",
@@ -1482,150 +1300,440 @@
 			]
 		},
 		{
-			"ID": "20260809170000-6df6960",
+			"ID": "20261128144423-fatszx3",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20260809170000-6df6960",
-				"updated": "20260810212846"
+				"id": "20261128144423-fatszx3",
+				"updated": "20261128144423"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Mobile"
+					"Data": "Reference: tab shortcuts and dragging windows"
 				}
-			]
+			],
+			"HeadingLevel": 2
 		},
 		{
-			"ID": "20260809170000-d10393b",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260809170000-d10393b",
-				"updated": "20260810212846"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Mobile also supports multiple tabs. Tap the tabs button at the top of the screen to open the tab overview."
-				}
-			]
-		},
-		{
-			"ID": "20260809170000-38f6e49",
+			"ID": "20260613204526-0sc1qhb",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
-				"id": "20260809170000-38f6e49",
-				"updated": "20260809232000"
+				"id": "20260613204526-0sc1qhb",
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
-					"ID": "20260809170000-06e5aff",
+					"ID": "20260613204526-1qs6oeg",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20260809170000-06e5aff",
-						"updated": "20260809232000"
+						"id": "20260613204526-1qs6oeg",
+						"updated": "20260613204526"
 					},
 					"Children": [
 						{
-							"ID": "20260809170000-9f07708",
+							"ID": "20260613204526-l2fgbpu",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260809170000-9f07708",
-								"updated": "20260809232000"
+								"id": "20260613204526-l2fgbpu",
+								"updated": "20260613204526"
 							},
 							"Children": [
 								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "New Tab"
+								},
+								{
 									"Type": "NodeText",
-									"Data": "Switch: Tap a tab in the overview to switch to it"
+									"Data": ": Click a document in the doc tree to open it in a new tab"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20260809170000-bae31e3",
+					"ID": "20260613204526-hfumoz5",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20260809170000-bae31e3",
-						"updated": "20260809232000"
+						"id": "20260613204526-hfumoz5",
+						"updated": "20260810212846"
 					},
 					"Children": [
 						{
-							"ID": "20260809170000-5174759",
+							"ID": "20260613204526-5ckrdhz",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260809170000-5174759",
-								"updated": "20260809232000"
+								"id": "20260613204526-5ckrdhz",
+								"updated": "20260810212846"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Navigate: Use the back and forward buttons in the overview to move through browsing history"
+									"Data": "Close: Right-click a tab and select \"Close\", or use "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "W"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "W"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20260809170000-a2b0569",
+					"ID": "20260613204526-lwpyh8t",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20260809170000-a2b0569",
-						"updated": "20260809232000"
+						"id": "20260613204526-lwpyh8t",
+						"updated": "20260810212846"
 					},
 					"Children": [
 						{
-							"ID": "20260809170000-dafbedb",
+							"ID": "20260613204526-hvbm473",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260809170000-dafbedb",
-								"updated": "20260809232000"
+								"id": "20260613204526-hvbm473",
+								"updated": "20260810212846"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Create: Use the new-document button in the overview to create and open a document"
+									"Data": "Reopen: Use "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Shift"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "T"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⇧"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "T"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " to reopen the most recently closed tab. If the history exceeds its size limit, the newest entries take priority"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20260809170000-45979e8",
+					"ID": "20260613204526-07fob1g",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20260809170000-45979e8",
-						"updated": "20260809232000"
+						"id": "20260613204526-07fob1g",
+						"updated": "20261016111305"
 					},
 					"Children": [
 						{
-							"ID": "20260809170000-5ebb86a",
+							"ID": "20260613204526-t8vdi56",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260809170000-5ebb86a",
-								"updated": "20260809232000"
+								"id": "20260613204526-t8vdi56",
+								"updated": "20261016111305"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Close: Close an individual tab from its card, or use the menu to close all tabs"
+									"Data": "Switch: Use "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Shift"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "["
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⇧"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "["
+								},
+								{
+									"Type": "NodeText",
+									"Data": " to switch to the previous tab, and use "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Shift"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⇧"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " to switch to the next tab; use "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "1-8"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "1-8"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " to jump to tabs 1 through 8; use "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "9"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "9"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " to jump to the last tab"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260613204526-w88aosw",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260613204526-w88aosw",
+						"updated": "20260613204526"
+					},
+					"Children": [
+						{
+							"ID": "20260613204526-hl8qcrx",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260613204526-hl8qcrx",
+								"updated": "20260613204526"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "Drag"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ": Tabs can be dragged to reorder, allowing flexible arrangement of tab positions"
 								}
 							]
 						}
@@ -1634,73 +1742,16 @@
 			]
 		},
 		{
-			"ID": "20260613204604-9nmigbp",
+			"ID": "20261119012733-83ff6f1",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260613204604-9nmigbp",
-				"updated": "20260613204604"
-			}
-		},
-		{
-			"ID": "20261110180000-f03f95e",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261110180000-f03f95e",
-				"updated": "20261110180000"
+				"id": "20261119012733-83ff6f1",
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Ordinary document reopening restores the last reading position by default. Disable "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Document"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Restore last reading position"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to reopen at the beginning. Block links, search results, restored tabs and navigation history keep their target positions."
-				},
-				{
-					"Type": "NodeText",
-					"Data": " To override the global preference for this document, choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "More"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Document opening position"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Select Default (follow the global setting), Restore last reading position, or Open at the beginning. This preference travels with the document; saved reading positions remain local to each client."
+					"Data": "On Windows, macOS, and Linux, when tabs are merged into the top bar, drag the space to the right of the new tab button to move the window. If that space is too narrow, a drag area appears beside the window controls. The extra drag area is hidden in full screen. On HarmonyOS devices that support freeform windows, the desktop layout shares its top bar with the native window buttons. In a restored window, drag the gap to the left of the native buttons to move the window."
 				}
 			]
 		}

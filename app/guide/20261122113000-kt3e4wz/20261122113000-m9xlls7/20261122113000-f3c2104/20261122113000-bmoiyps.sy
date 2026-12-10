@@ -6,7 +6,7 @@
 		"id": "20261122113000-bmoiyps",
 		"title": "Синтаксис запросов",
 		"type": "doc",
-		"updated": "20261122113000"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-saligvl",
-				"updated": "20261122113000"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -29,12 +29,59 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-hacv2ec",
-				"updated": "20261122113000"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Выбрав «Синтаксис запросов» в глобальном поиске, можно комбинировать условия с помощью "
+					"Data": "В двух отдельных абзацах напишите «Протокол встречи согласован» и «Протокол встречи — черновик». В глобальном поиске выберите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Синтаксис запроса"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и введите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "протокол NOT черновик"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Из этих двух абзацев в результатах появится только первый. Во втором есть исключённое слово «черновик»."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-75i3x35",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261122113000-75i3x35",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Запрос"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-v3l1xs0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-v3l1xs0",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Запрос состоит из нескольких фраз, объединяемых операторами "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -43,7 +90,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "、"
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -52,7 +99,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "、"
+					"Data": " и "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -61,36 +108,252 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Например, "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "foo NOT bar"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " ищет содержимое, включающее "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "foo"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " и не включающее "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "bar"
-				},
-				{
-					"Type": "NodeText",
 					"Data": "."
 				}
 			]
+		},
+		{
+			"ID": "20261122113000-kucoi60",
+			"Type": "NodeTable",
+			"TableAligns": [
+				0,
+				0
+			],
+			"Properties": {
+				"colgroup": "|",
+				"id": "20261122113000-kucoi60",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Оператор"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Назначение"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "<query1> AND <query2>"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Совпадение и query1, и query2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "<query1> OR <query2>"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Совпадение query1 или query2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "<query1> NOT <query2>"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Совпадение query1 без query2"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-roqep4b",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-roqep4b",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Круглые скобки "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "()"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " задают приоритет в запросах, например:"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-smlw4xh",
+			"Type": "NodeCodeBlock",
+			"IsFencedCodeBlock": true,
+			"Properties": {
+				"id": "20261122113000-smlw4xh",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```"
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker",
+					"CodeBlockInfo": "c3Fs"
+				},
+				{
+					"Type": "NodeCodeBlockCode",
+					"Data": "-- Приоритет NOT выше, чем у OR; используйте скобки для явной группировки.\n-- Находит блоки, содержащие \"one\" или \"two\", но не содержащие \"three\"\n'(one OR two) NOT three'\n\n-- Находит блоки, содержащие \"one\", либо содержащие \"two\" и не содержащие \"three\"\n'one OR (two NOT three)'\n"
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-gb5373m",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-gb5373m",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Несколько фраз, разделённых пробелом, по умолчанию объединяются через "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "AND"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", например:"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-d7uvtc2",
+			"Type": "NodeCodeBlock",
+			"IsFencedCodeBlock": true,
+			"Properties": {
+				"id": "20261122113000-d7uvtc2",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```"
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker",
+					"CodeBlockInfo": "c3Fs"
+				},
+				{
+					"Type": "NodeCodeBlockCode",
+					"Data": "'one two three'         -- 'one AND two AND three'\n'three \"one two\"'       -- 'three AND \"one two\"'\n'one OR two three'      -- 'one OR two AND three'\n\n'(one OR two) three'    -- Синтаксическая ошибка!\n'func(one two)'         -- Синтаксическая ошибка!\n"
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```"
+				}
+			]
+		},
+		{
+			"ID": "20261128161308-7h00ftv",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128161308-7h00ftv",
+				"updated": "20261128161308"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Справочник: правила строк и фраз"
+				}
+			],
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20261122113000-hv3dd62",
@@ -112,7 +375,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-xgkpmmo",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -180,7 +443,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-09ouuwd",
-						"updated": "20261122113000"
+						"updated": "20261126150544"
 					},
 					"Children": [
 						{
@@ -188,7 +451,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-8f4d0n8",
-								"updated": "20261122113000"
+								"updated": "20261126150544"
 							},
 							"Children": [
 								{
@@ -202,7 +465,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "、"
+									"Data": ", "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -233,12 +496,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-y9ueb1m",
-				"updated": "20261122113000"
+				"updated": "20261128161308"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Ниже описаны строки, фразы и их объединение в запросы."
+					"Data": "Правила строк и фраз ниже помогут с кавычками, специальными символами и совпадением соседних слов."
 				}
 			]
 		},
@@ -248,7 +511,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-9pfzxtf",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -277,7 +540,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-nptqqqn",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -340,7 +603,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-niajbfy",
-						"updated": "20261122113000"
+						"updated": "20261126150544"
 					},
 					"Children": [
 						{
@@ -348,7 +611,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-x357rki",
-								"updated": "20261122113000"
+								"updated": "20261126150544"
 							},
 							"Children": [
 								{
@@ -362,7 +625,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "、"
+									"Data": ", "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -371,7 +634,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "、"
+									"Data": ", "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -390,7 +653,7 @@
 							"ListData": {},
 							"Properties": {
 								"id": "20261122113000-durvv25",
-								"updated": "20261122113000"
+								"updated": "20261126150544"
 							},
 							"Children": [
 								{
@@ -402,7 +665,7 @@
 									},
 									"Properties": {
 										"id": "20261122113000-b4qg88q",
-										"updated": "20261122113000"
+										"updated": "20261126150544"
 									},
 									"Children": [
 										{
@@ -410,12 +673,12 @@
 											"Type": "NodeParagraph",
 											"Properties": {
 												"id": "20261122113000-30cezpd",
-												"updated": "20261122113000"
+												"updated": "20261126150544"
 											},
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "Все не-ASCII символы, либо"
+													"Data": "Все символы вне ASCII, либо"
 												}
 											]
 										}
@@ -571,7 +834,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-2srtbxh",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -585,7 +848,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " и подобными символами, заключите его в двойные кавычки."
+					"Data": " и подобными символами, заключите его в двойные кавычки. "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -604,7 +867,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-leesclz",
-				"updated": "20261122113000"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -618,314 +881,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-yl66d51",
-				"updated": "20261122113000"
+				"updated": "20261128161308"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Фраза состоит из строк, которые можно соединять с помощью "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "+"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Фраза требует последовательного соседнего совпадения токенов; если порядок не важен, используйте "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "AND"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " для объединения."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-75i3x35",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-75i3x35",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Запрос"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-v3l1xs0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-v3l1xs0",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Запрос состоит из нескольких фраз, объединяемых операторами "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "AND"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "OR"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " и "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "NOT"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-kucoi60",
-			"Type": "NodeTable",
-			"TableAligns": [
-				0,
-				0
-			],
-			"Properties": {
-				"colgroup": "|",
-				"id": "20261122113000-kucoi60",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTableHead",
-					"Data": "thead",
-					"Children": [
-						{
-							"Type": "NodeTableRow",
-							"Data": "tr",
-							"Children": [
-								{
-									"Type": "NodeTableCell",
-									"Data": "th",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "Оператор"
-										}
-									]
-								},
-								{
-									"Type": "NodeTableCell",
-									"Data": "th",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "Назначение"
-										}
-									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "<query1> AND <query2>"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Совпадение и query1, и query2"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "<query1> OR <query2>"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Совпадение query1 или query2"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "<query1> NOT <query2>"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Совпадение query1 без query2"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-roqep4b",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-roqep4b",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Английские круглые скобки "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "()"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " задают приоритет в запросах, например:"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-smlw4xh",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"id": "20261122113000-smlw4xh",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```"
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "c3Fs"
-				},
-				{
-					"Type": "NodeCodeBlockCode",
-					"Data": "-- Приоритет NOT выше, чем у OR; используйте скобки для явной группировки.\n-- Находит блоки, содержащие \"one\" или \"two\", но не содержащие \"three\"\n'(one OR two) NOT three'\n\n-- Находит блоки, содержащие \"one\", либо содержащие \"two\" и не содержащие \"three\"\n'one OR (two NOT three)'\n"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-gb5373m",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-gb5373m",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Несколько фраз, разделённых пробелом, по умолчанию объединяются через "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "AND"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", например:"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-d7uvtc2",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"id": "20261122113000-d7uvtc2",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```"
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "c3Fs"
-				},
-				{
-					"Type": "NodeCodeBlockCode",
-					"Data": "'one two three'         -- 'one AND two AND three'\n'three \"one two\"'       -- 'three AND \"one two\"'\n'one OR two three'      -- 'one OR two AND three'\n\n'(one OR two) three'    -- Синтаксическая ошибка!\n'func(one two)'         -- Синтаксическая ошибка!\n"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```"
+					"Data": "Фраза состоит из строк, соединяемых с помощью +. После токенизации требуется совпадение токенов рядом друг с другом в заданном порядке. Если нужно лишь наличие нескольких ключевых слов без требования соседства, объедините запросы через AND."
 				}
 			]
 		},
@@ -935,12 +896,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-oqjtswk",
-				"updated": "20261122113000"
+				"updated": "20261128161308"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Техническая реализация"
+					"Data": "Справочник: запросы SQL и FTS"
 				}
 			]
 		},
@@ -973,7 +934,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-b23tilu",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -1023,7 +984,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": "."
 				}
 			]
 		},

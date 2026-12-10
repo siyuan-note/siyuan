@@ -7,7 +7,7 @@
 		"id": "20230429115711-ejbts4s",
 		"title": "Glossary",
 		"type": "doc",
-		"updated": "20261024163828"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -68,7 +68,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230429115740-s72e6yy",
-				"updated": "20261024163013"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -140,7 +140,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429115740-nprcl4k",
-				"updated": "20261024161440"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -182,12 +182,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429115740-5mp1ell",
-				"updated": "20230429120228"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In SiYuan, we have extended anchor text in the usual sense from hyperlink elements to block quotes and PDF annotation reference elements. In particular, the anchor text of the block quote element is divided into static anchor text and dynamic anchor text. For details, please refer to the "
+					"Data": "In SiYuan, we have extended anchor text in the usual sense from hyperlink elements to block references and PDF annotation reference elements. In particular, the anchor text of the block reference element is divided into static anchor text and dynamic anchor text. For details, please refer to the "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -560,7 +560,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614111229-xhhdmql",
-				"updated": "20261024163013"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -574,7 +574,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260614111229-4gfb4hy",
-				"updated": "20260614111229"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -586,12 +586,12 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20260614111229-pg7ejry",
-						"updated": "20260614111229"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "A virtual reference is a technique for automatically discovering potential reference relationships, identifying content blocks that may be related without manual creation."
+							"Data": "SiYuan can underline a word with a dashed line when it matches a block name, alias, or existing reference text. The underline is a hint that there are related notes to explore."
 						}
 					]
 				}
@@ -602,44 +602,19 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614111229-2a1poix",
-				"updated": "20261024163013"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In SiYuan, virtual references automatically detect potential connections based on content block names, aliases, and anchor text, displayed with dashed underlines in the editor. Hovering shows a preview of the corresponding content block; clicking converts it to a formal block reference. Can be toggled in "
+					"Data": "On desktop, hover over the underlined text to preview matching blocks. On mobile, tap it to open a matching block. For settings, see "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Editor"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Bidirectional Links"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Virtual Reference"
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211010212318-3wx2kqb",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Virtual reference"
 				},
 				{
 					"Type": "NodeText",
@@ -653,7 +628,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230429115927-coz742f",
-				"updated": "20230429115933"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -668,7 +643,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429115927-bjmnazr",
-				"updated": "20230429115945"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -682,7 +657,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429115927-qaqpi8z",
-				"updated": "20230429120019"
+				"updated": "20261128162031"
 			},
 			"Children": [
 				{
@@ -699,6 +674,10 @@
 				{
 					"Type": "NodeText",
 					"Data": ". It is recommended that ordinary users use passphrase generation. The same passphrase can generate the same key on other devices to facilitate initial data synchronization."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " This is the data repo key, not the encrypted-notebook master password. Keep the two sets of recovery materials separately."
 				}
 			]
 		},
@@ -824,7 +803,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230429120050-5xk88t9",
-				"updated": "20261024163828"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -897,7 +876,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429120050-3mfr5fb",
-				"updated": "20230429120110"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -955,7 +934,7 @@
 			"HeadingLevel": 4,
 			"Properties": {
 				"id": "20230429120050-5ehc5zq",
-				"updated": "20230429120123"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -969,12 +948,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429120050-gvsgq2n",
-				"updated": "20230429120050"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Used to load PDFs."
+					"Data": "Read and annotate a PDF here, or copy a reference to an annotation into your notes."
 				}
 			]
 		},
@@ -984,7 +963,7 @@
 			"HeadingLevel": 4,
 			"Properties": {
 				"id": "20230429120050-x2yrwdq",
-				"updated": "20230429120050"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -998,12 +977,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429120050-v2u9dy4",
-				"updated": "20230429120050"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open the search interface in a tab, so that users can use other tabs at the same time without being blocked by the search window for other work."
+					"Data": "Keep search results in their own tab. You can switch to a document to take notes, then return to the results."
 				}
 			]
 		},
@@ -1013,12 +992,12 @@
 			"HeadingLevel": 4,
 			"Properties": {
 				"id": "20230429120050-vzjnkvv",
-				"updated": "20230429120130"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Spaced Repeatition tab"
+					"Data": "Spaced Repetition tab"
 				}
 			]
 		},
@@ -1027,12 +1006,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429120050-9az1982",
-				"updated": "20230429120050"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open the spaced repetition interface in a tab."
+					"Data": "Review flashcards in a dedicated tab. Switch to another document and come back to the review where you left it."
 				}
 			]
 		},
@@ -1289,7 +1268,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614111245-qxb6qzw",
-				"updated": "20260614111245"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -1331,12 +1310,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614111245-z9ld0j1",
-				"updated": "20260614111245"
+				"updated": "20261128162031"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In SiYuan, flashcards are a spaced repetition review feature based on content blocks. Content blocks can be made into flashcards, and the system automatically schedules the next review based on performance."
+					"Data": "In SiYuan, you can make flashcards from content blocks or generate different question types using card sources and templates. Each card's rating determines its next review. See Flashcards for the concepts and your first card."
 				}
 			]
 		},

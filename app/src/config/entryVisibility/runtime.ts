@@ -42,7 +42,7 @@ import {
     mergeDockEntryOrderSnapshot,
 } from "./dockOrder";
 
-export const ENTRY_VISIBILITY_VERSION = 7;
+export const ENTRY_VISIBILITY_VERSION = 8;
 export const ENTRY_PROFILE_SIMPLE = "simple";
 export const ENTRY_PROFILE_FULL = "full";
 export type TEntryVisibilityTemplate = typeof ENTRY_PROFILE_SIMPLE | typeof ENTRY_PROFILE_FULL;
@@ -242,6 +242,8 @@ export const syncDockEntryOrders = () => {
 
 const entryScope = (menuElement: HTMLElement): string => {
     switch (menuElement.dataset.name) {
+        case Constants.MENU_BAR_MAIN_MENU:
+            return "mainMenu";
         case Constants.MENU_DOC_TREE_PANEL_MORE:
             return "docTree.panel";
         case Constants.MENU_DOC_TREE_MORE:

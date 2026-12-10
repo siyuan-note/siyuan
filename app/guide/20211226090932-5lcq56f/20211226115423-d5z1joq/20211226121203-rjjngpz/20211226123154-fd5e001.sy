@@ -6,7 +6,7 @@
 		"id": "20211226123154-fd5e001",
 		"title": "日記",
 		"type": "doc",
-		"updated": "20261027135536"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613181022-74zgp84",
-				"updated": "20261027135536"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -44,7 +44,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613181022-p6wso87",
-				"updated": "20261027135536"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -54,12 +54,44 @@
 			]
 		},
 		{
+			"ID": "20261128142011-c0w0zum",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-c0w0zum",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "從 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "主菜單"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "日記"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 開啟今天的日記，寫下一項待辦。再從同一入口開啟一次，看看是否回到剛寫下的那一項。要調整日記的存放位置或初始內容，可在下方設定筆記本的存放路徑和範本。"
+				}
+			]
+		},
+		{
 			"ID": "20260613181022-o9qpabe",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
 				"id": "20260613181022-o9qpabe",
-				"updated": "20261027135536"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -163,173 +195,35 @@
 							]
 						}
 					]
-				},
-				{
-					"ID": "20260613181022-8q0ayvo",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613181022-8q0ayvo",
-						"updated": "20261027135536"
-					},
-					"Children": [
-						{
-							"ID": "20260613181022-2uvw34h",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613181022-2uvw34h",
-								"updated": "20261027135536"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "打開規則"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：按鈕和快捷鍵依當天的存放路徑範本決定文件名稱和位置，存在則打開，不存在則建立；不會依日記日期屬性查找，因此原日記重新命名或移動後可能另建一篇"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
 		{
-			"ID": "20261008101708-lr0o7zn",
+			"ID": "20260613181022-8q0ayvo",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
 			"Properties": {
-				"id": "20261008101708-lr0o7zn",
-				"updated": "20261027135536"
+				"id": "20260613181022-8q0ayvo",
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "按日期建立和引用"
+					"Data": "為什麼今天又建立了一篇日記？"
 				}
-			]
+			],
+			"HeadingLevel": 3
 		},
 		{
-			"ID": "20261008101708-idqliwj",
+			"ID": "20260613181022-2uvw34h",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261008101708-idqliwj",
-				"updated": "20261008101708"
+				"id": "20260613181022-2uvw34h",
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在編輯器中輸入 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "[[今天"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "[[明天"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "[[9月25日"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 或 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "[[25 sept"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，可在區塊引用補全中顯示對應日期的日記候選。支援目前介面語言和英文的相對日期、月份全稱及縮寫，也支援 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "[[2026-09-25"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 這樣的完整公曆日期。"
-				}
-			]
-		},
-		{
-			"ID": "20261008101708-wyphboq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261008101708-wyphboq",
-				"updated": "20261008172530"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "未填寫年份時使用目前年份。候選項會顯示實際文件名稱或範本解析的建立名稱、完整路徑和目標日期，已有日記的圖示支援浮窗預覽。對於 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "03/04"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 等有歧義的表達或無效日期，不顯示日記候選。可改用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "YYYY-MM-DD"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 格式，一般文件搜尋仍可使用。"
-				}
-			]
-		},
-		{
-			"ID": "20261008101708-e6z4q69",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261008101708-e6z4q69",
-				"updated": "20261008172530"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "已選取日記筆記本時，候選項使用上次選取的筆記本；尚未選取或原筆記本無法使用時，候選項會顯示各可用筆記本的完整路徑，選取時儲存日記筆記本。未選取候選不會建立文件。加密筆記本內只能引用本筆記本的日記，一般筆記本不能引用加密筆記本的日記。"
-				}
-			]
-		},
-		{
-			"ID": "20261008101708-j20nycr",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261008101708-j20nycr",
-				"updated": "20261027135536"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "輸入和查看候選不會建立文件。尚未建立的日記顯示「新建日記」和日曆加號圖示。建立請求送出後移動游標，區塊引用仍插入原輸入位置；原內容被修改或刪除時不覆蓋新的內容。選取後優先依日記日期屬性查找目標筆記本中的日記，包括已移動或重新命名但保留該屬性的文件。多篇符合時優先選擇範本名稱和位置對應的文件，否則依 ID 升序選擇。若一般按鈕另建了範本位置的日記，日期候選會改為優先選擇它。沒有日期屬性符合時，再沿用或建立範本位置的文件並插入區塊引用。兩個入口沿用既有文件時均不會重新套用內容範本。路徑範本、內容範本中的 now 和日記日期屬性使用目標日期，實際建立和更新時間保持真實操作時間。"
+					"Data": "思源會依所選筆記本當天的存放路徑與文件名稱開啟日記，找不到時就會新建。請檢查上次使用的筆記本，以及原日記是否已移動或改名。即使日記的日期屬性沒變，原路徑也可能已經沒有這份文件。"
 				}
 			]
 		},
@@ -339,7 +233,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613181022-txx9v8s",
-				"updated": "20261016202635"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -353,7 +247,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613181022-rroumoc",
-				"updated": "20260803171606"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -377,7 +271,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260613181022-2ek5z7q",
-				"updated": "20261016202635"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -621,6 +515,126 @@
 			]
 		},
 		{
+			"ID": "20261008101708-lr0o7zn",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261008101708-lr0o7zn",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "按日期建立和引用"
+				}
+			]
+		},
+		{
+			"ID": "20261008101708-idqliwj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261008101708-idqliwj",
+				"updated": "20261008101708"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在編輯器中輸入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[[今天"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[[明天"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[[9月25日"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[[25 sept"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，可在區塊引用補全中顯示對應日期的日記候選。支援目前介面語言和英文的相對日期、月份全稱及縮寫，也支援 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[[2026-09-25"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 這樣的完整公曆日期。"
+				}
+			]
+		},
+		{
+			"ID": "20261008101708-wyphboq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261008101708-wyphboq",
+				"updated": "20261008172530"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "未填寫年份時使用目前年份。候選項會顯示實際文件名稱或範本解析的建立名稱、完整路徑和目標日期，已有日記的圖示支援浮窗預覽。對於 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "03/04"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 等有歧義的表達或無效日期，不顯示日記候選。可改用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "YYYY-MM-DD"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 格式，一般文件搜尋仍可使用。"
+				}
+			]
+		},
+		{
+			"ID": "20261008101708-e6z4q69",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261008101708-e6z4q69",
+				"updated": "20261008172530"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "已選取日記筆記本時，候選項使用上次選取的筆記本；尚未選取或原筆記本無法使用時，候選項會顯示各可用筆記本的完整路徑，選取時儲存日記筆記本。未選取候選不會建立文件。加密筆記本內只能引用本筆記本的日記，一般筆記本不能引用加密筆記本的日記。"
+				}
+			]
+		},
+		{
 			"ID": "20260613181022-iejw4q5",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
@@ -730,6 +744,35 @@
 				"id": "20260613181024-mjfn1k3",
 				"updated": "20260613181024"
 			}
+		},
+		{
+			"ID": "20261128142011-p41p55e",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142011-p41p55e",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "日期比對與時間參考"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261008101708-j20nycr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261008101708-j20nycr",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "輸入和查看候選不會建立文件。尚未建立的日記顯示「新建日記」和日曆加號圖示。建立請求送出後移動游標，區塊引用仍插入原輸入位置；原內容被修改或刪除時不覆蓋新的內容。選取後優先依日記日期屬性查找目標筆記本中的日記，包括已移動或重新命名但保留該屬性的文件。多篇符合時優先選擇範本名稱和位置對應的文件，否則依 ID 升序選擇。若一般按鈕另建了範本位置的日記，日期候選會改為優先選擇它。沒有日期屬性符合時，再沿用或建立範本位置的文件並插入區塊引用。兩個入口沿用既有文件時均不會重新套用內容範本。路徑範本、內容範本中的 now 和日記日期屬性使用目標日期，實際建立和更新時間保持真實操作時間。"
+				}
+			]
 		}
 	]
 }

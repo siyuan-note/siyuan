@@ -4,9 +4,9 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20261122113000-lef3tmo",
-		"title": "подключение стороннего облачного хранилища",
+		"title": "Подключение стороннего облачного хранилища",
 		"type": "doc",
-		"updated": "20261122113000"
+		"updated": "20261128161308"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-vvb9dpm",
-				"updated": "20261122113000"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -158,7 +158,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20261122113000-1fk88x8",
-				"updated": "20261122113000"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -295,9 +295,12 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Не требует сети, синхронизация напрямую в локальный каталог"
+									"Data": "Чтение и запись в указанный локальный каталог; сетевому подключению каталога по-прежнему нужна сеть"
 								}
-							]
+							],
+							"Properties": {
+								"updated": "20261128161308"
+							}
 						},
 						{
 							"Type": "NodeTableCell",
@@ -328,12 +331,141 @@
 			]
 		},
 		{
+			"ID": "20261122113000-m14h0te",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261122113000-m14h0te",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "tag",
+					"TextMarkTextContent": "Примечание"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-gs0rni5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-gs0rni5",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Чтобы обеспечить стабильную работу синхронизации, убедитесь, что:"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-g9djnou",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20261122113000-g9djnou",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"ID": "20261122113000-hnp3erm",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-hnp3erm",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-5hpa56l",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-5hpa56l",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Системное время на всех устройствах совпадает (расхождение не более одной минуты)"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-rdp10eb",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-rdp10eb",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-kypsibb",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-kypsibb",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Сетевое соединение стабильно (например, в материковом Китае не используйте сервисы, расположенные за его пределами)"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-fcudg0j",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-fcudg0j",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-4yw2f60",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-4yw2f60",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "CDN отключён"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"ID": "20261122113000-cm93qei",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-cm93qei",
-				"updated": "20261122113000"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -347,7 +479,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-f6257n7",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -388,7 +520,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " — здесь можно выбрать и настроить хранилище. На данный момент поддерживаются:"
+					"Data": " можно выбрать и настроить хранилище. На данный момент поддерживаются:"
 				}
 			]
 		},
@@ -398,7 +530,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-4nyexmi",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -410,7 +542,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-nwyoghc",
-						"updated": "20261122113000"
+						"updated": "20261126150544"
 					},
 					"Children": [
 						{
@@ -418,7 +550,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-ql0b3l3",
-								"updated": "20261122113000"
+								"updated": "20261126150544"
 							},
 							"Children": [
 								{
@@ -438,7 +570,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "、"
+									"Data": ", "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -448,7 +580,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "、"
+									"Data": ", "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -543,7 +675,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-o61ze2j",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -558,7 +690,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": "."
 				}
 			]
 		},
@@ -588,131 +720,41 @@
 			]
 		},
 		{
-			"ID": "20261122113000-m14h0te",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-m14h0te",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Примечание"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-gs0rni5",
+			"ID": "20261128161308-i95n6kn",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-gs0rni5",
-				"updated": "20261122113000"
+				"id": "20261128161308-i95n6kn",
+				"updated": "20261128161308"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Чтобы обеспечить стабильную работу синхронизации, убедитесь, что:"
+					"Data": "Подключение стороннего хранилища — платная функция. Выберите сервис и укажите параметры подключения, затем выполните настройку синхронизации, ключей шифрования и устройств по главе «Синхронизация данных». После первой синхронизации проверьте документы и ресурсы на другом устройстве."
 				}
 			]
 		},
 		{
-			"ID": "20261122113000-g9djnou",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20261128161308-2xocuj4",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-g9djnou",
-				"updated": "20261122113000"
+				"id": "20261128161308-2xocuj4",
+				"updated": "20261128161308"
 			},
 			"Children": [
 				{
-					"ID": "20261122113000-hnp3erm",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-hnp3erm",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-5hpa56l",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-5hpa56l",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Системное время на всех устройствах совпадает (расхождение не более одной минуты)"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "Дальнейшие действия: "
 				},
 				{
-					"ID": "20261122113000-rdp10eb",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-rdp10eb",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-kypsibb",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-kypsibb",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Сетевое соединение стабильно (например, в материковом Китае не используйте сервисы, расположенные за его пределами)"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-pocthw9",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Синхронизация данных"
 				},
 				{
-					"ID": "20261122113000-fcudg0j",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-fcudg0j",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-4yw2f60",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-4yw2f60",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "CDN отключён"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},

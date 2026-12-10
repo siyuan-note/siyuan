@@ -6,7 +6,7 @@
 		"id": "20260612191136-feqbi1x",
 		"title": "命令行接口",
 		"type": "doc",
-		"updated": "20261122174034"
+		"updated": "20261128162543"
 	},
 	"Children": [
 		{
@@ -410,6 +410,189 @@
 								{
 									"Type": "NodeCodeBlockFenceCloseMarker",
 									"Data": "```"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20260618123536-nmbxuga",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260618123536-nmbxuga",
+				"updated": "20261128162543"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "运行前：范围与备份"
+				}
+			]
+		},
+		{
+			"ID": "20260618123536-xfjp9yn",
+			"Type": "NodeList",
+			"ListData": {
+				"Typ": 1
+			},
+			"Properties": {
+				"id": "20260618123536-xfjp9yn",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"ID": "20260618123536-8ezc6wr",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "MS4=",
+						"Num": 1
+					},
+					"Properties": {
+						"id": "20260618123536-8ezc6wr",
+						"updated": "20261016112115"
+					},
+					"Children": [
+						{
+							"ID": "20260618123536-5k35eyd",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260618123536-5k35eyd",
+								"updated": "20261016112115"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "支持时使用 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--dry-run"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 预演变更；预演成功不保证实际执行成功"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260618123536-bwvut78",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "Mi4=",
+						"Num": 2
+					},
+					"Properties": {
+						"id": "20260618123536-bwvut78",
+						"updated": "20260618123536"
+					},
+					"Children": [
+						{
+							"ID": "20260618123536-4chtuuh",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260618123536-4chtuuh",
+								"updated": "20260618123536"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "批量操作前建议先创建快照或导出备份，便于回滚"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261016112115-8y5a6i5",
+					"Type": "NodeListItem",
+					"Properties": {
+						"id": "20261016112115-8y5a6i5",
+						"updated": "20261016112115"
+					},
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "Mi4=",
+						"Num": 2
+					},
+					"Children": [
+						{
+							"ID": "20261016112115-aimtqbe",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261016112115-aimtqbe",
+								"updated": "20261016112115"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "单次 CLI 命令不支持加密笔记本及其块、原始文件、历史和快照文件内容，即使已在应用中解锁也不支持。工作空间中只要存在加密笔记本，"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "export data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 就会被拒绝。请通过应用内的 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "设置"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "应用"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "数据"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "导出 Data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 导出数据归档，按 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20260907120000-crycn01",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "加密笔记本"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 说明恢复，并分开保管匹配的密钥备份和主密码"
 								}
 							]
 						}
@@ -1624,200 +1807,12 @@
 			]
 		},
 		{
-			"ID": "20260618123536-nmbxuga",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260618123536-nmbxuga",
-				"updated": "20261016112115"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				}
-			]
-		},
-		{
-			"ID": "20260618123536-xfjp9yn",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
-			"Properties": {
-				"id": "20260618123536-xfjp9yn",
-				"updated": "20261016112115"
-			},
-			"Children": [
-				{
-					"ID": "20260618123536-8ezc6wr",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20260618123536-8ezc6wr",
-						"updated": "20261016112115"
-					},
-					"Children": [
-						{
-							"ID": "20260618123536-5k35eyd",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260618123536-5k35eyd",
-								"updated": "20261016112115"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "支持时使用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--dry-run"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 预演变更；预演成功不保证实际执行成功"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260618123536-bwvut78",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20260618123536-bwvut78",
-						"updated": "20260618123536"
-					},
-					"Children": [
-						{
-							"ID": "20260618123536-4chtuuh",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260618123536-4chtuuh",
-								"updated": "20260618123536"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "批量操作前建议先创建快照或导出备份，便于回滚"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261016112115-8y5a6i5",
-					"Type": "NodeListItem",
-					"Properties": {
-						"id": "20261016112115-8y5a6i5",
-						"updated": "20261016112115"
-					},
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Children": [
-						{
-							"ID": "20261016112115-aimtqbe",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261016112115-aimtqbe",
-								"updated": "20261016112115"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "单次 CLI 命令不支持加密笔记本及其块、原始文件、历史和快照文件内容，即使已在应用中解锁也不支持。工作空间中只要存在加密笔记本，"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "export data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 就会被拒绝。请通过应用内的 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "设置"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "应用"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "数据"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "导出 Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 导出数据归档，按 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20260907120000-crycn01",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "加密笔记本"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 说明恢复，并分开保管匹配的密钥备份和主密码"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
 			"ID": "20260618123536-56wxe3i",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260618123536-56wxe3i",
-				"updated": "20261101194733"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -7056,7 +7051,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123536-liadhp6",
-				"updated": "20260618123536"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -7070,12 +7065,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260618123536-u5n2k1f",
-				"updated": "20260618123536"
+				"updated": "20261128162543"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "查看和管理文档的历史版本。"
+					"Data": "查看和管理文档历史版本。先用 history get 检查目标内容，再执行 history rollback；回滚会改写对应的当前数据。history clear 会清空全部历史，清理前先确认不再需要这些恢复点，并保留当前数据的备份。"
 				}
 			]
 		},
@@ -7606,7 +7601,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123536-rsxrvmn",
-				"updated": "20260618123536"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -7620,12 +7615,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260618123536-6ozq7my",
-				"updated": "20260618123536"
+				"updated": "20261128162543"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "创建和管理工作空间快照，支持回滚和文件级恢复。"
+					"Data": "创建和管理工作空间快照。repo checkout 回退到所选快照，repo file rollback 只恢复指定文件；先预览或比较内容，并备份需要保留的当前数据。repo purge 清理旧快照，会减少可用的恢复点。"
 				}
 			]
 		},

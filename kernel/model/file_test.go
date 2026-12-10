@@ -325,12 +325,18 @@ func TestResolveDocTreeSortModeInheritance(t *testing.T) {
 		t.Fatalf("global fallback was not resolved: mode=%d, err=%v", mode, err)
 	}
 
-	files, _, err := ListDocTree(fixture.box.ID, "/", util.SortModeNameASC, false, false, 128)
+	files, total, err := ListDocTree(fixture.box.ID, "/", util.SortModeNameASC, false, false, 128)
 	if nil != err {
 		t.Fatalf("list root documents failed: %v", err)
 	}
+	if len(files) != 2 || total != 2 {
+		t.Fatalf("expected two root documents, got %d of %d", len(files), total)
+	}
 	for _, file := range files {
 		if file.ID == parentTree.ID {
+			if file.SubFileCount != 1 {
+				t.Fatalf("parent child count = %d, want 1", file.SubFileCount)
+			}
 			if nil == file.ChildrenSortMode || util.SortModeUpdatedDESC != *file.ChildrenSortMode {
 				t.Fatalf("parent declaration missing from listed file: %#v", file.ChildrenSortMode)
 			}
@@ -967,7 +973,7 @@ func TestGetHPathsByPathsUsesDocumentRoot(t *testing.T) {
 		t.Fatalf("unexpected document path: got %q, err=%v", hPath, err)
 	}
 
-	hPaths, err := GetHPathsByPaths([]string{fixture.sourcePath})
+	hPaths, err := GetHPathsByPaths([]string{fixture.sourcePath}, nil)
 	if nil != err || !reflect.DeepEqual([]string{"File operation test/Renamed"}, hPaths) {
 		t.Fatalf("unexpected document paths: got %v, err=%v", hPaths, err)
 	}
@@ -1354,6 +1360,7 @@ func TestSearchDocTextMatching(t *testing.T) {
 		{name: "same case sensitive", value: "Math Notes", keywords: []string{"Math"}, caseSensitive: true, expected: true},
 		{name: "different case sensitive", value: "Math Notes", keywords: []string{"math"}, caseSensitive: true, expected: false},
 		{name: "different case insensitive", value: "Math Notes", keywords: []string{"math"}, caseSensitive: false, expected: true},
+		{name: "Unicode fold variants", value: "Κόσμος", keywords: []string{"Σ"}, expected: true},
 		{name: "preserve any keyword matching", value: "Math Notes", keywords: []string{"missing", "notes"}, caseSensitive: false, expected: true},
 	}
 	for _, test := range containsCases {
@@ -1366,7 +1373,8 @@ func TestSearchDocTextMatching(t *testing.T) {
 }
 
 func TestBuildSearchDocsCondition(t *testing.T) {
-	condition, args := buildSearchDocsCondition([]string{"O'Reilly", "100%_done\\file"}, []string{"20260720000000-abc_def"}, true, true, true)
+	settings := &conf.Search{CaseSensitive: true, Name: true, Alias: true, Memo: true}
+	condition, args := buildSearchDocsCondition([]string{"O'Reilly", "100%_done\\file"}, []string{"20260720000000-abc_def"}, settings)
 	if strings.Contains(condition, "O'Reilly") || strings.Contains(condition, "100%_done") {
 		t.Fatalf("search condition should contain placeholders instead of keywords: %q", condition)
 	}
@@ -1375,8 +1383,8 @@ func TestBuildSearchDocsCondition(t *testing.T) {
 	}
 
 	expectedArgs := []string{
-		"%O'Reilly%", "%O'Reilly%", "%O'Reilly%", "%O'Reilly%",
-		"%100\\%\\_done\\\\file%", "%100\\%\\_done\\\\file%", "%100\\%\\_done\\\\file%", "%100\\%\\_done\\\\file%",
+		"O'Reilly", "O'Reilly", "O'Reilly", "O'Reilly",
+		"100%_done\\file", "100%_done\\file", "100%_done\\file", "100%_done\\file",
 		"%20260720000000-abc\\_def%",
 	}
 	for i, expected := range expectedArgs {
@@ -1388,18 +1396,62 @@ func TestBuildSearchDocsCondition(t *testing.T) {
 
 func TestBuildSearchDocsConditionBindsInjectionPayload(t *testing.T) {
 	payload := "poc%')/**/union/**/select/**/'poc'--"
-	condition, args := buildSearchDocsCondition([]string{payload}, nil, true, true, true)
+	settings := &conf.Search{CaseSensitive: true, Name: true, Alias: true, Memo: true}
+	condition, args := buildSearchDocsCondition([]string{payload}, nil, settings)
 	if strings.Contains(condition, payload) || strings.Contains(strings.ToLower(condition), "union") {
 		t.Fatalf("search condition should not contain payload SQL: %q", condition)
 	}
 
-	expected := "%" + escapeSearchDocLikePattern(payload) + "%"
 	if len(args) != 4 {
 		t.Fatalf("unexpected search arg count: got %d, want 4", len(args))
 	}
 	for i, arg := range args {
-		if actual := arg.(string); expected != actual {
-			t.Fatalf("unexpected search arg at %d: got %q, want %q", i, actual, expected)
+		if actual := arg.(string); payload != actual {
+			t.Fatalf("unexpected search arg at %d: got %q, want %q", i, actual, payload)
 		}
+	}
+}
+
+func TestSearchDocsConditionMatchesUnicode(t *testing.T) {
+	database := newSearchHPathTestDB(t)
+	_, err := database.Exec("INSERT INTO blocks (id, path, hpath, name, alias, memo) VALUES (?, ?, ?, ?, ?, ?), (?, ?, ?, ?, ?, ?)",
+		"match", "/parent_1/match.sy", "/Логика", "Книга", "Other,Σ", "100%_done\\file",
+		"other", "/parentX1/other.sy", "/Logic", nil, nil, "100ABdonefile")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	for _, tc := range []struct {
+		name       string
+		query      string
+		excludeIDs []string
+		settings   conf.Search
+		wantCount  int
+	}{
+		{name: "Cyrillic path", query: "логика", wantCount: 1},
+		{name: "sensitive path same case", query: "Логика", settings: conf.Search{CaseSensitive: true}, wantCount: 1},
+		{name: "sensitive path different case", query: "логика", settings: conf.Search{CaseSensitive: true}},
+		{name: "sensitive ASCII different case", query: "logic", settings: conf.Search{CaseSensitive: true}},
+		{name: "name", query: "книга", settings: conf.Search{Name: true}, wantCount: 1},
+		{name: "disabled name", query: "книга"},
+		{name: "simple fold alias", query: "ς", settings: conf.Search{Alias: true}, wantCount: 1},
+		{name: "disabled alias", query: "ς"},
+		{name: "literal memo", query: "100%_done\\file", settings: conf.Search{Memo: true}, wantCount: 1},
+		{name: "disabled memo", query: "100%_done\\file"},
+		{name: "multiple fields", query: "логика книга", settings: conf.Search{Name: true}, wantCount: 1},
+		{name: "every keyword required", query: "логика missing", settings: conf.Search{Name: true}},
+		{name: "excluded path", query: "логика", excludeIDs: []string{"parent_1"}},
+		{name: "literal exclusion", query: "logic", excludeIDs: []string{"parent_1"}, wantCount: 1},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			condition, args := buildSearchDocsCondition(strings.Fields(tc.query), tc.excludeIDs, &tc.settings)
+			var count int
+			if err := database.QueryRow("SELECT count(*) FROM blocks WHERE "+condition, args...).Scan(&count); err != nil {
+				t.Fatal(err)
+			}
+			if count != tc.wantCount {
+				t.Fatalf("matched %d documents, want %d", count, tc.wantCount)
+			}
+		})
 	}
 }

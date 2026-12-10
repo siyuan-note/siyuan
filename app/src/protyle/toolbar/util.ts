@@ -248,8 +248,9 @@ export const toolbarKeyToMenu = (toolbar: Array<string | IMenuItem>) => {
         icon: "iconQuote",
         tipPosition: "n",
         click(editor) {
-            const range = editor.protyle.toolbar.range?.cloneRange();
-            if (range) void import("../../ai/editorAgent").then(({quoteEditorSelection}) => quoteEditorSelection(editor.protyle, range));
+            const protyle = editor.protyle;
+            const range = protyle.toolbar.range?.cloneRange();
+            void import("../../ai/editorAgent").then(({quoteEditorSelection}) => quoteEditorSelection(protyle, range));
         },
     }, {
         name: "strong",
@@ -281,6 +282,14 @@ export const toolbarKeyToMenu = (toolbar: Array<string | IMenuItem>) => {
         hotkey: window.siyuan.config.keymap.editor.insert.mark.custom,
         icon: "iconMark",
         tipPosition: "n",
+    }, {
+        name: "flashcardCloze",
+        lang: "flashcardClozeCards",
+        icon: "iconRiffCard",
+        tipPosition: "n",
+        click(editor) {
+            editor.protyle.toolbar.createFlashcardCloze(editor.protyle);
+        },
     }, {
         name: "sup",
         lang: "sup",

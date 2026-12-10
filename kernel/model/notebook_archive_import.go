@@ -6,9 +6,12 @@ package model
 
 import (
 	"bytes"
+	"crypto/sha256"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
+	"math"
 	"os"
 	"path"
 	"path/filepath"
@@ -57,7 +60,7 @@ func checkNotebookArchiveImportTarget() error {
 }
 
 // ImportNotebookArchive 在独立暂存区认证恢复材料，所有校验成功后才把密文放入未配置密钥的工作区。
-func ImportNotebookArchive(archivePath, password string, keyData []byte) error {
+func ImportNotebookArchive(archivePath, password string, keyData []byte) (retErr error) {
 	notebookArchiveMu.Lock()
 	defer notebookArchiveMu.Unlock()
 	lockSync()
@@ -84,16 +87,44 @@ func ImportNotebookArchive(archivePath, password string, keyData []byte) error {
 		return err
 	}
 	payload := filepath.Join(directory, "payload")
-	manifest, err := readNotebookArchive(filepath.Join(directory, "archive.zip"), payload)
+	install := filepath.Join(directory, "install")
+	journaled := false
+	defer func() {
+		retErr = errors.Join(retErr, os.RemoveAll(payload))
+		if !journaled {
+			retErr = errors.Join(retErr, os.RemoveAll(install))
+		}
+	}()
+	archive, err := openNotebookArchive(filepath.Join(directory, "archive.zip"))
 	if err != nil {
 		return err
 	}
-	nc, kek, err := authenticateNotebookArchive(payload, manifest, password, keyData)
+	defer archive.Close()
+	manifest := archive.manifest
+	total, _, free := util.GetDiskUsage(directory)
+	reserve := min(total/20, 1<<30)
+	if total == 0 || free <= reserve {
+		return ErrNotebookArchiveInvalid
+	}
+	// 安装目录与暂存目录会同时保存密文，给两份数据和文件系统元数据预留空间。
+	budget := int64(min((free-reserve)/2, math.MaxInt64))
+	if err = archive.checkExpandedSize(budget); err != nil {
+		return err
+	}
+	staged := false
+	nc, kek, err := authenticateNotebookArchive(archive, password, keyData, func(nc *conf.NotebookCrypto, kek []byte) (bool, error) {
+		if !staged {
+			if extractErr := archive.extract(payload, budget); extractErr != nil {
+				return false, extractErr
+			}
+			staged = true
+		}
+		return authenticateNotebookArchivePayload(payload, manifest, nc, kek) == nil, nil
+	})
 	if err != nil {
 		return err
 	}
 	defer zeroAndClear(kek)
-	install := filepath.Join(directory, "install")
 	roots, err := stageNotebookArchiveImport(payload, install, manifest)
 	if err != nil {
 		return err
@@ -123,6 +154,7 @@ func ImportNotebookArchive(archivePath, password string, keyData []byte) error {
 	if err = writeNotebookArchiveOperation(directory, operation); err != nil {
 		return err
 	}
+	journaled = true
 	for _, root := range roots {
 		destination, _ := archiveSourcePath(root)
 		if err = os.MkdirAll(filepath.Dir(destination), 0700); err == nil {
@@ -164,34 +196,30 @@ func ImportNotebookArchive(archivePath, password string, keyData []byte) error {
 	return nil
 }
 
-func authenticateNotebookArchive(payload string, manifest *notebookArchiveManifest, password string, keyData []byte) (*conf.NotebookCrypto, []byte, error) {
-	candidates := [][]byte{}
-	if len(keyData) != 0 {
-		candidates = append(candidates, keyData)
-	}
-	for _, name := range []string{"keys/conf.json", "keys/persisted-conf.json", "keys/backup.json"} {
-		if data, err := os.ReadFile(filepath.Join(payload, filepath.FromSlash(name))); err == nil {
-			candidates = append(candidates, data)
-		}
-	}
+func authenticateNotebookArchive(archive *notebookArchiveReader, password string, keyData []byte,
+	verifyPayload func(*conf.NotebookCrypto, []byte) (bool, error)) (*conf.NotebookCrypto, []byte, error) {
+	keyPaths := []string{"", "keys/conf.json", "keys/persisted-conf.json", "keys/backup.json"}
 	var snapshotKeys []string
-	for name := range manifest.Files {
+	for name := range archive.manifest.Files {
 		if strings.HasPrefix(name, "snapshots/") && strings.HasSuffix(name, "/keys/backup.json") {
 			snapshotKeys = append(snapshotKeys, name)
 		}
 	}
 	sort.Strings(snapshotKeys)
-	for _, name := range snapshotKeys {
-		if data, err := os.ReadFile(filepath.Join(payload, filepath.FromSlash(name))); err == nil {
-			candidates = append(candidates, data)
+	seen := map[[sha256.Size]byte]bool{}
+	for _, name := range append(keyPaths, snapshotKeys...) {
+		data := keyData
+		if name != "" {
+			data = archive.readKeyCandidate(name)
 		}
-	}
-	seen := map[string]bool{}
-	for _, data := range candidates {
-		if seen[string(data)] {
+		if len(data) == 0 {
 			continue
 		}
-		seen[string(data)] = true
+		digest := sha256.Sum256(data)
+		if seen[digest] {
+			continue
+		}
+		seen[digest] = true
 		nc := &conf.NotebookCrypto{}
 		if json.Unmarshal(data, nc) != nil || !notebookCryptoConfigurationComplete(nc) {
 			continue
@@ -208,15 +236,41 @@ func authenticateNotebookArchive(payload string, manifest *notebookArchiveManife
 		}
 		keys, err := decryptHistoryKEKs(kek, nc.HistoryKEKs)
 		clearHistoryKEKs(keys)
-		if err == nil {
-			err = authenticateNotebookArchivePayload(payload, manifest, nc, kek)
+		if err != nil {
+			zeroAndClear(kek)
+			continue
 		}
-		if err == nil {
+		authenticated, err := verifyPayload(nc, kek)
+		if authenticated && err == nil {
 			return nc, kek, nil
 		}
 		zeroAndClear(kek)
+		if err != nil {
+			return nil, nil, err
+		}
 	}
 	return nil, nil, ErrNotebookArchiveAuthentication
+}
+
+func (archive *notebookArchiveReader) readKeyCandidate(name string) []byte {
+	expected, ok := archive.manifest.Files[name]
+	if !ok || expected.Size > notebookArchiveMaxManifestSize {
+		return nil
+	}
+	input, err := archive.entries[name].Open()
+	if err != nil {
+		return nil
+	}
+	defer input.Close()
+	data, err := io.ReadAll(io.LimitReader(input, expected.Size+1))
+	if err != nil {
+		return nil
+	}
+	actual, _ := archiveFingerprint(bytes.NewReader(data))
+	if actual != expected {
+		return nil
+	}
+	return data
 }
 
 func notebookArchiveBoxRoots(manifest *notebookArchiveManifest) []string {

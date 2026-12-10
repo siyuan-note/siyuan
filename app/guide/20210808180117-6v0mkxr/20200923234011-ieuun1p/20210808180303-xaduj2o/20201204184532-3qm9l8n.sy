@@ -6,7 +6,7 @@
 		"id": "20201204184532-3qm9l8n",
 		"title": "Template snippet",
 		"type": "doc",
-		"updated": "20261103231923"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -65,7 +65,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024161058-7td9kf1",
-				"updated": "20261024161058"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -74,6 +74,20 @@
 				}
 			],
 			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128144007-wpiyvin",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128144007-wpiyvin",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For your first template, write three sections in an ordinary document: Agenda, Discussion and Tasks. Export this meeting-note outline as a template using the steps below. No functions are needed for this example."
+				}
+			]
 		},
 		{
 			"ID": "20261024161058-cs2bvgk",
@@ -113,7 +127,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091444-4re70bp",
-				"updated": "20250115153127"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -159,11 +173,25 @@
 			]
 		},
 		{
+			"ID": "20261128144007-qcmquf3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128144007-qcmquf3",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In another editable document, place the cursor where you want the outline, find the saved template and insert it. When the three sections appear at the cursor, fill in this meeting’s notes. If a template contains a database, read the copy modes below first. Permissions for templates that access the network are explained in this chapter’s reference section."
+				}
+			]
+		},
+		{
 			"ID": "20260922175505-i0dqml8",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260922175505-i0dqml8",
-				"updated": "20260922175505"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -192,12 +220,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260922175505-jh595vg",
-				"updated": "20260922175505"
+				"updated": "20261128144007"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On wide desktop windows, the source and preview appear side by side. On narrow windows and mobile devices, the preview appears below the source. The preview context selects the document whose information is used to run the template; previewing does not modify that document."
+					"Data": "The preview context selects the document whose information is used to run the template. Previewing does not modify that document. Check the preview before inserting the template into your content."
 				}
 			]
 		},
@@ -230,12 +258,41 @@
 			]
 		},
 		{
-			"ID": "20210104091444-jy56z0p",
+			"ID": "20260904022100-kqbyhrl",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20210104091444-jy56z0p",
-				"updated": "20261030043635"
+				"id": "20260904022100-kqbyhrl",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Databases in saved templates"
+				}
+			]
+		},
+		{
+			"ID": "20260904022100-vq38you",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260904022100-vq38you",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "When saving a document as a template, “Databases in the template” applies one mode to every database block in that document. “Create complete copy” is the default: each use creates independent databases that no longer synchronize with the sources, and block-level Context filters are removed. “Create mirror copy” preserves the existing database references and Context filters: inserted database blocks share data and view settings with the source databases. Reference mode requires the target document to be able to access the source databases within the same encryption boundary; otherwise template insertion fails. Combining a referenced shared task database with the database block’s Context filter set to the Project relation field (“Contains any item - Current document”) lets one reusable project template show only the tasks related to each project document."
+				}
+			]
+		},
+		{
+			"ID": "20260830143000-tplen01",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260830143000-tplen01",
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -244,7 +301,285 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "Writing a template"
+					"Data": "Create child document trees"
+				}
+			]
+		},
+		{
+			"ID": "20260830143000-tplen02",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260830143000-tplen02",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "createDocTree"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " runs only when a template is inserted manually in the editor. After rendering, SiYuan first shows the complete child document tree that will be created and creates it only after confirmation; canceling inserts no template content and creates no documents. A child is always created even when a sibling has the same title; existing documents are never reused or overwritten. A single undo removes both the inserted template content and every child document created by that insertion. A single plan can create at most 128 documents, and its declared child document tree can be at most 16 levels deep. The resulting absolute file tree depth is still subject to the “Allows creation of sub-documents deeper than 7 levels” setting."
+				}
+			]
+		},
+		{
+			"ID": "20260830143000-tplen03",
+			"Type": "NodeCodeBlock",
+			"IsFencedCodeBlock": true,
+			"Properties": {
+				"id": "20260830143000-tplen03",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```"
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker",
+					"CodeBlockInfo": "dGVtcGxhdGU="
+				},
+				{
+					"Type": "NodeCodeBlockCode",
+					"Data": ".action{define \"child-review\"}\n## Review\n.action{end}\n\n.action{createDocTree (list\n  (dict \"title\" \"Materials\" \"template\" \"children/materials.md\"\n    \"children\" (list (dict \"title\" \"Excerpts\")))\n  (dict \"title\" \"Review\" \"define\" \"child-review\")\n)}\n\n.action{range $doc := renderDocRef \"children\" .id}\n- ((.action{$doc.RootID} \".action{$doc.HPath}\"))\n.action{end}\n"
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```"
+				}
+			]
+		},
+		{
+			"ID": "20261024161058-ouz4oh0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161058-ouz4oh0",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Before running this example, create "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "children/materials.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the current template package. It supplies the content for the child document; alternatively, change the path to an existing template."
+				}
+			]
+		},
+		{
+			"ID": "20260830143000-tplen04",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260830143000-tplen04",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Each child content template is rendered with that child document as its context and can use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".title"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".id"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".parentID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".rootID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".hPath"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20260830143000-tplen07",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260830143000-tplen07",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "renderDocRef \"children\" <id>"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " returns the static child-document descriptors in the creation plan; "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "renderDocRef \"id\" <id>"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " returns a static block reference to a planned document by its ID, independent of its title or readable path; "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "renderDocRef \"path\" <hPath>"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " is the legacy query by readable path."
+				}
+			]
+		},
+		{
+			"ID": "20260830143000-tplen05",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260830143000-tplen05",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Each node can use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "define"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to select a named template in the current template file, or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "template"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to reference an external template relative to the current template package. If any external template is missing or cannot be parsed, the entire operation is canceled; no content is inserted and no partial document tree is created."
+				}
+			]
+		},
+		{
+			"ID": "20260830143000-tplen06",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260830143000-tplen06",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "createDocTree"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " does not run in automatically applied content templates, such as those used when creating documents, daily notes, or database items. Database and asset packaging and exporting an entire document subtree as a template are outside the scope of this release."
+				}
+			]
+		},
+		{
+			"ID": "20210131162806-sk9tg4q",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20210131162806-sk9tg4q",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Push to template marketplace"
+				}
+			]
+		},
+		{
+			"ID": "20221114173406-3h4imbx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20221114173406-3h4imbx",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Please refer to "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "https://github.com/siyuan-note/bazaar",
+					"TextMarkTextContent": "Community marketplace repo"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20210131162142-6g1r08m",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20210131162142-6g1r08m",
+				"updated": "20261128144607"
+			}
+		},
+		{
+			"ID": "20210104091444-jy56z0p",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20210104091444-jy56z0p",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Reference: variables, functions and network access"
 				}
 			]
 		},
@@ -1884,11 +2219,85 @@
 			]
 		},
 		{
+			"ID": "20210104091444-xz57sof",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20210104091444-xz57sof",
+				"updated": "20261128144715"
+			},
+			"Children": [
+				{
+					"Type": "NodeHeadingC8hMarker",
+					"Data": "### "
+				},
+				{
+					"Type": "NodeText",
+					"Data": "An example"
+				}
+			]
+		},
+		{
+			"ID": "20210104091444-cclnk66",
+			"Type": "NodeCodeBlock",
+			"IsFencedCodeBlock": true,
+			"Properties": {
+				"id": "20210104091444-cclnk66",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```"
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker",
+					"CodeBlockInfo": "dGVtcGxhdGU="
+				},
+				{
+					"Type": "NodeCodeBlockCode",
+					"Data": ".action{ $before := (div (now.Sub (toDate \"2006-01-02\" \"2020-02-19\")).Hours 24) }\n.action{ $after := (div ((toDate \"2006-01-02\" \"2048-02-19\").Sub now).Hours 24) }\nToday is `.action{ now | date \"2006-01-02\" }`.\n\n* `.action{ $before }` days have passed since `2020-02-19`\n* There are `.action{ $after }` days left from `2048-02-19`\n"
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```"
+				}
+			]
+		},
+		{
+			"ID": "20210104091444-rku6ohp",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20210104091444-rku6ohp",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "$before"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "$after"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " define two variables to record the number of days from the current date to 2020 and 2048, respectively."
+				}
+			]
+		},
+		{
 			"ID": "20261030003500-nv4y9r3",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261030003500-nv4y9r3",
-				"updated": "20261030043635"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2018,12 +2427,40 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261103231923-go0qtln",
-				"updated": "20261107230000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Denying a database template field denies subsequent requests from that field version for all rows in the current execution, without saving a permanent denial. During automatic updates, successful row results are reused when the template and its referenced inputs are unchanged. Editing unrelated fields, adding rows, or binding the primary key does not recalculate existing rows unless their template inputs change. Manual refresh or reopening evaluates templates again. Dynamic access to an entire row uses the whole row as its dependency; templates reading other blocks or SQL results recalculate conservatively. Results are held only in a bounded memory cache and are cleared when a notebook locks or permission is revoked; evicted results are recalculated. There is no scheduled refresh. On first opening, the database structure and available stored rows appear before HTTP queries finish, with loading indicators for templates. Views depending on template results for filtering, grouping, calculations, calendars, or nested rows show the structure first and display accurate rows after evaluation. When only sorting depends on templates, rows appear first and their order is finalized after evaluation. Sorting and database search reuse the current successful snapshot, including external-query templates, while changed row inputs and explicit refresh still trigger evaluation. Opening a template cell editor only reads its source; closing before the source loads does not save the displayed query result as the column template."
+					"Data": "If you deny network access for a database template field, the other rows of that field also skip network requests during this run. You can choose again on a later run."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-vac1qtr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-vac1qtr",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Template fields do not refresh on a timer. Changing an input, refreshing manually, or reopening the database recalculates their values. Editing an unrelated field usually keeps the previous result. Templates that read an entire row, other blocks, or a SQL query may need to run again."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-37fvm4u",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-37fvm4u",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A template field may still be loading when the database opens. If you filter, group, calculate totals, or sort by its value, wait for it to finish before checking the results."
 				}
 			]
 		},
@@ -2040,389 +2477,6 @@
 					"Data": "Network failures, denied access, and unsuccessful HTTP status codes return error. Use an ok branch to display fallback content. Results are not inserted if total limits are exceeded or execution is interrupted. If daily-note creation is interrupted, the created document remains and its content template is not retried automatically. Database attribute panels use the same network confirmation and template permissions. Opening a field editor does not fetch data; saved changes trigger recalculation. Ordinary HTTP template parsing or evaluation errors appear in the affected field and do not prevent other fields from displaying; canceled or locked executions still discard results."
 				}
 			]
-		},
-		{
-			"ID": "20260904022100-kqbyhrl",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260904022100-kqbyhrl",
-				"updated": "20260904091600"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Databases in saved templates"
-				}
-			]
-		},
-		{
-			"ID": "20260904022100-vq38you",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260904022100-vq38you",
-				"updated": "20260904091600"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "When saving a document as a template, “Databases in the template” applies one mode to every database block in that document. “Create complete copy” is the default: each use creates independent databases that no longer synchronize with the sources, and block-level Context filters are removed. “Create mirror copy” preserves the existing database references and Context filters: inserted database blocks share data and view settings with the source databases. Reference mode requires the target document to be able to access the source databases within the same encryption boundary; otherwise template insertion fails. Combining a referenced shared task database with the database block’s Context filter set to the Project relation field (“Contains any item - Current document”) lets one reusable project template show only the tasks related to each project document."
-				}
-			]
-		},
-		{
-			"ID": "20260830143000-tplen01",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260830143000-tplen01",
-				"updated": "20261024161058"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "Create child document trees"
-				}
-			]
-		},
-		{
-			"ID": "20260830143000-tplen02",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260830143000-tplen02",
-				"updated": "20260830143000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "createDocTree"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " runs only when a template is inserted manually in the editor. After rendering, SiYuan first shows the complete child document tree that will be created and creates it only after confirmation; canceling inserts no template content and creates no documents. A child is always created even when a sibling has the same title; existing documents are never reused or overwritten. A single undo removes both the inserted template content and every child document created by that insertion. A single plan can create at most 128 documents, and its declared child document tree can be at most 16 levels deep. The resulting absolute file tree depth is still subject to the “Allows creation of sub-documents deeper than 7 levels” setting."
-				}
-			]
-		},
-		{
-			"ID": "20260830143000-tplen03",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"id": "20260830143000-tplen03",
-				"updated": "20260830143000"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```"
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "dGVtcGxhdGU="
-				},
-				{
-					"Type": "NodeCodeBlockCode",
-					"Data": ".action{define \"child-review\"}\n## Review\n.action{end}\n\n.action{createDocTree (list\n  (dict \"title\" \"Materials\" \"template\" \"children/materials.md\"\n    \"children\" (list (dict \"title\" \"Excerpts\")))\n  (dict \"title\" \"Review\" \"define\" \"child-review\")\n)}\n\n.action{range $doc := renderDocRef \"children\" .id}\n- ((.action{$doc.RootID} \".action{$doc.HPath}\"))\n.action{end}\n"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```"
-				}
-			]
-		},
-		{
-			"ID": "20261024161058-ouz4oh0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161058-ouz4oh0",
-				"updated": "20261024161058"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Before running this example, create "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "children/material.md"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " in the current template package. It supplies the content for the child document; alternatively, change the path to an existing template."
-				}
-			]
-		},
-		{
-			"ID": "20260830143000-tplen04",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260830143000-tplen04",
-				"updated": "20260830143000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Each child content template is rendered with that child document as its context and can use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".title"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".id"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".parentID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".rootID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".hPath"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
-			"ID": "20260830143000-tplen07",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260830143000-tplen07",
-				"updated": "20261023030419"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "renderDocRef \"children\" <id>"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " returns the static child-document descriptors in the creation plan; "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "renderDocRef \"id\" <id>"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " returns a static block reference to a planned document by its ID, independent of its title or readable path; "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "renderDocRef \"path\" <hPath>"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " is the legacy query by readable path."
-				}
-			]
-		},
-		{
-			"ID": "20260830143000-tplen05",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260830143000-tplen05",
-				"updated": "20260830143000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Each node can use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "define"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to select a named template in the current template file, or "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "template"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to reference an external template relative to the current template package. If any external template is missing or cannot be parsed, the entire operation is canceled; no content is inserted and no partial document tree is created."
-				}
-			]
-		},
-		{
-			"ID": "20260830143000-tplen06",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260830143000-tplen06",
-				"updated": "20260830143000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "createDocTree"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " does not run in automatically applied content templates, such as those used when creating documents, daily notes, or database items. Database and asset packaging and exporting an entire document subtree as a template are outside the scope of this release."
-				}
-			]
-		},
-		{
-			"ID": "20210104091444-xz57sof",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210104091444-xz57sof",
-				"updated": "20250801152837"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "An example"
-				}
-			]
-		},
-		{
-			"ID": "20210104091444-cclnk66",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"id": "20210104091444-cclnk66",
-				"updated": "20250801152837"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```"
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "dGVtcGxhdGU="
-				},
-				{
-					"Type": "NodeCodeBlockCode",
-					"Data": ".action{ $before := (div (now.Sub (toDate \"2006-01-02\" \"2020-02-19\")).Hours 24) }\n.action{ $after := (div ((toDate \"2006-01-02\" \"2048-02-19\").Sub now).Hours 24) }\nToday is `.action{ now | date \"2006-01-02\" }`.\n\n* `.action{ $before }` days have passed since `2020-02-19`\n* There are `.action{ $after }` days left from `2048-02-19`\n"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```"
-				}
-			]
-		},
-		{
-			"ID": "20210104091444-rku6ohp",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210104091444-rku6ohp"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "$before"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "$after"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " define two variables to record the number of days from the current date to 2020 and 2048, respectively."
-				}
-			]
-		},
-		{
-			"ID": "20210131162806-sk9tg4q",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210131162806-sk9tg4q",
-				"updated": "20261030030559"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Push to template marketplace"
-				}
-			]
-		},
-		{
-			"ID": "20221114173406-3h4imbx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20221114173406-3h4imbx",
-				"updated": "20260809232000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Please refer to "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "a",
-					"TextMarkAHref": "https://github.com/siyuan-note/bazaar",
-					"TextMarkTextContent": "Community marketplace repo"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
-			"ID": "20210131162142-6g1r08m",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210131162142-6g1r08m"
-			}
 		}
 	]
 }

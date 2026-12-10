@@ -6,7 +6,7 @@
 		"id": "20201004194026-s8h2cog",
 		"title": "Use on browser",
 		"type": "doc",
-		"updated": "20261117222105"
+		"updated": "20261128145745"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091447-8iiuxlt",
-				"updated": "20261024161816"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -23,6 +23,21 @@
 					"Data": "Browser usage"
 				}
 			]
+		},
+		{
+			"ID": "20261128145745-967rrgn",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145745-967rrgn",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Open on this computer"
+				}
+			],
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20221025092947-gd0wmbi",
@@ -84,11 +99,148 @@
 			]
 		},
 		{
+			"ID": "20261128145745-q796htk",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145745-q796htk",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "After signing in, you should see the notebooks and documents in that kernel’s workspace. The browser uses the same server data. Closing the web page does not stop the kernel; keep it running for continued access."
+				}
+			]
+		},
+		{
+			"ID": "20210104091447-dluat0m",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20210104091447-dluat0m",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeHeadingC8hMarker",
+					"Data": "### "
+				},
+				{
+					"Type": "NodeText",
+					"Data": "Lock screen password"
+				}
+			]
+		},
+		{
+			"ID": "20210104091447-3vmymbk",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20210104091447-3vmymbk",
+				"updated": "20261016112115"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Configure the lock screen password in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Authentication"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Login and tokens"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Lock screen password"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Leaving it blank disables password login; normal nonlocal access still requires a password or valid OIDC configuration. Configure authentication before making the kernel accessible to other devices. Changing the password disconnects clients still using the previous password. Locking the screen or signing out ends the current login session, including any windows that share it."
+				}
+			]
+		},
+		{
+			"ID": "20261117222105-qa4te2k",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261117222105-qa4te2k",
+				"updated": "20261117222105"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On desktop, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Follow system lock screen"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " is supported only on Windows and macOS. On Linux, select "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Lock Screen"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the workspace menu to lock SiYuan manually before locking the system."
+				}
+			]
+		},
+		{
+			"ID": "20210117211053-tq2km4f",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20210117211053-tq2km4f"
+			}
+		},
+		{
+			"ID": "20261128145745-pc292z6",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145745-pc292z6",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Open on another device on the same LAN"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
 			"ID": "20221025092947-5m97t0e",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20221025092947-5m97t0e",
-				"updated": "20261016112115"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -149,9 +301,24 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", keeping the displayed port. The firewall must allow that port. For public-network access, the following deployment options are available:"
+					"Data": ", keeping the displayed port. The firewall must allow that port."
 				}
 			]
+		},
+		{
+			"ID": "20261128145745-wkz58f3",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145745-wkz58f3",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Public-network deployment and desktop access"
+				}
+			],
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20210104091447-6y4386v",
@@ -165,7 +332,7 @@
 			},
 			"Properties": {
 				"id": "20210104091447-6y4386v",
-				"updated": "20221025093157"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -237,7 +404,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104091447-br9zpri",
-				"updated": "20260804235500"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -251,7 +418,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260903150000-cr1ft15",
-				"updated": "20260903150000"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -272,112 +439,73 @@
 			]
 		},
 		{
-			"ID": "20210104091447-dluat0m",
+			"ID": "20260804120101-oidclog",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
-				"id": "20210104091447-dluat0m",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "### "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "Lock screen password"
-				}
-			]
-		},
-		{
-			"ID": "20210104091447-3vmymbk",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210104091447-3vmymbk",
-				"updated": "20261016112115"
+				"id": "20260804120101-oidclog",
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Configure the lock screen password in "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Authentication"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Login and tokens"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Lock screen password"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Leaving it blank disables password login; normal nonlocal access still requires a password or valid OIDC configuration. Configure authentication before making the kernel accessible to other devices."
+					"Data": "OIDC login"
 				}
 			]
 		},
 		{
-			"ID": "20261117222105-qa4te2k",
+			"ID": "20260804190502-oidcrf3",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261117222105-qa4te2k",
-				"updated": "20261117222105"
+				"id": "20260804190502-oidcrf3",
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On desktop, "
+					"Data": "For complete guidance on providers, callback URLs, claim rules, client sign-in, Docker configuration, and troubleshooting, see "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Follow system lock screen"
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804190002-oidcen1",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "OIDC login"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " is supported only on Windows and macOS. On Linux, select "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Lock Screen"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " in the workspace menu to lock SiYuan manually before locking the system."
+					"Data": "."
 				}
 			]
 		},
 		{
-			"ID": "20210117211053-tq2km4f",
+			"ID": "20261128145745-5ko83ba",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145745-5ko83ba",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Reference: lock screen wallpaper"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261022093855-vbzdq85",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20210117211053-tq2km4f"
-			}
+				"id": "20261022093855-vbzdq85",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The wallpaper belongs to the current workspace, is not synced with notes, and is not included in settings exports. Anyone who can access the authentication page can see it before login, so avoid images containing sensitive information."
+				}
+			]
 		},
 		{
 			"ID": "20261022093855-9vgq1sq",
@@ -467,60 +595,6 @@
 				{
 					"Type": "NodeText",
 					"Data": " to return from the login panel to the wallpaper and clock. Your password and captcha input are kept. Both directions use a short transition; the system preference to reduce motion is respected."
-				}
-			]
-		},
-		{
-			"ID": "20261022093855-vbzdq85",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022093855-vbzdq85",
-				"updated": "20261022093855"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The wallpaper belongs to the current workspace, is not synced with notes, and is not included in settings exports. Anyone who can access the authentication page can see it before login, so avoid images containing sensitive information."
-				}
-			]
-		},
-		{
-			"ID": "20260804120101-oidclog",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260804120101-oidclog",
-				"updated": "20260804193000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "OIDC login"
-				}
-			]
-		},
-		{
-			"ID": "20260804190502-oidcrf3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804190502-oidcrf3",
-				"updated": "20260804193000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "For complete guidance on providers, callback URLs, claim rules, client sign-in, Docker configuration, and troubleshooting, see "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260804190002-oidcen1",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "OIDC login"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
 				}
 			]
 		}

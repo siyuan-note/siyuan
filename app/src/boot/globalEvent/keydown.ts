@@ -25,7 +25,7 @@ import {toggleEditMode} from "../../protyle/util/toggleEditMode";
 import {rename} from "../../editor/rename";
 import {Files} from "../../layout/dock/Files";
 import {getActiveDocTreeController} from "../../layout/dock/docTree/DocTreeController";
-import {newDailyNote} from "../../util/mount";
+import {newDailyNote, openEncryptedNotebook} from "../../util/mount";
 import {hideElements} from "../../protyle/ui/hideElements";
 import {fetchPost} from "../../util/fetch";
 import {goBack, goForward} from "../../util/backForward";
@@ -53,7 +53,8 @@ import {Backlink} from "../../layout/dock/Backlink";
 import {setZoom} from "../../layout/topBar";
 /// #endif
 import {openHistory} from "../../history/history";
-import {openCard, openCardByData} from "../../card/openCard";
+import {openAllFlashcards, openCard, openCardByScope} from "../../card/openCard";
+import {openFlashcardV2BlockScope, openFlashcardV2DocumentTree, openFlashcardV2Management} from "../../card/flashcardV2";
 import {lockScreen} from "../../dialog/processSystem";
 import {isWindow} from "../../util/functions";
 import {reloadProtyle} from "../../protyle/util/reload";
@@ -64,8 +65,7 @@ import {openBacklink, openGraph, openOutline, toggleDockBar} from "../../layout/
 import {mainMenu} from "../../menus/mainMenu";
 import {Search} from "../../search";
 import {Custom} from "../../layout/dock/Custom";
-import {transaction} from "../../protyle/wysiwyg/transaction";
-import {quickMakeCard} from "../../card/makeCard";
+import {openFlashcardCreationMenu} from "../../card/makeCard";
 import {getContentByInlineHTML} from "../../protyle/wysiwyg/keydown";
 import {searchKeydown} from "./searchKeydown";
 import {historyKeydown} from "../../history/keydown";
@@ -242,11 +242,25 @@ const documentKeydown = (app: App, event: KeyboardEvent, protyle: IProtyle, rang
         event.preventDefault();
         return true;
     }
+    if (!isFileFocus && matchHotKey(window.siyuan.config.keymap.editor.general.flashcardReviewDocumentTree, event) &&
+        protyle.block.rootID && !window.siyuan.config.readonly && !isEncryptedBox(protyle.notebookId)) {
+        if (!event.repeat) {
+            openFlashcardV2DocumentTree(app, protyle.block.rootID, "review");
+        }
+        event.preventDefault();
+        return true;
+    }
     if (!isFileFocus && matchHotKey(window.siyuan.config.keymap.editor.general.spaceRepetition, event) &&
         !window.siyuan.config.readonly && !isEncryptedBox(protyle.notebookId)) {
-        fetchPost("/api/riff/getTreeRiffDueCards", {rootID: protyle.block.rootID}, (response) => {
-            openCardByData(app, response.data, "doc", protyle.block.rootID, getDocDisplayName(protyle.title?.getText() ?? "", !protyle.title?.getText().trim()), true);
-        });
+        const {id, rootID, showAll} = protyle.block;
+        if (showAll && id && id !== rootID && !protyle.options.backlinkData && !protyle.lite) {
+            if (!event.repeat) {
+                openFlashcardV2BlockScope(app, id, protyle.wysiwyg.element.dataset.docType, "directReview");
+            }
+        } else {
+            openCardByScope(app, "doc", rootID,
+                getDocDisplayName(protyle.title?.getText() ?? "", !protyle.title?.getText().trim()), true);
+        }
         event.preventDefault();
         return true;
     }
@@ -481,7 +495,7 @@ const editKeydown = (app: App, event: KeyboardEvent) => {
     }
     if (!isFileFocus && range && matchHotKey(window.siyuan.config.keymap.editor.general.quickMakeCard, event) && !window.siyuan.config.readonly && !isEncryptedBox(protyle.notebookId)) {
         if (protyle.title?.editElement.contains(range.startContainer)) {
-            quickMakeCard(protyle, [protyle.title.element]);
+            openFlashcardCreationMenu([protyle.block.rootID], protyle.title.element.getBoundingClientRect());
         } else {
             const selectElement: Element[] = [];
             protyle.wysiwyg.element.querySelectorAll(".protyle-wysiwyg--select").forEach(item => {
@@ -496,7 +510,9 @@ const editKeydown = (app: App, event: KeyboardEvent) => {
                     selectElement.push(nodeElement);
                 }
             }
-            quickMakeCard(protyle, selectElement);
+            const blockIDs = selectElement.filter(item => item.getAttribute("data-type") !== "NodeThematicBreak")
+                .map(item => item.getAttribute("data-node-id")).filter(Boolean);
+            openFlashcardCreationMenu(blockIDs, range.getBoundingClientRect());
         }
         event.preventDefault();
         return true;
@@ -672,11 +688,12 @@ const fileTreeKeydown = (app: App, event: KeyboardEvent) => {
         return true;
     }
 
-    if (!files.element.parentElement.classList.contains("layout__tab--active")) {
+    const panel = files.parent.panelElement;
+    if (!panel.classList.contains("layout__tab--active")) {
         return false;
     }
 
-    const controller = getActiveDocTreeController(files.element.parentElement) || files.docTree;
+    const controller = getActiveDocTreeController(panel) || files.docTree;
     const selectedItems = controller.getSelectedItems();
     const actionItems = getDocTreeActionItems(selectedItems);
     if (dispatchPluginShortcut(app, event, "fileTreeShortcut", () => captureCommandContext({
@@ -686,6 +703,20 @@ const fileTreeKeydown = (app: App, event: KeyboardEvent) => {
     }
 
     if (selectedItems.length === 0) {
+        const focused = controller.getFocusedItem();
+        if (focused?.unavailable && focused.kind === "notebook" && isNotCtrl(event)) {
+            if (event.key === "Enter" || event.key === " ") {
+                if (!window.siyuan.config.readonly && !event.repeat) openEncryptedNotebook(app, focused.notebookId, focused.name);
+            } else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+                void controller.focusRelative(event.key === "ArrowUp" ? -1 : 1);
+            } else if (event.key === "Home" || event.key === "End") {
+                void controller.focusBoundary(event.key === "Home" ? "first" : "last");
+            } else {
+                return false;
+            }
+            event.preventDefault();
+            return true;
+        }
         if (event.key.startsWith("Arrow") && isNotCtrl(event)) {
             void controller.focusBoundary("first");
             event.preventDefault();
@@ -697,28 +728,28 @@ const fileTreeKeydown = (app: App, event: KeyboardEvent) => {
     const isFile = selectedItems[0].kind === "document";
     const ids = actionItems.filter(item => item.kind === "document").map(item => item.id);
 
+    if (isFile && matchHotKey(window.siyuan.config.keymap.editor.general.flashcardReviewDocumentTree, event) &&
+        !window.siyuan.config.readonly && !isEncryptedBox(notebookId)) {
+        if (!event.repeat) {
+            openFlashcardV2DocumentTree(app, selectedItems[0].id, "review");
+        }
+        event.preventDefault();
+        return true;
+    }
     if (matchHotKey(window.siyuan.config.keymap.editor.general.spaceRepetition, event) && !window.siyuan.config.readonly && !isEncryptedBox(notebookId)) {
         if (isFile) {
             const id = selectedItems[0].id;
-            fetchPost("/api/riff/getTreeRiffDueCards", {rootID: id}, (response) => {
-                openCardByData(app, response.data, "doc", id, getDisplayName(selectedItems[0].name, false, true), true);
-            });
+            openCardByScope(app, "doc", id, getDisplayName(selectedItems[0].name, false, true), true);
         } else {
-            fetchPost("/api/riff/getNotebookRiffDueCards", {notebook: notebookId}, (response) => {
-                openCardByData(app, response.data, "notebook", notebookId, getNotebookName(notebookId), true);
-            });
+            openCardByScope(app, "notebook", notebookId, getNotebookName(notebookId), true);
         }
         event.preventDefault();
         return true;
     }
 
-    if (matchHotKey(window.siyuan.config.keymap.editor.general.quickMakeCard, event) && !isEncryptedBox(notebookId)) {
+    if (matchHotKey(window.siyuan.config.keymap.editor.general.quickMakeCard, event) && !window.siyuan.config.readonly && !isEncryptedBox(notebookId)) {
         if (ids.length > 0) {
-            transaction(undefined, [{
-                action: "addFlashcards",
-                deckID: Constants.QUICK_DECK_ID,
-                blockIDs: ids,
-            }]);
+            openFlashcardCreationMenu(ids, (event.target as HTMLElement).getBoundingClientRect());
         }
         event.preventDefault();
         return true;
@@ -1460,8 +1491,18 @@ export const windowKeyDown = (app: App, event: KeyboardEvent) => {
     if (matchDock) {
         return;
     }
-    if (!isTabWindow && matchHotKey(window.siyuan.config.keymap.general.riffCard, event)) {
-        openCard(app, true);
+    if (matchHotKey(window.siyuan.config.keymap.general.flashcardManageCards, event)) {
+        openFlashcardV2Management();
+        event.preventDefault();
+        return;
+    }
+    const spacedRepetition = !isTabWindow && matchHotKey(window.siyuan.config.keymap.general.riffCard, event);
+    if (!isTabWindow && (spacedRepetition || matchHotKey(window.siyuan.config.keymap.general.flashcardReviewAll, event))) {
+        if (spacedRepetition) {
+            openCard(app, false, true);
+        } else {
+            openAllFlashcards(app, true);
+        }
         if (document.activeElement && !window.siyuan.dialogs.some(item =>
             item.element.getAttribute("data-key") === Constants.DIALOG_OPENCARD)) {
             (document.activeElement as HTMLElement).blur();
@@ -1499,7 +1540,7 @@ export const windowKeyDown = (app: App, event: KeyboardEvent) => {
         }
     }
 
-    if (event.key === "Escape" && !event.isComposing) {
+    if (event.key === "Escape" && !event.isComposing && event.keyCode !== 229) {
         if (formatPainter.deactivate()) {
             event.preventDefault();
             return;
@@ -1535,12 +1576,53 @@ export const windowKeyDown = (app: App, event: KeyboardEvent) => {
 
         // 闪卡长按 Esc 光标定位到闪卡按钮上 https://github.com/siyuan-note/siyuan/issues/12989
         // https://github.com/siyuan-note/siyuan/issues/14730
-        if (event.repeat && document.activeElement && hasClosestByClassName(document.activeElement, "card__action")) {
+        if (event.repeat && document.activeElement &&
+            (hasClosestByClassName(document.activeElement, "card__action") ||
+                document.activeElement.matches('.card__v2-session [data-type="review-fullscreen"]'))) {
             return;
         }
 
-        if (window.siyuan.dialogs.length > 0) {
-            window.siyuan.dialogs[window.siyuan.dialogs.length - 1].destroy();
+        const topDialog = window.siyuan.dialogs[window.siyuan.dialogs.length - 1];
+        const reviewSurface = topDialog?.element.matches("[data-flashcard-v2-review]") ? topDialog.element :
+            !topDialog && (document.activeElement as HTMLElement)?.closest<HTMLElement>("[data-flashcard-v2-review]");
+        const sourceEditor = [...window.siyuan.blockPanels].reverse().find(panel =>
+            panel.element?.hasAttribute("data-flashcard-source-editor") &&
+            (panel.element.contains(document.activeElement) || reviewSurface && reviewSurface.contains(panel.targetElement)));
+        const inlineEditor = reviewSurface && reviewSurface.querySelector(".card__v2-session--editing");
+        const editingField = (event.target as HTMLElement)?.closest("[contenteditable=true], input, textarea");
+        if (editingField && topDialog?.element.matches("[data-flashcard-source-editor]")) { return; }
+        if (sourceEditor || inlineEditor) {
+            if (!event.repeat && !editingField) {
+                if (sourceEditor) {
+                    sourceEditor.destroy();
+                } else {
+                    inlineEditor.querySelector<HTMLButtonElement>('[data-type="resume-review"]')?.click();
+                }
+                event.preventDefault();
+            }
+            return;
+        }
+        const fullscreenReview = (topDialog?.element || document).querySelector(".card__v2-session.fullscreen");
+        if (fullscreenReview && !fullscreenReview.closest(".fn__none, [hidden]") &&
+            !fullscreenReview.classList.contains("card__v2-session--editing")) {
+            const toggle = fullscreenReview.querySelector<HTMLButtonElement>('[data-type="review-fullscreen"]');
+            if (toggle) {
+                if (!event.repeat) {
+                    const panel = [...window.siyuan.blockPanels].reverse().find(item => item.targetElement &&
+                        fullscreenReview.contains(item.targetElement) && item.element.getAttribute("data-pin") === "false");
+                    if (panel) {
+                        panel.destroy();
+                    } else {
+                        toggle.click();
+                        toggle.focus({preventScroll: true});
+                    }
+                }
+                event.preventDefault();
+                return;
+            }
+        }
+        if (topDialog) {
+            topDialog.destroy();
             return;
         }
 

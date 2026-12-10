@@ -7,7 +7,7 @@
 		"id": "20240530101000-zprnpfi",
 		"title": "ブロックハイパーリンク",
 		"type": "doc",
-		"updated": "20261024163013"
+		"updated": "20261128151639"
 	},
 	"Children": [
 		{
@@ -51,129 +51,117 @@
 			]
 		},
 		{
-			"ID": "20240530101000-atz1u4t",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-s870g9d",
-				"id": "20240530101000-atz1u4t",
-				"updated": "20260809232000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "リンク形式"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-ryg6y11",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-saqs1jz",
-				"id": "20240530101000-ryg6y11",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "siyuan://blocks/{id}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​: コンテンツブロックを直接開きます。ブロックが存在するノートブックがすでに開かれている必要があります。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-ttimz1h",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-y7kv4lp",
-				"id": "20240530101000-ttimz1h",
-				"updated": "20260809232000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "対応するクエリパラメータには、フォーカスして開く "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "focus=1"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " と、全画面で開く "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "fullscreen=1"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " があります。データベース項目のハイパーリンクには "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "avItemID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "avViewID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "avGroupID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " も含まれます。これらは通常、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "項目のハイパーリンクをコピー"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " によって自動生成されます。"
-				}
-			]
-		},
-		{
 			"ID": "20240530101000-7tdwl9i",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"ID": "20240530101000-hjna0sl",
 				"id": "20240530101000-7tdwl9i",
-				"updated": "20261024163013"
+				"updated": "20261128151639"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使い方"
+					"Data": "ブロックのリンクをコピーして開く"
 				}
 			]
+		},
+		{
+			"ID": "20261128151639-o8u4xye",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128151639-o8u4xye",
+				"updated": "20261128151639"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "最初に、対象ブロックのあるノートブックを SiYuan で開きます。以下の入口からリンクをコピーし、ハイパーリンク対応アプリに貼り付けて開き、デスクトップ版で元のブロックに移動するか確認します。リンクは既存の内容を指し、ノートを相手にコピーするものではありません。受け取る側にもそのブロックへのアクセスが必要です。"
+				}
+			]
+		},
+		{
+			"ID": "20261128151639-m8xztjf",
+			"Type": "NodeList",
+			"Properties": {
+				"id": "20261128151639-m8xztjf",
+				"updated": "20261128151639"
+			},
+			"Children": [
+				{
+					"ID": "20240530101000-1cgvrp3",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"ID": "20240530101000-oqj9m0v",
+						"id": "20240530101000-1cgvrp3",
+						"updated": "20261128151654"
+					},
+					"Children": [
+						{
+							"ID": "20240530101000-dxmqbet",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"ID": "20240530101000-95qb9b9",
+								"id": "20240530101000-dxmqbet",
+								"updated": "20261128151654"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": ""
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "ブロックメニュー"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "コピー"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "ブロックのハイパーリンクをコピー"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " でリンクをコピーします"
+								}
+							]
+						}
+					]
+				}
+			],
+			"ListData": {}
+		},
+		{
+			"ID": "20261128151639-6uvi2zn",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151639-6uvi2zn",
+				"updated": "20261128151639"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "開けない場合：プロトコル登録を確認する"
+				}
+			],
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20240530101000-s94kv5d",
@@ -182,7 +170,7 @@
 			"Properties": {
 				"ID": "20240530101000-x3tl5bx",
 				"id": "20240530101000-s94kv5d",
-				"updated": "20261024163013"
+				"updated": "20261128151654"
 			},
 			"Children": [
 				{
@@ -486,63 +474,115 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-atz1u4t",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"ID": "20240530101000-s870g9d",
+				"id": "20240530101000-atz1u4t",
+				"updated": "20261128151639"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "参考：リンク形式"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-ryg6y11",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-saqs1jz",
+				"id": "20240530101000-ryg6y11",
+				"updated": "20240530101000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "​"
 				},
 				{
-					"ID": "20240530101000-1cgvrp3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-oqj9m0v",
-						"id": "20240530101000-1cgvrp3",
-						"updated": "20261024163013"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-dxmqbet",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-95qb9b9",
-								"id": "20240530101000-dxmqbet",
-								"updated": "20261024163013"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": ""
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "ブロックメニュー"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "コピー"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "ブロックのハイパーリンクをコピー"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " でリンクをコピーします"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan://blocks/{id}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​: コンテンツブロックを直接開きます。ブロックが存在するノートブックがすでに開かれている必要があります。"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-ttimz1h",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-y7kv4lp",
+				"id": "20240530101000-ttimz1h",
+				"updated": "20260809232000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "対応するクエリパラメータには、フォーカスして開く "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "focus=1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " と、全画面で開く "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "fullscreen=1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " があります。データベース項目のハイパーリンクには "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "avItemID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "avViewID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "avGroupID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " も含まれます。これらは通常、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "項目のハイパーリンクをコピー"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " によって自動生成されます。"
 				}
 			]
 		},

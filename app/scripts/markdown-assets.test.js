@@ -23,7 +23,7 @@ test("offline Markdown assets include enabled renderers without duplicating the 
     assert.equal(fs.existsSync(path.join(output, LEGACY_LUTE_ASSET)), false);
     assert.ok(names.some(name => name.startsWith("vditor/dist/js/katex/fonts/")));
     assert.ok(!names.some(name => /\.(?:map|d\.ts)$/.test(name)));
-    assert.ok(!names.some(name => /\/(?:mermaid|echarts|mathjax|plantuml)\//.test(name)));
+    assert.ok(!names.some(name => /\/(?:mermaid|graphviz|echarts|mathjax|plantuml)\//.test(name)));
     assert.ok(!names.some(name => name.startsWith("vditor/dist/images/emoji/")), "nonportable image emoji are not bundled");
     const luteAssets = markdownAssetFiles().filter(file => file.name.endsWith("/lute.min.js"));
     assert.equal(luteAssets.length, 0, "native hosts serve the single installed Lute through an exact URL alias");
@@ -115,7 +115,7 @@ test("Markdown configuration is an independent web entry included by development
     assert.equal(config.watch, false);
     assert.equal(makeConfig({}, {mode: "development"}).watch, true);
     const pkg = require("../package.json");
-    assert.equal(pkg.devDependencies.vditor, "4.0.2-alpha.11");
+    assert.equal(pkg.devDependencies.vditor, "4.0.2-alpha.14");
     assert.match(pkg.scripts.dev, /--config webpack\.markdown\.js/);
     assert.match(pkg.scripts["build:markdown"], /webpack\.markdown\.js/);
     assert.match(pkg.scripts.build, /\/build:\.\*\//);

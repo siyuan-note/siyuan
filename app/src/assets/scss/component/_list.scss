@@ -42,20 +42,7 @@
   --file-toggle-width: 0px;
   padding-bottom: 8px;
   margin-bottom: 6px;
-  flex-shrink: 0;
-  max-height: 40%;
-  min-height: 30px;
-  overflow: hidden;
   border-bottom: 1px solid var(--b3-border-color);
-
-  > .b3-list {
-    min-height: 0;
-  }
-
-  &-list {
-    overflow: auto;
-    min-height: 0;
-  }
 
   [data-pin-heading] {
     --file-toggle-width: 22px;
@@ -77,6 +64,10 @@
 .b3-list {
   --file-toggle-width: 0px;
 
+  &--with-header.b3-list {
+    padding-block-start: 0;
+  }
+
   mark {
     background-color: var(--b3-protyle-inline-mark-background);
     color: var(--b3-protyle-inline-mark-color);
@@ -85,9 +76,19 @@
   &--background .b3-list-item {
     border-radius: var(--b3-border-radius);
 
-    &:hover:not(.b3-list-item--focus):not(.dragover):not(.dragover__current):not(.dragover__top):not(.dragover__bottom),
-    &--focus {
+    &--header {
+      border-radius: 0;
+    }
+
+    &:hover:not(.b3-list-item--header):not(.b3-list-item--focus):not(.b3-list-item--split):not(.dragover):not(.dragover__current):not(.dragover__top):not(.dragover__bottom),
+    &--focus:not(.b3-list-item--header):not(.b3-list-item--split),
+    &--split > .b3-list-item__summary:hover,
+    &--split.b3-list-item--focus > .b3-list-item__summary {
       background-color: var(--b3-list-hover);
+    }
+
+    &--split > .b3-list-item__summary {
+      border-radius: var(--b3-border-radius);
     }
 
     &.dragover,
@@ -257,6 +258,16 @@
       margin: 1px 0;
     }
 
+    &--header {
+      margin-block: 0;
+      padding-block: 4px;
+
+      .b3-button {
+        justify-self: center;
+        max-inline-size: 100%;
+      }
+    }
+
     &--big {
       padding: 16px 24px;
 
@@ -385,6 +396,11 @@
       font-size: 12px;
       font-family: var(--b3-font-family-emoji);
       font-variant-emoji: emoji;
+
+      &--first-line {
+        align-self: flex-start;
+        margin-block-start: calc((var(--b3-ui-list-height, 28px) - 16px) / 2);
+      }
 
       // doc icon in the bookmark panel
       svg {

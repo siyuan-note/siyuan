@@ -6,6 +6,8 @@ package util
 
 import (
 	"fmt"
+	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 )
@@ -219,4 +221,41 @@ func resetAuthThrottleForTest(key string) {
 	authThrottleLock.Lock()
 	delete(authThrottles, key)
 	authThrottleLock.Unlock()
+}
+
+func TestAuthThrottleVerifyConcurrentBudget(t *testing.T) {
+	key := t.Name()
+	t.Cleanup(func() { AuthThrottleReset(key) })
+	var comparisons atomic.Int32
+	var requests sync.WaitGroup
+	for range 32 {
+		requests.Go(func() {
+			AuthThrottleVerify(key, func() bool {
+				comparisons.Add(1)
+				return false
+			})
+		})
+	}
+	requests.Wait()
+	if got := int(comparisons.Load()); got != authThrottleMaxFail+1 {
+		t.Fatalf("credential comparisons = %d, want %d", got, authThrottleMaxFail+1)
+	}
+	if retry := AuthThrottleCheck(key); retry <= 0 {
+		t.Fatal("failed comparisons did not lock the source")
+	}
+}
+
+func TestAuthThrottleVerifyClearsSuccessfulSource(t *testing.T) {
+	key := t.Name()
+	t.Cleanup(func() { AuthThrottleReset(key) })
+	for range authThrottleMaxFail {
+		AuthThrottleVerify(key, func() bool { return false })
+	}
+	if ok, retry := AuthThrottleVerify(key, func() bool { return true }); !ok || retry != 0 {
+		t.Fatalf("valid credential = %v, retry after %d", ok, retry)
+	}
+	AuthThrottleVerify(key, func() bool { return false })
+	if retry := AuthThrottleCheck(key); retry != 0 {
+		t.Fatalf("successful verification did not reset the failure count")
+	}
 }

@@ -2,6 +2,12 @@
 @use "../util/function";
 @use "../component/svg";
 
+// 给默认列提供触屏编辑宽度，WebKit 的自动表格布局可能忽略 col 的 min-width。
+.protyle-wysiwyg .table > div > table > colgroup > col[style*="min-width: 60px"],
+.protyle-wysiwyg .table > div > table > colgroup > col[style*="min-width:60px"] {
+  width: calc(3em + 17px);
+}
+
 body {
   --b3-snackbar-gap: 16px;
   --b3-snackbar-right: 30px;
@@ -378,8 +384,13 @@ body.mobile-keyboard--open {
 
       > .mobile-document-title-editor {
         max-height: 30px;
-        overflow: auto;
+        scrollbar-width: none;
         cursor: text;
+
+        > .protyle-title__rich {
+          width: max-content;
+          min-width: 100%;
+        }
 
         .protyle-wysiwyg {
           font-size: inherit;
@@ -1206,7 +1217,7 @@ body.mobile-topbar--merged {
       }
 
       &__content {
-        margin: 1px max(12px, env(safe-area-inset-right)) 1px max(12px, env(safe-area-inset-left));
+        margin: 12px max(12px, env(safe-area-inset-right)) 1px max(12px, env(safe-area-inset-left));
 
         .b3-card {
           min-width: 0;
@@ -1790,6 +1801,52 @@ body.mobile-topbar--merged {
       min-height: 0;
       box-sizing: border-box;
       padding: 8px 16px max(16px, var(--mobile-bottom-bar-safe-area));
+    }
+
+    &.av__filter-panel {
+      .av__filter-row,
+      .av__filter-group-item {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        padding-block: 8px;
+      }
+
+      // 字段与规则菜单共用首行，条件控件和子分组使用整行宽度。
+      .av__filter-rowinner {
+        display: contents;
+      }
+
+      .av__field-wrapper {
+        grid-area: 1 / 2;
+        min-width: 0;
+      }
+
+      .av__filter-field {
+        max-width: 100%;
+      }
+
+      [data-type="moreFilter"] {
+        grid-area: 1 / 3;
+        margin: 0;
+        opacity: 1;
+      }
+
+      .av__filter-rowinner > .b3-select,
+      .av__filter-value,
+      .av__filter-date-controls,
+      .av__filter-group-children {
+        grid-column: 1 / -1;
+        min-width: 0;
+      }
+
+      .av__filter-date-controls .av__filter-value {
+        flex-basis: 100%;
+      }
+
+      .av__filter-date-config,
+      .b3-select {
+        max-width: 100%;
+      }
     }
 
     .b3-chips {
@@ -2410,7 +2467,7 @@ body.mobile-topbar--merged {
 }
 
 .av__row-actions {
-  .av__row-action {
+  > .av__cell-action {
     height: 28px;
     width: 28px;
 
@@ -2419,6 +2476,11 @@ body.mobile-topbar--merged {
       width: 16px;
     }
   }
+}
+
+.av__row[data-id] > .av__cell,
+.av__row[data-id] > .av__colsticky--freeze > .av__cell {
+  align-content: center;
 }
 
 .av__cell[data-dtype="block"]:not(.av__cell--header) {
@@ -2431,6 +2493,10 @@ body.mobile-topbar--merged {
     flex: 1;
     min-width: 0;
     gap: 4px;
+
+    .av__row[data-id] & {
+      align-items: center;
+    }
   }
 
   .av__cellprimary {

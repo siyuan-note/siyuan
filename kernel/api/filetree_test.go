@@ -5,15 +5,18 @@
 package api
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/88250/lute/ast"
 	"github.com/88250/lute/parse"
@@ -765,12 +768,15 @@ func TestGetDocOptionallyReturnsEmbeddedDocInfo(t *testing.T) {
 }
 
 func TestFilterFileTreePublishAccess(t *testing.T) {
+	gin.SetMode(gin.TestMode)
 	previousConf := model.Conf
 	model.Conf = model.NewAppConf()
+	model.Conf.FileTree.Store(conf.NewFileTree())
 	model.Conf.Sync.Store(conf.NewSync())
 	t.Cleanup(func() { model.Conf = previousConf })
 	const (
 		boxID             = "20260725000000-boxid01"
+		otherBoxID        = "20260725000000-boxid02"
 		publicID          = "20260725000001-public1"
 		protectedID       = "20260725000002-protect"
 		hiddenID          = "20260725000003-hidden1"
@@ -804,10 +810,24 @@ func TestFilterFileTreePublishAccess(t *testing.T) {
 
 	ids := []string{publicID, protectedID, hiddenID, privateID, forbiddenID}
 	allIDs := append(slices.Clone(ids), missingID)
+	boxConf := conf.NewBoxConf()
+	boxConf.Closed, boxConf.Name = false, "Published"
+	if err := (&model.Box{ID: boxID}).SaveConf(boxConf); err != nil {
+		t.Fatal(err)
+	}
+	otherBoxConf := conf.NewBoxConf()
+	otherBoxConf.Closed, otherBoxConf.Name = false, "Another notebook"
+	if err := (&model.Box{ID: otherBoxID}).SaveConf(otherBoxConf); err != nil {
+		t.Fatal(err)
+	}
 	for _, id := range ids {
+		owner := boxID
+		if id == protectedID {
+			owner = otherBoxID
+		}
 		treenode.IndexBlockTree(&parse.Tree{
 			ID:    id,
-			Box:   boxID,
+			Box:   owner,
 			Path:  "/" + id + ".sy",
 			HPath: "/" + id,
 			Root:  &ast.Node{ID: id, Type: ast.NodeDocument},
@@ -826,10 +846,48 @@ func TestFilterFileTreePublishAccess(t *testing.T) {
 	c.Request = httptest.NewRequest(http.MethodPost, "/", nil)
 	c.Set(model.RoleContextKey, model.RoleReader)
 
-	expectedPaths := paths[:3]
-	if filtered := filterFileTreePathsByPublishMetadataAccess(c, paths); !slices.Equal(filtered, expectedPaths) {
-		t.Fatalf("unexpected unauthenticated reader paths: %v", filtered)
+	engine := gin.New()
+	engine.Use(func(ctx *gin.Context) { ctx.Set(model.RoleContextKey, model.GetGinContextRole(c)) })
+	registerFiletreeRoutes(engine)
+	requirePaths := func(expectedIDs ...string) {
+		t.Helper()
+		payload, err := json.Marshal(map[string][]string{"paths": paths})
+		if err != nil {
+			t.Fatal(err)
+		}
+		const endpoint = "/api/filetree/getHPathsByPaths"
+		request := httptest.NewRequest(http.MethodPost, endpoint, strings.NewReader(string(payload)))
+		for _, cookie := range c.Request.Cookies() {
+			request.AddCookie(cookie)
+		}
+		recorder := httptest.NewRecorder()
+		engine.ServeHTTP(recorder, request)
+		requireAPIContract(t, http.MethodPost, endpoint, recorder)
+		var result struct {
+			Code int      `json:"code"`
+			Data []string `json:"data"`
+		}
+		if err := json.Unmarshal(recorder.Body.Bytes(), &result); err != nil || result.Code != 0 {
+			t.Fatalf("hierarchy paths request failed: %v, %s", err, recorder.Body.String())
+		}
+		expected := make([]string, 0, len(expectedIDs))
+		for _, id := range expectedIDs {
+			notebookName := "Published"
+			if id == protectedID {
+				notebookName = "Another notebook"
+			}
+			expected = append(expected, notebookName+"/"+id)
+		}
+		actual := slices.Clone(result.Data)
+		slices.Sort(actual)
+		slices.Sort(expected)
+		if !slices.Equal(actual, expected) {
+			t.Fatalf("unexpected hierarchy paths: %v, want %v", actual, expected)
+		}
 	}
+	requirePaths(publicID, hiddenID)
+	slices.Reverse(paths)
+	requirePaths(publicID, hiddenID)
 	expectedIDs := []string{publicID, protectedID}
 	if filtered := filterFileTreeBlockIDsByPublishDiscoverability(c, allIDs, boxID); !slices.Equal(filtered, expectedIDs) {
 		t.Fatalf("unexpected reader discoverable IDs: %v", filtered)
@@ -839,18 +897,18 @@ func TestFilterFileTreePublishAccess(t *testing.T) {
 		Name:  "publish-auth-" + privateID,
 		Value: model.PublishAuthCookieValue(privateID, privatePassword),
 	})
-	expectedPaths = paths[:4]
-	if filtered := filterFileTreePathsByPublishMetadataAccess(c, paths); !slices.Equal(filtered, expectedPaths) {
-		t.Fatalf("unexpected authenticated reader paths: %v", filtered)
-	}
+	requirePaths(publicID, hiddenID, privateID)
+	c.Request.AddCookie(&http.Cookie{
+		Name:  "publish-auth-" + protectedID,
+		Value: model.PublishAuthCookieValue(protectedID, protectedPassword),
+	})
+	requirePaths(publicID, protectedID, hiddenID, privateID)
 	if filtered := filterFileTreeBlockIDsByPublishDiscoverability(c, allIDs, boxID); !slices.Equal(filtered, expectedIDs) {
 		t.Fatalf("private documents should remain undiscoverable: %v", filtered)
 	}
 
 	c.Set(model.RoleContextKey, model.RoleAdministrator)
-	if filtered := filterFileTreePathsByPublishMetadataAccess(c, paths); !slices.Equal(filtered, paths) {
-		t.Fatalf("administrator paths should remain unchanged: %v", filtered)
-	}
+	requirePaths(ids...)
 	if filtered := filterFileTreeBlockIDsByPublishDiscoverability(c, allIDs, boxID); !slices.Equal(filtered, allIDs) {
 		t.Fatalf("administrator IDs should remain unchanged: %v", filtered)
 	}
@@ -1113,14 +1171,29 @@ func TestListDocsByPathHidesPasswordMetadataForPublishReader(t *testing.T) {
 // TestListDocTreeRangeHidesPasswordMetadataForPublishReader 验证文档树范围接口同样不会向未通过密码校验的
 // 发布读者返回命名、别名、备注和书签，标题与路径保持可用。
 func TestListDocTreeRangeHidesPasswordMetadataForPublishReader(t *testing.T) {
+	const child = "SIYUAN_TEST_FILETREE_RANGE_PUBLISH"
+	if os.Getenv(child) == "" {
+		ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
+		defer cancel()
+		command := exec.CommandContext(ctx, os.Args[0], "-test.run=^TestListDocTreeRangeHidesPasswordMetadataForPublishReader$", "-test.v")
+		command.Env = append(os.Environ(), child+"=1")
+		if output, err := command.CombinedOutput(); err != nil {
+			t.Fatalf("document tree range subprocess failed: %v\n%s", err, output)
+		}
+		return
+	}
 	gin.SetMode(gin.TestMode)
 	box := documentPathAPIWorkspace(t)
-	// 范围接口会查询加密笔记本，需要独立的语句数据库；前序用例可能已关闭全局数据库
-	oldDBPath, oldQueueDir, oldReadOnly := util.DBPath, util.QueueDir, util.ReadOnly
-	util.DBPath, util.QueueDir, util.ReadOnly = filepath.Join(util.TempDir, "siyuan.db"),
-		filepath.Join(util.TempDir, "queue"), false
-	t.Cleanup(func() { util.DBPath, util.QueueDir, util.ReadOnly = oldDBPath, oldQueueDir, oldReadOnly })
+	util.DBPath = filepath.Join(util.TempDir, "siyuan.db")
+	util.HistoryDBPath = filepath.Join(util.TempDir, "history.db")
+	util.AssetContentDBPath = filepath.Join(util.TempDir, "asset_content.db")
+	util.QueueDir = filepath.Join(util.TempDir, "queue")
+	util.ReadOnly = false
 	sql.InitDatabase(true)
+	sql.InitHistoryDatabase(true)
+	if err := sql.InitAssetContentDatabase(true); err != nil {
+		t.Fatal(err)
+	}
 	t.Cleanup(sql.CloseDatabase)
 
 	const (

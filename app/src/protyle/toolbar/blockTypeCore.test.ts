@@ -165,6 +165,18 @@ test("unsupported sources, table cells, hidden tabs and nested editors cannot co
     assert.equal(getTextSelectionBlock(context), undefined);
 });
 
+test("cell editors target a single text block from its caret or text selection", () => {
+    const {context, range, block} = fixture("NodeHeading");
+    const cell = {...context, lite: true, avCell: true};
+    assert.equal(getTextSelectionBlock(cell), block);
+    Object.assign(range, {collapsed: true});
+    range.toString = () => "";
+    assert.equal(getTextSelectionBlock(cell), block);
+    assert.equal(getTextSelectionBlock({...cell, disabled: true}), undefined);
+    Object.assign(range, {endContainer: fixture().range.endContainer});
+    assert.equal(getTextSelectionBlock(cell), undefined);
+});
+
 test("superblock protection is per operation and preserves safe heading conversion", () => {
     const {parent, block} = fixture("NodeParagraph", "NodeSuperBlock");
     parent.classes.add("sb");

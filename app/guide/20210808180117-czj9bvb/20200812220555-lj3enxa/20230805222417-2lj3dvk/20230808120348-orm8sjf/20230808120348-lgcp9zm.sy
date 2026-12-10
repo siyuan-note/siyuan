@@ -6,7 +6,7 @@
 		"id": "20230808120348-lgcp9zm",
 		"title": "数据备份",
 		"type": "doc",
-		"updated": "20260914101605"
+		"updated": "20261201173223"
 	},
 	"Children": [
 		{
@@ -55,7 +55,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230808120348-zi8ct0p",
-				"updated": "20260914101605"
+				"updated": "20261201173223"
 			},
 			"Children": [
 				{
@@ -72,7 +72,7 @@
 			},
 			"Properties": {
 				"id": "20230808120348-645onmt",
-				"updated": "20260914101605"
+				"updated": "20261201173223"
 			},
 			"Children": [
 				{
@@ -86,7 +86,7 @@
 					},
 					"Properties": {
 						"id": "20230808120348-mq3qxqd",
-						"updated": "20220708100929"
+						"updated": "20261128142011"
 					},
 					"Children": [
 						{
@@ -94,7 +94,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230808120348-ktnbdwv",
-								"updated": "20220708100937"
+								"updated": "20261128142011"
 							},
 							"Children": [
 								{
@@ -106,7 +106,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "后如果一切正常就已经配置好备份了"
+									"Data": "。这只是使用备份的前提，不表示已有快照上传成功；继续完成下面的标记、上传和云端检查。"
 								}
 							]
 						}
@@ -260,46 +260,6 @@
 							]
 						}
 					]
-				},
-				{
-					"ID": "20230808120348-ag2s56w",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NS4=",
-						"Num": 5
-					},
-					"Properties": {
-						"id": "20230808120348-ag2s56w"
-					},
-					"Children": [
-						{
-							"ID": "20230808120348-tbzcgy7",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230808120348-tbzcgy7",
-								"updated": "20220708101644"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "云端备份的快照下载到本地后可以通过"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20220615115212-kjebrv4",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "回滚数据快照"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "恢复数据"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
@@ -409,6 +369,96 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20230808120348-ag2s56w",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20230808120348-ag2s56w",
+				"updated": "20261201173223"
+			},
+			"HeadingLevel": 2,
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "从云端取回备份"
+				}
+			]
+		},
+		{
+			"ID": "20261201173223-8yzp9qm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201173223-8yzp9qm",
+				"updated": "20261201173223"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "数据历史"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "数据快照"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中切换到 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "标记快照"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。在云端列表里找到对应标记，点击该行的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "下载"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。下载完成后，到本地列表打开快照并核对内容。"
+				}
+			]
+		},
+		{
+			"ID": "20230808120348-tbzcgy7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20230808120348-tbzcgy7",
+				"updated": "20261128143005"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "恢复前先保存仍需保留的当前内容。下载只把快照取回本机，执行回滚才会用快照数据替换现有数据。 具体步骤见"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20220615115212-kjebrv4",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "回滚数据快照"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。恢复后打开所需文档和资源核对结果。若要恢复已删除的加密笔记本，先按加密笔记本专章核对匹配的主密码、笔记本及全局密钥备份；它与恢复现有笔记本中的一篇文档不同。"
 				}
 			]
 		},

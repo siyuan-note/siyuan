@@ -67,7 +67,8 @@ const fixture = (mobile, folded, group = 1) => {
     const previews = [];
     const observedRows = [];
     const config = {group, method: 0, page: 1};
-    const window = {siyuan: {config: {search: folded === undefined ? {} : {groupFolded: folded}}, languages: {}}};
+    const window = {siyuan: {config: {search: folded === undefined ? {} : {groupFolded: folded}},
+        languages: {searchOtherMirrors: "Other mirrors (${x})"}}};
     const context = {window, document: {querySelector: () => list},
         escapeHtml: value => value, escapeHtmlTextAndAttr: value => value, getDisplayName: value => value,
         getNotebookName: () => "Notebook", getNotebookIcon: () => "", getFileTreeIconHTML: () => "",
@@ -77,14 +78,25 @@ const fixture = (mobile, folded, group = 1) => {
             assert.equal(element, list);
             observedRows.push(element.querySelectorAll('[data-type="search-item"]').map(row => row.dataset.nodeId));
         }};
+    context.renderSearchResultContent = load("src/search/mirrors.ts", "renderSearchResultContent", context);
+    context.renderSearchMirrors = load("src/search/mirrors.ts", "renderSearchMirrors", context);
     const onSearch = load(mobile ? "src/mobile/menu/search.ts" : "src/search/util.ts", mobile ? "onRecentBlocks" : "onSearch", context);
     const data = ["one", "two"].map((doc, index) => ({box: "box", hPath: doc, children:
         Array.from({length: index ? 1 : 2}, (_, i) => ({id: doc + i, rootID: doc, type: "NodeParagraph", ial: {}, content: "hit", box: "box", hPath: doc}))}));
     const flat = data.flatMap(item => item.children);
     const element = {querySelector: selector => selector === "#searchList" ? list : selector === ".search__drag" ? drag :
         selector === "#searchInput" ? {value: "hit"} : list.querySelector(selector)};
-    const render = (focus) => mobile ? onSearch(group ? data : flat, config, undefined, focus) :
-        onSearch(group ? data : flat, {protyle: {element: editor}}, element, config, focus);
+    const render = (focus, databaseMirrors) => {
+        const results = group ? data : flat;
+        if (databaseMirrors) {
+            results[0].type = "NodeAttributeView";
+        }
+        if (mobile) {
+            onSearch(results, config, databaseMirrors ? {data: {databaseMirrors}} : undefined, focus);
+        } else {
+            onSearch(results, {protyle: {element: editor}}, element, config, focus, databaseMirrors);
+        }
+    };
     return {render, context, config, list, host, observedRows, previews, window};
 };
 
@@ -102,7 +114,8 @@ const click = (file, condition, context) => {
     };
     visit(tree);
     assert.ok(body, condition);
-    vm.runInNewContext(compile("do " + body + " while (false);"), {...context, event: {stopPropagation() {}, preventDefault() {}}});
+    vm.runInNewContext(compile("(() => { do " + body + " while (false); })();"),
+        {...context, event: {stopPropagation() {}, preventDefault() {}}});
 };
 
 for (const mobile of [false, true]) {
@@ -139,7 +152,82 @@ for (const mobile of [false, true]) {
         assert.equal(state.list.querySelectorAll(".fn__none").length, 0);
         assert.equal(state.list.querySelectorAll(".b3-list-item__arrow").length, 0);
     });
+    test((mobile ? "mobile" : "desktop") + " mirror links stay inside one result row", () => {
+        const state = fixture(mobile, false, 0);
+        state.render(undefined, {one0: [{id: "mirror", rootID: "two", box: "box", hPath: "/Two"}]});
+        assert.equal(state.list.children.length, 3);
+        const first = state.list.firstElementChild;
+        const summary = first.querySelector(".b3-list-item__summary");
+        assert.ok(summary.querySelector(".b3-list-item__graphic"));
+        const toggle = summary.querySelector('[data-type="search-mirrors"]');
+        assert.equal(toggle.nextElementSibling, summary.querySelector(".search__mirror-path"));
+        assert.equal(summary.nextElementSibling, first.querySelector(".search__mirror-list"));
+        assert.equal(toggle.getAttribute("aria-expanded"), "false");
+        assert.ok(summary.nextElementSibling.classList.contains("fn__none"));
+        assert.equal(first.querySelector('[data-type="search-mirror"]').getAttribute("data-mirror-id"), "mirror");
+        assert.deepEqual(state.observedRows, [["one0", "one1", "two0"]]);
+    });
 }
+
+test("desktop replacement waits for refreshed results and keeps the selected match", () => {
+    const file = "src/search/util.ts";
+    const state = fixture(false, false, 0);
+    const selected = "two0";
+    state.render({currentId: selected});
+    const buttons = [{disabled: false}, {disabled: false}];
+    const loading = new Element();
+    const replaceHeader = new Element();
+    const replaceSpinner = new Element();
+    replaceSpinner.classList.add("fn__none");
+    const requests = [];
+    let pending;
+    const selectors = new Map([
+        ["#searchList", state.list],
+        ["#searchResult", new Element()],
+        ['[data-type="previous"]', new Element()],
+        ['[data-type="next"]', new Element()],
+        [".search__drag", new Element()],
+        [".fn__loading", loading],
+        ["svg.fn__rotate", replaceSpinner],
+        ["#replaceBtn", buttons[0]],
+        ["#replaceInput", {value: "new"}],
+        ["#searchInput", {value: "hit"}],
+    ]);
+    const element = {isConnected: true,
+        querySelector: selector => selector === "#searchList .b3-list-item--focus" ?
+            state.list.querySelector(".b3-list-item--focus") : selectors.get(selector),
+        querySelectorAll: selector => selector === "#replaceBtn, #replaceAllBtn" ? buttons : [new Element(), replaceHeader]};
+    const ctx = {
+        updateSearchMethodControls() {},
+        scheduleSearchRequest: task => { pending = task; },
+        saveKeyList() {},
+        fetchPost: (url, payload) => requests.push({url, payload}),
+        getKeyByLiElement: () => "hit",
+        Constants: {TIMEOUT_INPUT: 0},
+        window: state.window,
+    };
+    const inputEvent = load(file, "inputEvent", ctx);
+    const replace = load(file, "replace", ctx);
+    let focus;
+    click(file, 'target.id === "searchReplace" && !target.hasAttribute("disabled")', {
+        window: state.window, element, config: state.config, searchInputElement: selectors.get("#searchInput"),
+        edit: {protyle: {element: new Element()}},
+        inputEvent: (host, config, edit, clear, focusId) => {
+            focus = focusId;
+            inputEvent(host, config, edit, clear, focusId);
+        },
+    });
+    assert.ok(buttons.every(button => button.disabled));
+    assert.equal(focus.currentId, selected);
+    replace(element, state.config, {}, false);
+    assert.equal(requests.length, 0);
+    state.render(focus);
+    pending.onIdle();
+    assert.ok(buttons.every(button => !button.disabled));
+    replace(element, state.config, {}, false);
+    assert.equal(requests[0].url, "/api/search/findReplace");
+    assert.equal(requests[0].payload.ids.join(), selected);
+});
 
 test("the shared more submenu persists explicit preferences after confirmation and disables unavailable grouping", async () => {
     for (const [method, group, disabled] of [[0, 0, true], [0, 1, false], [2, 1, false], [4, 1, true]]) {

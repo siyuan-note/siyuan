@@ -14,6 +14,7 @@ import {
     getDisplayName,
     getDocDisplayName,
     isEncryptedBox,
+    isNetworkFilePath,
     useShell
 } from "../util/pathName";
 import {Constants} from "../constants";
@@ -159,7 +160,7 @@ export const openAssetInBackground = (app: App, assetPath: string, page: number 
     openAssetWithOptions(app, assetPath, page, {keepCursor: true});
 };
 
-export const openFile = async (options: IOpenFileOptions) => {
+export const openFile = async (options: IOpenFileOptions, anchor?: Wnd) => {
     if (typeof options.removeCurrentTab === "undefined") {
         options.removeCurrentTab = true;
     }
@@ -303,10 +304,10 @@ export const openFile = async (options: IOpenFileOptions) => {
     }
     /// #endif
 
-    let wnd: Wnd = undefined;
+    let wnd = anchor?.element.isConnected && anchor.children.length ? anchor : undefined;
     // 获取光标所在 tab
     const element = document.querySelector(".layout__wnd--active");
-    if (element) {
+    if (!wnd && element) {
         wnd = getInstanceById(element.getAttribute("data-id")) as Wnd;
     }
     if (!wnd) {
@@ -949,7 +950,7 @@ export const updateBacklinkGraph = (models: IModels, protyle: IProtyle) => {
 };
 
 export const openBy = (url: string, type: "folder" | "app") => {
-    if (!getHostCapabilities().localFileSystem) {
+    if (!getHostCapabilities().localFileSystem || isNetworkFilePath(url)) {
         return;
     }
     /// #if !BROWSER

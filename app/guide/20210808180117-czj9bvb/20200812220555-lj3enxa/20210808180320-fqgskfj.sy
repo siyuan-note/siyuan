@@ -7,9 +7,45 @@
 		"id": "20210808180320-fqgskfj",
 		"title": "内容块",
 		"type": "doc",
-		"updated": "20240507235241"
+		"updated": "20261201155337"
 	},
 	"Children": [
+		{
+			"ID": "20261201155337-znqsdvw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155337-znqsdvw",
+				"updated": "20261201155337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "想从另一篇笔记跳回某一段原文，请看"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20200813013559-sgbzl5k",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "引用内容块"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。想在一处集中查看不同文档里的任务或摘录，请看"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20201117101902-2ewjjum",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "嵌入内容块"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。下面也可以按主题查阅。"
+				}
+			]
+		},
 		{
 			"ID": "20240507235241-gp3vbz4",
 			"Type": "NodeParagraph",

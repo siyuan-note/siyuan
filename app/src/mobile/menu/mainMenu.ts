@@ -8,7 +8,8 @@ import {newFile} from "../../util/newFile";
 import {mountHelp, newDailyNote, newEncryptedNotebook, newNotebook} from "../../util/mount";
 import {exitSiYuan, lockScreen} from "../../dialog/processSystem";
 import {openHistory} from "../../history/history";
-import {openCard} from "../../card/openCard";
+import {toggleMenu} from "../../menus/menuToggle";
+import {flashcardMenuActions} from "../../card/flashcardMenu";
 import {syncGuide} from "../../sync/syncGuide";
 import {commandPanel} from "../../boot/globalEvent/command/panel";
 import {openTopBarMenu} from "../../plugin/openTopBarMenu";
@@ -18,6 +19,7 @@ import {isDisabledFeature, isInMobileApp} from "../../protyle/util/compatibility
 import {getHostCapabilities} from "../../util/hostCapabilities";
 import {escapeAttr} from "../../util/escape";
 import {getSettingTabDefs, settingTabToMenuId, type ISettingTabShell, type TSettingTab} from "../../config/setting/tabs";
+import {canManageMobileWorkspaces} from "./workspaceManager";
 
 /** 主菜单条目：标记结构、可见条件与点击行为集中声明，供 HTML 生成与事件分发共用同一份标识符 */
 export interface IMobileMainMenuItem {
@@ -28,6 +30,7 @@ export interface IMobileMainMenuItem {
     hidden?: () => boolean;
     /** 危险操作，追加警示样式 */
     warning?: boolean;
+    searchOnly?: boolean;
     /** 存在时渲染为 `<a>` 并在新标签页打开 */
     href?: () => string;
     /** 追加在标签之后的固定标记元素 */
@@ -44,6 +47,7 @@ export interface IMobileMainMenuGroup {
     id: string;
     title: () => string;
     hidden?: () => boolean;
+    headerAction?: {id: string; label: () => string};
     entries: TMobileMainMenuEntry[];
 }
 
@@ -64,6 +68,12 @@ const dockItem = (id: string, dockType: string, icon: string, label: () => strin
 });
 
 export const MOBILE_MAIN_MENU_GROUPS: IMobileMainMenuGroup[] = [{
+    id: "workspaces",
+    title: lang("workspaceList"),
+    hidden: () => !canManageMobileWorkspaces(),
+    headerAction: {id: "menuManageWorkspaces", label: lang("manage")},
+    entries: [],
+}, {
     id: "navigation",
     title: lang("mobileMenuNavigation"),
     entries: [
@@ -109,6 +119,35 @@ export const MOBILE_MAIN_MENU_GROUPS: IMobileMainMenuGroup[] = [{
             },
         },
         {
+            id: "menuFlashcards",
+            icon: "iconRiffCard",
+            label: lang("riffCard"),
+            hidden: isReadonly,
+            click(app) {
+                closePanel();
+                toggleMenu({
+                    toggle: false,
+                    build: menu => flashcardMenuActions.filter(action => !action.hidden?.()).forEach(action => menu.addItem({
+                        icon: action.icon, label: window.siyuan.languages[action.label],
+                        accelerator: action.keymap ? window.siyuan.config.keymap.general[action.keymap]?.custom : undefined,
+                        click: () => action.run(app),
+                    })),
+                    show: menu => menu.fullscreen("bottom"),
+                });
+            },
+        },
+        ...flashcardMenuActions.map(action => ({
+            id: action.id === "spaceRepetition" ? "menuCard" : `menuFlashcards-${action.id}`,
+            icon: action.icon,
+            label: lang(action.label),
+            searchOnly: true,
+            hidden: () => isReadonly() || Boolean(action.hidden?.()),
+            click(app: App) {
+                closePanel();
+                action.run(app);
+            },
+        })),
+        {
             id: "menuCommand",
             icon: "iconTerminal",
             label: lang("commandPanel"),
@@ -126,16 +165,6 @@ export const MOBILE_MAIN_MENU_GROUPS: IMobileMainMenuGroup[] = [{
                 const contextID = getCurrentEditor()?.protyle.block.rootID || "";
                 closePanel();
                 openTemplateManager(contextID);
-            },
-        },
-        {
-            id: "menuCard",
-            icon: "iconRiffCard",
-            label: lang("spaceRepetition"),
-            hidden: isReadonly,
-            click(app) {
-                openCard(app);
-                closePanel();
             },
         },
         {
@@ -293,6 +322,7 @@ const renderMobileMainMenuEntryHTML = (entry: TMobileMainMenuEntry) => {
         return `<div id="${id}" class="fn__none"></div>`;
     }
     const className = ["b3-menu__item"];
+    if (entry.searchOnly) { className.push("config-search-hidden"); }
     if (entry.warning) {
         className.push("b3-menu__item--warning");
     }
@@ -304,12 +334,13 @@ const renderMobileMainMenuEntryHTML = (entry: TMobileMainMenuEntry) => {
     if (entry.href) {
         return `<a id="${entry.id}" class="${className.join(" ")}" href="${entry.href()}" target="_blank">${contentHTML}</a>`;
     }
-    return `<div id="${entry.id}" class="${className.join(" ")}">${contentHTML}</div>`;
+    return `<div id="${entry.id}" class="${className.join(" ")}"${entry.searchOnly ? ' data-menu-search-only="true"' : ""}>${contentHTML}</div>`;
 };
 
 const renderMobileMainMenuGroupHTML = (group: IMobileMainMenuGroup) =>
     `<div class="b3-menu__group${group.hidden?.() ? " fn__none" : ""}" data-menu-group="${group.id}">
         <div class="b3-menu__group-title fn__flex"><span class="fn__flex-1 fn__flex-center">${group.title()}</span>
+            ${group.headerAction ? `<button type="button" id="${group.headerAction.id}" class="b3-button b3-button--text">${group.headerAction.label()}</button>` : ""}
             <button type="button" class="block__icon block__icon--show block__icon--tap mobile-main-menu__collapse" data-type="toggle-menu-group" aria-expanded="true" aria-controls="mobile-menu-group-${group.id}" aria-label="${escapeAttr(window.siyuan.languages.collapse + " - " + group.title())}"><svg><use xlink:href="#iconDown"></use></svg></button>
         </div>
         <div id="mobile-menu-group-${group.id}" class="b3-menu__group-items">${group.entries.map(renderMobileMainMenuEntryHTML).join("")}</div>

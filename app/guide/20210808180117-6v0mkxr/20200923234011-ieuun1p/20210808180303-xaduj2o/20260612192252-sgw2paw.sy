@@ -6,7 +6,7 @@
 		"id": "20260612192252-sgw2paw",
 		"title": "Command Line Interface",
 		"type": "doc",
-		"updated": "20261122174034"
+		"updated": "20261128162543"
 	},
 	"Children": [
 		{
@@ -410,6 +410,189 @@
 								{
 									"Type": "NodeCodeBlockFenceCloseMarker",
 									"Data": "```"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20260618124055-izg7yz7",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260618124055-izg7yz7",
+				"updated": "20261128162543"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Before running: scope and backup"
+				}
+			]
+		},
+		{
+			"ID": "20260618124055-zn7ms1e",
+			"Type": "NodeList",
+			"ListData": {
+				"Typ": 1
+			},
+			"Properties": {
+				"id": "20260618124055-zn7ms1e",
+				"updated": "20261128162556"
+			},
+			"Children": [
+				{
+					"ID": "20260618124055-mdfeiu7",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "MS4=",
+						"Num": 1
+					},
+					"Properties": {
+						"id": "20260618124055-mdfeiu7",
+						"updated": "20261016112115"
+					},
+					"Children": [
+						{
+							"ID": "20260618124055-jq7uror",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260618124055-jq7uror",
+								"updated": "20261016112115"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Use "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--dry-run"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " where supported to preview changes; a successful preview does not guarantee that execution will succeed"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260618124055-fusmp6p",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "Mi4=",
+						"Num": 2
+					},
+					"Properties": {
+						"id": "20260618124055-fusmp6p",
+						"updated": "20260618124055"
+					},
+					"Children": [
+						{
+							"ID": "20260618124055-8w2nx75",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260618124055-8w2nx75",
+								"updated": "20260618124055"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Before batch operations, create a snapshot or export a backup to make rollback easier"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261016112115-qd5nm28",
+					"Type": "NodeListItem",
+					"Properties": {
+						"id": "20261016112115-qd5nm28",
+						"updated": "20261016112115"
+					},
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "Mi4=",
+						"Num": 2
+					},
+					"Children": [
+						{
+							"ID": "20261016112115-fqgl6jw",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261016112115-fqgl6jw",
+								"updated": "20261016112115"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "One-shot CLI commands do not support encrypted notebooks, their blocks, raw files, history, or snapshot-file content, even if unlocked in the app. "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "export data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " is refused whenever the workspace contains an encrypted notebook. Export a data archive through "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Settings"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "App"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Export Data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " in the app and follow "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20260907120000-cryen01",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Encrypted Notebook"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " for recovery; retain the matching key backup and master password separately"
 								}
 							]
 						}
@@ -1634,200 +1817,12 @@
 			]
 		},
 		{
-			"ID": "20260618124055-izg7yz7",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260618124055-izg7yz7",
-				"updated": "20261016112115"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Note"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				}
-			]
-		},
-		{
-			"ID": "20260618124055-zn7ms1e",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
-			"Properties": {
-				"id": "20260618124055-zn7ms1e",
-				"updated": "20261016112115"
-			},
-			"Children": [
-				{
-					"ID": "20260618124055-mdfeiu7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20260618124055-mdfeiu7",
-						"updated": "20261016112115"
-					},
-					"Children": [
-						{
-							"ID": "20260618124055-jq7uror",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260618124055-jq7uror",
-								"updated": "20261016112115"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--dry-run"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " where supported to preview changes; a successful preview does not guarantee that execution will succeed"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260618124055-fusmp6p",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20260618124055-fusmp6p",
-						"updated": "20260618124055"
-					},
-					"Children": [
-						{
-							"ID": "20260618124055-8w2nx75",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260618124055-8w2nx75",
-								"updated": "20260618124055"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Before batch operations, create a snapshot or export a backup to make rollback easier"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261016112115-qd5nm28",
-					"Type": "NodeListItem",
-					"Properties": {
-						"id": "20261016112115-qd5nm28",
-						"updated": "20261016112115"
-					},
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Children": [
-						{
-							"ID": "20261016112115-fqgl6jw",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261016112115-fqgl6jw",
-								"updated": "20261016112115"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "One-shot CLI commands do not support encrypted notebooks, their blocks, raw files, history, or snapshot-file content, even if unlocked in the app. "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "export data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " is refused whenever the workspace contains an encrypted notebook. Export a data archive through "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Settings"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "App"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Export Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " in the app and follow "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20260907120000-cryen01",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "Encrypted Notebook"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " for recovery; retain the matching key backup and master password separately"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
 			"ID": "20260618124055-5xyayt6",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260618124055-5xyayt6",
-				"updated": "20261101194733"
+				"updated": "20261128162556"
 			},
 			"Children": [
 				{
@@ -7066,7 +7061,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-zg1h26k",
-				"updated": "20260618124055"
+				"updated": "20261128162556"
 			},
 			"Children": [
 				{
@@ -7080,12 +7075,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260618124055-xtddoyu",
-				"updated": "20260618124055"
+				"updated": "20261128162543"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "View and manage document history versions."
+					"Data": "View and manage document history. Inspect the target with history get before using history rollback, which changes the corresponding current data. history clear removes all history. Before clearing it, confirm that you no longer need those recovery points and keep a backup of the current data."
 				}
 			]
 		},
@@ -7616,7 +7611,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-rwjs5xr",
-				"updated": "20260618124055"
+				"updated": "20261128162556"
 			},
 			"Children": [
 				{
@@ -7630,12 +7625,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260618124055-w21h7uq",
-				"updated": "20260618124055"
+				"updated": "20261128162543"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Create and manage workspace snapshots, supporting rollback and file-level recovery."
+					"Data": "Create and manage workspace snapshots. repo checkout rolls back to the selected snapshot; repo file rollback restores only the specified file. Preview or compare the content first and back up current data you need to keep. repo purge removes old snapshots, reducing the available recovery points."
 				}
 			]
 		},

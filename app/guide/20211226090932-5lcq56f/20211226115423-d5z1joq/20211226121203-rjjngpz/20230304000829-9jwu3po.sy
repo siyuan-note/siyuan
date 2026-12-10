@@ -6,7 +6,7 @@
 		"id": "20230304000829-9jwu3po",
 		"title": "人工智能",
 		"type": "doc",
-		"updated": "20261029135500"
+		"updated": "20261205215444"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170000-wwy3fg7",
-				"updated": "20261015225720"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -39,16 +39,31 @@
 			]
 		},
 		{
-			"ID": "20261015225720-wuiykps",
-			"Type": "NodeParagraph",
+			"ID": "20261205212628-dd1a75f",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20261015225720-wuiykps",
-				"updated": "20261015225720"
+				"id": "20261205212628-dd1a75f",
+				"updated": "20261205212628"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用 ChatGPT 帳號時，在 "
+					"Data": "使用思源 DeepSeek"
+				}
+			]
+		},
+		{
+			"ID": "20261205212628-9548841",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205212628-9548841",
+				"updated": "20261205212628"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "鏈滴帳號開通思源 DeepSeek 後，在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -66,50 +81,44 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中開啟 ChatGPT 服務商設定，為目前裝置的工作空間選擇帳號並儲存。登入憑證與帳號綁定儲存在本機，不隨 conf.json 或設定匯出檔案儲存。每台裝置需分別登入並選擇一次帳號；之後複製設定時，既有服務商仍使用目標裝置自己的帳號綁定。新增服務商或移動工作空間目錄後，需要重新選擇帳號。升級後也需要重新選擇一次，既有登入憑證會保留。"
-				}
-			]
-		},
-		{
-			"ID": "20260804170002-ffdgp2j",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804170002-ffdgp2j",
-				"updated": "20261016202635"
-			},
-			"Children": [
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "模型提供商"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "AI 編輯"
+					"Data": " 開啟「思源 DeepSeek」卡片，查看餘額、價格、用量和帳單。將游標移到用量圖表上或點選圖表，即可查看當天的明細。透過鏈滴儲值，原生 iOS 使用 Apple App 內購買。儲值帳單只顯示已入帳的訂單。支付寶付款時間已過時，可在支付寶帳單查看付款狀態。iOS 暫時無法讀取 App 內購買的價格時，可點選「重試」重新載入。"
 				}
 			]
 		},
 		{
-			"ID": "20260804170003-2ybwg7j",
+			"ID": "20261205212628-bd93adb",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260804170003-2ybwg7j",
-				"updated": "20260804180000"
+				"id": "20261205212628-bd93adb",
+				"updated": "20261205212628"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "AI 編輯用於處理指定文字，例如續寫、摘要、翻譯和潤飾。在頂部輸入框填寫一次性指令，點擊「使用」即可執行，不會自動儲存為自定義操作。桌面端按 Enter 執行，Shift+Enter 換行；行動端點擊「使用」執行。獨立的搜尋框用於篩選常用操作和已儲存的操作。如需重複使用某條指令，請透過「自定義操作...」儲存。行動端結果面板的標題列會顯示「AI 產生」標示。"
+					"Data": "在支援的模型選擇器中選取 siyuan-dsf。在智慧體中點選傳送，思源會將訊息和相關對話內容轉送至 DeepSeek。智慧編輯會將本次資料和編輯上下文轉送至 DeepSeek。依核實用量計費，優先扣除贈額。下次儲值優先償還欠費。思源會分別記住智慧編輯和智慧體上次選取的模型。思源按量計費模型的選擇會繫結目前的帳號和工作空間。在記憶設定選用按量計費模型後，開啟自動整理前須同意背景傳送範圍。要翻譯記憶概覽時，請點選「翻譯」以開始按量計費的翻譯。"
 				}
 			]
 		},
 		{
-			"ID": "20261123193455-tn2qs49",
+			"ID": "20261205215444-007d226",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261123193455-tn2qs49",
-				"updated": "20261123193455"
+				"id": "20261205215444-007d226",
+				"updated": "20261205215444"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
+					"Data": "使用思源 DeepSeek 自動辨識圖片時，在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -123,20 +132,159 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "人工智能"
+					"TextMarkTextContent": "OCR"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "智慧編輯"
-				},
+					"Data": " 中選擇 AI 提供商和思源按量計費模型，再開啟自動辨識並同意傳送範圍。背景傳送需要這項授權。"
+				}
+			]
+		},
+		{
+			"ID": "20260804170015-621k9an",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804170015-621k9an",
+				"updated": "20261128145920"
+			},
+			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": " 中選擇智慧編輯的預設模型和思考強度。選擇「預設」時，由模型決定思考強度。在結果面板切換模型或思考強度，會依新選項重新產生目前的任務結果。"
+					"Data": "注意"
+				}
+			]
+		},
+		{
+			"ID": "20260804170016-bqqmdl8",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20260804170016-bqqmdl8",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"ID": "20260804170017-l7b9jmi",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170017-l7b9jmi",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170018-rrs416x",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170018-rrs416x",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "文件文字、圖片或查詢內容可能會傳送給已設定的 API 提供商"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170019-9pkohx0",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170019-9pkohx0",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170020-ksspozo",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170020-ksspozo",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "呼叫外部 API 可能產生費用"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170021-oigce6g",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170021-oigce6g",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170022-ser9lg4",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170022-ser9lg4",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "請妥善保管 API 金鑰，並在執行 AI 產生的修改前核對目標和內容"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261126162137-m78c1vz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261126162137-m78c1vz",
+				"updated": "20261205212628"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "中國大陸應用程式商店版 Android、HarmonyOS 原生版，以及中國大陸 App Store 版暫不提供 AI 功能。"
+				}
+			]
+		},
+		{
+			"ID": "20260804170002-ffdgp2j",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804170002-ffdgp2j",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "AI 編輯"
 				}
 			]
 		},
@@ -148,7 +296,7 @@
 			},
 			"Properties": {
 				"id": "20260804170004-xvmu96u",
-				"updated": "20261016202635"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -225,7 +373,7 @@
 					},
 					"Properties": {
 						"id": "20260804170007-cua9gzm",
-						"updated": "20260804180000"
+						"updated": "20261128145920"
 					},
 					"Children": [
 						{
@@ -233,7 +381,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260804170008-2p2a951",
-								"updated": "20260804180000"
+								"updated": "20261128145745"
 							},
 							"Children": [
 								{
@@ -261,11 +409,11 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "編輯器"
+									"TextMarkTextContent": "智慧編輯"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中選擇編輯器使用的模型"
+									"Data": " 中選擇本次編輯使用的預設模型"
 								}
 							]
 						}
@@ -285,7 +433,7 @@
 					},
 					"Properties": {
 						"id": "20260804170009-5fzfiio",
-						"updated": "20261016202635"
+						"updated": "20261128145920"
 					},
 					"Children": [
 						{
@@ -293,21 +441,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260804170010-dvzeba4",
-								"updated": "20261016202635"
+								"updated": "20261128145745"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "使用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "/AI 編寫"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 喚起編寫對話框。進行 AI 編輯時，劃選文字後使用劃選工具列中的 "
+									"Data": "先選取一小段可傳送給服務商的文字，從選取工具列或區塊標選單選擇 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -316,11 +455,48 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "，或從區塊標選單中選擇智慧編輯。可複製結果、插入至原區塊後方、重試或停止產生。智慧編輯會帶入來源區塊 ID，編輯選取範圍時也會附上前後文作為參考。拖曳標題列可移動面板，拖曳右下角可調整寬高，按兩下標題列可恢復預設大小並跟隨原區塊。行動裝置可拖曳底部面板的上緣調整高度。若想接著修改這份結果，點選「在智能體中繼續」。新會話會帶入原指令、原文和已有結果。繼續對話後，原編輯器仍開啟時可將回覆插回原處"
+									"Data": "，輸入「用一句話概括這段內容」，點擊 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "使用"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "。看到結果後核對原意，再複製或插入至原區塊後方；需要時重試或停止。模型會收到來源區塊 ID，編輯選取範圍時還會收到前後文"
 								}
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-b0h2zt7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145745-b0h2zt7",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "從空白處開始撰寫時，可使用 /AI 編寫開啟撰寫對話框。"
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-lo5x7aq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145745-lo5x7aq",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "若要繼續修改結果，選擇「在智能體中繼續」。新會話會帶入原指令、原文與已有結果；原編輯器仍開啟時，可將後續回覆插回原處。"
 				}
 			]
 		},
@@ -525,31 +701,223 @@
 			]
 		},
 		{
-			"ID": "20260804170015-621k9an",
+			"ID": "20261128145745-h3zcs3n",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20260804170015-621k9an",
-				"updated": "20260804180000"
+				"id": "20261128145745-h3zcs3n",
+				"updated": "20261128145745"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "注意"
+					"Data": "參考：重複操作、模型與帳號"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20260804170003-2ybwg7j",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170003-2ybwg7j",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "AI 編輯用於處理指定文字，例如續寫、摘要、翻譯和潤飾。在頂部輸入框填寫一次性指令，點擊「使用」即可執行，不會自動儲存為自定義操作。桌面端按 Enter 執行，Shift+Enter 換行；行動端點擊「使用」執行。獨立的搜尋框用於篩選常用操作和已儲存的操作。如需重複使用某條指令，請透過「自定義操作...」儲存。行動端結果面板的標題列會顯示「AI 產生」標示。"
 				}
 			]
 		},
 		{
-			"ID": "20260804170016-bqqmdl8",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20261123193455-tn2qs49",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260804170016-bqqmdl8",
-				"updated": "20260804180000"
+				"id": "20261123193455-tn2qs49",
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
-					"ID": "20260804170017-l7b9jmi",
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "人工智能"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "智慧編輯"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中選擇智慧編輯的預設模型和思考強度。選擇「預設」時，由模型決定思考強度。在結果面板切換模型或思考強度，會依新選項重新產生目前的任務結果。"
+				}
+			]
+		},
+		{
+			"ID": "20261015225720-wuiykps",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261015225720-wuiykps",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "使用 ChatGPT 帳號時，在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "AI"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中開啟 ChatGPT 服務商設定，為目前裝置的工作空間選擇帳號並儲存。登入憑證與帳號綁定儲存在本機，不隨 conf.json 或設定匯出檔案儲存。每台裝置需分別登入並選擇一次帳號；之後複製設定時，既有服務商仍使用目標裝置自己的帳號綁定。新增服務商或移動工作空間目錄後，需要重新選擇帳號。升級後也需要重新選擇一次，既有登入憑證會保留。"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-b04c278",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261204105418-b04c278",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "環境變數"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-e18b055",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261204105418-e18b055",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "請在核心程序的環境中設定這些變數。啟動時，思源使用它們初始化尚未儲存 AI 設定的工作空間。現有工作空間請在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "人工智能"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中修改。"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-3b53968",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261204105418-3b53968",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "服務商和 AI 編輯"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-64c61f8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261204105418-64c61f8",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "同時設定 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OPENAI_API_BASE_URL"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（OpenAI 相容 API 的基礎位址）和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OPENAI_API_MODEL"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（模型名稱）即可新增服務商。服務商需要 API 金鑰時，請設定 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OPENAI_API_KEY"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-95a33e4",
+			"Type": "NodeList",
+			"ListData": {
+				"Typ": 1
+			},
+			"Properties": {
+				"id": "20261204105418-95a33e4",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"ID": "20261204105418-a8eac30",
 					"Type": "NodeListItem",
 					"ListData": {
 						"Tight": true,
@@ -559,28 +927,33 @@
 						"Num": -1
 					},
 					"Properties": {
-						"id": "20260804170017-l7b9jmi",
-						"updated": "20260804180000"
+						"id": "20261204105418-a8eac30",
+						"updated": "20261204105418"
 					},
 					"Children": [
 						{
-							"ID": "20260804170018-rrs416x",
+							"ID": "20261204105418-6caeb51",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260804170018-rrs416x",
-								"updated": "20260804180000"
+								"id": "20261204105418-6caeb51",
+								"updated": "20261204105418"
 							},
 							"Children": [
 								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_API_TIMEOUT"
+								},
+								{
 									"Type": "NodeText",
-									"Data": "文件文字、圖片或查詢內容可能會傳送給已設定的 API 提供商"
+									"Data": " 設定服務商請求逾時，單位為秒，預設 120 秒，上限 600 秒"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20260804170019-9pkohx0",
+					"ID": "20261204105418-13db4c5",
 					"Type": "NodeListItem",
 					"ListData": {
 						"Tight": true,
@@ -590,28 +963,133 @@
 						"Num": -1
 					},
 					"Properties": {
-						"id": "20260804170019-9pkohx0",
-						"updated": "20260804180000"
+						"id": "20261204105418-13db4c5",
+						"updated": "20261204105418"
 					},
 					"Children": [
 						{
-							"ID": "20260804170020-ksspozo",
+							"ID": "20261204105418-477c109",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260804170020-ksspozo",
-								"updated": "20260804180000"
+								"id": "20261204105418-477c109",
+								"updated": "20261204105418"
 							},
 							"Children": [
 								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_API_MAX_TOKENS"
+								},
+								{
 									"Type": "NodeText",
-									"Data": "呼叫外部 API 可能產生費用"
+									"Data": "、"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_API_TEMPERATURE"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 和 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_API_MAX_CONTEXTS"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 分別設定 AI 編輯的輸出權杖上限、溫度和作為上下文保留的歷史訊息數量"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-a523a2a",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261204105418-a523a2a",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "AI 智能體"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-be8eda1",
+			"Type": "NodeList",
+			"ListData": {
+				"Typ": 1
+			},
+			"Properties": {
+				"id": "20261204105418-be8eda1",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"ID": "20261204105418-73872dc",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20261204105418-73872dc",
+						"updated": "20261204105418"
+					},
+					"Children": [
+						{
+							"ID": "20261204105418-384c2a0",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261204105418-384c2a0",
+								"updated": "20261204105418"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_AGENT_TIMEOUT"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "、"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_AGENT_STREAM_IDLE_TIMEOUT"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 和 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_AGENT_CONFIRM_TIMEOUT"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 分別設定會話總逾時、串流回應閒置逾時，以及等待使用者確認或回答問題的逾時，單位均為秒"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20260804170021-oigce6g",
+					"ID": "20261204105418-7891532",
 					"Type": "NodeListItem",
 					"ListData": {
 						"Tight": true,
@@ -621,25 +1099,140 @@
 						"Num": -1
 					},
 					"Properties": {
-						"id": "20260804170021-oigce6g",
-						"updated": "20260804180000"
+						"id": "20261204105418-7891532",
+						"updated": "20261204105418"
 					},
 					"Children": [
 						{
-							"ID": "20260804170022-ser9lg4",
+							"ID": "20261204105418-21b76c1",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260804170022-ser9lg4",
-								"updated": "20260804180000"
+								"id": "20261204105418-21b76c1",
+								"updated": "20261204105418"
 							},
 							"Children": [
 								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_AGENT_MAX_RETRIES"
+								},
+								{
 									"Type": "NodeText",
-									"Data": "請妥善保管 API 金鑰，並在執行 AI 產生的修改前核對目標和內容"
+									"Data": " 和 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_AGENT_MAX_TOOL_CALL_ROUNDS"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 分別設定重試次數和工具呼叫輪數上限"
 								}
 							]
 						}
 					]
+				},
+				{
+					"ID": "20261204105418-4c37e77",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20261204105418-4c37e77",
+						"updated": "20261204105418"
+					},
+					"Children": [
+						{
+							"ID": "20261204105418-f3765aa",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261204105418-f3765aa",
+								"updated": "20261204105418"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_AGENT_TEMPERATURE"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 和 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_AGENT_MAX_COMPLETION_TOKENS"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 分別設定溫度和輸出權杖上限"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-032374a",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261204105418-032374a",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "語意搜尋"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-557bb5b",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261204105418-557bb5b",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "同時設定 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OPENAI_EMBEDDING_BASE_URL"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（API 基礎位址）、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OPENAI_EMBEDDING_MODEL"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（模型名稱）和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OPENAI_EMBEDDING_API_KEY"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（API 金鑰）可初始化向量模型設定。請在設定中啟用語意搜尋。啟用後，基礎位址或模型名稱留空時，也會讀取對應的環境變數。"
 				}
 			]
 		}

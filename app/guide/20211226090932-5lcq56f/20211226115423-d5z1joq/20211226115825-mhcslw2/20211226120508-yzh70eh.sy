@@ -6,7 +6,7 @@
 		"id": "20211226120508-yzh70eh",
 		"title": "嵌入內容區塊",
 		"type": "doc",
-		"updated": "20261030073929"
+		"updated": "20261128153026"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120744-k3bw3kf",
-				"updated": "20261024163828"
+				"updated": "20261128153037"
 			},
 			"Children": [
 				{
@@ -106,6 +106,214 @@
 			]
 		},
 		{
+			"ID": "20211226120744-9fcpf0i",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20211226120744-9fcpf0i",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "先彙整未完成任務"
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-vd4rgnp",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128153026-vd4rgnp",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在普通筆記中準備一個未完成的任務列表項，再在另一個空段落輸入下面的查詢並獨占一行。檢查結果中是否出現該任務；沒有結果時，先確認任務未勾選、查詢使用的是 markdown 欄位。結果會依查詢顯示，不是把原任務搬到這裡。"
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-4egz8rd",
+			"Type": "NodeCodeBlock",
+			"Properties": {
+				"id": "20261128153026-4egz8rd",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```"
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker",
+					"CodeBlockInfo": ""
+				},
+				{
+					"Type": "NodeCodeBlockCode",
+					"Data": "{{ SELECT * FROM blocks WHERE markdown LIKE '%[ ]%' AND subtype = 't' AND type = 'i' }}\n"
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```"
+				}
+			],
+			"IsFencedCodeBlock": true
+		},
+		{
+			"ID": "20211226120744-gzaqyix",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20211226120744-gzaqyix",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "查詢未完成的任務列表項，這裡需要使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "markdown"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 欄位而不是 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "content"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 欄位："
+				}
+			]
+		},
+		{
+			"ID": "20211226120744-6ayofcc",
+			"Type": "NodeBlockQueryEmbed",
+			"Properties": {
+				"id": "20211226120744-6ayofcc",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeOpenBrace"
+				},
+				{
+					"Type": "NodeOpenBrace"
+				},
+				{
+					"Type": "NodeBlockQueryEmbedScript",
+					"Data": "SELECT * FROM blocks WHERE markdown LIKE '%[ ]%' AND subtype = 't' AND type = 'i'"
+				},
+				{
+					"Type": "NodeCloseBrace"
+				},
+				{
+					"Type": "NodeCloseBrace"
+				}
+			]
+		},
+		{
+			"ID": "20261028115947-iwkuyci",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261028115947-iwkuyci",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "轉換嵌入結果"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261028115947-3pbh7f5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028115947-3pbh7f5",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "開啟嵌入區塊的區塊選單，選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "嵌入區塊"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "轉為一般內容"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，即可依顯示順序將目前結果轉為獨立副本，保留格式及子區塊，包括摺疊內容。標題內容遵循嵌入顯示模式，並保留來源標題層級。內容中已有的區塊引用、巢狀嵌入和資料庫保留各自原有行為，此操作不會凍結所有關聯資料。插入的標題遵循一般文件的摺疊規則，後續內容可能納入其摺疊範圍。"
+				}
+			]
+		},
+		{
+			"ID": "20261028115947-tkg5k3v",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028115947-tkg5k3v",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "嵌入區塊"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "轉為區塊引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，即可依顯示順序為每個目前結果產生一個動態區塊引用，仍然依賴來源區塊。兩種轉換均可復原。沒有結果，或 JavaScript 僅輸出自訂內容而未傳回區塊結果時，無法轉換。"
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-vc78ip1",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128153026-vc78ip1",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "參考：SQL 查詢範例"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
 			"ID": "20261024163828-aotkvz8",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -123,10 +331,10 @@
 		{
 			"ID": "20211226120744-67wud4s",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226120744-67wud4s",
-				"updated": "20261016111305"
+				"updated": "20261128153037"
 			},
 			"Children": [
 				{
@@ -367,12 +575,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226120744-m07di8w",
-				"updated": "20260809232000"
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "案例一"
+					"Data": "最近更新的段落"
 				}
 			]
 		},
@@ -423,12 +631,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226120744-jsi9w11",
-				"updated": "20261016111305"
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "案例二"
+					"Data": "依標籤彙整"
 				}
 			]
 		},
@@ -496,12 +704,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226120744-jmbp9wm",
-				"updated": "20211225234425"
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "案例三"
+					"Data": "隨機回顧"
 				}
 			]
 		},
@@ -546,169 +754,17 @@
 			]
 		},
 		{
-			"ID": "20211226120744-9fcpf0i",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20211226120744-9fcpf0i",
-				"updated": "20260612202457"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "案例四"
-				}
-			]
-		},
-		{
-			"ID": "20211226120744-gzaqyix",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20211226120744-gzaqyix",
-				"updated": "20211228134246"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "查詢未完成的任務列表項，這裡需要使用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "markdown"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 欄位而不是 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "content"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 欄位："
-				}
-			]
-		},
-		{
-			"ID": "20211226120744-6ayofcc",
-			"Type": "NodeBlockQueryEmbed",
-			"Properties": {
-				"id": "20211226120744-6ayofcc",
-				"updated": "20211225234425"
-			},
-			"Children": [
-				{
-					"Type": "NodeOpenBrace"
-				},
-				{
-					"Type": "NodeOpenBrace"
-				},
-				{
-					"Type": "NodeBlockQueryEmbedScript",
-					"Data": "SELECT * FROM blocks WHERE markdown LIKE '%[ ]%' AND subtype = 't' AND type = 'i'"
-				},
-				{
-					"Type": "NodeCloseBrace"
-				},
-				{
-					"Type": "NodeCloseBrace"
-				}
-			]
-		},
-		{
-			"ID": "20261028115947-iwkuyci",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261028115947-iwkuyci",
-				"updated": "20261028115947"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "轉換嵌入結果"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261028115947-3pbh7f5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028115947-3pbh7f5",
-				"updated": "20261030073929"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "開啟嵌入區塊的區塊選單，選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "嵌入區塊"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "轉為一般內容"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，即可依顯示順序將目前結果轉為獨立副本，保留格式及子區塊，包括摺疊內容。標題內容遵循嵌入顯示模式，並保留來源標題層級。內容中已有的區塊引用、巢狀嵌入和資料庫保留各自原有行為，此操作不會凍結所有關聯資料。插入的標題遵循一般文件的摺疊規則，後續內容可能納入其摺疊範圍。"
-				}
-			]
-		},
-		{
-			"ID": "20261028115947-tkg5k3v",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028115947-tkg5k3v",
-				"updated": "20261028115947"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "嵌入區塊"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "轉為區塊引用"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，即可依顯示順序為每個目前結果產生一個動態區塊引用，仍然依賴來源區塊。兩種轉換均可復原。沒有結果，或 JavaScript 僅輸出自訂內容而未傳回區塊結果時，無法轉換。"
-				}
-			]
-		},
-		{
 			"ID": "20260612202457-cgu87b8",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260612202457-cgu87b8",
-				"updated": "20261024162311"
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "嵌入區塊執行 JavaScript"
+					"Data": "進階參考：JavaScript 嵌入"
 				}
 			]
 		},
@@ -731,7 +787,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 前綴執行 JavaScript 程式碼，動態決定要嵌入哪些區塊，適合 SQL 查詢無法滿足的複雜場景。"
+					"Data": "​ 前綴執行 JavaScript 程式碼，動態決定要嵌入哪些區塊，適合 SQL 查詢無法滿足的複雜場景。將 JavaScript 查詢嵌入區塊貼到文件時，原始程式碼會以一般程式碼區塊插入。"
 				}
 			]
 		},

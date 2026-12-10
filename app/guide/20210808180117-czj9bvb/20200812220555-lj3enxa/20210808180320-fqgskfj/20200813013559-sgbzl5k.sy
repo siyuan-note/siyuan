@@ -6,7 +6,7 @@
 		"id": "20200813013559-sgbzl5k",
 		"title": "引用内容块",
 		"type": "doc",
-		"updated": "20261024163828"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20200817123136-in6y5m1",
-				"updated": "20261024163828"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -33,12 +33,26 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104090557-575kpbp",
-				"updated": "20261024163828"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "内容块引用用于链接到已有内容，让同一段笔记可以在不同上下文中使用。引用显示为可点击的锚文本，鼠标悬浮时可以预览被引用的内容块。点击块引用或编辑器中的块链接时，折叠标题本身、折叠列表项及其仍可见的首段会在原文中定位，保留上下文；目标被上级折叠隐藏时进入聚焦模式。"
+					"Data": "在项目计划里引用会议记录的一段决定，以后点击引用就能回到原文。笔记中可点击的那几个字叫「锚文本」，桌面端将鼠标移上去可以预览来源。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-8zo2k9o",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-8zo2k9o",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "引用指向折叠的标题、列表项或列表项仍可见的首段时，点击后会在原文中定位，便于查看上下文。如果目标藏在已折叠的上层块中，则会单独聚焦显示目标块。"
 				}
 			]
 		},
@@ -47,7 +61,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163828-jmzh0ft",
-				"updated": "20261024163828"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -62,12 +76,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024163828-zqubvif",
-				"updated": "20261024163828"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在编辑器中输入 "
+					"Data": "在项目计划里，把光标放在要插入引用的位置，输入 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -76,16 +90,30 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，继续输入关键词搜索内容块。使用上下方向键选择候选项，按 "
+					"Data": " 和会议决定中有辨识度的几个字。在手机上，点按候选列表里写有这项决定的段落。使用键盘时，可按上下方向键选中它，再按 "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Enter"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 插入引用。"
+					"Data": " 插入。"
+				}
+			]
+		},
+		{
+			"ID": "20261128142011-99dxh8j",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-99dxh8j",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "插入后会显示一段可点击的引用文字。打开它，确认到达原来的内容块；引用不会把原文复制成另一份笔记。先完成这一步，再按需要调整下方的锚文本或补全规则。"
 				}
 			]
 		},
@@ -161,90 +189,11 @@
 			]
 		},
 		{
-			"ID": "20261024163828-kskidea",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024163828-kskidea",
-				"updated": "20261024163828"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "自动闭合与补全"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261014130425-cikkb9k",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261014130425-cikkb9k",
-				"updated": "20261015221015"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "设置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "编辑器"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "双向链接"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "自动闭合 [[ 或 【【"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中可以启用自动闭合，默认关闭。启用后，输入 [[ 或 【【 会在光标后补全对应的 ]] 或 】】；输入两个闭合括号可跳过闭合符并完成引用。按 Enter 选择候选项也会替换闭合符；在空的 [[]] 或 【【】】 中按退格会删除整对括号。"
-				}
-			]
-		},
-		{
-			"ID": "20261014130425-nr878bc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261014130425-nr878bc",
-				"updated": "20261014223520"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "输入 ]] 或 】】 完成引用时，先查找标题完全一致的文档，再查找忽略大小写后标题一致的文档，然后使用匹配的日记；都未匹配时按块引新建文档的默认位置创建文档。行级代码、代码块和行级公式中不生效。输入法文字在提交后处理，已由输入法补全的闭合括号会保留。"
-				}
-			]
-		},
-		{
 			"ID": "20261123123905-o8d029n",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261123123905-o8d029n",
-				"updated": "20261123123905"
+				"updated": "20261128041434"
 			},
 			"Children": [
 				{
@@ -259,12 +208,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261123123905-1hr7zqn",
-				"updated": "20261123123905"
+				"updated": "20261128041434"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果块引用和数据库绑定的检查耗时较长，可以在进度弹窗中点击「取消」，停止本次删除或剪切。"
+					"Data": "此检查默认关闭。如需在删除或剪切被引用或绑定到数据库的内容块时收到提醒，请在编辑器设置中开启「删除或剪切前检查块引用」。如果块引用和数据库绑定的检查耗时较长，可以在进度弹窗中点击「取消」，停止本次删除或剪切。"
 				}
 			]
 		},
@@ -484,76 +433,6 @@
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20261022133332-njjdkzb",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261022133332-njjdkzb",
-				"updated": "20261022133332"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "按数据库字段筛选反链"
-				}
-			]
-		},
-		{
-			"ID": "20261022133332-yn53f3z",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022133332-yn53f3z",
-				"updated": "20261022133332"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在反链面板或底部反链中，打开 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "筛选反链来源"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "数据库字段"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，选择来源块已加入的数据库，再设置字段组合条件。只显示绑定到所选数据库且满足条件的反链来源；不设置字段条件时，显示所有绑定到该库的反链来源。此操作不会修改数据库原视图的筛选，也不影响提及。桌面端和移动端均支持此功能。"
-				}
-			]
-		},
-		{
-			"ID": "20261022133332-p6btymk",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022133332-p6btymk",
-				"updated": "20261022133332"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在数据库菜单中选择 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "重置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 可清除数据库条件，其他来源筛选保持不变。"
 				}
 			]
 		},
@@ -975,12 +854,176 @@
 			]
 		},
 		{
+			"ID": "20261128142011-c783rdr",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142011-c783rdr",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "引用设置与语法参考"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261024163828-kskidea",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163828-kskidea",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "自动闭合与补全"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261014130425-cikkb9k",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261014130425-cikkb9k",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "编辑器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "双向链接"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "自动闭合 [[ 或 【【"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中可以启用自动闭合，默认关闭。启用后，输入 [[ 或 【【 会在光标后补全对应的 ]] 或 】】；输入两个闭合括号可跳过闭合符并完成引用。按 Enter 选择候选项也会替换闭合符；在空的 [[]] 或 【【】】 中按退格会删除整对括号。"
+				}
+			]
+		},
+		{
+			"ID": "20261014130425-nr878bc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261014130425-nr878bc",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "输入 ]] 或 】】 完成引用时，先查找标题完全一致的文档，再查找忽略大小写后标题一致的文档，然后使用匹配的日记；都未匹配时按块引新建文档的默认位置创建文档。行级代码、代码块和行级公式中不生效。输入法文字在提交后处理，已由输入法补全的闭合括号会保留。"
+				}
+			]
+		},
+		{
+			"ID": "20261022133332-njjdkzb",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261022133332-njjdkzb",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "按数据库字段筛选反链"
+				}
+			]
+		},
+		{
+			"ID": "20261022133332-yn53f3z",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022133332-yn53f3z",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在反链面板或底部反链中，打开 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "筛选反链来源"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "数据库字段"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，选择来源块已加入的数据库，再设置字段组合条件。只显示绑定到所选数据库且满足条件的反链来源；不设置字段条件时，显示所有绑定到该库的反链来源。此操作不会修改数据库原视图的筛选，也不影响提及。桌面端和移动端均支持此功能。"
+				}
+			]
+		},
+		{
+			"ID": "20261022133332-p6btymk",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022133332-p6btymk",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在数据库菜单中选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "重置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可清除数据库条件，其他来源筛选保持不变。"
+				}
+			]
+		},
+		{
 			"ID": "20230420122954-zw10k6f",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230420122954-zw10k6f",
-				"updated": "20261024163013"
+				"updated": "20261128142011"
 			},
 			"Children": [
 				{
@@ -1136,10 +1179,10 @@
 		{
 			"ID": "20220623194610-9i15h8j",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220623194610-9i15h8j",
-				"updated": "20220623194926"
+				"updated": "20261128142011"
 			},
 			"Children": [
 				{

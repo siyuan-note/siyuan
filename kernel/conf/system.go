@@ -51,11 +51,12 @@ const (
 )
 
 type Onboarding struct {
-	State      string `json:"state"`
-	NewUser    bool   `json:"newUser"`
-	Dismissed  bool   `json:"dismissed"`
-	NotebookID string `json:"notebookID"`
-	DocumentID string `json:"documentID"`
+	ChooseAppearance bool   `json:"chooseAppearance,omitempty"`
+	State            string `json:"state"`
+	NewUser          bool   `json:"newUser"`
+	Dismissed        bool   `json:"dismissed"`
+	NotebookID       string `json:"notebookID"`
+	DocumentID       string `json:"documentID"`
 }
 
 func NewSystem() *System {
@@ -64,6 +65,14 @@ func NewSystem() *System {
 		DownloadInstallPkg: true,
 		UpdateChannel:      UpdateChannelStable,
 	}
+}
+
+func (s *System) CopyLocalPathsFrom(source *System) {
+	s.HomeDir = source.HomeDir
+	s.WorkspaceDir = source.WorkspaceDir
+	s.AppDir = source.AppDir
+	s.ConfDir = source.ConfDir
+	s.DataDir = source.DataDir
 }
 
 type NetworkProxy struct {

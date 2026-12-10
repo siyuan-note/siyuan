@@ -50,6 +50,7 @@ type Editor struct {
 	BlockGutterMode                 bool           `json:"blockGutterMode"`                 // 是否显示完整块标
 	DisplayNetImgMark               bool           `json:"displayNetImgMark"`               // 是否显示网络图片角标
 	DisplayImgName                  bool           `json:"displayImgName"`                  // 是否显示图片文件名
+	DisplayImgTitleAbove            bool           `json:"displayImgTitleAbove"`            // 是否在图片上方显示标题
 	DisplayImgAlt                   bool           `json:"displayImgAlt"`                   // 是否显示图片提示文本
 	DatabaseShowIcon                *bool          `json:"databaseShowIcon"`                // 新建数据库视图是否显示主键内容图标
 	DatabaseShowRelationIcon        *bool          `json:"databaseShowRelationIcon"`        // 新建数据库视图是否显示关联、汇总内容图标
@@ -67,6 +68,7 @@ type Editor struct {
 	VirtualBlockRefInclude          string         `json:"virtualBlockRefInclude"`          // 虚拟引用关键字包含列表
 	CheckBlockRef                   *bool          `json:"checkBlockRef"`                   // 删除或剪切前是否检查块引用和数据库绑定
 	BlockRefDynamicAnchorTextMaxLen int            `json:"blockRefDynamicAnchorTextMaxLen"` // 块引动态锚文本最大长度
+	LocalFileOpenConfirmation       string         `json:"localFileOpenConfirmation"`       // 本地文件的系统应用打开确认方式
 	AssetOpen                       *AssetOpen     `json:"assetOpen"`                       // 资源打开方式
 	PlantUMLServePath               string         `json:"plantUMLServePath"`               // PlantUML 伺服地址
 	FullWidth                       bool           `json:"fullWidth"`                       // 是否使用最大宽度
@@ -78,6 +80,7 @@ type Editor struct {
 	EmbedBlockBreadcrumbParentPath  *bool          `json:"embedBlockBreadcrumbParentPath"`  // 嵌入块面包屑是否显示文档上层路径
 	ListLogicalOutdent              bool           `json:"listLogicalOutdent"`              // 列表逻辑反向缩进
 	ListItemDotNumberClickFocus     bool           `json:"listItemDotNumberClickFocus"`     // 单击列表项标记聚焦
+	MindmapDefaultNodeShape         string         `json:"mindmapDefaultNodeShape"`         // 手动添加思维导图节点时使用的形状
 	FloatWindowMode                 int            `json:"floatWindowMode"`                 // 浮窗触发模式，0：光标悬停，1：按住 Ctrl 悬停，2：不触发浮窗
 	FloatWindowDelay                *int           `json:"floatWindowDelay"`                // 浮窗悬停触发延迟，单位：毫秒，默认 620，nil 表示未设置
 	KeepLoadedContent               bool           `json:"keepLoadedContent"`               // 是否保持动态加载的内容
@@ -154,6 +157,7 @@ const (
 	MinDynamicLoadBlocks       = 48
 	MaxCursorSurroundingLines  = 20
 	DefaultHeadingNumberFormat = "decimal-hierarchical"
+	mindmapNodeShapeTheme      = "theme"
 )
 
 func NormalizeBacklinkExpandCount(count int) int {
@@ -218,8 +222,9 @@ func NewEditor() *Editor {
 		HistoryRetentionDays:            30,
 		Emoji:                           []string{},
 		VirtualBlockRef:                 false,
-		CheckBlockRef:                   new(true),
+		CheckBlockRef:                   new(false),
 		BlockRefDynamicAnchorTextMaxLen: 96,
+		LocalFileOpenConfirmation:       "all",
 		AssetOpen:                       NewAssetOpen(),
 		PlantUMLServePath:               "https://www.plantuml.com/plantuml/svg/~1",
 		FullWidth:                       true,
@@ -231,6 +236,7 @@ func NewEditor() *Editor {
 		EmbedBlockBreadcrumbParentPath:  new(true),
 		ListLogicalOutdent:              false,
 		ListItemDotNumberClickFocus:     true,
+		MindmapDefaultNodeShape:         mindmapNodeShapeTheme,
 		FloatWindowMode:                 0,
 		FloatWindowDelay:                new(620),
 		KeepLoadedContent:               false,

@@ -6,7 +6,7 @@
 		"id": "20261122113000-asl0p10",
 		"title": "Встроенные блоки контента",
 		"type": "doc",
-		"updated": "20261122113000"
+		"updated": "20261128153026"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-6z5d8u6",
-				"updated": "20261122113000"
+				"updated": "20261128153038"
 			},
 			"Children": [
 				{
@@ -43,7 +43,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261122113000-tcd7jmw",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -58,7 +58,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-906w1go",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -101,9 +101,225 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": "."
 				}
 			]
+		},
+		{
+			"ID": "20261122113000-fjwhmip",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261122113000-fjwhmip",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Собрать невыполненные задачи"
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-6e33fo5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128153026-6e33fo5",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Создайте невыполненный пункт задачи в обычной заметке, затем в другом пустом абзаце введите приведённый ниже запрос отдельной строкой. Проверьте, появилась ли задача. Если результата нет, сначала убедитесь, что задача не отмечена выполненной, а запрос использует поле markdown. Результат показывает совпавшее содержимое, а не переносит исходную задачу сюда."
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-lbgrste",
+			"Type": "NodeCodeBlock",
+			"Properties": {
+				"id": "20261128153026-lbgrste",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```"
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker",
+					"CodeBlockInfo": ""
+				},
+				{
+					"Type": "NodeCodeBlockCode",
+					"Data": "{{ SELECT * FROM blocks WHERE markdown LIKE '%[ ]%' AND subtype = 't' AND type = 'i' }}\n"
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```"
+				}
+			],
+			"IsFencedCodeBlock": true
+		},
+		{
+			"ID": "20261122113000-j2kv1jk",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-j2kv1jk",
+				"updated": "20261128153038"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Запрос невыполненных задач"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", "
+				},
+				{
+					"Type": "NodeText",
+					"Data": "здесь "
+				},
+				{
+					"Type": "NodeText",
+					"Data": "необходимо использовать поле "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "markdown"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​ вместо поля "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "content"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​:"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-ainpaw7",
+			"Type": "NodeBlockQueryEmbed",
+			"Properties": {
+				"id": "20261122113000-ainpaw7",
+				"updated": "20261128153038"
+			},
+			"Children": [
+				{
+					"Type": "NodeOpenBrace"
+				},
+				{
+					"Type": "NodeOpenBrace"
+				},
+				{
+					"Type": "NodeBlockQueryEmbedScript",
+					"Data": "SELECT * FROM blocks WHERE markdown LIKE '%[ ]%' AND subtype = 't' AND type = 'i'"
+				},
+				{
+					"Type": "NodeCloseBrace"
+				},
+				{
+					"Type": "NodeCloseBrace"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-0d2tc9w",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261122113000-0d2tc9w",
+				"updated": "20261128153038"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Преобразование результатов встраивания"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261122113000-cpe0kje",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-cpe0kje",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Откройте меню встроенного блока и выберите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Встраиваемый блок"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Преобразовать в обычные блоки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Текущие результаты станут независимыми копиями в порядке отображения с форматированием и дочерними блоками, включая свёрнутые. Заголовки сохраняют исходные уровни, а их содержимое зависит от режима отображения встраивания. Существующие ссылки, вложенные встраивания и базы данных сохраняют своё поведение: преобразование не фиксирует все связанные данные. Вставленные заголовки могут включить последующее содержимое в свою область сворачивания."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-mss0iq3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-mss0iq3",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Встраиваемый блок"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Преобразовать в ссылки на блоки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " создаёт динамическую ссылку на каждый текущий результат в порядке отображения; ссылки по-прежнему зависят от оригиналов. Оба преобразования можно отменить. При пустом результате или JavaScript-выводе без результатов-блоков преобразование недоступно."
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-u1xk37f",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128153026-u1xk37f",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Справка: примеры SQL-запросов"
+				}
+			],
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20261122113000-mxuv6cw",
@@ -123,10 +339,10 @@
 		{
 			"ID": "20261122113000-adkrj1z",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-adkrj1z",
-				"updated": "20261122113000"
+				"updated": "20261128153038"
 			},
 			"Children": [
 				{
@@ -141,7 +357,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-at5ulvy",
-				"updated": "20261122113000"
+				"updated": "20261126172446"
 			},
 			"Children": [
 				{
@@ -153,7 +369,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-izjjocl",
-						"updated": "20261122113000"
+						"updated": "20261126172446"
 					},
 					"Children": [
 						{
@@ -161,29 +377,25 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-lulrgzo",
-								"updated": "20261122113000"
+								"updated": "20261126172446"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Запрос блоков типа "
+									"Data": "Запрос элементов списка, содержащих в тексте "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": "блоками контента"
+									"TextMarkTextContent": "блок"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​, содержащих в тексте "
+									"Data": "​"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "Элемент списка"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "："
+									"Data": ":"
 								}
 							]
 						},
@@ -225,7 +437,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-bhjb4mf",
-						"updated": "20261122113000"
+						"updated": "20261126172446"
 					},
 					"Children": [
 						{
@@ -233,17 +445,17 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-teuqwdo",
-								"updated": "20261122113000"
+								"updated": "20261126172446"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Запрос блоков заголовков, содержащих одновременно "
+									"Data": "Запрос абзацев, в которых встречаются подстроки "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": "блоками контента"
+									"TextMarkTextContent": "блок"
 								},
 								{
 									"Type": "NodeText",
@@ -252,19 +464,15 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": "Ссылки"
+									"TextMarkTextContent": "ссылка"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ "
+									"Data": "​"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "Блок абзаца"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "："
+									"Data": ":"
 								}
 							]
 						},
@@ -274,7 +482,7 @@
 							"IsFencedCodeBlock": true,
 							"Properties": {
 								"id": "20261122113000-1g4z3ke",
-								"updated": "20261122113000"
+								"updated": "20261126170250"
 							},
 							"Children": [
 								{
@@ -287,7 +495,7 @@
 								},
 								{
 									"Type": "NodeCodeBlockCode",
-									"Data": "{{ SELECT * FROM blocks WHERE content LIKE '%блок%' AND content LIKE '%ссылк%' AND type = 'p' }}\n"
+									"Data": "{{ SELECT * FROM blocks WHERE content LIKE '%блок%' AND content LIKE '%ссылка%' AND type = 'p' }}\n"
 								},
 								{
 									"Type": "NodeCodeBlockFenceCloseMarker",
@@ -306,7 +514,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-hx68geg",
-						"updated": "20261122113000"
+						"updated": "20261126150544"
 					},
 					"Children": [
 						{
@@ -314,7 +522,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-eltpdma",
-								"updated": "20261122113000"
+								"updated": "20261126150544"
 							},
 							"Children": [
 								{
@@ -324,7 +532,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": "блоками контента"
+									"TextMarkTextContent": "блок"
 								},
 								{
 									"Type": "NodeText",
@@ -333,7 +541,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": "Встраивание"
+									"TextMarkTextContent": "встраив"
 								},
 								{
 									"Type": "NodeText",
@@ -345,7 +553,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " записей:"
+									"Data": " записи:"
 								}
 							]
 						},
@@ -386,12 +594,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-ycf4vrg",
-				"updated": "20261122113000"
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Пример 1"
+					"Data": "Недавно обновлённые абзацы"
 				}
 			]
 		},
@@ -441,12 +649,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-q9kb1wy",
-				"updated": "20261122113000"
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Пример 2"
+					"Data": "Подборка по тегам"
 				}
 			]
 		},
@@ -455,12 +663,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-e0kuiey",
-				"updated": "20261122113000"
+				"updated": "20261126172446"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Запрос блоков, содержащих тег "
+					"Data": "Запрос абзацев, содержащих тег "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -478,15 +686,11 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, содержащих в тексте "
+					"Data": "​"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "Блок абзаца"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "："
+					"Data": ":"
 				}
 			]
 		},
@@ -522,12 +726,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-kypgtld",
-				"updated": "20261122113000"
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Пример 3"
+					"Data": "Случайное повторение"
 				}
 			]
 		},
@@ -536,7 +740,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-jmstmlv",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -545,7 +749,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "блоками контента"
+					"Data": "блоков контента"
 				},
 				{
 					"Type": "NodeText",
@@ -580,185 +784,17 @@
 			]
 		},
 		{
-			"ID": "20261122113000-fjwhmip",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261122113000-fjwhmip",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Пример 4"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-j2kv1jk",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-j2kv1jk",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Запрос невыполненных задач"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "Элемент списка"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "здесь"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "необходимо использовать поле "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "markdown"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ вместо поля "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "content"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​:"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-ainpaw7",
-			"Type": "NodeBlockQueryEmbed",
-			"Properties": {
-				"id": "20261122113000-ainpaw7",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeOpenBrace"
-				},
-				{
-					"Type": "NodeOpenBrace"
-				},
-				{
-					"Type": "NodeBlockQueryEmbedScript",
-					"Data": "SELECT * FROM blocks WHERE markdown LIKE '%[ ]%' AND subtype = 't' AND type = 'i'"
-				},
-				{
-					"Type": "NodeCloseBrace"
-				},
-				{
-					"Type": "NodeCloseBrace"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-0d2tc9w",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261122113000-0d2tc9w",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Преобразование результатов встраивания"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261122113000-cpe0kje",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-cpe0kje",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Откройте меню встроенного блока и выберите "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Встраиваемый блок"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Преобразовать в обычные блоки"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", чтобы преобразовать текущие результаты в независимые копии с сохранением форматирования и дочерних блоков."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-mss0iq3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-mss0iq3",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Выберите триггер "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Встраиваемый блок"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Преобразовать в ссылки на блоки"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", чтобы создать динамическую ссылку для каждого текущего результата."
-				}
-			]
-		},
-		{
 			"ID": "20261122113000-7hjn6jp",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-7hjn6jp",
-				"updated": "20261122113000"
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Выполнение JavaScript во встроенном блоке"
+					"Data": "Расширенная справка: JavaScript-встраивания"
 				}
 			]
 		},
@@ -781,7 +817,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ для динамического определения встраиваемых блоков."
+					"Data": "​ для динамического определения встраиваемых блоков. При вставке блока со встроенным JavaScript-запросом в документ исходный текст вставляется как обычный блок кода."
 				}
 			]
 		},
@@ -790,12 +826,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-j9t8rol",
-				"updated": "20261122113000"
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "При экспорте в изображение или PDF встроенные блоки JavaScript рендерятся после завершения скрипта. В безопасном режиме и при удалённом ядре выполнение скриптов запрещено."
+					"Data": "При экспорте в изображение или PDF JavaScript-встраивания рендерятся, а экспорт ожидает завершения скрипта и запроса блоков. В безопасном режиме и при удалённом ядре выполнение скриптов запрещено."
 				}
 			]
 		},
@@ -843,7 +879,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-xvi3ncg",
-				"updated": "20261122113000"
+				"updated": "20261128153038"
 			},
 			"Children": [
 				{
@@ -863,7 +899,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20261122113000-9bi26aa",
-				"updated": "20261122113000"
+				"updated": "20261128153038"
 			},
 			"Children": [
 				{
@@ -957,6 +993,10 @@
 								{
 									"Type": "NodeText",
 									"Data": "Выполняет асинхронный POST-запрос; используйте await или .then() для чтения ответа"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " Третий аргумент — объект заголовков, а не обратный вызов."
 								}
 							]
 						}
@@ -1132,7 +1172,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-ke9icek",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -1146,7 +1186,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-45lxz6c",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -1160,7 +1200,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "（"
+					"Data": " ("
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1449,7 +1489,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-i17qy6r",
-				"updated": "20261122113000"
+				"updated": "20261128153038"
 			},
 			"Children": [
 				{
@@ -1466,7 +1506,7 @@
 			},
 			"Properties": {
 				"id": "20261122113000-a4q2dej",
-				"updated": "20261122113000"
+				"updated": "20261128153038"
 			},
 			"Children": [
 				{
@@ -1591,7 +1631,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-o9y5erk",
-						"updated": "20261122113000"
+						"updated": "20261128153038"
 					},
 					"Children": [
 						{
@@ -1599,12 +1639,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-awiewh6",
-								"updated": "20261122113000"
+								"updated": "20261128153026"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Рендеринг и ошибки: при возврате массива ID автоматически рендерятся соответствующие блоки"
+									"Data": "При возврате массива ID блоков отображаются соответствующие блоки; пустой результат показывает сообщение об истёкшей ссылке. Результат другого типа сохраняет созданный скриптом DOM и завершает загрузку. Исключение показывает фактическое сообщение об ошибке."
 								}
 							]
 						}

@@ -208,6 +208,11 @@
       height: 16px;
       width: 16px;
     }
+
+    &--large > svg {
+      height: 20px;
+      width: 20px;
+    }
   }
 
   &__logo {

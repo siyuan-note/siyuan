@@ -31,7 +31,10 @@ func systemOnboardingPayload(value *conf.Onboarding) *apicontract.SystemOnboardi
 	if value == nil {
 		return nil
 	}
-	return &apicontract.SystemOnboarding{State: value.State, NewUser: value.NewUser, Dismissed: value.Dismissed, NotebookID: value.NotebookID, DocumentID: value.DocumentID}
+	return &apicontract.SystemOnboarding{
+		State: value.State, NewUser: value.NewUser, Dismissed: value.Dismissed,
+		NotebookID: value.NotebookID, DocumentID: value.DocumentID, ChooseAppearance: value.ChooseAppearance,
+	}
 }
 
 func systemFontPayload(value *util.Font) *apicontract.SystemFont {

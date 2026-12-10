@@ -202,6 +202,10 @@ export const filterHotkey = (event: KeyboardEvent, app: App) => {
         !["INPUT", "TEXTAREA"].includes(target.tagName) &&
         !target.isContentEditable &&
         ["0", "1", "2", "3", "4", "j", "k", "l", ";", "s", " ", "p", "enter", "a", "s", "d", "f", "q", "x"].includes(event.key.toLowerCase())) {
+        // 新版复习界面处理自身按键，并让获得焦点的按钮保留原生激活行为。
+        if (target.closest("[data-flashcard-v2-review]")) {
+            return true;
+        }
         let cardElement: Element;
         window.siyuan.dialogs.find(item => {
             if (item.element.getAttribute("data-key") === Constants.DIALOG_OPENCARD) {
@@ -212,7 +216,7 @@ export const filterHotkey = (event: KeyboardEvent, app: App) => {
         if (!cardElement) {
             cardElement = document.querySelector(`.layout__wnd--active div[data-key="${Constants.DIALOG_OPENCARD}"]:not(.fn__none)`);
         }
-        if (cardElement) {
+        if (cardElement && !cardElement.querySelector(".card__v2-session--editing")) {
             event.preventDefault();
             cardElement.firstElementChild.dispatchEvent(new CustomEvent("click", {detail: event.key.toLowerCase()}));
             return true;

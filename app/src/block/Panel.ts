@@ -58,7 +58,11 @@ export class BlockPanel {
     private refDefEditors = new Map<IRefDefs, Protyle>();
     private refDefInfos = new Map<IRefDefs, IBlockPanelItemInfo>();
     private destroying = false;
+    private closing?: Promise<void>;
     private canShow: () => boolean;
+    private readOnly?: boolean;
+    private onClose?: () => void;
+    private focusOnOpen?: boolean;
 
     // x,y 和 targetElement 二选一必传
     constructor(options: {
@@ -70,6 +74,9 @@ export class BlockPanel {
         x?: number,
         y?: number,
         canShow?: () => boolean,
+        readOnly?: boolean,
+        onClose?: () => void,
+        focusOnOpen?: boolean,
         backlink?: {blockId: string, rootId: string, notebookId: string},
     }) {
         this.id = genUUID();
@@ -81,6 +88,9 @@ export class BlockPanel {
         this.isBacklink = options.isBacklink;
         this.originalRefBlockIDs = options.originalRefBlockIDs;
         this.canShow = options.canShow;
+        this.readOnly = options.readOnly;
+        this.onClose = options.onClose;
+        this.focusOnOpen = options.focusOnOpen;
 
         this.element = document.createElement("div");
         this.element.classList.add("block__popover");
@@ -182,6 +192,9 @@ export class BlockPanel {
         });
         /// #endif
         this.render(options.backlink);
+        if (this.onClose) {
+            this.pin();
+        }
     }
 
     private pin() {
@@ -464,6 +477,9 @@ export class BlockPanel {
             if (loadPlan.useBacklinkContext) {
                 action.push(Constants.CB_GET_BACKLINK);
             }
+            if (this.focusOnOpen) {
+                action.push(Constants.CB_GET_FOCUS);
+            }
             let isInitialRender = true;
             const editor = new Protyle(this.app, editorElement, {
                 databaseAttr: true,
@@ -473,15 +489,19 @@ export class BlockPanel {
                 action,
                 render: {
                     scroll: true,
-                    gutter: true,
+                    gutter: !this.readOnly,
                     breadcrumbDocName: true,
                     background: loadPlan.isDocument,
                     title: loadPlan.isDocument, // 如果块是文档，显示文档标题
                 },
+                ...(this.readOnly ? {mode: "preview" as const} : {}),
                 typewriterMode: false,
                 after: (editor) => {
                     if (!this.element || !this.refDefs.includes(refDef) || !editor.protyle.element.isConnected) {
                         return;
+                    }
+                    if (this.readOnly) {
+                        editor.disable();
                     }
                     if (refDef.avItemID) {
                         activateAVLocateWithRetry(editor.protyle, refDef.refID, {
@@ -530,27 +550,42 @@ export class BlockPanel {
     }
 
     public destroy(removeMenu = true) {
-        if (!this.element || this.destroying) {
-            return;
+        void this.close(removeMenu).catch(error => showMessage(error.message));
+    }
+
+    public close(removeMenu = true): Promise<void> {
+        if (this.closing) {
+            return this.closing;
         }
-        if (this.backlink && this.editors.length) {
+        if (!this.element || this.destroying) {
+            return Promise.resolve();
+        }
+        const saveEdits = this.onClose || this.targetElement?.hasAttribute("data-popover-save-on-close");
+        if ((this.backlink || saveEdits) && this.editors.length) {
             this.destroying = true;
             this.pin();
             this.element.setAttribute("inert", "");
             const menuZIndex = window.siyuan.menus.menu.element.style.zIndex;
-            void Promise.all(this.editors.map(editor => editor.flushPendingTransactions())).then(() => {
+            this.closing = Promise.all(this.editors.map(async editor => {
+                if (saveEdits && editor.isUploading()) {
+                    throw new Error(window.siyuan.languages.uploading);
+                }
+                await editor.flushPendingTransactions();
+            })).then(() => {
                 this.dispose(removeMenu && window.siyuan.menus.menu.element.style.zIndex === menuZIndex);
             }).catch(error => {
-                if (!this.element) {
-                    return;
+                if (this.element) {
+                    this.destroying = false;
+                    this.element.removeAttribute("inert");
                 }
-                this.destroying = false;
-                this.element.removeAttribute("inert");
-                showMessage(error.message);
+                throw error;
+            }).finally(() => {
+                this.closing = undefined;
             });
-            return;
+            return this.closing;
         }
         this.dispose(removeMenu);
+        return Promise.resolve();
     }
 
     private dispose(removeMenu = true) {
@@ -592,6 +627,7 @@ export class BlockPanel {
             // https://github.com/siyuan-note/siyuan/issues/9854 右键菜单不是从浮窗中弹出的则不进行移除
             window.siyuan.menus.menu.remove();
         }
+        this.onClose?.();
     }
 
     private render(backlink?: {blockId: string, rootId: string, notebookId: string}) {

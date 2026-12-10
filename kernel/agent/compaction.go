@@ -17,21 +17,24 @@ import (
 	"time"
 
 	"github.com/sashabaranov/go-openai"
+	kernelModel "github.com/siyuan-note/siyuan/kernel/model"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
 const (
-	compactionVersion          = 1
-	messageCompactionVersion   = 2
-	compactionSummaryMinTokens = 256
-	compactionSummaryMaxTokens = 2048
-	compactionSummaryOverhead  = 128
-	compactionMaxRequests      = 16
-	compactionTimeout          = 2 * time.Minute
+	compactionVersion           = 1
+	messageCompactionVersion    = 2
+	compactionSummaryMinTokens  = 256
+	compactionSummaryBaseTokens = 2048
+	compactionSummaryMaxTokens  = 8192
+	compactionSummaryOverhead   = 128
+	compactionMaxRequests       = 16
+	compactionTimeout           = 2 * time.Minute
 )
 
 var errContextCannotBeCompacted = errors.New("agent context cannot be compacted enough")
 var errCompactionSummaryEmpty = errors.New("agent compaction summary is empty")
+var errCompactionSummaryTruncated = errors.New("agent compaction summary output was truncated")
 var errCompactionSummaryFailed = errors.New("agent compaction summary failed")
 var errCompactionInputTooLarge = errors.New("agent current input is too large")
 var errCompactionBudget = errors.New("agent model input budget is unavailable")
@@ -40,7 +43,9 @@ var errCompactionLimit = errors.New("agent context compaction limit reached")
 
 func isContextOverflow(err error) bool {
 	msg := err.Error()
-	return strings.Contains(msg, "context_length_exceeded") ||
+	// 链滴在请求受理前检查文本字节上限，超限可走现有上下文压缩流程。
+	return kernelModel.BuiltinAIErrorReason(err) == "TEXT_LIMIT" ||
+		strings.Contains(msg, "context_length_exceeded") ||
 		strings.Contains(msg, "maximum context length") ||
 		strings.Contains(msg, "reduce the length") ||
 		strings.Contains(msg, "too many tokens") ||
@@ -159,7 +164,7 @@ func compactionSummaryMessages(source string) []openai.ChatCompletionMessage {
 	}
 }
 
-func createProtocolCompactionSummary(ctx context.Context, client *util.AIClient, protocol, model, source string,
+func createProtocolCompactionSummary(ctx context.Context, client *util.AIClient, protocol, model, source, reasoningEffort string,
 	maxTokens, maxRetries int, requestTimeout, streamIdleTimeout time.Duration,
 	ch chan<- AgentEvent) (summary string, promptTokens, completionTokens int, err error) {
 	if maxTokens < compactionSummaryMinTokens {
@@ -170,12 +175,18 @@ func createProtocolCompactionSummary(ctx context.Context, client *util.AIClient,
 		Model:               model,
 		Messages:            compactionSummaryMessages(source),
 		MaxCompletionTokens: maxTokens,
+		ReasoningEffort:     reasoningEffort,
 		Temperature:         1,
 		Stream:              true,
 		StreamOptions:       &openai.StreamOptions{IncludeUsage: true},
 	}
 	stream, firstResponse, cancel, err := createProtocolStreamWithRetry(
 		ctx, client, protocol, request, nil, maxRetries, requestTimeout, streamIdleTimeout, delayForCategory, ch)
+	if !client.IsManaged() && reasoningEffort != "" && isReasoningEffortUnsupportedError(err) {
+		request.ReasoningEffort = ""
+		stream, firstResponse, cancel, err = createProtocolStreamWithRetry(
+			ctx, client, protocol, request, nil, maxRetries, requestTimeout, streamIdleTimeout, delayForCategory, ch)
+	}
 	if err != nil {
 		return "", 0, 0, fmt.Errorf("compaction summary request failed: %w", err)
 	}
@@ -183,6 +194,7 @@ func createProtocolCompactionSummary(ctx context.Context, client *util.AIClient,
 	defer cancel()
 
 	var summaryBuilder strings.Builder
+	truncated := false
 	firstResponsePending := true
 	for {
 		response := firstResponse
@@ -193,22 +205,23 @@ func createProtocolCompactionSummary(ctx context.Context, client *util.AIClient,
 			response, receiveErr = recvStreamWithIdleTimeout(stream, streamIdleTimeout, cancel)
 		}
 		if receiveErr != nil {
-			if errors.Is(receiveErr, io.EOF) {
+			if truncated || errors.Is(receiveErr, io.EOF) {
 				break
 			}
 			return "", promptTokens, completionTokens,
 				fmt.Errorf("compaction summary stream failed: %w", receiveErr)
 		}
 		for _, choice := range response.Choices {
-			if choice.FinishReason == openai.FinishReasonLength {
-				return "", promptTokens, completionTokens, fmt.Errorf("compaction summary output was truncated")
-			}
+			truncated = truncated || choice.FinishReason == openai.FinishReasonLength
 			summaryBuilder.WriteString(choice.Delta.Content)
 		}
 		if response.Usage != nil {
 			promptTokens = response.Usage.PromptTokens
 			completionTokens = response.Usage.CompletionTokens
 		}
+	}
+	if truncated {
+		return "", promptTokens, completionTokens, errCompactionSummaryTruncated
 	}
 	summary = strings.TrimSpace(summaryBuilder.String())
 	if summary == "" {

@@ -6,7 +6,7 @@
 		"id": "20200924101225-k254i8g",
 		"title": "Content Block Type",
 		"type": "doc",
-		"updated": "20261120112341"
+		"updated": "20261204214035"
 	},
 	"Children": [
 		{
@@ -1474,7 +1474,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091538-a55chyw",
-				"updated": "20261101144749"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -1746,7 +1746,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091538-38bsz5r",
-				"updated": "20261024164212"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -1757,97 +1757,73 @@
 		},
 		{
 			"ID": "20210104091538-pbqg66x",
-			"Type": "NodeTable",
+			"Type": "NodeParagraph",
 			"Data": "| Column 1           | Column 2           |\n| -------------------- | -------------------- |\n| Row One Column One | Row One Column Two |\n| Row Two Column One | Row Two Column Two |",
-			"TableAligns": [
-				0,
-				0
-			],
 			"Properties": {
-				"id": "20210104091538-pbqg66x"
+				"id": "20210104091538-pbqg66x",
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
-					"Type": "NodeTableHead",
-					"Children": [
-						{
-							"Type": "NodeTableRow",
-							"Children": [
-								{
-									"Type": "NodeTableCell",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "Column 1"
-										}
-									]
-								},
-								{
-									"Type": "NodeTableCell",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "Column 2"
-										}
-									]
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "Type "
 				},
 				{
-					"Type": "NodeTableRow",
-					"TableAligns": [
-						0,
-						0
-					],
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Row One Column One"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Row One Column Two"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
 				},
 				{
-					"Type": "NodeTableRow",
-					"TableAligns": [
-						0,
-						0
-					],
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Row Two Column One"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Row Two Column Two"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": " in a paragraph and choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Table"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to insert a table."
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-1cwdhkv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128153026-1cwdhkv",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210104091509-qr9enpx",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Example meeting action list"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " · "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210106154319-jeh8w1g",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Table shortcuts"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " · "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128153026-723tdyr",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Table dimensions and display"
 				}
 			]
 		},
@@ -1939,61 +1915,134 @@
 			]
 		},
 		{
-			"ID": "20261120112341-eqb95x7",
-			"Type": "NodeParagraph",
+			"ID": "20261128153026-wq0dl71",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20261120112341-eqb95x7",
-				"updated": "20261120112341"
+				"id": "20261128153026-wq0dl71",
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To keep the first column visible while scrolling horizontally, open the block menu and choose "
+					"Data": "Edit and select table content"
+				}
+			],
+			"HeadingLevel": 4
+		},
+		{
+			"ID": "20261201172039-9anjf5d",
+			"Type": "NodeHeading",
+			"HeadingLevel": 5,
+			"Properties": {
+				"id": "20261201172039-9anjf5d",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Writing in a cell"
+				}
+			]
+		},
+		{
+			"ID": "20260908091355-rch0007",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260908091355-rch0007",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Table cells support paragraphs, headings, lists, blockquotes, code, and math without manual conversion. Existing Markdown-looking text stays literal, and existing bold text, links, and other inline formatting are preserved. Standalone divider markers such as --- stay as text. Use the slash or plus menu to insert images, create a document and reference it, or apply inline styles."
+				}
+			]
+		},
+		{
+			"ID": "20260908091355-rch0008",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260908091355-rch0008",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Click a cell to edit it. After creating a table, type directly without clicking again. "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Table block"
+					"TextMarkTextContent": "Enter"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
+					"Data": " creates a new paragraph, continues a list item, or inserts a line break in code according to the normal editor rules. "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Pin Header Column"
+					"TextMarkTextContent": "Shift+Enter"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". You can also enable "
+					"Data": " inserts a soft line break within a paragraph. "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Pin Header Row"
+					"TextMarkTextContent": "Tab"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to keep the header visible while scrolling vertically. Cells merged across the first and later columns scroll as a whole. When the viewport is too narrow, the column temporarily scrolls with the table. Use "
+					"Data": " and "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Header Row Background"
+					"TextMarkTextContent": "Shift+Tab"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " or "
+					"Data": " switch cells; lists and code blocks retain their indentation and outdent behavior."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-etaou6w",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-etaou6w",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Close suggestions, then press "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Header Column Background"
+					"TextMarkTextContent": "Escape"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to toggle the corresponding background and bold text."
+					"Data": " or click outside the cell to finish editing and save automatically. Copying a table as plain text preserves blank lines between paragraphs within a cell."
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-yoiiu2r",
+			"Type": "NodeHeading",
+			"HeadingLevel": 5,
+			"Properties": {
+				"id": "20261201172039-yoiiu2r",
+				"updated": "20261204214035"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Selecting cells and resizing rows and columns"
 				}
 			]
 		},
@@ -2002,12 +2051,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261017142635-7s38p0k",
-				"updated": "20261017170001"
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On mobile, tap a cell to edit its text. Long-press a cell that is not being edited to select a cell range, or use the block menu in the keyboard toolbar. Drag either corner handle to expand or shrink the selection; dragging near the viewport edge scrolls the table. Swiping cell content still scrolls. While editing text, holding text still selects text."
+					"Data": "On mobile, tap a cell to edit its text. Long-press a cell that is not being edited, or use the keyboard toolbar's block menu, to select a range. Drag the corner handles to resize the selection; dragging to the viewport edge scrolls. While editing text, a long press still selects text."
 				}
 			]
 		},
@@ -2016,12 +2065,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261017142635-d2uc99x",
-				"updated": "20261017174053"
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Tapping a cell shows blue dotted handles on the borders of its row and column. Tap a handle above a column or beside a row to select that column or row. Enable Multi-select in the top toolbar to add or remove nonadjacent cells, rows, or columns. Use More to merge cells, set styles and alignment, or operate on selected rows and columns. Tap Close to leave selection mode."
+					"Data": "Use the handle above a column or beside a row to select the whole column or row. Enable Multi-select in the top toolbar to change nonadjacent selections. Use More to merge cells, set style or alignment, or operate on rows and columns; Close ends selection."
 				}
 			]
 		},
@@ -2030,12 +2079,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261017142635-wrzqg7l",
-				"updated": "20261024164212"
+				"updated": "20261204214035"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Tap a column divider in any row to highlight it, then drag the highlighted line horizontally to change the width. Vertical swipes still scroll the table. Tap outside the line to leave width adjustment. Select columns and use More to auto-fit their widths or distribute them evenly."
+					"Data": "Tap a column divider and drag horizontally to resize it; vertical swipes still scroll. Tap outside the line to finish. With columns selected, use More to fit widths to content or distribute them evenly. In the table menu, select Fit to page width to make the table follow the editor width and wrap long text. Tables with many columns can still scroll horizontally. Turn off the option to restore the previous column widths and adjust them manually."
 				}
 			]
 		},
@@ -2044,12 +2093,55 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024164212-opy4eoa",
-				"updated": "20261024164212"
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Tap the plus controls at the table edges to add rows or columns, or drag the edge controls to add several at once or remove trailing empty rows and columns. Shrinking preserves nonempty content and merged cells. When a table exceeds the visible width, the add-column and bottom-right controls stay at its visible right edge. Hover over that edge on desktop or tap a cell on mobile to show them. New columns are appended to the end of the whole table and scrolled into view after the operation. Space for the controls scrolls with the table content and appears only at the right end."
+					"Data": "Click the floating plus at the bottom edge of the table to add a row, or the one at the right edge to add a column. On desktop, hovering over a cell’s More button hides the edge add controls. Drag edge controls to add several or remove trailing empty rows and columns; nonempty content and merged cells are preserved. For a wide table, find the add-column control at the visible right edge; hover there on desktop or tap a cell on mobile. New columns still go at the end of the entire table."
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-dplgymu",
+			"Type": "NodeHeading",
+			"HeadingLevel": 5,
+			"Properties": {
+				"id": "20261201172039-dplgymu",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Paste, copy, and export"
+				}
+			]
+		},
+		{
+			"ID": "20260908091355-rch0009",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260908091355-rch0009",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Internal paragraphs and list items have no independent block IDs. References to existing blocks, images, and existing inline formatting are supported. Nested tables, databases, super blocks, tabs, callouts, query embeds, thematic breaks, executable diagrams, audio, video, widgets, HTML, and custom blocks are not supported."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-4j6syup",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-4j6syup",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If pasted content contains an unsupported block, the entire paste is rejected with a message listing the unsupported types; existing content stays unchanged. Standard Markdown exports readable inline content, while HTML, PDF, and Word preserve rich text layout."
 				}
 			]
 		},
@@ -2885,7 +2977,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091538-w91ot9s",
-				"updated": "20251209212605"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2898,7 +2990,8 @@
 			"ID": "20210104091538-jl60vah",
 			"Type": "NodeBlockquote",
 			"Properties": {
-				"id": "20210104091538-jl60vah"
+				"id": "20210104091538-jl60vah",
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2909,12 +3002,22 @@
 					"ID": "20210104091538-osgy8b0",
 					"Type": "NodeParagraph",
 					"Properties": {
-						"id": "20210104091538-osgy8b0"
+						"id": "20210104091538-osgy8b0",
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "Note that it is not a content block ref, but a block quote (Blockquote)."
+							"Data": "To quote a passage, start an empty paragraph with "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "code",
+							"TextMarkTextContent": ">"
+						},
+						{
+							"Type": "NodeText",
+							"Data": " followed by a space, then type the quotation."
 						}
 					]
 				}
@@ -3037,7 +3140,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Tabs group related content. Click a title to switch tabs, drag to reorder, or double-click to rename. Tabs can appear at the top or on the left; the selected tab is saved and synced in edit mode. Locked documents remember the reading position locally without changing the default tab."
+					"Data": "Tabs group related content. Click a title to switch tabs, drag to reorder, or double-click to rename. While dragging a block, pause over a tab title to reveal its contents. Tabs can appear at the top or on the left; the selected tab is saved and synced in edit mode. Locked documents remember the reading position locally without changing the default tab."
 				}
 			]
 		},
@@ -3371,7 +3474,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091538-clx67q4",
-				"updated": "20261101144749"
+				"updated": "20261128153037"
 			},
 			"Children": [
 				{
@@ -3405,30 +3508,44 @@
 			]
 		},
 		{
-			"ID": "20261023112115-ewf6xvh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261023112115-ewf6xvh",
-				"updated": "20261023133001"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Document titles allow ASCII / by default, without a setting to enable it. For example, A/B can be one document title and is different from a document B inside A. Existing titles and document links stay unchanged; ／ and %2F remain literal text. Duplicating a document preserves rich title formatting and adds the copy suffix to its title. Empty titles remain empty without a suffix, regardless of the interface language. When duplicating a document with its children, only the copied root receives the suffix."
-				}
-			]
-		},
-		{
 			"ID": "20261025133233-2qcn948",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261025133233-2qcn948",
-				"updated": "20261107131528"
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Document titles support all native inline elements, including combined text styles, images, links, tags, block references, inline formulas, memos, and file annotation references. Edit the complete title directly above the document or in the mobile top bar; new mobile documents focus the top bar for immediate typing. The Rename action opens a centered dialog on desktop or a bottom drawer on mobile. Both use a standalone single-line rich-text field, without document block icons or corner badges. The field uses the interface font size and the shared input's theme background; long titles scroll horizontally. Opening the drawer automatically focuses the title and opens the keyboard. The drawer follows the visible area above the keyboard. While editing is locked, you can still rename a document from its document tree menu or by pressing F2 with the document selected. Changes in the rename dialog are saved only after confirmation; dismissing it cancels the draft. File trees, tabs, and the desktop tab dropdown render inline styles and images, while plain titles use ordinary text. Window titles and document breadcrumbs show a plain-text summary. Notebook documents also support rich titles. Their notebook names follow the title’s plain-text summary, including image alternative text. Renaming a notebook edits its complete title when notebook documents are enabled. Titles contain only inline elements; task-list markers remain ordinary text. Navigation previews use the interface font size rather than font sizes set within the title. When you paste blocks copied from SiYuan into the title, their inline content and formatting are kept, and spaces separate the blocks. Heading levels and other block attributes are discarded. When pasting text from a web page into the title, block boundaries become spaces. Basic inline formatting and links are preserved, and text appearance follows the same rules as pasting into a paragraph. Pasted line breaks become spaces. Document titles do not support soft line breaks, including Shift+Enter. You can undo the paste. Rich-text primary fields in databases still support soft line breaks, including fields bound to documents; editing a primary field does not edit the document title."
+					"Data": "Document titles support inline styles, images, links, tags, block references, formulas, memos, and file annotation references. Edit the title above the document or in the mobile top bar, or use Rename in the document tree. F2 also works with a document selected, and renaming remains available when body editing is locked. Changes in the rename dialog are saved only after confirmation; closing it cancels the draft. While editing a long title in the mobile top bar, swipe left or right to reach the rest of the title."
+				}
+			]
+		},
+		{
+			"ID": "20261025133233-izaioat",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261025133233-izaioat",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In the title above a document, Enter moves into the body; in the rename dialog, it confirms the change. Shift+Enter does not insert a title line break. Inline formatting shortcuts work, but block conversion shortcuts do not apply."
+				}
+			]
+		},
+		{
+			"ID": "20261025133233-8tt9np8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261025133233-8tt9np8",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If another editor changes the title, your draft is kept. Review the latest title before saving your draft over it, or copy your draft and load the latest title when rich clipboard copying is available."
 				}
 			]
 		},
@@ -3461,76 +3578,27 @@
 			]
 		},
 		{
-			"ID": "20261025133233-9zbidaj",
+			"ID": "20261128153026-u87u7xl",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261025133233-9zbidaj",
-				"updated": "20261025133233"
+				"id": "20261128153026-u87u7xl",
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Notebook names can also contain literal / and remain plain text. A slash in the name does not create a hierarchy; exported names are made safe for the filesystem without changing the saved name."
-				}
-			]
-		},
-		{
-			"ID": "20261025133233-8tt9np8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261025133233-8tt9np8",
-				"updated": "20261025133233"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "If another editor changes the title, your draft is kept. Review the latest title before saving your draft over it, or copy your draft and load the latest title when rich clipboard copying is available."
-				}
-			]
-		},
-		{
-			"ID": "20261025133233-izaioat",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261025133233-izaioat",
-				"updated": "20261025133233"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In the title editor, "
+					"Data": " "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128153026-svh5rft",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Document title reference: copying and display"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " enters the document body and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift+Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " inserts a line break. Existing inline formatting shortcuts also work here; block conversion shortcuts are unavailable."
-				}
-			]
-		},
-		{
-			"ID": "20261023112115-ntigpv2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261023112115-ntigpv2",
-				"updated": "20261023112115"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "A displayed path is for reading. Use document links or block references to navigate to the intended document. Plugins that locate documents by splitting title paths need to support structured addressing."
+					"Data": "."
 				}
 			]
 		},
@@ -3894,6 +3962,220 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-723tdyr",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128153026-723tdyr",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Table reference: dimensions and display"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261120112341-eqb95x7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261120112341-eqb95x7",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To keep the first column visible while scrolling horizontally, open the block menu and choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Table block"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Pin Header Column"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". You can also enable "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Pin Header Row"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to keep the header visible while scrolling vertically. Cells merged across the first and later columns scroll as a whole. When the viewport is too narrow, the column temporarily scrolls with the table. Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Header Row Background"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Header Column Background"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to toggle the corresponding background and bold text."
+				}
+			]
+		},
+		{
+			"ID": "20261127165000-0cb9ec0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261127165000-0cb9ec0",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Height"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " from the block menu to set the visible table height in pixels or as a percentage of the window. The setting is saved with the table and survives changes to header-row pinning. Choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Default"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to restore the default layout: ordinary tables expand with content, while pinned-header tables use the default scroll height. Undo and redo are supported."
+				}
+			]
+		},
+		{
+			"ID": "20261022190543-c7n71wx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022190543-c7n71wx",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Drag a row's lower edge to set its minimum height; additional content can make it taller. On mobile, tap a horizontal cell boundary before dragging the handle. Select the row and use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Auto-fit row height"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to restore automatic height. Height is saved with the document but is not guaranteed in standard Markdown export. Resizing rows or columns clears the cell selection."
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-svh5rft",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128153026-svh5rft",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Document title reference: copying and display"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261023112115-ewf6xvh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261023112115-ewf6xvh",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Document titles allow ASCII / by default, without a setting to enable it. For example, A/B can be one document title and is different from a document B inside A. Existing titles and document links stay unchanged; ／ and %2F remain literal text. Duplicating a document preserves rich title formatting and adds the copy suffix to its title. Empty titles remain empty without a suffix, regardless of the interface language. When duplicating a document with its children, only the copied root receives the suffix."
+				}
+			]
+		},
+		{
+			"ID": "20261025133233-9zbidaj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261025133233-9zbidaj",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Notebook names can also contain literal / and remain plain text. A slash in the name does not create a hierarchy; exported names are made safe for the filesystem without changing the saved name."
+				}
+			]
+		},
+		{
+			"ID": "20261023112115-ntigpv2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261023112115-ntigpv2",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A displayed path is for reading. Use document links or block references to navigate to the intended document. Plugins that locate documents by splitting title paths need to support structured addressing."
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-0v6z1jx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128153026-0v6z1jx",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The document tree, tabs, and desktop tab dropdown show title styles and images; window titles and document breadcrumbs use a plain-text summary. With notebook documents enabled, renaming the notebook edits its complete title. The notebook name follows the title's plain text, including image alternative text."
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-wnv8l9f",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128153026-wnv8l9f",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Pasting SiYuan blocks into a title preserves inline content and formatting, removes block attributes such as heading levels, and separates blocks with spaces. Web pastes keep links and basic inline formatting, following paragraph paste rules for appearance. Line breaks become spaces, and pasting can be undone. Titles contain only inline elements; task-list markers remain ordinary text. Database rich-text primary fields still support soft line breaks, including fields bound to documents. Editing a primary field does not edit the document title."
 				}
 			]
 		}

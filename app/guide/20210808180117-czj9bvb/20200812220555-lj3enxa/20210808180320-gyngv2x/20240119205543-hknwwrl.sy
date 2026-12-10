@@ -6,7 +6,7 @@
 		"id": "20240119205543-hknwwrl",
 		"title": "忽略搜索",
 		"type": "doc",
-		"updated": "20261024162311"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240119205543-l3ps21p",
-				"updated": "20240119211508"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240119211508-1e8306w",
-				"updated": "20240119211746"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "忽略搜索指的是在搜索时过滤掉某些不需要的结果。"
+					"Data": "例如，可以在全局搜索中隐藏某个笔记本的内容，同时保留它在插入块引用时的搜索结果。这两种搜索各用一份过滤规则，文档仍会编入索引。"
 				}
 			]
 		},
@@ -44,7 +44,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240119211553-6upakii",
-				"updated": "20261024162311"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -156,39 +156,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240119211847-akaulr6",
-				"updated": "20261016111305"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "这些 ignore 配置文件中的每一行必须是一条完整的 SQL 过滤条件，多行使用 AND 组合，例如："
-				}
-			]
-		},
-		{
-			"ID": "20240119211847-z4gfqvm",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"id": "20240119211847-z4gfqvm",
-				"style": "line-height: 23px;",
-				"updated": "20261024160716"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```"
+					"Data": "按想隐藏的范围选下面的一条规则，把示例路径或 ID 换成自己的，再把这一行粘贴到对应的配置文件。每行都是一条完整的 SQL 过滤条件；写入多行时，思源会用 "
 				},
 				{
-					"Type": "NodeCodeBlockFenceInfoMarker"
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "AND"
 				},
 				{
-					"Type": "NodeCodeBlockCode",
-					"Data": "path NOT LIKE '/20200923234011-ieuun1p%'\nbox != '20210808180117-czj9bvb'\nid != '20200923234011-ieuun1p'\n"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```"
+					"Type": "NodeText",
+					"Data": " 组合，所有规则都会生效。"
 				}
 			]
 		},
@@ -198,7 +180,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20241001005929-9mim2k7",
-				"updated": "20261024162311"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -210,7 +192,7 @@
 					},
 					"Properties": {
 						"id": "20241001005929-wi0c464",
-						"updated": "20261024162311"
+						"updated": "20261201183337"
 					},
 					"Children": [
 						{
@@ -218,26 +200,57 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20241001005929-l3trb25",
-								"updated": "20261024162311"
+								"updated": "20261201183337"
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "path NOT LIKE '/20200923234011-ieuun1p%'"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：忽略该文档及其子文档中的内容块。"
+									"Data": "隐藏一篇文档及其子文档。把引号中从 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": "path"
+									"TextMarkTextContent": "/"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 使用文档 ID 路径，不包含笔记本 ID；请替换为实际的文档路径前缀"
+									"Data": " 开始、到 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "%"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 之前的部分换成文档的完整 ID 路径。嵌套文档要包含上级文档 ID，路径中不含笔记本 ID"
+								}
+							]
+						},
+						{
+							"ID": "20240119211847-z4gfqvm",
+							"Type": "NodeCodeBlock",
+							"IsFencedCodeBlock": true,
+							"Properties": {
+								"id": "20240119211847-z4gfqvm",
+								"style": "line-height: 23px;",
+								"updated": "20261201183337"
+							},
+							"Children": [
+								{
+									"Type": "NodeCodeBlockFenceOpenMarker",
+									"Data": "```"
+								},
+								{
+									"Type": "NodeCodeBlockFenceInfoMarker"
+								},
+								{
+									"Type": "NodeCodeBlockCode",
+									"Data": "path NOT LIKE '/20200923234011-ieuun1p%'\n"
+								},
+								{
+									"Type": "NodeCodeBlockFenceCloseMarker",
+									"Data": "```"
 								}
 							]
 						}
@@ -252,7 +265,7 @@
 					},
 					"Properties": {
 						"id": "20241001010246-jezhqit",
-						"updated": "20241001011638"
+						"updated": "20261201183337"
 					},
 					"Children": [
 						{
@@ -260,21 +273,38 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20241001010246-wryqxp4",
-								"updated": "20241001011638"
+								"updated": "20261201183337"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "隐藏整个笔记本。把引号里的值换成该笔记本的 ID"
+								}
+							]
+						},
+						{
+							"ID": "20261201183337-fm55na7",
+							"Type": "NodeCodeBlock",
+							"IsFencedCodeBlock": true,
+							"Properties": {
+								"id": "20261201183337-fm55na7",
+								"updated": "20261201183337"
+							},
+							"Children": [
+								{
+									"Type": "NodeCodeBlockFenceOpenMarker",
+									"Data": "```"
 								},
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "box != '20210808180117-czj9bvb'"
+									"Type": "NodeCodeBlockFenceInfoMarker"
 								},
 								{
-									"Type": "NodeText",
-									"Data": "​：忽略 data/20210808180117-czj9bvb 笔记本下的内容块搜索"
+									"Type": "NodeCodeBlockCode",
+									"Data": "box != '20210808180117-czj9bvb'\n"
+								},
+								{
+									"Type": "NodeCodeBlockFenceCloseMarker",
+									"Data": "```"
 								}
 							]
 						}
@@ -289,7 +319,7 @@
 					},
 					"Properties": {
 						"id": "20241001005929-cnkj6yh",
-						"updated": "20241001011736"
+						"updated": "20261201183337"
 					},
 					"Children": [
 						{
@@ -297,21 +327,38 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20241001005929-2etqzdc",
-								"updated": "20241001011736"
+								"updated": "20261201183337"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "只隐藏一个内容块。把引号里的值换成该块的 ID"
+								}
+							]
+						},
+						{
+							"ID": "20261201183337-irdwwbf",
+							"Type": "NodeCodeBlock",
+							"IsFencedCodeBlock": true,
+							"Properties": {
+								"id": "20261201183337-irdwwbf",
+								"updated": "20261201183337"
+							},
+							"Children": [
+								{
+									"Type": "NodeCodeBlockFenceOpenMarker",
+									"Data": "```"
 								},
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "id != '20200923234011-ieuun1p'"
+									"Type": "NodeCodeBlockFenceInfoMarker"
 								},
 								{
-									"Type": "NodeText",
-									"Data": "​：忽略 id 为 20200923234011-ieuun1p 的内容块搜索"
+									"Type": "NodeCodeBlockCode",
+									"Data": "id != '20200923234011-ieuun1p'\n"
+								},
+								{
+									"Type": "NodeCodeBlockFenceCloseMarker",
+									"Data": "```"
 								}
 							]
 						}
@@ -324,12 +371,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240202105344-67d8k4w",
-				"updated": "20240202105344"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "配置文件修改保存后需要等待 30 秒才会生效。"
+					"Data": "保存后等待约 30 秒。比如，只在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "searchignore"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中隐藏了归档笔记本，可以选其中一段独有的文字，先在全局搜索中查一次，再输入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "(("
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 用同样的文字查找引用。全局搜索应隐藏该段落，引用候选中仍能找到它。移除这条规则并保存即可恢复显示。"
 				}
 			]
 		}

@@ -20,9 +20,46 @@ import (
 	"github.com/olahol/melody"
 	"github.com/siyuan-note/dejavu"
 	"github.com/siyuan-note/dejavu/entity"
+	"github.com/siyuan-note/eventbus"
 	"github.com/siyuan-note/siyuan/kernel/apicontract"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
+
+func TestSyncCheckoutRepoEventsReplaceCompletedFileProgress(t *testing.T) {
+	task := prepareSyncCheckoutStateTest(t)
+	task.repo = &dejavu.Repo{}
+	task.phase = "applying"
+	task.progress = dejavu.CheckoutProgress{Path: "last.sy", Written: 100, Size: 100}
+	task.sentProgress = task.progress
+	util.Langs["en"][159] = "Indexing snapshot files %v/%v"
+	util.Langs["en"][169] = "Uploading files %v/%v"
+	ctx := repoProgressContext(task.repo, map[string]any{eventbus.CtxPushMsg: eventbus.CtxPushMsgToNone})
+	other := repoProgressContext(&dejavu.Repo{}, map[string]any{})
+	eventbus.Publish(eventbus.EvtIndexBeforeGetLatestFiles, other, 4)
+	if state := GetSyncCheckout("", "").Task; state.Current != 100 {
+		t.Fatalf("unrelated repository replaced the current file: %+v", state)
+	}
+	previous := task.revision
+	eventbus.Publish(eventbus.EvtIndexBeforeGetLatestFiles, ctx, 4)
+	task.push()
+	state := GetSyncCheckout("", "").Task
+	if state.Current != 0 || state.Total != 0 || state.Revision <= previous || state.Message != "Indexing snapshot files 0/4" {
+		t.Fatalf("snapshot indexing retained stale file progress: %+v", state)
+	}
+	task.completeApply()
+	backgroundRevision := task.revision
+	eventbus.Publish(eventbus.EvtCloudBeforeUploadFiles, ctx, 20)
+	eventbus.Publish(eventbus.EvtCloudBeforeUploadFile, ctx, 8, 20)
+	task.push()
+	if state = GetSyncCheckout("", "").Task; state.Message != "Uploading files 8/20" || state.Total != 0 || state.Revision != backgroundRevision {
+		t.Fatalf("background upload lost its stage or restarted the editor refresh: %+v", state)
+	}
+	task.beginIndexing()
+	eventbus.Publish(eventbus.EvtCloudBeforeUploadFiles, ctx, 1)
+	if state = GetSyncCheckout("", "").Task; state.Message != Conf.Language(436) {
+		t.Fatalf("repository progress replaced document index recovery: %+v", state)
+	}
+}
 
 func TestSyncCheckoutIndexProgressSurvivesPeriodicPush(t *testing.T) {
 	task := prepareSyncCheckoutStateTest(t)
@@ -88,6 +125,29 @@ func TestSyncCheckoutPreparationCanCancelWhileLoading(t *testing.T) {
 	})
 }
 
+func TestSyncCheckoutTimeoutIdentifiesOnlyUnconfirmedWindows(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		task := prepareSyncCheckoutStateTest(t)
+		util.Langs["en"][479] = "Window confirmation timed out"
+		for _, id := range []string{"responded", "sleeping"} {
+			addBootSyncSession(t, id).Set("uiReady", true)
+		}
+		done := make(chan error, 1)
+		go func() { done <- task.prepareApply() }()
+		synctest.Wait()
+		token := GetSyncCheckout("boot-sync-test", "responded").Task.Token
+		if !ConfirmSyncCheckout(task.id, token, true) {
+			t.Fatal("ready window could not confirm")
+		}
+		err := <-done
+		if !errors.Is(err, errSyncCheckoutTimeout) || errors.Is(err, dejavu.ErrIndexFileChanged) ||
+			strings.Contains(err.Error(), "responded") || !strings.Contains(err.Error(), `id="sleeping"`) ||
+			!strings.Contains(formatRepoErrorMsg(err), "Window confirmation timed out") || task.releaseWrites != nil {
+			t.Fatalf("unexpected timeout or write admission: %v", err)
+		}
+	})
+}
+
 func TestSyncCheckoutPreparationRejectsReplacedConnection(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		task := prepareSyncCheckoutStateTest(t)
@@ -105,7 +165,7 @@ func TestSyncCheckoutPreparationRejectsReplacedConnection(t *testing.T) {
 		if !ConfirmSyncCheckout(task.id, state.Token, true) {
 			t.Fatal("pending confirmation was unexpectedly rejected")
 		}
-		if err := <-done; !errors.Is(err, dejavu.ErrIndexFileChanged) || task.releaseWrites != nil {
+		if err := <-done; !errors.Is(err, errSyncCheckoutBusy) || task.releaseWrites != nil {
 			t.Fatalf("the previous connection's confirmation bypassed the replacement window: %v", err)
 		}
 	})
@@ -145,6 +205,10 @@ func TestSyncCheckoutSnapshotKeepsMovedDocumentsAsUpserts(t *testing.T) {
 	checkout.upserts[newPath] = &entity.File{Path: newPath}
 	checkout.removes[oldPath] = &entity.File{Path: oldPath}
 	checkout.refreshedRoots = map[string]bool{rootID: false}
+	progress := checkout.snapshotLocked(false)
+	if len(progress.UpsertRootIDs)+len(progress.RemoveRootIDs) != 0 {
+		t.Fatalf("progress carried document lists: %+v", progress)
+	}
 	for _, phase := range []string{"applying", "background", "done"} {
 		checkout.phase = phase
 		state := GetSyncCheckout("", "").Task
@@ -264,7 +328,7 @@ func TestSyncCheckoutPreparationRejectsUnsavedWindowAndCancellation(t *testing.T
 			done := make(chan error, 1)
 			go func() { done <- task.prepareApply() }()
 			state := readSyncCheckoutState(t, connection)
-			want := dejavu.ErrIndexFileChanged
+			want := errSyncCheckoutUnsaved
 			if cancel {
 				CancelSyncCheckout(task.id)
 				want = context.Canceled

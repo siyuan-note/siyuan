@@ -3,7 +3,8 @@ import {Constants} from "../../constants";
 const pendingReloads = new WeakMap<HTMLElement, () => void>();
 
 export const preserveReloadScroll = (protyle: Pick<IProtyle, "block" | "contentElement" | "wysiwyg" | "scroll">,
-                                     scrollTop: number) => {
+                                     initialScrollTop: number) => {
+    let scrollTop = initialScrollTop;
     const content = protyle.contentElement;
     const wysiwyg = protyle.wysiwyg.element;
     pendingReloads.get(content)?.();
@@ -60,6 +61,9 @@ export const preserveReloadScroll = (protyle: Pick<IProtyle, "block" | "contentE
 
     return {
         isValid,
+        setScrollTop(top: number) {
+            scrollTop = top;
+        },
         beforeAVRender() {
             wysiwyg.querySelectorAll<HTMLElement>(".av[data-node-id]").forEach(element => {
                 const saved = databases.find(item => item.id === element.dataset.nodeId &&

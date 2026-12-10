@@ -6,6 +6,7 @@ package model
 
 import (
 	"bytes"
+	"context"
 	"encoding/base64"
 	"encoding/json"
 	"errors"
@@ -17,6 +18,7 @@ import (
 	"image/png"
 	"io/fs"
 	"maps"
+	"net/url"
 	"os"
 	"path"
 	"path/filepath"
@@ -24,6 +26,7 @@ import (
 	"runtime/debug"
 	"sort"
 	"strings"
+	"time"
 
 	"github.com/88250/gulu"
 	"github.com/88250/lute"
@@ -33,6 +36,7 @@ import (
 	"github.com/88250/lute/parse"
 	"github.com/88250/lute/render"
 	util2 "github.com/88250/lute/util"
+	"github.com/siyuan-note/dejavu"
 	"github.com/siyuan-note/filelock"
 	"github.com/siyuan-note/logging"
 	"github.com/siyuan-note/riff"
@@ -40,6 +44,7 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/cache"
 	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/filesys"
+	flashcardv2 "github.com/siyuan-note/siyuan/kernel/flashcard"
 	"github.com/siyuan-note/siyuan/kernel/sql"
 	"github.com/siyuan-note/siyuan/kernel/task"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
@@ -930,34 +935,15 @@ func importSY0(zipPath, boxID, toPath string, createNotebook, autoDetect bool, s
 		}
 	}
 
-	// 普通笔记本将关联的闪卡数据合并到默认卡包 data/storage/riff/20230218211946-2kw8jgx 中
+	// Resolve archive cards before copying the documents; install them after the new blocks are indexed.
+	var importedFlashcardIDs []string
 	storageRiffDir := filepath.Join(storage, "riff")
 	if gulu.File.IsExist(storageRiffDir) {
-		deckToImport, loadErr := riff.LoadDeck(storageRiffDir, builtinDeckID, confFlashcardReadSnapshot.RequestRetention, confFlashcardReadSnapshot.MaximumInterval, confFlashcardReadSnapshot.Weights)
-		if nil != loadErr {
-			logging.LogErrorf("load deck [%s] failed: %s", name, loadErr)
-		} else {
-			deck := Decks[builtinDeckID]
-			if nil == deck {
-				var createErr error
-				deck, createErr = createDeck0("Built-in Deck", builtinDeckID)
-				if nil == createErr {
-					Decks[deck.ID] = deck
-				}
-			}
-
-			bIDs := deckToImport.GetBlockIDs()
-			cards := deckToImport.GetCardsByBlockIDs(bIDs)
-			for _, card := range cards {
-				deck.AddCard(ast.NewNodeID(), blockIDs[card.BlockID()])
-			}
-
-			if 0 < len(cards) {
-				if saveErr := deck.Save(); nil != saveErr {
-					logging.LogErrorf("save deck [%s] failed: %s", name, saveErr)
-				}
-			}
+		deck, loadErr := riff.LoadDeck(storageRiffDir, builtinDeckID, confFlashcardReadSnapshot.RequestRetention, confFlashcardReadSnapshot.MaximumInterval, confFlashcardReadSnapshot.Weights)
+		if loadErr != nil {
+			return createdBoxID, fmt.Errorf("load imported flashcards: %w", loadErr)
 		}
+		importedFlashcardIDs = remapImportedFlashcardBlocks(deck.GetBlockIDs(), blockIDs)
 	}
 
 	// storage 文件夹已在上方处理，所以这里删除源 storage 文件夹，避免后面被拷贝到导入目录下 targetDir
@@ -1198,6 +1184,12 @@ func importSY0(zipPath, boxID, toPath string, createNotebook, autoDetect bool, s
 		sql.IndexTreeQueue(tree)
 		util.PushEndlessProgress(Conf.language(73) + " " + fmt.Sprintf(Conf.language(70), treenode.ReadDocumentTitle(tree.Root).Text))
 	}
+	if len(importedFlashcardIDs) > 0 {
+		if cardErr := installImportedSYFlashcards(context.Background(), boxID, importedFlashcardIDs); cardErr != nil {
+			return createdBoxID, fmt.Errorf("documents copied, but imported flashcards could not be saved: %w", cardErr)
+		}
+	}
+
 	if sortErr = applyImportedSYSort(boxID, baseTargetPath, importedSortDocs, sourceSortIDs); nil != sortErr {
 		logging.LogErrorf("apply imported document sort failed: %s", sortErr)
 	}
@@ -1211,8 +1203,64 @@ func importSY0(zipPath, boxID, toPath string, createNotebook, autoDetect bool, s
 	return
 }
 
+func remapImportedFlashcardBlocks(oldIDs []string, blockIDs map[string]string) []string {
+	seen := map[string]bool{}
+	ret := make([]string, 0, len(oldIDs))
+	for _, oldID := range oldIDs {
+		if id := blockIDs[oldID]; id != "" && !seen[id] {
+			seen[id] = true
+			ret = append(ret, id)
+		}
+	}
+	return ret
+}
+
+func installImportedSYFlashcards(ctx context.Context, boxID string, blockIDs []string) error {
+	if IsEncryptedBox(boxID) {
+		return errors.New("flashcards cannot be imported into an encrypted notebook")
+	}
+	for _, blockID := range blockIDs {
+		if treenode.GetBlockTreeInExactBox(blockID, boxID) == nil {
+			return fmt.Errorf("imported flashcard block [%s] is missing", blockID)
+		}
+	}
+	status, err := GetFlashcardV2MigrationStatus(ctx)
+	if err != nil {
+		return err
+	}
+	if status.State == flashcardv2.MigrationStateActive {
+		store, err := requireFlashcardV2Store(ctx, true)
+		if err != nil {
+			return err
+		}
+		_, err = store.CreateQuickSources(ctx, flashcardv2.QuickSourceRequest{
+			OperationID: flashcardv2.NewID(), BlockIDs: blockIDs, CreatedAt: time.Now().UnixMilli(),
+			BlockMetadata: flashcardV2CreationMetadata(blockIDs),
+		})
+		return err
+	}
+	// Preserve the original format for workspaces whose legacy migration has not activated.
+	deckLock.Lock()
+	defer deckLock.Unlock()
+	deck := Decks[builtinDeckID]
+	if deck == nil {
+		deck, err = createDeck0("Built-in Deck", builtinDeckID)
+		if err != nil {
+			return err
+		}
+		Decks[builtinDeckID] = deck
+	}
+	for _, blockID := range blockIDs {
+		deck.AddCard(ast.NewNodeID(), blockID)
+	}
+	if err = deck.Save(); err != nil {
+		return err
+	}
+	IncSyncIfNeeded(filepath.Join(getRiffDir(), builtinDeckID+".deck"), filepath.Join(getRiffDir(), builtinDeckID+".cards"))
+	return nil
+}
+
 // importSYAssets 将包内资源写入目标存储，并建立包内路径到目标路径的精确映射。
-// 普通笔记本也保留恒等映射，用于清除旧版加密笔记本导出包中残留的 box 查询参数。
 func importSYAssets(unzipRootPath, boxID string) (assetPathMap map[string]string, err error) {
 	assetPathMap = map[string]string{}
 	var assetsDirs []string
@@ -1287,27 +1335,50 @@ func importSYAssets(unzipRootPath, boxID string) (assetPathMap map[string]string
 		return assetPathMap, nil
 	}
 
-	dataAssets := filepath.Join(util.DataDir, "assets")
+	if len(assetsDirs) == 0 {
+		return assetPathMap, nil
+	}
+	destination := filepath.Join(util.DataDir, "assets")
+	if err = os.MkdirAll(destination, 0755); err != nil {
+		return nil, err
+	}
+	root, err := os.OpenRoot(destination)
+	if err != nil {
+		return nil, err
+	}
+	defer root.Close()
 	for _, assetsDir := range assetsDirs {
-		if err = filelock.Walk(assetsDir, func(currentPath string, d fs.DirEntry, walkErr error) error {
+		if err = filepath.WalkDir(assetsDir, func(currentPath string, d fs.DirEntry, walkErr error) error {
 			if walkErr != nil {
 				return walkErr
-			}
-			if d == nil || d.IsDir() || strings.HasSuffix(strings.ToLower(d.Name()), ".sya") {
-				return nil
 			}
 			relPath, relErr := filepath.Rel(assetsDir, currentPath)
 			if relErr != nil {
 				return relErr
 			}
-			assetPath := canonicalAssetReferencePath(path.Join("assets", filepath.ToSlash(relPath)))
-			assetPathMap[assetPath] = assetPath
+			if d.IsDir() {
+				return root.MkdirAll(relPath, 0755)
+			}
+			if !d.Type().IsRegular() {
+				return fmt.Errorf("import non-regular asset [%s]: %w", relPath, fs.ErrInvalid)
+			}
+			if strings.HasSuffix(relPath, ".sya") {
+				if assetInfo, statErr := os.Lstat(strings.TrimSuffix(currentPath, ".sya")); statErr == nil && assetInfo.Mode().IsRegular() {
+					return nil
+				}
+			}
+			targetPath, installErr := installImportedAsset(root, currentPath, relPath)
+			if installErr != nil {
+				return installErr
+			}
+			sourcePath := path.Join("assets", filepath.ToSlash(relPath))
+			targetReference := path.Join("assets", filepath.ToSlash(targetPath))
+			if targetReference != sourcePath {
+				targetReference = (&url.URL{Path: targetReference}).EscapedPath()
+			}
+			assetPathMap[sourcePath] = targetReference
 			return nil
 		}); err != nil {
-			return nil, err
-		}
-		if err = util.CopyUserFile(assetsDir, dataAssets); err != nil {
-			logging.LogErrorf("copy assets from [%s] to [%s] failed: %s", assetsDir, dataAssets, err)
 			return nil, err
 		}
 		if removeErr := os.RemoveAll(assetsDir); removeErr != nil {
@@ -1363,6 +1434,96 @@ func validateImportedNotebookIdentities(tmpDataPath string) ([]string, error) {
 	return encryptedBoxIDs, nil
 }
 
+// 旧版导入仅在没有本机恢复依赖且同时导入加密笔记本时安装全局密钥备份。
+func filterLegacyDataImportCrypto(source string, importsEncrypted bool) (restore bool, err error) {
+	backupName := filepath.Base(dataCryptoBackupPath())
+	migrationName := filepath.Base(masterPasswordMigrationPath())
+	entries, err := os.ReadDir(source)
+	if err != nil {
+		return false, err
+	}
+	for _, entry := range entries {
+		if !strings.EqualFold(entry.Name(), ".siyuan") {
+			continue
+		}
+		metadata := filepath.Join(source, entry.Name())
+		files, err := os.ReadDir(metadata)
+		if err != nil {
+			return false, err
+		}
+		for _, file := range files {
+			if !strings.EqualFold(file.Name(), backupName) && !strings.EqualFold(file.Name(), migrationName) {
+				continue
+			}
+			if !file.Type().IsRegular() {
+				return false, errors.New(Conf.Language(198))
+			}
+			if importsEncrypted && entry.Name() == ".siyuan" && file.Name() == backupName {
+				restore, err = legacyDataImportCanRestoreCrypto()
+				if err != nil {
+					return false, err
+				}
+				if restore {
+					continue
+				}
+			}
+			if err = os.Remove(filepath.Join(metadata, file.Name())); err != nil {
+				return false, err
+			}
+		}
+	}
+	return restore, nil
+}
+
+func legacyDataImportCanRestoreCrypto() (bool, error) {
+	if NotebookCryptoLifecycleState(false) != NotebookCryptoStateDisabled {
+		return false, nil
+	}
+	boxes, err := listAllEncryptedBoxIDs()
+	if err != nil || len(boxes) != 0 {
+		return false, err
+	}
+	history, err := scanEncryptedNotebookHistory()
+	return err == nil && !history, err
+}
+
+func copyLegacyDataImport(source string) error {
+	notebookCryptoMu.Lock()
+	defer notebookCryptoMu.Unlock()
+	importedEncryptedBoxIDs, err := validateImportedNotebookIdentities(source)
+	if err != nil {
+		return err
+	}
+	restore, err := filterLegacyDataImportCrypto(source, len(importedEncryptedBoxIDs) > 0)
+	if err != nil {
+		return err
+	}
+	if err = RevokeAllTemplateHTTPPermissions(); err != nil {
+		return err
+	}
+	var paths []string
+	if err = archiveWalk(source, func(name, _ string) error {
+		paths = append(paths, name)
+		return nil
+	}); err != nil {
+		return err
+	}
+	if err = dejavu.ForgetFileObservations(util.RepoDir, paths); err != nil {
+		return err
+	}
+	if err = util.CopyUserFile(source, util.DataDir); err != nil {
+		logging.LogErrorf("copy data dir from [%s] to [%s] failed: %s", source, util.DataDir, err)
+		return errors.New("copy data failed")
+	}
+	for _, boxID := range importedEncryptedBoxIDs {
+		forgetRuntimeNormalBox(boxID)
+	}
+	if restore {
+		restoreNotebookCryptoConfigFromBackupLocked()
+	}
+	return nil
+}
+
 func ImportData(zipPath string) (err error) {
 	finishDocTreeChange := cache.BeginDocTreeMutation("")
 	defer finishDocTreeChange()
@@ -1373,15 +1534,14 @@ func ImportData(zipPath string) (err error) {
 	defer unlockSync()
 
 	logging.LogInfof("import data from [%s]", zipPath)
-	baseName := filepath.Base(zipPath)
-	ext := filepath.Ext(baseName)
-	baseName = strings.TrimSuffix(baseName, ext)
-	unzipPath := filepath.Join(filepath.Dir(zipPath), baseName)
-	err = gulu.Zip.Unzip(zipPath, unzipPath)
+	unzipPath, err := os.MkdirTemp(filepath.Dir(zipPath), "data-import-")
 	if err != nil {
-		return
+		return err
 	}
 	defer os.RemoveAll(unzipPath)
+	if err = gulu.Zip.Unzip(zipPath, unzipPath); err != nil {
+		return err
+	}
 
 	files, err := filepath.Glob(filepath.Join(unzipPath, "*/*.sy"))
 	if err != nil {
@@ -1420,25 +1580,9 @@ func ImportData(zipPath string) (err error) {
 		}
 		return nil
 	})
-	importedEncryptedBoxIDs, err := validateImportedNotebookIdentities(tmpDataPath)
-	if err != nil {
+	if err = copyLegacyDataImport(tmpDataPath); err != nil {
 		return err
 	}
-	if err = RevokeAllTemplateHTTPPermissions(); err != nil {
-		return
-	}
-	if err = util.CopyUserFile(tmpDataPath, util.DataDir); err != nil {
-		logging.LogErrorf("copy data dir from [%s] to [%s] failed: %s", tmpDataPath, util.DataDir, err)
-		err = errors.New("copy data failed")
-		return
-	}
-	for _, boxID := range importedEncryptedBoxIDs {
-		forgetRuntimeNormalBox(boxID)
-	}
-
-	// 导入的 Data.zip 可能含加密笔记本备份文件：若本机未启用，自动把配置装回 conf.json，
-	// 让用户输主密码即可解锁导入的加密笔记本（不需主密码，仅装回 salt/verifier 配置）。
-	restoreNotebookCryptoConfigFromBackup()
 
 	logging.LogInfof("import data from [%s] done", zipPath)
 	IncSync()
@@ -1516,8 +1660,20 @@ func importFromLocalPath(boxID, localPath string, toPath string, skipRoot bool) 
 		return
 	}
 
+	localPath = filepath.Clean(localPath)
+	importFolder := gulu.File.IsDir(localPath)
+	sourceDir := filepath.Dir(localPath)
+	if importFolder {
+		sourceDir = localPath
+	}
+	source, err := os.OpenRoot(sourceDir)
+	if err != nil {
+		return err
+	}
+	defer source.Close()
+
 	spool := &markdownImportSpool{searchLinks: map[string]string{}}
-	if gulu.File.IsDir(localPath) {
+	if importFolder {
 		spool, err = newMarkdownImportSpool()
 		if err != nil {
 			return err
@@ -1542,18 +1698,20 @@ func importFromLocalPath(boxID, localPath string, toPath string, skipRoot bool) 
 	idPaths := map[string]string{}
 	moveIDs := map[string]string{}
 	assetsDone := map[string]string{}
-	if gulu.File.IsDir(localPath) { // 导入文件夹
+	if importFolder {
+		sourceFS := source.FS()
 		targetPaths := map[string]string{}
 		count := 0
 		// md 转换 sy
-		if err = filelock.Walk(localPath, func(currentPath string, d fs.DirEntry, err error) error {
+		if err = fs.WalkDir(sourceFS, ".", func(name string, d fs.DirEntry, err error) error {
 			if err != nil {
 				return err
 			}
-			if d == nil {
+			currentPath := filepath.Join(localPath, filepath.FromSlash(name))
+			if !d.IsDir() && !d.Type().IsRegular() {
 				return nil
 			}
-			if strings.HasPrefix(d.Name(), ".") {
+			if strings.HasPrefix(filepath.Base(currentPath), ".") {
 				if d.IsDir() {
 					return filepath.SkipDir
 				}
@@ -1568,7 +1726,7 @@ func importFromLocalPath(boxID, localPath string, toPath string, skipRoot bool) 
 				if "" == existName {
 					baseName := filepath.Base(currentPath)
 					baseName = util.FilterUploadFileName(baseName)
-					data, readErr := os.ReadFile(currentPath)
+					data, readErr := readMarkdownImportFile(source, currentPath)
 					if readErr != nil {
 						logging.LogErrorf("read asset [%s] failed: %s", currentPath, readErr)
 						return nil
@@ -1585,7 +1743,7 @@ func importFromLocalPath(boxID, localPath string, toPath string, skipRoot bool) 
 
 			var tree *parse.Tree
 			var ext string
-			title := d.Name()
+			title := filepath.Base(currentPath)
 			if !d.IsDir() {
 				ext = util.Ext(d.Name())
 				title = strings.TrimSuffix(d.Name(), ext)
@@ -1622,21 +1780,23 @@ func importFromLocalPath(boxID, localPath string, toPath string, skipRoot bool) 
 			}
 
 			if d.IsDir() {
-				if "assets" == d.Name() {
+				if title == "assets" {
 					// 如果是 assets 文件夹则跳过，里面的 Markdown 文件算作资源文件 https://github.com/siyuan-note/siyuan/issues/13817
 					return nil
 				}
 
-				if subMdFiles := util.GetFilePathsByExts(currentPath, []string{".md", ".markdown"}); 1 > len(subMdFiles) {
+				if !markdownImportHasDocuments(sourceFS, name) {
 					// 如果该文件夹中不包含 Markdown 文件则不处理 https://github.com/siyuan-note/siyuan/issues/11567
 					return nil
 				}
 
 				// 如果当前文件夹路径下包含同名的 Markdown 文件，则不创建空文档 https://github.com/siyuan-note/siyuan/issues/13149
-				for _, extension := range []string{".md", ".markdown"} {
-					if gulu.File.IsExist(currentPath + extension) {
-						targetPaths[curRelPath+extension] = targetPath
-						return nil
+				if name != "." {
+					for _, extension := range []string{".md", ".markdown"} {
+						if info, err := source.Lstat(filepath.FromSlash(name) + extension); err == nil && info.Mode().IsRegular() {
+							targetPaths[curRelPath+extension] = targetPath
+							return nil
+						}
 					}
 				}
 
@@ -1651,8 +1811,8 @@ func importFromLocalPath(boxID, localPath string, toPath string, skipRoot bool) 
 				return nil
 			}
 
-			data, readErr := os.ReadFile(currentPath)
-			if nil != readErr {
+			data, readErr := readMarkdownImportFile(source, currentPath)
+			if readErr != nil {
 				return readErr
 			}
 
@@ -1731,10 +1891,6 @@ func importFromLocalPath(boxID, localPath string, toPath string, skipRoot bool) 
 					return ast.WalkContinue
 				}
 
-				if !gulu.File.IsExist(absolutePath) {
-					return ast.WalkContinue
-				}
-
 				if strings.HasSuffix(absolutePath, ".md") || strings.HasSuffix(absolutePath, ".markdown") {
 					if !strings.Contains(filepath.ToSlash(absolutePath), "/assets/") {
 						// 链接 .md 文件的情况下只有路径中包含 assets 才算作资源文件，其他情况算作文档链接，后续在 convertMdHyperlinks2WikiLinks 中处理
@@ -1747,9 +1903,11 @@ func importFromLocalPath(boxID, localPath string, toPath string, skipRoot bool) 
 				var name string
 				if "" == existName {
 					baseName := filepath.Base(absolutePath)
-					data, readErr := util.ReadUserFile(absolutePath)
+					data, readErr := readMarkdownImportFile(source, absolutePath)
 					if readErr != nil {
-						logging.LogErrorf("read asset [%s] failed: %s", absolutePath, readErr)
+						if !os.IsNotExist(readErr) {
+							logging.LogErrorf("read asset [%s] failed: %s", absolutePath, readErr)
+						}
 						return ast.WalkContinue
 					}
 					name, err = storeAssetForBox(boxID, assetDirPath, util.FilterUploadFileName(baseName), data)
@@ -1776,7 +1934,7 @@ func importFromLocalPath(boxID, localPath string, toPath string, skipRoot bool) 
 				}
 				return ast.WalkContinue
 			})
-			rewriteMarkdownHTMLImageAssets(tree, currentDir, boxID, assetDirPath, assetsDone)
+			rewriteMarkdownHTMLImageAssets(tree, source, currentDir, boxID, assetDirPath, assetsDone)
 
 			reassignIDUpdated(tree, id, updated)
 			if err := stageTree(tree, externalPath); err != nil {
@@ -1877,17 +2035,15 @@ func importFromLocalPath(boxID, localPath string, toPath string, skipRoot bool) 
 				return ast.WalkContinue
 			}
 
-			if !gulu.File.IsExist(absolutePath) {
-				return ast.WalkContinue
-			}
-
 			existName := assetsDone[absolutePath]
 			var name string
 			if "" == existName {
 				baseName := filepath.Base(absolutePath)
-				data, readErr := util.ReadUserFile(absolutePath)
+				data, readErr := readMarkdownImportFile(source, absolutePath)
 				if readErr != nil {
-					logging.LogErrorf("read asset [%s] failed: %s", absolutePath, readErr)
+					if !os.IsNotExist(readErr) {
+						logging.LogErrorf("read asset [%s] failed: %s", absolutePath, readErr)
+					}
 					return ast.WalkContinue
 				}
 				name, err = storeAssetForBox(boxID, assetDirPath, util.FilterUploadFileName(baseName), data)
@@ -1914,7 +2070,7 @@ func importFromLocalPath(boxID, localPath string, toPath string, skipRoot bool) 
 			}
 			return ast.WalkContinue
 		})
-		rewriteMarkdownHTMLImageAssets(tree, localPathParentDir, boxID, assetDirPath, assetsDone)
+		rewriteMarkdownHTMLImageAssets(tree, source, localPathParentDir, boxID, assetDirPath, assetsDone)
 
 		reassignIDUpdated(tree, id, updated)
 		// 兜底校验：禁止跨加密边界块引（导入的 Markdown 可能含跨边界引用）
@@ -2097,6 +2253,10 @@ func processBase64Img(n *ast.Node, dest string, assetDirPath, boxID string) {
 	}
 	typ = strings.ToLower(typ)
 	str := strings.TrimSpace(dest[sep+8:])
+	if len(str) > base64.StdEncoding.EncodedLen(documentImageMaxBytes) {
+		logging.LogWarnf("base64 image exceeds import size limit")
+		return
+	}
 	str = importEncodedNewlinePattern.ReplaceAllString(str, "\n")
 	var decodeErr error
 	unbased, decodeErr := base64.StdEncoding.DecodeString(str)
@@ -2107,7 +2267,7 @@ func processBase64Img(n *ast.Node, dest string, assetDirPath, boxID string) {
 	data := unbased
 	ext := ".svg"
 	if "image/svg+xml" != typ {
-		data, ext, decodeErr = normalizeBase64RasterImage(unbased)
+		data, ext, decodeErr = normalizeBase64RasterImage(unbased, documentImageMaxPixels)
 		if nil != decodeErr {
 			headerLen := min(len(unbased), 16)
 			logging.LogErrorf("decode base64 image failed: declared type [%s], data length [%d], header [%x]: %s",
@@ -2135,7 +2295,14 @@ func processBase64Img(n *ast.Node, dest string, assetDirPath, boxID string) {
 	n.Tokens = []byte(assetURL)
 }
 
-func normalizeBase64RasterImage(data []byte) (normalized []byte, ext string, err error) {
+func normalizeBase64RasterImage(data []byte, maxPixels int) (normalized []byte, ext string, err error) {
+	config, _, err := image.DecodeConfig(bytes.NewReader(data))
+	if err != nil {
+		return nil, "", err
+	}
+	if config.Width < 1 || config.Height < 1 || config.Width > maxPixels/config.Height {
+		return nil, "", errors.New("image exceeds import pixel limit")
+	}
 	img, format, err := image.Decode(bytes.NewReader(data))
 	if nil != err {
 		return nil, "", err

@@ -6,7 +6,7 @@
 		"id": "20210127202655-2334vvv",
 		"title": "PDF 标注",
 		"type": "doc",
-		"updated": "20261027103930"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614112525-7f8cngf",
-				"updated": "20261027103930"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -29,26 +29,162 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614112525-y03qfjw",
-				"updated": "20260614112525"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源支持 PDF 文件预览和标注，可在 PDF 中对文字或区域进行标记，并将标注引用复制到文档中，实现文献阅读与笔记写作的双向联动。"
+					"Data": "阅读 PDF 时，可以标出一句话或框选一张图，把标注引用放进读书笔记。以后点击笔记里的引用，就能回到 PDF 中的标注位置。"
 				}
 			]
 		},
 		{
-			"ID": "20261027103930-yptymdx",
-			"Type": "NodeParagraph",
+			"ID": "20261201183337-0hthtyw",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20261027103930-yptymdx",
-				"updated": "20261027103930"
+				"id": "20261201183337-0hthtyw",
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在多个查看器中打开同一 PDF 时，对不同标注的修改会在保存时合并。如果同一条标注已被其他查看器修改或删除，过期保存会被拒绝，并提示重新打开 PDF。请先检查并复制需要保留的未保存修改，再重新打开 PDF 加载最新标注后继续编辑。"
+					"Data": "把 PDF 中的一句话引用到笔记"
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-p9ikn6p",
+			"Type": "NodeList",
+			"ListData": {
+				"Typ": 1,
+				"Delimiter": 46,
+				"Start": 1
+			},
+			"Properties": {
+				"id": "20261201183337-p9ikn6p",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"ID": "20261201183337-izjh7tx",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Num": 1,
+						"Marker": "MS4="
+					},
+					"Properties": {
+						"id": "20261201183337-izjh7tx",
+						"updated": "20261201183337"
+					},
+					"Children": [
+						{
+							"ID": "20261201183337-6c0qx23",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201183337-6c0qx23",
+								"updated": "20261201183337"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "在思源文档中打开已插入的 PDF"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261201183337-m77whps",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Num": 2,
+						"Marker": "Mi4="
+					},
+					"Properties": {
+						"id": "20261201183337-m77whps",
+						"updated": "20261201183337"
+					},
+					"Children": [
+						{
+							"ID": "20261201183337-t730d9p",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201183337-t730d9p",
+								"updated": "20261201183337"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "选中一句话，在弹出的工具栏中点一种颜色。思源会高亮这句话，并自动复制标注引用"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261201183337-z2r2tnz",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Num": 3,
+						"Marker": "My4="
+					},
+					"Properties": {
+						"id": "20261201183337-z2r2tnz",
+						"updated": "20261201183337"
+					},
+					"Children": [
+						{
+							"ID": "20261201183337-q9xp5bs",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201183337-q9xp5bs",
+								"updated": "20261201183337"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "切换到自己的读书笔记，在要放引文的位置粘贴"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261201183337-wosfd0p",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Num": 4,
+						"Marker": "NC4="
+					},
+					"Properties": {
+						"id": "20261201183337-wosfd0p",
+						"updated": "20261201183337"
+					},
+					"Children": [
+						{
+							"ID": "20261201183337-jdg61p5",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201183337-jdg61p5",
+								"updated": "20261201183337"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "点击刚粘贴的引用，确认 PDF 跳回原句并高亮该处"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -58,7 +194,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614112525-phcs46z",
-				"updated": "20260614112525"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -143,7 +279,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614112525-fpf9pcz",
-				"updated": "20260614112525"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -157,12 +293,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614112525-yggq0m6",
-				"updated": "20260614112525"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 PDF 预览中可对文本或区域进行标注，并将标注引用复制到文档中，实现文献阅读与笔记写作的联动。"
+					"Data": "可以选中文字做高亮。PDF 里有图表、扫描页或其他无法选取的文字时，可以改用区域标注。"
 				}
 			]
 		},
@@ -492,7 +628,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614112525-5et45pu",
-				"updated": "20260614112550"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -645,6 +781,35 @@
 				{
 					"Type": "NodeText",
 					"Data": "文档中的标注引用锚文本支持编辑，可右键修改显示文本或转换为纯文本。"
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-jwxbo0r",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261201183337-jwxbo0r",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "提示重新打开 PDF 怎么办？"
+				}
+			]
+		},
+		{
+			"ID": "20261027103930-yptymdx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261027103930-yptymdx",
+				"updated": "20261027103930"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在多个查看器中打开同一 PDF 时，对不同标注的修改会在保存时合并。如果同一条标注已被其他查看器修改或删除，过期保存会被拒绝，并提示重新打开 PDF。请先检查并复制需要保留的未保存修改，再重新打开 PDF 加载最新标注后继续编辑。"
 				}
 			]
 		},

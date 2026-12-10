@@ -71,6 +71,12 @@ type OpenAIImageAdapter struct {
 
 func ChatGPT(msg string, contextMsgs []string, c *AIClient, apiBaseURL, protocol, model string, maxTokens int,
 	temperature float64, timeout int) (ret string, stop bool, err error) {
+	return ChatGPTWithContext(context.Background(), msg, contextMsgs, c, apiBaseURL, protocol, model, maxTokens, temperature, timeout)
+}
+
+// ChatGPTWithContext 沿用旧 ChatGPT 请求格式，也允许调用方在请求结束时取消生成。
+func ChatGPTWithContext(ctx context.Context, msg string, contextMsgs []string, c *AIClient, apiBaseURL, protocol, model string,
+	maxTokens int, temperature float64, timeout int) (ret string, stop bool, err error) {
 	var reqMsgs []openai.ChatCompletionMessage
 
 	for _, ctxMsg := range contextMsgs {
@@ -102,14 +108,15 @@ func ChatGPT(msg string, contextMsgs []string, c *AIClient, apiBaseURL, protocol
 		Temperature:         float32(temperature),
 		Messages:            reqMsgs,
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), time.Duration(timeout)*time.Second)
+	ctx, cancel := context.WithTimeout(ctx, time.Duration(timeout)*time.Second)
 	defer cancel()
 	ctx = ContextWithOpenAIResponsesBaseURL(ctx, apiBaseURL)
 	ctx = ContextWithOpenAIChatTemperature(ctx, req.Temperature)
 	resp, err := CreateOpenAICompletion(ctx, c, protocol, req, nil)
 	if err != nil {
-		PushErrMsg("Requesting failed, please check kernel log for more details", 3000)
-		logging.LogErrorf("create chat completion failed: %s", err)
+		if !c.IsManaged() {
+			logging.LogErrorf("create chat completion failed: %s", err)
+		}
 		stop = true
 		return
 	}
@@ -778,6 +785,15 @@ func TestRerankModel(options RerankOptions) (matched bool, err error) {
 
 // PrepareModelImage 校验并按需缩放图片，尽量保留多模态模型支持的原始格式和图片质量。
 func PrepareModelImage(data []byte, maxBytes, maxPixels, maxEdge int) (PreparedImage, error) {
+	return prepareModelImage(data, maxBytes, maxPixels, maxEdge, true)
+}
+
+// PrepareModelImageWithoutWebP 保留其他模型输入格式，使用 PNG 或 JPEG 发送 WebP。
+func PrepareModelImageWithoutWebP(data []byte, maxBytes, maxPixels int) (PreparedImage, error) {
+	return prepareModelImage(data, maxBytes, maxPixels, 0, false)
+}
+
+func prepareModelImage(data []byte, maxBytes, maxPixels, maxEdge int, preserveWebP bool) (PreparedImage, error) {
 	if len(data) == 0 {
 		return PreparedImage{}, errors.New("image data is empty")
 	}
@@ -807,7 +823,8 @@ func PrepareModelImage(data []byte, maxBytes, maxPixels, maxEdge int) (PreparedI
 	}
 	bounds := decoded.Bounds()
 	needsResize := maxEdge > 0 && (bounds.Dx() > maxEdge || bounds.Dy() > maxEdge)
-	if !needsResize && bounds.Dx() == config.Width && bounds.Dy() == config.Height && mimeType != "image/gif" {
+	if !needsResize && bounds.Dx() == config.Width && bounds.Dy() == config.Height && mimeType != "image/gif" &&
+		(preserveWebP || mimeType != "image/webp") {
 		return PreparedImage{
 			Data:       data,
 			MIMEType:   mimeType,

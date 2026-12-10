@@ -1146,7 +1146,10 @@ func DisableEncryptedNotebook() error {
 func restoreNotebookCryptoConfigFromBackup() {
 	notebookCryptoMu.Lock()
 	defer notebookCryptoMu.Unlock()
+	restoreNotebookCryptoConfigFromBackupLocked()
+}
 
+func restoreNotebookCryptoConfigFromBackupLocked() {
 	Conf.m.RLock()
 	enabled := Conf.NotebookCrypto.Enabled
 	Conf.m.RUnlock()
@@ -2279,64 +2282,87 @@ func DecryptFile(boxID, relativePath string, dek, ciphertext []byte) ([]byte, er
 
 // EncryptAsset 生成单文件资源容器，名称元数据和内容分块分别认证加密。
 func EncryptAsset(boxID, diskName, originalName string, dek, plaintext []byte) ([]byte, error) {
+	var out bytes.Buffer
+	if err := encryptAssetToWriter(&out, bytes.NewReader(plaintext), int64(len(plaintext)), boxID, diskName, originalName, dek); err != nil {
+		return nil, err
+	}
+	return out.Bytes(), nil
+}
+
+func encryptAssetToWriter(out io.Writer, src io.Reader, size int64, boxID, diskName, originalName string, dek []byte) error {
 	originalName = filepath.Base(strings.TrimSpace(originalName))
 	if originalName == "" || originalName == "." || strings.ContainsAny(originalName, `/\`) {
 		originalName = diskName
 	}
-	chunkCount := uint64((len(plaintext) + encryptedAssetChunkSize - 1) / encryptedAssetChunkSize)
+	chunkCount := uint64(size / encryptedAssetChunkSize)
+	if size%encryptedAssetChunkSize != 0 {
+		chunkCount++
+	}
 	if chunkCount == 0 {
 		chunkCount = 1
 	}
 	containerID := make([]byte, encryptedAssetContainerIDSize)
 	if _, err := rand.Read(containerID); err != nil {
-		return nil, err
+		return err
 	}
 	metadata, err := json.Marshal(&encryptedAssetMetadata{
 		Spec:         encryptedAssetSpec,
 		ContainerID:  containerID,
 		OriginalName: originalName,
-		Size:         int64(len(plaintext)),
+		Size:         size,
 		Chunks:       chunkCount,
 	})
 	if err != nil {
-		return nil, err
+		return err
 	}
 	assetKey := util.DeriveSubKey(dek, "siyuan/asset")
 	defer zeroAndClear(assetKey)
 	aadPrefix := "siyuan:asset:" + boxID + ":assets/" + diskName
 	encryptedMetadata, err := util.EncryptWithAAD(assetKey, metadata, []byte(aadPrefix+":metadata"))
 	if err != nil {
-		return nil, err
+		return err
 	}
 	if len(encryptedMetadata) > encryptedAssetMetadataMaxSize {
-		return nil, errors.New("encrypted asset metadata is too large")
+		return errors.New("encrypted asset metadata is too large")
 	}
-	ret := bytes.NewBuffer(make([]byte, 0, len(plaintext)+len(encryptedMetadata)+int(chunkCount)*64+12))
-	ret.Write(encryptedAssetMagic)
-	if err = binary.Write(ret, binary.BigEndian, uint32(len(encryptedMetadata))); err != nil {
-		return nil, err
+	if _, err = out.Write(encryptedAssetMagic); err != nil {
+		return err
 	}
-	ret.Write(encryptedMetadata)
+	if err = binary.Write(out, binary.BigEndian, uint32(len(encryptedMetadata))); err != nil {
+		return err
+	}
+	if _, err = out.Write(encryptedMetadata); err != nil {
+		return err
+	}
+	buf := make([]byte, min(size, int64(encryptedAssetChunkSize)))
+	defer zeroAndClear(buf)
+	remaining := size
 	for chunkIndex := uint64(0); chunkIndex < chunkCount; chunkIndex++ {
-		start := int(chunkIndex) * encryptedAssetChunkSize
-		end := min(start+encryptedAssetChunkSize, len(plaintext))
+		chunk := buf[:min(remaining, int64(len(buf)))]
+		if _, err = io.ReadFull(src, chunk); err != nil {
+			return err
+		}
+		remaining -= int64(len(chunk))
 		encryptedChunk, encryptErr := util.EncryptWithAAD(
 			assetKey,
-			plaintext[start:end],
+			chunk,
 			encryptedAssetChunkAAD(aadPrefix, containerID, chunkIndex),
 		)
 		if encryptErr != nil {
-			return nil, encryptErr
+			return encryptErr
 		}
-		if err = binary.Write(ret, binary.BigEndian, uint32(len(encryptedChunk))); err != nil {
-			return nil, err
+		if err = binary.Write(out, binary.BigEndian, uint32(len(encryptedChunk))); err != nil {
+			return err
 		}
-		ret.Write(encryptedChunk)
+		if _, err = out.Write(encryptedChunk); err != nil {
+			return err
+		}
 	}
-	if err = binary.Write(ret, binary.BigEndian, uint32(0)); err != nil {
-		return nil, err
+	var extra [1]byte
+	if _, err = io.ReadFull(src, extra[:]); err != io.EOF {
+		return errors.New("asset size changed during encryption")
 	}
-	return ret.Bytes(), nil
+	return binary.Write(out, binary.BigEndian, uint32(0))
 }
 
 func decryptAssetMetadata(boxID, diskName string, dek, ciphertext []byte) (metadata *encryptedAssetMetadata, contentOffset int, err error) {

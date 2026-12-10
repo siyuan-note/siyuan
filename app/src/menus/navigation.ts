@@ -30,15 +30,22 @@ import {openFileById} from "../editor/util";
 /// #endif
 import {getDockByType} from "../layout/tabUtil";
 import {Files} from "../layout/dock/Files";
+import {openCardByScope} from "../card/openCard";
+import {
+    confirmFlashcardV2RemovalByRoots,
+    openFlashcardV2ManagementByNotebook,
+    openFlashcardV2ManagementByRoots,
+    openFlashcardV2NotebookReviewOptions,
+    openFlashcardV2ScopeSettings,
+    openFlashcardV2Statistics,
+} from "../card/flashcardV2";
+import {flashcardV2LocationQuery} from "../card/flashcardV2Query";
 import {getDocTreeController} from "../layout/dock/docTree/DocTreeController";
 import type {IDocTreeItem} from "../layout/dock/docTree/types";
-import {openCardByData} from "../card/openCard";
-import {viewCards} from "../card/viewCards";
 import type {App} from "../index";
 import {openDocHistory} from "../history/doc";
 import {openEditorTab} from "./util";
-import {makeCard} from "../card/makeCard";
-import {transaction} from "../protyle/wysiwyg/transaction";
+import {flashcardCreationMenu, flashcardDocumentTreeMenuItems} from "../card/makeCard";
 import {emitOpenMenu} from "../plugin/EventBus";
 import {isPhablet, saveExportFile} from "../protyle/util/compatibility";
 import {exportMarkdownZip} from "../protyle/export/exportMd";
@@ -390,40 +397,19 @@ const initMultiMenu = (selection: IDocTreeMenuContext, app: App) => {
     }
     window.siyuan.menus.menu.append(new MenuItem({id: "separator_1", type: "separator"}).element);
     if (!window.siyuan.config.readonly && !encryptedNotebookId) {
-        const riffCardMenu = [{
-            id: "quickMakeCard",
-            iconHTML: "",
-            accelerator: window.siyuan.config.keymap.editor.general.quickMakeCard.custom,
-            label: window.siyuan.languages.quickMakeCard,
-            click: () => {
-                transaction(undefined, [{
-                    action: "addFlashcards",
-                    deckID: Constants.QUICK_DECK_ID,
-                    blockIDs,
-                }]);
-            }
-        }, {
+        const riffCardMenu: IMenu[] = [{
             id: "removeCard",
             iconHTML: "",
             label: window.siyuan.languages.removeCard,
             click: () => {
-                transaction(undefined, [{
-                    action: "removeFlashcards",
-                    deckID: Constants.QUICK_DECK_ID,
-                    blockIDs,
-                }]);
+                confirmFlashcardV2RemovalByRoots(blockIDs);
             }
         }];
-        if (window.siyuan.config.flashcard.deck) {
-            riffCardMenu.push({
-                id: "addToDeck",
-                iconHTML: "",
-                label: window.siyuan.languages.addToDeck,
-                click: () => {
-                    makeCard(app, blockIDs);
-                }
-            });
-        }
+        riffCardMenu.push({
+            ...flashcardCreationMenu(blockIDs),
+            icon: undefined,
+            iconHTML: "",
+        });
         window.siyuan.menus.menu.append(new MenuItem({
             id: "riffCard",
             label: window.siyuan.languages.riffCard,
@@ -615,26 +601,54 @@ const initNotebookMenu = (app: App, selection: IDocTreeMenuContext, item: IDocTr
             submenu: [{
                 id: "spaceRepetition",
                 iconHTML: "",
-                label: window.siyuan.languages.spaceRepetition,
+                label: window.siyuan.languages.flashcardReviewNotebook,
                 accelerator: window.siyuan.config.keymap.editor.general.spaceRepetition.custom,
                 click: () => {
-                    fetchPost("/api/riff/getNotebookRiffDueCards", {notebook: notebookId}, (response) => {
-                        openCardByData(app, response.data, "notebook", notebookId, name);
-                    });
+                    openCardByScope(app, "notebook", notebookId, name);
                     /// #if MOBILE
                     closePanel();
                     /// #endif
                 }
             }, {
+                id: "flashcardSessionMode",
+                iconHTML: "",
+                label: window.siyuan.languages.flashcardCustomReview,
+                click: () => {
+                    openFlashcardV2NotebookReviewOptions(app, notebookId, name);
+                    /// #if MOBILE
+                    closePanel();
+                    /// #endif
+                },
+            }, {
                 id: "manage",
                 iconHTML: "",
-                label: window.siyuan.languages.manage,
+                label: window.siyuan.languages.flashcardManageNotebook,
                 click: () => {
-                    viewCards(app, notebookId, name, "Notebook");
+                    openFlashcardV2ManagementByNotebook(notebookId);
                     /// #if MOBILE
                     closePanel();
                     /// #endif
                 }
+            }, {
+                id: "statistics",
+                iconHTML: "",
+                label: window.siyuan.languages.flashcardStatistics,
+                click: () => {
+                    openFlashcardV2Statistics("", flashcardV2LocationQuery("notebookID", notebookId));
+                    /// #if MOBILE
+                    closePanel();
+                    /// #endif
+                },
+            }, {
+                id: "flashcardScopeSettings",
+                iconHTML: "",
+                label: window.siyuan.languages.flashcardNotebookSettings,
+                click: () => {
+                    openFlashcardV2ScopeSettings("notebook", notebookId);
+                    /// #if MOBILE
+                    closePanel();
+                    /// #endif
+                },
             }],
         }).element);
     }
@@ -1041,15 +1055,13 @@ export const initDocumentMenu = (app: App, options: {
             submenu: sortSubMenu,
         }).element);
         if (!window.siyuan.config.readonly && !isEncryptedBox(notebookId)) {
-            const riffCardMenu = [{
+            const riffCardMenu: IMenu[] = [{
                 id: "spaceRepetition",
                 iconHTML: "",
-                label: window.siyuan.languages.spaceRepetition,
+                label: window.siyuan.languages.flashcardReviewDocument,
                 accelerator: window.siyuan.config.keymap.editor.general.spaceRepetition.custom,
                 click: () => {
-                    fetchPost("/api/riff/getTreeRiffDueCards", {rootID: id}, (response) => {
-                        openCardByData(app, response.data, "doc", id, name);
-                    });
+                    openCardByScope(app, "doc", id, name);
                     /// #if MOBILE
                     closePanel();
                     /// #endif
@@ -1057,51 +1069,33 @@ export const initDocumentMenu = (app: App, options: {
             }, {
                 id: "manage",
                 iconHTML: "",
-                label: window.siyuan.languages.manage,
+                label: window.siyuan.languages.flashcardManageDocument,
                 click: () => {
-                    fetchPost("/api/filetree/getHPathByID", {
-                        id
-                    }, (response) => {
-                        viewCards(app, id, pathPosix().join(getNotebookName(notebookId), response.data), "Tree");
-                    });
+                    openFlashcardV2ManagementByRoots([id], name);
                     /// #if MOBILE
                     closePanel();
                     /// #endif
                 }
-            }, {
-                id: "quickMakeCard",
-                iconHTML: "",
-                accelerator: window.siyuan.config.keymap.editor.general.quickMakeCard.custom,
-                label: window.siyuan.languages.quickMakeCard,
-                click: () => {
-                    transaction(undefined, [{
-                        action: "addFlashcards",
-                        deckID: Constants.QUICK_DECK_ID,
-                        blockIDs: [id]
-                    }]);
-                }
-            }, {
+            }, ...flashcardDocumentTreeMenuItems(app, id, () => {
+                /// #if MOBILE
+                closePanel();
+                /// #endif
+            }), {
                 id: "removeCard",
                 iconHTML: "",
                 label: window.siyuan.languages.removeCard,
                 click: () => {
-                    transaction(undefined, [{
-                        action: "removeFlashcards",
-                        deckID: Constants.QUICK_DECK_ID,
-                        blockIDs: [id]
-                    }]);
+                    confirmFlashcardV2RemovalByRoots([id]);
+                    /// #if MOBILE
+                    closePanel();
+                    /// #endif
                 }
             }];
-            if (window.siyuan.config.flashcard.deck) {
-                riffCardMenu.push({
-                    id: "addToDeck",
-                    iconHTML: "",
-                    label: window.siyuan.languages.addToDeck,
-                    click: () => {
-                        makeCard(app, [id]);
-                    }
-                });
-            }
+            riffCardMenu.push({
+                ...flashcardCreationMenu([id]),
+                icon: undefined,
+                iconHTML: "",
+            });
             window.siyuan.menus.menu.append(new MenuItem({
                 id: "riffCard",
                 label: window.siyuan.languages.riffCard,

@@ -46,7 +46,7 @@ func TestAuthByAPITokenThrottle(t *testing.T) {
 
 	t.Run("correct token grants admin", func(t *testing.T) {
 		ip := "192.0.2.10:1234"
-		defer util.AuthThrottleReset(ip)
+		defer util.AuthThrottleReset(apiTokenThrottleKey("192.0.2.10"))
 		if recorder := newRequest(ip, "test-api-token-123"); recorder.Code != http.StatusNoContent {
 			t.Fatalf("status = %d, want %d", recorder.Code, http.StatusNoContent)
 		}
@@ -54,7 +54,7 @@ func TestAuthByAPITokenThrottle(t *testing.T) {
 
 	t.Run("wrong tokens trigger lockout", func(t *testing.T) {
 		ip := "192.0.2.11:1234"
-		defer util.AuthThrottleReset(ip)
+		defer util.AuthThrottleReset(apiTokenThrottleKey("192.0.2.11"))
 		for i := range 5 {
 			if recorder := newRequest(ip, "wrong-token"); recorder.Code != http.StatusUnauthorized {
 				t.Fatalf("guess %d status = %d, want %d", i+1, recorder.Code, http.StatusUnauthorized)
@@ -72,7 +72,7 @@ func TestAuthByAPITokenThrottle(t *testing.T) {
 
 	t.Run("lockout is per IP", func(t *testing.T) {
 		attackerIP := "192.0.2.12:1234"
-		defer util.AuthThrottleReset(attackerIP)
+		defer util.AuthThrottleReset(apiTokenThrottleKey("192.0.2.12"))
 		for i := range 6 {
 			if recorder := newRequest(attackerIP, "wrong-token"); recorder.Code != http.StatusUnauthorized {
 				t.Fatalf("guess %d status = %d, want %d", i+1, recorder.Code, http.StatusUnauthorized)
@@ -83,6 +83,50 @@ func TestAuthByAPITokenThrottle(t *testing.T) {
 			t.Fatalf("other ip status = %d, want %d", recorder.Code, http.StatusNoContent)
 		}
 	})
+}
+
+func TestCheckAuthScopesWorkspaceBasicThrottle(t *testing.T) {
+	const ip = "192.0.2.80"
+	const password = "test-workspace-password"
+	const token = "test-workspace-api-token"
+	previousConf, previousName := Conf, util.WorkspaceName
+	Conf = NewAppConf()
+	Conf.AccessAuthCode = password
+	Conf.Api.Store(&conf.API{Token: token})
+	util.WorkspaceName = "test-workspace"
+	t.Cleanup(func() { Conf, util.WorkspaceName = previousConf, previousName })
+
+	workspaceKey := "workspace-basic:" + ip
+	t.Cleanup(func() {
+		util.AuthThrottleReset(workspaceKey)
+		util.AuthThrottleReset(apiTokenThrottleKey(ip))
+	})
+	for range 6 {
+		util.AuthThrottleFail(workspaceKey)
+	}
+
+	engine := gin.New()
+	engine.Use(ginSessions.Sessions("scoped-throttle", cookie.NewStore([]byte("scoped-throttle-test-key"))))
+	engine.GET("/api/test", CheckAuth, func(c *gin.Context) { c.Status(http.StatusNoContent) })
+	request := func(credential func(*http.Request)) *httptest.ResponseRecorder {
+		req := httptest.NewRequest(http.MethodGet, "/api/test", nil)
+		req.RemoteAddr = ip + ":1234"
+		credential(req)
+		response := httptest.NewRecorder()
+		engine.ServeHTTP(response, req)
+		return response
+	}
+
+	if response := request(func(req *http.Request) {
+		req.Header.Set("Authorization", "Token "+token)
+	}); response.Code != http.StatusNoContent {
+		t.Fatalf("API token scope unexpectedly locked: %d", response.Code)
+	}
+	if response := request(func(req *http.Request) {
+		req.SetBasicAuth(util.WorkspaceName, password)
+	}); response.Code != http.StatusTooManyRequests || response.Header().Get("Retry-After") == "" {
+		t.Fatalf("workspace lockout not enforced: %d %v", response.Code, response.Header())
+	}
 }
 
 func TestIsLocalRequest(t *testing.T) {
@@ -600,7 +644,9 @@ func newLoginAuthTestEngine(t *testing.T) (engine *gin.Engine, store ginSessions
 		354: "too many attempts",
 	}}
 	clientIP = "192.0.2.70"
+	util.AuthThrottleReset("login-auth:" + clientIP)
 	t.Cleanup(func() {
+		util.AuthThrottleReset("login-auth:" + clientIP)
 		Conf, util.WorkspaceDir, util.WrongAuthCount, util.Langs = originalConf, originalWorkspaceDir, originalWrongAuthCount, originalLangs
 	})
 
@@ -623,6 +669,21 @@ func newLoginAuthTestEngine(t *testing.T) (engine *gin.Engine, store ginSessions
 		c.Status(http.StatusNoContent)
 	})
 	return
+}
+
+func TestLoginAuthHonorsLockedSource(t *testing.T) {
+	engine, _, clientIP := newLoginAuthTestEngine(t)
+	for i := 0; i < 6; i++ {
+		util.AuthThrottleFail("login-auth:" + clientIP)
+	}
+	body := map[string]string{"authCode": loginAuthTestAccessCode}
+	recorder, session := loginTestRequest(t, engine, clientIP, http.MethodPost, "/api/system/loginAuth", body, nil)
+	if recorder.Header().Get("Retry-After") == "" || !strings.Contains(recorder.Body.String(), "too many attempts") || session != nil {
+		t.Fatalf("locked source received a login response without throttling: %s", recorder.Body.String())
+	}
+	if code, msg, cookie := loginTestLogin(t, engine, "192.0.2.71", loginAuthTestAccessCode, "", nil); code != 0 || cookie == nil {
+		t.Fatalf("independent source could not sign in: %d %q", code, msg)
+	}
 }
 
 // loginTestRequest 发送一次带会话 Cookie 的请求，返回响应和响应中签发的会话 Cookie。
@@ -681,7 +742,7 @@ func TestLoginAuthCaptchaChallengeSingleUse(t *testing.T) {
 	engine, _, clientIP := newLoginAuthTestEngine(t)
 	engine.GET("/test/challenge", func(c *gin.Context) {
 		session := util.GetSession(c)
-		util.GetWorkspaceSession(session).CaptchaID = util.NewCaptchaChallenge("ABCD")
+		util.GetWorkspaceSession(session).CaptchaID = util.NewCaptchaChallenge("ABCD", c.ClientIP(), "")
 		if err := session.Save(c); err != nil {
 			c.Status(http.StatusInternalServerError)
 			return

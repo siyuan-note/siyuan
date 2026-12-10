@@ -456,3 +456,48 @@ func TestIsSensitivePathWorkspacePrefixBoundary(t *testing.T) {
 		}
 	}
 }
+
+func TestIsSensitivePathWorkspaceSegmentBoundaries(t *testing.T) {
+	origHome, origWorkspace := HomeDir, WorkspaceDir
+	HomeDir, WorkspaceDir = sensitiveTestHome(), t.TempDir()
+	t.Cleanup(func() { HomeDir, WorkspaceDir = origHome, origWorkspace })
+
+	exportDir := filepath.Join(WorkspaceDir, "temp", "export")
+	if err := os.MkdirAll(exportDir, 0700); err != nil {
+		t.Fatal(err)
+	}
+	// 在区分大小写的卷上创建独立目录，在不区分大小写的卷上验证同一目录的另一种拼写。
+	err := os.Mkdir(filepath.Join(WorkspaceDir, "temp", "EXPORT"), 0700)
+	distinctExport := err == nil
+	if err != nil && !os.IsExist(err) {
+		t.Fatal(err)
+	}
+
+	for _, test := range []struct {
+		path      string
+		sensitive bool
+	}{
+		{"conf", true},
+		{"conf/conf.json", true},
+		{"config/note.md", false},
+		{"templates/daily.md", false},
+		{"temp", true},
+		{"temp/private.txt", true},
+		{"temp/export", false},
+		{"temp/export/nested/note.md", false},
+		{"temp/export-secret/note.md", true},
+		{"temp/export.db", true},
+		{`temp/export\notes`, runtime.GOOS != "windows"},
+		{"temp/EXPORT", distinctExport},
+		{"temp/EXPORT/nested/note.md", distinctExport},
+		{"conf./note.md", runtime.GOOS == "windows"},
+	} {
+		p := filepath.Join(WorkspaceDir, filepath.FromSlash(test.path))
+		if got := IsSensitivePath(p); got != test.sensitive {
+			t.Errorf("IsSensitivePath(%q) = %v, want %v", test.path, got, test.sensitive)
+		}
+		if got := IsSensitiveHTMLAssetPath(p); got != test.sensitive {
+			t.Errorf("IsSensitiveHTMLAssetPath(%q) = %v, want %v", test.path, got, test.sensitive)
+		}
+	}
+}

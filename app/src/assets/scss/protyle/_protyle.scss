@@ -368,10 +368,10 @@
   > .protyle-breadcrumb__bar {
     flex: 1;
     min-width: 0;
+  }
 
-    + .protyle-breadcrumb__space {
-      flex: 0 0 8px;
-    }
+  > .protyle-breadcrumb__bar:not(.fn__none) + .protyle-breadcrumb__space {
+    flex: 0 0 8px;
   }
 
   &__space {
@@ -574,6 +574,12 @@
 .protyle-preview[data-padding-mode="responsive"] {
   container-name: protyle-padding;
   container-type: inline-size;
+}
+
+// 公式计数器在响应式容器内部初始化，才能跨公式块递增。
+.protyle-content[data-padding-mode="responsive"] > .protyle-wysiwyg,
+.protyle-preview[data-padding-mode="responsive"] > .b3-typography {
+  counter-reset: katexEqnNo mmlEqnNo;
 }
 
 // 水平边距的断点与 getEditorHorizontalPadding 保持一致，容器尺寸变化时由浏览器实时更新。
@@ -989,7 +995,8 @@
     opacity: 1;
   }
 
-  &[custom-riff-decks] {
+  &[custom-riff-decks]:not([data-flashcard-source]),
+  &[data-flashcard-source="true"] {
     box-shadow: 2px 0 0 0 var(--b3-protyle-inline-mark-background) inset;
   }
 
@@ -1451,6 +1458,7 @@ table + .protyle-action__table {
   pointer-events: none;
 
   &__handle,
+  &__table-height,
   &__add {
     position: fixed;
     z-index: 2;
@@ -1537,6 +1545,7 @@ table + .protyle-action__table {
     }
 
     &--cell {
+      z-index: 3;
       width: 16px;
       height: 24px;
 
@@ -1578,6 +1587,15 @@ table + .protyle-action__table {
       color: var(--b3-theme-on-surface);
       background-color: var(--b3-table-even-background);
       background-image: none;
+    }
+
+    &--overlap {
+      background-color: var(--b3-theme-background);
+
+      &:hover {
+        background-color: var(--b3-theme-background);
+        background-image: linear-gradient(var(--b3-table-even-background), var(--b3-table-even-background));
+      }
     }
 
     &--active,
@@ -1655,6 +1673,30 @@ table + .protyle-action__table {
     }
   }
 
+  &__table-height {
+    width: 48px;
+    height: 16px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    cursor: ns-resize;
+    touch-action: none;
+
+    &::before {
+      content: "";
+      width: 32px;
+      height: 3px;
+      background-color: var(--b3-theme-on-surface-light);
+      border-radius: var(--b3-border-radius-b);
+      pointer-events: none;
+    }
+
+    &:hover::before,
+    &:focus-visible::before {
+      background-color: var(--b3-theme-primary);
+    }
+  }
+
   &__width {
     width: 28px;
     cursor: col-resize;
@@ -1672,7 +1714,7 @@ table + .protyle-action__table {
   }
 
   &--touch {
-    .protyle-table-control__height {
+    > .protyle-table-control__table-height {
       height: 28px;
     }
 

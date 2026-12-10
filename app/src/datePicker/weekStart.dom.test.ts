@@ -55,7 +55,7 @@ for (const mobile of [false, true]) {
                             }
                             equal(headings[0].getAttribute("aria-label"), new Intl.DateTimeFormat(locale,
                                 {weekday: "long", timeZone: "UTC"}).format(Date.UTC(2024, 0, 8)));
-                            equal(host.querySelector("select option").textContent, new Intl.DateTimeFormat(locale,
+                            equal(host.querySelector('[data-month="1"]').getAttribute("aria-label"), new Intl.DateTimeFormat(locale,
                                 {month: "long", calendar: "gregory", timeZone: "UTC"}).format(Date.UTC(2024, 0, 1)));
                             const press = (from: string, key: string, expected: string) => {
                                 const button = host.querySelector<HTMLButtonElement>(`[data-date="${from}"]`);

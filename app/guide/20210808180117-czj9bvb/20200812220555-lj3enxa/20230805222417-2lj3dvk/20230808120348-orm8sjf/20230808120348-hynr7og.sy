@@ -6,7 +6,7 @@
 		"id": "20230808120348-hynr7og",
 		"title": "收集箱",
 		"type": "doc",
-		"updated": "20261016202635"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230808120348-acmzrvi",
-				"updated": "20220414110720"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -29,12 +29,91 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230808120348-n9cbk6m",
-				"updated": "20220414111303"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "我们可以通过云端收集箱对外部数据进行收集，然后在思源中通过收集箱面板从云端获取这些数据并发送到笔记本中进行进一步整理。"
+					"Data": "把稍后想整理的内容先存入云端收集箱。回到思源后，可以逐条选择放在哪个笔记本或文档下。"
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-igt0oie",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128154110-igt0oie",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "把收集的内容转入笔记"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128154110-5wcwm62",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128154110-5wcwm62",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "内容进入云端后，在思源打开 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "收集箱"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 面板，必要时 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "刷新"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。选择条目，在条目菜单中使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "移动"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 并选择目标笔记本或文档；完成后到目标位置核对新文档。"
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-rv0s4el",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128154110-rv0s4el",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "若已打开可编辑文档，也可选 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "插入到当前文档"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，内容会追加到文末。成功转入的条目会从云端收集箱移除；操作后请核对目标内容，收集箱不应作为唯一存档。"
 				}
 			]
 		},
@@ -44,7 +123,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230808120348-4fzvj00",
-				"updated": "20261016202635"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -498,12 +577,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230808120348-nr87lcz",
-				"updated": "20220414111351"
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "API"
+					"Data": "参考：通过 API 接入"
 				}
 			]
 		},

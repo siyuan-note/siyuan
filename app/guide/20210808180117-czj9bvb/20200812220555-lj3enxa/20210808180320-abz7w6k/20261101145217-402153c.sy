@@ -6,7 +6,7 @@
 		"id": "20261101145217-402153c",
 		"title": "独立 Markdown 编辑器",
 		"type": "doc",
-		"updated": "20261120092311"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-9478b69",
-				"updated": "20261106132257"
+				"updated": "20261128140431"
 			},
 			"Children": [
 				{
@@ -58,107 +58,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "在 Android、iOS 和 HarmonyOS 移动端，系统文件管理器提供 Markdown 文件的打开方式时，可以选择思源打开独立编辑页面。文档访问权限由系统选择器授予，部分文件提供方仅授予临时权限，重启后可能需要重新选择文件。"
-				}
-			]
-		},
-		{
-			"ID": "20261101154840-d4791f0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261101154840-d4791f0",
-				"updated": "20261109070428"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "窗口名称显示当前文件名，未保存的新文档显示“未命名”。标题行显示文件面板按钮、大纲按钮、文件名、撤销、重做和 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 菜单。正文不单独显示格式工具栏，桌面窗口采用无边框标题栏。新建、打开、保存、另存为、编辑模式、插入图片、授权资源目录、恢复草稿以及外观模式、字号和字体设置均收在此处。状态栏仅在需要时显示处理操作。桌面端使用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl+Shift+I"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 切换开发者工具，macOS 使用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Cmd+Alt+I"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
-				}
-			]
-		},
-		{
-			"ID": "20261106121753-4c0bbea",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261106121753-4c0bbea",
-				"updated": "20261106121753"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "撤销和重做按每次已完成的编辑操作进行。快速连续输入的字符可分别撤销，输入法一次确认的文字作为一次编辑撤销。"
-				}
-			]
-		},
-		{
-			"ID": "20261106132257-21729ff",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261106132257-21729ff",
-				"updated": "20261106132257"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "即时渲染和所见即所得模式中的代码块在编辑时也会显示语法高亮。点击或轻触其他位置可关闭代码块语言候选框。"
-				}
-			]
-		},
-		{
-			"ID": "20261105055849-ea7f4b4",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261105055849-ea7f4b4",
-				"updated": "20261105091714"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "点击左上角文件面板按钮旁的大纲按钮，可显示或隐藏标题大纲。Windows、Linux 默认使用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Alt+2"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，macOS 使用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Control+2"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "；自定义快捷键以按钮提示为准。大纲随编辑实时更新，可展开或折叠下级标题，点击标题可跳转到对应位置。大纲在即时渲染或所见即所得模式下可用，支持移动端和窄窗口。源码或分屏预览模式会隐藏大纲，按钮禁用并通过提示说明原因。大纲的启用状态仅在当前窗口中跨文档保留。"
 				}
 			]
 		},
@@ -213,12 +112,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-469fa4c",
-				"updated": "20261101145217"
+				"updated": "20261125133044"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "安装支持文件关联的桌面安装包后，可在系统的打开方式中选择思源。安装只添加候选应用，不接管已有的默认应用。也可以向思源桌面程序传入 --markdown 新建空白文档，或传入 --markdown=\"文件路径.md\" 打开文件。在编辑器中可使用 "
+					"Data": "在 Windows 上，官网安装包和 Microsoft Store 版都支持 .md 和 .markdown 文件关联。安装支持文件关联的桌面安装包后，可在系统的打开方式中选择思源。安装只添加候选应用，不接管已有的默认应用。也可以向思源桌面程序传入 --markdown 新建空白文档，或传入 --markdown=\"文件路径.md\" 打开文件。在编辑器中可使用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -241,11 +140,11 @@
 			]
 		},
 		{
-			"ID": "20261101145217-b11bea3",
+			"ID": "20261128140431-lrh5wxm",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261101145217-b11bea3",
-				"updated": "20261109092557"
+				"id": "20261128140431-lrh5wxm",
+				"updated": "20261128140431"
 			},
 			"Children": [
 				{
@@ -268,7 +167,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 选择即时渲染、所见即所得或分屏预览，当前模式以勾选标识。编辑模式独立保存。仅切换模式不会保存文件；实际编辑可能整理 Markdown 格式，但应保留内容。在支持外观来源选择的版本中，可通过 "
+					"Data": " 选择即时渲染、所见即所得或分屏预览。切换模式本身不会保存文件；实际编辑可能整理 Markdown 格式。显示效果可在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -286,7 +185,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 为外观模式、字号和字体分别选择工作空间或独立配置。点击来源菜单顶部的独立配置可直接打开设置对话框，保存后才切换为独立配置，取消则保留原来源；点击并列的工作空间选项会立即继承其设置。列表只显示工作空间文件夹名称，悬停可查看完整路径；工作空间较多时可滚动列表。默认使用独立配置，也可按需选择继承工作空间。各项可选择不同来源，明确选择独立配置后，不会因新增工作空间而自动切换。所选工作空间缺失或无法访问时，对应项会切换并保存为独立配置，使用已保存的独立值，其他项不变；工作空间恢复后也不会自动切回。独立配置可设置外观模式、字号，以及全局默认字体、编辑器字体和等宽字体的有序列表。桌面端可在系统字体列表中搜索、预览并勾选字体，通过已选字体标签移除或调整顺序，并选择可用字重。等宽字体列表默认筛选等宽字体，也可切换为显示全部。该选择器无需打开工作空间，不提供独立的字体文件导入。继承工作空间时也支持其中的自定义字体；字体缺失或加载失败时按字体顺序回退。不加载工作空间的主题 CSS 或脚本。支持外观来源选择的 Android、iOS 和 HarmonyOS 版本也默认使用独立配置，可为外观模式、字号和字体分别选择本机已注册且可访问的工作空间，继承规则和缺失时的回退规则与桌面端一致。字体选择器列出移动系统提供的字体，点击已选字体的字重按钮可选择可用字重，通过上下按钮调整顺序。可用字体及其显示效果取决于系统和 WebView。"
+					"Data": " 中调整。工作空间来源、字体顺序和平台差异见文末“外观与字体参考”。"
 				}
 			]
 		},
@@ -398,7 +297,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101171827-bec9d7c",
-				"updated": "20261120092311"
+				"updated": "20261128171300"
 			},
 			"Children": [
 				{
@@ -412,12 +311,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101171827-4c95500",
-				"updated": "20261102140506"
+				"updated": "20261128171300"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "打开 A.md 时，默认以它所在的目录作为文件树根目录。文件树显示真实文件夹以及 .md、.markdown 文件，展开文件夹时才加载其内容。文件夹排在前面，名称按自然顺序排列，例如 file2.md 排在 file10.md 之前。文件夹展开和折叠时使用平滑过渡，并遵守系统的减少动态效果设置。空子文件夹不显示占位子行。选定的根目录没有可显示的文件夹或 Markdown 文件时，面板显示“当前文件夹没有可显示的 Markdown 文件”的提示。"
+					"Data": "打开 Markdown 文件时，默认以它所在的目录作为文件树根目录。文件树显示真实文件夹和 .md、.markdown 文件；文件夹在前，文件名按自然顺序排列。"
 				}
 			]
 		},
@@ -608,7 +507,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-edb7eca",
-				"updated": "20261103141758"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -654,12 +553,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-e97ec63",
-				"updated": "20261101145217"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "通过 "
+					"Data": "本地图片没有显示时，打开 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -677,7 +576,30 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 查看本地图片引用实际所在的目录。桌面端遇到未授权的本地图片时，会在一个对话框中列出目录完整路径，默认全部勾选，可取消单项。列表较长时可以滚动，确认和取消按钮保持可见。取消不产生授权，授权只在当前编辑会话中生效，不永久信任目录。新增未授权图片路径时再次提示；可通过此菜单重新确认跳过的目录。不会合并授权到更大的祖先目录。缺失、不支持或超限的图片不列入候选，原始引用保持不变。HTTP、HTTPS 图片无需此授权，临时预览地址不会写入正文。Android 需选择 Markdown 文档的直接父目录，可显示该目录及其子目录内支持的图片；包含 .. 的父级目录引用不可用。"
+					"Data": "。桌面端会列出图片所在的文件夹，只勾选这次允许预览的目录。授权仅对本次编辑有效，之前跳过的目录也可以在这里重新选择。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-yyjqfph",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-yyjqfph",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 Android 上，选择 Markdown 文件直接所在的文件夹。编辑器可以预览该文件夹及子文件夹中支持的图片。通过 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 指向上级文件夹的图片无法预览。"
 				}
 			]
 		},
@@ -691,7 +613,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "HTTP 和 HTTPS 网络图片直接显示，包括 SVG 徽章，无需目录授权；协议相对图片地址使用 HTTPS。图片加载不会修改 Markdown 中的原始链接。音视频、嵌入页面、脚本和远端图表服务仍被阻止。普通 HTTP、HTTPS 和邮件链接仅在点击后交给系统打开。数学公式使用本地资源，动态图表源码按代码显示。"
+					"Data": "HTTP 和 HTTPS 网络图片直接显示，包括 SVG 徽章，无需目录授权；协议相对图片地址使用 HTTPS。图片加载不会修改 Markdown 中的原始链接。音视频、嵌入页面、脚本和远端图表服务仍被阻止。普通 HTTP、HTTPS 和邮件链接仅在点击后交给系统打开。数学公式使用本地资源。Mermaid 和 Graphviz 代码块在三种编辑模式下均可离线预览。渲染失败的图表和其他类型的图表按源码显示。"
 				}
 			]
 		},
@@ -701,7 +623,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-b275328",
-				"updated": "20261103213209"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -761,12 +683,26 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-97eb770",
-				"updated": "20261103203708"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "支持打开和保存不超过 8 MiB 的 UTF-8 文件。超过 256 KiB 时自动使用源码编辑并关闭预览，删减到阈值以内后可以恢复富文本模式。自动降级仅影响当前文档，不改变默认编辑模式；主动选择的编辑模式才会记忆。文件预算包含 BOM 和编码后的换行。单篇恢复草稿另设 16 MiB 正文预算，恢复记录总计 256 MiB、最多 1024 条。超过文件上限的恢复草稿仍可复制或删减，降到上限以内后才能写回。达到预算会报告失败，不删除未恢复草稿，草稿不会自动过期。"
+					"Data": "独立编辑器可以打开和保存不超过 8 MiB 的 UTF-8 文件。超过 256 KiB 时，当前文件会切换到源码模式并关闭预览；缩小到这个范围内后，可以重新使用富文本模式。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-8u9kfew",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-8u9kfew",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "恢复草稿另有上限：每篇 16 MiB，合计 256 MiB，最多 1024 条。草稿过大时可以先复制内容，或删减到 8 MiB 以内再写回文件。达到草稿上限会有提示，尚未恢复的草稿会保留，也不会自动过期。"
 				}
 			]
 		},
@@ -838,6 +774,242 @@
 				{
 					"Type": "NodeText",
 					"Data": "快速预览跟随独立 Markdown 编辑器的字体来源选择，以及全局、编辑器和代码字体与字重。已安装字体按字体名称使用，所选工作空间的 TTF/OTF 字体使用本地快照。预览使用最近一次同步的选择，思源关闭时不会访问工作空间。修改来源设置或字体文件后，请打开思源和 Markdown 编辑器以刷新快照。字体不可用或损坏时回退到默认字体，不加载远程字体。"
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-yb5exj3",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128140431-yb5exj3",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "外观与字体参考"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128141055-60lgncm",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128141055-60lgncm",
+				"updated": "20261128141055"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "选择设置来源"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261101145217-b11bea3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261101145217-b11bea3",
+				"updated": "20261128141055"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在支持外观来源选择的版本中，通过 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "外观"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，可为外观模式、字号和字体分别选择独立配置或工作空间。默认使用独立配置。独立配置在保存设置后生效，取消会保留原来源；选择工作空间则立即继承其设置。"
+				}
+			]
+		},
+		{
+			"ID": "20261128141055-czsigd9",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128141055-czsigd9",
+				"updated": "20261128141055"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "来源或字体不可用时"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128141055-zrae5o2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128141055-zrae5o2",
+				"updated": "20261128141055"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "所选工作空间缺失或无法访问时，对应项改用已保存的独立值，并记住这一选择；工作空间恢复后不会自动切回，其他项不受影响。继承工作空间时可使用其中的自定义字体，但不加载主题 CSS 或脚本；字体缺失或加载失败时按字体列表顺序回退。"
+				}
+			]
+		},
+		{
+			"ID": "20261128141055-lg77ip2",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128141055-lg77ip2",
+				"updated": "20261128141055"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "字体与平台差异"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128141055-cs2b2so",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128141055-cs2b2so",
+				"updated": "20261128141055"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "独立配置可分别设置全局默认、编辑器和等宽字体的有序列表。桌面端可搜索、预览和选择系统字体，调整顺序及可用字重；此处不提供独立的字体文件导入。支持来源选择的 Android、iOS 和 HarmonyOS 版本遵循相同的继承与回退规则，可选择本机已注册且可访问的工作空间。移动端的可用字体、字重和显示效果取决于系统和 WebView。"
+				}
+			]
+		},
+		{
+			"ID": "20261128091613-6aorui2",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261128091613-6aorui2",
+				"updated": "20261128091613"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "编辑与导航参考"
+				}
+			]
+		},
+		{
+			"ID": "20261101154840-d4791f0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261101154840-d4791f0",
+				"updated": "20261128171615"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "窗口名称显示当前文件名，未保存的新文档显示“未命名”。标题行显示文件面板按钮、大纲按钮、文件名、撤销、重做和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 菜单。正文不单独显示格式工具栏，桌面窗口采用无边框标题栏。新建、打开、保存、另存为、编辑模式、插入图片、授权资源目录、恢复草稿以及外观模式、字号和字体设置均收在此处。状态栏仅在需要时显示处理操作。桌面端使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl+Shift+I"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 切换开发者工具，macOS 使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Cmd+Alt+I"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261106121753-4c0bbea",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261106121753-4c0bbea",
+				"updated": "20261128171615"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "撤销和重做按每次已完成的编辑操作进行。快速连续输入的字符可分别撤销，输入法一次确认的文字作为一次编辑撤销。"
+				}
+			]
+		},
+		{
+			"ID": "20261106132257-21729ff",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261106132257-21729ff",
+				"updated": "20261128171615"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "即时渲染和所见即所得模式中的代码块在编辑时也会显示语法高亮。点击或轻触其他位置可关闭代码块语言候选框。"
+				}
+			]
+		},
+		{
+			"ID": "20261105055849-ea7f4b4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261105055849-ea7f4b4",
+				"updated": "20261128171615"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "点击左上角文件面板按钮旁的大纲按钮，可显示或隐藏标题大纲。Windows、Linux 默认使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt+2"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，macOS 使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Control+2"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "；自定义快捷键以按钮提示为准。大纲随编辑实时更新，可展开或折叠下级标题，点击标题可跳转到对应位置。大纲在即时渲染或所见即所得模式下可用，支持移动端和窄窗口。源码或分屏预览模式会隐藏大纲，按钮禁用并通过提示说明原因。大纲的启用状态仅在当前窗口中跨文档保留。"
 				}
 			]
 		}

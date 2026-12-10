@@ -1,12 +1,12 @@
 import {Constants} from "../../../constants";
 import {getOrderedListMarkerUpdates, isListConversionType} from "../../wysiwyg/listContext";
 import type {MindmapManualRoute, MindmapRelationAnchor} from "./routing";
-import {getListMindmapSiblingIDs, isListMindmapSummaryCrossing, normalizeListMindmapSummaries} from "./summary";
+import {getListMindmapSiblingIDs, getListMindmapSummaryParentID, isListMindmapSummaryCrossing, normalizeListMindmapSummaries} from "./summary";
 import type {ListMindmapSummary} from "./summary";
 import {LIST_MINDMAP_CONNECTOR_STYLES} from "./connectors";
 import type {ListMindmapConnectorStyle} from "./connectors";
-import {isListMindmapAppearance} from "./appearance";
-import type {ListMindmapAppearance, ListMindmapNodeShape} from "./appearance";
+import {isListMindmapAppearance, setListMindmapTheme} from "./appearance";
+import type {ListMindmapAppearance, ListMindmapNodeShape, ListMindmapPalette} from "./appearance";
 import {MINDMAP_RELATION_PATHS, MINDMAP_RELATION_STROKES} from "./relationGeometry";
 import type {MindmapRelationCurve, MindmapRelationPathStyle, MindmapRelationStrokeStyle} from "./relationGeometry";
 
@@ -228,9 +228,13 @@ export const writeListMindmapMetadata = (list: HTMLElement, metadata: ListMindma
 };
 
 // 仅首次创建配置时写入样式，已有脑图配置继续按自身的样式或固定缺省值显示。
-export const initializeListMindmapConnectorStyle = (list: Element, style: ListMindmapConnectorStyle) => {
+export const initializeListMindmapMetadata = (list: Element, style: ListMindmapConnectorStyle, theme?: ListMindmapPalette) => {
     if (!list.hasAttribute(Constants.CUSTOM_SY_LIST_MINDMAP_DATA)) {
-        writeListMindmapMetadata(list as HTMLElement, {...parseListMindmapMetadata(null), connectorStyle: style});
+        const metadata = {...parseListMindmapMetadata(null), connectorStyle: style};
+        if (theme) {
+            setListMindmapTheme(metadata, theme);
+        }
+        writeListMindmapMetadata(list as HTMLElement, metadata);
     }
 };
 
@@ -249,7 +253,7 @@ export const clearListMindmapHeight = (element: Element) => {
 export const retagMindmapBranch = (root: Element, toMindmap: boolean) => {
     if (!toMindmap) {
         if (root.getAttribute("data-type") === "NodeMindmap") {
-            initializeListMindmapConnectorStyle(root, "bezier");
+            initializeListMindmapMetadata(root, "bezier");
         }
         clearListMindmapHeight(root);
     }
@@ -429,13 +433,34 @@ export const cleanListMindmapHTML = (html: string): string => {
     return template.innerHTML;
 };
 
+export const updateListMindmapTimestamps = (list: HTMLElement, before: string, after: string, updated: string) => {
+    const snapshot = (html: string) => {
+        const template = list.ownerDocument.createElement("template");
+        template.innerHTML = html;
+        return template.content.firstElementChild as HTMLElement;
+    };
+    const previous = snapshot(before);
+    const current = snapshot(after);
+    const previousBlocks = new Map(sourceBlocks(previous).map(block => [block.dataset.nodeId, block]));
+    const liveBlocks = new Map(sourceBlocks(list).map(block => [block.dataset.nodeId, block]));
+    const changed = new Set<Element>();
+    for (const block of sourceBlocks(current).reverse()) {
+        if (!changed.has(block) && block.isEqualNode(previousBlocks.get(block.dataset.nodeId) ?? null)) {
+            continue;
+        }
+        liveBlocks.get(block.dataset.nodeId)?.setAttribute("updated", updated);
+        changed.add(block.parentElement.closest("[data-node-id]"));
+    }
+    list.setAttribute("updated", updated);
+};
+
 // 转换前将思维导图块还原为列表结构，并移除视图节点。
 export const listMindmapConversionSource = (element: Element): Element => {
     const template = document.createElement("template");
     template.innerHTML = cleanListMindmapHTML(element.outerHTML);
     const source = template.content.firstElementChild;
     if (source.getAttribute(Constants.CUSTOM_SY_LIST_MINDMAP) === "1") {
-        initializeListMindmapConnectorStyle(source, "bezier");
+        initializeListMindmapMetadata(source, "bezier");
     }
     if (source.getAttribute("data-type") === "NodeMindmap") {
         retagMindmapBranch(source, false);
@@ -745,6 +770,66 @@ export const moveListMindmapNode = (list: HTMLElement, sourceId: string, targetI
     return true;
 };
 
+export const moveListMindmapNodes = (list: HTMLElement, sourceIds: readonly string[], targetId: string,
+                                     placement: ListMindmapPlacement, createListId = () => Lute.NewNodeID()): boolean => {
+    const model = readListMindmap(list);
+    const selected = new Set(sourceIds);
+    if (!selected.size || [...selected].some(id => !model.nodes.get(id)?.element) || selected.has(model.root.id)) {
+        return false;
+    }
+    const roots: ListMindmapNode[] = [];
+    const pending = [model.root];
+    while (pending.length) {
+        const node = pending.pop();
+        if (selected.has(node.id)) {
+            roots.push(node);
+        } else {
+            pending.push(...node.children.slice().reverse());
+        }
+    }
+    const target = model.nodes.get(targetId)?.element;
+    if (!roots.length || (!target && targetId !== list.dataset.nodeId) ||
+        roots.some(node => target && node.element.contains(target))) {
+        return false;
+    }
+    const previous = getListMindmapSiblingIDs(model);
+    const moved = new Set(roots.map(node => node.id));
+    const origins = new Map(roots.map(({element}) => [element.parentElement, getListStart(element.parentElement)]));
+    const destination = getDestinationList(model, targetId, placement, createListId);
+    if (!destination) {
+        return false;
+    }
+    const destinationStart = getListStart(destination);
+    let reference = placement === "before" ? target : placement === "after" ? target.nextElementSibling :
+        Array.from(destination.children).find(child => child.classList.contains("protyle-attr")) || null;
+    // 插入点位于选区中时，沿用第一个不会被移走的同级节点，避免颠倒原顺序。
+    while (reference && moved.has(reference.getAttribute("data-node-id"))) {
+        reference = reference.nextElementSibling;
+    }
+    roots.forEach(({element}) => destination.insertBefore(element, reference));
+    normalizeList(destination, destinationStart);
+    origins.forEach((start, oldList) => {
+        if (oldList !== destination) {
+            if (oldList !== list && directItems(oldList).length === 0) {
+                oldList.remove();
+            } else {
+                normalizeList(oldList, start);
+            }
+        }
+    });
+    // 完整搬走的概括随范围迁移；部分搬走仍按现有规则重算原范围。
+    const parentId = destination === list ? list.dataset.nodeId : destination.parentElement.dataset.nodeId;
+    if (model.metadata.summaries?.some(summary => summary.parentId !== parentId &&
+        summary.nodeIds.every(id => moved.has(id) && getListMindmapSummaryParentID(model, id) === summary.parentId))) {
+        model.metadata.summaries = model.metadata.summaries.map(summary =>
+            summary.nodeIds.every(id => moved.has(id) && getListMindmapSummaryParentID(model, id) === summary.parentId) ?
+                {...summary, parentId} : summary);
+        writeListMindmapMetadata(list, model.metadata);
+    }
+    normalizeListMindmapSummaryMetadata(list, previous, moved);
+    return true;
+};
+
 export const normalizeListMindmapSummaryMetadata = (list: HTMLElement, previous: Map<string, string[]>,
                                                    moved?: Set<string>) => {
     const model = readListMindmap(list);
@@ -760,7 +845,7 @@ export const normalizeListMindmapSummaryMetadata = (list: HTMLElement, previous:
 };
 
 export const addListMindmapNode = (list: HTMLElement, targetId: string, placement: ListMindmapPlacement,
-                                   item: HTMLElement, createListId = () => Lute.NewNodeID()): boolean => {
+                                   item: HTMLElement, options: {createListId?: () => string; shape?: ListMindmapNodeShape} = {}): boolean => {
     const model = readListMindmap(list);
     const id = item.getAttribute("data-node-id");
     if (item.getAttribute("data-type") !== itemType(list) || !id || model.nodes.has(id) ||
@@ -777,13 +862,17 @@ export const addListMindmapNode = (list: HTMLElement, targetId: string, placemen
         }
         incomingIds.add(blockId);
     }
-    const destination = getDestinationList(model, targetId, placement, createListId);
+    const destination = getDestinationList(model, targetId, placement, options.createListId ?? (() => Lute.NewNodeID()));
     if (!destination) {
         return false;
     }
     const start = getListStart(destination);
     insertItem(destination, item, model.nodes.get(targetId)?.element, placement);
     normalizeList(destination, start);
+    if (options.shape) {
+        model.metadata.nodes[id] = {...model.metadata.nodes[id], shape: options.shape};
+        writeListMindmapMetadata(list, model.metadata);
+    }
     normalizeListMindmapSummaryMetadata(list, getListMindmapSiblingIDs(model));
     return true;
 };

@@ -1,6 +1,6 @@
 # 发布流程、构建与安装包校验
 
-<!-- release-version: 3.8.12 -->
+<!-- release-version: 3.9.0 -->
 
 > **使用范围：`scripts/build-release.py` 是思源官方打包脚本，仅供官方发布环境使用，其他环境请勿使用。脚本依赖官方构建机器的目录结构、工具链、WSL 配置和签名环境，不是通用打包工具。**
 
@@ -13,7 +13,7 @@
 
 ## 开发版发布步骤
 
-alpha、beta、rc 使用语义化预发布版本号，例如 `3.8.12-alpha.1`、`3.8.12-beta.1`、`3.8.12-rc.1`。以下以 `3.8.12-beta.1` 为例，执行时替换为本次版本。自动发布由 [CD 工作流](../.github/workflows/cd.yml) 执行，无需运行本地四平台构建脚本。
+alpha、beta、rc 使用语义化预发布版本号，例如 `3.9.0-alpha.1`、`3.9.0-beta.1`、`3.9.0-rc.1`。以下以 `3.9.0-beta.1` 为例，执行时替换为本次版本。自动发布由 [CD 工作流](../.github/workflows/cd.yml) 执行，无需运行本地四平台构建脚本。
 
 ### 1. 准备版本并同步代码
 
@@ -28,8 +28,8 @@ alpha、beta、rc 使用语义化预发布版本号，例如 `3.8.12-alpha.1`、
 在主仓库根目录执行，仅推送本次标签：
 
 ```powershell
-git tag v3.8.12-beta.1
-git push origin v3.8.12-beta.1
+git tag v3.9.0-beta.1
+git push origin v3.9.0-beta.1
 ```
 
 推送包含 `-alpha`、`-beta` 或 `-rc` 的标签会触发 `CD For SiYuan`，以及 [Release Docker Image](../.github/workflows/dockerimage.yml) 的预发行镜像构建。标签去掉开头的 `v` 后必须与 `app/package.json` 版本完全一致，Android 版本也必须匹配，否则准备阶段会失败。预发行镜像只发布 `v` 加版本号的标签，不更新 `latest`。
@@ -54,7 +54,18 @@ git push origin v3.8.12-beta.1
 - 确认本次工作流完成，检查测试日志；部分测试允许失败后继续，发布成功不代表所有测试都通过
 - 确认对应标签的 GitHub Release 已公开且标记为预发布，版本正确，八个安装包及 `SHA256SUMS.txt` 均已上传
 - 若构建或上传失败，先检查失败步骤和已有 Release 状态；修复环境问题后可重跑失败任务，涉及源代码或版本调整时使用新的预发布版本和标签
-- 工作流上传时会覆盖同名资产，不同时手动上传，也不提前公开草稿；已有 Release 被公开时，草稿检查会阻止后续自动上传
+- Android 依赖请求遇到 HTTP 429 或临时 5xx，以及 GitHub 发布接口遇到临时 5xx 时，失败步骤最多退避重试两次；编译、签名、权限及校验错误不会因此重试
+- 重试发布前重新读取草稿和远端资产，跳过摘要匹配的文件，只补缺失文件或 GitHub 留下的空上传占位；不会覆盖已上传但摘要不符的文件，也不会修改已公开的版本。不要同时手动上传或提前公开草稿
+
+### 预发布产物验证
+
+`CD For SiYuan` 发布前要求 Windows AMD64 的 `win.exe`、macOS ARM64 的 DMG 和 Linux AMD64 的 deb 实际安装并启动到主界面。八个发布资产（含 Android APK）均需通过静态校验。三个桌面启动报告的 SHA-256 必须与待发布文件一致，发布任务还会按校验报告中的摘要复核全部待上传的安装包。
+
+在 `CD For SiYuan` 的手动启动表单中选择 `windows`、`macos`、`linux` 或 `static`，填写构建的 Actions 运行 ID 和安装包版本号。桌面任务分别静默安装 Windows AMD64 安装包、挂载并部署 Apple Silicon DMG、通过包管理器安装 Linux AMD64 deb。应用启动后，验收等待可见主界面的前端就绪信号，并上传日志及安装包的 SHA-256。选择 `static` 可对同一次构建的八个发布资产运行包内静态校验。
+
+选择 `windows-candidate` 可从所选分支单独构建 Windows AMD64 安装包，再运行同一项安装启动验收。选择 `release-check` 并填写现有构建的 Actions 运行 ID 和版本号，可运行同样的三项安装启动和八项静态校验。该模式只生成验收报告和校验和。
+
+下载三项启动验收报告后，可以对安装包运行 `verify-release.py check --startup-results <报告下载目录>`。报告按 Actions 产物名称保存在 `startup-windows`、`startup-macos` 和 `startup-linux` 子目录中。
 
 ## 正式版发布步骤
 
@@ -67,7 +78,7 @@ git push origin v3.8.12-beta.1
 在主仓库根目录指定本次正式版版本，先查看准备计划：
 
 ```powershell
-python -X utf8 scripts/prepare-release.py 3.8.12
+python -X utf8 scripts/prepare-release.py 3.9.0
 ```
 
 脚本更新本文版本示例（包括下载地址）、内核、前端、Appx、Android、鸿蒙和 `b3log-index` 官网版本。本地须已有 `b3log-index` 仓库，默认放在主仓库同级目录。检查计划中的版本和路径后，选择以下一种方式执行。
@@ -75,14 +86,14 @@ python -X utf8 scripts/prepare-release.py 3.8.12
 仅修改文件，留待人工检查和提交：
 
 ```powershell
-python -X utf8 scripts/prepare-release.py 3.8.12 --execute
+python -X utf8 scripts/prepare-release.py 3.9.0 --execute
 ```
 
 确认主仓库、Android、鸿蒙已跟踪的改动均需发布，且 `b3log-index` 分支正确、无冲突或无关改动后，查看提交推送计划，再执行：
 
 ```powershell
-python -X utf8 scripts/prepare-release.py 3.8.12 --publish
-python -X utf8 scripts/prepare-release.py 3.8.12 --publish --execute
+python -X utf8 scripts/prepare-release.py 3.9.0 --publish
+python -X utf8 scripts/prepare-release.py 3.9.0 --publish --execute
 ```
 
 `--publish --execute` 会先完成版本准备，再提交并推送主仓库、Android、鸿蒙的全部已跟踪改动，创建并推送 Android 标签，并构建、校验、提交和推送官网。执行前处理未跟踪文件并确认各仓库分支；官网服务器在安装包发布并验证后部署。参数及失败处理见[发布准备脚本说明](#发布准备脚本说明)。
@@ -90,7 +101,7 @@ python -X utf8 scripts/prepare-release.py 3.8.12 --publish --execute
 如果各仓库已手动提交并推送，可仅在 Android 当前提交版本匹配且工作区干净时创建本地标签，然后自行推送：
 
 ```powershell
-python -X utf8 scripts/prepare-release.py 3.8.12 --tag-android --execute
+python -X utf8 scripts/prepare-release.py 3.9.0 --tag-android --execute
 ```
 
 准备脚本默认使用主仓库同级的 `siyuan-android`、`siyuan-harmony`、`b3log-index`，可用 `--android-dir`、`--harmony-dir`、`--index-dir` 指定路径。主仓库正式版标签在 GitHub 发布 Release 时创建，iOS 仓库仍需手动准备和同步。
@@ -159,9 +170,9 @@ python -X utf8 scripts/build-release.py --platforms android --execute
 python -X utf8 scripts/build-release.py --platforms harmony --execute
 ```
 
-脚本自动构建、复制移动端内核和资源，各平台产物生成后立即收集到桌面 `siyuan` 文件夹，不等待全部平台完成；所有选定平台构建结束后只提示手动校验命令，不自动调用安装包校验器。后续平台构建失败时，已收集的包仍保留；构建成功不代表安装包已校验通过。Android 官方版命名为 `siyuan-版本号.apk`，例如 `siyuan-3.8.12.apk`。已有同名安装包不会覆盖。脚本不生成或更新 `SHA256SUMS.txt`，也不调用 `checksum.exe`。
+脚本自动构建、复制移动端内核和资源，各平台产物生成后立即收集到桌面 `siyuan` 文件夹，不等待全部平台完成；所有选定平台构建结束后只提示手动校验命令，不自动调用安装包校验器。后续平台构建失败时，已收集的包仍保留；构建成功不代表安装包已校验通过。Android 官方版命名为 `siyuan-版本号.apk`，例如 `siyuan-3.9.0.apk`。已有同名安装包不会覆盖。脚本不生成或更新 `SHA256SUMS.txt`，也不调用 `checksum.exe`。
 
-实际执行时，脚本在主仓库同级的 `release-records/版本号/时间-随机后缀/` 保存本次记录，例如 `D:\88250\release-records\3.8.12\20260929-093000-xxxxxxxx\`。启动和结束时都会打印完整目录，构建失败后也会保留。可用 `--records-dir` 指定记录根目录；记录须与源码仓库、安装包目录及系统临时目录分开。仅预览计划不会创建记录。
+实际执行时，脚本在主仓库同级的 `release-records/版本号/时间-随机后缀/` 保存本次记录，例如 `D:\88250\release-records\3.9.0\20260929-093000-xxxxxxxx\`。启动和结束时都会打印完整目录，构建失败后也会保留。可用 `--records-dir` 指定记录根目录；记录须与源码仓库、安装包目录及系统临时目录分开。仅预览计划不会创建记录。
 
 | 文件 | 内容 |
 | --- | --- |
@@ -194,7 +205,7 @@ macOS、iOS 在对应构建机器上完成构建和签名。macOS 完成公证�
 核对版本、平台和架构后，在仓库根目录执行：
 
 ```powershell
-python -X utf8 scripts/verify-release.py check --version 3.8.12
+python -X utf8 scripts/verify-release.py check --version 3.9.0
 ```
 
 校验器已检查必需前端入口，整套前端漏打包会报错。当前架构检查并不完整，也不检查此次应发布的平台是否齐全，因此不能代替上面的人工核对；校验器不验证 `SHA256SUMS.txt`。
@@ -217,7 +228,7 @@ $releaseCommit = "<构建提交的完整 SHA>"
 git diff --exit-code $releaseCommit origin/master
 ```
 
-在 GitHub 创建 Release 时输入新标签 `v3.8.12`，选择创建新标签，目标分支选择 `master`，核对目标提交。发布 Release 时由 GitHub 创建标签，无需在本地手动打标签或推送标签。已有同名标签时先核对其指向，不覆盖或重复创建。
+在 GitHub 创建 Release 时输入新标签 `v3.9.0`，选择创建新标签，目标分支选择 `master`，核对目标提交。发布 Release 时由 GitHub 创建标签，无需在本地手动打标签或推送标签。已有同名标签时先核对其指向，不覆盖或重复创建。
 
 - 将公开分发的安装包和最终的 `SHA256SUMS.txt` 上传至 `siyuan-note/siyuan` 的 GitHub Release，核对版本、目标提交和文件名后公开正式版
 - 确认正式版标签已创建，并检查 [Release Docker Image](../.github/workflows/dockerimage.yml) 的运行状态；该工作流监听 `v*` 标签推送，正式版同时更新 `latest`，预发行版只发布版本标签，仅合并分支不会触发
@@ -238,8 +249,8 @@ Docker 工作流收尾时会清理 `build-<runId>-<attempt>-<platform>` 和 `bui
 `release.liuyun.io` 通过 Cloudflare Worker `siyuan-release` 从正式版安装包文件名提取版本号，代理 GitHub Release 下载：
 
 ```text
-公开下载地址：https://release.liuyun.io/siyuan/siyuan-3.8.12-win.exe
-GitHub 源地址：https://github.com/siyuan-note/siyuan/releases/download/v3.8.12/siyuan-3.8.12-win.exe
+公开下载地址：https://release.liuyun.io/siyuan/siyuan-3.9.0-win.exe
+GitHub 源地址：https://github.com/siyuan-note/siyuan/releases/download/v3.9.0/siyuan-3.9.0-win.exe
 ```
 
 预发布安装包及 `SHA256SUMS.txt` 使用 GitHub Release 地址。
@@ -312,8 +323,8 @@ python -X utf8 scripts/verify-release.py check
 默认从包名推断发布版本。版本混杂、包名不含版本，或希望明确检查目标时指定版本：
 
 ```text
-python -X utf8 scripts/verify-release.py check --version 3.8.12
-python -X utf8 scripts/verify-release.py check D:/releases/siyuan --version 3.8.12 --report D:/releases/verification.json
+python -X utf8 scripts/verify-release.py check --version 3.9.0
+python -X utf8 scripts/verify-release.py check D:/releases/siyuan --version 3.9.0 --report D:/releases/verification.json
 ```
 
 报告路径必须是尚不存在的 `.json` 文件。退出码 `0` 表示所有包通过当前检查，`1` 表示失败或无法验证。检查不会运行安装器、内核或包内 JavaScript，不修改安装包；每个包使用独立临时目录，检查后清理。
@@ -357,7 +368,7 @@ python -X utf8 scripts/verify-release.py check D:/releases/siyuan --version 3.8.
 - Windows 在全新目录构建两个架构内核，生成临时 Electron Builder 配置启用证书签名，不修改仓库 YAML，不复用开发内核目录；默认生成两个 NSIS 包并检查 Authenticode 签名
 - Windows 资源工具固定为 `goversioninfo v1.7.0`：先检查 `GOBIN`（未设置时为 `GOPATH/bin`）下的工具及其 Go 模块版本，匹配时直接复用，仅缺失或版本不符时安装该固定版本，安装后再次验证；不在每次构建时查询 `latest`
 - Linux 调用现有 `scripts/linux-build.sh --target=all`，收集双架构 TAR、AppImage、DEB、RPM 共八个包
-- Android 在本次临时目录生成新 AAR，确认内核版本和架构后复制到工程；生成并复制新 `app.zip`，再运行 `gradlew clean buildReleaseTask` 生成四个渠道包；官方版收集为 `siyuan-版本号.apk`（例如 `siyuan-3.8.12.apk`），不带 `official` 或 `release` 后缀，其他渠道保持原文件名
+- Android 在本次临时目录生成新 AAR，确认内核版本和架构后复制到工程；生成并复制新 `app.zip`，再运行 `gradlew clean buildReleaseTask` 生成四个渠道包；官方版收集为 `siyuan-版本号.apk`（例如 `siyuan-3.9.0.apk`），不带 `official` 或 `release` 后缀，其他渠道保持原文件名
 - 鸿蒙仅构建并复制 ARM64 真机内核，不构建 x86_64 模拟器内核；release 工程须保持 ARM64 ABI 筛选及排除 x86_64 库的配置。使用同一份新 `app.zip`，通过 Hvigor release 模式执行 `assembleApp`，对应 DevEco Studio 的“构建 - 编译 Hap(s)/APP(s) - 编译 APP(s)”，只收集 `build/outputs/default/siyuan-harmony-default-signed.app`，缺少签名产物时失败，不收集 `unsigned.app` 或单独的 HAP
 - 鸿蒙内核通过 `scripts/harmony-kernel-build.sh` 构建，复用开发部署流程的独立 Go 工具链适配；Linux 打包期间的后台编译和单独鸿蒙构建均使用该入口。工具链副本及三处源码适配见[贡献指南](../.github/CONTRIBUTING.zh-CN.md#harmony)，不修改系统 Go 或共享模块缓存
 - 每条命令失败立即停止，产物必须是本次生成，复制时再次核对摘要
@@ -382,12 +393,12 @@ python -X utf8 scripts/verify-release.py check D:/releases/siyuan --version 3.8.
 以 Android 为例，先从本次构建日志取得“本次构建目录”，替换下面的 `$releaseWork`。新构建的 AAR 位于该目录的 `android/kernel.aar`，用于打包的资源归档位于 `mobile/app.zip`。不要使用主仓库的 `kernel/kernel.aar` 或未筛选的 `app/`，它们可能是旧产物或包含未打包的历史更新日志。
 
 ```powershell
-$releaseWork = "C:\Users\DL882\AppData\Local\Temp\siyuan-release-3.8.12-实际目录后缀"
+$releaseWork = "C:\Users\DL882\AppData\Local\Temp\siyuan-release-3.9.0-实际目录后缀"
 $resources = Join-Path $releaseWork "baseline-resources"
 $baseline = Join-Path $releaseWork "android-arm64.release-baseline.json"
 Expand-Archive -LiteralPath (Join-Path $releaseWork "mobile/app.zip") -DestinationPath $resources
-python -X utf8 scripts/verify-release.py baseline --version 3.8.12 --target android-arm64 --kernel (Join-Path $releaseWork "android/kernel.aar") --resources $resources --output $baseline
-python -X utf8 scripts/verify-release.py check ../siyuan-android/app/build-release/siyuan-3.8.12-all --version 3.8.12 --baseline $baseline
+python -X utf8 scripts/verify-release.py baseline --version 3.9.0 --target android-arm64 --kernel (Join-Path $releaseWork "android/kernel.aar") --resources $resources --output $baseline
+python -X utf8 scripts/verify-release.py check ../siyuan-android/app/build-release/siyuan-3.9.0-all --version 3.9.0 --baseline $baseline
 ```
 
 上述资源解压目录和基准文件应使用尚不存在的路径，Android 检查目录须与本次工程路径和版本一致。此示例只检查 Android 四渠道包；检查混合平台目录时，须重复传入 `--baseline` 提供各平台所需基准。

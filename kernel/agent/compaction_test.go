@@ -9,8 +9,10 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"net/http"
 	"net/http/httptest"
+	"slices"
 	"strings"
 	"sync/atomic"
 	"testing"
@@ -263,7 +265,7 @@ func TestCreateCompactionSummaryDoesNotSendTools(t *testing.T) {
 
 	summary, promptTokens, completionTokens, err := createProtocolCompactionSummary(
 		context.Background(), newTestOpenAIClient(server.URL), util.OpenAIProtocolChatCompletions,
-		"test-model", "history", 512, 0,
+		"test-model", "history", "low", 512, 0,
 		time.Second, time.Second, make(chan AgentEvent, 1))
 	if err != nil {
 		t.Fatal(err)
@@ -280,6 +282,9 @@ func TestCreateCompactionSummaryDoesNotSendTools(t *testing.T) {
 	if numberToInt64(request["max_completion_tokens"]) != 512 {
 		t.Fatalf("compaction output was not bounded: %#v", request)
 	}
+	if request["reasoning_effort"] != "low" {
+		t.Fatalf("compaction did not pass reasoning effort: %#v", request)
+	}
 }
 
 func TestCreateCompactionSummaryPreservesProviderError(t *testing.T) {
@@ -292,7 +297,7 @@ func TestCreateCompactionSummaryPreservesProviderError(t *testing.T) {
 
 	_, _, _, err := createProtocolCompactionSummary(
 		context.Background(), newTestOpenAIClient(server.URL), util.OpenAIProtocolChatCompletions,
-		"test-model", "history", 512, 0,
+		"test-model", "history", "", 512, 0,
 		time.Second, time.Second, make(chan AgentEvent, 1))
 	if err == nil {
 		t.Fatal("summary request unexpectedly succeeded")
@@ -640,5 +645,103 @@ func TestAgentChatRetriesOverflowAfterProactiveCompaction(t *testing.T) {
 	}
 	if runtime.Compaction == nil || runtime.Compaction.CoveredMessageCount != 4 {
 		t.Fatalf("overflow fallback did not extend the compaction boundary: %#v", runtime.Compaction)
+	}
+}
+
+type managedCompactionTestStream struct {
+	text string
+}
+
+func (stream *managedCompactionTestStream) Recv() (openai.ChatCompletionStreamResponse, error) {
+	if stream.text == "" {
+		return openai.ChatCompletionStreamResponse{}, io.EOF
+	}
+	chunk := openai.ChatCompletionStreamResponse{Choices: []openai.ChatCompletionStreamChoice{{
+		Delta: openai.ChatCompletionStreamChoiceDelta{Content: stream.text},
+	}}}
+	stream.text = ""
+	return chunk, nil
+}
+
+func (stream *managedCompactionTestStream) Close() {}
+
+func TestAgentChatManagedContextOverflow(t *testing.T) {
+	for _, reason := range []string{"TEXT_LIMIT", "INSUFFICIENT_FUNDS", "STATUS_CHANGED"} {
+		t.Run(reason, func(t *testing.T) {
+			setupCompactionAgentTest(t)
+			const earlier = "completed task transcript"
+			const current = "continue with the next task"
+			const summary = "the previous task has finished"
+			const answer = "the next task has started"
+			entries := []SessionEntry{
+				{ID: "user-1", Type: "user", Content: "finish the first task"},
+				{ID: "assistant-1", Type: "assistant", Content: strings.Repeat(earlier+" ", 1024)},
+				{ID: "user-2", Type: "user", Content: current},
+			}
+			session := map[string]any{
+				"id": testSessionID, "title": "managed overflow", "createdAt": int64(1), "updatedAt": int64(1), "entries": entries,
+			}
+			if _, _, err := SaveSessionState(marshalSession(t, session)); err != nil {
+				t.Fatal(err)
+			}
+			provider, model := kernelModel.BuiltinAIProviderModel()
+			var requests []openai.ChatCompletionRequest
+			client := util.NewManagedAIClient(func(_ context.Context, request openai.ChatCompletionRequest) (util.OpenAICompletionReceiver, error) {
+				requests = append(requests, request)
+				switch len(requests) {
+				case 1:
+					return nil, fmt.Errorf("gateway: %w", &kernelModel.BuiltinAICloudError{Reason: reason})
+				case 2:
+					return &managedCompactionTestStream{text: summary}, nil
+				case 3:
+					return &managedCompactionTestStream{text: answer}, nil
+				default:
+					return nil, errors.New("unexpected additional request")
+				}
+			})
+			events := AgentChat(context.Background(), client, provider.Protocol, model.Name, "", model.ContextLength,
+				testSessionID, "user-2", 1, current, nil, "English", nil, EditorContext{}, nil, false,
+				time.Second, 2, "", time.Second, time.Second)
+			var content strings.Builder
+			var errorsSeen []string
+			compactSeen, doneSeen := false, false
+			for event := range events {
+				switch event.Type {
+				case "thinking":
+					compactSeen = compactSeen || event.Reasoning == "compacting context"
+				case "content":
+					content.WriteString(event.Token)
+				case "done":
+					doneSeen = true
+				case "error":
+					errorsSeen = append(errorsSeen, event.Error)
+				}
+			}
+			if reason != "TEXT_LIMIT" {
+				if len(requests) != 1 || compactSeen || doneSeen || content.Len() != 0 || len(errorsSeen) != 1 {
+					t.Fatalf("managed rejection must stop without compaction or retry: calls=%d compact=%v done=%v errors=%v",
+						len(requests), compactSeen, doneSeen, errorsSeen)
+				}
+				return
+			}
+			if len(requests) != 3 || !compactSeen || !doneSeen || content.String() != answer || len(errorsSeen) != 0 {
+				t.Fatalf("expected a rejected generation, compaction and fresh generation: calls=%d compact=%v done=%v content=%q errors=%v",
+					len(requests), compactSeen, doneSeen, content.String(), errorsSeen)
+			}
+			contains := func(request openai.ChatCompletionRequest, text string) bool {
+				return slices.ContainsFunc(request.Messages, func(message openai.ChatCompletionMessage) bool {
+					return strings.Contains(message.Content, text)
+				})
+			}
+			if !contains(requests[0], earlier) || !contains(requests[0], current) ||
+				!contains(requests[1], earlier) || contains(requests[1], current) || len(requests[1].Tools) != 0 ||
+				contains(requests[2], earlier) || !contains(requests[2], summary) || !contains(requests[2], current) {
+				t.Fatal("managed calls did not use the expected full, compaction and reduced generation contexts")
+			}
+			runtime, err := loadRuntimeState(testSessionID)
+			if err != nil || runtime == nil || runtime.Compaction == nil || runtime.Compaction.Summary != summary {
+				t.Fatalf("managed compaction was not persisted: runtime=%+v err=%v", runtime, err)
+			}
+		})
 	}
 }

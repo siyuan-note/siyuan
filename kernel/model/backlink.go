@@ -215,7 +215,7 @@ func GetBackmentionDoc(defID, refTreeID, keyword string, containChildren, highli
 	refs := sql.QueryRefsByDefID(defID, containChildren)
 	refs = removeDuplicatedRefs(refs)
 
-	linkRefs, _, excludeBacklinkIDs, originalRefBlockIDs := buildLinkRefs(rootID, refs, keywords)
+	linkRefs, _, excludeBacklinkIDs, originalRefBlockIDs := buildLinkRefsInBox(rootID, refs, keywords, "", accessible == nil)
 	tmpMentions, mentionKeywords := buildTreeBackmention(sqlBlock, linkRefs, keyword, excludeBacklinkIDs, beforeLen, accessible, notifiers...)
 	luteEngine := util.NewLute()
 	var mentions []*Block
@@ -243,7 +243,7 @@ func GetBackmentionDoc(defID, refTreeID, keyword string, containChildren, highli
 	var refTree *parse.Tree
 	trees := filesys.LoadTrees(mentionBlockIDs)
 	for id, tree := range trees {
-		backlink := buildBacklink(id, tree, originalRefBlockIDs, mentionKeywords, highlight, luteEngine, nil)
+		backlink := buildBacklink(id, tree, originalRefBlockIDs, mentionKeywords, highlight, luteEngine, nil, accessible != nil)
 		if nil != backlink {
 			ret = append(ret, backlink)
 		}
@@ -307,7 +307,7 @@ func GetBacklinkDocWithSort(defID, refTreeID, keyword string, containChildren, h
 	}
 	refs = removeDuplicatedRefs(refs)
 
-	linkRefs, _, _, originalRefBlockIDs := buildLinkRefsInBox(rootID, refs, keywords, encBoxIDUsed, filters...)
+	linkRefs, _, _, originalRefBlockIDs := buildLinkRefsInBox(rootID, refs, keywords, encBoxIDUsed, accessible == nil, filters...)
 	if len(filters) > 0 {
 		linkRefs = filterBacklinkSourcesInBox(linkRefs, rootID, encBoxIDUsed, filters[0])
 	}
@@ -317,12 +317,12 @@ func GetBacklinkDocWithSort(defID, refTreeID, keyword string, containChildren, h
 		return
 	}
 
-	linkRefs = expandBacklinkDocumentEntries(linkRefs, tmpRefs, rootID, keywords, encBoxIDUsed, originalRefBlockIDs, blockSort, filters...)
+	linkRefs = expandBacklinkDocumentEntries(linkRefs, tmpRefs, rootID, keywords, encBoxIDUsed, originalRefBlockIDs, blockSort, accessible == nil, filters...)
 	anchorKeys := backlinkAnchorSortKeys(linkRefs, refTree, tmpRefs, originalRefBlockIDs, blockSort)
 	avTargets := backlinkAttributeViewTargets(refTree, tmpRefs, accessible)
 	luteEngine := util.NewLute()
 	for _, linkRef := range linkRefs {
-		backlink := buildBacklink(linkRef.ID, refTree, originalRefBlockIDs, keywords, highlight, luteEngine, avTargets)
+		backlink := buildBacklink(linkRef.ID, refTree, originalRefBlockIDs, keywords, highlight, luteEngine, avTargets, accessible != nil)
 		if nil != backlink {
 			ret = append(ret, backlink)
 		}
@@ -364,7 +364,7 @@ func GetBacklinkDocInBoxWithSort(defID, refTreeID, keyword string, containChildr
 	}
 	refs = removeDuplicatedRefs(refs)
 
-	linkRefs, _, _, originalRefBlockIDs := buildLinkRefsInBox(rootID, refs, keywords, boxID, filters...)
+	linkRefs, _, _, originalRefBlockIDs := buildLinkRefsInBox(rootID, refs, keywords, boxID, accessible == nil, filters...)
 	if len(filters) > 0 {
 		linkRefs = filterBacklinkSourcesInBox(linkRefs, rootID, boxID, filters[0])
 	}
@@ -374,12 +374,12 @@ func GetBacklinkDocInBoxWithSort(defID, refTreeID, keyword string, containChildr
 		return
 	}
 
-	linkRefs = expandBacklinkDocumentEntries(linkRefs, tmpRefs, rootID, keywords, boxID, originalRefBlockIDs, blockSort, filters...)
+	linkRefs = expandBacklinkDocumentEntries(linkRefs, tmpRefs, rootID, keywords, boxID, originalRefBlockIDs, blockSort, accessible == nil, filters...)
 	anchorKeys := backlinkAnchorSortKeys(linkRefs, refTree, tmpRefs, originalRefBlockIDs, blockSort)
 	avTargets := backlinkAttributeViewTargets(refTree, tmpRefs, accessible)
 	luteEngine := util.NewLute()
 	for _, linkRef := range linkRefs {
-		backlink := buildBacklink(linkRef.ID, refTree, originalRefBlockIDs, keywords, highlight, luteEngine, avTargets)
+		backlink := buildBacklink(linkRef.ID, refTree, originalRefBlockIDs, keywords, highlight, luteEngine, avTargets, accessible != nil)
 		if nil != backlink {
 			ret = append(ret, backlink)
 		}
@@ -407,7 +407,7 @@ func GetBackmentionDocInBox(defID, refTreeID, keyword string, containChildren, h
 	refs := sql.QueryRefsByDefIDInBox(defID, containChildren, boxID)
 	refs = removeDuplicatedRefs(refs)
 
-	linkRefs, _, excludeBacklinkIDs, originalRefBlockIDs := buildLinkRefsInBox(rootID, refs, keywords, boxID)
+	linkRefs, _, excludeBacklinkIDs, originalRefBlockIDs := buildLinkRefsInBox(rootID, refs, keywords, boxID, accessible == nil)
 	tmpMentions, mentionKeywords := buildTreeBackmentionInBox(sqlBlock, linkRefs, keyword, excludeBacklinkIDs, beforeLen, boxID, accessible, notifiers...)
 	luteEngine := util.NewLute()
 	var mentions []*Block
@@ -438,7 +438,7 @@ func GetBackmentionDocInBox(defID, refTreeID, keyword string, containChildren, h
 		if loadErr != nil || tree == nil {
 			continue
 		}
-		backlink := buildBacklink(id, tree, originalRefBlockIDs, mentionKeywords, highlight, luteEngine, nil)
+		backlink := buildBacklink(id, tree, originalRefBlockIDs, mentionKeywords, highlight, luteEngine, nil, accessible != nil)
 		if nil != backlink {
 			ret = append(ret, backlink)
 		}
@@ -483,7 +483,7 @@ func sortBacklinks(backlinks []*Backlink, tree *parse.Tree) {
 	})
 }
 
-func buildBacklink(refID string, refTree *parse.Tree, originalRefBlockIDs map[string]string, keywords []string, highlight bool, luteEngine *lute.Lute, avTargets map[string]*BacklinkAttributeViewTarget) (ret *Backlink) {
+func buildBacklink(refID string, refTree *parse.Tree, originalRefBlockIDs map[string]string, keywords []string, highlight bool, luteEngine *lute.Lute, avTargets map[string]*BacklinkAttributeViewTarget, forPublish bool) (ret *Backlink) {
 	node := treenode.GetNodeInTree(refTree, refID)
 	if nil == node {
 		return
@@ -500,6 +500,11 @@ func buildBacklink(refID string, refTree *parse.Tree, originalRefBlockIDs map[st
 	}
 	if 1 > len(blockPaths) {
 		blockPaths = []*BlockPath{}
+	}
+
+	if forPublish {
+		renderNodes = cleanRenderNodes(renderNodes, false)
+		clearPublishDOMMemos(renderNodes...)
 	}
 
 	if highlight && 0 < len(keywords) {
@@ -630,6 +635,14 @@ func GetBacklink2InBoxWithFilter(id, keyword, mentionKeyword string, sortMode, m
 
 // GetBacklink2InBoxWithOptions 按需查询反链文档分组与提及列表。
 func GetBacklink2InBoxWithOptions(id, keyword, mentionKeyword string, sortMode, mentionSortMode int, containChildren bool, boxID string, sourceFilter *BacklinkSourceFilter, includeMentions, includeBacklinks bool, notifiers ...BackmentionNotifier) (boxIDOut string, backlinks, backmentions []*Path, linkRefsCount, mentionsCount int) {
+	return getBacklink2InBox(id, keyword, mentionKeyword, sortMode, mentionSortMode, containChildren, boxID, sourceFilter, includeMentions, includeBacklinks, nil, notifiers...)
+}
+
+func GetBacklink2ForPublish(id, keyword, mentionKeyword string, sortMode, mentionSortMode int, containChildren bool, sourceFilter *BacklinkSourceFilter, includeMentions, includeBacklinks bool, accessible func(string) bool) (boxIDOut string, backlinks, backmentions []*Path, linkRefsCount, mentionsCount int) {
+	return getBacklink2InBox(id, keyword, mentionKeyword, sortMode, mentionSortMode, containChildren, "", sourceFilter, includeMentions, includeBacklinks, accessible)
+}
+
+func getBacklink2InBox(id, keyword, mentionKeyword string, sortMode, mentionSortMode int, containChildren bool, boxID string, sourceFilter *BacklinkSourceFilter, includeMentions, includeBacklinks bool, accessible func(string) bool, notifiers ...BackmentionNotifier) (boxIDOut string, backlinks, backmentions []*Path, linkRefsCount, mentionsCount int) {
 	keyword = strings.TrimSpace(keyword)
 	var keywords []string
 	if "" != keyword {
@@ -651,11 +664,11 @@ func GetBacklink2InBoxWithOptions(id, keyword, mentionKeyword string, sortMode, 
 	refs := sql.QueryRefsByDefIDInBox(id, containChildren, boxID)
 	refs = removeDuplicatedRefs(refs)
 
-	linkRefs, linkRefsCount, excludeBacklinkIDs, _ := buildLinkRefsInBox(rootID, refs, keywords, boxID)
+	linkRefs, linkRefsCount, excludeBacklinkIDs, _ := buildLinkRefsInBox(rootID, refs, keywords, boxID, accessible == nil)
 	if includeBacklinks {
 		backlinkRefs := linkRefs
 		if sourceFilter != nil && sourceFilter.Database != nil {
-			backlinkRefs, _, _, _ = buildLinkRefsInBox(rootID, refs, keywords, boxID, sourceFilter)
+			backlinkRefs, _, _, _ = buildLinkRefsInBox(rootID, refs, keywords, boxID, accessible == nil, sourceFilter)
 		}
 		filteredLinkRefs := filterBacklinkSourcesInBox(backlinkRefs, rootID, boxID, sourceFilter)
 		if nil != NormalizeBacklinkSourceFilter(sourceFilter) {
@@ -689,7 +702,7 @@ func GetBacklink2InBoxWithOptions(id, keyword, mentionKeyword string, sortMode, 
 	})
 
 	if includeMentions {
-		mentionRefs, _ := buildTreeBackmentionInBox(sqlBlock, linkRefs, mentionKeyword, excludeBacklinkIDs, 12, boxID, nil, notifiers...)
+		mentionRefs, _ := buildTreeBackmentionInBox(sqlBlock, linkRefs, mentionKeyword, excludeBacklinkIDs, 12, boxID, accessible, notifiers...)
 		backmentions = backlinkListPaths(mentionRefs, boxID)
 	}
 
@@ -768,16 +781,11 @@ func backlinkListPaths(blocks []*Block, boxID string) (ret []*Path) {
 	return
 }
 
-func buildLinkRefs(defRootID string, refs []*sql.Ref, keywords []string) (ret []*Block, refsCount int, excludeBacklinkIDs *hashset.Set, originalRefBlockIDs map[string]string) {
-	return buildLinkRefsInBox(defRootID, refs, keywords, "")
+func buildLinkRefsInBox(defRootID string, refs []*sql.Ref, keywords []string, boxID string, includeMemos bool, filters ...*BacklinkSourceFilter) (ret []*Block, refsCount int, excludeBacklinkIDs *hashset.Set, originalRefBlockIDs map[string]string) {
+	return buildLinkRefsInBoxWithDocumentGrouping(defRootID, refs, keywords, boxID, true, includeMemos, filters...)
 }
 
-// buildLinkRefsInBox 与 buildLinkRefs 一致，但按 boxID 路由到加密 db 或全局 db。
-func buildLinkRefsInBox(defRootID string, refs []*sql.Ref, keywords []string, boxID string, filters ...*BacklinkSourceFilter) (ret []*Block, refsCount int, excludeBacklinkIDs *hashset.Set, originalRefBlockIDs map[string]string) {
-	return buildLinkRefsInBoxWithDocumentGrouping(defRootID, refs, keywords, boxID, true, filters...)
-}
-
-func buildLinkRefsInBoxWithDocumentGrouping(defRootID string, refs []*sql.Ref, keywords []string, boxID string, groupDocuments bool, filters ...*BacklinkSourceFilter) (ret []*Block, refsCount int, excludeBacklinkIDs *hashset.Set, originalRefBlockIDs map[string]string) {
+func buildLinkRefsInBoxWithDocumentGrouping(defRootID string, refs []*sql.Ref, keywords []string, boxID string, groupDocuments, includeMemos bool, filters ...*BacklinkSourceFilter) (ret []*Block, refsCount int, excludeBacklinkIDs *hashset.Set, originalRefBlockIDs map[string]string) {
 	// 数据库条件先约束实际引用来源，再合并父块，避免一个来源命中后放行同文档的其他引用。
 	refs = filterBacklinkDatabaseRefs(refs, boxID, filters...)
 	// 为了减少查询，组装好 IDs 后一次查出
@@ -855,7 +863,7 @@ func buildLinkRefsInBoxWithDocumentGrouping(defRootID string, refs []*sql.Ref, k
 			coveredRefIDs[refID] = true
 		}
 
-		if !matchBacklinkParentMapping(mapping, refBlocksByID, keywords, boxID) {
+		if !matchBacklinkParentMapping(mapping, refBlocksByID, keywords, boxID, includeMemos) {
 			refsCount -= len(mapping.coveredRefIDs)
 			continue
 		}
@@ -869,7 +877,7 @@ func buildLinkRefsInBoxWithDocumentGrouping(defRootID string, refs []*sql.Ref, k
 				continue
 			}
 
-			if !matchBacklinkKeyword(ref, keywords) {
+			if !matchBacklinkKeyword(ref, keywords, includeMemos) {
 				refsCount--
 				continue
 			}
@@ -903,7 +911,7 @@ func buildLinkRefsInBoxWithDocumentGrouping(defRootID string, refs []*sql.Ref, k
 				continue
 			}
 
-			if matchBacklinkKeyword(child, keywords) {
+			if matchBacklinkKeyword(child, keywords, includeMemos) {
 				heading := headingRefChildren[child.ParentID]
 				if nil != heading && !existBlock(heading, ret) {
 					ret = append(ret, heading)
@@ -923,7 +931,7 @@ func existBlock(block *Block, blocks []*Block) bool {
 	return false
 }
 
-func matchBacklinkKeyword(block *Block, keywords []string) bool {
+func matchBacklinkKeyword(block *Block, keywords []string, includeMemos bool) bool {
 	if 1 > len(keywords) {
 		return true
 	}
@@ -935,7 +943,7 @@ func matchBacklinkKeyword(block *Block, keywords []string) bool {
 			strings.Contains(strings.ToLower(title), k) ||
 			strings.Contains(strings.ToLower(block.Name), k) ||
 			strings.Contains(strings.ToLower(block.Alias), k) ||
-			strings.Contains(strings.ToLower(block.Memo), k) ||
+			(includeMemos && strings.Contains(strings.ToLower(block.Memo), k)) ||
 			strings.Contains(strings.ToLower(block.Tag), k) {
 			return true
 		}
@@ -1100,7 +1108,7 @@ func buildTreeBackmentionInBox(defSQLBlock *sql.Block, refBlocks []*Block, keywo
 	}
 	mentionKeywords = excludeKeywords(mentionKeywords, Conf.Editor.Load().BacklinkMentionExclude)
 	mentionKeywords = prepareMarkKeywords(mentionKeywords)
-	mentionKeywords, ret = searchBackmentionInBox(mentionKeywords, keyword, excludeBacklinkIDs, rootID, beforeLen, boxID, notifiers...)
+	mentionKeywords, ret = searchBackmentionWithMemoPolicy(mentionKeywords, keyword, excludeBacklinkIDs, rootID, beforeLen, boxID, accessible == nil, notifiers...)
 	return
 }
 
@@ -1127,7 +1135,8 @@ func quoteFTSPhrase(phrase string) string {
 }
 
 func buildBackmentionQuery(matchExpression, rootID, beforeID string, limit int) (query string, args []any) {
-	query = "SELECT * FROM blocks_fts WHERE blocks_fts MATCH ? AND root_id != ?" +
+	query = "SELECT id, parent_id, root_id, hash, box, path, hpath, name, alias, memo, tag, content, fcontent, markdown, length, type, subtype, ial, sort, created, updated" +
+		" FROM blocks_fts WHERE blocks_fts MATCH ? AND root_id != ?" +
 		" AND type IN ('d', 'h', 'p', 't')"
 	args = []any{matchExpression, rootID}
 	if "" != beforeID {
@@ -1141,6 +1150,10 @@ func buildBackmentionQuery(matchExpression, rootID, beforeID string, limit int) 
 
 // searchBackmentionInBox 与 searchBackmention 一致，但按 boxID 路由到加密 db 或全局 db。
 func searchBackmentionInBox(mentionKeywords []string, keyword string, excludeBacklinkIDs *hashset.Set, rootID string, beforeLen int, boxID string, notifiers ...BackmentionNotifier) (retMentionKeywords []string, ret []*Block) {
+	return searchBackmentionWithMemoPolicy(mentionKeywords, keyword, excludeBacklinkIDs, rootID, beforeLen, boxID, true, notifiers...)
+}
+
+func searchBackmentionWithMemoPolicy(mentionKeywords []string, keyword string, excludeBacklinkIDs *hashset.Set, rootID string, beforeLen int, boxID string, includeMemos bool, notifiers ...BackmentionNotifier) (retMentionKeywords []string, ret []*Block) {
 	confSearchSnapshot := Conf.LoadSearch()
 
 	ret = []*Block{}
@@ -1148,9 +1161,18 @@ func searchBackmentionInBox(mentionKeywords []string, keyword string, excludeBac
 		return
 	}
 
+	if !includeMemos {
+		publicSettings := *confSearchSnapshot
+		publicSettings.Memo, publicSettings.IAL = false, false
+		confSearchSnapshot = &publicSettings
+	}
 	buf := bytes.Buffer{}
-	buf.WriteString(columnFilter())
+	buf.WriteString(ftsColumnFilter(searchColumns(confSearchSnapshot)))
 	buf.WriteString(":(")
+	if !includeMemos {
+		// 列限制同时覆盖提及短语和用户输入的筛选词。
+		buf.WriteByte('(')
+	}
 	for i, mentionKeyword := range mentionKeywords {
 		if confSearchSnapshot.BacklinkMentionKeywordsLimit < i {
 			if notify := backmentionNotifier(notifiers); notify != nil {
@@ -1169,6 +1191,9 @@ func searchBackmentionInBox(mentionKeywords []string, keyword string, excludeBac
 	if "" != keyword {
 		buf.WriteString(" AND (")
 		buf.WriteString(quoteFTSPhrase(keyword))
+		buf.WriteString(")")
+	}
+	if !includeMemos {
 		buf.WriteString(")")
 	}
 	terms := mentionKeywords
@@ -1263,7 +1288,7 @@ func searchBackmentionInBox(mentionKeywords []string, keyword string, excludeBac
 				// 反链提及搜索范围增加命名、别名和备注 https://github.com/siyuan-note/siyuan/issues/7639
 				if gulu.Str.Contains(trimMarkTags(b.Name), mentionKeywords) ||
 					gulu.Str.Contains(trimMarkTags(b.Alias), mentionKeywords) ||
-					gulu.Str.Contains(trimMarkTags(b.Memo), mentionKeywords) {
+					(includeMemos && gulu.Str.Contains(trimMarkTags(b.Memo), mentionKeywords)) {
 					ret = append(ret, b)
 				}
 			}

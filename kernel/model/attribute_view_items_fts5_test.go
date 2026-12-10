@@ -23,9 +23,61 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/av"
 	"github.com/siyuan-note/siyuan/kernel/cache"
 	"github.com/siyuan-note/siyuan/kernel/filesys"
+	"github.com/siyuan-note/siyuan/kernel/sql"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
+
+func TestRenderAttributeViewSkipsMissingBoundItems(t *testing.T) {
+	_, database, _, _ := setupAttributeViewItemsTest(t, true)
+	util.AttrViewLangs["en"]["gallery"] = "Gallery"
+	util.AttrViewLangs["en"]["kanban"] = "Kanban"
+	primary := database.GetBlockKeyValues().Values
+	detached, bound := primary[0], primary[1]
+	for _, stale := range primary[2:] {
+		stale.IsDetached = false
+		stale.Block.ID = detached.BlockID
+	}
+	want := []string{detached.BlockID, bound.BlockID}
+	slices.Sort(want)
+	var historicalItems []string
+	for _, value := range primary {
+		historicalItems = append(historicalItems, value.BlockID)
+	}
+	slices.Sort(historicalItems)
+	view := database.Views[0]
+	for _, layout := range []av.LayoutType{av.LayoutTypeTable, av.LayoutTypeGallery, av.LayoutTypeKanban} {
+		t.Run(string(layout), func(t *testing.T) {
+			clear(database.RenderedViewables)
+			if err := changeAttrViewLayout(database, view, layout); err != nil {
+				t.Fatal(err)
+			}
+			for _, mode := range []struct {
+				name         string
+				historicalID string
+				want         []string
+			}{
+				{name: "live", want: want},
+				{name: "historical", historicalID: database.ID, want: historicalItems},
+			} {
+				t.Run(mode.name, func(t *testing.T) {
+					clear(database.RenderedViewables)
+					context := sql.NewAttributeViewRenderContext()
+					context.HistoricalAttributeViewID = mode.historicalID
+					rendered := sql.RenderViewWithContext(database, view, "", false, context).(av.Collection)
+					var got []string
+					for _, item := range rendered.GetItems() {
+						got = append(got, item.GetID())
+					}
+					slices.Sort(got)
+					if !slices.Equal(got, mode.want) {
+						t.Fatalf("visible items = %v, want %v", got, mode.want)
+					}
+				})
+			}
+		})
+	}
+}
 
 func TestAttributeViewItemsMissingSourceUndoRedo(t *testing.T) {
 	for _, mode := range []string{"index", "file", "node"} {

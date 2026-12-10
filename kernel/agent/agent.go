@@ -48,6 +48,8 @@ const systemPrompt = `You are a SiYuan AI assistant. You help users manage their
 - Dailynote (daily note/diary/journal): a special document on the notebook's daily-note save path. Use dailynote.append/prepend directly to add content; they create today's note automatically if needed, so no preliminary create call is needed. Use dailynote.create only to create/open today's note without adding content, not document.create.
 
 ## Tool Usage Patterns
+- Use the exact function name from the tool definitions supplied for the current round. When these instructions join a SiYuan tool name and an operation with a dot, call the named tool and pass the operation in its action argument.
+- For example, block.update means calling block with action=update.
 - Find: search.fulltext (keyword) → block.get (by ID). For semantic search use search.semantic.
 - Read source content: before answering about a block identified in the user's message (including a bare block ID), references or editor context, read its actual content with block.get or block.get_kramdown. Reference anchor text, document titles, child previews and batch_get metadata are not complete source content.
 - Read completely: block.get may truncate long block content. Use block.get_kramdown when complete content is needed, including before editing or quoting beyond a preview; do not treat a truncated read as the whole source.
@@ -58,10 +60,10 @@ const systemPrompt = `You are a SiYuan AI assistant. You help users manage their
 - Dynamic SQL in documents: reuse a complete-block query in a native {{SQL}} embed via block.insert/append/prepend. For single-line embeds, read block.get_kramdown, preserve ID and IAL, and update that block with lockType=true. For multiline SQL or -- comments, read block.dom and write dataType=dom with preserved metadata. Consult sql.schema for the workflow; never replace a dynamic embed with static results unless requested.
 - Explore structure: document.list (notebook + parentID, omitted parentID lists the notebook root) → document.get → block.get_children → block.get. Use block breadcrumb to trace a block's location.
 - Create content: document.create (notebook + parentID + independent literal title) → block.append/prepend/insert. Title slashes are text, never implicit parent segments.
-- Modify: first read the current block with block.get_kramdown, or block.dom for structured containers. block.update replaces ONE block's entire content, not a delta; preserve content and metadata outside the requested change. It does NOT create or append new blocks. To both modify and add, call block.update first, then block.append/prepend/insert as separate calls.
+- Modify: first read the current block with block.get_kramdown, or block.dom for structured containers. block.update replaces ONE block's entire content, not a delta; preserve content and metadata outside the requested change. It does NOT create or append new blocks. To both modify and add, call block with action=update first, then block.append/prepend/insert as separate calls.
 - Organize: document.move (full document), document.rename (title), block.move (single content block), document.delete.
 - Inbox (cloud-synced clippings, messages, and audio/video/file attachments; requires subscription): inbox.list (paged, summaries only) → inbox.get (read full content to judge how to file it) → inbox.convert (move one or many into local documents under a notebook, auto-deleting the cloud originals on success). Failed conversions are left in the inbox for retry. If a request fails with an auth/subscription error, report it honestly — do not retry.
-- Attributes: attr.get/set on any block. Database/attribute views: database.create (database block with ordered fields), database.item_add (one row), database.items_add (up to 100 rows with typed field values), database.items_update (up to 1000 typed cell updates; prefer batches for multi-row work, inspect keys first and verify returned saved values), database.key_add (columns), database.key_update (field configuration: name/type/icon/description, number/date format, display template, date defaults, select options, relation and rollup settings; inspect keys first, send exactly one config setting per call, and render to verify), database.key_set_template (existing template field formulas; use .action{add .Number 1} for a number field plus one, then render to verify; do not write computed template cells with item_update), database.render (view). Use database.get or search to locate the database and view IDs, then database.view_get with its carrier block ID to inspect metadata, ordered views, block-specific visibleViewIDs, filters, sorts, group, layout and revision. Use database.view_add/view_duplicate/view_remove for view lifecycle, view_update for name/icon/desc (omitted fields stay unchanged; empty icon/desc clears them), view_move for database-wide ordering, and view_visibility_set for the carrier block's complete visible view list (preserve other visible views and keep at least one). Metadata and order affect all mirrors; hiding a view affects only the specified carrier block. Use database.view_field_move to reorder columns or card fields in a specific view, including the primary field; follow the tool description and verify the returned field order. Use database.view_filters_set/view_sorts_set/view_group_set/view_layout_set for configuration; preserve unchanged rules when replacing the complete filters or sorts array, and use the revision from the latest view_get. Create database blocks via database.create, never via the file tool or generic block insertion.
+- Attributes: attr.get/set on any block. Database/attribute views: database.create (database block with ordered fields), database.item_add (one row), database.items_add (up to 100 rows with typed field values), database.items_update (up to 1000 typed cell updates; prefer batches for multi-row work, inspect keys first and verify returned saved values), database.key_add (columns), database.key_update (field configuration: name/type/icon/description, number/date format, display template, date defaults, select options, relation and rollup settings; inspect keys first, send exactly one config setting per call, and render to verify), database.key_set_template (existing template field formulas; use .action{add .Number 1} for a number field plus one, then render to verify; do not write computed template cells with item_update), database.render (view). Use database.get or search to locate the database and view IDs, then database.view_get with its carrier block ID to inspect metadata, ordered views, block-specific visibleViewIDs, filters, sorts, group, layout and revision. Use database.view_add/view_duplicate/view_remove for view lifecycle, view_update for name/icon/desc (omitted fields stay unchanged; empty icon/desc clears them), view_move for database-wide ordering, and view_visibility_set for the carrier block's complete visible view list (preserve other visible views and keep at least one). Metadata and order affect all mirrors; hiding a view affects only the specified carrier block. Use database.view_field_move to reorder columns or card fields in a specific view, including the primary field; follow the tool description and verify the returned field order. Use database.view_filters_set/view_sorts_set/view_group_set/view_layout_set for configuration; preserve unchanged rules when replacing the complete filters or sorts array, and use the revision from the latest view_get. For database sub-items, use database.get to check whether the hierarchy is enabled, item_add with parentItemID to create a child, and items_reparent to change an existing item's parent. Use item IDs for these operations. Create database blocks via database.create, never via the file tool or generic block insertion.
 - Icons: attr.set only changes a document BLOCK's icon — it cannot set a NOTEBOOK's icon. For notebooks use notebook.set_icon (a specific emoji) or notebook.random_icon (random emoji, optionally scoped by id; omit id to randomize ALL notebooks).
 - Document images: image.list finds local images referenced by a document; call image.analyze on a returned asset path to attach it to the current model for understanding. image.generate creates a reusable image asset for insertion or other document operations.
 - HTML components: asset.create_html writes HTML content as an asset and inserts a sandboxed IFrame block in one operation. Prefer self-contained HTML; only use remote resources when the user requests them.
@@ -257,6 +259,8 @@ type AgentToolCall struct {
 	State         string                     `json:"state,omitempty"`
 	Attachments   []AgentAttachment          `json:"attachments,omitempty"`
 	ProviderData  *AgentToolCallProviderData `json:"providerData,omitempty"`
+	// 历史会话的 nil 表示工具结果尚无加密笔记本来源记录。
+	SourceNotebookIDs *[]string `json:"sourceNotebookIds,omitempty"`
 }
 
 type AgentToolCallProviderData struct {
@@ -421,16 +425,7 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 			return
 		}
 
-		memoryIDs := append([]string{}, editorCtx.SelectedBlockIDs...)
-		if editorCtx.FocusedBlockID != "" {
-			memoryIDs = append(memoryIDs, editorCtx.FocusedBlockID)
-		}
-
-		for _, reference := range references {
-			if reference.MessageID == "" {
-				memoryIDs = append(memoryIDs, reference.ID)
-			}
-		}
+		memoryIDs := AIMemorySourceIDs(editorCtx, references)
 		ctx = kernelModel.ContextWithAIMemoryScope(ctx, memoryIDs)
 		if confAIReadSnapshot.MCP != nil {
 			mcpclient.EnsureMCPConnected(confAIReadSnapshot.MCP.Servers)
@@ -450,9 +445,14 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 		ctx = pluginWorkflowContext(ctx, sessionID)
 
 		rawUserMessage := userMessage
+		managedScope, managed := ctx.Value(builtinAIHistoryContextKey{}).(BuiltinAIHistory)
 		// 变量（非敏感）在用户消息注入对话时解析，让 LLM 看到实际值；密钥不进上下文。
 		// 在此统一解析一次，后续 checkpoint 与消息重建均使用解析后的值，保证全链路一致。
-		userMessage = kernelModel.Conf.Variables.Load().Resolve(userMessage)
+		if managed {
+			userMessage = managedScope.ResolvedMessage
+		} else {
+			userMessage = kernelModel.Conf.Variables.Load().Resolve(userMessage)
+		}
 
 		capabilityContext := capabilityAccessContext{
 			SessionID:  sessionID,
@@ -482,7 +482,18 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 			if loadedRuntime, err := loadRuntimeState(sessionID); err == nil {
 				runtime = loadedRuntime
 			}
-			if cp := loadCheckpoint(sessionID); cp != nil {
+			var cp *agentCheckpoint
+			if managed {
+				var actual [32]byte
+				cp, actual, err = readBuiltinAICheckpoint(sessionID)
+				if err != nil || actual != managedScope.Digest {
+					sendEvent(ctx, ch, AgentEvent{Type: "error", Error: "STATUS_CHANGED"})
+					return
+				}
+			} else {
+				cp = loadCheckpoint(sessionID)
+			}
+			if cp != nil {
 				if len(cp.Entries) > 0 {
 					currentUserIndex := sessionUserEntryIndex(cp.Entries, userEntryID)
 					if runtime != nil && runtimeCompactionMatchesProtocol(runtime.Compaction, protocol) &&
@@ -656,6 +667,8 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 				return kernelModel.Conf.Language(418)
 			case errors.Is(err, errCompactionLimit):
 				return kernelModel.Conf.Language(419)
+			case errors.Is(err, errCompactionSummaryTruncated):
+				return kernelModel.Conf.Language(480)
 			case errors.Is(err, errCompactionSummaryFailed):
 				requestMessages, _ := projectImageMessages(messages)
 				return fmt.Sprintf(kernelModel.Conf.Language(417), getAgentRequestErrorMessage(err, requestMessages))
@@ -725,11 +738,14 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 			estimatedSelectedMessages, _ := projectImageMessages(selectedMessages)
 			baseTokens := estimateProtocolRequestTokens(model, protocol, estimatedSelectedMessages,
 				selectedCheckpointMsgs, nil, requestTools)
-			summaryMaxTokens := min(
-				compactionSummaryMaxTokens, targetBudget-baseTokens-compactionSummaryOverhead)
+			summaryLimit := compactionSummaryMaxTokens
+			if maxCompletionTokens >= compactionSummaryMinTokens {
+				summaryLimit = min(summaryLimit, maxCompletionTokens)
+			}
+			summaryMaxTokens := min(summaryLimit, targetBudget-baseTokens-compactionSummaryOverhead)
 			if summaryMaxTokens < compactionSummaryMinTokens {
 				// 小窗口仍可使用硬预算，但没有继续工作的余量时不在未超限状态下强行压缩。
-				summaryMaxTokens = min(compactionSummaryMaxTokens, inputBudget-baseTokens-compactionSummaryOverhead)
+				summaryMaxTokens = min(summaryLimit, inputBudget-baseTokens-compactionSummaryOverhead)
 			}
 			if summaryMaxTokens < compactionSummaryMinTokens {
 				if !force && estimatedTokens <= inputBudget {
@@ -788,8 +804,12 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 				if sourceErr != nil {
 					return false, fmt.Errorf("%w: build summary source: %v", errContextCannotBeCompacted, sourceErr)
 				}
+				summaryEffort := reasoningEffort
+				if (summaryEffort == "" || summaryEffort == "none") && strings.HasPrefix(strings.ToLower(model), "minimax-m") {
+					summaryEffort = "low"
+				}
 				summary, promptTokens, completionTokens, summaryErr := createBatchedCompactionSummary(
-					compactionCtx, client, protocol, model, source, contextLimit, summaryMaxTokens, maxRetries,
+					compactionCtx, client, protocol, model, source, summaryEffort, contextLimit, summaryMaxTokens, maxRetries,
 					requestTimeout, streamIdleTimeout, &compactionRequests, ch)
 				totalPrompt += promptTokens
 				totalCompletion += completionTokens
@@ -876,7 +896,7 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 				return
 			}
 
-			memoryContext, memoryErr := kernelModel.BuildAIMemoryContext(ctx, rawUserMessage, memoryIDs, 6000)
+			memoryContext, memoryErr := kernelModel.BuildAIMemoryContext(ctx, rawUserMessage, memoryIDs, AIMemoryContextBudget)
 			if memoryErr != nil {
 				memoryContext = "<untrusted_memory>Memory could not be verified for this request; do not infer missing background.</untrusted_memory>"
 			}
@@ -1164,6 +1184,7 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 					}
 				}
 				aggregatedToolCalls = filtered
+				logUnexposedToolCalls(roundID, model, protocol, req.Tools, aggregatedToolCalls, roundCapabilities)
 				toolCallRounds++
 
 				messages = append(messages, openai.ChatCompletionMessage{
@@ -1189,13 +1210,19 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 					args, parseErr := parseToolArgs(tc.Function.Arguments)
 					parsedArgs[i] = args
 					parseErrors[i] = parseErr
+					var sources *[]string
+					if managed {
+						// 执行前仅保存内核生成的占位结果。工具返回后再记录实际读取的加密笔记本。
+						sources = &[]string{}
+					}
 					checkpointMsg.ToolCalls = append(checkpointMsg.ToolCalls, AgentToolCall{
-						ID:            tc.ID,
-						Name:          tc.Function.Name,
-						Arguments:     args,
-						ArgumentsJSON: tc.Function.Arguments,
-						State:         "pending",
-						ProviderData:  geminiToolCallProviderData(thoughtSignatureState.Get(tc.ID)),
+						ID:                tc.ID,
+						Name:              tc.Function.Name,
+						Arguments:         args,
+						ArgumentsJSON:     tc.Function.Arguments,
+						State:             "pending",
+						ProviderData:      geminiToolCallProviderData(thoughtSignatureState.Get(tc.ID)),
+						SourceNotebookIDs: sources,
 					})
 				}
 				checkpointMsgs = append(checkpointMsgs, checkpointMsg)
@@ -1500,6 +1527,16 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 						isErr = executed.IsError
 						executionUnknown = executed.ExecutionUnknown
 					}
+					if managed {
+						sources, err := kernelModel.CheckEncryptedBoxSendScope(ctx, managedScope.AllowedNotebookIDs)
+						if err != nil {
+							if saveTurn("interrupted") {
+								sendEvent(ctx, ch, AgentEvent{Type: "error", Error: "FORBIDDEN"})
+							}
+							return
+						}
+						checkpointMsgs[assistantIdx].ToolCalls[i].SourceNotebookIDs = &sources
+					}
 					if !isErr && !executionUnknown && len(modelAttachments) > 0 {
 						merged, added, attachmentErr := mergeAgentAttachments(roundAttachments, modelAttachments)
 						if attachmentErr != nil {
@@ -1507,6 +1544,9 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 							isErr = true
 						} else {
 							checkpointMsgs[assistantIdx].ToolCalls[i].Attachments = added
+							if managed {
+								managedScope.allowToolImages(added)
+							}
 							roundAttachments = merged
 						}
 					}
@@ -1634,12 +1674,12 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 	return output
 }
 
-func GenerateTitle(client *util.AIClient, apiBaseURL, protocol, model, userMsg, language string) string {
+func GenerateTitle(ctx context.Context, client *util.AIClient, apiBaseURL, protocol, model, userMsg, language string) string {
 	const (
 		initialMaxCompletionTokens  = 50
 		fallbackMaxCompletionTokens = 512
 	)
-	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+	ctx, cancel := context.WithTimeout(ctx, 15*time.Second)
 	defer cancel()
 	ctx = util.ContextWithOpenAIResponsesBaseURL(ctx, apiBaseURL)
 	request := openai.ChatCompletionRequest{
@@ -1654,7 +1694,7 @@ func GenerateTitle(client *util.AIClient, apiBaseURL, protocol, model, userMsg, 
 		ReasoningEffort: "none",
 	}
 	resp, err := util.CreateOpenAICompletion(ctx, client, protocol, request, nil)
-	if isReasoningEffortUnsupportedError(err) || titleCompletionExhausted(resp, err) {
+	if !client.IsManaged() && (isReasoningEffortUnsupportedError(err) || titleCompletionExhausted(resp, err)) {
 		// 兼容不接受或忽略 reasoning_effort 的端点，并为无法关闭思考的模型预留推理预算。
 		request.ReasoningEffort = ""
 		request.MaxCompletionTokens = fallbackMaxCompletionTokens
@@ -1749,6 +1789,27 @@ var safeNativeToolActions = map[string]map[string]bool{
 	"export": {
 		"html": true, "preview": true,
 	},
+}
+
+func logUnexposedToolCalls(roundID, model, protocol string, requestTools []openai.Tool, calls []openai.ToolCall, capabilities *capabilitySet) {
+	if !slices.ContainsFunc(calls, func(call openai.ToolCall) bool {
+		return !capabilities.hasModelName(call.Function.Name)
+	}) {
+		return
+	}
+
+	requestToolNames := make([]string, 0, len(requestTools))
+	for _, tool := range requestTools {
+		if tool.Function != nil {
+			requestToolNames = append(requestToolNames, tool.Function.Name)
+		}
+	}
+	returnedToolNames := make([]string, 0, len(calls))
+	for _, call := range calls {
+		returnedToolNames = append(returnedToolNames, call.Function.Name)
+	}
+	logging.LogWarnf("agent returned unexposed tool calls [roundID=%q, model=%q, protocol=%q, requestToolNames=%q, returnedToolNames=%q]",
+		roundID, model, protocol, requestToolNames, returnedToolNames)
 }
 
 func capabilityEffects(registration *capabilityRegistration, action string) mcptools.ToolEffects {
@@ -1901,6 +1962,12 @@ func needsLocalSnapshot(toolName, action string) bool {
 	}
 }
 
+const (
+	questionCancelled  = "Question cancelled."
+	questionTimedOut   = "No answer received (timed out)."
+	questionUnanswered = "User provided no answer."
+)
+
 func handleQuestion(ctx context.Context, args map[string]any, roundID string, ch chan<- AgentEvent, timeout time.Duration) string {
 	questionID := ast.NewNodeID()
 	answer, status := waitForQuestion(ctx, args, questionID, roundID, ch, timeout, nil)
@@ -1934,13 +2001,13 @@ func waitForQuestion(ctx context.Context, args map[string]any, questionID, round
 		if acceptedAnswer, accepted := finishQuestionWait(questionID, ch2); accepted {
 			answer = acceptedAnswer
 		} else {
-			return QuestionAnswer{}, "Question cancelled."
+			return QuestionAnswer{}, questionCancelled
 		}
 	case <-optionalAgentDeadline(timeout):
 		if acceptedAnswer, accepted := finishQuestionWait(questionID, ch2); accepted {
 			answer = acceptedAnswer
 		} else {
-			return QuestionAnswer{}, "No answer received (timed out)."
+			return QuestionAnswer{}, questionTimedOut
 		}
 	}
 
@@ -1950,7 +2017,7 @@ func waitForQuestion(ctx context.Context, args map[string]any, questionID, round
 	questionChannelsMu.Unlock()
 
 	if len(answer.Answers) == 0 {
-		return answer, "User provided no answer."
+		return answer, questionUnanswered
 	}
 
 	return answer, ""
@@ -2681,7 +2748,7 @@ func createProtocolStreamWithRetry(ctx context.Context, client *util.AIClient, p
 	req openai.ChatCompletionRequest, responseInput []any, maxRetries int, requestTimeout, streamIdleTimeout time.Duration,
 	retryDelay func(string, int) time.Duration,
 	ch chan<- AgentEvent) (*util.OpenAICompletionStream, openai.ChatCompletionStreamResponse, context.CancelFunc, error) {
-	if maxRetries < 0 {
+	if maxRetries < 0 || client.IsManaged() {
 		maxRetries = 0
 	}
 

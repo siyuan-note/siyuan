@@ -17,6 +17,8 @@ const getFunctionKey = () => {
 export const TAG_SORT_MANUAL = 6;
 export const TAG_SORT_CREATED_DESC = 16;
 
+export const FLASHCARD_LEECH_TAG_ID = "3c050374-538e-5d86-860e-0170b438042b";
+
 export abstract class Constants {
     public static readonly TABLE_CORNERS = "data-table-corners";
     public static readonly TABLE_CELL_CORNER = "data-table-cell-corner";
@@ -93,6 +95,7 @@ export abstract class Constants {
     // custom
     public static readonly CUSTOM_REMINDER_WECHAT: string = "custom-reminder-wechat";
     public static readonly CUSTOM_RIFF_DECKS: string = "custom-riff-decks";
+    public static readonly DATA_FLASHCARD_SOURCE = "data-flashcard-source";
     public static readonly CUSTOM_SY_READONLY: string = "custom-sy-readonly";
     public static readonly CUSTOM_SY_AI_SOURCE: string = "custom-sy-ai-source";
     public static readonly CUSTOM_SY_EMBED_BREADCRUMB_PARENT_PATH: string = "custom-sy-embed-breadcrumb-parent-path";
@@ -110,6 +113,8 @@ export abstract class Constants {
     public static readonly CUSTOM_SY_TABLE_HEADER_ROW: string = "custom-sy-table-header-row";
     public static readonly CUSTOM_SY_TABLE_HEADER_COLUMN: string = "custom-sy-table-header-column";
     public static readonly CUSTOM_SY_TABLE_PIN_COLUMN: string = "custom-sy-table-pin-column";
+    public static readonly CUSTOM_SY_TABLE_HEIGHT: string = "custom-sy-table-height";
+    public static readonly CUSTOM_SY_TABLE_FIT_WIDTH: string = "custom-sy-table-fit-width";
     public static readonly CUSTOM_SY_AV_STATIC_TEXT: string = "custom-sy-av-s-text-";
     public static readonly CUSTOM_SY_LIVE_PHOTO: string = "custom-sy-live-photo";
     public static readonly CUSTOM_SY_LIVE_PHOTO_VIDEO: string = "custom-sy-live-photo-video";
@@ -226,11 +231,15 @@ export abstract class Constants {
     public static readonly LOCAL_WINDOW_WORKSPACE = "local-window-workspace-";
     public static readonly LOCAL_PLUGINTOPUNPIN = "local-plugintopunpin";
     public static readonly LOCAL_FLASHCARD = "local-flashcard";
+    public static readonly LOCAL_FLASHCARD_RESUME = "local-flashcard-resume";
     public static readonly LOCAL_FILEPOSITION = "local-fileposition";
     public static readonly LOCAL_FILESPATHS = "local-filespaths";
     public static readonly LOCAL_PINNED_DOC_TREE_STATE = "local-pinned-doc-tree-state";
     public static readonly LOCAL_DIALOGPOSITION = "local-dialogposition";
     public static readonly LOCAL_SESSION_FIRSTLOAD = "local-session-firstload";
+    public static readonly LOCAL_AGENT_PERMISSION_MODE = "local-agent-permission-mode";
+    public static readonly LOCAL_BUILTIN_AI_REQUESTS = "local-builtin-ai-requests";
+    public static readonly LOCAL_BUILTIN_AI_AGENT_REQUESTS = "local-builtin-ai-agent-requests";
     /** @deprecated 内置偏好改用 config.appearance.outlineKeepCurrentExpand，不再读取此旧键 */
     public static readonly LOCAL_OUTLINE = "local-outline";
     public static readonly LOCAL_PLUGIN_DOCKS = "local-plugin-docks";
@@ -241,8 +250,10 @@ export abstract class Constants {
     public static readonly LOCAL_RECENT_DOCS = "local-recent-docs";
     public static readonly LOCAL_CLOSED_TABS = "local-closed-tabs";
     public static readonly LOCAL_AV_CALENDAR_MODES = "local-av-calendar-modes";
+    public static readonly LOCAL_AV_RELATION_SORT_PREFIX = "local-av-relation-sort-";
     public static readonly LOCAL_TABS_READING = "local-tabs-reading";
     public static readonly LOCAL_MINDMAP_VIEWPORTS = "local-mindmap-viewports";
+    public static readonly LOCAL_MINDMAP_LAST_THEME = "local-mindmap-last-theme";
 
     // dialog
     public static readonly DIALOG_CONFIRM = "dialog-confirm";
@@ -389,6 +400,7 @@ export abstract class Constants {
     public static readonly TIMEOUT_TAB_SWITCH = 500;
     public static readonly TIMEOUT_SNIPPET_LOAD = 5000;
     public static readonly TIMEOUT_LONGPRESS = 460;
+    public static readonly TIMEOUT_TOUCH_DRAG_STILLNESS = 120;
     public static readonly TIMEOUT_VIBRATION_DURATION = 20;
     // 鼠标拖拽启动的短暂时间下限：平板鼠标合成 touch 拖拽文件树/画廊/列表操作等元素时，按下后需经过该时间才进拖拽，避免点击 + 号/箭头时抖动误触发 dragstart
     public static readonly TIMEOUT_MOUSE_DRAG_DELAY = 150;
@@ -546,6 +558,8 @@ export abstract class Constants {
             agentChat: {default: "", custom: ""},
             agentSend: {default: "⌘↩", custom: "⌘↩"},
             ...createDockKeymapDefaults("darwin"),
+            flashcardReviewAll: {default: "", custom: ""},
+            flashcardManageCards: {default: "", custom: ""},
             config: {default: "⌥P", custom: "⌥P"},
             dataHistory: {default: "⌥H", custom: "⌥H"},
             toggleWin: {default: "⌥M", custom: "⌥M"},
@@ -621,6 +635,7 @@ export abstract class Constants {
                 backlinks: {default: "⌥B", custom: "⌥B"},
                 graphView: {default: "⌥G", custom: "⌥G"},
                 spaceRepetition: {default: "⌥F", custom: "⌥F"},
+                flashcardReviewDocumentTree: {default: "", custom: ""},
                 fullscreen: {default: "⌥Y", custom: "⌥Y"},
                 alignLeft: {default: "⌥L", custom: "⌥L"},
                 alignCenter: {default: "⌥C", custom: "⌥C"},
@@ -676,6 +691,7 @@ export abstract class Constants {
                 underline: {default: "⌘U", custom: "⌘U"},
                 italic: {default: "⌘I", custom: "⌘I"},
                 mark: {default: "⌥D", custom: "⌥D"},
+                flashcardClozeCards: {default: "⌥Z", custom: "⌥Z"},
                 tag: {default: "⌘T", custom: "⌘T"},
                 strike: {default: "⇧⌘S", custom: "⇧⌘S"},
                 "inline-code": {default: "⌘G", custom: "⌘G"},

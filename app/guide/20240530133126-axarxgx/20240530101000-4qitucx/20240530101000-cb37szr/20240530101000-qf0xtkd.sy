@@ -8,7 +8,7 @@
 		"id": "20240530101000-qf0xtkd",
 		"title": "有料機能",
 		"type": "doc",
-		"updated": "20260809232000"
+		"updated": "20261128160020"
 	},
 	"Children": [
 		{
@@ -93,7 +93,7 @@
 			"Properties": {
 				"ID": "20240530101000-c9mpbev",
 				"id": "20240530101000-7zgnwcp",
-				"updated": "20240530101000"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -106,7 +106,7 @@
 					"Properties": {
 						"ID": "20240530101000-4iovufh",
 						"id": "20240530101000-cqc4yvw",
-						"updated": "20240530101000"
+						"updated": "20261128160200"
 					},
 					"Children": [
 						{
@@ -115,14 +115,14 @@
 							"Properties": {
 								"ID": "20240530101000-3bdzj9b",
 								"id": "20240530101000-vx800en",
-								"updated": "20240530101000"
+								"updated": "20261128160200"
 							},
 							"Children": [
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "a",
 									"TextMarkAHref": "https://liuyun.io/one-time-pay/siyuan",
-									"TextMarkTextContent": "英語"
+									"TextMarkTextContent": "中国本土以外"
 								}
 							]
 						}
@@ -138,7 +138,7 @@
 					"Properties": {
 						"ID": "20240530101000-rnq6hzq",
 						"id": "20240530101000-b1f8hkj",
-						"updated": "20240530101000"
+						"updated": "20261128160200"
 					},
 					"Children": [
 						{
@@ -147,14 +147,14 @@
 							"Properties": {
 								"ID": "20240530101000-m1z43pn",
 								"id": "20240530101000-rzt1cvr",
-								"updated": "20240530101000"
+								"updated": "20261128160200"
 							},
 							"Children": [
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "a",
 									"TextMarkAHref": "https://ld246.com/one-time-pay/siyuan",
-									"TextMarkTextContent": "中国語"
+									"TextMarkTextContent": "中国本土"
 								}
 							]
 						}

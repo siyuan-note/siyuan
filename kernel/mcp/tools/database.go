@@ -20,7 +20,7 @@ var databaseActions = []string{
 	"create", "search", "get", "render", "keys", "key_add", "key_update", "key_set_template", "key_remove", "item_add", "item_remove", "item_update",
 	"view_get", "view_add", "view_duplicate", "view_remove", "view_update", "view_move", "view_field_move", "view_visibility_set",
 	"view_filters_set", "view_sorts_set", "view_group_set", "view_layout_set", "unused", "clean",
-	"items_add", "items_update",
+	"items_add", "items_update", "sub_items_set", "sub_items_display_set", "items_reparent",
 }
 
 var databaseKeyTypes = []string{
@@ -38,34 +38,37 @@ var DatabaseTool = &Tool{
 	Description: "Attribute view (database) operations. Every successful call returns {action, data}. Actions: create(parentID, name?, primaryKeyName?, layout=table, keys?, previousID?, nextID?), search(keyword), get(id), render(id, viewID?, query?, page=1, pageSize=50), keys(id), key_add(id, name, type, icon?, prev?), key_update(id, keyID, config), key_set_template(id, keyID, template), key_remove(id, keyID, removeRelationDest?), item_add(id, blockID?, content?, viewID?, groupID?, previousID?, detached?, ignoreDefaultFill?), item_remove(id, itemIDs), item_update(id, keyID, itemID, value), view_get(id, blockID, viewID), view_add(id, blockID, layout?, name?), view_duplicate(id, blockID, viewID, name?), view_remove(id, blockID, viewID), view_update(id, blockID, viewID, name?, icon?, desc?), view_move(id, blockID, viewID, previousID), view_field_move(id, blockID, viewID, keyID, previousID), view_visibility_set(id, blockID, viewIDs), view_filters_set(id, blockID, viewID, revision, filters), view_sorts_set(id, blockID, viewID, revision, sorts), view_group_set(id, blockID, viewID, revision, group), view_layout_set(id, blockID, viewID, revision, layout), unused(), clean(id?). view_field_move moves a field after previousID (empty string means first), preserving types, values, width and visibility; it changes only the specified view, shared by its mirrors. Read fieldIDs from view_get first and verify the returned fieldIDs. Across databases, match fields by name/type rather than reusing source IDs. view_get returns ordered fieldIDs (including hidden fields), metadata, ordered views and the carrier block's visibleViewIDs. view_update preserves omitted fields; empty icon or desc clears it. View metadata and order affect all mirrors; visibility affects only blockID and requires at least one visible view. Read view_get before replacing filters, sorts or visibleViewIDs, preserving unmodified entries. Pass its revision for filter, sort, group and layout changes. An empty filters or sorts array clears that setting. Supported layouts: table, list, gallery, kanban, calendar. The layout string is validated by the kernel. clean only removes unused databases returned by unused(); referenced databases are rejected.",
 	EffectScope: EffectScopeLocal,
 	ActionEffects: map[string]ToolEffects{
-		"create":              {LocalWrite: true},
-		"search":              {LocalRead: true},
-		"get":                 {LocalRead: true},
-		"render":              {LocalRead: true},
-		"keys":                {LocalRead: true},
-		"key_add":             {LocalWrite: true},
-		"key_update":          {LocalWrite: true},
-		"key_set_template":    {LocalWrite: true},
-		"key_remove":          {LocalWrite: true},
-		"item_add":            {LocalWrite: true},
-		"item_remove":         {LocalWrite: true},
-		"item_update":         {LocalWrite: true},
-		"items_add":           {LocalWrite: true},
-		"items_update":        {LocalWrite: true},
-		"view_get":            {LocalRead: true},
-		"view_add":            {LocalWrite: true},
-		"view_duplicate":      {LocalWrite: true},
-		"view_remove":         {LocalWrite: true},
-		"view_update":         {LocalWrite: true},
-		"view_move":           {LocalWrite: true},
-		"view_field_move":     {LocalWrite: true},
-		"view_visibility_set": {LocalWrite: true},
-		"view_filters_set":    {LocalWrite: true},
-		"view_sorts_set":      {LocalWrite: true},
-		"view_group_set":      {LocalWrite: true},
-		"view_layout_set":     {LocalWrite: true},
-		"unused":              {LocalRead: true},
-		"clean":               {LocalWrite: true},
+		"create":                {LocalWrite: true},
+		"search":                {LocalRead: true},
+		"get":                   {LocalRead: true},
+		"render":                {LocalRead: true},
+		"keys":                  {LocalRead: true},
+		"key_add":               {LocalWrite: true},
+		"key_update":            {LocalWrite: true},
+		"key_set_template":      {LocalWrite: true},
+		"key_remove":            {LocalWrite: true},
+		"item_add":              {LocalWrite: true},
+		"item_remove":           {LocalWrite: true},
+		"item_update":           {LocalWrite: true},
+		"items_add":             {LocalWrite: true},
+		"items_update":          {LocalWrite: true},
+		"sub_items_set":         {LocalWrite: true},
+		"sub_items_display_set": {LocalWrite: true},
+		"items_reparent":        {LocalWrite: true},
+		"view_get":              {LocalRead: true},
+		"view_add":              {LocalWrite: true},
+		"view_duplicate":        {LocalWrite: true},
+		"view_remove":           {LocalWrite: true},
+		"view_update":           {LocalWrite: true},
+		"view_move":             {LocalWrite: true},
+		"view_field_move":       {LocalWrite: true},
+		"view_visibility_set":   {LocalWrite: true},
+		"view_filters_set":      {LocalWrite: true},
+		"view_sorts_set":        {LocalWrite: true},
+		"view_group_set":        {LocalWrite: true},
+		"view_layout_set":       {LocalWrite: true},
+		"unused":                {LocalRead: true},
+		"clean":                 {LocalWrite: true},
 	},
 	InputSchema: ToolSchema{
 		Type: "object",
@@ -115,9 +118,13 @@ var DatabaseTool = &Tool{
 			"detached":           {Type: "boolean", Description: "Create detached row (for item_add, optional)"},
 			"ignoreDefaultFill":  {Type: "boolean", Description: "Skip filling default values (for item_add, optional)"},
 			"itemID":             {Type: "string", Description: "Item ID (for item_update)"},
-			"itemIDs":            {Type: "array", Description: "Item IDs (for item_remove)", Items: &Property{Type: "string"}},
+			"itemIDs":            {Type: "array", Description: "Item IDs (for item_remove or items_reparent)", Items: &Property{Type: "string"}},
 			"value":              databaseCellValueProperty,
 			"items":              databaseItemsProperty,
+			"parentItemID":       {Type: "string", Description: "Parent database item ID for item_add or items_reparent. For items_reparent pass an empty string to move the items to the root"},
+			"subItemsEnabled":    {Type: "boolean", Description: "Explicit enable or disable for sub_items_set; enabling creates the parent and child fields if needed"},
+			"subItemsDisplay":    {Type: "string", Enum: []string{"flat", "nested"}, Description: "Display mode for sub_items_display_set on viewID"},
+			"nested":             databaseNestedProperty,
 			"updates":            databaseUpdatesProperty,
 		},
 		Required: []string{"action"},
@@ -134,7 +141,7 @@ var DatabaseTool = &Tool{
 }
 
 func init() {
-	DatabaseTool.Description += " Batch writes: items_add(id, items) creates 1-100 rows with optional typed values in one transaction; items_update(id, updates) updates up to 1000 cells in one transaction. Prefer these actions for multi-row work. Read keys first and inspect the returned saved values."
+	DatabaseTool.Description += " Batch writes: items_add(id, items) creates 1-100 rows with optional typed values in one transaction; items_update(id, updates) updates up to 1000 cells in one transaction. Prefer these actions for multi-row work. Read keys first and inspect the returned saved values. Hierarchy: sub_items_set(id, subItemsEnabled, viewID?), sub_items_display_set(id, viewID, subItemsDisplay), items_reparent(id, itemIDs, parentItemID), and item_add with parentItemID. get returns subItems with the authoritative parent field ID and whether sub-items are enabled. To see parent and child rows in a nested table or list, pass nested to render; use row IDs, not bound block IDs."
 	register(DatabaseTool)
 }
 
@@ -167,6 +174,8 @@ func databaseHandler(args map[string]any) (CallToolResult, error) {
 		return databaseItemUpdate(args)
 	case "items_add", "items_update":
 		return databaseItemsWrite(args)
+	case "sub_items_set", "sub_items_display_set", "items_reparent":
+		return databaseSubItemsAction(action, args)
 	case "view_get", "view_add", "view_duplicate", "view_remove", "view_update", "view_move", "view_field_move", "view_visibility_set",
 		"view_filters_set", "view_sorts_set", "view_group_set", "view_layout_set":
 		return databaseViewAction(action, args)
@@ -279,7 +288,10 @@ func databaseGet(args map[string]any) (CallToolResult, error) {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "attribute view not found: " + id}}, IsError: true}, nil
 	}
 
-	return databaseSuccess("get", model.NewAttributeViewMetadata(attrView))
+	return databaseSuccess("get", struct {
+		*model.AttributeViewMetadata
+		SubItems *av.SubItemsConfig `json:"subItems,omitempty"`
+	}{model.NewAttributeViewMetadata(attrView), attrView.SubItems})
 }
 
 func databaseRender(args map[string]any) (CallToolResult, error) {
@@ -304,7 +316,15 @@ func databaseRender(args map[string]any) (CallToolResult, error) {
 		pageSize = 50
 	}
 
-	viewable, attrView, err := model.RenderAttributeView("", id, viewID, query, page, pageSize, nil, false, false)
+	options := model.AttributeViewRenderOptions{}
+	if raw, exists := args["nested"]; exists {
+		nested, err := parseDatabaseNestedRequest(raw)
+		if err != nil {
+			return blockToolError("invalid nested request: " + err.Error())
+		}
+		options.Nested = nested
+	}
+	viewable, attrView, _, err := model.RenderAttributeViewWithTargetOptions("", id, viewID, query, page, pageSize, nil, "", false, false, "", "", options)
 	if err != nil {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "render failed: " + err.Error()}}, IsError: true}, nil
 	}
@@ -439,9 +459,10 @@ func databaseItemAdd(args map[string]any) (CallToolResult, error) {
 	if content != "" {
 		src["content"] = content
 	}
+	parentItemID, _ := args["parentItemID"].(string)
 	srcs := []map[string]any{src}
 	if err := model.PerformAttributeViewOperations([]*model.Operation{{Action: "insertAttrViewBlock", Srcs: srcs,
-		AvID: id, ViewID: viewID, GroupID: groupID, PreviousID: previousID, IgnoreDefaultFill: ignoreFill}}); err != nil {
+		AvID: id, ViewID: viewID, GroupID: groupID, PreviousID: previousID, ParentID: parentItemID, IgnoreDefaultFill: ignoreFill}}); err != nil {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "add item failed: " + err.Error()}}, IsError: true}, nil
 	}
 	model.ReloadAttrView(id)

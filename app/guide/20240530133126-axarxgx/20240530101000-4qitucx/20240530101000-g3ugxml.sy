@@ -8,26 +8,23 @@
 		"id": "20240530101000-g3ugxml",
 		"title": "基本操作",
 		"type": "doc",
-		"updated": "20261016191102"
+		"updated": "20261128161308"
 	},
 	"Children": [
 		{
-			"ID": "20240530101000-cpfac4u",
-			"Type": "NodeParagraph",
+			"ID": "20261128161308-yxtu9y1",
+			"Type": "NodeHeading",
 			"Properties": {
-				"ID": "20240530101000-cu3rb1y",
-				"id": "20240530101000-cpfac4u",
-				"updated": "20240530101000"
+				"id": "20261128161308-yxtu9y1",
+				"updated": "20261128161308"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-4p096e8",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "ワークスペース"
+					"Type": "NodeText",
+					"Data": "執筆と整理"
 				}
-			]
+			],
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20240530101000-21ggoen",
@@ -136,60 +133,6 @@
 			]
 		},
 		{
-			"ID": "20240530101000-8lqk1oa",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-4462mdi",
-				"id": "20240530101000-8lqk1oa",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-3eaevtp",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "データベース"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-0pjd4dh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-1vktdy0",
-				"id": "20240530101000-0pjd4dh",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-5gi76ax",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "ウィジェット"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-xo2gl2a",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-ch008by",
-				"id": "20240530101000-xo2gl2a",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-8m2dowc",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "プラグイン"
-				}
-			]
-		},
-		{
 			"ID": "20240530101000-ns6hfdg",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -280,6 +223,108 @@
 			]
 		},
 		{
+			"ID": "20240530101000-6951gf1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-2ahplon",
+				"id": "20240530101000-6951gf1",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-xsbxokr",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "ショートカット"
+				}
+			]
+		},
+		{
+			"ID": "20261128161308-hc66lvm",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128161308-hc66lvm",
+				"updated": "20261128161308"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "データベースと復習"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20240530101000-8lqk1oa",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-4462mdi",
+				"id": "20240530101000-8lqk1oa",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-3eaevtp",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "データベース"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-5rz0b7q",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-4w6fc6z",
+				"id": "20240530101000-5rz0b7q",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-ynpmvl7",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "フラッシュカード"
+				}
+			]
+		},
+		{
+			"ID": "20261128161308-3wnfhp4",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128161308-3wnfhp4",
+				"updated": "20261128161308"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ワークスペースとデータの保護"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20240530101000-cpfac4u",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-cu3rb1y",
+				"id": "20240530101000-cpfac4u",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-4p096e8",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "ワークスペース"
+				}
+			]
+		},
+		{
 			"ID": "20240530101000-fe87gta",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -298,20 +343,71 @@
 			]
 		},
 		{
-			"ID": "20240530101000-5rz0b7q",
+			"ID": "20261016191102-yto8mow",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"ID": "20240530101000-4w6fc6z",
-				"id": "20240530101000-5rz0b7q",
-				"updated": "20240530101000"
+				"ID": "20240530101000-cu3rb1y",
+				"id": "20261016191102-yto8mow",
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-ynpmvl7",
+					"TextMarkBlockRefID": "20260907120000-cryja01",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "フラッシュカード"
+					"TextMarkTextContent": "暗号化ノートブック"
+				}
+			]
+		},
+		{
+			"ID": "20261128161308-r5e9zxw",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128161308-r5e9zxw",
+				"updated": "20261128161308"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "AIと拡張"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20240530101000-0pjd4dh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-1vktdy0",
+				"id": "20240530101000-0pjd4dh",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-5gi76ax",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "ウィジェット"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-xo2gl2a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-ch008by",
+				"id": "20240530101000-xo2gl2a",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-8m2dowc",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "プラグイン"
 				}
 			]
 		},
@@ -334,22 +430,37 @@
 			]
 		},
 		{
-			"ID": "20240530101000-6951gf1",
+			"ID": "20261016191102-44pp333",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"ID": "20240530101000-2ahplon",
-				"id": "20240530101000-6951gf1",
-				"updated": "20240530101000"
+				"ID": "20240530101000-cu3rb1y",
+				"id": "20261016191102-44pp333",
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-xsbxokr",
+					"TextMarkBlockRefID": "20260804185003-secvr04",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "ショートカット"
+					"TextMarkTextContent": "シークレットと変数"
 				}
 			]
+		},
+		{
+			"ID": "20261128161308-hdbqupo",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128161308-hdbqupo",
+				"updated": "20261128161308"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "接続・共有・アクセス"
+				}
+			],
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20240530101000-vk11ycj",
@@ -405,6 +516,91 @@
 			]
 		},
 		{
+			"ID": "20240530101000-7lugcbv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-eprhd1b",
+				"id": "20240530101000-7lugcbv",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-4cqkoel",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "コミュニティにドキュメントを共有"
+				}
+			]
+		},
+		{
+			"ID": "20240612234752-ut9yarx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20240612234752-ut9yarx",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240610233601-ylh1mvk",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "サービスを公開"
+				}
+			]
+		},
+		{
+			"ID": "20260614115755-uzkirsi",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614115755-uzkirsi",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260614104715-xe51jlk",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "ネットワークプロキシ"
+				}
+			]
+		},
+		{
+			"ID": "20261016191102-az1ed1n",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-cu3rb1y",
+				"id": "20261016191102-az1ed1n",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804190003-oidcja1",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "OIDC ログイン"
+				}
+			]
+		},
+		{
+			"ID": "20261128161308-jvxjaqb",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128161308-jvxjaqb",
+				"updated": "20261128161308"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "開発者向けリファレンス"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
 			"ID": "20240530101000-hn0hppx",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -441,41 +637,6 @@
 			]
 		},
 		{
-			"ID": "20240530101000-7lugcbv",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-eprhd1b",
-				"id": "20240530101000-7lugcbv",
-				"updated": "20260809232000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-4cqkoel",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "コミュニティにドキュメントを共有"
-				}
-			]
-		},
-		{
-			"ID": "20240612234752-ut9yarx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240612234752-ut9yarx",
-				"updated": "20240612234753"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240610233601-ylh1mvk",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "サービスを公開"
-				}
-			]
-		},
-		{
 			"ID": "20260614115740-jcx6678",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -489,77 +650,6 @@
 					"TextMarkBlockRefID": "20260612192417-fb4ueux",
 					"TextMarkBlockRefSubtype": "d",
 					"TextMarkTextContent": "コマンドラインインターフェース"
-				}
-			]
-		},
-		{
-			"ID": "20260614115755-uzkirsi",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614115755-uzkirsi",
-				"updated": "20260614115755"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260614104715-xe51jlk",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "ネットワークプロキシ"
-				}
-			]
-		},
-		{
-			"ID": "20261016191102-az1ed1n",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-cu3rb1y",
-				"id": "20261016191102-az1ed1n",
-				"updated": "20261016191102"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260804190003-oidcja1",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "OIDC ログイン"
-				}
-			]
-		},
-		{
-			"ID": "20261016191102-44pp333",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-cu3rb1y",
-				"id": "20261016191102-44pp333",
-				"updated": "20261016191102"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260804185003-secvr04",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "シークレットと変数"
-				}
-			]
-		},
-		{
-			"ID": "20261016191102-yto8mow",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-cu3rb1y",
-				"id": "20261016191102-yto8mow",
-				"updated": "20261016191102"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260907120000-cryja01",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "暗号化ノートブック"
 				}
 			]
 		}

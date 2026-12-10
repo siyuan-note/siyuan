@@ -38,7 +38,7 @@ export const bindAVCellTyping = (protyle: IProtyle, editor: HTMLElement) => {
         }
     };
 
-    // 输入法在数据库光标内完成组字，提交时才打开编辑器，避免切换焦点中断候选选择。
+    // 输入法在当前编辑节点内完成组字，避免切换焦点中断候选选择。
     let composing: ReturnType<typeof getTarget>;
     let releaseAnchor = () => {};
     const clearAnchor = () => {
@@ -57,23 +57,26 @@ export const bindAVCellTyping = (protyle: IProtyle, editor: HTMLElement) => {
         composing = getTarget(event);
         if (!composing) return;
         const {cell, cursor} = composing;
-        const {translate, whiteSpace, width} = cursor.style;
-        // 保留当前编辑节点和选区，将候选窗定位到选中单元格，避免打断输入法组字。
-        if (!translate && cursor.firstChild) {
+        const {translate, minWidth} = cursor.style;
+        const cellRect = cell.getBoundingClientRect();
+        if (!translate && cursor.firstChild && cellRect.width > 0 && cellRect.height > 0) {
+            const composingClasses = ["av__cursor--composing", "b3-text-field", "b3-text-field--editor-font"];
+            cursor.classList.add(...composingClasses);
+            cursor.style.minWidth = `${cellRect.width}px`;
+            releaseAnchor = () => {
+                cursor.classList.remove(...composingClasses);
+                Object.assign(cursor.style, {translate, minWidth});
+            };
             const caret = doc.createRange();
             caret.setStart(cursor.firstChild, 0);
             caret.collapse(true);
             const caretRect = caret.getBoundingClientRect();
-            const cellRect = cell.getBoundingClientRect();
-            if (caretRect.height > 0 && cellRect.width > 0 && cellRect.height > 0) {
-                const content = cell.querySelector(".av__celltext")?.getBoundingClientRect();
-                const x = Math.min(cellRect.right, Math.max(cellRect.left, content?.left ?? cellRect.left));
+            if (caretRect.height > 0) {
+                const x = cellRect.left - cursor.getBoundingClientRect().left;
                 const y = cellRect.top + (cellRect.height - caretRect.height) / 2;
-                cursor.style.translate = `${x - caretRect.left}px ${y - caretRect.top}px`;
-                // 输入法按组字文本的末尾定位候选窗，因此组字期间不允许隐藏光标内的文本换行。
-                cursor.style.whiteSpace = "nowrap";
-                cursor.style.width = "auto";
-                releaseAnchor = () => { Object.assign(cursor.style, {translate, whiteSpace, width}); };
+                cursor.style.translate = `${x}px ${y - caretRect.top}px`;
+            } else {
+                clearAnchor();
             }
         }
         event.stopImmediatePropagation();

@@ -15,7 +15,7 @@ test("image gallery handles source scopes, copy feedback, Live Photos, and mobil
     const temporary = mkdtempSync(path.join(root, "siyuan-live-photo-gallery-"));
     const css = compileString(readFileSync("src/assets/scss/viewerjs/_viewer.scss", "utf8") +
         readFileSync("src/assets/scss/component/_snackbar.scss", "utf8") +
-        ".fn__none { display: none !important; }").css;
+        ":root { --b3-theme-background: #fff; } .fn__none { display: none !important; }").css;
     const png = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=";
     const mobilePng = await sharp({create: {width: 480, height: 320, channels: 3, background: "#fff"}}).png().toBuffer();
     const server = createServer((request, response) => {
@@ -101,9 +101,19 @@ test("image gallery handles source scopes, copy feedback, Live Photos, and mobil
                 const deadline=performance.now()+8000;
                 while(!predicate()){if(performance.now()>deadline){throw new Error("gallery timeout: "+predicate.toString());}await new Promise(resolve=>setTimeout(resolve,10));}
             };
+            const checkBackdrop = gallery => {
+                const backdrop = getComputedStyle(gallery.viewer);
+                const footer = gallery.viewer.querySelector(".viewer-footer");
+                if (backdrop.backdropFilter !== "blur(8px)" || backdrop.transitionDuration !== "0s" ||
+                    backdrop.animationName !== "none" || !backdrop.backgroundColor.endsWith("0.42)") ||
+                    getComputedStyle(gallery.image).filter !== "none" || getComputedStyle(footer).filter !== "none") {
+                    throw new Error("Image gallery must blur only its backdrop when opened");
+                }
+            };
             exports.previewDocImage(image,"document","assets/second.mov");
             await wait(()=>window.siyuan.viewer?.viewed);
             const viewer=window.siyuan.viewer;
+            checkBackdrop(viewer);
             if (getComputedStyle(viewer.navigation).display==="none" || viewer.toolbar.querySelector(".viewer-next") ||
                 !viewer.options.rotateOnTouch || !viewer.options.rotateOnGesture) {
                 throw new Error("Desktop gallery controls changed");
@@ -191,6 +201,7 @@ test("image gallery handles source scopes, copy feedback, Live Photos, and mobil
             const single=Array.from(singleGallery.images, item=>item.getAttribute("src"));
             singleGallery.destroy();
             window.checkMobileImagePreview = async (width) => {
+                await wait(() => innerWidth === width);
                 const sidebar = document.createElement("div");
                 sidebar.id = "sidebar";
                 document.body.append(sidebar);
@@ -201,6 +212,7 @@ test("image gallery handles source scopes, copy feedback, Live Photos, and mobil
                 exports.previewImages(images, images[1].src, undefined, "assets/second.mov");
                 await wait(() => window.siyuan.viewer !== previousGallery && window.siyuan.viewer.viewed);
                 const mobile = window.siyuan.viewer;
+                checkBackdrop(mobile);
                 const footer = mobile.viewer.querySelector(".viewer-footer");
                 const canvas = mobile.viewer.querySelector(".viewer-canvas");
                 const buttons = [...mobile.toolbar.querySelectorAll("li")].filter(item => item.getClientRects().length);

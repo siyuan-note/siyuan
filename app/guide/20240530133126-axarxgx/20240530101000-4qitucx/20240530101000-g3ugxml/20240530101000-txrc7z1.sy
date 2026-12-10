@@ -7,9 +7,371 @@
 		"id": "20240530101000-txrc7z1",
 		"title": "データ履歴",
 		"type": "doc",
-		"updated": "20261102161000"
+		"updated": "20261201174003"
 	},
 	"Children": [
+		{
+			"ID": "20261128140431-7uup3rf",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128140431-7uup3rf",
+				"updated": "20261201174003"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "何を復元するか選ぶ"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261201172039-0f0uqxy",
+			"Type": "NodeTable",
+			"TableAligns": [
+				0,
+				0,
+				0
+			],
+			"Properties": {
+				"id": "20261201172039-0f0uqxy",
+				"updated": "20261201174003"
+			},
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "取り戻したいもの"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "使う操作"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "変更される範囲"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "文章の一部"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261128140431-b6493wo",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "履歴のプレビューからコピー"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "貼り付けた位置に文章が加わる"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "文書または添付ファイル1件"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20240530101000-tqz9ub5",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "ファイル履歴から復元"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "該当ファイルを選んだ版で置き換える"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "ある時点の複数のデータ"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20240530101000-stu3s9h",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "ローカルスナップショットを復元"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "スナップショットの対象範囲全体が一緒に戻る"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "クラウドのバックアップだけにある内容"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20240530101000-jmxnm5t",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "タグ付きスナップショットをダウンロード"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "手元で内容を確認できる。現在のノートはそのまま"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "プラグイン1つのプログラムやデータ"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261110190000-96a927a",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "プラグインのスナップショットを復元"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "そのプラグインのプログラムと標準データフォルダーを置き換える"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "削除した暗号化ノートブック"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20260907120000-ja00031",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "マスターパスワードと鍵のバックアップを確認"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "元のノートブックとその暗号化された内容を復元する"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-b6493wo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-b6493wo",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "履歴"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ファイル履歴"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を開き、文書名を手がかりに昨日以前の記録を探します。プレビューに目的の段落があることを確かめ、その文章だけを選択してコピーします。現在の文書に貼り付け、今日の編集内容も残っていることを確認します。"
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-n0ogbvo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-n0ogbvo",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "目的の文章が見つからない場合は、別の古い記録も確認します。文書全体やスナップショット全体を戻すときは、残したい新しい内容を先に別の場所へ保存してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-y99d9fj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-y99d9fj",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "暗号化された内容には、元のノートブックと対応するキーが必要です。削除済みの暗号化ノートブックと一つのドキュメントでは復元方法が異なるため、下記の要件を先に確認してください。復元後は対象のドキュメントと添付ファイルを開いて確かめます。履歴一覧に記録が見えるだけでは復元完了とはいえません。"
+				}
+			]
+		},
 		{
 			"ID": "20240530101000-qdecm05",
 			"Type": "NodeHeading",
@@ -174,7 +536,7 @@
 			"Properties": {
 				"ID": "20240530101000-oseszzo",
 				"id": "20240530101000-ueeidu9",
-				"updated": "20261024164212"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -690,7 +1052,7 @@
 			"Properties": {
 				"ID": "20240530101000-az1k146",
 				"id": "20240530101000-tqz9ub5",
-				"updated": "20261024164212"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -705,9 +1067,13 @@
 			"Properties": {
 				"ID": "20240530101000-zgekzjr",
 				"id": "20240530101000-kk9cx1j",
-				"updated": "20261024164212"
+				"updated": "20261201172039"
 			},
 			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "確定する前にファイル名と日時を確認し、残したい新しい内容を別の場所に保存してください。"
+				},
 				{
 					"Type": "NodeText",
 					"Data": "履歴レコードの右側にあるロールバックボタンを押して確定すると、既存ファイルが履歴で上書きされます。プレビュー可能な記録は先に確認してください。暗号化ドキュメントの閲覧やロールバックには、元の暗号化ノートブックが存在し、ロック解除されている必要があります。"
@@ -1244,7 +1610,7 @@
 			"Properties": {
 				"ID": "20240530101000-b78egg3",
 				"id": "20240530101000-sy5cmkg",
-				"updated": "20261024203645"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -2065,7 +2431,7 @@
 			"Properties": {
 				"ID": "20240530101000-isxtz3n",
 				"id": "20240530101000-stu3s9h",
-				"updated": "20240530101000"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -2080,12 +2446,30 @@
 			"Properties": {
 				"ID": "20240530101000-cy7y5x8",
 				"id": "20240530101000-5m4sukw",
-				"updated": "20240530101000"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "スナップショットの項目の右側にロールバックボタンがあります。クリックすると確認ダイアログが表示され、確定すると既存のデータがスナップショットデータで完全に置き換えられます。"
+					"Data": "ローカルのスナップショットを選び、ファイル一覧で日時と内容を確認します。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ロールバック"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選んで確定する前に、残したい新しい内容を別の場所に保存してください。対象範囲の現在のデータが選んだ時点の状態に置き換わります。復元には思源の画面を使います。リポジトリ内の個々のファイルを "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " にコピーしても復元できません。"
 				}
 			]
 		},
@@ -2099,7 +2483,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "スナップショットのロールバックは同期を一時停止します。ファイルを書き換える前の失敗と確認できた場合は、元の同期設定に戻し、インデックス全体の再構築を省略します。ファイルが変更された可能性がある場合は停止を維持し、エラーに同期を再度有効にする方法を表示します。先に復元結果を確認してください。エラーには失敗した段階と取得できた対象の詳細も表示されます。ロールバック前に作成したバックアップは保持されます。"
+					"Data": "スナップショットのロールバックは同期を一時停止します。ロールバックが完了すると、再読み込み後の画面に完了通知が表示されます。通知は手動で閉じられます。ファイルを書き換える前の失敗と確認できた場合は、元の同期設定に戻し、インデックス全体の再構築を省略します。ファイルが変更された可能性がある場合は停止を維持し、エラーに同期を再度有効にする方法を表示します。先に復元結果を確認してください。エラーには失敗した段階と取得できた対象の詳細も表示されます。ロールバック前に作成したバックアップは保持されます。"
 				}
 			]
 		},
@@ -2734,7 +3118,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261110190000-96a927a",
-				"updated": "20261110190000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2749,7 +3133,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261110190000-ce4349a",
-				"updated": "20261110190000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2777,7 +3161,21 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "：既存のスナップショットパネル内でプラグインのスナップショットに切り替えます。インストール済みのプラグインを選択し、表示名やパッケージ名で候補を絞り込めます。削除済みのプラグインも正確なパッケージ名を手入力して検索できます。一覧にはプログラムと標準データのファイル数を読みやすいサイズ単位とともに表示します。「データを開く」と「プログラムを開く」はそれぞれのディレクトリだけを表示し、同じパネル内でファイルをプレビューできます。復元時はプラグインを自動的に無効にしてバックアップを作成し、同じスナップショットから data/plugins/<パッケージ名>/ と data/storage/petal/<パッケージ名>/ を置き換えます。含まれないファイルは削除されます。先に他のクライアントを閉じ、復元後に手動で有効にしてください。他のディレクトリと共有設定は対象外です。"
+					"Data": " を開き、表示名またはパッケージ名でプラグインを探します。削除済みの場合は完全なパッケージ名を入力します。スナップショットを選ぶと、プログラムとデータを別々に確認し、復元するファイルをプレビューできます。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-sg8j8ic",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-sg8j8ic",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "復元前にほかのクライアントを閉じてください。SiYuan はプラグインを無効にして現在の状態をバックアップした後、プログラムと標準データの両ディレクトリをスナップショットの内容に置き換えます。そこに含まれないファイルは両ディレクトリから削除されます。ほかのディレクトリや共有設定は復元の対象外です。結果を確認してから手動でプラグインを有効にしてください。"
 				}
 			]
 		}

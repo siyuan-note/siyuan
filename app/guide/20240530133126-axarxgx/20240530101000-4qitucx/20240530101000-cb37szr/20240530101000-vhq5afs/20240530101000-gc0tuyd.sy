@@ -7,7 +7,7 @@
 		"id": "20240530101000-gc0tuyd",
 		"title": "データバックアップ",
 		"type": "doc",
-		"updated": "20260914101605"
+		"updated": "20261201173238"
 	},
 	"Children": [
 		{
@@ -57,7 +57,7 @@
 			"Properties": {
 				"ID": "20240530101000-8fowrbc",
 				"id": "20240530101000-k3k2ztd",
-				"updated": "20260914101605"
+				"updated": "20261201173238"
 			},
 			"Children": [
 				{
@@ -75,7 +75,7 @@
 			"Properties": {
 				"ID": "20240530101000-0xlt5lu",
 				"id": "20240530101000-t8xga8c",
-				"updated": "20260914101605"
+				"updated": "20261201173238"
 			},
 			"Children": [
 				{
@@ -90,7 +90,7 @@
 					"Properties": {
 						"ID": "20240530101000-1suh68v",
 						"id": "20240530101000-pg1unv0",
-						"updated": "20240530101000"
+						"updated": "20261128142011"
 					},
 					"Children": [
 						{
@@ -99,13 +99,9 @@
 							"Properties": {
 								"ID": "20240530101000-e66hp0l",
 								"id": "20240530101000-w39u57i",
-								"updated": "20240530101000"
+								"updated": "20261128142011"
 							},
 							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "データバックアップを利用するには"
-								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
@@ -115,7 +111,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "する必要があります"
+									"Data": "します。これはバックアップを使うための前提であり、アップロード完了を意味しません。続けて以下のタグ付け、アップロード、クラウド一覧での確認を行ってください。"
 								}
 							]
 						}
@@ -275,49 +271,6 @@
 							]
 						}
 					]
-				},
-				{
-					"ID": "20240530101000-jmxnm5t",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NS4=",
-						"Num": 5
-					},
-					"Properties": {
-						"ID": "20240530101000-xwfcabo",
-						"id": "20240530101000-jmxnm5t",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-2sdpoz6",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-5i2td7j",
-								"id": "20240530101000-2sdpoz6",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "クラウドバックアップのスナップショットをローカルにダウンロードした後は、"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20240530101000-stu3s9h",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "データスナップショットのロールバック"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "を行うことでデータを復元できます"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
@@ -430,6 +383,94 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-jmxnm5t",
+			"Type": "NodeHeading",
+			"Properties": {
+				"ID": "20240530101000-xwfcabo",
+				"id": "20240530101000-jmxnm5t",
+				"updated": "20261201173238"
+			},
+			"HeadingLevel": 2,
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "クラウドのバックアップを手元に戻す"
+				}
+			]
+		},
+		{
+			"ID": "20261201173238-lc2rkmw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201173238-lc2rkmw",
+				"updated": "20261201173238"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "履歴"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "データスナップショット"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を開き、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "タグ付きスナップショット"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " に切り替えます。クラウド側の一覧で該当するタグを探し、その行の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ダウンロード"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選びます。完了したらローカルの一覧でスナップショットを開き、内容を確認します。"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-2sdpoz6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-5i2td7j",
+				"id": "20240530101000-2sdpoz6",
+				"updated": "20261128143005"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "復元前に、残したい現在の内容を別途保存してください。ダウンロードはスナップショットを端末に取得する操作で、ロールバックを実行すると現在のデータがスナップショットのデータで置き換わります。 手順は次を参照してください："
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-stu3s9h",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "データスナップショットのロールバック"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。復元後は必要なドキュメントとアセットを開いて確認します。削除済みの暗号化ノートブックを復元する場合は、暗号化ノートブックの章で対応するマスターパスワード、ノートブックとグローバルキーのバックアップを先に確認してください。既存のノートブック内の一つのドキュメントを戻す場合とは異なります。"
 				}
 			]
 		},

@@ -145,6 +145,7 @@ const bootChild = async (sources) => {
         "./touchActivation": {},
     });
     const {initTooltips} = loadRendererModule(sources.tooltip, {
+        "../util/escape": {escapeHtml: String},
         "../util/hoverInput": hoverInput,
         "../util/functions": {isMobile: () => false},
         "../plugin/EventBusCore": {emitToPlugins: name => pluginEvents.push(name),
@@ -176,10 +177,11 @@ const bootChild = async (sources) => {
     hover(button);
     check.equal(tooltip.textContent, "100% complete");
     button.classList.add("b3-tooltips");
-    hover(button);
-    check.equal(tooltip.classList.contains("fn__none"), true);
+    hover(button.querySelector("use"));
+    check.equal(tooltip.classList.contains("fn__none"), true, "switching the same anchor to CSS hides the floating tooltip");
     button.classList.remove("b3-tooltips");
     hover(button);
+    check.equal(tooltip.classList.contains("fn__none"), false, "switching back restores the floating tooltip");
     hover(document.body);
     check.equal(tooltip.classList.contains("fn__none"), true);
     check.ok(pluginEvents.includes("before-show-tooltip"));

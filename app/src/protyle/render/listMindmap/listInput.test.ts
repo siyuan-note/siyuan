@@ -25,8 +25,10 @@ const browserCases = async (source: string) => {
         return element;
     };
     const dependencies = {Constants: constants, canEdit: () => editable, showMessage: (message: string) => check.fail(message),
+        dayjs: () => ({format: () => "20261125120000"}),
         disposeCustomBlocksInElement: noop, processRender: noop, highlightRender: noop, avRender: noop, blockRender: noop,
         genListItemElement: () => blockDOM("- New\n").firstElementChild.firstElementChild,
+        getDefaultListMindmapNodeShape: () => "capsule",
         updateTransaction: (_owner: unknown, list: HTMLElement, before: string, undo: Record<string, string>,
                             extra: {context: Record<string, string>}) => history.push({before,
             after: api.cleanListMindmapHTML(list.outerHTML), undo, redo: extra.context}),
@@ -99,6 +101,8 @@ const browserCases = async (source: string) => {
         check.equal(finished, 1);
         const splitID = focused;
         check.notEqual(splitID, b);
+        check.equal(read().metadata.nodes[splitID].shape, "capsule");
+        check.equal(read().metadata.nodes[b]?.shape, undefined);
         check.equal(read().nodes.get(b).contentBlocks[0].querySelector('[contenteditable="true"]').textContent, "Be");
         check.match(read().nodes.get(splitID).element.textContent, /ta.*Rich content/s);
         check.equal(edits.at(-1).selection.undoFocusStart, "0");
@@ -106,6 +110,13 @@ const browserCases = async (source: string) => {
         check.deepEqual(JSON.parse(history.at(-1).undo.undoFocusMindmapViewport), {scale: 1.25, x: -80, y: 45});
         check.equal(history.at(-1).redo.undoFocusId, splitID);
         const transactionCount = history.length;
+        const split = history.at(-1);
+        const snapshots = [split.before, split.after].map(html => {
+            const snapshot = document.createElement("div");
+            snapshot.innerHTML = html;
+            return api.readListMindmap(snapshot.firstElementChild).metadata.nodes[splitID]?.shape;
+        });
+        check.deepEqual(snapshots, [undefined, "capsule"], "undo and redo capture the inserted shape");
         await controller.listInput(splitID, {kind: "indent", html: html(splitID)}, edits.at(-1).selection);
         assertCanvas();
         check.equal(read().nodes.get(splitID).parentId, b);
@@ -135,8 +146,9 @@ const browserCases = async (source: string) => {
         check.equal(read().nodes.has(c), true);
         const fresh = blockDOM("- Before\n").firstElementChild;
         if (!legacy) api.retagMindmapBranch(fresh, true);
-        const inserted = api.applyListMindmapListInput(list, a, {kind: "before", html: html(a)}, fresh.firstElementChild);
+        const inserted = api.applyListMindmapListInput(list, a, {kind: "before", html: html(a)}, fresh.firstElementChild, "rectangle");
         check.equal(read().nodes.get(a).element.previousElementSibling.dataset.nodeId, inserted.id);
+        check.equal(read().metadata.nodes[inserted.id].shape, "rectangle");
         const noChange = list.outerHTML;
         controller.model = read();
         const count = history.length;

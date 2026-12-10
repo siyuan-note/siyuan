@@ -1,215 +1,132 @@
-import {openInputDialog} from "../dialog/inputDialog";
-import {confirmDialog} from "../dialog/confirmDialog";
-import {AdaptiveDialog} from "../dialog/adaptiveDialog";
-import {fetchPost} from "../util/fetch";
-import {isMobile} from "../util/functions";
-import {hideMessage, showMessage} from "../dialog/message";
-import {hideElements} from "../protyle/ui/hideElements";
-import {viewCards} from "./viewCards";
+import {showMessage} from "../dialog/message";
 import {Constants} from "../constants";
-import {escapeAttr, escapeHtml} from "../util/escape";
-import {transaction} from "../protyle/wysiwyg/transaction";
 import type {App} from "../index";
+import {fetchPost} from "../util/fetch";
+import {genUUID} from "../util/genID";
+import {toggleMenu} from "../menus/menuToggle";
+import {transaction} from "../protyle/wysiwyg/transaction";
+import {renderFlashcardV2Badge} from "./flashcardV2Badge";
+import {
+    openFlashcardV2AdvancedSource,
+    openFlashcardV2BasicSource,
+    openFlashcardV2DocumentTree,
+    openFlashcardV2ScopeSettings,
+} from "./flashcardV2";
 
-export const genCardItem = (item: ICardPackage) => {
-    return `<li data-id="${escapeAttr(item.id)}" data-name="${escapeAttr(item.name)}" class="b3-list-item b3-list-item--narrow${isMobile() ? "" : " b3-list-item--hide-action"}">
-<span class="b3-list-item__text">
-    <span>${escapeHtml(item.name)}</span>
-    <span class="b3-list-item__meta">${escapeHtml(String(item.size))}</span>
-</span>
-<span data-type="rename" class="b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.rename}">
-    <svg><use xlink:href="#iconEdit"></use></svg>
-</span>
-<span data-type="delete" class="b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.delete}">
-    <svg><use xlink:href="#iconTrashcan"></use></svg>
-</span>
-<span data-type="view" class="b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.cardPreview}">
-    <svg><use xlink:href="#iconEye"></use></svg>
-</span>
-<span data-type="remove" class="b3-list-item__action b3-list-item__action--warning b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.removeDeck}">
-    <svg><use xlink:href="#iconMin"></use></svg>
-</span>
-<span data-type="add" style="display: flex" class="b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.addDeck}">
-    <svg><use xlink:href="#iconAdd"></use></svg>
-</span>
-<span class="b3-list-item__meta${isMobile() ? " fn__none" : ""}">${escapeHtml(String(item.updated))}</span>
-</li>`;
-};
+export const flashcardDocumentTreeMenuItems = (app: App, id: string, onOpen?: () => void): IMenu[] => [
+    ...([
+        ["review", "flashcardReviewDocumentTree"],
+        ["statistics", "flashcardStatisticsDocumentTree"],
+    ] as const).map(([mode, key]) => ({
+        id: key,
+        label: window.siyuan.languages[mode === "review" ? "flashcardCustomReview" : key],
+        accelerator: mode === "review" ? window.siyuan.config.keymap.editor.general.flashcardReviewDocumentTree?.custom : undefined,
+        iconHTML: "",
+        click: () => {
+            openFlashcardV2DocumentTree(app, id, mode);
+            onOpen?.();
+        },
+    })),
+    {
+        id: "flashcardScopeSettings",
+        label: window.siyuan.languages.flashcardDocumentSettings,
+        iconHTML: "",
+        click: () => {
+            openFlashcardV2ScopeSettings("document", id);
+            onOpen?.();
+        },
+    },
+];
 
-export const makeCard = (app: App, ids: string[]) => {
-    window.siyuan.dialogs.find(item => {
-        if (item.element.getAttribute("data-key") === Constants.DIALOG_MAKECARD) {
-            hideElements(["dialog"]);
-            return true;
-        }
-    });
-    fetchPost("/api/riff/getRiffDecks", {}, (response) => {
-        let html = "";
-        response.data.forEach((item: ICardPackage) => {
-            html += genCardItem(item);
-        });
-        const dialog = new AdaptiveDialog({
-            positionId: Constants.DIALOG_MAKECARD,
-            width: isMobile() ? "92vw" : "50vw",
-            height: "70vh",
-            title: window.siyuan.languages.riffCard,
-            content: `<div class="b3-dialog__content fn__flex-column" style="box-sizing: border-box;height: 100%">
-    <div class="fn__flex">
-        <input class="b3-text-field fn__flex-1">
-        <span class="fn__space"></span>
-        <span data-type="create" class="block__icon block__icon--show b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.createDeck}">
-            <svg><use xlink:href="#iconAdd"></use></svg>
-        </span>
-        <span class="fn__space"></span>
-        <span data-type="viewall" class="block__icon block__icon--show b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.cardPreview}">
-            <svg><use xlink:href="#iconEye"></use></svg>
-        </span>
-    </div>
-    <div class="fn__hr"></div>
-    <ul class="b3-list b3-list--background fn__flex-1">${html}</ul>
-</div>`,
-        });
-        dialog.element.setAttribute("data-key", Constants.DIALOG_MAKECARD);
-        dialog.element.addEventListener("click", (event) => {
-            let target = event.target as HTMLElement;
-            while (target && target !== dialog.element) {
-                const type = target.getAttribute("data-type");
-                if (type === "create") {
-                    let msgId = "";
-                    const inputElement = dialog.element.querySelector(".b3-text-field") as HTMLInputElement;
-                    if (inputElement.value) {
-                        if (msgId) {
-                            hideMessage(msgId);
-                        }
-                        fetchPost("/api/riff/createRiffDeck", {name: inputElement.value}, (response) => {
-                            dialog.element.querySelector(".b3-list").insertAdjacentHTML("afterbegin", genCardItem(response.data));
-                            inputElement.value = "";
-                        });
-                    } else {
-                        msgId = showMessage(window.siyuan.languages._kernel[142]);
-                        inputElement.focus();
-                    }
-                    event.stopPropagation();
-                    event.preventDefault();
-                    break;
-                } else if (type === "add") {
-                    fetchPost("/api/riff/addRiffCards", {
-                        deckID: target.parentElement.getAttribute("data-id"),
-                        blockIDs: ids
-                    }, (addResponse) => {
-                        target.parentElement.outerHTML = genCardItem(addResponse.data);
-                    });
-                    event.stopPropagation();
-                    event.preventDefault();
-                    break;
-                } else if (type === "remove") {
-                    fetchPost("/api/riff/removeRiffCards", {
-                        deckID: target.parentElement.getAttribute("data-id"),
-                        blockIDs: ids
-                    }, (removeResponse) => {
-                        target.parentElement.outerHTML = genCardItem(removeResponse.data);
-                    });
-                    event.stopPropagation();
-                    event.preventDefault();
-                    break;
-                } else if (type === "delete") {
-                    confirmDialog({
-                        title: window.siyuan.languages.deleteOpConfirm,
-                        text: `${window.siyuan.languages.confirmDelete} <b>${escapeHtml(target.parentElement.getAttribute("data-name"))}</b>?`,
-                        confirm: () => {
-                            fetchPost("/api/riff/removeRiffDeck", {
-                                deckID: target.parentElement.getAttribute("data-id"),
-                            }, () => {
-                                target.parentElement.remove();
-                            });
-                        },
-                        isDelete: true,
-                    });
-                    event.stopPropagation();
-                    event.preventDefault();
-                    break;
-                } else if (type === "view") {
-                    viewCards(app, target.parentElement.getAttribute("data-id"), target.parentElement.getAttribute("data-name"), "", (removeResponse) => {
-                        target.parentElement.outerHTML = genCardItem(removeResponse.data);
-                    });
-                    event.stopPropagation();
-                    event.preventDefault();
-                    break;
-                } else if (type === "viewall") {
-                    viewCards(app, "", window.siyuan.languages.all, "");
-                    event.stopPropagation();
-                    event.preventDefault();
-                    break;
-                } else if (type === "rename") {
-                    openInputDialog({
-                        title: window.siyuan.languages.rename,
-                        value: target.parentElement.getAttribute("data-name"),
-                        onConfirm: (value, renameDialog) => {
-                            fetchPost("/api/riff/renameRiffDeck", {
-                                name: value,
-                                deckID: target.parentElement.getAttribute("data-id"),
-                            }, () => {
-                                target.parentElement.querySelector(".b3-list-item__text span").textContent = value;
-                                target.parentElement.setAttribute("data-name", value);
-                            });
-                            renameDialog.destroy();
-                        },
-                    });
-                    event.stopPropagation();
-                    event.preventDefault();
-                    break;
-                }
-                target = target.parentElement;
-            }
-        });
-    });
-};
-
-export const quickMakeCard = (protyle: IProtyle, nodeElement: Element[]) => {
-    let isRemove = true;
-    const ids: string[] = [];
-    nodeElement.forEach(item => {
-        if (item.getAttribute("data-type") === "NodeThematicBreak") {
-            return;
-        }
-        item.classList.remove("protyle-wysiwyg--select");
-        if ((item.getAttribute(Constants.CUSTOM_RIFF_DECKS) || "").indexOf(Constants.QUICK_DECK_ID) === -1) {
-            isRemove = false;
-        }
-    });
-    nodeElement.forEach(item => {
-        if (item.getAttribute("data-type") === "NodeThematicBreak") {
-            return;
-        }
-        if (isRemove) {
-            if ((item.getAttribute(Constants.CUSTOM_RIFF_DECKS) || "").indexOf(Constants.QUICK_DECK_ID) > -1) {
-                ids.push(item.getAttribute("data-node-id"));
-            }
-        } else {
-            if ((item.getAttribute(Constants.CUSTOM_RIFF_DECKS) || "").indexOf(Constants.QUICK_DECK_ID) === -1) {
-                ids.push(item.getAttribute("data-node-id"));
-            }
-        }
-    });
-    if (isRemove) {
-        transaction(protyle, [{
-            action: "removeFlashcards",
-            deckID: Constants.QUICK_DECK_ID,
-            blockIDs: ids
-        }], [{
-            action: "addFlashcards",
-            deckID: Constants.QUICK_DECK_ID,
-            blockIDs: ids
-        }]);
-    } else {
-        transaction(protyle, [{
-            action: "addFlashcards",
-            deckID: Constants.QUICK_DECK_ID,
-            blockIDs: ids
-        }], [{
-            action: "removeFlashcards",
-            deckID: Constants.QUICK_DECK_ID,
-            blockIDs: ids
-        }]);
+const createBlockFlashcards = (blockIDs: string[]) => {
+    if (blockIDs.length === 0) {
+        return;
     }
+    fetchPost("/api/flashcard/getMigrationStatus", {}, (statusResponse) => {
+        if (statusResponse.data.state === "Legacy") {
+            transaction(undefined, [{
+                action: "addFlashcards",
+                deckID: Constants.QUICK_DECK_ID,
+                blockIDs,
+            }]);
+            return;
+        }
+        fetchPost("/api/flashcard/createQuickSources", {
+            operationID: genUUID(),
+            blockIDs,
+            createdAt: Date.now(),
+            toggle: true,
+        }, (response) => {
+            if (response.data.markedBlockIDs) {
+                const marked = new Set(response.data.markedBlockIDs);
+                for (const id of blockIDs) {
+                    const block = `[data-node-id="${CSS.escape(id)}"]`;
+                    document.querySelectorAll(`.protyle-title${block}, .protyle-wysiwyg ${block}`).forEach(element => {
+                        if (marked.has(id)) {
+                            element.setAttribute(Constants.DATA_FLASHCARD_SOURCE, "true");
+                        } else if (element.hasAttribute(Constants.CUSTOM_RIFF_DECKS)) {
+                            element.setAttribute(Constants.DATA_FLASHCARD_SOURCE, "false");
+                        } else {
+                            element.removeAttribute(Constants.DATA_FLASHCARD_SOURCE);
+                        }
+                        renderFlashcardV2Badge(element);
+                    });
+                }
+            }
+            if (response.data.action === "removed") {
+                showMessage(window.siyuan.languages.quickMakeCardCanceled);
+            } else if (response.data.cardIDs.length === 0) {
+                showMessage(window.siyuan.languages.quickMakeCardEmpty);
+            }
+        });
+    });
+};
+
+const flashcardCreationMenuItems = (blockIDs: string[]): IMenu[] => {
+    const lang = window.siyuan.languages;
+    return [{
+        id: "quickMakeCard",
+        icon: "iconRiffCard",
+        label: lang.flashcardBlockCard,
+        ignore: blockIDs.length === 0,
+        click: () => createBlockFlashcards(blockIDs),
+    }, {
+        id: "basic",
+        icon: "iconBoth",
+        label: lang.flashcardQA,
+        ignore: blockIDs.length < 2,
+        click: () => openFlashcardV2BasicSource(blockIDs),
+    }, {
+        id: "advanced",
+        icon: "iconSettings",
+        label: lang.configGroupAdvanced,
+        ignore: blockIDs.length === 0,
+        click: () => openFlashcardV2AdvancedSource(blockIDs),
+    }];
+};
+
+export const flashcardCreationMenu = (blockIDs: string[]): IMenu => ({
+    id: "addToDeck",
+    icon: "iconRiffCard",
+    label: window.siyuan.languages.configGroupCardCreation,
+    submenu: flashcardCreationMenuItems(blockIDs),
+    ignore: blockIDs.length === 0,
+});
+
+export const openFlashcardCreationMenu = (blockIDs: string[], rect?: DOMRect) => {
+    if (blockIDs.length === 0) {
+        return;
+    }
+    toggleMenu({
+        toggle: false,
+        build: (menu, session) => {
+            flashcardCreationMenuItems(blockIDs).forEach((item, index) => {
+                const element = menu.addItem(item);
+                if (index === 0) {
+                    element?.classList.add("b3-menu__item--current");
+                }
+            });
+            session.show(() => menu.popup({x: rect?.left ?? 0, y: rect?.bottom ?? 0}, session.isCurrent));
+        },
+    });
 };

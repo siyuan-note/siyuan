@@ -10,10 +10,11 @@ const fixture = (mobile = false, code = 0) => {
     const requests: Array<{url: string; body: any}> = [];
     const events: unknown[] = [];
     const api = {} as typeof import("./resourceConfig");
+    let dialog: import("../../dialog/confirmDialog").IConfirmDialogOptions;
     const selected = source.replace(/\/\/\/ #if !MOBILE\s+([\s\S]*?)\/\/\/ #endif/g,
         (_match, desktopCode: string) => mobile ? "" : desktopCode);
     runInNewContext(transpileModule(selected, {compilerOptions: {module: ModuleKind.CommonJS}}).outputText, {
-        exports: api, window: {siyuan: {languages: {imported: "Imported"}}}, require: (module: string) => {
+        exports: api, window: {siyuan: {languages: {imported: "Imported", importConfTip: "Import warning"}}}, require: (module: string) => {
             switch (module) {
                 case "../../layout/reloadSnapshot": return {clearReloadSnapshot: () => {}};
                 case "../../util/fetch": return {
@@ -26,6 +27,7 @@ const fixture = (mobile = false, code = 0) => {
                 };
                 case "../../util/contractFormData": return {ContractFormData};
                 case "../../dialog/processSystem": return {exitSiYuan: (save?: boolean) => events.push(["exit", save])};
+                case "../../dialog/confirmDialog": return {confirmDialog: (options: typeof dialog) => { dialog = options; }};
                 case "../../dialog/message": return {showMessage: (text: string) => events.push(text)};
                 case "../setting/maintenance": return {runSettingsMaintenance: async (action: () => Promise<void>) => {
                     events.push("prepare"); await action(); events.push("finish");
@@ -37,7 +39,7 @@ const fixture = (mobile = false, code = 0) => {
             }
         },
     });
-    return {api, requests, events};
+    return {api, requests, events, getDialog: () => dialog};
 };
 
 test("resource writes preserve desktop and mobile payloads and both failure protocols", async () => {
@@ -71,11 +73,15 @@ test("resource writes preserve desktop and mobile payloads and both failure prot
 });
 
 for (const mobile of [false, true]) {
-    test(`${mobile ? "mobile" : "desktop"} configuration import prepares optionally and restarts only after success`, async () => {
+    test(`${mobile ? "mobile" : "desktop"} configuration import waits for confirmation and exits only after success`, async () => {
         const file = new File(["{}"], "conf.json", {type: "application/json"});
         for (const prepared of [false, true]) {
             const f = fixture(mobile);
-            await f.api.importConfiguration(file, prepared);
+            f.api.importConfiguration(file, prepared);
+            assert.equal(f.getDialog().text, "Import warning");
+            assert.deepEqual(f.requests, []);
+            assert.deepEqual(f.events, []);
+            await f.getDialog().confirm();
             assert.equal(f.requests[0].url, "/api/system/importConf");
             assert.equal(f.requests[0].body.getAll("file").length, 1);
             assert.equal(f.requests[0].body.get("file"), file);
@@ -84,12 +90,14 @@ for (const mobile of [false, true]) {
         }
         for (const code of [-1, 1]) {
             const f = fixture(mobile, code);
-            await f.api.importConfiguration(file);
+            f.api.importConfiguration(file);
+            await f.getDialog().confirm();
             assert.deepEqual(f.events, [...(mobile ? [] : ["suspend"]), ...(code > 0 ? ["Failed"] : []),
                 ...(mobile ? [] : ["resume"])]);
         }
         const failed = fixture(mobile, -2);
-        await assert.rejects(failed.api.importConfiguration(file), /Network failed/);
+        failed.api.importConfiguration(file);
+        await assert.rejects(async () => failed.getDialog().confirm(), /Network failed/);
         assert.deepEqual(failed.events, mobile ? [] : ["suspend", "resume"]);
     });
 }

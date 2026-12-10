@@ -6,7 +6,7 @@
 		"id": "20230106104821-9nfphwm",
 		"title": "Workspace",
 		"type": "doc",
-		"updated": "20261105180144"
+		"updated": "20261128144423"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230106105213-sccf0w7",
-				"updated": "20230106105213"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -39,16 +39,16 @@
 			]
 		},
 		{
-			"ID": "20261105180144-g4e87db",
+			"ID": "20261128144423-gnlcz65",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261105180144-g4e87db",
-				"updated": "20261105180144"
+				"id": "20261128144423-gnlcz65",
+				"updated": "20261128144423"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On desktop, if a close or quit request remains unfinished for 15 seconds and the interface is still unresponsive after another second, a system dialog offers to keep waiting or exit. Exiting may lose interface edits that have not reached the kernel. The local kernel must accept a normal exit before the window closes; failure keeps the window available for retry. Closing a remote connection leaves the remote kernel running. This recovery also covers tray and application quit requests; responsive windows keep their normal save, confirmation, and sync flow."
+					"Data": "Use separate workspaces when you need separate data, history and settings. To organize material within the same collection, start with notebooks and documents. Switching workspaces does not move content from one workspace to another."
 				}
 			]
 		},
@@ -125,7 +125,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230109113955-ja8w7gp",
-				"updated": "20261016112115"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -140,7 +140,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230109113955-471odxk",
-				"updated": "20261016112115"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -152,7 +152,7 @@
 					},
 					"Properties": {
 						"id": "20230109113955-4p8sitz",
-						"updated": "20261016112115"
+						"updated": "20261128144607"
 					},
 					"Children": [
 						{
@@ -166,65 +166,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "On the desktop, multiple workspaces can be opened in the drop-down menu on the left side of the top bar"
-								}
-							]
-						},
-						{
-							"ID": "20230109113955-f2iskk4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230109113955-f2iskk4",
-								"updated": "20261016112115"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "If your multiple workspaces need to be started frequently, you can consider creating a different startup entry for each workspace and specify the startup parameter "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--workspace=&quot;Absolute-path-of-the-workspace&quot;"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " or "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--workspace &quot;Absolute-path-of-the-workspace&quot;"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​(Please use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "&quot;"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ to enclose the path). For example, multiple shortcuts can be copied on a Windows system, and each Shortcut - Property - Target is followed by a workspace path parameter, such as "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--workspace=&quot;F:\\SiYuan&quot;"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​. In addition, you can also pass "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--port=12345"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ to specify the port that the kernel listens to"
 								}
 							]
 						}
@@ -252,7 +193,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "On mobile, switch workspaces in "
+									"Data": "On mobile, select a workspace in "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -266,33 +207,38 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Settings"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "App"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
 									"TextMarkTextContent": "Workspaces"
 								},
 								{
 									"Type": "NodeText",
-									"Data": ""
+									"Data": " and confirm the switch. Reopen the app to enter the selected workspace. To open, create, or remove a workspace, tap "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Manage"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " in the same group. The buttons above the list open or create a workspace. Use a row’s remove button to remove that workspace"
 								}
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261128144423-lvxzdyx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128144423-lvxzdyx",
+				"updated": "20261128144423"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "After opening or switching, check the workspace name and document tree before continuing to edit. On mobile, reopen the app after confirming the switch."
 				}
 			]
 		},
@@ -542,17 +488,120 @@
 			]
 		},
 		{
+			"ID": "20261128144423-jldp2bc",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128144423-jldp2bc",
+				"updated": "20261128144423"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "When exit stops responding"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261105180144-g4e87db",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261105180144-g4e87db",
+				"updated": "20261128144423"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If a desktop window remains unresponsive during exit, a system dialog offers to keep waiting or confirm exit. Exiting may lose edits that have not reached the kernel. The window closes only after the local kernel accepts a normal exit; otherwise it stays open for retry. Closing a remote connection does not stop the remote kernel. Responsive windows follow the normal save, confirmation and sync process."
+				}
+			]
+		},
+		{
+			"ID": "20261128144423-087352r",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128144423-087352r",
+				"updated": "20261128144423"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Reference: workspace launch shortcuts"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20230109113955-f2iskk4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20230109113955-f2iskk4",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If your multiple workspaces need to be started frequently, you can consider creating a different startup entry for each workspace and specify the startup parameter "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--workspace=&quot;Absolute-path-of-the-workspace&quot;"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--workspace &quot;Absolute-path-of-the-workspace&quot;"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​(Please use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "&quot;"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​ to enclose the path). For example, multiple shortcuts can be copied on a Windows system, and each Shortcut - Property - Target is followed by a workspace path parameter, such as "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--workspace=&quot;F:\\SiYuan&quot;"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​. In addition, you can also pass "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--port=12345"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​ to specify the port that the kernel listens to"
+				}
+			]
+		},
+		{
 			"ID": "20230106105213-0cv5aqm",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230106105213-0cv5aqm",
-				"updated": "20260918195936"
+				"updated": "20261128144423"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "File system structure"
+					"Data": "Reference: workspace folders"
 				}
 			]
 		},

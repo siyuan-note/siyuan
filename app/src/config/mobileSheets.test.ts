@@ -12,7 +12,7 @@ const sourceFiles = (directory: string): string[] => readdirSync(directory, {wit
 test("settings and sync route every confirmation through the shared adapter", () => {
     const original: string[] = [];
     let adapters = 0;
-    for (const file of [...sourceFiles("src/config"), ...sourceFiles("src/sync")]) {
+    for (const file of [...sourceFiles("src/config"), ...sourceFiles("src/sync"), "src/mobile/menu/workspaceManager.ts"]) {
         const source = createSourceFile(file, readFileSync(file, "utf8"), ScriptTarget.Latest, true);
         const visit = (node: Node) => {
             if (isCallExpression(node) || isNewExpression(node)) {
@@ -28,8 +28,7 @@ test("settings and sync route every confirmation through the shared adapter", ()
         visit(source);
     }
     assert.deepEqual(original.sort(), ["config/index.ts:Dialog"]);
-    // 73 处已统一使用 confirmDialog 或其他移动适配入口。
-    assert.equal(adapters, 73);
+    assert.equal(adapters, 75);
 });
 
 test("settings reuse shared viewport, delayed focus and pending save contracts", () => {

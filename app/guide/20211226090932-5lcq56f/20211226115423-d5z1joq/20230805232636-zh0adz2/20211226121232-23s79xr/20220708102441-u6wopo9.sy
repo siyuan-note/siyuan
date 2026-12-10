@@ -6,7 +6,7 @@
 		"id": "20220708102441-u6wopo9",
 		"title": "資料備份",
 		"type": "doc",
-		"updated": "20260914101605"
+		"updated": "20261201173238"
 	},
 	"Children": [
 		{
@@ -55,7 +55,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220708102537-lsmjxx1",
-				"updated": "20260914101605"
+				"updated": "20261201173238"
 			},
 			"Children": [
 				{
@@ -72,7 +72,7 @@
 			},
 			"Properties": {
 				"id": "20220708102537-lutxvpc",
-				"updated": "20260914101605"
+				"updated": "20261201173238"
 			},
 			"Children": [
 				{
@@ -86,7 +86,7 @@
 					},
 					"Properties": {
 						"id": "20220708102537-egoneeb",
-						"updated": "20220708102645"
+						"updated": "20261128142011"
 					},
 					"Children": [
 						{
@@ -94,7 +94,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220708102537-26nu0a5",
-								"updated": "20220708102645"
+								"updated": "20261128142011"
 							},
 							"Children": [
 								{
@@ -106,7 +106,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "後如果一切正常就已經配置好備份了"
+									"Data": "。這只是使用備份的前提，不表示已有快照上傳成功；請繼續完成下方的標記、上傳及雲端檢查。"
 								}
 							]
 						}
@@ -260,47 +260,6 @@
 							]
 						}
 					]
-				},
-				{
-					"ID": "20220708102537-5rj2b7z",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NS4=",
-						"Num": 5
-					},
-					"Properties": {
-						"id": "20220708102537-5rj2b7z",
-						"updated": "20220708103006"
-					},
-					"Children": [
-						{
-							"ID": "20220708102537-71k3bpk",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220708102537-71k3bpk",
-								"updated": "20220708103006"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "雲端備份的快照下載到本地後可以通過"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20220615120134-7prrwzx",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "回復資料快照"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "恢復資料"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
@@ -410,6 +369,96 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20220708102537-5rj2b7z",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20220708102537-5rj2b7z",
+				"updated": "20261201173238"
+			},
+			"HeadingLevel": 2,
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "從雲端取回備份"
+				}
+			]
+		},
+		{
+			"ID": "20261201173238-8udyqtw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201173238-8udyqtw",
+				"updated": "20261201173238"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "資料歷史"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "資料快照"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中切換到 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "標記快照"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。在雲端清單裡找到對應標記，點按該項目的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "下載"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。下載完成後，從本機清單開啟快照並核對內容。"
+				}
+			]
+		},
+		{
+			"ID": "20220708102537-71k3bpk",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20220708102537-71k3bpk",
+				"updated": "20261128143005"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "復原前先另行保存仍需保留的目前內容。下載只將快照取回本機，執行回滾才會用快照資料替換現有資料。 操作步驟請參閱"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20220615120134-7prrwzx",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "回復資料快照"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。復原後開啟所需文件及資源核對結果。若要復原已刪除的加密筆記本，先依加密筆記本專章核對相符的主密碼、筆記本及全域金鑰備份；它與復原既有筆記本中的一篇文件不同。"
 				}
 			]
 		}

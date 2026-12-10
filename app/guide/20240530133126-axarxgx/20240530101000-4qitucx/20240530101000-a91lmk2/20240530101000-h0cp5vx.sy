@@ -7,7 +7,7 @@
 		"id": "20240530101000-h0cp5vx",
 		"title": "検索から除外",
 		"type": "doc",
-		"updated": "20261024162311"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -17,7 +17,7 @@
 			"Properties": {
 				"ID": "20240530101000-eud1jvp",
 				"id": "20240530101000-r8fnyhr",
-				"updated": "20240530101000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -32,12 +32,12 @@
 			"Properties": {
 				"ID": "20240530101000-6ml8ucn",
 				"id": "20240530101000-vwkuuxg",
-				"updated": "20240530101000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "検索結果から不要な結果を除外します。"
+					"Data": "たとえば、特定のノートブックをグローバル検索で非表示にしても、ブロック参照を挿入するときは候補に残せます。それぞれの検索に別のルールを設定します。文書はインデックスに残ります。"
 				}
 			]
 		},
@@ -48,7 +48,7 @@
 			"Properties": {
 				"ID": "20240530101000-r7bkwtd",
 				"id": "20240530101000-62fpa7t",
-				"updated": "20261024162311"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -178,38 +178,21 @@
 			"Properties": {
 				"ID": "20240530101000-efd7z58",
 				"id": "20240530101000-ga5amb3",
-				"updated": "20261016111305"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "これらの除外設定ファイルには、各行に完全な SQL フィルター条件を記述します。複数行は AND で結合されます。例："
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-p9cdnfi",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"id": "20240530101000-p9cdnfi",
-				"updated": "20261024160716"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```"
+					"Data": "隠したい範囲に合う例を1つ選び、パスまたは ID を自分のものに置き換えて、該当する設定ファイルにその1行を貼り付けます。各行は独立した SQL の絞り込み条件です。複数行を書くと "
 				},
 				{
-					"Type": "NodeCodeBlockFenceInfoMarker"
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "AND"
 				},
 				{
-					"Type": "NodeCodeBlockCode",
-					"Data": "path NOT LIKE '/20200923234011-ieuun1p%'\nbox != '20210808180117-czj9bvb'\nid != '20200923234011-ieuun1p'"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```"
+					"Type": "NodeText",
+					"Data": " で結合され、すべての条件が適用されます。"
 				}
 			]
 		},
@@ -219,7 +202,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20241001012056-yh11ojl",
-				"updated": "20261024162311"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -231,7 +214,7 @@
 					},
 					"Properties": {
 						"id": "20241001012056-sy6m197",
-						"updated": "20261024162311"
+						"updated": "20261201183337"
 					},
 					"Children": [
 						{
@@ -239,26 +222,56 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20241001012056-om1aeg6",
-								"updated": "20261024162311"
+								"updated": "20261201183337"
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "path NOT LIKE '/20200923234011-ieuun1p%'"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": そのドキュメントと子ドキュメント内のブロックを除外します。"
+									"Data": "文書とその子孫を隠す。引用符内の "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": "path"
+									"TextMarkTextContent": "/"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " はドキュメント ID のパスで、ノートブック ID は含みません。実際のドキュメントのパスに置き換えてください"
+									"Data": " から "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "%"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " の直前までを文書の ID パスに置き換えます。下位の文書では親文書の ID も含めます。ノートブック ID は含めません"
+								}
+							]
+						},
+						{
+							"ID": "20240530101000-p9cdnfi",
+							"Type": "NodeCodeBlock",
+							"IsFencedCodeBlock": true,
+							"Properties": {
+								"id": "20240530101000-p9cdnfi",
+								"updated": "20261201183337"
+							},
+							"Children": [
+								{
+									"Type": "NodeCodeBlockFenceOpenMarker",
+									"Data": "```"
+								},
+								{
+									"Type": "NodeCodeBlockFenceInfoMarker"
+								},
+								{
+									"Type": "NodeCodeBlockCode",
+									"Data": "path NOT LIKE '/20200923234011-ieuun1p%'\n"
+								},
+								{
+									"Type": "NodeCodeBlockFenceCloseMarker",
+									"Data": "```"
 								}
 							]
 						}
@@ -273,7 +286,7 @@
 					},
 					"Properties": {
 						"id": "20241001012056-8rmsast",
-						"updated": "20261016202856"
+						"updated": "20261201183337"
 					},
 					"Children": [
 						{
@@ -281,21 +294,38 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20241001012056-ls5m9jw",
-								"updated": "20261016202856"
+								"updated": "20261201183337"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "ノートブック全体を隠す。引用符内を対象のノートブック ID に置き換えます"
+								}
+							]
+						},
+						{
+							"ID": "20261201183337-xxgij4o",
+							"Type": "NodeCodeBlock",
+							"IsFencedCodeBlock": true,
+							"Properties": {
+								"id": "20261201183337-xxgij4o",
+								"updated": "20261201183337"
+							},
+							"Children": [
+								{
+									"Type": "NodeCodeBlockFenceOpenMarker",
+									"Data": "```"
 								},
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "box != '20210808180117-czj9bvb'"
+									"Type": "NodeCodeBlockFenceInfoMarker"
 								},
 								{
-									"Type": "NodeText",
-									"Data": "​: data/20210808180117-czj9bvb ノートブックの下のコンテンツ ブロック検索を無視します"
+									"Type": "NodeCodeBlockCode",
+									"Data": "box != '20210808180117-czj9bvb'\n"
+								},
+								{
+									"Type": "NodeCodeBlockFenceCloseMarker",
+									"Data": "```"
 								}
 							]
 						}
@@ -310,7 +340,7 @@
 					},
 					"Properties": {
 						"id": "20241001012056-ypwh8j1",
-						"updated": "20261016202856"
+						"updated": "20261201183337"
 					},
 					"Children": [
 						{
@@ -318,21 +348,38 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20241001012056-lax86ok",
-								"updated": "20261016202856"
+								"updated": "20261201183337"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "ブロックを1つだけ隠す。引用符内を対象のブロック ID に置き換えます"
+								}
+							]
+						},
+						{
+							"ID": "20261201183337-xaaj6vi",
+							"Type": "NodeCodeBlock",
+							"IsFencedCodeBlock": true,
+							"Properties": {
+								"id": "20261201183337-xaaj6vi",
+								"updated": "20261201183337"
+							},
+							"Children": [
+								{
+									"Type": "NodeCodeBlockFenceOpenMarker",
+									"Data": "```"
 								},
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "id != '20200923234011-ieuun1p'"
+									"Type": "NodeCodeBlockFenceInfoMarker"
 								},
 								{
-									"Type": "NodeText",
-									"Data": "​: id 20200923234011-ieuun1p のコンテンツ ブロック検索を無視します"
+									"Type": "NodeCodeBlockCode",
+									"Data": "id != '20200923234011-ieuun1p'\n"
+								},
+								{
+									"Type": "NodeCodeBlockFenceCloseMarker",
+									"Data": "```"
 								}
 							]
 						}
@@ -345,12 +392,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240530101000-lmzi6qj",
-				"updated": "20241001012251"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "構成ファイルの変更を保存した後、変更が有効になるまで 30 秒待つ必要があります。"
+					"Data": "保存後、反映まで約30秒待ちます。たとえば "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "searchignore"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " だけで保管用ノートブックを隠したら、その中の段落に固有の語句をグローバル検索します。次に "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "(("
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を入力し、同じ語句で参照を探します。グローバル検索では段落が表示されず、参照候補には表示されます。ルールを削除して保存すると元に戻ります。"
 				}
 			]
 		},

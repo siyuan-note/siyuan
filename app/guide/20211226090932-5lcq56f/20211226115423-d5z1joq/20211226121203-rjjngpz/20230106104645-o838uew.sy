@@ -6,7 +6,7 @@
 		"id": "20230106104645-o838uew",
 		"title": "工作空間",
 		"type": "doc",
-		"updated": "20261105180144"
+		"updated": "20261128144423"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230106104714-um1pzdl",
-				"updated": "20230106104714"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -39,16 +39,16 @@
 			]
 		},
 		{
-			"ID": "20261105180144-kyxz93i",
+			"ID": "20261128144423-4q9h2lv",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261105180144-kyxz93i",
-				"updated": "20261105180144"
+				"id": "20261128144423-4q9h2lv",
+				"updated": "20261128144423"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面端關閉視窗或結束應用程式的請求持續 15 秒未完成，且視窗在隨後 1 秒內仍未回應時，會顯示系統對話方塊，可繼續等待或確認結束。結束可能遺失介面中尚未傳送到核心的編輯。本機核心正常結束成功後才關閉視窗；失敗時保留視窗，可再次嘗試。關閉遠端連線不會停止遠端核心。系統匣和應用程式結束入口同樣支援此復原方式；仍有回應的視窗繼續依正常流程儲存、確認和同步。"
+					"Data": "需要將不同用途的資料、歷史和設定分開時，使用不同工作空間；若只是在同一批資料中分類，可先使用筆記本和文檔。切換工作空間不會將原空間的內容搬到目標空間。"
 				}
 			]
 		},
@@ -125,7 +125,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230109113932-sal9xjf",
-				"updated": "20261016112115"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -140,7 +140,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230109113932-3g0ywic",
-				"updated": "20261016112115"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -152,7 +152,7 @@
 					},
 					"Properties": {
 						"id": "20230109113932-w8e5hz3",
-						"updated": "20261016112115"
+						"updated": "20261128144607"
 					},
 					"Children": [
 						{
@@ -166,65 +166,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "桌面端可以在頂欄左側下拉菜單中打開多個工作空間"
-								}
-							]
-						},
-						{
-							"ID": "20230109113932-8g1zoun",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230109113932-8g1zoun",
-								"updated": "20261016112115"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "如果你的多個工作空間需要經常啟動，可以考慮為每個工作空間建立不同的啟動入口並指定啟動參數 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--workspace=&quot;工作空間絕對路徑&quot;"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 或 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--workspace &quot;工作空間絕對路徑&quot;"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​（請使用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "&quot;"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 將路徑包起來）。比如 Windows 系統上可以復制多個快捷方式，並在每個快捷方式 - 屬性 - 目標後跟隨工作空間路徑參數，例如 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--workspace=&quot;F:\\SiYuan&quot;"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​。除此以外，還可以通過 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--port=12345"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 來指定Kernel偵聽的埠"
 								}
 							]
 						}
@@ -252,7 +193,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "行動端可以在 "
+									"Data": "行動端在 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -266,33 +207,38 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "設定"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "應用"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
 									"TextMarkTextContent": "工作空間"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中切換不同的工作空間"
+									"Data": " 中點選目標空間並確認切換。應用程式關閉後，重新開啟即可進入目標空間。在同一分組點選 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "管理"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 可開啟、新建或移除工作空間。開啟和新建按鈕在清單上方，移除按鈕在對應的工作空間列內"
 								}
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261128144423-2bhv95m",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128144423-2bhv95m",
+				"updated": "20261128144423"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "開啟或切換後，先核對目前工作空間名稱和文檔樹是否是預期的內容，再繼續編輯。行動端確認切換後需要重新開啟應用程式。"
 				}
 			]
 		},
@@ -542,17 +488,120 @@
 			]
 		},
 		{
+			"ID": "20261128144423-73w1bi1",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128144423-73w1bi1",
+				"updated": "20261128144423"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "結束時未回應"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261105180144-kyxz93i",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261105180144-kyxz93i",
+				"updated": "20261128144423"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "桌面端結束應用程式時，如果視窗長時間未回應，系統會詢問繼續等待或確認結束。確認結束可能遺失尚未傳送到核心的編輯；本機核心正常結束成功後才關閉視窗，失敗時保留視窗，可重試。關閉遠端連線不會停止遠端核心。仍有回應的視窗依正常流程儲存、確認和同步。"
+				}
+			]
+		},
+		{
+			"ID": "20261128144423-dgcp7j9",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128144423-dgcp7j9",
+				"updated": "20261128144423"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "參考：為工作空間設定啟動入口"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20230109113932-8g1zoun",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20230109113932-8g1zoun",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果你的多個工作空間需要經常啟動，可以考慮為每個工作空間建立不同的啟動入口並指定啟動參數 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--workspace=&quot;工作空間絕對路徑&quot;"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--workspace &quot;工作空間絕對路徑&quot;"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​（請使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "&quot;"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​ 將路徑包起來）。比如 Windows 系統上可以復制多個快捷方式，並在每個快捷方式 - 屬性 - 目標後跟隨工作空間路徑參數，例如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--workspace=&quot;F:\\SiYuan&quot;"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​。除此以外，還可以通過 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--port=12345"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​ 來指定Kernel偵聽的埠"
+				}
+			]
+		},
+		{
 			"ID": "20230106104714-4snblro",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230106104714-4snblro",
-				"updated": "20260918195936"
+				"updated": "20261128144423"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "文件系統結構"
+					"Data": "參考：工作空間目錄"
 				}
 			]
 		},

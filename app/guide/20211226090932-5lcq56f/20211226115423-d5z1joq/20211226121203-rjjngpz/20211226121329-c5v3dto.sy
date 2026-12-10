@@ -6,7 +6,7 @@
 		"id": "20211226121329-c5v3dto",
 		"title": "Kernel API",
 		"type": "doc",
-		"updated": "20261024163429"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -20,6 +20,38 @@
 				{
 					"Type": "NodeText",
 					"Data": "內核 API 透過 HTTP 提供文檔、內容區塊、資源檔案等資料操作，適合腳本和外部工具整合。呼叫前需啟動思源內核，並依介面要求使用 API Token。具體參數和範例見下方 API 文件。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-ldw4g9q",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-ldw4g9q",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "想先確認指令稿連到哪個版本？保持思源執行，在瀏覽器開啟思源的伺服器位址，並在位址末尾加上 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/api/system/version"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。回應中的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 是目前的核心版本。其他端點的存取權限與參數請參閱 API 文件。"
 				}
 			]
 		},

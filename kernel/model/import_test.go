@@ -22,6 +22,46 @@ import (
 	"golang.org/x/image/bmp"
 )
 
+func TestImportSYAssetsKeepsExistingAssetAndAnnotation(t *testing.T) {
+	previous := util.DataDir
+	util.DataDir = t.TempDir()
+	t.Cleanup(func() { util.DataDir = previous })
+	source := t.TempDir()
+	existing := filepath.Join(util.DataDir, "assets", "reports", "notes.pdf")
+	incoming := filepath.Join(source, "assets", "reports", "notes.pdf")
+	writeFiles := func(filename, asset, annotation string) {
+		t.Helper()
+		if err := os.MkdirAll(filepath.Dir(filename), 0755); err != nil {
+			t.Fatal(err)
+		}
+		for file, content := range map[string]string{filename: asset, filename + ".sya": annotation} {
+			if err := os.WriteFile(file, []byte(content), 0600); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	writeFiles(existing, "Existing asset", "Existing annotation")
+	writeFiles(incoming, "Imported asset", "Imported annotation")
+	paths, err := importSYAssets(source, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	target := rewriteAssetReference("assets/reports/notes.pdf#page=2", assetReferenceRewriteOptions{pathMap: paths})
+	if !strings.HasPrefix(target, "assets/reports/notes-") || !strings.HasSuffix(target, ".pdf#page=2") {
+		t.Fatalf("imported link does not reference the renamed asset: %q", target)
+	}
+	imported := filepath.Join(util.DataDir, filepath.FromSlash(strings.TrimSuffix(target, "#page=2")))
+	for file, expected := range map[string]string{
+		existing: "Existing asset", existing + ".sya": "Existing annotation",
+		imported: "Imported asset", imported + ".sya": "Imported annotation",
+	} {
+		data, err := os.ReadFile(file)
+		if err != nil || string(data) != expected {
+			t.Fatalf("%s = %q, %v; want %q", file, data, err, expected)
+		}
+	}
+}
+
 func TestIsSYNotebookExport(t *testing.T) {
 	tests := []struct {
 		name          string
@@ -145,6 +185,38 @@ func assertImportedSYSortValues(t *testing.T, got, want map[string]int) {
 		if gotValue, ok := got[id]; !ok || gotValue != wantValue {
 			t.Fatalf("sort value for [%s] = %d, want %d: got=%v", id, gotValue, wantValue, got)
 		}
+	}
+}
+
+func TestMarkdownImportFileStaysInSource(t *testing.T) {
+	directory := t.TempDir()
+	filename := filepath.Join(directory, "attachment.txt")
+	if err := os.WriteFile(filename, []byte("asset contents"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	source, err := os.OpenRoot(directory)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer source.Close()
+	if data, err := readMarkdownImportFile(source, filename); err != nil || string(data) != "asset contents" {
+		t.Fatalf("regular attachment: %q, %v", data, err)
+	}
+	if _, err := readMarkdownImportFile(source, directory); err == nil {
+		t.Fatal("the source directory is not a regular attachment")
+	}
+	outside := filepath.Join(t.TempDir(), "attachment.txt")
+	if err := os.WriteFile(outside, []byte("another attachment"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := readMarkdownImportFile(source, outside); err == nil {
+		t.Fatal("attachment reads must stay inside the source")
+	}
+	link := filepath.Join(directory, "linked.txt")
+	if err := os.Symlink(outside, link); err != nil {
+		t.Logf("symbolic links unavailable: %v", err)
+	} else if _, err := readMarkdownImportFile(source, link); err == nil {
+		t.Fatal("attachment reads must not follow links outside the source")
 	}
 }
 
@@ -351,7 +423,10 @@ func TestNormalizeBase64RasterImage(t *testing.T) {
 			if err := test.encode(&sourceData); nil != err {
 				t.Fatal(err)
 			}
-			normalized, ext, err := normalizeBase64RasterImage(sourceData.Bytes())
+			if _, _, err := normalizeBase64RasterImage(sourceData.Bytes(), 3); err == nil {
+				t.Fatal("four-pixel image accepted with a three-pixel budget")
+			}
+			normalized, ext, err := normalizeBase64RasterImage(sourceData.Bytes(), 4)
 			if nil != err {
 				t.Fatal(err)
 			}
@@ -366,7 +441,7 @@ func TestNormalizeBase64RasterImage(t *testing.T) {
 		})
 	}
 
-	if _, _, err := normalizeBase64RasterImage([]byte("not an image")); nil == err {
+	if _, _, err := normalizeBase64RasterImage([]byte("not an image"), documentImageMaxPixels); nil == err {
 		t.Fatal("invalid raster image was accepted")
 	}
 }

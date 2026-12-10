@@ -7,9 +7,91 @@
 		"id": "20240208172514-9dsv6na",
 		"title": "Database",
 		"type": "doc",
-		"updated": "20261123215221"
+		"updated": "20261207233911"
 	},
 	"Children": [
+		{
+			"ID": "20261128140431-405ue8g",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128140431-405ue8g",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Start with a reading list"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261201183337-eitfyrx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201183337-eitfyrx",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A database lets you filter or group the same entries and switch to a board view. If you just need a list of tasks and owners in one note, try a "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210104091509-qr9enpx",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "regular table"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-z7tuv33",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-z7tuv33",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Type / in the editor and choose Database to create a table view. Add two entries using the blank row at the bottom or the plus button, and enter a book title in each."
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-d7f6aet",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-d7f6aet",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Add a single-select field named “Reading status”, with “Unread” and “Read” as options. Give the two entries different statuses."
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-m2rex0i",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-m2rex0i",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Filter the current view to show entries whose Reading status is Unread. Check that only the unread book appears; remove the filter to see both entries again. Filtering changes what is displayed, not which entries exist. Read the block-binding instructions below when you want to organize existing chapter notes."
+				}
+			]
+		},
 		{
 			"ID": "20251224101749-fnv59m7",
 			"Type": "NodeHeading",
@@ -1892,7 +1974,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613171129-edm1pru",
-				"updated": "20261024163429"
+				"updated": "20261128171300"
 			},
 			"Children": [
 				{
@@ -1921,7 +2003,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613171129-5zjv62o",
-				"updated": "20261024161058"
+				"updated": "20261128171300"
 			},
 			"Children": [
 				{
@@ -2314,7 +2396,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": Click the delete button on the right of a filter condition to remove it individually; use the filter menu to clear all at once"
+									"Data": ": Delete a condition from its More menu on the right. On a phone, this menu is beside the field name. To clear all conditions, use the button at the bottom of the filter panel"
 								}
 							]
 						}
@@ -2424,10 +2506,10 @@
 		{
 			"ID": "20260613171129-vqc74gs",
 			"Type": "NodeHeading",
-			"HeadingLevel": 4,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613171129-vqc74gs",
-				"updated": "20261016191345"
+				"updated": "20261128171300"
 			},
 			"Children": [
 				{
@@ -4478,7 +4560,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261002224707-n5wvv5s",
-				"updated": "20261106090000"
+				"updated": "20261201212918"
 			},
 			"Children": [
 				{
@@ -4492,7 +4574,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163013-narckt9",
-				"updated": "20261024164212"
+				"updated": "20261128174235"
 			},
 			"Children": [
 				{
@@ -4557,12 +4639,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024164212-qox2ysv",
-				"updated": "20261024164212"
+				"updated": "20261128174233"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The source edit is saved and the rule configuration is retained; repair it and enable the rule manually. Locked databases, authentication failures, corrupt data, and write failures still roll back the edit and automatic actions."
+					"Data": "The source edit is saved and the rule configuration is retained; repair it and enable the rule manually. For automatic rules without HTTP, locked databases, authentication failures, corrupt data, and write failures roll back the edit and automatic actions."
 				}
 			]
 		},
@@ -4681,11 +4763,54 @@
 			]
 		},
 		{
+			"ID": "20261024164212-aksjfz7",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024164212-aksjfz7",
+				"updated": "20261128174235"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Rule examples"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261016113125-e9334a5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016113125-e9334a5",
+				"updated": "20261128174235"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For example, to record the first completion time, watch changes to Status, require the triggering item's Status to be Done and Completion time to be empty, then edit the triggering item and set Completion time to Trigger time. After completing the configuration, enable the rule. Without the empty-time condition, completing the item again can overwrite its completion time."
+				}
+			]
+		},
+		{
+			"ID": "20261002224707-s9ne4gk",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224707-s9ne4gk",
+				"updated": "20261128174235"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For example, create a two-way relation between a task database and a time-log database. When a task status changes to In progress, add a log with its start date set to the trigger time and its relation set to the triggering task. When the status changes to Done, edit related logs whose end date is empty and set that date to the trigger time."
+				}
+			]
+		},
+		{
 			"ID": "20261024163013-wiw3yku",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163013-wiw3yku",
-				"updated": "20261024164212"
+				"updated": "20261201212918"
 			},
 			"Children": [
 				{
@@ -4764,7 +4889,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261016165601-r1dfdx7",
-				"updated": "20261016202856"
+				"updated": "20261201212918"
 			},
 			"Children": [
 				{
@@ -4806,11 +4931,11 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": ".action{toJson (dateAdd 0 0 7 (value \"fieldID\"))}"
+					"TextMarkTextContent": ".action{toJson (dateAdd 0 0 (int (field \"intervalFieldID\")) (value \"fieldID\"))}"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " advances both ends of a date range while preserving its date-only or specific-time setting."
+					"Data": " advances both ends of a date range while preserving its date-only or specific-time setting. The number field supplies the interval in days. The conversion drops the fractional part, so 7.5 advances the range by 7 days."
 				}
 			]
 		},
@@ -4851,12 +4976,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261016165601-tphvdoa",
-				"updated": "20261024161816"
+				"updated": "20261128174233"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Expand Data used for preview, select an actual example entry, and adjust the preview date or referenced fields before viewing the result. These inputs do not modify entries. Empty output clears the field; missing variables, empty source dates, invalid types, or invalid references roll back the triggering edit and all actions."
+					"Data": "Expand Data used for preview, select an actual example entry, and adjust the preview date or referenced fields before viewing the result. These inputs do not modify entries. Empty output clears the field; in automatic rules without HTTP, missing variables, empty source dates, invalid types, or invalid references roll back the triggering edit and all actions."
 				}
 			]
 		},
@@ -4911,7 +5036,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261108182000-cjr8luh",
-				"updated": "20261108182000"
+				"updated": "20261128174235"
 			},
 			"Children": [
 				{
@@ -5010,12 +5135,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261109112907-hyg3j9f",
-				"updated": "20261109112907"
+				"updated": "20261128174233"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Execution displays saved, failed, remaining and skipped counts, with an expandable failure list. Retry failed and remaining entries continues only those entries; it does not repeat successful additions. Batches share request, response-size, elapsed-time and write limits. Reaching a limit, denying permission or closing the panel stops further work and preserves committed results. Explicit retry starts a new budget round. A lost response is checked through progress before any further writes. Progress is bound to the current main window for fifteen minutes and is cleared when notebooks begin locking. Check saved values before restarting after progress expires. Existing API calls retain whole-run atomic behavior and null data unless rows mode is explicitly requested."
+					"Data": "Execution displays saved, failed, remaining and skipped counts, with an expandable failure list. Retry failed and remaining entries continues only those entries; it does not repeat successful additions. Batches share request, response-size, elapsed-time and write limits. Reaching a limit, denying permission or closing the panel stops further work and preserves committed results. Explicit retry starts a new budget round. A lost response is checked through progress before any further writes. Progress is bound to the current main window for fifteen minutes and is cleared when notebooks begin locking. Check saved values before restarting after progress expires."
 				}
 			]
 		},
@@ -5449,54 +5574,11 @@
 			]
 		},
 		{
-			"ID": "20261024164212-aksjfz7",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024164212-aksjfz7",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Rule examples"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261016113125-e9334a5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016113125-e9334a5",
-				"updated": "20261016202856"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "For example, to record the first completion time, watch changes to Status, require the triggering item's Status to be Done and Completion time to be empty, then edit the triggering item and set Completion time to Trigger time. After completing the configuration, enable the rule. Without the empty-time condition, completing the item again can overwrite its completion time."
-				}
-			]
-		},
-		{
-			"ID": "20261002224707-s9ne4gk",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261002224707-s9ne4gk",
-				"updated": "20261016202856"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "For example, create a two-way relation between a task database and a time-log database. When a task status changes to In progress, add a log with its start date set to the trigger time and its relation set to the triggering task. When the status changes to Done, edit related logs whose end date is empty and set that date to the trigger time."
-				}
-			]
-		},
-		{
 			"ID": "20261024164212-dnilvbf",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024164212-dnilvbf",
-				"updated": "20261024164212"
+				"updated": "20261128174235"
 			},
 			"Children": [
 				{
@@ -5511,12 +5593,16 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261002224707-ri3sf0d",
-				"updated": "20261016202856"
+				"updated": "20261128174233"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Automatic actions and the original edit are undone and redone together, and both roll back if execution fails. Redo retains the original item IDs and timestamps. Automatic actions do not trigger other rules. Imports, sync, history restoration, and undo replay do not trigger rules again; ordinary API writes trigger rules but do not create editor undo entries."
+					"Data": "Automatic actions without HTTP and the original edit are undone and redone together, and both roll back if execution fails. Redo retains the original item IDs and timestamps. Automatic actions do not trigger other rules. Imports, sync, history restoration, and undo replay do not trigger rules again; ordinary API writes trigger rules but do not create editor undo entries."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " Rules containing HTTP run after the edit is saved and create a separate undo step; failure preserves the saved edit. See “Automatic HTTP and formatting functions”."
 				}
 			]
 		},
@@ -5540,7 +5626,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261015141042-fm4qoja",
-				"updated": "20261106090000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -5779,7 +5865,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163013-jv7dnxb",
-				"updated": "20261106090000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -5906,12 +5992,26 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261102195537-zlurrk5",
-				"updated": "20261106090000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Deleting body block references, or tags from the body, document tags, or the tag panel, checks whether automatically collected entries no longer match any enabled collection rule. If entries are affected, one dialog lists the databases and entry counts, even when tags and references are deleted together. Affected databases are selected by default. Confirming with Also remove selected entries deletes the tags or references and removes the selected entries and their field values. Deselect a database to keep its entries and fields. Depending on the deleted content, Delete tags only, Delete references only, or Delete tags and references only keeps all database entries and fields. Canceling abandons the deletion. The source content is kept; undo restores the tags or references, original entries, and field values together. Manually added entries and entries still matching through another reference to the same target or another enabled rule are kept. Renaming a tag or changing only reference anchor text does not open this dialog."
+					"Data": "Deleting a tag or a block reference in the text may leave automatically collected entries outside the collection rules. SiYuan lists the affected databases and entry counts, with those databases selected by default. Manually added entries and entries that still match a rule are kept."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-zytqyyl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-zytqyyl",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To keep all entries and field values, choose to delete only the tags or references. To remove entries too, clear any databases whose entries you want to keep, then confirm removal of the selected entries. Their field values are removed with them, while the original notes remain. Cancel dismisses the entire operation. Undo restores the tags or references, entries, and field values together."
 				}
 			]
 		},
@@ -6268,7 +6368,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Deleting a parent promotes its surviving direct children by one level without deleting descendants or bound documents and blocks. Duplicating a parent copies its entire subtree, including collapsed or filtered-out descendants. Copies receive new item identities; a copy of a bound item is unbound and does not duplicate its body. Structural operations support undo and redo."
+					"Data": "Deleting a parent removes all its descendants from the database, including collapsed or filtered-out entries. Bound documents and blocks are kept. To keep a child entry in the database, move it out of the parent before deleting the parent. Duplicating a parent copies its entire subtree, including collapsed or filtered-out descendants. Copies receive new item identities; a copy of a bound item is unbound and does not duplicate its body. Structural operations support undo and redo."
 				}
 			]
 		},
@@ -6292,7 +6392,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240818174922-r0eubvc",
-				"updated": "20260803171606"
+				"updated": "20261207115404"
 			},
 			"Children": [
 				{
@@ -6343,12 +6443,44 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261109202618-42779dc",
-				"updated": "20261109202618"
+				"updated": "20261204204407"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When editing a single cell in a table or list view, Enter saves a number, URL, email, phone or Select field and selects the same field in the next row of the same group. Press Enter again to edit that cell. In a Multi-select field, Enter keeps the option picker open for the current cell. The last row does not create another entry. In text and primary-key fields, Enter edits paragraphs and list items, and Shift+Enter inserts a line break. Select multiple cells and press Enter to start entering values within the selection. Entry proceeds from left to right, then to the next selected row, and stops at the end of the selection. A single-column selection proceeds downward. Range entry supports text, number, URL, email, phone, unbound primary keys and Select fields, skipping other fields. For text and primary keys within a range, use Ctrl+Enter (Cmd+Enter on macOS) or the mobile Confirm button to save and continue. Composition and candidate selection keep their existing behavior. A failed save keeps the current input draft open."
+					"Data": "When editing a single cell in a table or list view, Enter saves a number, URL, email, phone or Select field and selects the same field in the next row of the same group. Press Enter or Space to edit the selected cell. In a Multi-select field, Enter keeps the option picker open for the current cell. The last row does not create another entry. In text and primary-key fields, Enter edits paragraphs and list items, and Shift+Enter inserts a line break. Select multiple cells and press Enter or Space to start entering values within the selection. Entry proceeds from left to right, then to the next selected row, and stops at the end of the selection. A single-column selection proceeds downward. Range entry supports text, number, URL, email, phone, unbound primary keys and Select fields, skipping other fields. For text and primary keys within a range, use Ctrl+Enter (Cmd+Enter on macOS) or the mobile Confirm button to save and continue. On desktop, starting IME composition in a selected text or primary-key cell shows the composing text in an input box. Confirming a candidate opens the cell editor with the confirmed text. A failed save keeps the current input draft open."
+				}
+			]
+		},
+		{
+			"ID": "20261207115404-82e4249",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261207115404-82e4249",
+				"updated": "20261207115404"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Keymap"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", search for “Insert 1 above” and “Insert 1 below” to assign the table shortcuts. In a database table or list view, they insert a row at the same level as the selected row or cell."
 				}
 			]
 		},
@@ -6365,7 +6497,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261110155812-vnwu8jk",
-				"updated": "20261110155812"
+				"updated": "20261207233911"
 			},
 			"Children": [
 				{
@@ -6380,12 +6512,26 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261110155812-jqq7g2f",
-				"updated": "20261110155812"
+				"updated": "20261207233911"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Primary keys share the text field block editor, supporting paragraphs, headings, lists, blockquotes, code and math blocks while retaining text styles, links, images, inline formulas and block references. In desktop table and list views, creating a blank entry selects its primary cell. Start typing in a selected text or primary-key cell to open its editor. When using an input method, the editor opens with the confirmed text. On desktop, double-click an inline image while editing a primary key or text field to preview it and browse the other images in that field. Enter creates paragraphs or list items; Shift+Enter inserts an inline line break. During range entry, use Ctrl+Enter (Cmd+Enter on macOS) or the mobile Confirm button to save and continue. Table, list, gallery, kanban, calendar, entry details, relations and rollups display the complete source. Filtering, sorting, search and plain-text copying use the text projection; existing Markdown-looking primary keys remain literal."
+					"Data": "Primary keys and text fields can hold formatted content, including paragraphs, headings, lists, quotations, code, formulas, images, and block references. Views, entry details, relations, and rollups display the formatting. Search, filters, sorting, and plain-text copying use the text itself. In a read-only document, click a non-empty text cell in a table or list view to read its full contents, whether it contains plain or formatted text."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-et2zg1h",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-et2zg1h",
+				"updated": "20261203142941"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In a desktop table or list, select a primary key or text cell and start typing. Enter starts a paragraph or list item. Shift+Enter inserts a line break. Press Ctrl+Enter (Cmd+Enter on macOS) to save and close, or to move to the next cell when entering a range. Double-click an image in the field to preview it and browse the other images in that field. To change a heading back to a paragraph, select some text in that heading and click its block icon on the floating toolbar. On mobile, place the caret in the heading and tap its block icon on the keyboard toolbar. Choose the paragraph block type."
 				}
 			]
 		},
@@ -6408,12 +6554,26 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261110155812-zuuix8w",
-				"updated": "20261110155812"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Newly saved rich primary keys use the same Kramdown source structure as text fields and upgrade that database to format 16. Existing format 15 inline sources remain readable; unedited databases are not upgraded by this feature. Older clients without format 16 support cannot open an upgraded database. Rolling back requires restoring a complete pre-upgrade snapshot; automatic downgrading is not supported. Images and references follow the database notebook access boundary. Back up the workspace before upgrading or switching clients. Text fields also accept pasted inline images. Saving the first inline image in a text field upgrades the database to format 17. Use a client that supports format 17 to open it."
+					"Data": "Before using these features across devices, back up the workspace and check that every device supports the required database format. Saving a rich primary key upgrades that database to format 16. Saving an inline image in a text field for the first time upgrades it to format 17. Opening an existing database alone does not trigger either upgrade."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-a4z61oy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-a4z61oy",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Older clients cannot open formats beyond those they support. To go back, restore a complete snapshot from before the upgrade. Images and references in fields are subject to the access rules of their notebook."
 				}
 			]
 		}

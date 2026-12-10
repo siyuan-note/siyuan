@@ -8,7 +8,7 @@
 		"id": "20240530101000-bgv304g",
 		"title": "拡張機能の開発",
 		"type": "doc",
-		"updated": "20261016202856"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -17,7 +17,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20240530101000-fsbbc8j",
-				"updated": "20260714132012"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -29,7 +29,7 @@
 					},
 					"Properties": {
 						"id": "20240530101000-oe3hs1t",
-						"updated": "20260714131958"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -37,7 +37,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240530101000-fcrarv5",
-								"updated": "20260714131958"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
@@ -49,7 +49,13 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "プロジェクトのサンプル GitHub リポジトリ: siyuan-note/theme-sample"
+									"Data": "のサンプル："
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://github.com/siyuan-note/theme-sample",
+									"TextMarkTextContent": "siyuan-note/theme-sample"
 								}
 							]
 						}
@@ -64,7 +70,7 @@
 					},
 					"Properties": {
 						"id": "20240530101000-wcrplsz",
-						"updated": "20260714132001"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -72,7 +78,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240530101000-kq0ujbf",
-								"updated": "20260714132001"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
@@ -84,7 +90,13 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "プロジェクトのサンプル GitHub リポジトリ: siyuan-note/icon-sample"
+									"Data": "のサンプル："
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://github.com/siyuan-note/icon-sample",
+									"TextMarkTextContent": "siyuan-note/icon-sample"
 								}
 							]
 						}
@@ -99,7 +111,7 @@
 					},
 					"Properties": {
 						"id": "20240530101000-dboomaq",
-						"updated": "20260714132006"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -107,7 +119,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240530101000-9bernsq",
-								"updated": "20260714132006"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
@@ -119,7 +131,13 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "プロジェクトのサンプル GitHub リポジトリ: siyuan-note/widget-sample"
+									"Data": "のサンプル："
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://github.com/siyuan-note/widget-sample",
+									"TextMarkTextContent": "siyuan-note/widget-sample"
 								}
 							]
 						}
@@ -134,7 +152,7 @@
 					},
 					"Properties": {
 						"id": "20240530101000-iaenqu1",
-						"updated": "20260714132008"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -142,7 +160,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240530101000-82wzq7c",
-								"updated": "20260714132008"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
@@ -154,7 +172,13 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "プロジェクトのサンプル GitHub リポジトリ: siyuan-note/plugin-sample"
+									"Data": "のサンプル："
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://github.com/siyuan-note/plugin-sample",
+									"TextMarkTextContent": "siyuan-note/plugin-sample"
 								}
 							]
 						}
@@ -169,7 +193,7 @@
 					},
 					"Properties": {
 						"id": "20240530101000-flrpo8c",
-						"updated": "20260714132010"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -177,7 +201,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240530101000-it5d5lp",
-								"updated": "20260714132010"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
@@ -189,7 +213,13 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "プロジェクトのサンプル GitHub リポジトリ: siyuan-note/template-sample"
+									"Data": "のサンプル："
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://github.com/siyuan-note/template-sample",
+									"TextMarkTextContent": "siyuan-note/template-sample"
 								}
 							]
 						}
@@ -204,7 +234,7 @@
 					},
 					"Properties": {
 						"id": "20240530101000-ohqu6o7",
-						"updated": "20260714132012"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -212,30 +242,22 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240530101000-hmleqk8",
-								"updated": "20260714132012"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "マーケットプレイスのサンプル GitHub リポジトリ: siyuan-note/bazaar"
+									"Data": "マーケットプレイスのリポジトリ："
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://github.com/siyuan-note/bazaar",
+									"TextMarkTextContent": "siyuan-note/bazaar"
 								}
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20261107234500-jycrwul",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261107234500-jycrwul",
-				"updated": "20261107234500"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "モバイルテーマでは #keyboardToolbar.keyboard--sheet-open を使用して、アプリがキーボードツールバーと下部メニューまたはダイアログシートを同時に表示する状態のスタイルを設定できます。この状態はアプリの表示設定に従い、このクラスから派生したテーマスタイルには影響されません。ツールバーが非表示になるか、すべてのシートが閉じると、このクラスは削除されます。"
 				}
 			]
 		},
@@ -523,6 +545,118 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261209090000-sh2193h",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261209090000-sh2193h",
+				"updated": "20261209090000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "プラグインのモバイル用ボトムシート"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261209090000-sh2193p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261209090000-sh2193p",
+				"updated": "20261209090000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "カスタムコンテンツをモバイル版のボトムシートに表示するには、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " から "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "openMobileSheetDialog"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " をインポートします。確認ダイアログや入力ダイアログでは、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "confirm"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " または "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "openInputDialog"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " のオプションで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "mobileSheet: true"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を指定します。デスクトップ版では通常のダイアログを表示します。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "new Dialog(...)"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " と、ボトムシートを明示的に有効にしない呼び出しでは、従来の表示を使用します。"
+				}
+			]
+		},
+		{
+			"ID": "20261128154354-f0lld81",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128154354-f0lld81",
+				"updated": "20261128154354"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "モバイルテーマの参考"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261107234500-jycrwul",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261107234500-jycrwul",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "モバイルテーマでは #keyboardToolbar.keyboard--sheet-open を使用して、アプリがキーボードツールバーと下部メニューまたはダイアログシートを同時に表示する状態のスタイルを設定できます。この状態はアプリの表示設定に従い、このクラスから派生したテーマスタイルには影響されません。ツールバーが非表示になるか、すべてのシートが閉じると、このクラスは削除されます。"
 				}
 			]
 		},

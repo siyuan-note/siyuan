@@ -6,7 +6,7 @@
 		"id": "20261122113000-ltz5kix",
 		"title": "Смешанное форматирование заголовков и списков",
 		"type": "doc",
-		"updated": "20261122113000"
+		"updated": "20261201155337"
 	},
 	"Children": [
 		{
@@ -14,12 +14,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-hvh3cip",
-				"updated": "20261122113000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Это пример конспекта, объединяющего заголовки и списки."
+					"Data": "Внутри пункта списка можно разместить заголовок, абзацы и вложенный список. В примере ниже пункты одного уровня имеют одинаковый отступ. Более глубокий отступ обозначает подпункт."
 				}
 			]
 		},
@@ -29,7 +29,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-wsai0jq",
-				"updated": "20261122113000"
+				"updated": "20261201155337"
 			},
 			"Children": [
 				{
@@ -41,7 +41,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-aua54c5",
-						"updated": "20261122113000"
+						"updated": "20261201155337"
 					},
 					"Children": [
 						{
@@ -49,12 +49,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-7stdhof",
-								"updated": "20261122113000"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Элемент списка 1"
+									"Data": "Первая встреча кружка программирования"
 								}
 							]
 						},
@@ -64,12 +64,12 @@
 							"HeadingLevel": 2,
 							"Properties": {
 								"id": "20261122113000-zefaf0b",
-								"updated": "20261122113000"
+								"updated": "20261201155337"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Заголовок 2"
+									"Data": "Подготовка к занятию"
 								}
 							]
 						},
@@ -78,12 +78,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-340oo7v",
-								"updated": "20261122113000"
+								"updated": "20261201155337"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Простой абзац"
+									"Data": "Принесите компьютер, на котором можно запустить пример"
 								}
 							]
 						},
@@ -92,7 +92,7 @@
 							"Type": "NodeBlockquote",
 							"Properties": {
 								"id": "20261122113000-2ngliga",
-								"updated": "20261122113000"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
@@ -104,12 +104,12 @@
 									"Type": "NodeParagraph",
 									"Properties": {
 										"id": "20261122113000-9y4fful",
-										"updated": "20261122113000"
+										"updated": "20261201155052"
 									},
 									"Children": [
 										{
 											"Type": "NodeText",
-											"Data": "Цитата"
+											"Data": "Совет преподавателя:"
 										}
 									]
 								},
@@ -119,7 +119,7 @@
 									"ListData": {},
 									"Properties": {
 										"id": "20261122113000-32d3om7",
-										"updated": "20261122113000"
+										"updated": "20261201155052"
 									},
 									"Children": [
 										{
@@ -131,7 +131,7 @@
 											},
 											"Properties": {
 												"id": "20261122113000-vvt3oap",
-												"updated": "20261122113000"
+												"updated": "20261201155052"
 											},
 											"Children": [
 												{
@@ -139,12 +139,12 @@
 													"Type": "NodeParagraph",
 													"Properties": {
 														"id": "20261122113000-5ud155s",
-														"updated": "20261122113000"
+														"updated": "20261201155052"
 													},
 													"Children": [
 														{
 															"Type": "NodeText",
-															"Data": "Элемент списка в цитате"
+															"Data": "Работая в паре, меняйтесь ролями"
 														}
 													]
 												},
@@ -154,7 +154,7 @@
 													"ListData": {},
 													"Properties": {
 														"id": "20261122113000-r7ny945",
-														"updated": "20261122113000"
+														"updated": "20261201155052"
 													},
 													"Children": [
 														{
@@ -166,7 +166,7 @@
 															},
 															"Properties": {
 																"id": "20261122113000-cy65v08",
-																"updated": "20261122113000"
+																"updated": "20261201155052"
 															},
 															"Children": [
 																{
@@ -174,12 +174,12 @@
 																	"Type": "NodeParagraph",
 																	"Properties": {
 																		"id": "20261122113000-k8rw2xd",
-																		"updated": "20261122113000"
+																		"updated": "20261201155052"
 																	},
 																	"Children": [
 																		{
 																			"Type": "NodeText",
-																			"Data": "Подэлемент списка 1"
+																			"Data": "Один вводит код примера"
 																		}
 																	]
 																}
@@ -194,7 +194,7 @@
 															},
 															"Properties": {
 																"id": "20261122113000-wvbcla4",
-																"updated": "20261122113000"
+																"updated": "20261201155052"
 															},
 															"Children": [
 																{
@@ -202,12 +202,12 @@
 																	"Type": "NodeParagraph",
 																	"Properties": {
 																		"id": "20261122113000-bslu2g4",
-																		"updated": "20261122113000"
+																		"updated": "20261201155052"
 																	},
 																	"Children": [
 																		{
 																			"Type": "NodeText",
-																			"Data": "Подэлемент списка 2"
+																			"Data": "Другой проверяет результат"
 																		}
 																	]
 																}
@@ -227,7 +227,7 @@
 							"ListData": {},
 							"Properties": {
 								"id": "20261122113000-znymufj",
-								"updated": "20261122113000"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
@@ -239,7 +239,7 @@
 									},
 									"Properties": {
 										"id": "20261122113000-3zd0uqx",
-										"updated": "20261122113000"
+										"updated": "20261201155052"
 									},
 									"Children": [
 										{
@@ -247,12 +247,12 @@
 											"Type": "NodeParagraph",
 											"Properties": {
 												"id": "20261122113000-1dhqexe",
-												"updated": "20261122113000"
+												"updated": "20261201155052"
 											},
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "Подэлемент списка 1"
+													"Data": "Проверьте, что редактор открывается"
 												}
 											]
 										}
@@ -267,7 +267,7 @@
 									},
 									"Properties": {
 										"id": "20261122113000-btvbi35",
-										"updated": "20261122113000"
+										"updated": "20261201155052"
 									},
 									"Children": [
 										{
@@ -275,12 +275,12 @@
 											"Type": "NodeParagraph",
 											"Properties": {
 												"id": "20261122113000-hv2hnl7",
-												"updated": "20261122113000"
+												"updated": "20261201155052"
 											},
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "Подэлемент списка 2"
+													"Data": "Создайте папку для упражнения"
 												}
 											]
 										}
@@ -299,7 +299,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-95nz7xs",
-						"updated": "20261122113000"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -308,12 +308,12 @@
 							"HeadingLevel": 2,
 							"Properties": {
 								"id": "20261122113000-rvep8xo",
-								"updated": "20261122113000"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Элемент списка 2"
+									"Data": "Запуск первой программы"
 								}
 							]
 						},
@@ -325,7 +325,7 @@
 							},
 							"Properties": {
 								"id": "20261122113000-8251xk1",
-								"updated": "20261122113000"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
@@ -339,7 +339,7 @@
 									},
 									"Properties": {
 										"id": "20261122113000-32h9ww9",
-										"updated": "20261122113000"
+										"updated": "20261201155052"
 									},
 									"Children": [
 										{
@@ -347,12 +347,12 @@
 											"Type": "NodeParagraph",
 											"Properties": {
 												"id": "20261122113000-89o9h0z",
-												"updated": "20261122113000"
+												"updated": "20261201155052"
 											},
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "Нумерованный элемент 1"
+													"Data": "Введите код примера ниже"
 												}
 											]
 										},
@@ -396,7 +396,7 @@
 									},
 									"Properties": {
 										"id": "20261122113000-lfb3t9e",
-										"updated": "20261122113000"
+										"updated": "20261201155052"
 									},
 									"Children": [
 										{
@@ -404,12 +404,12 @@
 											"Type": "NodeParagraph",
 											"Properties": {
 												"id": "20261122113000-6lc3udu",
-												"updated": "20261122113000"
+												"updated": "20261201155052"
 											},
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "Нумерованный элемент 2"
+													"Data": "Запустите программу и проверьте, что появилось на экране"
 												}
 											]
 										}

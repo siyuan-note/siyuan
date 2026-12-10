@@ -6,7 +6,7 @@
 		"id": "20260614104204-staofnm",
 		"title": "Network Proxy",
 		"type": "doc",
-		"updated": "20261022120655"
+		"updated": "20261128160020"
 	},
 	"Children": [
 		{
@@ -44,7 +44,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614104245-1vghukz",
-				"updated": "20261022120655"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -109,7 +109,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260614104245-nkm2226",
-				"updated": "20261022120655"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -135,62 +135,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "Scheme: Choose Direct Connection (no proxy), Use system proxy, HTTP, HTTPS, or SOCKS5. Direct Connection and Use system proxy do not require host or port fields"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261016112115-7c46gfq",
-					"Type": "NodeListItem",
-					"Properties": {
-						"id": "20261016112115-7c46gfq",
-						"updated": "20261022120655"
-					},
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Children": [
-						{
-							"ID": "20261016112115-mlgnje1",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261016112115-mlgnje1",
-								"updated": "20261022120655"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "System mode uses supported system settings or the proxy environment inherited when the kernel started. The kernel reads manual proxy settings on Windows, Linux GNOME, Linux KDE, and macOS; on Linux and macOS, explicit proxy environment variables take priority. These readers do not support automatic PAC configuration; Windows and macOS automatic detection is also unsupported. On other platforms the kernel retains its initial proxy environment instead of reading OS settings"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261022120655-quj9zir",
-					"Type": "NodeListItem",
-					"Properties": {
-						"id": "20261022120655-quj9zir",
-						"updated": "20261022120655"
-					},
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Children": [
-						{
-							"ID": "20261022120655-un99ra6",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261022120655-un99ra6",
-								"updated": "20261022120655"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "macOS supports manual HTTP, HTTPS, and SOCKS5 proxies. The bypass list is converted to NO_PROXY rules, supporting IP addresses, CIDR ranges (including 169.254/16), domains, leading *. domain patterns, and trailing IPv4 wildcards such as 10.*. Exclude simple hostnames and other wildcard patterns are unsupported; use explicit bypass entries instead. If reading or conversion fails, the kernel logs a warning and retains its startup proxy environment. To apply changed macOS proxy settings, restart the kernel or switch to another proxy mode and back to system mode"
 								}
 							]
 						}
@@ -287,12 +231,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614104245-lcj37hv",
-				"updated": "20260614104245"
+				"updated": "20261128160020"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Click confirm after configuration to apply immediately, no restart needed."
+					"Data": "After changing proxy settings in SiYuan, confirm to apply them without restarting. If you changed the macOS system proxy instead, refresh it as described below."
 				}
 			]
 		},
@@ -441,6 +385,88 @@
 								{
 									"Type": "NodeText",
 									"Data": "Other network requests made through SiYuan’s managed proxy clients; external browsers, plugins, and stdio child programs may have their own proxy settings"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261128160020-ohrtrn6",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128160020-ohrtrn6",
+				"updated": "20261128160020"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Reference: system proxy support and refresh"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128160020-wn5g5r7",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20261128160020-wn5g5r7",
+				"updated": "20261128160020"
+			},
+			"Children": [
+				{
+					"ID": "20261016112115-7c46gfq",
+					"Type": "NodeListItem",
+					"Properties": {
+						"id": "20261016112115-7c46gfq",
+						"updated": "20261128160200"
+					},
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Children": [
+						{
+							"ID": "20261016112115-mlgnje1",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261016112115-mlgnje1",
+								"updated": "20261128160200"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "System mode uses supported system settings or the proxy environment inherited when the kernel started. The kernel reads manual proxy settings on Windows, Linux GNOME, Linux KDE, and macOS; on Linux and macOS, explicit proxy environment variables take priority. These readers do not support automatic PAC configuration; Windows and macOS automatic detection is also unsupported. On other platforms the kernel retains its initial proxy environment instead of reading OS settings"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261022120655-quj9zir",
+					"Type": "NodeListItem",
+					"Properties": {
+						"id": "20261022120655-quj9zir",
+						"updated": "20261128160200"
+					},
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Children": [
+						{
+							"ID": "20261022120655-un99ra6",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261022120655-un99ra6",
+								"updated": "20261128160200"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "macOS supports manual HTTP, HTTPS, and SOCKS5 proxies. The bypass list is converted to NO_PROXY rules, supporting IP addresses, CIDR ranges (including 169.254/16), domains, leading *. domain patterns, and trailing IPv4 wildcards such as 10.*. Exclude simple hostnames and other wildcard patterns are unsupported; use explicit bypass entries instead. If reading or conversion fails, the kernel logs a warning and retains its startup proxy environment. To apply changed macOS proxy settings, restart the kernel or switch to another proxy mode and back to system mode"
 								}
 							]
 						}

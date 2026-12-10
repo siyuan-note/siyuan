@@ -154,6 +154,21 @@ const browserCases = async (sources: string[]) => {
     const normalGap = gap();
     dependencies.getMobileToolbarPaddingElement({element: editor})?.style.setProperty("padding-bottom", "48px");
     check.equal(gap(), normalGap, "the flashcard drawer already positions its ratings above the keyboard toolbar");
+    flashcardPanel.querySelector(".b3-dialog__body").innerHTML = `<div class="b3-dialog__content fn__flex-column card__v2-session">
+<div class="card__v2-session-header"><button data-type="review-info">Review</button></div>
+<div data-flashcard-info class="card__v2-session-info" hidden><button data-flashcard-counter>Progress</button>
+<div class="card__v2-session-breadcrumb card__v2-session-path"><div data-flashcard-path>Document</div></div></div>
+<div class="fn__flex fn__flex-1 card__v2-session-body"><div class="card__block fn__flex-1 card__v2-session-content">Prompt</div></div>
+<div class="card__v2-session-footer"><div class="fn__flex card__action card__v2-session-actions"><button class="b3-button">Show answer</button></div>
+<button data-type="study-later" class="block__icon">Later</button><button data-type="schedule" class="block__icon">More</button></div></div>`;
+    const info = flashcardPanel.querySelector<HTMLElement>("[data-flashcard-info]");
+    for (const open of [false, true]) {
+        info.hidden = !open;
+        const face = flashcardPanel.querySelector(".card__v2-session-body").getBoundingClientRect();
+        const footer = flashcardPanel.querySelector(".card__v2-session-footer").getBoundingClientRect();
+        check.ok(face.height >= 40, `review info open=${open} must leave room for the card face (height ${face.height})`);
+        check.ok(footer.bottom <= flashcardPanel.getBoundingClientRect().bottom + 1, "review controls fit in the sheet");
+    }
     flashcardLayout.dispose();
     flashcard.removeAttribute("data-key");
     check.equal(getComputedStyle(flashcardPanel).paddingBottom, "48px");
@@ -161,6 +176,22 @@ const browserCases = async (sources: string[]) => {
     document.body.classList.remove("mobile-keyboard--open");
     check.equal(getComputedStyle(flashcardPanel).paddingBottom, "48px",
         "flashcard ratings regain the Android navigation inset after input ends");
+    flashcard.dataset.flashcardV2Review = "";
+    flashcardPanel.style.width = "320px";
+    flashcardPanel.querySelector(".b3-dialog__body").innerHTML = `<div class="b3-dialog__content fn__flex-column card__v2-session">
+<div class="card__v2-session-content fn__flex-1">Question</div>
+<div class="card__v2-session-footer"><div class="fn__flex card__action card__v2-session-actions">${["Повторить", "Трудно", "Хорошо", "Легко"].map(label =>
+    `<button class="b3-button">${label}<span class="fn__block">10 минут</span></button>`).join("")}</div></div></div>`;
+    const reviewActions = flashcardPanel.querySelector<HTMLElement>(".card__v2-session-actions");
+    const ratingButtons = Array.from(reviewActions.querySelectorAll("button"));
+    for (const [surface, background] of [["rgb(242, 242, 242)", "rgb(255, 255, 255)"], ["rgb(36, 36, 36)", "rgb(24, 24, 24)"]]) {
+        flashcard.style.setProperty("--b3-theme-surface", surface);
+        flashcard.style.setProperty("--b3-theme-background", background);
+        check.equal(getComputedStyle(flashcard.querySelector(".b3-dialog__scrim")).backgroundColor, surface);
+        check.equal(getComputedStyle(flashcardPanel.querySelector(".card__v2-session-content")).backgroundColor, background);
+    }
+    check.equal(new Set(ratingButtons.map(button => button.getBoundingClientRect().top)).size, 1);
+    check.ok(ratingButtons.at(-1).getBoundingClientRect().right <= reviewActions.getBoundingClientRect().right);
     document.body.classList.remove("body--android");
     delete document.documentElement.dataset.frontend;
     document.body.style.removeProperty("--android-navigation-bar-height");

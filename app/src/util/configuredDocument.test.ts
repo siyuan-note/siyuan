@@ -1,6 +1,7 @@
 import * as assert from "node:assert/strict";
 import {test} from "node:test";
 import {DocumentCreationAttempt} from "./documentCreationPlan";
+import {documentParentID} from "./documentCreate";
 import {loadModule} from "../testSupport/loadModule";
 import type {DocumentAncestorAmbiguity, DocumentCreatePlan, DocumentPath, PlanDocCreateRequestInput} from "../types/api";
 
@@ -12,7 +13,7 @@ const location = (): DocumentPath => ({notebook: "box", id: "fixed", parentID: n
     title: {format: "plain", text: "Title", empty: false}});
 const input: Omit<PlanDocCreateRequestInput, "id"> = {notebook: "box", contextID: null, purpose: "document"};
 
-function setup(fetch: (url: string, data: unknown) => Promise<unknown>) {
+function setup(fetch: (url: string, data: unknown, headers?: Record<string, string>, process?: boolean) => Promise<unknown>) {
     const dialogs: Array<{yes: () => void; no: () => void; destroyed: boolean; destroy: () => void}> = [];
     const messages: string[] = [];
     const selections: Array<{notebook: string; ambiguity: DocumentAncestorAmbiguity; pick: (document?: DocumentPath) => void;
@@ -22,6 +23,7 @@ function setup(fetch: (url: string, data: unknown) => Promise<unknown>) {
         window: {siyuan: {languages: {documentCreationRecovery: "Review", documentCreationLimit: "Limit"}}},
         require: (name: string) => ({
             "./fetch": {fetchSyncPost: fetch},
+            "./documentCreate": {documentParentID},
             "./documentCreationPlan": {DocumentCreationAttempt},
             "./documentAncestor": {selectDocumentAncestor: (notebook: string, ambiguity: DocumentAncestorAmbiguity,
                 lifecycle: {open: (dialog: unknown) => void; close: (dialog: unknown) => void}) => new Promise(resolve => {
@@ -130,6 +132,26 @@ test("locking closes recovery dialogs and suppresses their in-flight callbacks",
 const ambiguity = (index = 0): DocumentAncestorAmbiguity => ({index, title: "Same", parentID: null,
     candidates: [{...location(), id: `parent-${index}`}], candidatesTruncated: false,
     time: "2026-10-31T23:59:59+08:00", targetRevision: "configured-revision"});
+
+test("background creation previews return an ambiguous parent without showing a message or picker", async () => {
+    const requests: PlanDocCreateRequestInput[] = [];
+    const ambiguous = {code: -1, msg: "ambiguous document ancestor [Same]", data: {...plan(), ambiguity: ambiguity()}};
+    const {methods, selections, messages} = setup(async (url, request, _headers, process) => {
+        assert.equal(url, "/api/filetree/planDocCreate");
+        assert.equal(process, false);
+        requests.push(request as PlanDocCreateRequestInput);
+        return ambiguous;
+    });
+    const contexts = ["20261130100000-example", "20261130100100-another"];
+    for (const id of contexts) {
+        assert.equal(await methods.previewConfiguredDocument("box", `/${id}.sy`, "document"), ambiguous);
+    }
+    assert.equal(await methods.previewConfiguredDocument("box", `/${contexts[0]}.sy`, "reference"), ambiguous);
+    assert.deepEqual(requests.map(request => request.contextID), [...contexts, contexts[0]]);
+    assert.deepEqual(requests.map(request => request.purpose), ["document", "document", "reference"]);
+    assert.deepEqual(selections, []);
+    assert.deepEqual(messages, []);
+});
 
 test("nested ancestor choices keep one ID and time and execute only after the final selection", async () => {
     const requests: PlanDocCreateRequestInput[] = [];

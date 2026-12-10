@@ -3,6 +3,7 @@ import {bindTabsDrag, cancelTabsDrag, isDraggingTabs} from "./tabsDrag";
 import {escapeHtml} from "../../util/escape";
 import {clearTabsAttributes, renderTabsAttributes} from "./tabsAttributes";
 import {isHiddenTabContent} from "./tabsVisibility";
+import {clearTabHoverSwitch, scheduleTabHoverSwitch} from "../../util/tabHoverSwitch";
 
 export interface ITabsRenderOptions {
     prepare?: () => void;
@@ -36,8 +37,14 @@ interface ITabState {
     renderedActive?: string;
 }
 
+interface ITabBlockDragHover {
+    type: string;
+    delay: number;
+}
+
 interface ITabsRoot {
     options: ITabsRenderOptions;
+    blockDragHover?: ITabBlockDragHover;
     render: () => void;
     endTitleEditing: () => void;
     observer: MutationObserver;
@@ -82,10 +89,11 @@ const panelHasFocus = (panel: HTMLElement) => {
 };
 
 // 控件是渲染结果；原始标题始终保留在对应页签项中。
-export const tabsRender = (element: Element, options: ITabsRenderOptions = {}) => {
+const renderTabs = (element: Element, options: ITabsRenderOptions, blockDragHover?: ITabBlockDragHover) => {
     const existing = roots.get(element);
     if (existing) {
         existing.options = options;
+        existing.blockDragHover = blockDragHover;
         existing.render();
         return;
     }
@@ -161,6 +169,7 @@ export const tabsRender = (element: Element, options: ITabsRenderOptions = {}) =
     };
     const controller: ITabsRoot = {
         options,
+        blockDragHover,
         endTitleEditing,
         select(tabs, id, persist) {
             // 文档刚插入时观察器尚未渲染，先初始化状态以支持立即跳转到隐藏页签。
@@ -277,6 +286,39 @@ export const tabsRender = (element: Element, options: ITabsRenderOptions = {}) =
                         move: (source, target, after) => controller.options.move?.(source, target, after),
                         render: schedule,
                     });
+                    list.addEventListener("dragover", (event: DragEvent) => {
+                        const hover = controller.blockDragHover;
+                        if (!hover || !event.dataTransfer?.types.includes(hover.type)) {
+                            return;
+                        }
+                        const button = (event.target as Element).closest<HTMLElement>(".tabs-tab");
+                        if (button?.parentElement !== list || button.dataset.tabId === state.active ||
+                            (controller.options.readonly?.(tabs) ?? true)) {
+                            clearTabHoverSwitch();
+                            return;
+                        }
+                        scheduleTabHoverSwitch(button.id, () => {
+                            if (!destroyed && controller.blockDragHover && button.isConnected && button.dataset.tabId !== state.active &&
+                                !(controller.options.readonly?.(tabs) ?? true)) {
+                                controller.select(tabs, button.dataset.tabId, true);
+                            }
+                        }, hover.delay);
+                    });
+                    list.addEventListener("dragleave", (event: DragEvent) => {
+                        const hover = controller.blockDragHover;
+                        if (!hover || !event.dataTransfer?.types.includes(hover.type)) {
+                            return;
+                        }
+                        const button = (event.target as Element).closest(".tabs-tab");
+                        if (!button?.contains(event.relatedTarget as Node)) {
+                            clearTabHoverSwitch();
+                        }
+                    });
+                    list.addEventListener("drop", () => {
+                        if (controller.blockDragHover) {
+                            clearTabHoverSwitch();
+                        }
+                    }, true);
                     const selectTab = (id: string) => {
                         // 切换前检查块顶部是否被滚动容器遮挡，顶部可见时保持当前位置。
                         const top = tabs.getBoundingClientRect().top;
@@ -590,6 +632,11 @@ export const tabsRender = (element: Element, options: ITabsRenderOptions = {}) =
     document.addEventListener("selectionchange", endTitleEditing);
     controller.render();
 };
+
+export const tabsRender = (element: Element, options: ITabsRenderOptions = {}) => renderTabs(element, options);
+
+export const renderEditorTabs = (element: HTMLElement, options: ITabsRenderOptions, blockDragHover: ITabBlockDragHover) =>
+    renderTabs(element, options, blockDragHover);
 
 export const destroyTabsRender = (element: Element) => roots.get(element)?.destroy();
 

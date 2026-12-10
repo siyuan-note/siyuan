@@ -5,7 +5,9 @@ import {runInNewContext} from "node:vm";
 import {createSourceFile, isClassDeclaration, isPropertyAssignment, ScriptTarget, transpileModule} from "typescript";
 import {getListMindmapConnectorMenuItem} from "./connectorMenu";
 import {getListMindmapFoldMenuItems} from "./foldMenu";
+import {getDefaultListMindmapNodeShapeMenuItem} from "./nodeStyleMenu";
 import {assignListMindmapBranchColors, getListMindmapAppearanceMenu} from "./appearance";
+import type {ListMindmapNodeShape} from "./appearance";
 
 const source = createSourceFile("index.ts", readFileSync("src/protyle/render/listMindmap/index.ts", "utf8"),
     ScriptTarget.ES2021, true);
@@ -44,6 +46,7 @@ test("desktop and mobile settings cancel theme previews and persist one undoable
         let item: IMenu;
         let appearanceItem: IMenu;
         let defaultItem: IMenu;
+        let defaultShapeItem: IMenu;
         let expandItem: IMenu;
         let panItem: IMenu;
         let entries: IMenu[];
@@ -59,6 +62,9 @@ test("desktop and mobile settings cancel theme previews and persist one undoable
         };
         let defaultStyle = "bezier";
         const defaults: string[] = [];
+        let defaultShape: ListMindmapNodeShape | "theme";
+        const shapePatches: [string, string][] = [];
+        const rememberedThemes: string[] = [];
         const placements: unknown[] = [];
         const anchor = {getBoundingClientRect: () => ({left: 20, bottom: 100, height: 24})};
         const context: any = {
@@ -70,12 +76,20 @@ test("desktop and mobile settings cancel theme previews and persist one undoable
             getListMindmapFoldMenuItems,
             getDefaultListMindmapConnectorStyle: () => defaultStyle,
             setDefaultListMindmapConnectorStyle: (style: string) => { defaultStyle = style; defaults.push(style); },
+            getDefaultListMindmapNodeShapeMenuItem,
+            getDefaultListMindmapNodeShape: () => defaultShape === "theme" ? undefined : defaultShape,
+            editorConfigApi: {patch: async (key: string, value: ListMindmapNodeShape | "theme") => {
+                shapePatches.push([key, value]);
+                defaultShape = value;
+            }},
+            rememberListMindmapTheme: (id: string) => rememberedThemes.push(id),
             getListMindmapSiblingIDs: () => new Map(),
             normalizeListMindmapSummaryMetadata: () => {},
             readListMindmap: () => ({root: {id: "root", children: [{id: "child"}]}, metadata: JSON.parse(JSON.stringify(data)),
                 nodes: new Map([["root", {children: []}], ["child", {parentId: "root", children: []}]])}),
             writeListMindmapMetadata: (_list: unknown, value: typeof data) => data = value,
             cleanListMindmapHTML: (html: string) => html,
+            dayjs: () => ({format: () => "20261125120000"}), updateListMindmapTimestamps: () => {},
             updateTransaction: (_owner: unknown, _list: unknown, before: string) =>
                 transactions.push({before, after: list.outerHTML}),
             showMessage: () => assert.fail("valid connector changes must not report an error"),
@@ -90,6 +104,7 @@ test("desktop and mobile settings cancel theme previews and persist one undoable
                 addItem(value: IMenu) {
                     entries.push(value);
                     if (value.id === "defaultConnectorStyle") { defaultItem = value; }
+                    else if (value.id === "defaultNodeShape") { defaultShapeItem = value; }
                     else if (value.id === "expandLevel") { expandItem = value; }
                     else if (value.id === "pan") { panItem = value; }
                     else if (value.id === "appearance") {
@@ -110,6 +125,7 @@ test("desktop and mobile settings cancel theme previews and persist one undoable
         const choose = (style: string) => (item.submenu as IMenu[]).find(entry => entry.id === style).click(undefined, undefined);
         target.onSettingsMenu(anchor);
         assert.equal((item.submenu as IMenu[]).find(entry => entry.checked).id, "bezier");
+        assert.equal((defaultShapeItem.submenu as IMenu[]).find(entry => entry.checked).id, "theme");
         assert.deepEqual(JSON.parse(JSON.stringify(placements)), [mobile ? "bottom" : {x: 20, y: 100, h: 24}]);
         assert.equal(expandItem, undefined, "wide views keep expansion in the direct toolbar");
         let selectedLevel: unknown;
@@ -119,11 +135,14 @@ test("desktop and mobile settings cancel theme previews and persist one undoable
         (expandItem.submenu as IMenu[]).find(entry => entry.id === "level3").click(undefined, undefined);
         assert.equal(selectedLevel, 3, "narrow desktop and mobile views retain global expansion in More");
         (defaultItem.submenu as IMenu[]).find(entry => entry.id === "rounded").click(undefined, undefined);
+        (defaultShapeItem.submenu as IMenu[]).find(entry => entry.id === "capsule").click(undefined, undefined);
         assert.deepEqual(defaults, ["rounded"]);
+        assert.deepEqual(shapePatches, [["mindmapDefaultNodeShape", "capsule"]]);
         assert.equal(transactions.length, 0, "changing the preference must not enter document undo history");
         assert.equal(JSON.stringify(data), original, "changing the preference must not restyle the current map");
         target.onSettingsMenu(anchor);
         assert.equal((defaultItem.submenu as IMenu[]).find(entry => entry.checked).id, "rounded");
+        assert.equal((defaultShapeItem.submenu as IMenu[]).find(entry => entry.checked).id, "capsule");
         assert.equal((item.submenu as IMenu[]).find(entry => entry.checked).id, "bezier");
         choose("orthogonal");
         assert.equal(transactions.length, 1);
@@ -188,7 +207,9 @@ test("desktop and mobile settings cancel theme previews and persist one undoable
         }
         assert.equal(list.outerHTML, beforeTheme, "preview never changes source attributes or content");
         assert.equal(transactions.length, beforeCount, "preview never creates undo entries");
+        assert.deepEqual(rememberedThemes, [], "preview never records a theme selection");
         applyTheme.click(undefined, undefined);
+        assert.deepEqual(rememberedThemes, ["waves"]);
         dismiss();
         if (!mobile) {
             assert.equal(rendered.at(-1), target.model, "closing after applying retains the newly saved model");
@@ -204,6 +225,7 @@ test("desktop and mobile settings cancel theme previews and persist one undoable
         const themed = list.outerHTML;
         data = JSON.parse(beforeTheme);
         assert.equal(JSON.parse(list.outerHTML).appearance, undefined, "undo restores the unthemed document");
+        assert.deepEqual(rememberedThemes, ["waves"], "undo leaves the last explicit theme selection intact");
         data = JSON.parse(themed);
         target.onNodesStyle(["root", "child", "deleted"], {backgroundColor: "#fed7aa", textColor: "#000000"});
         assert.equal(transactions.length, beforeCount + 2, "batch node colors save one snapshot");
@@ -233,7 +255,10 @@ test("desktop and mobile settings cancel theme previews and persist one undoable
         (theme.submenu as IMenu[]).find(entry => entry.id === "dream").click(undefined, undefined);
         target.onNodesStyle(["root", "child"], {backgroundColor: "#ffffff"});
         (defaultItem.submenu as IMenu[]).find(entry => entry.id === "spline").click(undefined, undefined);
+        (defaultShapeItem.submenu as IMenu[]).find(entry => entry.id === "theme").click(undefined, undefined);
+        assert.deepEqual(shapePatches, [["mindmapDefaultNodeShape", "capsule"]]);
         assert.deepEqual(defaults, ["rounded"], "a stale menu cannot change preferences after editing is disabled");
+        assert.deepEqual(rememberedThemes, ["waves"], "a stale menu cannot remember a theme after editing is disabled");
         assert.equal(transactions.length, count, "an already open menu cannot edit a newly read-only map");
         let panToggles = 0;
         target.onSettingsMenu(anchor, undefined, {active: true, toggle: () => panToggles++});

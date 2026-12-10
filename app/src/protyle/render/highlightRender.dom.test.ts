@@ -5,9 +5,29 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
+import {createContext, runInContext} from "node:vm";
 import {ScriptTarget, transpileModule} from "typescript";
 
-const browserCases = async (source: string) => {
+const highlightDir = path.resolve(__dirname, "../../../stage/protyle/js/highlight.js");
+const zigSource = 'const std = @import("std");\npub fn main() void {\n    // Zig comment\n    const n: u32 = 42;\n}\n';
+
+test("bundled code block grammars provide Zig syntax highlighting and language suggestions", () => {
+    const context = createContext({});
+    for (const filename of ["highlight.min.js", "third-languages.js"]) {
+        runInContext(readFileSync(path.join(highlightDir, filename), "utf8"), context, {filename, timeout: 15000});
+    }
+    const hljs = context.hljs as Window["hljs"];
+    assert.ok(hljs.listLanguages().includes("zig"));
+    assert.ok(hljs.getLanguage("zig"));
+    assert.ok(hljs.getLanguage("yul"));
+    const html = hljs.highlight(zigSource, {language: "zig", ignoreIllegals: true}).value;
+    assert.match(html, /class="hljs-keyword">pub</);
+    assert.match(html, /class="hljs-title">main</);
+    assert.match(html, /class="hljs-comment">\/\/ Zig comment</);
+    assert.match(html, /class="hljs-number">42</);
+});
+
+const browserCases = async (source: string, zigSource: string) => {
     const check: typeof assert = require("node:assert/strict");
     const {ipcRenderer} = require("electron");
     const api = new Function("Constants", "addScript", "setCodeTheme", "getContenteditableElement",
@@ -20,9 +40,9 @@ const browserCases = async (source: string) => {
     editor.className = "protyle-wysiwyg";
     editor.contentEditable = "true";
     document.body.append(editor);
-    const makeCode = (html: string) => {
+    const makeCode = (html: string, language = "sh") => {
         editor.innerHTML = '<div data-type="NodeCodeBlock" class="code-block">' +
-            '<div class="protyle-action"><span>sh</span></div><div class="hljs">' +
+            '<div class="protyle-action"><span>' + language + '</span></div><div class="hljs">' +
             '<div contenteditable="false"></div><div contenteditable="true" style="white-space: pre">' +
             html + "</div></div></div>";
         return editor.querySelector<HTMLElement>('[contenteditable="true"]');
@@ -43,6 +63,23 @@ const browserCases = async (source: string) => {
         editor.focus();
         getSelection().setBaseAndExtent(node, position, node, position);
     };
+
+    const zig = makeCode(zigSource, "zig");
+    await render();
+    check.equal(zig.textContent, zigSource);
+    check.equal(zig.querySelector(".hljs-title")?.textContent, "main");
+
+    const preview = document.createElement("div");
+    preview.className = "b3-typography";
+    preview.innerHTML = '<div class="code-block" data-language="zig"><code></code></div>';
+    const previewCode = preview.querySelector("code");
+    previewCode.textContent = zigSource;
+    document.body.append(preview);
+    api.highlightRender(preview);
+    await new Promise(resolve => setTimeout(resolve, 0));
+    check.equal(previewCode.textContent, zigSource);
+    check.equal(previewCode.querySelector(".hljs-title")?.textContent, "main");
+    preview.remove();
 
     // 使用真实 Delete 删除高亮词首字符，覆盖短文本及连续长文本。
     for (const length of [0, 31, 32, 80]) {
@@ -103,7 +140,7 @@ const browserCases = async (source: string) => {
     return "Code highlight caret cases passed";
 };
 
-test("code highlighting preserves the caret after forward deletion at highlighted boundaries", {
+test("code highlighting renders Zig in the editor and preview and preserves the caret after forward deletion", {
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 45000,
 }, async () => {
@@ -115,7 +152,6 @@ test("code highlighting preserves the caret after forward deletion at highlighte
         compile(readFileSync(path.join(__dirname, "highlightRender.ts"), "utf8"));
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-code-highlight-test-"));
     const script = path.join(temporary, "run.cjs");
-    const highlightPath = path.resolve(__dirname, "../../../stage/protyle/js/highlight.js/highlight.min.js");
     writeFileSync(script, `const {app, BrowserWindow, ipcMain} = require("electron");
 app.setPath("userData", ${JSON.stringify(path.join(temporary, "profile"))});
 app.commandLine.appendSwitch("disable-gpu");
@@ -129,9 +165,11 @@ app.whenReady().then(async () => {
     });
     try {
         await win.loadURL("about:blank");
-        await win.webContents.executeJavaScript(require("node:fs").readFileSync(${JSON.stringify(highlightPath)}, "utf8"));
+        for (const file of ${JSON.stringify(["highlight.min.js", "third-languages.js"].map(file => path.join(highlightDir, file)))}) {
+            await win.webContents.executeJavaScript(require("node:fs").readFileSync(file, "utf8"));
+        }
         console.log(await win.webContents.executeJavaScript(${JSON.stringify(
-        `const __name = value => value; (${browserCases.toString()})(${JSON.stringify(source)})`)}));
+        `const __name = value => value; (${browserCases.toString()})(${JSON.stringify(source)}, ${JSON.stringify(zigSource)})`)}));
         win.destroy();
         app.exit(0);
     } catch (error) {

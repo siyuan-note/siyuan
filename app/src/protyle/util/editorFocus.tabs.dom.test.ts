@@ -165,7 +165,7 @@ const browserCases = async () => {
 };
 
 test("restores tab title editing after asynchronous collection-removal focus suspension", {timeout: 45000}, async () => {
-    const files = ["src/util/escape.ts", "src/protyle/render/tabsState.ts", "src/protyle/render/tabsDrag.ts",
+    const files = ["src/util/escape.ts", "src/util/tabHoverSwitch.ts", "src/protyle/render/tabsState.ts", "src/protyle/render/tabsDrag.ts",
         "src/protyle/render/tabsAttributes.ts", "src/protyle/render/tabsVisibility.ts",
         "src/protyle/render/tabsRender.ts", "src/protyle/util/editorFocus.ts"];
     const transactionFile = "src/protyle/wysiwyg/transaction.ts";

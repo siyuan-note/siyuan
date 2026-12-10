@@ -24,7 +24,8 @@ export const markCustomTabUninstalled = (tab: Tab) => uninstalledTabs.add(tab);
 export const isCustomTabUninstalled = (tab: Tab) => uninstalledTabs.has(tab);
 
 export const resolveCustomTabOwner = (app: App, type: string, tab?: Tab): string | undefined => {
-    if (type === "siyuan-card" || type === "siyuan-database-row") { return; }
+    if (type === "siyuan-card" || type === "siyuan-card-management" ||
+        type === "siyuan-card-statistics" || type === "siyuan-database-row") { return; }
     const owner = tab && owners.get(tab);
     if (owner) { return owner; }
     if (!type || unavailableCatalogs.has(app)) { return; }

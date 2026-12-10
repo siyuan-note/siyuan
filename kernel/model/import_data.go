@@ -170,6 +170,12 @@ func extractDataImport(zipPath, destination string) error {
 		if err = errors.Join(copyErr, inputErr, outputErr); err != nil {
 			return err
 		}
+		// 未提供时间的 ZIP 条目使用解包时间；Go 会将全零 DOS 日期解析成 1979 年的日期。
+		if file.ModifiedDate != 0 || !file.Modified.Equal(file.ModTime()) {
+			if err = os.Chtimes(target, time.Time{}, file.Modified); err != nil {
+				return err
+			}
+		}
 	}
 	return nil
 }

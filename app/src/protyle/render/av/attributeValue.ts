@@ -100,13 +100,13 @@ const genAVRollupHTML = (value: IAVCellValue) => {
             html = escapeHtml(getAVLocationDisplayText(value.location));
             break;
         case "number":
-            html = value.number.formattedContent || value.number.content.toString();
+            html = escapeHtmlTextAndAttr(value.number.formattedContent || value.number.content);
             break;
         case "date":
         case "updated":
         case "created":
-            if (dataValue.formattedContent) {
-                html = dataValue.formattedContent;
+            if (dataValue?.formattedContent) {
+                html = escapeHtml(dataValue.formattedContent);
             } else {
                 if (dataValue && dataValue.isNotEmpty) {
                     html = formatDateDisplay(dataValue.content, "", dataValue.isNotTime);
@@ -155,9 +155,11 @@ ${value.isDetached || !value.block.id ? `<button type="button" data-type="av-bin
         case "location":
             html = `<div class="av__celltext fn__flex-1" data-cell-value="${escapeAttr(encodeURIComponent(JSON.stringify(cloneAVCellValueSnapshot(value))))}" placeholder="${window.siyuan.languages.empty}">${escapeHtml(getAVLocationDisplayText(value.location))}</div>`;
             break;
-        case "number":
-            html = `<span class="av__celltext" data-content="${value.number.isNotEmpty ? value.number.content : ""}" placeholder="${window.siyuan.languages.empty}">${value.number.formattedContent || (value.number.isNotEmpty ? value.number.content : "")}</span>`;
+        case "number": {
+            const content = value.number.isNotEmpty ? value.number.content : "";
+            html = `<span class="av__celltext" data-content="${escapeHtmlTextAndAttr(content)}" placeholder="${window.siyuan.languages.empty}">${escapeHtmlTextAndAttr(value.number.formattedContent || content)}</span>`;
             break;
+        }
         case "mSelect":
         case "select":
             value.mSelect?.forEach((item, index) => {
@@ -177,7 +179,7 @@ ${value.isDetached || !value.block.id ? `<button type="button" data-type="av-bin
             });
             break;
         case "date":
-            html = `<span class="av__celltext" data-value='${JSON.stringify(value[value.type])}' placeholder="${window.siyuan.languages.empty}">`;
+            html = `<span class="av__celltext" data-value="${escapeHtmlTextAndAttr(JSON.stringify(value.date))}" placeholder="${window.siyuan.languages.empty}">`;
             if (value[value.type] && value[value.type].isNotEmpty) {
                 html += escapeHtml(formatDateDisplay(value[value.type].content, dateFormat, value[value.type].isNotTime));
             }

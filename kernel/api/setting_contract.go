@@ -51,7 +51,8 @@ func settingAIPayload(value *conf.AI) *apicontract.SettingAI {
 	result := &apicontract.SettingAI{}
 	if value.Memory != nil {
 		result.Memory = &apicontract.SettingMemory{Enabled: value.Memory.Enabled,
-			ModelID: value.Memory.ModelID, ReasoningEffort: value.Memory.ReasoningEffort}
+			ModelID: value.Memory.ModelID, ReasoningEffort: value.Memory.ReasoningEffort,
+			BuiltinDefault: settingBuiltinAIDefaultPayload(value.Memory.BuiltinDefault)}
 	}
 	if value.Web != nil {
 		result.Web = &apicontract.SettingAIWeb{SearchProvider: value.Web.SearchProvider,
@@ -181,6 +182,7 @@ func settingAgentPayload(value *conf.Agent) *apicontract.SettingAgent {
 	result := &apicontract.SettingAgent{}
 	result.StreamingMarkdown = value.StreamingMarkdown
 	result.ModelID = value.ModelID
+	result.BuiltinDefault = settingBuiltinAIDefaultPayload(value.BuiltinDefault)
 	result.SessionTimeout = value.SessionTimeout
 	result.StreamIdleTimeout = value.StreamIdleTimeout
 	result.ConfirmTimeout = value.ConfirmTimeout
@@ -235,11 +237,20 @@ func settingEditingPayload(value *conf.Editing) *apicontract.SettingEditing {
 	}
 	result := &apicontract.SettingEditing{}
 	result.ModelID = value.ModelID
+	result.BuiltinDefault = settingBuiltinAIDefaultPayload(value.BuiltinDefault)
 	result.ReasoningEffort = value.ReasoningEffort
 	result.MaxHistoryMessages = value.MaxHistoryMessages
 	result.Temperature = value.Temperature
 	result.MaxCompletionTokens = value.MaxCompletionTokens
 	return result
+}
+
+func settingBuiltinAIDefaultPayload(value *conf.BuiltinAIDefault) *apicontract.SettingBuiltinAIDefault {
+	if value == nil {
+		return nil
+	}
+	choice := apicontract.SettingBuiltinAIDefault(*value)
+	return &choice
 }
 
 func settingImageGenerationPayload(value *conf.ImageGeneration) *apicontract.SettingImageGeneration {
@@ -346,6 +357,12 @@ func settingFlashcardPayload(value *conf.Flashcard) *apicontract.SettingFlashcar
 		return nil
 	}
 	result := &apicontract.SettingFlashcard{}
+	result.AnkiConnectEnabled = value.AnkiConnectEnabled
+	result.AnkiConnectLocalWithoutKey = value.AnkiConnectLocalWithoutKey
+	result.AnkiConnectNotebook = value.AnkiConnectNotebook
+	result.ShowOtherImageMasks = value.ShowOtherImageMasks
+	result.PreferredReviewSetID = value.PreferredReviewSetID
+	result.OpenMode = value.OpenMode
 	result.NewCardLimit = value.NewCardLimit
 	result.ReviewCardLimit = value.ReviewCardLimit
 	result.Mark = value.Mark
@@ -367,6 +384,7 @@ func settingEditorPayload(value *conf.Editor) *apicontract.SettingEditor {
 		return nil
 	}
 	result := &apicontract.SettingEditor{}
+	result.LocalFileOpenConfirmation = value.LocalFileOpenConfirmation
 	result.AllowSVGScript = value.AllowSVGScript
 	result.AllowHTMLBLockScript = value.AllowHTMLBLockScript
 	result.CursorSurroundingLines = value.CursorSurroundingLines
@@ -395,6 +413,7 @@ func settingEditorPayload(value *conf.Editor) *apicontract.SettingEditor {
 	result.BlockGutterMode = value.BlockGutterMode
 	result.DisplayNetImgMark = value.DisplayNetImgMark
 	result.DisplayImgName = value.DisplayImgName
+	result.DisplayImgTitleAbove = value.DisplayImgTitleAbove
 	result.DisplayImgAlt = value.DisplayImgAlt
 	result.DatabaseShowIcon = value.DatabaseShowIcon
 	result.DatabaseShowRelationIcon = value.DatabaseShowRelationIcon
@@ -404,6 +423,7 @@ func settingEditorPayload(value *conf.Editor) *apicontract.SettingEditor {
 	result.DatabaseAttrHideEmpty = value.DatabaseAttrHideEmpty
 	result.DatabaseAttrUseTabs = value.DatabaseAttrUseTabs
 	result.DatabaseAttrLayout = value.DatabaseAttrLayout
+	result.MindmapDefaultNodeShape = value.MindmapDefaultNodeShape
 	result.GenerateHistoryInterval = value.GenerateHistoryInterval
 	result.HistoryRetentionDays = value.HistoryRetentionDays
 	result.Emoji = value.Emoji
@@ -543,6 +563,8 @@ func settingFileTreePayload(value *conf.FileTree) *apicontract.SettingFileTree {
 	result.ParentDocTitleClickMode = value.ParentDocTitleClickMode
 	boxDocEnabled := value.BoxDocEnabled
 	result.BoxDocEnabled = &boxDocEnabled
+	showLockedNotebooks := value.ShowLockedNotebooks
+	result.ShowLockedNotebooks = &showLockedNotebooks
 	useSVGDefaultIcon := value.UseSVGDefaultIcon
 	result.UseSVGDefaultIcon = &useSVGDefaultIcon
 	result.RefCreateSaveBox = value.RefCreateSaveBox

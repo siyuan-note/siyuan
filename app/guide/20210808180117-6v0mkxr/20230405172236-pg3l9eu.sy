@@ -7,7 +7,7 @@
 		"id": "20230405172236-pg3l9eu",
 		"title": "Performance Optimization",
 		"type": "doc",
-		"updated": "20261024163429"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230405172238-x56gmi0",
-				"updated": "20261024161440"
+				"updated": "20261128160511"
 			},
 			"Children": [
 				{
@@ -40,121 +40,31 @@
 			]
 		},
 		{
+			"ID": "20261128160510-py564kn",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128160510-py564kn",
+				"updated": "20261128160510"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Choose one operation that reliably feels slow. Change one setting at a time and compare using the same document and operation. Restore settings that do not help, so that several simultaneous changes do not obscure the cause."
+				}
+			]
+		},
+		{
 			"ID": "20230405172238-lknsx9c",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230405172238-lknsx9c",
-				"updated": "20261024163429"
+				"updated": "20261128160511"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Overall Performance"
-				}
-			]
-		},
-		{
-			"ID": "20230405172238-3rel2m1",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20230405172238-3rel2m1",
-				"updated": "20261024161440"
-			},
-			"Children": [
-				{
-					"ID": "20230405172238-3vv1mxu",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405172238-3vv1mxu",
-						"updated": "20261024161440"
-					},
-					"Children": [
-						{
-							"ID": "20230405172238-pew1c0t",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405172238-pew1c0t",
-								"updated": "20261024161440"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Block count and size: Affect document loading, search, and writes; the impact also depends on hardware and content structure, so block count alone is not a reliable measure"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230405172238-r7jjtjq",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405172238-r7jjtjq",
-						"updated": "20230405172238"
-					},
-					"Children": [
-						{
-							"ID": "20230405172238-ysivby7",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405172238-ysivby7",
-								"updated": "20230405172238"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "System environment: the current load of the operating system will affect the overall performance"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230405172238-ylrmtl8",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405172238-ylrmtl8",
-						"updated": "20230405172414"
-					},
-					"Children": [
-						{
-							"ID": "20230405172238-s9o5bs5",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405172238-s9o5bs5",
-								"updated": "20230405172414"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Network environment: The network quality will affect the request response time when using "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Network serving"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​​"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
@@ -379,135 +289,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230405172238-v4hbjbe",
-				"updated": "20261024163429"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Editor Performance"
-				}
-			]
-		},
-		{
-			"ID": "20230405172238-ba6rydi",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20230405172238-ba6rydi",
-				"updated": "20231014100732"
-			},
-			"Children": [
-				{
-					"ID": "20230405172238-nxx7ops",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405172238-nxx7ops",
-						"updated": "20230405172238"
-					},
-					"Children": [
-						{
-							"ID": "20230405172238-8bg5c75",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405172238-8bg5c75",
-								"updated": "20230405172238"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Leaf block size: The size of a single leaf block mainly affects the performance of the editor. If a leaf block contains a large number of characters, the editor may freeze"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230405172238-7vgeyd9",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405172238-7vgeyd9",
-						"updated": "20230405172238"
-					},
-					"Children": [
-						{
-							"ID": "20230405172238-gyuvf0e",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405172238-gyuvf0e",
-								"updated": "20230405172238"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "The number of dynamically loaded blocks: The number of loaded blocks mainly affects the performance of the editor, especially for the case where there are many formula blocks, code blocks, and chart blocks. If more blocks are loaded, the editor may freeze"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230405172238-cukxnf0",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405172238-cukxnf0",
-						"updated": "20230405172238"
-					},
-					"Children": [
-						{
-							"ID": "20230405172238-ydl6grd",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405172238-ydl6grd",
-								"updated": "20230405172238"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Code block line number: The code block line number mainly affects the performance of the editor. If a code block has a lot of content and the line number display is turned on, the editor may freeze"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230405172238-2jjuvev",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405172238-2jjuvev",
-						"updated": "20231014100732"
-					},
-					"Children": [
-						{
-							"ID": "20230405172238-qnz5kn9",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405172238-qnz5kn9",
-								"updated": "20231014100732"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Formulas, images and charts: Formulas, images and charts mainly affect the performance of the editor. If the document contains a large number of formulas, images and charts, the editor may freeze"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
@@ -531,7 +318,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230405172238-udux4az",
-				"updated": "20261024163429"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -543,7 +330,7 @@
 					},
 					"Properties": {
 						"id": "20230405172238-tknvcie",
-						"updated": "20230406155736"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -551,12 +338,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230405172238-1ahwph8",
-								"updated": "20230406155736"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Avoid using too many soft line breaks, although not using soft line breaks will increase the number of blocks, but using less soft line breaks can reduce the size of paragraph blocks and avoid editor lag"
+									"Data": "If typing in a long paragraph feels slow, press Enter at a natural break to start a new paragraph. Shift+Enter adds a line break within the same block"
 								}
 							]
 						}
@@ -755,6 +542,278 @@
 				{
 					"Type": "NodeText",
 					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261128160510-hygl8qe",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128160510-hygl8qe",
+				"updated": "20261128160510"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Reference: factors that affect performance"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128160510-bgiy0mo",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128160510-bgiy0mo",
+				"updated": "20261128160510"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Factors affecting overall performance"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20230405172238-3rel2m1",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20230405172238-3rel2m1",
+				"updated": "20261128160511"
+			},
+			"Children": [
+				{
+					"ID": "20230405172238-3vv1mxu",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230405172238-3vv1mxu",
+						"updated": "20261024161440"
+					},
+					"Children": [
+						{
+							"ID": "20230405172238-pew1c0t",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230405172238-pew1c0t",
+								"updated": "20261024161440"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Block count and size: Affect document loading, search, and writes; the impact also depends on hardware and content structure, so block count alone is not a reliable measure"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20230405172238-r7jjtjq",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230405172238-r7jjtjq",
+						"updated": "20230405172238"
+					},
+					"Children": [
+						{
+							"ID": "20230405172238-ysivby7",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230405172238-ysivby7",
+								"updated": "20230405172238"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "System environment: the current load of the operating system will affect the overall performance"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20230405172238-ylrmtl8",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230405172238-ylrmtl8",
+						"updated": "20230405172414"
+					},
+					"Children": [
+						{
+							"ID": "20230405172238-s9o5bs5",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230405172238-s9o5bs5",
+								"updated": "20230405172414"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Network environment: The network quality will affect the request response time when using "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Network serving"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​​"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261128160510-9vjo3df",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128160510-9vjo3df",
+				"updated": "20261128160510"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Factors affecting editor performance"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20230405172238-ba6rydi",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20230405172238-ba6rydi",
+				"updated": "20261128160511"
+			},
+			"Children": [
+				{
+					"ID": "20230405172238-nxx7ops",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230405172238-nxx7ops",
+						"updated": "20230405172238"
+					},
+					"Children": [
+						{
+							"ID": "20230405172238-8bg5c75",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230405172238-8bg5c75",
+								"updated": "20230405172238"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Leaf block size: The size of a single leaf block mainly affects the performance of the editor. If a leaf block contains a large number of characters, the editor may freeze"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20230405172238-7vgeyd9",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230405172238-7vgeyd9",
+						"updated": "20230405172238"
+					},
+					"Children": [
+						{
+							"ID": "20230405172238-gyuvf0e",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230405172238-gyuvf0e",
+								"updated": "20230405172238"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "The number of dynamically loaded blocks: The number of loaded blocks mainly affects the performance of the editor, especially for the case where there are many formula blocks, code blocks, and chart blocks. If more blocks are loaded, the editor may freeze"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20230405172238-cukxnf0",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230405172238-cukxnf0",
+						"updated": "20230405172238"
+					},
+					"Children": [
+						{
+							"ID": "20230405172238-ydl6grd",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230405172238-ydl6grd",
+								"updated": "20230405172238"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Code block line number: The code block line number mainly affects the performance of the editor. If a code block has a lot of content and the line number display is turned on, the editor may freeze"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20230405172238-2jjuvev",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230405172238-2jjuvev",
+						"updated": "20231014100732"
+					},
+					"Children": [
+						{
+							"ID": "20230405172238-qnz5kn9",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230405172238-qnz5kn9",
+								"updated": "20231014100732"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Formulas, images and charts: Formulas, images and charts mainly affect the performance of the editor. If the document contains a large number of formulas, images and charts, the editor may freeze"
+								}
+							]
+						}
+					]
 				}
 			]
 		}

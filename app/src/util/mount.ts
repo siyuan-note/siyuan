@@ -378,53 +378,53 @@ export const newEncryptedNotebook = () => {
             content: `<div class="b3-dialog__content">
     <input placeholder="${window.siyuan.languages.notebookName}" class="b3-text-field fn__block">
     <div class="fn__hr"></div>
-    <input type="password" placeholder="${window.siyuan.languages.masterPassword}" class="b3-text-field fn__block">
+    <input type="password" required placeholder="${window.siyuan.languages.enterMasterPassword}" class="b3-text-field fn__block">
     <div class="fn__hr--b"></div>
     <div>${window.siyuan.languages.encryptedNotebookRiskTip}</div>
 </div>
 <div class="b3-dialog__action">
     <button class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div>
-    <button class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button>
+    <button class="b3-button b3-button--text" disabled>${window.siyuan.languages.confirm}</button>
 </div>`,
             width: isMobile() ? "92vw" : "520px"
         });
         dialog.element.setAttribute("data-key", "newEncryptedNotebook");
-        const btnsElement = dialog.element.querySelectorAll<HTMLButtonElement>(".b3-button");
-        const inputs = dialog.element.querySelectorAll("input");
-        dialog.bindInput(inputs[0], () => {
-            btnsElement[1].dispatchEvent(new CustomEvent("click"));
-        });
-        btnsElement[0].addEventListener("click", () => {
+        const [cancelButton, confirmButton] = dialog.element.querySelectorAll<HTMLButtonElement>(".b3-button");
+        const [nameInput, passwordInput] = dialog.element.querySelectorAll("input");
+        let submitting = false;
+        const updateConfirmButton = () => {
+            confirmButton.disabled = submitting || !passwordInput.value || dialog.element.dataset.dialogClosing === "true";
+        };
+        passwordInput.addEventListener("input", updateConfirmButton);
+        dialog.bindInput(nameInput, () => confirmButton.click());
+        dialog.bindInput(passwordInput, () => confirmButton.click(), true, false);
+        cancelButton.addEventListener("click", () => {
             dialog.destroy();
         });
-        btnsElement[1].addEventListener("click", async () => {
-            const name = inputs[0].value;
-            const password = inputs[1].value;
-            if (!validateName(name)) {
-                return false;
+        confirmButton.addEventListener("click", async () => {
+            const name = nameInput.value;
+            const password = passwordInput.value;
+            if (confirmButton.disabled || !password || !validateName(name)) {
+                return;
             }
-            if (!password) {
-                showMessage(window.siyuan.languages.masterPassword);
-                return false;
-            }
-            if (isMobile()) {
-                return dialog.runPending(async () => {
-                    const response = await fetchSyncPost("/api/notebook/createEncryptedNotebook", {
-                        name: normalizeNotebookName(name), password,
-                    });
-                    return response.code === 0;
+            const submit = async () => {
+                const response = await fetchSyncPost("/api/notebook/createEncryptedNotebook", {
+                    name: normalizeNotebookName(name),
+                    password,
                 });
-            }
-            btnsElement[1].disabled = true;
-            const response = await fetchSyncPost("/api/notebook/createEncryptedNotebook", {
-                name: normalizeNotebookName(name),
-                password
-            });
-            if (response.code === 0) {
-                // createEncryptedNotebook 内核已原子完成创建+挂载，无需再单独 openNotebook
-                dialog.destroy();
-            } else {
-                btnsElement[1].disabled = false;
+                return response.code === 0;
+            };
+            submitting = true;
+            updateConfirmButton();
+            try {
+                if (isMobile()) {
+                    await dialog.runPending(submit);
+                } else if (await submit()) {
+                    dialog.destroy();
+                }
+            } finally {
+                submitting = false;
+                updateConfirmButton();
             }
         });
     }).finally(() => {

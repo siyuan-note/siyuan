@@ -36,6 +36,7 @@ exports.cases = async sources => {
         return modules[name];
     };
     const {DocTreeController} = load("DocTreeController");
+    const {partitionNotebookTree} = load("rowData");
     const {refreshImportedDocTree} = load("importRefresh");
     const nativeMatchMedia = window.matchMedia.bind(window);
     // 静态选择和回收用例在减少动态效果模式下检查终态，末尾动画用例使用真实媒体查询。
@@ -107,6 +108,41 @@ exports.cases = async sources => {
         return {controller, element, directories, requests, locates, source, progress,
             revise: value => { revision = value; }, destroy: () => { controller.destroy(); element.remove(); }};
     };
+    {
+        const fixture = make(3);
+        const {controller, requests} = fixture;
+        const notebooks = [{id: "plain", name: "Plain"}, {id: "box", name: "Private", encrypted: true, subFileCount: 3},
+            {id: "closed", name: "Closed", closed: true}];
+        const getRoots = show => partitionNotebookTree(notebooks, show);
+        controller.setRoots(getRoots(true).roots);
+        await controller.toggle("notebook:box", true);
+        check.ok(controller.findItem("box", "d0"));
+        notebooks[1] = {...notebooks[1], closed: true};
+        const hidden = getRoots(false);
+        check.deepEqual(hidden.roots.map(root => root.id), ["plain"]);
+        check.deepEqual(hidden.closed.map(notebook => notebook.id), ["box", "closed"]);
+        const visible = getRoots(true);
+        check.deepEqual(visible.roots.map(root => root.id), ["plain", "box"]);
+        check.deepEqual(visible.closed.map(notebook => notebook.id), ["closed"]);
+        controller.setRoots(visible.roots);
+        check.equal(controller.findItem("box", "d0"), undefined);
+        check.equal(controller.isExpanded("notebook:box"), false);
+        requests.length = 0;
+        await controller.toggle("notebook:box", true);
+        await controller.itemAtDirectoryIndex("notebook:box", 0);
+        await controller.focusBoundary("last");
+        check.equal(controller.getFocusedItem().notebookId, "box");
+        check.deepEqual(controller.getSelectedItems(), []);
+        check.deepEqual(requests, []);
+        await controller.focusRelative(-1);
+        check.deepEqual(controller.getSelectedItems().map(item => item.id), ["plain"]);
+        notebooks[1] = {...notebooks[1], closed: false};
+        controller.setRoots(getRoots(true).roots);
+        await controller.toggle("notebook:box", true);
+        check.ok(controller.findItem("box", "d0"));
+        check.equal(requests.length, 1);
+        fixture.destroy();
+    }
     for (const userScrolled of [false, true]) {
         const fixture = make(256);
         const {controller, element, source} = fixture;

@@ -7,7 +7,7 @@
 		"id": "20230405155631-leo4vc6",
 		"title": "性能优化",
 		"type": "doc",
-		"updated": "20261024163429"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230405155631-0xw341e",
-				"updated": "20261024161440"
+				"updated": "20261128160511"
 			},
 			"Children": [
 				{
@@ -40,119 +40,31 @@
 			]
 		},
 		{
+			"ID": "20261128160510-7cg8utk",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128160510-7cg8utk",
+				"updated": "20261128160510"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "先选一个能重复出现卡顿的操作。每次只调整一项，再用同一文档和操作比较；没有改善就恢复原设置，避免同时改动多个参数而无法判断原因。"
+				}
+			]
+		},
+		{
 			"ID": "20230405171357-3f1dyix",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230405171357-3f1dyix",
-				"updated": "20261024163429"
+				"updated": "20261128160511"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "整体性能"
-				}
-			]
-		},
-		{
-			"ID": "20230405161606-12co6vz",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20230405161606-12co6vz",
-				"updated": "20261024161440"
-			},
-			"Children": [
-				{
-					"ID": "20230405165154-mwfival",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405165154-mwfival",
-						"updated": "20261024161440"
-					},
-					"Children": [
-						{
-							"ID": "20230405165154-d502q9w",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405165154-d502q9w",
-								"updated": "20261024161440"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "内容块数量与大小：会影响文档展开、搜索和数据写入等操作，实际影响还取决于硬件和内容结构，不宜仅凭块数量判断"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230405165845-6y2mv74",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405165845-6y2mv74"
-					},
-					"Children": [
-						{
-							"ID": "20230405165845-53u31cu",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405165845-53u31cu",
-								"updated": "20230405170104"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "系统环境：操作系统当前负载会影响整体性能"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230405165808-5wngzx8",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405165808-5wngzx8"
-					},
-					"Children": [
-						{
-							"ID": "20230405165808-3zntfkm",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405165808-3zntfkm",
-								"updated": "20230405170039"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "网络环境：通过 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "网络伺服"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 使用时网络质量会影响请求响应时间"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
@@ -376,135 +288,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230405171407-ltaakx8",
-				"updated": "20261024163429"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "编辑器性能"
-				}
-			]
-		},
-		{
-			"ID": "20230405171343-t3v7zis",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20230405171343-t3v7zis",
-				"updated": "20231014100210"
-			},
-			"Children": [
-				{
-					"ID": "20230405165213-7f2mie7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405165213-7f2mie7",
-						"updated": "20231014100152"
-					},
-					"Children": [
-						{
-							"ID": "20230405165213-tb7ozhd",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405165213-tb7ozhd",
-								"updated": "20231014100152"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "叶子块大小：单个叶子块大小会影响编辑器性能，如果一个叶子块包含了大量字符，那么编辑器可能会卡顿"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230405170653-z2vsmgf",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405170653-z2vsmgf",
-						"updated": "20231014100157"
-					},
-					"Children": [
-						{
-							"ID": "20230405170653-xsogb1v",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405170653-xsogb1v",
-								"updated": "20231014100157"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "动态加载块数：加载块数会影响编辑器性能，特别是对于公式块、代码块和图表块较多的情况，如果加载较多块，那么编辑器可能会卡顿"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230405165219-ssntm64",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405165219-ssntm64",
-						"updated": "20231014100159"
-					},
-					"Children": [
-						{
-							"ID": "20230405165219-tu1gvvv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405165219-tu1gvvv",
-								"updated": "20231014100159"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "代码块行号：代码块行号会影响编辑器性能，如果一个代码块内容较多且开启了行号显示，那么编辑器可能会卡顿"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230405165226-j1zfdmb",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405165226-j1zfdmb",
-						"updated": "20231014100210"
-					},
-					"Children": [
-						{
-							"ID": "20230405165226-tc75whx",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405165226-tc75whx",
-								"updated": "20231014100210"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "公式、图片和图表：公式、图片和图表会影响编辑器性能，如果文档中包含了大量公式、图片和图表，那么编辑器可能会卡顿"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
@@ -528,7 +317,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230405171539-llfg8mm",
-				"updated": "20261024163429"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -540,7 +329,7 @@
 					},
 					"Properties": {
 						"id": "20230405170725-q5rqhcg",
-						"updated": "20230406155719"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -548,12 +337,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230405170725-tys4mfj",
-								"updated": "20230406155719"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "避免使用过多软换行，虽然不使用软换行会增加块数，但是少使用软换行可以减小段落块大小避免编辑器卡顿"
+									"Data": "长段落编辑起来卡顿时，在话题转换处按 Enter 另起一段。Shift+Enter 只在原段内换行，整段仍作为一个块处理"
 								}
 							]
 						}
@@ -752,6 +541,276 @@
 				{
 					"Type": "NodeText",
 					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261128160510-9g09jtp",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128160510-9g09jtp",
+				"updated": "20261128160510"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "参考：哪些因素影响性能"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128160510-q3982sb",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128160510-q3982sb",
+				"updated": "20261128160510"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "整体性能的影响因素"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20230405161606-12co6vz",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20230405161606-12co6vz",
+				"updated": "20261128160511"
+			},
+			"Children": [
+				{
+					"ID": "20230405165154-mwfival",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230405165154-mwfival",
+						"updated": "20261024161440"
+					},
+					"Children": [
+						{
+							"ID": "20230405165154-d502q9w",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230405165154-d502q9w",
+								"updated": "20261024161440"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "内容块数量与大小：会影响文档展开、搜索和数据写入等操作，实际影响还取决于硬件和内容结构，不宜仅凭块数量判断"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20230405165845-6y2mv74",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230405165845-6y2mv74"
+					},
+					"Children": [
+						{
+							"ID": "20230405165845-53u31cu",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230405165845-53u31cu",
+								"updated": "20230405170104"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "系统环境：操作系统当前负载会影响整体性能"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20230405165808-5wngzx8",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230405165808-5wngzx8"
+					},
+					"Children": [
+						{
+							"ID": "20230405165808-3zntfkm",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230405165808-3zntfkm",
+								"updated": "20230405170039"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "网络环境：通过 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "网络伺服"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​ 使用时网络质量会影响请求响应时间"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261128160510-o9ri6fj",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128160510-o9ri6fj",
+				"updated": "20261128160510"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "编辑器性能的影响因素"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20230405171343-t3v7zis",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20230405171343-t3v7zis",
+				"updated": "20261128160511"
+			},
+			"Children": [
+				{
+					"ID": "20230405165213-7f2mie7",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230405165213-7f2mie7",
+						"updated": "20231014100152"
+					},
+					"Children": [
+						{
+							"ID": "20230405165213-tb7ozhd",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230405165213-tb7ozhd",
+								"updated": "20231014100152"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "叶子块大小：单个叶子块大小会影响编辑器性能，如果一个叶子块包含了大量字符，那么编辑器可能会卡顿"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20230405170653-z2vsmgf",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230405170653-z2vsmgf",
+						"updated": "20231014100157"
+					},
+					"Children": [
+						{
+							"ID": "20230405170653-xsogb1v",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230405170653-xsogb1v",
+								"updated": "20231014100157"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "动态加载块数：加载块数会影响编辑器性能，特别是对于公式块、代码块和图表块较多的情况，如果加载较多块，那么编辑器可能会卡顿"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20230405165219-ssntm64",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230405165219-ssntm64",
+						"updated": "20231014100159"
+					},
+					"Children": [
+						{
+							"ID": "20230405165219-tu1gvvv",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230405165219-tu1gvvv",
+								"updated": "20231014100159"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "代码块行号：代码块行号会影响编辑器性能，如果一个代码块内容较多且开启了行号显示，那么编辑器可能会卡顿"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20230405165226-j1zfdmb",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230405165226-j1zfdmb",
+						"updated": "20231014100210"
+					},
+					"Children": [
+						{
+							"ID": "20230405165226-tc75whx",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230405165226-tc75whx",
+								"updated": "20231014100210"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "公式、图片和图表：公式、图片和图表会影响编辑器性能，如果文档中包含了大量公式、图片和图表，那么编辑器可能会卡顿"
+								}
+							]
+						}
+					]
 				}
 			]
 		}

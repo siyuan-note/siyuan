@@ -18,7 +18,7 @@ func TestAPIContractEntryVisibilityDefaults(t *testing.T) {
 	previous, readOnly := model.Conf, util.ReadOnly
 	util.ReadOnly = true
 	t.Cleanup(func() { model.Conf, util.ReadOnly = previous, readOnly })
-	for _, version := range []int{6, 7} {
+	for _, version := range []int{6, 7, conf.EntryVisibilityVersion} {
 		model.Conf = model.NewAppConf()
 		model.Conf.Appearance.Store(conf.NewAppearance())
 		body := fmt.Sprintf(`{"version":%d,"active":"custom","profiles":[{"id":"custom","name":"Custom","defaults":"simple","entries":{"editor.toolbar.strong":false},"orders":{"dock":["plugin:unavailable:dock"]}}]}`, version)
@@ -37,10 +37,15 @@ func TestAPIContractEntryVisibilityDefaults(t *testing.T) {
 		if err := json.Unmarshal(data, &response); err != nil {
 			t.Fatal(err)
 		}
+		if response.Version != conf.EntryVisibilityVersion || len(response.Profiles) != 1 {
+			t.Fatalf("unexpected normalized profile response: %s", data)
+		}
 		profile := response.Profiles[0]
-		if response.Version != 7 || (version == 6 && profile.Defaults != nil) ||
-			(version == 7 && (profile.Defaults == nil || *profile.Defaults != "simple")) ||
-			len(profile.Entries) != 1 || profile.Entries["editor.toolbar.strong"] || profile.Orders["dock"][0] != "plugin:unavailable:dock" {
+		visible, hasEntry := profile.Entries["editor.toolbar.strong"]
+		dock := profile.Orders["dock"]
+		if (version == 6 && profile.Defaults != nil) ||
+			(version >= 7 && (profile.Defaults == nil || *profile.Defaults != "simple")) ||
+			len(profile.Entries) != 1 || !hasEntry || visible || len(dock) != 1 || dock[0] != "plugin:unavailable:dock" {
 			t.Fatalf("profile semantics changed: %s", data)
 		}
 	}

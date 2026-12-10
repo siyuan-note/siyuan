@@ -6,16 +6,92 @@
 		"id": "20230422120236-58nari9",
 		"title": "資料可用性保障",
 		"type": "doc",
-		"updated": "20261024163013"
+		"updated": "20261201155052"
 	},
 	"Children": [
+		{
+			"ID": "20261128142011-y4h9m9r",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142011-y4h9m9r",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "先選擇要保護或找回的內容"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128142011-89o91we",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-89o91we",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "誤改一篇文件時，先查文件歷史；要復原較大範圍的資料狀態時，再檢查快照範圍。自動儲存、歷史和快照各有用途，都不能取代裝置之外的獨立備份。"
+				}
+			]
+		},
+		{
+			"ID": "20261128142011-rztmjf9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-rztmjf9",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "復原步驟與範圍請參閱："
+				},
+				{
+					"Type": "NodeText",
+					"Data": " "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226122707-8cr09co",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "資料歷史"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20220708102441-u6wopo9",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "資料備份"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260907120000-crytw01",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "加密筆記本"
+				}
+			]
+		},
 		{
 			"ID": "20230422120301-fq8ivta",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230422120301-fq8ivta",
-				"updated": "20261024161440"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -208,12 +284,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230422120301-zt905ip",
-				"updated": "20230422120301"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "通過這些努力，我們已經盡量保障了本地設備上的資料可用性。但請注意的是，這些保障落實的前提是設備磁碟不發生故障和意外。"
+					"Data": "如果磁碟損壞，存在同一顆磁碟上的筆記、檔案歷史和快照都可能遺失。請在另一台裝置或其他媒體上保留備份。"
 				}
 			]
 		},
@@ -223,7 +299,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230422120301-a1yj8y4",
-				"updated": "20261024163013"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -237,12 +313,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230422120301-ewk4v17",
-				"updated": "20230422120403"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "僅僅提升本地設備上的資料可用性是不夠的，因為雲端"
+					"Data": "如果"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -253,7 +329,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "是剛性需求之一。資料同步會影響本地設備資料，所以我們也要盡量保障同步後資料的可用性："
+					"Data": "後的內容與預期不同，可以用以下方式檢查並找回先前的版本："
 				}
 			]
 		},
@@ -479,7 +555,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230422120301-b5cgc38",
-				"updated": "20230422120301"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -493,12 +569,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230422120301-gs54x5s",
-				"updated": "20230422120301"
+				"updated": "20261128142011"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "通過以上保障措施，希望你不再對資料可用性方面產生太多顧慮，請放心使用。"
+					"Data": "定期確認備份是否存在、時間是否合適，以及復原所需金鑰是否可用。發現異常時，先保留現有資料，再依相應復原流程操作。"
 				}
 			]
 		},
@@ -521,12 +597,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230422120301-sham0cc",
-				"updated": "20230422120301"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "歡迎給我們反饋更多建議，資料可用性是重中之重，期待在大家的努力下不斷提高它。"
+					"Data": "定期試著從備份找回一篇文件和它的附件。將副本還原到其他位置，就能保留目前的筆記，同時確認備份可用。"
 				}
 			]
 		}

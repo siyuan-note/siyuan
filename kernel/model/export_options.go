@@ -12,6 +12,7 @@ type ExportRenderOptions struct {
 	PreserveTaskMarkers                                                bool
 	AVPublishFilter                                                    AVExportPublishFilter
 	AccessCheckers                                                     []EmbedBlockAccessChecker
+	BlockPublishAccess                                                 *BlockDOMPublishAccess
 }
 
 func exportRenderOptions(opts *ExportOptions) ExportRenderOptions {
@@ -25,12 +26,14 @@ func exportRenderOptions(opts *ExportOptions) ExportRenderOptions {
 type treeExportOptions struct {
 	Config                                         conf.Export
 	WYSIWYG, RichTableCells, KeepFold, AVHiddenCol bool
+	DOCX                                           bool
 	CustomTitle                                    string
 	ExcludeTitleImage                              bool
 	AddDocAnchorSpan                               bool
 	References                                     *markdownExportReferences
 	AVPublishFilter                                AVExportPublishFilter
 	AccessCheckers                                 []EmbedBlockAccessChecker
+	BlockAccess                                    *BlockDOMPublishAccess
 }
 
 type markdownExportOptions struct {

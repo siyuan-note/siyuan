@@ -242,13 +242,19 @@ func TestRepositoryCheckoutSavesEditorsBeforeBackup(t *testing.T) {
 	}
 	checkout.finish(repo, &err)
 	checkout = nil
-	if !flushLock.TryLock() {
-		t.Fatal("finished restore retained transaction exclusion")
+	// 后台事务队列也会短暂持锁，恢复结束后只要求事务能在有限时间内继续。
+	deadline := time.Now().Add(5 * time.Second)
+	for !flushLock.TryLock() {
+		if time.Now().After(deadline) {
+			t.Fatal("finished restore retained transaction exclusion")
+		}
+		time.Sleep(10 * time.Millisecond)
 	}
 	flushLock.Unlock()
-	engine.ServeHTTP(httptest.NewRecorder(), httptest.NewRequest("POST", "/test-write", nil))
-	if !written {
-		t.Fatal("finished restore retained write admission guard")
+	recorder := httptest.NewRecorder()
+	engine.ServeHTTP(recorder, httptest.NewRequest("POST", "/test-write", nil))
+	if !written || recorder.Code != http.StatusOK {
+		t.Fatalf("finished restore did not admit a write: handler called=%v, status=%d", written, recorder.Code)
 	}
 }
 
@@ -273,7 +279,7 @@ func TestRepositoryCheckoutRejectsUnsavedEditor(t *testing.T) {
 	}
 	select {
 	case err = <-done:
-		if !errors.Is(err, dejavu.ErrIndexFileChanged) {
+		if !errors.Is(err, errSyncCheckoutUnsaved) {
 			t.Fatalf("unexpected preparation error: %v", err)
 		}
 	case <-time.After(5 * time.Second):

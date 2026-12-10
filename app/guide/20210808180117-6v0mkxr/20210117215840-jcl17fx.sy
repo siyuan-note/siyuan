@@ -7,7 +7,7 @@
 		"id": "20210117215840-jcl17fx",
 		"title": "Data Security",
 		"type": "doc",
-		"updated": "20261122184916"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -377,7 +377,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220626214041-sz90qpf",
-				"updated": "20261016111431"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -763,12 +763,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220626214041-2i5mpyi",
-				"updated": "20220626214041"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Normal example"
+					"Data": "If someone can read the cloud files or observe network traffic"
 				}
 			]
 		},
@@ -777,12 +777,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220626214041-hxlxq6f",
-				"updated": "20220626214555"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Based on the above premises and guarantees, the following are examples of what an attacker can achieve."
+					"Data": "Even when you keep the key private, cloud storage and network traffic can reveal some information. For example, someone may see how much data was transferred without being able to read the notes."
 				}
 			]
 		},
@@ -982,12 +982,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220626214041-eikbmi8",
-				"updated": "20220626214222"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Exception example"
+					"Data": "If someone controls the device or deletes the cloud copy"
 				}
 			]
 		},
@@ -996,12 +996,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220626214041-844aaoz",
-				"updated": "20220626214558"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If the above premises or guarantees are violated, the following are examples of what an attacker can achieve."
+					"Data": "Protect the device that holds the original notes and keys, and keep an independent backup. Encryption alone cannot recover data if someone takes control of the device or deletes the cloud copy."
 				}
 			]
 		},

@@ -7,7 +7,7 @@
 		"id": "20240530101000-875snki",
 		"title": "コンテンツブロックの属性",
 		"type": "doc",
-		"updated": "20261024163828"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -17,7 +17,7 @@
 			"Properties": {
 				"ID": "20240530101000-lnze8xi",
 				"id": "20240530101000-hpikfb4",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -32,12 +32,139 @@
 			"Properties": {
 				"ID": "20240530101000-jjim6eb",
 				"id": "20240530101000-qgrtd88",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "属性は、ブロックの補足情報をキーと値のペアで保存します。名前の設定、分類、検索に利用できます。組み込み属性とカスタム属性があります。"
+					"Data": "属性を使うと、ブロックに名前や別名を付けたり、進捗を記録したりできます。属性には名前と値があります。たとえば「進捗」の値を 30 にできます。以下の組み込み属性のほか、自分で追加した属性も使えます。"
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-11s62ux",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128153026-11s62ux",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ブロックに属性を付ける"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128153026-sisiwze",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128153026-sisiwze",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "対象の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ブロックメニュー"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "属性"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を開きます。段落に名前や別名を付け、パネルを開き直して確認してください。属性は補足情報であり、本文を置き換えません。進捗で絞り込む例では、カスタム属性 progress に 30、priority に 2 を設定します。保存後は、以下のクエリ例で custom-progress と custom-priority を使用します。"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-41pnskz",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"ID": "20240530101000-i0jnklc",
+				"id": "20240530101000-41pnskz",
+				"updated": "20261128153038"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "カスタム属性"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-qc6ciit",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20240530101000-qc6ciit",
+				"updated": "20261128153038"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ブロックメニュー"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "属性"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " でカスタム属性を設定します。属性名は英小文字で始め、英小文字、数字、ハイフン（-）を使えます。例は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "doing"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "day1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "project-id"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " です。英大文字は小文字に変換されます。保存時に、組み込み属性と区別するための "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "custom-"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 接頭辞が自動で付きます。"
 				}
 			]
 		},
@@ -272,6 +399,21 @@
 			]
 		},
 		{
+			"ID": "20261128153026-w4aud6p",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128153026-w4aud6p",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "参考：別名の保存と並べ替え"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
 			"ID": "20261024163828-6mp36pl",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -295,98 +437,18 @@
 			]
 		},
 		{
-			"ID": "20240530101000-41pnskz",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-i0jnklc",
-				"id": "20240530101000-41pnskz",
-				"updated": "20261024160716"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "カスタム属性"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-qc6ciit",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240530101000-qc6ciit",
-				"updated": "20261024160716"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "ブロックメニュー"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "属性"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " でカスタム属性を設定します。属性名は英小文字で始め、英小文字、数字、ハイフン（-）を使えます。例は "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "doing"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "day1"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "project-id"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " です。英大文字は小文字に変換されます。保存時に、組み込み属性と区別するための "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "custom-"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 接頭辞が自動で付きます。"
-				}
-			]
-		},
-		{
 			"ID": "20240530101000-st9ddhf",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"ID": "20240530101000-8f6g4da",
 				"id": "20240530101000-st9ddhf",
-				"updated": "20240530101000"
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "属性に基づいたコンテンツブロックのクエリ"
+					"Data": "参考：属性による検索"
 				}
 			]
 		},

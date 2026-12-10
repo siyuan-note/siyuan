@@ -5,7 +5,7 @@ import {runInNewContext} from "node:vm";
 import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
 
 const source = readFileSync("src/protyle/render/av/row.ts", "utf8");
-const compiled = transpileModule(source.slice(source.indexOf("export const insertRows ="),
+const compiled = transpileModule(source.slice(source.indexOf("export const insertSiblingRow ="),
     source.indexOf("export const duplicateRows =")), {
     compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
 }).outputText;
@@ -31,7 +31,7 @@ for (const viewType of ["table", "list", "gallery", "kanban"]) {
                 exports,
                 Lute: {NewNodeID: () => `generated-${++nextID}`},
                 dayjs: () => ({format: () => "20260911010000"}),
-                Constants: {CUSTOM_SY_AV_VIEW: "custom-av-view"},
+                getAVViewID: () => "view",
                 getAVFilteredTipContext: () => ({}),
                 transaction: (_protyle: any, doOperations: any[], undoOperations: any[]) => {
                     operations = doOperations;
@@ -61,3 +61,55 @@ for (const viewType of ["table", "list", "gallery", "kanban"]) {
         });
     }
 }
+
+test("row-relative insertion uses the database parent, group and an exact anchor in nested views", () => {
+    for (const nested of [false, true]) {
+        for (const sorted of [false, true]) {
+            for (const above of [false, true]) {
+                let nextID = 0;
+                let operations: IOperation[];
+                let inverse: IOperation[];
+                let animated = false;
+                const exports = {} as typeof import("./row");
+                const block = {
+                    dataset: {nodeId: "database-block"},
+                    getAttribute: (name: string) => ({"data-av-id": "database", "data-av-type": "list"})[name],
+                    setAttribute() {},
+                } as unknown as HTMLElement;
+                const row = {dataset: {id: "anchor", parentId: nested ? "parent" : undefined},
+                    closest: () => ({dataset: {groupId: "group"}})} as unknown as HTMLElement;
+                runInNewContext(compiled, {
+                    exports,
+                    Lute: {NewNodeID: () => `generated-${++nextID}`},
+                    dayjs: () => ({format: () => "20260911010000"}),
+                    getAVViewID: () => "view",
+                    getAVData: () => ({view: {sorts: sorted ? [{}] : []}}),
+                    getAVPreviousItemID: () => "",
+                    getAVFilteredTipContext: () => ({}),
+                    transaction: (_protyle: IProtyle, doOperations: IOperation[], undoOperations: IOperation[]) => {
+                        operations = doOperations;
+                        inverse = undoOperations;
+                    },
+                    insertAttrViewBlockAnimation: () => animated = true,
+                });
+                assert.equal(exports.insertSiblingRow({disabled: true} as IProtyle, block, row, above), false);
+                assert.equal(operations, undefined);
+                assert.equal(exports.insertSiblingRow({disabled: false} as IProtyle, block, row, above), true);
+                const insertion = operations[0];
+                assert.equal(insertion.groupID, "group");
+                assert.equal(insertion.parentID, nested ? "parent" : undefined);
+                assert.equal(insertion.previousID, above ? "" : "anchor");
+                assert.equal(inverse[0].srcIDs[0], insertion.srcs[0].itemID);
+                const reorder = operations.find(operation => operation.action === "reparentAttrViewItems");
+                assert.equal(Boolean(reorder), nested && !sorted);
+                if (reorder) {
+                    assert.equal(reorder.parentID, "parent");
+                    assert.equal(reorder.groupID, "group");
+                    assert.equal(reorder.previousID, above ? undefined : "anchor");
+                    assert.equal(reorder.nextID, above ? "anchor" : undefined);
+                }
+                assert.equal(animated, !nested);
+            }
+        }
+    }
+});

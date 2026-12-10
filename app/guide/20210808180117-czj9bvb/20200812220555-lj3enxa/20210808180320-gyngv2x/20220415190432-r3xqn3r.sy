@@ -6,7 +6,7 @@
 		"id": "20220415190432-r3xqn3r",
 		"title": "查询语法",
 		"type": "doc",
-		"updated": "20261024163828"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220415192036-99dwwdh",
-				"updated": "20261024161058"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -29,12 +29,59 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220415190432-6g68nr6",
-				"updated": "20261024161058"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在全局搜索中选择「查询语法」，可以通过 "
+					"Data": "在两个段落中分别写下“会议纪要已确认”和“会议纪要草稿”。在全局搜索中选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "查询语法"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，输入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "会议纪要 NOT 草稿"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。这两个段落中，只有第一段会出现在结果里，因为第二段含有要排除的词“草稿”。"
+				}
+			]
+		},
+		{
+			"ID": "20220415192044-9d8ou1j",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20220415192044-9d8ou1j",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "查询"
+				}
+			]
+		},
+		{
+			"ID": "20220415192101-lezi6pd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20220415192101-lezi6pd",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "查询由多个短语构成，可通过操作符 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -52,7 +99,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "、"
+					"Data": " 和 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -61,36 +108,252 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 组合条件。例如，"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "foo NOT bar"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 用于查找包含 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "foo"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 且不包含 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "bar"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 的内容。"
+					"Data": " 组合为新的查询。"
 				}
 			]
+		},
+		{
+			"ID": "20220415211911-abpzhkl",
+			"Type": "NodeTable",
+			"TableAligns": [
+				0,
+				0
+			],
+			"Properties": {
+				"colgroup": "|",
+				"id": "20220415211911-abpzhkl",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "操作符"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "功能"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "<query1> AND <query2>"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "query1 和 query2 同时匹配"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "<query1> OR <query2>"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "query1 或者 query2 匹配"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "<query1> NOT <query2>"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "query1 匹配同时 query2 不匹配"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20220415212140-piktfs5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20220415212140-piktfs5",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "使用英文圆括号 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "()"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可以组合查询的优先级，例如："
+				}
+			]
+		},
+		{
+			"ID": "20220415212235-jon9dnr",
+			"Type": "NodeCodeBlock",
+			"IsFencedCodeBlock": true,
+			"Properties": {
+				"id": "20220415212235-jon9dnr",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```"
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker",
+					"CodeBlockInfo": "c3Fs"
+				},
+				{
+					"Type": "NodeCodeBlockCode",
+					"Data": "-- NOT 的优先级高于 OR，请使用括号明确分组。\n-- 匹配包含 \"one\" 或者 \"two\" 的块，不匹配包含 \"three\" 的块\n'(one OR two) NOT three'\n\n-- 匹配包含 \"one\" 或者包含 \"two\" 且不包含 \"three\" 的块\n'one OR (two NOT three)'\n"
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```"
+				}
+			]
+		},
+		{
+			"ID": "20220415225818-8llyxls",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20220415225818-8llyxls",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "使用空格分隔的多个短语默认使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "AND"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 连接，比如："
+				}
+			]
+		},
+		{
+			"ID": "20220415225927-10jqrs9",
+			"Type": "NodeCodeBlock",
+			"IsFencedCodeBlock": true,
+			"Properties": {
+				"id": "20220415225927-10jqrs9",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```"
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker",
+					"CodeBlockInfo": "c3Fs"
+				},
+				{
+					"Type": "NodeCodeBlockCode",
+					"Data": "'one two three'         -- 'one AND two AND three'\n'three \"one two\"'       -- 'three AND \"one two\"'\n'one OR two three'      -- 'one OR two AND three'\n\n'(one OR two) three'    -- 语法错误！\n'func(one two)'         -- 语法错误！\n"
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```"
+				}
+			]
+		},
+		{
+			"ID": "20261128161308-x9tbodd",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128161308-x9tbodd",
+				"updated": "20261128161308"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "参考：字符串与短语规则"
+				}
+			],
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20220415192336-wmv15ws",
@@ -233,12 +496,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220415192934-mlqzc8m",
-				"updated": "20261024161058"
+				"updated": "20261128161308"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "下面先介绍字符串和短语，再说明如何组合成查询。"
+					"Data": "需要处理引号、特殊字符或相邻词匹配时，查阅下面的字符串与短语规则。"
 				}
 			]
 		},
@@ -642,301 +905,17 @@
 			]
 		},
 		{
-			"ID": "20220415192044-9d8ou1j",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20220415192044-9d8ou1j",
-				"updated": "20261016111305"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "查询"
-				}
-			]
-		},
-		{
-			"ID": "20220415192101-lezi6pd",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220415192101-lezi6pd",
-				"updated": "20220415211942"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "查询由多个短语构成，可通过操作符 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "AND"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "OR"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 和 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "NOT"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 组合为新的查询。"
-				}
-			]
-		},
-		{
-			"ID": "20220415211911-abpzhkl",
-			"Type": "NodeTable",
-			"TableAligns": [
-				0,
-				0
-			],
-			"Properties": {
-				"colgroup": "|",
-				"id": "20220415211911-abpzhkl",
-				"updated": "20220415233018"
-			},
-			"Children": [
-				{
-					"Type": "NodeTableHead",
-					"Data": "thead",
-					"Children": [
-						{
-							"Type": "NodeTableRow",
-							"Data": "tr",
-							"Children": [
-								{
-									"Type": "NodeTableCell",
-									"Data": "th",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "操作符"
-										}
-									]
-								},
-								{
-									"Type": "NodeTableCell",
-									"Data": "th",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "功能"
-										}
-									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "<query1> AND <query2>"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "query1 和 query2 同时匹配"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "<query1> OR <query2>"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "query1 或者 query2 匹配"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "<query1> NOT <query2>"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "query1 匹配同时 query2 不匹配"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20220415212140-piktfs5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220415212140-piktfs5",
-				"updated": "20220415212238"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "使用英文圆括号 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "()"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 可以组合查询的优先级，例如："
-				}
-			]
-		},
-		{
-			"ID": "20220415212235-jon9dnr",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"id": "20220415212235-jon9dnr",
-				"updated": "20261016111305"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```"
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "c3Fs"
-				},
-				{
-					"Type": "NodeCodeBlockCode",
-					"Data": "-- NOT 的优先级高于 OR，请使用括号明确分组。\n-- 匹配包含 \"one\" 或者 \"two\" 的块，不匹配包含 \"three\" 的块\n'(one OR two) NOT three'\n\n-- 匹配包含 \"one\" 或者包含 \"two\" 且不包含 \"three\" 的块\n'one OR (two NOT three)'\n"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```"
-				}
-			]
-		},
-		{
-			"ID": "20220415225818-8llyxls",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220415225818-8llyxls",
-				"updated": "20220415225927"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "使用空格分隔的多个短语默认使用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "AND"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 连接，比如："
-				}
-			]
-		},
-		{
-			"ID": "20220415225927-10jqrs9",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"id": "20220415225927-10jqrs9",
-				"updated": "20220502163531"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```"
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "c3Fs"
-				},
-				{
-					"Type": "NodeCodeBlockCode",
-					"Data": "'one two three'         -- 'one AND two AND three'\n'three \"one two\"'       -- 'three AND \"one two\"'\n'one OR two three'      -- 'one OR two AND three'\n\n'(one OR two) three'    -- 语法错误！\n'func(one two)'         -- 语法错误！\n"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```"
-				}
-			]
-		},
-		{
 			"ID": "20220415195733-gb4mj1a",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220415195733-gb4mj1a",
-				"updated": "20261024161058"
+				"updated": "20261128161308"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "技术实现"
+					"Data": "参考：SQL 与 FTS 查询"
 				}
 			]
 		},

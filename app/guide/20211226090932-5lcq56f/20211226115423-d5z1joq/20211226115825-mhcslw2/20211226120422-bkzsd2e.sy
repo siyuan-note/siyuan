@@ -6,7 +6,7 @@
 		"id": "20211226120422-bkzsd2e",
 		"title": "文檔區塊和標題區塊的轉換",
 		"type": "doc",
-		"updated": "20260924013047"
+		"updated": "20261128144007"
 	},
 	"Children": [
 		{
@@ -15,12 +15,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120500-amurrfx",
-				"updated": "20260730184353"
+				"updated": "20261128144007"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "文檔區塊和標題區塊的對應關系"
+					"Data": "按整理目標選擇轉換"
 				}
 			]
 		},
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226120500-fxo4qsr",
-				"updated": "20260730184353"
+				"updated": "20261128144007"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "標題區塊和文檔區塊具有天然的對應關系，因為："
+					"Data": "需要將一篇筆記併入長文，或將其中一節獨立儲存時，可以轉換文檔、標題或列表項。下面的拖曳流程適用於桌面端；放置位置會影響標題層級，請先確認目標位置。"
 				}
 			]
 		},
@@ -44,7 +44,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20211226120500-dmh5qc5",
-				"updated": "20211225234143"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -55,19 +55,21 @@
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20211226120500-nqpzqkj"
+						"id": "20211226120500-nqpzqkj",
+						"updated": "20261128144607"
 					},
 					"Children": [
 						{
 							"ID": "20211226120500-0mpwep1",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20211226120500-0mpwep1"
+								"id": "20211226120500-0mpwep1",
+								"updated": "20261128144007"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "每一個文檔區塊都有一個名稱"
+									"Data": "文檔轉標題：將整篇文檔併入另一篇文檔"
 								}
 							]
 						}
@@ -81,19 +83,21 @@
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20211226120500-m2w4s4p"
+						"id": "20211226120500-m2w4s4p",
+						"updated": "20261128144607"
 					},
 					"Children": [
 						{
 							"ID": "20211226120500-49w8gdk",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20211226120500-49w8gdk"
+								"id": "20211226120500-49w8gdk",
+								"updated": "20261128144007"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "每一個標題區塊也都有一個名稱"
+									"Data": "標題或列表項轉文檔：將內容拆成獨立文檔"
 								}
 							]
 						}

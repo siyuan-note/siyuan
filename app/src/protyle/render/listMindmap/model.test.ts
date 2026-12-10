@@ -336,12 +336,13 @@ test("layout rejects cyclic or invalid trees and supports deep nesting without r
 const browserCases = async (sourceCode: string, css: string, taskSource: string, taskCSS: string, dragSource: string,
                             inputSource: string, controllerSource: string) => {
     const check = require("node:assert/strict");
-    const api = new Function("mathRender", "Constants", "highlightRender", sourceCode + "; return {readListMindmap, moveListMindmapNode, addListMindmapNode, " +
-        "deleteListMindmapNode, replaceListMindmapContent, cleanListMindmapHTML, convertListMindmapToList, listMindmapConversionSource, remapListMindmapIDs, writeListMindmapMetadata, retagMindmapBranch, " +
+    const api = new Function("mathRender", "Constants", "highlightRender", sourceCode + "; return {readListMindmap, moveListMindmapNode, moveListMindmapNodes, addListMindmapNode, " +
+        "deleteListMindmapNode, replaceListMindmapContent, cleanListMindmapHTML, updateListMindmapTimestamps, " +
+        "convertListMindmapToList, listMindmapConversionSource, remapListMindmapIDs, writeListMindmapMetadata, retagMindmapBranch, " +
         "getListMindmapSiblingIDs, normalizeListMindmapSummaryMetadata, getListMindmapSummaryRange, getListMindmapSiblingFoldStates, " +
         "addListMindmapSummaryRanges, getListMindmapSummarySnapshot, " +
         "normalizeLegacyMindmapCodes, replaceLegacyMindmapHTML, spinListMindmapDOM, focusListMindmap, " +
-        "initializeListMindmapConnectorStyle, LIST_MINDMAP_DEFAULT_CONNECTOR_STYLE_KEY, " +
+        "initializeListMindmapMetadata, LIST_MINDMAP_DEFAULT_CONNECTOR_STYLE_KEY, getDefaultListMindmapNodeShape, getLastListMindmapTheme, " +
         "tabsRender, destroyTabsRender, getTabTask, getListMindmapTabItem, convertTabsList, completeTabsListSource, ListMindmapView, registerListMindmapView, resolveVisibleListMindmapBlock, getListMindmapElements, registerListMindmapRoot, restoreListMindmapFocus};")(
         async (element: Element) => {
             const formulas = element.querySelectorAll('[data-subtype="math"]:not([data-render="true"])');
@@ -352,7 +353,7 @@ const browserCases = async (sourceCode: string, css: string, taskSource: string,
             });
         }, {TIMEOUT_DBLCLICK: 190, TIMEOUT_LONGPRESS: 460, CUSTOM_SY_LIST_MINDMAP: "custom-sy-list-mindmap",
             CUSTOM_SY_LIST_MINDMAP_DATA: "custom-sy-list-mindmap-data", CUSTOM_SY_MINDMAP_CODE: "custom-sy-mindmap-code",
-            CUSTOM_SY_CODE_TAB_SPACES: "custom-sy-code-tab-spaces"}, () => {});
+            CUSTOM_SY_CODE_TAB_SPACES: "custom-sy-code-tab-spaces", LOCAL_MINDMAP_LAST_THEME: "local-mindmap-last-theme"}, () => {});
     const lute = Lute.New();
     lute.SetKramdownIAL(true);
     lute.SetProtyleWYSIWYG(true);
@@ -385,6 +386,7 @@ const browserCases = async (sourceCode: string, css: string, taskSource: string,
         const controllers: any[] = [];
         const historyRoots: string[] = [];
         const dependencies = {...api,
+            dayjs: () => ({format: () => "20261125120000"}),
             Constants: {CB_GET_HISTORY: "history", ATTRIBUTE_EDITING: "data-editing",
                 CUSTOM_SY_LIST_MINDMAP: "custom-sy-list-mindmap", CUSTOM_SY_LIST_MINDMAP_DATA: "custom-sy-list-mindmap-data"},
             isProtyleListItemFragment: () => false, isHiddenTabContent: () => false,
@@ -445,9 +447,15 @@ const browserCases = async (sourceCode: string, css: string, taskSource: string,
         check.equal(operations[0].undoOperations[0].context.undoFocusEmbedId, "first");
         check.equal(operations[0].undoOperations[0].context.undoFocusIndex, "1");
         check.match(operations[0].doOperations[0].data as string, /Folded child/);
+        check.equal(copies[0].getAttribute("updated"), "20261125120000");
+        check.equal(copies[1].getAttribute("updated"), "20261125120000");
+        window.siyuan.config.editor.mindmapDefaultNodeShape = "capsule";
         await target.view.options.onAdd(itemID, "child");
         const addedID = target.view.getSelectedId();
         check.notEqual(addedID, itemID);
+        check.equal(api.readListMindmap(copies[1]).metadata.nodes[addedID].shape, "capsule");
+        check.equal(target.view.getBlockById(addedID).dataset.mindmapShape, "capsule");
+        check.equal(api.readListMindmap(copies[0]).metadata.nodes[itemID].shape, undefined);
         check.equal(target.activeEditor, undefined, "new nodes remain selected without mounting an editor");
         check.equal(editorOptions, undefined);
         check.equal(document.activeElement, target.host.querySelector(".mindmap-view__selection-input"),
@@ -466,11 +474,16 @@ const browserCases = async (sourceCode: string, css: string, taskSource: string,
         check.doesNotMatch(copies[0].textContent, /Added/);
         await target.undo(true);
         check.match(copies[0].textContent, /Added/);
+        check.equal(api.readListMindmap(copies[0]).metadata.nodes[addedID].shape, "capsule");
         check.deepEqual(historyRoots, ["source-document", "source-document"]);
         // An explicitly created sibling can be deleted immediately, without Esc.
         editorOptions = undefined;
+        window.siyuan.config.editor.mindmapDefaultNodeShape = "rectangle";
         await target.view.options.onAdd(itemID, "sibling");
         const siblingID = target.view.getSelectedId();
+        check.equal(api.readListMindmap(copies[0]).metadata.nodes[siblingID].shape, "rectangle");
+        check.equal(api.readListMindmap(copies[0]).metadata.nodes[addedID].shape, "capsule");
+        window.siyuan.config.editor.mindmapDefaultNodeShape = "theme";
         check.equal(target.activeEditor, undefined);
         target.host.dispatchEvent(new KeyboardEvent("keydown", {key: "Delete", bubbles: true, cancelable: true}));
         await new Promise(resolve => setTimeout(resolve, 0));
@@ -569,7 +582,7 @@ const browserCases = async (sourceCode: string, css: string, taskSource: string,
     const inputTransactions: {forward: IOperation[], backward: IOperation[]}[] = [];
     const inputAPI = new Function("Constants", "dayjs", "transaction", "hideElements", "mathRender", "highlightRender",
         "normalizeInlineFontFamilyStyle", "getBlockquoteContext", "revealTabsForTarget",
-        "updateTransaction", "isMac", "isInIOS", "isOnlyMeta", "isNotCtrl", "isMobile", inputSource +
+        "updateTransaction", "isMac", "isInIOS", "isOnlyMeta", "isNotCtrl", "isMobile", "restoreFlashcardV2Badges", "renderImageActions", inputSource +
         "; return {input, configureListItemInput, listShortcut, ListHint};")(
         {ZWSP: "\u200b", ATTRIBUTE_EDITING: "data-editing", KEYCODELIST: {76: "L", 74: "J"}}, () => ({format: () => "20260922120000"}),
         (_protyle: IProtyle, forward: IOperation[], backward: IOperation[]) => inputTransactions.push({forward, backward}),
@@ -578,7 +591,7 @@ const browserCases = async (sourceCode: string, css: string, taskSource: string,
             inputTransactions.push({forward: [{action: "update", id: block.dataset.nodeId, data: block.outerHTML}],
                 backward: [{action: "update", id: block.dataset.nodeId, data: before}]});
         }, () => false, () => false, (event: KeyboardEvent) => event.ctrlKey && !event.metaKey,
-        (event: KeyboardEvent) => !event.ctrlKey && !event.metaKey, () => false);
+        (event: KeyboardEvent) => !event.ctrlKey && !event.metaKey, () => false, () => {}, () => {});
     window.siyuan = {config: {editor: {markdown: {}}, keymap: {editor: {insert: {
         list: {custom: "⌘J"}, "ordered-list": {custom: "⇧⌘J"}, check: {custom: "⌘L"}, quote: {custom: ""},
     }}}}, storage: {}} as unknown as typeof window.siyuan;
@@ -786,27 +799,39 @@ const browserCases = async (sourceCode: string, css: string, taskSource: string,
     check.equal(newMindmap.getAttribute("custom-sy-list-mindmap"), "1");
     const creationSource = `- ${Lute.Caret}`;
     const preferenceKey = api.LIST_MINDMAP_DEFAULT_CONNECTOR_STYLE_KEY;
+    const themeKey = "local-mindmap-last-theme";
     lute.SetTabs(true);
     for (const style of ["spline", "orthogonal", "bezier", "rounded"]) {
         window.siyuan.storage[preferenceKey] = style;
+        window.siyuan.storage[themeKey] = "waves";
         holder.innerHTML = api.spinListMindmapDOM(lute, creationSource);
         const created = holder.firstElementChild as HTMLElement;
         check.equal(api.readListMindmap(created).metadata.connectorStyle, style);
+        const appearance = api.readListMindmap(created).metadata.appearance;
+        check.equal(appearance.rootColor, "#849695");
+        check.equal(appearance.nodeStyle, "branch");
+        check.ok(appearance.palette.length);
         const saved = lute.SpinBlockDOM(created.outerHTML);
         window.siyuan.storage[preferenceKey] = "orthogonal";
+        window.siyuan.storage[themeKey] = "dream";
         holder.innerHTML = saved;
         check.equal(api.readListMindmap(holder.firstElementChild).metadata.connectorStyle, style,
             "saved maps keep their creation snapshot after the preference changes");
+        check.deepEqual(api.readListMindmap(holder.firstElementChild).metadata.appearance, appearance);
         const tabs = api.convertTabsList(reset("* First\n* Second\n"), "List2Tabs", lute);
         window.siyuan.storage[preferenceKey] = style;
         const converted = api.convertTabsList(tabs, "Tabs2Mindmap", lute);
         check.equal(api.readListMindmap(converted).metadata.connectorStyle, style, "first tab conversion uses the preference");
+        check.equal(api.readListMindmap(converted).metadata.appearance.rootColor, "#43b2b4");
         window.siyuan.storage[preferenceKey] = "rounded";
+        window.siyuan.storage[themeKey] = "default";
         const tabRoundTrip = api.convertTabsList(api.listMindmapConversionSource(converted), "List2Tabs", lute);
-        check.equal(api.readListMindmap(api.convertTabsList(tabRoundTrip, "Tabs2Mindmap", lute)).metadata.connectorStyle,
-            style, "tab round trips retain the stored style");
+        const restored = api.readListMindmap(api.convertTabsList(tabRoundTrip, "Tabs2Mindmap", lute)).metadata;
+        check.equal(restored.connectorStyle, style, "tab round trips retain the stored style");
+        check.deepEqual(restored.appearance, api.readListMindmap(converted).metadata.appearance);
     }
     window.siyuan.storage[preferenceKey] = "rounded";
+    window.siyuan.storage[themeKey] = "waves";
     for (const legacy of [false, true]) {
         const old = reset("* Old\n");
         if (legacy) { old.setAttribute("custom-sy-list-mindmap", "1"); }
@@ -814,11 +839,13 @@ const browserCases = async (sourceCode: string, css: string, taskSource: string,
         check.equal(api.readListMindmap(old).metadata.connectorStyle, undefined,
             "opening legacy maps cannot apply the local default");
         const listAgain = api.listMindmapConversionSource(old);
-        api.initializeListMindmapConnectorStyle(listAgain, "rounded");
+        api.initializeListMindmapMetadata(listAgain, "rounded", api.getLastListMindmapTheme());
         check.equal(api.readListMindmap(listAgain).metadata.connectorStyle, "bezier",
             "old maps without metadata retain the fixed legacy style after leaving and returning");
+        check.equal(api.readListMindmap(listAgain).metadata.appearance, undefined);
     }
     delete window.siyuan.storage[preferenceKey];
+    window.siyuan.storage[themeKey] = "default";
     const paragraph = reset("Empty\n");
     const paragraphID = paragraph.dataset.nodeId;
     paragraph.querySelector('[contenteditable="true"]').textContent = creationSource;
@@ -833,6 +860,7 @@ const browserCases = async (sourceCode: string, css: string, taskSource: string,
         }
         const createdModel = api.readListMindmap(holder.firstElementChild);
         check.equal(createdModel.nodes.size, 1);
+        check.equal(createdModel.metadata.appearance, undefined);
         const saved = lute.SpinBlockDOM(holder.innerHTML);
         holder.innerHTML = saved;
         check.equal(holder.childElementCount, 1);
@@ -845,6 +873,31 @@ const browserCases = async (sourceCode: string, css: string, taskSource: string,
     check.equal(typedRootItem.querySelector(':scope > [data-type="NodeList"]'), null);
     check.ok(typedRootItem.querySelector(':scope > [data-type="NodeMindmap"] > [data-type="NodeMindmapItem"]'));
     check.equal(api.readListMindmap(typedMindmap).root.children.length, 1);
+    for (const legacy of [false, true]) {
+        const timestampList = reset("* Root\n  * Edited\n  * Unchanged\n");
+        if (legacy) {
+            timestampList.setAttribute("custom-sy-list-mindmap", "1");
+        } else {
+            api.retagMindmapBranch(timestampList, true);
+        }
+        const timestampModel = api.readListMindmap(timestampList);
+        const [editedNode, siblingNode] = timestampModel.root.children;
+        const previousTimestamp = "20260101000000";
+        const updatedTimestamp = "20261125120000";
+        [timestampList, ...timestampList.querySelectorAll("[data-node-id]")].forEach(block =>
+            block.setAttribute("updated", previousTimestamp));
+        const beforeUpdate = api.cleanListMindmapHTML(timestampList.outerHTML);
+        const editedBlock = editedNode.contentBlocks[0];
+        editedBlock.querySelector('[contenteditable="true"]').textContent = "Edited text";
+        const afterUpdate = api.cleanListMindmapHTML(timestampList.outerHTML);
+        api.updateListMindmapTimestamps(timestampList, beforeUpdate, afterUpdate, updatedTimestamp);
+        for (let block = editedBlock; block !== timestampList.parentElement; block = block.parentElement) {
+            check.equal(block.getAttribute("updated"), updatedTimestamp);
+        }
+        check.equal(timestampModel.root.contentBlocks[0].getAttribute("updated"), previousTimestamp);
+        check.equal(siblingNode.element.getAttribute("updated"), previousTimestamp);
+        check.equal(siblingNode.contentBlocks[0].getAttribute("updated"), previousTimestamp);
+    }
     const layered = document.createElement("div");
     layered.innerHTML = '<div data-type="NodeList" class="list"><div data-type="NodeListItem" class="li">' +
         '<div data-type="NodeSuperBlock"><div data-type="NodeList" class="list"></div></div>' +
@@ -965,6 +1018,31 @@ const browserCases = async (sourceCode: string, css: string, taskSource: string,
     check.deepEqual(ids(list).filter(id => id !== source.element.parentElement.dataset.nodeId).sort(),
         allIds.filter(id => id !== previousChildListId).sort());
 
+    // 批量拖放以原文档顺序移动最外层节点，禁止任一分支形成循环。
+    const multiList = reset("* A\n  * A child\n* B\n* C\n* Destination\n");
+    const multiModel = api.readListMindmap(multiList);
+    const [moveA, moveB, moveC, moveTarget] = multiModel.root.children;
+    const moveChild = moveA.children[0];
+    const beforeBatch = multiList.outerHTML;
+    check.equal(api.moveListMindmapNodes(multiList, [moveC.id, moveA.id], moveChild.id, "child"), false);
+    check.equal(api.moveListMindmapNodes(multiList, [moveC.id, "missing"], moveTarget.id, "child"), false);
+    check.equal(multiList.outerHTML, beforeBatch);
+    api.writeListMindmapMetadata(multiList, {...multiModel.metadata,
+        summaries: [{id: "test-batch-summary", parentId: multiModel.root.id,
+            nodeIds: [moveA.id, moveB.id, moveC.id], label: "Before", color: "red"}]});
+    check.equal(api.moveListMindmapNodes(multiList, [moveC.id, moveChild.id, moveB.id, moveA.id], moveTarget.id, "child"), true);
+    let afterBatch = api.readListMindmap(multiList);
+    check.deepEqual(afterBatch.nodes.get(moveTarget.id).children.map((item: {id: string}) => item.id),
+        [moveA.id, moveB.id, moveC.id]);
+    check.equal(afterBatch.nodes.get(moveA.id).element, moveA.element);
+    check.equal(afterBatch.nodes.get(moveChild.id).element, moveChild.element);
+    check.equal(afterBatch.metadata.summaries[0].parentId, moveTarget.id);
+    check.equal(api.moveListMindmapNodes(multiList, [moveC.id, moveB.id], moveA.id, "after"), true,
+        "the next sibling may itself be in the dragged selection");
+    afterBatch = api.readListMindmap(multiList);
+    check.deepEqual(afterBatch.nodes.get(moveTarget.id).children.map((item: {id: string}) => item.id),
+        [moveA.id, moveB.id, moveC.id]);
+
     // 有序列表移动首项时保留原起始编号，目标列表同时重新编号。
     list = reset("0. First\n1. Second\n2. Third\n");
     model = api.readListMindmap(list);
@@ -994,7 +1072,11 @@ const browserCases = async (sourceCode: string, css: string, taskSource: string,
     check.deepEqual(model.metadata.relations.map((relation: {id: string}) => relation.id), ["r3"]);
     check.equal(api.deleteListMindmapNode(list, first.id), false);
     const inserted = reset("* New\n").firstElementChild as HTMLElement;
-    check.equal(api.addListMindmapNode(list, first.id, "child", inserted, () => Lute.NewNodeID()), true);
+    check.equal(api.addListMindmapNode(list, first.id, "child", inserted, {createListId: () => Lute.NewNodeID(), shape: "capsule"}), true);
+    model = api.readListMindmap(list);
+    check.deepEqual(model.metadata.nodes[inserted.dataset.nodeId], {shape: "capsule"});
+    check.deepEqual(model.metadata.nodes[first.id], {italic: true});
+    check.deepEqual(model.metadata.relations.map((relation: {id: string}) => relation.id), ["r3"]);
     check.equal(inserted.dataset.subtype, "o");
     check.equal(inserted.dataset.marker, "1.");
 
@@ -1323,6 +1405,7 @@ const browserCases = async (sourceCode: string, css: string, taskSource: string,
     const edits: string[] = [];
     const editTexts: Array<string | undefined> = [];
     const moves: unknown[] = [];
+    const batchMoves: unknown[] = [];
     const additions: unknown[] = [];
     const folds: string[] = [];
     const deletions: string[] = [];
@@ -1358,6 +1441,7 @@ const browserCases = async (sourceCode: string, css: string, taskSource: string,
         isAddChildShortcut: (event: KeyboardEvent) => event.ctrlKey && event.key === "Enter" && event.shiftKey,
         finishEdit: () => finishAllowed,
         onMove: (...args: unknown[]) => moves.push(args),
+        onMoveNodes: (...args: unknown[]) => batchMoves.push(args),
         onAdd: (...args: unknown[]) => additions.push(args),
         onDelete: (id: string) => {
             deletions.push(id);
@@ -1991,6 +2075,24 @@ const browserCases = async (sourceCode: string, css: string, taskSource: string,
     check.equal(nodeElement(beta).dataset.mindmapDrop, "child");
     sendPointer(viewport, "pointerup", targetPoint.x, targetPoint.y);
     check.deepEqual(moves, [[alpha, beta, "child"]]);
+    const alphaChild = model.nodes.get(alpha).children[0].id;
+    view.selectNode(alphaChild);
+    view.selectNode(alpha, true);
+    sendPointer(nodeElement(alpha), "pointerdown", sourcePoint.x, sourcePoint.y);
+    check.deepEqual(new Set(view.getSelectedIds()), new Set([alpha, alphaChild]));
+    sendPointer(viewport, "pointerup", sourcePoint.x, sourcePoint.y);
+    check.deepEqual(view.getSelectedIds(), [alpha], "a click without a drag still selects one node");
+    view.selectNode(alphaChild, true);
+    sendPointer(nodeElement(alpha), "pointerdown", sourcePoint.x, sourcePoint.y);
+    sendPointer(viewport, "pointermove", targetPoint.x, targetPoint.y);
+    check.equal(nodeElement(beta).dataset.mindmapDrop, "child");
+    sendPointer(viewport, "pointerup", targetPoint.x, targetPoint.y);
+    check.equal(batchMoves.length, 1);
+    const [batchIds, batchTarget, placement] = batchMoves[0] as [string[], string, string];
+    check.deepEqual(new Set(batchIds), new Set([alpha, alphaChild]));
+    check.deepEqual([batchTarget, placement], [beta, "child"]);
+    check.equal(moves.length, 1);
+    view.selectNode(alpha);
     check.equal(host.querySelector(".mindmap-view__ghost"), null);
     sendPointer(nodeElement(alpha), "pointerdown", sourcePoint.x, sourcePoint.y);
     sendPointer(viewport, "pointermove", targetPoint.x, targetPoint.y);
@@ -4955,6 +5057,7 @@ const browserCases = async (sourceCode: string, css: string, taskSource: string,
     const operations: {id: string, before: string, after: string}[] = [];
     const taskAPI = new Function("readListMindmap", "canEdit", "Constants", "dayjs", "updateTransaction", "showMessage",
         "getListMindmapTabItem", "getTabTask", "cleanListMindmapHTML", "getListMindmapSiblingIDs", "normalizeListMindmapSummaryMetadata",
+        "updateListMindmapTimestamps",
         taskSource + "; return {setTaskListItemMarker, nextTaskListMarker, nextTaskListStatus, TaskController};")(
         api.readListMindmap, (owner: any) => !owner.disabled && !owner.history && !owner.embedded,
         {CB_GET_HISTORY: "history", ATTRIBUTE_EDITING: "data-editing"},
@@ -4962,7 +5065,7 @@ const browserCases = async (sourceCode: string, css: string, taskSource: string,
         (_owner: unknown, element: HTMLElement, before: string) => operations.push({id: element.dataset.nodeId,
             before, after: api.cleanListMindmapHTML(element.outerHTML)}), () => check.fail("Task update failed"),
         api.getListMindmapTabItem, api.getTabTask, api.cleanListMindmapHTML,
-        api.getListMindmapSiblingIDs, api.normalizeListMindmapSummaryMetadata);
+        api.getListMindmapSiblingIDs, api.normalizeListMindmapSummaryMetadata, api.updateListMindmapTimestamps);
     const owner = {disabled: false, history: false, embedded: false, options: {action: [] as string[]}};
     let finishTask: boolean | Promise<boolean> = true;
     let menus = 0;
@@ -6109,7 +6212,8 @@ test("list mindmap mutations preserve block data in the real DOM and Lute", {
     };
     class ListHint {${fill.getText(hintSource)}}`, {compilerOptions: {target: typescript.ScriptTarget.ES2021}}).outputText;
     const tabsSource = "const {tabsRender, destroyTabsRender, getTabTask, getTabTitle, getTabTitleBlock, revealTabsForTarget} = (() => {" +
-        ["../../../util/escape.ts", "../tabsState.ts", "../tabsDrag.ts", "../tabsAttributes.ts", "../tabsVisibility.ts", "../tabsRender.ts"]
+        ["../../../util/escape.ts", "../../../util/tabHoverSwitch.ts", "../tabsState.ts", "../tabsDrag.ts",
+            "../tabsAttributes.ts", "../tabsVisibility.ts", "../tabsRender.ts"]
             .map(file => compile(path.join(__dirname, file))).join("\n") +
         "return {tabsRender, destroyTabsRender, getTabTask, getTabTitle, getTabTitleBlock, revealTabsForTarget};})();\n";
     const source = tabsSource + compile(path.join(__dirname, "../../wysiwyg/tabsList.ts")) +

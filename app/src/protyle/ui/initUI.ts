@@ -378,8 +378,15 @@ export const setPadding = (protyle: IProtyle) => {
         };
     }
     const padding = getPadding(protyle);
+    const flashcardInlineEditor = protyle.element.parentElement?.matches("[data-flashcard-inline-editor]");
+    if (flashcardInlineEditor) {
+        const style = getComputedStyle(protyle.element);
+        padding.left = parseFloat(style.getPropertyValue("--card-inline-padding-left")) || 0;
+        padding.right = parseFloat(style.getPropertyValue("--card-inline-padding-right")) || 0;
+        padding.top = protyle.options.render.title ? 0 : parseFloat(style.getPropertyValue("--card-inline-padding-top")) || 0;
+    }
     protyle.preview.updatePadding(padding);
-    const responsivePadding = protyle.contentElement.dataset.paddingMode === "responsive";
+    const responsivePadding = !flashcardInlineEditor && protyle.contentElement.dataset.paddingMode === "responsive";
     let paddingLeft = protyle.options.backlinkData ? 24 : padding.left;
     let paddingRight = protyle.options.backlinkData ? 16 : padding.right;
     if (protyle.element.classList.contains("protyle--page-scroll")) {
@@ -423,7 +430,8 @@ export const setPadding = (protyle: IProtyle) => {
             protyle.title.element.style.margin = "";
             protyle.title.element.style.marginTop = "16px";
         } else {
-            protyle.title.element.style.margin = `16px ${paddingRight}px 0 ${paddingLeft}px`;
+            const top = flashcardInlineEditor ? "var(--card-inline-padding-top)" : "16px";
+            protyle.title.element.style.margin = `${top} ${paddingRight}px 0 ${paddingLeft}px`;
         }
     }
     if (protyle.databaseAttributePanel) {

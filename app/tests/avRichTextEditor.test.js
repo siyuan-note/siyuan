@@ -12,6 +12,7 @@ const runCases = async (sources, appDirectory) => {
     let request;
     let candidates;
     let openRangeCell;
+    let checkDesktopLayout = false;
     window.siyuan = {dialogs: [], storage: {}, config: {readonly: false}, menus: {menu: {element: document.createElement("div"), remove() {}}},
         mobile: {size: {portrait: {height1: innerHeight}, landscape: {height1: innerHeight}}},
         zIndex: 0, languages: {empty: "Empty", confirm: "Confirm", key: "Key", text: "Text",
@@ -97,7 +98,10 @@ const runCases = async (sources, appDirectory) => {
             getDocumentTitleDOMFingerprint: content => content},
         "./primaryRich": {getAVPrimaryInitialDOM: value => value.block.content,
             createAVPrimaryEditValue: (content, value) => ({...value, block: {...value.block, content}})},
-        "./richTextEditorPosition": {positionAVRichTextEditor: () => {}},
+        "../../../layout/getTopBarHeight": {getTopBarHeight: () => 0},
+        "./richTextEditorPosition": {positionAVRichTextEditor: (...args) => {
+            if (checkDesktopLayout) load("./richTextEditorPositionActual").positionAVRichTextEditor(...args);
+        }},
         "./richTextEditorLute": {createAVRichTextEditorLute: () => ({}), configureAVRichTextEditorLute() {}},
         "./virtualScroll": {getAVData: element => dataByElement.get(element),
             ensureAVTableAdjacentRow: row => row.nextElementSibling, ensureAVTableRow() {}, resetAVRowSelect() {}},
@@ -115,7 +119,13 @@ const runCases = async (sources, appDirectory) => {
                 const input = document.createElement("div");
                 input.contentEditable = "true";
                 input.textContent = options.initialPlainText ?? options.initialBlockHTML;
-                host.append(input);
+                if (checkDesktopLayout) {
+                    host.innerHTML = '<div class="protyle"><div class="protyle-content"></div></div>';
+                    input.className = "protyle-wysiwyg";
+                    host.querySelector(".protyle-content").append(input);
+                } else {
+                    host.append(input);
+                }
                 fragment = {
                     input,
                     wysiwyg: input,
@@ -179,6 +189,9 @@ const runCases = async (sources, appDirectory) => {
         const nodeElement = owner.firstElementChild;
         nodeElement.dataset.nodeId = "carrier-block";
         const anchorElement = nodeElement.querySelector("[data-col-id]");
+        if (checkDesktopLayout) {
+            anchorElement.style.cssText = "position:fixed;right:16px;bottom:20px;width:150px;height:28px";
+        }
         const value = {id: "value", keyID: "text", blockID: "row", ...(primary ?
             {type: "block", isDetached: true, block: {content: "Initial"}} : {type: "text", text: {content: "Initial"}})};
         const column = {id: "text", type: value.type};
@@ -199,6 +212,37 @@ const runCases = async (sources, appDirectory) => {
         }
         return {owner, protyle, nodeElement, anchorElement, value, stableCells, saves, data, closed: () => closed};
     };
+    checkDesktopLayout = true;
+    for (const primary of [false, true]) {
+        const state = createOwner(false, "box", undefined, primary);
+        const panel = mask().querySelector(".av__richtext-editor");
+        panel.style.setProperty("--b3-font-size-editor", primary ? "28px" : "16px");
+        await settle();
+        const compact = panel.getBoundingClientRect();
+        const cell = state.anchorElement.getBoundingClientRect();
+        assert.equal(compact.width, 240, JSON.stringify({viewport: innerWidth, cell, panel: compact, style: panel.style.cssText}));
+        assert.ok(compact.height < 90 && compact.height > 20, JSON.stringify(compact));
+        assert.ok(compact.top <= cell.top && compact.bottom > cell.top);
+        assert.ok(compact.right <= innerWidth - 8);
+
+        fragment.input.innerHTML = Array.from({length: 40}, (_, index) => `<div>Line ${index + 1}</div>`).join("");
+        await settle();
+        const expanded = panel.getBoundingClientRect();
+        const scroller = panel.querySelector(".protyle-content");
+        assert.ok(expanded.height > compact.height);
+        assert.equal(expanded.bottom, innerHeight - 8);
+        assert.ok(scroller.scrollHeight > scroller.clientHeight);
+        scroller.scrollTop = scroller.scrollHeight;
+        assert.ok(scroller.scrollTop > 0);
+
+        fragment.input.textContent = "Short again";
+        await settle();
+        assert.equal(panel.getBoundingClientRect().height, compact.height);
+        mask().dispatchEvent(new MouseEvent("mousedown", {bubbles: true}));
+        await settle();
+        assert.equal(state.closed(), 1);
+    }
+    checkDesktopLayout = false;
     {
         const state = createOwner(false, "box", undefined, true);
         state.data.view.rows[0].cells = [{value: {...state.value, block: {...state.value.block, id: "legacy"}}}];
@@ -490,6 +534,7 @@ const checkMobileSafeArea = async (safeTop, width, height) => {
             Object.assign(event, {touches: [point], changedTouches: [point]});
             grip.dispatchEvent(event);
         }
+        await Promise.all(panel.getAnimations().map(animation => animation.finished));
         const confirm = dialog.element.querySelector(".b3-button");
         const rect = panel.getBoundingClientRect();
         const label = `${frontend}/${platform}, safe area ${safeTop}px, viewport ${innerWidth}x${innerHeight}`;
@@ -522,6 +567,10 @@ const runElectron = async () => {
         const sources = Object.fromEntries(["richTextEditor", "continuousInput", "keydown", "rangeSelect", "viewType", "editorSession", "selectionState", "capabilities", "capabilities.generated"].map(name => ["./" + name,
             ts.transpileModule(readFileSync(path.join(__dirname, `../src/protyle/render/av/${name}.ts`), "utf8"),
                 {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020}}).outputText]));
+        for (const [key, file] of [["./richTextEditorPositionActual", "richTextEditorPosition"], ["./cellPanelPosition", "cellPanelPosition"]]) {
+            sources[key] = ts.transpileModule(readFileSync(path.join(__dirname, `../src/protyle/render/av/${file}.ts`), "utf8"),
+                {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020}}).outputText;
+        }
         const hintSource = ts.createSourceFile("extend.ts", readFileSync(path.join(__dirname,
             "../src/protyle/hint/extend.ts"), "utf8"), ts.ScriptTarget.Latest, true);
         const searchRefSource = readFileSync(path.join(__dirname, "../src/protyle/hint/searchRef.ts"), "utf8")
@@ -533,8 +582,11 @@ const runElectron = async () => {
         await win.webContents.insertCSS(require("sass").compile(path.join(__dirname, "../src/assets/scss/mobile.scss"),
             {logger: {warn() {}}}).css);
         await win.webContents.insertCSS(".mobile-bottom-sheet-dialog .mobile-bottom-sheet {transition:none}");
-        await win.webContents.executeJavaScript(`(${runCases.toString()})(${JSON.stringify(sources)}, ${JSON.stringify(path.join(__dirname, ".."))})`);
         win.webContents.debugger.attach("1.3");
+        await win.webContents.debugger.sendCommand("Emulation.setDeviceMetricsOverride", {
+            width: 680, height: 600, deviceScaleFactor: 1, mobile: false,
+        });
+        await win.webContents.executeJavaScript(`(${runCases.toString()})(${JSON.stringify(sources)}, ${JSON.stringify(path.join(__dirname, ".."))})`);
         for (const safeTop of [0, 24, 48]) {
             await win.webContents.debugger.sendCommand("Emulation.setSafeAreaInsetsOverride", {
                 insets: {top: safeTop, right: 0, bottom: 0, left: 0},
@@ -552,7 +604,7 @@ const runElectron = async () => {
             }
         }
         win.webContents.debugger.detach();
-        console.log("AV rich text editor lifecycle, continuous input and safe-area cases passed");
+        console.log("AV rich text editor layout, lifecycle, continuous input and safe-area cases passed");
     } catch (error) {
         console.error(error);
         exitCode = 1;
@@ -568,7 +620,7 @@ if (process.versions.electron && process.type === "browser") {
         require("electron").app.exit(1);
     });
 } else {
-    require("node:test").it("preserves database text editor lifecycle, continuous input and mobile safe-area coverage", {
+    require("node:test").it("covers compact database text editor layout, continuous input and mobile safe areas", {
         skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
         timeout: 65000,
     }, async () => {
@@ -578,7 +630,7 @@ if (process.versions.electron && process.type === "browser") {
         try {
             const {stdout} = await require("node:util").promisify(require("node:child_process").execFile)(
                 require("electron"), [__filename, profile], {env, windowsHide: true, timeout: 60000});
-            assert.match(stdout, /AV rich text editor lifecycle, continuous input and safe-area cases passed/);
+            assert.match(stdout, /AV rich text editor layout, lifecycle, continuous input and safe-area cases passed/);
         } finally {
             assert.equal(path.dirname(path.resolve(profile)), path.resolve(os.tmpdir()));
             assert.ok(path.basename(profile).startsWith("siyuan-av-rich-editor-"));

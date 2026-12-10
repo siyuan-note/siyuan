@@ -6,7 +6,7 @@
 		"id": "20200924100744-br924ar",
 		"title": "Assets",
 		"type": "doc",
-		"updated": "20261122235513"
+		"updated": "20261205113603"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210503095708-2g6bgl4",
-				"updated": "20261016111305"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -52,56 +52,6 @@
 			]
 		},
 		{
-			"ID": "20260820101320-r6m4aop",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260820101320-r6m4aop",
-				"updated": "20260820133158"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "On the desktop, you can configure click, Ctrl+click / ⌘click, Alt+click, and Shift+click resource opening behavior in "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Editor"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Behavior"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Resource opening"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
 			"ID": "20261016111305-wsz5ty2",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -132,12 +82,26 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201210194734-v2rmiaq",
-				"updated": "20261106023628"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Insert picture or file"
+				}
+			]
+		},
+		{
+			"ID": "20261128144007-23h1fdf",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128144007-23h1fdf",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Start by adding one image to a note: insert or drag the image into editable content and choose to copy it as an asset. Open its preview to check the content. This keeps a copy inside the workspace; the paste methods and platform limits are listed below."
 				}
 			]
 		},
@@ -286,6 +250,70 @@
 			]
 		},
 		{
+			"ID": "20261128144007-cevkdho",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128144007-cevkdho",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A file:// absolute-path link points to the original file without copying it into the workspace. Moving or deleting that file, or using a device without the same path, may break the link. Copy a file as an asset when you want to keep it with your notes."
+				}
+			]
+		},
+		{
+			"ID": "20261130150444-8eb268e",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261130150444-8eb268e",
+				"updated": "20261205113603"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On desktop, SiYuan shows the full path and asks for confirmation before opening a file or folder with the default application. Under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Editor"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Behavior"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Confirm before opening local files with the default application"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " choose the option to confirm only high-risk or unrecognized files if you want recognized plain text, Markdown, JSON and JSON Lines, C/C++, Go, Rust, Java, C#, Office, PDF, image, audio, video, and subtitle files to open immediately. Recognized Office 97–2003 files with the .doc, .xls, and .ppt extensions can also open immediately. Zero-byte files with one of the extensions allowed by this option also open immediately. Markdown with HTML markup still requires confirmation. File links to network shares are blocked."
+				}
+			]
+		},
+		{
 			"ID": "20220824172815-6f3pj5z",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -379,148 +407,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "When inserting an existing asset, keywords also match image titles, tooltip text, and existing OCR text. The same image may have different titles or tooltip text in different documents; any matching reference can locate the asset. Encrypted notebook assets are excluded from this global search."
-				}
-			]
-		},
-		{
-			"ID": "20260930092043-7z9onxu",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260930092043-7z9onxu",
-				"updated": "20261016013311"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Enable "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Editor"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Images"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Show image file names"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to show file names above local images, without the asset path or generated ID and with the extension preserved. Click a name to open the rename dialog. Confirming the new name updates all links that reference the asset; canceling leaves the name unchanged. Read-only views and encrypted notebooks do not support renaming from the image name."
-				}
-			]
-		},
-		{
-			"ID": "20260930092955-wsw0tvh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260930092955-wsw0tvh",
-				"updated": "20261016013311"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Enable "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Editor"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Images"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Show image tooltip text"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to display the image description below its title. Hovering over an image shows both its title and tooltip text even when this option is off. The description remains the image's existing alternative text and can be searched when inserting assets."
-				}
-			]
-		},
-		{
-			"ID": "20260930093600-gqubib2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260930093600-gqubib2",
-				"updated": "20260930093600"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Hover over an image to see its file name, format, loaded original dimensions, title, and tooltip text, even if it has no title. Local workspace images also show file size when available. File size is omitted for remote and encrypted notebook images."
-				}
-			]
-		},
-		{
-			"ID": "20261120223328-87b0828",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261120223328-87b0828",
-				"updated": "20261120223328"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "On mobile, pinch with two fingers to zoom. Double-tap the image to zoom to twice its initial size. Double-tap again to restore the initial view. Use the bottom toolbar to rotate the image or reset the view. When there are multiple images, use the previous and next buttons in the toolbar to switch between them."
-				}
-			]
-		},
-		{
-			"ID": "20261105133656-ez7ztx2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261105133656-ez7ztx2",
-				"updated": "20261106023628"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In the image preview for a document or database, select Copy image URL in the bottom toolbar to copy the current image address. Copied appears after a successful copy. If copying fails, a clipboard error message appears instead. Local assets keep their assets/... path so you can search for them in documents and databases."
 				}
 			]
 		},
@@ -833,7 +719,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210115224203-q8bj2gd",
-				"updated": "20261112034624"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -843,6 +729,20 @@
 				{
 					"Type": "NodeText",
 					"Data": "Cleanup unreferenced assets"
+				}
+			]
+		},
+		{
+			"ID": "20261128144007-gheovc6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128144007-gheovc6",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Before cleaning up, keep a usable backup and check that the listed files are no longer needed. “Unreferenced” does not mean “unused”: plugins or other tools may still use these files. Exclude them using the rules below first. This section links to recovery after accidental deletion; recovery is not a reason to skip these checks."
 				}
 			]
 		},
@@ -2349,7 +2249,237 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to choose Upload, Link, Assets, Built-in, or Random. The cover is saved only after you select an image, confirm a link, or choose Random. Closing the menu or canceling a picker leaves the document unchanged and does not import an image. To reuse an existing image without uploading it again, choose Assets. Random imports a randomly selected built-in image; you can also use Random in the cover toolbar to replace an existing cover. Images may repeat. If the built-in image list is unavailable, Random uses a CSS pattern."
+					"Data": " to choose Upload, Link, Assets, Built-in, or Random. The cover is saved only after you select an image, confirm a link, or choose Random. Closing the menu or canceling a picker leaves the document unchanged and does not import an image. To reuse an existing image without uploading it again, choose Assets. On desktop, you can also drag an image from the workspace’s global assets folder or one of its subfolders onto the cover area of a document in an unencrypted notebook. Random imports a randomly selected built-in image; you can also use Random in the cover toolbar to replace an existing cover. Images may repeat. If the built-in image list is unavailable, Random uses a CSS pattern."
+				}
+			]
+		},
+		{
+			"ID": "20261128144007-tel7de6",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128144007-tel7de6",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Reference: image display, preview and opening options"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20260820101320-r6m4aop",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260820101320-r6m4aop",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On the desktop, you can configure click, Ctrl+click / ⌘click, Alt+click, and Shift+click resource opening behavior in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Editor"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Behavior"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Resource opening"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20260930092043-7z9onxu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260930092043-7z9onxu",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Enable "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Editor"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Images"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Show image file names"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to show file names above local images, without the asset path or generated ID and with the extension preserved. Click a name to open the rename dialog. Confirming the new name updates all links that reference the asset; canceling leaves the name unchanged. Read-only views and encrypted notebooks do not support renaming from the image name."
+				}
+			]
+		},
+		{
+			"ID": "20261128134618-gq4rm3a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128134618-gq4rm3a",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To place image titles above images, turn on "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Show image titles above images"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the same group. While image file names are enabled, titles stay below images."
+				}
+			]
+		},
+		{
+			"ID": "20260930092955-wsw0tvh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260930092955-wsw0tvh",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Enable "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Editor"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Images"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Show image tooltip text"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to display the image description below its title. Hovering over an image shows both its title and tooltip text even when this option is off. The description remains the image's existing alternative text and can be searched when inserting assets."
+				}
+			]
+		},
+		{
+			"ID": "20260930093600-gqubib2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260930093600-gqubib2",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Hover over an image to see its file name, format, loaded original dimensions, title, and tooltip text, even if it has no title. Local workspace images also show file size when available. File size is omitted for remote and encrypted notebook images."
+				}
+			]
+		},
+		{
+			"ID": "20261120223328-87b0828",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261120223328-87b0828",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On mobile, pinch with two fingers to zoom. Double-tap the image to zoom to twice its initial size. Double-tap again to restore the initial view. Use the bottom toolbar to rotate the image or reset the view. When there are multiple images, use the previous and next buttons in the toolbar to switch between them."
+				}
+			]
+		},
+		{
+			"ID": "20261105133656-ez7ztx2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261105133656-ez7ztx2",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In the image preview for a document or database, select Copy image URL in the bottom toolbar to copy the current image address. Copied appears after a successful copy. If copying fails, a clipboard error message appears instead. Local assets keep their assets/... path so you can search for them in documents and databases."
 				}
 			]
 		}

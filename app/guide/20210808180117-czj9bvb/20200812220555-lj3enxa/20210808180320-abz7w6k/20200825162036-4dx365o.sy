@@ -8,9 +8,77 @@
 		"title": "排版元素",
 		"title-img": "background-color: hsl(2, 57%, 40%);background-image: repeating-linear-gradient(transparent, transparent 50px, rgba(0,0,0,.4) 50px, rgba(0,0,0,.4) 53px, transparent 53px, transparent 63px, rgba(0,0,0,.4) 63px, rgba(0,0,0,.4) 66px, transparent 66px, transparent 116px, rgba(0,0,0,.5) 116px, rgba(0,0,0,.5) 166px, rgba(255,255,255,.2) 166px, rgba(255,255,255,.2) 169px, rgba(0,0,0,.5) 169px, rgba(0,0,0,.5) 179px, rgba(255,255,255,.2) 179px, rgba(255,255,255,.2) 182px, rgba(0,0,0,.5) 182px, rgba(0,0,0,.5) 232px, transparent 232px),repeating-linear-gradient(270deg, transparent, transparent 50px, rgba(0,0,0,.4) 50px, rgba(0,0,0,.4) 53px, transparent 53px, transparent 63px, rgba(0,0,0,.4) 63px, rgba(0,0,0,.4) 66px, transparent 66px, transparent 116px, rgba(0,0,0,.5) 116px, rgba(0,0,0,.5) 166px, rgba(255,255,255,.2) 166px, rgba(255,255,255,.2) 169px, rgba(0,0,0,.5) 169px, rgba(0,0,0,.5) 179px, rgba(255,255,255,.2) 179px, rgba(255,255,255,.2) 182px, rgba(0,0,0,.5) 182px, rgba(0,0,0,.5) 232px, transparent 232px),repeating-linear-gradient(125deg, transparent, transparent 2px, rgba(0,0,0,.2) 2px, rgba(0,0,0,.2) 3px, transparent 3px, transparent 5px, rgba(0,0,0,.2) 5px);",
 		"type": "doc",
-		"updated": "20261111233241"
+		"updated": "20261203221303"
 	},
 	"Children": [
+		{
+			"ID": "20261128155719-br6zkv6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128155719-br6zkv6",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "这里可以看到同一篇笔记里不同排版的实际效果。点击下方链接查看文字格式、表格或思维导图，也可以到章末查看用代码绘制图表的示例。"
+				}
+			]
+		},
+		{
+			"ID": "20261128155719-jm0idzq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128155719-jm0idzq",
+				"updated": "20261128155719"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "直接前往： "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210604182832-nm3hapx",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "行级元素"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210104091228-1bq55o9",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "表格"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210104091228-wdpx6ev",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "思维导图：常用操作与参考"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128155719-kpr7y19",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "参考：程序化图表与乐谱"
+				}
+			]
+		},
 		{
 			"ID": "20210604182832-nm3hapx",
 			"Type": "NodeHeading",
@@ -23,6 +91,20 @@
 				{
 					"Type": "NodeText",
 					"Data": "行级元素"
+				}
+			]
+		},
+		{
+			"ID": "20261208111929-av4fds2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261208111929-av4fds2",
+				"updated": "20261208111929"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在移动端界面，长按文字后可以拖动选区手柄调整范围，再用键盘上方的工具栏设置加粗、斜体等格式。"
 				}
 			]
 		},
@@ -852,7 +934,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 加字母触发表情字符搜索 😄 😆 😵 😭 😰 😅  😢 😤 😍 😌👍 👎 💯 👏 🔔 🎁 ❓ 💣 ❤️ ☕️ 🌀 🙇 💋 🙏 💢"
+									"Data": " 加字母触发表情字符搜索，用上下方向键在相邻行之间移动 😄 😆 😵 😭 😰 😅  😢 😤 😍 😌👍 👎 💯 👏 🔔 🎁 ❓ 💣 ❤️ ☕️ 🌀 🙇 💋 🙏 💢"
 								}
 							]
 						}
@@ -2065,17 +2147,1333 @@
 			]
 		},
 		{
+			"ID": "20210604182634-xswb2hw",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20210604182634-xswb2hw",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "引述块"
+				}
+			]
+		},
+		{
+			"ID": "20210604223030-6gapuyv",
+			"Type": "NodeBlockquote",
+			"Properties": {
+				"id": "20210604223030-6gapuyv",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeBlockquoteMarker",
+					"Data": ">"
+				},
+				{
+					"ID": "20210604223031-yogw7qh",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20210604223031-yogw7qh",
+						"updated": "20261201155052"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "把摘录的原话放在引述块里，可以让它和自己的笔记一眼区分开。要链接到笔记中已有的一段话，可使用"
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20200813013559-sgbzl5k",
+							"TextMarkBlockRefSubtype": "d",
+							"TextMarkTextContent": "引用内容块"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "。"
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20251209210844-rap5wy6",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20251209210844-rap5wy6",
+				"updated": "20251211094029"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "提示块"
+				}
+			]
+		},
+		{
+			"ID": "20261206103200-k4r6t8a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206103200-k4r6t8a",
+				"updated": "20261206103200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在提示块末尾的空段落中按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，可在提示块下方继续输入。"
+				}
+			]
+		},
+		{
+			"ID": "20251211093951-xtkv05z",
+			"Type": "NodeCallout",
+			"Properties": {
+				"id": "20251211093951-xtkv05z",
+				"updated": "20251211094016"
+			},
+			"CalloutType": "NOTE",
+			"CalloutTitle": "Note",
+			"CalloutIcon": "✏️",
+			"Children": [
+				{
+					"ID": "20251211093951-ywyj5yp",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20251211093951-ywyj5yp",
+						"updated": "20251211094016"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "突出显示即使快速浏览也应注意的信息。"
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20251211093951-olg8lvt",
+			"Type": "NodeCallout",
+			"Properties": {
+				"id": "20251211093951-olg8lvt",
+				"updated": "20251211094019"
+			},
+			"CalloutType": "TIP",
+			"CalloutTitle": "Tip",
+			"CalloutIcon": "💡",
+			"Children": [
+				{
+					"ID": "20251211093951-nny14nk",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20251211093951-nny14nk",
+						"updated": "20251211094019"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "可选信息，有助于更顺利地完成任务。"
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20251211093951-k74y9ge",
+			"Type": "NodeCallout",
+			"Properties": {
+				"id": "20251211093951-k74y9ge",
+				"updated": "20251211094024"
+			},
+			"CalloutType": "IMPORTANT",
+			"CalloutTitle": "Important",
+			"CalloutIcon": "❗",
+			"Children": [
+				{
+					"ID": "20251211093951-8rjh25b",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20251211093951-8rjh25b",
+						"updated": "20251211094024"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "成功完成任务所必需的关键信息。"
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20251211093951-580y2vk",
+			"Type": "NodeCallout",
+			"Properties": {
+				"id": "20251211093951-580y2vk",
+				"updated": "20251211094029"
+			},
+			"CalloutType": "WARNING",
+			"CalloutTitle": "Warning",
+			"CalloutIcon": "⚠️",
+			"Children": [
+				{
+					"ID": "20251211093951-l5o9hoe",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20251211093951-l5o9hoe",
+						"updated": "20251211094029"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "由于存在潜在风险，此重要内容需要立即关注。"
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20251211093951-fe1g5ac",
+			"Type": "NodeCallout",
+			"Properties": {
+				"id": "20251211093951-fe1g5ac",
+				"updated": "20251211093951"
+			},
+			"CalloutType": "CAUTION",
+			"CalloutTitle": "Caution",
+			"CalloutIcon": "🚨",
+			"Children": [
+				{
+					"ID": "20251211093951-ppbnywx",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20251211093951-ppbnywx",
+						"updated": "20251211093951"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "某项操作可能带来的负面后果。"
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20260905124213-nhaajjp",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20260905124213-nhaajjp",
+				"updated": "20261003234156"
+			},
+			"HeadingLevel": 2,
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "页签块"
+				}
+			]
+		},
+		{
+			"ID": "20260905124213-ovvyyj9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260905124213-ovvyyj9",
+				"updated": "20260905124213"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "输入 / 并选择页签块，可以创建包含两个页签的容器。单击标题切换页签，双击或使用页签菜单编辑标题。标题支持与提示块相同的行级格式，正文支持嵌套页签块。"
+				}
+			]
+		},
+		{
+			"ID": "20260905124213-tobqr1m",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260905124213-tobqr1m",
+				"updated": "20260905124213"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "使用页签右侧的菜单新增、复制、删除或排序页签，切换顶部或左侧布局。选中的页签和布局随文档保存、同步；锁定编辑的文档会在本地工作空间记住最后查看的页签，不修改文档默认页签；发布页面、内核只读模式及加密笔记本仅在当前会话中记住。取消页签布局会按顺序保留所有标题与正文。"
+				}
+			]
+		},
+		{
+			"ID": "20261003234156-yiv6tou",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261003234156-yiv6tou",
+				"updated": "20261003234156"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在页签项菜单中选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "聚焦"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，只显示该项及其标题，反向链接也限定到该项；是否包含子块沿用现有设置。选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "退出聚焦"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 后恢复完整页签组，聚焦项内部的嵌套页签仍可正常切换。"
+				}
+			]
+		},
+		{
+			"ID": "20260905124213-wgaiosf",
+			"Type": "NodeTabs",
+			"Properties": {
+				"id": "20260905124213-wgaiosf",
+				"updated": "20260905124213",
+				"tabs-active-id": "20260905124213-7tik16n",
+				"tabs-position": "top"
+			},
+			"Children": [
+				{
+					"ID": "20260905124213-7tik16n",
+					"Type": "NodeTabItem",
+					"Properties": {
+						"id": "20260905124213-7tik16n",
+						"updated": "20260905124213"
+					},
+					"TabItemTitle": "方案一",
+					"Children": [
+						{
+							"ID": "20260905124213-6b4cs8h",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260905124213-6b4cs8h",
+								"updated": "20260905124213"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "这是第一个页签的正文。"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260905124213-920yhc9",
+					"Type": "NodeTabItem",
+					"Properties": {
+						"id": "20260905124213-920yhc9",
+						"updated": "20260905124213"
+					},
+					"TabItemTitle": "方案二",
+					"Children": [
+						{
+							"ID": "20260905124213-pwnu7na",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260905124213-pwnu7na",
+								"updated": "20260905124213"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "这是第二个页签的正文。"
+								}
+							]
+						},
+						{
+							"ID": "20260905124213-pb5hwmu",
+							"Type": "NodeTabs",
+							"Properties": {
+								"id": "20260905124213-pb5hwmu",
+								"updated": "20260905124213",
+								"tabs-active-id": "20260905124213-niwfnt8",
+								"tabs-position": "left"
+							},
+							"Children": [
+								{
+									"ID": "20260905124213-niwfnt8",
+									"Type": "NodeTabItem",
+									"Properties": {
+										"id": "20260905124213-niwfnt8",
+										"updated": "20260905124213"
+									},
+									"TabItemTitle": "嵌套页签",
+									"Children": [
+										{
+											"ID": "20260905124213-gjvv9b7",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260905124213-gjvv9b7",
+												"updated": "20260905124213"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "这是第一个页签的正文。"
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20210104091228-r7b56f9",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20210104091228-r7b56f9",
+				"updated": "20210415200520"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "代码块"
+				}
+			]
+		},
+		{
+			"ID": "20210104091228-zbx0a7k",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20210104091228-zbx0a7k",
+				"updated": "20210104091228"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果在 ``` 后面跟随语言名称，可以有语法高亮的效果哦，比如："
+				}
+			]
+		},
+		{
+			"ID": "20210104091228-qagtclt",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20210104091228-qagtclt",
+				"updated": "20210415200529"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "演示 Go 代码高亮"
+				}
+			]
+		},
+		{
+			"ID": "20210104091228-mwb2x54",
+			"Type": "NodeCodeBlock",
+			"IsFencedCodeBlock": true,
+			"Properties": {
+				"id": "20210104091228-mwb2x54",
+				"updated": "20210104091228"
+			},
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```"
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker",
+					"CodeBlockInfo": "Z28="
+				},
+				{
+					"ID": "20220307091943-kkk3y91",
+					"Type": "NodeCodeBlockCode",
+					"Data": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(\"Hello, 世界\")\n}\n",
+					"Properties": {
+						"id": "20220307091943-kkk3y91"
+					}
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```"
+				}
+			]
+		},
+		{
+			"ID": "20210104091228-cwrynj4",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20210104091228-cwrynj4",
+				"updated": "20260809232000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "演示 Java 高亮"
+				}
+			]
+		},
+		{
+			"ID": "20210104091228-68vvd95",
+			"Type": "NodeCodeBlock",
+			"IsFencedCodeBlock": true,
+			"Properties": {
+				"id": "20210104091228-68vvd95",
+				"updated": "20210104091228"
+			},
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```"
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker",
+					"CodeBlockInfo": "amF2YQ=="
+				},
+				{
+					"ID": "20220307091943-urze16n",
+					"Type": "NodeCodeBlockCode",
+					"Data": "public class HelloWorld {\n\n    public static void main(String[] args) {\n        System.out.println(\"Hello World!\");\n    }\n\n}\n",
+					"Properties": {
+						"id": "20220307091943-urze16n"
+					}
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```"
+				}
+			]
+		},
+		{
+			"ID": "20210104091228-zphf09i",
+			"Type": "NodeBlockquote",
+			"Properties": {
+				"id": "20210104091228-zphf09i",
+				"updated": "20260616221353"
+			},
+			"Children": [
+				{
+					"Type": "NodeBlockquoteMarker",
+					"Data": ">"
+				},
+				{
+					"ID": "20210104091228-rdwfiml",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20210104091228-rdwfiml",
+						"updated": "20210104091228"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "Tip: 语言名称支持下面这些： "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "code",
+							"TextMarkTextContent": "ruby"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "​, "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "code",
+							"TextMarkTextContent": "python"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "​, "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "code",
+							"TextMarkTextContent": "js"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "​, "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "code",
+							"TextMarkTextContent": "html"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "​, "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "code",
+							"TextMarkTextContent": "erb"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "​, "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "code",
+							"TextMarkTextContent": "css"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "​, "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "code",
+							"TextMarkTextContent": "coffee"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "​, "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "code",
+							"TextMarkTextContent": "bash"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "​, "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "code",
+							"TextMarkTextContent": "json"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "​, "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "code",
+							"TextMarkTextContent": "yml"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "​, "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "code",
+							"TextMarkTextContent": "xml"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "​ ..."
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20260616221353-d3vta43",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260616221353-d3vta43",
+				"updated": "20260809232000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "另外，代码块语言还支持 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan-template"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​ 和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "template"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​，两者等价。使用后会启用"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20201204181006-7bkppue",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "思源模板"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "语法的高亮显示；导出为模板时，该代码块不会以代码块形式导出，而是转为普通段落文本。"
+				}
+			]
+		},
+		{
+			"ID": "20210104091228-1bq55o9",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20210104091228-1bq55o9",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "表格"
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-nmvqtuf",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201183337-nmvqtuf",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "只想在会议纪要里列出任务和负责人，可以用下面的普通表格。如果以后要按负责人筛选、按状态分组，或把同一批任务放到看板上，请用"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128140431-xmuv1jz",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "数据库"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-yepbykm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201172039-yepbykm",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "要记下会后分工，可以把行动项放在第一列、负责人放在第二列。在自己的会议笔记中输入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "表格"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，照下面的例子填两列。下次换人时，只需修改对应的姓名。"
+				}
+			]
+		},
+		{
+			"ID": "20210104091228-eem86ni",
+			"Type": "NodeTable",
+			"TableAligns": [
+				0,
+				0
+			],
+			"Properties": {
+				"id": "20210104091228-eem86ni",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "行动项"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "负责人"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "核对会议决定"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "小林"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "更新项目计划"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "小陈"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "发送会议纪要"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "小周"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-djsyel1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201172039-djsyel1",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128153026-cosvme9",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "编辑表格"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " · "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20201227133317-xpgtzbg",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "表格快捷键"
+				}
+			]
+		},
+		{
+			"ID": "20220312004459-gdhy5je",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20220312004459-gdhy5je",
+				"updated": "20220312004516"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "HTML 块"
+				}
+			]
+		},
+		{
+			"ID": "20220312004517-f6i1k8m",
+			"Type": "NodeHTMLBlock",
+			"Data": "<div>\n<ruby>\n你<rt>nǐ</rt>\n　好<rt>　hǎo</rt>\n　世<rt>　shì</rt>\n　界<rt>　jiè</rt>\n</ruby><br>\nHello World\n</div>",
+			"Properties": {
+				"id": "20220312004517-f6i1k8m",
+				"updated": "20240427230559"
+			}
+		},
+		{
+			"ID": "20220312122055-qsltja9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20220312122055-qsltja9",
+				"updated": "20240427230913"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "更多细节请参考 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240427230507-yeaxqbs",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "HTML 块注意"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20210604183516-4v5xvue",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20210604183516-4v5xvue",
+				"updated": "20210604183745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "分隔线"
+				}
+			]
+		},
+		{
+			"ID": "20210604222430-tctcbzh",
+			"Type": "NodeThematicBreak",
+			"Properties": {
+				"id": "20210604222430-tctcbzh",
+				"updated": "20210604222430"
+			}
+		},
+		{
+			"ID": "20210104091228-l7g1s3j",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20210104091228-l7g1s3j",
+				"updated": "20210415200550"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "数学公式"
+				}
+			]
+		},
+		{
+			"ID": "20261027172226-hjw2q5p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261027172226-hjw2q5p",
+				"updated": "20261027172226"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "粘贴或导入 Markdown 时，思源默认将 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "\\(...\\)"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 识别为行级公式，将独占段落的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "\\[...\\]"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 识别为块级公式。粘贴的 HTML 内容也支持识别。代码内容保持原样，Markdown 导出继续使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "$"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "$$"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261027172226-9d52x34",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261027172226-9d52x34",
+				"updated": "20261027172226"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "可在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "编辑器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "行为"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中关闭“粘贴和导入时兼容 LaTeX 公式分隔符”。关闭后仅影响后续粘贴和导入，已经转换的公式保持不变。"
+				}
+			]
+		},
+		{
+			"ID": "20210104091228-9ok9gv4",
+			"Type": "NodeMathBlock",
+			"Properties": {
+				"id": "20210104091228-9ok9gv4"
+			},
+			"Children": [
+				{
+					"Type": "NodeMathBlockOpenMarker"
+				},
+				{
+					"ID": "20220307091943-xh5wtqf",
+					"Type": "NodeMathBlockContent",
+					"Data": "\\frac{1}{\n  \\Bigl(\\sqrt{\\phi \\sqrt{5}}-\\phi\\Bigr) e^{\n  \\frac{2\\pi}{5}}} = 1+\\frac{e^{-2\\pi}} {1+\\frac{e^{-4\\pi}} {\n    1+\\frac{e^{-6\\pi}}\n    {1+\\frac{e^{-8\\pi}}{1+\\cdots}}\n  }\n}",
+					"Properties": {
+						"id": "20220307091943-xh5wtqf"
+					}
+				},
+				{
+					"Type": "NodeMathBlockCloseMarker"
+				}
+			]
+		},
+		{
+			"ID": "20210604183551-ob6f6wk",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20210604183551-ob6f6wk",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "IFrame"
+				}
+			]
+		},
+		{
+			"ID": "20220908200902-6rqv2wt",
+			"Type": "NodeIFrame",
+			"Data": "<iframe src=\"https://player.bilibili.com/player.html?bvid=BV1ov41187qM&amp;page=1&amp;high_quality=1&amp;as_wide=1&amp;allowfullscreen=true&amp;aid=247401039&amp;cid=319662466&amp;autoplay=0\" data-src=\"//player.bilibili.com/player.html?aid=247401039&amp;bvid=BV1ov41187qM&amp;cid=319662466&amp;page=1\" scrolling=\"no\" border=\"0\" frameborder=\"no\" framespacing=\"0\" allowfullscreen=\"true\" style=\"width: 981px; height: 440px;\" sandbox=\"allow-top-navigation-by-user-activation allow-same-origin allow-forms allow-scripts allow-popups\"></iframe>",
+			"Properties": {
+				"id": "20220908200902-6rqv2wt",
+				"updated": "20220908200902"
+			}
+		},
+		{
+			"ID": "20261002002136-ke75879",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002002136-ke75879",
+				"updated": "20261128155719"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "拖动右边、下边或右下角的手柄，分别调整宽度、高度或两者；触屏可直接拖动。只调整一个方向时，另一个尺寸保持不变。"
+				}
+			]
+		},
+		{
+			"ID": "20210608113637-i04ffr2",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20210608113637-i04ffr2",
+				"updated": "20210608120716"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "视频"
+				}
+			]
+		},
+		{
+			"ID": "20210608113914-zvtw5kj",
+			"Type": "NodeVideo",
+			"Data": "<video controls=\"controls\" src=\"assets/formatting_elements-20210607225733-o1keasx.mp4\" style=\"width: 640px; height: 327px;\"></video>",
+			"Properties": {
+				"id": "20210608113914-zvtw5kj",
+				"updated": "20210608113914"
+			}
+		},
+		{
+			"ID": "20261109120000-7763dd5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261109120000-7763dd5",
+				"updated": "20261109120000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "拖动视频右侧、下方或右下角的把手可等比例调整大小，也支持触摸拖动。把手位于画面外，不遮挡原生播放控件。"
+				}
+			]
+		},
+		{
+			"ID": "20210608113645-k19wsmr",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20210608113645-k19wsmr",
+				"updated": "20210608113650"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "音频"
+				}
+			]
+		},
+		{
+			"ID": "20210608113713-wm8271x",
+			"Type": "NodeAudio",
+			"Data": "<audio controls=\"controls\" src=\"assets/record1623120470117-20210608104750-2thv5m5.wav\"></audio>",
+			"Properties": {
+				"id": "20210608113713-wm8271x",
+				"updated": "20210608113713"
+			}
+		},
+		{
+			"ID": "20260928090424-99e4469",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260928090424-99e4469",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "自动文本方向"
+				}
+			]
+		},
+		{
+			"ID": "20260928090424-i3j9suz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260928090424-i3j9suz",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "桌面端和移动端均可在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "外观"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "自动文本方向"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中启用该功能，开关位于「从右到左（RTL）」下方，默认关闭。段落和标题根据首个具有强方向性的字符自动选择从右到左或从左到右，开头的数字、标点和表情不决定方向。"
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-6an2aqe",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-6an2aqe",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "手动设置的块级和行内方向优先。各列表项（包括子列表项）独立跟随自身首个正文块的方向，复选框、项目符号、编号和缩进同步调整到对应一侧，手动设置的列表方向优先。表格列顺序保持原有设置。预览及 HTML、PDF 导出也会应用自动文本方向。"
+				}
+			]
+		},
+		{
+			"ID": "20261110200000-374ba0a",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261110200000-374ba0a",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "编辑颜色"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261110200000-bd2c93d",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261110200000-bd2c93d",
+				"updated": "20261128155719"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "可输入 3 位或 6 位 HEX（可省略 #），或 0～255 的 RGB 整数；系统色板不可用时仍可直接输入。无效或未完成的输入不能应用。关闭系统色板只更新草稿，仍需在思源面板中确认；行内样式和数据库颜色随父面板确认，取消父面板会丢弃改动。渐变背景和动态图标使用各自的颜色编辑器，确认后应用，取消或关闭则丢弃；快捷色板仍可直接选用。"
+				}
+			]
+		},
+		{
 			"ID": "20210104091228-wdpx6ev",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091228-wdpx6ev",
-				"updated": "20261111233241"
+				"updated": "20261128155719"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思维导图块"
+					"Data": "思维导图：常用操作与参考"
 				}
 			]
 		},
@@ -2084,7 +3482,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261012014859-2f3xtwk",
-				"updated": "20261012014859"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -2105,1054 +3503,11 @@
 			]
 		},
 		{
-			"ID": "20261024161816-k1vwtue",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024161816-k1vwtue",
-				"updated": "20261031115926"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "画布操作"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261018163000-vnuug6c",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261018163000-vnuug6c",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "思维导图默认将鼠标滚轮和单指滑动交给文档滚动。桌面端点击导图、移动端轻点一次导图即可操作画布；移动端也可使用工具栏中的“手形工具”进行单指平移，关闭手形工具后可选择、拖动或双击编辑节点，也可在阅读时直接双击节点进入编辑。"
-				}
-			]
-		},
-		{
-			"ID": "20261103001150-wlpseo4",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261103001150-wlpseo4",
-				"updated": "20261103001150"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "桌面端按住 Alt（macOS 上为 ⌥）点击思维导图中的块引用或思源块链接，可在右侧分屏打开；按住 Shift 点击可在下方分屏打开。"
-				}
-			]
-		},
-		{
-			"ID": "20261028111611-9011ee1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028111611-9011ee1",
-				"updated": "20261031115926"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "移动端可通过 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "撤销"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 或 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "重做"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 操作文档历史，收起键盘或将思维导图全屏后也能使用。编辑工具栏中也保留这两个入口。它们共用文档的撤销历史，也可能撤销导图以外的修改。没有对应历史时，菜单项禁用；文档只读时不提供这两个菜单项。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-nq100ct",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-nq100ct",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "操作中的画布显示高亮边框，可用滚轮或鼠标右键拖动平移画布，启用手形工具后也可用左键拖动平移。普通模式下，空白区域的左键拖动不会平移画布。移动端操作时可用单指拖动平移画布，到达平移边界后也不会滚动文档。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-3iyone9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-3iyone9",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "点击导图外部、将键盘焦点移到外部，或在画布上按 Esc 即可恢复阅读。全屏时保持画布操作，退出全屏后恢复阅读。"
-				}
-			]
-		},
-		{
-			"ID": "20261019142953-m439ybs",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261019142953-m439ybs",
-				"updated": "20261024212002"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "调整文档内画布尺寸时保留中心点和缩放比例。进入全屏时保留缩放比例：文档画布低于全屏视口时居中，否则按当前可见区域的顶边对齐，并随窗口高度变化实时调整。默认情况下，全屏中的平移和缩放仅影响本次全屏浏览，退出后恢复进入前的文档视角和阅读位置。节点内容编辑仍正常生效。"
-				}
-			]
-		},
-		{
-			"ID": "20261024194010-bf2m0k7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024194010-bf2m0k7",
-				"updated": "20261025114801"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "全屏时点击 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "文档布局"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 开启布局调整。实线取景框内的横纵中心虚线和低对比度点状网格可辅助判断位置与比例。取景框与进入全屏前的文档视口等大，全屏视口更高时居中，否则按顶部中点对齐，并随窗口尺寸变化更新位置。参照固定取景框平移或缩放导图，保持此模式开启并退出全屏，即可将框内视角应用到文档；再次点击按钮关闭则取消本次视角调整。锁定画布也会取消尚未应用的视角调整。"
-				}
-			]
-		},
-		{
-			"ID": "20261020165811-3jtw0sw",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261020165811-3jtw0sw",
-				"updated": "20261020165811"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "将指针悬停在工具栏的缩放百分比上，或点击该百分比，可展开缩放面板。滑块用于调整比例；点击 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "重置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 恢复为 100%，点击 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "适应画布"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 自动调整缩放并居中显示整张导图。"
-				}
-			]
-		},
-		{
-			"ID": "20261018163000-rtw5v99",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261018163000-rtw5v99",
-				"updated": "20261018200107"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "无需进入画布操作，也可以按住 Ctrl（macOS 为 Command）滚动鼠标滚轮，以指针为中心缩放，或按住同一按键并用鼠标右键拖动画布进行临时平移。也可直接按住鼠标中键拖动进行临时平移，松开即结束，无需切换手型工具。临时平移保留键盘焦点和节点选中状态。触屏上可用双指缩放、平移。这些手势保持当前的阅读或画布操作状态。已保存的视图锁定仍禁止编辑、缩放和平移，解锁后可按需进入画布操作。"
-				}
-			]
-		},
-		{
-			"ID": "20260928143000-4bg2v0y",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260928143000-4bg2v0y",
-				"updated": "20260928143000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "点击思维导图工具栏中的“锁定视图”后，禁止编辑、缩放和平移，在导图上滑动或滚动鼠标滚轮将滚动文档。点击“解锁视图”可恢复操作。锁定状态随块保存。直接嵌入完整思维导图块或包含它的文档时，解锁后可编辑节点和样式，修改会同步到源块及其他嵌入位置；只读和历史预览中仍不能编辑。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-el0tjrv",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024161816-el0tjrv",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "节点编辑"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261023003125-br0hgmh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261023003125-br0hgmh",
-				"updated": "20261023003125"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "底部节点菜单直接提供删除、复制、剪切和粘贴。粘贴会添加子节点，"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "保留粘贴为同级节点的选项。悬停或点击 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "颜色"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，可在底栏上方打开节点样式及样式管理面板。不适用的操作会置灰。"
-				}
-			]
-		},
-		{
-			"ID": "20261105113000-feee4ba",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261105113000-feee4ba",
-				"updated": "20261105113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在非文字编辑状态下选中单个节点，可用鼠标或触屏拖动节点左右边缘的手柄调整宽度。拖动时预览，松手后保存一次可撤销的修改；按 Esc 或取消指针操作可恢复原宽度。只读和锁定视图不显示这些手柄。仍可通过底部宽度面板精确输入和恢复自动宽度。"
-				}
-			]
-		},
-		{
-			"ID": "20261022181804-udgwd1x",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022181804-udgwd1x",
-				"updated": "20261023003125"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "选中一个或多个节点后，悬停或点击底部节点菜单的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "宽度"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，在底栏上方打开面板。滑块以打开面板时的当前宽度为中心，向左缩窄，向右加宽所选节点。拖动时预览，松手后保存为一次可撤销的修改，也可输入精确的像素宽度。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "恢复原宽度"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "会还原各节点打开面板时的宽度，包括原先的自动宽度；"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "默认"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "或清空数值输入框会按内容自适应。加宽节点可让较长的行内公式在一行中显示。宽度随文档保存，支持撤销和重做。"
-				}
-			]
-		},
-		{
-			"ID": "20261003225941-hge6x3e",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261003225941-hge6x3e",
-				"updated": "20261024133605"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "按住 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Alt"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "（macOS 上为 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "⌥"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）并点击节点的折叠按钮，可统一折叠或展开同一父节点下的兄弟分支。只要还有兄弟分支展开，就统一折叠；全部折叠时，则统一展开。更深层节点的折叠状态保持不变。普通点击只切换当前节点。展开和折叠时，节点与连线会短暂过渡；系统开启减少动态效果时不播放动画。"
-				}
-			]
-		},
-		{
-			"ID": "20260930234403-5g40dth",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260930234403-5g40dth",
-				"updated": "20261017003253"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "编辑节点时，输入 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "/"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 并选择“插入图片或文件”，即可上传本地图片，也可以直接粘贴剪贴板图片。图片作为文档附件保存。多个顶层节点形成的虚拟中心标题仍为纯文本。双击节点中的图片即可直接放大预览，无需先进入节点编辑。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-ucbq2tw",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024161816-ucbq2tw",
-				"updated": "20261024195223"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "外观与连线样式"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261017110432-6mghas7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261017110432-6mghas7",
-				"updated": "20261022102848"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在脑图工具栏的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "外观"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "连线样式"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中选择曲线分叉、正交折线、曲线汇聚或圆角折线。选择应用于整张脑图，随文档保存，并支持撤销和重做。切换只改变父子节点间的连线，不改变节点位置或关系线。共用主干不能单独选中，启用色卡后跟随所属父分支的颜色；横向分支仍可单独选中和配色。思源格式的 HTML 和 PDF 预览使用保存的样式。"
-				}
-			]
-		},
-		{
-			"ID": "20261110224000-a9frk2n",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261110224000-a9frk2n",
-				"updated": "20261110224000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "选中一个或多个节点后，在节点工具栏中使用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "连线样式"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 可单独修改从父节点接入所选节点的连线，使用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "节点形状"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 可选择下划线、矩形或胶囊形。选择 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "默认"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 可恢复使用整张导图的连线样式或主题的节点形状。修改随文档保存，支持撤销和重做。"
-				}
-			]
-		},
-		{
-			"ID": "20261017113512-kojg0bw",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261017113512-kojg0bw",
-				"updated": "20261022102848"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "新建默认连线样式"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中选择新建导图的连线样式，也适用于首次将列表或页签转换为导图。此偏好保存在当前工作空间的本地配置中，不参与云同步。修改它不会改变已有导图；复制、导入及列表或页签往返转换保留原样式。"
-				}
-			]
-		},
-		{
-			"ID": "20261022102848-idam1p2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022102848-idam1p2",
-				"updated": "20261024195223"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "外观"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "主题"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中为当前导图选择 47 种配色主题。根节点和一级节点使用色卡背景及白色文字，二级及后续节点使用透明背景，并根据画布颜色自动选择黑色或白色文字。后代连线继承所属一级分支的颜色，各层级连线粗细一致。折线和圆角折线的根节点主干按节点顺序叠加绘制，后绘制的分支颜色覆盖重叠部分。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-wzhmiwn",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-wzhmiwn",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "主题文字和连线会适配画布明暗。调整分支顺序会保留原有配色，新增节点自动跟随导图配色。手工设置的颜色、字号和字重优先于主题。选择默认可移除色卡，并保留手工配色和画布背景。旧导图保留原有配色，重新选择主题后应用新的分层样式。主题不会改变节点内容、结构或折叠状态。"
-				}
-			]
-		},
-		{
-			"ID": "20261022102848-m1dh0tw",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022102848-m1dh0tw",
-				"updated": "20261022102848"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "外观"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "画布背景"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中选择纯色背景，选择默认则跟随应用主题。在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "外观"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "清除手工配色"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中清除节点、层级连线、关系线和概要的手工配色，恢复使用色卡或默认颜色；画布背景和其他格式保持不变。外观随文档保存，支持撤销和重做，并用于思源格式的 HTML 和 PDF 预览。"
-				}
-			]
-		},
-		{
-			"ID": "20261022102848-xfgxiox",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022102848-xfgxiox",
-				"updated": "20261022132341"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "选中多个节点后，可用底部色板统一修改文字和背景颜色，也可用分支连线色板修改所选节点的入线颜色。每次批量修改均可一次撤销。在对应色板中选择默认，可恢复主题或默认配色。触屏上可使用顶部工具栏的多选按钮选择多个节点。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-xiam2u3",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024161816-xiam2u3",
-				"updated": "20261111233241"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "关系线"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261024161816-khl1vn5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-khl1vn5",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "先选中起点节点，点击底部节点菜单中的连接按钮，再选择目标节点，即可创建关系线。关系线用于表达父子层级之外的联系。"
-				}
-			]
-		},
-		{
-			"ID": "20261111232017-vrv7oh0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261111232017-vrv7oh0",
-				"updated": "20261111232017"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "新建关系线默认使用自由贝塞尔曲线，可从其他节点上方穿过。已有关系线在修改路径之前保持自动避障。节点编辑和操作控件仍可正常使用。"
-				}
-			]
-		},
-		{
-			"ID": "20261111232017-obwpp5y",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261111232017-obwpp5y",
-				"updated": "20261111232017"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "选中关系线，在底部设置中打开 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "关联线外观"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "路径"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，可选择自动避障、直线、贝塞尔曲线或圆角折线。自由路径允许穿过节点；自动避障路径会绕开节点和控件。切换路径时保留各形状的调整结果。"
-				}
-			]
-		},
-		{
-			"ID": "20261111232017-1j0jfek",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261111232017-1j0jfek",
-				"updated": "20261111232017"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "拖动两个曲线控制柄中的任意一个，可向任意方向调整弧度；圆角折线的线段手柄沿垂直于线段的方向移动。直线只显示端点手柄。支持鼠标和触屏操作，松手后保存一次可撤销、可重做的修改。"
-				}
-			]
-		},
-		{
-			"ID": "20261111232017-u87ibz2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261111232017-u87ibz2",
-				"updated": "20261111232017"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "使用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "关联线外观"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "线型"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，可为每条关系线选择实线、短虚线、长虚线或点线。虚线和点线可以减轻视觉干扰，但仍可能遮挡文字。思源格式的 HTML 和 PDF 预览也会使用保存的外观。"
-				}
-			]
-		},
-		{
-			"ID": "20261001015635-pbhnzjy",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261001015635-pbhnzjy",
-				"updated": "20261012014859"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "选中关系线后，使用底部设置中的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "箭头方向"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，可选择 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "正向箭头"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "（从起点指向终点，默认）、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "反向箭头"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "（从终点指向起点）、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "双向箭头"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 或 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "无箭头"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。切换方向保留连接节点、关系文字和手动路径，支持撤销和重做，不影响父子节点之间的连线。"
-				}
-			]
-		},
-		{
-			"ID": "20261001015635-ls0c0dv",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261001015635-ls0c0dv",
-				"updated": "20261111232017"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "选中关系线后，空心圆表示连接起点，实心圆表示连接终点，与箭头方向无关。沿对应节点的任意一条边拖动圆形手柄，可连续调整连接位置；拖到其他有效节点上则更换连接节点，支持鼠标和触屏操作。松手后保存一次可撤销的修改。落在空白处、无效目标、另一端节点或已有的同向连接上时取消修改；自动避障模式下，无法避开节点或控件的位置也不会保存。未调整的连接点保持自动选择；已调整的位置会随节点文字尺寸和布局变化而移动。"
-				}
-			]
-		},
-		{
-			"ID": "20261001051950-nie1ybs",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261001051950-nie1ybs",
-				"updated": "20261111232017"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在关系线底部设置中点击 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "恢复自动接入"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，可同时恢复两端的自动连接点，并保留手动调整的中间路径。双击曲线控制柄或线段上的拖拽手柄，会恢复当前形状的默认路径，保留连接点设置。关系文字、样式和箭头方向不变。"
-				}
-			]
-		},
-		{
-			"ID": "20261001051950-el42cc3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261001051950-el42cc3",
-				"updated": "20261111232017"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "自动避障模式下，布局变化导致已保存的手动路径不可用时，会先保留指定连接点并暂时使用自动路径；指定连接点也不可用时，才暂时使用自动连接点，并提示具体是哪项设置无法使用。已保存的设置不会删除，布局恢复可用后会重新使用。只读视图和导出使用相同的绘制规则，不显示调整手柄；只读视图也会显示回退提示。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-plxvh73",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024161816-plxvh73",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "画布尺寸"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261001015635-u2ja640",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261001015635-u2ja640",
-				"updated": "20261012014859"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "将鼠标移到脑图外框上即可显示边缘的小尺寸手柄：拖动右侧中间的手柄调整宽度，拖动底部中间的手柄调整高度，拖动右下角的圆角手柄同时调整宽高；触屏可直接拖动手柄。此操作调整脑图块在文档中的尺寸，不改变画布缩放比例。松手后保存一次可撤销的修改；按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Esc"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 或取消触摸操作可恢复原尺寸。仍可通过块菜单设置宽度和高度。"
-				}
-			]
-		},
-		{
-			"ID": "20261001015635-7mfff9a",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261001015635-7mfff9a",
-				"updated": "20261012014859"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "只读、锁定视图和全屏状态下不显示尺寸手柄。脑图作为超级块的直接子块时，只显示底部高度手柄；宽度通过超级块的分栏分隔线调整。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-qjux5s9",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024161816-qjux5s9",
-				"updated": "20261027231810"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概要"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20260926151827-8wl1iml",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260926151827-8wl1iml",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "选中一个或多个节点后，点击底部节点菜单中的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "概要"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 即可直接创建，无需再次选择或确认。仅选择节点时不显示概要预览，也不会创建概要。桌面端可在空白画布框选，或按住 Ctrl/Command 点选节点；触屏上先开启顶部工具栏的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "多选"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，再逐个点选节点。同一父节点下连续的选中节点生成一个概要，不连续或不同父节点下的选区分别生成多个概要，不会纳入未选节点。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-xap2mtt",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-xap2mtt",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "父子同时选中时以最外层节点为准。分组可只含一个节点，支持范围嵌套，已有相同概要会跳过；范围交叉时概要按钮置灰，并提供原因提示。括号包围可见子树及内层概要。全部分组一次创建，并可一次撤销；创建后自动定位到第一个新概要并进入文字编辑。节点菜单中不适用的操作置灰，在画布上按 Esc 退出多选模式。"
-				}
-			]
-		},
-		{
-			"ID": "20260926151827-csjz6es",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260926151827-csjz6es",
-				"updated": "20261027231810"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "双击概要文字即可修改文字；Enter 保存，Esc 取消。可以通过底部工具栏修改颜色或删除概要，也可以按 Delete 删除选中的概要。这些操作均支持撤销和重做。"
-				}
-			]
-		},
-		{
-			"ID": "20260926151827-bcv3d7b",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260926151827-bcv3d7b",
-				"updated": "20261012014859"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "转成列表后，概要隐藏但数据保留，转回脑图后恢复显示。范围内插入的节点自动纳入概要，删除成员或将成员移出范围会缩小范围；剩一个成员仍保留概要，全部删除时一并删除概要。概要文字属于附加说明，不作为可独立搜索或引用的正文块。思源格式的 HTML 和 PDF 预览会显示概要。 删除内层概要会保留节点和外层概要。嵌套配置需要新版客户端，旧客户端会保留配置并显示源列表。"
-				}
-			]
-		},
-		{
 			"ID": "20261024161816-54da2jb",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024161816-54da2jb",
-				"updated": "20261024161816"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -3167,7 +3522,7 @@
 			"Type": "NodeMindmap",
 			"Properties": {
 				"id": "20210104091228-xdtxrto",
-				"updated": "20260923221935",
+				"updated": "20261128160200",
 				"custom-sy-list-mindmap-data": "{\"version\":1,\"nodes\":{},\"relations\":[]}"
 			},
 			"ListData": {
@@ -4323,1065 +4678,64 @@
 			]
 		},
 		{
-			"ID": "20210604182634-xswb2hw",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210604182634-xswb2hw",
-				"updated": "20251209210844"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "引述块"
-				}
-			]
-		},
-		{
-			"ID": "20210604223030-6gapuyv",
-			"Type": "NodeBlockquote",
-			"Properties": {
-				"id": "20210604223030-6gapuyv",
-				"updated": "20251209210836"
-			},
-			"Children": [
-				{
-					"Type": "NodeBlockquoteMarker",
-					"Data": ">"
-				},
-				{
-					"ID": "20210604223031-yogw7qh",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20210604223031-yogw7qh",
-						"updated": "20210604223045"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "注意不是内容块引用，而是引述块（Blockquote）。"
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20251209210844-rap5wy6",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20251209210844-rap5wy6",
-				"updated": "20251211094029"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "提示块"
-				}
-			]
-		},
-		{
-			"ID": "20251211093951-xtkv05z",
-			"Type": "NodeCallout",
-			"Properties": {
-				"id": "20251211093951-xtkv05z",
-				"updated": "20251211094016"
-			},
-			"CalloutType": "NOTE",
-			"CalloutTitle": "Note",
-			"CalloutIcon": "✏️",
-			"Children": [
-				{
-					"ID": "20251211093951-ywyj5yp",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20251211093951-ywyj5yp",
-						"updated": "20251211094016"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "突出显示即使快速浏览也应注意的信息。"
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20251211093951-olg8lvt",
-			"Type": "NodeCallout",
-			"Properties": {
-				"id": "20251211093951-olg8lvt",
-				"updated": "20251211094019"
-			},
-			"CalloutType": "TIP",
-			"CalloutTitle": "Tip",
-			"CalloutIcon": "💡",
-			"Children": [
-				{
-					"ID": "20251211093951-nny14nk",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20251211093951-nny14nk",
-						"updated": "20251211094019"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "可选信息，有助于更顺利地完成任务。"
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20251211093951-k74y9ge",
-			"Type": "NodeCallout",
-			"Properties": {
-				"id": "20251211093951-k74y9ge",
-				"updated": "20251211094024"
-			},
-			"CalloutType": "IMPORTANT",
-			"CalloutTitle": "Important",
-			"CalloutIcon": "❗",
-			"Children": [
-				{
-					"ID": "20251211093951-8rjh25b",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20251211093951-8rjh25b",
-						"updated": "20251211094024"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "成功完成任务所必需的关键信息。"
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20251211093951-580y2vk",
-			"Type": "NodeCallout",
-			"Properties": {
-				"id": "20251211093951-580y2vk",
-				"updated": "20251211094029"
-			},
-			"CalloutType": "WARNING",
-			"CalloutTitle": "Warning",
-			"CalloutIcon": "⚠️",
-			"Children": [
-				{
-					"ID": "20251211093951-l5o9hoe",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20251211093951-l5o9hoe",
-						"updated": "20251211094029"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "由于存在潜在风险，此重要内容需要立即关注。"
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20251211093951-fe1g5ac",
-			"Type": "NodeCallout",
-			"Properties": {
-				"id": "20251211093951-fe1g5ac",
-				"updated": "20251211093951"
-			},
-			"CalloutType": "CAUTION",
-			"CalloutTitle": "Caution",
-			"CalloutIcon": "🚨",
-			"Children": [
-				{
-					"ID": "20251211093951-ppbnywx",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20251211093951-ppbnywx",
-						"updated": "20251211093951"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "某项操作可能带来的负面后果。"
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260905124213-nhaajjp",
+			"ID": "20261024161816-k1vwtue",
 			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20260905124213-nhaajjp",
-				"updated": "20261003234156"
-			},
-			"HeadingLevel": 2,
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "页签块"
-				}
-			]
-		},
-		{
-			"ID": "20260905124213-ovvyyj9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260905124213-ovvyyj9",
-				"updated": "20260905124213"
+				"id": "20261024161816-k1vwtue",
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "输入 / 并选择页签块，可以创建包含两个页签的容器。单击标题切换页签，双击或使用页签菜单编辑标题。标题支持与提示块相同的行级格式，正文支持嵌套页签块。"
+					"Data": "画布操作"
 				}
-			]
-		},
-		{
-			"ID": "20260905124213-tobqr1m",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260905124213-tobqr1m",
-				"updated": "20260905124213"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "使用页签右侧的菜单新增、复制、删除或排序页签，切换顶部或左侧布局。选中的页签和布局随文档保存、同步；锁定编辑的文档会在本地工作空间记住最后查看的页签，不修改文档默认页签；发布页面、内核只读模式及加密笔记本仅在当前会话中记住。取消页签布局会按顺序保留所有标题与正文。"
-				}
-			]
-		},
-		{
-			"ID": "20261003234156-yiv6tou",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261003234156-yiv6tou",
-				"updated": "20261003234156"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在页签项菜单中选择 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "聚焦"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，只显示该项及其标题，反向链接也限定到该项；是否包含子块沿用现有设置。选择 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "退出聚焦"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 后恢复完整页签组，聚焦项内部的嵌套页签仍可正常切换。"
-				}
-			]
-		},
-		{
-			"ID": "20260905124213-wgaiosf",
-			"Type": "NodeTabs",
-			"Properties": {
-				"id": "20260905124213-wgaiosf",
-				"updated": "20260905124213",
-				"tabs-active-id": "20260905124213-7tik16n",
-				"tabs-position": "top"
-			},
-			"Children": [
-				{
-					"ID": "20260905124213-7tik16n",
-					"Type": "NodeTabItem",
-					"Properties": {
-						"id": "20260905124213-7tik16n",
-						"updated": "20260905124213"
-					},
-					"TabItemTitle": "方案一",
-					"Children": [
-						{
-							"ID": "20260905124213-6b4cs8h",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260905124213-6b4cs8h",
-								"updated": "20260905124213"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "这是第一个页签的正文。"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260905124213-920yhc9",
-					"Type": "NodeTabItem",
-					"Properties": {
-						"id": "20260905124213-920yhc9",
-						"updated": "20260905124213"
-					},
-					"TabItemTitle": "方案二",
-					"Children": [
-						{
-							"ID": "20260905124213-pwnu7na",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260905124213-pwnu7na",
-								"updated": "20260905124213"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "这是第二个页签的正文。"
-								}
-							]
-						},
-						{
-							"ID": "20260905124213-pb5hwmu",
-							"Type": "NodeTabs",
-							"Properties": {
-								"id": "20260905124213-pb5hwmu",
-								"updated": "20260905124213",
-								"tabs-active-id": "20260905124213-niwfnt8",
-								"tabs-position": "left"
-							},
-							"Children": [
-								{
-									"ID": "20260905124213-niwfnt8",
-									"Type": "NodeTabItem",
-									"Properties": {
-										"id": "20260905124213-niwfnt8",
-										"updated": "20260905124213"
-									},
-									"TabItemTitle": "嵌套页签",
-									"Children": [
-										{
-											"ID": "20260905124213-gjvv9b7",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260905124213-gjvv9b7",
-												"updated": "20260905124213"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "这是第一个页签的正文。"
-												}
-											]
-										}
-									]
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20210104091228-r7b56f9",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210104091228-r7b56f9",
-				"updated": "20210415200520"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "代码块"
-				}
-			]
-		},
-		{
-			"ID": "20210104091228-zbx0a7k",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210104091228-zbx0a7k",
-				"updated": "20210104091228"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "如果在 ``` 后面跟随语言名称，可以有语法高亮的效果哦，比如："
-				}
-			]
-		},
-		{
-			"ID": "20210104091228-qagtclt",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20210104091228-qagtclt",
-				"updated": "20210415200529"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "演示 Go 代码高亮"
-				}
-			]
-		},
-		{
-			"ID": "20210104091228-mwb2x54",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"id": "20210104091228-mwb2x54",
-				"updated": "20210104091228"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```"
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "Z28="
-				},
-				{
-					"ID": "20220307091943-kkk3y91",
-					"Type": "NodeCodeBlockCode",
-					"Data": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(\"Hello, 世界\")\n}\n",
-					"Properties": {
-						"id": "20220307091943-kkk3y91"
-					}
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```"
-				}
-			]
-		},
-		{
-			"ID": "20210104091228-cwrynj4",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20210104091228-cwrynj4",
-				"updated": "20260809232000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "演示 Java 高亮"
-				}
-			]
-		},
-		{
-			"ID": "20210104091228-68vvd95",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"id": "20210104091228-68vvd95",
-				"updated": "20210104091228"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```"
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "amF2YQ=="
-				},
-				{
-					"ID": "20220307091943-urze16n",
-					"Type": "NodeCodeBlockCode",
-					"Data": "public class HelloWorld {\n\n    public static void main(String[] args) {\n        System.out.println(\"Hello World!\");\n    }\n\n}\n",
-					"Properties": {
-						"id": "20220307091943-urze16n"
-					}
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```"
-				}
-			]
-		},
-		{
-			"ID": "20210104091228-zphf09i",
-			"Type": "NodeBlockquote",
-			"Properties": {
-				"id": "20210104091228-zphf09i",
-				"updated": "20260616221353"
-			},
-			"Children": [
-				{
-					"Type": "NodeBlockquoteMarker",
-					"Data": ">"
-				},
-				{
-					"ID": "20210104091228-rdwfiml",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20210104091228-rdwfiml",
-						"updated": "20210104091228"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "Tip: 语言名称支持下面这些： "
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "ruby"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "​, "
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "python"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "​, "
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "js"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "​, "
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "html"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "​, "
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "erb"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "​, "
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "css"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "​, "
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "coffee"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "​, "
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "bash"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "​, "
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "json"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "​, "
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "yml"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "​, "
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "xml"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "​ ..."
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260616221353-d3vta43",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260616221353-d3vta43",
-				"updated": "20260809232000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "另外，代码块语言还支持 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "siyuan-template"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ 和 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "template"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​，两者等价。使用后会启用"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20201204181006-7bkppue",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "思源模板"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "语法的高亮显示；导出为模板时，该代码块不会以代码块形式导出，而是转为普通段落文本。"
-				}
-			]
-		},
-		{
-			"ID": "20210104091228-1bq55o9",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210104091228-1bq55o9",
-				"updated": "20261101195702"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "表格"
-				}
-			]
-		},
-		{
-			"ID": "20260908091355-rch0004",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260908091355-rch0004",
-				"updated": "20261106130000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "单元格默认支持编辑段落、标题、列表、引述、代码和公式，无需手动转换。已有文字中的 Markdown 标记保持原样，原有加粗、链接等格式也会保留。单独输入 --- 等分隔线标记时，标记会作为文字保留。可通过斜杠菜单或加号菜单插入图片、新建文档并引用，以及设置行级样式。"
-				}
-			]
-		},
-		{
-			"ID": "20260908091355-rch0005",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260908091355-rch0005",
-				"updated": "20261008221006"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "点击单元格即可编辑；新建表格后可直接输入，无需再次点击。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 按正文编辑规则创建新段落、继续列表项或在代码块内换行。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift+Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 在段落内插入软换行。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Tab"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 和 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift+Tab"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 切换单元格；列表和代码块保留对应的缩进与取消缩进操作。关闭提示后按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Escape"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 或点击单元格外结束编辑，内容自动保存。将表格复制为文本时，会保留单元格内段落之间的空行。"
-				}
-			]
-		},
-		{
-			"ID": "20260908091355-rch0006",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260908091355-rch0006",
-				"updated": "20260909090723"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "内部段落和列表项没有独立块 ID，支持引用已有块。图片及原有行级格式可以保留。不支持嵌套表格、数据库、超级块、页签、提示块、查询嵌入、分隔线、可执行图表、音视频、挂件、HTML 和自定义块。粘贴内容包含不支持的块时，会拒绝整次粘贴并提示不支持的类型，原有内容不变。标准 Markdown 导出为可读的行级内容，HTML、PDF 和 Word 导出保留富文本排版。"
-				}
-			]
-		},
-		{
-			"ID": "20261022190543-t8zgv8r",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022190543-t8zgv8r",
-				"updated": "20261101195702"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "拖动行下边界可调整行高；移动端先轻点水平单元格分隔线，再拖动出现的手柄。设置的行高是最小高度，内容较多时仍会自动撑高。选中行后，在菜单中选择 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "自适应行高"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 可恢复自动高度。行高随文档保存，标准 Markdown 导出不保证保留行高。调整行高或列宽时会取消单元格框选，并在指针左上方显示尺寸；桌面端在分隔线上稍作停留会显示指示线，拖动时指示线跟随边界。"
-				}
-			]
-		},
-		{
-			"ID": "20210104091228-eem86ni",
-			"Type": "NodeTable",
-			"TableAligns": [
-				0,
-				0
 			],
-			"Properties": {
-				"id": "20210104091228-eem86ni",
-				"updated": "20210104091228"
-			},
-			"Children": [
-				{
-					"Type": "NodeTableHead",
-					"Data": "thead",
-					"Children": [
-						{
-							"Type": "NodeTableRow",
-							"Data": "tr",
-							"Children": [
-								{
-									"Type": "NodeTableCell",
-									"Data": "th",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "header 1"
-										}
-									]
-								},
-								{
-									"Type": "NodeTableCell",
-									"Data": "th",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "header 2"
-										}
-									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "cell 1"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "cell 2"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "cell 3"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "cell 4"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "cell 5"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "cell 6"
-								}
-							]
-						}
-					]
-				}
-			]
+			"HeadingLevel": 3
 		},
 		{
-			"ID": "20220312004459-gdhy5je",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20220312004459-gdhy5je",
-				"updated": "20220312004516"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "HTML 块"
-				}
-			]
-		},
-		{
-			"ID": "20220312004517-f6i1k8m",
-			"Type": "NodeHTMLBlock",
-			"Data": "<div>\n<ruby>\n你<rt>nǐ</rt>\n　好<rt>　hǎo</rt>\n　世<rt>　shì</rt>\n　界<rt>　jiè</rt>\n</ruby><br>\nHello World\n</div>",
-			"Properties": {
-				"id": "20220312004517-f6i1k8m",
-				"updated": "20240427230559"
-			}
-		},
-		{
-			"ID": "20220312122055-qsltja9",
+			"ID": "20261018163000-vnuug6c",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20220312122055-qsltja9",
-				"updated": "20240427230913"
+				"id": "20261018163000-vnuug6c",
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "更多细节请参考 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240427230507-yeaxqbs",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "HTML 块注意"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
+					"Data": "思维导图默认将鼠标滚轮和单指滑动交给文档滚动。桌面端点击导图、移动端轻点一次导图即可操作画布；移动端也可使用工具栏中的“手形工具”进行单指平移，关闭手形工具后可选择、拖动或双击编辑节点，也可在阅读时直接双击节点进入编辑。"
 				}
 			]
 		},
 		{
-			"ID": "20210604183516-4v5xvue",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210604183516-4v5xvue",
-				"updated": "20210604183745"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "分隔线"
-				}
-			]
-		},
-		{
-			"ID": "20210604222430-tctcbzh",
-			"Type": "NodeThematicBreak",
-			"Properties": {
-				"id": "20210604222430-tctcbzh",
-				"updated": "20210604222430"
-			}
-		},
-		{
-			"ID": "20210104091228-l7g1s3j",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210104091228-l7g1s3j",
-				"updated": "20210415200550"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "数学公式"
-				}
-			]
-		},
-		{
-			"ID": "20261027172226-hjw2q5p",
+			"ID": "20261024164212-3iyone9",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261027172226-hjw2q5p",
-				"updated": "20261027172226"
+				"id": "20261024164212-3iyone9",
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "粘贴或导入 Markdown 时，思源默认将 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "\\(...\\)"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 识别为行级公式，将独占段落的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "\\[...\\]"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 识别为块级公式。粘贴的 HTML 内容也支持识别。代码内容保持原样，Markdown 导出继续使用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "$"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "$$"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
+					"Data": "点击导图外部、将键盘焦点移到外部，或在画布上按 Esc 即可恢复阅读。全屏时保持画布操作，退出全屏后恢复阅读。"
 				}
 			]
 		},
 		{
-			"ID": "20261027172226-9d52x34",
+			"ID": "20261028111611-9011ee1",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261027172226-9d52x34",
-				"updated": "20261027172226"
+				"id": "20261028111611-9011ee1",
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可在 "
+					"Data": "移动端可通过 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "设置"
+					"TextMarkTextContent": "更多"
 				},
 				{
 					"Type": "NodeText",
@@ -5390,7 +4744,16 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "编辑器"
+					"TextMarkTextContent": "撤销"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
 				},
 				{
 					"Type": "NodeText",
@@ -5399,144 +4762,1072 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "行为"
+					"TextMarkTextContent": "重做"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中关闭“粘贴和导入时兼容 LaTeX 公式分隔符”。关闭后仅影响后续粘贴和导入，已经转换的公式保持不变。"
+					"Data": " 操作文档历史，收起键盘或将思维导图全屏后也能使用。编辑工具栏中也保留这两个入口。它们共用文档的撤销历史，也可能撤销导图以外的修改。没有对应历史时，菜单项禁用；文档只读时不提供这两个菜单项。"
 				}
 			]
 		},
 		{
-			"ID": "20210104091228-9ok9gv4",
-			"Type": "NodeMathBlock",
-			"Properties": {
-				"id": "20210104091228-9ok9gv4"
-			},
-			"Children": [
-				{
-					"Type": "NodeMathBlockOpenMarker"
-				},
-				{
-					"ID": "20220307091943-xh5wtqf",
-					"Type": "NodeMathBlockContent",
-					"Data": "\\frac{1}{\n  \\Bigl(\\sqrt{\\phi \\sqrt{5}}-\\phi\\Bigr) e^{\n  \\frac{2\\pi}{5}}} = 1+\\frac{e^{-2\\pi}} {1+\\frac{e^{-4\\pi}} {\n    1+\\frac{e^{-6\\pi}}\n    {1+\\frac{e^{-8\\pi}}{1+\\cdots}}\n  }\n}",
-					"Properties": {
-						"id": "20220307091943-xh5wtqf"
-					}
-				},
-				{
-					"Type": "NodeMathBlockCloseMarker"
-				}
-			]
-		},
-		{
-			"ID": "20210604183551-ob6f6wk",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210604183551-ob6f6wk",
-				"updated": "20261002002136"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "IFrame"
-				}
-			]
-		},
-		{
-			"ID": "20220908200902-6rqv2wt",
-			"Type": "NodeIFrame",
-			"Data": "<iframe src=\"https://player.bilibili.com/player.html?bvid=BV1ov41187qM&amp;page=1&amp;high_quality=1&amp;as_wide=1&amp;allowfullscreen=true&amp;aid=247401039&amp;cid=319662466&amp;autoplay=0\" data-src=\"//player.bilibili.com/player.html?aid=247401039&amp;bvid=BV1ov41187qM&amp;cid=319662466&amp;page=1\" scrolling=\"no\" border=\"0\" frameborder=\"no\" framespacing=\"0\" allowfullscreen=\"true\" style=\"width: 981px; height: 440px;\" sandbox=\"allow-top-navigation-by-user-activation allow-same-origin allow-forms allow-scripts allow-popups\"></iframe>",
-			"Properties": {
-				"id": "20220908200902-6rqv2wt",
-				"updated": "20220908200902"
-			}
-		},
-		{
-			"ID": "20261002002136-ke75879",
+			"ID": "20260928143000-4bg2v0y",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261002002136-ke75879",
-				"updated": "20261002002136"
+				"id": "20260928143000-4bg2v0y",
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "将鼠标移到块上即可显示边缘的小尺寸手柄：拖动右侧中间的手柄调整宽度，拖动底部中间的手柄调整高度，拖动右下角的圆角手柄同时调整宽高。触屏可直接拖动手柄，单独调整宽度或高度时会保留另一项尺寸。"
+					"Data": "点击思维导图工具栏中的“锁定视图”后，禁止编辑、缩放和平移，在导图上滑动或滚动鼠标滚轮将滚动文档。点击“解锁视图”可恢复操作。锁定状态随块保存。直接嵌入完整思维导图块或包含它的文档时，解锁后可编辑节点和样式，修改会同步到源块及其他嵌入位置；只读和历史预览中仍不能编辑。"
 				}
 			]
 		},
 		{
-			"ID": "20210608113637-i04ffr2",
+			"ID": "20261128155719-l9ec8a3",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20210608113637-i04ffr2",
-				"updated": "20210608120716"
+				"id": "20261128155719-l9ec8a3",
+				"updated": "20261128155719"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "视频"
+					"Data": "参考：画布视图与手势"
 				}
-			]
+			],
+			"HeadingLevel": 4
 		},
 		{
-			"ID": "20210608113914-zvtw5kj",
-			"Type": "NodeVideo",
-			"Data": "<video controls=\"controls\" src=\"assets/formatting_elements-20210607225733-o1keasx.mp4\" style=\"width: 640px; height: 327px;\"></video>",
-			"Properties": {
-				"id": "20210608113914-zvtw5kj",
-				"updated": "20210608113914"
-			}
-		},
-		{
-			"ID": "20261109120000-7763dd5",
+			"ID": "20261103001150-wlpseo4",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261109120000-7763dd5",
-				"updated": "20261109120000"
+				"id": "20261103001150-wlpseo4",
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "拖动视频右侧、下方或右下角的把手可等比例调整大小，也支持触摸拖动。把手位于画面外，不遮挡原生播放控件。"
+					"Data": "桌面端按住 Alt（macOS 上为 ⌥）点击思维导图中的块引用或思源块链接，可在右侧分屏打开；按住 Shift 点击可在下方分屏打开。"
 				}
 			]
 		},
 		{
-			"ID": "20210608113645-k19wsmr",
+			"ID": "20261024164212-nq100ct",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-nq100ct",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "操作中的画布显示高亮边框，可用滚轮或鼠标右键拖动平移画布，启用手形工具后也可用左键拖动平移。普通模式下，空白区域的左键拖动不会平移画布。移动端操作时可用单指拖动平移画布，到达平移边界后也不会滚动文档。"
+				}
+			]
+		},
+		{
+			"ID": "20261019142953-m439ybs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261019142953-m439ybs",
+				"updated": "20261128155719"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "文档内调整画布大小时保留中心点和缩放。默认情况下，全屏中的平移与缩放只改变当前查看状态，退出后恢复文档内原来的视角和阅读位置；节点内容编辑仍会保留。"
+				}
+			]
+		},
+		{
+			"ID": "20261024194010-bf2m0k7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024194010-bf2m0k7",
+				"updated": "20261128155719"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "全屏时点击 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "文档布局"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，以框内区域预览文档中的视角。调整平移或缩放后，保持该模式开启并退出全屏，即可应用到文档。再次点击按钮，或锁定画布，会取消尚未应用的视角调整。"
+				}
+			]
+		},
+		{
+			"ID": "20261020165811-3jtw0sw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261020165811-3jtw0sw",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "将指针悬停在工具栏的缩放百分比上，或点击该百分比，可展开缩放面板。滑块用于调整比例；点击 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "重置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 恢复为 100%，点击 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "适应画布"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 自动调整缩放并居中显示整张导图。"
+				}
+			]
+		},
+		{
+			"ID": "20261018163000-rtw5v99",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261018163000-rtw5v99",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "无需进入画布操作，也可以按住 Ctrl（macOS 为 Command）滚动鼠标滚轮，以指针为中心缩放，或按住同一按键并用鼠标右键拖动画布进行临时平移。也可直接按住鼠标中键拖动进行临时平移，松开即结束，无需切换手型工具。临时平移保留键盘焦点和节点选中状态。触屏上可用双指缩放、平移。这些手势保持当前的阅读或画布操作状态。已保存的视图锁定仍禁止编辑、缩放和平移，解锁后可按需进入画布操作。"
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-el0tjrv",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20210608113645-k19wsmr",
-				"updated": "20210608113650"
+				"id": "20261024161816-el0tjrv",
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "音频"
+					"Data": "节点编辑"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261023003125-br0hgmh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261023003125-br0hgmh",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "底部节点菜单直接提供删除、复制、剪切和粘贴。粘贴会添加子节点，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " "
+				},
+				{
+					"Type": "NodeText",
+					"Data": "保留粘贴为同级节点的选项。悬停或点击 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "颜色"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，可在底栏上方打开节点样式及样式管理面板。不适用的操作会置灰。"
 				}
 			]
 		},
 		{
-			"ID": "20210608113713-wm8271x",
-			"Type": "NodeAudio",
-			"Data": "<audio controls=\"controls\" src=\"assets/record1623120470117-20210608104750-2thv5m5.wav\"></audio>",
+			"ID": "20260930234403-5g40dth",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20210608113713-wm8271x",
-				"updated": "20210608113713"
-			}
+				"id": "20260930234403-5g40dth",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "编辑节点时，输入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 并选择“插入图片或文件”，即可上传本地图片，也可以直接粘贴剪贴板图片。图片作为文档附件保存。多个顶层节点形成的虚拟中心标题仍为纯文本。双击节点中的图片即可直接放大预览，无需先进入节点编辑。"
+				}
+			]
+		},
+		{
+			"ID": "20261128155719-0bcjgwp",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128155719-0bcjgwp",
+				"updated": "20261128155719"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "参考：节点宽度与折叠"
+				}
+			],
+			"HeadingLevel": 4
+		},
+		{
+			"ID": "20261105113000-feee4ba",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261105113000-feee4ba",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在非文字编辑状态下选中单个节点，可用鼠标或触屏拖动节点左右边缘的手柄调整宽度。拖动时预览，松手后保存一次可撤销的修改；按 Esc 或取消指针操作可恢复原宽度。只读和锁定视图不显示这些手柄。仍可通过底部宽度面板精确输入和恢复自动宽度。"
+				}
+			]
+		},
+		{
+			"ID": "20261022181804-udgwd1x",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022181804-udgwd1x",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "选中一个或多个节点后，悬停或点击底部节点菜单的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "宽度"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，在底栏上方打开面板。滑块以打开面板时的当前宽度为中心，向左缩窄，向右加宽所选节点。拖动时预览，松手后保存为一次可撤销的修改，也可输入精确的像素宽度。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "恢复原宽度"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " "
+				},
+				{
+					"Type": "NodeText",
+					"Data": "会还原各节点打开面板时的宽度，包括原先的自动宽度；"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "默认"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " "
+				},
+				{
+					"Type": "NodeText",
+					"Data": "或清空数值输入框会按内容自适应。加宽节点可让较长的行内公式在一行中显示。宽度随文档保存，支持撤销和重做。"
+				}
+			]
+		},
+		{
+			"ID": "20261003225941-hge6x3e",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261003225941-hge6x3e",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "按住 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（macOS 上为 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌥"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）并点击节点的折叠按钮，可统一折叠或展开同一父节点下的兄弟分支。只要还有兄弟分支展开，就统一折叠；全部折叠时，则统一展开。更深层节点的折叠状态保持不变。普通点击只切换当前节点。展开和折叠时，节点与连线会短暂过渡；系统开启减少动态效果时不播放动画。"
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-ucbq2tw",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024161816-ucbq2tw",
+				"updated": "20261203192730"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "外观与连线样式"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261017110432-6mghas7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261017110432-6mghas7",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在脑图工具栏的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "外观"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "连线样式"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中选择曲线分叉、正交折线、曲线汇聚或圆角折线。选择应用于整张脑图，随文档保存，并支持撤销和重做。切换只改变父子节点间的连线，不改变节点位置或关系线。共用主干不能单独选中，启用色卡后跟随所属父分支的颜色；横向分支仍可单独选中和配色。思源格式的 HTML 和 PDF 预览使用保存的样式。"
+				}
+			]
+		},
+		{
+			"ID": "20261110224000-a9frk2n",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261110224000-a9frk2n",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "选中一个或多个节点后，在节点工具栏中使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "连线样式"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可单独修改从父节点接入所选节点的连线，使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "节点形状"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可选择下划线、矩形或胶囊形。选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "默认"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可恢复使用整张导图的连线样式或主题的节点形状。修改随文档保存，支持撤销和重做。"
+				}
+			]
+		},
+		{
+			"ID": "20261017113512-kojg0bw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261017113512-kojg0bw",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "新建默认连线样式"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中选择新建导图的连线样式，也适用于首次将列表或页签转换为导图。此偏好保存在当前工作空间的本地配置中，不参与云同步。修改它不会改变已有导图；复制、导入及列表或页签往返转换保留原样式。"
+				}
+			]
+		},
+		{
+			"ID": "20261203221303-0lt6gd2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261203221303-0lt6gd2",
+				"updated": "20261203221303"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "新建默认节点形状"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中可为手动添加的子节点和同级节点选择形状。选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "跟随主题"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可沿用导图主题。此偏好保存在当前工作空间。"
+				}
+			]
+		},
+		{
+			"ID": "20261022102848-idam1p2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022102848-idam1p2",
+				"updated": "20261128155719"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "外观"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "主题"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中为当前导图选择配色。主题统一节点和分支颜色，并按画布背景调整文字对比度；手工设置的字体颜色、大小和粗细仍优先。节点位置、内容和折叠状态不变。"
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-wzhmiwn",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-wzhmiwn",
+				"updated": "20261203192730"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "主题文字和连线会适配画布明暗。调整分支顺序会保留原有配色，新增节点自动跟随导图配色。手工设置的颜色、字号和字重优先于主题。选择默认可移除色卡，并保留手工配色和画布背景。旧导图保留原有配色，重新选择主题后应用新的分层样式。主题不会改变节点内容、结构或折叠状态。新建思维导图会沿用此工作空间最近一次选择的主题。"
+				}
+			]
+		},
+		{
+			"ID": "20261022102848-m1dh0tw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022102848-m1dh0tw",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "外观"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "画布背景"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中选择纯色背景，选择默认则跟随应用主题。在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "外观"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "清除手工配色"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中清除节点、层级连线、关系线和概要的手工配色，恢复使用色卡或默认颜色；画布背景和其他格式保持不变。外观随文档保存，支持撤销和重做，并用于思源格式的 HTML 和 PDF 预览。"
+				}
+			]
+		},
+		{
+			"ID": "20261022102848-xfgxiox",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022102848-xfgxiox",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "选中多个节点后，可用底部色板统一修改文字和背景颜色，也可用分支连线色板修改所选节点的入线颜色。每次批量修改均可一次撤销。在对应色板中选择默认，可恢复主题或默认配色。触屏上可使用顶部工具栏的多选按钮选择多个节点。"
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-xiam2u3",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024161816-xiam2u3",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "关系线"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261024161816-khl1vn5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-khl1vn5",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "先选中起点节点，点击底部节点菜单中的连接按钮，再选择目标节点，即可创建关系线。关系线用于表达父子层级之外的联系。"
+				}
+			]
+		},
+		{
+			"ID": "20261128155719-sjlg21x",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128155719-sjlg21x",
+				"updated": "20261128155719"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "参考：关系线外观与路径"
+				}
+			],
+			"HeadingLevel": 4
+		},
+		{
+			"ID": "20261111232017-vrv7oh0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261111232017-vrv7oh0",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "新建关系线默认使用自由贝塞尔曲线，可从其他节点上方穿过。已有关系线在修改路径之前保持自动避障。节点编辑和操作控件仍可正常使用。"
+				}
+			]
+		},
+		{
+			"ID": "20261111232017-obwpp5y",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261111232017-obwpp5y",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "选中关系线，在底部设置中打开 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "关联线外观"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "路径"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，可选择自动避障、直线、贝塞尔曲线或圆角折线。自由路径允许穿过节点；自动避障路径会绕开节点和控件。切换路径时保留各形状的调整结果。"
+				}
+			]
+		},
+		{
+			"ID": "20261111232017-1j0jfek",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261111232017-1j0jfek",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "拖动两个曲线控制柄中的任意一个，可向任意方向调整弧度；圆角折线的线段手柄沿垂直于线段的方向移动。直线只显示端点手柄。支持鼠标和触屏操作，松手后保存一次可撤销、可重做的修改。"
+				}
+			]
+		},
+		{
+			"ID": "20261111232017-u87ibz2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261111232017-u87ibz2",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "关联线外观"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "线型"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，可为每条关系线选择实线、短虚线、长虚线或点线。虚线和点线可以减轻视觉干扰，但仍可能遮挡文字。思源格式的 HTML 和 PDF 预览也会使用保存的外观。"
+				}
+			]
+		},
+		{
+			"ID": "20261001015635-pbhnzjy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261001015635-pbhnzjy",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "选中关系线后，使用底部设置中的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "箭头方向"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，可选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "正向箭头"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（从起点指向终点，默认）、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "反向箭头"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（从终点指向起点）、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "双向箭头"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "无箭头"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。切换方向保留连接节点、关系文字和手动路径，支持撤销和重做，不影响父子节点之间的连线。"
+				}
+			]
+		},
+		{
+			"ID": "20261001015635-ls0c0dv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261001015635-ls0c0dv",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "选中关系线后，空心圆表示连接起点，实心圆表示连接终点，与箭头方向无关。沿对应节点的任意一条边拖动圆形手柄，可连续调整连接位置；拖到其他有效节点上则更换连接节点，支持鼠标和触屏操作。松手后保存一次可撤销的修改。落在空白处、无效目标、另一端节点或已有的同向连接上时取消修改；自动避障模式下，无法避开节点或控件的位置也不会保存。未调整的连接点保持自动选择；已调整的位置会随节点文字尺寸和布局变化而移动。"
+				}
+			]
+		},
+		{
+			"ID": "20261001051950-nie1ybs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261001051950-nie1ybs",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在关系线底部设置中点击 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "恢复自动接入"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，可同时恢复两端的自动连接点，并保留手动调整的中间路径。双击曲线控制柄或线段上的拖拽手柄，会恢复当前形状的默认路径，保留连接点设置。关系文字、样式和箭头方向不变。"
+				}
+			]
+		},
+		{
+			"ID": "20261001051950-el42cc3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261001051950-el42cc3",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "自动避障模式下，布局变化导致已保存的手动路径不可用时，会先保留指定连接点并暂时使用自动路径；指定连接点也不可用时，才暂时使用自动连接点，并提示具体是哪项设置无法使用。已保存的设置不会删除，布局恢复可用后会重新使用。只读视图和导出使用相同的绘制规则，不显示调整手柄；只读视图也会显示回退提示。"
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-plxvh73",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024161816-plxvh73",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "画布尺寸"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261001015635-u2ja640",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261001015635-u2ja640",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "将鼠标移到脑图外框上即可显示边缘的小尺寸手柄：拖动右侧中间的手柄调整宽度，拖动底部中间的手柄调整高度，拖动右下角的圆角手柄同时调整宽高；触屏可直接拖动手柄。此操作调整脑图块在文档中的尺寸，不改变画布缩放比例。松手后保存一次可撤销的修改；按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Esc"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或取消触摸操作可恢复原尺寸。仍可通过块菜单设置宽度和高度。"
+				}
+			]
+		},
+		{
+			"ID": "20261001015635-7mfff9a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261001015635-7mfff9a",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "只读、锁定视图和全屏状态下不显示尺寸手柄。脑图作为超级块的直接子块时，只显示底部高度手柄；宽度通过超级块的分栏分隔线调整。"
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-qjux5s9",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024161816-qjux5s9",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "概要"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20260926151827-8wl1iml",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260926151827-8wl1iml",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "选中一个或多个节点后，点击底部节点菜单中的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "概要"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 即可直接创建，无需再次选择或确认。仅选择节点时不显示概要预览，也不会创建概要。桌面端可在空白画布框选，或按住 Ctrl/Command 点选节点；触屏上先开启顶部工具栏的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "多选"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，再逐个点选节点。同一父节点下连续的选中节点生成一个概要，不连续或不同父节点下的选区分别生成多个概要，不会纳入未选节点。"
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-xap2mtt",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-xap2mtt",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "父子同时选中时以最外层节点为准。分组可只含一个节点，支持范围嵌套，已有相同概要会跳过；范围交叉时概要按钮置灰，并提供原因提示。括号包围可见子树及内层概要。全部分组一次创建，并可一次撤销；创建后自动定位到第一个新概要并进入文字编辑。节点菜单中不适用的操作置灰，在画布上按 Esc 退出多选模式。"
+				}
+			]
+		},
+		{
+			"ID": "20260926151827-csjz6es",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260926151827-csjz6es",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "双击概要文字即可修改文字；Enter 保存，Esc 取消。可以通过底部工具栏修改颜色或删除概要，也可以按 Delete 删除选中的概要。这些操作均支持撤销和重做。"
+				}
+			]
+		},
+		{
+			"ID": "20260926151827-bcv3d7b",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260926151827-bcv3d7b",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "转成列表后，概要隐藏但数据保留，转回脑图后恢复显示。范围内插入的节点自动纳入概要，删除成员或将成员移出范围会缩小范围；剩一个成员仍保留概要，全部删除时一并删除概要。概要文字属于附加说明，不作为可独立搜索或引用的正文块。思源格式的 HTML 和 PDF 预览会显示概要。 删除内层概要会保留节点和外层概要。嵌套配置需要新版客户端，旧客户端会保留配置并显示源列表。"
+				}
+			]
+		},
+		{
+			"ID": "20261128155719-kpr7y19",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128155719-kpr7y19",
+				"updated": "20261128155719"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "参考：程序化图表与乐谱"
+				}
+			],
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20210104091228-2nz4ows",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091228-2nz4ows",
-				"updated": "20261018213321"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -5641,10 +5932,10 @@
 		{
 			"ID": "20210104091228-jlr83td",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091228-jlr83td",
-				"updated": "20211221130459"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -5717,10 +6008,10 @@
 		{
 			"ID": "20210104091228-bp25efl",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091228-bp25efl",
-				"updated": "20210415200600"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -5793,10 +6084,10 @@
 		{
 			"ID": "20211221130523-8zamni0",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211221130523-8zamni0",
-				"updated": "20211221130530"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -5863,10 +6154,10 @@
 		{
 			"ID": "20211221130726-bc0gmbk",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211221130726-bc0gmbk",
-				"updated": "20211221130849"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -5933,10 +6224,10 @@
 		{
 			"ID": "20211221130609-36qfaos",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211221130609-36qfaos",
-				"updated": "20211221130615"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -5999,10 +6290,10 @@
 		{
 			"ID": "20211221130641-06rg9n2",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211221130641-06rg9n2",
-				"updated": "20211221130714"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -6069,10 +6360,10 @@
 		{
 			"ID": "20260820124102-zenumlc",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260820124102-zenumlc",
-				"updated": "20260820124102"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -6135,10 +6426,10 @@
 		{
 			"ID": "20260820124102-tidycn1",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260820124102-tidycn1",
-				"updated": "20260820124102"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -6220,10 +6511,10 @@
 		{
 			"ID": "20210104091228-jctx529",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091228-jctx529",
-				"updated": "20261016111305"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -6486,10 +6777,10 @@
 		{
 			"ID": "20210104091228-nxyj563",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091228-nxyj563",
-				"updated": "20260804235500"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -6583,10 +6874,10 @@
 		{
 			"ID": "20210104091228-ifv0j64",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091228-ifv0j64",
-				"updated": "20240429095322"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -6660,10 +6951,10 @@
 		{
 			"ID": "20210104091228-tw1nmmg",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091228-tw1nmmg",
-				"updated": "20240429095322"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -6737,10 +7028,10 @@
 		{
 			"ID": "20210201202204-gljrabr",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210201202204-gljrabr",
-				"updated": "20240429095322"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -6801,105 +7092,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "。"
-				}
-			]
-		},
-		{
-			"ID": "20260928090424-99e4469",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260928090424-99e4469",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "自动文本方向"
-				}
-			]
-		},
-		{
-			"ID": "20260928090424-i3j9suz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260928090424-i3j9suz",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "桌面端和移动端均可在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "设置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "外观"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "自动文本方向"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中启用该功能，开关位于「从右到左（RTL）」下方，默认关闭。段落和标题根据首个具有强方向性的字符自动选择从右到左或从左到右，开头的数字、标点和表情不决定方向。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-6an2aqe",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-6an2aqe",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "手动设置的块级和行内方向优先。各列表项（包括子列表项）独立跟随自身首个正文块的方向，复选框、项目符号、编号和缩进同步调整到对应一侧，手动设置的列表方向优先。表格列顺序保持原有设置。预览及 HTML、PDF 导出也会应用自动文本方向。"
-				}
-			]
-		},
-		{
-			"ID": "20261110200000-374ba0a",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261110200000-374ba0a",
-				"updated": "20261110200000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "编辑颜色"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261110200000-bd2c93d",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261110200000-bd2c93d",
-				"updated": "20261110200000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "颜色字段支持三位或六位 HEX（可省略 #）和 0 到 255 的 RGB 整数，并分别显示原色与草稿。图形选色由系统或浏览器提供；图形选色不可用时，仍可使用 HEX／RGB 输入。未完成、非法或输入法组合中的内容不能应用。关闭原生选色面板只会更新草稿，是否应用由思源编辑界面的确认或取消决定。行内样式和数据库颜色统一使用父面板确认，取消父面板会放弃其中的草稿。背景渐变和动态图标使用独立颜色编辑器，移动端以底部抽屉打开；确认后应用草稿，取消或关闭抽屉会放弃草稿。已有快捷色板仍可直接选择颜色。"
 				}
 			]
 		}

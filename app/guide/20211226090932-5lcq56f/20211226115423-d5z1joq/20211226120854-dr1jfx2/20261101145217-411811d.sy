@@ -6,7 +6,7 @@
 		"id": "20261101145217-411811d",
 		"title": "獨立 Markdown 編輯器",
 		"type": "doc",
-		"updated": "20261120092311"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-7be9a0a",
-				"updated": "20261106132257"
+				"updated": "20261128140431"
 			},
 			"Children": [
 				{
@@ -58,107 +58,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "在 Android、iOS 和 HarmonyOS 行動端，系統檔案管理員提供 Markdown 檔案的開啟方式時，可以選擇思源開啟獨立編輯頁面。文件存取權限由系統選擇器授予，部分檔案提供者僅授予臨時權限，重新啟動後可能需要重新選擇檔案。"
-				}
-			]
-		},
-		{
-			"ID": "20261101154840-d20d136",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261101154840-d20d136",
-				"updated": "20261109070428"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "視窗名稱顯示目前檔名，尚未儲存的新文件顯示「未命名」。標題列顯示檔案面板按鈕、大綱按鈕、檔名、撤銷、重做與 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 選單。內文不單獨顯示格式工具列，桌面視窗採用無邊框標題列。新建、開啟、儲存、另存為、編輯模式、插入圖片、授權資源目錄、復原草稿，以及外觀模式、字型大小與字型設定均收在此處。狀態列僅在需要時顯示處理操作。桌面端使用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl+Shift+I"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 切換開發者工具，macOS 使用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Cmd+Alt+I"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
-				}
-			]
-		},
-		{
-			"ID": "20261106121753-d27f3f2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261106121753-d27f3f2",
-				"updated": "20261106121753"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "撤銷與重做依每次已完成的編輯操作進行。快速連續輸入的字元可分別撤銷，輸入法一次確認的文字視為一次編輯撤銷。"
-				}
-			]
-		},
-		{
-			"ID": "20261106132257-7ebfe57",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261106132257-7ebfe57",
-				"updated": "20261106132257"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "即時渲染和所見即所得模式中的程式碼區塊在編輯時也會顯示語法高亮。點擊或輕觸其他位置可關閉程式碼區塊語言候選框。"
-				}
-			]
-		},
-		{
-			"ID": "20261105055849-8cb8671",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261105055849-8cb8671",
-				"updated": "20261105091714"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "點選左上角檔案面板按鈕旁的大綱按鈕，可顯示或隱藏標題大綱。Windows、Linux 預設使用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Alt+2"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，macOS 使用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Control+2"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "；自訂快捷鍵以按鈕提示為準。大綱隨編輯即時更新，可展開或摺疊下級標題，點選標題可跳至對應位置。大綱在即時渲染或所見即所得模式下可用，支援行動裝置和窄視窗。原始碼或分割預覽模式會隱藏大綱，按鈕停用並透過提示說明原因。大綱的啟用狀態僅在目前視窗中跨文件保留。"
 				}
 			]
 		},
@@ -213,12 +112,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-1ce9e3f",
-				"updated": "20261101145217"
+				"updated": "20261125133044"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "安裝支援檔案關聯的桌面安裝套件後，可在系統的開啟方式中選擇思源。安裝只新增候選應用程式，不接管既有的預設應用程式。也可以向思源桌面程式傳入 --markdown 建立空白文件，或傳入 --markdown=\"檔案路徑.md\" 開啟檔案。在編輯器中可使用 "
+					"Data": "在 Windows 上，官網安裝套件和 Microsoft Store 版都支援 .md 和 .markdown 檔案關聯。安裝支援檔案關聯的桌面安裝套件後，可在系統的開啟方式中選擇思源。安裝只新增候選應用程式，不接管既有的預設應用程式。也可以向思源桌面程式傳入 --markdown 建立空白文件，或傳入 --markdown=\"檔案路徑.md\" 開啟檔案。在編輯器中可使用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -241,11 +140,11 @@
 			]
 		},
 		{
-			"ID": "20261101145217-9c38084",
+			"ID": "20261128140431-bki645d",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261101145217-9c38084",
-				"updated": "20261109092557"
+				"id": "20261128140431-bki645d",
+				"updated": "20261128140431"
 			},
 			"Children": [
 				{
@@ -268,7 +167,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 選擇即時渲染、所見即所得或分割預覽，目前模式以勾選標示。編輯模式獨立儲存。僅切換模式不會儲存檔案；實際編輯可能整理 Markdown 格式，但應保留內容。在支援外觀來源選擇的版本中，可透過 "
+					"Data": " 選擇即時渲染、所見即所得或分屏預覽。切換模式本身不會儲存文件；實際編輯可能整理 Markdown 格式。可在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -286,7 +185,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 為外觀模式、字型大小和字型分別選擇工作空間或獨立設定。點擊來源選單頂部的獨立設定可直接開啟設定對話方塊，儲存後才切換為獨立設定，取消則保留原來源；點擊並列的工作空間選項會立即繼承其設定。清單只顯示工作空間資料夾名稱，滑鼠停留時可查看完整路徑；工作空間較多時可捲動清單。預設使用獨立設定，也可依需要選擇繼承工作空間。各項可選擇不同來源，明確選擇獨立設定後，不會因新增工作空間而自動切換。所選工作空間缺失或無法存取時，對應項目會切換並儲存為獨立設定，使用已儲存的獨立值，其他項目不變；工作空間恢復後也不會自動切回。獨立設定可設定外觀模式、字型大小，以及全域預設字型、編輯器字型和等寬字型的有序清單。桌面端可在系統字型清單中搜尋、預覽並勾選字型，透過已選字型標籤移除或調整順序，並選擇可用字重。等寬字型清單預設篩選等寬字型，也可切換為顯示全部。此選擇器無需開啟工作空間，不提供獨立的字型檔案匯入。繼承工作空間時也支援其中的自訂字型；字型缺失或載入失敗時依字型順序回退。不載入工作空間的佈景主題 CSS 或指令碼。支援外觀來源選擇的 Android、iOS 和 HarmonyOS 版本也預設使用獨立設定，可為外觀模式、字型大小和字型分別選擇本機已登錄且可存取的工作空間，繼承規則和缺失時的回退規則與桌面端一致。字型選擇器列出行動系統提供的字型，點擊已選字型的字重按鈕可選擇可用字重，透過上下按鈕調整順序。可用字型及其顯示效果取決於系統和 WebView。"
+					"Data": " 調整顯示效果。工作空間來源、字型順序與平台差異見文末「外觀與字型參考」。"
 				}
 			]
 		},
@@ -398,7 +297,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101171827-62b5f30",
-				"updated": "20261120092311"
+				"updated": "20261128171300"
 			},
 			"Children": [
 				{
@@ -412,12 +311,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101171827-e5be116",
-				"updated": "20261102140531"
+				"updated": "20261128171300"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "開啟 A.md 時，預設以它所在的目錄作為檔案樹根目錄。檔案樹顯示實際資料夾以及 .md、.markdown 檔案，展開資料夾時才載入其內容。資料夾排在前面，名稱按自然順序排列，例如 file2.md 排在 file10.md 之前。資料夾展開和摺疊時使用平滑過渡，並遵循系統的減少動態效果設定。空子資料夾不顯示佔位子列。選定的根目錄沒有可顯示的資料夾或 Markdown 檔案時，面板顯示「目前資料夾沒有可顯示的 Markdown 檔案」的提示。"
+					"Data": "開啟 Markdown 檔案時，預設以它所在的目錄作為檔案樹根目錄。檔案樹顯示實際資料夾和 .md、.markdown 檔案；資料夾在前，檔名按自然順序排列。"
 				}
 			]
 		},
@@ -608,7 +507,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-4e9344c",
-				"updated": "20261103141758"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -654,12 +553,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-ae29f9b",
-				"updated": "20261101145217"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "透過 "
+					"Data": "本機圖片沒有顯示時，開啟 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -677,7 +576,30 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 檢視本機圖片引用實際所在的目錄。桌面端遇到未授權的本機圖片時，會在一個對話框中列出目錄完整路徑，預設全部勾選，可取消單項。清單較長時可以捲動，確認與取消按鈕保持可見。取消不產生授權，授權只在目前編輯工作階段中生效，不永久信任目錄。新增未授權圖片路徑時再次提示；可透過此選單重新確認略過的目錄。不會合併授權到更大的祖先目錄。缺失、不支援或超出限制的圖片不列入候選，原始引用保持不變。HTTP、HTTPS 圖片無需此授權，臨時預覽位址不會寫入正文。Android 須選擇 Markdown 文件的直接父目錄，可顯示該目錄及其子目錄內支援的圖片；包含 .. 的父層目錄引用無法使用。"
+					"Data": "。桌面端會列出圖片所在的資料夾，只勾選這次允許預覽的目錄。授權僅對這次編輯有效，先前略過的目錄也可在這裡重新選取。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-s8838ts",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-s8838ts",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 Android 上，選取直接包含 Markdown 檔案的資料夾。編輯器可預覽該資料夾與子資料夾中支援的圖片。透過 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 指向上層資料夾的圖片無法預覽。"
 				}
 			]
 		},
@@ -691,7 +613,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "HTTP 和 HTTPS 網路圖片直接顯示，包括 SVG 徽章，無須目錄授權；協定相對圖片位址使用 HTTPS。圖片載入不會修改 Markdown 中的原始連結。音訊與視訊、嵌入頁面、指令碼及遠端圖表服務仍被阻擋。一般 HTTP、HTTPS 與郵件連結僅在點擊後交由系統開啟。數學公式使用本機資源，動態圖表原始碼以程式碼顯示。"
+					"Data": "HTTP 和 HTTPS 網路圖片直接顯示，包括 SVG 徽章，無須目錄授權；協定相對圖片位址使用 HTTPS。圖片載入不會修改 Markdown 中的原始連結。音訊與視訊、嵌入頁面、指令碼及遠端圖表服務仍被阻擋。一般 HTTP、HTTPS 與郵件連結僅在點擊後交由系統開啟。數學公式使用本機資源。Mermaid 和 Graphviz 程式碼區塊在三種編輯模式下均可離線預覽。算繪失敗的圖表和其他類型的圖表會顯示原始碼。"
 				}
 			]
 		},
@@ -701,7 +623,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-40822f6",
-				"updated": "20261103213209"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -761,12 +683,26 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-27cf85a",
-				"updated": "20261103203708"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "支援開啟及儲存不超過 8 MiB 的 UTF-8 檔案。超過 256 KiB 時自動使用原始碼編輯並關閉預覽，刪減至閾值以內後可恢復豐富文字模式。自動降級僅影響目前文件，不改變預設編輯模式；只有主動選擇的編輯模式才會被記住。檔案預算包含 BOM 與編碼後的換行。每篇復原草稿另設 16 MiB 正文預算，復原記錄總計 256 MiB、最多 1024 筆。超過檔案上限的復原草稿仍可複製或刪減，降至上限以內後才能寫回。達到預算會回報失敗，不刪除尚未復原的草稿，草稿不會自動到期。"
+					"Data": "獨立編輯器可開啟及儲存不超過 8 MiB 的 UTF-8 檔案。超過 256 KiB 時，目前檔案會切換為原始碼模式並關閉預覽；縮小到此範圍後，可重新使用富文字模式。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-gwh9i0u",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-gwh9i0u",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "復原草稿另有上限：每篇 16 MiB，合計 256 MiB，最多 1024 筆。草稿太大時，可先複製內容，或縮減至 8 MiB 以內再存回檔案。達到草稿上限時會收到提示，尚未復原的草稿會保留，也不會自動過期。"
 				}
 			]
 		},
@@ -838,6 +774,242 @@
 				{
 					"Type": "NodeText",
 					"Data": "快速預覽跟隨獨立 Markdown 編輯器的字型來源選擇，以及全域、編輯器和程式碼字型與字重。已安裝字型按字型名稱使用，所選工作空間的 TTF/OTF 字型使用本機快照。預覽使用最近一次同步的選擇，思源關閉時不會存取工作空間。修改來源設定或字型檔案後，請開啟思源和 Markdown 編輯器以更新快照。字型無法使用或損壞時回退到預設字型，不載入遠端字型。"
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-3wxdlvj",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128140431-3wxdlvj",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "外觀與字型參考"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128141055-9arqcxz",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128141055-9arqcxz",
+				"updated": "20261128141055"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "選擇設定來源"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261101145217-9c38084",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261101145217-9c38084",
+				"updated": "20261128141055"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在支援外觀來源選擇的版本中，透過 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "外觀"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，可為外觀模式、字型大小和字型分別選擇獨立設定或工作空間。預設使用獨立設定。獨立設定在儲存後生效，取消會保留原來源；選擇工作空間則立即繼承其設定。"
+				}
+			]
+		},
+		{
+			"ID": "20261128141055-huo6uve",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128141055-huo6uve",
+				"updated": "20261128141055"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "來源或字型無法使用時"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128141055-vwx97w1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128141055-vwx97w1",
+				"updated": "20261128141055"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "所選工作空間缺失或無法存取時，對應項目會改用已儲存的獨立值，並記住此選擇；工作空間恢復後不會自動切回，其他項目不受影響。繼承工作空間時可使用其中的自訂字型，但不載入佈景主題 CSS 或指令碼；字型缺失或載入失敗時依字型清單順序回退。"
+				}
+			]
+		},
+		{
+			"ID": "20261128141055-cl957gu",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128141055-cl957gu",
+				"updated": "20261128141055"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "字型與平台差異"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128141055-n80c9ob",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128141055-n80c9ob",
+				"updated": "20261128141055"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "獨立設定可分別設定全域預設、編輯器及等寬字型的有序清單。桌面端可搜尋、預覽及選擇系統字型，調整順序和可用字重；此處不提供獨立的字型檔案匯入。支援來源選擇的 Android、iOS 和 HarmonyOS 版本遵循相同的繼承與回退規則，可選擇本機已登錄且可存取的工作空間。行動端的可用字型、字重及顯示效果取決於系統和 WebView。"
+				}
+			]
+		},
+		{
+			"ID": "20261128091613-qv6bi30",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261128091613-qv6bi30",
+				"updated": "20261128091613"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "編輯與導覽參考"
+				}
+			]
+		},
+		{
+			"ID": "20261101154840-d20d136",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261101154840-d20d136",
+				"updated": "20261128171615"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "視窗名稱顯示目前檔名，尚未儲存的新文件顯示「未命名」。標題列顯示檔案面板按鈕、大綱按鈕、檔名、撤銷、重做與 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 選單。內文不單獨顯示格式工具列，桌面視窗採用無邊框標題列。新建、開啟、儲存、另存為、編輯模式、插入圖片、授權資源目錄、復原草稿，以及外觀模式、字型大小與字型設定均收在此處。狀態列僅在需要時顯示處理操作。桌面端使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl+Shift+I"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 切換開發者工具，macOS 使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Cmd+Alt+I"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261106121753-d27f3f2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261106121753-d27f3f2",
+				"updated": "20261128171615"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "撤銷與重做依每次已完成的編輯操作進行。快速連續輸入的字元可分別撤銷，輸入法一次確認的文字視為一次編輯撤銷。"
+				}
+			]
+		},
+		{
+			"ID": "20261106132257-7ebfe57",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261106132257-7ebfe57",
+				"updated": "20261128171615"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "即時渲染和所見即所得模式中的程式碼區塊在編輯時也會顯示語法高亮。點擊或輕觸其他位置可關閉程式碼區塊語言候選框。"
+				}
+			]
+		},
+		{
+			"ID": "20261105055849-8cb8671",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261105055849-8cb8671",
+				"updated": "20261128171615"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "點選左上角檔案面板按鈕旁的大綱按鈕，可顯示或隱藏標題大綱。Windows、Linux 預設使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt+2"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，macOS 使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Control+2"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "；自訂快捷鍵以按鈕提示為準。大綱隨編輯即時更新，可展開或摺疊下級標題，點選標題可跳至對應位置。大綱在即時渲染或所見即所得模式下可用，支援行動裝置和窄視窗。原始碼或分割預覽模式會隱藏大綱，按鈕停用並透過提示說明原因。大綱的啟用狀態僅在目前視窗中跨文件保留。"
 				}
 			]
 		}

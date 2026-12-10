@@ -1,5 +1,10 @@
 @use "block";
 
+.av__cell-plain-preview {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .av__lunar-editor {
   width: 340px;
   max-width: 100%;
@@ -266,7 +271,7 @@
   .av__select-option {
     margin: 2px 0;
     width: 100%;
-    padding: 0;
+    padding: 0 8px;
     border: 0;
     border-radius: var(--b3-border-radius);
     background-color: transparent;
@@ -565,6 +570,16 @@
     width: .1px;
     height: 0;
     opacity: 0;
+
+    &--composing {
+      position: absolute;
+      z-index: 3;
+      width: max-content;
+      height: auto;
+      opacity: 1;
+      white-space: nowrap;
+      pointer-events: none;
+    }
   }
 
   &__container {
@@ -781,7 +796,7 @@
       transition: var(--b3-background-transition);
 
       &:hover,
-      &:focus {
+      &:focus-visible {
         background-color: var(--b3-theme-primary);
         background-color: color-mix(in srgb, var(--b3-theme-primary) 88%, black);
         box-shadow: none;
@@ -1019,7 +1034,7 @@
 
     &:not(.av__richtext-editor--sheet) {
       position: absolute;
-      min-height: 240px;
+      box-sizing: border-box;
       border: 1px solid var(--b3-border-color);
       border-radius: var(--b3-border-radius-b);
       background: var(--b3-theme-background);
@@ -1046,6 +1061,27 @@
       box-sizing: border-box;
       outline: none;
       font-size: var(--b3-font-size-editor);
+    }
+  }
+
+  &__richtext-mask &__richtext-host {
+    display: flex;
+    flex-direction: column;
+
+    > .protyle {
+      height: auto;
+      min-height: 0;
+      flex: 1;
+    }
+
+    .protyle-content {
+      height: auto;
+      min-height: 0;
+    }
+
+    .protyle-wysiwyg {
+      min-height: 0;
+      padding: 4px 8px;
     }
   }
 
@@ -1712,11 +1748,6 @@
 
     &[data-wrap="false"] {
       white-space: nowrap;
-    }
-
-    &[data-dtype="block"] > .av__cell-action[data-type="copy"],
-    &[data-dtype="block"] > .av__cellcontent > .av__cell-action[data-type="copy"] {
-      display: none;
     }
 
     &.dragover__left::after,
@@ -2461,7 +2492,7 @@
     font-size: 75%;
 
     &:hover,
-    &:focus {
+    &:focus-visible {
       background-color: var(--b3-list-hover);
       box-shadow: none;
     }

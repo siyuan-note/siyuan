@@ -8,11 +8,14 @@ const fixture = (header = false, publish = false, cells = true) => {
     const attributes = new Map<string, string>();
     const indicators: Array<{removed: boolean; remove: () => void; setAttribute: () => void}> = [];
     let current = true;
+    let hidden = false;
+    let resize: () => void;
     let finish: (value: unknown) => void;
     let reject: (error: Error) => void;
     const final = new Promise((resolve, fail) => { finish = resolve; reject = fail; });
     const requests: Record<string, unknown>[] = [];
     const owner = {
+        closest: () => hidden ? owner : null,
         querySelector: (selector: string) => selector === ".av__header" ? header : {after() {}},
         querySelectorAll: () => cells ? [{closest: (): null => null, replaceChildren: () => events.push("loading")}] : [],
         setAttribute: (name: string, value: string) => attributes.set(name, value),
@@ -21,6 +24,11 @@ const fixture = (header = false, publish = false, cells = true) => {
     const initial = {code: 0, data: {view: {}, pendingHTTPTemplates: ["template"]}};
     const api = evaluateModule<typeof import("./httpRender")>(compiled, {
         CSS: {escape: (id: string) => id},
+        ResizeObserver: class {
+            constructor(callback: () => void) { resize = callback; }
+            observe() {}
+            disconnect() { resize = undefined; }
+        },
         window: {siyuan: {isPublish: publish, languages: {templateHTTPRequesting: "Loading"}}},
         document: {createElement: () => {
             const indicator = {removed: false, remove: () => { indicator.removed = true; }, setAttribute() {}};
@@ -37,10 +45,11 @@ const fixture = (header = false, publish = false, cells = true) => {
         }),
     });
     const controller = new AbortController();
-    const run = (preview?: () => Promise<void>) => api.fetchAVRender({id: "database", automaticRefresh: false},
+    const run = (preview?: () => Promise<void>, automaticRefresh = false) => api.fetchAVRender({id: "database", automaticRefresh},
         controller.signal, owner, () => current, preview || (async () => { events.push("render-preview"); header = true; }));
     return {run, events, attributes, indicators, requests, initial, finish: (value = {code: 0, data: {view: {}}}) => finish(value),
-        reject: () => reject(new Error("offline")), invalidate: () => { current = false; }, controller};
+        reject: () => reject(new Error("offline")), invalidate: () => { current = false; }, controller,
+        setHidden: (value: boolean) => { hidden = value; resize?.(); }, observing: () => Boolean(resize)};
 };
 
 test("database rows and template loading indicators render before the HTTP result arrives", async () => {
@@ -95,6 +104,31 @@ test("manual refresh and published rendering keep the existing single request pa
         assert.equal(f.requests[0].deferHTTPTemplates, undefined);
         assert.equal(f.events.includes("render-preview"), false);
     }
+});
+
+test("an automatic refresh waits for the background database tab to become visible", async () => {
+    const f = fixture(true);
+    f.setHidden(true);
+    const pending = f.run(undefined, true);
+    assert.equal(f.observing(), true);
+    assert.equal(f.requests.length, 0);
+    f.setHidden(false);
+    f.finish();
+    await pending;
+    assert.equal(f.observing(), false);
+    assert.equal(f.requests.length, 1);
+    assert.equal(f.requests[0].automaticRefresh, true);
+});
+
+test("closing a background database cancels its pending automatic refresh", async () => {
+    const f = fixture(true);
+    f.setHidden(true);
+    const pending = f.run(undefined, true);
+    f.controller.abort();
+    await pending;
+    f.setHidden(false);
+    assert.equal(f.observing(), false);
+    assert.equal(f.requests.length, 0);
 });
 
 test("a loading preview cannot consume a pending locate request or persist a provisional view", () => {

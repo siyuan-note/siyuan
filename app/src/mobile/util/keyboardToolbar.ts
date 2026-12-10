@@ -110,6 +110,22 @@ let toolbarProtyle: IProtyle;
 let fontFamilyMenu: {element: HTMLElement, protyle: IProtyle} | undefined;
 let unmountLiteSlashMenu: (() => void) | undefined;
 
+const getMobileCardCreationBlockID = (protyle: IProtyle | undefined, range: Range | undefined) => {
+    if (!protyle?.block.rootID || protyle.lite || protyle.disabled || !range?.collapsed ||
+        window.siyuan.config.readonly || window.siyuan.isPublish || isEncryptedBox(protyle.notebookId)) {
+        return;
+    }
+    const node = range.startContainer;
+    if (!node.isConnected || hasClosestByClassName(node, "protyle-wysiwyg", true) !== protyle.wysiwyg.element) {
+        return;
+    }
+    const block = hasClosestBlock(node);
+    if (block && block.getAttribute("data-type") !== "NodeThematicBreak" &&
+        !block.closest('[data-type="NodeBlockQueryEmbed"]')) {
+        return block.getAttribute("data-node-id") || undefined;
+    }
+};
+
 const applyKeyboardToolbarEntries = (element: HTMLElement, toolbar: Array<string | IMenuItem>) => {
     const protyle = getCurrentEditor()?.protyle;
     const selection = getSelection();
@@ -127,15 +143,21 @@ const applyKeyboardToolbarEntries = (element: HTMLElement, toolbar: Array<string
                 protyle.wysiwyg.element.closest(".protyle-title__rich")) {
                 return false;
             }
-            if (hasText && (name === "block-type" || MOBILE_TOOLBAR_ACTION_NAMES.includes(name))) {
+            if (hasText && MOBILE_TOOLBAR_ACTION_NAMES.includes(name)) {
                 return false;
             }
             if (name === "agentQuote") {
                 return hasText && !!protyle?.block.rootID && !isEncryptedBox(protyle.notebookId) &&
                     !window.siyuan.config.readonly && !window.siyuan.isPublish;
             }
+            if (name === "quickMakeCard") {
+                return !!getMobileCardCreationBlockID(protyle, range);
+            }
+            if (name === "flashcardCloze") {
+                return !!protyle?.toolbar.getFlashcardClozeBlock(protyle, range);
+            }
             if (name === "block-type") {
-                return !!range && !!getBlockTypeSelection(protyle, range);
+                return !!range && (!hasText || protyle.lite) && !!getBlockTypeSelection(protyle, range);
             }
             if (name === "outdent" || name === "indent") {
                 return !!nodeElement?.parentElement.classList.contains("li") || !!inCode && hasText;
@@ -1642,6 +1664,7 @@ export const initKeyboardToolbar = () => {
             <button class="keyboard__action" data-type="u" aria-label="${window.siyuan.languages.underline}"><svg><use xlink:href="#iconUnderline"></use></svg></button>
             <button class="keyboard__action" data-type="s" aria-label="${window.siyuan.languages.strike}"><svg><use xlink:href="#iconStrike"></use></svg></button>
             <button class="keyboard__action" data-type="mark" aria-label="${window.siyuan.languages.mark}"><svg><use xlink:href="#iconMark"></use></svg></button>
+            <button class="keyboard__action" data-type="flashcardCloze" aria-label="${window.siyuan.languages.flashcardClozeCards}"><svg><use xlink:href="#iconRiffCard"></use></svg></button>
             <button class="keyboard__action" data-type="sup" aria-label="${window.siyuan.languages.sup}"><svg><use xlink:href="#iconSup"></use></svg></button>
             <button class="keyboard__action" data-type="sub" aria-label="${window.siyuan.languages.sub}"><svg><use xlink:href="#iconSub"></use></svg></button>
             <button class="keyboard__action" data-type="code" aria-label="${window.siyuan.languages["inline-code"]}"><svg><use xlink:href="#iconInlineCode"></use></svg></button>
@@ -1695,7 +1718,7 @@ export const initKeyboardToolbar = () => {
     toolbarElement.addEventListener("mousedown", event => {
         const buttonElement = hasClosestByTag(event.target as HTMLElement, "BUTTON");
         const type = buttonElement && buttonElement.getAttribute("data-type");
-        if (type === "undo" || type === "redo" || type === "block" || type === "block-type") {
+        if (type === "undo" || type === "redo" || type === "block" || type === "block-type" || type === "quickMakeCard") {
             // 保持编辑器焦点，避免工具栏操作期间软键盘收起。
             event.preventDefault();
         }
@@ -1824,13 +1847,27 @@ export const initKeyboardToolbar = () => {
             }
             return;
         }
-        // 块菜单允许在编辑器失焦后使用当前文档中保存的选区。
-        const range = type === "block" && protyle ?
+        // 块级操作在编辑器失焦后仍可使用当前文档的选区。
+        const range = (type === "block" || type === "quickMakeCard") && protyle ?
             getEditorFocusRange(protyle.wysiwyg.element, currentRange, protyle.toolbar.range) : currentRange;
         if (!range) {
             return;
         }
         if (window.siyuan.config.readonly || !protyle || protyle.disabled) {
+            return;
+        }
+        if (type === "quickMakeCard") {
+            const blockID = getMobileCardCreationBlockID(protyle, range);
+            if (blockID) {
+                const {openFlashcardCreationMenu} = await import("../../card/makeCard");
+                if (getCurrentEditor()?.protyle === protyle && getMobileCardCreationBlockID(protyle, range) === blockID) {
+                    openFlashcardCreationMenu([blockID]);
+                }
+            }
+            return;
+        }
+        if (type === "flashcardCloze") {
+            protyle.toolbar.createFlashcardCloze(protyle, range);
             return;
         }
         if (type === "agentQuote") {
@@ -1991,8 +2028,8 @@ export const initKeyboardToolbar = () => {
                     keyboardPanelClosing = false;
                     hideKeyboardToolbarUtil();
                     if (!protyle.gutter && getTableCellRichContext(protyle)) {
-                        const [{MenuItem}, {tableMenu}] = await Promise.all([
-                            import("../../menus/Menu"), import("../../menus/protyle"),
+                        const [{MenuItem}, {tableMenu}, {createTableHeightMenu}] = await Promise.all([
+                            import("../../menus/Menu"), import("../../menus/protyle"), import("../../protyle/util/tableHeight"),
                         ]);
                         if (!session.isCurrent()) {
                             return;
@@ -2022,6 +2059,11 @@ export const initKeyboardToolbar = () => {
                             label: window.siyuan.languages.table,
                             submenu: tableMenus,
                         }).element);
+                        const height = createTableHeightMenu(context.owner, [table]);
+                        if (height) {
+                            prepareTableCellMenuItems([height], () => finishTableCellEditing(context.cell));
+                            window.siyuan.menus.menu.append(new MenuItem(height).element);
+                        }
                         window.siyuan.menus.menu.append(new MenuItem({type: "separator"}).element);
                         window.siyuan.menus.menu.append(new MenuItem({
                             id: "insertBefore",

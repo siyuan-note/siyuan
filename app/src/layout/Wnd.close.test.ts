@@ -32,6 +32,7 @@ const createCloseFixture = () => {
         rejectTitle = reject;
     });
     let uploading = false;
+    let inlineEditor: {close: (resume: boolean) => Promise<boolean>} | undefined;
     const editor = {
         protyle: {
             block: {rootID: "document"},
@@ -46,6 +47,7 @@ const createCloseFixture = () => {
         send(command: string) { if (command === "closews") calls.socketClosed++; }
     }
     class Custom {
+        constructor(public type = "plugin") {}
         beforeDestroy() { throw new Error("plugin beforeDestroy"); }
         destroy() { calls.modelDestroyed++; throw new Error("plugin destroy"); }
         send(command: string) { if (command === "closews") calls.socketClosed++; }
@@ -64,8 +66,9 @@ const createCloseFixture = () => {
         "../editor": {Editor},
         "./dock/Custom": {Custom},
         "../plugin/customTabOwner": {isCustomTabUninstalled},
+        "../card/flashcardV2InlineEditor": {getFlashcardV2InlineEditor: () => inlineEditor},
         "../util/genID": {genUUID: () => "window"},
-        "../constants": {Constants: {LOCAL_CLOSED_TABS: "closedTabs", SIZE_UNDO: 10}},
+        "../constants": {Constants: {LOCAL_CLOSED_TABS: "closedTabs"}},
         "../dialog/message": {showMessage},
         "../protyle/header/documentTitleClose": closeExports,
         "../window/closeWin": {
@@ -75,7 +78,9 @@ const createCloseFixture = () => {
         "../window/setHeader": {setModelsHash() {}},
         "electron": {webFrame: {clearCache() {}}, ipcRenderer: {send() {}}},
         "./util": {isSensitiveTab: () => false, layoutToJSON() {}, saveLayout() {}},
-        "../protyle/util/compatibility": {sanitizeClosedTabs: (tabs: unknown[]) => tabs, setStorageVal() {}},
+        "../protyle/util/compatibility": {setStorageVal: (key: string, tabs: object[]) => {
+            if (key === "closedTabs") window.siyuan.storage.closedTabs = tabs;
+        }},
         "../util/backForward": {saveBackScroll: () => calls.saveBackScroll++},
         "../protyle/scroll/saveScroll": {saveScroll: () => calls.saveScroll++},
         "../util/fetch": {fetchPost: (url: string, data: {rootIDs: string[]}) => {
@@ -121,10 +126,32 @@ const createCloseFixture = () => {
     const remove = (sourceRemoved = false, animate = false) => wnd.removeTab(tab.id, false, animate, false, sourceRemoved);
     return {wnd, tab, calls, messages, timers, remove, window,
         useCustom: () => { Object.assign(tab, {model: new Custom()}); },
+        useReview: (editor: typeof inlineEditor) => {
+            Object.assign(tab, {model: new Custom("siyuan-card")});
+            inlineEditor = editor;
+        },
         editor, batchClose, batchCloseRequests,
         resolveTitle: () => resolveTitle(), rejectTitle: () => rejectTitle(new Error("Conflict")),
         setUploading: (value: boolean) => { uploading = value; }};
 };
+
+test("flashcard review tab stays open until the inline save succeeds", async () => {
+    for (const saved of [false, true]) {
+        const fixture = createCloseFixture();
+        let finishSave: (value: boolean) => void;
+        const saving = new Promise<boolean>(resolve => { finishSave = resolve; });
+        fixture.useReview({close: resume => {
+            assert.equal(resume, false);
+            return saving;
+        }});
+        const closing = fixture.remove();
+        assert.ok(fixture.wnd.children.includes(fixture.tab));
+        finishSave(saved);
+        assert.equal(await closing, saved);
+        assert.equal(fixture.wnd.children.includes(fixture.tab), !saved);
+        assert.equal(fixture.calls.modelDestroyed, Number(saved));
+    }
+});
 
 test("plugin callbacks cannot leave a tab behind and uninstall closes without adding undo entries", () => {
     for (const uninstall of [false, true]) {

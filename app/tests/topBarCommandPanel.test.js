@@ -11,15 +11,23 @@ const transpile = file => ts.transpileModule(readFileSync(path.join(__dirname, "
 
 const topBarSource = transpile("layout/topBar.ts");
 const menuToggleSource = transpile("menus/menuToggle.ts");
+const escapeSource = transpile("util/escape.ts");
+const english = JSON.parse(readFileSync(path.join(__dirname, "../appearance/langs/en.json"), "utf8"));
 
-const fixture = () => {
+const fixture = (flashcardHotkey = "Alt+0") => {
     let menuVisible = false;
     let dialogOpen = false;
     const opened = [];
     const mainMenuTargets = [];
+    const flashcardActions = [];
+    const menuItems = [];
     const menu = {
         data: undefined,
-        element: {classList: {contains: name => name === "fn__none" ? !menuVisible : false}},
+        element: {
+            classList: {contains: name => name === "fn__none" && !menuVisible},
+            setAttribute() {},
+        },
+        append: item => menuItems.push(item),
         remove() {
             menuVisible = false;
             menu.data = undefined;
@@ -61,8 +69,11 @@ const fixture = () => {
         if (!entries.has(id)) {
             entries.set(id, {
                 id,
-                closest: () => null,
+                closest: selector => selector === "#" + id ? entries.get(id) : null,
                 getBoundingClientRect: () => ({}),
+                getAttribute: name => name === "data-hideids" && id === "barMore" ? "barRiffCard" :
+                    toolbar.innerHTML.match(new RegExp(`id="${id}"[^>]+aria-label="([^"]*)"`))?.[1],
+                querySelector: selector => selector === "use" ? {getAttribute: () => "#iconRiffCard"} : null,
                 setAttribute() {},
                 classList: {contains: () => false},
                 parentElement: toolbar,
@@ -71,7 +82,7 @@ const fixture = () => {
         return entries.get(id);
     };
     const document = {
-        getElementById: id => id === "toolbar" ? toolbar : null,
+        getElementById: id => id === "toolbar" ? toolbar : id === "barRiffCard" ? entry(id) : null,
         body: {classList: {add() {}, remove() {}, toggle() {}}},
         querySelector: () => null,
         addEventListener() {},
@@ -82,9 +93,9 @@ const fixture = () => {
                 readonly: false,
                 sync: {stat: ""},
                 appearance: {mode: 0, modeOS: 0, hideToolbar: false},
-                keymap: {general: new Proxy({}, {get: () => ({custom: ""})})},
+                keymap: {general: new Proxy({riffCard: {custom: flashcardHotkey}}, {get: (target, key) => target[key] || {custom: ""}})},
             },
-            languages: new Proxy({}, {get: () => ""}),
+            languages: new Proxy(english, {get: (target, key) => target[key] || ""}),
             storage: {},
             menus: {menu},
         },
@@ -94,12 +105,17 @@ const fixture = () => {
     };
     const toggleExports = {};
     runInNewContext(menuToggleSource, {exports: toggleExports, window});
+    const escapeExports = {};
+    runInNewContext(escapeSource, {exports: escapeExports});
     const base = {
         ...toggleExports,
+        ...escapeExports,
         commandPanel,
         Constants: {LOCAL_ZOOM: "local-zoom", SIZE_ZOOM: [], SIYUAN_TOPBAR_CONTEXT_MENU: "topbar",
             MENU_BAR_MAIN_MENU: "barMainMenu"},
         mainMenu: (_app, _rect, _openOnly, target) => mainMenuTargets.push(target.id),
+        openCard: (_app, usePreferred) => flashcardActions.push(["review", usePreferred]),
+        openFlashcardV2ToolbarMenu: (_app, target) => flashcardActions.push(["menu", target.id]),
         isInMobileApp: () => false,
         isBrowser: () => false,
         isWindow: () => false,
@@ -134,6 +150,9 @@ const fixture = () => {
         opened,
         markup: toolbar.innerHTML,
         mainMenuTargets,
+        menuItems,
+        flashcardActions,
+        contextMenu: id => listeners.contextmenu({target: entry(id), preventDefault() {}, stopPropagation() {}}),
         click: id => listeners.click({target: entry(id), detail: 1, stopPropagation() {}}),
         closePanel: () => {
             dialogOpen = false;
@@ -147,6 +166,17 @@ test("the desktop main menu button opens the menu with the shared identifier", (
     assert.match(f.markup, /id="barMainMenu"/);
     f.click("barMainMenu");
     assert.deepEqual(f.mainMenuTargets, ["barMainMenu"]);
+});
+
+test("the flashcard button describes both clicks and keeps the short overflow label", () => {
+    const f = fixture();
+    assert.match(f.markup, /id="barRiffCard"[^>]+aria-label="Flashcards Alt\+0 \(Left-click to review or choose a deck\. Right-click to open the menu\)"/);
+    assert.match(fixture("").markup, /id="barRiffCard"[^>]+aria-label="Flashcards \(Left-click/);
+    f.click("barRiffCard");
+    f.contextMenu("barRiffCard");
+    assert.deepEqual(f.flashcardActions, [["review", true], ["menu", "barRiffCard"]]);
+    f.click("barMore");
+    assert.equal(f.menuItems[0].label, "Flashcard Alt+0");
 });
 
 test("the command panel button reopens after the panel is closed elsewhere", () => {

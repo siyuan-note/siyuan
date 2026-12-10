@@ -6,9 +6,23 @@
 		"id": "20200910201551-h4twhas",
 		"title": "书签和标签",
 		"type": "doc",
-		"updated": "20261116220110"
+		"updated": "20261128142011"
 	},
 	"Children": [
+		{
+			"ID": "20261128142011-vw2mmhg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-vw2mmhg",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "想把一段内容留待常看，用书签；想把多处内容按主题归类，用标签。下面分别说明添加、找回和移除，移除书签不会删除内容块。"
+				}
+			]
+		},
 		{
 			"ID": "20210104091316-ltmnzg9",
 			"Type": "NodeHeading",
@@ -98,7 +112,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091316-zxotarc",
-				"updated": "20261116220110"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -108,6 +122,20 @@
 				{
 					"Type": "NodeText",
 					"Data": "标签"
+				}
+			]
+		},
+		{
+			"ID": "20261128142011-z9e16if",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-z9e16if",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "使用 #标签# 语法前，请确认编辑器的行内标签语法已开启。标签文字两边各用一个 #；这些边界符号不属于标签名称。"
 				}
 			]
 		},
@@ -224,66 +252,34 @@
 			]
 		},
 		{
-			"ID": "20261118205131-bd54f93",
+			"ID": "20261124191611-m3n9h5v",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261118205131-bd54f93",
-				"updated": "20261118205131"
+				"id": "20261124191611-m3n9h5v",
+				"updated": "20261124191611"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在标签面板中选择 "
+					"Data": "在移动端，点击文档页头的 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "排序"
+					"TextMarkTextContent": "添加标签"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
+					"Data": " 打开标签选择面板。候选列表中的勾选标记表示该标签已添加到文档。添加完毕后，点击 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "自定义排序"
+					"TextMarkTextContent": "关闭"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，即可直接拖动标签行调整同级顺序。移动端请长按标签行后拖动。自定义顺序随工作空间数据保存。从标签面板删除标签后重新创建同名标签，它会排在已有排序位置的同级标签之后。筛选标签时，请先清除筛选条件再排序。"
-				}
-			]
-		},
-		{
-			"ID": "20261118220329-7cb10bd",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261118220329-7cb10bd",
-				"updated": "20261118220329"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在标签面板中选择 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "排序"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "最近添加"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，即可按标签最近一次添加到文档或内容块的时间排列同级标签。添加时间未知的标签排在末尾。"
+					"Data": "。"
 				}
 			]
 		},
@@ -503,6 +499,85 @@
 				{
 					"Type": "NodeText",
 					"Data": "​。"
+				}
+			]
+		},
+		{
+			"ID": "20261128142011-7snt4hn",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142011-7snt4hn",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "标签排序参考"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261118205131-bd54f93",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261118205131-bd54f93",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在标签面板中选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "排序"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "自定义排序"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，即可直接拖动标签行调整同级顺序。移动端请长按标签行后拖动。自定义顺序随工作空间数据保存。从标签面板删除标签后重新创建同名标签，它会排在已有排序位置的同级标签之后。筛选标签时，请先清除筛选条件再排序。"
+				}
+			]
+		},
+		{
+			"ID": "20261118220329-7cb10bd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261118220329-7cb10bd",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在标签面板中选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "排序"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "最近添加"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，即可按标签最近一次添加到文档或内容块的时间排列同级标签。添加时间未知的标签排在末尾。"
 				}
 			]
 		}

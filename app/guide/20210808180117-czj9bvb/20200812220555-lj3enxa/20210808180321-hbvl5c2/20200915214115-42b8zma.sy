@@ -6,7 +6,7 @@
 		"id": "20200915214115-42b8zma",
 		"title": "资源文件",
 		"type": "doc",
-		"updated": "20261122235513"
+		"updated": "20261205113603"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210503095355-r83044o",
-				"updated": "20261016111305"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -52,56 +52,6 @@
 			]
 		},
 		{
-			"ID": "20260820101321-f8s2nuw",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260820101321-f8s2nuw",
-				"updated": "20260820133158"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在桌面端，可在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "设置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "编辑器"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "行为"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "资源打开方式"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中配置点击、Ctrl+点击 / ⌘点击、Alt+点击和 Shift+点击资源文件时的打开方式。"
-				}
-			]
-		},
-		{
 			"ID": "20261016111305-abzr9w1",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -132,7 +82,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201210194734-lr6v0s2",
-				"updated": "20261106023628"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -142,16 +92,30 @@
 			]
 		},
 		{
-			"ID": "20210104091255-8s7avcx",
+			"ID": "20261128144007-g56m7xw",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20210104091255-8s7avcx",
-				"updated": "20220905215650"
+				"id": "20261128144007-g56m7xw",
+				"updated": "20261128144007"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在编辑器中可以直接粘贴系统剪切板中复制好的图片或文件（Linux 端不支持），或者通过拖拽图片或文件到编辑器中也可以实现插入。插入时有两个选择："
+					"Data": "先把一张图片加入笔记：在可编辑正文中插入或拖入图片，选择“复制为资源文件并插入”。看到图片后，打开预览检查内容。这样保存的是工作空间内的资源副本；下方列出了粘贴方式及平台限制。"
+				}
+			]
+		},
+		{
+			"ID": "20210104091255-8s7avcx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20210104091255-8s7avcx",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在编辑器中可以直接粘贴系统剪贴板中复制好的图片或文件（Linux 端不支持），或者通过拖拽图片或文件到编辑器中也可以实现插入。插入时有两个选择："
 				}
 			]
 		},
@@ -286,6 +250,70 @@
 			]
 		},
 		{
+			"ID": "20261128144007-x184gaw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128144007-x184gaw",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果选择 file:// 本机绝对路径，只会插入指向原文件的链接，不会把文件复制进工作空间。移动、删除原文件或换到没有该路径的设备后，链接可能无法打开；需要随笔记保存的文件应复制为资源文件。"
+				}
+			]
+		},
+		{
+			"ID": "20261130150444-df0ae74",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261130150444-df0ae74",
+				"updated": "20261205113603"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "桌面端使用系统默认应用打开文件或文件夹前会显示完整路径并请求确认。可在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "编辑器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "行为"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "使用系统默认应用打开本地文件前确认"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 选择「仅确认高风险或无法识别的文件」，让识别成功的纯文本、Markdown、JSON 和 JSON Lines、C/C++、Go、Rust、Java、C# 源码、Office、PDF、图片、音频、视频和字幕文件直接打开。可识别的 Office 97–2003 文件（.doc、.xls 和 .ppt）也可直接打开。后缀在免确认范围内的零字节文件也会直接打开。含 HTML 标记的 Markdown 文件仍需确认。指向网络共享的文件链接会被拦截。"
+				}
+			]
+		},
+		{
 			"ID": "20210104091255-7fwvx7a",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -379,148 +407,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "插入已有资源时，关键词也会匹配图片标题、提示文本和已有 OCR 文本。同一图片在不同文档中的标题或提示文本可以不同，任一引用匹配即可找到该资源。此全局搜索不包含加密笔记本的资源。"
-				}
-			]
-		},
-		{
-			"ID": "20260930092043-qa1mz4p",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260930092043-qa1mz4p",
-				"updated": "20261016013311"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "开启 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "设置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "编辑器"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "图片"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "显示图片文件名"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 后，本地图片上方会显示文件名，隐藏资源路径和随机码，保留扩展名。单击文件名打开重命名弹窗，确认改名会更新所有引用该资源文件的链接，取消则保留原名称。只读视图和加密笔记本不支持通过图片文件名改名。"
-				}
-			]
-		},
-		{
-			"ID": "20260930092955-skpw6hv",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260930092955-skpw6hv",
-				"updated": "20261016013311"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "开启 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "设置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "编辑器"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "图片"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "显示图片提示文本"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 后，图片描述会显示在标题下方。即使关闭此选项，鼠标悬浮图片时也会同时显示标题和提示文本。描述仍使用图片原有的提示文本，插入资源时可以搜索。"
-				}
-			]
-		},
-		{
-			"ID": "20260930093600-1i30uia",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260930093600-1i30uia",
-				"updated": "20260930093600"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "鼠标悬浮图片可查看文件名、格式、已加载图片的原始尺寸、标题和提示文本，无标题的图片也会显示这些信息。本地工作空间图片还会显示可获取的文件大小。网络图片和加密笔记本图片不显示文件大小。"
-				}
-			]
-		},
-		{
-			"ID": "20261120223328-600b641",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261120223328-600b641",
-				"updated": "20261120223328"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在移动端预览图片时，双指捏合或张开可缩放图片。双击图片可放大到初始显示大小的两倍，再次双击可恢复初始视图。底部工具栏可旋转图片或重置视图。有多张图片时，可使用底栏的上一张和下一张按钮切换。"
-				}
-			]
-		},
-		{
-			"ID": "20261105133656-ue5qny7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261105133656-ue5qny7",
-				"updated": "20261106023628"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在文档或数据库的图片预览中，点击底部工具栏的「复制图片地址」可复制当前图片地址。复制成功后会显示「已复制」；复制失败时会显示剪贴板错误提示。本地资源保留 assets/... 路径，方便在文档和数据库中搜索定位。"
 				}
 			]
 		},
@@ -819,7 +705,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210115222011-bzsftun",
-				"updated": "20261112034624"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -829,6 +715,20 @@
 				{
 					"Type": "NodeText",
 					"Data": "清理未引用资源"
+				}
+			]
+		},
+		{
+			"ID": "20261128144007-8rpcu8z",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128144007-8rpcu8z",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "清理前先保存可用备份，并确认列表中的文件确实不再需要。“未引用”不等于“无用”：插件或其他工具仍可能使用这些文件，请先按下方规则排除。误删后的恢复入口见本节，不能把可恢复当作无需检查的保证。"
 				}
 			]
 		},
@@ -2297,7 +2197,237 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，先选择上传、链接、资源、内置或随机，再选择图片、确认链接或点击随机后保存题头图。关闭菜单或取消选择不会修改文档，也不会导入图片。要复用已有图片而不再次上传，请选择“资源”。随机会从内置图片中随机选择并导入一张图片，也可在题头图操作栏中点击随机来更换已有题头图，图片可能重复。内置图片列表不可用时，随机使用 CSS 图案。"
+					"Data": "，先选择上传、链接、资源、内置或随机，再选择图片、确认链接或点击随机后保存题头图。关闭菜单或取消选择不会修改文档，也不会导入图片。要复用已有图片而不再次上传，请选择“资源”。在桌面端，也可以将工作空间全局资源文件夹或其子文件夹中的图片拖到普通笔记本的文档题头图区域，直接引用原图。随机会从内置图片中随机选择并导入一张图片，也可在题头图操作栏中点击随机来更换已有题头图，图片可能重复。内置图片列表不可用时，随机使用 CSS 图案。"
+				}
+			]
+		},
+		{
+			"ID": "20261128144007-2yx1ice",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128144007-2yx1ice",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "参考：图片显示、预览与打开方式"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20260820101321-f8s2nuw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260820101321-f8s2nuw",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在桌面端，可在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "编辑器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "行为"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "资源打开方式"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中配置点击、Ctrl+点击 / ⌘点击、Alt+点击和 Shift+点击资源文件时的打开方式。"
+				}
+			]
+		},
+		{
+			"ID": "20260930092043-qa1mz4p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260930092043-qa1mz4p",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "开启 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "编辑器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "图片"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "显示图片文件名"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 后，本地图片上方会显示文件名，隐藏资源路径和随机码，保留扩展名。单击文件名打开重命名弹窗，确认改名会更新所有引用该资源文件的链接，取消则保留原名称。只读视图和加密笔记本不支持通过图片文件名改名。"
+				}
+			]
+		},
+		{
+			"ID": "20261128134618-msr0742",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128134618-msr0742",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在同一组中开启 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "在图片上方显示标题"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 即可将标题放在图片上方。开启「显示图片文件名」时，标题仍显示在图片下方。"
+				}
+			]
+		},
+		{
+			"ID": "20260930092955-skpw6hv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260930092955-skpw6hv",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "开启 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "编辑器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "图片"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "显示图片提示文本"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 后，图片描述会显示在标题下方。即使关闭此选项，鼠标悬浮图片时也会同时显示标题和提示文本。描述仍使用图片原有的提示文本，插入资源时可以搜索。"
+				}
+			]
+		},
+		{
+			"ID": "20260930093600-1i30uia",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260930093600-1i30uia",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "鼠标悬浮图片可查看文件名、格式、已加载图片的原始尺寸、标题和提示文本，无标题的图片也会显示这些信息。本地工作空间图片还会显示可获取的文件大小。网络图片和加密笔记本图片不显示文件大小。"
+				}
+			]
+		},
+		{
+			"ID": "20261120223328-600b641",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261120223328-600b641",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在移动端预览图片时，双指捏合或张开可缩放图片。双击图片可放大到初始显示大小的两倍，再次双击可恢复初始视图。底部工具栏可旋转图片或重置视图。有多张图片时，可使用底栏的上一张和下一张按钮切换。"
+				}
+			]
+		},
+		{
+			"ID": "20261105133656-ue5qny7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261105133656-ue5qny7",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在文档或数据库的图片预览中，点击底部工具栏的「复制图片地址」可复制当前图片地址。复制成功后会显示「已复制」；复制失败时会显示剪贴板错误提示。本地资源保留 assets/... 路径，方便在文档和数据库中搜索定位。"
 				}
 			]
 		}

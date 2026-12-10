@@ -15,6 +15,7 @@ import {openMobileFileById} from "../mobile/editor";
 import type {App} from "../index";
 import {selectAll} from "../protyle/util/selection";
 import {focusByRange} from "../protyle/util/selectionOffsets";
+import {focusBlockReference} from "./blockReferenceFocus";
 import {
     createNewFileSelectionContext,
     isNewFileSelectionValid,
@@ -100,13 +101,14 @@ export const newFileInTree = (app: App, notebookId: string, currentPath: string,
 };
 
 const insertNewFileRef = (protyle: IProtyle, context: NewFileSelectionContext, id: string, refText: string,
-                          refSubtype: "d" | "s") => {
+                          refSubtype: "d" | "s", placeCaretAfter: boolean) => {
     if (!isNewFileSelectionValid(protyle, context)) {
         return;
     }
     const selection = document.getSelection();
     const currentRange = selection?.rangeCount ? selection.getRangeAt(0).cloneRange() : undefined;
-    const selectionMoved = currentRange && !isSameRange(currentRange, context.range);
+    const selectionMoved = currentRange && isRangeInEditor(protyle.wysiwyg.element, currentRange) &&
+        !isSameRange(currentRange, context.range);
     protyle.toolbar.range = context.range;
     const anchorText = refSubtype === "s" ? getBlockRefAnchorText(context.text) : refText;
     const refElements = protyle.toolbar.setInlineMark(protyle, "block-ref", "range", {
@@ -121,15 +123,18 @@ const insertNewFileRef = (protyle: IProtyle, context: NewFileSelectionContext, i
     if (selectionMoved) {
         if (isRangeInEditor(protyle.wysiwyg.element, currentRange)) {
             protyle.toolbar.range = currentRange;
-            focusByRange(currentRange);
+            focusBlockReference(protyle, currentRange);
         }
     } else {
-        focusByRange(refRange);
+        if (placeCaretAfter) {
+            refRange.collapse(false);
+        }
+        focusBlockReference(protyle, refRange);
     }
 };
 
 export const newFileBySelect = (protyle: IProtyle, newFileName: string, context: NewFileSelectionContext,
-                                placement: "child" | "configured", refSubtype: "d" | "s" = "d") => {
+                                placement: "child" | "configured", refSubtype: "d" | "s" = "d", placeCaretAfter = false) => {
     if (!isNewFileSelectionValid(protyle, context)) {
         return;
     }
@@ -138,7 +143,7 @@ export const newFileBySelect = (protyle: IProtyle, newFileName: string, context:
         title: newFileName, placement, reuse: true,
     }, {
         isValid: () => !!isNewFileSelectionValid(protyle, context),
-        onCreated: id => insertNewFileRef(protyle, context, id, getBlockRefAnchorText(newFileName), refSubtype),
+        onCreated: id => insertNewFileRef(protyle, context, id, getBlockRefAnchorText(newFileName), refSubtype, placeCaretAfter),
     });
 };
 
@@ -169,7 +174,7 @@ export const newFileBySelectRange = (protyle: IProtyle, range: Range, target: "s
     const fileName = name === undefined ? (selectText.trim() ||
         protyle.lute.BlockDOM2Content(nodeElement.outerHTML).replace(/\n/g, "").trim()) : name.trim();
     const newFileName = normalizeDocumentTitle(fileName);
-    newFileBySelect(protyle, newFileName, selectionContext, target === "subDoc" ? "child" : "configured", refSubtype);
+    newFileBySelect(protyle, newFileName, selectionContext, target === "subDoc" ? "child" : "configured", refSubtype, name !== undefined);
     hideElements(["toolbar"], protyle);
 };
 
@@ -190,7 +195,7 @@ function getNewFilePath(): Pick<NewDocRequest, "notebookId" | "currentPath" | "h
         const fileModel = getDockByType("file")?.data.file;
         if (fileModel instanceof Files) {
             const current = fileModel.docTree.getFocusedItem();
-            if (current) {
+            if (current && !current.unavailable) {
                 notebookId = current.notebookId;
                 currentPath = current.path;
                 hasFocusTarget = true;

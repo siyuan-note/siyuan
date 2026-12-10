@@ -39,9 +39,21 @@ func LogoutAuth(c *gin.Context, request apicontract.EmptyRequest) (ret apicontra
 	}
 
 	session := util.GetSession(c)
+	workspaceSession := util.GetWorkspaceSession(session)
 	// 只有此前已认证的会话才广播登出，未认证请求不得迫使其他客户端重新认证
 	// https://github.com/siyuan-note/siyuan/security/advisories/GHSA-4w2q-xjc2-gwvv
-	authenticated := IsWorkspaceSessionAuthenticated(util.GetWorkspaceSession(session))
+	revoked := false
+	if IsWorkspaceSessionAuthenticated(workspaceSession) {
+		var err error
+		revoked, err = revokedWorkspaceSessions.revoke(authRevocationPath(), workspaceSessionRevocationKey(workspaceSession), time.Now())
+		if err != nil {
+			logging.LogErrorf("revoke authentication session failed: %s", err)
+			return apicontract.Failure[apicontract.Null](1, Conf.Language(258))
+		}
+		if revoked {
+			defer util.CloseInvalidPushChannels()
+		}
+	}
 	util.RemoveWorkspaceSession(session)
 	if err := session.Save(c); err != nil {
 		logging.LogError("saves session failed: " + err.Error())
@@ -50,7 +62,7 @@ func LogoutAuth(c *gin.Context, request apicontract.EmptyRequest) (ret apicontra
 		return
 	}
 
-	if authenticated {
+	if revoked {
 		util.BroadcastByType("main", "logoutAuth", 0, "", nil)
 	}
 	return
@@ -58,6 +70,11 @@ func LogoutAuth(c *gin.Context, request apicontract.EmptyRequest) (ret apicontra
 
 func LoginAuth(c *gin.Context, request apicontract.SystemLoginAuthRequest) (ret apicontract.Response[apicontract.Null]) {
 	ret = apicontract.Success(apicontract.Null{})
+
+	throttleKey := "login-auth:" + c.ClientIP()
+	if retryAfter := util.AuthThrottleCheck(throttleKey); retryAfter > 0 {
+		return loginAuthThrottled(c, retryAfter)
+	}
 
 	session := util.GetSession(c)
 	workspaceSession := util.GetWorkspaceSession(session)
@@ -96,13 +113,19 @@ func LoginAuth(c *gin.Context, request apicontract.SystemLoginAuthRequest) (ret 
 	authCode = util.RemoveInvalid(authCode)
 	authCode = strings.TrimSpace(authCode)
 
-	if Conf.AccessAuthCode == "" || !util.AuthCodeEquals(Conf.AccessAuthCode, authCode) {
+	matched, retryAfter := util.AuthThrottleVerify(throttleKey, func() bool {
+		current := CurrentAccessAuthCode()
+		return current != "" && util.AuthCodeEquals(current, authCode)
+	})
+	if retryAfter > 0 {
+		return loginAuthThrottled(c, retryAfter)
+	}
+	if !matched {
 		code := -1
 		logging.LogWarnf("invalid auth code [ip=%s]", util.GetRemoteAddr(c.Request))
 
-		util.WrongAuthCount++
 		workspaceSession.CaptchaID = ""
-		if util.NeedCaptcha() {
+		if util.RecordWrongAccessCode() {
 			code = 1 // 需要渲染验证码
 		}
 
@@ -115,11 +138,11 @@ func LoginAuth(c *gin.Context, request apicontract.SystemLoginAuthRequest) (ret 
 		return apicontract.Failure[apicontract.Null](code, Conf.Language(83))
 	}
 
+	workspaceSession.AuthSessionID = ""
 	SetAccessCodeSession(workspaceSession, authCode)
 	workspaceSession.OIDCSessionVersion = ""
 	BindDesktopSession(c, workspaceSession, request.RememberMe)
-	util.WrongAuthCount = 0
-	util.AuthThrottleReset(c.ClientIP())
+	util.ResetWrongAccessCode()
 	workspaceSession.CaptchaID = ""
 
 	maxAge := 0 // Default session expiration (browser session)
@@ -150,7 +173,13 @@ func LoginAuth(c *gin.Context, request apicontract.SystemLoginAuthRequest) (ret 
 	return
 }
 
+func loginAuthThrottled(c *gin.Context, retryAfter int) apicontract.Response[apicontract.Null] {
+	c.Header("Retry-After", strconv.Itoa(retryAfter))
+	return apicontract.Failure[apicontract.Null](-1, Conf.Language(354))
+}
+
 func GetCaptcha(c *gin.Context, request apicontract.EmptyRequest) apicontract.Response[apicontract.BinaryContent] {
+	c.Header("Cache-Control", "private, no-store")
 	img, err := captcha.New(100, 26, func(options *captcha.Options) {
 		options.CharPreset = "ABCDEFGHKLMNPQRSTUVWXYZ23456789"
 		options.Noise = 0.5
@@ -164,20 +193,20 @@ func GetCaptcha(c *gin.Context, request apicontract.EmptyRequest) apicontract.Re
 
 	session := util.GetSession(c)
 	workspaceSession := util.GetWorkspaceSession(session)
-	captchaID := util.NewCaptchaChallenge(img.Text)
+	captchaID := util.NewCaptchaChallenge(img.Text, c.ClientIP(), workspaceSession.CaptchaID)
 	if "" == captchaID {
-		logging.LogError("generates captcha challenge failed")
+		return apicontract.EmptyHTTPResponse[apicontract.BinaryContent](http.StatusInternalServerError)
+	}
+	var data bytes.Buffer
+	if err = img.WriteImage(&data); err != nil {
+		util.DiscardCaptchaChallenge(captchaID)
+		logging.LogErrorf("writes captcha image failed: %v", err)
 		return apicontract.EmptyHTTPResponse[apicontract.BinaryContent](http.StatusInternalServerError)
 	}
 	workspaceSession.CaptchaID = captchaID
 	if err = session.Save(c); err != nil {
+		util.DiscardCaptchaChallenge(captchaID)
 		logging.LogError("save session failed: " + err.Error())
-		return apicontract.EmptyHTTPResponse[apicontract.BinaryContent](http.StatusInternalServerError)
-	}
-
-	var data bytes.Buffer
-	if err = img.WriteImage(&data); err != nil {
-		logging.LogError("writes captcha image failed: " + err.Error())
 		return apicontract.EmptyHTTPResponse[apicontract.BinaryContent](http.StatusInternalServerError)
 	}
 	return apicontract.SuccessHTTPContent(http.StatusOK, "image/png", data.Bytes())
@@ -371,19 +400,21 @@ func CheckAuth(c *gin.Context) {
 	}
 
 	// 通过 BasicAuth (header: Authorization)
-	if Conf.AccessAuthCode != "" {
+	if CurrentAccessAuthCode() != "" {
 		if username, password, ok := c.Request.BasicAuth(); ok {
 			// 使用锁屏密码作为密码
 			ip := c.ClientIP()
-			if retryAfter := util.AuthThrottleCheck(ip); 0 < retryAfter {
+			throttleKey := "workspace-basic:" + ip
+			if retryAfter := util.AuthThrottleCheck(throttleKey); 0 < retryAfter {
 				// 锁定期间持续记录失败，防止暴力破解 https://github.com/siyuan-note/siyuan/security/advisories/GHSA-w3xh-mmmh-r54v
-				util.AuthThrottleFail(ip)
+				util.AuthThrottleFail(throttleKey)
 				c.Header("Retry-After", strconv.Itoa(retryAfter))
 				c.JSON(http.StatusTooManyRequests, map[string]any{"code": -1, "msg": Conf.Language(354)})
 				c.Abort()
 				return
 			}
-			if util.WorkspaceName == username && util.AuthCodeEquals(Conf.AccessAuthCode, password) {
+			accessCode := CurrentAccessAuthCode()
+			if accessCode != "" && util.WorkspaceName == username && util.AuthCodeEquals(accessCode, password) {
 				// 浏览器可能自动附带缓存的 HTTP Basic 凭据，仍须校验请求来源。
 				// 不携带 Origin 和 Fetch Metadata 的普通接口客户端保持兼容。
 				if !util.IsSessionOriginAllowedRequest(c.Request) {
@@ -393,13 +424,13 @@ func CheckAuth(c *gin.Context) {
 					c.Abort()
 					return
 				}
-				util.AuthThrottleReset(ip)
+				util.AuthThrottleReset(throttleKey)
 				c.Set(RoleContextKey, RoleAdministrator)
 				c.Next()
 				return
 			}
 			logging.LogWarnf("invalid auth code [ip=%s]", ip)
-			util.AuthThrottleFail(ip)
+			util.AuthThrottleFail(throttleKey)
 		}
 	}
 
@@ -447,6 +478,10 @@ func CheckAuth(c *gin.Context) {
 	c.Next()
 }
 
+func apiTokenThrottleKey(ip string) string {
+	return "api-token:" + ip
+}
+
 // authByAPIToken 校验 API token，成功时赋予管理员角色并返回 true；
 // 校验失败或触发限流时直接结束请求并返回 true，token 为空时不处理并返回 false。
 func authByAPIToken(c *gin.Context, source, token string) (handled bool) {
@@ -455,22 +490,23 @@ func authByAPIToken(c *gin.Context, source, token string) (handled bool) {
 	}
 
 	ip := c.ClientIP()
-	if retryAfter := util.AuthThrottleCheck(ip); 0 < retryAfter {
+	throttleKey := apiTokenThrottleKey(ip)
+	if retryAfter := util.AuthThrottleCheck(throttleKey); 0 < retryAfter {
 		// 锁定期间持续记录失败，防止暴力破解 https://github.com/siyuan-note/siyuan/security/advisories/GHSA-m6w6-p7pc-fpg2
-		util.AuthThrottleFail(ip)
+		util.AuthThrottleFail(throttleKey)
 		c.Header("Retry-After", strconv.Itoa(retryAfter))
 		c.JSON(http.StatusTooManyRequests, map[string]any{"code": -1, "msg": Conf.Language(354)})
 		c.Abort()
 		return true
 	}
 	if util.AuthCodeEquals(Conf.Api.Load().Token, token) {
-		util.AuthThrottleReset(ip)
+		util.AuthThrottleReset(throttleKey)
 		c.Set(RoleContextKey, RoleAdministrator)
 		c.Next()
 		return true
 	}
 	logging.LogWarnf("invalid api token [ip=%s]", ip)
-	util.AuthThrottleFail(ip)
+	util.AuthThrottleFail(throttleKey)
 	c.JSON(http.StatusUnauthorized, map[string]any{"code": -1, "msg": "Auth failed [" + source + "]"})
 	c.Abort()
 	return true

@@ -168,6 +168,14 @@ func TestNotebookArchivePartialRemovalAndAuthenticatedRecovery(t *testing.T) {
 		if err := ImportNotebookArchive(archivePath, "wrong", nil); !errors.Is(err, ErrNotebookArchiveAuthentication) {
 			t.Fatalf("wrong password: %v", err)
 		}
+		archives, err := os.ReadDir(notebookArchiveBase())
+		if err != nil || len(archives) != 1 {
+			t.Fatalf("original archive not retained: %v, %v", archives, err)
+		}
+		preserved, err := os.ReadDir(filepath.Join(notebookArchiveBase(), archives[0].Name()))
+		if err != nil || len(preserved) != 1 || preserved[0].Name() != "archive.zip" {
+			t.Fatalf("authentication failure retained staging files: %v, %v", preserved, err)
+		}
 		entries, _ := os.ReadDir(util.DataDir)
 		if len(entries) != 0 || Conf.NotebookCrypto.Enabled {
 			t.Fatal("failed authentication mutated target")
@@ -364,6 +372,60 @@ func TestNotebookArchiveRejectsTraversalAndUnknownVersion(t *testing.T) {
 	file.Close()
 	if _, err := readNotebookArchive(archivePath, t.TempDir()); !errors.Is(err, ErrNotebookArchiveInvalid) {
 		t.Fatalf("unsafe extraction: %v", err)
+	}
+}
+
+func TestNotebookArchiveChecksExpansionBeforeWriting(t *testing.T) {
+	const box = "20260925120007-archive"
+	root := "data/" + box
+	files := map[string]string{root + "/one": "abcd", root + "/two": "efgh"}
+	archivePath := filepath.Join(t.TempDir(), "archive.zip")
+	file, err := os.Create(archivePath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	writer := zip.NewWriter(file)
+	manifest := notebookArchiveManifest{
+		Format: notebookArchiveFormat, Version: 1, ID: box, Notebooks: []string{box},
+		Roots: []string{root}, Files: map[string]notebookArchiveFile{},
+	}
+	for name, content := range files {
+		entry, err := writer.Create(name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err = entry.Write([]byte(content)); err != nil {
+			t.Fatal(err)
+		}
+		manifest.Files[name], _ = archiveFingerprint(strings.NewReader(content))
+	}
+	entry, err := writer.Create("manifest.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = json.NewEncoder(entry).Encode(manifest); err != nil {
+		t.Fatal(err)
+	}
+	if err = writer.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err = file.Close(); err != nil {
+		t.Fatal(err)
+	}
+	archive, err := openNotebookArchive(archivePath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer archive.Close()
+	destination := filepath.Join(t.TempDir(), "payload")
+	if err = archive.extract(destination, 7); !errors.Is(err, ErrNotebookArchiveInvalid) {
+		t.Fatalf("aggregate accepted: %v", err)
+	}
+	if _, err = os.Stat(destination); !os.IsNotExist(err) {
+		t.Fatalf("extraction began before admission: %v", err)
+	}
+	if err = archive.extract(destination, 8); err != nil {
+		t.Fatalf("archive within budget rejected: %v", err)
 	}
 }
 

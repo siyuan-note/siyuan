@@ -7,7 +7,7 @@
 		"id": "20240530101000-vql5s27",
 		"title": "受信トレイ",
 		"type": "doc",
-		"updated": "20261016202856"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -17,7 +17,7 @@
 			"Properties": {
 				"ID": "20240530101000-kr937pw",
 				"id": "20240530101000-bfx9n7x",
-				"updated": "20240530101000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -32,12 +32,91 @@
 			"Properties": {
 				"ID": "20240530101000-u2e537a",
 				"id": "20240530101000-lklmkvg",
-				"updated": "20240530101000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "受信トレイは外部から収集した情報を一元管理できる便利な機能で、受信トレイパネルからノートブックに情報を直接送信して整理できます。"
+					"Data": "後で整理したい情報は、クラウドの受信トレイに入れておけます。SiYuan に戻ってから、項目ごとに保存先のノートブックや親ドキュメントを選びます。"
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-oyhlf5j",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128154110-oyhlf5j",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "収集した内容をノートに取り込む"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128154110-rgld0o7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128154110-rgld0o7",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "内容がクラウドに届いたら、SiYuan の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "受信トレイ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " パネルを開き、必要に応じて "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "再読み込み"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を使います。項目のメニューで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ドキュメントを移動"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選び、移動先のノートブックまたは文書を指定します。完了後、移動先に新しい文書ができたことを確認します。"
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-1dsf2s2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128154110-1dsf2s2",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "編集可能な文書を開いている場合は、 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "現在の文書に挿入"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で末尾に追加することもできます。正常に取り込まれた項目はクラウドの受信トレイから削除されます。操作後は移動先の内容を確認し、受信トレイだけを唯一の保管先にしないでください。"
 				}
 			]
 		},
@@ -48,7 +127,7 @@
 			"Properties": {
 				"ID": "20240530101000-eggiun9",
 				"id": "20240530101000-8u6hlrx",
-				"updated": "20261016202856"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -79,12 +158,12 @@
 			"Properties": {
 				"ID": "20240530101000-3klh481",
 				"id": "20240530101000-4zg20l6",
-				"updated": "20261016202856"
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "API"
+					"Data": "参考：API からの入力"
 				}
 			]
 		},

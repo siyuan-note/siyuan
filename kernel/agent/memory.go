@@ -22,6 +22,22 @@ func init() {
 	kernelModel.AIMemoryConversationReader = readMemoryConversation
 	kernelModel.AIMemoryConversationReadScope = newMemoryConversationScope
 }
+
+const AIMemoryContextBudget = 6000
+
+func AIMemorySourceIDs(editor EditorContext, references []Reference) []string {
+	ids := append([]string{}, editor.SelectedBlockIDs...)
+	if editor.FocusedBlockID != "" {
+		ids = append(ids, editor.FocusedBlockID)
+	}
+	for _, reference := range references {
+		if reference.MessageID == "" {
+			ids = append(ids, reference.ID)
+		}
+	}
+	return ids
+}
+
 func readMemoryConversation(ctx context.Context, sessionID, entryID string) (string, error) {
 	if err := ctx.Err(); err != nil {
 		return "", err

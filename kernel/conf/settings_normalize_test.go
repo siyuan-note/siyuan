@@ -68,6 +68,28 @@ func TestNormalizeSettingsDatabaseAttrLayout(t *testing.T) {
 	}
 }
 
+func TestNormalizeSettingsMindmapNodeShape(t *testing.T) {
+	for _, entry := range []struct {
+		input string
+		want  string
+	}{
+		{`{}`, "theme"},
+		{`{"mindmapDefaultNodeShape":null}`, "theme"},
+		{`{"mindmapDefaultNodeShape":"future"}`, "theme"},
+		{`{"mindmapDefaultNodeShape":"underline"}`, "underline"},
+		{`{"mindmapDefaultNodeShape":"rectangle"}`, "rectangle"},
+		{`{"mindmapDefaultNodeShape":"capsule"}`, "capsule"},
+	} {
+		var editor Editor
+		if err := json.Unmarshal([]byte(entry.input), &editor); err != nil {
+			t.Fatal(err)
+		}
+		if got := NormalizeEditor(&editor).MindmapDefaultNodeShape; got != entry.want {
+			t.Errorf("%s: shape = %q, want %q", entry.input, got, entry.want)
+		}
+	}
+}
+
 func TestNormalizeSettingsFileTreeAndSearch(t *testing.T) {
 	fileTree := NormalizeFileTree(&FileTree{CloseTabsOnStart: true, ShorthandSavePath: "notes", MaxOpenTabCount: 99})
 	if *fileTree.TabStartupMode != 2 || !fileTree.CloseTabsOnStart || fileTree.ShorthandSavePath != "/notes" ||
@@ -130,6 +152,14 @@ func TestNormalizeSettingsRestoreDocPosition(t *testing.T) {
 }
 
 func TestNormalizeSettingsFlashcard(t *testing.T) {
+	for _, entry := range []struct{ input, want int }{{-1, 0}, {0, 0}, {1, 1}, {2, 2}, {3, 3}, {4, 0}} {
+		flashcard := NewFlashcard()
+		flashcard.OpenMode = entry.input
+		flashcard, warning := NormalizeFlashcard(flashcard)
+		if flashcard.OpenMode != entry.want || warning != "" {
+			t.Fatalf("unexpected flashcard open mode for %d: %+v, %s", entry.input, flashcard, warning)
+		}
+	}
 	for _, weight := range []string{"bad", "NaN", "+Inf"} {
 		weights := strings.Split(DefaultFSRSWeights(), ",")
 		weights[0] = weight

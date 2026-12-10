@@ -266,7 +266,14 @@ const run = async () => {
                 progress("stale",2,2);
                 assert.ok(document.getElementById("sync-checkout-progress"));
                 pendingReloads = new Promise(resolve => refreshQueued = resolve);
-                progress("first",0,4,"background",{upsertRootIDs:["changed"]});
+                if (innerWidth <= 640) {
+                    snapshot = {kernelID:"kernel-one", revision:4, task:{taskID:"first", revision:4, phase:"background",
+                        blocking:false, upsertRootIDs:["changed"], removeRootIDs:[]}};
+                    // 漏收阶段切换时，轻量进度帧需要补取完整的文档清单。
+                    progress("first",1,4,"background");
+                } else {
+                    progress("first",0,4,"background",{upsertRootIDs:["changed"]});
+                }
                 await tick();
                 assert.equal(reloads.length,0,"did not wait for queued syncMergeResult refresh");
                 assert.equal(editor.dispatchEvent(new Event("beforeinput",{bubbles:true,cancelable:true})),false);
@@ -300,7 +307,8 @@ const run = async () => {
                 assert.equal(reloadCount,2,"polling did not recover a dropped terminal frame");
                 progress("lost-again",2,11,"done"); await tick();
                 snapshot = {kernelID:"kernel-two",revision:1,task:{taskID:"restarted",revision:1,phase:"background",blocking:false}};
-                await runtime.reconcileSyncCheckout();
+                Object.defineProperty(document,"visibilityState",{configurable:true,value:"visible"});
+                document.dispatchEvent(new Event("visibilitychange")); await tick();
                 assert.equal(runtime.openSyncCheckoutProgress(),true,"kernel restart retained an obsolete revision");
                 progress("restarted",2,2,"done");
                 progress("stale",0,1);

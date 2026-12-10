@@ -6,7 +6,7 @@
 		"id": "20220708103401-mgydrfg",
 		"title": "Data backup",
 		"type": "doc",
-		"updated": "20260914101605"
+		"updated": "20261201173238"
 	},
 	"Children": [
 		{
@@ -55,7 +55,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220708103921-qto3e6p",
-				"updated": "20260914101605"
+				"updated": "20261201173238"
 			},
 			"Children": [
 				{
@@ -72,7 +72,7 @@
 			},
 			"Properties": {
 				"id": "20220708103921-cdo52rq",
-				"updated": "20260914101605"
+				"updated": "20261201173238"
 			},
 			"Children": [
 				{
@@ -86,7 +86,7 @@
 					},
 					"Properties": {
 						"id": "20220708103921-tvg552v",
-						"updated": "20220708104612"
+						"updated": "20261128142011"
 					},
 					"Children": [
 						{
@@ -94,12 +94,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220708103921-y47bxfj",
-								"updated": "20220708104612"
+								"updated": "20261128142011"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "After "
+									"Data": "Start by "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -110,7 +110,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ", if all goes well, the backup has been configured"
+									"Data": ". This is a prerequisite, not confirmation that a snapshot has been uploaded. Continue with tagging, uploading, and checking the cloud list below."
 								}
 							]
 						}
@@ -264,43 +264,6 @@
 							]
 						}
 					]
-				},
-				{
-					"ID": "20220708103921-xy155ga",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NS4=",
-						"Num": 5
-					},
-					"Properties": {
-						"id": "20220708103921-xy155ga",
-						"updated": "20220708104454"
-					},
-					"Children": [
-						{
-							"ID": "20220708103921-8rnghsa",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220708103921-8rnghsa",
-								"updated": "20220708104454"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "After the snapshot of the cloud backup is downloaded to the local, you can restore the data by "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20220615120602-cikdh3o",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "Rollback data snapshot"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
@@ -407,6 +370,96 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20220708103921-xy155ga",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20220708103921-xy155ga",
+				"updated": "20261201173238"
+			},
+			"HeadingLevel": 2,
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Retrieve a cloud backup"
+				}
+			]
+		},
+		{
+			"ID": "20261201173238-fdors55",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201173238-fdors55",
+				"updated": "20261201173238"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Data History"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Data snapshot"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and switch to "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Tagged snapshots"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Find the tag in the cloud list and choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Download"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on that row. Once the download finishes, open the snapshot in the local list and check its contents."
+				}
+			]
+		},
+		{
+			"ID": "20220708103921-8rnghsa",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20220708103921-8rnghsa",
+				"updated": "20261128143005"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Save any current content you still need separately before recovery. Downloading only brings the snapshot to this device; rolling it back replaces current data with the snapshot data. Follow "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20220615120602-cikdh3o",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Rollback data snapshot"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". After recovery, open the documents and assets you need to check the result. To recover a deleted encrypted notebook, first check the matching master password, notebook key backup, and global key backup described in the encrypted-notebook chapter. This differs from recovering a document in an existing notebook."
 				}
 			]
 		}

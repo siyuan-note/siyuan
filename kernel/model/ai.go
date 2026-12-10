@@ -7,9 +7,13 @@ package model
 import (
 	"bytes"
 	"context"
+	"crypto/sha256"
+	"encoding/json"
 	"errors"
 	"io"
+	"slices"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/88250/lute/ast"
@@ -39,53 +43,109 @@ func DisabledBuiltinSkills() []string {
 }
 
 func ChatGPT(msg string) (ret string) {
-	if !isOpenAIAPIEnabled() {
+	scope := newLegacyAIChatScope()
+	cfg := scope.ai.EffectiveAI(scope.policy)
+	if !isOpenAIAPIEnabled(cfg, false) {
 		return
 	}
-
-	return chatGPT(msg, false)
+	if msg == "Clear context" {
+		legacyAIChat.clear()
+		return
+	}
+	ret, _ = chatGPTComplete(context.Background(), cfg, msg, false, nil, &scope)
+	return
 }
 
-func ChatGPTWithAction(ids []string, action string) (ret string) {
-	if !isOpenAIAPIEnabled() {
+func ChatGPTWithAction(ids []string, action string, background bool) (ret string) {
+	cfg := Conf.LoadAI()
+	if !isOpenAIAPIEnabled(cfg, background) {
 		return
 	}
 
 	if "Clear context" == action {
 		// AI clear context action https://github.com/siyuan-note/siyuan/issues/10255
-		cachedContextMsg = nil
+		legacyAIChat.clear()
 		return
 	}
 
 	msg := getBlocksContent(ids)
-	ret = chatGPTWithAction(msg, action, false)
+	ret, _ = chatGPTComplete(context.Background(), cfg, BuildAIEditorPrompt(msg, action), background, nil, nil)
 	return
 }
 
-var cachedContextMsg []string
-
-func chatGPT(msg string, cloud bool) (ret string) {
-	if "Clear context" == msg {
-		// AI clear context action https://github.com/siyuan-note/siyuan/issues/10255
-		cachedContextMsg = nil
-		return
-	}
-
-	ret, retCtxMsgs, err := chatGPTComplete(msg, cachedContextMsg, cloud)
-	if err != nil {
-		return
-	}
-	cachedContextMsg = append(cachedContextMsg, retCtxMsgs...)
-	return
+// ChatGPTWithBuiltinRound 使用已授权的原请求键，并将按量调用与旧版共享上下文隔离。
+func ChatGPTWithBuiltinRound(ctx context.Context, prompt string, round BuiltinAIRound, background bool) (string, error) {
+	return chatGPTComplete(ctx, Conf.LoadAI(), prompt, background, &round, nil)
 }
 
-func chatGPTWithAction(msg string, action string, cloud bool) (ret string) {
-	msg = BuildAIEditorPrompt(msg, action)
-	ret, _, err := chatGPTComplete(msg, nil, cloud)
-	if err != nil {
-		return
+type legacyAIChatScope struct {
+	config    *AppConf
+	ai        *conf.AI
+	workspace string
+	userEpoch uint64
+	policy    util.AIModelPolicy
+	recipient [32]byte
+	modelID   string
+}
+
+func newLegacyAIChatScope() legacyAIChatScope {
+	config := Conf
+	if config == nil {
+		return legacyAIChatScope{}
 	}
-	return
+	config.userLock.RLock()
+	defer config.userLock.RUnlock()
+	return legacyAIChatScope{config: config, ai: config.AI.Load(), workspace: util.WorkspaceDir,
+		userEpoch: config.builtinAIUserEpoch, policy: util.CurrentAIModelPolicy()}
+}
+
+func (scope legacyAIChatScope) current() bool {
+	if scope.config == nil || Conf != scope.config || scope.workspace != util.WorkspaceDir || scope.ai != scope.config.AI.Load() ||
+		scope.policy != util.CurrentAIModelPolicy() {
+		return false
+	}
+	scope.config.userLock.RLock()
+	defer scope.config.userLock.RUnlock()
+	return scope.userEpoch == scope.config.builtinAIUserEpoch
+}
+
+type legacyAIChatHistory struct {
+	sync.Mutex
+	scope      legacyAIChatScope
+	generation uint64
+	messages   []string
+}
+
+var legacyAIChat legacyAIChatHistory
+
+func (history *legacyAIChatHistory) begin(scope legacyAIChatScope) ([]string, uint64, bool) {
+	history.Lock()
+	defer history.Unlock()
+	if !scope.current() {
+		return nil, 0, false
+	}
+	if history.scope != scope {
+		history.scope = scope
+		history.generation++
+		history.messages = nil
+	}
+	return slices.Clone(history.messages), history.generation, true
+}
+
+func (history *legacyAIChatHistory) remember(scope legacyAIChatScope, generation uint64, msg, reply string) {
+	history.Lock()
+	defer history.Unlock()
+	if history.scope == scope && history.generation == generation && scope.current() {
+		history.messages = append(history.messages, msg, reply)
+	}
+}
+
+func (history *legacyAIChatHistory) clear() {
+	history.Lock()
+	defer history.Unlock()
+	history.scope = legacyAIChatScope{}
+	history.generation++
+	history.messages = nil
 }
 
 // BuildAIEditorPrompt 将编辑器输入填充到操作模板中。没有占位符时保持现有的操作前缀格式。
@@ -154,50 +214,103 @@ func (stream *AIEditorChatStream) Close() {
 type AIEditorChatOptions struct {
 	ModelID         string
 	ReasoningEffort *string
+	Builtin         *AIEditorBuiltinMaterial
+}
+
+// AIEditorBuiltinMaterial 携带本次编辑的材料和内置模型调用。
+type AIEditorBuiltinMaterial struct {
+	Prompt string
+	Round  BuiltinAIRound
+}
+
+// ResolveAIEditorPrompt 使用显式输入，或按原编辑器规则读取所选区块并生成提示词。
+func ResolveAIEditorPrompt(ids []string, input, action string) string {
+	if input == "" && len(ids) > 0 {
+		input = getBlocksContent(ids)
+	}
+	return BuildAIEditorPrompt(input, action)
+}
+
+func resolveAIEditingProvider(cfg *conf.AI, modelID string, round *BuiltinAIRound) (*conf.Provider, *conf.Model, error) {
+	if modelID == BuiltinAIModelID {
+		if round == nil || !ValidBuiltinAIRequestKey(round.RequestKey) {
+			return nil, nil, &BuiltinAICloudError{Reason: "FORBIDDEN"}
+		}
+		provider, model := BuiltinAIProviderModel()
+		return provider, model, nil
+	}
+	if round != nil {
+		return nil, nil, &BuiltinAICloudError{Reason: "FORBIDDEN"}
+	}
+	if cfg == nil || !cfg.HasAnyProvider() {
+		return nil, nil, errors.New("no AI provider configured")
+	}
+
+	provider, model := cfg.GetEditingModel()
+	if modelID != "" {
+		provider, model = cfg.GetModel(modelID)
+		if model == nil || model.ID != modelID {
+			return nil, nil, errors.New("AI editing model unavailable")
+		}
+	}
+	if provider == nil || model == nil {
+		return nil, nil, errors.New("no AI editing model configured")
+	}
+	return provider, model, nil
+}
+
+func newAIEditingProviderClient(provider *conf.Provider, model *conf.Model, round *BuiltinAIRound) *util.AIClient {
+	if round == nil {
+		return NewAIProviderClient(provider, model.Name)
+	}
+	authorized := *round
+	return NewBuiltinAIProviderClient(func(context.Context, openai.ChatCompletionRequest) (BuiltinAIRound, error) {
+		return authorized, nil
+	})
 }
 
 // NewAIEditorChatStream 创建绑定到编辑器请求生命周期的模型流。
 func NewAIEditorChatStream(ctx context.Context, ids []string, input, action string, history []AIEditorMessage, options AIEditorChatOptions) (*AIEditorChatStream, error) {
 	confAISnapshot := Conf.LoadAI()
-
-	if !confAISnapshot.HasAnyProvider() {
-		return nil, errors.New("no AI provider configured")
+	var round *BuiltinAIRound
+	if options.Builtin != nil {
+		round = &options.Builtin.Round
 	}
-
-	prov, m := confAISnapshot.GetEditingModel()
-	if options.ModelID != "" {
-		prov, m = confAISnapshot.GetModel(options.ModelID)
-		if m == nil || m.ID != options.ModelID {
-			return nil, errors.New("AI editing model unavailable")
-		}
-	}
-	if nil == prov || nil == m {
-		return nil, errors.New("no AI editing model configured")
+	prov, m, err := resolveAIEditingProvider(confAISnapshot, options.ModelID, round)
+	if err != nil {
+		return nil, err
 	}
 	editing := confAISnapshot.Editing
 	if nil == editing {
 		return nil, errors.New("no AI editing config")
 	}
 	effort := editing.ReasoningEffort
-	if options.ReasoningEffort != nil {
+	if round != nil {
+		effort = round.ReasoningEffort
+	} else if options.ReasoningEffort != nil {
 		effort = *options.ReasoningEffort
 	}
-	if !conf.IsAIReasoningEffort(effort) {
+	if round == nil && !conf.IsAIReasoningEffort(effort) {
 		return nil, errors.New("invalid AI editing reasoning effort")
 	}
 
-	if "" == input && 0 < len(ids) {
-		input = getBlocksContent(ids)
+	var prompt string
+	if options.Builtin != nil {
+		prompt = options.Builtin.Prompt
+	} else {
+		prompt = ResolveAIEditorPrompt(ids, input, action)
 	}
-	prompt := BuildAIEditorPrompt(input, action)
 	if "" == strings.TrimSpace(prompt) {
 		return nil, errors.New("AI editor input is empty")
 	}
 
 	messages := buildAIEditorMessages(prompt, history, editing.MaxHistoryMessages)
-	memoryContext, memoryErr := BuildAIMemoryContext(ctx, prompt, ids, 6000)
-	if memoryErr == nil && memoryContext != "" {
-		messages = append(messages[:1], append([]openai.ChatCompletionMessage{{Role: openai.ChatMessageRoleUser, Content: memoryContext}}, messages[1:]...)...)
+	if round == nil {
+		// 按量编辑发送本次材料和编辑历史。
+		memoryContext, memoryErr := BuildAIMemoryContext(ctx, prompt, ids, 6000)
+		if memoryErr == nil && memoryContext != "" {
+			messages = append(messages[:1], append([]openai.ChatCompletionMessage{{Role: openai.ChatMessageRoleUser, Content: memoryContext}}, messages[1:]...)...)
+		}
 	}
 
 	req := openai.ChatCompletionRequest{
@@ -213,7 +326,7 @@ func NewAIEditorChatStream(ctx context.Context, ids []string, input, action stri
 	streamCtx = util.ContextWithOpenAIChatTemperature(streamCtx, req.Temperature)
 	requestTimeout := time.Duration(prov.RequestTimeout) * time.Second
 	requestTimer, requestTimerDone := startAIEditorCancelTimer(requestTimeout, cancel)
-	client := NewAIProviderClient(prov, m.Name)
+	client := newAIEditingProviderClient(prov, m, round)
 	completionStream, err := util.CreateOpenAICompletionStream(streamCtx, client, prov.Protocol, req, nil)
 	requestTimedOut := stopAIEditorCancelTimer(requestTimer, requestTimerDone)
 	if requestTimedOut {
@@ -262,67 +375,110 @@ func IsAIEditorStreamDone(err error) bool {
 	return errors.Is(err, io.EOF)
 }
 
-func chatGPTComplete(msg string, contextMsgs []string, cloud bool) (ret string, retContextMsgs []string, err error) {
-	confAISnapshot := Conf.LoadAI()
+var aiRequestProgress struct {
+	sync.Mutex
+	active int
+}
 
-	util.PushEndlessProgress("Requesting...")
-	defer util.ClearPushProgress(100)
-
-	prov, m := confAISnapshot.GetEditingModel()
-	if nil == prov || nil == m {
-		err = errors.New("no AI provider configured")
+func updateAIRequestProgress(start bool) {
+	aiRequestProgress.Lock()
+	defer aiRequestProgress.Unlock()
+	if start {
+		aiRequestProgress.active++
+		util.BroadcastByType("main", "progress", util.PushProgressCodeEndless, "Requesting...",
+			map[string]any{"scope": "ai", "current": 1, "total": 1})
 		return
 	}
+	aiRequestProgress.active--
+	if aiRequestProgress.active == 0 {
+		util.BroadcastByType("main", "progress", util.PushProgressCodeEnd, "",
+			map[string]any{"scope": "ai", "current": 100, "total": 100})
+	}
+}
 
-	editing := confAISnapshot.Editing
-	if nil == editing {
-		err = errors.New("no AI editing config")
-		return
+func chatGPTComplete(ctx context.Context, cfg *conf.AI, msg string, background bool, round *BuiltinAIRound, history *legacyAIChatScope) (string, error) {
+	if !background {
+		updateAIRequestProgress(true)
+		defer updateAIRequestProgress(false)
 	}
 
+	modelID := ""
+	if round != nil {
+		modelID = BuiltinAIModelID
+	}
+	prov, m, err := resolveAIEditingProvider(cfg, modelID, round)
+	if err != nil {
+		return "", err
+	}
+	if cfg == nil || cfg.Editing == nil {
+		return "", errors.New("no AI editing config")
+	}
+	editing := cfg.Editing
+
+	var client *util.AIClient
+	var contextMsgs []string
+	var generation uint64
+	if history == nil {
+		client = newAIEditingProviderClient(prov, m, round)
+	} else {
+		// 接收方指纹和实际客户端使用同一份已解析的请求头。
+		resolved := *prov
+		resolved.Headers = ResolveAIProviderHeaders(prov)
+		recipient, err := json.Marshal(&resolved)
+		if err != nil {
+			return "", err
+		}
+		history.recipient, history.modelID = sha256.Sum256(recipient), m.ID
+		var current bool
+		contextMsgs, generation, current = legacyAIChat.begin(*history)
+		if !current {
+			return "", context.Canceled
+		}
+		client = newAIProviderClientWithHeaders(prov, m.Name, resolved.Headers)
+	}
 	if editing.MaxHistoryMessages < len(contextMsgs) {
 		contextMsgs = contextMsgs[len(contextMsgs)-editing.MaxHistoryMessages:]
 	}
 
-	var gpt GPT
-	if cloud {
-		gpt = &CloudGPT{}
-	} else {
-		gpt = &OpenAIGPT{
-			c:                   NewAIProviderClient(prov, m.Name),
-			apiBaseURL:          prov.BaseURL,
-			m:                   m,
-			protocol:            prov.Protocol,
-			timeout:             prov.RequestTimeout,
-			maxCompletionTokens: editing.MaxCompletionTokens,
-			temperature:         editing.Temperature,
+	timeout := prov.RequestTimeout
+	if round != nil && timeout <= 0 {
+		timeout = 300
+		if round.Limits.MaxStreamSeconds > 0 {
+			timeout = min(timeout, round.Limits.MaxStreamSeconds)
 		}
 	}
-
-	part, stop, chatErr := gpt.chat(msg, contextMsgs)
-	if nil != chatErr {
-		err = chatErr
-		return
+	gpt := &OpenAIGPT{c: client, apiBaseURL: prov.BaseURL, protocol: prov.Protocol, m: m,
+		timeout: timeout, maxCompletionTokens: editing.MaxCompletionTokens, temperature: editing.Temperature}
+	if history != nil && !history.current() {
+		return "", context.Canceled
+	}
+	part, stop, err := gpt.chat(ctx, msg, contextMsgs)
+	if history != nil && !history.current() {
+		return "", context.Canceled
+	}
+	if err != nil {
+		if !background {
+			util.PushErrMsg("Requesting failed, please check kernel log for more details", 3000)
+		}
+		return "", err
 	}
 
-	// stop==false means finish_reason=length: the output was truncated at
-	// MaxCompletionTokens. Retrying the same prompt would almost certainly hit
-	// the same limit again, so we return whatever was produced and notify the
-	// user instead of silently looping. See https://github.com/siyuan-note/siyuan/issues/17797
-	if !stop {
+	// 模型达到输出上限时返回已生成的内容，并提示前台调用方。https://github.com/siyuan-note/siyuan/issues/17797
+	if !stop && !background {
 		util.PushMsg(Conf.Language(297), 5000)
 	}
-
-	ret = strings.TrimSpace(part)
-	if "" != ret {
-		retContextMsgs = append(retContextMsgs, msg, ret)
+	ret := strings.TrimSpace(part)
+	if history != nil && ret != "" {
+		legacyAIChat.remember(*history, generation, msg, ret)
 	}
-	return
+	return ret, nil
 }
 
-func isOpenAIAPIEnabled() bool {
-	if !Conf.AI.Load().HasAnyProvider() {
-		util.PushMsg(Conf.Language(193), 5000)
+func isOpenAIAPIEnabled(cfg *conf.AI, background bool) bool {
+	if cfg == nil || !cfg.HasAnyProvider() {
+		if !background {
+			util.PushMsg(Conf.Language(193), 5000)
+		}
 		return false
 	}
 	return true
@@ -369,7 +525,7 @@ func getBlocksContent(ids []string) string {
 }
 
 type GPT interface {
-	chat(msg string, contextMsgs []string) (partRet string, stop bool, err error)
+	chat(ctx context.Context, msg string, contextMsgs []string) (partRet string, stop bool, err error)
 }
 
 type OpenAIGPT struct {
@@ -382,14 +538,14 @@ type OpenAIGPT struct {
 	temperature         float64
 }
 
-func (gpt *OpenAIGPT) chat(msg string, contextMsgs []string) (partRet string, stop bool, err error) {
-	return util.ChatGPT(msg, contextMsgs, gpt.c, gpt.apiBaseURL, gpt.protocol, gpt.m.Name, gpt.maxCompletionTokens,
+func (gpt *OpenAIGPT) chat(ctx context.Context, msg string, contextMsgs []string) (partRet string, stop bool, err error) {
+	return util.ChatGPTWithContext(ctx, msg, contextMsgs, gpt.c, gpt.apiBaseURL, gpt.protocol, gpt.m.Name, gpt.maxCompletionTokens,
 		gpt.temperature, gpt.timeout)
 }
 
 type CloudGPT struct {
 }
 
-func (gpt *CloudGPT) chat(msg string, contextMsgs []string) (partRet string, stop bool, err error) {
+func (gpt *CloudGPT) chat(_ context.Context, msg string, contextMsgs []string) (partRet string, stop bool, err error) {
 	return CloudChatGPT(msg, contextMsgs)
 }

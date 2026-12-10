@@ -7,7 +7,7 @@
 		"id": "20211226115043-afhev0g",
 		"title": "資料安全",
 		"type": "doc",
-		"updated": "20261122184916"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -381,7 +381,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220626214021-in5zyhv",
-				"updated": "20220626214021"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -767,12 +767,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220626214021-k0l9w1q",
-				"updated": "20220626214021"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "正常示例"
+					"Data": "雲端檔案或網路流量被他人讀取時"
 				}
 			]
 		},
@@ -781,12 +781,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220626214021-h6pm7s8",
-				"updated": "20220626214021"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "基於上述假設和保證，下面是攻擊者能夠達成的目標示例。"
+					"Data": "即使金鑰只由自己保管，雲端儲存與網路仍可能透露部分資訊。例如，別人可能看出傳輸了多少資料，卻無法據此讀取筆記內容。"
 				}
 			]
 		},
@@ -986,12 +986,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220626214021-v89v1l5",
-				"updated": "20220626214021"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "異常示例"
+					"Data": "裝置遭人控制或雲端副本遭刪除時"
 				}
 			]
 		},
@@ -1000,12 +1000,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220626214021-07gbtjr",
-				"updated": "20220626214021"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果違反了上述假設或保證，下面是攻擊者能夠達成的目標和示例。"
+					"Data": "請保護存放原文與金鑰的裝置，並保留獨立備份。如果裝置落入他人控制，或雲端副本遭刪除，單靠加密無法找回資料。"
 				}
 			]
 		},

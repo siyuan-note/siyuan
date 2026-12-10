@@ -40,6 +40,7 @@ import {Title} from "./header/Title";
 import {Background} from "./header/Background";
 import {disabledProtyle, enableProtyle, onGet, setReadonlyByConfig} from "./util/onGet";
 import {reloadProtyle} from "./util/reload";
+import {createPushedDocumentReload} from "./util/pushedReload";
 import {renderBacklink} from "./wysiwyg/renderBacklink";
 import {setEmpty} from "../mobile/util/setEmpty";
 /// #if MOBILE
@@ -242,6 +243,8 @@ export class Protyle {
 
         this.init(runtimeCapabilities.lute);
         if (runtimeCapabilities.websocket !== false && !mergedOptions.action.includes(Constants.CB_GET_HISTORY)) {
+            const reloadDocument = createPushedDocumentReload(this.protyle,
+                () => this.flushPendingTransactions(), () => this.destroyed);
             this.protyle.ws = new Model({app});
             this.protyle.ws.connect({
                 id: this.protyle.id,
@@ -250,7 +253,7 @@ export class Protyle {
                     switch (data.cmd) {
                         case "reload":
                             if (data.data === this.protyle.block.rootID) {
-                                reloadProtyle(this.protyle, false);
+                                reloadDocument(data.data);
                                 /// #if !MOBILE
                                 getAllModels().outline.forEach(item => {
                                     if (item.blockId === data.data) {

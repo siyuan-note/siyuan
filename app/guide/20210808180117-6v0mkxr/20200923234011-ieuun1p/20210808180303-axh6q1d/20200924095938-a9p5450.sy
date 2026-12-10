@@ -6,7 +6,7 @@
 		"id": "20200924095938-a9p5450",
 		"title": "Theme",
 		"type": "doc",
-		"updated": "20261107142118"
+		"updated": "20261128154408"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230418092908-veis529",
-				"updated": "20230418092916"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230418093102-2g28qyx",
-				"updated": "20230418093102"
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "There are two ways to customize the theme:"
+					"Data": "To change the appearance directly, install and select a theme pack first. Use a CSS snippet for small style adjustments. JS snippets change application behavior; see the disabling and recovery notes below."
 				}
 			]
 		},
@@ -44,9 +44,37 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230418093102-xdcepe2",
-				"updated": "20230418093111"
+				"updated": "20261128154408"
 			},
 			"Children": [
+				{
+					"ID": "20230418093102-ytnrq7i",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230418093102-ytnrq7i",
+						"updated": "20261128154408"
+					},
+					"Children": [
+						{
+							"ID": "20230418093102-ch71mab",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230418093102-ch71mab",
+								"updated": "20230418093102"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Theme pack"
+								}
+							]
+						}
+					]
+				},
 				{
 					"ID": "20230418093102-n9gnhlu",
 					"Type": "NodeListItem",
@@ -74,34 +102,492 @@
 							]
 						}
 					]
-				},
+				}
+			]
+		},
+		{
+			"ID": "20201225174048-t626xpi",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20201225174048-t626xpi",
+				"updated": "20261128154408"
+			},
+			"Children": [
 				{
-					"ID": "20230418093102-ytnrq7i",
+					"Type": "NodeText",
+					"Data": "Theme pack"
+				}
+			]
+		},
+		{
+			"ID": "20230418093432-pr8dn8u",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20230418093432-pr8dn8u",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Theme packs can be downloaded from the community marketplace or installed manually."
+				}
+			]
+		},
+		{
+			"ID": "20201225221416-enetgqg",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20201225221416-enetgqg",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Community Marketplace"
+				}
+			]
+		},
+		{
+			"ID": "20201225221416-chyd31p",
+			"Type": "NodeList",
+			"ListData": {
+				"Tight": true,
+				"BulletChar": 42,
+				"Padding": 2,
+				"Marker": "Kg==",
+				"Num": -1
+			},
+			"Properties": {
+				"id": "20201225221416-chyd31p",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"ID": "20201225221416-fwq6l32",
 					"Type": "NodeListItem",
+					"Data": "*",
 					"ListData": {
+						"Tight": true,
 						"BulletChar": 42,
-						"Marker": "Kg=="
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
 					},
 					"Properties": {
-						"id": "20230418093102-ytnrq7i",
-						"updated": "20230418093102"
+						"id": "20201225221416-fwq6l32",
+						"updated": "20261016202856"
 					},
 					"Children": [
 						{
-							"ID": "20230418093102-ch71mab",
+							"ID": "20210131162108-dtskbvb",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20230418093102-ch71mab",
-								"updated": "20230418093102"
+								"id": "20210131162108-dtskbvb",
+								"updated": "20261016202856"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Theme pack"
+									"Data": "Browse themes contributed by community developers in "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Settings"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Marketplace"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Theme"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ""
 								}
 							]
 						}
 					]
+				},
+				{
+					"ID": "20201225221416-6qqqwni",
+					"Type": "NodeListItem",
+					"Data": "*",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20201225221416-6qqqwni"
+					},
+					"Children": [
+						{
+							"ID": "20210131162108-2wwmc9r",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210131162108-2wwmc9r"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Choose the required theme to install or update online"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-iochs8w",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128154110-iochs8w",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "After installation, choose the theme in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Appearance"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Theme"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and check the interface colors and styling. Use the manual installation and development instructions below only when needed."
+				}
+			]
+		},
+		{
+			"ID": "20201225221416-aotw0re",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20201225221416-aotw0re",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Manual installation"
+				}
+			]
+		},
+		{
+			"ID": "20201225221416-5jel77s",
+			"Type": "NodeList",
+			"ListData": {
+				"Typ": 1,
+				"Tight": true,
+				"Start": 1,
+				"Delimiter": 46,
+				"Padding": 3,
+				"Marker": "MQ==",
+				"Num": 1
+			},
+			"Properties": {
+				"id": "20201225221416-5jel77s",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"ID": "20201225221416-n3vvygb",
+					"Type": "NodeListItem",
+					"Data": "1",
+					"ListData": {
+						"Typ": 1,
+						"Tight": true,
+						"Start": 1,
+						"Delimiter": 46,
+						"Padding": 3,
+						"Marker": "MQ==",
+						"Num": 1
+					},
+					"Properties": {
+						"id": "20201225221416-n3vvygb"
+					},
+					"Children": [
+						{
+							"ID": "20210131162108-02326cx",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210131162108-02326cx"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Get the theme from somewhere and unzip it"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20201225221416-o84sp4q",
+					"Type": "NodeListItem",
+					"Data": "2",
+					"ListData": {
+						"Typ": 1,
+						"Tight": true,
+						"Start": 2,
+						"Delimiter": 46,
+						"Padding": 3,
+						"Marker": "Mg==",
+						"Num": 2
+					},
+					"Properties": {
+						"id": "20201225221416-o84sp4q"
+					},
+					"Children": [
+						{
+							"ID": "20210131162108-k4h81si",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210131162108-k4h81si",
+								"updated": "20210512161438"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Settings"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Appearance"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Theme"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Open the theme folder"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20201225221416-oefusle",
+					"Type": "NodeListItem",
+					"Data": "3",
+					"ListData": {
+						"Typ": 1,
+						"Tight": true,
+						"Start": 3,
+						"Delimiter": 46,
+						"Padding": 3,
+						"Marker": "Mw==",
+						"Num": 3
+					},
+					"Properties": {
+						"id": "20201225221416-oefusle"
+					},
+					"Children": [
+						{
+							"ID": "20210131162108-v756fef",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210131162108-v756fef"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Copy the theme to this folder"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20201225221416-i8ic233",
+					"Type": "NodeListItem",
+					"Data": "4",
+					"ListData": {
+						"Typ": 1,
+						"Tight": true,
+						"Start": 4,
+						"Delimiter": 46,
+						"Padding": 3,
+						"Marker": "NA==",
+						"Num": 4
+					},
+					"Properties": {
+						"id": "20201225221416-i8ic233",
+						"updated": "20260809232000"
+					},
+					"Children": [
+						{
+							"ID": "20210131162108-133g70d",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210131162108-133g70d",
+								"updated": "20260809232000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "After restarting, select the desired theme in "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Settings"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Appearance"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Theme"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-ne4hl8i",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128154110-ne4hl8i",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Reference: marketplace filters and sorting"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261107023948-njpgbae",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261107023948-njpgbae",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "When browsing online plugins, themes, icons, templates, or widgets, click the filter icon to the left of the search field to open a menu where you can enable "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Hide packages requiring a newer app version"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Hide platform-incompatible packages"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " separately or together. Both are off by default and remembered separately for each package type. Downloaded and update lists are unaffected."
+				}
+			]
+		},
+		{
+			"ID": "20261107023948-jcok3y9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261107023948-jcok3y9",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Release date (newest first)"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Release date (oldest first)"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to sort by the first listing time recorded by the marketplace. Packages with missing or invalid dates appear last."
 				}
 			]
 		},
@@ -111,7 +597,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220806105232-qhlgs5w",
-				"updated": "20261024163429"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -119,21 +605,6 @@
 					"Data": "Code snippet"
 				}
 			]
-		},
-		{
-			"ID": "20261024162311-ndvdww9",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024162311-ndvdww9",
-				"updated": "20261024163429"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Types and management"
-				}
-			],
-			"HeadingLevel": 3
 		},
 		{
 			"ID": "20260614110310-z99s6hu",
@@ -227,230 +698,11 @@
 			]
 		},
 		{
-			"ID": "20261103081326-15324b1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261103081326-15324b1",
-				"updated": "20261103081326"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "On mobile, closing an edited snippet opens a save prompt. Confirm saves the changes; Cancel discards them and closes the editor. Back, swiping down, or tapping outside the prompt closes only the prompt and keeps the draft for continued editing. If saving fails, the draft remains available for retry."
-				}
-			]
-		},
-		{
-			"ID": "20260614110310-u0yvn5j",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614110310-u0yvn5j",
-				"updated": "20260614110310"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Snippet Management:"
-				}
-			]
-		},
-		{
-			"ID": "20260614110310-sq8k5yq",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260614110310-sq8k5yq",
-				"updated": "20260614110310"
-			},
-			"Children": [
-				{
-					"ID": "20260614110310-5wfoxyf",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614110310-5wfoxyf",
-						"updated": "20260614110310"
-					},
-					"Children": [
-						{
-							"ID": "20260614110310-13k52h3",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614110310-13k52h3",
-								"updated": "20260614110310"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Add Snippet"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": Click the plus button in the corresponding tab to add a new snippet"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614110310-lzkqfz7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614110310-lzkqfz7",
-						"updated": "20260614110310"
-					},
-					"Children": [
-						{
-							"ID": "20260614110310-jv7x6f0",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614110310-jv7x6f0",
-								"updated": "20260614110310"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Edit/Delete"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": Edit content directly or delete the entire snippet in the snippet panel"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614110310-9l11u08",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614110310-9l11u08",
-						"updated": "20260614110310"
-					},
-					"Children": [
-						{
-							"ID": "20260614110310-3nxv6x9",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614110310-3nxv6x9",
-								"updated": "20260614110310"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Individual Toggle"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": Each snippet can be enabled or disabled individually"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614110310-8zdp3ui",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614110310-8zdp3ui",
-						"updated": "20260614110310"
-					},
-					"Children": [
-						{
-							"ID": "20260614110310-ol2tita",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614110310-ol2tita",
-								"updated": "20260614110310"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Global Toggle"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": There are global CSS and JS toggles at the top of the tabs. When disabled, all snippets of that type will not take effect"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614110310-yw69pyw",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614110310-yw69pyw",
-						"updated": "20260614110310"
-					},
-					"Children": [
-						{
-							"ID": "20260614110310-i3i7ced",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614110310-i3i7ced",
-								"updated": "20260614110310"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Search"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": Supports searching by snippet name or content"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20201225174048-t626xpi",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20201225174048-t626xpi",
-				"updated": "20261107023948"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Theme pack"
-				}
-			]
-		},
-		{
 			"ID": "20261024162311-8h1mpff",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024162311-8h1mpff",
-				"updated": "20261024163429"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -468,7 +720,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024162311-496y6gy",
-				"updated": "20261024162311"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -486,7 +738,7 @@
 			},
 			"Properties": {
 				"id": "20230417141558-see765c",
-				"updated": "20261024160716"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -705,413 +957,217 @@
 			]
 		},
 		{
-			"ID": "20230418093432-pr8dn8u",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230418093432-pr8dn8u",
-				"updated": "20230418093502"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Theme packs can be downloaded from the community marketplace or installed manually."
-				}
-			]
-		},
-		{
-			"ID": "20201225221416-enetgqg",
+			"ID": "20261024162311-ndvdww9",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
 			"Properties": {
-				"id": "20201225221416-enetgqg",
-				"updated": "20261107142118"
+				"id": "20261024162311-ndvdww9",
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Community Marketplace"
+					"Data": "Types and management"
 				}
-			]
+			],
+			"HeadingLevel": 3
 		},
 		{
-			"ID": "20201225221416-chyd31p",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 42,
-				"Padding": 2,
-				"Marker": "Kg==",
-				"Num": -1
-			},
-			"Properties": {
-				"id": "20201225221416-chyd31p",
-				"updated": "20261016202856"
-			},
-			"Children": [
-				{
-					"ID": "20201225221416-fwq6l32",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20201225221416-fwq6l32",
-						"updated": "20261016202856"
-					},
-					"Children": [
-						{
-							"ID": "20210131162108-dtskbvb",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210131162108-dtskbvb",
-								"updated": "20261016202856"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Browse themes contributed by community developers in "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Settings"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Marketplace"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Theme"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ""
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20201225221416-6qqqwni",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20201225221416-6qqqwni"
-					},
-					"Children": [
-						{
-							"ID": "20210131162108-2wwmc9r",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210131162108-2wwmc9r"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Choose the required theme to install or update online"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261107023948-njpgbae",
+			"ID": "20261103081326-15324b1",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261107023948-njpgbae",
-				"updated": "20261107142118"
+				"id": "20261103081326-15324b1",
+				"updated": "20261103081326"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When browsing online plugins, themes, icons, templates, or widgets, click the filter icon to the left of the search field to open a menu where you can enable "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Hide packages requiring a newer app version"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Hide platform-incompatible packages"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " separately or together. Both are off by default and remembered separately for each package type. Downloaded and update lists are unaffected."
+					"Data": "On mobile, closing an edited snippet opens a save prompt. Confirm saves the changes; Cancel discards them and closes the editor. Back, swiping down, or tapping outside the prompt closes only the prompt and keeps the draft for continued editing. If saving fails, the draft remains available for retry."
 				}
 			]
 		},
 		{
-			"ID": "20261107023948-jcok3y9",
+			"ID": "20260614110310-u0yvn5j",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261107023948-jcok3y9",
-				"updated": "20261107023948"
+				"id": "20260614110310-u0yvn5j",
+				"updated": "20260614110310"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Release date (newest first)"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " or "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Release date (oldest first)"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to sort by the first listing time recorded by the marketplace. Packages with missing or invalid dates appear last."
+					"Data": "Snippet Management:"
 				}
 			]
 		},
 		{
-			"ID": "20201225221416-aotw0re",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20201225221416-aotw0re",
-				"updated": "20261024162311"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Manual installation"
-				}
-			]
-		},
-		{
-			"ID": "20201225221416-5jel77s",
+			"ID": "20260614110310-sq8k5yq",
 			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1,
-				"Tight": true,
-				"Start": 1,
-				"Delimiter": 46,
-				"Padding": 3,
-				"Marker": "MQ==",
-				"Num": 1
-			},
+			"ListData": {},
 			"Properties": {
-				"id": "20201225221416-5jel77s",
-				"updated": "20260809232000"
+				"id": "20260614110310-sq8k5yq",
+				"updated": "20260614110310"
 			},
 			"Children": [
 				{
-					"ID": "20201225221416-n3vvygb",
+					"ID": "20260614110310-5wfoxyf",
 					"Type": "NodeListItem",
-					"Data": "1",
 					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 1,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "MQ==",
-						"Num": 1
+						"BulletChar": 42,
+						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20201225221416-n3vvygb"
+						"id": "20260614110310-5wfoxyf",
+						"updated": "20260614110310"
 					},
 					"Children": [
 						{
-							"ID": "20210131162108-02326cx",
+							"ID": "20260614110310-13k52h3",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20210131162108-02326cx"
+								"id": "20260614110310-13k52h3",
+								"updated": "20260614110310"
 							},
 							"Children": [
 								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "Add Snippet"
+								},
+								{
 									"Type": "NodeText",
-									"Data": "Get the theme from somewhere and unzip it"
+									"Data": ": Click the plus button in the corresponding tab to add a new snippet"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20201225221416-o84sp4q",
+					"ID": "20260614110310-lzkqfz7",
 					"Type": "NodeListItem",
-					"Data": "2",
 					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 2,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "Mg==",
-						"Num": 2
+						"BulletChar": 42,
+						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20201225221416-o84sp4q"
+						"id": "20260614110310-lzkqfz7",
+						"updated": "20260614110310"
 					},
 					"Children": [
 						{
-							"ID": "20210131162108-k4h81si",
+							"ID": "20260614110310-jv7x6f0",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20210131162108-k4h81si",
-								"updated": "20210512161438"
+								"id": "20260614110310-jv7x6f0",
+								"updated": "20260614110310"
 							},
 							"Children": [
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Settings"
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "Edit/Delete"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Appearance"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Theme"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Open the theme folder"
+									"Data": ": Edit content directly or delete the entire snippet in the snippet panel"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20201225221416-oefusle",
+					"ID": "20260614110310-9l11u08",
 					"Type": "NodeListItem",
-					"Data": "3",
 					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 3,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "Mw==",
-						"Num": 3
+						"BulletChar": 42,
+						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20201225221416-oefusle"
+						"id": "20260614110310-9l11u08",
+						"updated": "20260614110310"
 					},
 					"Children": [
 						{
-							"ID": "20210131162108-v756fef",
+							"ID": "20260614110310-3nxv6x9",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20210131162108-v756fef"
+								"id": "20260614110310-3nxv6x9",
+								"updated": "20260614110310"
 							},
 							"Children": [
 								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "Individual Toggle"
+								},
+								{
 									"Type": "NodeText",
-									"Data": "Copy the theme to this folder"
+									"Data": ": Each snippet can be enabled or disabled individually"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20201225221416-i8ic233",
+					"ID": "20260614110310-8zdp3ui",
 					"Type": "NodeListItem",
-					"Data": "4",
 					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 4,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "NA==",
-						"Num": 4
+						"BulletChar": 42,
+						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20201225221416-i8ic233",
-						"updated": "20260809232000"
+						"id": "20260614110310-8zdp3ui",
+						"updated": "20260614110310"
 					},
 					"Children": [
 						{
-							"ID": "20210131162108-133g70d",
+							"ID": "20260614110310-ol2tita",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20210131162108-133g70d",
-								"updated": "20260809232000"
+								"id": "20260614110310-ol2tita",
+								"updated": "20260614110310"
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "After restarting, select the desired theme in "
-								},
-								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Settings"
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "Global Toggle"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " - "
-								},
+									"Data": ": There are global CSS and JS toggles at the top of the tabs. When disabled, all snippets of that type will not take effect"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260614110310-yw69pyw",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260614110310-yw69pyw",
+						"updated": "20260614110310"
+					},
+					"Children": [
+						{
+							"ID": "20260614110310-i3i7ced",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260614110310-i3i7ced",
+								"updated": "20260614110310"
+							},
+							"Children": [
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Appearance"
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "Search"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Theme"
+									"Data": ": Supports searching by snippet name or content"
 								}
 							]
 						}
@@ -1125,12 +1181,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201225174048-i781zxp",
-				"updated": "20261016202856"
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Development"
+					"Data": "Developer reference: create a theme"
 				}
 			]
 		},

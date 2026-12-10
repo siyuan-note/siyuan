@@ -6,7 +6,7 @@
 		"id": "20260804171002-aiagt02",
 		"title": "AI 智能體",
 		"type": "doc",
-		"updated": "20261115103438"
+		"updated": "20261203225327"
 	},
 	"Children": [
 		{
@@ -39,12 +39,193 @@
 			]
 		},
 		{
+			"ID": "20260804170112-q1n05zi",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804170112-q1n05zi",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "注意"
+				}
+			]
+		},
+		{
+			"ID": "20260804170113-72am3a7",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20260804170113-72am3a7",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"ID": "20260804170114-bpsp66j",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170114-bpsp66j",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170115-c2wdcab",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170115-c2wdcab",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "智能體不可用於發佈服務和唯讀模式"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170116-liqfugi",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170116-liqfugi",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170117-mjo8xss",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170117-mjo8xss",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "模型需要正確支援工具呼叫；不同模型的工具呼叫、推理和圖片理解能力可能不同"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170118-dwjeccr",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170118-dwjeccr",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170119-cp7h0c3",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170119-cp7h0c3",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "文件或圖片資料可能傳送給 API 提供商或外部 MCP 服務，並可能產生費用"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170120-9algj16",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170120-9algj16",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170121-wlskpii",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170121-wlskpii",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "智能體可能誤解需求或產生不準確內容，執行重要修改前應核對確認卡片，執行後應檢查結果"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170122-3ryxx42",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170122-3ryxx42",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170123-8bllssy",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170123-8bllssy",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "不要在訊息、技能或 MCP 設定中暴露不必要的密碼和 API 金鑰"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"ID": "20260804170025-arr6px9",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170025-arr6px9",
-				"updated": "20261024164212"
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
@@ -122,174 +303,12 @@
 			]
 		},
 		{
-			"ID": "20260804180001-imgtw01",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804180001-imgtw01",
-				"updated": "20260804180001"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "智能體可以分析文件中的圖片，圖片理解能力取決於目前模型。如需產生圖片，請在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "人工智能"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "圖片生成"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中設定支援圖片輸出的模型。透過 MiniMax 官方 API 使用 MiniMax-H3-Image 或 MiniMax-H3-Image-Highspeed 時，請依照 MiniMax 的建議將圖片生成逾時設為 600 秒。"
-				}
-			]
-		},
-		{
-			"ID": "20260926163337-a9sacr9",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260926163337-a9sacr9",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "自訂指令"
-				}
-			]
-		},
-		{
-			"ID": "20260926163337-lt8blyw",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260926163337-lt8blyw",
-				"updated": "20260926163337"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "人工智能"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "智能體"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "自訂指令"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中編輯長期偏好，例如寫作風格、引用習慣和筆記整理規則。桌面端和行動端共用同一份工作空間指令。"
-				}
-			]
-		},
-		{
-			"ID": "20260926163337-zznm7nc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260926163337-zznm7nc",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "指令儲存於工作空間的 data/storage/ai/AGENTS.md，支援最多 32 KiB 的 UTF-8 文字。啟用資料同步且未被同步忽略規則排除時，此檔案會隨工作空間同步。也可以使用文字編輯器直接編輯檔案；檔案不存在或為空時不加入自訂指令。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-ramoe0l",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-ramoe0l",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "舊路徑 data/ai/AGENTS.md 仍可讀取，在設定中儲存時遷移至新位置；如有針對舊路徑的同步忽略規則，請在儲存前更新。若兩處檔案內容不同，請將內容合併至新檔案並移除舊檔案後再繼續。"
-				}
-			]
-		},
-		{
-			"ID": "20260926163337-7gtjdje",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260926163337-7gtjdje",
-				"updated": "20260926163337"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "儲存後下一輪對話生效，正在執行的工具呼叫和上下文壓縮繼續使用本輪開始時的指令快照。指令會占用模型上下文。目前訊息可以覆蓋一般偏好，但不能透過指令繞過工具權限、審批或存取控制。首版不支援筆記本或文件層級繼承，也不自動載入同名筆記或附件。"
-				}
-			]
-		},
-		{
-			"ID": "20260926163337-dy69wao",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260926163337-dy69wao",
-				"updated": "20260926163337"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "檔案讀取失敗、編碼錯誤或內容超限時，會顯示錯誤並停止本輪請求，原檔案不會被覆蓋或截斷。如果儲存時發現檔案已被其他視窗或同步修改，請先複製尚未儲存的內容，重新開啟編輯器並合併修改後再儲存。"
-				}
-			]
-		},
-		{
 			"ID": "20260804170027-qlngedh",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170027-qlngedh",
-				"updated": "20261115062149"
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
@@ -346,12 +365,41 @@
 			]
 		},
 		{
+			"ID": "20261128151227-s4q8rwe",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151227-s4q8rwe",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "先完成一次摘要"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128151227-irhc5m3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128151227-irhc5m3",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "開啟一篇普通筆記，在輸入框用 [[ 引用其中一段，輸入「把這段整理成三個要點，只在對話中回答，不修改原文」，然後傳送。讀完回覆後對照原文檢查關鍵結論，點選引用確認來源。需要寫回筆記時，再明確指定目標文件和位置，並核對確認卡片與寫入後的內容。"
+				}
+			]
+		},
+		{
 			"ID": "20260804170030-0cg87jl",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804170030-0cg87jl",
-				"updated": "20260804180000"
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
@@ -382,7 +430,7 @@
 			},
 			"Properties": {
 				"id": "20260804170032-j48n5v1",
-				"updated": "20260804180000"
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
@@ -399,7 +447,7 @@
 					},
 					"Properties": {
 						"id": "20260804170033-ke7ys3q",
-						"updated": "20260804180000"
+						"updated": "20261128151248"
 					},
 					"Children": [
 						{
@@ -407,12 +455,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260804170034-qx5r4vx",
-								"updated": "20260804180000"
+								"updated": "20261128151227"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "將文件中的區塊拖曳到智能體輸入框以插入區塊引用"
+									"Data": "將文件中的區塊拖曳到智能體輸入框以插入區塊引用。"
 								}
 							]
 						}
@@ -510,7 +558,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804170039-1z57i1s",
-				"updated": "20261115103438"
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
@@ -565,197 +613,12 @@
 			]
 		},
 		{
-			"ID": "20261122191701-d0lta4q",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122191701-d0lta4q",
-				"updated": "20261122191701"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在筆記中選取文字，點選「引用到智能體」。桌面端在同一個編輯器中首次引用時會展開浮動的智能體面板。之後新增引用時，如果面板已收合，短暫提示會顯示草稿中的引用總數。筆記摘錄會帶入起訖區塊 ID 和選取位置。在對話中選取文字並放開後，點選取範圍旁的「引用文字」即可引用該段。要引用整則訊息，可點訊息旁的引用按鈕。引用會顯示在輸入的文字之間，可以新增多個，也可以逐一刪除。傳送後點選引用可回到來源。"
-				}
-			]
-		},
-		{
-			"ID": "20261122191702-u9aq6oi",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122191702-u9aq6oi",
-				"updated": "20261122191702"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "點選輸入框旁的「快捷片語」，選擇片語即可連同目前草稿傳送。快捷片語與智慧編輯共用自訂動作，可在「管理」中新增、修改或刪除。範本中的 {{input}} 代表目前草稿。"
-				}
-			]
-		},
-		{
-			"ID": "20261115062149-f8gk17z",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261115062149-f8gk17z",
-				"updated": "20261115062149"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "桌面端和行動端都可以在本機會話執行時繼續輸入。此時傳送會將訊息及引用的快照加入佇列，可在輸入框上方檢視並逐一取消。正常回覆結束後，訊息依序傳送，使用傳送時的模型和批准設定。停止、發生錯誤或切換會話會暫停佇列；返回對應會話後，可透過佇列上方的傳送按鈕繼續。排隊訊息僅保存在目前前端的記憶體中，重新整理或結束後會遺失。會話在其他實例中執行時，本端可以編輯草稿，但不能加入傳送佇列。"
-				}
-			]
-		},
-		{
-			"ID": "20261115062149-3o0cwbc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261115062149-3o0cwbc",
-				"updated": "20261115062149"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "應用程式失去焦點或隱藏時，待審批操作、待回答問題及正常完成的回覆可以觸發系統通知，能否送達取決於客戶端和系統通知權限。鎖定螢幕或連線中斷後，無法保證任務繼續執行。"
-				}
-			]
-		},
-		{
-			"ID": "20261115103438-iwe35ii",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261115103438-iwe35ii",
-				"updated": "20261115103438"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Windows 桌面應用程式執行時，點選待確認通知會恢復原工作空間視窗，開啟對應智能體會話並醒目顯示審批或問題卡片。點選僅用於導覽，不會傳送草稿或批准操作；切換前的草稿和尚未提交的訊息編輯會保留，返回時恢復。圖片仍在上傳時，跳轉會等待上傳完成。目標已處理、已過期或已無法存取時會顯示提示，不會恢復批准權限。此功能不包含結束後啟動應用程式，也不支援行動端或瀏覽器端的通知跳轉。"
-				}
-			]
-		},
-		{
-			"ID": "20261111083018-3fed692",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261111083018-3fed692",
-				"updated": "20261111084137"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "智能體會在目前一輪對話中，檢查符合條件的內建讀取，以及失敗或傳回空結果的重複呼叫，觀察範圍為最近 10 次符合條件的呼叫。同一工具使用相同參數傳回相同結果累計 3 次時，會提示模型調整策略；累計 5 次時，會停止呼叫工具。同一目標傳回的結果變化時，會重設該目標的計數；成功的寫入或使用者互動會重設觀察範圍。此保護僅涵蓋有限範圍的重複呼叫，無法識別所有沒有進展的情況。"
-				}
-			]
-		},
-		{
-			"ID": "20261111083018-10eb680",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261111083018-10eb680",
-				"updated": "20261111083018"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "達到工具呼叫輪數上限或因重複呼叫停止後，如果模型沒有提供有效的文字回覆，系統會顯示並儲存明確的中斷說明，提示目前任務可能尚未完成。停止呼叫工具不代表任務完成，也不會復原已完成的操作。"
-				}
-			]
-		},
-		{
-			"ID": "20261122115000-kq3vf82",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122115000-kq3vf82",
-				"updated": "20261122115000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 Android 用戶端，點選輸入框下方的「插入圖片」會優先開啟系統相簿。點選旁邊的「從檔案選取圖片」可瀏覽資料夾。兩種方式都支援多選，可上傳 PNG、JPEG、GIF 和 WebP 格式的圖片。"
-				}
-			]
-		},
-		{
-			"ID": "20261022182404-zoui51x",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022182404-zoui51x",
-				"updated": "20261027140312"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "輸入框預設會隨文字和圖片自動增高，達到面板可用高度上限後捲動。桌面端將滑鼠移入輸入區域後會顯示頂部的小控制點，觸控裝置上則保持顯示。拖曳控制點可為目前的訊息設定固定高度，空白輸入框也能拉高；最小高度可完整容納一行文字，最大高度受面板可用空間限制。傳送訊息後，清空的輸入框會恢復初始高度，下一則訊息重新自動增高。編輯時也可按兩下控制點恢復自動增高。內容首尾保留捲動空間，方便完整查看首行和末行。"
-				}
-			]
-		},
-		{
-			"ID": "20261022182404-72jon51",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022182404-72jon51",
-				"updated": "20261024153700"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "高度控制點取得鍵盤焦點後，按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "↑"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 或 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "↓"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 增大或減小高度，按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Home"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 調至最小高度，按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "End"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 調至目前可用的最大高度；拖曳時按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Esc"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 可取消調整。"
-				}
-			]
-		},
-		{
 			"ID": "20260804170041-t9reg9k",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804170041-t9reg9k",
-				"updated": "20261016191345"
+				"updated": "20261202180048"
 			},
 			"Children": [
 				{
@@ -769,12 +632,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170042-mk2k1ns",
-				"updated": "20261016191345"
+				"updated": "20261202180048"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "僅在本機讀取和搜尋通常會直接執行。建立、修改、移動、刪除、匯入資料或傳送網路請求等操作會依能力設定顯示確認卡片，並標明可能產生的本機寫入、資料外傳和外部費用。線上搜尋、網頁擷取、雲端收集箱和集市線上查詢也會外傳請求；直接網頁擷取和 HTTP 請求還可能將下載檔案寫入工作空間。費用標記表示可能涉及付費服務，不表示每次呼叫必然收費。補齊隨需資源或建立寫入前快照也可能存取同步提供方並寫入本機資源。若確認後新增本機寫入、資料外傳或費用，呼叫會中止，需要依目前設定重新確認。可以確認執行、拒絕，或選擇 "
+					"Data": "僅在本機讀取和搜尋通常會直接執行。建立、修改、移動、刪除、匯入資料或傳送網路請求等操作會依能力設定顯示確認卡片，並標明可能產生的本機寫入、資料外傳和外部費用。先核對操作和參數，展開「檢視原始參數」可查看完整的 JSON。點擊區塊 ID 可開啟對應的區塊。線上搜尋、網頁擷取、雲端收集箱和集市線上查詢也會外傳請求；直接網頁擷取和 HTTP 請求還可能將下載檔案寫入工作空間。費用標記表示可能涉及付費服務，不表示每次呼叫必然收費。補齊隨需資源或建立寫入前快照也可能存取同步提供方並寫入本機資源。若確認後新增本機寫入、資料外傳或費用，呼叫會中止，需要依目前設定重新確認。可以確認執行、拒絕，或選擇 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -806,7 +669,64 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 前應確認目前任務範圍和所用工具可信，因為一般寫入操作將不再逐項確認；上述強制確認仍然有效。"
+					"Data": " 前應確認目前任務範圍和所用工具可信，因為一般寫入操作將不再逐項確認；上述強制確認仍然有效。新會話沿用輸入框旁批准選單中上次選定的方式。確認卡片中的會話允許僅適用於目前會話。"
+				}
+			]
+		},
+		{
+			"ID": "20260804170109-gephumz",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804170109-gephumz",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "資料快照和回滾"
+				}
+			]
+		},
+		{
+			"ID": "20260804170110-v76ve3i",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170110-v76ve3i",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "智能體在一輪任務中首次寫入工作空間資料前會自動建立資料快照，每輪最多建立一次。請求寫入前須先初始化本機資料倉庫金鑰，無需雲端帳號。尚未初始化時，智能體會在請求寫入確認前提示此前置條件，唯讀操作仍然可用。自動快照建立失敗時，本次寫入會被阻止。點選錯誤卡片上的「還原草稿」，即可將原訊息及其引用和附件還原到輸入框，檢查後再傳送。確認修改結果不符合預期時，可以在會話中的快照提示上執行回滾。"
+				}
+			]
+		},
+		{
+			"ID": "20260804170111-p98zgxp",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170111-p98zgxp",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "快照涵蓋工作空間資料，但不涵蓋外部 MCP 服務或外掛對外部系統所做的修改。重新回答、停止任務或刪除會話也不會自動撤銷已完成的寫入操作。"
+				}
+			]
+		},
+		{
+			"ID": "20261128151227-olnfsn9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128151227-olnfsn9",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "讓智能體修改文件或資料庫時，請明確指定對象、位置和要保留的內容，先讓它讀取既有內容。執行後開啟目標核對結果；新增操作結果不明時先檢查是否已經寫入，避免重複新增。首次寫入的金鑰與快照條件見上方，外部系統的修改不受該快照保護。"
 				}
 			]
 		},
@@ -897,12 +817,278 @@
 			]
 		},
 		{
+			"ID": "20260804170057-9s3toup",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804170057-9s3toup",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "使用範例"
+				}
+			]
+		},
+		{
+			"ID": "20260804170058-xibrr89",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20260804170058-xibrr89",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"ID": "20260804170059-bkyigg3",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170059-bkyigg3",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170100-5hlfh51",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170100-5hlfh51",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "搜尋最近的會議記錄，歸納待辦事項，並寫入指定專案文件"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170101-mhl4mqo",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170101-mhl4mqo",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170102-tntnn2z",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170102-tntnn2z",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "根據目前選中的區塊整理一份結構化摘要，保留原文中的關鍵結論"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170103-uuqvh6i",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170103-uuqvh6i",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170104-ko7psyj",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170104-ko7psyj",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "建立今天的日記，並加入今天需要完成的三項任務"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170105-9ymf8yq",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170105-9ymf8yq",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170106-mzijjkm",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170106-mzijjkm",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "整理目前文件的圖片內容，為每張圖片產生簡短說明"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170107-iqcgrtt",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170107-iqcgrtt",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170108-wszujfo",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170108-wszujfo",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "根據我的寫作規範技能檢查目前文件，並列出需要修改的內容"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261010113646-gmbl8rw",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261010113646-gmbl8rw",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "SQL 查詢、搜尋與動態嵌入"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261010113646-6398erx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261010113646-6398erx",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "可讓智能體依內容區塊類型、行內格式、父子層級或多個條件查詢筆記，並統計結果。"
+				}
+			]
+		},
+		{
+			"ID": "20261010172554-kw70ky7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261010172554-kw70ky7",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "例如：「統計最近一週更新的任務」，或「尋找專案文檔中未完成的任務列表項」。"
+				}
+			]
+		},
+		{
+			"ID": "20261010172554-evbp7ng",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261010172554-evbp7ng",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "需要查看和定位結果時，可以要求在搜尋視窗中顯示；需要在文檔中持續顯示符合條件的內容時，可以要求建立動態 SQL 嵌入。統計結果用於回答，不能直接作為嵌入區塊顯示。"
+				}
+			]
+		},
+		{
+			"ID": "20261010172554-d86vd45",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261010172554-d86vd45",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "修改既有嵌入時，說明要調整的查詢條件，並要求保留原有內容區塊及顯示設定。"
+				}
+			]
+		},
+		{
+			"ID": "20261010173100-2229ah9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261010173100-2229ah9",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "查詢加密筆記本前需先解鎖，並明確指定筆記本；其中的嵌入只能查詢該筆記本的內容。"
+				}
+			]
+		},
+		{
 			"ID": "20260804170050-vzu9h83",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170050-vzu9h83",
-				"updated": "20261102182306"
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
@@ -1040,274 +1226,17 @@
 			]
 		},
 		{
-			"ID": "20261102182306-xsba3zf",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261102182306-xsba3zf",
-				"updated": "20261102182306"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "安裝外部技能"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261102182306-7w4a8gh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261102182306-7w4a8gh",
-				"updated": "20261102182306"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "owner/repo"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "npx skills add owner/repo -g"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 和儲存庫位址（如 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "https://github.com/owner/repo"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）會按整個儲存庫安裝，先嘗試 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "main"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，下載失敗後嘗試 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "master"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。命令形式只用於擷取儲存庫名稱，不會執行命令，也不會套用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--skill"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 等篩選參數。"
-				}
-			]
-		},
-		{
-			"ID": "20261102182306-sqlbjea",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261102182306-sqlbjea",
-				"updated": "20261102182306"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "分支層級的 tree 位址（如 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "https://github.com/owner/repo/tree/dev"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）安裝該引用的儲存庫技能；子目錄 tree 位址（如 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "https://github.com/owner/repo/tree/main/skills/example"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）只安裝該目錄下的技能。單技能目錄安裝一個，集合目錄安裝其下的技能。支援名稱包含 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "/"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 的分支；解析時優先選擇最長有效引用前綴，也支援標籤和提交引用。指定目錄不存在或沒有技能時會回報錯誤，不會改為整庫安裝。"
-				}
-			]
-		},
-		{
-			"ID": "20261102182306-932vszx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261102182306-932vszx",
-				"updated": "20261102182306"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "儲存庫封存檔和 release ZIP 位址（如 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "https://github.com/owner/repo/releases/download/v1.0/skills.zip"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）會解壓縮並遞迴尋找技能目錄中的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "SKILL.md"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，集合儲存庫可能一次安裝多個技能。找到技能目錄後不再向其內部尋找其他技能；會複製該技能目錄及配套資源。下載大小上限為 10 MB，子目錄 tree 安裝仍需下載儲存庫封存檔。"
-				}
-			]
-		},
-		{
-			"ID": "20261102182306-htnm61d",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261102182306-htnm61d",
-				"updated": "20261102182306"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "blob 位址（如 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "https://github.com/owner/repo/blob/main/skills/example/SKILL.md"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）和 raw 位址（如 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "https://raw.githubusercontent.com/owner/repo/main/skills/example/SKILL.md"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）只安裝單個 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "SKILL.md"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，不會下載配套的指令碼或參考資料。單檔安裝要求 Front Matter 中包含 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "name"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。需要配套資源時請使用技能目錄的 tree 位址或 ZIP。"
-				}
-			]
-		},
-		{
-			"ID": "20261102182306-r1rmrth",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261102182306-r1rmrth",
-				"updated": "20261102182306"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "安裝會依技能名稱寫入工作空間技能目錄：ZIP 安裝會取代同名技能的整個目錄；blob/raw 單檔安裝只覆寫同名技能的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "SKILL.md"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，保留既有的其他檔案。重新安裝前請備份本機修改。"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 安裝器在技能目錄之外的 data/storage/ai/agent/skills.json 中儲存安裝記錄。技能清單提供移除憑證的來源 URL、可確定的儲存庫引用與子目錄、已知時的完整提交 SHA、安裝時間、思源版本，以及全部一般檔案和相對路徑的確定性 SHA-256 摘要。摘要標識安裝完成時的目錄快照，不證明目前內容未被修改或值得信任。單檔案安裝的 sourceScope 為 manifest-only：來源 URL 僅對應 SKILL.md，摘要還包含保留的資源，但本次安裝無法確定這些資源的來源。ZIP 安裝使用 directory 範圍。目錄重新命名會同步記錄，刪除會移除記錄；沒有記錄的舊技能或手動建立的技能顯示 unknown。覆寫安裝中斷時可能留下未知來源，而不會保留錯誤繫結。遷移時請複製整個工作空間，包括該記錄檔案。這些記錄不會自動啟用、更新或核准技能。"
-				}
-			]
-		},
-		{
-			"ID": "20261102182306-7w0fcb0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261102182306-7w0fcb0",
-				"updated": "20261102182306"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "目前沒有檢查技能更新的入口；請自行比對上游版本，確認後重新安裝。"
-				}
-			]
-		},
-		{
 			"ID": "20260804170054-vppxnqj",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170054-vppxnqj",
-				"updated": "20261102193434"
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "MCP 服務"
-				}
-			]
-		},
-		{
-			"ID": "20261026182118-ra8a1vy",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261026182118-ra8a1vy",
-				"updated": "20261102193434"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "外部 MCP 工具按需載入。智能體預設只接收服務清單，需要時載入指定服務的工具定義，從下一輪模型請求開始可用；你也可以在訊息中指明要使用的服務。載入狀態僅保留在目前使用者請求及其工具執行輪次中，傳送下一則訊息時重新開始；可同時載入多個服務，不設固定數量上限，模型可卸載不再需要的服務以節省上下文。已停用的工具不會被載入，執行確認策略仍然生效。在智能體能力設定中停用內建 mcp 工具可恢復傳送全部外部工具定義，重新啟用則恢復按需載入。呼叫 mcp 探索工具時，應使用精確的服務 ID，而非顯示名稱。使用 action=list 且不傳 server 可列出可用服務的 ID；失敗提示會區分服務名稱、未知 ID、服務停用、連線或工具可用性問題以及能力策略限制。"
 				}
 			]
 		},
@@ -1551,87 +1480,765 @@
 			]
 		},
 		{
-			"ID": "20261010113646-gmbl8rw",
+			"ID": "20261008115720-aa8twuc",
 			"Type": "NodeHeading",
+			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20261010113646-gmbl8rw",
-				"updated": "20261012014859"
+				"id": "20261008115720-aa8twuc",
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SQL 查詢、搜尋與動態嵌入"
+					"Data": "CSS/JS 程式碼片段"
+				}
+			]
+		},
+		{
+			"ID": "20261008115720-xmyh0qv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261008115720-xmyh0qv",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "可以讓智能體列出、讀取、建立、修改、啟用、停用或刪除 CSS/JS 程式碼片段。例如：「建立一個增大介面字級的 CSS 程式碼片段，先保持停用，供我檢查。」"
+				}
+			]
+		},
+		{
+			"ID": "20261008115720-a91sfqt",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261008115720-a91sfqt",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "每次修改程式碼片段都需要確認，即使已開啟工作階段允許或自動核准。請檢查確認卡片中的擬寫入程式碼和目前片段。新建片段預設停用，並且不在發佈服務中載入。智能體保留 CSS/JS 總開關及既有片段的發佈設定。"
+				}
+			]
+		},
+		{
+			"ID": "20261008115720-xz9amjt",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261008115720-xz9amjt",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "啟用 JS 或修改已啟用的 JS 片段，可能在已連線的視窗中執行程式碼。停用或刪除片段不會撤銷已經執行的程式碼，可能需要重新啟動前端。如果片段在確認期間發生變化，操作會被拒絕，智能體需要重新讀取並請求確認。"
+				}
+			]
+		},
+		{
+			"ID": "20261008125238-2p6cqc1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261008125238-2p6cqc1",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "可以同時搜尋片段名稱和程式碼內容，也可重新命名或局部修改片段。如果管理對話框開啟期間片段發生變化，儲存會被拒絕並保留草稿；請複製目前的修改，重新開啟對話框後與最新片段合併。"
+				}
+			]
+		},
+		{
+			"ID": "20261128151227-urd0q5n",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151227-urd0q5n",
+				"updated": "20261203225327"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "參考與進階設定"
 				}
 			],
 			"HeadingLevel": 2
 		},
 		{
-			"ID": "20261010113646-6398erx",
-			"Type": "NodeParagraph",
+			"ID": "20260926163337-a9sacr9",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
 			"Properties": {
-				"id": "20261010113646-6398erx",
-				"updated": "20261012014859"
+				"id": "20260926163337-a9sacr9",
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可讓智能體依內容區塊類型、行內格式、父子層級或多個條件查詢筆記，並統計結果。"
+					"Data": "自訂指令"
 				}
 			]
 		},
 		{
-			"ID": "20261010172554-kw70ky7",
+			"ID": "20260926163337-lt8blyw",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261010172554-kw70ky7",
-				"updated": "20261012014859"
+				"id": "20260926163337-lt8blyw",
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "例如：「統計最近一週更新的任務」，或「尋找專案文檔中未完成的任務列表項」。"
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "人工智能"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "智能體"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "自訂指令"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中編輯長期偏好，例如寫作風格、引用習慣和筆記整理規則。桌面端和行動端共用同一份工作空間指令。"
 				}
 			]
 		},
 		{
-			"ID": "20261010172554-evbp7ng",
+			"ID": "20260926163337-zznm7nc",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261010172554-evbp7ng",
-				"updated": "20261012014859"
+				"id": "20260926163337-zznm7nc",
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "需要查看和定位結果時，可以要求在搜尋視窗中顯示；需要在文檔中持續顯示符合條件的內容時，可以要求建立動態 SQL 嵌入。統計結果用於回答，不能直接作為嵌入區塊顯示。"
+					"Data": "指令儲存於工作空間的 data/storage/ai/AGENTS.md，支援最多 32 KiB 的 UTF-8 文字。啟用資料同步且未被同步忽略規則排除時，此檔案會隨工作空間同步。也可以使用文字編輯器直接編輯檔案；檔案不存在或為空時不加入自訂指令。"
 				}
 			]
 		},
 		{
-			"ID": "20261010172554-d86vd45",
+			"ID": "20261024164212-ramoe0l",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261010172554-d86vd45",
-				"updated": "20261012014859"
+				"id": "20261024164212-ramoe0l",
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "修改既有嵌入時，說明要調整的查詢條件，並要求保留原有內容區塊及顯示設定。"
+					"Data": "舊路徑 data/ai/AGENTS.md 仍可讀取，在設定中儲存時遷移至新位置；如有針對舊路徑的同步忽略規則，請在儲存前更新。若兩處檔案內容不同，請將內容合併至新檔案並移除舊檔案後再繼續。"
 				}
 			]
 		},
 		{
-			"ID": "20261010173100-2229ah9",
+			"ID": "20260926163337-7gtjdje",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261010173100-2229ah9",
-				"updated": "20261012014859"
+				"id": "20260926163337-7gtjdje",
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "查詢加密筆記本前需先解鎖，並明確指定筆記本；其中的嵌入只能查詢該筆記本的內容。"
+					"Data": "儲存後下一輪對話生效，正在執行的工具呼叫和上下文壓縮繼續使用本輪開始時的指令快照。指令會占用模型上下文。目前訊息可以覆蓋一般偏好，但不能透過指令繞過工具權限、審批或存取控制。首版不支援筆記本或文件層級繼承，也不自動載入同名筆記或附件。"
+				}
+			]
+		},
+		{
+			"ID": "20260926163337-dy69wao",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260926163337-dy69wao",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "檔案讀取失敗、編碼錯誤或內容超限時，會顯示錯誤並停止本輪請求，原檔案不會被覆蓋或截斷。如果儲存時發現檔案已被其他視窗或同步修改，請先複製尚未儲存的內容，重新開啟編輯器並合併修改後再儲存。"
+				}
+			]
+		},
+		{
+			"ID": "20261128151227-ng70nqn",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151227-ng70nqn",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "圖片輸入與產生"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20260804180001-imgtw01",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804180001-imgtw01",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "智能體可以分析文件中的圖片，圖片理解能力取決於目前模型。如需產生圖片，請在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "人工智能"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "圖片生成"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中設定支援圖片輸出的模型。透過 MiniMax 官方 API 使用 MiniMax-H3-Image 或 MiniMax-H3-Image-Highspeed 時，請依照 MiniMax 的建議將圖片生成逾時設為 600 秒。"
+				}
+			]
+		},
+		{
+			"ID": "20261122115000-kq3vf82",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122115000-kq3vf82",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 Android 用戶端，點選輸入框下方的「插入圖片」會優先開啟系統相簿。點選旁邊的「從檔案選取圖片」可瀏覽資料夾。兩種方式都支援多選，可上傳 PNG、JPEG、GIF 和 WebP 格式的圖片。"
+				}
+			]
+		},
+		{
+			"ID": "20261128151227-mtdzntk",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151227-mtdzntk",
+				"updated": "20261128151918"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "輸入、佇列與通知參考"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261122191701-d0lta4q",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122191701-d0lta4q",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在筆記中選取文字，點選「引用到智能體」。桌面端在同一個編輯器中首次引用時會展開浮動的智能體面板。之後新增引用時，如果面板已收合，短暫提示會顯示草稿中的引用總數。筆記摘錄會帶入起訖區塊 ID 和選取位置。在對話中選取文字並放開後，點選取範圍旁的「引用文字」即可引用該段。要引用整則訊息，可點訊息旁的引用按鈕。引用會顯示在輸入的文字之間，可以新增多個，也可以逐一刪除。傳送後點選引用可回到來源。刪除線、高亮等支援的格式會隨引用傳送給智能體。"
+				}
+			]
+		},
+		{
+			"ID": "20261122191702-u9aq6oi",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122191702-u9aq6oi",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "點選輸入框旁的「快捷片語」，選擇片語即可將它和目前草稿組合到輸入框中。確認內容後再傳送。桌面端按住 Ctrl（macOS 為 Command）點選片語可直接傳送。快捷片語與智慧編輯共用自訂動作，可在「管理」中新增、修改或刪除。範本中的 {{input}} 代表目前草稿。"
+				}
+			]
+		},
+		{
+			"ID": "20261115062149-f8gk17z",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261115062149-f8gk17z",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "桌面端和行動端都可以在本機會話執行時繼續輸入。此時傳送會將訊息及引用的快照加入佇列，可在輸入框上方檢視並逐一取消。正常回覆結束後，訊息依序傳送，使用傳送時的模型和批准設定。停止、發生錯誤或切換會話會暫停佇列；返回對應會話後，可透過佇列上方的傳送按鈕繼續。排隊訊息僅保存在目前前端的記憶體中，重新整理或結束後會遺失。會話在其他實例中執行時，本端可以編輯草稿，但不能加入傳送佇列。"
+				}
+			]
+		},
+		{
+			"ID": "20261115062149-3o0cwbc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261115062149-3o0cwbc",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "應用程式失去焦點或隱藏時，待審批操作、待回答問題及正常完成的回覆可以觸發系統通知，能否送達取決於客戶端和系統通知權限。鎖定螢幕或連線中斷後，無法保證任務繼續執行。"
+				}
+			]
+		},
+		{
+			"ID": "20261115103438-iwe35ii",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261115103438-iwe35ii",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Windows 桌面應用程式執行時，點選待確認通知會恢復原工作空間視窗，開啟對應智能體會話並醒目顯示審批或問題卡片。點選僅用於導覽，不會傳送草稿或批准操作；切換前的草稿和尚未提交的訊息編輯會保留，返回時恢復。圖片仍在上傳時，跳轉會等待上傳完成。目標已處理、已過期或已無法存取時會顯示提示，不會恢復批准權限。此功能不包含結束後啟動應用程式，也不支援行動端或瀏覽器端的通知跳轉。"
+				}
+			]
+		},
+		{
+			"ID": "20261111083018-3fed692",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261111083018-3fed692",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "重複讀取或連續失敗、空結果可能觸發保護並停止工具呼叫。這只能減少部分沒有進展的重複操作，無法保證任務完成；看到中斷提示後先檢查已完成的結果，再調整要求。"
+				}
+			]
+		},
+		{
+			"ID": "20261111083018-10eb680",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261111083018-10eb680",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "達到工具呼叫輪數上限或因重複呼叫停止後，如果模型沒有提供有效的文字回覆，系統會顯示並儲存明確的中斷說明，提示目前任務可能尚未完成。停止呼叫工具不代表任務完成，也不會復原已完成的操作。"
+				}
+			]
+		},
+		{
+			"ID": "20261022182404-zoui51x",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022182404-zoui51x",
+				"updated": "20261128151918"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "輸入框隨內容自動增高；需要固定高度時可拖曳頂部控制點，按兩下恢復自動增高。桌面端懸停時顯示控制點，觸控螢幕上始終顯示。 傳送後下一則訊息恢復自動增高；高度受目前面板空間限制。"
+				}
+			]
+		},
+		{
+			"ID": "20261022182404-72jon51",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022182404-72jon51",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "高度控制點取得鍵盤焦點後，按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "↑"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "↓"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 增大或減小高度，按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Home"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 調至最小高度，按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "End"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 調至目前可用的最大高度；拖曳時按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Esc"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可取消調整。"
+				}
+			]
+		},
+		{
+			"ID": "20261102182306-xsba3zf",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261102182306-xsba3zf",
+				"updated": "20261203225327"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "參考：安裝外部技能"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261102182306-7w4a8gh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102182306-7w4a8gh",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "owner/repo"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "npx skills add owner/repo -g"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和儲存庫位址（如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "https://github.com/owner/repo"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）會按整個儲存庫安裝，先嘗試 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "main"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，下載失敗後嘗試 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "master"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。命令形式只用於擷取儲存庫名稱，不會執行命令，也不會套用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--skill"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 等篩選參數。"
+				}
+			]
+		},
+		{
+			"ID": "20261102182306-sqlbjea",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102182306-sqlbjea",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "分支層級的 tree 位址（如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "https://github.com/owner/repo/tree/dev"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）安裝該引用的儲存庫技能；子目錄 tree 位址（如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "https://github.com/owner/repo/tree/main/skills/example"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）只安裝該目錄下的技能。單技能目錄安裝一個，集合目錄安裝其下的技能。支援名稱包含 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 的分支；解析時優先選擇最長有效引用前綴，也支援標籤和提交引用。指定目錄不存在或沒有技能時會回報錯誤，不會改為整庫安裝。"
+				}
+			]
+		},
+		{
+			"ID": "20261102182306-932vszx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102182306-932vszx",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "儲存庫封存檔和 release ZIP 位址（如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "https://github.com/owner/repo/releases/download/v1.0/skills.zip"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）會解壓縮並遞迴尋找技能目錄中的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SKILL.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，集合儲存庫可能一次安裝多個技能。找到技能目錄後不再向其內部尋找其他技能；會複製該技能目錄及配套資源。下載大小上限為 10 MB，子目錄 tree 安裝仍需下載儲存庫封存檔。"
+				}
+			]
+		},
+		{
+			"ID": "20261102182306-htnm61d",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102182306-htnm61d",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "blob 位址（如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "https://github.com/owner/repo/blob/main/skills/example/SKILL.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）和 raw 位址（如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "https://raw.githubusercontent.com/owner/repo/main/skills/example/SKILL.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）只安裝單個 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SKILL.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，不會下載配套的指令碼或參考資料。單檔安裝要求 Front Matter 中包含 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "name"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。需要配套資源時請使用技能目錄的 tree 位址或 ZIP。"
+				}
+			]
+		},
+		{
+			"ID": "20261102182306-r1rmrth",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102182306-r1rmrth",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "重新安裝前請備份本機修改：ZIP 安裝會取代同名技能的整個目錄，blob/raw 單檔安裝只覆寫 SKILL.md 並保留其他檔案。技能清單中的來源和摘要記錄的是安裝時狀態，不保證目前檔案完整或可信；單檔安裝無法確認保留資源的來源，舊技能或中斷安裝可能顯示 unknown。遷移時複製整個工作空間，保留 data/storage/ai/agent/skills.json 中的安裝記錄。記錄不會自動啟用、更新或核准技能。"
+				}
+			]
+		},
+		{
+			"ID": "20261102182306-7w0fcb0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102182306-7w0fcb0",
+				"updated": "20261203225327"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "重新安裝前，可以請代理程式比對技能與安裝記錄。呼叫 skill.status 時請使用工作空間中該技能的實際目錄名稱。檔案路徑及內容與安裝時相符會回傳 clean，有差異會回傳 dirty，缺少可用的安裝摘要會回傳 unknown。安裝記錄包含檔案摘要時，還會列出新增、修改及刪除的檔案。單檔安裝的變更清單只涵蓋 SKILL.md，目錄狀態仍反映整個目錄。僅有目錄摘要的舊記錄會標示為 digest-only。若要查詢 GitHub 上游提交，可以請代理程式執行 skill.check-update。指定工作空間的技能目錄名稱可檢查單一技能，省略名稱即可檢查所有 GitHub 安裝記錄。上游提交相符會回傳 up-to-date，提交有變動會回傳 outdated，以固定提交安裝會回傳 pinned，無法比對時則會回傳 unknown。"
+				}
+			]
+		},
+		{
+			"ID": "20261128151227-xs61dyc",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151227-xs61dyc",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "MCP - 參考與進階設定"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261026182118-ra8a1vy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261026182118-ra8a1vy",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "智能體會依任務需要載入外部 MCP 服務的工具。想指定某個服務，可以直接在訊息中點名。每則新訊息都會重新選擇所需工具；已停用的工具無法使用，需要確認的操作仍會詢問。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-zgkngo1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-zgkngo1",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "排查連線時，可用內建 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "mcp"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 工具執行 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "action=list"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 並省略 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "server"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，查看服務 ID。後續查詢使用清單中的 ID。若要每次都向模型傳送完整工具清單，可在智能體能力設定中停用這個內建工具。"
 				}
 			]
 		},
@@ -1640,15 +2247,15 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261106140529-e32rmrx",
-				"updated": "20261106140529"
+				"updated": "20261128151227"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "文件與資料庫寫入"
+					"Data": "參考：文件與資料庫工具參數"
 				}
 			],
-			"HeadingLevel": 2
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261106140529-5u439a4",
@@ -1707,55 +2314,12 @@
 			]
 		},
 		{
-			"ID": "20260804170109-gephumz",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804170109-gephumz",
-				"updated": "20260804205607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "資料快照和回滾"
-				}
-			]
-		},
-		{
-			"ID": "20260804170110-v76ve3i",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804170110-v76ve3i",
-				"updated": "20260804205607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "智能體在一輪任務中首次寫入工作空間資料前會自動建立資料快照，每輪最多建立一次。請求寫入前須先初始化本機資料倉庫金鑰，無需雲端帳號。尚未初始化時，智能體會在請求寫入確認前提示此前置條件，唯讀操作仍然可用。自動快照建立失敗時，本次寫入會被阻止。點選錯誤卡片上的「還原草稿」，即可將原訊息及其引用和附件還原到輸入框，檢查後再傳送。確認修改結果不符合預期時，可以在會話中的快照提示上執行回滾。"
-				}
-			]
-		},
-		{
-			"ID": "20260804170111-p98zgxp",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804170111-p98zgxp",
-				"updated": "20260804205607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "快照涵蓋工作空間資料，但不涵蓋外部 MCP 服務或外掛對外部系統所做的修改。重新回答、停止任務或刪除會話也不會自動撤銷已完成的寫入操作。"
-				}
-			]
-		},
-		{
 			"ID": "20261115153000-ee33d4f",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261115153000-ee33d4f",
-				"updated": "20261115153000"
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
@@ -1775,439 +2339,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "反覆打包受管外掛專案時，成功打包後最多保留最近的 8 個封存檔，總大小不超過 256 MiB。新封存檔、下載副本和專案中繼資料儲存完成後，系統按需清理較早的封存檔及其對應的下載副本，始終保留目前的封存檔。原始碼和程式碼復原檢查點不參與清理。發佈失敗時保留既有封存檔；清理失敗時保留新封存檔並回報錯誤。"
-				}
-			]
-		},
-		{
-			"ID": "20261008115720-aa8twuc",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261008115720-aa8twuc",
-				"updated": "20261012014859"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "CSS/JS 程式碼片段"
-				}
-			]
-		},
-		{
-			"ID": "20261008115720-xmyh0qv",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261008115720-xmyh0qv",
-				"updated": "20261012014859"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "可以讓智能體列出、讀取、建立、修改、啟用、停用或刪除 CSS/JS 程式碼片段。例如：「建立一個增大介面字級的 CSS 程式碼片段，先保持停用，供我檢查。」"
-				}
-			]
-		},
-		{
-			"ID": "20261008115720-a91sfqt",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261008115720-a91sfqt",
-				"updated": "20261008115720"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "每次修改程式碼片段都需要確認，即使已開啟工作階段允許或自動核准。請檢查確認卡片中的擬寫入程式碼和目前片段。新建片段預設停用，並且不在發佈服務中載入。智能體保留 CSS/JS 總開關及既有片段的發佈設定。"
-				}
-			]
-		},
-		{
-			"ID": "20261008115720-xz9amjt",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261008115720-xz9amjt",
-				"updated": "20261008115720"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "啟用 JS 或修改已啟用的 JS 片段，可能在已連線的視窗中執行程式碼。停用或刪除片段不會撤銷已經執行的程式碼，可能需要重新啟動前端。如果片段在確認期間發生變化，操作會被拒絕，智能體需要重新讀取並請求確認。"
-				}
-			]
-		},
-		{
-			"ID": "20261008125238-2p6cqc1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261008125238-2p6cqc1",
-				"updated": "20261012014859"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "可以同時搜尋片段名稱和程式碼內容，也可重新命名或局部修改片段。如果管理對話框開啟期間片段發生變化，儲存會被拒絕並保留草稿；請複製目前的修改，重新開啟對話框後與最新片段合併。"
-				}
-			]
-		},
-		{
-			"ID": "20260804170057-9s3toup",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804170057-9s3toup",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "使用範例"
-				}
-			]
-		},
-		{
-			"ID": "20260804170058-xibrr89",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260804170058-xibrr89",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"ID": "20260804170059-bkyigg3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170059-bkyigg3",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170100-5hlfh51",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170100-5hlfh51",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "搜尋最近的會議記錄，歸納待辦事項，並寫入指定專案文件"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170101-mhl4mqo",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170101-mhl4mqo",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170102-tntnn2z",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170102-tntnn2z",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "根據目前選中的區塊整理一份結構化摘要，保留原文中的關鍵結論"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170103-uuqvh6i",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170103-uuqvh6i",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170104-ko7psyj",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170104-ko7psyj",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "建立今天的日記，並加入今天需要完成的三項任務"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170105-9ymf8yq",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170105-9ymf8yq",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170106-mzijjkm",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170106-mzijjkm",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "整理目前文件的圖片內容，為每張圖片產生簡短說明"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170107-iqcgrtt",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170107-iqcgrtt",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170108-wszujfo",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170108-wszujfo",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "根據我的寫作規範技能檢查目前文件，並列出需要修改的內容"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260804170112-q1n05zi",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804170112-q1n05zi",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "注意"
-				}
-			]
-		},
-		{
-			"ID": "20260804170113-72am3a7",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260804170113-72am3a7",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"ID": "20260804170114-bpsp66j",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170114-bpsp66j",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170115-c2wdcab",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170115-c2wdcab",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "智能體不可用於發佈服務和唯讀模式"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170116-liqfugi",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170116-liqfugi",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170117-mjo8xss",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170117-mjo8xss",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "模型需要正確支援工具呼叫；不同模型的工具呼叫、推理和圖片理解能力可能不同"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170118-dwjeccr",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170118-dwjeccr",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170119-cp7h0c3",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170119-cp7h0c3",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "文件或圖片資料可能傳送給 API 提供商或外部 MCP 服務，並可能產生費用"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170120-9algj16",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170120-9algj16",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170121-wlskpii",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170121-wlskpii",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "智能體可能誤解需求或產生不準確內容，執行重要修改前應核對確認卡片，執行後應檢查結果"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170122-3ryxx42",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170122-3ryxx42",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170123-8bllssy",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170123-8bllssy",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "不要在訊息、技能或 MCP 設定中暴露不必要的密碼和 API 金鑰"
-								}
-							]
-						}
-					]
 				}
 			]
 		}

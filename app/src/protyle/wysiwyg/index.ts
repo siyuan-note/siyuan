@@ -1,6 +1,9 @@
 import {toggleMenu} from "../../menus/menuToggle";
 import {bindEditorFocusMemory} from "../util/editorFocusMemory";
 import {recordNativeInputUndo} from "./nativeInputUndo";
+/// #if !BROWSER
+import {bindEditorHistory} from "../undo/menuHistory";
+/// #endif
 import {expandAndroidWordSelection, isAndroidWordSelectionPending} from "../../mobile/util/wordSelection";
 import {bindBoundedBlockDragSelect} from "./boundedBlockDragSelect";
 import {bindEmbedToolbarVisibility} from "./embedToolbarVisibility";
@@ -14,11 +17,12 @@ import {renderLongTextRuns} from "../util/longTextWrap";
 import {repairHiddenTabSelection} from "../util/tabsSelection";
 import {isTabTextBoundary} from "./tabsBoundary";
 import {captureCompositionText} from "./compositionCaret";
-import {isCommittedTextInput} from "./compositionInput";
+import {isCommittedTextInput, prepareInlineMathComposition} from "./compositionInput";
 import {bindIOSTouchCaret} from "./touchCaret";
-import {usesNativeTextMenu} from "./nativeTextMenu";
+import {shouldUseNativeTextMenu} from "./nativeTextMenu";
 import {bindListMarkerCaret} from "./listMarkerCaret";
 import {clearTouchBlockSelection} from "./touchBlockSelection";
+import {getSuperBlockColumnResize} from "../../block/superBlockResize";
 import {isDirectMathClick} from "../util/mathClick";
 import {
     beforePaste,
@@ -108,6 +112,7 @@ import {
 import {highlightRender} from "../render/highlightRender";
 import {openAttr} from "../../menus/commonMenuItem";
 import {blockRender} from "../render/blockRender";
+import {handleFlashcardV2Badge} from "../../card/flashcardV2Badge";
 /// #if !MOBILE
 import {getAllModels} from "../../layout/getAll";
 import {pushBack, pushBackByClick} from "../../util/backForward";
@@ -171,7 +176,6 @@ import {openViewMenu} from "../render/av/view";
 import {checkFold, checkReferenceFold} from "../../util/noRelyPCFunction";
 import {confirmBlockRef} from "../../util/checkBlockRef";
 import {
-    addDragFill,
     dragFillCellsValue,
     getAVCellData,
     getAVSelectedCellData,
@@ -181,13 +185,13 @@ import {
     getTypeByCellElement,
     updateCellsValue
 } from "../render/av/cell";
-import {getAVSelectedCells, getAVSelectionRoot} from "../render/av/selectionState";
+import {getAVSelectedCells, getAVSelectionRoot, restoreAVCellSelection} from "../render/av/selectionState";
 import {openEmojiPanel, unicode2Emoji} from "../../emoji";
 import {getIconValueKind} from "../../emoji/iconValue";
 import {escapeAttr, escapeHtml} from "../../util/escape";
 import {openLink} from "../../editor/openLink";
 import {mathRender} from "../render/mathRender";
-import {editAssetItem} from "../render/av/asset";
+import {editAssetItem, showReadonlyAVAssetMenu} from "../render/av/asset";
 import {hasViewFoldContext, sanitizeViewFoldHTML} from "../util/viewFold";
 import {img3115} from "../../boot/compatibleVersion";
 import {dragOverScroll, stopScrollAnimation} from "../../boot/globalEvent/dragover";
@@ -203,6 +207,7 @@ import {bindHeadingFoldIndicators} from "../util/headingFoldIndicator";
 import {isEncryptedBox, parseSiYuanUriInfo} from "../../util/pathName";
 import {processSiYuanUri} from "../../util/uri";
 import {enhanceRichClipboard, prepareExternalClipboardHTML, prepareRichClipboardHTML} from "../util/richClipboard";
+import {isAndroidBlockCopyEvent} from "../util/blockClipboard";
 import {buildBlockDOMClipboardRichData} from "../util/blockDOMClipboard";
 import {expandQueryEmbedsForClipboard} from "../util/queryEmbedClipboard";
 import {cleanListMindmapHTML} from "../render/listMindmap/model";
@@ -553,6 +558,9 @@ export class WYSIWYG {
         this.protyle = protyle;
         this.element = document.createElement("div");
         this.element.className = "protyle-wysiwyg";
+        /// #if !BROWSER
+        bindEditorHistory(protyle, this.element);
+        /// #endif
         this.disposeFocusMemory = bindEditorFocusMemory(this.element);
         this.element.setAttribute("spellcheck", window.siyuan.config.editor.spellcheck.toString());
         // Android 和 iPhone 的原生编辑限于正文节点，避免输入法修改列表等结构容器。
@@ -796,7 +804,7 @@ export class WYSIWYG {
         return getTextWithoutSemanticMarkers(element);
     }
 
-    private normalizeCrossBlockCopy(element: HTMLElement, range: Range) {
+    private normalizeCrossBlockCopy(element: HTMLElement, range: Range, sourceBlocks?: Map<string, HTMLElement>) {
         normalizeVirtualBlockRef(element);
         let firstElement = element.firstElementChild as HTMLElement;
         while (firstElement?.getAttribute("data-type") === "NodeListItem") {
@@ -814,10 +822,9 @@ export class WYSIWYG {
             firstElement = element.firstElementChild as HTMLElement;
         }
         element.querySelectorAll<HTMLElement>("[data-node-id]").forEach(item => {
-            const sourceElements = this.element.querySelectorAll<HTMLElement>(
-                `[data-node-id="${item.getAttribute("data-node-id")}"]`,
-            );
-            const sourceElement = Array.from(sourceElements).find(source => range.intersectsNode(source)) ||
+            const id = item.dataset.nodeId;
+            const sourceElements = sourceBlocks ? [] : Array.from(this.element.querySelectorAll<HTMLElement>(`[data-node-id="${id}"]`));
+            const sourceElement = sourceBlocks?.get(id) || sourceElements.find(source => range.intersectsNode(source)) ||
                 sourceElements[0];
             if (!sourceElement) {
                 return;
@@ -842,6 +849,42 @@ export class WYSIWYG {
                 }
             });
         }
+    }
+
+    private normalizeTableCellClipboardSelection(element: HTMLElement, range: Range) {
+        const preview = hasClosestByClassName(range.startContainer, "table__cell-rich");
+        if (!preview || !preview.contains(range.endContainer)) {
+            return false;
+        }
+        const copiedBlocks = element.querySelectorAll<HTMLElement>("[data-table-cell-node]");
+        if (!copiedBlocks.length) {
+            return false;
+        }
+        // 选区克隆保留相交的后代节点。根据原节点补齐边界块的操作区和属性栏。
+        const ancestor = range.commonAncestorContainer;
+        const selectedBlocks = Array.from(preview.querySelectorAll<HTMLElement>("[data-table-cell-node]")).filter(block =>
+            block !== ancestor && ancestor.contains(block) && range.intersectsNode(block));
+        const sourceBlocks = new Map<string, HTMLElement>();
+        copiedBlocks.forEach((block, index) => {
+            const id = Lute.NewNodeID();
+            block.dataset.nodeId = id;
+            block.removeAttribute("data-table-cell-node");
+            if (selectedBlocks.length === copiedBlocks.length) {
+                sourceBlocks.set(id, selectedBlocks[index]);
+            }
+        });
+        element.querySelectorAll<HTMLElement>("[data-table-cell-content]").forEach(content => {
+            content.contentEditable = "true";
+            content.setAttribute("spellcheck", "false");
+            content.removeAttribute("data-table-cell-content");
+        });
+        this.normalizeCrossBlockCopy(element, range, sourceBlocks);
+        return true;
+    }
+
+    private getTableCellClipboardText(element: HTMLElement) {
+        element.querySelectorAll("br").forEach(br => br.replaceWith("\n"));
+        return Array.from(element.children, block => getPlainText(block as HTMLElement).trimEnd()).join("\n");
     }
 
     private async writeSelectionClipboardForCut() {
@@ -889,7 +932,11 @@ export class WYSIWYG {
             }
             event.stopPropagation();
             event.preventDefault();
-            const range = getEditorRange(protyle.wysiwyg.element);
+            const androidBlockCopy = isAndroidBlockCopyEvent(event);
+            const range = androidBlockCopy ? document.createRange() : getEditorRange(protyle.wysiwyg.element);
+            if (androidBlockCopy) {
+                range.setStart(event.target, 0);
+            }
             const semanticRangeText = stripSemanticMarkersFromRangeText(range);
             const nodeElement = hasClosestBlock(range.startContainer);
             if (!nodeElement) {
@@ -897,11 +944,11 @@ export class WYSIWYG {
             }
             const selectionModeElement = getBlockSelectionModeElement(protyle.wysiwyg.element);
             const selectImgElement = nodeElement.querySelector(".img--select");
-            const selectAVElement = nodeElement.querySelector(".av__row--select, .av__cell--select") ||
+            const selectAVElement = !androidBlockCopy && (nodeElement.querySelector(".av__row--select, .av__cell--select") ||
                 (getAVSelectedCells(nodeElement).length > 0 ||
                 (isTableLikeView(nodeElement.dataset.avType) && getAVSelectedItemIDs(nodeElement).length > 0) ?
-                    nodeElement : null);
-            const selectTableElement = nodeElement.querySelector(".table__select")?.clientWidth > 0;
+                    nodeElement : null));
+            const selectTableElement = !androidBlockCopy && nodeElement.querySelector(".table__select")?.clientWidth > 0;
             // 表格内跨多单元格的文本选区：range.cloneContents() 会产出残缺的 td/tr 片段，需要重建合法 table
             let selectTableRange = false;
             let tableRangeElement: HTMLElement = null;
@@ -923,6 +970,9 @@ export class WYSIWYG {
             let selectElements = Array.from(protyle.wysiwyg.element.querySelectorAll(`.${BLOCK_SELECTION_CLASS}`));
             const avCursorSelection = nodeElement.dataset.type === "NodeAttributeView" &&
                 nodeElement.querySelector(".av__cursor")?.contains(range.commonAncestorContainer);
+            if (androidBlockCopy && !selectElements.includes(nodeElement)) {
+                selectElements = [nodeElement];
+            }
             if (selectElements.length === 0 && (avCursorSelection || range.toString() === "") && !range.cloneContents().querySelector("img") &&
                 !selectImgElement && !selectAVElement && !selectTableElement) {
                 const copyElement = selectionModeElement || nodeElement;
@@ -1097,6 +1147,7 @@ export class WYSIWYG {
                     if (matchHeading) {
                         // 复制标题 https://github.com/siyuan-note/insider/issues/297
                         tempElement.append(headingElement.cloneNode(true));
+                        this.normalizeTableCellClipboardSelection(tempElement, range);
                         const textWithoutAttr = this.clearAttrContent(tempElement);
                         if (textWithoutAttr !== undefined) {
                             textPlain = textWithoutAttr;
@@ -1143,6 +1194,7 @@ export class WYSIWYG {
                     textPlain = semanticRangeText;
                 } else {
                     tempElement.append(range.cloneContents());
+                    const copiedTableCellPreview = this.normalizeTableCellClipboardSelection(tempElement, range);
                     const isCrossBlock = nodeElement !== hasClosestBlock(range.endContainer);
                     if (isCrossBlock) {
                         nestedListPaste = isNestedListCrossBlockSelection(
@@ -1166,7 +1218,9 @@ export class WYSIWYG {
                     this.emojiToMd(tempElement);
                     // 不能使用 commonAncestorContainer https://ld246.com/article/1643282894693
                     textPlain = crossBlockTextPlain ?? getTextWithoutSemanticMarkers(tempElement);
-                    if (hasClosestByAttribute(range.startContainer, "data-type", "NodeCodeBlock")) {
+                    if (copiedTableCellPreview) {
+                        textPlain = this.getTableCellClipboardText(tempElement);
+                    } else if (hasClosestByAttribute(range.startContainer, "data-type", "NodeCodeBlock")) {
                         if (isEndOfBlock(range)) {
                             textPlain = textPlain.replace(/\n$/, "");
                         }
@@ -1261,7 +1315,7 @@ export class WYSIWYG {
                 const textHTML = `<!--data-siyuan='${encodeBase64(textSiyuan)}'-->${clipboardHTML}`;
                 event.clipboardData.setData("text/plain", clipboardText);
                 event.clipboardData.setData("text/html", textHTML);
-                if (needClipboardWrite) {
+                if (needClipboardWrite || androidBlockCopy) {
                     const result = await writeClipboardData({
                         textPlain: clipboardText,
                         textHTML: clipboardHTML,
@@ -1269,6 +1323,9 @@ export class WYSIWYG {
                     });
                     if (result.error || result.status === "failed") {
                         console.log("Copy write clipboard error:", result.error);
+                    }
+                    if (androidBlockCopy && result.status === "failed") {
+                        showMessage(window.siyuan.languages.clipboardPermissionDenied, 7000, "error");
                     }
                 }
                 enhanceRichClipboard(clipboardText, textHTML, protyle.notebookId);
@@ -1511,36 +1568,27 @@ export class WYSIWYG {
                     !nextElement || sbElement.getAttribute("data-sb-layout") !== "col") {
                     return;
                 }
+                const resize = getSuperBlockColumnResize(sbElement, target, previousElement, nextElement);
+                if (!resize) {
+                    return;
+                }
                 hideElements(["gutter"], protyle);
                 this.tableControl?.setHidden(true);
+                const columns = [previousElement, nextElement];
+                const oldStyles = columns.map(column => column.getAttribute("style"));
                 const oldHTMLs = {
                     prev: previousElement.outerHTML,
                     next: nextElement.outerHTML,
                 };
                 const x = event.clientX;
-                const sbWidth = sbElement.clientWidth;
-                // 使用 getBoundingClientRect 获取精确浮点宽度，避免 clientWidth（整数取整）作为
-                // 拖拽起始值带入累积误差
-                const oldLeftWidth = previousElement.getBoundingClientRect().width;
-                const oldRightWidth = nextElement.getBoundingClientRect().width;
-                // 读取手柄实际占用宽度（width + margin），这才是子块间的真实间距，用于 calc 补偿避免换行
-                const handleStyle = getComputedStyle(target);
-                const gapPx = target.offsetWidth + parseFloat(handleStyle.marginLeft) + parseFloat(handleStyle.marginRight);
-                const minWidth = 20;
-                // @ts-ignore
-                previousElement.style.webkitUserModify = "read-only";
-                // @ts-ignore
-                nextElement.style.webkitUserModify = "read-only";
+                columns.forEach(column => column.style.setProperty("-webkit-user-modify", "read-only"));
                 // 为所有子块创建右上角百分比提示
                 const sbChildren = Array.from(sbElement.querySelectorAll(":scope > [data-node-id]")) as HTMLElement[];
-                const gapHalve = gapPx / 2 + 1;
-                const tips: { el: HTMLElement, child: HTMLElement }[] = [];
-                sbChildren.forEach(child => {
-                    child.style.position = "relative";
+                const tips = sbChildren.map(child => {
                     const tip = document.createElement("span");
                     tip.className = "sb__resize-tip protyle-icon protyle-icon--first protyle-icon--last";
                     child.appendChild(tip);
-                    tips.push({el: tip, child});
+                    return tip;
                 });
                 // 份额池：每个子块占 100 的份额（一位小数），总和恒为 100
                 // 从子块实测宽度按比例分配，与 calc 百分比无关（calc 含 gap 补偿，坐标系不同）
@@ -1559,82 +1607,52 @@ export class WYSIWYG {
                 const leftIdx = sbChildren.indexOf(previousElement);
                 const rightIdx = sbChildren.indexOf(nextElement);
                 const updateTips = () => {
-                    tips.forEach(({el}, i) => {
-                        el.textContent = `${(shares[i] / 10).toFixed(1)}%`;
+                    tips.forEach((tip, i) => {
+                        tip.textContent = `${(shares[i] / 10).toFixed(1)}%`;
                     });
                 };
-                // 记录最终拖拽宽度，供 mouseup 精确计算百分比，避免从 clientWidth（整数取整）
-                // 反推导致每次拖拽累积误差
-                let finalLeft = oldLeftWidth;
-                let finalRight = oldRightWidth;
                 updateTips();
                 documentSelf.onmousemove = (moveEvent: MouseEvent) => {
-                    // 左右两块等量交换宽度，不影响其他子块
-                    const delta = moveEvent.clientX - x;
-                    let newLeftWidth = oldLeftWidth + delta;
-                    let newRightWidth = oldRightWidth - delta;
-                    // 限制最小宽度，避免塌陷
-                    if (newLeftWidth < minWidth) {
-                        newLeftWidth = minWidth;
-                        newRightWidth = oldLeftWidth + oldRightWidth - minWidth;
-                    }
-                    if (newRightWidth < minWidth) {
-                        newRightWidth = minWidth;
-                        newLeftWidth = oldLeftWidth + oldRightWidth - minWidth;
-                    }
-                    finalLeft = newLeftWidth;
-                    finalRight = newRightWidth;
-                    previousElement.style.width = newLeftWidth + "px";
-                    previousElement.style.flex = "none";
-                    nextElement.style.width = newRightWidth + "px";
-                    nextElement.style.flex = "none";
+                    const widths = resize.getWidths(resize.getShift(moveEvent.clientX - x));
+                    columns.forEach((column, i) => {
+                        column.style.width = widths[i] + "px";
+                        column.style.flex = "none";
+                    });
                     // 更新份额池：左块份额 = 当前宽度 / 子块总宽度 × 1000，右块 = 1000 - 左块 - 其他块份额
                     // 分母用子块宽度之和（不含手柄），与 mousedown 初始化一致
-                    const newLeftShare = Math.max(1, Math.round(newLeftWidth / totalWidth * 1000));
+                    const newLeftShare = Math.max(1, Math.round(widths[0] / totalWidth * 1000));
                     const othersSum = shares.reduce((s, p, i) => i === leftIdx || i === rightIdx ? s : s + p, 0);
                     shares[leftIdx] = newLeftShare;
                     shares[rightIdx] = Math.max(1, 1000 - othersSum - newLeftShare);
                     updateTips();
                 };
                 documentSelf.onmouseup = (mouseupEvent) => {
-                    tips.forEach(({child, el}) => {
-                        el.remove();
-                        // 还原 position（若子块原本无 position 则清除）
-                        if (!child.getAttribute("style") || child.style.position === "relative") {
-                            child.style.position = "";
+                    tips.forEach(tip => tip.remove());
+                    columns.forEach((column, i) => {
+                        const style = oldStyles[i];
+                        if (style === null) {
+                            column.removeAttribute("style");
+                        } else {
+                            column.setAttribute("style", style);
                         }
                     });
-                    // @ts-ignore
-                    previousElement.style.webkitUserModify = "";
-                    // @ts-ignore
-                    nextElement.style.webkitUserModify = "";
                     documentSelf.onmousemove = null;
                     documentSelf.onmouseup = null;
                     documentSelf.ondragstart = null;
                     documentSelf.onselectstart = null;
                     documentSelf.onselect = null;
                     this.tableControl?.setHidden(false);
-                    // 仅点击未拖拽，不产生 transaction，避免无意义的更新
-                    if (Math.abs(x - mouseupEvent.clientX) <= 0) {
+                    const shift = resize.getShift(mouseupEvent.clientX - x);
+                    if (shift === 0) {
                         return;
                     }
-                    // 只调整左右两块（手柄两侧），其他子块不动，避免影响未拖拽的块
-                    // 使用 mousemove 记录的精确实时宽度（finalLeft/finalRight）反推百分比，
-                    // gapHalve 已含 +1px 余量防止亚像素换行，无需再用 *99 缩放（会造成累积收缩）
-                    let leftPct = Math.round((finalLeft + gapHalve) / sbWidth * 1000) / 10;
-                    let rightPct = Math.round((finalRight + gapHalve) / sbWidth * 1000) / 10;
-                    // 防溢出：两块百分比之和超过 99.5% 时等比压缩到 99%，留 1% 缓冲防换行
-                    const sumPct = leftPct + rightPct;
-                    if (sumPct > 99.5) {
-                        const scale = 99 / sumPct;
-                        leftPct = Math.round(leftPct * scale * 10) / 10;
-                        rightPct = Math.round(rightPct * scale * 10) / 10;
-                    }
                     const updated = dayjs().format("YYYYMMDDHHmmss");
-                    previousElement.style.width = `calc(${leftPct}% - ${gapHalve}px)`;
-                    nextElement.style.width = `calc(${rightPct}% - ${gapHalve}px)`;
-                    previousElement.setAttribute("updated", updated);
-                    nextElement.setAttribute("updated", updated);
+                    const widths = resize.getStyles(shift);
+                    columns.forEach((column, i) => {
+                        column.style.width = widths[i];
+                        column.style.flex = "none";
+                        column.setAttribute("updated", updated);
+                    });
                     // 合并为单个 transaction，确保撤销时两侧宽度同时恢复
                     transaction(protyle, [
                         {
@@ -1961,7 +1979,7 @@ export class WYSIWYG {
                         (stableOriginCells.length > 0 ? selectAVDragFillRange(nodeElement, stableOriginCells, lastCellElement) :
                             selectAVCellRange(nodeElement, lastCellElement))) {
                         dragFillCellsValue(protyle, nodeElement, originData, originCellIds);
-                        addDragFill(lastCellElement);
+                        restoreAVCellSelection(nodeElement);
                     }
                     return false;
                 };
@@ -1977,7 +1995,6 @@ export class WYSIWYG {
                     return;
                 }
                 let moveSelectCellElement: HTMLElement;
-                let lastCellElement: HTMLElement;
                 let hasMoved = false;
                 const isDrag = (current: MouseEvent) => Math.abs(current.clientX - event.clientX) >= Constants.SIZE_DRAG_THRESHOLD ||
                     Math.abs(current.clientY - event.clientY) >= Constants.SIZE_DRAG_THRESHOLD;
@@ -2009,7 +2026,6 @@ export class WYSIWYG {
                     }
                     if (tempCellElement && tempCellElement.dataset.id) {
                         selectAVCellRange(nodeElement, tempCellElement);
-                        lastCellElement = tempCellElement;
                         moveSelectCellElement = tempCellElement;
                     }
                 };
@@ -2024,7 +2040,6 @@ export class WYSIWYG {
                     if (hasMoved || isDrag(upEvent)) {
                         selectRow(nodeElement.querySelector(".av__firstcol"), "unselectAll");
                         focusBlock(nodeElement);
-                        addDragFill(lastCellElement || avCellElement);
                         this.preventClick = true;
                     }
                     return false;
@@ -3541,6 +3556,7 @@ export class WYSIWYG {
                 setInsertWbrHTML(nodeElement, range, protyle);
                 const oldHTML = protyle.wysiwyg.lastHTMLs[id] || nodeElement.outerHTML;
                 const tempElement = document.createElement("div");
+                let copiedTableCellPreview = false;
                 // 首次选中标题时，range.startContainer 会为空
                 let startContainer = range.startContainer;
                 if (startContainer.nodeType === 3 && startContainer.textContent === "") {
@@ -3632,6 +3648,7 @@ export class WYSIWYG {
                             tempElement.append(inlineMathElement);
                         } else {
                             tempElement.append(range.cloneContents());
+                            copiedTableCellPreview = this.normalizeTableCellClipboardSelection(tempElement, range);
                             let parentElement: false | Element = getContenteditableElement(nodeElement);
                             // https://ld246.com/article/1647689760545
                             if (nodeElement.classList.contains("av")) {
@@ -3670,9 +3687,11 @@ export class WYSIWYG {
                 }
                 this.emojiToMd(tempElement);
                 html = tempElement.innerHTML;
-                // https://github.com/siyuan-note/siyuan/issues/10722
-                if (hasClosestByAttribute(range.startContainer, "data-type", "NodeCodeBlock") ||
+                if (copiedTableCellPreview) {
+                    textPlain = this.getTableCellClipboardText(tempElement);
+                } else if (hasClosestByAttribute(range.startContainer, "data-type", "NodeCodeBlock") ||
                     hasClosestByTag(range.startContainer, "CODE")) {
+                    // https://github.com/siyuan-note/siyuan/issues/10722
                     textPlain = getTextWithoutSemanticMarkers(tempElement).replace(Constants.ZWSP, "");
                     isInCodeBlock = true;
                 }
@@ -3789,18 +3808,17 @@ export class WYSIWYG {
             }
             const selectElements = protyle.wysiwyg.element.querySelectorAll(".protyle-wysiwyg--select");
             /// #if MOBILE
-            if (isIOSDevice() && selectElements.length === 0 && !isInEmbedBlock(target) &&
-                usesNativeTextMenu(target, this.element)) {
+            if (!event.detail.target && (!(event instanceof PointerEvent) || event.pointerType !== "mouse") &&
+                selectElements.length === 0 && !isInEmbedBlock(target) && shouldUseNativeTextMenu(target, this.element)) {
                 // 不在系统选词菜单上叠加正文浮层，保留原生选区和选择手柄。
                 protyle.toolbar.subElement.classList.add("fn__none");
-                return;
-            }
-            if (event.isTrusted && !protyle.disabled && window.JSAndroid?.prepareWordSelection &&
-                selectElements.length === 0 && target.closest('[contenteditable="true"]') && !isInEmbedBlock(target)) {
-                const blockElement = hasClosestBlock(target);
-                if (blockElement && expandAndroidWordSelection(blockElement, true)) {
-                    return;
+                if (event.isTrusted && !protyle.disabled && window.JSAndroid?.prepareWordSelection) {
+                    const blockElement = hasClosestBlock(target);
+                    if (blockElement) {
+                        expandAndroidWordSelection(blockElement, true);
+                    }
                 }
+                return;
             }
             /// #endif
             /// #if BROWSER
@@ -3821,7 +3839,10 @@ export class WYSIWYG {
                 window.siyuan.menus.menu.popup({x, y});
                 return;
             }
-            const embedElement = isInEmbedBlock(target);
+            // 数据库富文本预览会截断块祖先查询，从预览外侧定位所属的数据库和嵌入块。
+            const richTextElement = hasClosestByClassName(target, "av__celltext--rich");
+            const blockTarget = richTextElement ? richTextElement.parentElement : target;
+            const embedElement = isInEmbedBlock(blockTarget);
             if (embedElement) {
                 if (!protyle.gutter) {
                     event.preventDefault();
@@ -3840,7 +3861,7 @@ export class WYSIWYG {
                 return false;
             }
 
-            const nodeElement = hasClosestBlock(target);
+            const nodeElement = hasClosestBlock(blockTarget);
             if (!nodeElement) {
                 return false;
             }
@@ -3866,6 +3887,11 @@ export class WYSIWYG {
                 if (getTypeByCellElement(avCellElement) === "mAsset") {
                     const assetImgElement = hasClosestByClassName(target, "av__cellassetimg") || hasClosestByClassName(target, "av__celltext--url");
                     if (assetImgElement) {
+                        if (protyle.disabled) {
+                            event.preventDefault();
+                            showReadonlyAVAssetMenu(assetImgElement, nodeElement, avCellElement, {x, y});
+                            return;
+                        }
                         let index = 0;
                         Array.from(avCellElement.children).find((item, i) => {
                             if (item === assetImgElement) {
@@ -4276,8 +4302,9 @@ export class WYSIWYG {
         };
         let compositionInputText = "";
         let crossBlockComposition: ICrossBlockComposition;
+        let inlineMathComposition: ReturnType<typeof prepareInlineMathComposition>;
         this.persistComposition = () => {
-            if (!isComposition || crossBlockComposition || !compositionSnapshot?.html ||
+            if (!isComposition || crossBlockComposition || inlineMathComposition || !compositionSnapshot?.html ||
                 !this.element.contains(compositionSnapshot.element)) {
                 return;
             }
@@ -4321,6 +4348,8 @@ export class WYSIWYG {
             recoveredComposition = false;
             compositionSnapshot = undefined;
             crossBlockComposition = undefined;
+            inlineMathComposition?.(false);
+            inlineMathComposition = undefined;
             // 微软双拼由于 focusByRange 导致无法输入文字，因此不再 keydown 中记录了，但 keyup 会记录拼音字符，因此使用 isComposition 阻止 keyup 记录。
             // 但搜狗输入法选中后继续输入不走 keydown，isComposition 阻止了 keyup 记录，因此需在此记录。
             const range = getEditorRange(protyle.wysiwyg.element);
@@ -4374,6 +4403,9 @@ export class WYSIWYG {
                     element: nodeElement,
                     html,
                 };
+                if (!isIOSDevice()) {
+                    inlineMathComposition = prepareInlineMathComposition(range);
+                }
             }
             event.stopPropagation();
         });
@@ -4392,6 +4424,13 @@ export class WYSIWYG {
                 return;
             }
             compositionSnapshot = undefined;
+            const restoredInlineMath = inlineMathComposition?.(!!event.data, true);
+            inlineMathComposition = undefined;
+            if (restoredInlineMath) {
+                isComposition = false;
+                compositionRange = undefined;
+                return;
+            }
             if (crossBlockComposition) {
                 const currentComposition = crossBlockComposition;
                 beforeInputCompositionHandled = false;
@@ -4649,6 +4688,8 @@ export class WYSIWYG {
             // 外接键盘的结束事件可能缺失，收到明确提交的文本后恢复输入处理。
             // 跨块组合由其独立事务完成，不能在这里拆开提交。
             if (isComposition && !crossBlockComposition && isCommittedTextInput(event)) {
+                inlineMathComposition?.(true);
+                inlineMathComposition = undefined;
                 isComposition = false;
                 recoveredComposition = true;
                 beforeInputCompositionHandled = false;
@@ -4819,7 +4860,7 @@ export class WYSIWYG {
             }
             const target = event.target as HTMLElement;
             /// #if MOBILE
-            if (isIOSDevice() && usesNativeTextMenu(target, this.element)) {
+            if (shouldUseNativeTextMenu(target, this.element)) {
                 // 双击选词与长按共用系统文字菜单，避免正文浮层覆盖后续触摸位置。
                 protyle.toolbar.subElement.classList.add("fn__none");
                 return;
@@ -4900,6 +4941,9 @@ export class WYSIWYG {
             if (protyle.toolbar.isMultiSelectMode()) {
                 event.preventDefault();
                 event.stopPropagation();
+                return;
+            }
+            if (handleFlashcardV2Badge(event, protyle)) {
                 return;
             }
             /// #if MOBILE

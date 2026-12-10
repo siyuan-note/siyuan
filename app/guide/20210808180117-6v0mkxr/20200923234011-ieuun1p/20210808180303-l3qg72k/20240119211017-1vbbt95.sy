@@ -6,7 +6,7 @@
 		"id": "20240119211017-1vbbt95",
 		"title": "Ignore indexing",
 		"type": "doc",
-		"updated": "20241001011235"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240119211037-qomzc0b",
-				"updated": "20240119211037"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -29,12 +29,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240119211037-r5fn0e2",
-				"updated": "20240119211045"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Ignore indexing means not indexing document data into the database, making the data completely unsearchable and reducing database size."
+					"Data": "Exclude documents from the index if you want to keep them in the notebook and have no need to search them. If you only want to hide certain search results, see "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240119212048-0huuevw",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Ignore search"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -44,7 +55,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240119211037-cjq7aer",
-				"updated": "20241001011235"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -192,12 +203,48 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240202105425-d8fq0vu",
-				"updated": "20241001011235"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "You need to manually rebuild the index after modifying the configuration file."
+					"Data": "After saving the file, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "App"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Maintenance"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Rebuild Index"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". To include a document in searches again, remove its rule, save the file, and rebuild the index."
 				}
 			]
 		}

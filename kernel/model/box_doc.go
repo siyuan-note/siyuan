@@ -249,7 +249,7 @@ func reconcileBoxDoc(box *Box, boxDocID string) error {
 		title = Conf.Language(16)
 	}
 	if tree.Root.IALAttr(boxDocTitleSourceAttr) == "document" || tree.Root.DocumentTitle != nil {
-		if err = syncBoxDocTitleName0(tree); err != nil {
+		if err = syncBoxDocTitleName0(tree, box); err != nil {
 			return err
 		}
 		title = treenode.ReadDocumentTitle(tree.Root).Text
@@ -357,13 +357,39 @@ func normalizeBoxDocTarget(boxID, p string) string {
 func syncBoxDocTitleName(tree *parse.Tree) error {
 	boxDocTitleNameLock.Lock()
 	defer boxDocTitleNameLock.Unlock()
-	return syncBoxDocTitleName0(tree)
+	return syncBoxDocTitleName0(tree, Conf.Box(tree.Box))
+}
+
+func syncStoredBoxDocAttrTitle(boxID string) error {
+	boxDocTitleNameLock.Lock()
+	defer boxDocTitleNameLock.Unlock()
+	box := Conf.Box(boxID)
+	if box == nil {
+		return ErrBoxNotFound
+	}
+	// 锁内读取已落盘的标题，避免用属性写入时的旧快照覆盖较新的标题。
+	tree, _, err := filesys.ReadTreeSnapshot(boxID, boxDocPath(boxID))
+	if err != nil {
+		return err
+	}
+	if tree.Root.IALAttr(boxDocTitleSourceAttr) != "document" {
+		return nil
+	}
+	previousName := box.Name
+	if err = syncBoxDocTitleName0(tree, box); err != nil {
+		return err
+	}
+	if previousName != box.Name {
+		event := util.NewCmdResult("renamenotebook", 0, util.PushModeBroadcast)
+		event.Data = map[string]any{"box": boxID, "name": box.Name}
+		util.PushEvent(event)
+	}
+	return nil
 }
 
 // 调用方持有 boxDocTitleNameLock，避免旧的重开快照覆盖已提交的历史标题。
-func syncBoxDocTitleName0(tree *parse.Tree) error {
-	box := Conf.Box(tree.Box)
-	if box == nil || tree.ID != box.ID {
+func syncBoxDocTitleName0(tree *parse.Tree, box *Box) error {
+	if box == nil || tree.Box != box.ID || tree.ID != box.ID {
 		return ErrBoxNotFound
 	}
 	boxConf, err := readRawBoxConf(box.ID)
@@ -378,10 +404,7 @@ func syncBoxDocTitleName0(tree *parse.Tree) error {
 			return err
 		}
 	}
-	name := treenode.ReadDocumentTitle(tree.Root).Text
-	if name == "" {
-		name = Conf.Language(16)
-	}
+	name := boxDocTitleName(treenode.ReadDocumentTitle(tree.Root).Text)
 	if boxConf.Name != name {
 		boxConf.Name = name
 		if err = box.SaveConf(boxConf); err != nil {
@@ -390,6 +413,13 @@ func syncBoxDocTitleName0(tree *parse.Tree) error {
 	}
 	box.Name = name
 	return nil
+}
+
+func boxDocTitleName(title string) string {
+	if title == "" {
+		return Conf.Language(16)
+	}
+	return title
 }
 
 func setBoxDocIcon(boxID, icon string) error {

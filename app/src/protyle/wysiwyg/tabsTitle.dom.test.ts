@@ -232,7 +232,7 @@ test("titles prioritize hint selection and preserve custom emoji and editing bou
     visitHint(hintAst);
     assert.ok(select);
     const source = ["src/util/escape.ts", "src/util/upDownHint.ts", "src/protyle/util/selectionOffsets.ts",
-        "src/protyle/render/tabsState.ts", "src/protyle/render/tabsDrag.ts",
+        "src/util/tabHoverSwitch.ts", "src/protyle/render/tabsState.ts", "src/protyle/render/tabsDrag.ts",
         "src/protyle/render/tabsAttributes.ts", "src/protyle/render/tabsVisibility.ts",
         "src/protyle/render/tabsRender.ts"]
         .map(file => compile(readFileSync(file, "utf8"))).join("\n") + compile(`

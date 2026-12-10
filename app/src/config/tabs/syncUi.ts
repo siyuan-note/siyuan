@@ -389,12 +389,12 @@ const genProviderFlexPassword = (label: string, id: string) => `<div class="b3-l
     </div><div id="sync-${id}-error" class="ft__error fn__none" role="status"><div class="fn__hr"></div><span></span></div></div>
 </div>`;
 
-const genProviderFlexSelect = (label: string, id: string, optionsHtml: string) => `<div class="b3-label b3-label--inner fn__flex config-sync-field">
+const genProviderFlexSelect = (label: string, id: string, optionsHtml: string, action = "") => `<div class="b3-label b3-label--inner fn__flex config-sync-field">
     <label for="${id}" class="fn__flex-center fn__size200">${label}</label>
     <div class="fn__space"></div>
     <div class="fn__flex-1"><select class="b3-select fn__block" id="${id}">
         ${optionsHtml}
-    </select></div>
+    </select>${action}</div>
 </div>`;
 
 const bindProviderConfigEvent = (configElement: Element, root: Element) => {
@@ -471,7 +471,13 @@ const openSyncProviderConfigDialog = (root: Element) => {
     const warning = def.configKey === "s3" ? L.s3EndpointBucketWarning : "";
     const testButton = `<div class="fn__space"></div>
     <button class="b3-button b3-button--outline" data-action="test"><svg class="b3-button__icon"><use xlink:href="#iconPlugZap"></use></svg><span>${L.testConnection}</span></button>`;
-    const cloudName = window.siyuan.config.sync.cloudName;
+    const initialCloudDir = window.siyuan.config.sync.cloudName;
+    const cloudDirOption = (name: string) => {
+        const safeName = escapeHtmlTextAndAttr(name);
+        return `<option value="${safeName}">${safeName || L.emptyContent}</option>`;
+    };
+    const webDAVCloudDir = def.configKey === "webdav" ? genProviderFlexSelect(L.cloudSyncDir, "syncWebDAVCloudDir",
+        cloudDirOption(initialCloudDir), `<div class="fn__hr"></div><button class="b3-button b3-button--outline" data-action="listWebDAVDirs">${L.refresh}</button>`) : "";
     let closed = false;
     let rulesVersion = 0;
     let rulesTimer: ReturnType<typeof setTimeout>;
@@ -479,7 +485,7 @@ const openSyncProviderConfigDialog = (root: Element) => {
         title: `${L.syncConfig} - ${def.configKey === "s3" ? "S3" : def.configKey === "webdav" ? "WebDAV" : L.localFileSystem}`,
         width: isMobile() ? "92vw" : "680px",
         containerClassName: "config-sync-dialog",
-        content: `<div class="b3-dialog__content config-sync-form">${def.fields.map(field => genProviderField(field, field.id === "endpoint" ? warning : "")).join("")}
+        content: `<div class="b3-dialog__content config-sync-form">${def.fields.map(field => genProviderField(field, field.id === "endpoint" ? warning : "")).join("")}${webDAVCloudDir}
 <div data-type="sync-config-error" class="ft__error fn__none" role="status"></div></div>
 <div class="b3-dialog__action">
     <button class="b3-button b3-button--remove" data-action="clear">${L.clearSyncConfig}</button>${testButton}<div class="fn__flex-1"></div><div class="fn__space"></div>
@@ -501,6 +507,8 @@ const openSyncProviderConfigDialog = (root: Element) => {
     fillSyncProviderConfigValues(configElement, template);
     const testElement = configElement.querySelector<HTMLButtonElement>('[data-action="test"]');
     const testLabel = testElement?.querySelector("span");
+    const cloudDir = configElement.querySelector<HTMLSelectElement>("#syncWebDAVCloudDir");
+    const webDAVDraft = () => readProviderConfigFields(configElement, window.siyuan.config.sync.webdav);
     const fields = def.fields.map(field => configElement.querySelector<HTMLInputElement | HTMLSelectElement>(`#${field.id}`));
     const initialValues = fields.map(field => field.value);
     const destroy = dialog.destroy.bind(dialog);
@@ -563,7 +571,7 @@ const openSyncProviderConfigDialog = (root: Element) => {
         if (pending || confirming) {
             return;
         }
-        if (fields.every((field, index) => field.value === initialValues[index])) {
+        if ((!cloudDir || cloudDir.value === initialCloudDir) && fields.every((field, index) => field.value === initialValues[index])) {
             destroy();
         } else {
             confirming = true;
@@ -574,7 +582,7 @@ const openSyncProviderConfigDialog = (root: Element) => {
         const currentRoot = root.isConnected ? root : document.querySelector("#syncProviderConfig")?.closest(".config__tab-container, .config");
         if (currentRoot) {
             refreshSyncTabPanels(currentRoot);
-            if (window.siyuan.config.sync.provider === 2) {
+            if (window.siyuan.config.sync.provider === 2 || cloudDir) {
                 refreshSyncCloudDirBlock(currentRoot);
             }
             const enabled = currentRoot.querySelector<HTMLInputElement>('[id="sync.enabled"]');
@@ -606,7 +614,9 @@ const openSyncProviderConfigDialog = (root: Element) => {
                 return;
             }
             let saved = false;
-            await configApi.set(`sync.${def.configKey}`, readProviderConfigFields(configElement, template), () => {
+            const draft = cloudDir ? {webdav: webDAVDraft(), cloudName: cloudDir.value === initialCloudDir ? undefined : cloudDir.value} :
+                readProviderConfigFields(configElement, template);
+            await configApi.set(`sync.${def.configKey}`, draft, () => {
                 saved = true;
                 refresh();
                 destroy();
@@ -621,6 +631,47 @@ const openSyncProviderConfigDialog = (root: Element) => {
     };
     configElement.querySelector('[data-action="save"]').addEventListener("click", () => { void save(); });
     configElement.querySelector('[data-action="cancel"]').addEventListener("click", () => dialog.destroy());
+    const setCloudDirOptions = (names: string[]) => {
+        const selected = cloudDir.value;
+        cloudDir.innerHTML = [...new Set([selected, ...names])].map(cloudDirOption).join("");
+        cloudDir.value = selected;
+    };
+    configElement.querySelector('[data-action="listWebDAVDirs"]')?.addEventListener("click", async () => {
+        if (pending || confirming || window.siyuan.config.readonly) {
+            return;
+        }
+        validationShown = true;
+        if (!validateSyncProviderFields(configElement, def, requiredFields)) {
+            setError(L.syncConfigNotSaved);
+            configElement.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+            return;
+        }
+        setPending(true);
+        setStatus("");
+        try {
+            const rules = await loadRules();
+            if (!rules) {
+                setError(L.loadingError);
+                return;
+            }
+            if (!validateSyncProviderFields(configElement, def, rules.requiredFields)) {
+                setError(L.syncConfigNotSaved);
+                return;
+            }
+            const response = await fetchSyncPost("/api/sync/listSyncProviderWebDAVDirs", {webdav: webDAVDraft()}, undefined, false);
+            if (closed) return;
+            if (response.code === 0) {
+                setCloudDirOptions(response.data.dirs);
+                if (!response.data.dirs.length) setStatus(L.emptyContent, true);
+            } else {
+                setError(response.msg || L.loadingError);
+            }
+        } catch {
+            if (!closed) setError(L.loadingError);
+        } finally {
+            setPending(false);
+        }
+    });
     // 测试连接只探测当前草稿，不保存配置；失败分为确定错误与网络未知，避免把无法判定的情况报成配置问题
     const testConnection = async () => {
         if (pending || confirming || window.siyuan.config.readonly || !testElement || !testLabel) {
@@ -635,6 +686,8 @@ const openSyncProviderConfigDialog = (root: Element) => {
         setError("");
         setPending(true);
         testLabel.textContent = L.testConnectionTesting;
+        const cloudName = cloudDir?.value;
+        const withDirectory = (message: string) => cloudName ? `${cloudName} · ${message}` : message;
         try {
             // 必填清单来自内核，规则尚未返回时它是空的，空值会漏过本地校验并被内核报成配置错误，因此先取规则
             let rules: Awaited<ReturnType<typeof loadRules>>;
@@ -661,7 +714,7 @@ const openSyncProviderConfigDialog = (root: Element) => {
             const response = def.configKey === "s3" ? await fetchSyncPost("/api/sync/testSyncProviderS3", {
                 s3: readProviderConfigFields(configElement, def.getConfig()),
             }) : def.configKey === "webdav" ? await fetchSyncPost("/api/sync/testSyncProviderWebDAV", {
-                webdav: readProviderConfigFields(configElement, def.getConfig()), cloudName,
+                webdav: webDAVDraft(), cloudName,
             }) : await fetchSyncPost("/api/sync/testSyncProviderLocal", {
                 local: readProviderConfigFields(configElement, def.getConfig()),
             });
@@ -669,15 +722,15 @@ const openSyncProviderConfigDialog = (root: Element) => {
                 return;
             }
             if (response.code !== 0) {
-                setError(response.msg || L.testConnectionFail);
+                setError(withDirectory(response.msg || L.testConnectionFail));
             } else if ("ok" === response.data.kind) {
                 setStatus(L.testConnectionSuccess, true);
             } else {
-                setStatus(response.data.msg ? L.testConnectionFailMsg.replace("${msg}", response.data.msg) : L.testConnectionFail);
+                setStatus(withDirectory(response.data.msg ? L.testConnectionFailMsg.replace("${msg}", response.data.msg) : L.testConnectionFail));
             }
         } catch {
             if (!closed) {
-                setError(L.testConnectionFail);
+                setError(withDirectory(L.testConnectionFail));
             }
         } finally {
             testLabel.textContent = L.testConnection;
@@ -724,7 +777,10 @@ const openSyncProviderConfigDialog = (root: Element) => {
             confirmLabel: L.clearSyncConfig,
         });
     });
-    configElement.addEventListener("input", () => {
+    configElement.addEventListener("input", (event) => {
+        if (cloudDir && event.target !== cloudDir) {
+            setCloudDirOptions([]);
+        }
         rulesVersion++;
         clearTimeout(rulesTimer);
         configElement.querySelector("#sync-endpoint-warning")?.classList.toggle("fn__none", true);

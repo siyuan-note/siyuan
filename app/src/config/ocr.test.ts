@@ -81,7 +81,9 @@ const defaultOCRConfig = (value: Partial<SettingOCR> = {}): SettingOCR => ({
     thresholds: {detection: null, box: null, recognition: null}, ...value,
 });
 
-const createOCRPanel = async (initial?: {config?: Partial<SettingOCR>}) => {
+const managedModelId = "builtin:deepseek/deepseek-flash";
+
+const createOCRPanel = async (initial?: {config?: Partial<SettingOCR>; managed?: boolean}) => {
     const compiled = transpileModule(readFileSync("src/config/ocr.ts", "utf8"), {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText;
@@ -150,13 +152,15 @@ const createOCRPanel = async (initial?: {config?: Partial<SettingOCR>}) => {
         reject: (error: Error) => void;
     }> = [];
     const errors: string[] = [];
+    const authorizations: Array<{resolve: (value: boolean) => void; reject: (error: Error) => void}> = [];
+    const accepted: unknown[] = [];
     const notifications = new Map<string, () => void>();
     const dialogs: Array<{options: {onImported: () => void, onClosed?: () => void}, destroy: () => void}> = [];
     const exports = {} as {
         mountOCRSettings: (element: unknown) => () => void;
         updateOCRTabBorders: (element: HTMLElement) => void;
     };
-    runInNewContext(compiled, {exports, AbortController, window: {siyuan: {config, languages: {ocrThresholdRange: "invalid threshold"}},
+    runInNewContext(compiled, {exports, AbortController, queueMicrotask, window: {siyuan: {config, languages: {ocrThresholdRange: "invalid threshold", aiBuiltinAutomaticOCRScope: "Scope of automatic OCR"}},
         addEventListener: (name: string, callback: () => void, options: {signal: AbortSignal}) => {
             notifications.set(name, callback);
             options.signal.addEventListener("abort", () => notifications.delete(name));
@@ -173,6 +177,19 @@ const createOCRPanel = async (initial?: {config?: Partial<SettingOCR>}) => {
         OCR_CHANGED_EVENT: "ocr-test",
         AI_CONFIG_CHANGED_EVENT: "ai-test",
         trackSettingSave: (task: Promise<boolean>) => task,
+        subscribeBuiltinAIAccount: () => () => {},
+        isBuiltinAIModelID: (id: string) => id === managedModelId,
+        getBuiltinAIModels: () => initial?.managed ? [{id: managedModelId, label: "Managed DeepSeek", capabilities: {vision: true}}] : [],
+        getBuiltinAISelectionScope: () => initial?.managed ? "0:alice:1:1" : "",
+        BuiltinAISendCancelled: class extends Error {},
+        confirmBuiltinAutomation: (scope: string) => {
+            assert.equal(scope, "Scope of automatic OCR");
+            return new Promise((resolve, reject) => authorizations.push({resolve, reject}));
+        },
+        requestBuiltinAI: async (action: string, input: unknown) => {
+            assert.equal(action, "authorizeOCR");
+            accepted.push(JSON.parse(JSON.stringify(input)));
+        },
         getReasoningEffortOptions,
         objEquals: (left: unknown, right: unknown) => JSON.stringify(left) === JSON.stringify(right),
         fetchSyncPost: (url: string, value: typeof config.ocr) => {
@@ -215,7 +232,7 @@ const createOCRPanel = async (initial?: {config?: Partial<SettingOCR>}) => {
         listeners.get("input")({target: control});
     };
     return {
-        controls, config, requests, errors, close, renders: () => renders, dialogs, groups,
+        controls, config, requests, errors, close, renders: () => renders, dialogs, groups, authorizations, accepted,
         search: (ids: string[]) => tab.mount(root as unknown as HTMLElement, {
             visibleItemIds: new Set(ids.map(id => controls[id].getAttribute())), visibleGroupIds: new Set(["general"]),
         }),
@@ -255,6 +272,24 @@ const createOCRPanel = async (initial?: {config?: Partial<SettingOCR>}) => {
         },
     };
 };
+
+test("automatic managed OCR saves only after explicit scope authorization", async () => {
+    const panel = await createOCRPanel({config: {provider: "ai", aiModelId: managedModelId}, managed: true});
+    assert.match(panel.controls.ocrAIModel.innerHTML, /Managed DeepSeek/);
+    const enable = panel.changeAuto(true);
+    assert.equal(panel.requests.length, 0);
+    assert.equal(panel.accepted.length, 0);
+    assert.equal(panel.controls.ocrAuto.disabled, true);
+    panel.authorizations[0].resolve(true);
+    await new Promise(setImmediate);
+    assert.deepEqual(panel.accepted, [{reasoningEffort: panel.controls.ocrReasoningEffort.value}]);
+    assert.equal(panel.requests.length, 1);
+    assert.equal(panel.requests[0].config.auto, true);
+    assert.equal(panel.requests[0].config.aiModelId, managedModelId);
+    panel.requests[0].resolve({code: 0, data: panel.requests[0].config});
+    await enable;
+    panel.close();
+});
 
 test("OCR tooltip switches save independently, recover after failed saves and receive notifications", async () => {
     const panel = await createOCRPanel();

@@ -109,6 +109,20 @@ var confMigrations = []confMigration{
 		c.FileTree.Store(fileTree)
 		return true, nil
 	}},
+	{8, "editorBlockRefCheck", func(c *AppConf, raw []byte) (bool, error) {
+		// 缺失该选项时使用编辑器默认值；显式保存的开关状态不变。
+		editor := c.Editor.Load()
+		if editor != nil && editor.CheckBlockRef != nil {
+			return false, nil
+		}
+		if editor == nil {
+			editor = conf.NewEditor()
+		} else {
+			editor.CheckBlockRef = conf.NewEditor().CheckBlockRef
+		}
+		c.Editor.Store(editor)
+		return true, nil
+	}},
 }
 
 // CurrentConfVersion 是本内核支持的最高配置版本。

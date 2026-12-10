@@ -1,3 +1,4 @@
+import dayjs from "dayjs";
 import {toggleMenu} from "../../../menus/menuToggle";
 import {Constants} from "../../../constants";
 import {showMessage} from "../../../dialog/message";
@@ -25,9 +26,10 @@ import {getCurrentInlineStyleMode, getInlineStylesCache} from "../../toolbar/inl
 import {openInlineStyleDialog} from "../../toolbar/inlineStyleDialog";
 import {
     addListMindmapNode, cleanListMindmapHTML, deleteListMindmapNode,
-    moveListMindmapNode, readListMindmap, replaceListMindmapContent,
+    moveListMindmapNode, moveListMindmapNodes, readListMindmap, replaceListMindmapContent,
     writeListMindmapMetadata, getListMindmapTabItem, retagMindmapBranch, normalizeListMindmapSummaryMetadata,
-    convertListMindmapToList, hasListMindmapRootTitle, clearListMindmapHeight, initializeListMindmapConnectorStyle,
+    convertListMindmapToList, hasListMindmapRootTitle, clearListMindmapHeight, initializeListMindmapMetadata,
+    updateListMindmapTimestamps,
 } from "./model";
 import {prepareListMindmapConversion} from "./conversion";
 import type {ListMindmapMetadata, ListMindmapModel, ListMindmapNodeStyle} from "./model";
@@ -55,9 +57,11 @@ import {highlightRender} from "../highlightRender";
 import {avRender} from "../av/render";
 import {blockRender} from "../blockRender";
 import {getListMindmapConnectorMenuItem} from "./connectorMenu";
-import {getListMindmapNodeStyleMenuItems} from "./nodeStyleMenu";
+import {getDefaultListMindmapNodeShapeMenuItem, getListMindmapNodeStyleMenuItems} from "./nodeStyleMenu";
 import {getMindmapRelationMenuItems} from "./relationMenu";
-import {getDefaultListMindmapConnectorStyle, setDefaultListMindmapConnectorStyle} from "./preferences";
+import {getDefaultListMindmapConnectorStyle, getDefaultListMindmapNodeShape, getLastListMindmapTheme, rememberListMindmapTheme,
+    setDefaultListMindmapConnectorStyle} from "./preferences";
+import {editorConfigApi} from "../../../config/tabs/editorRuntime";
 import {assignListMindmapBranchColors, getListMindmapAppearanceMenu} from "./appearance";
 import {getEmbedChildOperationContext} from "../../wysiwyg/getBlock";
 import {requestRedo, requestUndo} from "../../undo/globalUndo";
@@ -126,7 +130,7 @@ export const toggleListMindmap = async (owner: IProtyle, list: HTMLElement) => {
         const before = cleanListMindmapHTML(list.outerHTML);
         const toMindmap = list.dataset.type === "NodeList";
         if (toMindmap) {
-            initializeListMindmapConnectorStyle(list, getDefaultListMindmapConnectorStyle());
+            initializeListMindmapMetadata(list, getDefaultListMindmapConnectorStyle(), getLastListMindmapTheme());
         }
         retagMindmapBranch(list, toMindmap);
         if (!toMindmap) {
@@ -152,7 +156,7 @@ export const toggleListMindmap = async (owner: IProtyle, list: HTMLElement) => {
     const previousStyle = list.getAttribute("style") || "";
     const previousMetadata = list.getAttribute(Constants.CUSTOM_SY_LIST_MINDMAP_DATA) || "";
     if (!next) {
-        initializeListMindmapConnectorStyle(list, "bezier");
+        initializeListMindmapMetadata(list, "bezier");
         clearListMindmapHeight(list);
     }
     const nextStyle = list.getAttribute("style") || "";
@@ -324,12 +328,21 @@ class ListMindmapController {
                                             metadata.connectorStyle = style;
                                         }
                                     });
-                                }, window.siyuan.languages), isMobile() ? undefined : preview));
+                                }, window.siyuan.languages), isMobile() ? undefined : preview, id => {
+                                    if (canEdit(owner, list)) {
+                                        rememberListMindmapTheme(id);
+                                    }
+                                }));
                             menu.addItem(getListMindmapConnectorMenuItem(getDefaultListMindmapConnectorStyle(), style => {
                                 if (canEdit(owner, list)) {
                                     setDefaultListMindmapConnectorStyle(style);
                                 }
                             }, window.siyuan.languages, "default"));
+                            menu.addItem(getDefaultListMindmapNodeShapeMenuItem(getDefaultListMindmapNodeShape(), shape => {
+                                if (canEdit(owner, list)) {
+                                    void editorConfigApi.patch("mindmapDefaultNodeShape", shape).catch(error => showMessage(error.message));
+                                }
+                            }, window.siyuan.languages));
                         }
                         if (expand) {
                             menu.addItem({
@@ -520,6 +533,7 @@ class ListMindmapController {
                 metadata.rootTitle = title;
             }),
             onMove: (id, target, placement) => this.change(() => moveListMindmapNode(list, id, target, placement)),
+            onMoveNodes: (ids, target, placement) => this.change(() => moveListMindmapNodes(list, ids, target, placement)),
             onAdd: (id, kind) => this.add(id, kind),
             onDelete: id => this.deleteNode(id),
             onFold: id => this.change(() => {
@@ -790,7 +804,9 @@ class ListMindmapController {
             if (next.metadata.appearance?.palette.length && assignListMindmapBranchColors(next)) {
                 writeListMindmapMetadata(this.list, next.metadata);
             }
-            if (cleanListMindmapHTML(this.list.outerHTML) !== before) {
+            const after = cleanListMindmapHTML(this.list.outerHTML);
+            if (after !== before) {
+                updateListMindmapTimestamps(this.list, before, after, dayjs().format("YYYYMMDDHHmmss"));
                 const nextID = [focusID, selectedID, siblings[index + 1]?.id, siblings[index - 1]?.id,
                     selected?.parentId].find(id => next.nodes.has(id)) || next.root.id;
                 // 将操作前后的节点分别记录在事务中，重做时可定位到重新插入的节点。
@@ -945,7 +961,8 @@ class ListMindmapController {
             item.dataset.type = "NodeMindmapItem";
             item.classList.replace("li", "mindmap-item");
         }
-        if (!await this.change(() => addListMindmapNode(this.list, id, kind === "child" ? "child" : "after", item),
+        const shape = clipboard ? undefined : getDefaultListMindmapNodeShape();
+        if (!await this.change(() => addListMindmapNode(this.list, id, kind === "child" ? "child" : "after", item, {shape}),
             false, item.dataset.nodeId)) {
             return;
         }
@@ -1007,7 +1024,7 @@ class ListMindmapController {
                 item.classList.replace("li", "mindmap-item");
             }
         }
-        const result = applyListMindmapListInput(source, id, input, item);
+        const result = applyListMindmapListInput(source, id, input, item, item ? getDefaultListMindmapNodeShape() : undefined);
         const before = cleanListMindmapHTML(this.list.outerHTML);
         if (!result || !await this.change(() => {
             if (cleanListMindmapHTML(this.list.outerHTML) !== before) {

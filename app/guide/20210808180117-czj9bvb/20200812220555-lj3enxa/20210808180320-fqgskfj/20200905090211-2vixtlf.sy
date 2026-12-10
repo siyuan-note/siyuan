@@ -6,7 +6,7 @@
 		"id": "20200905090211-2vixtlf",
 		"title": "内容块类型",
 		"type": "doc",
-		"updated": "20261120112341"
+		"updated": "20261204214035"
 	},
 	"Children": [
 		{
@@ -1507,7 +1507,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104090624-9qgquxh",
-				"updated": "20261101144749"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -1782,7 +1782,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104090624-erf17it",
-				"updated": "20261024162311"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -1797,97 +1797,73 @@
 		},
 		{
 			"ID": "20210104090624-3oeepct",
-			"Type": "NodeTable",
+			"Type": "NodeParagraph",
 			"Data": "| 列一     | 列二     |\n| ---------- | ---------- |\n| 行一列一 | 行一列二 |\n| 行二列一 | 行二列二 |",
-			"TableAligns": [
-				0,
-				0
-			],
 			"Properties": {
-				"id": "20210104090624-3oeepct"
+				"id": "20210104090624-3oeepct",
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
-					"Type": "NodeTableHead",
-					"Children": [
-						{
-							"Type": "NodeTableRow",
-							"Children": [
-								{
-									"Type": "NodeTableCell",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "列一"
-										}
-									]
-								},
-								{
-									"Type": "NodeTableCell",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "列二"
-										}
-									]
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "在段落中输入 "
 				},
 				{
-					"Type": "NodeTableRow",
-					"TableAligns": [
-						0,
-						0
-					],
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "行一列一"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "行一列二"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
 				},
 				{
-					"Type": "NodeTableRow",
-					"TableAligns": [
-						0,
-						0
-					],
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "行二列一"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "行二列二"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "，选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "表格"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 插入表格。"
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-4hti5xz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128153026-4hti5xz",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210104091228-1bq55o9",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "会议分工示例"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " · "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20201227133317-xpgtzbg",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "表格快捷键"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " · "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128153026-pgq6ot4",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "调整表格尺寸与显示"
 				}
 			]
 		},
@@ -1979,61 +1955,120 @@
 			]
 		},
 		{
-			"ID": "20261120112341-u4q2n7v",
-			"Type": "NodeParagraph",
+			"ID": "20261128153026-cosvme9",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20261120112341-u4q2n7v",
-				"updated": "20261120112341"
+				"id": "20261128153026-cosvme9",
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "打开块菜单，选择 "
+					"Data": "编辑和选择表格内容"
+				}
+			],
+			"HeadingLevel": 4
+		},
+		{
+			"ID": "20261201172039-5u62gvg",
+			"Type": "NodeHeading",
+			"HeadingLevel": 5,
+			"Properties": {
+				"id": "20261201172039-5u62gvg",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在单元格中写作"
+				}
+			]
+		},
+		{
+			"ID": "20260908091355-rch0004",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260908091355-rch0004",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "单元格默认支持编辑段落、标题、列表、引述、代码和公式，无需手动转换。已有文字中的 Markdown 标记保持原样，原有加粗、链接等格式也会保留。单独输入 --- 等分隔线标记时，标记会作为文字保留。可通过斜杠菜单或加号菜单插入图片、新建文档并引用，以及设置行级样式。"
+				}
+			]
+		},
+		{
+			"ID": "20260908091355-rch0005",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260908091355-rch0005",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "点击单元格即可编辑；新建表格后可直接输入，无需再次点击。"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "表格块"
+					"TextMarkTextContent": "Enter"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
+					"Data": " 按正文编辑规则创建新段落、继续列表项或在代码块内换行。"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "固定标题列"
+					"TextMarkTextContent": "Shift+Enter"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，横向滚动时第一列会保持可见。可同时启用 "
+					"Data": " 在段落内插入软换行。"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "固定标题行"
+					"TextMarkTextContent": "Tab"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，纵向滚动时也能看到表头。横跨第一列和后续列的合并单元格随表格整体滚动。可视区域过窄时，第一列会暂时随表格滚动。使用 "
+					"Data": " 和 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "标题行背景"
+					"TextMarkTextContent": "Shift+Tab"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 或 "
+					"Data": " 切换单元格；列表和代码块保留对应的缩进与取消缩进操作。关闭提示后按 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "标题列背景"
+					"TextMarkTextContent": "Escape"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 可切换对应的背景和粗体。"
+					"Data": " 或点击单元格外结束编辑，内容自动保存。将表格复制为文本时，会保留单元格内段落之间的空行。"
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-fpdi3j2",
+			"Type": "NodeHeading",
+			"HeadingLevel": 5,
+			"Properties": {
+				"id": "20261201172039-fpdi3j2",
+				"updated": "20261204214035"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "选择单元格和调整行列"
 				}
 			]
 		},
@@ -2042,12 +2077,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261017142635-4dbby6c",
-				"updated": "20261017170001"
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "移动端点击单元格可编辑文字。长按尚未进入编辑的单元格可进入区域选择，也可使用键盘工具栏的块菜单。拖动选区的两个角点手柄可扩大或缩小范围，拖到视口边缘可自动滚动表格。滑动单元格内容仍用于滚动；编辑文字时，长按仍用于选字。"
+					"Data": "移动端点单元格编辑文字；长按未编辑的单元格，或使用键盘工具栏的块菜单，可选择区域。拖动选区角点调整范围，到视口边缘可自动滚动。正在编辑文字时，长按仍用于选字。"
 				}
 			]
 		},
@@ -2056,12 +2091,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261017142635-bcg68ni",
-				"updated": "20261017174053"
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "点击单元格后，其所在行和列的边框上会显示蓝色点阵手柄。点击列上方或行左侧的手柄可选中整列或整行。在顶部工具栏开启「多选」后，可点选增减不连续的单元格、行或列。通过「更多」可合并单元格、设置样式和对齐，或批量操作所选行列；点击「关闭」退出选择。"
+					"Data": "点击列上方或行左侧的手柄可选整列或整行；在顶部工具栏启用“多选”可增减不连续选择。在“更多”中合并单元格、设置样式／对齐或操作行列，点“关闭”退出选择。"
 				}
 			]
 		},
@@ -2070,12 +2105,55 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261017142635-oe1mo6v",
-				"updated": "20261017171205"
+				"updated": "20261204214035"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "点击任意一行的列分隔线使其高亮，再横向拖动高亮线调整列宽；纵向滑动仍用于滚动表格，点击线外退出调整。选中列后可通过「更多」按内容自适应或均分列宽。点击表格边缘的加号可添加行列，拖动边缘控件可批量增加行列或移除末尾的空白行列。收缩表格时会保留非空内容和合并单元格。表格超出可视宽度时，添加列及右下角控件会停靠在可视区域右侧；桌面端将鼠标移到该边缘，移动端点击单元格即可显示。新增列仍追加到整张表格末尾，操作完成后会自动滚动展示。右侧操作留白随表格内容滚动，仅在末尾出现。"
+					"Data": "点列分隔线后横向拖动可调列宽，纵向滑动仍滚动表格；点线外结束调整。选中列后，可在“更多”中按内容自适应或均分列宽。在表格菜单中勾选「适应页面宽度」后，表格会随编辑区宽度变化，长文本会换行。列数较多时仍可横向滚动。关闭此选项即可恢复原有列宽并手动调整。"
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-rkot82l",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128153026-rkot82l",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "点表格下边缘的悬浮加号新增行，点右边缘的悬浮加号新增列。桌面端悬停在单元格的「更多」按钮上时，边缘的添加控件会隐藏。拖动边缘控件可批量增加或移除末尾空白行列，非空内容和合并单元格保留。表格很宽时，在可视区域右侧寻找添加列控件；桌面悬停边缘或移动端点单元格可显示。新增列仍在整张表格末尾。"
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-shbz546",
+			"Type": "NodeHeading",
+			"HeadingLevel": 5,
+			"Properties": {
+				"id": "20261201172039-shbz546",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "粘贴、复制与导出"
+				}
+			]
+		},
+		{
+			"ID": "20260908091355-rch0006",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260908091355-rch0006",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "内部段落和列表项没有独立块 ID，支持引用已有块。图片及原有行级格式可以保留。不支持嵌套表格、数据库、超级块、页签、提示块、查询嵌入、分隔线、可执行图表、音视频、挂件、HTML 和自定义块。粘贴内容包含不支持的块时，会拒绝整次粘贴并提示不支持的类型，原有内容不变。标准 Markdown 导出为可读的行级内容，HTML、PDF 和 Word 导出保留富文本排版。"
 				}
 			]
 		},
@@ -2954,7 +3032,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104090624-37f19ny",
-				"updated": "20260425180505"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2967,7 +3045,8 @@
 			"ID": "20210104090624-dqp8efw",
 			"Type": "NodeBlockquote",
 			"Properties": {
-				"id": "20210104090624-dqp8efw"
+				"id": "20210104090624-dqp8efw",
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2978,12 +3057,22 @@
 					"ID": "20210104090624-o0wtf6v",
 					"Type": "NodeParagraph",
 					"Properties": {
-						"id": "20210104090624-o0wtf6v"
+						"id": "20210104090624-o0wtf6v",
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "注意不是内容块引用，而是引述块（Blockquote）。"
+							"Data": "要摘录一段原话，在空段落开头输入 "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "code",
+							"TextMarkTextContent": ">"
+						},
+						{
+							"Type": "NodeText",
+							"Data": " 和一个空格，然后写入引文。"
 						}
 					]
 				}
@@ -3105,7 +3194,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "页签块将内容分组显示，点击标题切换，拖拽标题排序，双击标题重命名。支持顶部或左侧布局，编辑模式的选中状态会保存并同步；锁定编辑的文档会在本地记住阅读位置，不修改默认页签。"
+					"Data": "页签块将内容分组显示，点击标题切换，拖拽标题排序，双击标题重命名。拖拽块时，在页签标题上停留片刻即可切换到该页签。支持顶部或左侧布局，编辑模式的选中状态会保存并同步；锁定编辑的文档会在本地记住阅读位置，不修改默认页签。"
 				}
 			]
 		},
@@ -3439,7 +3528,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104090624-5abfwla",
-				"updated": "20261101144749"
+				"updated": "20261128153037"
 			},
 			"Children": [
 				{
@@ -3473,30 +3562,44 @@
 			]
 		},
 		{
-			"ID": "20261023112115-3dui2fu",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261023112115-3dui2fu",
-				"updated": "20261023133001"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "文档标题默认允许包含半角斜杠 /，无需设置开关。例如，A/B 可以是一篇文档的标题，与 A 下的子文档 B 不同。已有标题和文档链接保持不变，／ 和 %2F 仍按原文字面显示。创建文档副本时会保留标题格式，并在标题末尾添加副本后缀。空标题保持为空，不添加后缀，也不受界面语言影响。带子文档创建副本时，仅副本根文档添加后缀。"
-				}
-			]
-		},
-		{
 			"ID": "20261025133233-wb4xxky",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261025133233-wb4xxky",
-				"updated": "20261107131528"
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "文档标题支持全部原生行级元素，包括组合文字样式、图片、超链接、标签、块引用、行内公式、备注和文件注解引用。可在文档上方或移动端顶栏直接编辑完整标题；移动端新建文档后直接聚焦顶栏输入。通过重命名操作，桌面端打开居中对话框，移动端打开底部抽屉，均使用独立的单行富文本输入区，不显示文档块标和角标。输入区使用界面字号和通用输入框主题背景，长标题可横向滚动。打开抽屉后自动聚焦标题并唤起键盘。抽屉随键盘上方的可见区域调整高度。锁定编辑时，仍可从文档树菜单重命名文档，也可选中文档后按 F2 重命名。重命名对话框中的修改仅在点击确定后保存，关闭对话框或下拉收起抽屉会取消本次修改。文档树、页签和桌面端页签下拉列表显示标题中的行级样式和图片，普通文字标题按普通文字显示。系统窗口标题和正文面包屑显示纯文本摘要。笔记本文档同样支持富文本标题，笔记本名称随标题的纯文本内容（包括图片替代文本）更新。启用笔记本文档后，从笔记本重命名入口也可编辑完整标题。标题只包含行级元素，任务列表标记按普通文字显示。导航预览使用界面字号，不随标题内设置的字号变化。将从思源复制的块粘贴到文档标题时，保留行级内容和格式，块之间用空格分隔，并去除标题级别等块属性。将网页文本粘贴到标题时，块之间用空格分隔，保留链接和基本行级格式，文字外观按粘贴到段落时的规则处理。粘贴内容中的换行会转为空格。文档标题不支持软换行，Shift+Enter 也不会插入换行，粘贴操作可以撤销。数据库主键富文本仍支持软换行，绑定文档的主键字段也一样；编辑主键文本不等于编辑文档标题。"
+					"Data": "文档标题支持文字样式、图片、链接、标签、块引用、行内公式、备注和文件注解引用等行级元素。可直接编辑文档上方或移动端顶栏的标题，也可从文档树重命名；选中文档后按 F2 同样可用，锁定正文编辑时仍可重命名。在重命名对话框中，确认才保存，关闭则取消本次修改。在移动端顶栏编辑较长的标题时，可左右滑动查看和编辑超出可视区域的文字。"
+				}
+			]
+		},
+		{
+			"ID": "20261025133233-2ucvzs4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261025133233-2ucvzs4",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在文档上方的标题中，Enter 进入正文；在重命名对话框中，Enter 确认修改。Shift+Enter 不会插入标题换行。行级格式快捷键可用，块转换快捷键不适用于标题。"
+				}
+			]
+		},
+		{
+			"ID": "20261025133233-edwhu6s",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261025133233-edwhu6s",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "其他编辑器修改标题时，当前输入会保留。可先查看最新标题，再选择保存自己的标题；支持富文本剪贴板时，也可复制当前输入并加载最新标题。"
 				}
 			]
 		},
@@ -3529,76 +3632,27 @@
 			]
 		},
 		{
-			"ID": "20261025133233-d3o6mqo",
+			"ID": "20261128153026-hk27pr4",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261025133233-d3o6mqo",
-				"updated": "20261025133233"
+				"id": "20261128153026-hk27pr4",
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "笔记本名称也可保留半角 /，仍使用纯文本。名称中的斜杠不产生层级，导出时会生成适合文件系统的名称，不修改已保存的名称。"
-				}
-			]
-		},
-		{
-			"ID": "20261025133233-edwhu6s",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261025133233-edwhu6s",
-				"updated": "20261025133233"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "其他编辑器修改标题时，当前输入会保留。可先查看最新标题，再选择保存自己的标题；支持富文本剪贴板时，也可复制当前输入并加载最新标题。"
-				}
-			]
-		},
-		{
-			"ID": "20261025133233-2ucvzs4",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261025133233-2ucvzs4",
-				"updated": "20261025133233"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在标题编辑器中，"
+					"Data": " "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128153026-0ltb5vh",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "文档标题参考：复制与显示"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 进入正文，"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift+Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 插入标题内换行。原有行级格式快捷键同样可用，块转换快捷键不适用于标题。"
-				}
-			]
-		},
-		{
-			"ID": "20261023112115-qkbgw0v",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261023112115-qkbgw0v",
-				"updated": "20261023112115"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "显示路径用于阅读；需要定位某篇文档时，请使用文档链接或块引用。依赖拆分标题路径定位文档的插件需要适配结构化寻址。"
+					"Data": "。"
 				}
 			]
 		},
@@ -3990,6 +4044,220 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-pgq6ot4",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128153026-pgq6ot4",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "表格参考：尺寸与显示"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261120112341-u4q2n7v",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261120112341-u4q2n7v",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "打开块菜单，选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "表格块"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "固定标题列"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，横向滚动时第一列会保持可见。可同时启用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "固定标题行"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，纵向滚动时也能看到表头。横跨第一列和后续列的合并单元格随表格整体滚动。可视区域过窄时，第一列会暂时随表格滚动。使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "标题行背景"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "标题列背景"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可切换对应的背景和粗体。"
+				}
+			]
+		},
+		{
+			"ID": "20261127165000-564dd2e",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261127165000-564dd2e",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在块菜单中选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "高度"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，用像素值或窗口高度比例设置表格的可见高度。设置随表格保存，切换固定标题行不会清除；选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "默认"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可恢复默认布局，普通表格随内容展开，固定标题行的表格使用默认滚动高度。支持撤销和重做。"
+				}
+			]
+		},
+		{
+			"ID": "20261022190543-t8zgv8r",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022190543-t8zgv8r",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "拖动行的下边界调整最小行高，内容增加时会自动撑开；移动端先点按单元格水平边界，再拖动手柄。选中行后用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "自适应行高"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 恢复自动高度。行高随文档保存，标准 Markdown 导出不保证保留；调整行列尺寸会清除单元格选区。"
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-0ltb5vh",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128153026-0ltb5vh",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "文档标题参考：复制与显示"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261023112115-3dui2fu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261023112115-3dui2fu",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "文档标题默认允许包含半角斜杠 /，无需设置开关。例如，A/B 可以是一篇文档的标题，与 A 下的子文档 B 不同。已有标题和文档链接保持不变，／ 和 %2F 仍按原文字面显示。创建文档副本时会保留标题格式，并在标题末尾添加副本后缀。空标题保持为空，不添加后缀，也不受界面语言影响。带子文档创建副本时，仅副本根文档添加后缀。"
+				}
+			]
+		},
+		{
+			"ID": "20261025133233-d3o6mqo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261025133233-d3o6mqo",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "笔记本名称也可保留半角 /，仍使用纯文本。名称中的斜杠不产生层级，导出时会生成适合文件系统的名称，不修改已保存的名称。"
+				}
+			]
+		},
+		{
+			"ID": "20261023112115-qkbgw0v",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261023112115-qkbgw0v",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "显示路径用于阅读；需要定位某篇文档时，请使用文档链接或块引用。依赖拆分标题路径定位文档的插件需要适配结构化寻址。"
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-omij4j7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128153026-omij4j7",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "文档树、页签和桌面页签下拉列表显示标题样式与图片，系统窗口标题和正文面包屑使用纯文本摘要。启用笔记本文档后，可从笔记本重命名入口编辑完整标题；笔记本名称跟随标题的纯文本内容，包括图片替代文本。"
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-p4eahtz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128153026-p4eahtz",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "向标题粘贴思源块时保留行级内容和格式，去掉标题级别等块属性，块间以空格分隔。网页粘贴保留链接和基本行级格式，外观沿用段落粘贴规则；换行转为空格，粘贴可以撤销。标题仅支持行级元素，任务列表标记作为普通文字。数据库主键富文本仍可软换行，即使绑定文档也是如此；编辑主键不等于编辑文档标题。"
 				}
 			]
 		}

@@ -111,7 +111,7 @@ func (appearance *Appearance) NormalizeGlobalFontFamilies() {
 }
 
 const (
-	EntryVisibilityVersion       = 7
+	EntryVisibilityVersion       = 8
 	EntryVisibilityProfileSimple = "simple"
 	EntryVisibilityProfileFull   = "full"
 )
@@ -204,6 +204,10 @@ func NormalizeEntryVisibility(entryVisibility *EntryVisibility, fallback string)
 			migrateTaskStatusMenu(profile)
 		}
 		migrateChartHeightMenu(profile)
+		migrateFlashcardDocumentManagementMenu(profile)
+		if version < 8 {
+			migrateFlashcardCreationMenu(profile)
+		}
 		profileIDs[profile.ID] = true
 		profiles = append(profiles, profile)
 	}

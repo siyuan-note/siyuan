@@ -67,6 +67,8 @@ const rendererSource = () => {
         const getSemanticMarkerPrefixLengthForNode = () => 0;
         const getEditorRange = () => getSelection().rangeCount ? getSelection().getRangeAt(0) : document.createRange();
         const cleanListMindmapHTML = html => html, cleanHeadingNumberHTML = html => html;
+        const restoreFlashcardV2Badges = () => {};
+        const renderImageActions = () => {};
         const cleanTableCellRichHTML = html => html, cleanBlockSelectionModeHTML = html => html;
         const hasViewFoldContext = protyle => !!protyle.viewFold;
         const setViewFold = (protyle, element, folded) => {

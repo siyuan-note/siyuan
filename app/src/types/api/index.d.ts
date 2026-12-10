@@ -1,12 +1,12 @@
 // 此文件由内核契约生成，请运行 pnpm run api:generate 更新。
 
-export type AIActionRequestInput = { "action": string; "ids": Array<string>; };
+export type AIActionRequestInput = { "action": string; "background"?: boolean | null; "builtinRequestKey"?: string; "ids": Array<string>; "modelId"?: string; };
 
 export type AIAgentAttachment = { "detail"?: string; "documentId": string; "height"?: number; "mimeType"?: string; "path": string; "pdfImage"?: AIPDFImageSelection; "type": string; "width"?: number; };
 
 export type AIAgentAttachmentInput = { "detail"?: string | null; "documentId"?: string | null; "height"?: number | null; "mimeType"?: string | null; "path"?: string | null; "pdfImage"?: AIPDFImageSelectionInput | null; "type"?: string | null; "width"?: number | null; };
 
-export type AIAgentChatRequestInput = { "blockHTML"?: string | null; "contentRevision"?: number | null; "editorContext"?: AIEditorContextInput | null; "frontendCapabilities"?: Array<AIFrontendCapabilityInput> | null; "language"?: string | null; "message"?: string | null; "model"?: string | null; "reasoningEffort"?: string | null; "references"?: Array<AIReferenceInput> | null; "regenerate"?: boolean | null; "sessionID"?: string | null; "userEntryID"?: string | null; };
+export type AIAgentChatRequestInput = { "blockHTML"?: string | null; "builtinRequestKey"?: string; "contentRevision"?: number | null; "editorContext"?: AIEditorContextInput | null; "frontendCapabilities"?: Array<AIFrontendCapabilityInput> | null; "language"?: string | null; "message"?: string | null; "model"?: string | null; "reasoningEffort"?: string | null; "references"?: Array<AIReferenceInput> | null; "regenerate"?: boolean | null; "sessionID"?: string | null; "userEntryID"?: string | null; };
 
 export type AIAgentGoogleToolCallProviderData = { "thoughtSignature"?: string; };
 
@@ -20,9 +20,9 @@ export type AIAgentMessage = { "content": string; "editorContext"?: AIEditorCont
 
 export type AIAgentMessageInput = { "content"?: string | null; "editorContext"?: AIEditorContextInput | null; "entryID"?: string | null; "nativeContent"?: AINativeContentInput | null; "reasoningContent"?: string | null; "references"?: Array<AIReferenceInput> | null; "responseOutput"?: Array<JSONValue> | null; "responseOutputTokens"?: number | null; "role"?: string | null; "roundID"?: string | null; "toolCalls"?: Array<AIAgentToolCallInput> | null; };
 
-export type AIAgentToolCall = { "arguments": { [key: string]: JSONValue } | null; "argumentsJSON"?: string; "attachments"?: Array<AIAgentAttachment>; "id"?: string; "name": string; "providerData"?: AIAgentToolCallProviderData; "result"?: string; "state"?: string; };
+export type AIAgentToolCall = { "arguments": { [key: string]: JSONValue } | null; "argumentsJSON"?: string; "attachments"?: Array<AIAgentAttachment>; "id"?: string; "name": string; "providerData"?: AIAgentToolCallProviderData; "result"?: string; "sourceNotebookIds"?: Array<string> | null; "state"?: string; };
 
-export type AIAgentToolCallInput = { "arguments"?: { [key: string]: JSONValue } | null; "argumentsJSON"?: string | null; "attachments"?: Array<AIAgentAttachmentInput> | null; "id"?: string | null; "name"?: string | null; "providerData"?: AIAgentToolCallProviderDataInput | null; "result"?: string | null; "state"?: string | null; };
+export type AIAgentToolCallInput = { "arguments"?: { [key: string]: JSONValue } | null; "argumentsJSON"?: string | null; "attachments"?: Array<AIAgentAttachmentInput> | null; "id"?: string | null; "name"?: string | null; "providerData"?: AIAgentToolCallProviderDataInput | null; "result"?: string | null; "sourceNotebookIds"?: Array<string> | null; "state"?: string | null; };
 
 export type AIAgentToolCallProviderData = { "google"?: AIAgentGoogleToolCallProviderData; };
 
@@ -30,7 +30,69 @@ export type AIAgentToolCallProviderDataInput = { "google"?: AIAgentGoogleToolCal
 
 export type AIBrowserCapabilityResultRequestInput = { "callID"?: string | null; "isError"?: boolean | null; "result"?: string | null; "structuredContent"?: JSONValue | null; "structuredContentSet"?: boolean | null; };
 
+export type AIBuiltinAccepted = { "priceVersion": string; "requestId": string; "requestKey": string; };
+
+export type AIBuiltinAccount = { "accountStatus": number; "availableUnits"?: string; "cashAvailableUnits"?: string; "channels"?: Array<AIBuiltinChannel>; "contractVersion": number; "debtUnits"?: string; "giftAvailableUnits"?: string; "hasAIHistory": boolean; "hasPaidAIRecharge"?: boolean; "limits"?: AIBuiltinLimits; "models"?: Array<AIBuiltinModel>; "priceVersion"?: string; "prices"?: Array<AIBuiltinPrice>; "reason"?: string; "retryAfterSeconds"?: number; "serviceState"?: string; "statusVersion": number; };
+
+export type AIBuiltinAppStoreOrder = { "appAccountToken": string; "id": string; "orderAmountFen": number; "productId": string; "reason"?: string; "retryAfterSeconds"?: number; };
+
+export type AIBuiltinAppStoreRequestInput = { "productId": string; "requestKey": string; };
+
+export type AIBuiltinAutomationRequestInput = { "reasoningEffort"?: string; };
+
+export type AIBuiltinBilling = { "availableUnits": string; "billingState": string; "cachedTokens"?: number; "cashChargedUnits": string | null; "chargedUnits": string | null; "completionTokens"?: number; "debtIncurredUnits": string | null; "generationState": string; "giftChargedUnits": string | null; "promptTokens"?: number; "reason"?: string; "requestId": string; "requestKey": string; "retryAfterSeconds"?: number; "settlementReason": string | null; "terminal": boolean; "totalTokens": number | null; };
+
+export type AIBuiltinCapabilities = { "reasoning": boolean; "text": boolean; "tools": boolean; "vision": boolean; };
+
+export type AIBuiltinChannel = { "enabled": boolean; "maxAmountFen"?: number; "minAmountFen"?: number; "orderAmountFen"?: number; "paymentChannel": string; "productId"?: string; };
+
+export type AIBuiltinDelta = { "text": string; };
+
+export type AIBuiltinGrantBill = { "createdAt": number; "grantReason": string; "grantState": string; "grantedUnits": string; "id": string; "remainingUnits": string; };
+
+export type AIBuiltinGrantBills = { "items": Array<AIBuiltinGrantBill> | null; "nextCursor": string | null; "reason"?: string; "retryAfterSeconds"?: number; };
+
+export type AIBuiltinLimits = { "maxImageBytes": number; "maxImages": number; "maxOutputTokens": number; "maxRequestBytes": number; "maxStreamSeconds": number; "maxTextBytes": number; };
+
+export type AIBuiltinLookupRequestInput = { "requestId"?: string; "requestKey"?: string; };
+
+export type AIBuiltinModel = { "capabilities": AIBuiltinCapabilities; "defaultReasoningEffort": string; "modelKey": string; "name": string; "providerKey": string; "reasoningEfforts": Array<string> | null; };
+
+export type AIBuiltinOutputDone = { "finishReason": string; "generationState": string; };
+
+export type AIBuiltinPageRequestInput = { "cursor"?: string; "limit"?: number; };
+
+export type AIBuiltinPrice = { "currency": string; "effectiveAt": number; "hitPriceUnits": string; "meteringMode": string; "missPriceUnits": string; "modelKey": string; "outputPriceUnits": string; "priceSlot": string; "providerKey": string; "timeZone": string; "tokensPerUnit": number; };
+
+export type AIBuiltinRecharge = { "alipayPayDeadlineAt": number | null; "availableAfterCreditUnits": string | null; "createdAt": number; "creditedUnits": string; "debtRepaidAtCreditUnits": string; "id": string; "orderAmountFen": number; "orderState": string; "paidAmount": string | null; "paidAt": number | null; "paidCurrency": string | null; "paymentChannel": string; "reason"?: string; "retryAfterSeconds"?: number; "transactionId": string | null; };
+
+export type AIBuiltinRechargeBills = { "items": Array<AIBuiltinRecharge> | null; "nextCursor": string | null; "reason"?: string; "retryAfterSeconds"?: number; };
+
+export type AIBuiltinRechargeRequestInput = { "id": string; };
+
+export type AIBuiltinRequest = { "billingState": string; "cashChargedUnits": string | null; "chargedUnits": string | null; "debtIncurredUnits": string | null; "generationState": string; "giftChargedUnits": string | null; "reason"?: string; "requestId": string; "requestKey": string; "retryAfterSeconds"?: number; "settlementReason": string | null; "terminal": boolean; "totalTokens": number | null; };
+
 export type AIBuiltinSkillInfo = { "description": string; "digest": string; "enabled": boolean; "id": string; "name": string; "source": string; "version": string; };
+
+export type AIBuiltinStreamError = { "availableUnits"?: string; "reason"?: string; "requestId"?: string; "retryAfterSeconds"?: number; };
+
+export type AIBuiltinStreamFailure = { "availableUnits"?: string; "reason"?: string; "retryAfterSeconds"?: number; };
+
+export type AIBuiltinStreamRequestInput = { "requestKey": string; };
+
+export type AIBuiltinToolDelta = { "arguments"?: string; "id"?: string; "index": number; "name"?: string; };
+
+export type AIBuiltinUsage = { "asOf": number; "availableUnits": string; "daily": Array<AIBuiltinUsageDay> | null; "lifetimeChargedUnits": string; "models": Array<AIBuiltinUsageModel> | null; "period": AIBuiltinUsagePeriod; "reason"?: string; "retryAfterSeconds"?: number; "timeZone": string; };
+
+export type AIBuiltinUsageDay = { "cashChargedUnits": string; "chargedUnits": string; "day": string; "debtIncurredUnits": string; "giftChargedUnits": string; "requestCount": number; "totalTokens": number | null; };
+
+export type AIBuiltinUsageModel = { "daily": Array<AIBuiltinUsageDay> | null; "modelKey": string; "providerKey": string; "sums": AIBuiltinUsageTotals; };
+
+export type AIBuiltinUsagePeriod = { "cashChargedUnits": string; "chargedUnits": string; "debtIncurredUnits": string; "from": string; "giftChargedUnits": string; "requestCount": number; "to": string; "totalTokens": number | null; };
+
+export type AIBuiltinUsageRequestInput = { "from"?: string; "modelKey"?: string; "providerKey"?: string; "range"?: string; "to"?: string; };
+
+export type AIBuiltinUsageTotals = { "cashChargedUnits": string; "chargedUnits": string; "debtIncurredUnits": string; "giftChargedUnits": string; "requestCount": number; "totalTokens": number | null; };
 
 export type AICapabilityAction = { "effects": AIToolEffects; "name": string; };
 
@@ -48,7 +110,7 @@ export type AIEditorActionIDRequestInput = { "id": string; };
 
 export type AIEditorActionSaveRequestInput = { "action": string; "id"?: string | null; "name": string; };
 
-export type AIEditorChatRequestInput = { "action"?: string | null; "history"?: Array<AIEditorMessageInput> | null; "ids"?: Array<string> | null; "input"?: string | null; "modelId"?: string | null; "reasoningEffort"?: string | null; "taskID"?: string | null; };
+export type AIEditorChatRequestInput = { "action"?: string | null; "builtinRequestKey"?: string; "history"?: Array<AIEditorMessageInput> | null; "ids"?: Array<string> | null; "input"?: string | null; "modelId"?: string | null; "reasoningEffort"?: string | null; "taskID"?: string | null; };
 
 export type AIEditorContext = { "activeDocID"?: string; "activeDocTitle"?: string; "focusedBlockID"?: string; "notebookID"?: string; "selectedBlockIDs"?: Array<string>; "visibleBlockIDs"?: Array<string>; };
 
@@ -84,7 +146,7 @@ export type AIMemoryListData = { "errors": Array<string> | null; "incomplete": b
 
 export type AIMemoryListRequestInput = { "limit"?: number; "offset"?: number; "query"?: string; };
 
-export type AIMemoryMaintainRequestInput = { "operationId": string; "sourceIDs"?: Array<string>; "text": string; };
+export type AIMemoryMaintainRequestInput = { "builtinRequestKey"?: string; "operationId": string; "sourceIDs"?: Array<string>; "text": string; };
 
 export type AIMemoryOverviewData = { "count": number; "countComplete": boolean; "memory": string; "stale": boolean; "user": string; };
 
@@ -106,11 +168,11 @@ export type AIMemoryTaskStarted = { "taskId": string; };
 
 export type AIMemoryTranslateData = { "language": string; "memory": string; };
 
-export type AIMemoryTranslateRequestInput = { "language": string; "memory": string; };
+export type AIMemoryTranslateRequestInput = { "builtinRequestKey"?: string; "language": string; "memory": string; };
 
-export type AIMessageRequestInput = { "msg": string; };
+export type AIMessageRequestInput = { "builtinRequestKey"?: string; "modelId"?: string; "msg": string; };
 
-export type AIModelRequestInput = { "model": string; "provider"?: string | null; "providerConfig"?: SettingProviderInput | null; };
+export type AIModelRequestInput = { "builtinRequestKey"?: string; "model": string; "modelId"?: string; "provider"?: string | null; "providerConfig"?: SettingProviderInput | null; };
 
 export type AIModelTestData = { "available": Array<string> | null; "matched": boolean; "msg"?: string; };
 
@@ -119,6 +181,8 @@ export type AIModelsData = { "contextLengths": Record<string, number> | null; "d
 export type AINativeContent = { "blocks": Array<JSONValue> | null; "protocol": string; "version": number; };
 
 export type AINativeContentInput = { "blocks": Array<JSONValue>; "protocol": string; "version": number; };
+
+export type AIOCRAssetRequestInput = { "builtinRequestKey"?: string; "modelId"?: string; "path": string; };
 
 export type AIPDFImageSelection = { "object": number; "page": number; "revision": string; };
 
@@ -141,6 +205,8 @@ export type AIRerankTestData = { "matched": boolean; "msg"?: string; };
 export type AISSEAgentError = { "message": string; "snapshotFailed"?: boolean; };
 
 export type AISSEBrowserCapabilityCall = { "arguments": { [key: string]: JSONValue } | null; "callID": string; "capabilityID": string; "generation": number; "name": string; };
+
+export type AISSEBuiltinRequest = { "requestKey": string; "titleSnapshotId"?: string; };
 
 export type AISSEConfirm = { "arguments": { [key: string]: JSONValue } | null; "confirmID": string; "effects": AIToolEffects; "forced": boolean; "name": string; };
 
@@ -188,9 +254,9 @@ export type AISessionExtensionAIAgentMessage = ({ "content"?: string | null; "ed
 
 export type AISessionExtensionAIAgentMessageInput = ({ "content"?: string | null; "editorContext"?: AISessionExtensionAIEditorContextInput | null; "entryID"?: string | null; "nativeContent"?: AISessionExtensionAINativeContentInput | null; "reasoningContent"?: string | null; "references"?: Array<AISessionExtensionAIReferenceInput> | null; "responseOutput"?: Array<JSONValue> | null; "responseOutputTokens"?: number | null; "role"?: string | null; "roundID"?: string | null; "toolCalls"?: Array<AISessionExtensionAIAgentToolCallInput> | null; } & { [key: string]: JSONValue });
 
-export type AISessionExtensionAIAgentToolCall = ({ "arguments"?: { [key: string]: JSONValue } | null; "argumentsJSON"?: string | null; "attachments"?: Array<AISessionExtensionAIAgentAttachment> | null; "id"?: string | null; "name"?: string | null; "providerData"?: AISessionExtensionAIAgentToolCallProviderData | null; "result"?: string | null; "state"?: string | null; } & { [key: string]: JSONValue });
+export type AISessionExtensionAIAgentToolCall = ({ "arguments"?: { [key: string]: JSONValue } | null; "argumentsJSON"?: string | null; "attachments"?: Array<AISessionExtensionAIAgentAttachment> | null; "id"?: string | null; "name"?: string | null; "providerData"?: AISessionExtensionAIAgentToolCallProviderData | null; "result"?: string | null; "sourceNotebookIds"?: Array<string> | null; "state"?: string | null; } & { [key: string]: JSONValue });
 
-export type AISessionExtensionAIAgentToolCallInput = ({ "arguments"?: { [key: string]: JSONValue } | null; "argumentsJSON"?: string | null; "attachments"?: Array<AISessionExtensionAIAgentAttachmentInput> | null; "id"?: string | null; "name"?: string | null; "providerData"?: AISessionExtensionAIAgentToolCallProviderDataInput | null; "result"?: string | null; "state"?: string | null; } & { [key: string]: JSONValue });
+export type AISessionExtensionAIAgentToolCallInput = ({ "arguments"?: { [key: string]: JSONValue } | null; "argumentsJSON"?: string | null; "attachments"?: Array<AISessionExtensionAIAgentAttachmentInput> | null; "id"?: string | null; "name"?: string | null; "providerData"?: AISessionExtensionAIAgentToolCallProviderDataInput | null; "result"?: string | null; "sourceNotebookIds"?: Array<string> | null; "state"?: string | null; } & { [key: string]: JSONValue });
 
 export type AISessionExtensionAIAgentToolCallProviderData = ({ "google"?: AISessionExtensionAIAgentGoogleToolCallProviderData | null; } & { [key: string]: JSONValue });
 
@@ -258,7 +324,7 @@ export type AISkillRenameRequestInput = { "newName"?: string | null; "oldName"?:
 
 export type AISkillSaveRequestInput = { "content"?: string | null; "name"?: string | null; "source"?: string | null; };
 
-export type AITitleRequestInput = { "language"?: string | null; "message"?: string | null; "model"?: string | null; };
+export type AITitleRequestInput = { "builtinRequestKey"?: string; "language"?: string | null; "message"?: string | null; "model"?: string | null; "snapshotId"?: string; };
 
 export type AIToolEffects = { "dataEgress"?: boolean; "externalCost"?: boolean; "localRead"?: boolean; "localWrite"?: boolean; };
 
@@ -672,6 +738,30 @@ export type AddAttributeViewBlocksRequestInput = { "avID": string; "blockID"?: s
 
 export type AddAttributeViewKeyRequestInput = { "avID": string; "blockID"?: string | null; "keyID": string; "keyIcon": string; "keyName": string; "keyType": string; "previousKeyID": string; };
 
+export type AnkiConnectAddDetail = { "canAdd": boolean; "error": string | null; };
+
+export type AnkiConnectDuplicateScopeOptionsInput = { "checkAllModels"?: boolean; "checkChildren"?: boolean; "deckName"?: string; };
+
+export type AnkiConnectFieldInfo = { "order": number; "value": string; };
+
+export type AnkiConnectMediaInput = { "data"?: string; "fields": Array<string>; "filename": string; "path"?: string; "skipHash"?: string; "url"?: string; };
+
+export type AnkiConnectNoteInfo = { "cards": Array<number> | null; "fields": Record<string, AnkiConnectFieldInfo> | null; "modelName": string; "noteId": number; "tags": Array<string> | null; };
+
+export type AnkiConnectNoteInput = { "audio"?: Array<AnkiConnectMediaInput>; "deckName"?: string; "fields"?: Record<string, string>; "id"?: number; "modelName"?: string; "options"?: AnkiConnectNoteOptionsInput | null; "picture"?: Array<AnkiConnectMediaInput>; "tags"?: Array<string>; "video"?: Array<AnkiConnectMediaInput>; };
+
+export type AnkiConnectNoteOptionsInput = { "allowDuplicate"?: boolean; "duplicateScope"?: string; "duplicateScopeOptions"?: AnkiConnectDuplicateScopeOptionsInput | null; };
+
+export type AnkiConnectParamsInput = { "actions"?: Array<AnkiConnectRequestInput> | Array<string> | null; "data"?: string; "deck"?: string; "filename"?: string; "modelName"?: string; "note"?: AnkiConnectNoteInput | null; "notes"?: Array<AnkiConnectNoteInput> | Array<number>; "path"?: string; "query"?: string; "scopes"?: Array<string>; "skipHash"?: string; "url"?: string; };
+
+export type AnkiConnectReflection = { "actions"?: Array<string> | null; "scopes": Array<string> | null; };
+
+export type AnkiConnectRequestInput = { "action": string; "key"?: string; "params"?: AnkiConnectParamsInput | null; "version"?: number | null; };
+
+export type AnkiConnectResponse = AnkiConnectResult | { "error": null; "result": AnkiConnectResult; } | { "error": string; "result": null; };
+
+export type AnkiConnectResult = null | number | string | Array<AnkiConnectResponse> | Array<string> | null | Array<boolean> | null | Array<number | null> | null | Array<AnkiConnectNoteInfo | (Record<string, never> & { "cards"?: never; "fields"?: never; "modelName"?: never; "noteId"?: never; "tags"?: never; })> | null | Array<AnkiConnectAddDetail> | null | Record<string, number> | null | AnkiConnectReflection;
+
 export type AppendAttributeViewDetachedBlocksWithValuesRequestInput = { "avID": string; "blocksValues": Array<Array<AVValueInput | null> | null>; };
 
 export type AppendBlockRequestInput = { "data": string; "dataType": string; "parentID": string; };
@@ -697,6 +787,8 @@ export type AssetDocumentRequestInput = { "id": string; };
 export type AssetInsertCoverData = { "succFiles": Array<AssetUploadSuccess> | null; "succMap": Record<string, string> | null; };
 
 export type AssetOCRData = { "ocrJSON": Array<Record<string, string> | null> | null; "text": string; };
+
+export type AssetOCRRequestInput = { "localOnly"?: boolean | null; "path": string; };
 
 export type AssetOCRTextRequestInput = { "path"?: string | null; };
 
@@ -1031,6 +1123,8 @@ export type CreateEncryptedNotebookRequestInput = { "name": string; "password": 
 export type CreateNotebookData = { "notebook": Notebook | null; };
 
 export type CreateNotebookRequestInput = { "name": string; };
+
+export type CreateQuickFlashcardSourcesRequestInput = { "blockIDs": Array<string>; "createdAt": number; "defaultPresetID"?: string | null; "operationID": string; "toggle"?: boolean | null; };
 
 export type CreateRiffDeckRequestInput = { "name": string; };
 
@@ -1372,11 +1466,285 @@ export type FindReplaceRequestInput = { "groupBy"?: number | null; "ids": Array<
 
 export type FinishLivePhotoPreviewRequestInput = { "file": Blob; "id": string; };
 
+export type FlashcardCard = { "createdAt": number; "editLater"?: FlashcardEditLater; "flag": number; "generationStatus": string; "id": string; "presetOverrideID"?: string; "priorityOverride"?: string; "sourceID": string; "templateID": string; "updatedAt": number; "variantData"?: JSONValue; "variantKey": string; };
+
+export type FlashcardEditLater = { "note": string; "updatedAt": number; };
+
+export type FlashcardEditLaterData = { "cardID": string; "editLater": FlashcardEditLater | null; "revisionID": string; };
+
+export type FlashcardMarkReviewRequestInput = { "blockID": string; "confirmation"?: string; "mode": string; "sourceID": string; "updatedAt": number; };
+
+export type FlashcardMarkReviewResult = { "applied": boolean; "confirmation"?: string; "created": number; "kept": number; "retired": number; };
+
+export type FlashcardQueryExpressionFieldsInput = { "children"?: Array<FlashcardQueryExpressionFieldsInput> | null; "comparator"?: string | null; "field"?: string | null; "operator": string; "value"?: JSONValue | null; };
+
+export type FlashcardQueryInput = { "root": FlashcardQueryExpressionFieldsInput; "version": number; };
+
+export type FlashcardReviewState = { "buriedReason"?: string; "buriedUntil"?: number; "cardID": string; "difficulty": number; "due": number; "elapsedDays": number; "lapses": number; "lastReview"?: number; "reps": number; "scheduledDays": number; "stability": number; "state": string; "stateRevisionID": string; "suspended": boolean; };
+
+export type FlashcardSearchOptionsInput = { "groupBySource"?: boolean | null; "includeBuried"?: boolean | null; "includeConflicts"?: boolean | null; "includeInactive"?: boolean | null; "includePaused"?: boolean | null; "includeSuspended"?: boolean | null; "includeTotal"?: boolean | null; "limit"?: number | null; "now"?: number | null; "offset"?: number | null; "orderedCardIDs"?: Array<string> | null; "returnCards"?: boolean | null; "sortBy"?: "due" | "reps" | "interval" | "difficulty" | "stability" | "createdAt" | "priority"; "sortDescending"?: boolean | null; };
+
+export type FlashcardSearchResult = { "card": FlashcardCard; "cardTagIDs": Array<string> | null; "defaultPresetID": string; "effectivePresetID": string; "effectivePriority": string; "effectiveTagIDs": Array<string> | null; "hasUnresolvedConflict"?: boolean; "inheritedPriority": string; "reviewState": FlashcardReviewState; "sourceAvailable": boolean; "sourceBlockID"?: string; "sourceNotebookID"?: string; "sourcePath"?: string; "sourcePriority": string; "sourceRootID"?: string; "sourceStatus": string; "sourceTagIDs": Array<string> | null; "sourceTitle"?: string; "sourceType": string; };
+
+export type FlashcardSourceBlockIDsRequestInput = { "blockIDs": Array<string>; };
+
+export type FlashcardV2ActivateFlashcardMigrationRequestInput = { "migrationID"?: string | null; "recordDigest"?: string | null; };
+
+export type FlashcardV2AdvancedClozeGroupInput = { "blockIDs"?: Array<string> | null; "displayOrder"?: number | null; "id"?: string | null; "occlusionIDs"?: Array<string> | null; };
+
+export type FlashcardV2AdvancedInlineOcclusionInput = { "blockID"?: string | null; "displayOrder"?: number | null; "id"?: string | null; };
+
+export type FlashcardV2AdvancedPreviewData = { "doms": Record<string, string> | null; "models": Array<FlashcardV2CardRenderModel> | null; };
+
+export type FlashcardV2AdvancedPreviewRequestInput = { "blockIDs": Array<string>; "clozeGroups"?: Array<FlashcardV2AdvancedClozeGroupInput>; "correctOptionIndexes"?: Array<number>; "distractorQuery"?: FlashcardV2QueryASTInput | null; "dynamicDistractors"?: number; "imageConfig"?: FlashcardV2ImageOcclusionConfigInput | null; "inlineOcclusions"?: Array<FlashcardV2AdvancedInlineOcclusionInput>; "mode": string; "randomizeOptions"?: boolean; "sourceID": string; "typedConfig"?: FlashcardV2TypedAnswerConfigInput | null; };
+
+export type FlashcardV2AdvancedSourceRequestInput = { "blockIDs"?: Array<string> | null; "clozeGroups"?: Array<FlashcardV2AdvancedClozeGroupInput> | null; "correctOptionIndexes"?: Array<number> | null; "createdAt"?: number | null; "defaultPresetID"?: string | null; "distractorQuery"?: FlashcardV2QueryASTInput | null; "dynamicDistractors"?: number | null; "imageConfig"?: FlashcardV2ImageOcclusionConfigInput | null; "inlineOcclusions"?: Array<FlashcardV2AdvancedInlineOcclusionInput> | null; "mode"?: string | null; "operationID"?: string | null; "randomizeOptions"?: boolean | null; "reviewSetIDs"?: Array<string> | null; "sourceID"?: string | null; "typedConfig"?: FlashcardV2TypedAnswerConfigInput | null; };
+
+export type FlashcardV2AdvancedSourceResult = { "cards": FlashcardV2ReconcileResult; "memberships": Array<string> | null; "sourceRevision": FlashcardV2EntityRevision; };
+
+export type FlashcardV2AdvancedSourceUpdateRequestInput = { "blockIDs"?: Array<string> | null; "clozeGroups"?: Array<FlashcardV2AdvancedClozeGroupInput> | null; "correctOptionIndexes"?: Array<number> | null; "distractorQuery"?: FlashcardV2QueryASTInput | null; "dynamicDistractors"?: number | null; "expectedRevisionID"?: string | null; "imageConfig"?: FlashcardV2ImageOcclusionConfigInput | null; "inlineOcclusions"?: Array<FlashcardV2AdvancedInlineOcclusionInput> | null; "mode"?: string | null; "operationID"?: string | null; "randomizeOptions"?: boolean | null; "sourceID"?: string | null; "typedConfig"?: FlashcardV2TypedAnswerConfigInput | null; "updatedAt"?: number | null; };
+
+export type FlashcardV2AnkiDeckPreview = { "cardCount": number; "id": number; "name": string; };
+
+export type FlashcardV2AnkiFieldPreview = { "name": string; "ord": number; };
+
+export type FlashcardV2AnkiImportReport = { "cards": number; "collectionID": string; "media": number; "notes": number; "packageDigest": string; "retiredSources": number; "reviewEvents": number; "reviewSets": number; "tags": number; "updatedSources": number; };
+
+export type FlashcardV2AnkiNoteTypePreview = { "conversion": string; "fields": Array<FlashcardV2AnkiFieldPreview> | null; "id": number; "kind": string; "name": string; "noteCount": number; "templates": Array<FlashcardV2AnkiTemplatePreview> | null; };
+
+export type FlashcardV2AnkiPackagePreview = { "cardCount": number; "collectionCrt": number; "collectionEntry": string; "collectionID": string; "decks": Array<FlashcardV2AnkiDeckPreview> | null; "mediaCount": number; "noteCount": number; "noteTypes": Array<FlashcardV2AnkiNoteTypePreview> | null; "packageDigest": string; "reviewCount": number; "schemaVersion": number; "unsupported": Array<string> | null; };
+
+export type FlashcardV2AnkiTemplatePreview = { "conversion": string; "hasScript": boolean; "name": string; "ord": number; "usesTypeAnswer": boolean; };
+
+export type FlashcardV2AnkiUploadRequestInput = { "file"?: Blob; "notebookID"?: string; "operationID"?: string; };
+
+export type FlashcardV2BasicDirectionRequestInput = { "direction"?: string | null; "expectedRevision"?: string | null; "operationID"?: string | null; "sourceID"?: string | null; "updatedAt"?: number | null; };
+
+export type FlashcardV2BasicSourceRequestInput = { "blockIDs"?: Array<string> | null; "createdAt"?: number | null; "defaultPresetID"?: string | null; "direction"?: string | null; "operationID"?: string | null; "reviewSetIDs"?: Array<string> | null; "sourceID"?: string | null; };
+
+export type FlashcardV2BasicSourceResult = { "cards": FlashcardV2ReconcileResult; "memberships": Array<string> | null; "sourceRevision": FlashcardV2EntityRevision; };
+
+export type FlashcardV2Card = { "createdAt": number; "editLater"?: FlashcardV2CardEditLater; "flag": number; "generationStatus": "active" | "disabledByTemplate" | "orphaned" | "deleted"; "id": string; "presetOverrideID"?: string; "priorityOverride"?: string; "sourceID": string; "templateID": string; "updatedAt": number; "variantData"?: JSONValue; "variantKey": string; };
+
+export type FlashcardV2CardEditLater = { "note": string; "updatedAt": number; };
+
+export type FlashcardV2CardManagementRequestInput = { "action"?: string | null; "buriedUntil"?: number | null; "cardIDs"?: Array<string> | null; "changedAt"?: number | null; "due"?: number | null; "expectedCardRevisions"?: Record<string, string> | null; "expectedStateRevisions"?: Record<string, string> | null; "flag"?: number | null; "operationID"?: string | null; "presetID"?: string | null; "priority"?: string | null; "reason"?: string | null; };
+
+export type FlashcardV2CardManagementResult = { "batch": FlashcardV2OperationBatch; "cards": Record<string, FlashcardV2Card> | null; "events": Array<FlashcardV2Event> | null; "states": Record<string, FlashcardV2ReviewState> | null; };
+
+export type FlashcardV2CardRenderModel = { "card": FlashcardV2Card; "ratingIntervals"?: Record<string, string>; "references": Array<FlashcardV2CardSourceRef> | null; "reviewState": FlashcardV2ReviewState; "schema": FlashcardV2CardSchema; "source": FlashcardV2CardSource; "template": FlashcardV2CardTemplate; };
+
+export type FlashcardV2CardSchema = { "builtinType"?: string; "createdAt": number; "fields": Array<FlashcardV2CardSchemaField> | null; "id": string; "name": string; "templateIDs": Array<string> | null; "updatedAt": number; };
+
+export type FlashcardV2CardSchemaField = { "id": string; "name": string; "required": boolean; "sort": number; "type": string; };
+
+export type FlashcardV2CardSearchOptionsInput = { "groupBySource"?: boolean | null; "includeBuried"?: boolean | null; "includeConflicts"?: boolean | null; "includeInactive"?: boolean | null; "includePaused"?: boolean | null; "includeSuspended"?: boolean | null; "limit"?: number | null; "now"?: number | null; "offset"?: number | null; "orderedCardIDs"?: Array<string> | null; "returnCards"?: boolean | null; "sortBy"?: "due" | "reps" | "interval" | "difficulty" | "stability" | "createdAt" | "priority"; "sortDescending"?: boolean | null; };
+
+export type FlashcardV2CardSearchResult = { "card": FlashcardV2Card; "cardTagIDs": Array<string> | null; "defaultPresetID": string; "effectivePresetID": string; "effectivePriority": string; "effectiveTagIDs": Array<string> | null; "hasUnresolvedConflict"?: boolean; "inheritedPriority": string; "reviewState": FlashcardV2ReviewState; "sourceAvailable": boolean; "sourceNotebookID"?: string; "sourcePath"?: string; "sourcePriority": string; "sourceRootID"?: string; "sourceStatus": string; "sourceTagIDs": Array<string> | null; "sourceType": string; };
+
+export type FlashcardV2CardSource = { "defaultPresetID"?: string; "disabledTemplateIDs"?: Array<string>; "generationConfig": JSONValue; "id": string; "pluginData"?: JSONValue; "pluginDataVersion"?: number; "pluginNamespace"?: string; "primaryRefID": string; "priority"?: string; "schemaID": string; "sourceType": string; "status": string; };
+
+export type FlashcardV2CardSourceRef = { "entityID": string; "entityType": string; "fieldID"?: string; "id": string; "required": boolean; "role": string; "sort": number; "sourceID": string; };
+
+export type FlashcardV2CardTemplate = { "answerMode": string; "backSpec": JSONValue; "contextPolicy"?: JSONValue; "enabled": boolean; "frontSpec": JSONValue; "generationRule": JSONValue; "id": string; "name": string; "schemaID": string; "style"?: string; };
+
+export type FlashcardV2Change = { "event"?: FlashcardV2Event; "kind": string; "revision"?: FlashcardV2EntityRevision; };
+
+export type FlashcardV2ConflictResolutionRequestInput = { "entityID"?: string | null; "entityType"?: string | null; "operationID"?: string | null; "resolvedAt"?: number | null; "selectedRevisionID"?: string | null; };
+
+export type FlashcardV2DeleteFlashcardReviewSetRequestInput = { "deletedAt"?: number | null; "expectedRevisionID"?: string | null; "operationID"?: string | null; "reviewSetID"?: string | null; };
+
+export type FlashcardV2DeleteInvalidSourcesRequestInput = { "changedAt"?: number | null; "operationID"?: string | null; "sources"?: Array<FlashcardV2InvalidSourceInput> | null; };
+
+export type FlashcardV2DeleteInvalidSourcesResult = { "deleted": Array<string> | null; "skipped": Array<string> | null; };
+
+export type FlashcardV2DeleteTagRequestInput = { "deletedAt": number; "operationID": string; "tagID": string; "token": string; };
+
+export type FlashcardV2EntityConflictGroup = { "detectedAt": number; "entityID": string; "entityType": string; "revisions": Array<FlashcardV2EntityRevision> | null; "selectedRevisionID": string; };
+
+export type FlashcardV2EntityData = { "found": boolean; "revision": FlashcardV2EntityRevision; };
+
+export type FlashcardV2EntityListOptionsInput = { "includeDeleted"?: boolean | null; "limit"?: number | null; "offset"?: number | null; };
+
+export type FlashcardV2EntityMutationInput = { "deleted"?: boolean | null; "entityID"?: string | null; "entityType"?: string | null; "expectedRevisionID"?: string | null; "payload"?: JSONValue | null; "requireAbsent"?: boolean | null; "updatedAt"?: number | null; };
+
+export type FlashcardV2EntityMutationResult = { "batch": FlashcardV2OperationBatch; "revisions": Array<FlashcardV2EntityRevision> | null; };
+
+export type FlashcardV2EntityPage = { "defaultPresetID"?: string; "defaultPresetWeights"?: Array<number>; "entities": Array<FlashcardV2EntityRevision> | null; "total": number; };
+
+export type FlashcardV2EntityRevision = { "deleted": boolean; "entityID": string; "entityType": string; "parentRevisionIDs"?: Array<string>; "payload": JSONValue; "revisionID": string; "updatedAt": number; };
+
+export type FlashcardV2Event = { "entityID"?: string; "eventID": string; "eventType": string; "occurredAt": number; "payload": JSONValue; };
+
+export type FlashcardV2FinishSessionRequestInput = { "endedAt"?: number | null; "operationID"?: string | null; "sessionID"?: string | null; "status"?: string | null; };
+
+export type FlashcardV2GetFlashcardEntityRequestInput = { "entityID"?: string | null; "entityType"?: string | null; };
+
+export type FlashcardV2GetFlashcardHistoryRequestInput = { "cardID"?: string | null; "limit"?: number | null; "offset"?: number | null; };
+
+export type FlashcardV2GetFlashcardRenderModelRequestInput = { "cardID"?: string | null; "includeRatingIntervals"?: boolean | null; };
+
+export type FlashcardV2GetFlashcardSessionQueueRequestInput = { "now"?: number | null; "reviewDayEnd"?: number | null; "reviewDayStart"?: number | null; "sessionID"?: string | null; };
+
+export type FlashcardV2GetFlashcardStudyPolicyRequestInput = { "scopeID"?: string | null; "scopeType"?: string | null; };
+
+export type FlashcardV2HistoryData = { "events": Array<FlashcardV2Event> | null; };
+
+export type FlashcardV2HistoryDocument = { "notebookID": string; "rootID": string; "title": string; };
+
+export type FlashcardV2ImageOcclusionConfigInput = { "assetID"?: string | null; "frontMode"?: string | null; "groups"?: Array<FlashcardV2ImageOcclusionGroupInput> | null; "shapes"?: Array<FlashcardV2ImageOcclusionShapeInput> | null; };
+
+export type FlashcardV2ImageOcclusionGroupInput = { "displayOrder"?: number | null; "id"?: string | null; "shapeIDs"?: Array<string> | null; "stepOrder"?: Array<string> | null; "visibleRegion"?: FlashcardV2ImageOcclusionRegionInput | null; };
+
+export type FlashcardV2ImageOcclusionPointInput = { "x"?: number | null; "y"?: number | null; };
+
+export type FlashcardV2ImageOcclusionRegionInput = { "height": number; "width": number; "x": number; "y": number; };
+
+export type FlashcardV2ImageOcclusionShapeInput = { "answer"?: string | null; "explanationBlockID"?: string | null; "height"?: number | null; "id"?: string | null; "label"?: string | null; "points"?: Array<FlashcardV2ImageOcclusionPointInput> | null; "type"?: string | null; "width"?: number | null; "x"?: number | null; "y"?: number | null; };
+
+export type FlashcardV2InvalidSource = { "blockIDs": Array<string> | null; "cardCount": number; "reason": "closed" | "missing" | "unknown"; "revisionID": string; "sourceID": string; };
+
+export type FlashcardV2InvalidSourceInput = { "blockIDs"?: Array<string> | null; "cardCount"?: number | null; "reason"?: "closed" | "missing" | "unknown"; "revisionID"?: string | null; "sourceID"?: string | null; };
+
+export type FlashcardV2InvalidSourcesReport = { "sources": Array<FlashcardV2InvalidSource> | null; };
+
+export type FlashcardV2LegacyActivationResult = { "activationBatch": FlashcardV2OperationBatch; "preparedBatch": FlashcardV2OperationBatch; "status": FlashcardV2LegacyMigrationStatus; };
+
+export type FlashcardV2LegacyFileFingerprint = { "path": string; "sha256": string; "size": number; };
+
+export type FlashcardV2LegacyFlashcardMigrationPreview = { "inputFiles": Array<FlashcardV2LegacyFileFingerprint> | null; "migrationID": string; "recordDigest": string; "report": FlashcardV2LegacyMigrationReport; };
+
+export type FlashcardV2LegacyMigrationReport = { "ArchivedCards": number; "Complete": boolean; "InvalidCards": number; "LegacyCards": number; "LegacyDecks": number; "MergedCards": number; "MigratedCards": number; "MigratedSources": number; "OrphanedSources": number; "ReviewEvents": number; "ReviewSets": number; "SkippedEncryptedCards": number; "SkippedEncryptedLogs": number; "UnmappedLogs": number; };
+
+export type FlashcardV2LegacyMigrationStatus = { "activated"?: FlashcardV2Event; "diverged"?: FlashcardV2Event; "migrationID"?: string; "prepared"?: FlashcardV2Event; "state": string; };
+
+export type FlashcardV2ListFlashcardConflictsRequestInput = { "limit"?: number | null; };
+
+export type FlashcardV2ListFlashcardEntitiesRequestInput = { "entityType"?: string | null; "options"?: FlashcardV2EntityListOptionsInput | null; };
+
+export type FlashcardV2MutateFlashcardEntitiesRequestInput = { "mutations"?: Array<FlashcardV2EntityMutationInput> | null; "operationID"?: string | null; };
+
+export type FlashcardV2OperationBatch = { "batchID": string; "changes": Array<FlashcardV2Change> | null; "checksum": string; "deviceID": string; "formatVersion": number; "operationDigest": string; "operationID": string; "recordedAt": number; "sequence": number; "writerID": string; };
+
+export type FlashcardV2OrderedSourceDetails = { "contentFingerprint": string; "doms": Record<string, string> | null; "references": Array<FlashcardV2CardSourceRef> | null; "sourceRevision": FlashcardV2EntityRevision; };
+
+export type FlashcardV2OrderedSourceDetailsRequestInput = { "sourceID": string; };
+
+export type FlashcardV2PreviewFlashcardReviewSetRequestInput = { "options"?: FlashcardV2CardSearchOptionsInput | null; "query"?: FlashcardV2QueryASTInput | null; "reviewSetID"?: string | null; };
+
+export type FlashcardV2PreviewTagDeletionRequestInput = { "tagID": string; };
+
+export type FlashcardV2QueryASTInput = { "root"?: FlashcardV2QueryExpressionInput | null; "version"?: number | null; };
+
+export type FlashcardV2QueryExpressionInput = { "children"?: Array<FlashcardV2QueryExpressionInput> | null; "comparator"?: string | null; "field"?: string | null; "operator"?: string | null; "value"?: JSONValue | null; };
+
+export type FlashcardV2QueueData = { "cards": Array<FlashcardV2SessionQueueCard> | null; };
+
+export type FlashcardV2ReconcileFlashcardSourceRequestInput = { "operationID"?: string | null; "sourceID"?: string | null; "updatedAt"?: number | null; };
+
+export type FlashcardV2ReconcileResult = { "batch"?: FlashcardV2OperationBatch; "created": Array<string> | null; "unchanged": Array<string> | null; "updated": Array<string> | null; };
+
+export type FlashcardV2ReorderAdvancedSourceRequestInput = { "contentFingerprint": string; "expectedRevisionID": string; "operationID": string; "orderedStepIDs": Array<string>; "sourceID": string; "updatedAt": number; };
+
+export type FlashcardV2ReorderAdvancedSourceResult = { "batch": FlashcardV2OperationBatch; "sourceRevision": FlashcardV2EntityRevision; "updatedCardIDs": Array<string> | null; };
+
+export type FlashcardV2RestoreSourceHistoryRequestInput = { "expectedRevisionID"?: string | null; "operationID"?: string | null; "revisionID"?: string | null; "sourceID"?: string | null; "updatedAt"?: number | null; };
+
+export type FlashcardV2ReviewRequestInput = { "answerResult"?: JSONValue | null; "buryUntil"?: number | null; "cardID"?: string | null; "durationMS"?: number | null; "learnAhead"?: boolean | null; "operationID"?: string | null; "rating"?: string | null; "requeueAgain"?: boolean | null; "reviewDayEnd"?: number | null; "reviewDayStart"?: number | null; "reviewMode"?: string | null; "reviewSetID"?: string | null; "reviewedAt"?: number | null; "sessionID"?: string | null; "stateRevisionID"?: string | null; };
+
+export type FlashcardV2ReviewResult = { "afterState"?: FlashcardV2ReviewStateSnapshot; "batch": FlashcardV2OperationBatch; "beforeState": FlashcardV2ReviewStateSnapshot; "buriedSiblingIDs": Array<string> | null; "event": FlashcardV2Event; "leechTagged": boolean; "presetRevisionID": string; "schedulerVersion": string; "sessionCard"?: FlashcardV2SessionCard; "skippedSessionCardIDs": Array<string> | null; };
+
+export type FlashcardV2ReviewSetCardPage = { "cardIDs": Array<string> | null; "cards"?: Array<FlashcardV2CardSearchResult>; "total": number; };
+
+export type FlashcardV2ReviewSetMembership = { "cardID": string; "id": string; "mode": string; "reviewSetID": string; };
+
+export type FlashcardV2ReviewSetSummary = { "cards": number; "due": number; "excluded": number; "included": number; "reviewSetID": string; };
+
+export type FlashcardV2ReviewState = { "buriedReason"?: string; "buriedUntil"?: number; "cardID": string; "difficulty": number; "due": number; "elapsedDays": number; "lapses": number; "lastReview"?: number; "reps": number; "scheduledDays": number; "stability": number; "state": string; "stateRevisionID": string; "suspended": boolean; };
+
+export type FlashcardV2ReviewStateSnapshot = { "buriedReason"?: string; "buriedUntil"?: number; "difficulty": number; "due": number; "elapsedDays": number; "lapses": number; "lastReview"?: number; "reps": number; "scheduledDays": number; "stability": number; "state": string; "stateRevisionID": string; "suspended": boolean; };
+
+export type FlashcardV2ReviewUndoRequestInput = { "cardID"?: string | null; "operationID"?: string | null; "reviewEventID"?: string | null; "undoneAt"?: number | null; };
+
+export type FlashcardV2ReviewUndoResult = { "batch": FlashcardV2OperationBatch; "cardID": string; "event": FlashcardV2Event; "leechTagRemoved": boolean; "restoredSessionCardIDs": Array<string> | null; "restoredSiblingIDs": Array<string> | null; "restoredState"?: FlashcardV2ReviewStateSnapshot; "reviewEventID": string; "sessionCard"?: FlashcardV2SessionCard; };
+
+export type FlashcardV2SaveStudyPolicyRequestInput = { "defaultPresetID"?: string | null; "expectedRevisionID"?: string | null; "operationID"?: string | null; "priority"?: string | null; "scopeID"?: string | null; "scopeType"?: string | null; "targetDate"?: number | null; "updatedAt"?: number | null; };
+
+export type FlashcardV2SaveTagRequestInput = { "expectedRevisionID"?: string | null; "name"?: string | null; "operationID"?: string | null; "parentID"?: string | null; "tagID"?: string | null; "updatedAt"?: number | null; };
+
+export type FlashcardV2SessionCard = { "cardID": string; "dynamicOptions"?: Array<FlashcardV2SessionChoiceOption>; "id": string; "optionOrder"?: Array<string>; "practiceAttempt"?: number; "sessionID": string; "skipReason"?: string; "sort": number; "stateRevisionID"?: string; "status": "queued" | "shown" | "reviewed" | "skipped"; "stepResults"?: JSONValue; };
+
+export type FlashcardV2SessionCardUpdateRequestInput = { "cardID"?: string | null; "operationID"?: string | null; "sessionID"?: string | null; "skipReason"?: string | null; "status"?: string | null; "updatedAt"?: number | null; };
+
+export type FlashcardV2SessionChoiceOption = { "entityID": string; "entityType": string; "id": string; };
+
+export type FlashcardV2SessionQueueCard = { "card": FlashcardV2Card; "repeatDue"?: number; "reviewState": FlashcardV2ReviewState; "sessionCard": FlashcardV2SessionCard; "undoBlocked"?: boolean; };
+
+export type FlashcardV2SetReviewSetMembershipsRequestInput = { "cardIDs"?: Array<string> | null; "changedAt"?: number | null; "mode"?: string | null; "operationID"?: string | null; "reviewSetID"?: string | null; };
+
+export type FlashcardV2SetReviewSetMembershipsResult = { "batch": FlashcardV2OperationBatch; "clearedCardIDs": Array<string> | null; "memberships": Record<string, FlashcardV2ReviewSetMembership> | null; };
+
+export type FlashcardV2SetTagAssignmentsRequestInput = { "changedAt"?: number | null; "operationID"?: string | null; "tagIDs"?: Array<string> | null; "targetIDs"?: Array<string> | null; "targetType"?: string | null; };
+
+export type FlashcardV2SetTagAssignmentsResult = { "assignments": Record<string, Array<string> | null> | null; "batch": FlashcardV2OperationBatch; };
+
+export type FlashcardV2SourceHistoryList = { "versions": Array<FlashcardV2EntityRevision> | null; };
+
+export type FlashcardV2SourceHistoryRequestInput = { "limit"?: number | null; "offset"?: number | null; "revisionID"?: string | null; "sourceID"?: string | null; };
+
+export type FlashcardV2SourceHistoryVersion = { "documents": Record<string, FlashcardV2HistoryDocument> | null; "modes": Array<string> | null; "references": Array<FlashcardV2CardSourceRef> | null; "revision": FlashcardV2EntityRevision; };
+
+export type FlashcardV2SourceLifecycleRequestInput = { "action"?: string | null; "changedAt"?: number | null; "expectedRevision"?: string | null; "operationID"?: string | null; "sourceID"?: string | null; };
+
+export type FlashcardV2SourceLifecycleResult = { "batch"?: FlashcardV2OperationBatch; "sourceRevision": FlashcardV2EntityRevision; };
+
+export type FlashcardV2StatisticsDashboard = { "cardBuckets": Record<string, number> | null; "consecutiveDays": number; "created": Array<FlashcardV2StatisticsDuePoint> | null; "durability": Array<FlashcardV2StatisticsDurabilityPoint> | null; "pastDue": number; "ratingsByStage": Record<string, Record<string, number> | null> | null; "recall": Array<FlashcardV2StatisticsRecallPoint> | null; "retention": Array<FlashcardV2StatisticsRetentionPoint> | null; "studyDays": Array<FlashcardV2StatisticsStudyDay> | null; "today": FlashcardV2StatisticsStudyDay; };
+
+export type FlashcardV2StatisticsDistributionPoint = { "count": number; "label": string; "max": number | null; "min": number; };
+
+export type FlashcardV2StatisticsDuePoint = { "cards": number; "start": number; };
+
+export type FlashcardV2StatisticsDurabilityPoint = { "days10": number; "days30": number; "days60": number; "days90": number; "learned": number; "start": number; };
+
+export type FlashcardV2StatisticsHistory = { "accuracy": number; "averageDurationMS"?: number; "correct": number; "durationKnown": number; "durationTotalMS": number; "durationUnknown": number; "lapses": number; "ratings": Record<string, number> | null; "retentionReviews": number; "reviews": number; "trueRetention": number; "uniqueCards": number; };
+
+export type FlashcardV2StatisticsHourPoint = { "correct": number; "hour": number; "retention": number; "reviews": number; };
+
+export type FlashcardV2StatisticsOverview = { "buried": number; "currentCards": number; "deletedCards": number; "generationStatuses": Record<string, number> | null; "leeches": number; "paused": number; "reviewStates": Record<string, number> | null; "suspended": number; };
+
+export type FlashcardV2StatisticsRecallPoint = { "days": number; "rate": number; };
+
+export type FlashcardV2StatisticsRequestInput = { "activeOnly"?: boolean | null; "bucket"?: string | null; "cardIDs"?: Array<string> | null; "dashboard"?: boolean | null; "from"?: number | null; "futureDays"?: number | null; "now"?: number | null; "query"?: FlashcardV2QueryASTInput | null; "reviewSetID"?: string | null; "timezoneOffsetMinutes"?: number | null; "to"?: number | null; };
+
+export type FlashcardV2StatisticsResult = { "byHour": Array<FlashcardV2StatisticsHourPoint> | null; "dashboard"?: FlashcardV2StatisticsDashboard; "difficultyDistribution": Array<FlashcardV2StatisticsDistributionPoint> | null; "from": number; "futureDue": Array<FlashcardV2StatisticsDuePoint> | null; "history": FlashcardV2StatisticsHistory; "intervalDistribution": Array<FlashcardV2StatisticsDistributionPoint> | null; "overdue": number; "overview": FlashcardV2StatisticsOverview; "retrievabilityDistribution": Array<FlashcardV2StatisticsDistributionPoint> | null; "scope": string; "series": Array<FlashcardV2StatisticsTimePoint> | null; "stabilityDistribution": Array<FlashcardV2StatisticsDistributionPoint> | null; "to": number; };
+
+export type FlashcardV2StatisticsRetentionPoint = { "maxDays": number; "minDays": number; "passed": number; "reviews": number; };
+
+export type FlashcardV2StatisticsStudyDay = { "correct": number; "durationKnown": number; "durationTotalMS": number; "newCards": number; "ratings": Record<string, number> | null; "reviews": number; "start": number; "uniqueCards": number; };
+
+export type FlashcardV2StatisticsTimePoint = { "correct": number; "durationKnown": number; "durationTotalMS": number; "reviews": number; "start": number; "uniqueCards": number; };
+
+export type FlashcardV2StudyQueueRequestInput = { "cardIDs"?: Array<string> | null; "includeBuried"?: boolean | null; "includePaused"?: boolean | null; "includeSuspended"?: boolean | null; "newLimit"?: number | null; "now"?: number | null; "operationID"?: string | null; "query"?: FlashcardV2QueryASTInput | null; "reinforcementLimit"?: number | null; "reinforcementOrder"?: "due" | "difficulty" | "lapses" | "random"; "reviewDayEnd"?: number | null; "reviewDayStart"?: number | null; "reviewLimit"?: number | null; "reviewMode"?: string | null; "reviewSetID"?: string | null; "reviewSetIDs"?: Array<string> | null; "seed"?: string | null; "sessionID"?: string | null; };
+
+export type FlashcardV2StudyQueueResult = { "batch": FlashcardV2OperationBatch; "presetDailyLimited"?: boolean; "session": FlashcardV2StudySession; "sessionCards": Array<FlashcardV2SessionCard> | null; };
+
+export type FlashcardV2StudySession = { "cardIDs"?: Array<string>; "endedAt"?: number; "id": string; "includeBuried": boolean; "includePaused": boolean; "includeSuspended": boolean; "newLimit": number; "queryAST"?: JSONValue; "reinforcementLimit"?: number; "reinforcementOrder"?: "due" | "difficulty" | "lapses" | "random"; "reinforcementTotal"?: number; "reviewDayEnd"?: number; "reviewDayStart"?: number; "reviewLimit": number; "reviewMode": string; "reviewSetID"?: string; "reviewSetIDs"?: Array<string>; "seed": string; "selectionDigest": string; "startedAt": number; "status": string; };
+
+export type FlashcardV2SummariesData = { "summaries": Record<string, FlashcardV2ReviewSetSummary> | null; };
+
+export type FlashcardV2SummarizeFlashcardReviewSetsRequestInput = { "now"?: number | null; "reviewSetIDs"?: Array<string> | null; };
+
+export type FlashcardV2TagDeletionPreview = { "cardCount": number; "childCount": number; "protected": boolean; "reviewSets": Array<FlashcardV2TagDeletionReviewSet> | null; "sourceCount": number; "token": string; };
+
+export type FlashcardV2TagDeletionReviewSet = { "id": string; "name": string; };
+
+export type FlashcardV2TypedAnswerConfigInput = { "caseSensitive"?: boolean | null; "collapseWhitespace"?: boolean | null; "fuzzyMaxDistance"?: number | null; "fuzzyMaxRatio"?: number | null; "ignoreDiacritics"?: boolean | null; "trimWhitespace"?: boolean | null; };
+
 export type FullBlockInfo = { "box": string; "path": string; "rootChildID": string; "rootID": string; "rootIcon": string; "rootTitle": string; "rootTitleEmpty": boolean; };
 
-export type FullTextSearchBlockData = { "blocks": Array<SearchBlock | null> | null; "docMode": boolean; "matchedBlockCount": number; "matchedRootCount": number; "pageCount": number; };
+export type FullTextSearchBlockData = { "blocks": Array<SearchBlock | null> | null; "databaseMirrors"?: Record<string, Array<SearchDatabaseMirror> | null>; "docMode": boolean; "matchedBlockCount": number; "matchedRootCount": number; "pageCount": number; };
 
-export type FullTextSearchBlockRequestInput = { "groupBy"?: number | null; "method"?: number | null; "notebook"?: string | null; "orderBy"?: number | null; "page"?: number | null; "pageSize"?: number | null; "paths"?: Array<string> | null; "query"?: string | null; "searchHPath"?: boolean | null; "subTypes"?: SearchSubtypeFilterInput | null; "types"?: Record<string, boolean> | null; };
+export type FullTextSearchBlockRequestInput = { "groupBy"?: number | null; "mergeDatabaseMirrors"?: boolean; "method"?: number | null; "notebook"?: string | null; "orderBy"?: number | null; "page"?: number | null; "pageSize"?: number | null; "paths"?: Array<string> | null; "query"?: string | null; "searchHPath"?: boolean | null; "subTypes"?: SearchSubtypeFilterInput | null; "types"?: Record<string, boolean> | null; };
 
 export type GetAttributeViewAddingBlockDefaultValuesRequestInput = { "addingBlockID"?: string | null; "avID": string; "blockID"?: string | null; "groupID"?: string | null; "previousID"?: string | null; "viewID"?: string | null; };
 
@@ -1630,6 +1998,10 @@ export type ListNotebooksData = { "boxDocEnabled": boolean; "notebooks": Array<N
 
 export type ListNotebooksRequestInput = { "flashcard"?: boolean | null; };
 
+export type ListSyncProviderWebDAVDirsData = { "dirs": Array<string>; };
+
+export type ListSyncProviderWebDAVDirsRequestInput = { "webdav": SyncWebDAVInput; };
+
 export type LivePhotoColor = { "fullRange": boolean; "matrix": number; "primaries": number; "transfer": number; };
 
 export type LivePhotoFrameRequestInput = { "id": string; "index": number; };
@@ -1878,6 +2250,12 @@ export type PublishedBlockInfo = { "publishAccessRequired": true; "rootID": stri
 
 export type PutFileRequestInput = { "app"?: string; "file"?: Blob; "isDir"?: string; "modTime"?: string; "path"?: string; };
 
+export type QueryFlashcardsData = { "cards": Array<FlashcardSearchResult>; "total"?: number; };
+
+export type QueryFlashcardsRequestInput = { "options"?: FlashcardSearchOptionsInput | null; "query"?: FlashcardQueryInput | null; };
+
+export type QuickFlashcardSourcesData = { "action": "created" | "removed"; "cardIDs": Array<string>; "markedBlockIDs"?: Array<string>; "sourceIDs": Array<string>; };
+
 export type ReadDirectoryRequestInput = { "path": string; };
 
 export type RecentDoc = { "closedAt"?: number; "icon"?: string; "openAt"?: number; "rootID": string; "title"?: string; "viewedAt"?: number; };
@@ -2008,7 +2386,7 @@ export type RestorePluginSnapshotData = { "backupID": string; };
 
 export type RestorePluginSnapshotRequestInput = { "id": string; "name": string; };
 
-export type ReviewRiffCardRequestInput = { "cardID": string; "deckID": string; "rating": number; "reviewedCards"?: Array<RiffReviewedCardInput> | null; };
+export type ReviewRiffCardRequestInput = { "cardID": string; "deckID": string; "durationMS"?: number | null; "rating": number; "reviewedCards"?: Array<RiffReviewedCardInput> | null; };
 
 export type RichClipboardAssetInput = { "box"?: string; "index": number; "path": string; };
 
@@ -2079,6 +2457,8 @@ export type SearchBlockCard = { "due": string; "lapses": number; "lastReview": s
 export type SearchBlockRequestInput = { "groupBy"?: number | null; "method"?: number | null; "orderBy"?: number | null; "page"?: number | null; "pageSize"?: number | null; "paths"?: Array<string> | null; "query"?: string | null; "subTypes"?: SearchSubtypeFilterInput | null; "types"?: Record<string, boolean> | null; };
 
 export type SearchBlocksData = { "blocks": Array<SearchBlock | null> | null; "matchedBlockCount": number; "matchedRootCount": number; "pageCount": number; };
+
+export type SearchDatabaseMirror = { "box": string; "hPath": string; "id": string; "rootID": string; };
 
 export type SearchEmbedBlockRequestInput = { "breadcrumb"?: boolean | null; "embedBlockID": string; "excludeIDs": Array<string | null>; "headingMode"?: number | null; "notebook"?: string | null; "stmt": string; };
 
@@ -2156,15 +2536,17 @@ export type SetCriterionRequestInput = { "criterion": CriterionInput | null; };
 
 export type SetDatabaseBlockViewRequestInput = { "avID": string; "id": string; "viewID": string; };
 
-export type SetEditorRequestInput = { "allowHTMLBLockScript"?: boolean | null; "allowSVGScript"?: boolean | null; "assetOpen"?: SettingAssetOpenInput | null; "autoCloseRefBrackets"?: boolean | null; "autoDirection"?: boolean | null; "backlinkBlockSort"?: number | null; "backlinkContainChildren"?: boolean | null; "backlinkExpandCount"?: number | null; "backlinkGlobalSort"?: number | null; "backlinkHideReference"?: boolean | null; "backlinkMentionExclude"?: string | null; "backlinkShowBottom"?: boolean | null; "backlinkSort"?: number | null; "backmentionExpandCount"?: number | null; "backmentionSort"?: number | null; "blockGutterMode"?: boolean | null; "blockRefDynamicAnchorTextMaxLen"?: number | null; "checkBlockRef"?: boolean | null; "codeFontFamilies"?: Array<SettingEditorFontInput | null> | null; "codeLigatures"?: boolean | null; "codeLineWrap"?: boolean | null; "codeSyntaxHighlightLineNum"?: boolean | null; "codeTabSpaces"?: number | null; "cursorSurroundingLines"?: number | null; "databaseAttrClickMode"?: number | null; "databaseAttrHideEmpty"?: boolean | null; "databaseAttrLayout"?: number | null; "databaseAttrShow"?: boolean | null; "databaseAttrUseTabs"?: boolean | null; "databaseAttrViewMode"?: number | null; "databaseShowIcon"?: boolean | null; "databaseShowRelationIcon"?: boolean | null; "displayBookmarkIcon"?: boolean | null; "displayImgAlt"?: boolean | null; "displayImgName"?: boolean | null; "displayNetImgMark"?: boolean | null; "dragHTMLFileToIframe"?: boolean | null; "dynamicLoadBlocks"?: number | null; "embedBlockBreadcrumb"?: boolean | null; "embedBlockBreadcrumbParentPath"?: boolean | null; "emoji"?: Array<string> | null; "floatWindowDelay"?: number | null; "floatWindowMode"?: number | null; "fontFamilies"?: Array<SettingEditorFontInput | null> | null; "fontFamily"?: string | null; "fontFamilyDisplay"?: string | null; "fontSize"?: number | null; "fontSizeScrollZoom"?: boolean | null; "fontWeight"?: number | null; "fullWidth"?: boolean | null; "generateHistoryInterval"?: number | null; "globalBreadcrumb"?: boolean | null; "hashTagSearch"?: boolean | null; "headingEmbedMode"?: number | null; "headingNumber"?: boolean | null; "headingNumberFormat"?: string | null; "hideBreadcrumbIcons"?: boolean | null; "historyRetentionDays"?: number | null; "justify"?: boolean | null; "katexMacros"?: string | null; "keepLoadedContent"?: boolean | null; "listItemDotNumberClickFocus"?: boolean | null; "listLogicalOutdent"?: boolean | null; "markdown"?: SettingMarkdownInput | null; "mathDelimiterCompatibility"?: boolean | null; "onlySearchForDoc"?: boolean | null; "pageScrollButtons"?: boolean | null; "pasteURLAutoConvert"?: boolean | null; "plantUMLServePath"?: string | null; "readOnly"?: boolean | null; "rtl"?: boolean | null; "spellcheck"?: boolean | null; "spellcheckLanguages"?: Array<string> | null; "virtualBlockRef"?: boolean | null; "virtualBlockRefExclude"?: string | null; "virtualBlockRefInclude"?: string | null; };
+export type SetEditorRequestInput = { "allowHTMLBLockScript"?: boolean | null; "allowSVGScript"?: boolean | null; "assetOpen"?: SettingAssetOpenInput | null; "autoCloseRefBrackets"?: boolean | null; "autoDirection"?: boolean | null; "backlinkBlockSort"?: number | null; "backlinkContainChildren"?: boolean | null; "backlinkExpandCount"?: number | null; "backlinkGlobalSort"?: number | null; "backlinkHideReference"?: boolean | null; "backlinkMentionExclude"?: string | null; "backlinkShowBottom"?: boolean | null; "backlinkSort"?: number | null; "backmentionExpandCount"?: number | null; "backmentionSort"?: number | null; "blockGutterMode"?: boolean | null; "blockRefDynamicAnchorTextMaxLen"?: number | null; "checkBlockRef"?: boolean | null; "codeFontFamilies"?: Array<SettingEditorFontInput | null> | null; "codeLigatures"?: boolean | null; "codeLineWrap"?: boolean | null; "codeSyntaxHighlightLineNum"?: boolean | null; "codeTabSpaces"?: number | null; "cursorSurroundingLines"?: number | null; "databaseAttrClickMode"?: number | null; "databaseAttrHideEmpty"?: boolean | null; "databaseAttrLayout"?: number | null; "databaseAttrShow"?: boolean | null; "databaseAttrUseTabs"?: boolean | null; "databaseAttrViewMode"?: number | null; "databaseShowIcon"?: boolean | null; "databaseShowRelationIcon"?: boolean | null; "displayBookmarkIcon"?: boolean | null; "displayImgAlt"?: boolean | null; "displayImgName"?: boolean | null; "displayImgTitleAbove"?: boolean | null; "displayNetImgMark"?: boolean | null; "dragHTMLFileToIframe"?: boolean | null; "dynamicLoadBlocks"?: number | null; "embedBlockBreadcrumb"?: boolean | null; "embedBlockBreadcrumbParentPath"?: boolean | null; "emoji"?: Array<string> | null; "floatWindowDelay"?: number | null; "floatWindowMode"?: number | null; "fontFamilies"?: Array<SettingEditorFontInput | null> | null; "fontFamily"?: string | null; "fontFamilyDisplay"?: string | null; "fontSize"?: number | null; "fontSizeScrollZoom"?: boolean | null; "fontWeight"?: number | null; "fullWidth"?: boolean | null; "generateHistoryInterval"?: number | null; "globalBreadcrumb"?: boolean | null; "hashTagSearch"?: boolean | null; "headingEmbedMode"?: number | null; "headingNumber"?: boolean | null; "headingNumberFormat"?: string | null; "hideBreadcrumbIcons"?: boolean | null; "historyRetentionDays"?: number | null; "justify"?: boolean | null; "katexMacros"?: string | null; "keepLoadedContent"?: boolean | null; "listItemDotNumberClickFocus"?: boolean | null; "listLogicalOutdent"?: boolean | null; "localFileOpenConfirmation"?: "all" | "risky-or-unknown"; "markdown"?: SettingMarkdownInput | null; "mathDelimiterCompatibility"?: boolean | null; "mindmapDefaultNodeShape"?: string | null; "onlySearchForDoc"?: boolean | null; "pageScrollButtons"?: boolean | null; "pasteURLAutoConvert"?: boolean | null; "plantUMLServePath"?: string | null; "readOnly"?: boolean | null; "rtl"?: boolean | null; "spellcheck"?: boolean | null; "spellcheckLanguages"?: Array<string> | null; "virtualBlockRef"?: boolean | null; "virtualBlockRefExclude"?: string | null; "virtualBlockRefInclude"?: string | null; };
 
 export type SetEntryVisibilityRequestInput = { "active"?: string | null; "profiles"?: Array<SettingEntryVisibilityProfileInput | null> | null; "version"?: number | null; };
 
 export type SetExportRequestInput = { "addTitle"?: boolean | null; "blockEmbedMode"?: number | null; "blockRefMode"?: number | null; "blockRefTextLeft"?: string | null; "blockRefTextRight"?: string | null; "fileAnnotationRefMode"?: number | null; "headingNumber"?: boolean | null; "imageWatermarkDesc"?: string | null; "imageWatermarkStr"?: string | null; "includeRelatedDocs"?: boolean | null; "includeSubDocs"?: boolean | null; "inlineMemo"?: boolean | null; "markdownYFM"?: boolean | null; "pandocBin"?: string | null; "pandocParams"?: string | null; "paragraphBeginningSpace"?: boolean | null; "pdfFooter"?: string | null; "pdfWatermarkDesc"?: string | null; "pdfWatermarkStr"?: string | null; "removeAssetsID"?: boolean | null; "tagCloseMarker"?: string | null; "tagOpenMarker"?: string | null; };
 
-export type SetFiletreeRequestInput = { "allowCreateDeeper"?: boolean | null; "alwaysSelectOpenedFile"?: boolean | null; "boxDocEnabled"?: boolean | null; "closeTabOnDoubleClick"?: boolean | null; "closeTabsOnStart"?: boolean | null; "closeWindowOnLastTabClosed"?: boolean | null; "createDocAtTop"?: boolean | null; "docCreateSaveBox"?: string | null; "docCreateSavePath"?: string | null; "docCreateTemplatePath"?: string | null; "docIconClickMode"?: number | null; "docTreeBatchSize"?: number | null; "largeFileWarningSize"?: number | null; "maxListCount"?: number | null; "maxOpenTabCount"?: number | null; "noSplitScreenWhenOpenTab"?: boolean | null; "openFilesUseCurrentTab"?: boolean | null; "parentDocTitleClickMode"?: number | null; "recentDocsMaxListCount"?: number | null; "recentDocsSort"?: string | null; "refCreateSaveBox"?: string | null; "refCreateSavePath"?: string | null; "removeDocWithoutConfirm"?: boolean | null; "restoreDocPosition"?: boolean | null; "shorthandSaveBox"?: string | null; "shorthandSavePath"?: string | null; "sort"?: number | null; "tabStartupMode"?: number | null; "useSVGDefaultIcon"?: boolean | null; "useSingleLineSave"?: boolean | null; };
+export type SetFiletreeRequestInput = { "allowCreateDeeper"?: boolean | null; "alwaysSelectOpenedFile"?: boolean | null; "boxDocEnabled"?: boolean | null; "closeTabOnDoubleClick"?: boolean | null; "closeTabsOnStart"?: boolean | null; "closeWindowOnLastTabClosed"?: boolean | null; "createDocAtTop"?: boolean | null; "docCreateSaveBox"?: string | null; "docCreateSavePath"?: string | null; "docCreateTemplatePath"?: string | null; "docIconClickMode"?: number | null; "docTreeBatchSize"?: number | null; "largeFileWarningSize"?: number | null; "maxListCount"?: number | null; "maxOpenTabCount"?: number | null; "noSplitScreenWhenOpenTab"?: boolean | null; "openFilesUseCurrentTab"?: boolean | null; "parentDocTitleClickMode"?: number | null; "recentDocsMaxListCount"?: number | null; "recentDocsSort"?: string | null; "refCreateSaveBox"?: string | null; "refCreateSavePath"?: string | null; "removeDocWithoutConfirm"?: boolean | null; "restoreDocPosition"?: boolean | null; "shorthandSaveBox"?: string | null; "shorthandSavePath"?: string | null; "showLockedNotebooks"?: boolean | null; "sort"?: number | null; "tabStartupMode"?: number | null; "useSVGDefaultIcon"?: boolean | null; "useSingleLineSave"?: boolean | null; };
 
-export type SetFlashcardRequestInput = { "blockquote"?: boolean | null; "callout"?: boolean | null; "deck"?: boolean | null; "heading"?: boolean | null; "list"?: boolean | null; "mark"?: boolean | null; "maximumInterval"?: number | null; "newCardLimit"?: number | null; "requestRetention"?: number | null; "reviewCardLimit"?: number | null; "reviewMode"?: number | null; "superBlock"?: boolean | null; "weights"?: string | null; };
+export type SetFlashcardEditLaterRequestInput = { "cardID": string; "changedAt": number; "enabled": boolean; "expectedRevisionID"?: string; "note"?: string; "operationID": string; };
+
+export type SetFlashcardRequestInput = { "ankiConnectEnabled"?: boolean | null; "ankiConnectLocalWithoutKey"?: boolean | null; "ankiConnectNotebook"?: string | null; "blockquote"?: boolean | null; "callout"?: boolean | null; "deck"?: boolean | null; "heading"?: boolean | null; "list"?: boolean | null; "mark"?: boolean | null; "maximumInterval"?: number | null; "newCardLimit"?: number | null; "openMode"?: number | null; "preferredReviewSetID"?: string | null; "requestRetention"?: number | null; "reviewCardLimit"?: number | null; "reviewMode"?: number | null; "showOtherImageMasks"?: boolean | null; "superBlock"?: boolean | null; "weights"?: string | null; };
 
 export type SetGraphConfRequestInput = { "conf": GraphConfigurationFieldsInput; "type": string; };
 
@@ -2200,7 +2582,7 @@ export type SetSyncLocalRequestInput = { "local": SyncLocalInput; };
 
 export type SetSyncS3RequestInput = { "s3": SyncS3Input; };
 
-export type SetSyncWebDAVRequestInput = { "webdav": SyncWebDAVInput; };
+export type SetSyncWebDAVRequestInput = { "cloudName"?: string | null; "webdav": SyncWebDAVInput; };
 
 export type SetVariablesRequestInput = { "items"?: Array<SettingVariableInput | null> | null; };
 
@@ -2212,9 +2594,9 @@ export type SettingAIWeb = { "apiKey": string; "exaApiKey": string; "fetchProvid
 
 export type SettingAIWebInput = { "apiKey"?: string | null; "exaApiKey"?: string | null; "fetchProvider"?: string | null; "searchProvider"?: string | null; "timeout"?: number | null; };
 
-export type SettingAgent = { "approvalPolicy": SettingApprovalPolicy | null; "capabilityPolicy": SettingCapabilityPolicy | null; "confirmTimeout": number; "maxCompletionTokens": number; "maxRetries": number; "maxToolCallRounds": number; "modelId": string; "sessionTimeout": number; "skills": SettingAgentSkills | null; "streamIdleTimeout": number; "streamingMarkdown": boolean; "temperature": number; };
+export type SettingAgent = { "approvalPolicy": SettingApprovalPolicy | null; "builtinDefault": SettingBuiltinAIDefault | null; "capabilityPolicy": SettingCapabilityPolicy | null; "confirmTimeout": number; "maxCompletionTokens": number; "maxRetries": number; "maxToolCallRounds": number; "modelId": string; "sessionTimeout": number; "skills": SettingAgentSkills | null; "streamIdleTimeout": number; "streamingMarkdown": boolean; "temperature": number; };
 
-export type SettingAgentInput = { "approvalPolicy"?: SettingApprovalPolicyInput | null; "capabilityPolicy"?: SettingCapabilityPolicyInput | null; "confirmTimeout"?: number | null; "maxCompletionTokens"?: number | null; "maxRetries"?: number | null; "maxToolCallRounds"?: number | null; "modelId"?: string | null; "sessionTimeout"?: number | null; "skills"?: SettingAgentSkillsInput | null; "streamIdleTimeout"?: number | null; "streamingMarkdown"?: boolean | null; "temperature"?: number | null; };
+export type SettingAgentInput = { "approvalPolicy"?: SettingApprovalPolicyInput | null; "builtinDefault"?: SettingBuiltinAIDefaultInput | null; "capabilityPolicy"?: SettingCapabilityPolicyInput | null; "confirmTimeout"?: number | null; "maxCompletionTokens"?: number | null; "maxRetries"?: number | null; "maxToolCallRounds"?: number | null; "modelId"?: string | null; "sessionTimeout"?: number | null; "skills"?: SettingAgentSkillsInput | null; "streamIdleTimeout"?: number | null; "streamingMarkdown"?: boolean | null; "temperature"?: number | null; };
 
 export type SettingAgentSkills = { "builtinDisabled": Array<string> | null; "userEnabled": Array<string> | null; };
 
@@ -2278,6 +2660,10 @@ export type SettingBootAppearanceSelection = { "appearance": string; "provider":
 
 export type SettingBootAppearancesData = { "appearances": Array<SettingBootAppearance | null> | null; "current": SettingBootAppearanceCurrent; };
 
+export type SettingBuiltinAIDefault = { "cloudRegion": number; "deviceId": string; "modelId": string; "statusVersion": number; "userId": string; "workspaceDir": string; };
+
+export type SettingBuiltinAIDefaultInput = { "cloudRegion": number; "deviceId": string; "modelId": string; "statusVersion": number; "userId": string; "workspaceDir": string; };
+
 export type SettingCapabilityApproval = { "actions": Record<string, string> | null; "default": string; };
 
 export type SettingCapabilityApprovalInput = { "actions"?: Record<string, string> | null; "default"?: string | null; };
@@ -2296,17 +2682,17 @@ export type SettingDecisionProfile = { "apiKey": string; "endpoint": string; "na
 
 export type SettingDecisionProfileInput = { "apiKey": string; "endpoint": string; "name": string; "timeout": number; };
 
-export type SettingEditing = { "maxCompletionTokens": number; "maxHistoryMessages": number; "modelId": string; "reasoningEffort": string; "temperature": number; };
+export type SettingEditing = { "builtinDefault": SettingBuiltinAIDefault | null; "maxCompletionTokens": number; "maxHistoryMessages": number; "modelId": string; "reasoningEffort": string; "temperature": number; };
 
-export type SettingEditingInput = { "maxCompletionTokens"?: number | null; "maxHistoryMessages"?: number | null; "modelId"?: string | null; "reasoningEffort"?: string | null; "temperature"?: number | null; };
+export type SettingEditingInput = { "builtinDefault"?: SettingBuiltinAIDefaultInput | null; "maxCompletionTokens"?: number | null; "maxHistoryMessages"?: number | null; "modelId"?: string | null; "reasoningEffort"?: string | null; "temperature"?: number | null; };
 
-export type SettingEditor = { "allowHTMLBLockScript": boolean; "allowSVGScript": boolean; "assetOpen": SettingAssetOpen | null; "autoCloseRefBrackets": boolean; "autoDirection": boolean; "backlinkBlockSort": number; "backlinkContainChildren": boolean; "backlinkExpandCount": number; "backlinkGlobalSort": number; "backlinkHideReference": boolean; "backlinkMentionExclude": string; "backlinkShowBottom": boolean; "backlinkSort": number | null; "backmentionExpandCount": number; "backmentionSort": number | null; "blockGutterMode": boolean; "blockRefDynamicAnchorTextMaxLen": number; "checkBlockRef": boolean | null; "codeFontFamilies": Array<SettingEditorFont | null> | null; "codeLigatures": boolean; "codeLineWrap": boolean; "codeSyntaxHighlightLineNum": boolean; "codeTabSpaces": number; "cursorSurroundingLines": number; "databaseAttrClickMode": number; "databaseAttrHideEmpty": boolean; "databaseAttrLayout": number | null; "databaseAttrShow": boolean | null; "databaseAttrUseTabs": boolean | null; "databaseAttrViewMode": number; "databaseShowIcon": boolean | null; "databaseShowRelationIcon": boolean | null; "displayBookmarkIcon": boolean; "displayImgAlt": boolean; "displayImgName": boolean; "displayNetImgMark": boolean; "dragHTMLFileToIframe": boolean; "dynamicLoadBlocks": number; "embedBlockBreadcrumb": boolean; "embedBlockBreadcrumbParentPath": boolean | null; "emoji": Array<string> | null; "floatWindowDelay": number | null; "floatWindowMode": number; "fontFamilies": Array<SettingEditorFont | null> | null; "fontFamily": string; "fontFamilyDisplay": string; "fontSize": number; "fontSizeScrollZoom": boolean; "fontWeight": number; "fullWidth": boolean; "generateHistoryInterval": number; "globalBreadcrumb": boolean; "hashTagSearch": boolean | null; "headingEmbedMode": number; "headingNumber": boolean; "headingNumberFormat": string; "hideBreadcrumbIcons": boolean; "historyRetentionDays": number; "justify": boolean; "katexMacros": string; "keepLoadedContent": boolean; "listItemDotNumberClickFocus": boolean; "listLogicalOutdent": boolean; "markdown": SettingMarkdown | null; "mathDelimiterCompatibility": boolean | null; "onlySearchForDoc": boolean; "pageScrollButtons": boolean; "pasteURLAutoConvert": boolean; "plantUMLServePath": string; "readOnly": boolean; "rtl": boolean; "spellcheck": boolean; "spellcheckLanguages": Array<string> | null; "virtualBlockRef": boolean; "virtualBlockRefExclude": string; "virtualBlockRefInclude": string; };
+export type SettingEditor = { "allowHTMLBLockScript": boolean; "allowSVGScript": boolean; "assetOpen": SettingAssetOpen | null; "autoCloseRefBrackets": boolean; "autoDirection": boolean; "backlinkBlockSort": number; "backlinkContainChildren": boolean; "backlinkExpandCount": number; "backlinkGlobalSort": number; "backlinkHideReference": boolean; "backlinkMentionExclude": string; "backlinkShowBottom": boolean; "backlinkSort": number | null; "backmentionExpandCount": number; "backmentionSort": number | null; "blockGutterMode": boolean; "blockRefDynamicAnchorTextMaxLen": number; "checkBlockRef": boolean | null; "codeFontFamilies": Array<SettingEditorFont | null> | null; "codeLigatures": boolean; "codeLineWrap": boolean; "codeSyntaxHighlightLineNum": boolean; "codeTabSpaces": number; "cursorSurroundingLines": number; "databaseAttrClickMode": number; "databaseAttrHideEmpty": boolean; "databaseAttrLayout": number | null; "databaseAttrShow": boolean | null; "databaseAttrUseTabs": boolean | null; "databaseAttrViewMode": number; "databaseShowIcon": boolean | null; "databaseShowRelationIcon": boolean | null; "displayBookmarkIcon": boolean; "displayImgAlt": boolean; "displayImgName": boolean; "displayImgTitleAbove": boolean; "displayNetImgMark": boolean; "dragHTMLFileToIframe": boolean; "dynamicLoadBlocks": number; "embedBlockBreadcrumb": boolean; "embedBlockBreadcrumbParentPath": boolean | null; "emoji": Array<string> | null; "floatWindowDelay": number | null; "floatWindowMode": number; "fontFamilies": Array<SettingEditorFont | null> | null; "fontFamily": string; "fontFamilyDisplay": string; "fontSize": number; "fontSizeScrollZoom": boolean; "fontWeight": number; "fullWidth": boolean; "generateHistoryInterval": number; "globalBreadcrumb": boolean; "hashTagSearch": boolean | null; "headingEmbedMode": number; "headingNumber": boolean; "headingNumberFormat": string; "hideBreadcrumbIcons": boolean; "historyRetentionDays": number; "justify": boolean; "katexMacros": string; "keepLoadedContent": boolean; "listItemDotNumberClickFocus": boolean; "listLogicalOutdent": boolean; "localFileOpenConfirmation": "all" | "risky-or-unknown"; "markdown": SettingMarkdown | null; "mathDelimiterCompatibility": boolean | null; "mindmapDefaultNodeShape": string; "onlySearchForDoc": boolean; "pageScrollButtons": boolean; "pasteURLAutoConvert": boolean; "plantUMLServePath": string; "readOnly": boolean; "rtl": boolean; "spellcheck": boolean; "spellcheckLanguages": Array<string> | null; "virtualBlockRef": boolean; "virtualBlockRefExclude": string; "virtualBlockRefInclude": string; };
 
 export type SettingEditorFont = { "displayName": string; "family": string; "weight": number; };
 
 export type SettingEditorFontInput = { "displayName"?: string | null; "family"?: string | null; "weight"?: number | null; };
 
-export type SettingEditorInput = { "allowHTMLBLockScript"?: boolean | null; "allowSVGScript"?: boolean | null; "assetOpen"?: SettingAssetOpenInput | null; "autoCloseRefBrackets"?: boolean | null; "autoDirection"?: boolean | null; "backlinkBlockSort"?: number | null; "backlinkContainChildren"?: boolean | null; "backlinkExpandCount"?: number | null; "backlinkGlobalSort"?: number | null; "backlinkHideReference"?: boolean | null; "backlinkMentionExclude"?: string | null; "backlinkShowBottom"?: boolean | null; "backlinkSort"?: number | null; "backmentionExpandCount"?: number | null; "backmentionSort"?: number | null; "blockGutterMode"?: boolean | null; "blockRefDynamicAnchorTextMaxLen"?: number | null; "checkBlockRef"?: boolean | null; "codeFontFamilies"?: Array<SettingEditorFontInput | null> | null; "codeLigatures"?: boolean | null; "codeLineWrap"?: boolean | null; "codeSyntaxHighlightLineNum"?: boolean | null; "codeTabSpaces"?: number | null; "cursorSurroundingLines"?: number | null; "databaseAttrClickMode"?: number | null; "databaseAttrHideEmpty"?: boolean | null; "databaseAttrLayout"?: number | null; "databaseAttrShow"?: boolean | null; "databaseAttrUseTabs"?: boolean | null; "databaseAttrViewMode"?: number | null; "databaseShowIcon"?: boolean | null; "databaseShowRelationIcon"?: boolean | null; "displayBookmarkIcon"?: boolean | null; "displayImgAlt"?: boolean | null; "displayImgName"?: boolean | null; "displayNetImgMark"?: boolean | null; "dragHTMLFileToIframe"?: boolean | null; "dynamicLoadBlocks"?: number | null; "embedBlockBreadcrumb"?: boolean | null; "embedBlockBreadcrumbParentPath"?: boolean | null; "emoji"?: Array<string> | null; "floatWindowDelay"?: number | null; "floatWindowMode"?: number | null; "fontFamilies"?: Array<SettingEditorFontInput | null> | null; "fontFamily"?: string | null; "fontFamilyDisplay"?: string | null; "fontSize"?: number | null; "fontSizeScrollZoom"?: boolean | null; "fontWeight"?: number | null; "fullWidth"?: boolean | null; "generateHistoryInterval"?: number | null; "globalBreadcrumb"?: boolean | null; "hashTagSearch"?: boolean | null; "headingEmbedMode"?: number | null; "headingNumber"?: boolean | null; "headingNumberFormat"?: string | null; "hideBreadcrumbIcons"?: boolean | null; "historyRetentionDays"?: number | null; "justify"?: boolean | null; "katexMacros"?: string | null; "keepLoadedContent"?: boolean | null; "listItemDotNumberClickFocus"?: boolean | null; "listLogicalOutdent"?: boolean | null; "markdown"?: SettingMarkdownInput | null; "mathDelimiterCompatibility"?: boolean | null; "onlySearchForDoc"?: boolean | null; "pageScrollButtons"?: boolean | null; "pasteURLAutoConvert"?: boolean | null; "plantUMLServePath"?: string | null; "readOnly"?: boolean | null; "rtl"?: boolean | null; "spellcheck"?: boolean | null; "spellcheckLanguages"?: Array<string> | null; "virtualBlockRef"?: boolean | null; "virtualBlockRefExclude"?: string | null; "virtualBlockRefInclude"?: string | null; };
+export type SettingEditorInput = { "allowHTMLBLockScript"?: boolean | null; "allowSVGScript"?: boolean | null; "assetOpen"?: SettingAssetOpenInput | null; "autoCloseRefBrackets"?: boolean | null; "autoDirection"?: boolean | null; "backlinkBlockSort"?: number | null; "backlinkContainChildren"?: boolean | null; "backlinkExpandCount"?: number | null; "backlinkGlobalSort"?: number | null; "backlinkHideReference"?: boolean | null; "backlinkMentionExclude"?: string | null; "backlinkShowBottom"?: boolean | null; "backlinkSort"?: number | null; "backmentionExpandCount"?: number | null; "backmentionSort"?: number | null; "blockGutterMode"?: boolean | null; "blockRefDynamicAnchorTextMaxLen"?: number | null; "checkBlockRef"?: boolean | null; "codeFontFamilies"?: Array<SettingEditorFontInput | null> | null; "codeLigatures"?: boolean | null; "codeLineWrap"?: boolean | null; "codeSyntaxHighlightLineNum"?: boolean | null; "codeTabSpaces"?: number | null; "cursorSurroundingLines"?: number | null; "databaseAttrClickMode"?: number | null; "databaseAttrHideEmpty"?: boolean | null; "databaseAttrLayout"?: number | null; "databaseAttrShow"?: boolean | null; "databaseAttrUseTabs"?: boolean | null; "databaseAttrViewMode"?: number | null; "databaseShowIcon"?: boolean | null; "databaseShowRelationIcon"?: boolean | null; "displayBookmarkIcon"?: boolean | null; "displayImgAlt"?: boolean | null; "displayImgName"?: boolean | null; "displayImgTitleAbove"?: boolean | null; "displayNetImgMark"?: boolean | null; "dragHTMLFileToIframe"?: boolean | null; "dynamicLoadBlocks"?: number | null; "embedBlockBreadcrumb"?: boolean | null; "embedBlockBreadcrumbParentPath"?: boolean | null; "emoji"?: Array<string> | null; "floatWindowDelay"?: number | null; "floatWindowMode"?: number | null; "fontFamilies"?: Array<SettingEditorFontInput | null> | null; "fontFamily"?: string | null; "fontFamilyDisplay"?: string | null; "fontSize"?: number | null; "fontSizeScrollZoom"?: boolean | null; "fontWeight"?: number | null; "fullWidth"?: boolean | null; "generateHistoryInterval"?: number | null; "globalBreadcrumb"?: boolean | null; "hashTagSearch"?: boolean | null; "headingEmbedMode"?: number | null; "headingNumber"?: boolean | null; "headingNumberFormat"?: string | null; "hideBreadcrumbIcons"?: boolean | null; "historyRetentionDays"?: number | null; "justify"?: boolean | null; "katexMacros"?: string | null; "keepLoadedContent"?: boolean | null; "listItemDotNumberClickFocus"?: boolean | null; "listLogicalOutdent"?: boolean | null; "localFileOpenConfirmation"?: "all" | "risky-or-unknown"; "markdown"?: SettingMarkdownInput | null; "mathDelimiterCompatibility"?: boolean | null; "mindmapDefaultNodeShape"?: string | null; "onlySearchForDoc"?: boolean | null; "pageScrollButtons"?: boolean | null; "pasteURLAutoConvert"?: boolean | null; "plantUMLServePath"?: string | null; "readOnly"?: boolean | null; "rtl"?: boolean | null; "spellcheck"?: boolean | null; "spellcheckLanguages"?: Array<string> | null; "virtualBlockRef"?: boolean | null; "virtualBlockRefExclude"?: string | null; "virtualBlockRefInclude"?: string | null; };
 
 export type SettingEmbedding = { "apiKey": string; "baseURL": string; "batchSize": number; "concurrency": number; "dimensions": number; "enabled": boolean; "id": string; "name": string; "timeout": number; };
 
@@ -2326,13 +2712,13 @@ export type SettingExport = { "addTitle": boolean; "blockEmbedMode": number; "bl
 
 export type SettingExportInput = { "addTitle"?: boolean | null; "blockEmbedMode"?: number | null; "blockRefMode"?: number | null; "blockRefTextLeft"?: string | null; "blockRefTextRight"?: string | null; "fileAnnotationRefMode"?: number | null; "headingNumber"?: boolean | null; "imageWatermarkDesc"?: string | null; "imageWatermarkStr"?: string | null; "includeRelatedDocs"?: boolean | null; "includeSubDocs"?: boolean | null; "inlineMemo"?: boolean | null; "markdownYFM"?: boolean | null; "pandocBin"?: string | null; "pandocParams"?: string | null; "paragraphBeginningSpace"?: boolean | null; "pdfFooter"?: string | null; "pdfWatermarkDesc"?: string | null; "pdfWatermarkStr"?: string | null; "removeAssetsID"?: boolean | null; "tagCloseMarker"?: string | null; "tagOpenMarker"?: string | null; };
 
-export type SettingFileTree = { "allowCreateDeeper": boolean; "alwaysSelectOpenedFile": boolean; "boxDocEnabled": boolean | null; "closeTabOnDoubleClick": boolean; "closeTabsOnStart": boolean; "closeWindowOnLastTabClosed": boolean | null; "createDocAtTop": boolean | null; "docCreateSaveBox": string; "docCreateSavePath": string; "docCreateTemplatePath": string; "docIconClickMode": number; "docTreeBatchSize": number | null; "largeFileWarningSize": number; "maxListCount": number; "maxOpenTabCount": number; "noSplitScreenWhenOpenTab": boolean; "openFilesUseCurrentTab": boolean; "parentDocTitleClickMode": number; "recentDocsMaxListCount": number; "recentDocsSort": string; "refCreateSaveBox": string; "refCreateSavePath": string; "removeDocWithoutConfirm": boolean; "restoreDocPosition": boolean | null; "shorthandSaveBox": string; "shorthandSavePath": string; "sort": number; "tabStartupMode": number | null; "useSVGDefaultIcon": boolean | null; "useSingleLineSave": boolean; };
+export type SettingFileTree = { "allowCreateDeeper": boolean; "alwaysSelectOpenedFile": boolean; "boxDocEnabled": boolean | null; "closeTabOnDoubleClick": boolean; "closeTabsOnStart": boolean; "closeWindowOnLastTabClosed": boolean | null; "createDocAtTop": boolean | null; "docCreateSaveBox": string; "docCreateSavePath": string; "docCreateTemplatePath": string; "docIconClickMode": number; "docTreeBatchSize": number | null; "largeFileWarningSize": number; "maxListCount": number; "maxOpenTabCount": number; "noSplitScreenWhenOpenTab": boolean; "openFilesUseCurrentTab": boolean; "parentDocTitleClickMode": number; "recentDocsMaxListCount": number; "recentDocsSort": string; "refCreateSaveBox": string; "refCreateSavePath": string; "removeDocWithoutConfirm": boolean; "restoreDocPosition": boolean | null; "shorthandSaveBox": string; "shorthandSavePath": string; "showLockedNotebooks": boolean | null; "sort": number; "tabStartupMode": number | null; "useSVGDefaultIcon": boolean | null; "useSingleLineSave": boolean; };
 
-export type SettingFileTreeInput = { "allowCreateDeeper"?: boolean | null; "alwaysSelectOpenedFile"?: boolean | null; "boxDocEnabled"?: boolean | null; "closeTabOnDoubleClick"?: boolean | null; "closeTabsOnStart"?: boolean | null; "closeWindowOnLastTabClosed"?: boolean | null; "createDocAtTop"?: boolean | null; "docCreateSaveBox"?: string | null; "docCreateSavePath"?: string | null; "docCreateTemplatePath"?: string | null; "docIconClickMode"?: number | null; "docTreeBatchSize"?: number | null; "largeFileWarningSize"?: number | null; "maxListCount"?: number | null; "maxOpenTabCount"?: number | null; "noSplitScreenWhenOpenTab"?: boolean | null; "openFilesUseCurrentTab"?: boolean | null; "parentDocTitleClickMode"?: number | null; "recentDocsMaxListCount"?: number | null; "recentDocsSort"?: string | null; "refCreateSaveBox"?: string | null; "refCreateSavePath"?: string | null; "removeDocWithoutConfirm"?: boolean | null; "restoreDocPosition"?: boolean | null; "shorthandSaveBox"?: string | null; "shorthandSavePath"?: string | null; "sort"?: number | null; "tabStartupMode"?: number | null; "useSVGDefaultIcon"?: boolean | null; "useSingleLineSave"?: boolean | null; };
+export type SettingFileTreeInput = { "allowCreateDeeper"?: boolean | null; "alwaysSelectOpenedFile"?: boolean | null; "boxDocEnabled"?: boolean | null; "closeTabOnDoubleClick"?: boolean | null; "closeTabsOnStart"?: boolean | null; "closeWindowOnLastTabClosed"?: boolean | null; "createDocAtTop"?: boolean | null; "docCreateSaveBox"?: string | null; "docCreateSavePath"?: string | null; "docCreateTemplatePath"?: string | null; "docIconClickMode"?: number | null; "docTreeBatchSize"?: number | null; "largeFileWarningSize"?: number | null; "maxListCount"?: number | null; "maxOpenTabCount"?: number | null; "noSplitScreenWhenOpenTab"?: boolean | null; "openFilesUseCurrentTab"?: boolean | null; "parentDocTitleClickMode"?: number | null; "recentDocsMaxListCount"?: number | null; "recentDocsSort"?: string | null; "refCreateSaveBox"?: string | null; "refCreateSavePath"?: string | null; "removeDocWithoutConfirm"?: boolean | null; "restoreDocPosition"?: boolean | null; "shorthandSaveBox"?: string | null; "shorthandSavePath"?: string | null; "showLockedNotebooks"?: boolean | null; "sort"?: number | null; "tabStartupMode"?: number | null; "useSVGDefaultIcon"?: boolean | null; "useSingleLineSave"?: boolean | null; };
 
-export type SettingFlashcard = { "blockquote": boolean; "callout": boolean; "deck": boolean; "heading": boolean; "list": boolean; "mark": boolean; "maximumInterval": number; "newCardLimit": number; "requestRetention": number; "reviewCardLimit": number; "reviewMode": number; "superBlock": boolean; "weights": string; };
+export type SettingFlashcard = { "ankiConnectEnabled": boolean; "ankiConnectLocalWithoutKey": boolean; "ankiConnectNotebook": string; "blockquote": boolean; "callout": boolean; "deck": boolean; "heading": boolean; "list": boolean; "mark": boolean; "maximumInterval": number; "newCardLimit": number; "openMode": number; "preferredReviewSetID": string; "requestRetention": number; "reviewCardLimit": number; "reviewMode": number; "showOtherImageMasks": boolean; "superBlock": boolean; "weights": string; };
 
-export type SettingFlashcardInput = { "blockquote"?: boolean | null; "callout"?: boolean | null; "deck"?: boolean | null; "heading"?: boolean | null; "list"?: boolean | null; "mark"?: boolean | null; "maximumInterval"?: number | null; "newCardLimit"?: number | null; "requestRetention"?: number | null; "reviewCardLimit"?: number | null; "reviewMode"?: number | null; "superBlock"?: boolean | null; "weights"?: string | null; };
+export type SettingFlashcardInput = { "ankiConnectEnabled"?: boolean | null; "ankiConnectLocalWithoutKey"?: boolean | null; "ankiConnectNotebook"?: string | null; "blockquote"?: boolean | null; "callout"?: boolean | null; "deck"?: boolean | null; "heading"?: boolean | null; "list"?: boolean | null; "mark"?: boolean | null; "maximumInterval"?: number | null; "newCardLimit"?: number | null; "openMode"?: number | null; "preferredReviewSetID"?: string | null; "requestRetention"?: number | null; "reviewCardLimit"?: number | null; "reviewMode"?: number | null; "showOtherImageMasks"?: boolean | null; "superBlock"?: boolean | null; "weights"?: string | null; };
 
 export type SettingGetSectionRequestInput = { "namespace": string; };
 
@@ -2360,9 +2746,9 @@ export type SettingMarkdown = { "blockFullWidthTaskList": boolean | null; "codeB
 
 export type SettingMarkdownInput = { "blockFullWidthTaskList"?: boolean | null; "codeBlockMiddleDot"?: boolean | null; "inlineAsterisk"?: boolean | null; "inlineFullWidthStrikethrough"?: boolean | null; "inlineMark"?: boolean | null; "inlineMath"?: boolean | null; "inlineStrikethrough"?: boolean | null; "inlineSub"?: boolean | null; "inlineSup"?: boolean | null; "inlineTag"?: boolean | null; "inlineUnderscore"?: boolean | null; };
 
-export type SettingMemory = { "enabled": boolean; "modelId": string; "reasoningEffort": string; };
+export type SettingMemory = { "builtinDefault": SettingBuiltinAIDefault | null; "enabled": boolean; "modelId": string; "reasoningEffort": string; };
 
-export type SettingMemoryInput = { "enabled"?: boolean | null; "modelId"?: string | null; "reasoningEffort"?: string | null; };
+export type SettingMemoryInput = { "builtinDefault"?: SettingBuiltinAIDefaultInput | null; "enabled"?: boolean | null; "modelId"?: string | null; "reasoningEffort"?: string | null; };
 
 export type SettingMobileBars = { "autoHide": boolean | null; "sidebarButtons": boolean | null; "sidebarSwipe": boolean | null; };
 
@@ -2620,6 +3006,8 @@ export type SystemOIDCClaimRuleInput = { "claim"?: string | null; "operator"?: s
 
 export type SystemOIDCCompletedData = { "status": "completed"; "to": string; };
 
+export type SystemOIDCDesktopPollRequestInput = { "handoffToken"?: string | null; "pollToken"?: string | null; };
+
 export type SystemOIDCMobileData = (SystemOIDCMobileValidationData & { "to"?: never; }) | (SystemOIDCMobileRedirectData & { "validation"?: never; });
 
 export type SystemOIDCMobileRedirectData = { "to": string; };
@@ -2642,7 +3030,7 @@ export type SystemOIDCStartRequestInput = { "flow"?: string | null; "rememberMe"
 
 export type SystemOIDCValidatePollData = { "status": "pending" | "completed"; };
 
-export type SystemOnboarding = { "dismissed": boolean; "documentID": string; "newUser": boolean; "notebookID": string; "state": string; };
+export type SystemOnboarding = { "chooseAppearance"?: boolean; "dismissed": boolean; "documentID": string; "newUser": boolean; "notebookID": string; "state": string; };
 
 export type SystemPathData = { "path": string; };
 
@@ -3009,7 +3397,8 @@ export interface APIGETRoutes {
     };
     /**
      * 无需登录，仅返回已启用的单张壁纸，不接受文件路径或笔记本参数。
-     * 成功返回 image/jpeg 且禁止缓存；未启用、文件缺失或不可读时返回无正文的 404，认证页保留默认背景。
+     * 浏览器中仅允许同源页面读取或嵌入壁纸。成功返回 image/jpeg 且禁止缓存。
+     * 未启用、文件缺失或不可读时返回无正文的 404，认证页保留默认背景。
      */
     "/api/system/getLockScreenWallpaper": {
         request: EmptyRequestInput;
@@ -3181,7 +3570,7 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin","writable"];
         output: "sse";
         additionalErrorStatuses: [409];
-        sse: { events: { "browser_capability_call": AISSEBrowserCapabilityCall; "confirm": AISSEConfirm; "content": AISSEToken; "done": AISSETurn; "error": AISSEAgentError; "interrupted": AISSEMessage; "permission": AIPermissionData; "question": AISSEQuestion; "reasoning": AISSEToken; "retry": AISSERetry; "snapshot": AISSESnapshot; "thinking": AISSEThinking; "tool_call": AISSEToolCall; "tool_result": AISSEToolResult; "turn": AISSETurn; "usage": AISSEUsage; }; };
+        sse: { events: { "browser_capability_call": AISSEBrowserCapabilityCall; "builtin_request": AISSEBuiltinRequest; "confirm": AISSEConfirm; "content": AISSEToken; "done": AISSETurn; "error": AISSEAgentError; "interrupted": AISSEMessage; "permission": AIPermissionData; "question": AISSEQuestion; "reasoning": AISSEToken; "retry": AISSERetry; "snapshot": AISSESnapshot; "thinking": AISSEThinking; "tool_call": AISSEToolCall; "tool_result": AISSEToolResult; "turn": AISSETurn; "usage": AISSEUsage; }; };
     };
     "/api/ai/agent/confirm": {
         request: AIConfirmRequestInput;
@@ -3362,14 +3751,134 @@ export interface APIPOSTRoutes {
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated","admin"];
     };
-    "/api/ai/chatGPT": {
+    /**
+     * 确认当前账号、工作空间和思考级别的自动记忆范围。仅保存授权，不发送对话或记忆。
+     */
+    "/api/ai/builtin/authorizeMemory": {
+        request: AIBuiltinAutomationRequestInput;
+        response: { "code": 0; "data": null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 确认当前账号、工作空间和思考级别的自动图片识别范围。仅授权，不读取图片或发起模型请求。
+     */
+    "/api/ai/builtin/authorizeOCR": {
+        request: AIBuiltinAutomationRequestInput;
+        response: { "code": 0; "data": null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 取消当前账号按 ID 或稳定键指定的一次调用。原键重放读取同一终态。
+     */
+    "/api/ai/builtin/cancelRequest": {
+        request: AIBuiltinLookupRequestInput;
+        response: { "code": 0; "data": AIBuiltinRequest; "msg": string; } | { "code": -1; "data": ({ "closeTimeout": number; } & { "billingState"?: never; "cashChargedUnits"?: never; "chargedUnits"?: never; "debtIncurredUnits"?: never; "generationState"?: never; "giftChargedUnits"?: never; "reason"?: never; "requestId"?: never; "requestKey"?: never; "retryAfterSeconds"?: never; "settlementReason"?: never; "terminal"?: never; "totalTokens"?: never; }) | null | (AIBuiltinRequest & { "closeTimeout"?: never; }); "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 读取当前链滴账号状态。未开通视为 0；仅正常账号返回模型目录、价目、充值渠道与余额。金额单位为人民币 10⁻⁸ 元的十进制整数字符串。
+     */
+    "/api/ai/builtin/getAccount": {
+        request: EmptyRequestInput;
+        response: { "code": 0; "data": AIBuiltinAccount; "msg": string; } | { "code": -1; "data": ({ "closeTimeout": number; } & { "accountStatus"?: never; "availableUnits"?: never; "cashAvailableUnits"?: never; "channels"?: never; "contractVersion"?: never; "debtUnits"?: never; "giftAvailableUnits"?: never; "hasAIHistory"?: never; "hasPaidAIRecharge"?: never; "limits"?: never; "models"?: never; "priceVersion"?: never; "prices"?: never; "reason"?: never; "retryAfterSeconds"?: never; "serviceState"?: never; "statusVersion"?: never; }) | null | (AIBuiltinAccount & { "closeTimeout"?: never; }); "msg": string; };
+        body: "none";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 读取当前账号的充值原单。渠道实付按主币单位返回，入账后余额保存原入账时点。
+     */
+    "/api/ai/builtin/getRecharge": {
+        request: AIBuiltinRechargeRequestInput;
+        response: { "code": 0; "data": AIBuiltinRecharge; "msg": string; } | { "code": -1; "data": ({ "closeTimeout": number; } & { "alipayPayDeadlineAt"?: never; "availableAfterCreditUnits"?: never; "createdAt"?: never; "creditedUnits"?: never; "debtRepaidAtCreditUnits"?: never; "id"?: never; "orderAmountFen"?: never; "orderState"?: never; "paidAmount"?: never; "paidAt"?: never; "paidCurrency"?: never; "paymentChannel"?: never; "reason"?: never; "retryAfterSeconds"?: never; "transactionId"?: never; }) | null | (AIBuiltinRecharge & { "closeTimeout"?: never; }); "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 按请求 ID 或稳定键读取当前账号的单次调用状态。尚待结算的消费与未知用量返回 null。
+     */
+    "/api/ai/builtin/getRequest": {
+        request: AIBuiltinLookupRequestInput;
+        response: { "code": 0; "data": AIBuiltinRequest; "msg": string; } | { "code": -1; "data": ({ "closeTimeout": number; } & { "billingState"?: never; "cashChargedUnits"?: never; "chargedUnits"?: never; "debtIncurredUnits"?: never; "generationState"?: never; "giftChargedUnits"?: never; "reason"?: never; "requestId"?: never; "requestKey"?: never; "retryAfterSeconds"?: never; "settlementReason"?: never; "terminal"?: never; "totalTokens"?: never; }) | null | (AIBuiltinRequest & { "closeTimeout"?: never; }); "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 读取北京时间内的已结算日用量。range 缺省为 month；custom 包含首尾日期。全部用量未知时 totalTokens 为 null。
+     */
+    "/api/ai/builtin/getUsage": {
+        request: AIBuiltinUsageRequestInput;
+        response: { "code": 0; "data": AIBuiltinUsage; "msg": string; } | { "code": -1; "data": ({ "closeTimeout": number; } & { "asOf"?: never; "availableUnits"?: never; "daily"?: never; "lifetimeChargedUnits"?: never; "models"?: never; "period"?: never; "reason"?: never; "retryAfterSeconds"?: never; "timeZone"?: never; }) | null | (AIBuiltinUsage & { "closeTimeout"?: never; }); "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 按创建时间倒序读取当前账号的赠额账单，limit 默认为 20，最多 50。
+     */
+    "/api/ai/builtin/listGrantBills": {
+        request: AIBuiltinPageRequestInput;
+        response: { "code": 0; "data": AIBuiltinGrantBills; "msg": string; } | { "code": -1; "data": ({ "closeTimeout": number; } & { "items"?: never; "nextCursor"?: never; "reason"?: never; "retryAfterSeconds"?: never; }) | null | (AIBuiltinGrantBills & { "closeTimeout"?: never; }); "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 按创建时间倒序读取当前账号已到账的充值账单，limit 默认为 20，最多 50。nextCursor 为 null 表示最后一页。
+     */
+    "/api/ai/builtin/listRechargeBills": {
+        request: AIBuiltinPageRequestInput;
+        response: { "code": 0; "data": AIBuiltinRechargeBills; "msg": string; } | { "code": -1; "data": ({ "closeTimeout": number; } & { "items"?: never; "nextCursor"?: never; "reason"?: never; "retryAfterSeconds"?: never; }) | null | (AIBuiltinRechargeBills & { "closeTimeout"?: never; }); "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 原生 iOS 取当前链滴账号的苹果消耗包原单和 appAccountToken。同一 requestKey 与同一商品返回原单。
+     */
+    "/api/ai/builtin/prepareAppStoreRecharge": {
+        request: AIBuiltinAppStoreRequestInput;
+        response: { "code": 0; "data": AIBuiltinAppStoreOrder; "msg": string; } | { "code": -1; "data": ({ "closeTimeout": number; } & { "appAccountToken"?: never; "id"?: never; "orderAmountFen"?: never; "productId"?: never; "reason"?: never; "retryAfterSeconds"?: never; }) | null | (AIBuiltinAppStoreOrder & { "closeTimeout"?: never; }); "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 测试内置模型时直接发送固定测试语句。
+     */
+    "/api/ai/builtin/stream": {
+        request: AIBuiltinStreamRequestInput;
+        response: string | { "code": -1; "data": ({ "closeTimeout": number; } & { "availableUnits"?: never; "reason"?: never; "retryAfterSeconds"?: never; }) | null | (AIBuiltinStreamFailure & { "closeTimeout"?: never; }); "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+        output: "sse";
+        sse: { events: { "accepted": AIBuiltinAccepted; "billing": AIBuiltinBilling; "content": AIBuiltinDelta; "error": AIBuiltinStreamError; "output_done": AIBuiltinOutputDone; "reasoning": AIBuiltinDelta; "tool_call_delta": AIBuiltinToolDelta; }; };
+    };
+    /**
+     * 使用已配置的编辑模型处理文本。明确选择内置模型时需要提交对应的材料授权快照和请求键。
+     */
+    "/api/ai/chat": {
         request: AIMessageRequestInput;
         response: { "code": 0; "data": string; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
         body: "json";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated","admin"];
     };
-    "/api/ai/chatGPTWithAction": {
+    /**
+     * 使用已配置的编辑模型处理指定内容块和操作。省略 background 或传 false 时，
+     * 进度遮罩在所有前台 AI 请求结束后关闭。传 true 时不显示全局进度和提示，取材范围和响应格式一致。
+     * 明确选择内置模型时需要提交对应的材料授权快照和请求键。
+     */
+    "/api/ai/chatWithAction": {
         request: AIActionRequestInput;
         response: { "code": 0; "data": string; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
         body: "json";
@@ -3457,6 +3966,7 @@ export interface APIPOSTRoutes {
      * modelId 可覆盖智能编辑的模型，必须是已启用模型的 ID；省略、null 或空字符串沿用设置。
      * reasoningEffort 省略或为 null 时沿用设置，空字符串使用模型默认值。覆盖仅作用于本次请求。
      * 可选档位为 none、low、medium、high、xhigh、max，实际支持范围由供应商和模型决定。
+     * 显式选择思源内置模型时，提供 builtinRequestKey 后可直接发送。
      */
     "/api/ai/editor/chat": {
         request: AIEditorChatRequestInput;
@@ -3656,9 +4166,10 @@ export interface APIPOSTRoutes {
      * 请求上限为两分钟，提供商配置的更短超时仍生效；模型不支持图片时返回错误，不降级为纯文本请求。
      * 成功将完整文本（含换行和空白，图片无文字时可为空）保存到现有 OCR 存储并更新索引。
      * 失败、取消、拒绝或截断时保留已有文本；不返回虚构的坐标和置信度。
+     * 保留原 OCR 请求。按量计费 OCR 需要当前图片预览的授权快照和稳定请求键。
      */
     "/api/ai/ocr": {
-        request: AssetPathRequestInput;
+        request: AIOCRAssetRequestInput;
         response: { "code": 0; "data": AssetTextData; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
         body: "json";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
@@ -3699,6 +4210,7 @@ export interface APIPOSTRoutes {
     };
     /**
      * 按提供商协议验证实际生成能力，模型清单命中本身不代表测试通过。
+     * 明确选择内置模型并提交检测快照时，使用原键发送固定的极简提示词，等待该笔结算。
      * gemini-interactions 使用原生端点、store=false 和有限输出预算，必须收到已校验的流式终止事件。
      * 测试允许无上游错误且不含工具调用的 incomplete 响应，避免思考耗尽测试预算导致误判；正常生成仍报错。
      */
@@ -3806,6 +4318,9 @@ export interface APIPOSTRoutes {
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated"];
     };
+    /**
+     * 只向发布读者列出其有权访问的区块引用的图片。
+     */
     "/api/asset/getDocImageAssets": {
         request: AssetDocumentRequestInput;
         response: { "code": 0; "data": Array<string> | null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
@@ -3936,9 +4451,10 @@ export interface APIPOSTRoutes {
      * 始终使用当前设备选择的提供商，内核可在无界面的环境中识别。
      * ai 使用设备保存的 aiModelId，返回原样文本和空 ocrJSON，不虚构坐标；本地提供商保持 TSV 数据。
      * 不自动回退到另一提供商；取消、模型或推理错误不覆盖已有文本，加密笔记本不参与 OCR。
+     * localOnly 为 true 时仅使用当前配置的本地提供商，配置为 AI 时返回错误。
      */
     "/api/asset/ocr": {
-        request: AssetPathRequestInput;
+        request: AssetOCRRequestInput;
         response: { "code": 0; "data": AssetOCRData; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
         body: "json";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
@@ -4487,6 +5003,7 @@ export interface APIPOSTRoutes {
      * deferHTTPTemplates 默认 false；true 时不执行联网模板，返回 pendingHTTPTemplates 字段 ID 供首屏显示加载状态。
      * 同库模板一并延后；仅排序依赖模板时先返回条目，完成查询后确定顺序。
      * 筛选、分组、统计、日历和嵌套视图依赖模板时仅返回结构，完成查询后重新请求最终结果。
+     * 发布读者未指定 blockID 时，数据库至少有一个可发现且有权访问的数据库块。统计仅使用读者有权访问的行和关联值。
      */
     "/api/av/renderAttributeView": {
         request: RenderAttributeViewRequestInput;
@@ -5002,6 +5519,10 @@ export interface APIPOSTRoutes {
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated"];
     };
+    /**
+     * 发布只读会话只返回有权读取的子块。标签、分页和 hasChildren 均按发布权限计算；
+     * 请求不可访问的父块时返回空列表。
+     */
     "/api/block/getBlockBreadcrumbChildren": {
         request: BlockBreadcrumbChildrenRequestInput;
         response: { "code": 0; "data": BlockBreadcrumbChildren | null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
@@ -5811,6 +6332,9 @@ export interface APIPOSTRoutes {
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated","admin","writable"];
     };
+    /**
+     * 对发布读者禁止读取原始 .sy 文件，文档内容可通过发布文档接口查看。
+     */
     "/api/file/getFile": {
         request: FilePathRequestInput;
         response: Blob | { "code": -1 | -3 | 403 | 404 | 409 | 500 | 503; "data": { "closeTimeout": number; } | null; "msg": string; };
@@ -6012,6 +6536,7 @@ export interface APIPOSTRoutes {
     };
     /**
      * 发布只读会话请求禁止发布的文档时按文档不存在处理。虚拟引用标记只使用当前会话可解析的引用。
+     * 文档信息仅包含当前发布读者可发现且有权访问的数据库。
      */
     "/api/filetree/getDoc": {
         request: FileTreeGetDocRequestInput;
@@ -6022,13 +6547,14 @@ export interface APIPOSTRoutes {
     };
     /**
      * 旧模板保持既有渲染及回退；对应的新目标对象生效时返回 structuredTemplateRequired，不读取历史路径。
+     * 仅管理员可读取文档新建的保存位置和正文模板路径。
      */
     "/api/filetree/getDocCreateSavePath": {
         request: FileTreeNotebookRequestInput;
         response: { "code": 0; "data": FileTreeCreateSavePathResult; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null | FileTreeCreateSavePathResult; "msg": string; };
         body: "json";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
-        authorization?: readonly ["authenticated"];
+        authorization?: readonly ["authenticated","admin"];
     };
     /**
      * 返回指定用途的有效目标及正文模板，不渲染模板、不猜测上下文或日期。
@@ -6125,19 +6651,25 @@ export interface APIPOSTRoutes {
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated","admin","writable"];
     };
+    /**
+     * 仅向管理员返回引用新建的保存位置。
+     */
     "/api/filetree/getRefCreateSavePath": {
         request: FileTreeNotebookRequestInput;
         response: { "code": 0; "data": FileTreeSavePathResult; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null | FileTreeSavePathResult; "msg": string; };
         body: "json";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
-        authorization?: readonly ["authenticated"];
+        authorization?: readonly ["authenticated","admin"];
     };
+    /**
+     * 仅向管理员返回速记的保存位置。
+     */
     "/api/filetree/getShorthandSavePath": {
         request: FileTreeNotebookRequestInput;
         response: { "code": 0; "data": FileTreeSavePathData; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
         body: "json";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
-        authorization?: readonly ["authenticated"];
+        authorization?: readonly ["authenticated","admin"];
     };
     "/api/filetree/heading2Doc": {
         request: FileTreeHeadingDocRequestInput;
@@ -6163,6 +6695,7 @@ export interface APIPOSTRoutes {
     /**
      * 按可见直接子文档的当前排序读取范围；parentID 为空表示笔记本根级，其他值必须属于指定笔记本。
      * offset 为非负整数，limit 为 1..10240 的整数，省略时采用 docTreeBatchSize。返回 offset 不超过 total。
+     * 发布读者的 revision 只反映所请求目录的可见顺序。
      * revision 是不透明的目录顺序版本。传入旧版本时返回 stale=true 和空 files，客户端须替换该目录状态后重试。
      * 隐藏、发布不可见及笔记本文档不计入 total；响应保留加密笔记本租约。旧 listDocsByPath 的上限语义不变。
      * files 可附带标题格式 titleFormat 和语义源版本 titleRevision；索引未就绪时省略，name 始终为纯文本摘要。
@@ -6187,6 +6720,7 @@ export interface APIPOSTRoutes {
     /**
      * 返回目标在各级可见兄弟列表中的位置和版本，steps 按根级到目标排列，无需先读取所有前置范围。
      * 任一祖先隐藏、发布不可见或目标不属于指定笔记本时返回错误，不泄露不可访问的数量和位置。
+     * 发布读者的各级版本使用与 listDocTreeRange 相同的可见顺序。
      */
     "/api/filetree/locateDocTreeItem": {
         request: FileTreeLocateRequestInput;
@@ -6353,6 +6887,523 @@ export interface APIPOSTRoutes {
         request: FileTreePathsRequestInput;
         response: { "code": 0; "data": null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
         body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/activateMigration": {
+        request: FlashcardV2ActivateFlashcardMigrationRequestInput;
+        response: { "code": 0; "data": FlashcardV2LegacyActivationResult; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    "/api/flashcard/ankiConnect": {
+        request: AnkiConnectRequestInput;
+        response: AnkiConnectResponse | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["public"];
+        output: "directJSON";
+    };
+    /**
+     * 更改单个文本块的标记复习方式。individual 逐个练习，together 一起揭晓。
+     * 省略 confirmation 可预览保留（含恢复）、新建、停用的卡片数；提交须使用同次预览的确认值和 updatedAt。
+     * 停用卡片保留历史与排期，标记身份匹配时可恢复。仅支持打开的普通笔记本。
+     */
+    "/api/flashcard/changeMarkReview": {
+        request: FlashcardMarkReviewRequestInput;
+        response: { "code": 0; "data": FlashcardMarkReviewResult; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     * 图片遮挡组可用 visibleRegion 指定复习区域，归一化矩形须位于原图内并覆盖本组的每个遮挡，省略时显示整张图。
+     * 图片遮挡组可用 stepOrder 按顺序揭晓，须包含本组的所有遮挡且至少有两步；生成同一张卡，最后统一评分。
+     */
+    "/api/flashcard/createAdvancedSource": {
+        request: FlashcardV2AdvancedSourceRequestInput;
+        response: { "code": 0; "data": FlashcardV2AdvancedSourceResult; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/createBasicSource": {
+        request: FlashcardV2BasicSourceRequestInput;
+        response: { "code": 0; "data": FlashcardV2BasicSourceResult; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * toggles or creates quick flashcards. When available, markedBlockIDs lists the requested
+     * blocks with an active flashcard source after the operation, including any active sources outside the quick toggle.
+     */
+    "/api/flashcard/createQuickSources": {
+        request: CreateQuickFlashcardSourcesRequestInput;
+        response: { "code": 0; "data": QuickFlashcardSourcesData; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/deleteInvalidSources": {
+        request: FlashcardV2DeleteInvalidSourcesRequestInput;
+        response: { "code": 0; "data": FlashcardV2DeleteInvalidSourcesResult; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/deleteReviewSet": {
+        request: FlashcardV2DeleteFlashcardReviewSetRequestInput;
+        response: { "code": 0; "data": FlashcardV2EntityMutationResult; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 使用预览令牌原子删除标签和分配关系。内置标签、有子标签、被动态卡包引用或预览过期时拒绝删除。
+     * 使用相同操作 ID 和参数可安全重试。
+     */
+    "/api/flashcard/deleteTag": {
+        request: FlashcardV2DeleteTagRequestInput;
+        response: { "code": 0; "data": null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/finishSession": {
+        request: FlashcardV2FinishSessionRequestInput;
+        response: { "code": 0; "data": FlashcardV2StudySession; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/getCardHistory": {
+        request: FlashcardV2GetFlashcardHistoryRequestInput;
+        response: { "code": 0; "data": FlashcardV2HistoryData; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/getEntity": {
+        request: FlashcardV2GetFlashcardEntityRequestInput;
+        response: { "code": 0; "data": FlashcardV2EntityData; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 在启动加载结束后返回当前迁移状态；失败返回 code=-1 和空 data。
+     * GetFlashcardMigrationStatus waits for any startup flashcard load before returning the migration state.
+     */
+    "/api/flashcard/getMigrationStatus": {
+        request: EmptyRequestInput;
+        response: { "code": 0; "data": FlashcardV2LegacyMigrationStatus; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "none";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 读取同一源修订及引用的普通块快照，不写正文、不创建卡片、不主动迁移旧数据。
+     * 仅支持内置有序卡源；关闭、加密、缺失或读取期间变化的来源被拒绝。返回内容指纹供初次排序提交前检查。
+     * DOMs 仅供离线提取文本摘要，不应直接挂载或执行。读取会打开既有卡片存储，失败 code=-1。
+     */
+    "/api/flashcard/getOrderedSourceDetails": {
+        request: FlashcardV2OrderedSourceDetailsRequestInput;
+        response: { "code": 0; "data": FlashcardV2OrderedSourceDetails; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     * GetFlashcardRenderModel returns a card's rendering data. Request includeRatingIntervals to include localized
+     * estimates for normal review ratings when the scheduler state is available. This does not submit a review.
+     */
+    "/api/flashcard/getRenderModel": {
+        request: FlashcardV2GetFlashcardRenderModelRequestInput;
+        response: { "code": 0; "data": FlashcardV2CardRenderModel; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/getSessionQueue": {
+        request: FlashcardV2GetFlashcardSessionQueueRequestInput;
+        response: { "code": 0; "data": FlashcardV2QueueData; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 等待启动加载后返回输入中拥有有效闪卡的普通块 ID，忽略缺失和加密块。
+     * GetFlashcardSourceBlockIDs waits for startup loading and returns IDs with active flashcards in ordinary notebooks.
+     * Missing blocks and encrypted notebooks are excluded. The operation does not open storage or change cards.
+     */
+    "/api/flashcard/getSourceBlockIDs": {
+        request: FlashcardSourceBlockIDsRequestInput;
+        response: { "code": 0; "data": Array<string> | null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/getSourceHistory": {
+        request: FlashcardV2SourceHistoryRequestInput;
+        response: { "code": 0; "data": (FlashcardV2SourceHistoryList & { "documents"?: never; "modes"?: never; "references"?: never; "revision"?: never; }) | (FlashcardV2SourceHistoryVersion & { "versions"?: never; }); "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 统计指定范围的卡片与复习历史。dashboard=true 时返回仪表板数据，分布仅统计已复习的有效卡片。
+     * activeOnly 将卡片和历史限定为当前有效卡片；省略时保留原范围。created 按制卡时间和请求粒度汇总，ratingsByStage 按评分前的状态和排期间隔分组。
+     * 仪表板的近日趋势最多回溯 42 个历月，按间隔的留存仅统计有复习前状态的正常评分，原有历史汇总仍使用请求范围。
+     */
+    "/api/flashcard/getStatistics": {
+        request: FlashcardV2StatisticsRequestInput;
+        response: { "code": 0; "data": FlashcardV2StatisticsResult; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/getStudyPolicy": {
+        request: FlashcardV2GetFlashcardStudyPolicyRequestInput;
+        response: { "code": 0; "data": FlashcardV2EntityData; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/importAnkiPackage": {
+        request: FlashcardV2AnkiUploadRequestInput;
+        response: { "code": 0; "data": FlashcardV2AnkiImportReport; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "multipart";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/inspectInvalidSources": {
+        request: EmptyRequestInput;
+        response: { "code": 0; "data": FlashcardV2InvalidSourcesReport; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "none";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/listConflicts": {
+        request: FlashcardV2ListFlashcardConflictsRequestInput;
+        response: { "code": 0; "data": Array<FlashcardV2EntityConflictGroup> | null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/listEntities": {
+        request: FlashcardV2ListFlashcardEntitiesRequestInput;
+        response: { "code": 0; "data": FlashcardV2EntityPage; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/manageCards": {
+        request: FlashcardV2CardManagementRequestInput;
+        response: { "code": 0; "data": FlashcardV2CardManagementResult; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/manageSourceLifecycle": {
+        request: FlashcardV2SourceLifecycleRequestInput;
+        response: { "code": 0; "data": FlashcardV2SourceLifecycleResult; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/mutateEntities": {
+        request: FlashcardV2MutateFlashcardEntitiesRequestInput;
+        response: { "code": 0; "data": FlashcardV2EntityMutationResult; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 只读构造内置静态题型模型及普通块快照，不打开闪卡存储或迁移旧数据。
+     * 来源必须存在于开放的非加密笔记本；不支持动态干扰项和插件，最多 1000 个块和变体。
+     * 图片遮挡组的 visibleRegion 与创建接口使用相同的复习区域校验。
+     * 模型 ID 仅供草稿渲染，未保存卡片、排期、历史或会话；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/previewAdvancedSource": {
+        request: FlashcardV2AdvancedPreviewRequestInput;
+        response: { "code": 0; "data": FlashcardV2AdvancedPreviewData; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/previewAnkiPackage": {
+        request: FlashcardV2AnkiUploadRequestInput;
+        response: { "code": 0; "data": FlashcardV2AnkiPackagePreview; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "multipart";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/previewMigration": {
+        request: EmptyRequestInput;
+        response: { "code": 0; "data": FlashcardV2LegacyFlashcardMigrationPreview; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "none";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     * 合并动态成员、纳入和排除后，按 queryCards 的同一规则排序再分页。
+     * orderedCardIDs 与卡包成员和查询条件取交集，再按相同规则排序和分页。
+     */
+    "/api/flashcard/previewReviewSet": {
+        request: FlashcardV2PreviewFlashcardReviewSetRequestInput;
+        response: { "code": 0; "data": FlashcardV2ReviewSetCardPage; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 返回卡片和卡源的直接分配数、子标签数、引用该标签的动态卡包以及内置标签保护状态。
+     */
+    "/api/flashcard/previewTagDeletion": {
+        request: FlashcardV2PreviewTagDeletionRequestInput;
+        response: { "code": 0; "data": FlashcardV2TagDeletionPreview; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 可按到期、复习次数、间隔、难度、稳定度、创建时间或有效优先级排序，同值按卡片 ID 排序。
+     * 按卡源分组时不使用按列排序。includeTotal 为 true 时返回分页前匹配的卡片总数。
+     * orderedCardIDs 限制查询范围，未指定列排序或分组时按该列表的相对顺序分页。
+     * primaryBlockID 匹配主来源块；blockID 匹配任一引用块。includeConflicts 为 true 时，每张卡片返回 hasUnresolvedConflict。
+     */
+    "/api/flashcard/queryCards": {
+        request: QueryFlashcardsRequestInput;
+        response: { "code": 0; "data": QueryFlashcardsData; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/reconcileSource": {
+        request: FlashcardV2ReconcileFlashcardSourceRequestInput;
+        response: { "code": 0; "data": FlashcardV2ReconcileResult; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 仅接受内置有序卡源的完整 StepID 排列，保留主引用、步骤身份和卡片状态。
+     * 卡源及现存卡片的顺序数据在单一批次更新，不增删卡片、不改变排期和历史；不激活旧数据迁移。
+     * 需当前修订、内容指纹与稳定操作 ID；初次执行前检查正文快照变化，并非跨文件系统原子 CAS。
+     * 已成功的原操作可在当前权限仍允许时重放，同操作 ID 的不同顺序、修订或时间被拒绝。
+     * 来源必须可访问；关闭及加密笔记本被拒绝。失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/reorderAdvancedSource": {
+        request: FlashcardV2ReorderAdvancedSourceRequestInput;
+        response: { "code": 0; "data": FlashcardV2ReorderAdvancedSourceResult; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/resolveConflict": {
+        request: FlashcardV2ConflictResolutionRequestInput;
+        response: { "code": 0; "data": FlashcardV2EntityRevision; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/restoreSourceHistory": {
+        request: FlashcardV2RestoreSourceHistoryRequestInput;
+        response: { "code": 0; "data": FlashcardV2EntityRevision; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 记录正常或强化评分；失败返回 code=-1 和空 data。
+     * 强化会话可用 requeueAgain 将 Again 卡片留在本轮，仍不更新正常排期。
+     * 正常会话可用 learnAhead 提前作答本会话产生的当日短期学习或重学卡，按实际作答时间更新排期。
+     */
+    "/api/flashcard/reviewCard": {
+        request: FlashcardV2ReviewRequestInput;
+        response: { "code": 0; "data": FlashcardV2ReviewResult; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/saveStudyPolicy": {
+        request: FlashcardV2SaveStudyPolicyRequestInput;
+        response: { "code": 0; "data": FlashcardV2EntityRevision; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/saveTag": {
+        request: FlashcardV2SaveTagRequestInput;
+        response: { "code": 0; "data": FlashcardV2EntityRevision; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    "/api/flashcard/setCardEditLater": {
+        request: SetFlashcardEditLaterRequestInput;
+        response: { "code": 0; "data": FlashcardEditLaterData; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/setReviewSetMemberships": {
+        request: FlashcardV2SetReviewSetMembershipsRequestInput;
+        response: { "code": 0; "data": FlashcardV2SetReviewSetMembershipsResult; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/setTagAssignments": {
+        request: FlashcardV2SetTagAssignmentsRequestInput;
+        response: { "code": 0; "data": FlashcardV2SetTagAssignmentsResult; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 创建闪卡会话；失败返回 code=-1 和空 data。
+     * 新建间隔复习使用默认排序且未提供 cardIDs 时，同优先级先选学习中和重学中卡片，再选到期旧卡和新卡。
+     * 强化模式可用 reinforcementOrder 临时排序，并用 reinforcementLimit 设置独立总上限（1 到 500）。
+     * 省略独立总上限时沿用新旧卡限额。使用独立总上限时，session.reinforcementTotal 报告截断前卡片数。
+     */
+    "/api/flashcard/startSession": {
+        request: FlashcardV2StudyQueueRequestInput;
+        response: { "code": 0; "data": FlashcardV2StudyQueueResult; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/summarizeReviewSets": {
+        request: FlashcardV2SummarizeFlashcardReviewSetsRequestInput;
+        response: { "code": 0; "data": FlashcardV2SummariesData; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/undoReview": {
+        request: FlashcardV2ReviewUndoRequestInput;
+        response: { "code": 0; "data": FlashcardV2ReviewUndoResult; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/updateAdvancedSource": {
+        request: FlashcardV2AdvancedSourceUpdateRequestInput;
+        response: { "code": 0; "data": FlashcardV2AdvancedSourceResult; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/updateBasicDirection": {
+        request: FlashcardV2BasicDirectionRequestInput;
+        response: { "code": 0; "data": FlashcardV2BasicSourceResult; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     */
+    "/api/flashcard/updateSessionCard": {
+        request: FlashcardV2SessionCardUpdateRequestInput;
+        response: { "code": 0; "data": FlashcardV2SessionCard; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated","admin","writable"];
     };
@@ -6645,6 +7696,7 @@ export interface APIPOSTRoutes {
      * 多段内容保留在同一列表项内；多次引用共享目标，标签匹配忽略大小写，重复定义引用第一个匹配项。
      * 未定义的脚注不生成块引用，代码和转义的脚注文本保持原样；反链复用块引用索引。
      * 根据编辑器 mathDelimiterCompatibility 设置兼容 \(...\)、\[...\]，默认开启；保存和导出仍使用既有公式格式。
+     * ImportStdMd 仅读取选定文件夹内的文件，单文件导入的相对资源限定在该文件所在目录。
      */
     "/api/import/importStdMd": {
         request: ImportMarkdownRequestInput;
@@ -7235,6 +8287,8 @@ export interface APIPOSTRoutes {
     /**
      * 提及数量提示使用可选请求头 X-SiYuan-App-ID 定向；无标识时广播，发布读者不发送提示。
      * 可选 sourceFilter.database 按单个数据库的字段筛选反链及数量，不影响提及或数据库原视图。
+     * 发布读者无法访问目标块时返回空列表、空笔记本 ID 和零计数。
+     * GetBacklink2 的发布读者筛选只匹配读者可见的内容。
      */
     "/api/ref/getBacklink2": {
         request: BacklinkListRequestInput;
@@ -7260,6 +8314,7 @@ export interface APIPOSTRoutes {
      * blockSort 为 0（默认）时保持正文顺序，1 按匹配引用的锚文本自然升序，2 为自然降序，其他值回退正文顺序。
      * 条目取首个匹配引用的锚文本并去除首尾空白；排序键相同时保持正文顺序，无锚文本的条目在两个方向均置后。
      * 来源文档内部把整篇文档条目展开为可独立排序的引用，恢复正文顺序时重新合并；排序模式参与上下文版本哈希。
+     * GetBacklinkDoc 对发布读者隐藏备忘内容，反链搜索不匹配备忘。
      */
     "/api/ref/getBacklinkDoc": {
         request: BacklinkDocumentRequestInput;
@@ -7270,6 +8325,7 @@ export interface APIPOSTRoutes {
     };
     /**
      * 提及数量提示使用可选请求头 X-SiYuan-App-ID 定向；无标识时广播，发布读者不发送提示。
+     * GetBackmentionDoc 对发布读者隐藏备忘内容，提及搜索不匹配备忘。
      */
     "/api/ref/getBackmentionDoc": {
         request: BackmentionDocumentRequestInput;
@@ -7282,6 +8338,7 @@ export interface APIPOSTRoutes {
      * 数据库条件与列表快照一致，不修改来源数据或原数据库视图。
      * 必需的 snapshot 与最多 20 个属于该快照的块 ids 返回可独立编辑的块正文，保留面包屑和数据库引用信息。
      * 返回前重新检查来源权限并持有加密笔记本请求租约；发布阅读者不能读取加密笔记本。
+     * GetGlobalBacklinkContexts 对发布读者隐藏块备注和行级备注。
      */
     "/api/ref/getGlobalBacklinkContexts": {
         request: GlobalBacklinkContextRequestInput;
@@ -7292,6 +8349,7 @@ export interface APIPOSTRoutes {
     };
     /**
      * sourceFilter.database 在完整结果分页前求值，快照绑定全部筛选条件；原分页、排序和访问检查保持不变。
+     * GetGlobalBacklinks 的发布读者筛选只匹配读者可见的内容。
      */
     "/api/ref/getGlobalBacklinks": {
         request: GlobalBacklinkListRequestInput;
@@ -7720,6 +8778,10 @@ export interface APIPOSTRoutes {
      * SQL 模式保留换行、注释与字面量大小写，支持带别名的完整块投影。
      * 关键字和查询语法模式下，精确块 ID 仍遵循笔记本、文档路径、类型、子类型和忽略条件。
      * 关键字模式的多词文档搜索按字面量匹配 %、_ 和反斜杠；按文档分组只整理当前页，不改变分页单位。
+     * 发布读者的结果、匹配数和分页均排除块备注及原始块属性列。
+     * 编辑者可通过 mergeDatabaseMirrors 在不按文档分组的单关键字块搜索中合并同一数据库的镜像。
+     * 合并后镜像组计为一条，matchedBlockCount 和 pageCount 据此计算，matchedRootCount 统计命中的不同文档。
+     * databaseMirrors 按当前页代表块 ID 提供同组的其他命中镜像，缺省时按块返回结果。
      */
     "/api/search/fullTextSearchBlock": {
         request: FullTextSearchBlockRequestInput;
@@ -7749,6 +8811,7 @@ export interface APIPOSTRoutes {
     };
     /**
      * 返回的文档面包屑项可附带 documentTitle，name 保留完整路径；标题不受路径分隔符影响。
+     * 发布读者的嵌入块不包含备忘内容。
      */
     "/api/search/getEmbedBlock": {
         request: GetEmbedBlockRequestInput;
@@ -7780,6 +8843,7 @@ export interface APIPOSTRoutes {
     };
     /**
      * 返回的文档面包屑项可附带 documentTitle，供客户端按偏好显示独立标题或完整 name 路径。
+     * 发布读者的嵌入块不包含备忘内容。
      */
     "/api/search/searchEmbedBlock": {
         request: SearchEmbedBlockRequestInput;
@@ -8023,6 +9087,8 @@ export interface APIPOSTRoutes {
      * databaseAttrClickMode、databaseAttrViewMode 仅接受 0、1；codeTabSpaces 仅接受 0、2、4、6、8，越界值回退 0。
      * 只提交 fontFamily、fontWeight 时按新的首选字体重建 fontFamilies；显式提交 fontFamilies 时以该列表为准。
      * hideBreadcrumbIcons 隐藏面包屑中有文字的路径项图标，独立于 globalBreadcrumb，默认关闭，null 恢复默认。
+     * mindmapDefaultNodeShape 只用于手动添加的思维导图节点，默认 theme 表示跟随主题，null 恢复默认。
+     * localFileOpenConfirmation 默认 all。risky-or-unknown 仅对桌面主进程识别的普通本地文件免确认，null 恢复默认。
      */
     "/api/setting/setEditor": {
         request: SetEditorRequestInput;
@@ -8081,7 +9147,9 @@ export interface APIPOSTRoutes {
     };
     /**
      * 使用与启动、导入相同的规范化规则；保留零张上限，非法记忆参数和权重恢复默认值。
+     * showOtherImageMasks 仅为新建图片遮挡卡提供默认值，省略时保留当前偏好，null 恢复为 false。
      * reviewMode 仅接受 0、1、2，越界值回退 0。
+     * SetFlashcard 更新闪卡设置，preferredReviewSetID 为顶栏左键复习的卡包 ID，空字符串或 null 清除该设置。
      */
     "/api/setting/setFlashcard": {
         request: SetFlashcardRequestInput;
@@ -8527,6 +9595,17 @@ export interface APIPOSTRoutes {
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated","admin"];
     };
+    /**
+     * 使用请求中的 WebDAV 草稿列出可作为云端同步目录的直属目录，返回排序后的名称。
+     * 不读取已保存的同步配置，不写入云端；空目录返回空数组。
+     */
+    "/api/sync/listSyncProviderWebDAVDirs": {
+        request: ListSyncProviderWebDAVDirsRequestInput;
+        response: { "code": 0; "data": ListSyncProviderWebDAVDirsData; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
     "/api/sync/performBootSync": {
         request: EmptyRequestInput;
         response: { "code": 0; "data": null; "msg": string; } | { "code": -1 | 1; "data": { "closeTimeout": number; } | null; "msg": string; };
@@ -8650,6 +9729,7 @@ export interface APIPOSTRoutes {
      * 保存有效的 HTTP(S) 地址；地址不能为空，省略协议时含点域名使用 HTTPS，IP 和单标签主机使用 HTTP。
      * 显式协议保持不变，保留协议占位符兼容。
      * 用户名和密码允许为空以支持匿名访问；校验失败保留原配置，更换来源仍须补齐资源和历史快照。
+     * cloudName 可省略或传 null，保留当前目录；WebDAV 为当前提供商时可指定目录，目录与连接配置一次保存。
      */
     "/api/sync/setSyncProviderWebDAV": {
         request: SetSyncWebDAVRequestInput;
@@ -8817,7 +9897,7 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin"];
     };
     /**
-     * 导出单个 JSON 文件的设置压缩包。
+     * 导出单个 JSON 文件的设置压缩包；副本清空应用、用户、工作空间、配置和数据目录路径。
      */
     "/api/system/exportConf": {
         request: EmptyRequestInput;
@@ -8857,6 +9937,9 @@ export interface APIPOSTRoutes {
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated","admin","writable"];
     };
+    /**
+     * 发布读者的文档树设置清空新建文档、块引新建文档和闪念速记的保存目标及模板路径。
+     */
     "/api/system/getConf": {
         request: EmptyRequestInput;
         response: { "code": 0; "data": SystemConfData; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
@@ -8954,7 +10037,7 @@ export interface APIPOSTRoutes {
      * 导入前按启动和设置接口的相同规则规范化编辑器、导出、文档树、搜索和闪卡偏好，并同步保存。
      * 同时导入外观及界面语言、OCR、代码片段总开关和普通变量；这些配置段缺失或为 null 时保留当前值。
      * 主题、图标和代码片段内容等独立资源不随设置包迁移，外观资源列表使用目标工作空间的可用资源。
-     * 账号、API token、同步、锁屏密码、数据仓库和加密笔记本密钥保持不变；沿用本机代理及更新通道。
+     * 账号、API token、同步、锁屏密码、数据仓库和加密笔记本密钥保持不变；沿用目标环境的目录路径、代理及更新通道。
      * ChatGPT 账户引用从本机工作空间绑定加载，忽略导入文件中的引用；本机绑定读取失败时中止导入。
      * 忽略设置备份中的寻址模式记录，不改变笔记本源格式或加密恢复材料。
      */
@@ -8992,6 +10075,9 @@ export interface APIPOSTRoutes {
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["public"];
     };
+    /**
+     * 撤销当前工作空间的登录会话，关闭依赖该会话的推送连接，并清除当前 Cookie 中的会话。
+     */
     "/api/system/logoutAuth": {
         request: EmptyRequestInput;
         response: { "code": 0; "data": null; "msg": string; } | { "code": -1 | 1; "data": { "closeTimeout": number; } | null; "msg": string; };
@@ -9006,8 +10092,11 @@ export interface APIPOSTRoutes {
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["public"];
     };
+    /**
+     * 桌面端使用发起登录时的会话和轮询令牌查询状态，完成登录时还需提交系统浏览器交回的一次性凭据。
+     */
     "/api/system/oidc/poll": {
-        request: SystemOIDCPollRequestInput;
+        request: SystemOIDCDesktopPollRequestInput;
         response: { "code": 0; "data": SystemOIDCPollData; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
         body: "structJSON";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
@@ -9100,6 +10189,7 @@ export interface APIPOSTRoutes {
     /**
      * 修改锁屏密码并更新当前会话；已有有效会话保留其启动绑定及记住策略。
      * 没有有效会话时，本机桌面端新建的会话绑定本次内核启动。
+     * 密码实际变更时，关闭认证已失效的主服务 WebSocket 连接。
      */
     "/api/system/setAccessAuthCode": {
         request: SystemAccessAuthCodeRequestInput;

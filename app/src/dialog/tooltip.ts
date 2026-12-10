@@ -1,15 +1,55 @@
+import {escapeHtml} from "../util/escape";
 import {isMobile} from "../util/functions";
 import {emitToPlugins, forEachPluginSubscriber} from "../plugin/EventBusCore";
 import {initHoverInput, isTouchHoverInput} from "../util/hoverInput";
 import type {IWindowControlsOverlay} from "../boot/windowControlsOverlay";
 
+const CONTROL_TOOLTIP_SELECTOR = ".ariaLabel, [data-tooltip-shortcut]";
 const INTERACTIVE_TOOLTIP_SELECTOR = "a, button, input, select, textarea, [contenteditable='true'], [tabindex], [role='button']";
+let tooltipAnchor: Element;
+
+export const isTooltipOpenFor = (target: Element) => tooltipAnchor === target &&
+    !document.getElementById("tooltip")?.classList.contains("fn__none");
 
 // 已显示的交互提示保留内部操作，不因切换输入源而提前关闭。
 export const isInteractiveTooltipTarget = (target: EventTarget | null) => {
     const tooltip = document.getElementById("tooltip");
     return target instanceof Node && Boolean(tooltip?.classList.contains("tooltip--interactive")) &&
         !tooltip.classList.contains("fn__none") && tooltip.contains(target);
+};
+
+export const controlTooltip = (target: Element) => {
+    let message = target.getAttribute("aria-label") || "";
+    if (target.getAttribute("data-tooltip-encoding") !== "none") {
+        try {
+            message = decodeURIComponent(message);
+        } catch (error) {
+            // 保留包含不完整 URI 转义的提示文本。
+        }
+    }
+    const shortcut = target.getAttribute("data-tooltip-shortcut");
+    return shortcut ? [message, escapeHtml(shortcut)].filter(Boolean).join(" · ") : message;
+};
+
+export const bindKeyboardTooltips = (root: HTMLElement) => {
+    let anchor: Element;
+    const clear = () => {
+        if (anchor && isTooltipOpenFor(anchor)) { hideTooltip(); }
+        anchor = undefined;
+    };
+    root.addEventListener("focusin", (event) => {
+        const target = event.target as Element;
+        if (target.matches(CONTROL_TOOLTIP_SELECTOR) && target.matches(":focus-visible") &&
+            !target.classList.contains("b3-tooltips")) {
+            const message = controlTooltip(target);
+            if (message) {
+                anchor = target;
+                showTooltip(message, target);
+            }
+        }
+    });
+    root.addEventListener("focusout", clear);
+    return clear;
 };
 
 // 无编辑器的窗口复用提示框渲染，不注册块预览事件。
@@ -19,16 +59,14 @@ export const initTooltips = () => {
         if (isTouchHoverInput()) {
             return;
         }
-        const target = (event.target as Element).closest(".ariaLabel");
+        const target = (event.target as Element).closest(CONTROL_TOOLTIP_SELECTOR);
+        if (target === tooltipAnchor && target?.classList.contains("b3-tooltips")) {
+            // 同一控件改用 CSS 提示时，不再保留原先的浮层提示。
+            hideTooltip();
+            return;
+        }
         if (target && !target.classList.contains("b3-tooltips")) {
-            let message = target.getAttribute("aria-label") || "";
-            if (target.getAttribute("data-tooltip-encoding") !== "none") {
-                try {
-                    message = decodeURIComponent(message);
-                } catch (error) {
-                    // 保留包含不完整 URI 转义的提示文本。
-                }
-            }
+            const message = controlTooltip(target);
             if (message) {
                 showTooltip(message, target, undefined, event);
                 return;
@@ -36,7 +74,7 @@ export const initTooltips = () => {
         }
         const tooltip = document.getElementById("tooltip");
         if (!tooltip.contains(event.target as Node) || tooltip.clientHeight >= tooltip.scrollHeight) {
-            hideTooltip();
+            hideTooltip(event.target);
         }
     });
     document.addEventListener("mouseleave", hideTooltip);
@@ -100,6 +138,7 @@ export const showTooltip = (
         return;
     }
     messageElement.className = tooltipClass ? `tooltip tooltip--${tooltipClass}` : "tooltip";
+    tooltipAnchor = target;
     messageElement.innerHTML = window.DOMPurify.sanitize(message);
     const interactive = Boolean(messageElement.querySelector(INTERACTIVE_TOOLTIP_SELECTOR));
     messageElement.classList.toggle("tooltip--interactive", interactive);
@@ -215,7 +254,11 @@ export const showTooltip = (
     }
 };
 
-export const hideTooltip = () => {
+export const hideTooltip = (hoverTarget?: EventTarget | Event) => {
+    if (hoverTarget instanceof Node && tooltipAnchor?.contains(hoverTarget)) {
+        return;
+    }
+    tooltipAnchor = undefined;
     const messageElement = document.getElementById("tooltip");
     if (messageElement.classList.contains("fn__none")) {
         return;

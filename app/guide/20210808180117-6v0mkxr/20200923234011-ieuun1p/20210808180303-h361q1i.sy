@@ -7,176 +7,49 @@
 		"id": "20210808180303-h361q1i",
 		"title": "Editor",
 		"type": "doc",
-		"updated": "20261107224449"
+		"updated": "20261128142325"
 	},
 	"Children": [
 		{
-			"ID": "20210419175558-p7doxbn",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 42,
-				"Padding": 2,
-				"Marker": "Kg==",
-				"Num": -1
-			},
+			"ID": "20261128142325-6pwlqsc",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20210419175558-p7doxbn",
-				"updated": "20260809232000"
+				"id": "20261128142325-6pwlqsc",
+				"updated": "20261128142325"
 			},
 			"Children": [
 				{
-					"ID": "20210419175558-f0dh89l",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20210419175558-f0dh89l"
-					},
-					"Children": [
-						{
-							"ID": "20210419175558-rr763ws",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210419175558-rr763ws"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Editing and typesetting based on content blocks"
-								}
-							]
-						}
-					]
-				},
+					"Type": "NodeText",
+					"Data": "Write first, then organize"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128142325-so1sasj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142325-so1sasj",
+				"updated": "20261128142325"
+			},
+			"Children": [
 				{
-					"ID": "20210419175558-931w9pb",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20210419175558-931w9pb"
-					},
-					"Children": [
-						{
-							"ID": "20210419175558-1vwlm9o",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210419175558-1vwlm9o"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "List outline, support with or without sub-level indentation"
-								}
-							]
-						}
-					]
-				},
+					"Type": "NodeText",
+					"Data": "Write a sentence in the document and add a second paragraph. On desktop, type / to choose a heading or list. On mobile, use the editing toolbar, or enable the slash menu as described below. Check that the heading, paragraphs, or list look as intended, then continue writing."
+				}
+			]
+		},
+		{
+			"ID": "20261128142325-ovndd7p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142325-ovndd7p",
+				"updated": "20261128142325"
+			},
+			"Children": [
 				{
-					"ID": "20210419175558-oorcy24",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20210419175558-oorcy24",
-						"updated": "20260809232000"
-					},
-					"Children": [
-						{
-							"ID": "20210419175558-7s6a7wb",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210419175558-7s6a7wb",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Content block focusing, which lets you focus the editor on an individual content block"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20210419175558-zqid77i",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20210419175558-zqid77i"
-					},
-					"Children": [
-						{
-							"ID": "20210419175558-b3vziix",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210419175558-b3vziix"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Dynamic loading, solving large document jams"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20210419175558-i95hwiv",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20210419175558-i95hwiv"
-					},
-					"Children": [
-						{
-							"ID": "20210419175558-ocap7p2",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210419175558-ocap7p2",
-								"updated": "20210512153240"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Horizontal layout by dragging block icon"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "To move a paragraph or change a block's type, open “Select and operate content blocks”. For formatting words, see “Formatting elements”. Detailed menu-profile rules are in the reference at the end."
 				}
 			]
 		},
@@ -452,11 +325,261 @@
 			]
 		},
 		{
+			"ID": "20261020212341-1sz2i9r",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261020212341-1sz2i9r",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Backlinks at the bottom of documents"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261020212341-idextig",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261020212341-idextig",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On desktop and mobile, enable "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Editor"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Bidirectional Links"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Show the backlinks panel at the bottom of the document"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to view backlinks and mentions at the end of the document. The panel loads as you approach it. It appears after the end of the document is loaded and is hidden when there are no results."
+				}
+			]
+		},
+		{
+			"ID": "20261128142325-wkdlkui",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142325-wkdlkui",
+				"updated": "20261128142325"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Menu profiles and editor capabilities"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20210419175558-p7doxbn",
+			"Type": "NodeList",
+			"ListData": {
+				"Tight": true,
+				"BulletChar": 42,
+				"Padding": 2,
+				"Marker": "Kg==",
+				"Num": -1
+			},
+			"Properties": {
+				"id": "20210419175558-p7doxbn",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"ID": "20210419175558-f0dh89l",
+					"Type": "NodeListItem",
+					"Data": "*",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20210419175558-f0dh89l"
+					},
+					"Children": [
+						{
+							"ID": "20210419175558-rr763ws",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210419175558-rr763ws"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Editing and typesetting based on content blocks"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20210419175558-931w9pb",
+					"Type": "NodeListItem",
+					"Data": "*",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20210419175558-931w9pb"
+					},
+					"Children": [
+						{
+							"ID": "20210419175558-1vwlm9o",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210419175558-1vwlm9o"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "List outline, support with or without sub-level indentation"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20210419175558-oorcy24",
+					"Type": "NodeListItem",
+					"Data": "*",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20210419175558-oorcy24",
+						"updated": "20260809232000"
+					},
+					"Children": [
+						{
+							"ID": "20210419175558-7s6a7wb",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210419175558-7s6a7wb",
+								"updated": "20260809232000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Content block focusing, which lets you focus the editor on an individual content block"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20210419175558-zqid77i",
+					"Type": "NodeListItem",
+					"Data": "*",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20210419175558-zqid77i"
+					},
+					"Children": [
+						{
+							"ID": "20210419175558-b3vziix",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210419175558-b3vziix"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Dynamic loading, solving large document jams"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20210419175558-i95hwiv",
+					"Type": "NodeListItem",
+					"Data": "*",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20210419175558-i95hwiv"
+					},
+					"Children": [
+						{
+							"ID": "20210419175558-ocap7p2",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210419175558-ocap7p2",
+								"updated": "20210512153240"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Horizontal layout by dragging block icon"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"ID": "20261024163013-3cctil8",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163013-3cctil8",
-				"updated": "20261107224449"
+				"updated": "20261128142325"
 			},
 			"Children": [
 				{
@@ -490,7 +613,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "New workspaces use the Full profile by default. Full appears before Simple in the profile list. Existing workspaces keep their selected profile and saved visibility and order settings. Built-in profiles are read-only; duplicate one to customize it, then activate the saved profile. Profiles are stored on this device and are not synced across devices. New custom profiles based on Simple or Full follow future visibility defaults for entries you have not changed. An entry you toggle remains an explicit choice."
+					"Data": "When you first open a new, blank workspace, the welcome guide lets you choose Simple or Full, or skip and start writing with Full. Full appears before Simple in the profile list. Existing workspaces keep their selected profile and saved visibility and order settings. Built-in profiles are read-only; duplicate one to customize it, then activate the saved profile. Profiles are stored on this device and are not synced across devices. New custom profiles based on Simple or Full follow future visibility defaults for entries you have not changed. An entry you toggle remains an explicit choice."
 				}
 			]
 		},
@@ -619,71 +742,6 @@
 				{
 					"Type": "NodeText",
 					"Data": " independently in reference search candidates; all three are shown by default. Save and activate the profile to apply the settings."
-				}
-			]
-		},
-		{
-			"ID": "20261020212341-1sz2i9r",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261020212341-1sz2i9r",
-				"updated": "20261020212341"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Backlinks at the bottom of documents"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261020212341-idextig",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261020212341-idextig",
-				"updated": "20261020212341"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "On desktop and mobile, enable "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Editor"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Bidirectional Links"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Show the backlinks panel at the bottom of the document"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to view backlinks and mentions at the end of the document. The panel loads as you approach it. It appears after the end of the document is loaded and is hidden when there are no results."
 				}
 			]
 		}

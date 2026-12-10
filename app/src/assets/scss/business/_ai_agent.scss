@@ -265,9 +265,12 @@
 }
 
 .agent-chat__selection-quote {
-  position: fixed;
+  position: absolute;
+  max-width: 100%;
+  z-index: 1;
 }
 
+.agent-chat__msg-time,
 .agent-chat__msg-time--ai {
   flex-shrink: 0;
   opacity: 0.6;
@@ -655,6 +658,25 @@
   }
 }
 
+.agent-chat__confirm-fields {
+  display: grid;
+  grid-template-columns: fit-content(40%) minmax(0, 1fr);
+  gap: 4px 12px;
+  margin: 0;
+  padding: 4px 12px;
+  overflow-wrap: anywhere;
+
+  dd {
+    margin: 0;
+    white-space: pre-wrap;
+  }
+}
+
+.agent-chat__confirm-raw > summary {
+  cursor: pointer;
+  padding: 4px 12px;
+}
+
 .agent-chat__confirm-args {
   margin: 0;
   padding: 4px 8px;
@@ -667,6 +689,11 @@
   max-height: 120px;
   overflow-y: auto;
   border-top: 1px solid var(--b3-border-color);
+
+  a {
+    color: var(--b3-theme-primary);
+    text-decoration: underline;
+  }
 }
 
 .agent-chat__confirm-effects {

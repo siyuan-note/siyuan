@@ -12,8 +12,12 @@ import {notifyOCRChanged} from "../ocrRuntime";
 import {refreshMountedBazaar, refreshMountedBazaarFilters} from "../bazaarTab";
 import {remountOpenSettingTab} from "./mount";
 /// #if !MOBILE
+import {getDockByType} from "../../layout/tabUtil";
+import type {Files} from "../../layout/dock/Files";
 import {applyKeymap} from "../tabs/keymapRuntime";
 import {getSettingTabDefs, type TSettingTab} from "./tabs";
+/// #else
+import {syncPluginCommandKeymap} from "../../plugin/keymap";
 /// #endif
 
 // 待刷新的配置域及触发它的段版本号，0 表示不含版本号的强制刷新。
@@ -116,15 +120,27 @@ const applySettingConfig = async (next: Config.IConf, namespaces: Set<string>) =
         applyKeymap(next.keymap);
     }
     /// #else
-    if (includes("keymap")) {
+    if (includes("keymap") && !objEquals(window.siyuan.config.keymap, next.keymap)) {
         window.siyuan.config.keymap = next.keymap;
+        syncPluginCommandKeymap(window.siyuan.ws.app.plugins);
     }
     /// #endif
     const simple = ["fileTree", "search", "flashcard", "secrets", "variables", "repo", "system", "bazaar", "publish", "ocr", "snippet", "tag", "graph", "uiLayout", "stat"] as const;
+    const lockedNotebookVisibilityChanged = includes("fileTree") &&
+        Boolean(window.siyuan.config.fileTree?.showLockedNotebooks) !== Boolean(next.fileTree?.showLockedNotebooks);
     for (const key of simple) {
         if (includes(key) && (key !== "graph" || !window.siyuan.config.readonly)) {
             Object.assign(window.siyuan.config, {[key]: next[key]});
         }
+    }
+    if (lockedNotebookVisibilityChanged) {
+        accessChanged = true;
+        /// #if !MOBILE
+        const files = window.siyuan.layout && getDockByType("file")?.data.file as Files | boolean;
+        if (files && typeof files !== "boolean") files.init(false);
+        /// #else
+        window.siyuan.mobile?.docks?.file?.init(false);
+        /// #endif
     }
     if (includes("ocr") && next.ocr) {
         notifyOCRChanged();

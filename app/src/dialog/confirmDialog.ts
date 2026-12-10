@@ -22,6 +22,8 @@ export interface IConfirmDialogOptions {
     confirmLabel?: string;
     /** 取消按钮文字，默认使用「取消」 */
     cancelLabel?: string;
+    /** Use the exit progress backdrop without fading in a new scrim. Desktop only. */
+    frostedScrim?: boolean;
     mobileSheet?: MobileSheetOptions;
 }
 
@@ -51,7 +53,7 @@ const runConfirm = async (dialog: Dialog, confirm?: TConfirmDialogHandler) => {
     return success;
 };
 
-// 桌面实现单独导出，插件 API 按位置参数调用它，避免插件跟随移动端适配变化。
+// 插件未启用移动端抽屉时沿用普通确认框。
 export const createDesktopConfirmDialog = (options: IConfirmDialogOptions) => {
     const {title, text, confirm, cancel, isDelete = false, extraAction, confirmLabel, cancelLabel} = options;
     const previousActiveElement = document.activeElement as HTMLElement;
@@ -88,6 +90,12 @@ export const createDesktopConfirmDialog = (options: IConfirmDialogOptions) => {
             }
         },
     });
+
+    if (options.frostedScrim) {
+        const scrim = dialog.element.querySelector<HTMLElement>(".b3-dialog__scrim");
+        scrim.classList.add("b3-dialog__scrim--frosted");
+        scrim.style.opacity = "1";
+    }
 
     dialog.element.addEventListener("click", (event) => {
         let target = event.target as HTMLElement;
@@ -137,6 +145,7 @@ export const createDesktopConfirmDialog = (options: IConfirmDialogOptions) => {
 const createSheetConfirmDialog = (options: IConfirmDialogOptions) => {
     const {title, text, confirm, cancel, isDelete = false, extraAction, confirmLabel, cancelLabel} = options;
     const previousActiveElement = document.activeElement as HTMLElement;
+    const confirmed = {};
     let handled = false;
     const handleCancel = () => {
         if (handled) {
@@ -158,8 +167,8 @@ const createSheetConfirmDialog = (options: IConfirmDialogOptions) => {
     </div>
 </div>`,
         width: isMobile() ? "92vw" : "520px",
-        destroyCallback: () => {
-            handleCancel();
+        destroyCallback: closeOptions => {
+            if (closeOptions !== confirmed) handleCancel();
             if (!previousActiveElement?.isConnected) {
                 return;
             }
@@ -171,6 +180,7 @@ const createSheetConfirmDialog = (options: IConfirmDialogOptions) => {
     });
 
     dialog.element.addEventListener("click", (event) => {
+        if (dialog.element.dataset.dialogClosing === "true") return;
         let target = event.target as HTMLElement;
         const isDispatch = typeof event.detail === "string";
         while (target && target !== dialog.element || isDispatch) {
@@ -178,17 +188,21 @@ const createSheetConfirmDialog = (options: IConfirmDialogOptions) => {
                 void dialog.requestClose(isDispatch ? "escape" : "cancel");
                 break;
             } else if (target.id === "extraDialogConfirmBtn") {
-                handled = true;
-                extraAction?.callback();
-                dialog.destroy();
+                if (options.mobileSheet?.beforeClose) {
+                    void dialog.requestClose("programmatic", confirmed).then(closed => {
+                        if (closed) extraAction?.callback();
+                    });
+                } else {
+                    handled = true;
+                    extraAction?.callback();
+                    dialog.destroy();
+                }
                 break;
             } else if (target.id === "confirmDialogConfirmBtn" || (isDispatch && event.detail=== "Enter")) {
-                // 移动端沿用 runPending 的整页锁定与错误提示，保证底部 sheet 期间不能继续编辑
-                void dialog.runPending(async () => {
-                    const success = confirm ? await confirm(dialog) !== false : true;
-                    if (success) handled = true;
-                    return success;
-                }, {failureMessage: window.siyuan.languages.confirmActionFailed});
+                void dialog.runPending(async () => !confirm || await confirm(dialog) !== false, {
+                    closeOptions: confirmed,
+                    failureMessage: window.siyuan.languages.confirmActionFailed,
+                });
                 break;
             }
             target = target.parentElement;

@@ -6,16 +6,73 @@
 		"id": "20210721112206-mhr9wxi",
 		"title": "Data sync",
 		"type": "doc",
-		"updated": "20261122184916"
+		"updated": "20261203182003"
 	},
 	"Children": [
+		{
+			"ID": "20261128140431-ulx7ax3",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128140431-ulx7ax3",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Choose where to start"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128140431-lm9h041",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-lm9h041",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "First setup: on the device with your complete notes, follow the steps below to initialize the repository key, select cloud storage, and finish syncing. Keep a recoverable backup before connecting other devices."
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-g2bdt0x",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-g2bdt0x",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Adding another device: finish syncing the source device first, then configure the same sync destination and matching key on the new device. If the new device also contains notes to keep, back them up and check the sync direction before using any overwrite operation."
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-ru8ubrs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-ru8ubrs",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Check the result: create a small test document on one device and sync it, then sync and open it on the other device. Also check the assets you need. With on-demand downloads, an attachment not yet stored locally does not mean its note failed to sync. Follow the relevant instructions below for failures or conflicts; do not repeatedly clear data or recreate keys."
+				}
+			]
+		},
 		{
 			"ID": "20210721112403-8no39l4",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210721112403-8no39l4",
-				"updated": "20261012014930"
+				"updated": "20261128173117"
 			},
 			"Children": [
 				{
@@ -62,12 +119,203 @@
 			]
 		},
 		{
+			"ID": "20220831004158-x62olku",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20220831004158-x62olku",
+				"updated": "20261128173117"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "​"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "tag",
+					"TextMarkTextContent": "Note"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​​: "
+				}
+			]
+		},
+		{
+			"ID": "20230220103708-l6sdi3r",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20230220103708-l6sdi3r",
+				"updated": "20261128173117"
+			},
+			"Children": [
+				{
+					"ID": "20210721160159-gc5tin2",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20210721160159-gc5tin2",
+						"updated": "20261128173117"
+					},
+					"Children": [
+						{
+							"ID": "20210721160159-keim8rq",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210721160159-keim8rq",
+								"updated": "20261128173117"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Do not use a third-party sync disk and SiYuan sync at the same time, it may cause data damage"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260614203414-pbzjiyc",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260614203414-pbzjiyc",
+						"updated": "20261128173117"
+					},
+					"Children": [
+						{
+							"ID": "20260614203414-jn0eoni",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260614203414-jn0eoni",
+								"updated": "20261128173117"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "SiYuan will automatically detect if the workspace is located in a third-party sync directory. If detected, it will force exit to prevent data corruption"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20230220103711-5uo9kru",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230220103711-5uo9kru",
+						"updated": "20230220103712"
+					},
+					"Children": [
+						{
+							"ID": "20230220103711-ur0xszr",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230220103711-ur0xszr",
+								"updated": "20230220103712"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Before enabling synchronization, please ensure that the system time of all devices participating in the synchronization is consistent"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20230220103708-fmphm6k",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230220103708-fmphm6k",
+						"updated": "20261024163013"
+					},
+					"Children": [
+						{
+							"ID": "20230220103708-ml52xbc",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230220103708-ml52xbc",
+								"updated": "20261024163013"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "For a large dataset, export a Data archive using "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Settings"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "App"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Export Data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ", transfer it to the new device, and use "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Import Data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​ on the same settings page there before configuring synchronization"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"ID": "20210721112403-77frbcy",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210721112403-77frbcy",
-				"updated": "20261103163507"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -111,7 +359,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If creating, switching or deleting a cloud sync directory fails, the directory list is preserved so you can retry. If the list itself fails to load, click "
+					"Data": "When creating a directory, wait for the spinner on the Confirm button to finish. If creating, switching or deleting a cloud sync directory fails, the directory list is preserved so you can retry. If the list itself fails to load, click "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -218,147 +466,12 @@
 			]
 		},
 		{
-			"ID": "20220831004158-x62olku",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220831004158-x62olku",
-				"updated": "20220831004508"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Note"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​​: "
-				}
-			]
-		},
-		{
-			"ID": "20230220103708-l6sdi3r",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20230220103708-l6sdi3r",
-				"updated": "20261024163013"
-			},
-			"Children": [
-				{
-					"ID": "20230220103711-5uo9kru",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230220103711-5uo9kru",
-						"updated": "20230220103712"
-					},
-					"Children": [
-						{
-							"ID": "20230220103711-ur0xszr",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230220103711-ur0xszr",
-								"updated": "20230220103712"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Before enabling synchronization, please ensure that the system time of all devices participating in the synchronization is consistent"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230220103708-fmphm6k",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230220103708-fmphm6k",
-						"updated": "20261024163013"
-					},
-					"Children": [
-						{
-							"ID": "20230220103708-ml52xbc",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230220103708-ml52xbc",
-								"updated": "20261024163013"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "For a large dataset, export a Data archive using "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Settings"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "App"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Export Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ", transfer it to the new device, and use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Import Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ on the same settings page there before configuring synchronization"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
 			"ID": "20261011151543-4pvea6y",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261011151543-4pvea6y",
-				"updated": "20261103163507"
+				"updated": "20261203182003"
 			},
 			"Children": [
 				{
@@ -432,7 +545,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Click "
+					"Data": "For WebDAV, click "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Refresh"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Cloud sync directory"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to list the directories at the address entered in the dialog, then select the directory you want to test. Click "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -496,12 +627,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261102113000-c64909d",
-				"updated": "20261103163507"
+				"updated": "20261203182003"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Before changing the sync provider, endpoint, or directory, SiYuan saves open editors and creates a complete snapshot of the current data. When the new source is nonempty, automatic merging stops. Click Sync to review the local and source file counts, source time and device, and the number of files to upload, overwrite, or delete. Choose either upload from local data or restore from the source; neither direction is selected by default. Uploading publishes the current local snapshot without deleting extra stored objects in the source; restoring replaces local data according to the source. An empty source receives local data directly. If the first sync fails before saving recoverable progress or committing the data, review and confirm the source again. Saved progress resumes in the selected direction; asset downloads that fail after the data is committed can be retried directly. The snapshot created before the change remains available in Data history. The same confirmation is required when the recorded sync source or baseline is inconsistent; this does not necessarily mean you switched storage services."
+					"Data": "Before changing the sync provider, endpoint, or directory, SiYuan saves open editors and creates a complete snapshot of the current data. When the new source is nonempty, automatic merging stops. Click Sync to review the local and source file counts, source time and device, and the number of files to upload, overwrite, or delete. Choose either upload from local data or restore from the source; neither direction is selected by default. Uploading publishes the current local snapshot without deleting extra stored objects in the source; restoring replaces local data according to the source. In Auto and Manual modes, an empty source receives local data directly. If the first sync fails before saving recoverable progress or committing the data, review and confirm the source again. Saved progress resumes in the selected direction; asset downloads that fail after the data is committed can be retried directly. The snapshot created before the change remains available in Data history. The same confirmation is required when the recorded sync source or baseline is inconsistent; this does not necessarily mean you switched storage services."
 				}
 			]
 		},
@@ -547,34 +678,26 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261020231029-lr7z60a",
-				"updated": "20261101195843"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Automatic sync and ordinary manual upload or download normally run in the background without opening a panel. Click the sync icon to view the current file, written bytes, speed, and estimated remaining time. While restoring indexes after files are written, the panel shows the current indexing status with an animated progress bar. The collapsed panel shows an expand button when more information is available. "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Hide details"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " hides the details; "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Sync"
-				},
+					"Data": "Sync usually runs in the background. Click the rotating sync icon to see the current stage. While a file is being restored, the speed and time estimate apply to that file. When synchronization moves on to indexing or uploading, the panel shows that stage instead."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-fm1y55t",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-fm1y55t",
+				"updated": "20261202181022"
+			},
+			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": " reopens them."
-				},
-				{
-					"Type": "NodeText",
-					"Data": " The sync icon retains the last completed result: a check mark means success, an error mark means failure or automatic sync paused, and a plain cloud means the result is unknown. The result is retained after restarting and changes after the next completed sync. While syncing, the icon keeps rotating; disabling sync shows the disabled icon. On desktop, hover over the sync icon to see the last recorded successful sync time. Failed attempts leave that time unchanged."
+					"Data": "A check mark means the last sync succeeded. An error mark means it failed or automatic sync is paused. A plain cloud means the result is unknown. On desktop, hover over the icon to see the time of the last successful sync. If a window times out before confirming its edits are saved, bring it to the foreground. You can sync manually, or wait five minutes for automatic sync to become available again."
 				}
 			]
 		},
@@ -776,7 +899,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230219121305-3yj6w9y",
-				"updated": "20261024163013"
+				"updated": "20261203182003"
 			},
 			"Children": [
 				{
@@ -1052,6 +1175,34 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261203182003-6bb0379",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261203182003-6bb0379",
+				"updated": "20261203182003"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Full manual sync shows the local and cloud file counts and how many files are expected to be sent, overwritten, or deleted before you confirm. Downloading applies the cloud snapshot and may delete files that exist only on this device. If there is no cloud snapshot yet, only upload is available. If either snapshot changes, review the updated preview and confirm the direction again."
+				}
+			]
+		},
+		{
+			"ID": "20261126185000-c2e9d5b",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261126185000-c2e9d5b",
+				"updated": "20261126185000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "When downloading from the cloud, if a path with backslashes maps to an existing forward-slash path in the same snapshot, SiYuan keeps the forward-slash version and saves the other copies in the workspace history directory. For supported legacy widget paths, SiYuan also converts backslashes when there is only one version. If several legacy widget paths map to the same path and none uses forward slashes, sync reports the conflict and stops. Two-way sync uses its usual conflict rules for local and cloud files at the same path. In download-only mode, when a cloud file affected by path repair replaces a local file, the previous copy goes to the workspace history directory."
 				}
 			]
 		},
@@ -1640,12 +1791,26 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220703232421-8zpzkw4",
-				"updated": "20261016111431"
+				"updated": "20261202233240"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Conflict scenario"
+				}
+			]
+		},
+		{
+			"ID": "20261202233240-7bl63bn",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261202233240-7bl63bn",
+				"updated": "20261202233240"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If only one device has changed a file since the last sync, its edit is kept even if the file has an older modification time."
 				}
 			]
 		},
@@ -1657,7 +1822,7 @@
 			},
 			"Properties": {
 				"id": "20220703232421-gmxxahn",
-				"updated": "20261016111431"
+				"updated": "20261202233240"
 			},
 			"Children": [
 				{
@@ -1731,7 +1896,7 @@
 					},
 					"Properties": {
 						"id": "20220703232421-axvmpcs",
-						"updated": "20221009104451"
+						"updated": "20261202233240"
 					},
 					"Children": [
 						{
@@ -1739,12 +1904,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220703232421-r4nw5op",
-								"updated": "20221009104451"
+								"updated": "20261202233240"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "At this time, the cloud file a will be overwritten by a of the B device, and the history of the previous A device file a will be generated on the B device"
+									"Data": "One version of file a is synchronized. The other is saved in the data history on device B"
 								}
 							]
 						}
@@ -1758,7 +1923,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210721112403-b62c3ph",
-				"updated": "20261016111431"
+				"updated": "20261128173117"
 			},
 			"Children": [
 				{
@@ -1774,7 +1939,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20210721112403-th2r6zf",
-				"updated": "20261016111431"
+				"updated": "20261128173117"
 			},
 			"Children": [
 				{
@@ -1800,62 +1965,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "Synchronization will not be triggered in the case of sudden disconnection such as sleep or shutdown, please manually click the synchronization button to synchronize"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20210721160159-gc5tin2",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20210721160159-gc5tin2",
-						"updated": "20210721160206"
-					},
-					"Children": [
-						{
-							"ID": "20210721160159-keim8rq",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210721160159-keim8rq",
-								"updated": "20210721160206"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Do not use a third-party sync disk and SiYuan sync at the same time, it may cause data damage"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614203414-pbzjiyc",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614203414-pbzjiyc",
-						"updated": "20260614203414"
-					},
-					"Children": [
-						{
-							"ID": "20260614203414-jn0eoni",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614203414-jn0eoni",
-								"updated": "20260614203414"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "SiYuan will automatically detect if the workspace is located in a third-party sync directory. If detected, it will force exit to prevent data corruption"
 								}
 							]
 						}

@@ -7,9 +7,85 @@
 		"id": "20240530101000-cpm26sr",
 		"title": "データ可用性の保証",
 		"type": "doc",
-		"updated": "20261024163013"
+		"updated": "20261201155052"
 	},
 	"Children": [
+		{
+			"ID": "20261128142011-iu8ufqj",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142011-iu8ufqj",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "保護・復元したい内容を選ぶ"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128142011-8m4vpa3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-8m4vpa3",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "一つのドキュメントを誤って変更した場合は、まずファイル履歴を確認します。より広い範囲のデータ状態を戻す場合は、スナップショットの対象範囲を確認してください。自動保存、履歴、スナップショットにはそれぞれ役割があり、端末外に保管する独立したバックアップの代わりにはなりません。"
+				}
+			]
+		},
+		{
+			"ID": "20261128142011-vriq5vn",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-vriq5vn",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "復元の手順と対象範囲："
+				},
+				{
+					"Type": "NodeText",
+					"Data": " "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-txrc7z1",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "データ履歴"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-gc0tuyd",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "データバックアップ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260907120000-cryja01",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "暗号化ノートブック"
+				}
+			]
+		},
 		{
 			"ID": "20240530101000-hju8n1m",
 			"Type": "NodeHeading",
@@ -17,7 +93,7 @@
 			"Properties": {
 				"ID": "20240530101000-gemdixd",
 				"id": "20240530101000-hju8n1m",
-				"updated": "20261024161440"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -223,12 +299,12 @@
 			"Properties": {
 				"ID": "20240530101000-a1mk0cz",
 				"id": "20240530101000-i54s0in",
-				"updated": "20240530101000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ただし、これらの保証はデバイスやストレージに障害や事故がない場合に限られることにご注意ください。"
+					"Data": "ディスクが故障すると、同じディスク上のノート、ファイル履歴、スナップショットをまとめて失うおそれがあります。別の端末や記録媒体にもバックアップを保管してください。"
 				}
 			]
 		},
@@ -239,7 +315,7 @@
 			"Properties": {
 				"ID": "20240530101000-c1ay3p3",
 				"id": "20240530101000-mpn2wd4",
-				"updated": "20261024163013"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -254,7 +330,7 @@
 			"Properties": {
 				"ID": "20240530101000-7ku8f21",
 				"id": "20240530101000-xli18xb",
-				"updated": "20240530101000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -266,7 +342,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "は必須要件であり、ローカルデバイスと同期後のデータ両方の可用性が最大限に確保されています:"
+					"Data": " の後に予期しない変更があった場合は、次の方法で以前の状態を確認し、復元できます。"
 				}
 			]
 		},
@@ -505,7 +581,7 @@
 			"Properties": {
 				"ID": "20240530101000-e3nuntk",
 				"id": "20240530101000-wieu43b",
-				"updated": "20240530101000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -520,12 +596,12 @@
 			"Properties": {
 				"ID": "20240530101000-geqygil",
 				"id": "20240530101000-v82qhhl",
-				"updated": "20240530101000"
+				"updated": "20261128142011"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "上記の安全策により、データの可用性に関する懸念は大幅に低減されています。安心してこのサービスをご利用いただけます。"
+					"Data": "必要な時点のバックアップが存在し、復元に必要なキーが使えることを定期的に確認してください。異常に気付いたら現在のデータを保全し、該当する復元手順に進みます。"
 				}
 			]
 		},
@@ -550,12 +626,12 @@
 			"Properties": {
 				"ID": "20240530101000-oa2gzhr",
 				"id": "20240530101000-j001igy",
-				"updated": "20240530101000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "データの可用性は最優先事項であり、皆様のご協力のもと継続的な改善を行っています。さらなるフィードバックやご提案をお待ちしています。"
+					"Data": "定期的に、文書とその添付ファイルをバックアップから取り出せるか試してください。別の場所に復元すれば、現在のノートを保ったまま確認できます。"
 				}
 			]
 		},

@@ -9,6 +9,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"slices"
 	"strings"
@@ -207,12 +208,13 @@ func sessionUserMessageIndex(messages []AgentMessage) int {
 }
 
 // createBatchedCompactionSummary 按输入预算顺序归纳历史片段，摘要只在全部成功后替换。
-func createBatchedCompactionSummary(ctx context.Context, client *util.AIClient, protocol, model, source string,
+func createBatchedCompactionSummary(ctx context.Context, client *util.AIClient, protocol, model, source, reasoningEffort string,
 	contextLimit, maxTokens, maxRetries int, requestTimeout, streamIdleTimeout time.Duration,
 	requests *int, ch chan<- AgentEvent) (summary string, promptTokens, completionTokens int, err error) {
 	ctx = context.WithValue(ctx, compactionRequestBudgetKey{}, requests)
 	inputBudget := contextInputBudget(contextLimit, maxTokens)
 	runes := []rune(source)
+	fragmentLimit := len(runes)
 	for len(runes) > 0 {
 		if ctx.Err() != nil {
 			return "", promptTokens, completionTokens, ctx.Err()
@@ -232,7 +234,7 @@ func createBatchedCompactionSummary(ctx context.Context, client *util.AIClient, 
 		fits := func(count int) bool {
 			return estimateChatRequestTokens(model, compactionSummaryMessages(fragmentSource(count)), nil) <= inputBudget
 		}
-		count := len(runes)
+		count := min(len(runes), fragmentLimit)
 		if !fits(count) {
 			low, high := 0, count
 			for low < high {
@@ -251,14 +253,29 @@ func createBatchedCompactionSummary(ctx context.Context, client *util.AIClient, 
 		if count == 0 {
 			return "", promptTokens, completionTokens, errCompactionInputTooLarge
 		}
-		var input, output int
-		summary, input, output, err = createProtocolCompactionSummary(ctx, client, protocol, model,
-			fragmentSource(count), maxTokens, maxRetries, requestTimeout, streamIdleTimeout, ch)
-		promptTokens += input
-		completionTokens += output
+		summarize := func(fragment string, budget int) (string, error) {
+			text, input, output, requestErr := createProtocolCompactionSummary(ctx, client, protocol, model,
+				fragment, reasoningEffort, budget, maxRetries, requestTimeout, streamIdleTimeout, ch)
+			promptTokens += input
+			completionTokens += output
+			return text, requestErr
+		}
+		fragment := fragmentSource(count)
+		budget := min(maxTokens, max(compactionSummaryBaseTokens, estimateChatRequestTokens(model, compactionSummaryMessages(fragment), nil)/16))
+		nextSummary, err := summarize(fragment, budget)
+		// 优先增加输出空间，再缩小本段。只有拿到完整摘要才消耗该段历史。
+		if errors.Is(err, errCompactionSummaryTruncated) && budget < maxTokens && *requests < compactionMaxRequests {
+			nextSummary, err = summarize(fragment, maxTokens)
+		}
+		if errors.Is(err, errCompactionSummaryTruncated) && count > 1 && *requests < compactionMaxRequests {
+			count /= 2
+			nextSummary, err = summarize(fragmentSource(count), maxTokens)
+			fragmentLimit = count
+		}
 		if err != nil {
 			return "", promptTokens, completionTokens, fmt.Errorf("%w: %w", errCompactionSummaryFailed, err)
 		}
+		summary = nextSummary
 		runes = runes[count:]
 	}
 	return summary, promptTokens, completionTokens, nil

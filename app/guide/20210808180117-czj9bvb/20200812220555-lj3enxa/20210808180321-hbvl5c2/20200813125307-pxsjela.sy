@@ -6,7 +6,7 @@
 		"id": "20200813125307-pxsjela",
 		"title": "导入和导出",
 		"type": "doc",
-		"updated": "20261104002100"
+		"updated": "20261201183747"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201229120428-dgzkno8",
-				"updated": "20261024163013"
+				"updated": "20261201183747"
 			},
 			"Children": [
 				{
@@ -25,12 +25,40 @@
 			]
 		},
 		{
+			"ID": "20261128144007-b19cp4j",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128144007-b19cp4j",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "先按目标选择格式：把通用笔记带入思源用 Markdown；保留思源文档的块属性和资源用 .sy.zip；把已有 Data 导出包导入当前工作空间用 Data。Data 会涉及同路径覆盖，操作前请先读本节风险说明。"
+				}
+			]
+		},
+		{
+			"ID": "20261201183305-1veyahh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201183305-1veyahh",
+				"updated": "20261201183305"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果只想沿用设置，请选择「导入设置」。确认前可以取消。导入会覆盖当前设置，主题、图标、插件及其配置和代码片段需另行迁移。导入成功后，请手动重新打开应用。"
+				}
+			]
+		},
+		{
 			"ID": "20220511184321-um53ppo",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220511184321-um53ppo",
-				"updated": "20261024163013"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -44,26 +72,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210120161018-1mdw4fy",
-				"updated": "20261024161440"
+				"updated": "20261128144007"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可导入 Markdown 文件或文件夹。迁移其他软件的数据时，可先导出为 Markdown；对于提供专用导入入口的来源，也可使用对应入口。导入前请核对资源文件路径和扩展语法。"
-				}
-			]
-		},
-		{
-			"ID": "20261002211013-ujtdqw0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261002211013-ujtdqw0",
-				"updated": "20261002211013"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "导入 Markdown 时，[^note]: 形式的脚注定义会转换为独立的有序列表项，正文中的 [^note] 会转换为上标块引用。点击引用可打开定义，通过定义的反向链接可返回引用它的正文块。脚注中的多个段落会保留在同一列表项内。没有对应定义的脚注不生成块引用，代码示例和转义的脚注语法保留为字面文本。"
+					"Data": "在文档树中打开目标笔记本或文档的菜单，选择“导入”中的 Markdown 入口。桌面本地文件入口支持选择文件或文件夹；也可使用 Markdown .zip 导入压缩包。准备文件时保留图片等资源的相对目录，不要只复制正文文件。本地资源须位于选定的文件夹内。导入单个文件时，资源须位于该 Markdown 文件所在的文件夹内。导入后，在目标位置打开文档，检查正文、图片和链接，再处理原始资料。"
 				}
 			]
 		},
@@ -211,7 +225,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220511184340-6w8o7kg",
-				"updated": "20260809232000"
+				"updated": "20261201183747"
 			},
 			"Children": [
 				{
@@ -221,16 +235,30 @@
 			]
 		},
 		{
-			"ID": "20220511184359-mea18d0",
+			"ID": "20220511185359-zc5av9q",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20220511184359-mea18d0",
-				"updated": "20260809232000"
+				"id": "20220511185359-zc5av9q",
+				"updated": "20261128144007"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面端和移动端均可在 "
+					"Data": "操作前先备份当前数据并保留原压缩包。Data 导入会写入当前工作空间；选择覆盖时，相同路径的现有文件会被替换。它导出的是 data 文件夹，不是包含配置和历史仓库的整个工作空间副本。"
+				}
+			]
+		},
+		{
+			"ID": "20220511184359-mea18d0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20220511184359-mea18d0",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在桌面端或移动端，打开 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -248,16 +276,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中进行数据导入和导出。该导出会完整复制 "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "工作空间/data/"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "数据"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 文件夹并打包为 ZIP 压缩包。"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "导入 Data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，选择由思源导出 Data 时生成的 ZIP 压缩包。"
 				}
 			]
 		},
@@ -266,26 +303,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220511184941-kxdmrtc",
-				"updated": "20220511185824"
+				"updated": "20261201183747"
 			},
 			"Children": [
 				{
+					"Type": "NodeText",
+					"Data": "在同一页可用 "
+				},
+				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "导入 Data"
+					"TextMarkTextContent": "导出 Data"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 功能仅支持处理以上步骤导出的 Data 压缩包。导入按压缩包中的文件路径复制到当前 "
+					"Data": " 将当前工作空间的 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "工作空间/data/"
+					"TextMarkTextContent": "data/"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 文件夹："
+					"Data": " 文件夹完整打包。如果已经有思源导出的压缩包，确认前请核对覆盖范围："
 				}
 			]
 		},
@@ -295,7 +336,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20220511185356-4tsyhu8",
-				"updated": "20220511185914"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -363,7 +404,7 @@
 					},
 					"Properties": {
 						"id": "20220511185425-lrj9vu4",
-						"updated": "20220511185914"
+						"updated": "20261128144607"
 					},
 					"Children": [
 						{
@@ -371,39 +412,16 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220511185425-zhhh2s5",
-								"updated": "20220511185914"
+								"updated": "20261128144007"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "已有的文件不做任何处理"
+									"Data": "压缩包中没有、仅在目标工作空间中存在的文件予以保留"
 								}
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20220511185359-zc5av9q",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220511185359-zc5av9q",
-				"updated": "20220511185406"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​：使用前请务必留意，避免已有数据被覆盖无法恢复。"
 				}
 			]
 		},
@@ -432,6 +450,35 @@
 				{
 					"Type": "NodeText",
 					"Data": "导入加密内容需要输入兼容的主密码。改密前的备份可通过兼容的历史密钥读取，不会回退当前密码。加密状态或数据密钥不同的笔记本不能直接合并。覆盖只替换相同路径，保留目标独有的文件，不会传播删除；导入后的加密笔记本保持锁定，需要重新解锁。"
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-kfh9e1t",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201183337-kfh9e1t",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "界面重新加载后，打开一篇导入的文档和其中的附件，核对正文和图片。若选择了跳过冲突，再对照导入结果确认哪些笔记本保留了原有内容。"
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-hcz8u6s",
+			"Type": "NodeHeading",
+			"HeadingLevel": 4,
+			"Properties": {
+				"id": "20261201183337-hcz8u6s",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Data 导入中断了怎么办？"
 				}
 			]
 		},
@@ -507,7 +554,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201229120428-9k34lga",
-				"updated": "20261016200946"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -521,12 +568,26 @@
 			]
 		},
 		{
+			"ID": "20261128144007-avyuwvg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128144007-avyuwvg",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "给他人阅读可选择 PDF；继续在其他编辑器中处理可选择 Markdown、HTML 或 Word；在思源之间转移文档并保留块属性可选择 .sy.zip。导出后打开生成的文件，检查内容和资源；需要包含子文档或关联文档时，先检查下面的范围选项。"
+				}
+			]
+		},
+		{
 			"ID": "20210120154937-u6g9q4l",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210120154937-u6g9q4l",
-				"updated": "20250115151439"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -544,30 +605,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20201229120428-uk4lxtt",
-				"updated": "20250115151037"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "选择内容后使用复制快捷键 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "C"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ 即可，剪切板中是标准 Markdown 文本。"
+					"Data": "选中正文后按 Ctrl+C（macOS 为 Cmd+C）。粘贴到纯文本编辑器时，通常会得到 Markdown；粘贴到支持富文本的应用时，目标应用可以保留文字格式。"
 				}
 			]
 		},
@@ -576,12 +619,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220317223052-qrqe13g",
-				"updated": "20250115151439"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果你需要复制 HTML 内容，请在编辑器页签右上角的 "
+					"Data": "需要复制导出后的排版时，打开编辑器右上角的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -590,7 +633,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 菜单中的 "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -599,7 +642,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 切换到 "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -608,7 +651,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 后再进行复制。"
+					"Data": "，在预览中选中所需内容并复制。"
 				}
 			]
 		},
@@ -618,7 +661,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210120154948-gl0hxz6",
-				"updated": "20261016200946"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -678,7 +721,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20201229120428-sokahme",
-				"updated": "20260614200822"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -690,7 +733,7 @@
 					},
 					"Properties": {
 						"id": "20201229120428-3zal4fw",
-						"updated": "20201229120428"
+						"updated": "20261128144607"
 					},
 					"Children": [
 						{
@@ -704,34 +747,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "Markdown"
-								}
-							]
-						},
-						{
-							"ID": "20261108001000-28daeee",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261108001000-28daeee",
-								"updated": "20261108001000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "设置"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "导出"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 中的“导出 Markdown 包含标题块自动编号”默认关闭：复制和导出 Markdown 时省略编号，但不修改文档或编辑器设置。开启后，文档启用编号时 Markdown 输出会包含编号。复制直接沿用此持久设置，不弹出编号选择窗口；其他导出格式不受影响。"
 								}
 							]
 						}
@@ -889,6 +904,49 @@
 			]
 		},
 		{
+			"ID": "20261128144007-6nsoccj",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128144007-6nsoccj",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "参考：导出排版选项"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261108001000-28daeee",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261108001000-28daeee",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "导出"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中的“导出 Markdown 包含标题块自动编号”默认关闭：复制和导出 Markdown 时省略编号，但不修改文档或编辑器设置。开启后，文档启用编号时 Markdown 输出会包含编号。复制直接沿用此持久设置，不弹出编号选择窗口；其他导出格式不受影响。"
+				}
+			]
+		},
+		{
 			"ID": "20261015174914-gajl5h2",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -912,7 +970,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "PDF 导出也支持独立的“导出题头图”开关，默认开启，与图片导出分别记住选择，不影响文档标题或正文图片。桌面端在 PDF 预览窗口中设置，导出时保存选择；移动端在打印设置对话框中设置，确认时保存选择。"
+					"Data": "PDF 导出也支持独立的“导出题头图”开关，默认开启，与图片导出分别记住选择，不影响文档标题或正文图片。桌面端在 PDF 预览窗口中设置，导出时保存选择；移动端在打印设置对话框中设置，确认时保存选择。桌面端下次导出 PDF 时也会沿用上次的“添加文档标题”选择。"
 				}
 			]
 		},
@@ -1014,6 +1072,35 @@
 				{
 					"Type": "NodeText",
 					"Data": " 中有一些选项可以进行导出处理配置，细节请参考该界面上的提示信息。"
+				}
+			]
+		},
+		{
+			"ID": "20261128144007-6zrsy9h",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128144007-6zrsy9h",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "参考：Markdown 转换规则"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261002211013-ujtdqw0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002211013-ujtdqw0",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "导入 Markdown 时，[^note]: 形式的脚注定义会转换为独立的有序列表项，正文中的 [^note] 会转换为上标块引用。点击引用可打开定义，通过定义的反向链接可返回引用它的正文块。脚注中的多个段落会保留在同一列表项内。没有对应定义的脚注不生成块引用，代码示例和转义的脚注语法保留为字面文本。"
 				}
 			]
 		}

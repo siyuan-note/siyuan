@@ -6,7 +6,7 @@
 		"id": "20260613211946-ods0v99",
 		"title": "コンテンツ統計",
 		"type": "doc",
-		"updated": "20261016191345"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -239,12 +239,35 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613212017-1aa4lai",
-				"updated": "20261016191345"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "統計項目の説明"
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-19nun0s",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201183337-19nun0s",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "デスクトップで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "思源 PDF"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " と入力し、その部分を選択してステータスバーを見ます。文字数は5、単語数は3です。「思」と「源」はそれぞれ1語、PDF の英字3文字はまとめて1語と数えます。空白は数に含まれません。選択を解除すると文書全体の集計に戻ります。"
 				}
 			]
 		},
@@ -258,7 +281,7 @@
 			"Properties": {
 				"colgroup": "|",
 				"id": "20260613212017-qjcmlo1",
-				"updated": "20261016191345"
+				"updated": "20261128171300"
 			},
 			"Children": [
 				{
@@ -339,7 +362,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "中国語：各漢字が1単語としてカウント。英語：連続する英字が1単語としてカウント"
+									"Data": "単語数：連続する ASCII 文字は 1 語、ASCII 以外の文字は 1 文字ずつ 1 語として数えます。空白で区切ります"
 								}
 							]
 						}

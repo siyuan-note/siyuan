@@ -6,7 +6,7 @@
 		"id": "20210824201257-cy7icrc",
 		"title": "挂件",
 		"type": "doc",
-		"updated": "20261024161440"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210824201352-apdkqps",
-				"updated": "20261024161440"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -29,46 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210824201352-z3731rx",
-				"updated": "20261024161440"
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "挂件是在文档中运行的小工具，以网页形式嵌入编辑器。挂件文件由思源内核提供，通过 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "iframe"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 显示，也可以通过 API 读写数据。"
-				}
-			]
-		},
-		{
-			"ID": "20230512170809-69w37zm",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230512170809-69w37zm",
-				"updated": "20230512194517"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "相较于"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20230506210010-houyyvy",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "插件"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "而言，挂件是一种内容块，遵循块的索引和渲染规则，挂件主要面向内容块扩展，不面向程序功能扩展。"
+					"Data": "挂件是插入文档的小工具，以内容块的形式显示和使用。挂件可以通过 API 读写数据。"
 				}
 			]
 		},
@@ -78,7 +44,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210824201352-9vey615",
-				"updated": "20261016191345"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -92,21 +58,39 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210824201352-xhr1kmi",
-				"updated": "20261016191345"
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "挂件通过挂件集市安装，安装后挂件将被放置到 "
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "工作空间/data/widgets/"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 文件夹下。在编辑器中使用斜杆菜单触发调用搜索，选择需要的挂件后该挂件就会以挂件块的形式插入到文档中。"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "集市"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "挂件"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 安装所需挂件。回到文档，在空段落输入 /，搜索并选择该挂件；文档中出现挂件块后，即可按挂件自身说明使用。"
 				}
 			]
 		},
@@ -115,22 +99,76 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261002002136-lrwocp1",
-				"updated": "20261002002136"
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "将鼠标移到块上即可显示边缘的小尺寸手柄：拖动右侧中间的手柄调整宽度，拖动底部中间的手柄调整高度，拖动右下角的圆角手柄同时调整宽高。触屏可直接拖动手柄，单独调整宽度或高度时会保留另一项尺寸。"
+					"Data": "拖动挂件右侧、底部或右下角的手柄，分别调整宽度、高度或两者；鼠标悬停后显示手柄，触屏可直接拖动。只调整一项时，另一项尺寸不变。"
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-5h86j2d",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128154110-5h86j2d",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "开发参考"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128154110-wnd840t",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128154110-wnd840t",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "挂件文件安装在 工作空间/data/widgets/ 中，由思源内核提供，并通过 iframe 显示。"
+				}
+			]
+		},
+		{
+			"ID": "20230512170809-69w37zm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20230512170809-69w37zm",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "挂件随所在文档显示，适合在笔记里放一个交互工具。要给思源添加菜单命令或侧栏面板，请参阅"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20230506210010-houyyvy",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "插件"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
 		{
 			"ID": "20211222095016-3jjm95h",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211222095016-3jjm95h",
-				"updated": "20260809232000"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{

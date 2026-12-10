@@ -6,7 +6,7 @@
 		"id": "20261122113000-ytl8rub",
 		"title": "Интерфейс командной строки",
 		"type": "doc",
-		"updated": "20261122171459"
+		"updated": "20261128162543"
 	},
 	"Children": [
 		{
@@ -418,12 +418,195 @@
 			]
 		},
 		{
+			"ID": "20261122113000-wqtm58h",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261122113000-wqtm58h",
+				"updated": "20261128162543"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Перед запуском: область действия и резервная копия"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-l16jtbo",
+			"Type": "NodeList",
+			"ListData": {
+				"Typ": 1
+			},
+			"Properties": {
+				"id": "20261122113000-l16jtbo",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"ID": "20261122113000-g5nnmji",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "MS4=",
+						"Num": 1
+					},
+					"Properties": {
+						"id": "20261122113000-g5nnmji",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-e1m263w",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-e1m263w",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Там, где это поддерживается, используйте "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--dry-run"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " для пробного запуска изменений; успешный пробный запуск не гарантирует успех при реальном выполнении"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-7jb444w",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "Mi4=",
+						"Num": 2
+					},
+					"Properties": {
+						"id": "20261122113000-7jb444w",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-65jm972",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-65jm972",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Перед массовыми операциями рекомендуется создать снимок или экспортировать резервную копию для возможности отката"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-tujkt76",
+					"Type": "NodeListItem",
+					"Properties": {
+						"id": "20261122113000-tujkt76",
+						"updated": "20261122113000"
+					},
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "Mi4=",
+						"Num": 2
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-ign49iv",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-ign49iv",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Одиночные команды CLI не поддерживают зашифрованные блокноты, а также их блоки, исходные файлы, историю и содержимое файлов снимков — даже если блокнот разблокирован в приложении. Если в рабочем пространстве есть хотя бы один зашифрованный блокнот, команда "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "export data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " будет отклонена. Для экспорта архива данных используйте "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Настройки"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Приложение"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Данные"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Экспорт Data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " внутри приложения, восстанавливайте согласно "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-3uk67ci",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Шифрование блокнотов"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " и храните резервную копию ключа и мастер-пароль отдельно"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"ID": "20261122113000-3vvw3b2",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-3vvw3b2",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -798,7 +981,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20261122113000-3jseb9s",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -810,7 +993,7 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20261122113000-qrmgvhp",
-						"updated": "20261122113000"
+						"updated": "20261126150544"
 					},
 					"Children": [
 						{
@@ -824,7 +1007,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": ", чтобы избежать работы не с теми данными."
+							"Data": ", чтобы избежать работы не с теми данными. "
 						},
 						{
 							"Type": "NodeTextMark",
@@ -842,7 +1025,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": " выбирает рабочее пространство по "
+							"Data": " выбирает рабочее пространство согласно разделу "
 						},
 						{
 							"Type": "NodeTextMark",
@@ -875,7 +1058,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": "。"
+							"Data": ". Для пробного запуска изменений используйте "
 						},
 						{
 							"Type": "NodeTextMark",
@@ -884,7 +1067,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": " для пробного запуска изменений (успешный пробный запуск не гарантирует прохождение всех проверок при реальном выполнении)."
+							"Data": " (успешный пробный запуск не гарантирует прохождение всех проверок при реальном выполнении)."
 						}
 					]
 				}
@@ -1125,7 +1308,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-2db61gt",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -1140,7 +1323,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-wtuckjp",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -1152,7 +1335,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-a21rvwb",
-						"updated": "20261122113000"
+						"updated": "20261126150544"
 					},
 					"Children": [
 						{
@@ -1160,7 +1343,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-kxjsv9y",
-								"updated": "20261122113000"
+								"updated": "20261126150544"
 							},
 							"Children": [
 								{
@@ -1183,7 +1366,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​、"
+									"Data": "​, "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1316,7 +1499,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-5ueo1w1",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -1331,7 +1514,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-t3xztti",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -1345,7 +1528,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-lv3htpw",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -1364,7 +1547,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " поддерживает вывод JSON с помощью "
+					"Data": " поддерживают вывод JSON с помощью "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1448,7 +1631,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-9f7ucm1",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -1462,12 +1645,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-17luoe3",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Создаётся через "
+					"Data": "С помощью "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1476,7 +1659,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ + "
+					"Data": "​ и "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1485,7 +1668,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ массово записывать записи в ежедневник; с помощью "
+					"Data": "​ можно массово добавлять записи в дневник; с помощью "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1494,7 +1677,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ массово задавать иконки и теги документов."
+					"Data": "​ — массово задавать значки и теги документов."
 				}
 			]
 		},
@@ -1542,7 +1725,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-xwqeifp",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -1556,7 +1739,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-x3krk3p",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -1574,7 +1757,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " для создания контрольной точки снимка."
+					"Data": " для создания снимка. "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1601,7 +1784,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "、"
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1610,7 +1793,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "、"
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1624,200 +1807,12 @@
 			]
 		},
 		{
-			"ID": "20261122113000-wqtm58h",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-wqtm58h",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Примечание"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-l16jtbo",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
-			"Properties": {
-				"id": "20261122113000-l16jtbo",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-g5nnmji",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20261122113000-g5nnmji",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-e1m263w",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-e1m263w",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Там, где это поддерживается, используйте "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--dry-run"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для пробного запуска изменений; успешный пробный запуск не гарантирует успех при реальном выполнении"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-7jb444w",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20261122113000-7jb444w",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-65jm972",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-65jm972",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Перед массовыми операциями рекомендуется создать снимок или экспортировать резервную копию для возможности отката"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-tujkt76",
-					"Type": "NodeListItem",
-					"Properties": {
-						"id": "20261122113000-tujkt76",
-						"updated": "20261122113000"
-					},
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-ign49iv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-ign49iv",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Одиночные команды CLI не поддерживают зашифрованные блокноты, а также их блоки, исходные файлы, историю и содержимое файлов снимков — даже если блокнот разблокирован в приложении. Если в рабочем пространстве есть хотя бы один зашифрованный блокнот, команда "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "export data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " будет отклонена. Для экспорта архива данных используйте "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Приложение"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Данные"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Экспорт Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " внутри приложения, восстанавливайте согласно "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20261122113000-3uk67ci",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "Шифрование блокнотов"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " и храните резервную копию ключа и мастер-пароль отдельно"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
 			"ID": "20261122113000-thj625c",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-thj625c",
-				"updated": "20261122113000"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -4597,7 +4592,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-a64p4yg",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -4611,12 +4606,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-pph4sfs",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Поддерживает фильтрацию по блокноту, пути и типу блока, а также различные методы поиска и сортировки."
+					"Data": "Поддерживает фильтрацию по блокноту, пути и типу блока, а также различные методы поиска и сортировки. "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -5691,7 +5686,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-f9dkdik",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -5705,7 +5700,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-rtlxlrm",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -5719,7 +5714,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " задаёт выходной файл."
+					"Data": " задаёт выходной файл. "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -5748,7 +5743,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": "."
 				}
 			]
 		},
@@ -6693,7 +6688,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-dsqjwms",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -6727,7 +6722,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20261122113000-bistpma",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -6744,7 +6739,7 @@
 									"Children": [
 										{
 											"Type": "NodeText",
-											"Data": "Command"
+											"Data": "Команда"
 										}
 									]
 								},
@@ -6754,7 +6749,7 @@
 									"Children": [
 										{
 											"Type": "NodeText",
-											"Data": "Arguments"
+											"Data": "Параметр"
 										}
 									]
 								},
@@ -6764,7 +6759,7 @@
 									"Children": [
 										{
 											"Type": "NodeText",
-											"Data": "Description"
+											"Data": "Описание"
 										}
 									]
 								}
@@ -7056,7 +7051,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-6j7yg7c",
-				"updated": "20261122113000"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -7070,12 +7065,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-d2uyrd8",
-				"updated": "20261122113000"
+				"updated": "20261128162543"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Просмотр и управление историей версий документов."
+					"Data": "Просмотр и управление историей документов. Сначала проверьте содержимое командой history get, затем используйте history rollback: восстановление изменяет соответствующие текущие данные. history clear удаляет всю историю. Перед очисткой убедитесь, что эти точки восстановления больше не нужны, и сохраните резервную копию текущих данных."
 				}
 			]
 		},
@@ -7460,7 +7455,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-8n9hr71",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -7474,7 +7469,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​："
+					"Data": "​:"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -7510,7 +7505,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-nh2svs2",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -7524,7 +7519,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​："
+					"Data": "​:"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -7606,12 +7601,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-9p0w3bf",
-				"updated": "20261122113000"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "снимков данных"
+					"Data": "Снимки данных"
 				}
 			]
 		},
@@ -7620,12 +7615,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-v6zjf6j",
-				"updated": "20261122113000"
+				"updated": "20261128162543"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Создание и управление снимками рабочего пространства с поддержкой отката и восстановления отдельных файлов."
+					"Data": "Создание и управление снимками рабочего пространства. repo checkout возвращает данные к выбранному снимку, а repo file rollback восстанавливает только указанный файл. Сначала просмотрите или сравните содержимое и сохраните резервную копию нужных текущих данных. repo purge удаляет старые снимки, сокращая число доступных точек восстановления."
 				}
 			]
 		},
@@ -8400,7 +8395,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-j0agz3s",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -8684,7 +8679,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-6co0xja",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -8698,7 +8693,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​："
+					"Data": "​:"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -9368,12 +9363,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-l44j86r",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ресурсов"
+					"Data": "Ресурсы"
 				}
 			]
 		},
@@ -12873,7 +12868,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-50ouib9",
-				"updated": "20261122113000"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -13074,7 +13069,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20261122113000-z8o3lyd",
-				"updated": "20261122113000"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -13087,7 +13082,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan serve --workspace /path/to/workspace --port 6806\nsiyuan serve --workspace /path/to/workspace --port 6806 --readonly true\nsiyuan serve --workspace /path/to/workspace --port 6806 --wd /path/to/resources --lang zh-CN --ssl\nsiyuan serve --workspace /path/to/workspace --port 6807 --fixed-port=false\n"
+					"Data": "siyuan serve --workspace /path/to/workspace --port 6806\nsiyuan serve --workspace /path/to/workspace --port 6806 --readonly true\nsiyuan serve --workspace /path/to/workspace --port 6806 --wd /path/to/resources --lang ru --ssl\nsiyuan serve --workspace /path/to/workspace --port 6807 --fixed-port=false\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",

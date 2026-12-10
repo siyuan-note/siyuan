@@ -740,6 +740,13 @@
         }
       }
     }
+
+    .protyle-image-title--above ~ .protyle-icons,
+    .protyle-image-title--above ~ .img__net {
+      // 绝对定位控件从标题之后的正常流位置对齐图片上缘。
+      top: auto;
+      margin-top: 4px;
+    }
   }
 
   .iframe {
@@ -762,6 +769,34 @@
 .b3-typography .table table {
   display: inline-table;
   vertical-align: top;
+}
+
+.table[custom-sy-table-fit-width="true"] > div:first-child > table {
+  &:not([data-sy-table-virtual-id]) {
+    width: 100%;
+
+    // 适应模式只覆盖布局，内联列宽仍作为关闭模式后的手动列宽保存。
+    > colgroup > col {
+      /* stylelint-disable-next-line declaration-no-important -- 适应模式覆盖已保存的内联列宽。 */
+      width: auto !important;
+    }
+  }
+
+  > colgroup > col {
+    /* stylelint-disable-next-line declaration-no-important -- 适应模式使用统一的最小列宽。 */
+    min-width: max(60px, 4em) !important;
+  }
+
+  > thead > tr > th,
+  > thead > tr > td,
+  > tbody > tr > th,
+  > tbody > tr > td,
+  > tfoot > tr > th,
+  > tfoot > tr > td {
+    /* stylelint-disable-next-line declaration-no-important -- 粘贴的单元格可能另有内联宽度。 */
+    width: auto !important;
+    overflow-wrap: anywhere;
+  }
 }
 
 .b3-typography {

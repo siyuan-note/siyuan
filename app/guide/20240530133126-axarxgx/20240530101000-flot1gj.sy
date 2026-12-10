@@ -8,7 +8,7 @@
 		"id": "20240530101000-flot1gj",
 		"title": "パフォーマンスの最適化",
 		"type": "doc",
-		"updated": "20261024163429"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -18,7 +18,7 @@
 			"Properties": {
 				"ID": "20240530101000-rdwwuy5",
 				"id": "20240530101000-33iniao",
-				"updated": "20261024161440"
+				"updated": "20261128160511"
 			},
 			"Children": [
 				{
@@ -43,130 +43,32 @@
 			]
 		},
 		{
+			"ID": "20261128160510-bgvqj87",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128160510-bgvqj87",
+				"updated": "20261128160510"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "遅さを再現できる操作を一つ選んでください。一度に一つだけ設定を変え、同じ文書と操作で比較します。改善しなければ元に戻すと、複数の変更で原因が分からなくなるのを防げます。"
+				}
+			]
+		},
+		{
 			"ID": "20240530101000-1ht2qc6",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"ID": "20240530101000-l7shq15",
 				"id": "20240530101000-1ht2qc6",
-				"updated": "20261024163429"
+				"updated": "20261128160511"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "全体的なパフォーマンス"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-8cxvj0b",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"ID": "20240530101000-bls5xxg",
-				"id": "20240530101000-8cxvj0b",
-				"updated": "20261024161440"
-			},
-			"Children": [
-				{
-					"ID": "20240530101000-q7y9d0x",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-nj2xqr3",
-						"id": "20240530101000-q7y9d0x",
-						"updated": "20261024161440"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-g44ruta",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-agxgc7j",
-								"id": "20240530101000-g44ruta",
-								"updated": "20261024161440"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ブロックの数とサイズ：ドキュメントの読み込み、検索、書き込みに影響します。ハードウェアや構造にも左右されるため、ブロック数だけで判断しないでください"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-yy2z4sk",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-5vg1g63",
-						"id": "20240530101000-yy2z4sk",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-k1tjt5v",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-itwrh1g",
-								"id": "20240530101000-k1tjt5v",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "システム環境"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": オペレーティングシステムの現在の負荷が全体的なパフォーマンスに影響します"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-5nssjko",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-2rwzjqj",
-						"id": "20240530101000-5nssjko",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-eeg8xdm",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-a4nens7",
-								"id": "20240530101000-eeg8xdm",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "ネットワーク環境"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": ネットワークサーバを利用する場合、ネットワークの品質がリクエストの応答時間に影響を与えます"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
@@ -411,164 +313,12 @@
 			"Properties": {
 				"ID": "20240530101000-utjkzhs",
 				"id": "20240530101000-9doivgv",
-				"updated": "20261024163429"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "エディタのパフォーマンス"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-s0zwc5n",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"ID": "20240530101000-gudv8d6",
-				"id": "20240530101000-s0zwc5n",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"ID": "20240530101000-61omzlw",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-vhjdu1c",
-						"id": "20240530101000-61omzlw",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-6bghfd4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-3sss1mf",
-								"id": "20240530101000-6bghfd4",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "リーフブロックのサイズ"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": リーフブロックに数多くの文字が含まれている場合、エディタがフリーズすることがあります"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-ybc6ckx",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-rhgbxjx",
-						"id": "20240530101000-ybc6ckx",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-c9di4bf",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-ugx6o2i",
-								"id": "20240530101000-c9di4bf",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "動的にロードされるブロックの数"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": 数式ブロック、コードブロック、チャートブロックが数多くロードされると、エディタがフリーズすることがあります"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-i1o28d1",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-cd8plbx",
-						"id": "20240530101000-i1o28d1",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-mwsz4xd",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-dnu5l3c",
-								"id": "20240530101000-mwsz4xd",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "コードブロックの行番号"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": 大量のコンテンツが含まれているコードブロックで行番号を表示すると、エディタがフリーズすることがあります"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-zarkcr6",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-ozmjx95",
-						"id": "20240530101000-zarkcr6",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-4i9b3fh",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-cy48pvn",
-								"id": "20240530101000-4i9b3fh",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "数式、画像、チャート"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": ドキュメントに数多くの数式、画像、チャートが含まれている場合、エディタがフリーズすることがあります"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
@@ -594,7 +344,7 @@
 			"Properties": {
 				"ID": "20240530101000-a31p89i",
 				"id": "20240530101000-1jefsa2",
-				"updated": "20261024163429"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -607,7 +357,7 @@
 					"Properties": {
 						"ID": "20240530101000-hc7uin5",
 						"id": "20240530101000-1bhwsgl",
-						"updated": "20250115145306"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -615,45 +365,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240530101000-vtehvyh",
-								"updated": "20250115145306"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "ソフト改行 ("
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd strong",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "+"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd strong",
-									"TextMarkTextContent": "Enter"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": ") を多用しない"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": ソフト改行は段落ブロックのサイズを大きくし、エディタの動作を遅くする可能性があります"
+									"Data": "長い段落で入力が遅くなったら、話題の切れ目で Enter を押して段落を分けてください。Shift+Enter は同じ段落内の改行なので、ブロックは分かれません"
 								}
 							]
 						}
@@ -847,6 +564,315 @@
 				{
 					"Type": "NodeText",
 					"Data": " から、定期的にインデックスを最適化することをお勧めします。"
+				}
+			]
+		},
+		{
+			"ID": "20261128160510-0zsaip4",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128160510-0zsaip4",
+				"updated": "20261128160510"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "リファレンス：パフォーマンスに影響する要因"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128160510-8nw01j8",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128160510-8nw01j8",
+				"updated": "20261128160510"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "全体的なパフォーマンスの要因"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20240530101000-8cxvj0b",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"ID": "20240530101000-bls5xxg",
+				"id": "20240530101000-8cxvj0b",
+				"updated": "20261128160511"
+			},
+			"Children": [
+				{
+					"ID": "20240530101000-q7y9d0x",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"ID": "20240530101000-nj2xqr3",
+						"id": "20240530101000-q7y9d0x",
+						"updated": "20261024161440"
+					},
+					"Children": [
+						{
+							"ID": "20240530101000-g44ruta",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"ID": "20240530101000-agxgc7j",
+								"id": "20240530101000-g44ruta",
+								"updated": "20261024161440"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "ブロックの数とサイズ：ドキュメントの読み込み、検索、書き込みに影響します。ハードウェアや構造にも左右されるため、ブロック数だけで判断しないでください"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20240530101000-yy2z4sk",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"ID": "20240530101000-5vg1g63",
+						"id": "20240530101000-yy2z4sk",
+						"updated": "20240530101000"
+					},
+					"Children": [
+						{
+							"ID": "20240530101000-k1tjt5v",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"ID": "20240530101000-itwrh1g",
+								"id": "20240530101000-k1tjt5v",
+								"updated": "20240530101000"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "システム環境"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ": オペレーティングシステムの現在の負荷が全体的なパフォーマンスに影響します"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20240530101000-5nssjko",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"ID": "20240530101000-2rwzjqj",
+						"id": "20240530101000-5nssjko",
+						"updated": "20240530101000"
+					},
+					"Children": [
+						{
+							"ID": "20240530101000-eeg8xdm",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"ID": "20240530101000-a4nens7",
+								"id": "20240530101000-eeg8xdm",
+								"updated": "20240530101000"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "ネットワーク環境"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ": ネットワークサーバを利用する場合、ネットワークの品質がリクエストの応答時間に影響を与えます"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261128160510-nor65j5",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128160510-nor65j5",
+				"updated": "20261128160510"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "エディタのパフォーマンスの要因"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20240530101000-s0zwc5n",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"ID": "20240530101000-gudv8d6",
+				"id": "20240530101000-s0zwc5n",
+				"updated": "20261128160511"
+			},
+			"Children": [
+				{
+					"ID": "20240530101000-61omzlw",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"ID": "20240530101000-vhjdu1c",
+						"id": "20240530101000-61omzlw",
+						"updated": "20240530101000"
+					},
+					"Children": [
+						{
+							"ID": "20240530101000-6bghfd4",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"ID": "20240530101000-3sss1mf",
+								"id": "20240530101000-6bghfd4",
+								"updated": "20240530101000"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "リーフブロックのサイズ"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ": リーフブロックに数多くの文字が含まれている場合、エディタがフリーズすることがあります"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20240530101000-ybc6ckx",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"ID": "20240530101000-rhgbxjx",
+						"id": "20240530101000-ybc6ckx",
+						"updated": "20240530101000"
+					},
+					"Children": [
+						{
+							"ID": "20240530101000-c9di4bf",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"ID": "20240530101000-ugx6o2i",
+								"id": "20240530101000-c9di4bf",
+								"updated": "20240530101000"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "動的にロードされるブロックの数"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ": 数式ブロック、コードブロック、チャートブロックが数多くロードされると、エディタがフリーズすることがあります"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20240530101000-i1o28d1",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"ID": "20240530101000-cd8plbx",
+						"id": "20240530101000-i1o28d1",
+						"updated": "20240530101000"
+					},
+					"Children": [
+						{
+							"ID": "20240530101000-mwsz4xd",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"ID": "20240530101000-dnu5l3c",
+								"id": "20240530101000-mwsz4xd",
+								"updated": "20240530101000"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "コードブロックの行番号"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ": 大量のコンテンツが含まれているコードブロックで行番号を表示すると、エディタがフリーズすることがあります"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20240530101000-zarkcr6",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"ID": "20240530101000-ozmjx95",
+						"id": "20240530101000-zarkcr6",
+						"updated": "20240530101000"
+					},
+					"Children": [
+						{
+							"ID": "20240530101000-4i9b3fh",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"ID": "20240530101000-cy48pvn",
+								"id": "20240530101000-4i9b3fh",
+								"updated": "20240530101000"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "数式、画像、チャート"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ": ドキュメントに数多くの数式、画像、チャートが含まれている場合、エディタがフリーズすることがあります"
+								}
+							]
+						}
+					]
 				}
 			]
 		}

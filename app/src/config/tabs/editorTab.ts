@@ -141,6 +141,16 @@ const registerEditorBehaviorGroup = (tab: SettingTabBuilder) => {
             control: item.control,
         })),
     });
+    if (getHostCapabilities().localFileSystem) {
+        group.select("editor.localFileOpenConfirmation", {
+            title: window.siyuan.languages.localFileOpenConfirmation,
+            desc: window.siyuan.languages.localFileOpenConfirmationTip,
+            options: [
+                {value: "all", label: window.siyuan.languages.localFileOpenConfirmAll},
+                {value: "risky-or-unknown", label: window.siyuan.languages.localFileOpenConfirmRisky},
+            ],
+        });
+    }
     /// #endif
 };
 
@@ -262,6 +272,10 @@ const registerEditorImagesGroup = (tab: SettingTabBuilder) => {
     group.switch("editor.displayImgName", {
         title: window.siyuan.languages.displayImgName,
         desc: window.siyuan.languages.displayImgNameTip,
+    });
+    group.switch("editor.displayImgTitleAbove", {
+        title: window.siyuan.languages.displayImgTitleAbove,
+        desc: window.siyuan.languages.displayImgTitleAboveTip,
     });
     group.switch("editor.displayImgAlt", {
         title: window.siyuan.languages.displayImgAlt,

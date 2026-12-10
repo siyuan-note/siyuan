@@ -142,15 +142,15 @@ func TestSyncProbeCloudPurge(t *testing.T) {
 	previousConf := Conf
 	Conf = &AppConf{Lang: "en"}
 	t.Cleanup(func() { Conf = previousConf })
-	backend := &probeServer{objects: map[string][]byte{"repo/indexes/unreferenced": []byte("unused")}, deleteFails: 1}
+	backend := &probeServer{objects: map[string][]byte{}, deleteFails: 1}
 	server := httptest.NewServer(backend)
 	defer server.Close()
 	config := probeConfig(server.URL)
 	if kind, msg := TestSyncProviderS3(config); kind != SyncProbeOK {
 		t.Fatalf("probe failed: %s: %s", kind, msg)
 	}
-	if len(backend.objects) != 2 {
-		t.Fatalf("expected a leftover probe and index, got %v", backend.objects)
+	if len(backend.objects) != 1 {
+		t.Fatalf("expected a leftover probe, got %v", backend.objects)
 	}
 	directory := t.TempDir()
 	repo, err := dejavu.NewRepo(filepath.Join(directory, "data"), filepath.Join(directory, "repo"),

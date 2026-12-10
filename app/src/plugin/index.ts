@@ -27,6 +27,10 @@ import {normalizeStoragePath} from "../util/pathName";
 import {Kernel} from "./kernel";
 import {IAgentCapabilityEffects, registerCapability} from "../layout/dock/agent/frontendCapabilities";
 import {
+    type IFlashcardV2PluginRegistration,
+    registerFlashcardV2PluginType
+} from "../card/flashcardV2Plugin";
+import {
     addBreadcrumbButton as addPluginBreadcrumbButton,
     removeBreadcrumbButton as removePluginBreadcrumbButton,
 } from "./breadcrumbButton";
@@ -58,6 +62,22 @@ const getPluginStoragePath = (plugin: Plugin, storageName: string) => {
 };
 
 const getInvalidStorageNameError = (): IWebSocketData => ({code: 400, msg: "Invalid storage name", data: null});
+
+const writePluginStorage = async (request: () => Promise<IWebSocketData>): Promise<IWebSocketData> => {
+    let response: IWebSocketData;
+    try {
+        response = await request();
+    } catch (error) {
+        throw {code: 400, msg: error instanceof Error ? error.message : String(error), data: null};
+    }
+    if (typeof response?.code !== "number" || typeof response.msg !== "string") {
+        throw {code: 400, msg: "Invalid storage response", data: null};
+    }
+    if (response.code !== 0) {
+        throw response;
+    }
+    return response;
+};
 
 export const markPluginDisposed = (plugin: Plugin) => {
     cancelPluginColorPickers(plugin);
@@ -181,6 +201,10 @@ export class Plugin {
 
     public async updateCards(options: ICardData) {
         return options;
+    }
+
+    public registerFlashcardType(options: IFlashcardV2PluginRegistration) {
+        return registerFlashcardV2PluginType(this.name, options);
     }
 
     public onLayoutReady(): Promise<void> | void {
@@ -505,14 +529,12 @@ export class Plugin {
 
     /**
      * 写入 /data/storage/petal/ 插件私有目录中的文件；对象会序列化为 JSON，其他值作为文件内容写入。
-     * 写入回调会将传入值存入 data[storageName] 并兑现 Promise；回调本身不检查响应 code。
-     * 未设置请求失败回调，网络异常或内核负数错误码（如 -1、-3）可能使 Promise 持续等待；
-     * 调用方需要自行设置超时，不能仅依赖捕获拒绝来处理写入失败。
-     * @returns 内核响应 {code, msg, data}，调用方仍需检查 code，不能将兑现视为写入成功。
+     * 写入成功后将传入值存入 data[storageName]；请求或内核写入失败时拒绝，缓存保持不变。
+     * @returns 成功的内核响应 {code, msg, data}。
      * @throws 调用时插件实例已销毁为 410，只读或发布会话为 403，存储名不含有效文件段、序列化或创建文件失败为 400；
      * 拒绝值均为 {code, msg, data: null}，检查顺序为生命周期、只读或发布会话、存储名。
      */
-    public saveData(storageName: string, data: any): Promise<any | IWebSocketData> {
+    public async saveData(storageName: string, data: any): Promise<any | IWebSocketData> {
         if (isPluginDisposed(this)) {
             return Promise.reject({code: 410, msg: "Plugin lifecycle has ended", data: null});
         }
@@ -527,48 +549,43 @@ export class Plugin {
         if (pathString === null) {
             return Promise.reject(getInvalidStorageNameError());
         }
-        return new Promise((resolve, reject) => {
-            let file: File;
-            try {
-                const fileName = pathString.split("/").pop();
-                if (typeof data === "object") {
-                    file = new File([new Blob([JSON.stringify(data)], {
-                        type: "application/json"
-                    })], fileName);
-                } else {
-                    file = new File([new Blob([data])], fileName);
-                }
-            } catch (e) {
-                reject({
-                    code: 400,
-                    msg: e instanceof Error ? e.message : String(e),
-                    data: null
-                });
-                return;
+        let file: File;
+        try {
+            const fileName = pathString.split("/").pop();
+            if (typeof data === "object") {
+                file = new File([new Blob([JSON.stringify(data)], {
+                    type: "application/json"
+                })], fileName);
+            } else {
+                file = new File([new Blob([data])], fileName);
             }
-            const formData = new ContractFormData({
-                path: pathString,
-                file,
-                isDir: "false",
-                app: Constants.SIYUAN_APPID,
-            });
-            fetchPost("/api/file/putFile", formData, (response) => {
-                this.data[storageName] = data;
-                resolve(response);
-            });
+        } catch (e) {
+            throw {
+                code: 400,
+                msg: e instanceof Error ? e.message : String(e),
+                data: null,
+            };
+        }
+        const formData = new ContractFormData({
+            path: pathString,
+            file,
+            isDir: "false",
+            app: Constants.SIYUAN_APPID,
         });
+        const response = await writePluginStorage(() => fetchSyncPost("/api/file/putFile", formData));
+        this.data[storageName] = data;
+        return response;
     }
 
     /**
      * 删除 /data/storage/petal/ 插件私有目录中的文件。
-     * 删除回调会清除当前实例的 data[storageName] 并兑现 Promise；回调本身不检查响应 code。
+     * 删除成功后清除当前实例的 data[storageName]；请求或内核删除失败时拒绝，缓存保持不变。
      * 不会直接清除其他前端实例的缓存，这些实例再次 loadData 时可能回退到旧内容。
-     * 未设置请求失败回调，网络异常或内核负数错误码可能使 Promise 持续等待，调用方需要自行设置超时。
-     * @returns 内核响应 {code, msg, data}，调用方仍需检查 code，不能将兑现视为删除成功。
+     * @returns 成功的内核响应 {code, msg, data}。
      * @throws 调用时插件实例已销毁为 410，只读或发布会话为 403，存储名不含有效文件段为 400，拒绝值为 {code, msg, data: null}；
      * 检查顺序为生命周期、只读或发布会话、存储名。
      */
-    public removeData(storageName: string): Promise<IWebSocketData> {
+    public async removeData(storageName: string): Promise<IWebSocketData> {
         if (isPluginDisposed(this)) {
             return Promise.reject({code: 410, msg: "Plugin lifecycle has ended", data: null} as IWebSocketData);
         }
@@ -583,18 +600,15 @@ export class Plugin {
         if (storagePath === null) {
             return Promise.reject(getInvalidStorageNameError());
         }
-        return new Promise((resolve) => {
-            if (!this.data) {
-                this.data = {};
-            }
-            fetchPost("/api/file/removeFile", {
-                path: storagePath,
-                app: Constants.SIYUAN_APPID,
-            }, (response) => {
-                delete this.data[storageName];
-                resolve(response);
-            });
-        });
+        const response = await writePluginStorage(() => fetchSyncPost("/api/file/removeFile", {
+            path: storagePath,
+            app: Constants.SIYUAN_APPID,
+        }));
+        if (!this.data) {
+            this.data = {};
+        }
+        delete this.data[storageName];
+        return response;
     }
 
     public getOpenedTab() {

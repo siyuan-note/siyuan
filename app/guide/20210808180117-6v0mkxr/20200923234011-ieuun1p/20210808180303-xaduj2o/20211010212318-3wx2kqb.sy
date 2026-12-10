@@ -6,7 +6,7 @@
 		"id": "20211010212318-3wx2kqb",
 		"title": "Virtual reference",
 		"type": "doc",
-		"updated": "20261024163013"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -44,7 +44,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211010212319-glx3lpn",
-				"updated": "20261016111305"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -100,6 +100,31 @@
 				{
 					"Type": "NodeText",
 					"Data": " switch."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-zb3ltc5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-zb3ltc5",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Look for text with a dashed underline. On desktop, hover to preview matching blocks. On mobile, tap to open a matching block. To keep a link in your note, follow the steps in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20200924101256-f8b1sbi",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Reference content blocks"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},

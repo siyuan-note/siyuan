@@ -140,7 +140,7 @@ test("native shortcut sources open panels without toggling while menu commands r
     }
 });
 
-test("Ctrl+E and Alt+0 keep their dialogs open through the actual global keydown branches", async () => {
+test("Global recent and flashcard shortcuts keep their existing dialogs open", async () => {
     const keymap = evaluate(sourceFile("util/keymapBindings.ts").text, {});
     const shortcut = evaluate(sourceFile("util/shortcut.ts").text, {require: () => keymap});
     const Constants = {DIALOG_RECENTDOCS: "recent", DIALOG_OPENCARD: "card", KEYCODELIST: {69: "E", 48: "0"}};
@@ -151,42 +151,64 @@ test("Ctrl+E and Alt+0 keep their dialogs open through the actual global keydown
         },
     });
     const source = sourceFile("boot/globalEvent/keydown.ts");
-    for (const [command, key, eventFlags] of [
-        ["recentDocs", "⌘E", {key: "e", keyCode: 69, ctrlKey: true}],
-        ["riffCard", "⌥0", {key: "0", keyCode: 48, altKey: true}],
+    const spacedRepetition = find(source, node => ts.isVariableStatement(node) &&
+        node.declarationList.declarations.some(decl => decl.name.getText(source) === "spacedRepetition"));
+    const findShortcutBranch = command => find(source, node => ts.isIfStatement(node) &&
+        node.expression.getText(source).includes(`keymap.general.${command}, event`));
+    for (const [command, key, eventFlags, dialogKey, isV2] of [
+        ["recentDocs", "⌘E", {key: "e", keyCode: 69, ctrlKey: true}, "recent", false],
+        ["riffCard", "⌥0", {key: "0", keyCode: 48, altKey: true}, "card", false],
+        ["riffCard", "⌥0", {key: "0", keyCode: 48, altKey: true}, "card", true],
+        ["flashcardReviewAll", "⌥⇧0", {key: "0", keyCode: 48, altKey: true, shiftKey: true}, "card", false],
+        ["flashcardReviewAll", "⌥⇧0", {key: "0", keyCode: 48, altKey: true, shiftKey: true}, "card", true],
     ]) {
-        const branch = find(source, node => ts.isIfStatement(node) &&
-            node.expression.getText(source).includes(`keymap.general.${command}, event`));
+        const branch = command === "recentDocs" ? findShortcutBranch(command).getText(source) :
+            `${spacedRepetition.getText(source)}${findShortcutBranch("flashcardReviewAll").getText(source)}`;
         let closes = 0;
         let blurs = 0;
         const pending = [];
-        const window = {siyuan: {config: {keymap: {general: {[command]: {custom: key}}}},
-            dialogs: [{element: {getAttribute: () => command === "recentDocs" ? "recent" : "card"},
+        const window = {siyuan: {config: {keymap: {general: {
+            riffCard: {custom: ""}, flashcardReviewAll: {custom: ""}, [command]: {custom: key},
+        }}},
+            dialogs: [{element: {getAttribute: name => name === "data-key" ? dialogKey : null,
+                hasAttribute: name => isV2 && name === "data-flashcard-v2-review"},
                 destroy: () => closes++}]}};
         const recentSource = sourceFile("business/openRecentDocs.ts");
         const recent = prefix(recentSource, arrow(recentSource, "openRecentDocs"), "const sortBy", {
             window, Constants, hideElements: () => closes++,
         });
         const cardSource = sourceFile("card/openCard.ts");
-        const card = prefix(cardSource, arrow(cardSource, "openCardByData"), "let lastRange", {window, Constants});
-        const openCard = evaluate(`exports.openCard = ${arrow(cardSource, "openCard").getText(cardSource)};`, {
-            window, fetchPost: (_url, _data, callback) => callback({data: {}}),
-            openCardByData: (...args) => pending.push(card(...args)),
-        }).openCard;
-        const handler = evaluate(`exports.subject = function(event) {${branch.getText(source)}};`, {
+        const {openCard, openAllFlashcards} = evaluate(`
+            const hasOpenFlashcardDialog = ${arrow(cardSource, "hasOpenFlashcardDialog").getText(cardSource)};
+            const openWorkspaceReview = ${arrow(cardSource, "openWorkspaceReview").getText(cardSource)};
+            exports.openCard = ${arrow(cardSource, "openCard").getText(cardSource)};
+            exports.openAllFlashcards = ${arrow(cardSource, "openAllFlashcards").getText(cardSource)};`, {
+            window, Constants, fetchPost: () => assert.fail("An existing flashcard review must not start another request"),
+        });
+        let openedBy;
+        const handler = evaluate(`exports.subject = function(event) {${branch}};`, {
             app: {}, window, Constants, isTabWindow: false, matchHotKey,
-            document: {activeElement: {blur: () => blurs++}}, openCard,
+            document: {activeElement: {blur: () => blurs++}},
+            openCard: (...args) => {openedBy = "riffCard"; openCard(...args);},
+            openAllFlashcards: (...args) => {openedBy = "flashcardReviewAll"; openAllFlashcards(...args);},
             openRecentDocs: (...args) => pending.push(recent(...args)),
         }).subject;
         for (const repeat of [false, true]) {
+            openedBy = undefined;
             const event = {ctrlKey: false, metaKey: false, altKey: false, shiftKey: false,
                 repeat, ...eventFlags, preventDefault() {this.defaultPrevented = true;}};
             handler(event);
             await Promise.all(pending);
+            if (command !== "recentDocs") assert.equal(openedBy, command);
             assert.equal(event.defaultPrevented, true);
             assert.equal(closes, 0);
             assert.equal(blurs, 0);
             assert.equal(window.siyuan.dialogs.length, 1);
+        }
+        if (isV2) {
+            window.siyuan.dialogs[0].element.getAttribute = () => null;
+            if (command === "riffCard") openCard({}, false, true);
+            else openAllFlashcards({}, true);
         }
     }
 });

@@ -19,20 +19,36 @@ func TestJunctionWorkspaceTemplatesAndAppearanceExport(t *testing.T) {
 			alias, _ := testutil.JunctionWorkspace(t, t.TempDir(), atWorkspace)
 			previousData, previousAppearance, previousThemes, previousIcons, previousMode :=
 				util.DataDir, util.AppearancePath, util.ThemesPath, util.IconsPath, util.Mode
+			previousConf := util.ConfDir
 			util.DataDir, util.AppearancePath = filepath.Join(alias, "data"), filepath.Join(alias, "conf", "appearance")
+			util.ConfDir = filepath.Join(alias, "conf")
 			util.ThemesPath, util.IconsPath, util.Mode = filepath.Join(util.DataDir, "themes"), filepath.Join(util.DataDir, "icons"), "prod"
 			t.Cleanup(func() {
 				util.DataDir, util.AppearancePath, util.ThemesPath, util.IconsPath, util.Mode =
 					previousData, previousAppearance, previousThemes, previousIcons, previousMode
+				util.ConfDir = previousConf
 			})
 			root := filepath.Join(util.DataDir, "templates", "package", "root.md")
 			writeAppearanceTestFile(t, root, "root template")
 			writeAppearanceTestFile(t, filepath.Join(filepath.Dir(root), "children", "child.md"), "child template")
-			if _, err := resolveDocContentTemplatePath("package/root.md"); err != nil {
-				t.Errorf("content template below junction: %v", err)
+			resolvedRoot, err := resolveDocContentTemplatePath("package/root.md")
+			if err != nil {
+				t.Fatalf("content template below junction: %v", err)
 			}
-			if _, err := resolveTemplatePackageFile(root, "children/child.md"); err != nil {
-				t.Errorf("child template below junction: %v", err)
+			resolvedChild, err := resolveTemplatePackageFile(root, "children/child.md")
+			if err != nil {
+				t.Fatalf("child template below junction: %v", err)
+			}
+			_, aliasSource, err := ReadTemplateHTTPFile(root)
+			if err != nil {
+				t.Fatalf("read content template by workspace path: %v", err)
+			}
+			data, source, err := ReadTemplateHTTPFile(resolvedRoot)
+			if err != nil || string(data) != "root template" || source.ID != aliasSource.ID || source.Version != aliasSource.Version {
+				t.Errorf("read content template by resolved path: %q, %v, %v", data, source, err)
+			}
+			if data, _, err = ReadTemplateHTTPFile(resolvedChild); err != nil || string(data) != "child template" {
+				t.Errorf("read child template by resolved path: %q, %v", data, err)
 			}
 			outside := t.TempDir()
 			writeAppearanceTestFile(t, filepath.Join(outside, "child.md"), "outside")

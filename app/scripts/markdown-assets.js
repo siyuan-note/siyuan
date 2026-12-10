@@ -2,7 +2,15 @@ const fs = require("node:fs");
 const path = require("node:path");
 const {createRequire} = require("node:module");
 
-const VDITOR_VERSION = "4.0.2-alpha.11";
+const GRAPHVIZ_WORKER = "graphviz-worker.js";
+const DIAGRAM_ASSETS = [
+    ["vditor/diagrams/mermaid.min.js", "js/mermaid/mermaid.min.js"],
+    ["vditor/diagrams/viz.js", "js/graphviz/viz.js"],
+    ["vditor/diagrams/LICENSE.viz", "js/graphviz/LICENSE.viz"],
+    ["vditor/diagrams/LICENSE.graphviz", "js/graphviz/LICENSE.graphviz"],
+    ["vditor/diagrams/LICENSE.expat", "js/graphviz/LICENSE.expat"],
+];
+const VDITOR_VERSION = "4.0.2-alpha.14";
 const appRoot = path.resolve(__dirname, "..");
 const LEGACY_LUTE_ASSET = "vditor/dist/js/lute/lute.min.js";
 const SHARED_LUTE_ASSET = "stage/protyle/js/lute/lute.min.js";
@@ -12,6 +20,7 @@ const REQUIRED_ASSETS = ["vditor/LICENSE", "vditor/dist/index.css", "vditor/dist
     "vditor/licenses/KaTeX-LICENSE", "vditor/licenses/KaTeX-fonts-LICENSE", "vditor/licenses/KaTeX-mhchem-NOTICE",
     "vditor/licenses/Apache-2.0-LICENSE", "vditor/licenses/diff-match-patch-LICENSE", "vditor/licenses/Lucide-LICENSE",
     "vditor/dist/js/icons/ant.js", "vditor/dist/js/highlight.js/highlight.min.js",
+    GRAPHVIZ_WORKER, ...DIAGRAM_ASSETS.map(([name]) => name),
     "vditor/dist/js/katex/katex.min.js", "vditor/dist/js/katex/katex.min.css", "vditor/dist/js/katex/mhchem.min.js",
     ...APPEARANCE_FILES.map(name => "appearance/" + name)];
 
@@ -37,14 +46,17 @@ const markdownAssetFiles = ({
             }
         }
     };
-    // The standalone editor uses KaTeX and highlighting. Diagram renderers stay
-    // as source code, and remote media/export features are disabled by the UI.
+    // 只打包独立编辑器实际使用的目录。
     for (const directory of VDITOR_DIRECTORIES) {
         walk(path.join(packageRoot, "dist", directory), "vditor/dist/" + directory);
     }
     for (const name of ["index.css", "js/icons/ant.js"]) {
         files.push({name: "vditor/dist/" + name, source: path.join(packageRoot, "dist", name)});
     }
+    for (const [name, filename] of DIAGRAM_ASSETS) {
+        files.push({name, source: path.join(packageRoot, "dist", filename)});
+    }
+    files.push({name: GRAPHVIZ_WORKER, source: path.join(appRoot, "src/markdown", GRAPHVIZ_WORKER)});
     files.push({name: "vditor/LICENSE", source: path.join(packageRoot, "LICENSE")});
     files.push({name: "vditor/licenses/Lucide-LICENSE", source: path.join(packageRoot, "dist/js/icons/LICENSE-lucide.txt")});
     const dependencyRequire = createRequire(path.join(packageRoot, "package.json"));

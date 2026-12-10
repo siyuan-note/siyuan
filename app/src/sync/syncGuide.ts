@@ -56,6 +56,7 @@ const openSyncSetting = (app?: App) => {
 export const addCloudName = (cloudListElement: Element, cb?: (ready: boolean) => void) => {
     const dialog = openInputDialog({
         awaitConfirm: true,
+        showConfirmSpinner: true,
         title: window.siyuan.languages.cloudSyncDir,
         value: "main",
         description: window.siyuan.languages.reposTip,
@@ -272,14 +273,15 @@ const requestSync = async (request: PerformSyncRequestInput) => {
 
 const syncNow = () => {
     fetchPost("/api/sync/getSyncSourceState", {}, response => {
-        if (response.data.source && !response.data.cloudID) {
+        const manual = window.siyuan.config.sync.mode === 3;
+        if (response.data.source && !response.data.cloudID && !manual) {
             void requestSync({upload: true, source: response.data.source,
                 localID: response.data.localID, cloudID: ""}).then(result => {
                 if (result === 2) chooseSyncDirection(response.data, true);
             });
             return;
         }
-        if (!response.data.pending && window.siyuan.config.sync.mode !== 3) {
+        if (!response.data.pending && !manual) {
             void requestSync({});
             return;
         }
@@ -288,19 +290,22 @@ const syncNow = () => {
 };
 
 const chooseSyncDirection = (state: import("../types/api").SyncSourceState, refresh = false) => {
+    const isManual = () => window.siyuan.config.sync.mode === 3;
+    const hasPreview = () => state.pending || isManual() && !!state.source;
     const renderPreview = () => {
+        if (!hasPreview()) return "";
         const values: Record<string, string | number> = {
             local: state.localFiles, cloud: state.cloudFiles, time: new Date(state.cloudCreated).toLocaleString(),
             device: state.cloudDevice, upload: state.uploadFiles, overwrite: state.overwriteFiles, remove: state.removeFiles,
         };
-        return state.pending ? window.siyuan.languages.syncSourcePreview.replace(/\$\{(\w+)\}/g,
-            (_match: string, key: string) => escapeHtml(String(values[key]))) : "";
+        const template = state.pending ? window.siyuan.languages.syncSourcePreview : window.siyuan.languages.syncManualPreview;
+        return template.replace(/\$\{(\w+)\}/g, (_match: string, key: string) => escapeHtml(String(values[key])));
     };
     let previewReady = true;
     const manualDialog = new AdaptiveDialog({
         title: window.siyuan.languages.chooseSyncDirection,
         content: `<div class="b3-dialog__content">
-    <div class="b3-label${state.pending ? "" : " fn__none"}" data-type="sync-source-preview">${renderPreview()}</div>
+    <div class="b3-label${hasPreview() ? "" : " fn__none"}" data-type="sync-source-preview">${renderPreview()}</div>
     <div class="b3-label ft__error fn__none" data-type="sync-source-notice" role="status" aria-live="polite"></div>
     <label class="fn__flex b3-label">
         <input type="radio" name="upload" value="true">
@@ -342,14 +347,14 @@ const chooseSyncDirection = (state: import("../types/api").SyncSourceState, refr
             const response = await fetchSyncPost("/api/sync/getSyncSourceState", {});
             if (response.code !== 0 || !manualDialog.element.isConnected) return;
             state = response.data;
-            if (!state.source && window.siyuan.config.sync.mode !== 3) {
+            if (!state.source && !isManual()) {
                 manualDialog.invalidate();
                 return;
             }
             manualDialog.element.querySelector<HTMLInputElement>('input[name="upload"][value="false"]').disabled =
                 !!state.source && !state.cloudID;
             previewElement.innerHTML = renderPreview();
-            previewElement.classList.toggle("fn__none", !state.pending);
+            previewElement.classList.toggle("fn__none", !hasPreview());
             previewReady = true;
         } finally {
             btnsElement[1].textContent = previewReady ? window.siyuan.languages.confirm : window.siyuan.languages.refresh;
@@ -375,15 +380,16 @@ const chooseSyncDirection = (state: import("../types/api").SyncSourceState, refr
             return;
         }
         const upload = uploadElement.value === "true";
-        if (!state.source) {
+        const request = state.source ? {upload, source: state.source, localID: state.localID, cloudID: state.cloudID} : {upload};
+        if (!state.source || isManual() && !state.pending) {
             manualDialog.destroy();
-            void requestSync({upload});
+            void requestSync(request).then(code => {
+                if (code === 2) chooseSyncDirection(state, true);
+            });
             return;
         }
         void manualDialog.runPending(async () => {
-            const code = await requestSync({
-                upload, source: state.source, localID: state.localID, cloudID: state.cloudID,
-            });
+            const code = await requestSync(request);
             if (code === 2) {
                 await refreshPreview();
                 return false;

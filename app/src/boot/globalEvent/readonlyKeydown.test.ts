@@ -146,7 +146,7 @@ const globalFixture = (disabled: boolean, hasRange = true, foreignRange = false)
             event.preventDefault();
             return true;
         },
-        window: {siyuan: {config: {keymap: {general: bindings, editor: {general: bindings}}}}},
+        window: {siyuan: {languages: {untitled: "Untitled"}, config: {keymap: {general: bindings, editor: {general: bindings}}}}},
         hasClosestByClassName: () => false,
         isOnlyMeta: () => false,
         matchHotKey: (binding: string, event: {key: string}) => binding === event.key,
@@ -159,7 +159,13 @@ const globalFixture = (disabled: boolean, hasRange = true, foreignRange = false)
             contexts.push(context);
         },
         isEncryptedBox: () => false,
-        fetchPost: () => calls.push("spaceRepetition"),
+        getDocDisplayName: (name: string, empty: boolean) => empty ? "Untitled" : name,
+        openCardByScope: (_app: unknown, scope: string, id: string, title: string) => {
+            assert.equal(scope, "doc");
+            assert.equal(id, protyle.block.rootID);
+            assert.equal(title, "Untitled");
+            calls.push("spaceRepetition");
+        },
         zoomOut: () => calls.push("exitFocus"),
         openBacklink: () => calls.push("backlinks"),
         openGraph: () => calls.push("graphView"),
@@ -448,8 +454,12 @@ test("document shortcuts use summary titles and document-specific empty labels",
                 matchHotKey: (binding: string, event: {key: string}) => binding === event.key,
                 isEncryptedBox: () => false,
                 getDocDisplayName: (name: string, empty: boolean) => empty ? emptyTitle : name,
-                fetchPost: (_url: string, _data: unknown, callback: (value: unknown) => void) => callback({data: {}}),
-                openCardByData: (_app: unknown, _data: unknown, _type: string, _id: string, name: string) => calls.push(name),
+                openCardByScope: (_app: unknown, scope: string, id: string, name: string, openOnly: boolean) => {
+                    assert.equal(scope, "doc");
+                    assert.equal(id, "doc");
+                    assert.equal(openOnly, true);
+                    calls.push(name);
+                },
                 openBacklink: (options: {title: string}) => calls.push(options.title),
                 openGraph: (options: {title: string}) => calls.push(options.title),
                 openOutline: (options: {title: string}) => calls.push(options.title),
@@ -463,4 +473,77 @@ test("document shortcuts use summary titles and document-specific empty labels",
             assert.deepEqual(calls, Array(4).fill(title.trim() ? title : emptyTitle));
         }
     }
+});
+
+test("document tree review shortcut uses the open document even when a block is focused", () => {
+    const bindings = new Proxy({}, {get: (_target, key) => key});
+    const config = {readonly: false, keymap: {general: bindings, editor: {general: bindings}}};
+    const calls: unknown[][] = [];
+    const keydown = loadFunction("src/boot/globalEvent/keydown.ts", "documentKeydown", {
+        window: {siyuan: {config}},
+        matchHotKey: (binding: string, event: {key: string}) => binding === event.key,
+        isEncryptedBox: (notebookId: string) => notebookId === "encrypted",
+        openFlashcardV2DocumentTree: (_app: unknown, ...scope: unknown[]) => calls.push(scope),
+    });
+    const protyle = {block: {id: "heading", rootID: "doc", showAll: true}, notebookId: "ordinary", options: {}};
+    const press = (repeat = false) => {
+        const event = Object.assign(keyboardEvent("flashcardReviewDocumentTree"), {repeat});
+        const handled = Boolean(keydown({}, event, protyle, null, false));
+        assert.equal(event.defaultPrevented, handled);
+        return handled;
+    };
+    assert.equal(press(), true);
+    assert.equal(press(true), true);
+    config.readonly = true;
+    assert.equal(press(), false);
+    config.readonly = false;
+    protyle.notebookId = "encrypted";
+    assert.equal(press(), false);
+    assert.deepEqual(calls, [["doc", "review"]]);
+});
+
+test("flashcard shortcut reviews a focused block and keeps the whole document scope in the regular view", () => {
+    const bindings = new Proxy({}, {get: (_target, key) => key});
+    const config = {readonly: false, keymap: {general: bindings, editor: {general: bindings}}};
+    const calls: unknown[][] = [];
+    const keydown = loadFunction("src/boot/globalEvent/keydown.ts", "documentKeydown", {
+        window: {siyuan: {config}},
+        matchHotKey: (binding: string, event: {key: string}) => binding === event.key,
+        isEncryptedBox: (notebookId: string) => notebookId === "encrypted",
+        getDocDisplayName: (name: string) => name,
+        openCardByScope: (_app: unknown, ...args: unknown[]) => calls.push(args),
+        openFlashcardV2BlockScope: (_app: unknown, ...args: unknown[]) => calls.push(args),
+    });
+    const protyle = {block: {id: "heading", rootID: "doc", showAll: true}, notebookId: "ordinary",
+        options: {backlinkData: undefined as object | undefined}, lite: false, title: {getText: () => "Document"},
+        wysiwyg: {element: {dataset: {docType: "NodeHeading"}}}};
+    const press = (repeat = false) => {
+        const event = Object.assign(keyboardEvent("spaceRepetition"), {repeat});
+        const handled = keydown({}, event, protyle, null, false);
+        assert.equal(event.defaultPrevented, Boolean(handled));
+        return handled;
+    };
+    assert.equal(press(), true);
+    assert.equal(press(true), true);
+    protyle.block.showAll = false;
+    assert.equal(press(), true);
+    protyle.block.showAll = true;
+    protyle.block.id = "doc";
+    assert.equal(press(), true);
+    protyle.block.id = "list-item";
+    protyle.wysiwyg.element.dataset.docType = "NodeListItem";
+    assert.equal(press(), true);
+    protyle.options.backlinkData = {};
+    assert.equal(press(), true);
+    protyle.options.backlinkData = undefined;
+    protyle.notebookId = "encrypted";
+    assert.equal(press(), false);
+    protyle.notebookId = "ordinary";
+    config.readonly = true;
+    assert.equal(press(), false);
+    assert.deepEqual(calls, [
+        ["heading", "NodeHeading", "directReview"], ["doc", "doc", "Document", true],
+        ["doc", "doc", "Document", true], ["list-item", "NodeListItem", "directReview"],
+        ["doc", "doc", "Document", true],
+    ]);
 });

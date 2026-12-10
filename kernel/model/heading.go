@@ -150,7 +150,11 @@ func (tx *Transaction) doUnfoldHeading(operation *Operation) (ret *TxErr) {
 	// 展开折叠的标题后显示块引用计数 Display reference counts after unfolding headings https://github.com/siyuan-note/siyuan/issues/13618
 	fillBlockRefCount(children, tree.Box)
 
-	operation.RetData = renderVisibleBlockDOMByNodes(children, NewLute())
+	visible := cleanRenderNodes(children, true)
+	if !IsEncryptedBox(tree.Box) {
+		fillFlashcardSourceMarkers(visible, "")
+	}
+	operation.RetData = renderBlockDOMByNodes(visible, NewLute())
 	if 0 < len(legacyNodes) {
 		go func() {
 			tx.WaitForCommit()

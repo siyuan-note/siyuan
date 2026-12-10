@@ -14,24 +14,46 @@ test("AI editor sends a bounded context snapshot with the location of the select
         range.setStart(editable.firstChild, start);
         range.setEnd(editable.firstChild, start + 5);
         const protyle = {wysiwyg: {element: block.parentElement}, lute: {BlockDOM2StdMd: (s: string) => s}};
-        let payload: {input: string, action: string};
+        const requests: {input: string, action: string}[] = [];
+        const messages: string[] = [];
+        const selection = new Function("exports", "require", modules.selection + ";return exports;")({},
+            () => ({Constants: {ZWSP: "\u200b"}}));
         const deps = {
+            ...selection,
             Constants: {ZWSP: "\u200b", ATTRIBUTE_EDITING: "data-editing"},
             BLOCK_SELECTION_MODE_CLASS: "selected",
+            isBuiltinAIModelID: () => true,
+            getBuiltinAISession: () => "alice",
+            getBuiltinAISelectionScope: () => "alice:workspace",
+            genUUID: () => "direct-edit",
+            trackBuiltinAIRequest: () => new Promise<void>(() => {}),
+            lookupBuiltinAIRequest: () => Promise.resolve({terminal: false}),
+            getPendingBuiltinAIRequests: () => ["direct-edit"],
+            showMessage: (message: string) => messages.push(message),
+            refreshBuiltinAIAccount: () => Promise.resolve(),
+            CLOUD_USER_CHANGED_EVENT: "cloud-user-changed",
             getBlockRanges: () => [{blockElement: block, editableElement: editable, range, start, end: start + 5}],
-            fetchAIEditorSSE: (request: typeof payload) => { payload = request; return Promise.resolve(); },
+            fetchAIEditorSSE: (request: typeof requests[number]) => { requests.push(request); return Promise.resolve(); },
         };
         window.siyuan = {config: {ai: {}}, languages: {}} as typeof window.siyuan;
         const api = new Function("exports", "require", modules.editor + ";return {buildSelectionSource,startTaskStream};")({}, () => deps);
         const source = api.buildSelectionSource(protyle, range, "Polish {{input}}");
         editable.textContent = "subsequent document edit";
         const element = document.createElement("div");
-        api.startTaskStream({source, id: "edit", thinkingElement: element, thinkingBody: element, thinkingReasoningElement: element,
+        const task = {protyle, source, id: "edit", modelId: "builtin:deepseek/deepseek-flash",
+            builtinSelectionScope: "alice:workspace", thinkingElement: element, thinkingBody: element, thinkingReasoningElement: element,
             thinkingLatestElement: element, thinkingTextElement: element, body: element,
-            statusElement: element, stopButton: element, actionsElement: element});
-        return JSON.stringify(payload);
-    }, browserSources({editor: "src/ai/editor.ts"}), "");
-    const request = JSON.parse(result);
+            statusElement: element, stopButton: element, actionsElement: element};
+        await api.startTaskStream(task);
+        await api.startTaskStream(task);
+        return JSON.stringify({requests, messages});
+    }, browserSources({editor: "src/ai/editor.ts", selection: "src/ai/selectionMarkdown.ts"}), "");
+    const {requests, messages} = JSON.parse(result);
+    assert.equal(requests.length, 1);
+    assert.deepEqual(messages, []);
+    const [request] = requests;
+    assert.equal(request.builtinRequestKey, "direct-edit");
+    assert.equal(request.snapshotId, undefined);
     assert.equal(request.input, "users");
     const context = JSON.parse(request.action.split("\n")[1]);
     assert.deepEqual(context.locations, [{blockID: "20261122191258-k4cjj1j", startOffset: 521, endOffset: 526}]);
@@ -42,12 +64,13 @@ test("AI editor sends a bounded context snapshot with the location of the select
     assert.ok(request.action.endsWith("Polish {{input}}"));
 });
 
-test("AI editor applies panel selections to the current task on desktop and mobile", async () => {
+test("AI editor applies and remembers panel model selections on desktop and mobile", async () => {
     const result = await runBrowserCase(async modules => {
         const config = {ai: {editing: {modelId: "default-id", reasoningEffort: "high"}}, readonly: true};
         window.siyuan = {config, languages: {}, zIndex: 1} as typeof window.siyuan;
         const {getReasoningEffortOptions} = new Function("exports", modules.effort + ";return exports;")({});
         return JSON.stringify([false, true].map(mobile => {
+            config.ai.editing.modelId = "default-id";
             document.body.innerHTML = "<main><div></div></main>";
             const element = document.querySelector("main");
             const protyle = {element, wysiwyg: {element: element.firstElementChild}};
@@ -67,6 +90,12 @@ test("AI editor applies panel selections to the current task on desktop and mobi
                 bindThinkingCardToggle: () => {},
                 bindEditorPanelPosition: () => ({update() {}, destroy() {}}),
                 getReasoningEffortOptions,
+                getBuiltinAIDefault: () => "",
+                getConfiguredBuiltinAIDefault: (): undefined => undefined,
+                isBuiltinAIModelID: () => false,
+                saveDefaultAIModel: (group: string, modelId: string) => {
+                    if (group === "editing") config.ai.editing.modelId = modelId;
+                },
                 mountGroupedModelPicker: (root: HTMLElement, group: string, options: {onSelect: typeof selectModel}) => {
                     if (group === "editing" && root.querySelector('[data-group="editing"]')) {
                         selectModel = options.onSelect;
@@ -102,10 +131,104 @@ test("AI editor applies panel selections to the current task on desktop and mobi
         }));
     }, browserSources({editor: "src/ai/editor.ts", effort: "src/ai/reasoningEffort.ts"}), "");
     const expected = {
-        options: [["default-id", "high"], ["other-id", "high"], ["other-id", ""], ["default-id", "high"]],
+        options: [["default-id", "high"], ["other-id", "high"], ["other-id", ""], ["other-id", "high"]],
         states: [true, true, true, false],
     };
     assert.deepEqual(JSON.parse(result), [expected, expected]);
+});
+
+test("the editor notifies billing only for its active account's explicit Stop and blocks new work while waiting", async () => {
+    const result = await runBrowserCase(async modules => {
+        window.siyuan = {config: {ai: {editing: {modelId: "ordinary"}}}, languages: {}, zIndex: 1} as typeof window.siyuan;
+        document.body.innerHTML = "<main><div></div></main>";
+        const element = document.querySelector("main");
+        const protyle = {element, wysiwyg: {element: element.firstElementChild}, lute: {Md2BlockDOM: (text: string) => text}};
+        const ids: string[] = [];
+        const parts: never[] = [];
+        const source = {kind: "selection", ids, parts, input: "sample", action: "Polish {{input}}"};
+        const owner = "0:alice:1";
+        const managed = "builtin:deepseek/deepseek-flash";
+        let session = owner;
+        let statusVersion = 1;
+        let selectedModel: () => string;
+        const selectionScope = () => `${session}:${statusVersion}`;
+        let ack: () => void;
+        const cancels: string[][] = [];
+        const deps = {
+            genUUID: () => "task-id",
+            isDisabledFeature: () => false,
+            isMobile: () => false,
+            isEncryptedBox: () => false,
+            escapeHtml: (value: string) => value,
+            escapeAriaLabel: (value: string) => value,
+            isBuiltinAIModelID: (id: string) => id?.startsWith("builtin:"),
+            getBuiltinAIDefault: () => "",
+            getConfiguredBuiltinAIDefault: (): undefined => undefined,
+            getBuiltinAISession: () => session,
+            getBuiltinAISelectionScope: selectionScope,
+            getReasoningEffortOptions: () => [{value: "", label: "Default"}],
+            bindThinkingCardToggle: () => {},
+            bindEditorPanelPosition: () => ({update() {}, destroy() {}}),
+            mountGroupedModelPicker: (_panel: HTMLElement, _group: string, options: {getSelectedModelId: () => string}) => {
+                selectedModel = options.getSelectedModelId;
+            },
+            normalizeHTMLAssetIFrameBlockDOM: (html: string) => html,
+            blockRender: () => {},
+            processRender: () => {},
+            highlightRender: () => {},
+            cancelBuiltinAIRequest: (key: string, scope: string) => {
+                cancels.push([key, scope]);
+                return new Promise<void>(resolve => { ack = resolve; });
+            },
+        };
+        const {createTask, stopTask, getState, cleanupTask, beginTask, retryTask} = new Function("exports", "require", modules.editor +
+            ";return {createTask,stopTask,getState,cleanupTask,beginTask,retryTask};")({}, () => deps);
+        const make = (key?: string) => {
+            const task = createTask(protyle, source);
+            task.builtinRequestKey = key;
+            task.builtinSession = key ? owner : undefined;
+            task.builtinSelectionScope = key ? selectionScope() : "";
+            if (key) task.modelId = managed;
+            getState(protyle).task = task;
+            return task;
+        };
+        const paid = make("editor-key");
+        const priorModel = selectedModel();
+        statusVersion++;
+        const staleModel = selectedModel();
+        const original = paid.abortController;
+        const stopped = stopTask(paid);
+        void stopTask(paid);
+        retryTask(paid);
+        beginTask(protyle, source);
+        const pending = [original.signal.aborted, paid.stopButton.disabled, getState(protyle).task === paid, paid.abortController === original];
+        ack();
+        await stopped;
+        const paidAborted = paid.abortController.signal.aborted;
+        cleanupTask(paid);
+        const ordinary = make();
+        await stopTask(ordinary);
+        cleanupTask(ordinary);
+        const finishedWithOtherAccount = make("previous-account-key");
+        session = "0:bob:2";
+        await stopTask(finishedWithOtherAccount);
+        cleanupTask(finishedWithOtherAccount);
+        session = owner;
+        const dismissed = make("dismissed-key");
+        cleanupTask(dismissed);
+        return JSON.stringify({
+            cancels, pending, priorModel, staleModel,
+            aborted: [paidAborted, ordinary.abortController.signal.aborted, finishedWithOtherAccount.abortController.signal.aborted,
+                dismissed.abortController.signal.aborted],
+        });
+    }, browserSources({editor: "src/ai/editor.ts"}), "");
+    assert.deepEqual(JSON.parse(result), {
+        cancels: [["editor-key", "0:alice:1"]],
+        pending: [false, true, true, true],
+        priorModel: "builtin:deepseek/deepseek-flash",
+        staleModel: "",
+        aborted: [true, true, true, true],
+    });
 });
 
 test("AI insertion identifies generated blocks and leaves the continuation prompt unmarked", async () => {

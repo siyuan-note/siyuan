@@ -6,7 +6,7 @@
 		"id": "20260920123707-1cgsb12",
 		"title": "决策模型",
 		"type": "doc",
-		"updated": "20261024164212"
+		"updated": "20261128151227"
 	},
 	"Children": [
 		{
@@ -39,11 +39,40 @@
 			]
 		},
 		{
+			"ID": "20260920123707-te89kkt",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20260920123707-te89kkt",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "内容与权限"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20260920122941-au1tcls",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260920122941-au1tcls",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "开启开关本身不会发送请求或产生调用费用；手动执行连接测试或使用决策工具时，才会向选定的决策服务发送请求，并可能产生费用。工具调用沿用现有的能力确认策略。加密笔记本必须先解锁，引用其中的区块还需要提供笔记本 ID，选中的内容会以可读形式发送。"
+				}
+			]
+		},
+		{
 			"ID": "20260920123707-dk1tbi0",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260920123707-dk1tbi0",
-				"updated": "20261024161816"
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
@@ -95,6 +124,107 @@
 			]
 		},
 		{
+			"ID": "20261024164212-n7mm4em",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-n7mm4em",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "启用后，可手动执行连接测试，使用完整的配置草稿和固定样例，不读取笔记。测试不会保存配置或切换当前提供商。测试成功仅代表连接和基本协议可用，不代表答案质量已通过验证。"
+				}
+			]
+		},
+		{
+			"ID": "20261128151227-t466m1p",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151227-t466m1p",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "完成一次分类或评分"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128151227-mpkv3h6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128151227-mpkv3h6",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "配置并选用提供商后，在智能体中引用一两篇普通笔记，明确要求使用决策模型，并给出判断标准，例如“按是否包含可执行下一步分类，分别说明理由”。核对每个条目的结果、失败或未处理标记，并对照原文；连接测试成功不等于评分可信。"
+				}
+			]
+		},
+		{
+			"ID": "20260920123707-b3dug8y",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20260920123707-b3dug8y",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "结果说明"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20260920122941-qpkgek0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260920122941-qpkgek0",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "主模型仍负责理解需求、复杂推理、工具选择和最终回答。评分可能介于两个等级之间，概率和置信度不代表结果一定正确。失败和未处理的项目会单独标记，已完成的结果会保留，请求不会自动重试。 切换提供商仅影响新请求，执行中的批次继续使用原有提供商配置。"
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-t7hi4zz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-t7hi4zz",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "错误或拒答不会被当作零分或否定答案，失败时不会静默切换到其他提供商。"
+				}
+			]
+		},
+		{
+			"ID": "20261128151227-woslitb",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151227-woslitb",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "参考：服务配置、输入上限与用量"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
 			"ID": "20261024161816-cduyl3v",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -113,7 +243,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261023110951-z4n2v6n",
-				"updated": "20261023110951"
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
@@ -121,7 +251,7 @@
 					"Data": "输入与限制"
 				}
 			],
-			"HeadingLevel": 2
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261023110951-bqkm5a6",
@@ -152,88 +282,16 @@
 			]
 		},
 		{
-			"ID": "20260920123707-b3dug8y",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20260920123707-b3dug8y",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "结果说明"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20260920122941-qpkgek0",
+			"ID": "20261128151227-pbkua4z",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260920122941-qpkgek0",
-				"updated": "20261024164212"
+				"id": "20261128151227-pbkua4z",
+				"updated": "20261128151227"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "主模型仍负责理解需求、复杂推理、工具选择和最终回答。评分可能介于两个等级之间，概率和置信度不代表结果一定正确。失败和未处理的项目会单独标记，已完成的结果会保留，请求不会自动重试。 切换提供商仅影响新请求，执行中的批次继续使用原有提供商配置。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-t7hi4zz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-t7hi4zz",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "错误或拒答不会被当作零分或否定答案，失败时不会静默切换到其他提供商。 OpenAI 会自动缓存至少包含 1,024 个词元且内容完全相同的合格共享输入前缀，问题内容不计入此门槛。返回的缓存读取和写入用量已包含在输入词元用量中，不应重复相加。缓存写入可能产生费用，也不保证每次都能复用。"
-				}
-			]
-		},
-		{
-			"ID": "20260920123707-te89kkt",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20260920123707-te89kkt",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "内容与权限"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20260920122941-au1tcls",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260920122941-au1tcls",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "开启开关本身不会发送请求或产生调用费用；手动执行连接测试或使用决策工具时，才会向选定的决策服务发送请求，并可能产生费用。工具调用沿用现有的能力确认策略。加密笔记本必须先解锁，引用其中的区块还需要提供笔记本 ID，选中的内容会以可读形式发送。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-n7mm4em",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-n7mm4em",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "启用后，可手动执行连接测试，使用完整的配置草稿和固定样例，不读取笔记。测试不会保存配置或切换当前提供商。测试成功仅代表连接和基本协议可用，不代表答案质量已通过验证。"
+					"Data": "OpenAI 会自动缓存至少包含 1,024 个词元且内容完全相同的合格共享输入前缀，问题内容不计入此门槛。返回的缓存读取和写入用量已包含在输入词元用量中，不应重复相加。缓存写入可能产生费用，也不保证每次都能复用。"
 				}
 			]
 		},

@@ -720,7 +720,7 @@ func GetAttributeViewContent(avID string) (content string) {
 	if nil == attrView {
 		return
 	}
-	return getAttributeViewContent0(attrView)
+	return attrView.SearchContent()
 }
 
 func GetAttributeViewContentByPath(avJSONPath string) (content string) {
@@ -732,10 +732,31 @@ func GetAttributeViewContentByPath(avJSONPath string) (content string) {
 	if nil == attrView {
 		return
 	}
-	return getAttributeViewContent0(attrView)
+	return formatAttributeViewContent(attrView, nil)
 }
 
-func getAttributeViewContent0(attrView *AttributeView) (content string) {
+func (av *AttributeView) PrimaryItemIDs() map[string]struct{} {
+	ids := map[string]struct{}{}
+	for _, field := range av.KeyValues {
+		if field == nil || field.Key == nil || field.Key.Type != KeyTypeBlock {
+			continue
+		}
+		ids = make(map[string]struct{}, len(field.Values))
+		for _, value := range field.Values {
+			if value != nil && value.Block != nil && value.BlockID != "" {
+				ids[value.BlockID] = struct{}{}
+			}
+		}
+		break
+	}
+	return ids
+}
+
+func (av *AttributeView) SearchContent() string {
+	return formatAttributeViewContent(av, av.PrimaryItemIDs())
+}
+
+func formatAttributeViewContent(attrView *AttributeView, itemIDs map[string]struct{}) (content string) {
 	buf := bytes.Buffer{}
 	buf.WriteString(attrView.Name)
 	buf.WriteByte(' ')
@@ -745,13 +766,20 @@ func getAttributeViewContent0(attrView *AttributeView) (content string) {
 	}
 
 	for _, keyValues := range attrView.KeyValues {
+		if keyValues == nil || keyValues.Key == nil {
+			continue
+		}
 		buf.WriteString(keyValues.Key.Name)
 		buf.WriteByte(' ')
 		for _, value := range keyValues.Values {
-			if nil != value {
-				buf.WriteString(value.String(true))
-				buf.WriteByte(' ')
+			if value == nil {
+				continue
 			}
+			if _, included := itemIDs[value.BlockID]; itemIDs != nil && !included {
+				continue
+			}
+			buf.WriteString(value.String(true))
+			buf.WriteByte(' ')
 		}
 	}
 
@@ -929,6 +957,12 @@ func ParseAttributeViewRecoveryData(avID string, data []byte) (*AttributeView, e
 }
 
 func parseAttributeViewDataWithRecovery(avID string, data []byte, normalizeRichText, recovery bool) (ret *AttributeView, err error) {
+	defer func() {
+		// 解析失败时，部分结果中的主键 DOM 可能仍来自输入字节。
+		if err != nil && normalizeRichText {
+			ret.DiscardPrimaryRichDOM()
+		}
+	}()
 	// 仅处理已认证明文的开头 BOM；缓存和条件写入保留原始字节以检测外部修改。
 	data = bytes.TrimPrefix(data, []byte("\xef\xbb\xbf"))
 	ret = &AttributeView{RenderedViewables: map[string]Viewable{}}

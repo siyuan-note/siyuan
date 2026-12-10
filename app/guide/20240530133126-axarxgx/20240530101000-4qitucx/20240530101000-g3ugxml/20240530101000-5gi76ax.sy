@@ -7,7 +7,7 @@
 		"id": "20240530101000-5gi76ax",
 		"title": "ウィジェット",
 		"type": "doc",
-		"updated": "20261024161440"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -17,7 +17,7 @@
 			"Properties": {
 				"ID": "20240530101000-wih8sqk",
 				"id": "20240530101000-3ccwwa1",
-				"updated": "20261024161440"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -32,43 +32,12 @@
 			"Properties": {
 				"ID": "20240530101000-mfbsor1",
 				"id": "20240530101000-6u5tdvq",
-				"updated": "20261024161440"
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ウィジェットは、ドキュメントに埋め込む小さな Web ツールです。SiYuan カーネルがファイルを配信し、エディタ内の "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "iframe"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " に表示します。API を使ってデータを読み書きすることもできます。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-67e53xx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-0cc63jw",
-				"id": "20240530101000-67e53xx",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-8m2dowc",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "プラグイン"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "と比較してウィジェットは一種のコンテンツブロックであり、ブロックのインデックスとレンダリングのルールに従います。ウィジェットは主にコンテンツブロックの拡張を対象としており、プログラム機能の拡張は対象としていません。"
+					"Data": "ウィジェットは、コンテンツブロックとしてドキュメントに挿入する小さなツールです。API を使ってデータを読み書きすることもできます。"
 				}
 			]
 		},
@@ -79,7 +48,7 @@
 			"Properties": {
 				"ID": "20240530101000-hw8mkkp",
 				"id": "20240530101000-51f06sm",
-				"updated": "20261016191345"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -94,30 +63,35 @@
 			"Properties": {
 				"ID": "20240530101000-fu57jks",
 				"id": "20240530101000-r9kvt7c",
-				"updated": "20261016191345"
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "ウィジェットはウィジェットマーケットプレイスからインストールされ、"
-				},
-				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "workspace/data/widgets/"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ フォルダに配置されます。エディタで "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "/"
+					"TextMarkTextContent": "マーケットプレイス"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ コマンドで呼び出した/メニューから必要なウィジェットを選択すると、ウィジェットブロックとしてドキュメントに挿入されます。"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ウィジェット"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で必要なウィジェットをインストールします。空の段落で / を入力し、ウィジェットを検索して選択します。ドキュメントにブロックが表示されたら、各ウィジェットの説明に従って使用します。"
 				}
 			]
 		},
@@ -126,23 +100,78 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261002002136-5fi5hoi",
-				"updated": "20261002002136"
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ブロックにマウスカーソルを合わせると、枠に沿って小さなサイズ変更ハンドルが表示されます。右側中央のハンドルをドラッグすると幅、下側中央のハンドルは高さ、右下の丸い角のハンドルは両方を変更できます。タッチ操作ではハンドルを直接ドラッグします。幅または高さだけを変更する場合、もう一方のサイズは維持されます。"
+					"Data": "右側、下側、右下のハンドルで、それぞれ幅、高さ、両方を変更できます。マウスを合わせるとハンドルが表示され、タッチ画面では直接ドラッグできます。一方だけを変更した場合、もう一方のサイズは維持されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-4niknmp",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128154110-4niknmp",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "開発者向け参考"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128154110-8vnlacr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128154110-8vnlacr",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ウィジェットのファイルは workspace/data/widgets/ にインストールされます。SiYuan カーネルが配信し、エディター内の iframe に表示します。"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-67e53xx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-0cc63jw",
+				"id": "20240530101000-67e53xx",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ウィジェットはノート内で操作する小さなツールとして、文書と一緒に表示されます。アプリにメニュー項目やサイドパネルを追加する方法は「"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-8m2dowc",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "プラグイン"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "」をご覧ください。"
 				}
 			]
 		},
 		{
 			"ID": "20240530101000-v1ifwqn",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"ID": "20240530101000-s7dbm5x",
 				"id": "20240530101000-v1ifwqn",
-				"updated": "20260809232000"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{

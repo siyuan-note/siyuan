@@ -47,14 +47,15 @@ import {
 } from "../../search/toggleHistory";
 import {cancelSearchRequest, scheduleSearchRequest} from "../../search/request";
 import {observeSearchResultSnippets} from "../../search/resultSnippet";
+import {getSearchResultCountText, renderSearchMirrors, renderSearchResultContent, toggleSearchMirrors} from "../../search/mirrors";
 import {highlightMobileSearchResult} from "./searchHighlight";
 
 let searchOpenVersion = 0;
 
 const openSearchResult = (app: App, target: HTMLElement) => {
-    const id = target.dataset.nodeId;
-    const keywords = getKeysByLiElement(target);
-    const notebookId = target.dataset.notebookId;
+    const {mirrorId, nodeId, notebookId} = target.dataset;
+    const id = mirrorId ?? nodeId;
+    const keywords = getKeysByLiElement(mirrorId ? target.closest('[data-type="search-item"]') : target);
     const version = ++searchOpenVersion;
     if (window.siyuan.mobile.editor?.protyle) {
         preventScroll(window.siyuan.mobile.editor.protyle);
@@ -211,7 +212,7 @@ const onRecentBlocks = (data: IBlock[], config: Config.IUILayoutTabSearchConfig,
                         response?: IWebSocketData, focusId?: {
         currentId?: string,
         newId?: string
-    }) => {
+    }, merged?: boolean) => {
     const listElement = document.querySelector("#searchList");
     const groupFolded = config.group === 1 && Boolean(window.siyuan.config.search?.groupFolded);
     let resultHTML = "";
@@ -254,17 +255,21 @@ ${childItem.tag ? `<span class="b3-list-item__meta b3-list-item__meta--ellipsis"
                     newData = item;
                 }
             }
-            resultHTML += `<div class="b3-list-item b3-list-item--two" data-type="search-item" data-node-id="${item.id}" data-notebook-id="${item.box}">
+            const mirrors = renderSearchMirrors(item, response?.data.databaseMirrors?.[item.id]);
+            resultHTML += `<div class="b3-list-item b3-list-item--two${mirrors ? " b3-list-item--split" : ""}" data-type="search-item" data-node-id="${item.id}" data-notebook-id="${item.box}">
+    ${mirrors ? '<div class="b3-list-item__summary">' : ""}
     <div class="b3-list-item__first">
         <svg class="b3-list-item__graphic"><use xlink:href="#${getIconByType(item.type)}"></use></svg>
         ${unicode2Emoji(item.ial.icon, "b3-list-item__graphic", true)}
-        <span class="b3-list-item__text${item.type === "NodeAttributeView" ? " search__av-content" : ""}">${item.content}</span>
+        ${renderSearchResultContent(item)}
         ${getAttr(item)}
     </div>
-    <div class="fn__flex">
+    <div class="fn__flex${mirrors ? " search__mirror-header" : ""}">
         ${item.tag ? `<span class="b3-list-item__meta b3-list-item__meta--ellipsis">${item.tag.replace(/#/g, "")}</span><span class="fn__space"></span>` : ""}
-        <span class="b3-list-item__text b3-list-item__meta">${escapeHtml(title)}</span>
+        ${mirrors?.toggle ?? ""}
+        <span class="b3-list-item__text b3-list-item__meta${mirrors ? " search__mirror-path" : ""}">${escapeHtml(title)}</span>
     </div>
+    ${mirrors ? "</div>" + mirrors.list : ""}
 </div>`;
         }
     });
@@ -279,10 +284,7 @@ ${childItem.tag ? `<span class="b3-list-item__meta b3-list-item__meta--ellipsis"
     listElement.scrollTop = 0;
     let countHTML = "";
     if (response && response.data.matchedBlockCount > 0) {
-        let text = window.siyuan.languages.findInDoc.replace("${x}", response.data.matchedRootCount).replace("${y}", response.data.matchedBlockCount);
-        if (response.data.docMode) {
-            text = window.siyuan.languages.matchDoc.replace("${x}", response.data.matchedRootCount);
-        }
+        const text = getSearchResultCountText(response.data, merged);
         countHTML = `<span class="fn__flex-center">${text}</span>
 <span class="fn__flex-1"></span>
 <span class="fn__flex-center">${config.page}/${response.data.pageCount || 1}</span>`;
@@ -380,7 +382,7 @@ export const updateSearchResult = (config: Config.IUILayoutTabSearchConfig, elem
                         if (!isCurrent()) {
                             return;
                         }
-                        onRecentBlocks(response.data.blocks, requestConfig, response, requestFocusId);
+                        onRecentBlocks(response.data.blocks, requestConfig, response, requestFocusId, searchParam.mergeDatabaseMirrors);
                         if (requestConfig.page < response.data.pageCount) {
                             nextElement.removeAttribute("disabled");
                         } else {
@@ -651,6 +653,10 @@ const initSearchEvent = (app: App, element: Element, config: Config.IUILayoutTab
                 config.hasReplace = !config.hasReplace;
                 replaceInputElement.parentElement.classList.toggle("fn__none");
                 target.classList.toggle("toolbar__icon--active");
+                if (config.method === 0 && config.group === 0 && searchInputElement.value) {
+                    config.page = 1;
+                    updateSearchResult(config, element, true);
+                }
                 event.stopPropagation();
                 event.preventDefault();
                 break;
@@ -765,6 +771,15 @@ const initSearchEvent = (app: App, element: Element, config: Config.IUILayoutTab
                 break;
             } else if (type === "replace") {
                 replace(element, config, false);
+                event.stopPropagation();
+                event.preventDefault();
+                break;
+            } else if (type === "search-mirrors" || type === "search-mirror") {
+                if (type === "search-mirrors") {
+                    toggleSearchMirrors(target);
+                } else {
+                    openSearchResult(app, target);
+                }
                 event.stopPropagation();
                 event.preventDefault();
                 break;

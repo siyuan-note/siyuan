@@ -210,6 +210,22 @@ export const isLocalPath = (link: string) => {
     return link.startsWith("/");
 };
 
+export const isNetworkFilePath = (link: string) => {
+    const address = link.trim();
+    if (/^[\\/]{2}/.test(address)) {
+        return true;
+    }
+    if (!/^file:\/\//i.test(address)) {
+        return false;
+    }
+    try {
+        const url = new URL(address);
+        return !!url.hostname || /^[\\/]{2}/.test(decodeURIComponent(url.pathname));
+    } catch {
+        return true;
+    }
+};
+
 export const pathPosix = () => {
     if (path.posix) {
         return path.posix;

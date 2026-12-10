@@ -9,6 +9,8 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"image"
+	"io"
 	"io/fs"
 	"mime"
 	"net/http"
@@ -50,6 +52,14 @@ func GetAssetImgSizeInBox(assetPath, boxID string) (width, height int) {
 		// 计算布局尺寸不触发资源下载，展示图片或完整导出时再补齐内容。
 		return
 	}
+	if !heif.IsPath(assetPath) && !IsEncryptedAssetPath(absPath) {
+		file, err := os.Open(absPath)
+		if err != nil {
+			return 0, 0
+		}
+		defer file.Close()
+		return assetImageDimensions(file, assetPath)
+	}
 	data, err := readAssetBytesInBox(boxID, assetPath, false)
 	if err != nil {
 		logging.LogErrorf("get asset [%s] abs path failed: %s", assetPath, err)
@@ -64,15 +74,17 @@ func GetAssetImgSizeInBox(assetPath, boxID string) (width, height int) {
 		return
 	}
 
-	img, err := imaging.Decode(bytes.NewReader(data))
+	return assetImageDimensions(bytes.NewReader(data), assetPath)
+}
+
+func assetImageDimensions(reader io.Reader, assetPath string) (width, height int) {
+	config, _, err := image.DecodeConfig(reader)
 	if err != nil {
 		logging.LogErrorf("open asset image [%s] failed: %s", assetPath, err)
 		return
 	}
 
-	width = img.Bounds().Dx()
-	height = img.Bounds().Dy()
-	return
+	return config.Width, config.Height
 }
 
 // ReadAssetBytesInBox 读取指定 box 内的资源文件字节。若 box 为加密笔记本则自动解密返回明文。
@@ -213,14 +225,15 @@ func HandleAssetsChangeEvent(assetAbsPath string) {
 	indexAssetContent(assetAbsPath)
 	removeAssetThumbnail(assetAbsPath)
 
-	hash, err := util.GetEtag(assetAbsPath)
+	p := strings.TrimPrefix(assetAbsPath, util.DataDir)
+	p = strings.TrimPrefix(filepath.ToSlash(p), "/")
+	hash, err := util.GetEtagWithoutFatal(assetAbsPath)
 	if nil != err {
+		cache.RemoveAssetHashByPath(p)
 		logging.LogErrorf("calc asset [%s] hash failed: %s", assetAbsPath, err)
-	} else {
-		p := strings.TrimPrefix(assetAbsPath, util.DataDir)
-		p = strings.TrimPrefix(filepath.ToSlash(p), "/")
-		cache.SetAssetHash(hash, p)
+		return
 	}
+	cache.SetAssetHash(hash, p)
 }
 
 func removeAssetThumbnail(assetAbsPath string) {
@@ -252,25 +265,37 @@ func NeedGenerateAssetsThumbnail(sourceImgPath string) bool {
 
 func GenerateAssetsThumbnail(sourceImgPath, resizedImgPath string) (err error) {
 	start := time.Now()
-	img, err := imaging.Open(sourceImgPath)
+	file, err := os.Open(sourceImgPath)
 	if err != nil {
-		return
+		return err
 	}
+	defer file.Close()
 
-	// 获取原图宽高
-	originalWidth := img.Bounds().Dx()
-	originalHeight := img.Bounds().Dy()
-
-	// 固定最大宽度为 520，计算缩放比例
-	maxWidth := 520
-	scale := float64(maxWidth) / float64(originalWidth)
-
-	// 按比例计算新的宽高
-	newWidth := maxWidth
-	newHeight := int(float64(originalHeight) * scale)
-
-	// 缩放图片
-	resizedImg := imaging.Resize(img, newWidth, newHeight, imaging.Lanczos)
+	const maxThumbnailInputBytes = 64 * 1024 * 1024
+	const maxThumbnailSourcePixels = 12_500_000
+	info, err := file.Stat()
+	if err != nil {
+		return err
+	}
+	if info.Size() > maxThumbnailInputBytes {
+		return fmt.Errorf("thumbnail source exceeds %d bytes", maxThumbnailInputBytes)
+	}
+	source := io.NewSectionReader(file, 0, info.Size())
+	config, _, err := image.DecodeConfig(source)
+	if err != nil {
+		return err
+	}
+	if config.Width < 1 || config.Height < 1 || config.Width > maxThumbnailSourcePixels/config.Height {
+		return errors.New("thumbnail source exceeds the image dimension limit")
+	}
+	if _, err = source.Seek(0, io.SeekStart); err != nil {
+		return err
+	}
+	img, err := imaging.Decode(source)
+	if err != nil {
+		return err
+	}
+	resizedImg := imaging.Fit(img, 520, 520, imaging.Lanczos)
 
 	// 保存缩放后的图片
 	err = os.MkdirAll(filepath.Dir(resizedImgPath), 0755)
@@ -286,6 +311,10 @@ func GenerateAssetsThumbnail(sourceImgPath, resizedImgPath string) (err error) {
 }
 
 func DocImageAssets(rootID string) (ret []string, err error) {
+	return docImageAssets(rootID, nil)
+}
+
+func docImageAssets(rootID string, blockAllowed func(string) bool) (ret []string, err error) {
 	tree, err := LoadTreeByBlockID(rootID)
 	if err != nil {
 		return
@@ -295,8 +324,14 @@ func DocImageAssets(rootID string) (ret []string, err error) {
 		if !entering {
 			return ast.WalkContinue
 		}
+		if blockAllowed != nil && !blockAllowed(n.ID) {
+			return ast.WalkSkipChildren
+		}
 		if ast.NodeImage == n.Type {
 			linkDest := n.ChildByType(ast.NodeLinkDest)
+			if linkDest == nil {
+				return ast.WalkContinue
+			}
 			dest := linkDest.Tokens
 			if 1 > len(dest) { // 双击打开图片不对 https://github.com/siyuan-note/siyuan/issues/5876
 				return ast.WalkContinue
@@ -613,6 +648,7 @@ func multimodalValueOrDefault(value, fallback string) string {
 type attributeViewItemFilter struct {
 	item   func(attrView *av.AttributeView, itemID string) bool
 	nested func(value *av.Value) bool
+	block  func(string) bool
 }
 
 func DocAssets(rootID string, retainQueryStr bool) (ret []string, err error) {
@@ -1541,9 +1577,14 @@ func uploadAssets2CloudWithApp(assetPaths []string, bizType string, ignorePushMs
 		msgId = util.PushMsgWithApp(app, fmt.Sprintf(Conf.Language(27), len(uploadAbsAssets)), 3000)
 		defer util.PushClearMsgWithApp(app, msgId)
 	}
-	if loadErr := LoadUploadToken(); nil != loadErr {
-		util.PushMsgWithApp(app, loadErr.Error(), 5000)
-		return
+	server := util.GetCloudServer()
+	user := Conf.GetUser()
+	if user == nil {
+		return 0, errors.New(Conf.Language(31))
+	}
+	uploadToken, err := requestUploadToken(server, user.UserId)
+	if err != nil {
+		return 0, err
 	}
 
 	limitSize := uint64(3 * 1024 * 1024) // 3MB
@@ -1590,29 +1631,21 @@ func uploadAssets2CloudWithApp(assetPaths []string, bizType string, ignorePushMs
 			util.PushUpdateMsgWithApp(app, msgId, msg, 3000)
 		}
 
-		requestResult := gulu.Ret.NewResult()
-		request := httpclient.NewCloudFileRequest2m()
-		resp, reqErr := request.
-			SetSuccessResult(requestResult).
-			SetFile("file[]", absAsset).
-			SetCookies(&http.Cookie{Name: "symphony", Value: uploadToken}).
-			SetHeader("meta-type", metaType).
-			SetHeader("biz-type", bizType).
-			Post(util.GetCloudServer() + "/apis/siyuan/upload?ver=" + util.Ver)
-		if nil != reqErr {
-			logging.LogErrorf("upload assets failed: %s", reqErr)
-			return count, ErrFailedToConnectCloudServer
+		refresh, uploadErr := uploadCloudAsset(server, uploadToken, absAsset, metaType, bizType)
+		if refresh {
+			// 上传接口在写入文件前检查令牌，鉴权失败时只刷新并重试当前文件。
+			uploadToken, err = requestUploadToken(server, user.UserId)
+			if err != nil {
+				return count, err
+			}
+			refresh, uploadErr = uploadCloudAsset(server, uploadToken, absAsset, metaType, bizType)
+			if refresh {
+				logging.LogWarnf("upload asset failed: HTTP %d after renewing upload token", http.StatusUnauthorized)
+				return count, fmt.Errorf(Conf.Language(94), fmt.Sprintf("HTTP %d", http.StatusUnauthorized))
+			}
 		}
-
-		if 401 == resp.StatusCode {
-			err = errors.New(Conf.Language(31))
-			return
-		}
-
-		if 0 != requestResult.Code {
-			logging.LogErrorf("upload assets failed: %s", requestResult.Msg)
-			err = fmt.Errorf(Conf.Language(94), requestResult.Msg)
-			return
+		if uploadErr != nil {
+			return count, uploadErr
 		}
 
 		absAsset = filepath.ToSlash(absAsset)
@@ -1626,6 +1659,33 @@ func uploadAssets2CloudWithApp(assetPaths []string, bizType string, ignorePushMs
 		logging.LogInfof("uploaded [%d] assets", len(completedUploadAssets))
 	}
 	return
+}
+
+func uploadCloudAsset(server, token, assetPath, metaType, bizType string) (unauthorized bool, err error) {
+	requestResult := gulu.Ret.NewResult()
+	resp, reqErr := httpclient.NewCloudFileRequest2m().
+		SetSuccessResult(requestResult).
+		SetFile("file[]", assetPath).
+		SetCookies(&http.Cookie{Name: "symphony", Value: token}).
+		SetHeader("meta-type", metaType).
+		SetHeader("biz-type", bizType).
+		Post(server + "/apis/siyuan/upload?ver=" + util.Ver)
+	if reqErr != nil {
+		logging.LogErrorf("upload assets failed: %s", reqErr)
+		return false, ErrFailedToConnectCloudServer
+	}
+	if http.StatusUnauthorized == resp.StatusCode {
+		return true, nil
+	}
+	if !resp.IsSuccessState() {
+		logging.LogWarnf("upload assets failed: HTTP %d", resp.StatusCode)
+		return false, ErrFailedToConnectCloudServer
+	}
+	if 0 != requestResult.Code {
+		logging.LogErrorf("upload assets failed: %s", requestResult.Msg)
+		return false, fmt.Errorf(Conf.Language(94), requestResult.Msg)
+	}
+	return false, nil
 }
 
 func RemoveUnusedAssets() (ret []string, err error) {
@@ -2564,7 +2624,8 @@ func getAssetLinkDestsByNode(node *ast.Node, includeServePath bool, normalize ..
 	nodeCopy.Next = nil
 	nodeCopy.FirstChild = nil
 	nodeCopy.LastChild = nil
-	return getAssetsLinkDests(&nodeCopy, includeServePath, normalize...)
+	return getAssetsLinkDestsWithOptions(&nodeCopy, includeServePath, nil,
+		assetLinkScanOptions{resolveAttributeViews: true, activeAttributeViewValuesOnly: true}, normalize...)
 }
 
 func emojisInTree(tree *parse.Tree) (ret []string) {
@@ -2642,8 +2703,9 @@ func getAssetsLinkDestsWithAttributeViewItemFilter(
 }
 
 type assetLinkScanOptions struct {
-	resolveAttributeViews bool
-	expandAssetLists      bool
+	resolveAttributeViews         bool
+	expandAssetLists              bool
+	activeAttributeViewValuesOnly bool
 }
 
 // getAssetsLinkDestsWithOptions 控制数据库加载与资源列表展开；保守展开仅用于已有完整资源清单的扫描。
@@ -2653,6 +2715,9 @@ func getAssetsLinkDestsWithOptions(
 ) (ret []string) {
 	ret = []string{}
 	treenode.WalkWithInlineTitles(node, func(n *ast.Node, entering bool) ast.WalkStatus {
+		if itemFilter != nil && itemFilter.block != nil && !itemFilter.block(n.ID) {
+			return ast.WalkSkipChildren
+		}
 		if entering {
 			if dest := normalizeScannedAsset(treenode.ImageLivePhotoVideo(n), normalize); dest != "" && util.IsAssetLinkDest([]byte(dest), includeServePath) {
 				ret = append(ret, dest)
@@ -2710,7 +2775,13 @@ func getAssetsLinkDestsWithOptions(
 				return ast.WalkContinue
 			}
 
-			ret = append(ret, getAttributeViewAssetsLinkDests(attrView, includeServePath, itemFilter, normalize...)...)
+			if options.activeAttributeViewValuesOnly {
+				attrView.VisitActiveValues(func(value *av.Value) {
+					ret = append(ret, getAttributeViewValueAssetsLinkDests(value, includeServePath, normalize...)...)
+				})
+			} else {
+				ret = append(ret, getAttributeViewAssetsLinkDests(attrView, includeServePath, itemFilter, normalize...)...)
+			}
 		} else {
 			if ast.NodeWidget == n.Type {
 				dataAssets := n.IALAttr("custom-data-assets")

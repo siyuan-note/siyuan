@@ -83,6 +83,26 @@ test("mobile toolbar entries initialize before an editor exists", () => {
     }
 });
 
+test("database cell block type is available from the keyboard at a caret and with selected text", () => {
+    for (const hasText of [false, true]) {
+        const protyle = {lite: true, wysiwyg: {element: {contains: () => true}}};
+        const range = {collapsed: !hasText};
+        const apply = runInNewContext(compile(entriesSource), {
+            getCurrentEditor: () => ({protyle}),
+            getSelection: () => ({rangeCount: 1, getRangeAt: () => range}),
+            hasClosestBlock: () => ({classList: {contains: () => false}}),
+            stripSemanticMarkersFromRangeText: () => hasText ? "title" : "",
+            Constants: {ZWSP: "\u200b"}, getEntryOrder: (): string[] => [], getMobileToolbarContextPath,
+            MOBILE_TOOLBAR_ACTION_NAMES: [],
+            getBlockTypeSelection: (owner: unknown, selection: unknown) => owner === protyle && selection === range,
+            applyMobileToolbarEntries: (_element: unknown, _toolbar: unknown, options: {isAvailable: (name: string) => boolean}) => {
+                assert.ok(options.isAvailable("block-type"));
+            },
+        });
+        apply({}, []);
+    }
+});
+
 test("document titles hide line breaks and block movement while body and other fragments retain them", () => {
     for (const title of [true, false]) {
         for (const lite of [true, false]) {

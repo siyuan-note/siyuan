@@ -52,39 +52,67 @@ export const revealFlashcardAfterUnfold = (options: {
     return true;
 };
 
-const FLASHCARD_HIDE_CLASS_ENTRIES: Array<[keyof FlashcardCreationConfig, string]> = [
-    ["mark", "card__block--hidemark"],
-    ["list", "card__block--hideli"],
-    ["superBlock", "card__block--hidesb"],
-    ["blockquote", "card__block--hidebq"],
-    ["callout", "card__block--hidecallout"],
-    ["heading", "card__block--hideh"],
+const MARK_SELECTOR = "span[data-type~=\"mark\"]";
+const MARK_CONTINUATION_CLASS = "card__block-mark-continuation";
+const FLASHCARD_ANSWERS: Array<[keyof FlashcardCreationConfig, string, string]> = [
+    ["mark", "card__block--hidemark", MARK_SELECTOR],
+    ["list", "card__block--hideli", ".list[custom-riff-decks] .li > .list, .li[custom-riff-decks] > .list, " +
+        "[data-flashcard-block-card] > .list .li > .list, [data-flashcard-block-card] > .li > .list"],
+    ["superBlock", "card__block--hidesb", ":scope > .sb[custom-riff-decks] > div:nth-of-type(n+2):not(.protyle-attr), " +
+        ":scope > [data-flashcard-block-card] > .sb > div:nth-of-type(n+2):not(.protyle-attr)"],
+    ["blockquote", "card__block--hidebq", ":scope > .bq[custom-riff-decks] > [data-node-id] ~ [data-node-id], " +
+        ":scope > [data-flashcard-block-card] > .bq > [data-node-id] ~ [data-node-id]"],
+    ["callout", "card__block--hidecallout", ":scope > .callout[custom-riff-decks] > .callout-content > [data-node-id], " +
+        ":scope > [data-flashcard-block-card] > .callout > .callout-content > [data-node-id]"],
+    ["heading", "card__block--hideh", ":scope > div[data-type=\"NodeHeading\"][custom-riff-decks] ~ div, " +
+        ":scope > [data-flashcard-block-card] > div[data-type=\"NodeHeading\"] ~ div"],
 ];
 
-const FLASHCARD_HIDE_CLASSES = FLASHCARD_HIDE_CLASS_ENTRIES.map((entry) => entry[1]);
+const FLASHCARD_HIDE_CLASSES = FLASHCARD_ANSWERS.map(([, className]) => className);
 
-const FLASHCARD_ANSWER_SELECTOR_ENTRIES: Array<[keyof FlashcardCreationConfig, string]> = [
-    ["mark", "span[data-type~=\"mark\"]"],
-    ["list", ".list[custom-riff-decks] .li > .list, .li[custom-riff-decks] > .list"],
-    ["superBlock", ":scope > .sb[custom-riff-decks] > div:nth-of-type(n+2):not(.protyle-attr)"],
-    ["blockquote", ":scope > .bq[custom-riff-decks] > [data-node-id] ~ [data-node-id]"],
-    ["callout", ":scope > .callout[custom-riff-decks] > .callout-content > [data-node-id]"],
-    ["heading", ":scope > div[data-type=\"NodeHeading\"][custom-riff-decks] ~ div"],
-];
+export const prepareFlashcardBlockReference = (reference: Element) => {
+    reference.setAttribute("data-flashcard-block-card", "true");
+    // 卡面展开源列表项，子列表的答案由闪卡复习流程控制。
+    const item = reference.querySelector(':scope > .li[data-type="NodeListItem"][fold="1"]');
+    if (item && item.getAttribute("data-node-id") === reference.getAttribute("data-flashcard-reference")) {
+        item.removeAttribute("fold");
+    }
+};
 
 export const hasFlashcardAnswer = (wysiwygElement: Element, config: FlashcardCreationConfig) => {
-    return FLASHCARD_ANSWER_SELECTOR_ENTRIES.some(([key, selector]) => {
+    return FLASHCARD_ANSWERS.some(([key, , selector]) => {
         return config[key] && Boolean(wysiwygElement.querySelector(selector));
     });
 };
 
+export const removeHiddenFlashcardAnswers = (copy: Element, surface: Element) => {
+    FLASHCARD_ANSWERS.forEach(([, className, selector]) => {
+        if (surface.classList.contains(className)) {
+            copy.querySelectorAll(selector).forEach(answer => answer.remove());
+        }
+    });
+};
+
+export const shouldShowFlashcardRatingsImmediately = (hasProgressiveReveal: boolean, hasInternalAnswer: boolean,
+    hasRenderedAnswer: boolean) => !hasProgressiveReveal && !hasInternalAnswer && !hasRenderedAnswer;
+
 export const showFlashcardAnswer = (element: Element) => {
+    if (element.classList.contains("card__block--hidemark")) {
+        element.querySelectorAll(`.${MARK_CONTINUATION_CLASS}`).forEach(mark => mark.classList.remove(MARK_CONTINUATION_CLASS));
+    }
     element.classList.remove(...FLASHCARD_HIDE_CLASSES);
 };
 
 export const hideFlashcardAnswer = (element: Element, config: FlashcardCreationConfig) => {
     showFlashcardAnswer(element);
-    FLASHCARD_HIDE_CLASS_ENTRIES.forEach(([key, className]) => {
+    if (config.mark) {
+        element.querySelectorAll(MARK_SELECTOR).forEach(mark => {
+            if (mark.previousSibling === mark.previousElementSibling && mark.previousElementSibling?.matches(MARK_SELECTOR)) {
+                mark.classList.add(MARK_CONTINUATION_CLASS);
+            }
+        });
+    }
+    FLASHCARD_ANSWERS.forEach(([key, className]) => {
         if (config[key]) {
             element.classList.add(className);
         }

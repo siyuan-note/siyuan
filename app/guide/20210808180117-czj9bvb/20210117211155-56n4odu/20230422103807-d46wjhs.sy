@@ -6,16 +6,92 @@
 		"id": "20230422103807-d46wjhs",
 		"title": "数据可用性保障",
 		"type": "doc",
-		"updated": "20261024163013"
+		"updated": "20261201155052"
 	},
 	"Children": [
+		{
+			"ID": "20261128142011-e71lxly",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142011-e71lxly",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "先选择要保护或找回的内容"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128142011-ebab1d4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-ebab1d4",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "误改一篇文档时，先查文件历史；要恢复较大范围的数据状态时，再检查快照范围。自动保存、历史和快照各有用途，都不能替代设备之外的独立备份。"
+				}
+			]
+		},
+		{
+			"ID": "20261128142011-nc9yp69",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-nc9yp69",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "恢复步骤与范围见："
+				},
+				{
+					"Type": "NodeText",
+					"Data": " "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210615211733-v6rzowm",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "数据历史"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20230808120348-lgcp9zm",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "数据备份"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260907120000-crycn01",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "加密笔记本"
+				}
+			]
+		},
 		{
 			"ID": "20230422112334-gs95gig",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230422112334-gs95gig",
-				"updated": "20261024161440"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -208,12 +284,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230422110315-sv2rsvh",
-				"updated": "20230422120114"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "通过这些努力，我们已经尽量保障了本地设备上的数据可用性。但请注意的是，这些保障落实的前提是设备磁盘不发生故障和意外。"
+					"Data": "如果磁盘损坏，保存在同一磁盘上的笔记、文件历史和快照都可能丢失。请在另一台设备或其他介质上保留备份。"
 				}
 			]
 		},
@@ -223,7 +299,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230422112342-lf07rux",
-				"updated": "20261024163013"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -237,12 +313,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230422110805-kprcrel",
-				"updated": "20230422120121"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "仅仅提升本地设备上的数据可用性是不够的，因为云端"
+					"Data": "如果"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -253,7 +329,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "是刚性需求之一。数据同步会影响本地设备数据，所以我们也要尽量保障同步后数据的可用性："
+					"Data": "后的内容与预期不同，可以通过以下方式检查并找回先前的版本："
 				}
 			]
 		},
@@ -478,7 +554,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230422113341-bhsow86",
-				"updated": "20230422113914"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -492,12 +568,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230422113915-snwmnoi",
-				"updated": "20230422115400"
+				"updated": "20261128142011"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "通过以上保障措施，希望你不再对数据可用性方面产生太多顾虑，请放心使用。"
+					"Data": "定期确认备份是否存在、时间是否合适，以及恢复所需的密钥是否可用。发现异常时，先保留现有数据，再按相应恢复流程操作。"
 				}
 			]
 		},
@@ -520,12 +596,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230422103921-3f5n674",
-				"updated": "20230422115541"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "欢迎给我们反馈更多建议，数据可用性是重中之重，期待在大家的努力下不断提高它。"
+					"Data": "定期从备份中试着找回一篇文档和它的附件。把副本恢复到单独的位置，即可在保留当前笔记的同时确认备份可用。"
 				}
 			]
 		}

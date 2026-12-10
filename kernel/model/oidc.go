@@ -7,6 +7,8 @@ package model
 import (
 	"context"
 	"crypto/rand"
+	"crypto/sha256"
+	"crypto/subtle"
 	"encoding/base64"
 	"encoding/json"
 	"errors"
@@ -41,6 +43,7 @@ const (
 	oidcTransactionPerBind = 8
 	oidcTransactionTimeout = 10 * time.Minute
 	oidcCompletedTimeout   = 30 * time.Second
+	oidcHandoffTimeout     = 2 * time.Minute
 	oidcProviderTimeout    = 10 * time.Second
 	oidcExchangeTimeout    = 20 * time.Second
 	oidcProviderCacheMax   = 8
@@ -51,6 +54,7 @@ type oidcTransaction struct {
 	Nonce            string
 	CodeVerifier     string
 	PollToken        string
+	HandoffHash      [sha256.Size]byte
 	Binding          string
 	ClientIP         string
 	Flow             string
@@ -264,8 +268,13 @@ func OIDCCallback(c *gin.Context, request apicontract.EmptyRequest) apicontract.
 		return writeOIDCCallbackPage(c, true, oidcLanguage(367, "You can close this window and return to SiYuan"))
 	}
 	if transaction.Flow == oidcFlowDesktop {
-		completeOIDCTransaction(transaction.State, true, "")
-		return writeOIDCCallbackPage(c, true, oidcLanguage(367, "You can close this window and return to SiYuan"))
+		handoff, err := secureRandomToken(32)
+		if err != nil {
+			completeOIDCTransaction(transaction.State, false, oidcUserMessage())
+			return writeOIDCCallbackPage(c, false, oidcUserMessage())
+		}
+		completeOIDCTransactionWithHandoff(transaction.State, true, "", handoff)
+		return writeOIDCDesktopCallbackPage(c, transaction, handoff)
 	}
 	if err = authenticateOIDCSession(c, transaction.RememberMe); err != nil {
 		completeOIDCTransaction(transaction.State, false, oidcUserMessage())
@@ -343,7 +352,7 @@ func OIDCMobileCallback(c *gin.Context, request apicontract.SystemOIDCMobileRequ
 	return
 }
 
-func OIDCPoll(c *gin.Context, request apicontract.SystemOIDCPollRequest) (ret apicontract.Response[apicontract.SystemOIDCPollData]) {
+func OIDCPoll(c *gin.Context, request apicontract.SystemOIDCDesktopPollRequest) (ret apicontract.Response[apicontract.SystemOIDCPollData]) {
 	ret = apicontract.Success(apicontract.SystemOIDCPollData{})
 	input := request
 	if err := request.ParseError(); err != nil || input.PollToken == "" {
@@ -363,6 +372,9 @@ func OIDCPoll(c *gin.Context, request apicontract.SystemOIDCPollRequest) (ret ap
 	if !transaction.Success {
 		ret = apicontract.Failure[apicontract.SystemOIDCPollData](-1, transaction.Message)
 		return
+	}
+	if !consumeOIDCDesktopHandoff(input.PollToken, workspaceSession.OIDCBinding, input.HandoffToken) {
+		return apicontract.Failure[apicontract.SystemOIDCPollData](-1, oidcUserMessage())
 	}
 	if err := authenticateOIDCSession(c, transaction.RememberMe); err != nil {
 		ret = apicontract.Failure[apicontract.SystemOIDCPollData](-1, oidcUserMessage())
@@ -716,6 +728,10 @@ func claimOIDCTransaction(ctx context.Context, state, binding string,
 }
 
 func completeOIDCTransaction(state string, success bool, message string) {
+	completeOIDCTransactionWithHandoff(state, success, message, "")
+}
+
+func completeOIDCTransactionWithHandoff(state string, success bool, message, handoff string) {
 	oidcTransactions.Lock()
 	defer oidcTransactions.Unlock()
 	transaction := oidcTransactions.byState[state]
@@ -730,6 +746,10 @@ func completeOIDCTransaction(state string, success bool, message string) {
 	transaction.Success = success
 	transaction.Message = message
 	transaction.ExpiresAt = time.Now().Add(oidcCompletedTimeout)
+	if handoff != "" {
+		transaction.HandoffHash = sha256.Sum256([]byte(handoff))
+		transaction.ExpiresAt = time.Now().Add(oidcHandoffTimeout)
+	}
 	transaction.Nonce = ""
 	transaction.CodeVerifier = ""
 	transaction.Provider = nil
@@ -775,6 +795,26 @@ func pollOIDCTransaction(pollToken, binding string) (*oidcTransaction, bool) {
 	}
 	copy := *transaction
 	return &copy, true
+}
+
+// consumeOIDCDesktopHandoff 在同一临界区校验和消费浏览器交回的一次性凭据。
+func consumeOIDCDesktopHandoff(pollToken, binding, handoff string) bool {
+	if binding == "" || len(handoff) != base64.RawURLEncoding.EncodedLen(32) {
+		return false
+	}
+	hash := sha256.Sum256([]byte(handoff))
+	oidcTransactions.Lock()
+	defer oidcTransactions.Unlock()
+	cleanupOIDCTransactionsLocked()
+	transaction := oidcTransactions.byState[oidcTransactions.byPoll[pollToken]]
+	if transaction == nil || transaction.Flow != oidcFlowDesktop || transaction.Binding != binding ||
+		!transaction.Completed || !transaction.Success || transaction.HandoffHash == ([sha256.Size]byte{}) ||
+		transaction.ConfigVersion != oidcConfigurationVersion(Conf.GetOIDC()) ||
+		subtle.ConstantTimeCompare(hash[:], transaction.HandoffHash[:]) != 1 {
+		return false
+	}
+	transaction.HandoffHash = [sha256.Size]byte{}
+	return true
 }
 
 func activateOIDCValidation(pollToken, binding string) (activated bool, err error) {
@@ -831,7 +871,10 @@ func respondRepeatedOIDCCallback(c *gin.Context, transaction *oidcTransaction) a
 	if !transaction.Success {
 		return writeOIDCCallbackPage(c, false, oidcUserMessage())
 	}
-	if transaction.Flow == oidcFlowDesktop || transaction.Flow == oidcFlowValidate {
+	if transaction.Flow == oidcFlowDesktop {
+		return writeOIDCCallbackPage(c, false, oidcUserMessage())
+	}
+	if transaction.Flow == oidcFlowValidate {
 		return writeOIDCCallbackPage(c, true, oidcLanguage(367, "You can close this window and return to SiYuan"))
 	}
 	if transaction.Flow != oidcFlowWeb {
@@ -955,8 +998,6 @@ func authenticateOIDCSession(c *gin.Context, rememberMe bool) error {
 	workspaceSession := util.GetWorkspaceSession(session)
 	workspaceSession.AccessAuthCodeVersion = ""
 	applyAuthenticatedSession(c, workspaceSession, rememberMe)
-	util.WrongAuthCount = 0
-	util.AuthThrottleReset(c.ClientIP())
 	if err := session.Save(c); err != nil {
 		logging.LogErrorf("save OIDC session failed: %s", err)
 		return errors.New("Save OIDC login session failed")
@@ -989,6 +1030,26 @@ func writeOIDCCallbackPage(c *gin.Context, success bool, message string) apicont
 	}
 	lang := setOIDCCallbackPageHeaders(c)
 	return apicontract.SuccessHTTPContent(http.StatusOK, "text/html; charset=utf-8", util.RenderOAuthCallbackPage(lang, title, message, success))
+}
+
+func writeOIDCDesktopCallbackPage(c *gin.Context, transaction *oidcTransaction, handoff string) apicontract.Response[apicontract.BinaryContent] {
+	redirect, err := url.Parse(transaction.RedirectURL)
+	if err != nil {
+		return writeOIDCCallbackPage(c, false, oidcUserMessage())
+	}
+	port := redirect.Port()
+	if port == "" {
+		port = "80"
+		if redirect.Scheme == "https" {
+			port = "443"
+		}
+	}
+	target := "siyuan://oidc-login/" + port + "/" + transaction.State + "/" + handoff
+	lang := setOIDCCallbackPageHeaders(c)
+	title := oidcLanguage(366, "OIDC login completed")
+	label := oidcLanguage(481, "Open SiYuan")
+	return apicontract.SuccessHTTPContent(http.StatusOK, "text/html; charset=utf-8",
+		util.RenderOAuthCallbackLinkPage(lang, title, label, target))
 }
 
 func writeOIDCWebCallbackPage(c *gin.Context, target string) apicontract.Response[apicontract.BinaryContent] {

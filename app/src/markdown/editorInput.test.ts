@@ -62,7 +62,7 @@ const createHarness = async (mode: MarkdownEditorMode = "wysiwyg") => {
     const pending: boolean[] = [];
     const normalize = (content: string) => content.replace(/^- {2,}/gm, "- ");
     const instance = {
-        version: "4.0.2-alpha.11",
+        version: "4.0.2-alpha.14",
         vditor: {
             ...surfaces,
             lute: {GetEmojis: () => ({})},
@@ -103,6 +103,7 @@ const createHarness = async (mode: MarkdownEditorMode = "wysiwyg") => {
             createMarkdownPanelAnimation: (options: {applyVisible(visible: boolean, context: {reversing: boolean}): void}) => ({
                 setVisible(visible: boolean) {options.applyVisible(visible, {reversing: false});}, destroy() {},
             }),
+            createMarkdownDiagramPreview: () => ({render() {}, setTheme() {}, reset() {}, destroy() {}}),
             createMarkdownResourcePolicy: () => ({sanitize: (html: string) => html, restore: (html: string) => html,
                 hydrate() {}, reset() {}, destroy() {}}),
         }),

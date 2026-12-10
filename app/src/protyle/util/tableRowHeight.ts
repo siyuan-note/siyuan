@@ -5,7 +5,8 @@ import {finishTableCellEditing} from "./tableCellRichContext";
 // 只命中可见单元格的水平边界，跨行合并单元格内部不生成分隔线。
 export const getTableRowBoundary = (cell: HTMLTableCellElement, x: number, y: number, tolerance: number) => {
     const rect = cell.getBoundingClientRect();
-    if (x <= rect.left + tolerance || x >= rect.right - tolerance ||
+    const corner = Math.min(tolerance, rect.width / 4);
+    if (x <= rect.left + corner || x >= rect.right - corner ||
         Math.min(Math.abs(rect.top - y), Math.abs(rect.bottom - y)) > tolerance) {
         return;
     }

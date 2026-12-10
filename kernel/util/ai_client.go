@@ -25,7 +25,14 @@ type AIClient struct {
 	anthropicHTTP *http.Client
 	geminiHTTP    *http.Client
 	ChatGPT       bool
+	managed       func(context.Context, openai.ChatCompletionRequest) (OpenAICompletionReceiver, error)
 }
+
+func NewManagedAIClient(open func(context.Context, openai.ChatCompletionRequest) (OpenAICompletionReceiver, error)) *AIClient {
+	return &AIClient{baseURL: DeepSeekBaseURL, managed: open}
+}
+
+func (client *AIClient) IsManaged() bool { return client != nil && client.managed != nil }
 
 // AIMessageContent 保存供应商原生内容，显示文本与恢复上下文分别使用各自的表示。
 type AIMessageContent struct {

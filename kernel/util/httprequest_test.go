@@ -7,6 +7,7 @@ package util
 import (
 	"bufio"
 	"context"
+	"errors"
 	"fmt"
 	"io"
 	"net"
@@ -15,7 +16,76 @@ import (
 	"strings"
 	"sync/atomic"
 	"testing"
+	"time"
 )
+
+func TestOutboundTransportChecksProxyTarget(t *testing.T) {
+	var connections atomic.Int32
+	proxy := testTunnelProxy(t, "media", func(connectReq, _ *http.Request) {
+		connections.Add(1)
+		if connectReq.Host != "192.0.2.1:80" && connectReq.Host != "192.168.1.1:80" {
+			t.Errorf("unexpected proxy target %q", connectReq.Host)
+		}
+	})
+	setTestNetworkProxy(t, proxy.URL)
+	previous := SafeMode
+	t.Cleanup(func() { SafeMode = previous })
+	client := &http.Client{Transport: NewOutboundTransport(time.Second), Timeout: time.Second}
+	for _, mode := range []bool{false, true} {
+		SafeMode = mode
+		for _, tc := range []struct {
+			host    string
+			blocked bool
+		}{
+			{"192.0.2.1", false},
+			{"192.168.1.1", mode},
+			{"[fe80::1]", true},
+		} {
+			before := connections.Load()
+			resp, err := client.Get("http://" + tc.host)
+			if resp != nil {
+				resp.Body.Close()
+			}
+			if tc.blocked {
+				if err == nil || !strings.Contains(err.Error(), "prohibited") || connections.Load() != before {
+					t.Fatalf("safe mode %t, target %s: want rejection before proxy, got %v", mode, tc.host, err)
+				}
+			} else if err != nil || connections.Load() != before+1 {
+				t.Fatalf("safe mode %t, target %s: expected proxy connection, got %v", mode, tc.host, err)
+			}
+		}
+	}
+}
+
+func TestOutboundTransportCancelsProxyHandshake(t *testing.T) {
+	ctx, cancel := context.WithCancel(t.Context())
+	defer cancel()
+	closed, release := make(chan struct{}), make(chan struct{})
+	proxy := httptest.NewServer(http.HandlerFunc(func(_ http.ResponseWriter, req *http.Request) {
+		cancel()
+		select {
+		case <-req.Context().Done():
+			close(closed)
+		case <-release:
+		}
+	}))
+	defer proxy.Close()
+	defer close(release)
+	setTestNetworkProxy(t, proxy.URL)
+	client := &http.Client{Transport: NewOutboundTransport(time.Second), Timeout: 5 * time.Second}
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "http://192.0.2.1/", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = client.Do(req); !errors.Is(err, context.Canceled) {
+		t.Fatalf("expected cancellation, got %v", err)
+	}
+	select {
+	case <-closed:
+	case <-time.After(5 * time.Second):
+		t.Fatal("proxy connection remained open after cancellation")
+	}
+}
 
 func TestSSRFSafeClientUsesLocalProxyAndPinsTarget(t *testing.T) {
 	var connectHost, requestedHost string

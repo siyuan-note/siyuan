@@ -24,12 +24,14 @@ import {
 } from "./list";
 import {highlightRender} from "../render/highlightRender";
 import {Constants} from "../../constants";
+import {restoreFlashcardV2Badges} from "../../card/flashcardV2Badge";
 import {scrollCenter} from "../../util/highlightById";
 import {hideElements} from "../ui/hideElements";
 import {isIPad, setStorageVal} from "../util/compatibility";
 import {mathRender} from "../render/mathRender";
 import {isMobile} from "../../util/functions";
 import {processRender} from "../util/processCode";
+import {renderImageActions} from "../render/imageActions";
 import {hasClosestByAttribute, hasClosestByClassName} from "../util/hasClosest";
 import {blockRender} from "../render/blockRender";
 import {canEnterCodeBlock, hasCodeBlockFence} from "./codeBlockEnter";
@@ -127,6 +129,7 @@ export const enter = async (blockElement: HTMLElement, range: Range, protyle: IP
         // 软换行前的正文保留为段落，渲染和光标定位使用实际生成的代码块。
         const codeElement = template.content.querySelector("wbr")?.closest<HTMLElement>('[data-type="NodeCodeBlock"]');
         blockElement.replaceWith(template.content);
+        restoreFlashcardV2Badges(blockElement, replacements);
         blockElement = codeElement || replacements[0];
         const languageElement = blockElement.querySelector(".protyle-action__language");
         if (languageElement) {
@@ -158,6 +161,7 @@ export const enter = async (blockElement: HTMLElement, range: Range, protyle: IP
             })),
             undoOperations: replacements.slice(1).map(element => ({action: "delete", id: element.dataset.nodeId})),
         } : undefined, {trackedRangeInsertion});
+        replacements.forEach(renderImageActions);
         return true;
     }
     // 代码块
@@ -181,13 +185,19 @@ export const enter = async (blockElement: HTMLElement, range: Range, protyle: IP
         return true;
     }
 
-    // bq || callout
+    const isLastCalloutBlock = blockElement.parentElement.classList.contains("callout-content") &&
+        !blockElement.nextElementSibling;
     if (getTextWithoutSemanticMarkers(editableElement).split(Constants.ZWSP).join("").replace(/\n/g, "") === "" &&
-        ((blockElement.nextElementSibling && blockElement.nextElementSibling.classList.contains("protyle-attr") &&
-                blockElement.parentElement.getAttribute("data-type") === "NodeBlockquote") ||
-            (blockElement.parentElement.classList.contains("callout-content") && !blockElement.nextElementSibling))) {
-        if (embedContext && !embedContext.boundaryElement.contains(getParentBlock(blockElement).parentElement)) {
+        (isLastCalloutBlock || (blockElement.nextElementSibling?.classList.contains("protyle-attr") &&
+            blockElement.parentElement.getAttribute("data-type") === "NodeBlockquote"))) {
+        let parentBlockElement = getParentBlock(blockElement);
+        if (embedContext && !embedContext.boundaryElement.contains(parentBlockElement.parentElement)) {
             return;
+        }
+        // 提示块保留唯一的正文块，光标进入提示块之后的新段落。
+        if (isLastCalloutBlock && !getPreviousBlockSibling(blockElement)) {
+            await insertEmptyBlock(protyle, "afterend", parentBlockElement);
+            return true;
         }
         activateTrackedRangeInsertion(trackedRangeInsertion);
         range.insertNode(document.createElement("wbr"));
@@ -204,7 +214,6 @@ export const enter = async (blockElement: HTMLElement, range: Range, protyle: IP
             id: topId,
             data: topElement.outerHTML,
         };
-        let parentBlockElement = getParentBlock(blockElement);
         if (topId === blockId) {
             doInsert.previousID = parentBlockElement.getAttribute("data-node-id");
             undoInsert.previousID = blockElement.previousElementSibling.getAttribute("data-node-id");
@@ -379,6 +388,7 @@ export const enter = async (blockElement: HTMLElement, range: Range, protyle: IP
         if (item.dataset.nodeId === id) {
             blockElement.before(item);
             blockElement.remove();
+            restoreFlashcardV2Badges(blockElement, [item]);
             item.setAttribute(Constants.ATTRIBUTE_EDITING, "true");
             doOperation.push({
                 action: "update",
@@ -442,11 +452,14 @@ export const enter = async (blockElement: HTMLElement, range: Range, protyle: IP
         currentElement.previousElementSibling.textContent.startsWith("[!") && parentHTML) {
         const calloutHTML = protyle.lute.SpinBlockDOM(parentElement.outerHTML);
         if (calloutHTML.indexOf('data-type="NodeCallout"') > -1) {
-            parentElement.insertAdjacentHTML("afterend", calloutHTML);
-            parentElement = parentElement.nextElementSibling as HTMLElement;
-            parentElement.previousElementSibling.remove();
+            const source = parentElement;
+            source.insertAdjacentHTML("afterend", calloutHTML);
+            parentElement = source.nextElementSibling as HTMLElement;
+            source.remove();
+            restoreFlashcardV2Badges(source, [parentElement]);
             mathRender(protyle.wysiwyg.element);
             updateTransaction(protyle, parentElement, parentHTML, undefined, undefined, {trackedRangeInsertion});
+            renderImageActions(parentElement);
             focusByWbr(protyle.wysiwyg.element, range);
             scrollCenter(protyle);
             return true;
@@ -474,6 +487,7 @@ export const enter = async (blockElement: HTMLElement, range: Range, protyle: IP
         undoOperation.splice(0, 0, ...sbOperations.undoOperations);
     }
     transaction(protyle, doOperation, undoOperation, {trackedRangeInsertion});
+    selectsElement.forEach(renderImageActions);
     focusByWbr(currentElement, range);
     scrollCenter(protyle);
     return true;
@@ -712,7 +726,12 @@ const listEnter = async (protyle: IProtyle, blockElement: HTMLElement, range: Ra
     // https://github.com/siyuan-note/siyuan/issues/3850
     // https://github.com/siyuan-note/siyuan/issues/6018
     // img 后有文字，在 img 后换行
-    editableElement.parentElement.outerHTML = protyle.lute.SpinBlockDOM(editableElement.parentElement.outerHTML);
+    const source = editableElement.parentElement;
+    const replacement = document.createElement("template");
+    replacement.innerHTML = protyle.lute.SpinBlockDOM(source.outerHTML);
+    const blocks = Array.from(replacement.content.children);
+    source.replaceWith(replacement.content);
+    restoreFlashcardV2Badges(source, blocks);
     blockRender(protyle, listItemElement);
     mathRender(listItemElement);
     processRender(listItemElement);

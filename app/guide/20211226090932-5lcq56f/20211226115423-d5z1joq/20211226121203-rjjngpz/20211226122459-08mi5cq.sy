@@ -6,7 +6,7 @@
 		"id": "20211226122459-08mi5cq",
 		"title": "Docker 伺服",
 		"type": "doc",
-		"updated": "20261101194733"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220518213326-bk4p9a6",
-				"updated": "20220518213342"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220521230221-lttufyw",
-				"updated": "20220521230221"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在服務器上伺服思源最簡單的方案是通過 Docker 部署。"
+					"Data": "用 Docker 在伺服器上執行思源後，可以從瀏覽器開啟同一個工作空間。啟動容器前，先準備好主機上的工作空間目錄與存取密碼。"
 				}
 			]
 		},
@@ -113,556 +113,103 @@
 			]
 		},
 		{
-			"ID": "20211226122519-4ed44x8",
+			"ID": "20261128145848-ostv0vz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145848-ostv0vz",
+				"updated": "20261128145848"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "先完成一個可登入且能保留資料的部署：準備宿主機上的專用工作空間目錄、設定鑑權，再按下面的具體命令掛載並啟動。已有工作空間請先保留獨立備份；入口指令碼會調整掛載目錄的擁有權，不要將無關目錄掛載為工作空間。"
+				}
+			]
+		},
+		{
+			"ID": "20230406105213-87fl7tu",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20211226122519-4ed44x8",
-				"updated": "20211226011647"
+				"id": "20230406105213-87fl7tu",
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "文件結構"
-				}
-			]
-		},
-		{
-			"ID": "20211226122519-kzprtsh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20211226122519-kzprtsh",
-				"updated": "20211228124513"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "整體程式位於 "
-				},
-				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "/opt/siyuan/"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 下，基本上就是 Electron 安裝包 resources 文件夾下的結構："
-				}
-			]
-		},
-		{
-			"ID": "20211226122519-dp4dv43",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20211226122519-dp4dv43",
-				"updated": "20230630170719"
-			},
-			"Children": [
-				{
-					"ID": "20211226122519-sw50upp",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20211226122519-sw50upp",
-						"updated": "20211228132206"
-					},
-					"Children": [
-						{
-							"ID": "20211226122519-g4coowo",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226122519-g4coowo",
-								"updated": "20211228132206"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "appearance：圖示、主題、多語言"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20211226122519-1t88amn",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20211226122519-1t88amn"
-					},
-					"Children": [
-						{
-							"ID": "20211226122519-51tle6l",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226122519-51tle6l"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "guide：幫助文檔"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20211226122519-iewtwx8",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20211226122519-iewtwx8",
-						"updated": "20211228104843"
-					},
-					"Children": [
-						{
-							"ID": "20211226122519-fftnvkg",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226122519-fftnvkg",
-								"updated": "20211228104843"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "stage：界面和靜態資料"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20211226122519-sn8phpz",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20211226122519-sn8phpz",
-						"updated": "20230630170719"
-					},
-					"Children": [
-						{
-							"ID": "20211226122519-s5nun1r",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226122519-s5nun1r",
-								"updated": "20230630170719"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "kernel：核心程式"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20211226122519-kdp3vo5",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20211226122519-kdp3vo5",
-				"updated": "20261101194733"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "啟動入口"
-				}
-			]
-		},
-		{
-			"ID": "20211226122519-ygn57k3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20211226122519-ygn57k3",
-				"updated": "20261016112115"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "映像入口為 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "ENTRYPOINT [\"/opt/siyuan/entrypoint.sh\"]"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，預設指令為 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "CMD [\"serve\"]"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。映像名稱後的參數會替換預設指令，因此傳入核心參數時必須明確包含 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "serve"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
-				}
-			]
-		},
-		{
-			"ID": "20261101194733-tx2lo8f",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261101194733-tx2lo8f",
-				"updated": "20261101194733"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "當主服務使用的連接埠不是 6806 時，思源還會在 6806 可用時啟動反向代理，方便瀏覽器擴充功能透過固定地址連線。在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "serve"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 指令中加入 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--fixed-port=false"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 可關閉這個額外反向代理，預設值為 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--fixed-port=true"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。主服務仍監聽 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--port"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 指定的連接埠，包括 6806，發布服務也不受影響。關閉後，原先透過該反向代理連線的用戶端需要改用主服務的實際連接埠。移除該參數或將其設為 true 並重新啟動核心即可恢復反向代理。"
-				}
-			]
-		},
-		{
-			"ID": "20261016112115-ei2ulh1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016112115-ei2ulh1",
-				"updated": "20261016112115"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "啟動前先建立主機工作空間目錄並設定鑑權。以下範例從主機已匯出的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "SIYUAN_ACCESS_AUTH_CODE"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 環境變數讀取強鎖屏密碼；新的 Docker 工作空間沒有密碼或有效的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260804190001-oidctw1",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "OIDC 登入"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 時會拒絕啟動。例如，可在 Bash 中依下例私密輸入自行選擇的密碼。不要將真實密碼寫入共享檔案或指令歷史；有權限檢查容器環境的人仍可讀到該值。"
-				}
-			]
-		},
-		{
-			"ID": "20261016112115-ebh8s7k",
-			"Type": "NodeCodeBlock",
-			"Properties": {
-				"id": "20261016112115-ebh8s7k",
-				"updated": "20261016112115"
-			},
-			"IsFencedCodeBlock": true,
-			"CodeBlockFenceChar": 96,
-			"CodeBlockFenceLen": 3,
-			"CodeBlockOpenFence": "YGBg",
-			"CodeBlockInfo": "YmFzaA==",
-			"CodeBlockCloseFence": "YGBg",
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```",
-					"CodeBlockFenceLen": 3
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "YmFzaA=="
-				},
-				{
-					"Type": "NodeCodeBlockCode",
-					"Data": "read -r -s -p \"鎖屏密碼：\" SIYUAN_ACCESS_AUTH_CODE\nprintf '\\n'\nexport SIYUAN_ACCESS_AUTH_CODE\n: \"${SIYUAN_ACCESS_AUTH_CODE:?請設定非空鎖屏密碼}\"\n"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```",
-					"CodeBlockFenceLen": 3
-				}
-			]
-		},
-		{
-			"ID": "20211226122519-cpmotp6",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20211226122519-cpmotp6",
-				"updated": "20211226011647"
-			},
-			"Children": [
-				{
-					"ID": "20211226122519-l15oree",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20211226122519-l15oree"
-					},
-					"Children": [
-						{
-							"ID": "20211226122519-0g8i8mj",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226122519-0g8i8mj"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--workspace"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 指定工作空間文件夾路徑，在宿主機上通過 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "-v"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 掛載到容器中"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20211226122519-ajimm1z",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20211226122519-ajimm1z",
-				"updated": "20261016202635"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "更多的參數可參考"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20211226122358-hctqcn5",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "這裡"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。下面是一條啟動指令示例："
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "docker run -d -v workspace_dir_host:workspace_dir_container -p 6806:6806 -e SIYUAN_ACCESS_AUTH_CODE b3log/siyuan serve --workspace=workspace_dir_container"
+					"TextMarkType": "tag",
+					"TextMarkTextContent": "注意"
 				},
 				{
 					"Type": "NodeText",
 					"Data": "​"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。透過 Docker 部署並啟用發布服務時，除了伺服連接埠映射外，還需在建立容器的指令中加入 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "-p 6808:6808"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。Docker 連接埠映射格式為主機連接埠:容器連接埠；若修改發布服務連接埠，應同步調整容器連接埠，存取時使用主機連接埠。請使用固定的發布服務連接埠，不要設定為 0。"
 				}
 			]
 		},
 		{
-			"ID": "20211226122519-5g8qw7j",
+			"ID": "20230406105213-bhjbz5l",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
-				"id": "20211226122519-5g8qw7j",
-				"updated": "20211226011647"
+				"id": "20230406105213-bhjbz5l",
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
-					"ID": "20211226122519-2t1ukwf",
+					"ID": "20230406105213-9bsxoem",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20211226122519-2t1ukwf"
+						"id": "20230406105213-9bsxoem",
+						"updated": "20230406105213"
 					},
 					"Children": [
 						{
-							"ID": "20211226122519-g8sxt5u",
+							"ID": "20230406105213-q4aecyp",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20211226122519-g8sxt5u"
+								"id": "20230406105213-q4aecyp",
+								"updated": "20230406105213"
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "workspace_dir_host"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：宿主機上的工作空間文件夾路徑"
+									"Data": "請務必確認掛載卷的正確性，否則容器刪除後資料會丟失"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20211226122519-kalelk8",
+					"ID": "20230406105213-3hw3e6i",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20211226122519-kalelk8"
+						"id": "20230406105213-3hw3e6i",
+						"updated": "20230406105250"
 					},
 					"Children": [
 						{
-							"ID": "20211226122519-75lsh4l",
+							"ID": "20230406105213-hy2wy2j",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20211226122519-75lsh4l"
+								"id": "20230406105213-hy2wy2j",
+								"updated": "20230406105250"
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "workspace_dir_container"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：容器內工作空間文件夾路徑，和後面 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--workspace"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 指定成一樣的"
+									"Data": "不要使用 URL 重寫進行重定向，否則鑑權可能會有問題，建議配置反向代理"
 								}
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20211226122519-yggdi08",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20211226122519-yggdi08",
-				"updated": "20261016112115"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "例如，在主機建立 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "/siyuan/workspace"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 後執行 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "docker run -d -v /siyuan/workspace:/siyuan/workspace -p 6806:6806 -e SIYUAN_ACCESS_AUTH_CODE -e PUID=1000 -e PGID=1000 b3log/siyuan serve --workspace=/siyuan/workspace"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。主機與容器內路徑可以不同。啟動後開啟 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "http://server-ip:6806"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，使用剛才設定的密碼登入；啟動失敗時檢查容器日誌。"
 				}
 			]
 		},
@@ -672,7 +219,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122519-s9mfeas",
-				"updated": "20261016112115"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -686,7 +233,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226122519-38pgtv3",
-				"updated": "20261016112115"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -759,12 +306,150 @@
 			]
 		},
 		{
+			"ID": "20211226122519-kdp3vo5",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20211226122519-kdp3vo5",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "啟動入口"
+				}
+			]
+		},
+		{
+			"ID": "20261016112115-ei2ulh1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016112115-ei2ulh1",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "啟動前先建立主機工作空間目錄並設定鑑權。以下範例從主機已匯出的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_ACCESS_AUTH_CODE"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 環境變數讀取強鎖屏密碼；新的 Docker 工作空間沒有密碼或有效的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804190001-oidctw1",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "OIDC 登入"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 時會拒絕啟動。例如，可在 Bash 中依下例私密輸入自行選擇的密碼。不要將真實密碼寫入共享檔案或指令歷史；有權限檢查容器環境的人仍可讀到該值。"
+				}
+			]
+		},
+		{
+			"ID": "20261016112115-ebh8s7k",
+			"Type": "NodeCodeBlock",
+			"Properties": {
+				"id": "20261016112115-ebh8s7k",
+				"updated": "20261128145920"
+			},
+			"IsFencedCodeBlock": true,
+			"CodeBlockFenceChar": 96,
+			"CodeBlockFenceLen": 3,
+			"CodeBlockOpenFence": "YGBg",
+			"CodeBlockInfo": "YmFzaA==",
+			"CodeBlockCloseFence": "YGBg",
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```",
+					"CodeBlockFenceLen": 3
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker",
+					"CodeBlockInfo": "YmFzaA=="
+				},
+				{
+					"Type": "NodeCodeBlockCode",
+					"Data": "read -r -s -p \"鎖屏密碼：\" SIYUAN_ACCESS_AUTH_CODE\nprintf '\\n'\nexport SIYUAN_ACCESS_AUTH_CODE\n: \"${SIYUAN_ACCESS_AUTH_CODE:?請設定非空鎖屏密碼}\"\n"
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```",
+					"CodeBlockFenceLen": 3
+				}
+			]
+		},
+		{
+			"ID": "20211226122519-yggdi08",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20211226122519-yggdi08",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "例如，在主機建立 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/siyuan/workspace"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 後執行 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "docker run -d -v /siyuan/workspace:/siyuan/workspace -p 6806:6806 -e SIYUAN_ACCESS_AUTH_CODE -e PUID=1000 -e PGID=1000 b3log/siyuan serve --workspace=/siyuan/workspace"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。主機與容器內路徑可以不同。啟動後開啟 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "http://server-ip:6806"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，使用剛才設定的密碼登入；啟動失敗時檢查容器日誌。"
+				}
+			]
+		},
+		{
+			"ID": "20261128145848-ipodas7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145848-ipodas7",
+				"updated": "20261128145848"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "登入後建立一則測試筆記，重新開啟網頁確認能讀到。另在宿主機確認工作空間掛載目錄已產生資料；確認掛載正確前不要刪除容器。僅能開啟登入頁，不代表資料已正確持久化。"
+				}
+			]
+		},
+		{
 			"ID": "20211226122519-wwlpn5g",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122519-wwlpn5g",
-				"updated": "20260921003419"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -778,7 +463,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226122519-akxtjeg",
-				"updated": "20211226011647"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -793,7 +478,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20211226122519-kh6qira",
-				"updated": "20260921003419"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -947,7 +632,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "，否則遠端用戶端可能被誤判為本機管理員"
+									"Data": "，否則遠端用戶端可能被誤判為本機管理員。若代理透過非環回 IP 位址連線至核心，請將代理 IP 位址設為核心環境變數 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_TRUSTED_PROXY_IPS"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 的值，再重新啟動思源。多個代理 IP 位址以逗號分隔"
 								}
 							],
 							"Properties": {
@@ -964,99 +658,12 @@
 			]
 		},
 		{
-			"ID": "20230406105213-87fl7tu",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20230406105213-87fl7tu",
-				"updated": "20230406105213"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				}
-			]
-		},
-		{
-			"ID": "20230406105213-bhjbz5l",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20230406105213-bhjbz5l",
-				"updated": "20230406105250"
-			},
-			"Children": [
-				{
-					"ID": "20230406105213-9bsxoem",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230406105213-9bsxoem",
-						"updated": "20230406105213"
-					},
-					"Children": [
-						{
-							"ID": "20230406105213-q4aecyp",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230406105213-q4aecyp",
-								"updated": "20230406105213"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "請務必確認掛載卷的正確性，否則容器刪除後資料會丟失"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230406105213-3hw3e6i",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230406105213-3hw3e6i",
-						"updated": "20230406105250"
-					},
-					"Children": [
-						{
-							"ID": "20230406105213-hy2wy2j",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230406105213-hy2wy2j",
-								"updated": "20230406105250"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "不要使用 URL 重寫進行重定向，否則鑑權可能會有問題，建議配置反向代理"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
 			"ID": "20230406105213-yoyn08w",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230406105213-yoyn08w",
-				"updated": "20261016112115"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -1071,7 +678,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230406105213-899tzed",
-				"updated": "20261016112115"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -1136,6 +743,451 @@
 								{
 									"Type": "NodeText",
 									"Data": "不支援匯出 PDF 和 Word 等格式"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261128145848-a0tg2zm",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145848-a0tg2zm",
+				"updated": "20261128145848"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "參考：啟動參數與容器目錄"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20211226122519-ygn57k3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20211226122519-ygn57k3",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "映像入口為 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "ENTRYPOINT [\"/opt/siyuan/entrypoint.sh\"]"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，預設指令為 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "CMD [\"serve\"]"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。映像名稱後的參數會替換預設指令，因此傳入核心參數時必須明確包含 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "serve"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261101194733-tx2lo8f",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261101194733-tx2lo8f",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "當主服務使用的連接埠不是 6806 時，思源還會在 6806 可用時啟動反向代理，方便瀏覽器擴充功能透過固定地址連線。在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "serve"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 指令中加入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--fixed-port=false"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可關閉這個額外反向代理，預設值為 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--fixed-port=true"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。主服務仍監聽 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--port"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 指定的連接埠，包括 6806，發布服務也不受影響。關閉後，原先透過該反向代理連線的用戶端需要改用主服務的實際連接埠。移除該參數或將其設為 true 並重新啟動核心即可恢復反向代理。"
+				}
+			]
+		},
+		{
+			"ID": "20211226122519-cpmotp6",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20211226122519-cpmotp6",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"ID": "20211226122519-l15oree",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20211226122519-l15oree"
+					},
+					"Children": [
+						{
+							"ID": "20211226122519-0g8i8mj",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20211226122519-0g8i8mj"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--workspace"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 指定工作空間文件夾路徑，在宿主機上通過 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "-v"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 掛載到容器中"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20211226122519-ajimm1z",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20211226122519-ajimm1z",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "更多的參數可參考"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226122358-hctqcn5",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "這裡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。下面是一條啟動指令示例："
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "docker run -d -v workspace_dir_host:workspace_dir_container -p 6806:6806 -e SIYUAN_ACCESS_AUTH_CODE b3log/siyuan serve --workspace=workspace_dir_container"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。透過 Docker 部署並啟用發布服務時，除了伺服連接埠映射外，還需在建立容器的指令中加入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "-p 6808:6808"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。Docker 連接埠映射格式為主機連接埠:容器連接埠；若修改發布服務連接埠，應同步調整容器連接埠，存取時使用主機連接埠。請使用固定的發布服務連接埠，不要設定為 0。"
+				}
+			]
+		},
+		{
+			"ID": "20211226122519-5g8qw7j",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20211226122519-5g8qw7j",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"ID": "20211226122519-2t1ukwf",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20211226122519-2t1ukwf"
+					},
+					"Children": [
+						{
+							"ID": "20211226122519-g8sxt5u",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20211226122519-g8sxt5u"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "workspace_dir_host"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "：宿主機上的工作空間文件夾路徑"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20211226122519-kalelk8",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20211226122519-kalelk8"
+					},
+					"Children": [
+						{
+							"ID": "20211226122519-75lsh4l",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20211226122519-75lsh4l"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "workspace_dir_container"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "：容器內工作空間文件夾路徑，和後面 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--workspace"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 指定成一樣的"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20211226122519-4ed44x8",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20211226122519-4ed44x8",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "文件結構"
+				}
+			]
+		},
+		{
+			"ID": "20211226122519-kzprtsh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20211226122519-kzprtsh",
+				"updated": "20211228124513"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "整體程式位於 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/opt/siyuan/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 下，基本上就是 Electron 安裝包 resources 文件夾下的結構："
+				}
+			]
+		},
+		{
+			"ID": "20211226122519-dp4dv43",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20211226122519-dp4dv43",
+				"updated": "20230630170719"
+			},
+			"Children": [
+				{
+					"ID": "20211226122519-sw50upp",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20211226122519-sw50upp",
+						"updated": "20211228132206"
+					},
+					"Children": [
+						{
+							"ID": "20211226122519-g4coowo",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20211226122519-g4coowo",
+								"updated": "20211228132206"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "appearance：圖示、主題、多語言"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20211226122519-1t88amn",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20211226122519-1t88amn"
+					},
+					"Children": [
+						{
+							"ID": "20211226122519-51tle6l",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20211226122519-51tle6l"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "guide：幫助文檔"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20211226122519-iewtwx8",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20211226122519-iewtwx8",
+						"updated": "20211228104843"
+					},
+					"Children": [
+						{
+							"ID": "20211226122519-fftnvkg",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20211226122519-fftnvkg",
+								"updated": "20211228104843"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "stage：界面和靜態資料"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20211226122519-sn8phpz",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20211226122519-sn8phpz",
+						"updated": "20230630170719"
+					},
+					"Children": [
+						{
+							"ID": "20211226122519-s5nun1r",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20211226122519-s5nun1r",
+								"updated": "20230630170719"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "kernel：核心程式"
 								}
 							]
 						}

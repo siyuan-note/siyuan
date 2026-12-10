@@ -6,7 +6,7 @@
 		"id": "20260804171000-aiagt01",
 		"title": "AI 智能体",
 		"type": "doc",
-		"updated": "20261115103438"
+		"updated": "20261203225327"
 	},
 	"Children": [
 		{
@@ -39,12 +39,193 @@
 			]
 		},
 		{
+			"ID": "20260804170112-otd84u5",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804170112-otd84u5",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "注意"
+				}
+			]
+		},
+		{
+			"ID": "20260804170113-crs4khp",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20260804170113-crs4khp",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"ID": "20260804170114-iy8sqic",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170114-iy8sqic",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170115-8apxqe6",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170115-8apxqe6",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "智能体不可用于发布服务和只读模式"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170116-8bxlx5i",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170116-8bxlx5i",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170117-8j76czl",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170117-8j76czl",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "模型需要正确支持工具调用；不同模型的工具调用、推理和图片理解能力可能不同"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170118-l01sliw",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170118-l01sliw",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170119-wdsnsun",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170119-wdsnsun",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "文档或图片数据可能发送给 API 提供商或外部 MCP 服务，并可能产生费用"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170120-6vf6yxi",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170120-6vf6yxi",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170121-oxpqu99",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170121-oxpqu99",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "智能体可能误解需求或生成不准确内容，执行重要修改前应核对确认卡片，执行后应检查结果"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170122-jcsr6kd",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170122-jcsr6kd",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170123-w5oa5au",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170123-w5oa5au",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "不要在消息、技能或 MCP 配置中暴露不必要的密码和 API 密钥"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"ID": "20260804170025-0kg9iaq",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170025-0kg9iaq",
-				"updated": "20261024164212"
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
@@ -122,174 +303,12 @@
 			]
 		},
 		{
-			"ID": "20260804180000-imgzh01",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804180000-imgzh01",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "智能体可以分析文档中的图片，图片理解能力取决于当前模型。如需生成图片，请在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "设置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "人工智能"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "图片生成"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中配置支持图片输出的模型。通过 MiniMax 官方 API 使用 MiniMax-H3-Image 或 MiniMax-H3-Image-Highspeed 时，请按 MiniMax 的建议将图片生成超时设为 600 秒。"
-				}
-			]
-		},
-		{
-			"ID": "20260926163337-jwclkdq",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260926163337-jwclkdq",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "自定义指令"
-				}
-			]
-		},
-		{
-			"ID": "20260926163337-mxj72qh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260926163337-mxj72qh",
-				"updated": "20260926163337"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "设置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "人工智能"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "智能体"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "自定义指令"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中编辑长期偏好，例如写作风格、引用习惯和笔记整理规则。桌面端和移动端共用同一份工作空间指令。"
-				}
-			]
-		},
-		{
-			"ID": "20260926163337-kr7adcx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260926163337-kr7adcx",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "指令保存在工作空间的 data/storage/ai/AGENTS.md 中，支持最多 32 KiB 的 UTF-8 文本。启用数据同步且未被同步忽略规则排除时，该文件随工作空间同步。也可以使用文本编辑器直接编辑文件；文件不存在或为空时不添加自定义指令。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-nqu2pes",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-nqu2pes",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "旧路径 data/ai/AGENTS.md 仍可读取，在设置中保存时迁移到新位置；如有针对旧路径的同步忽略规则，请在保存前更新。若两处文件内容不同，请将内容合并到新文件并移除旧文件后再继续。"
-				}
-			]
-		},
-		{
-			"ID": "20260926163337-u4f51t8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260926163337-u4f51t8",
-				"updated": "20260926163337"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "保存后下一轮对话生效，正在执行的工具调用和上下文压缩继续使用本轮开始时的指令快照。指令占用模型上下文。当前消息可以覆盖一般偏好，但不能通过指令绕过工具权限、审批或访问控制。首版不支持笔记本或文档级继承，也不自动加载同名笔记或附件。"
-				}
-			]
-		},
-		{
-			"ID": "20260926163337-g2pa359",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260926163337-g2pa359",
-				"updated": "20261019222954"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "文件读取失败、编码错误或内容超限时，会显示错误并停止本轮请求，原文件不会被覆盖或截断。如果保存时发现文件已被其他窗口或同步修改，请先复制未保存的内容，重新打开编辑器并合并修改后再保存。"
-				}
-			]
-		},
-		{
 			"ID": "20260804170027-76js6ua",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170027-76js6ua",
-				"updated": "20261115062149"
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
@@ -346,12 +365,41 @@
 			]
 		},
 		{
+			"ID": "20261128151227-wpgn11j",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151227-wpgn11j",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "先完成一次摘要"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128151227-vkmug3w",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128151227-vkmug3w",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "打开一篇普通笔记，在输入框用 [[ 引用其中一段，输入“把这段整理成三条要点，只在对话中回答，不修改原文”，然后发送。读完回复后对照原文检查关键结论，点击引用确认来源。需要写回笔记时，再明确指定目标文档和位置，并核对确认卡片与写入后的内容。"
+				}
+			]
+		},
+		{
 			"ID": "20260804170030-jzsus39",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804170030-jzsus39",
-				"updated": "20260804180000"
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
@@ -382,7 +430,7 @@
 			},
 			"Properties": {
 				"id": "20260804170032-rufuhmu",
-				"updated": "20260804180000"
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
@@ -399,7 +447,7 @@
 					},
 					"Properties": {
 						"id": "20260804170033-o2aw78y",
-						"updated": "20260804180000"
+						"updated": "20261128151248"
 					},
 					"Children": [
 						{
@@ -407,12 +455,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260804170034-aqfuxpp",
-								"updated": "20260804180000"
+								"updated": "20261128151227"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "将文档中的内容块拖拽到智能体输入框以插入块引用"
+									"Data": "将文档中的内容块拖拽到智能体输入框以插入块引用。"
 								}
 							]
 						}
@@ -510,7 +558,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804170039-6hkjcgx",
-				"updated": "20261115103438"
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
@@ -565,197 +613,12 @@
 			]
 		},
 		{
-			"ID": "20261122191701-6nh8am3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122191701-6nh8am3",
-				"updated": "20261122191701"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在笔记中选中文字，点「引用到智能体」。桌面端在同一个编辑器中首次引用时会展开浮动的智能体面板。之后添加引用时，如果面板已收起，短暂提示会显示草稿中的引用总数。笔记摘录会带上起止块 ID 和选区位置。在聊天中划选文字并松手后，点选区旁的「引用文本」即可引用这一段。要引用整条消息，可点消息旁的引用按钮。引用显示在输入文字之间，可以连续添加多个，也可以逐个删除。发送后点引用可以回到来源。"
-				}
-			]
-		},
-		{
-			"ID": "20261122191702-u34nq8q",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122191702-u34nq8q",
-				"updated": "20261122191702"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "点击输入框旁的「快捷短语」，选择短语即可连同当前草稿发送。快捷短语与智能编辑共用自定义动作，可在「管理」中增删改。模板中的 {{input}} 表示当前草稿。"
-				}
-			]
-		},
-		{
-			"ID": "20261115062149-qn18tf8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261115062149-qn18tf8",
-				"updated": "20261115062149"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "桌面端和移动端都可以在本地会话运行时继续输入。此时发送会将消息及引用的快照加入队列，可在输入框上方查看并逐条取消。正常回复结束后，消息按顺序发送，使用发送时的模型和批准设置。停止、出错或切换会话会暂停队列；返回对应会话后，可通过队列上方的发送按钮继续。排队消息仅保存在当前前端内存中，刷新或退出后会丢失。会话在其他实例中运行时，本端可以编辑草稿，但不能加入发送队列。"
-				}
-			]
-		},
-		{
-			"ID": "20261115062149-7wfb7l1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261115062149-7wfb7l1",
-				"updated": "20261115062149"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "应用失焦或隐藏时，待审批操作、待回答问题及正常完成的回复可以触发系统通知，能否送达取决于客户端和系统通知权限。锁屏或连接断开后，不能保证任务继续执行。"
-				}
-			]
-		},
-		{
-			"ID": "20261115103438-gk7ltbk",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261115103438-gk7ltbk",
-				"updated": "20261115103438"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Windows 桌面应用运行时，点击待确认通知会恢复原工作空间窗口，打开对应智能体会话并高亮审批或问题卡片。点击仅用于导航，不会发送草稿或批准操作；切换前的草稿和未提交的消息编辑会保留，返回时恢复。图片仍在上传时，跳转会等待上传完成。目标已处理、已过期或已无法访问时会显示提示，不会恢复批准权限。此功能不包含退出后启动应用，也不支持移动端或浏览器端的通知跳转。"
-				}
-			]
-		},
-		{
-			"ID": "20261111083018-5993c49",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261111083018-5993c49",
-				"updated": "20261111084137"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "智能体会在当前一轮对话中，对符合条件的内置读取，以及失败或空返回的重复调用进行检查，观察窗口为最近 10 次符合条件的调用。同一工具使用相同参数返回相同结果累计 3 次时，会提示模型调整策略；累计 5 次时，会停止调用工具。同一目标返回结果变化时重置该目标计数，成功的写入或用户交互重置观察窗口。该保护仅覆盖有限范围的重复调用，不能识别所有无进展情况。"
-				}
-			]
-		},
-		{
-			"ID": "20261111083018-1fb4594",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261111083018-1fb4594",
-				"updated": "20261111083018"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "达到工具调用轮数上限或因重复调用停止后，如果模型没有提供有效的文字回复，系统会显示并保存明确的中断说明，提示当前任务可能尚未完成。停止调用工具不代表任务完成，也不会撤销已完成的操作。"
-				}
-			]
-		},
-		{
-			"ID": "20261122115000-7j0em3k",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122115000-7j0em3k",
-				"updated": "20261122115000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 Android 客户端，点击输入框下方的「插入图片」会优先打开系统相册。点击旁边的「从文件选择图片」可浏览文件夹。两种方式都支持多选，可上传 PNG、JPEG、GIF 和 WebP 格式的图片。"
-				}
-			]
-		},
-		{
-			"ID": "20261022182404-g6vs2ax",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022182404-g6vs2ax",
-				"updated": "20261027140312"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "输入框默认随文字和图片自动增高，达到面板可用高度上限后滚动。桌面端将鼠标移入输入区域后显示顶部的小把手，触屏设备上保持显示。拖动把手可为当前消息设置固定高度，空输入框也能拉高；最小高度可完整容纳一行文本，最大高度受面板可用空间限制。发送消息后，清空的输入框恢复初始高度，下一条消息重新自动增高。编辑过程中也可双击把手恢复自动增高。内容首尾保留滚动余量，便于完整查看首行和末行。"
-				}
-			]
-		},
-		{
-			"ID": "20261022182404-hm91uco",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022182404-hm91uco",
-				"updated": "20261024153700"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "高度把手获得键盘焦点后，按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "↑"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 或 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "↓"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 增大或减小高度，按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Home"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 调至最小高度，按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "End"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 调至当前可用的最大高度；拖动过程中按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Esc"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 可取消调整。"
-				}
-			]
-		},
-		{
 			"ID": "20260804170041-tqg42zs",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804170041-tqg42zs",
-				"updated": "20261016191345"
+				"updated": "20261202180048"
 			},
 			"Children": [
 				{
@@ -769,12 +632,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170042-39b79if",
-				"updated": "20261016191345"
+				"updated": "20261202180048"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "仅在本地读取和搜索通常直接执行。创建、修改、移动、删除、导入数据或发送网络请求等操作会按能力设置显示确认卡片，并标明可能产生的本地写入、数据外发和外部费用。在线搜索、网页抓取、云端收集箱和集市在线查询也会外发请求；直接网页抓取和 HTTP 请求还可能将下载文件写入工作空间。费用标记表示可能涉及付费服务，不表示每次调用必然收费。补齐按需资源或创建写前快照也可能访问同步提供方并写入本地资源。若确认后新增本地写入、数据外发或费用，调用会中止，需要按当前配置重新确认。可以确认执行、拒绝，或选择 "
+					"Data": "仅在本地读取和搜索通常直接执行。创建、修改、移动、删除、导入数据或发送网络请求等操作会按能力设置显示确认卡片，并标明可能产生的本地写入、数据外发和外部费用。先核对操作和参数，展开「查看原始参数」可查看完整的 JSON。点击块 ID 可打开对应的块。在线搜索、网页抓取、云端收集箱和集市在线查询也会外发请求；直接网页抓取和 HTTP 请求还可能将下载文件写入工作空间。费用标记表示可能涉及付费服务，不表示每次调用必然收费。补齐按需资源或创建写前快照也可能访问同步提供方并写入本地资源。若确认后新增本地写入、数据外发或费用，调用会中止，需要按当前配置重新确认。可以确认执行、拒绝，或选择 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -806,7 +669,64 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 前应确认当前任务范围和所用工具可信，因为一般写入操作将不再逐项确认；上述强制确认仍然有效。"
+					"Data": " 前应确认当前任务范围和所用工具可信，因为一般写入操作将不再逐项确认；上述强制确认仍然有效。新会话沿用输入框旁批准菜单中上次选定的方式。确认卡片中的会话允许只适用于当前会话。"
+				}
+			]
+		},
+		{
+			"ID": "20260804170109-njpec5z",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804170109-njpec5z",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "数据快照和回滚"
+				}
+			]
+		},
+		{
+			"ID": "20260804170110-sllx4qx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170110-sllx4qx",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "智能体在一轮任务中首次写入工作空间数据前会自动创建数据快照，每轮最多创建一次。请求写入前须先初始化本地数据仓库密钥，无需云端账号。未初始化时，智能体会在请求写入确认前提示此前置条件，只读操作仍然可用。自动快照创建失败时，本次写入会被拦截。点击错误卡片上的「恢复草稿」，可将原消息及其引用和附件恢复到输入框，检查后再发送。确认修改结果不符合预期时，可以在会话中的快照提示上执行回滚。"
+				}
+			]
+		},
+		{
+			"ID": "20260804170111-597sudj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170111-597sudj",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "快照覆盖工作空间数据，但不覆盖外部 MCP 服务或插件对外部系统所做的修改。重新回答、停止任务或删除会话也不会自动撤销已完成的写入操作。"
+				}
+			]
+		},
+		{
+			"ID": "20261128151227-mfq0n12",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128151227-mfq0n12",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "让智能体修改文档或数据库时，请明确对象、位置和要保留的内容，先让它读取现有内容。执行后打开目标核对结果；新增操作结果不明时先检查是否已经写入，避免重复添加。首次写入的密钥与快照条件见上方，外部系统的修改不受该快照保护。"
 				}
 			]
 		},
@@ -897,12 +817,278 @@
 			]
 		},
 		{
+			"ID": "20260804170057-2aewd90",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804170057-2aewd90",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "使用示例"
+				}
+			]
+		},
+		{
+			"ID": "20260804170058-liczbf7",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20260804170058-liczbf7",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"ID": "20260804170059-xb67h4s",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170059-xb67h4s",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170100-sop3vuk",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170100-sop3vuk",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "搜索最近的会议记录，归纳待办事项，并写入指定项目文档"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170101-kuagvvz",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170101-kuagvvz",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170102-cygloha",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170102-cygloha",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "根据当前选中的内容块整理一份结构化摘要，保留原文中的关键结论"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170103-lahek9m",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170103-lahek9m",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170104-oy07fuf",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170104-oy07fuf",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "创建今天的日记，并加入今天需要完成的三项任务"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170105-lmfv7pg",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170105-lmfv7pg",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170106-jp0j4v4",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170106-jp0j4v4",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "整理当前文档的图片内容，为每张图片生成简短说明"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170107-rj49y8d",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170107-rj49y8d",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170108-4wv0w0b",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170108-4wv0w0b",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "根据我的写作规范技能检查当前文档，并列出需要修改的内容"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261010113646-kdzs7xm",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261010113646-kdzs7xm",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "SQL 查询、搜索与动态嵌入"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261010113646-xl27dnz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261010113646-xl27dnz",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "可让智能体按内容块类型、行内格式、父子层级或多个条件查询笔记，并统计结果。"
+				}
+			]
+		},
+		{
+			"ID": "20261010172554-83sbnfz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261010172554-83sbnfz",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "例如：“统计最近一周更新的任务”，或“查找项目文档中未完成的任务列表项”。"
+				}
+			]
+		},
+		{
+			"ID": "20261010172554-0t7vxgc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261010172554-0t7vxgc",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "需要查看和定位结果时，可以要求在搜索窗口中显示；需要在文档中持续展示匹配内容时，可以要求创建动态 SQL 嵌入。统计结果用于回答，不能直接作为嵌入块显示。"
+				}
+			]
+		},
+		{
+			"ID": "20261010172554-8tye4pw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261010172554-8tye4pw",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "修改已有嵌入时，说明要调整的查询条件，并要求保留原有内容块及显示设置。"
+				}
+			]
+		},
+		{
+			"ID": "20261010173100-w3ijcw3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261010173100-w3ijcw3",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "查询加密笔记本前需先解锁，并明确指定笔记本；其中的嵌入只能查询该笔记本的内容。"
+				}
+			]
+		},
+		{
 			"ID": "20260804170050-qxi11l2",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170050-qxi11l2",
-				"updated": "20261102182306"
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
@@ -1040,274 +1226,17 @@
 			]
 		},
 		{
-			"ID": "20261102182306-1riwqwy",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261102182306-1riwqwy",
-				"updated": "20261102182306"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "安装外部技能"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261102182306-tr4vch2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261102182306-tr4vch2",
-				"updated": "20261102182306"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "owner/repo"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "npx skills add owner/repo -g"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 和仓库地址（如 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "https://github.com/owner/repo"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）按整个仓库安装，先尝试 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "main"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，下载失败后尝试 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "master"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。命令形式只用于提取仓库名，不会执行命令，也不会应用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--skill"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 等筛选参数。"
-				}
-			]
-		},
-		{
-			"ID": "20261102182306-u0m5uzc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261102182306-u0m5uzc",
-				"updated": "20261102182306"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "分支级 tree 地址（如 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "https://github.com/owner/repo/tree/dev"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）安装该引用的仓库技能；子目录 tree 地址（如 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "https://github.com/owner/repo/tree/main/skills/example"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）只安装该目录下的技能。单技能目录安装一个，集合目录安装其下的技能。支持名称中包含 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "/"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 的分支；解析时优先选择最长有效引用前缀，也支持标签和提交引用。指定目录不存在或没有技能时会报错，不会退回整仓安装。"
-				}
-			]
-		},
-		{
-			"ID": "20261102182306-23bwvsw",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261102182306-23bwvsw",
-				"updated": "20261102182306"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "仓库归档和 release ZIP 地址（如 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "https://github.com/owner/repo/releases/download/v1.0/skills.zip"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）会解压并递归查找技能目录中的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "SKILL.md"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，集合仓库可能一次安装多个技能。找到技能目录后不再向其内部查找其他技能；会复制该技能目录及配套资源。下载大小上限为 10 MB，子目录 tree 安装仍需下载仓库归档。"
-				}
-			]
-		},
-		{
-			"ID": "20261102182306-t57plt6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261102182306-t57plt6",
-				"updated": "20261102182306"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "blob 地址（如 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "https://github.com/owner/repo/blob/main/skills/example/SKILL.md"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）和 raw 地址（如 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "https://raw.githubusercontent.com/owner/repo/main/skills/example/SKILL.md"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）只安装单个 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "SKILL.md"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，不会下载配套的脚本或参考资料。单文件安装要求 Front Matter 中包含 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "name"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。需要配套资源时请使用技能目录的 tree 地址或 ZIP。"
-				}
-			]
-		},
-		{
-			"ID": "20261102182306-55xmyz6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261102182306-55xmyz6",
-				"updated": "20261102182306"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "安装按技能名写入工作空间技能目录：ZIP 安装会替换同名技能的整个目录；blob/raw 单文件安装只覆盖同名技能的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "SKILL.md"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，保留已有的其他文件。重新安装前请备份本地修改。"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 安装器在技能目录之外的 data/storage/ai/agent/skills.json 中保存安装记录。技能列表提供去除凭据的来源 URL、可确定的仓库引用与子目录、已知时的完整提交 SHA、安装时间、思源版本，以及全部普通文件和相对路径的确定性 SHA-256 摘要。摘要标识安装完成时的目录快照，不证明当前内容未被修改或值得信任。单文件安装的 sourceScope 为 manifest-only：来源 URL 仅对应 SKILL.md，摘要还包含保留的资源，但本次安装无法确定这些资源的来源。ZIP 安装使用 directory 范围。目录重命名会同步记录，删除会移除记录；没有记录的旧技能或手动创建的技能显示 unknown。覆盖安装中断时可能留下未知来源，而不会保留错误绑定。迁移时请复制整个工作空间，包括该记录文件。这些记录不会自动启用、更新或批准技能。"
-				}
-			]
-		},
-		{
-			"ID": "20261102182306-oav6ptj",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261102182306-oav6ptj",
-				"updated": "20261102182306"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "目前没有检查技能更新的入口；请自行比对上游版本，确认后重新安装。"
-				}
-			]
-		},
-		{
 			"ID": "20260804170054-w5eqebc",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170054-w5eqebc",
-				"updated": "20261102193434"
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "MCP 服务"
-				}
-			]
-		},
-		{
-			"ID": "20261026182118-hsjdn1t",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261026182118-hsjdn1t",
-				"updated": "20261102193434"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "外部 MCP 工具按需加载。智能体默认只接收服务清单，在需要时加载指定服务的工具定义，从下一轮模型请求开始可用；你也可以在消息中点明要使用的服务。加载状态仅保留在当前用户请求及其工具执行轮次中，发送下一条消息时重新开始；可同时加载多个服务，不设固定数量上限，模型可卸载不再需要的服务以节省上下文。已禁用的工具不会被加载，执行确认策略仍然生效。在智能体能力设置中禁用内置 mcp 工具可恢复全量发送外部工具定义，重新启用则恢复按需加载。调用 mcp 发现工具时，应使用精确的服务 ID，而非显示名称。使用 action=list 且不传 server 可列出可用服务的 ID；失败提示会区分服务名称、未知 ID、服务禁用、连接或工具可用性问题以及能力策略限制。"
 				}
 			]
 		},
@@ -1551,87 +1480,765 @@
 			]
 		},
 		{
-			"ID": "20261010113646-kdzs7xm",
+			"ID": "20261008115720-018i6d2",
 			"Type": "NodeHeading",
+			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20261010113646-kdzs7xm",
-				"updated": "20261012014859"
+				"id": "20261008115720-018i6d2",
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SQL 查询、搜索与动态嵌入"
+					"Data": "CSS/JS 代码片段"
+				}
+			]
+		},
+		{
+			"ID": "20261008115720-glyhcva",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261008115720-glyhcva",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "可以让智能体列出、读取、创建、修改、启用、禁用或删除 CSS/JS 代码片段。例如：“创建一个增大界面字号的 CSS 代码片段，先保持禁用，供我检查。”"
+				}
+			]
+		},
+		{
+			"ID": "20261008115720-n31hjvr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261008115720-n31hjvr",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "每次修改代码片段都需要确认，即使已开启会话允许或自动批准。请检查确认卡片中的拟写入代码和当前片段。新建片段默认禁用，并且不在发布服务中加载。智能体保留 CSS/JS 总开关及已有片段的发布设置。"
+				}
+			]
+		},
+		{
+			"ID": "20261008115720-fvjjsba",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261008115720-fvjjsba",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "启用 JS 或修改已启用的 JS 片段，可能在已连接的窗口中执行代码。禁用或删除片段不会撤销已经执行的代码，可能需要重启前端。如果片段在确认期间发生变化，操作会被拒绝，智能体需要重新读取并请求确认。"
+				}
+			]
+		},
+		{
+			"ID": "20261008125238-po6qqqg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261008125238-po6qqqg",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "可以同时搜索片段名称和代码内容，也可重命名或局部修改片段。如果管理对话框打开期间片段发生变化，保存会被拒绝并保留草稿；请复制当前修改，重新打开对话框后与最新片段合并。"
+				}
+			]
+		},
+		{
+			"ID": "20261128151227-y2pf92q",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151227-y2pf92q",
+				"updated": "20261203225327"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "参考与进阶设置"
 				}
 			],
 			"HeadingLevel": 2
 		},
 		{
-			"ID": "20261010113646-xl27dnz",
-			"Type": "NodeParagraph",
+			"ID": "20260926163337-jwclkdq",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
 			"Properties": {
-				"id": "20261010113646-xl27dnz",
-				"updated": "20261012014859"
+				"id": "20260926163337-jwclkdq",
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可让智能体按内容块类型、行内格式、父子层级或多个条件查询笔记，并统计结果。"
+					"Data": "自定义指令"
 				}
 			]
 		},
 		{
-			"ID": "20261010172554-83sbnfz",
+			"ID": "20260926163337-mxj72qh",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261010172554-83sbnfz",
-				"updated": "20261012014859"
+				"id": "20260926163337-mxj72qh",
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "例如：“统计最近一周更新的任务”，或“查找项目文档中未完成的任务列表项”。"
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "人工智能"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "智能体"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "自定义指令"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中编辑长期偏好，例如写作风格、引用习惯和笔记整理规则。桌面端和移动端共用同一份工作空间指令。"
 				}
 			]
 		},
 		{
-			"ID": "20261010172554-0t7vxgc",
+			"ID": "20260926163337-kr7adcx",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261010172554-0t7vxgc",
-				"updated": "20261012014859"
+				"id": "20260926163337-kr7adcx",
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "需要查看和定位结果时，可以要求在搜索窗口中显示；需要在文档中持续展示匹配内容时，可以要求创建动态 SQL 嵌入。统计结果用于回答，不能直接作为嵌入块显示。"
+					"Data": "指令保存在工作空间的 data/storage/ai/AGENTS.md 中，支持最多 32 KiB 的 UTF-8 文本。启用数据同步且未被同步忽略规则排除时，该文件随工作空间同步。也可以使用文本编辑器直接编辑文件；文件不存在或为空时不添加自定义指令。"
 				}
 			]
 		},
 		{
-			"ID": "20261010172554-8tye4pw",
+			"ID": "20261024164212-nqu2pes",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261010172554-8tye4pw",
-				"updated": "20261012014859"
+				"id": "20261024164212-nqu2pes",
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "修改已有嵌入时，说明要调整的查询条件，并要求保留原有内容块及显示设置。"
+					"Data": "旧路径 data/ai/AGENTS.md 仍可读取，在设置中保存时迁移到新位置；如有针对旧路径的同步忽略规则，请在保存前更新。若两处文件内容不同，请将内容合并到新文件并移除旧文件后再继续。"
 				}
 			]
 		},
 		{
-			"ID": "20261010173100-w3ijcw3",
+			"ID": "20260926163337-u4f51t8",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261010173100-w3ijcw3",
-				"updated": "20261012014859"
+				"id": "20260926163337-u4f51t8",
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "查询加密笔记本前需先解锁，并明确指定笔记本；其中的嵌入只能查询该笔记本的内容。"
+					"Data": "保存后下一轮对话生效，正在执行的工具调用和上下文压缩继续使用本轮开始时的指令快照。指令占用模型上下文。当前消息可以覆盖一般偏好，但不能通过指令绕过工具权限、审批或访问控制。首版不支持笔记本或文档级继承，也不自动加载同名笔记或附件。"
+				}
+			]
+		},
+		{
+			"ID": "20260926163337-g2pa359",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260926163337-g2pa359",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "文件读取失败、编码错误或内容超限时，会显示错误并停止本轮请求，原文件不会被覆盖或截断。如果保存时发现文件已被其他窗口或同步修改，请先复制未保存的内容，重新打开编辑器并合并修改后再保存。"
+				}
+			]
+		},
+		{
+			"ID": "20261128151227-vd2y4fa",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151227-vd2y4fa",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "图片输入与生成"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20260804180000-imgzh01",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804180000-imgzh01",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "智能体可以分析文档中的图片，图片理解能力取决于当前模型。如需生成图片，请在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "人工智能"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "图片生成"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中配置支持图片输出的模型。通过 MiniMax 官方 API 使用 MiniMax-H3-Image 或 MiniMax-H3-Image-Highspeed 时，请按 MiniMax 的建议将图片生成超时设为 600 秒。"
+				}
+			]
+		},
+		{
+			"ID": "20261122115000-7j0em3k",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122115000-7j0em3k",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 Android 客户端，点击输入框下方的「插入图片」会优先打开系统相册。点击旁边的「从文件选择图片」可浏览文件夹。两种方式都支持多选，可上传 PNG、JPEG、GIF 和 WebP 格式的图片。"
+				}
+			]
+		},
+		{
+			"ID": "20261128151227-ednmwi2",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151227-ednmwi2",
+				"updated": "20261128151918"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "输入、队列与通知参考"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261122191701-6nh8am3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122191701-6nh8am3",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在笔记中选中文字，点「引用到智能体」。桌面端在同一个编辑器中首次引用时会展开浮动的智能体面板。之后添加引用时，如果面板已收起，短暂提示会显示草稿中的引用总数。笔记摘录会带上起止块 ID 和选区位置。在聊天中划选文字并松手后，点选区旁的「引用文本」即可引用这一段。要引用整条消息，可点消息旁的引用按钮。引用显示在输入文字之间，可以连续添加多个，也可以逐个删除。发送后点引用可以回到来源。删除线、高亮等受支持的格式会随引用发送给智能体。"
+				}
+			]
+		},
+		{
+			"ID": "20261122191702-u34nq8q",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122191702-u34nq8q",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "点击输入框旁的「快捷短语」，选择短语即可将它和当前草稿组合到输入框中。确认内容后再发送。桌面端按住 Ctrl（macOS 为 Command）点击短语可直接发送。快捷短语与智能编辑共用自定义动作，可在「管理」中增删改。模板中的 {{input}} 表示当前草稿。"
+				}
+			]
+		},
+		{
+			"ID": "20261115062149-qn18tf8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261115062149-qn18tf8",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "桌面端和移动端都可以在本地会话运行时继续输入。此时发送会将消息及引用的快照加入队列，可在输入框上方查看并逐条取消。正常回复结束后，消息按顺序发送，使用发送时的模型和批准设置。停止、出错或切换会话会暂停队列；返回对应会话后，可通过队列上方的发送按钮继续。排队消息仅保存在当前前端内存中，刷新或退出后会丢失。会话在其他实例中运行时，本端可以编辑草稿，但不能加入发送队列。"
+				}
+			]
+		},
+		{
+			"ID": "20261115062149-7wfb7l1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261115062149-7wfb7l1",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "应用失焦或隐藏时，待审批操作、待回答问题及正常完成的回复可以触发系统通知，能否送达取决于客户端和系统通知权限。锁屏或连接断开后，不能保证任务继续执行。"
+				}
+			]
+		},
+		{
+			"ID": "20261115103438-gk7ltbk",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261115103438-gk7ltbk",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Windows 桌面应用运行时，点击待确认通知会恢复原工作空间窗口，打开对应智能体会话并高亮审批或问题卡片。点击仅用于导航，不会发送草稿或批准操作；切换前的草稿和未提交的消息编辑会保留，返回时恢复。图片仍在上传时，跳转会等待上传完成。目标已处理、已过期或已无法访问时会显示提示，不会恢复批准权限。此功能不包含退出后启动应用，也不支持移动端或浏览器端的通知跳转。"
+				}
+			]
+		},
+		{
+			"ID": "20261111083018-5993c49",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261111083018-5993c49",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "重复读取或连续失败、空返回可能触发保护并停止工具调用。这只能减少部分无进展的重复操作，不能保证任务完成；看到中断提示后先检查已完成的结果，再调整要求。"
+				}
+			]
+		},
+		{
+			"ID": "20261111083018-1fb4594",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261111083018-1fb4594",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "达到工具调用轮数上限或因重复调用停止后，如果模型没有提供有效的文字回复，系统会显示并保存明确的中断说明，提示当前任务可能尚未完成。停止调用工具不代表任务完成，也不会撤销已完成的操作。"
+				}
+			]
+		},
+		{
+			"ID": "20261022182404-g6vs2ax",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022182404-g6vs2ax",
+				"updated": "20261128151918"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "输入框随内容自动增高；需要固定高度时可拖动顶部把手，双击恢复自动增高。桌面端悬停时显示把手，触屏上始终显示。 发送后下一条消息恢复自动增高；高度受当前面板空间限制。"
+				}
+			]
+		},
+		{
+			"ID": "20261022182404-hm91uco",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022182404-hm91uco",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "高度把手获得键盘焦点后，按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "↑"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "↓"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 增大或减小高度，按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Home"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 调至最小高度，按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "End"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 调至当前可用的最大高度；拖动过程中按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Esc"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可取消调整。"
+				}
+			]
+		},
+		{
+			"ID": "20261102182306-1riwqwy",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261102182306-1riwqwy",
+				"updated": "20261203225327"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "参考：安装外部技能"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261102182306-tr4vch2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102182306-tr4vch2",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "owner/repo"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "npx skills add owner/repo -g"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和仓库地址（如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "https://github.com/owner/repo"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）按整个仓库安装，先尝试 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "main"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，下载失败后尝试 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "master"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。命令形式只用于提取仓库名，不会执行命令，也不会应用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--skill"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 等筛选参数。"
+				}
+			]
+		},
+		{
+			"ID": "20261102182306-u0m5uzc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102182306-u0m5uzc",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "分支级 tree 地址（如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "https://github.com/owner/repo/tree/dev"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）安装该引用的仓库技能；子目录 tree 地址（如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "https://github.com/owner/repo/tree/main/skills/example"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）只安装该目录下的技能。单技能目录安装一个，集合目录安装其下的技能。支持名称中包含 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 的分支；解析时优先选择最长有效引用前缀，也支持标签和提交引用。指定目录不存在或没有技能时会报错，不会退回整仓安装。"
+				}
+			]
+		},
+		{
+			"ID": "20261102182306-23bwvsw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102182306-23bwvsw",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "仓库归档和 release ZIP 地址（如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "https://github.com/owner/repo/releases/download/v1.0/skills.zip"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）会解压并递归查找技能目录中的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SKILL.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，集合仓库可能一次安装多个技能。找到技能目录后不再向其内部查找其他技能；会复制该技能目录及配套资源。下载大小上限为 10 MB，子目录 tree 安装仍需下载仓库归档。"
+				}
+			]
+		},
+		{
+			"ID": "20261102182306-t57plt6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102182306-t57plt6",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "blob 地址（如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "https://github.com/owner/repo/blob/main/skills/example/SKILL.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）和 raw 地址（如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "https://raw.githubusercontent.com/owner/repo/main/skills/example/SKILL.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）只安装单个 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SKILL.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，不会下载配套的脚本或参考资料。单文件安装要求 Front Matter 中包含 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "name"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。需要配套资源时请使用技能目录的 tree 地址或 ZIP。"
+				}
+			]
+		},
+		{
+			"ID": "20261102182306-55xmyz6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102182306-55xmyz6",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "重新安装前请备份本地修改：ZIP 安装会替换同名技能的整个目录，blob/raw 单文件安装只覆盖 SKILL.md 并保留其他文件。技能列表中的来源和摘要记录的是安装时状态，不保证当前文件完整或可信；单文件安装不能确认保留资源的来源，旧技能或中断安装可能显示 unknown。迁移时复制整个工作空间，保留 data/storage/ai/agent/skills.json 中的安装记录。记录不会自动启用、更新或批准技能。"
+				}
+			]
+		},
+		{
+			"ID": "20261102182306-oav6ptj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102182306-oav6ptj",
+				"updated": "20261203225327"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "重新安装前，可以请智能体将技能与安装记录比对。调用 skill.status 时使用工作空间中该技能的实际目录名。文件路径和内容与安装时一致则返回 clean，有差异则返回 dirty，没有可用的安装摘要则返回 unknown。安装记录包含文件摘要时，还会列出新增、修改和删除的文件。单文件安装的变更清单只覆盖 SKILL.md，目录状态仍反映整个目录。仅有目录摘要的旧记录会标记为 digest-only。要查询 GitHub 上游提交，可以请智能体运行 skill.check-update。提供工作空间里的技能目录名可检查单个技能，省略名称可检查全部 GitHub 安装记录。上游提交相同会返回 up-to-date，提交变动会返回 outdated，固定提交安装会返回 pinned，无法比对时会返回 unknown。"
+				}
+			]
+		},
+		{
+			"ID": "20261128151227-9b5a9ev",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151227-9b5a9ev",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "MCP - 参考与进阶设置"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261026182118-hsjdn1t",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261026182118-hsjdn1t",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "智能体会按任务需要加载外部 MCP 服务的工具。想指定某个服务，可以直接在消息中点名。每条新消息都会重新选择所需工具；已禁用的工具不能使用，需要确认的操作仍会询问。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-e77l3qb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-e77l3qb",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "排查连接时，可用内置 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "mcp"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 工具执行 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "action=list"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 并省略 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "server"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，查看服务 ID。后续查询使用列表中的 ID。若要每次都向模型发送完整工具清单，可在智能体能力设置中禁用这个内置工具。"
 				}
 			]
 		},
@@ -1640,15 +2247,15 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261106140529-6ralr09",
-				"updated": "20261106140529"
+				"updated": "20261128151227"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "文档与数据库写入"
+					"Data": "参考：文档与数据库工具参数"
 				}
 			],
-			"HeadingLevel": 2
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261106140529-umtf2qe",
@@ -1707,55 +2314,12 @@
 			]
 		},
 		{
-			"ID": "20260804170109-njpec5z",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804170109-njpec5z",
-				"updated": "20260804205607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "数据快照和回滚"
-				}
-			]
-		},
-		{
-			"ID": "20260804170110-sllx4qx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804170110-sllx4qx",
-				"updated": "20260804205607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "智能体在一轮任务中首次写入工作空间数据前会自动创建数据快照，每轮最多创建一次。请求写入前须先初始化本地数据仓库密钥，无需云端账号。未初始化时，智能体会在请求写入确认前提示此前置条件，只读操作仍然可用。自动快照创建失败时，本次写入会被拦截。点击错误卡片上的「恢复草稿」，可将原消息及其引用和附件恢复到输入框，检查后再发送。确认修改结果不符合预期时，可以在会话中的快照提示上执行回滚。"
-				}
-			]
-		},
-		{
-			"ID": "20260804170111-597sudj",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804170111-597sudj",
-				"updated": "20260804205607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "快照覆盖工作空间数据，但不覆盖外部 MCP 服务或插件对外部系统所做的修改。重新回答、停止任务或删除会话也不会自动撤销已完成的写入操作。"
-				}
-			]
-		},
-		{
 			"ID": "20261115153000-c2172f9",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261115153000-c2172f9",
-				"updated": "20261115153000"
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
@@ -1775,439 +2339,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "反复打包受管插件项目时，成功打包后最多保留最近的 8 个归档，总大小不超过 256 MiB。新归档、下载副本和项目元数据保存完成后，系统按需清理较早的归档及其对应的下载副本，始终保留当前归档。源码和代码恢复检查点不参与清理。发布失败时保留已有归档；清理失败时保留新归档并报告错误。"
-				}
-			]
-		},
-		{
-			"ID": "20261008115720-018i6d2",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261008115720-018i6d2",
-				"updated": "20261012014859"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "CSS/JS 代码片段"
-				}
-			]
-		},
-		{
-			"ID": "20261008115720-glyhcva",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261008115720-glyhcva",
-				"updated": "20261012014859"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "可以让智能体列出、读取、创建、修改、启用、禁用或删除 CSS/JS 代码片段。例如：“创建一个增大界面字号的 CSS 代码片段，先保持禁用，供我检查。”"
-				}
-			]
-		},
-		{
-			"ID": "20261008115720-n31hjvr",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261008115720-n31hjvr",
-				"updated": "20261008115720"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "每次修改代码片段都需要确认，即使已开启会话允许或自动批准。请检查确认卡片中的拟写入代码和当前片段。新建片段默认禁用，并且不在发布服务中加载。智能体保留 CSS/JS 总开关及已有片段的发布设置。"
-				}
-			]
-		},
-		{
-			"ID": "20261008115720-fvjjsba",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261008115720-fvjjsba",
-				"updated": "20261008115720"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "启用 JS 或修改已启用的 JS 片段，可能在已连接的窗口中执行代码。禁用或删除片段不会撤销已经执行的代码，可能需要重启前端。如果片段在确认期间发生变化，操作会被拒绝，智能体需要重新读取并请求确认。"
-				}
-			]
-		},
-		{
-			"ID": "20261008125238-po6qqqg",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261008125238-po6qqqg",
-				"updated": "20261012014859"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "可以同时搜索片段名称和代码内容，也可重命名或局部修改片段。如果管理对话框打开期间片段发生变化，保存会被拒绝并保留草稿；请复制当前修改，重新打开对话框后与最新片段合并。"
-				}
-			]
-		},
-		{
-			"ID": "20260804170057-2aewd90",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804170057-2aewd90",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "使用示例"
-				}
-			]
-		},
-		{
-			"ID": "20260804170058-liczbf7",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260804170058-liczbf7",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"ID": "20260804170059-xb67h4s",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170059-xb67h4s",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170100-sop3vuk",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170100-sop3vuk",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "搜索最近的会议记录，归纳待办事项，并写入指定项目文档"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170101-kuagvvz",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170101-kuagvvz",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170102-cygloha",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170102-cygloha",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "根据当前选中的内容块整理一份结构化摘要，保留原文中的关键结论"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170103-lahek9m",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170103-lahek9m",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170104-oy07fuf",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170104-oy07fuf",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "创建今天的日记，并加入今天需要完成的三项任务"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170105-lmfv7pg",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170105-lmfv7pg",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170106-jp0j4v4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170106-jp0j4v4",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "整理当前文档的图片内容，为每张图片生成简短说明"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170107-rj49y8d",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170107-rj49y8d",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170108-4wv0w0b",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170108-4wv0w0b",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "根据我的写作规范技能检查当前文档，并列出需要修改的内容"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260804170112-otd84u5",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804170112-otd84u5",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "注意"
-				}
-			]
-		},
-		{
-			"ID": "20260804170113-crs4khp",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260804170113-crs4khp",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"ID": "20260804170114-iy8sqic",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170114-iy8sqic",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170115-8apxqe6",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170115-8apxqe6",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "智能体不可用于发布服务和只读模式"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170116-8bxlx5i",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170116-8bxlx5i",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170117-8j76czl",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170117-8j76czl",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "模型需要正确支持工具调用；不同模型的工具调用、推理和图片理解能力可能不同"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170118-l01sliw",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170118-l01sliw",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170119-wdsnsun",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170119-wdsnsun",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "文档或图片数据可能发送给 API 提供商或外部 MCP 服务，并可能产生费用"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170120-6vf6yxi",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170120-6vf6yxi",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170121-oxpqu99",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170121-oxpqu99",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "智能体可能误解需求或生成不准确内容，执行重要修改前应核对确认卡片，执行后应检查结果"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170122-jcsr6kd",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170122-jcsr6kd",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170123-w5oa5au",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170123-w5oa5au",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "不要在消息、技能或 MCP 配置中暴露不必要的密码和 API 密钥"
-								}
-							]
-						}
-					]
 				}
 			]
 		}

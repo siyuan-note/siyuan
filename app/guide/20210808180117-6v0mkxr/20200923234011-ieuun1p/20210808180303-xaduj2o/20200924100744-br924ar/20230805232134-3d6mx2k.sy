@@ -6,7 +6,7 @@
 		"id": "20230805232134-3d6mx2k",
 		"title": "Search asset content",
 		"type": "doc",
-		"updated": "20250903163017"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -14,12 +14,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230818102341-c9x1xox",
-				"updated": "20230821123134"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the upper right corner of the "
+					"Data": "To find a passage inside an attachment, open "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -28,7 +28,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ interface, you can switch the search function to "
+					"Data": ", switch to "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -37,7 +37,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​. Currently, asset content search in the following formats is supported:"
+					"Data": " at the top right, and enter a few words from the passage. Supported formats and size limits are listed below."
 				}
 			]
 		},
@@ -489,7 +489,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "​ (up to 4 MiB of extracted text per workbook)"
 								}
 							]
 						}

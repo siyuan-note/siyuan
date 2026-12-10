@@ -7,7 +7,7 @@
 		"id": "20240113102857-c63dmo5",
 		"title": "移动端 App",
 		"type": "doc",
-		"updated": "20261105161700"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -92,7 +92,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20240113103626-ubxacja",
-				"updated": "20250114213859"
+				"updated": "20261129085414"
 			},
 			"Children": [
 				{
@@ -272,7 +272,7 @@
 					},
 					"Properties": {
 						"id": "20240113103702-duvw7xt",
-						"updated": "20240113103702"
+						"updated": "20261129085414"
 					},
 					"Children": [
 						{
@@ -280,12 +280,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240113103702-4x92du8",
-								"updated": "20240113103704"
+								"updated": "20261129085414"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "酷安"
+									"Data": "应用宝"
 								}
 							]
 						}
@@ -346,7 +346,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261012014537-ygn9gm0",
-				"updated": "20261105161700"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -402,12 +402,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261103014800-m7zqk4n",
-				"updated": "20261105161700"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "复习和浏览闪卡时，底部抽屉以全屏打开。其他底部抽屉通常以半屏打开。向上拖动顶部抓手并松手可展开至全屏，半屏和全屏时均可向下拖动抓手并松手收起。也可通过返回或点击遮罩关闭抽屉。内容区域仍可正常滚动和选择文本。键盘弹出时会临时限制可见高度，收起键盘后恢复原档位。需要确认的表单会在内容下方显示确定、取消等按钮。关闭时仍遵循原有的取消和保存规则。正在保存或必须处理的提示会限制关闭，请按界面提供的操作继续。"
+					"Data": "手机上查看和复习闪卡时，面板会占满屏幕。其他底部面板通常占半屏：向上拖动顶部把手可以展开，向下拖动把手可以收起，也可以返回或点按面板外的空白处关闭。编辑表单时，请留意下方的「确定」和「取消」。正在保存或等待确认时，请先按面板提示完成操作。"
 				}
 			]
 		},
@@ -675,226 +675,12 @@
 			]
 		},
 		{
-			"ID": "20250114214413-n2v7z20",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20250114214413-n2v7z20",
-				"updated": "20260613174109"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Android 端自定义保活通知"
-				}
-			]
-		},
-		{
-			"ID": "20250114214422-sv4vhfx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20250114214422-sv4vhfx",
-				"updated": "20260317183614"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "如果你需要思源尽量保活后台运行，请按如下步骤操作："
-				}
-			]
-		},
-		{
-			"ID": "20250114215159-d40seb3",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
-			"Properties": {
-				"id": "20250114215159-d40seb3",
-				"updated": "20260317202452"
-			},
-			"Children": [
-				{
-					"ID": "20260317183810-qwz9j00",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20260317183810-qwz9j00",
-						"updated": "20260317202452"
-					},
-					"Children": [
-						{
-							"ID": "20260317183810-ghgiv5m",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260317183810-ghgiv5m",
-								"updated": "20260317202452"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "省电策略调整为 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "无限制"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260317183714-af6het7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20260317183714-af6het7",
-						"updated": "20260317183714"
-					},
-					"Children": [
-						{
-							"ID": "20260317183714-uxiyad6",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260317183714-uxiyad6",
-								"updated": "20260317183724"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "允许通知"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20250114215201-degei8s",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "My4=",
-						"Num": 3
-					},
-					"Properties": {
-						"id": "20250114215201-degei8s",
-						"updated": "20250117171835"
-					},
-					"Children": [
-						{
-							"ID": "20250114215201-ffgvnm6",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20250114215201-ffgvnm6",
-								"updated": "20260317183745"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在桌面端 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "工作空间/data/assets/"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 文件夹下创建一个名为 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "android-notification-texts.txt"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 的文本文件，其中每一行会作为通知的文本"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20250114215213-x87hdl5",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NC4=",
-						"Num": 4
-					},
-					"Properties": {
-						"id": "20250114215213-x87hdl5",
-						"updated": "20250114215213"
-					},
-					"Children": [
-						{
-							"ID": "20250114215213-ca89zpd",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20250114215213-ca89zpd",
-								"updated": "20250114215220"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "通过"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20230808120347-3cob0nb",
-									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "数据同步"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "将其同步到 Android 端"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260317183852-dxt8l8a",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260317183852-dxt8l8a",
-				"updated": "20260317183945"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "完成以上步骤后思源每隔 45 秒会发送一条通知来尽量保活后台运行。"
-				}
-			]
-		},
-		{
 			"ID": "20260613174109-kf9rdvq",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613174109-kf9rdvq",
-				"updated": "20261024163013"
+				"updated": "20261128140431"
 			},
 			"Children": [
 				{
@@ -923,7 +709,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613174109-bccohoq",
-				"updated": "20261024162311"
+				"updated": "20261128140431"
 			},
 			"Children": [
 				{
@@ -938,7 +724,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260613174109-6e5twqf",
-				"updated": "20261024162311"
+				"updated": "20261128140431"
 			},
 			"Children": [
 				{
@@ -983,20 +769,20 @@
 					},
 					"Properties": {
 						"id": "20260613174109-wuyfmvn",
-						"updated": "20261024162311"
+						"updated": "20261128140431"
 					},
 					"Children": [
 						{
-							"ID": "20260613174109-0vtxbwq",
+							"ID": "20261128140431-savprds",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260613174109-0vtxbwq",
-								"updated": "20261024162311"
+								"id": "20261128140431-savprds",
+								"updated": "20261128140431"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "自动转入：思源运行时每 7 秒检查本地速记目录，将新速记转入文档面板中配置的目标位置"
+									"Data": "思源运行时会自动将本地速记转入配置的目标位置。转入后，在文档面板打开目标文档确认内容；尚未转入时，先核对保存位置与目标笔记本。检查周期见文末参考。"
 								}
 							]
 						}
@@ -1563,6 +1349,282 @@
 				"id": "20260613181406-4uql2vg",
 				"updated": "20260613181406"
 			}
+		},
+		{
+			"ID": "20261128140431-0f3v77w",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128140431-0f3v77w",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "后台与自动转入参考"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128140431-pj9yxc1",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128140431-pj9yxc1",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "自动转入的时间"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20260613174109-0vtxbwq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613174109-0vtxbwq",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "自动转入：思源运行时每 7 秒检查本地速记目录，将新速记转入文档面板中配置的目标位置"
+				}
+			]
+		},
+		{
+			"ID": "20250114214413-n2v7z20",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20250114214413-n2v7z20",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Android 端自定义保活通知"
+				}
+			]
+		},
+		{
+			"ID": "20250114214422-sv4vhfx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20250114214422-sv4vhfx",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果你需要思源尽量保活后台运行，请按如下步骤操作："
+				}
+			]
+		},
+		{
+			"ID": "20250114215159-d40seb3",
+			"Type": "NodeList",
+			"ListData": {
+				"Typ": 1
+			},
+			"Properties": {
+				"id": "20250114215159-d40seb3",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"ID": "20260317183810-qwz9j00",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "MS4=",
+						"Num": 1
+					},
+					"Properties": {
+						"id": "20260317183810-qwz9j00",
+						"updated": "20260317202452"
+					},
+					"Children": [
+						{
+							"ID": "20260317183810-ghgiv5m",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260317183810-ghgiv5m",
+								"updated": "20260317202452"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "省电策略调整为 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "无限制"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260317183714-af6het7",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "Mi4=",
+						"Num": 2
+					},
+					"Properties": {
+						"id": "20260317183714-af6het7",
+						"updated": "20260317183714"
+					},
+					"Children": [
+						{
+							"ID": "20260317183714-uxiyad6",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260317183714-uxiyad6",
+								"updated": "20260317183724"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "允许通知"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20250114215201-degei8s",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "My4=",
+						"Num": 3
+					},
+					"Properties": {
+						"id": "20250114215201-degei8s",
+						"updated": "20250117171835"
+					},
+					"Children": [
+						{
+							"ID": "20250114215201-ffgvnm6",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20250114215201-ffgvnm6",
+								"updated": "20260317183745"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "在桌面端 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "工作空间/data/assets/"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​ 文件夹下创建一个名为 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "android-notification-texts.txt"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​ 的文本文件，其中每一行会作为通知的文本"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20250114215213-x87hdl5",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "NC4=",
+						"Num": 4
+					},
+					"Properties": {
+						"id": "20250114215213-x87hdl5",
+						"updated": "20250114215213"
+					},
+					"Children": [
+						{
+							"ID": "20250114215213-ca89zpd",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20250114215213-ca89zpd",
+								"updated": "20250114215220"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "通过"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20230808120347-3cob0nb",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "数据同步"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "将其同步到 Android 端"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20260317183852-dxt8l8a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260317183852-dxt8l8a",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果 Android 端的资源文件下载模式为 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "按需下载"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，请切换为 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "全部下载"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 并等待文件下载完成。文件下载到本地后，完全退出并重新打开思源。完成以上步骤后思源每隔 45 秒会发送一条通知来尽量保活后台运行。"
+				}
+			]
 		}
 	]
 }

@@ -6,7 +6,7 @@
 		"id": "20240530101000-ei5t6tt",
 		"title": "人工知能",
 		"type": "doc",
-		"updated": "20261029135500"
+		"updated": "20261205215444"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170000-bsl73zy",
-				"updated": "20261024163013"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -39,16 +39,31 @@
 			]
 		},
 		{
-			"ID": "20261015225720-y3mi68c",
-			"Type": "NodeParagraph",
+			"ID": "20261205212628-15eccdf",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20261015225720-y3mi68c",
-				"updated": "20261024163013"
+				"id": "20261205212628-15eccdf",
+				"updated": "20261205212628"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ChatGPT アカウントを使用するには、"
+					"Data": "SiYuan DeepSeek を使う"
+				}
+			]
+		},
+		{
+			"ID": "20261205212628-de726bc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205212628-de726bc",
+				"updated": "20261205212628"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "LD246 アカウントで SiYuan DeepSeek を利用できる場合は、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -62,25 +77,199 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "AI を呼び出す"
+					"TextMarkTextContent": "AI"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で ChatGPT プロバイダーの設定を開き、この端末のワークスペースで使用するアカウントを選択して保存してください。ログイン認証情報とアカウントの関連付けは端末内に保存され、conf.json や設定のエクスポートファイルには含まれません。"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "モデルプロバイダー"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で「SiYuan DeepSeek」カードを開くと、残高、料金、使用量、請求履歴を確認できます。使用量グラフにカーソルを合わせるか、タップすると日ごとの数値を確認できます。LD246 でチャージできます。iOS ネイティブ版では App Store 内課金を利用します。チャージ履歴には反映済みの注文が表示されます。支払期限を過ぎた場合は Alipay で支払い状況を確認してください。iOS で App Store の価格を読み込めない場合は、「再試行」をタップしてください。"
 				}
 			]
 		},
 		{
-			"ID": "20261024161816-osxf10i",
+			"ID": "20261205212628-e19d255",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261024161816-osxf10i",
-				"updated": "20261024161816"
+				"id": "20261205212628-e19d255",
+				"updated": "20261205212628"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "各端末で個別にログインし、一度アカウントを選択してください。その後に設定をコピーしても、既存のプロバイダーはコピー先の端末の関連付けを使用します。プロバイダーの追加やワークスペースディレクトリの移動後は、再度アカウントを選択してください。アップグレード後も再選択が必要ですが、既存のログイン認証情報は保持されます。"
+					"Data": "対応するモデル選択メニューで siyuan-dsf を選びます。エージェントで送信すると、メッセージと関連する会話の内容が DeepSeek に送られます。エディターの AI 編集では、今回の資料と編集のコンテキストが DeepSeek に送られます。確認済みの使用量に基づいて付与残高から先に引き落とし、次回のチャージを未払い額に優先して充当します。エディターとエージェントで最後に選んだモデルはそれぞれ記憶されます。思源の従量課金モデルの選択は、現在のアカウントとワークスペースに紐づきます。メモリの設定で従量課金モデルを選び、自動整理を有効にする前にバックグラウンドで送信する範囲を確認して同意します。メモリの概要で「翻訳」を選ぶと、従量課金の翻訳が開始されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261205215444-d7c0ab7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205215444-d7c0ab7",
+				"updated": "20261205215444"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "SiYuan DeepSeek で画像を自動認識するには、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "OCR"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で AI プロバイダーと SiYuan 従量課金モデルを選びます。自動認識を有効にし、バックグラウンドで送信する資料の範囲を確認して同意します。"
+				}
+			]
+		},
+		{
+			"ID": "20260804170015-wj99wzy",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804170015-wj99wzy",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "注意"
+				}
+			]
+		},
+		{
+			"ID": "20260804170016-oix5luw",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20260804170016-oix5luw",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"ID": "20260804170017-5udrpl6",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170017-5udrpl6",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170018-hzeva3m",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170018-hzeva3m",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "ドキュメントのテキスト、画像、検索内容が設定済みの API プロバイダーに送信される場合があります"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170019-k89bugi",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170019-k89bugi",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170020-82xi9at",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170020-82xi9at",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "外部 API の呼び出しに料金が発生する場合があります"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170021-buh2f6f",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170021-buh2f6f",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170022-j2ehqkn",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170022-j2ehqkn",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "API キーを安全に管理し、AI が生成した変更を適用する前に対象と内容を確認してください"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261126162137-cmt6a8x",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261126162137-cmt6a8x",
+				"updated": "20261205212628"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "中国本土のアプリストア向け Android 版、HarmonyOS ネイティブ版、中国本土の App Store 版では、現在 AI 機能を利用できません。"
 				}
 			]
 		},
@@ -90,63 +279,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170002-b4z0hyu",
-				"updated": "20261016202856"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "AI 編集"
-				}
-			]
-		},
-		{
-			"ID": "20260804170003-20kw3md",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804170003-20kw3md",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "AI 編集は、文章の続きを書く、要約する、翻訳する、推敲するなど、指定したテキストを処理します。上部の入力欄に一度だけ使う指示を入力し、「使用する」を選ぶと、カスタムアクションとして保存せずに実行できます。デスクトップでは Enter で実行し、Shift+Enter で改行します。モバイルでは「使用する」ボタンで実行します。別の検索欄で、よく使うアクションや保存済みのアクションを絞り込めます。指示を繰り返し使う場合は、「カスタムアクション...」から保存してください。モバイル版では、結果パネルのタイトルバーに「AI 生成」と表示されます。"
-				}
-			]
-		},
-		{
-			"ID": "20261123193455-n7667uj",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261123193455-n7667uj",
-				"updated": "20261123193455"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "AI を呼び出す"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "AI 編集"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で、AI 編集のデフォルトモデルと思考の強さを選べます。思考の強さを「デフォルト」にすると、モデルが強さを決めます。結果パネルでモデルや思考の強さを変更すると、新しい設定で現在のタスクを再実行します。"
 				}
 			]
 		},
@@ -158,7 +296,7 @@
 			},
 			"Properties": {
 				"id": "20260804170004-pwxfq0o",
-				"updated": "20261016202856"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -231,7 +369,7 @@
 					},
 					"Properties": {
 						"id": "20260804170007-p50zns2",
-						"updated": "20260804180000"
+						"updated": "20261128145920"
 					},
 					"Children": [
 						{
@@ -239,7 +377,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260804170008-mpgjfmj",
-								"updated": "20260804180000"
+								"updated": "20261128145745"
 							},
 							"Children": [
 								{
@@ -263,11 +401,11 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "エディタ"
+									"TextMarkTextContent": "AI 編集"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " でエディターが使用するモデルを選択します"
+									"Data": " で、この編集に使うデフォルトモデルを選びます"
 								}
 							]
 						}
@@ -287,7 +425,7 @@
 					},
 					"Properties": {
 						"id": "20260804170009-bubnkd1",
-						"updated": "20261016202856"
+						"updated": "20261128145920"
 					},
 					"Children": [
 						{
@@ -295,30 +433,62 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260804170010-5uzk823",
-								"updated": "20261016202856"
+								"updated": "20261128145745"
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "/AIライティング"
-								},
-								{
 									"Type": "NodeText",
-									"Data": " でライティングダイアログを開きます。AI 編集では、テキストを選択して選択ツールバーの "
+									"Data": "プロバイダーに送信してよい短い文章を選び、選択ツールバーまたはブロックメニューの "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "AI Edit"
+									"TextMarkTextContent": "AI 編集"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " を使うか、ブロックメニューから AI Edit を選びます。結果のコピー、元のブロックの後への挿入、再試行、生成の停止ができます。AI 編集には元のブロック ID が渡され、選択範囲を編集する場合は前後の文章も参考情報として渡されます。タイトルバーをドラッグするとパネルを移動でき、右下隅をドラッグするとサイズを変更できます。タイトルバーをダブルクリックすると既定のサイズに戻り、元のブロックに追従します。モバイルでは下部パネルの上端をドラッグして高さを調整できます。結果をさらに修正するには「エージェントで続ける」を選びます。新しいセッションには元の指示、原文、生成結果が引き継がれます。元のエディターが開いている間は、その後の返信も元の位置に挿入できます"
+									"Data": " を開きます。「この文章を一文で要約して」と入力し、 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "使用する"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " を選びます。結果が元の意味を保っているか確認してからコピーするか、元のブロックの後に挿入します。必要なら再試行・停止できます。モデルには元のブロック ID と、選択範囲の場合は前後の文章も渡されます"
 								}
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-3wzx5g4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145745-3wzx5g4",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "空白の位置から書き始める場合は、/AIライティングでライティングダイアログを開きます。"
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-cah512e",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145745-cah512e",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "結果をさらに修正するには「エージェントで続ける」を選びます。新しいセッションに元の指示・原文・生成結果が渡されます。元のエディターが開いている間は、その後の返信も元の位置へ挿入できます。"
 				}
 			]
 		},
@@ -523,31 +693,229 @@
 			]
 		},
 		{
-			"ID": "20260804170015-wj99wzy",
+			"ID": "20261128145745-6qv81cx",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20260804170015-wj99wzy",
-				"updated": "20260804180000"
+				"id": "20261128145745-6qv81cx",
+				"updated": "20261128145745"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "注意"
+					"Data": "参考：再利用する操作、モデル、アカウント"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20260804170003-20kw3md",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170003-20kw3md",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "AI 編集は、文章の続きを書く、要約する、翻訳する、推敲するなど、指定したテキストを処理します。上部の入力欄に一度だけ使う指示を入力し、「使用する」を選ぶと、カスタムアクションとして保存せずに実行できます。デスクトップでは Enter で実行し、Shift+Enter で改行します。モバイルでは「使用する」ボタンで実行します。別の検索欄で、よく使うアクションや保存済みのアクションを絞り込めます。指示を繰り返し使う場合は、「カスタムアクション...」から保存してください。モバイル版では、結果パネルのタイトルバーに「AI 生成」と表示されます。"
 				}
 			]
 		},
 		{
-			"ID": "20260804170016-oix5luw",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20261123193455-n7667uj",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260804170016-oix5luw",
-				"updated": "20260804180000"
+				"id": "20261123193455-n7667uj",
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
-					"ID": "20260804170017-5udrpl6",
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "AI を呼び出す"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "AI 編集"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で、AI 編集のデフォルトモデルと思考の強さを選べます。思考の強さを「デフォルト」にすると、モデルが強さを決めます。結果パネルでモデルや思考の強さを変更すると、新しい設定で現在のタスクを再実行します。"
+				}
+			]
+		},
+		{
+			"ID": "20261015225720-y3mi68c",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261015225720-y3mi68c",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ChatGPT アカウントを使用するには、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "AI を呼び出す"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で ChatGPT プロバイダーの設定を開き、この端末のワークスペースで使用するアカウントを選択して保存してください。ログイン認証情報とアカウントの関連付けは端末内に保存され、conf.json や設定のエクスポートファイルには含まれません。"
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-osxf10i",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-osxf10i",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "各端末で個別にログインし、一度アカウントを選択してください。その後に設定をコピーしても、既存のプロバイダーはコピー先の端末の関連付けを使用します。プロバイダーの追加やワークスペースディレクトリの移動後は、再度アカウントを選択してください。アップグレード後も再選択が必要ですが、既存のログイン認証情報は保持されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-b3274b4",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261204105418-b3274b4",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "環境変数"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-34d0f40",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261204105418-34d0f40",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "これらの変数はカーネルプロセスの環境に設定します。起動時に、AI 設定がまだ保存されていないワークスペースの初期化に使われます。既存のワークスペースでは "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "人工知能"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で変更します。"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-a5f6078",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261204105418-a5f6078",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "プロバイダーと AI 編集"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-9c33a60",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261204105418-9c33a60",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OPENAI_API_BASE_URL"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（OpenAI 互換 API のベース URL）と "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OPENAI_API_MODEL"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（モデル名）の両方を指定すると、プロバイダーが追加されます。API キーが必要な場合は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OPENAI_API_KEY"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を指定します。"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-b928c61",
+			"Type": "NodeList",
+			"ListData": {
+				"Typ": 1
+			},
+			"Properties": {
+				"id": "20261204105418-b928c61",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"ID": "20261204105418-0b4f186",
 					"Type": "NodeListItem",
 					"ListData": {
 						"Tight": true,
@@ -557,28 +925,33 @@
 						"Num": -1
 					},
 					"Properties": {
-						"id": "20260804170017-5udrpl6",
-						"updated": "20260804180000"
+						"id": "20261204105418-0b4f186",
+						"updated": "20261204105418"
 					},
 					"Children": [
 						{
-							"ID": "20260804170018-hzeva3m",
+							"ID": "20261204105418-b065f76",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260804170018-hzeva3m",
-								"updated": "20260804180000"
+								"id": "20261204105418-b065f76",
+								"updated": "20261204105418"
 							},
 							"Children": [
 								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_API_TIMEOUT"
+								},
+								{
 									"Type": "NodeText",
-									"Data": "ドキュメントのテキスト、画像、検索内容が設定済みの API プロバイダーに送信される場合があります"
+									"Data": " はプロバイダーへのリクエストのタイムアウト（秒）。既定値は 120 秒、上限は 600 秒"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20260804170019-k89bugi",
+					"ID": "20261204105418-5dbb2d3",
 					"Type": "NodeListItem",
 					"ListData": {
 						"Tight": true,
@@ -588,28 +961,133 @@
 						"Num": -1
 					},
 					"Properties": {
-						"id": "20260804170019-k89bugi",
-						"updated": "20260804180000"
+						"id": "20261204105418-5dbb2d3",
+						"updated": "20261204105418"
 					},
 					"Children": [
 						{
-							"ID": "20260804170020-82xi9at",
+							"ID": "20261204105418-b733347",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260804170020-82xi9at",
-								"updated": "20260804180000"
+								"id": "20261204105418-b733347",
+								"updated": "20261204105418"
 							},
 							"Children": [
 								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_API_MAX_TOKENS"
+								},
+								{
 									"Type": "NodeText",
-									"Data": "外部 API の呼び出しに料金が発生する場合があります"
+									"Data": "、"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_API_TEMPERATURE"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "、"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_API_MAX_CONTEXTS"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " は、それぞれ AI 編集の出力トークン数の上限、温度、コンテキストに残す過去のメッセージ数"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-a1ab83d",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261204105418-a1ab83d",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "AI エージェント"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-20da08e",
+			"Type": "NodeList",
+			"ListData": {
+				"Typ": 1
+			},
+			"Properties": {
+				"id": "20261204105418-20da08e",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"ID": "20261204105418-dd1b06f",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20261204105418-dd1b06f",
+						"updated": "20261204105418"
+					},
+					"Children": [
+						{
+							"ID": "20261204105418-4026ed8",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261204105418-4026ed8",
+								"updated": "20261204105418"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_AGENT_TIMEOUT"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "、"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_AGENT_STREAM_IDLE_TIMEOUT"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "、"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_AGENT_CONFIRM_TIMEOUT"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " は、それぞれセッション全体、ストリーミング応答の無通信、確認や質問への回答待ちのタイムアウト（秒）"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20260804170021-buh2f6f",
+					"ID": "20261204105418-84769f0",
 					"Type": "NodeListItem",
 					"ListData": {
 						"Tight": true,
@@ -619,25 +1097,136 @@
 						"Num": -1
 					},
 					"Properties": {
-						"id": "20260804170021-buh2f6f",
-						"updated": "20260804180000"
+						"id": "20261204105418-84769f0",
+						"updated": "20261204105418"
 					},
 					"Children": [
 						{
-							"ID": "20260804170022-j2ehqkn",
+							"ID": "20261204105418-699f05c",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260804170022-j2ehqkn",
-								"updated": "20260804180000"
+								"id": "20261204105418-699f05c",
+								"updated": "20261204105418"
 							},
 							"Children": [
 								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_AGENT_MAX_RETRIES"
+								},
+								{
 									"Type": "NodeText",
-									"Data": "API キーを安全に管理し、AI が生成した変更を適用する前に対象と内容を確認してください"
+									"Data": " と "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_AGENT_MAX_TOOL_CALL_ROUNDS"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " は、それぞれ再試行回数とツール呼び出しラウンド数の上限"
 								}
 							]
 						}
 					]
+				},
+				{
+					"ID": "20261204105418-6092c44",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20261204105418-6092c44",
+						"updated": "20261204105418"
+					},
+					"Children": [
+						{
+							"ID": "20261204105418-83cbe19",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261204105418-83cbe19",
+								"updated": "20261204105418"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_AGENT_TEMPERATURE"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " と "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_AGENT_MAX_COMPLETION_TOKENS"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " は、それぞれ温度と出力トークン数の上限"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-c97cf89",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261204105418-c97cf89",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "意味検索"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-b79d180",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261204105418-b79d180",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OPENAI_EMBEDDING_BASE_URL"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（API のベース URL）、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OPENAI_EMBEDDING_MODEL"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（モデル名）、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OPENAI_EMBEDDING_API_KEY"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（API キー）をすべて指定すると、埋め込みモデルの設定が初期化されます。設定で意味検索を有効にしてください。有効な状態でベース URL またはモデル名が空の場合は、対応する環境変数が参照されます。"
 				}
 			]
 		}

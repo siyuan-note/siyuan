@@ -12,15 +12,51 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
 
 	"github.com/88250/lute/ast"
+	"github.com/88250/lute/parse"
 	"github.com/gin-gonic/gin"
 	"github.com/siyuan-note/siyuan/kernel/cache"
 	"github.com/siyuan-note/siyuan/kernel/filesys"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
+
+func TestPublishedDocAssetsSkipDisabledBlocks(t *testing.T) {
+	setupExportPublishTest(t)
+	const box = "20260804030000-boxid01"
+	const public = "assets/public.png"
+	const restricted = "assets/restricted.png"
+	tree := treenode.NewTree(box, "/20260804030005-imgtest.sy", "/Images", "Images")
+	tree.Root.FirstChild.Unlink()
+	engine := util.NewLute()
+	for _, asset := range []string{public, restricted} {
+		block := parse.Parse("", []byte("![Image]("+asset+")"), engine.ParseOptions).Root.FirstChild
+		block.ID = ast.NewNodeID()
+		block.SetIALAttr("id", block.ID)
+		tree.Root.AppendChild(block)
+	}
+	if _, err := filesys.WriteTree(tree); err != nil {
+		t.Fatal(err)
+	}
+	treenode.UpsertBlockTree(tree)
+	t.Cleanup(func() { treenode.RemoveBlockTree(box, tree.ID) })
+	access := PublishAccess{{ID: tree.Root.LastChild.ID, Visible: true, Disable: true}}
+	c, _ := gin.CreateTestContext(httptest.NewRecorder())
+	c.Request = httptest.NewRequest(http.MethodGet, "/", nil)
+	images, err := DocImageAssetsForPublishAccess(c, access, tree.ID)
+	if err != nil || !slices.Equal(images, []string{public}) {
+		t.Fatalf("unexpected published images: %v, %v", images, err)
+	}
+	for asset, allowed := range map[string]bool{public: true, restricted: false} {
+		abs := filepath.Join(util.DataDir, box, filepath.FromSlash(asset))
+		if got := CheckAbsPathAccessableByPublishAccess(c, abs, access); got != allowed {
+			t.Errorf("attachment authorization for %s: %v", asset, got)
+		}
+	}
+}
 
 func TestFilterAssetContentByPublishAccess(t *testing.T) {
 	for _, uncached := range []bool{false, true} {

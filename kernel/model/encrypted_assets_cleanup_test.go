@@ -337,6 +337,29 @@ func TestEncryptedAssetCleanupRevalidatesCandidates(t *testing.T) {
 	}
 }
 
+func TestEncryptedAssetCleanupAddressCanRestoreImageReference(t *testing.T) {
+	boxID, docPath, dek := setupEncryptedCleanupTest(t)
+	writeEncryptedCleanupAsset(t, boxID, "sub/unused.png", dek, false)
+	items, err := UnusedEncryptedBoxAssets(context.Background(), boxID)
+	if err != nil || len(items) != 1 {
+		t.Fatalf("initial scan: %v, %v", items, err)
+	}
+	address := items[0].Path
+	if address != "assets/sub/unused.png?box="+boxID {
+		t.Fatalf("unexpected asset address: %q", address)
+	}
+	data, err := ReadAssetBytesInBox(boxID, address)
+	if err != nil || string(data) != "secret content" {
+		t.Fatalf("read resource using the address: %q, %v", data, err)
+	}
+	writeEncryptedCleanupDoc(t, boxID, docPath, dek,
+		`{"Type":"NodeParagraph","Children":[{"Type":"NodeImage","Children":[{"Type":"NodeLinkDest","Data":"`+address+`"}]}]}`)
+	items, err = UnusedEncryptedBoxAssets(context.Background(), boxID)
+	if err != nil || len(items) != 0 {
+		t.Fatalf("scan after restoring the image reference: %v, %v", items, err)
+	}
+}
+
 func TestEncryptedAssetCleanupFailureRollsBack(t *testing.T) {
 	boxID, _, dek := setupEncryptedCleanupTest(t)
 	originals := map[string][]byte{}

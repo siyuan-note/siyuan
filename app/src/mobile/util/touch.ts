@@ -10,7 +10,7 @@ import {
 import {closeModel, closePanel, showPanelMask} from "./closePanel";
 import {activeBlur, resetAndroidBoundedSelectionGesture} from "./keyboardToolbar";
 import {isChromeBrowser, isInAndroid, isInHarmony, isIPhone, isIOSDevice} from "../../protyle/util/compatibility";
-import {usesNativeTextMenu} from "../../protyle/wysiwyg/nativeTextMenu";
+import {shouldUseNativeTextMenu, usesNativeTextMenu} from "../../protyle/wysiwyg/nativeTextMenu";
 import {getRangeByPoint} from "../../protyle/util/selection";
 import {getCurrentEditor} from "../editor";
 import {Constants} from "../../constants";
@@ -175,7 +175,9 @@ export const handleTouchEditing = () => {
 
 export const handleTouchContextMenu = (event: MouseEvent) => {
     const editor = getCurrentEditor();
-    if (isIOSDevice() && editor && usesNativeTextMenu(event.target as HTMLElement, editor.protyle.wysiwyg.element)) {
+    const target = event.target as HTMLElement;
+    if (editor && target?.closest && !isInEmbedBlock(target) &&
+        shouldUseNativeTextMenu(target, editor.protyle.wysiwyg.element)) {
         // 系统接管文字菜单后，本轮触摸不再升级为块多选。
         handleTouchEditing();
     }
@@ -267,6 +269,9 @@ export const handleTouchEnd = (event: TouchEvent) => {
     if (Math.abs(clientX - event.changedTouches[0].clientX) < Constants.SIZE_DRAG_THRESHOLD &&
         Math.abs(clientY - event.changedTouches[0].clientY) < Constants.SIZE_DRAG_THRESHOLD) {
         if (editor && editor.protyle.toolbar.isMultiSelectMode()) {
+            if (target.closest(".protyle-title__input, #toolbarName, #toolbarNameReadonly")) {
+                return;
+            }
             if (longPressTriggered) {
                 event.stopImmediatePropagation();
                 event.preventDefault();
@@ -608,6 +613,7 @@ export const handleTouchMove = (event: TouchEvent) => {
         longPressTouchRange = undefined;
     }
     if (!clientX || !clientY ||
+        target.closest(".mobile-document-title-editor") ||
         target.tagName === "AUDIO" ||
         document.getElementById("dragGhost") ||
         hasClosestByClassName(target, "b3-dialog", true) ||

@@ -1,4 +1,5 @@
 import type {MarkdownEditorSnapshot} from "./contracts";
+import {createMarkdownDiagramPreview} from "./diagramPreview";
 import {createMarkdownCapabilityToken} from "./identity";
 import {MARKDOWN_DOCUMENT_BYTES, MARKDOWN_RENDER_BYTES, MARKDOWN_RECOVERY_BYTES, markdownByteLength} from "./limits";
 import {externalMarkdownLink, markdownLinkDestination} from "./link";
@@ -489,6 +490,7 @@ export const createMarkdownEditor = async (options: MarkdownEditorOptions,
     listen("click", click);
     listen("touchstart", click);
 
+    const diagrams = createMarkdownDiagramPreview(element, options.cdn, dark, policy.markDiagramPreview);
     const observer = new MutationObserver(() => policy.hydrate(element));
     observer.observe(element, {childList: true, subtree: true, attributes: true,
         attributeFilter: ["src", "data-markdown-preserved"]});
@@ -512,6 +514,7 @@ export const createMarkdownEditor = async (options: MarkdownEditorOptions,
         maximumNotificationTimer = undefined;
         scheduled = false;
         clearInternalTimers();
+        diagrams.reset();
         policy.reset();
         composing = false;
         userPending = false;
@@ -539,6 +542,7 @@ export const createMarkdownEditor = async (options: MarkdownEditorOptions,
         popoverObserver?.disconnect();
         element.ownerDocument.defaultView.removeEventListener("resize", resizeOutline, true);
         outlineAnimation?.destroy();
+        diagrams.destroy();
         policy.destroy();
         listeners.forEach(([type, handler]) => element.removeEventListener(type, handler, true));
         if (instance?.vditor) instance.destroy();
@@ -557,13 +561,17 @@ export const createMarkdownEditor = async (options: MarkdownEditorOptions,
             instance = factory(element, {
                 value: "", mode, cdn: options.cdn, _lutePath: options.lutePath,
                 lang: markdownEditorLanguage(options.lang), theme: dark ? "dark" : "classic",
+                customRenders: [
+                    {language: "mermaid", render: (preview: HTMLElement) => diagrams.render(preview, "Mermaid")},
+                    {language: "graphviz", render: (preview: HTMLElement) => diagrams.render(preview, "Graphviz")},
+                ],
                 cache: {enable: false}, undoDelay: 0, height: "100%", minHeight: 0,
                 outline: {enable: outlineEnabled, position: "left"},
                 toolbar: ["headings", "bold", "italic", "link", "list", "undo", "redo", "edit-mode"],
                 preview: {mode: recoverySourceOnly ? "editor" : "both", actions: [], delay: 150, markdown: {sanitize: true},
                     theme: {current: dark ? "dark" : "light"},
                     hljs: {style: dark ? "github-dark" : "github"},
-                    math: {engine: "KaTeX"}, render: {media: {enable: false}}, transform: policy.sanitize,
+                    math: {engine: "KaTeX"}, render: {media: {enable: false}, diagram: {enable: false}}, transform: policy.sanitize,
                     parse: () => {
                         policy.hydrate(element);
                         if (finishInitialPreview) {
@@ -594,7 +602,7 @@ export const createMarkdownEditor = async (options: MarkdownEditorOptions,
                 after: () => queueMicrotask(() => {
                     try {
                         if (destroyed) return;
-                        if (instance.version !== "4.0.2-alpha.11") throw new Error("Unsupported Markdown editor version");
+                        if (instance.version !== "4.0.2-alpha.14") throw new Error("Unsupported Markdown editor version");
                         if (element.id) instance.vditor.outline.element.id = `${element.id}-outline`;
                         outlineAnimation = createMarkdownPanelAnimation({
                             element: instance.vditor.outline.element,
@@ -703,7 +711,9 @@ export const createMarkdownEditor = async (options: MarkdownEditorOptions,
             policy.hydrate(element);
         },
         setTheme(theme) {
-            if (!destroyed) instance.setTheme(theme === "dark" ? "dark" : "classic", theme, theme === "dark" ? "github-dark" : "github");
+            if (destroyed) return;
+            instance.setTheme(theme === "dark" ? "dark" : "classic", theme, theme === "dark" ? "github-dark" : "github");
+            diagrams.setTheme(theme === "dark");
         },
         setOutline(enabled) {
             if (destroyed || !ready || isComposing()) return;

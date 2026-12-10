@@ -44,6 +44,19 @@ import {
     TOP_BAR_ROOT_PATH,
 } from "./catalog";
 import {getBuiltinProfileEntryVisibility} from "./profile";
+import {FLASHCARD_SLASH_TYPES} from "../../card/flashcardV2AuthoringTypes";
+
+test("card creation is an optional keyboard action in the no-selection context", () => {
+    const context = TOOLBAR_ENTRY_ROOT_PATH + ".mobile-input";
+    const key = "mobile-quickMakeCard";
+    const path = context + "." + key;
+    const siblings = getEntryCatalogChildren(context).map(item => item.key);
+    assert.equal(siblings[siblings.indexOf(key) - 1], "mobile-movedown");
+    assert.equal(getEntryCatalogNode(path).simple, false);
+    assert.equal(getEntryCatalogDefaultVisibility(path), false);
+    assert.equal(getEntryCatalogCustomDefaultVisibility(path), false);
+    assert.equal(getEntryCatalogNode(TOOLBAR_ENTRY_ROOT_PATH + ".mobile-selection." + key), undefined);
+});
 
 test("reference creation visibility has stable paths and preserves existing defaults", () => {
     const path = "editor.ref";
@@ -86,7 +99,7 @@ test("image OCR actions retain their configurable paths and order", t => {
     assert.equal(imageAction.simple, false);
     assert.equal(imageAction.sortable, false);
     assert.equal(getEntryParentPath("editor.image.ocrText"), "editor.image");
-    assert.deepEqual(getEntryCatalogChildren("editor.image").map(item => item.key), ["ocrText", "copyAsPNG"]);
+    assert.deepEqual(getEntryCatalogChildren("editor.image").map(item => item.key), ["ocrText", "copyAsPNG", "flashcardImageOcclusion"]);
     const copyImage = getEntryCatalogNode("editor.image.copyAsPNG");
     assert.equal(copyImage.type, "entry");
     assert.equal(copyImage.simple, false);
@@ -630,10 +643,16 @@ test("slash menu catalog follows the built-in hint order", () => {
     const section = getEntryCatalogSection("editor.slash");
     assert.deepEqual(section?.children.map((item) => item.key), ["menu"]);
     const children = getEntryCatalogChildren(SLASH_MENU_ROOT_PATH);
-    assert.deepEqual(children.map((item) => item.key), ["frequent", ...slashMenuBuiltinOrder]);
-    assert.equal(children.filter((item) => item.type === "entry").length, 70);
+    const cardEntries = FLASHCARD_SLASH_TYPES.map(item => item.id);
+    assert.equal(cardEntries.at(-1), "flashcardImageOcclusion");
+    const afterReference = slashMenuBuiltinOrder.indexOf("newSubDocRef") + 1;
+    assert.deepEqual(children.map((item) => item.key), ["frequent", ...slashMenuBuiltinOrder.slice(0, afterReference),
+        ...cardEntries, ...slashMenuBuiltinOrder.slice(afterReference)]);
+    assert.equal(children.filter((item) => item.type === "entry").length, 70 + cardEntries.length);
     assert.equal(children.filter((item) => item.type === "separator").length, 5);
-    assert.equal(children.filter(item => item.key !== "frequent").every((item) => item.simple), true);
+    assert.equal(children.filter(item => item.key !== "frequent" && !cardEntries.some(key => key === item.key))
+        .every((item) => item.simple), true);
+    assert.equal(children.filter(item => cardEntries.some(key => key === item.key)).every(item => !item.simple), true);
 });
 
 test("slash menu catalog stays aligned with the built-in hint declarations", () => {
@@ -1012,14 +1031,19 @@ test("super block column insertion actions follow block insertion actions", () =
 });
 
 test("table block width actions keep current-column and whole-table scopes together", () => {
-    assert.deepEqual(getEntryCatalogChildren("gutter.single.table").slice(1, 4).map((item) => item.key), [
+    assert.deepEqual(getEntryCatalogChildren("gutter.single.table").slice(1, 5).map((item) => item.key), [
         "useDefaultWidth",
         "distributeAllColWidths",
         "useDefaultWidthForAllColumns",
+        "tableFitWidth",
     ]);
 });
 
 test("table catalog follows the menu arrays and conditional declarations", () => {
+    assert.equal(getEntryCatalogNode("gutter.single.table.tableHeight"), undefined);
+    const inlineHeight = getEntryCatalogNode("inline.text.more.tableHeight");
+    assert.deepEqual(inlineHeight.children.map(item => item.key),
+        getEntryCatalogNode("gutter.single.height").children.map(item => item.key));
     for (const parent of ["gutter.single.table", "inline.text"]) {
         const keys = getEntryCatalogChildren(parent).map(item => item.key);
         assert.equal(keys.indexOf("insertTableHeaderRow") + 1, keys.indexOf("insertRowAbove"));
@@ -1050,8 +1074,11 @@ test("table catalog follows the menu arrays and conditional declarations", () =>
     ]);
     const alignment = table.slice(table.indexOf("const alignmentMenus"), table.indexOf("if (alignWholeTable)", table.indexOf("const alignmentMenus")));
     const alignmentIDs = Array.from(alignment.matchAll(/id: "([^"]+)"/g), match => match[1]);
+    const inlineOther = other.filter(id => !["distributeAllColWidths", "useDefaultWidthForAllColumns", "transposeTable", "alignment"].includes(id));
+    assert.match(table, /if \(!alignWholeTable\) \{\s*const height = createTableHeightMenu[\s\S]+?otherMenus\.push\(\{\.\.\.height, id: "tableHeight"\}\)/);
+    inlineOther.splice(inlineOther.indexOf("pinTableHead"), 0, "tableHeight");
     assert.deepEqual(getEntryCatalogChildren("inline.text.more").map(item => item.key), [
-        ...other.filter(id => !["distributeAllColWidths", "useDefaultWidthForAllColumns", "transposeTable", "alignment"].includes(id)),
+        ...inlineOther,
         ...alignmentIDs, ...moves,
     ]);
     [...inserts, ...removes].forEach(id => assert.ok(getEntryCatalogNode(`inline.text.${id}`)));
@@ -1069,7 +1096,7 @@ test("conditional copy and image actions have configuration entries in menu orde
     ]);
     const image = getEntryCatalogChildren("inline.image").map(item => item.key);
     assert.deepEqual(image.slice(image.indexOf("separator_3")), [
-        "separator_3", "openBy", "export", "shareAsset", "saveToGallery", "copyFile", "copyAsPNG",
+        "separator_3", "openBy", "export", "shareAsset", "saveToGallery", "copyFile", "flashcardImageOcclusion", "copyAsPNG",
     ]);
     assert.deepEqual(getEntryCatalogChildren("gutter.single.assetVideo").map(item => item.key).slice(-4),
         ["export", "shareAsset", "saveToGallery", "copyFile"]);
@@ -1450,6 +1477,8 @@ test("simple profile follows the reviewed defaults", () => {
         "gutter.single.table.tableHeaderColumn",
         "gutter.single.table.distributeAllColWidths",
         "gutter.single.table.useDefaultWidthForAllColumns",
+        "gutter.single.table.tableFitWidth",
+        "inline.text.more.tableFitWidth",
         "gutter.single.table.alignment.alignTop",
         "gutter.single.table.alignment.alignMiddle",
         "gutter.single.table.alignment.alignBottom",
@@ -1527,4 +1556,52 @@ test("database block menu groups actions after its stable separator", () => {
 test("the built-in Markdown asset action has a stable nested link menu identity", () => {
     assert.ok(getEntryCatalogNode("inline.link.openBy.openMarkdownEditor"));
     assert.deepEqual(getEntryCatalogChildren("inline.link.openBy").map(item => item.key), ["openMarkdownEditor"]);
+});
+
+test("card creation submenu includes block cards and follows its parent profile", () => {
+    const paths = getEntryPaths().filter(path => path.endsWith(".addToDeck"));
+    assert.equal(paths.length, 5);
+    for (const path of paths) {
+        const parent = getEntryCatalogNode(path);
+        const children = getEntryCatalogChildren(path);
+        assert.deepEqual(children.map(item => item.key), ["quickMakeCard", "basic", "advanced"]);
+        for (const child of children) {
+            assert.equal(child.type, "entry");
+            assert.equal(child.simple, parent.simple);
+            assert.equal(getEntryParentPath(path + "." + child.key), path);
+        }
+    }
+});
+
+test("workspace and document flashcard menus give global and scoped actions separate paths", t => {
+    const descriptor = Object.getOwnPropertyDescriptor(globalThis, "window");
+    Object.defineProperty(globalThis, "window", {configurable: true, value: {siyuan: {languages: {}}}});
+    t.after(() => {
+        if (descriptor) {
+            Object.defineProperty(globalThis, "window", descriptor);
+        } else {
+            Reflect.deleteProperty(globalThis, "window");
+        }
+    });
+    const path = "mainMenu.riffCard";
+    assert.equal(getEntryCatalogNode(path + ".spaceRepetition").label(), "flashcardReviewPreferredDeck");
+    assert.deepEqual(getEntryCatalogChildren(path).map(item => item.key),
+        ["spaceRepetition", "flashcardReviewAll", "resumeReview", "manage", "reviewSets", "presets", "statistics", "anki"]);
+    assert.equal(isEntryOrderSortable(path), true);
+    for (const parent of ["docTree.document.riffCard", "document.title.riffCard"]) {
+        assert.deepEqual(getEntryCatalogChildren(parent).map(item => item.key), [
+            "spaceRepetition", "manage", "flashcardReviewDocumentTree",
+            "flashcardStatisticsDocumentTree", "flashcardScopeSettings", "removeCard", "addToDeck",
+        ]);
+    }
+    assert.deepEqual(getEntryCatalogChildren("docTree.notebook.riffCard").map(item => item.key),
+        ["spaceRepetition", "flashcardSessionMode", "manage", "statistics", "flashcardScopeSettings"]);
+});
+
+test("single block menu opens subtree review and management in declaration order", () => {
+    const entries = getEntryCatalogChildren("gutter.single").map(item => item.key);
+    const source = entries.indexOf("addToDeck");
+    assert.ok(source >= 0);
+    assert.deepEqual(entries.slice(source + 1, source + 3), ["flashcardReviewSubtree", "flashcardManageSubtree"]);
+    assert.equal(getEntryCatalogNode("gutter.multi.flashcardReviewSubtree"), undefined);
 });

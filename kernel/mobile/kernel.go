@@ -5,6 +5,7 @@
 package mobile
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -94,6 +95,16 @@ func UpdateLocalIPs(localIPs string) {
 // GetExportFileName 返回普通导出的资源名称；加密导出应读取 AcquireExportFile 返回的 Name。
 func GetExportFileName(exportPath string) string {
 	return model.GetMobileExportName(exportPath)
+}
+
+// VerifyAIAppStoreTransaction 仅返回链滴已落账的苹果 AI 充值终态。空结果允许 StoreKit 保留交易待补验。
+func VerifyAIAppStoreTransaction(appAccountToken, transactionID string) string {
+	receipt, err := model.VerifyBuiltinAIAppStore(context.Background(), appAccountToken, transactionID)
+	if err != nil {
+		return ""
+	}
+	data, _ := json.Marshal(receipt)
+	return string(data)
 }
 
 // VerifyAppStoreTransaction 用于验证苹果 App Store 交易。
@@ -294,7 +305,7 @@ func StartKernel(container, appDir, workspaceBaseDir, timezoneID, localIPs, lang
 		finishMobileStartup(util.Container, model.BootSyncData, func() {
 			model.CleanupEmptyPluginStorageDirs()
 			model.InitBoxes()
-			model.LoadFlashcards()
+			model.StartFlashcardLoading()
 			util.LoadAssetsTexts()
 
 			util.SetBooted()
@@ -365,6 +376,10 @@ func SetTimezone(container, appDir, timezoneID string) {
 
 func DisableFeature(feature string) {
 	util.DisableFeature(feature)
+}
+
+func SetAIModelPolicy(policy string) bool {
+	return util.SetAIModelPolicy(policy)
 }
 
 func FilepathBase(path string) string {

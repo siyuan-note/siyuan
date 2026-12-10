@@ -225,7 +225,7 @@ func TestSkillManagementLinks(t *testing.T) {
 func TestSkillManagementCommitConflict(t *testing.T) {
 	managedSkillTestWorkspace(t)
 	created := requireManagedSkill(t, SkillFileRequest{Action: "create", Path: "skill", Content: "original"})
-	root, err := openManagedSkillsRoot()
+	root, err := openManagedSkillsRoot(true)
 	if err != nil {
 		t.Fatal(err)
 	}

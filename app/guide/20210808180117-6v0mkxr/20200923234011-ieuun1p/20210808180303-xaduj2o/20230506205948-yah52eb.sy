@@ -6,7 +6,7 @@
 		"id": "20230506205948-yah52eb",
 		"title": "Plugins",
 		"type": "doc",
-		"updated": "20261109164000"
+		"updated": "20261128150301"
 	},
 	"Children": [
 		{
@@ -69,7 +69,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230506210937-yel1yei",
-				"updated": "20261016191345"
+				"updated": "20261128150307"
 			},
 			"Children": [
 				{
@@ -150,6 +150,35 @@
 			]
 		},
 		{
+			"ID": "20261128150301-wtkjuww",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128150301-wtkjuww",
+				"updated": "20261128150301"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "After installing and enabling a plugin, follow its instructions to open its menu, panel, or command and check that the feature you need is available. Entry points and supported platforms vary by plugin. If SiYuan shows a required-version notice, resolve that compatibility issue first."
+				}
+			]
+		},
+		{
+			"ID": "20261128150301-8bmiqyn",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128150301-8bmiqyn",
+				"updated": "20261128150301"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Updates and disabling"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
 			"ID": "20261109164000-b185358",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -164,17 +193,31 @@
 			]
 		},
 		{
+			"ID": "20261108053000-cqfr7a2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261108053000-cqfr7a2",
+				"updated": "20261128150307"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In the updates list, enable “Skip Update all” to keep a specific package out of Update all. This applies to plugins, themes, icons, templates, and widgets. You can still update it individually or turn the switch off later. The preference is saved in the current workspace configuration and does not sync between devices."
+				}
+			]
+		},
+		{
 			"ID": "20230506210937-jxzxwz7",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230506210937-jxzxwz7",
-				"updated": "20260809232000"
+				"updated": "20261128150301"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Push on plugin marketplace"
+					"Data": "Developer reference: publishing a plugin"
 				}
 			]
 		},
@@ -199,20 +242,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "."
-				}
-			]
-		},
-		{
-			"ID": "20261108053000-cqfr7a2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261108053000-cqfr7a2",
-				"updated": "20261108053000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In the updates list, enable “Skip Update all” to keep a specific package out of Update all. This applies to plugins, themes, icons, templates, and widgets. You can still update it individually or turn the switch off later. The preference is saved in the current workspace configuration and does not sync between devices."
 				}
 			]
 		}

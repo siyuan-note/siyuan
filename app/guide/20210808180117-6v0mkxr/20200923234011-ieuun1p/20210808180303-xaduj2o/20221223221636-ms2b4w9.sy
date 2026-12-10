@@ -7,7 +7,7 @@
 		"id": "20221223221636-ms2b4w9",
 		"title": "Flashcards",
 		"type": "doc",
-		"updated": "20261103094358"
+		"updated": "20261209170516"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614194307-9kjmef3",
-				"updated": "20261024161440"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -30,7 +30,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614194307-wa1h7dm",
-				"updated": "20261024161440"
+				"updated": "20261128140431"
 			},
 			"Children": [
 				{
@@ -40,12 +40,226 @@
 			]
 		},
 		{
+			"ID": "20261201172039-foxj6ue",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20261201172039-foxj6ue",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"ID": "20261201172039-895qw57",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261201172039-895qw57",
+						"updated": "20261201172039"
+					},
+					"Children": [
+						{
+							"ID": "20261201172039-8f1mvf3",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201172039-8f1mvf3",
+								"updated": "20261201172039"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261128115453-k7aeopi",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "How do I hide an answer on an image?"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261201172039-16w9a0t",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261201172039-16w9a0t",
+						"updated": "20261201172039"
+					},
+					"Children": [
+						{
+							"ID": "20261201172039-rv5lleg",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201172039-rv5lleg",
+								"updated": "20261201172039"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261201155052-aoy16s7",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "How do I set a card aside for today?"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261201172039-4ufwquw",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261201172039-4ufwquw",
+						"updated": "20261201172039"
+					},
+					"Children": [
+						{
+							"ID": "20261201172039-s8ojk0u",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201172039-s8ojk0u",
+								"updated": "20261201172039"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261128141000-ewxvj31",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "How do I correct an answer and keep my progress?"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-vvoa7v8",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128140431-vvoa7v8",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Complete your first review"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128140431-z5x2v44",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-z5x2v44",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In an editable document in an ordinary notebook, create a heading with a question, such as “What is the capital of China?”, and a paragraph below it containing “Beijing”. The default card rules use the heading as the question and the content below it as the answer. If you changed those rules, check the card rules below first."
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-oh4770z",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-oh4770z",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Open the heading’s block icon menu and select "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Card Creation"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Block flashcard"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". A yellow line beside the source block indicates that a card has been created."
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-o2t7qn6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-o2t7qn6",
+				"updated": "20261128165216"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In the document menu, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Flashcard"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Review cards in this document"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to review cards in the current document only. Recall the answer, select Show Answer, and rate your actual recall. Continue to the next card after rating; finish when there are no more cards to review."
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-a99xlz4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-a99xlz4",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128033010-iplf6fd",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Blocks, card sources, and flashcards"
+				}
+			]
+		},
+		{
 			"ID": "20260614194307-zktvfds",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614194307-zktvfds",
-				"updated": "20261024163013"
+				"updated": "20261205091508"
 			},
 			"Children": [
 				{
@@ -60,7 +274,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614194307-cejt9yo",
-				"updated": "20261024163013"
+				"updated": "20261202175101"
 			},
 			"Children": [
 				{
@@ -119,7 +333,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " elements within content blocks are treated as fill-in-the-blank answers"
+									"Data": " elements are treated as fill-in-the-blank answers, including marks in the title when the entire document is used as a block flashcard"
 								}
 							]
 						}
@@ -304,12 +518,147 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614194307-v134td1",
-				"updated": "20260614194307"
+				"updated": "20261201105926"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To create a flashcard: select \"Quick Make Card\" from the block icon menu."
+					"Data": "From the block icon menu, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Card Creation"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Block flashcard"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". A yellow line appears beside the source block. In the card-source system, choose Block flashcard again to remove the quick source. Choose it once more to restore the same cards, schedules, and review history. Sources created manually from the same block stay active. When you select several blocks, the action removes quick sources only if they are all active. Otherwise, it creates or restores the missing quick sources. When you turn an entire document into a block flashcard, its title appears above the content during review."
+				}
+			]
+		},
+		{
+			"ID": "20261128115453-k7aeopi",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128115453-k7aeopi",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Type "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in an empty paragraph, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Image occlusion"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", then select, drop, or paste an image. Draw a box over a label you want to remember and save. During review, try to recall the label before revealing it."
+				}
+			]
+		},
+		{
+			"ID": "20261128115453-epoi4tr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128115453-epoi4tr",
+				"updated": "20261202175101"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Select the flashcard icon beside the source block to preview its cards, suspend or resume individual cards, or open advanced card source settings. After choosing Suspend, that card stays out of review until you resume it manually. For a question-and-answer source, you can also switch between forward, reverse and bidirectional cards. To create a new advanced card source using the same blocks, select New. If the badge lists multiple sources, first choose the source whose blocks you want to reuse. When a list and its first paragraph share a badge position, the number on the badge shows how many blocks it represents. In the menu, card types with the same number belong to the same block."
+				}
+			]
+		},
+		{
+			"ID": "20261128033010-iplf6fd",
+			"Type": "NodeHeading",
+			"HeadingLevel": 4,
+			"Properties": {
+				"id": "20261128033010-iplf6fd",
+				"updated": "20261201110352"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Blocks, card sources, and flashcards"
+				}
+			]
+		},
+		{
+			"ID": "20261128033010-h56n817",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128033010-h56n817",
+				"updated": "20261128033010"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Blocks hold your note content. A card source refers to those blocks and stores the settings for making cards without copying the note text. A source can refer to one or more blocks, and different sources can refer to the same block. For example, make a bidirectional Q&A from two blocks: “Capital of China” and “Beijing.” One source generates a forward and a reverse card. Choose types such as cloze or image occlusion for the source when creating cards, rather than setting a type on each card. Editing the note updates the card content, while each card keeps its own ratings and review progress."
+				}
+			]
+		},
+		{
+			"ID": "20261128033010-jijq653",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128033010-jijq653",
+				"updated": "20261128033010"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A deck contains individual cards, not card sources. Put the forward card in “Geography,” the reverse card in “Recall the question,” or both in “Exam review.” A card in more than one deck still shares the same review progress across decks."
+				}
+			]
+		},
+		{
+			"ID": "20261128033010-bw1q2g2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128033010-bw1q2g2",
+				"updated": "20261128033010"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Flashcard tags are separate from note tags. Tag the source “Capital cities” and both cards inherit it. Tag only the reverse card “Easy to miss” and the forward card is unaffected. When filtering flashcards by tag, both inherited and directly added tags count. Open the flashcard badge beside the source block and choose “Card source tags”. You can also edit these tags in the advanced editor for an existing source, or in the source row’s More menu when cards are grouped by source. Search by tag name or path, use the edit button beside a result to change the tag, or press × on a selected tag to remove it from the selection. In a card’s tag dialog, select the info icon next to “Inherited from source” to see how direct and inherited tags are edited."
+				}
+			]
+		},
+		{
+			"ID": "20261128033010-6p25hfe",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128033010-6p25hfe",
+				"updated": "20261201110352"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A card's own scheduling preset comes first, followed by the card source's preset. When neither is set, a built-in card follows its primary block's current document, nearest parent document, notebook, and workspace default, in that order. Moving the block uses the new preset for future ratings without changing existing due dates or review history. Decks do not assign presets. Use the flashcard badge beside the source to change its scheduling preset."
 				}
 			]
 		},
@@ -319,7 +668,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614194307-emze915",
-				"updated": "20260804230000"
+				"updated": "20261205091508"
 			},
 			"Children": [
 				{
@@ -348,7 +697,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260614194307-0jjdtwg",
-				"updated": "20260614194307"
+				"updated": "20261128165438"
 			},
 			"Children": [
 				{
@@ -360,7 +709,7 @@
 					},
 					"Properties": {
 						"id": "20260614194307-thnmiyg",
-						"updated": "20260614194307"
+						"updated": "20261128165438"
 					},
 					"Children": [
 						{
@@ -368,12 +717,30 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260614194307-ywnp6an",
-								"updated": "20260614194307"
+								"updated": "20261128165216"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Right-click a document in the doc tree and select \"Flashcard - Spaced Repetition\" to review cards in that document and its child documents"
+									"Data": "Right-click a document in the document tree and choose "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Flashcard"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Review cards in this document"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " to review that document's cards"
 								}
 							]
 						}
@@ -388,7 +755,7 @@
 					},
 					"Properties": {
 						"id": "20260614194307-2jdql4b",
-						"updated": "20260614194307"
+						"updated": "20261128165438"
 					},
 					"Children": [
 						{
@@ -396,12 +763,39 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260614194307-cg6n9y3",
-								"updated": "20260614194307"
+								"updated": "20261128165216"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Click \"Flashcard - Spaced Repetition\" on the document block icon in the editor to review cards in the current document and its child documents"
+									"Data": "Choose "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Flashcards"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "- "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Custom review"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " in a document menu to configure normal or reinforcement practice. Clear "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Include blocks in child documents"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " to review only this document"
 								}
 							]
 						}
@@ -416,7 +810,7 @@
 					},
 					"Properties": {
 						"id": "20260614194307-0fnrmy3",
-						"updated": "20260614194307"
+						"updated": "20261128165438"
 					},
 					"Children": [
 						{
@@ -424,12 +818,30 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260614194307-qobsdns",
-								"updated": "20260614194307"
+								"updated": "20261128165216"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Right-click a notebook and select \"Flashcard - Spaced Repetition\" to review cards across all documents in that notebook"
+									"Data": "Right-click a notebook and choose "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Flashcard"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Review cards in this notebook"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " to review cards in that notebook"
 								}
 							]
 						}
@@ -444,7 +856,7 @@
 					},
 					"Properties": {
 						"id": "20260614194307-dp55xli",
-						"updated": "20260614194307"
+						"updated": "20261128165438"
 					},
 					"Children": [
 						{
@@ -452,12 +864,30 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260614194307-g3trcsa",
-								"updated": "20260614194307"
+								"updated": "20261128165216"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Click \"Flashcard\" in the top main menu to review all due cards across all notebooks"
+									"Data": "Use "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Flashcards"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "- "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Spaced Repetition"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " in the main menu to start a new review"
 								}
 							]
 						}
@@ -466,16 +896,66 @@
 			]
 		},
 		{
-			"ID": "20260614194307-b74gu9u",
+			"ID": "20261204000000-wq8k1fm",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260614194307-b74gu9u",
-				"updated": "20260804230000"
+				"id": "20261204000000-wq8k1fm",
+				"updated": "20261204000000"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "During review, the interface displays pending cards one by one. Each card first shows the question side. Click \"Show Answer\" or press "
+					"Data": "On a computer, open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Keymap"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Editor"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "General"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and assign a shortcut to “Review cards in this document and its subdocuments”. Use it in the editor or on a selected document in the document tree."
+				}
+			]
+		},
+		{
+			"ID": "20260614194307-b74gu9u",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614194307-b74gu9u",
+				"updated": "20261204223723"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "During review, the interface displays pending cards one by one. In regular cards, select a tab label to switch its content during review or preview. SQL query embeds in block cards show their results during review and when previewing a saved card. Each card first shows the question side. Click \"Show Answer\" or press "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -493,7 +973,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to reveal the answer side, then rate your recall:"
+					"Data": " to reveal the answer side, then rate your recall in spaced review:"
 				}
 			]
 		},
@@ -812,7 +1292,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614194307-s247j6d",
-				"updated": "20260804230000"
+				"updated": "20261128173559"
 			},
 			"Children": [
 				{
@@ -835,7 +1315,190 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " also trigger the \"Good\" rating. Ratings directly affect the review interval for each card — higher ratings extend the time before the next review, and lower ratings shorten it. The system uses the FSRS algorithm to automatically optimize each user's review schedule based on their rating history."
+					"Data": " activate the focused button. When focus is on the card, they trigger the “Good” rating. Ratings directly affect the review interval for each card — higher ratings extend the time before the next review, and lower ratings shorten it. The system uses the FSRS algorithm to automatically optimize each user's review schedule based on their rating history. In spaced review, each rating button shows the estimated time until the next review."
+				}
+			]
+		},
+		{
+			"ID": "20261205120000-a6a2ed8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205120000-a6a2ed8",
+				"updated": "20261205120000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Reinforcement practice offers two ratings. “Again” ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "J"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "A"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ") brings the card back later in this session. “Good” ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "3"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "L"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "D"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ") completes it. The shortcuts for “Hard” and “Easy” are disabled. Practice leaves the normal FSRS schedule and suspension state intact."
+				}
+			]
+		},
+		{
+			"ID": "20261205120000-7ba04c6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205120000-7ba04c6",
+				"updated": "20261205120000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Choose a temporary order when starting reinforcement practice. A session loads up to 500 matching cards and shows the number loaded and the total when the limit is reached."
+				}
+			]
+		},
+		{
+			"ID": "20261205120000-1d24ce3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205120000-1d24ce3",
+				"updated": "20261205120000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "When only short-term learning cards are left in spaced review, the countdown continues by default. While waiting, you can open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Pending edits"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Practice weak cards again"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " when available, or select "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Study ahead now"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to answer a short-term card from this session. The schedule uses the time you answer."
+				}
+			]
+		},
+		{
+			"ID": "20261128173559-haydwko",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128173559-haydwko",
+				"updated": "20261205091508"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The review counter shows new-card progress first and existing-card progress second, followed by the info icon. Cards are grouped by their state when the session starts and stay in that group after ratings in this session. Hover over the counts on desktop or tap them on mobile to see the breakdown. Click on desktop to hide or show the counts."
+				}
+			]
+		},
+		{
+			"ID": "20261128141000-ewxvj31",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128141000-ewxvj31",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "During review, use the pencil button ( "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Edit"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ") to correct the answer in the original note and save it. The same card will show the new answer and keep its review history. The answer field on the card is for your response to this review."
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-sjii2f0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201172039-sjii2f0",
+				"updated": "20261203143242"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For a block card displaying a single original block, or a single-paragraph cloze (including ordered cloze), you can also reveal all answers, click the text, edit it, and choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Continue Review"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to save. With the pencil editor, edit all source blocks together in card order. After the entire answer is revealed, double-click a source block to edit just that block in the review surface. A single source block opens in a popover on desktop or a drawer on mobile. The breadcrumb opens the source document or its parent blocks. On desktop, click the review area outside the popover to save and close it."
 				}
 			]
 		},
@@ -844,12 +1507,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261103094358-8b81f5d",
-				"updated": "20261103094358"
+				"updated": "20261203143242"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On mobile, switching cards, changing pages or the review scope, submitting a rating, and setting due dates, resetting or removing cards wait for the current edits to be saved. If saving fails, the current card and draft remain available. Retry the action after the connection recovers."
+					"Data": "On mobile, tap the top-left button to expand or collapse the review counts and breadcrumb. Reveal the answer to see the rating buttons for the current review mode. Queue actions are on the row below. On mobile, switching cards, changing pages or the review scope, submitting a rating, and setting due dates, resetting or removing cards wait for the current edits to be saved. If saving fails, the current card and draft remain available. Retry the action after the connection recovers."
 				}
 			]
 		},
@@ -865,6 +1528,56 @@
 				{
 					"Type": "NodeText",
 					"Data": "Settings"
+				}
+			]
+		},
+		{
+			"ID": "20261206093000-bz5n3p2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206093000-bz5n3p2",
+				"updated": "20261206093000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Flashcard"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Review"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Scheduling preset"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to adjust target retention, daily limits and advanced FSRS settings. Decks using the same preset share a daily allowance. A daily limit of 0 allocates no cards of that type today. Deck limits apply to one session. The default session limits apply when you start outside a deck or create a deck. You can edit the built-in default preset. New presets inherit its values, and restoring the default weights takes effect when you save."
 				}
 			]
 		},
@@ -901,7 +1614,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "strong",
-					"TextMarkTextContent": "New Card Limit"
+					"TextMarkTextContent": "default new cards per session"
 				},
 				{
 					"Type": "NodeText",
@@ -910,7 +1623,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "strong",
-					"TextMarkTextContent": "Old Card Limit"
+					"TextMarkTextContent": "default review cards per session"
 				},
 				{
 					"Type": "NodeText",
@@ -1023,7 +1736,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614194307-nhih0yh",
-				"updated": "20260614194307"
+				"updated": "20261128165438"
 			},
 			"Children": [
 				{
@@ -1043,7 +1756,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260614194307-j9v4hmj",
-				"updated": "20260614194307"
+				"updated": "20261128165438"
 			},
 			"Children": [
 				{
@@ -1083,7 +1796,7 @@
 					},
 					"Properties": {
 						"id": "20260614194307-fvadspp",
-						"updated": "20260614194307"
+						"updated": "20261128165438"
 					},
 					"Children": [
 						{
@@ -1091,16 +1804,1460 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260614194307-9rgobgr",
-								"updated": "20260614194307"
+								"updated": "20261128165216"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Card decks are not recommended; this feature has been deprecated and may cause issues that cannot be resolved"
+									"Data": "Decks organize cards for review. Choosing Follow deck rules clears manual inclusion or exclusion and uses the deck filters; without filters, the cards leave that deck. Cards, schedules and review history are preserved. If no decks are available when choosing a deck, create and save one, then select it and confirm adding the cards. A card can belong to multiple decks while sharing its review schedule and history. Deleting a deck does not delete its cards or review history"
 								}
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261001005456-gruu00a",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261001005456-gruu00a",
+				"updated": "20261202200233"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "AnkiConnect"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261001005456-hzobcva",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261001005456-hzobcva",
+				"updated": "20261128165216"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Enable the interface in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Flashcard"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "AnkiConnect"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and select an opened ordinary notebook for card fields. Decks created by clients appear as decks in SiYuan. Encrypted notebooks are not supported."
+				}
+			]
+		},
+		{
+			"ID": "20261001005456-dakkkkg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261001005456-dakkkkg",
+				"updated": "20261001005456"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In a client such as Aictionary, set the full API URL to http://127.0.0.1:6806/api/flashcard/ankiConnect, replacing the host and port as needed. Basic uses Front and Back; Basic (and reversed card), Cloze, and imported Anki models with retained templates are also available."
+				}
+			]
+		},
+		{
+			"ID": "20261001005456-r3pmj4p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261001005456-r3pmj4p",
+				"updated": "20261001005456"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Requests require the SiYuan API Token in key, the Authorization header, or the token URL parameter. Allow local access without a key is an independent opt-in for trusted local native clients, even with an access authorization code configured. Browser cross-origin requests and remote clients still require authentication."
+				}
+			]
+		},
+		{
+			"ID": "20261001005456-xfxhk7b",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261001005456-xfxhk7b",
+				"updated": "20261202200233"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Supported operations include model and deck queries, deck creation, duplicate checks, individual and batch note creation, note queries, field updates, and media storage. Updates preserve existing card identities and review history. When APKG import or AnkiConnect creates a note, its fields appear from top to bottom in model order. Preview and review use the front and back card templates. HTML is converted to SiYuan blocks with scripts and custom styles removed. Media accepts Base64 data or HTTP URLs; local file paths, AnkiWeb synchronization, and Anki review control are not supported. Note searches support text, fields, deck, note, tag, nid, and boolean combinations."
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-ce6xy98",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128140431-ce6xy98",
+				"updated": "20261209170516"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Reference"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128142554-a2zcnv4",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142554-a2zcnv4",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Card creation reference"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128140431-maofftw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-maofftw",
+				"updated": "20261128165216"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "From the block icon or document title menu, open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Card Creation"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to choose a card type. Select at least two blocks to create a question-and-answer card. To manage an existing card, open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Card source"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " from its badge."
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-j9kzxfs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-j9kzxfs",
+				"updated": "20261128142554"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Open image occlusion from the image toolbar or menu to continue editing its existing masks. If several sources use the image, choose one. Hover over the image or focus its toolbar to see mask outlines in the document. On a touch screen, open the flashcard badge and choose “Show image masks”."
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-f6bofzp",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-f6bofzp",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Draw over the part you want to hide. The default shape is a rectangle. You can also draw an ellipse or polygon. Drag a mask to move it or drag its handles to resize it. Hold Alt (Option on macOS) to start drawing inside an existing mask."
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-2bk2vpb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201172039-2bk2vpb",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Select a mask to add an optional answer. Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Link block"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to choose an explanation from this document or search regular notebooks. Use the arrow keys to highlight a result while the search field stays focused, then press Enter to link it. On desktop, hover over a block icon to preview its content. The button on the right removes the link. Revealing a mask lets you check your answer, see the explanation, and open its source. Rate the card after revealing its last mask."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-t6jkabu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-t6jkabu",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To work on several masks, drag across them with the selection tool, tick their checkboxes, or Shift-click them. Use the toolbar beside a mask to merge, split, delete, or set the review area. The number on a mask identifies its group. A group revealed in sequence gets one rating after the last step. A dashed outline marks a suspended group. Resume it from the toolbar or settings, then save."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-6syztjq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-6syztjq",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "With the canvas focused, press V to select, R for rectangles, O for ellipses, or P for polygons. Hold Space to pan. Ctrl+A (Command+A on macOS) selects all masks. Esc first cancels the drawing or selection."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-n3dobd7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-n3dobd7",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If local OCR is configured, you can generate masks from recognized text and use that text as the answer. To update the underlying image, use Replace image and save. Your masks and review history are kept."
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-1fg0v17",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-1fg0v17",
+				"updated": "20261128142554"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Add a hint to a selected mask to show it on the question side. Set a review area around all masks in the group to limit both review and zoom to that area; Show full image clears it. “Hide other masks during review” controls whether the other masked areas are visible as clues. The last saved choice for a new image source becomes the default for the next new source."
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-flspcs5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-flspcs5",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Select text and choose Grouped cloze to make a group immediately when the paragraph has at most one cloze source with active cards. If several such sources exist, choose one to edit. If a mark used by the source is missing, review the remaining marks and the new group in the card editor before saving. You can use existing highlighting. The notification offers Undo and Adjust."
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-9e1a7d7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261204105418-9e1a7d7",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "With text selected on desktop, press Alt+Z (Option+Z on macOS) for grouped cloze. Change the shortcut under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Keymap"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Editor"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Element"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Grouped cloze"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-388b715",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261204105418-388b715",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The slash menu creates question-and-answer, multi-line, typed-answer, single-choice, and multiple-choice cards with the defaults. In a nonempty paragraph, confirm the split with Enter. For choice cards, the first option is marked correct. In an empty paragraph, type over the selected question placeholder; if the question already exists and the answer is empty, type over the selected answer placeholder. Use Adjust in the notification to open this card source. Undo removes the new source and rolls back untouched placeholders or the split. If you have edited the text, Undo keeps your text and only removes the new source."
+				}
+			]
+		},
+		{
+			"ID": "20261128142554-mjvablk",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142554-mjvablk",
+				"updated": "20261204121414"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Card creation on mobile"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128140431-d5200lc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-d5200lc",
+				"updated": "20261128142554"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In the mobile toolbar settings, enable "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Card Creation"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "No text selected"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". The button opens the card type menu for the editable block at the caret in an ordinary notebook. It is unavailable in encrypted notebooks."
+				}
+			]
+		},
+		{
+			"ID": "20261128142554-vtb34uk",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142554-vtb34uk",
+				"updated": "20261205153300"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Review display Press Tab on a computer to focus review controls and see their tooltips. The tooltips and menus show available keyboard shortcuts. Press R to read the current side aloud or Z to move the card to the end of this session's queue."
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20260918120000-fcouten",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260918120000-fcouten",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "During review, open the workspace Outline to see the source document’s headings. On desktop, use the Outline shortcut (Alt+2 on Windows or Control+2 on macOS by default). In the review dialog and on mobile, you can also open it from More. Visible headings scroll within the card; other headings open the source. Headings that are not shown or are still masked appear as numbered placeholders. After review, the Outline returns to its normal view. This entry is unavailable in windows without a workspace Outline panel."
+				}
+			]
+		},
+		{
+			"ID": "20261128173559-1o8q41x",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128173559-1o8q41x",
+				"updated": "20261204003143"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use the left arrow at the bottom to undo ratings from this session, starting with the most recent. The arrow is disabled when there is no rating to undo. Double-click a regular image to enlarge it. Flags are named by color by default. Clear a custom flag name to restore its color name. Use the tag dialog during review to create tags. Confirm to assign the selected tags to the current card."
+				}
+			]
+		},
+		{
+			"ID": "20261128173559-df5inet",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128173559-df5inet",
+				"updated": "20261128173559"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Reinforcement practice can include suspended, buried or paused cards when starting from one deck, several decks or card management. In the review menu, hover over an information icon on desktop or tap it on mobile to see what that action does."
+				}
+			]
+		},
+		{
+			"ID": "20261128173559-xuit9cg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128173559-xuit9cg",
+				"updated": "20261205223321"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use the toolbar to set a flag, change card tags, or mark the card for later editing. The top right offers editing, read-aloud and more actions. On desktop, Open is beside the full-screen button. At the bottom right, the arrow beside the scheduling menu moves the card to the end of this session without changing its due date. The scheduling menu lets you skip the card for this session, set a due date, or reset its schedule. Under More at the top right, you can bury, suspend, reset, or remove cards from the same source, including cards in other decks. Before confirming, check how many cards will be changed and how many will be skipped because of unresolved conflicts. To remove the source itself, choose Remove card source and check the affected cards and their review counts before confirming. Removing this source takes all cards it generated out of review. Restoring the source preserves their review history and schedule. The session shows a notice when it buries sibling cards. During review, press E to edit after revealing all answers, or T to mark the card for later editing. In the editor or note dialog, press Ctrl+Enter (Cmd+Enter on macOS) to save and return to review. Outside the editing field, Esc closes the active editor before the review. When a leech is detected, the notice identifies the card just rated and offers Edit later and Suspend or Resume. Resuming keeps its grade and schedule. At the end of the session, Pending edits shows how many cards are waiting for editing."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " In "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Pending edits"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Open in editor"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " beside the card. On mobile, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Open in editor"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the card row. Reopen the list to resume with the same filters and scroll position. Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Done editing"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to clear the pending flag. On desktop, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Open in New Tab"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the Pending edits dialog title bar to keep the list and its scroll position while you work in the editor."
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-3jasaaz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-3jasaaz",
+				"updated": "20261201111234"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "During image review, choose “Uncover other areas” to uncover other groups. The current group stays covered until you reveal it. Use the zoom controls or hold Ctrl (Command on Mac) while scrolling to zoom in place, then drag to pan. On desktop, click the fitted image to enter full screen and press Esc to exit and reset manual zoom. A thin outline marks the area you just revealed. Use Space to reveal and the number keys to rate. Auto-focus remembers your last choice on this device."
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-08417np",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-08417np",
+				"updated": "20261128142554"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use the review toolbar to switch between a dialog, tab, and split. The desktop app can also move the current review to a separate window."
+				}
+			]
+		},
+		{
+			"ID": "20261128142554-7btd5hr",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142554-7btd5hr",
+				"updated": "20261209170516"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Management and scope"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128173559-l4z0cev",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128173559-l4z0cev",
+				"updated": "20261128173559"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Open the block menu to review or manage cards in the selected block and its descendants. A heading includes its section. On desktop, press Alt+F (⌥F on macOS) to start spaced review for the focused block and its descendants. In the regular document view, the shortcut reviews the whole document. Card management also has shortcuts for common review states."
+				}
+			]
+		},
+		{
+			"ID": "20261128173559-tax16qj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128173559-tax16qj",
+				"updated": "20261128173559"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In a wide desktop window, click a card title to view its source block on the right. Use Suspend or Resume reviewing at the bottom of the source preview to change the card’s review status. Use the row’s preview button to open the card preview."
+				}
+			]
+		},
+		{
+			"ID": "20261128165216-eusuehc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128165216-eusuehc",
+				"updated": "20261207170327"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The main menu’s Flashcards section contains workspace-wide card management, decks, scheduling presets, statistics, and Anki package import. "
+				},
+				{
+					"Type": "NodeText",
+					"Data": "From the main menu, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Flashcards"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Review preferred deck"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to open the preferred deck. The default desktop shortcut Alt+0 and the Flashcards item in the Ctrl+Tab list do the same. If the deck is unset or unavailable, review all cards. Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Resume last review"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to resume an unfinished review. On mobile, tap the flashcard button in the bottom bar to resume an unfinished review. If there is no unfinished review, the button opens the preferred deck or reviews all cards."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " On desktop, right-click the flashcard icon on the toolbar to review all cards, choose decks, or open cards marked Edit later. Use Preferred deck in the same menu to choose the deck started by a left-click. A left-click opens the deck picker when no preferred deck is available. To resume an interrupted review, choose Resume last review in the deck picker, toolbar menu, or card management. The workspace restores the previous queue and progress and checks whether each card is still available. Open in New Tab keeps card management or statistics open while you switch documents. In card management, the Open in New Tab icon is at the top right. Use Invalid on the toolbar to check for invalid flashcards and Conflict to review conflicts. On narrow screens, choose Detect invalid flashcards or Conflict under More. In card management, cards in closed notebooks may appear to have missing sources. Before removing a card, use Detect invalid flashcards. It lists closed notebooks separately and allows deletion only for confirmed missing sources. Use the settings buttons beside the Flags and Tags headings to rename flags or create, rename, move, and delete flashcard tags. The deletion prompt shows how many cards and card sources will lose the tag. Move or delete any child tags and update the filters of any dynamic decks listed before deleting. To review the entire workspace, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Flashcard"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Review all cards"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the main menu or search for the same command in the Command Palette. You can assign a shortcut under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Keymap"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". The shortcut has no default binding."
+				}
+			]
+		},
+		{
+			"ID": "20261208100000-c5d2b35",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261208100000-c5d2b35",
+				"updated": "20261208100000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Open the main menu and select "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Flashcard"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Manage flashcards"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or search for the command in the Command Palette. Assign a shortcut under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Keymap"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "General"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Manage flashcards"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". The shortcut is unassigned by default. In card management, use the settings button beside "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Deck"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to open the deck manager."
+				}
+			]
+		},
+		{
+			"ID": "20261205120156-67tmk5m",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205120156-67tmk5m",
+				"updated": "20261205120156"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On mobile, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Flashcards"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "- "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Choose deck"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the main menu to review one deck or combine several. In a notebook menu, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Custom review"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " selects the review mode. For block review, clear "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Include child blocks"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to limit the scope. When spaced review has no due cards but reinforcement is available, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Reinforce this scope"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " keeps the same scope and review surface."
+				}
+			]
+		},
+		{
+			"ID": "20261130171500-5a049de",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261130171500-5a049de",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In card management, switch between table and card views. Use Show answers to display or hide summaries for cards with a separate answer. Use search or filter by deck, tag, flag, and review state. Expand the tag tree to see subtags. Scroll down to load more cards. In the wide desktop table, drag column headings to reorder them and drag a column edge to resize it. Row actions stay within view as you scroll horizontally. On desktop, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Open in New Tab"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to keep card management in a workspace tab."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " The Leeches filter uses the same rule as flashcard statistics. A card qualifies when its lapse count reaches the threshold in its current scheduling preset, even if no Leech tag is attached."
+				}
+			]
+		},
+		{
+			"ID": "20261130171500-5874e9e",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261130171500-5874e9e",
+				"updated": "20261130171500"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In flashcard statistics, choose active cards, a deck, or the full review history including deleted cards. The added cards chart uses the date each card was created. The date range filters the review calendar and retention. Learning trends and the forecast have their own time controls."
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-vjsb38a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-vjsb38a",
+				"updated": "20261128142554"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Deck counts show the number of cards in each deck. Status, flag, and tag counts reflect the loaded results. The ≥ sign indicates that more results are available. The list shows the prompt and answer in one column. Open card details to see the parent block. Compact mode arranges status and flag filters in columns on desktop, with the count below each option. On a narrow screen, tap a filter heading to expand it and collapse the previous group. Turn off grouping by source to sort by review data or creation time. The first time you select creation time, the newest cards appear first. The list remembers the sort field and direction when you reopen it. Deleted cards are hidden by default; use Generation status to view them. On mobile, open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Navigation"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Flashcard"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to choose a flashcard action. In the management sheet, scroll the list to load more cards or drag the handle down to close the sheet."
+				}
+			]
+		},
+		{
+			"ID": "20261128165216-vyhj3h5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128165216-vyhj3h5",
+				"updated": "20261209170516"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The management view remembers its filters for each entry point. When no deck is selected, use Save on the toolbar to name the current filters and reuse them as a deck. In card management and dynamic decks, tags can match any, all, or none of the selected tags. Match none keeps cards that have none of the selected tags, including untagged cards. To remove a card source, click the flashcard badge beside its source block and choose “Remove card source.” Before confirming, check the affected cards and their review counts in the confirmation. For a block or inline cloze flashcard based on a single marked paragraph or heading, choose “Change review mode” from the block’s flashcard badge or the source row’s More menu. You can reveal all marks together or review each one separately. The confirmation shows how many cards will be kept or restored, created, and retired. Source tags and presets stay in place. New questions start as new cards. Switching back restores the schedule and history of matching cards. To view the current mode for an existing block flashcard, choose “Advanced” from the card creation menu or the source block’s flashcard badge, or edit its source in the management view. For marked paragraphs and headings, you can also change how marks are reviewed there."
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-ywfqg4i",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-ywfqg4i",
+				"updated": "20261128165216"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Manage cards in this document"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " from the document’s flashcard menu. Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Include blocks in child documents"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the management toolbar to widen the range. The document settings stay available. The document menu also offers review and statistics for the entire document tree. The notebook menu offers review, review mode, management, statistics, and settings for the notebook."
+				}
+			]
+		},
+		{
+			"ID": "20261128165216-oqprs3i",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128165216-oqprs3i",
+				"updated": "20261203112606"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Selection and batch actions"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128165216-5lf4q4q",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128165216-5lf4q4q",
+				"updated": "20261203111349"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Select the loaded cards first. If there are more results, use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Select all matching cards"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to select cards across pages. Changing filters or sorting clears the selection. Choose an action under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Manage"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". In the desktop list, right-click a selected card to open the batch menu if several cards are selected. Right-click an unselected card to select it and open its menu. The batch actions skip cards with known conflicts. Check the affected count before resetting or removing cards. Hold "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and click another loaded card to select the range between the two cards."
+				}
+			]
+		},
+		{
+			"ID": "20261206150000-acab6c7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206150000-acab6c7",
+				"updated": "20261206150000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "From the block menu, manage the block and its descendants and clear "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Include child blocks"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to narrow the scope. The selected-blocks menu manages or removes cards from the selected blocks. Removal asks for confirmation. Choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "View in card management"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " from a flashcard badge to see one source, or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "View all in card management"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to see the sources represented by that badge."
+				}
+			]
+		},
+		{
+			"ID": "20261206150000-77dc7d1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206150000-77dc7d1",
+				"updated": "20261206150000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The list displays effective study priority. Turn off "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Group by source"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to sort by priority. Card details show the effective scheduling preset and inherited tags. Open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the details to apply a card action. Remove filters one at a time at the top, or use the status shortcuts for cards due today and cards reviewed today."
+				}
+			]
+		},
+		{
+			"ID": "20261206150000-7dc02cd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206150000-7dc02cd",
+				"updated": "20261206150000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "During review, press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "U"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to set the due time and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to confirm. Press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "B"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to view the current card in management, or open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "View this review queue in management"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to see the session’s cards. For spaced review, the list captures the queue order when the management view opens. Choose the review queue order again and turn off grouping to restore that order. With the default order in a new spaced review, cards of the same priority appear with learning and relearning cards first, then due review cards and new cards. If the answer was still hidden, the management view opens with answers hidden. For a card made from a document block, press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "E"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to edit the original in place."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-aoy16s7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-aoy16s7",
+				"updated": "20261203112606"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " during review. Choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Bury"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to set this card aside for today. It becomes eligible for spaced review tomorrow. To choose when it returns, select "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Suspend"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Only this card is paused. The note, other cards, and past reviews are preserved."
+				}
+			]
+		},
+		{
+			"ID": "20261201173238-iiddyrc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201173238-iiddyrc",
+				"updated": "20261203111349"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If the card is not due yet, find it under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Main Menu"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Flashcard"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Manage flashcards"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Select only that card, open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Manage"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Review state"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", then choose the suspend action."
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-nc5mjmg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201172039-nc5mjmg",
+				"updated": "20261203111349"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To resume the card, filter by "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Suspended cards"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in card management, select just that card, and choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Manage"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Review state"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Resume reviewing"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". It will disappear from the suspended list."
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-ag7298d",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201172039-ag7298d",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Suspend cards from this source"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " affects every card generated by that source, including cards outside the list. Check the count before confirming. Choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Edit later"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to flag a card for revision and keep any existing comments."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-62yhzuv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-62yhzuv",
+				"updated": "20261204114824"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Remove flashcard removes the selected cards from the entire library. Their source, other cards from that source, and review history are kept. Check the number of selected cards before confirming removal or reset. During review, open More to see the current card’s history or remove it and continue reviewing. In the document tree or the document title menu, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Flashcard"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Remove flashcard"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to confirm removal from the selected documents. Select child documents separately to include their cards. The confirmation shows how many cards will be removed and how many will be skipped due to unresolved conflicts."
+				}
+			]
+		},
+		{
+			"ID": "20261128165216-wk45y9z",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128165216-wk45y9z",
+				"updated": "20261128165216"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Display settings and conflict comparison"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128165216-eebatlj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128165216-eebatlj",
+				"updated": "20261128165216"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The display-mode setting controls how the next review opens; it does not move an active session to another window or tab. Conflict comparisons highlight differences in recognized fields only. A missing field is distinct from an empty value or zero. Expand JSON to inspect the complete version; no highlighting does not mean the versions are identical."
+				}
+			]
+		},
+		{
+			"ID": "20261128165216-n5diofb",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128165216-n5diofb",
+				"updated": "20261128165216"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Preview before saving"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128165216-eshngav",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128165216-eshngav",
+				"updated": "20261128165216"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Draft preview in the advanced card editor shows static cards without saving them or changing scheduling or history. Plugins, dynamic distractors, and new inline cloze marks not yet saved in the text are not supported; the button explains this limitation. Draft preview omits surrounding context and uses a read-only snapshot of open, unencrypted source notebooks."
+				}
+			]
+		},
+		{
+			"ID": "20261128165216-x97dv1y",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128165216-x97dv1y",
+				"updated": "20261128165216"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Step order and template reference"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128165216-k4fty15",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128165216-k4fty15",
+				"updated": "20261128165216"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For ordered cards, choose Reorder steps from the card menu in management, read the step contents, move them up or down, then save. Expand a step to see its complete text. Cancel discards the unsaved order. Card identities, scheduling and history are preserved. Unidentifiable contents cannot be reordered. If the source or text changes, reload before saving; reload discards unsaved ordering. View template in the card menu shows the template name, answer mode, template and source enablement, declared types and namespace, and complete saved configuration. This is read-only: no template, script or style is executed. Declarations do not verify the author or whether a plugin is available."
 				}
 			]
 		}

@@ -6,7 +6,7 @@
 		"id": "20261122113000-grd1b2k",
 		"title": "Игнорирование индексации",
 		"type": "doc",
-		"updated": "20261122113000"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-p4wfl58",
-				"updated": "20261122113000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -29,12 +29,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-jeyvxay",
-				"updated": "20261122113000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Игнорирование индексации означает исключение данных документа из базы данных, что делает их недоступными для поиска и уменьшает размер базы."
+					"Data": "Документы, которые вы хотите оставить в блокноте, но не планируете искать, можно исключить из индекса. Если нужно лишь скрыть отдельные результаты поиска, см. «"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-0jdn249",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Игнорирование поиска"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "»."
 				}
 			]
 		},
@@ -44,7 +55,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-m1v8jab",
-				"updated": "20261122113000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -82,7 +93,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20261122113000-y350zvm",
-				"updated": "20261122113000"
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
@@ -94,7 +105,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "20261122113000-tymtpbe/20261122113000-u3pmciy.sy\n20210808180117-6v0mkxr/**/*\n"
+					"Data": "20261122113000-tymtpbe/20261122113000-u3pmciy.sy\n20261122113000-tymtpbe/**/*\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -192,12 +203,48 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-3feqxw4",
-				"updated": "20261122113000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "После изменения и сохранения файла конфигурации необходимо вручную перестроить индекс."
+					"Data": "Сохраните файл и выберите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Приложение"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Обслуживание"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Перестроить индекс"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Чтобы документ снова находился при поиске, удалите соответствующее правило, сохраните файл и перестройте индекс ещё раз."
 				}
 			]
 		}

@@ -6,7 +6,7 @@
 		"id": "20201210103036-1x3vm8t",
 		"title": "文档块和标题块的转换",
 		"type": "doc",
-		"updated": "20260924013047"
+		"updated": "20261128144007"
 	},
 	"Children": [
 		{
@@ -14,16 +14,13 @@
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20210104090801-7whehbb"
+				"id": "20210104090801-7whehbb",
+				"updated": "20261128144007"
 			},
 			"Children": [
 				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
 					"Type": "NodeText",
-					"Data": "文档块和标题块的对应关系"
+					"Data": "按整理目标选择转换"
 				}
 			]
 		},
@@ -32,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104090801-1dpx3hw",
-				"updated": "20210302223315"
+				"updated": "20261128144007"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "标题块和文档块具有天然的对应关系，因为："
+					"Data": "需要把一篇笔记并入长文，或把其中一节独立保存时，可以转换文档、标题或列表项。下面的拖拽流程适用于桌面端；落点会影响标题层级，先确认目标位置。"
 				}
 			]
 		},
@@ -52,7 +49,8 @@
 				"Num": -1
 			},
 			"Properties": {
-				"id": "20210104090801-ixsk5op"
+				"id": "20210104090801-ixsk5op",
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -67,19 +65,21 @@
 						"Num": -1
 					},
 					"Properties": {
-						"id": "20210104090801-54u65x0"
+						"id": "20210104090801-54u65x0",
+						"updated": "20261128144607"
 					},
 					"Children": [
 						{
 							"ID": "20210302223313-sdi6o2t",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20210302223313-sdi6o2t"
+								"id": "20210302223313-sdi6o2t",
+								"updated": "20261128144007"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "每一个文档块都有一个名称"
+									"Data": "文档转标题：把整篇文档并入另一篇文档"
 								}
 							]
 						}
@@ -97,19 +97,21 @@
 						"Num": -1
 					},
 					"Properties": {
-						"id": "20210104090801-5lx1ywu"
+						"id": "20210104090801-5lx1ywu",
+						"updated": "20261128144607"
 					},
 					"Children": [
 						{
 							"ID": "20210302223313-bsreel3",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20210302223313-bsreel3"
+								"id": "20210302223313-bsreel3",
+								"updated": "20261128144007"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "每一个标题块也都有一个名称"
+									"Data": "标题或列表项转文档：把内容拆成独立文档"
 								}
 							]
 						}

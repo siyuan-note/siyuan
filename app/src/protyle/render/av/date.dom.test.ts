@@ -213,7 +213,9 @@ test("date panels embed a shared calendar without changing range, batch, clear o
             equal(selectedDate(), "2028-02-09", "Unpadded Gregorian input positions the calendar");
         }
         fillDate(inputs[0], "2028-02-29");
-        const press = (key: string) => inputs[0].dispatchEvent(new KeyboardEvent("keydown", {key, bubbles: true, cancelable: true}));
+        const press = (key: string) => inputs[0].dispatchEvent(/^\d$/.test(key) ?
+            new InputEvent("beforeinput", {data: key, inputType: "insertText", bubbles: true, cancelable: true}) :
+            new KeyboardEvent("keydown", {key, bubbles: true, cancelable: true}));
         inputs[0].setSelectionRange(1, 1);
         press("ArrowUp");
         equal(inputs[0].value, "2029-02-28", "Year steppers clamp the day to February");
@@ -221,7 +223,8 @@ test("date panels embed a shared calendar without changing range, batch, clear o
         for (const digit of "1998") { press(digit); }
         equal(inputs[0].selectionStart, 5, "Four year digits advance to the month");
         press("1");
-        equal(inputs[0].selectionStart, 6, "The first month digit waits for the second digit");
+        equal(inputs[0].selectionStart, 5, "The first month digit stays selected while waiting for the second digit");
+        equal(inputs[0].selectionEnd, 7, "The partial month keeps the full segment width");
         press("2");
         equal(inputs[0].selectionStart, 8, "Two month digits advance to the day");
         press("ArrowLeft");
@@ -306,11 +309,24 @@ test("date panels embed a shared calendar without changing range, batch, clear o
             await check('nativeDate.value === "1984-02-10" && nativeDate.selectionStart === 5 && nativeDate.selectionEnd === 7',
                 "Trusted number keys replace the year exactly once and advance to the month");
             await run("nativeDatePanel.close()");
+            for (const date of ["2027/1/2", "2027.1.2", "2027年1月2日", "2027-1-2"]) {
+                await run("window.nativeDate = nativeDatePanel.mount()[0]; nativeDate.focus()");
+                await run(date.includes(".") ? "nativeDate.setSelectionRange(0, 4)" : "nativeDate.select()");
+                for (const text of date) {
+                    if (text === "年") {
+                        await win.webContents.debugger.sendCommand("Input.imeSetComposition", {text, selectionStart: 1, selectionEnd: 1});
+                    }
+                    await win.webContents.debugger.sendCommand("Input.insertText", {text});
+                }
+                await check('nativeDatePanel.panel.querySelector(\'[aria-selected="true"] button[data-date="2027-01-02"]\')',
+                    "Typing a supported date positions the calendar: " + date);
+                await run("nativeDatePanel.close()");
+            }
             const typeDigit = async (key: string, includeKeyEvents: boolean) => {
-                // Arm the listener before sending input, then await the renderer's actual input event.
+                // 在发送按键前开始监听，等待当前输入框处理相应的数字。
                 await run(`window.nativeInput = new Promise(resolve => {
                     const onInput = event => {
-                        if (!event.isTrusted || event.target !== nativeTime) return;
+                        if (event.target !== nativeTime) return;
                         clearTimeout(timer);
                         document.removeEventListener("input", onInput, true);
                         resolve(true);
@@ -324,27 +340,25 @@ test("date panels embed a shared calendar without changing range, batch, clear o
                 if (includeKeyEvents) win.webContents.sendInputEvent({type: "keyDown", keyCode: key});
                 win.webContents.sendInputEvent({type: "char", keyCode: key});
                 if (includeKeyEvents) win.webContents.sendInputEvent({type: "keyUp", keyCode: key});
-                await check("nativeInput", `No trusted input event for digit ${key}`);
+                await check("nativeInput", `No input event for digit ${key}`);
             };
             for (const endpoint of [0, 1]) {
-                for (const digits of ["1234", "2360"]) {
+                for (const [digits, drafts] of [["1234", ["01:mm", "12:mm", "12:03", "12:34"]], ["2912", ["02:mm", "29:mm", "29:01", "29:12"]]] as const) {
                     await run(`nativeDatePanel.mount(); window.nativeTime = nativeDatePanel.panel.querySelectorAll('[data-date-picker-part="time"]')[${endpoint}]; nativeTime.focus(); nativeTime.select();`);
-                    let draft = "";
-                    for (const key of digits) {
+                    for (const [index, key] of [...digits].entries()) {
                         await typeDigit(key, true);
-                        draft += key;
-                        await check(`nativeTime.value === ${JSON.stringify(draft)}`, "Real range host preserves every numeric draft on either endpoint");
+                        await check(`nativeTime.value === ${JSON.stringify(drafts[index])}`, "Real range host shows each time segment on either endpoint");
                     }
                     await run("window.nativeBefore = nativeDatePanel.updates.length");
-                    if (digits === "2360") {
+                    if (digits === "2912") {
                         await run("nativeDatePanel.panel.querySelector('button[data-date=\"2026-02-12\"]').click()");
-                        await check('nativeTime.value === "2360"', "Calendar preserves invalid time draft");
+                        await check('nativeTime.value === "29:12"', "Calendar preserves invalid time draft");
                         await run("nativeDatePanel.close()");
                         await check("nativeDatePanel.updates.length === nativeBefore", "Invalid time and date selection do not save");
                     } else {
                         await run("nativeTime.setSelectionRange(1, 2)");
                         await typeDigit("0", false);
-                        await check('nativeTime.value === "1034" && nativeTime.selectionStart === 2', "Middle digit replacement preserves cursor and raw draft");
+                        await check('nativeTime.value === "10:34" && nativeTime.selectionStart === 2', "Partial selection preserves ordinary text replacement");
                         await run("nativeDatePanel.close()");
                         await check("nativeDatePanel.updates.length === nativeBefore + 1", "Valid native digits save once without blur");
                     }

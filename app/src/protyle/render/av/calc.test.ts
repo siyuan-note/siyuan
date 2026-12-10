@@ -3,6 +3,42 @@ import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
 import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {loadModule} from "../../../testSupport/loadModule";
+import * as escape from "../../../util/escape";
+import * as capabilities from "./capabilities";
+
+const resultDependencies: Record<string, unknown> = {
+    "../../../util/escape": escape,
+    "./capabilities": capabilities,
+    "./attributeValue": {getAVTemplateHTML: (content: string) => content},
+};
+const {getCalcValue} = loadModule<typeof import("./calc")>("src/protyle/render/av/calc.ts", {
+    require: (id: string) => resultDependencies[id] ?? {},
+    window: {siyuan: {languages: {
+        calcResultAverage: "Average", calcResultRange: "Range", calcResultTemplate: "Template",
+    }}},
+});
+
+test("built-in calculation results render numbers and dates as plain text", () => {
+    const formattedContent = "<b>12</b> & units";
+    const number = {content: 12, isNotEmpty: true, formattedContent};
+    const date = {isNotEmpty: true, formattedContent};
+    assert.equal(getCalcValue({type: "number", calc: {operator: "Average", result: {type: "number", number}}} as IAVColumn),
+        "<span>&lt;b&gt;12&lt;/b&gt; &amp; units</span><small>Average</small>");
+    assert.equal(getCalcValue({type: "date", calc: {operator: "Range", result: {type: "date", date}}} as IAVColumn),
+        "<span>&lt;b&gt;12&lt;/b&gt; &amp; units</span><small>Range</small>");
+    assert.equal(getCalcValue({type: "number", calc: {operator: "Average"}} as IAVColumn), "");
+});
+
+test("calculation templates render numeric results as text and delegate text results to template rendering", () => {
+    const numeric: IAVCellValue = {type: "number", number: {content: 12, isNotEmpty: true, formattedContent: "<b>12</b>"}};
+    const formatted: IAVCellValue = {type: "number", number: {content: 12, isNotEmpty: true, formattedContent: "$12.00"}};
+    const text: IAVCellValue = {type: "text", text: {content: "<b>12</b>"}};
+    const render = (result: IAVCellValue) => getCalcValue({type: "number", calc: {operator: "Template", result}} as IAVColumn);
+    assert.equal(render(numeric), "<span>&lt;b&gt;12&lt;/b&gt;</span><small>Template</small>");
+    assert.equal(render(formatted), "<span>$12.00</span><small>Template</small>");
+    assert.equal(render(text), "<span><b>12</b></span><small>Template</small>");
+});
 
 test("calculation templates delegate confirmation and await the transaction before reporting success", async () => {
     const items: Array<{label: string; click: () => void}> = [];

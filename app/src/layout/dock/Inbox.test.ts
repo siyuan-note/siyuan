@@ -4,7 +4,8 @@ import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {runInNewContext} from "node:vm";
 import * as ts from "typescript";
-import {escapeMarkdownPlainText} from "../../util/escape";
+import {escapeHtmlTextAndAttr, escapeMarkdownPlainText} from "../../util/escape";
+import {isExternalURLAllowed} from "../../util/hostCapabilities";
 import {documentCreateRequest} from "../../util/documentCreate";
 
 const loadInbox = (responses: {code: number; data?: Record<string, string>}[]) => {
@@ -17,7 +18,7 @@ const loadInbox = (responses: {code: number; data?: Record<string, string>}[]) =
     }).outputText;
     runInNewContext(source, {
         exports,
-        window: {siyuan: {languages: {emptyContent: "Empty"}}},
+        window: {siyuan: {languages: {emptyContent: "Empty"}}, DOMPurify: {sanitize: () => "<p>clean body</p>"}},
         require: (name: string) => {
             if (name.endsWith("/Model")) { return {Model: class {}}; }
             if (name.endsWith("/fetch")) {
@@ -26,18 +27,36 @@ const loadInbox = (responses: {code: number; data?: Record<string, string>}[]) =
                     return responses.shift();
                 }};
             }
+            if (name.endsWith("/hostCapabilities")) { return {isExternalURLAllowed, sanitizeKernelHTML: (value: string) => value}; }
             if (name.endsWith("/message")) { return {showMessage: (message: string) => messages.push(message)}; }
-            if (name.endsWith("/escape")) { return {escapeMarkdownPlainText}; }
+            if (name.endsWith("/escape")) { return {escapeMarkdownPlainText, escapeHtmlTextAndAttr}; }
             return {};
         },
     });
     const inbox = Object.create(exports.Inbox.prototype) as {
+        genDetail(data: Partial<IInbox>): string;
+        genItemHTML(data: Partial<IInbox>): string;
+        selectIds: string[];
         insertToCurrentDoc(ids: string[], rootID: string): Promise<void>;
         remove(ids: string[]): void;
     };
     inbox.remove = (ids: string[]) => removed.push(Array.from(ids));
     return {inbox, calls, removed, messages};
 };
+
+test("inbox renders clip metadata as text and sanitizes rich content with a local kernel", () => {
+    const {inbox} = loadInbox([]);
+    inbox.selectIds = [];
+    const entry = {shorthandTitle: 'A <B> & "C"', shorthandDesc: "D <E>", shorthandURL: "file:///example", shorthandContent: "<p>raw body</p>"};
+    const list = inbox.genItemHTML(entry);
+    assert.ok(list.includes("A &lt;B&gt; &amp; &quot;C&quot;"));
+    assert.ok(list.includes("D &lt;E&gt;"));
+    const detail = inbox.genDetail(entry);
+    assert.ok(detail.includes("A &lt;B&gt;"));
+    assert.ok(detail.includes("<p>clean body</p>"));
+    assert.ok(!detail.includes("raw body") && !detail.includes("file:///example"));
+    assert.ok(inbox.genDetail({...entry, shorthandURL: "https://example.org/?a=1&b=2"}).includes('href="https://example.org/?a=1&amp;b=2"'));
+});
 
 test("inbox insertion removes only entries successfully appended to the current document", async () => {
     const {inbox, calls, removed} = loadInbox([

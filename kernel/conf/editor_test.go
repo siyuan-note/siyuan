@@ -68,10 +68,11 @@ func TestEditorEmbedBreadcrumbParentPathDefaults(t *testing.T) {
 	}
 }
 
-func TestNewEditorEnablesBlockRefCheck(t *testing.T) {
-	editor := NewEditor()
-	if nil == editor.CheckBlockRef || !*editor.CheckBlockRef {
-		t.Fatalf("block reference checks should be enabled by default: %#v", editor.CheckBlockRef)
+func TestNewEditorDisablesBlockRefCheck(t *testing.T) {
+	for _, editor := range []*Editor{NewEditor(), NormalizeEditor(nil), NormalizeEditor(&Editor{})} {
+		if editor.CheckBlockRef == nil || *editor.CheckBlockRef {
+			t.Fatal("block reference checks should be disabled by default")
+		}
 	}
 }
 
@@ -141,6 +142,22 @@ func TestNormalizeAssetOpen(t *testing.T) {
 	}
 	if assetOpen.ShiftClick != AssetOpenActionApp {
 		t.Fatalf("expected app fallback, got %q", assetOpen.ShiftClick)
+	}
+}
+
+func TestNormalizeLocalFileOpenConfirmation(t *testing.T) {
+	if got := NewEditor().LocalFileOpenConfirmation; got != "all" {
+		t.Fatalf("new editor confirmation mode = %q", got)
+	}
+	for _, tc := range []struct{ input, want string }{
+		{"", "all"},
+		{"all", "all"},
+		{"invalid", "all"},
+		{"risky-or-unknown", "risky-or-unknown"},
+	} {
+		if got := NormalizeEditor(&Editor{LocalFileOpenConfirmation: tc.input}).LocalFileOpenConfirmation; got != tc.want {
+			t.Errorf("confirmation mode for %q = %q, want %q", tc.input, got, tc.want)
+		}
 	}
 }
 

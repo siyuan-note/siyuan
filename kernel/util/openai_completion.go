@@ -88,6 +88,7 @@ func IsOpenAIResponsesProtocol(protocol string) bool {
 // OpenAICompletionStream 将各生成协议的流式输出统一为 Chat 增量，
 // 让现有上层渲染、重试和工具执行逻辑保持一致。
 type OpenAICompletionStream struct {
+	managed           OpenAICompletionReceiver
 	gemini            *geminiInteractionsStream
 	anthropic         *anthropicStream
 	chat              *openai.ChatCompletionStream
@@ -101,8 +102,23 @@ type OpenAICompletionStream struct {
 	chatGPT           bool
 }
 
+type OpenAICompletionReceiver interface {
+	Recv() (openai.ChatCompletionStreamResponse, error)
+	Close()
+}
+
 func CreateOpenAICompletionStream(ctx context.Context, client *AIClient, protocol string,
 	request openai.ChatCompletionRequest, responseInput []any) (*OpenAICompletionStream, error) {
+	if !aiCompletionAllowed(client, protocol, request.Model) {
+		return nil, ErrAIModelPolicy
+	}
+	if client.IsManaged() {
+		stream, err := client.managed(ctx, request)
+		if err != nil {
+			return nil, err
+		}
+		return &OpenAICompletionStream{managed: stream}, nil
+	}
 	if IsGeminiInteractionsProtocol(protocol) {
 		return createGeminiInteractionsStream(ctx, client, request)
 	}
@@ -141,10 +157,13 @@ func CreateOpenAICompletionStream(ctx context.Context, client *AIClient, protoco
 
 func CreateOpenAICompletion(ctx context.Context, client *AIClient, protocol string,
 	request openai.ChatCompletionRequest, responseInput []any) (openai.ChatCompletionResponse, error) {
+	if !aiCompletionAllowed(client, protocol, request.Model) {
+		return openai.ChatCompletionResponse{}, ErrAIModelPolicy
+	}
 	if IsGeminiInteractionsProtocol(protocol) {
 		return createGeminiInteractionCompletion(ctx, client, request)
 	}
-	if client.ChatGPT {
+	if client.ChatGPT || client.IsManaged() {
 		stream, err := CreateOpenAICompletionStream(ctx, client, protocol, request, responseInput)
 		if err != nil {
 			return openai.ChatCompletionResponse{}, err
@@ -152,6 +171,10 @@ func CreateOpenAICompletion(ctx context.Context, client *AIClient, protocol stri
 		defer stream.Close()
 		var completed openai.ChatCompletionResponse
 		var text strings.Builder
+		finishReason := openai.FinishReasonStop
+		if client.IsManaged() {
+			finishReason = ""
+		}
 		for {
 			chunk, recvErr := stream.Recv()
 			if errors.Is(recvErr, io.EOF) {
@@ -166,9 +189,15 @@ func CreateOpenAICompletion(ctx context.Context, client *AIClient, protocol stri
 			}
 			for _, choice := range chunk.Choices {
 				text.WriteString(choice.Delta.Content)
+				if client.IsManaged() && choice.FinishReason != "" {
+					finishReason = choice.FinishReason
+				}
 			}
 		}
-		completed.Choices = []openai.ChatCompletionChoice{{Message: openai.ChatCompletionMessage{Role: "assistant", Content: text.String()}, FinishReason: openai.FinishReasonStop}}
+		if finishReason == "" {
+			return completed, errors.New("managed AI response has no completed output")
+		}
+		completed.Choices = []openai.ChatCompletionChoice{{Message: openai.ChatCompletionMessage{Role: "assistant", Content: text.String()}, FinishReason: finishReason}}
 		return completed, nil
 	}
 	if IsAnthropicMessagesProtocol(protocol) {
@@ -222,6 +251,9 @@ func omitUnsupportedResponseSamplingParameter(request *openai.CreateResponseRequ
 
 func CompactOpenAIResponse(ctx context.Context, client *AIClient, request openai.ChatCompletionRequest,
 	responseInput []any) ([]json.RawMessage, *openai.ResponseUsage, error) {
+	if !aiCompletionAllowed(client, "openai-responses", request.Model) {
+		return nil, nil, ErrAIModelPolicy
+	}
 	responseRequest := openai.CompactResponseRequest{
 		Model:        request.Model,
 		Input:        responseInput,
@@ -555,6 +587,9 @@ func responseUsageToChat(usage *openai.ResponseUsage) openai.Usage {
 }
 
 func (stream *OpenAICompletionStream) Recv() (openai.ChatCompletionStreamResponse, error) {
+	if stream.managed != nil {
+		return stream.managed.Recv()
+	}
 	if stream.gemini != nil {
 		return stream.gemini.recv()
 	}
@@ -858,6 +893,10 @@ func (stream *OpenAICompletionStream) ResponseOutput() []json.RawMessage {
 }
 
 func (stream *OpenAICompletionStream) Close() {
+	if stream.managed != nil {
+		stream.managed.Close()
+		return
+	}
 	if stream.gemini != nil {
 		stream.gemini.body.Close()
 	}

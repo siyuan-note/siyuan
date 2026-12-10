@@ -300,10 +300,14 @@ var importData = contractHandler(apicontract.ImportData, func(c *gin.Context, re
 	if err != nil {
 		return apicontract.Failure[apicontract.Null](-1, "create temp import dir failed")
 	}
-	dataZipPath := filepath.Join(importDir, util.CurrentTimeSecondsStr()+".zip")
-	defer os.RemoveAll(dataZipPath)
+	dataZipFile, err := os.CreateTemp(importDir, "data-*.zip")
+	if err != nil {
+		logging.LogErrorf("create temp file failed: %s", err)
+		return apicontract.Failure[apicontract.Null](-1, "create temp file failed")
+	}
+	dataZipPath := dataZipFile.Name()
+	defer os.Remove(dataZipPath)
 
-	var dataZipFile *os.File
 	var fileReader io.ReadCloser
 	defer func() {
 		if dataZipFile != nil {
@@ -314,11 +318,6 @@ var importData = contractHandler(apicontract.ImportData, func(c *gin.Context, re
 		}
 	}()
 
-	dataZipFile, err = os.Create(dataZipPath)
-	if err != nil {
-		logging.LogErrorf("create temp file failed: %s", err)
-		return apicontract.Failure[apicontract.Null](-1, "create temp file failed")
-	}
 	file := request.File
 	logging.LogInfof("import data [name=%s, size=%d]", file.Filename, file.Size)
 	fileReader, err = file.Open()
@@ -529,4 +528,30 @@ func importedNotebookContracts(boxes []*model.Box) []*apicontract.Notebook {
 		result[i] = notebookContract(box)
 	}
 	return result
+}
+
+func saveImportUpload(c *gin.Context) (form *multipart.Form, writePath string, cleanup func(), err error) {
+	form, err = c.MultipartForm()
+	if err != nil {
+		if c.Request.MultipartForm != nil {
+			_ = c.Request.MultipartForm.RemoveAll()
+		}
+		return
+	}
+	files := form.File["file"]
+	if len(files) == 0 {
+		_ = form.RemoveAll()
+		return form, "", nil, errors.New("no file found")
+	}
+	var cleanupFile func()
+	writePath, cleanupFile, err = saveImportUploadFile(c, files[0])
+	if err != nil {
+		_ = form.RemoveAll()
+		return
+	}
+	cleanup = func() {
+		cleanupFile()
+		_ = form.RemoveAll()
+	}
+	return
 }

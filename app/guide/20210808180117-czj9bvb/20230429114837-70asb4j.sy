@@ -7,7 +7,7 @@
 		"id": "20230429114837-70asb4j",
 		"title": "术语表",
 		"type": "doc",
-		"updated": "20261024163013"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -78,7 +78,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230429114837-ua8g2lw",
-				"updated": "20261024163013"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -576,7 +576,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614111005-6sdm2sp",
-				"updated": "20261024163013"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -590,7 +590,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260614111005-n5e9skj",
-				"updated": "20260614111005"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -602,12 +602,12 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20260614111005-lbdlmqo",
-						"updated": "20260614111005"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "虚拟引用是一种自动发现潜在引用关系的技术，无需用户手动创建即可在文本中标识可能存在关联的内容块。"
+							"Data": "如果笔记中某个词和已有块的命名、别名或引用文字相符，思源可以用虚线标出这个词，提示你还有相关笔记可看。"
 						}
 					]
 				}
@@ -618,48 +618,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614111005-4emt0wz",
-				"updated": "20261024163013"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在思源中，虚拟引用基于内容块的命名、别名和锚文本进行自动探测，在编辑器中以虚线下划线标识。鼠标悬浮可预览对应的内容块，点击可转换为正式的块引用。可在 "
+					"Data": "在桌面端，将鼠标移到虚线上可预览匹配的块；在移动端，点按可打开匹配的块。设置方法见"
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "设置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "编辑器"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "双向链接"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211010211311-ffz0wbu",
+					"TextMarkBlockRefSubtype": "d",
 					"TextMarkTextContent": "虚拟引用"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中开启或关闭。"
+					"Data": "。"
 				}
 			]
 		},
@@ -669,7 +644,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230429114837-a0mufyr",
-				"updated": "20230428204306"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -694,7 +669,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429114837-btaob5b",
-				"updated": "20230428204157"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -708,7 +683,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429114837-zf8859i",
-				"updated": "20230429095144"
+				"updated": "20261128162031"
 			},
 			"Children": [
 				{
@@ -725,6 +700,10 @@
 				{
 					"Type": "NodeText",
 					"Data": "。建议普通用户使用密码短语生成，相同的密码短语可在其他设备上生成相同的密钥，以方便初始化数据同步。"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 这是数据仓库的密钥，不是加密笔记本的主密码；两类恢复材料应分别保管。"
 				}
 			]
 		},
@@ -858,7 +837,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230429114837-j6668qw",
-				"updated": "20261024161440"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -931,7 +910,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429114837-yenli3h",
-				"updated": "20230428210709"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -989,7 +968,7 @@
 			"HeadingLevel": 4,
 			"Properties": {
 				"id": "20230429114837-pelzbsa",
-				"updated": "20230428210715"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -1003,12 +982,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429114837-8uhilc2",
-				"updated": "20230429101129"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "用于加载 PDF。"
+					"Data": "在这里阅读 PDF、做标注，或复制标注引用到笔记中。"
 				}
 			]
 		},
@@ -1018,7 +997,7 @@
 			"HeadingLevel": 4,
 			"Properties": {
 				"id": "20230429114837-k6nnan8",
-				"updated": "20230428210717"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -1032,12 +1011,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429114837-6sa64xq",
-				"updated": "20230429101504"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "将搜索界面在页签中打开，直接这样用户就可以同时使用其他页签，不会被搜索窗口遮挡其他工作。"
+					"Data": "把搜索结果留在一个页签里，切换到文档记笔记，再切回来继续查找。"
 				}
 			]
 		},
@@ -1047,7 +1026,7 @@
 			"HeadingLevel": 4,
 			"Properties": {
 				"id": "20230429114837-ut5gv8h",
-				"updated": "20230429101406"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -1061,12 +1040,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429114837-phug5j8",
-				"updated": "20230429101534"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "将间隔重复界面在页签中打开。"
+					"Data": "在单独的页签里复习闪卡，切换到其他文档时可以保留当前复习进度。"
 				}
 			]
 		},
@@ -1323,7 +1302,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614111026-0vnv22g",
-				"updated": "20260614111026"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -1365,12 +1344,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614111026-4ssawa0",
-				"updated": "20260614111026"
+				"updated": "20261128162031"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在思源中，闪卡是基于内容块的间隔重复复习功能。可将内容块制作为闪卡，系统根据复习表现自动安排下次复习时间。"
+					"Data": "在思源中，可以从内容块制作闪卡，也可使用卡源和模板生成不同题型。系统按每张卡的评分安排下次复习；概念和首次制卡步骤见闪卡章节。"
 				}
 			]
 		},

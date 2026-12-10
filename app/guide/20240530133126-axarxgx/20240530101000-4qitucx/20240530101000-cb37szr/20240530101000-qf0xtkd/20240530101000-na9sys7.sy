@@ -7,7 +7,7 @@
 		"id": "20240530101000-na9sys7",
 		"title": "サードパーティのクラウドストレージへの接続",
 		"type": "doc",
-		"updated": "20261024163013"
+		"updated": "20261128161308"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614133407-oifrpmk",
-				"updated": "20260614133407"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -159,7 +159,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20260614133407-jtjfs76",
-				"updated": "20260614133407"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -296,9 +296,12 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "ネットワーク不要、ローカルディレクトリに直接同期"
+									"Data": "指定したローカルディレクトリを読み書きします。ネットワークマウントには通信が必要です"
 								}
-							]
+							],
+							"Properties": {
+								"updated": "20261128161308"
+							}
 						},
 						{
 							"Type": "NodeTableCell",
@@ -329,12 +332,141 @@
 			]
 		},
 		{
+			"ID": "20260614133407-gprbtgk",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260614133407-gprbtgk",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "tag",
+					"TextMarkTextContent": "注意"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​"
+				}
+			]
+		},
+		{
+			"ID": "20260614133407-99ykt0h",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614133407-99ykt0h",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "データ同期の可用性を確保するため、以下を確認してください："
+				}
+			]
+		},
+		{
+			"ID": "20260614133407-glidlra",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20260614133407-glidlra",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"ID": "20260614133407-vz4eero",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260614133407-vz4eero",
+						"updated": "20260614133407"
+					},
+					"Children": [
+						{
+							"ID": "20260614133407-dfdh5gd",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260614133407-dfdh5gd",
+								"updated": "20260614133407"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "マルチデバイスのシステム時刻を一致させ、誤差は1分以内に抑える"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260614133407-uti060f",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260614133407-uti060f",
+						"updated": "20260614133407"
+					},
+					"Children": [
+						{
+							"ID": "20260614133407-pnjld1p",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260614133407-pnjld1p",
+								"updated": "20260614133407"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "ネットワークが安定している（例：中国本土では中国本土以外のサービスを使用しない）"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260614133407-1vh3o7d",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260614133407-1vh3o7d",
+						"updated": "20260614133407"
+					},
+					"Children": [
+						{
+							"ID": "20260614133407-z8ik055",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260614133407-z8ik055",
+								"updated": "20260614133407"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "CDNを有効にしない"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"ID": "20260614133407-xkmhxuy",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614133407-xkmhxuy",
-				"updated": "20261024163013"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -585,131 +717,41 @@
 			]
 		},
 		{
-			"ID": "20260614133407-gprbtgk",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260614133407-gprbtgk",
-				"updated": "20260614133407"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				}
-			]
-		},
-		{
-			"ID": "20260614133407-99ykt0h",
+			"ID": "20261128161308-sb9q23q",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260614133407-99ykt0h",
-				"updated": "20260614133407"
+				"id": "20261128161308-sb9q23q",
+				"updated": "20261128161308"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "データ同期の可用性を確保するため、以下を確認してください："
+					"Data": "サードパーティストレージへの接続は有料機能です。サービスを選んで接続情報を入力したら、「データ同期」に従って同期の有効化、暗号鍵、複数端末を設定してください。初回の同期後、別の端末で文書とアセットを確認します。"
 				}
 			]
 		},
 		{
-			"ID": "20260614133407-glidlra",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20261128161308-v2bt0lz",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260614133407-glidlra",
-				"updated": "20260614133407"
+				"id": "20261128161308-v2bt0lz",
+				"updated": "20261128161308"
 			},
 			"Children": [
 				{
-					"ID": "20260614133407-vz4eero",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614133407-vz4eero",
-						"updated": "20260614133407"
-					},
-					"Children": [
-						{
-							"ID": "20260614133407-dfdh5gd",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614133407-dfdh5gd",
-								"updated": "20260614133407"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "マルチデバイスのシステム時刻を一致させ、誤差は1分以内に抑える"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "続きの手順： "
 				},
 				{
-					"ID": "20260614133407-uti060f",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614133407-uti060f",
-						"updated": "20260614133407"
-					},
-					"Children": [
-						{
-							"ID": "20260614133407-pnjld1p",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614133407-pnjld1p",
-								"updated": "20260614133407"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ネットワークが安定している（例：中国本土では中国本土以外のサービスを使用しない）"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-wo49zvq",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "データ同期"
 				},
 				{
-					"ID": "20260614133407-1vh3o7d",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614133407-1vh3o7d",
-						"updated": "20260614133407"
-					},
-					"Children": [
-						{
-							"ID": "20260614133407-z8ik055",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614133407-z8ik055",
-								"updated": "20260614133407"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "CDNを有効にしない"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},

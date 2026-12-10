@@ -6,7 +6,7 @@
 		"id": "20260613155453-sgecaav",
 		"title": "Field Types",
 		"type": "doc",
-		"updated": "20261122113840"
+		"updated": "20261202160705"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613155453-piff4he",
-				"updated": "20261024163013"
+				"updated": "20261128162556"
 			},
 			"Children": [
 				{
@@ -1334,35 +1334,43 @@
 			]
 		},
 		{
-			"ID": "20260613155453-il6daqu",
-			"Type": "NodeBlockquote",
+			"ID": "20260613155453-gmsny8w",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20260613155453-il6daqu",
-				"updated": "20260613155453"
+				"id": "20260613155453-gmsny8w",
+				"updated": "20261128162556"
 			},
 			"Children": [
 				{
-					"Type": "NodeBlockquoteMarker",
-					"Data": "> "
+					"Type": "NodeHeadingC8hMarker",
+					"Data": "## "
 				},
 				{
-					"ID": "20260613155453-ogc2pir",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20260613155453-ogc2pir",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "strong",
-							"TextMarkTextContent": "Template Syntax Reference"
-						}
-					]
-				},
+					"Type": "NodeText",
+					"Data": "Tips"
+				}
+			]
+		},
+		{
+			"ID": "20260613155453-xr3qxqc",
+			"Type": "NodeList",
+			"ListData": {
+				"Tight": true,
+				"BulletChar": 45,
+				"Padding": 2,
+				"Marker": "LQ==",
+				"Num": -1
+			},
+			"Properties": {
+				"id": "20260613155453-xr3qxqc",
+				"updated": "20261128162556"
+			},
+			"Children": [
 				{
-					"ID": "20260613155453-umg3u6k",
-					"Type": "NodeList",
+					"ID": "20260613155453-w0ru0o1",
+					"Type": "NodeListItem",
+					"Data": "-",
 					"ListData": {
 						"Tight": true,
 						"BulletChar": 45,
@@ -1371,290 +1379,411 @@
 						"Num": -1
 					},
 					"Properties": {
-						"id": "20260613155453-umg3u6k",
+						"id": "20260613155453-w0ru0o1",
 						"updated": "20260613155453"
 					},
 					"Children": [
 						{
-							"ID": "20260613155453-xwj32oq",
-							"Type": "NodeListItem",
-							"Data": "-",
-							"ListData": {
-								"Tight": true,
-								"BulletChar": 45,
-								"Padding": 2,
-								"Marker": "LQ==",
-								"Num": -1
-							},
+							"ID": "20260613155453-t35kjmf",
+							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260613155453-xwj32oq",
+								"id": "20260613155453-t35kjmf",
 								"updated": "20260613155453"
 							},
 							"Children": [
 								{
-									"ID": "20260613155453-9ley2n0",
-									"Type": "NodeParagraph",
-									"Properties": {
-										"id": "20260613155453-9ley2n0",
-										"updated": "20260613155453"
-									},
-									"Children": [
-										{
-											"Type": "NodeTextMark",
-											"TextMarkType": "code",
-											"TextMarkTextContent": ".action{.fieldName}"
-										},
-										{
-											"Type": "NodeText",
-											"Data": " retrieves the formatted value of a field, applicable to all field types"
-										}
-									]
+									"Type": "NodeText",
+									"Data": "Need to bind a content block as the record body → The system auto-generates the "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "Primary Key"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " field; drag blocks to the database or bind via the block icon menu"
 								}
 							]
-						},
+						}
+					]
+				},
+				{
+					"ID": "20260613155453-a0igynp",
+					"Type": "NodeListItem",
+					"Data": "-",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 45,
+						"Padding": 2,
+						"Marker": "LQ==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260613155453-a0igynp",
+						"updated": "20260613155453"
+					},
+					"Children": [
 						{
-							"ID": "20260613155453-g3ohx9k",
-							"Type": "NodeListItem",
-							"Data": "-",
-							"ListData": {
-								"Tight": true,
-								"BulletChar": 45,
-								"Padding": 2,
-								"Marker": "LQ==",
-								"Num": -1
-							},
+							"ID": "20260613155453-b4ihtsm",
+							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260613155453-g3ohx9k",
+								"id": "20260613155453-b4ihtsm",
 								"updated": "20260613155453"
 							},
 							"Children": [
 								{
-									"ID": "20260613155453-rqbc3ll",
-									"Type": "NodeParagraph",
-									"Properties": {
-										"id": "20260613155453-rqbc3ll",
-										"updated": "20260613155453"
-									},
-									"Children": [
-										{
-											"Type": "NodeTextMark",
-											"TextMarkType": "code",
-											"TextMarkTextContent": ".action{.fieldName_str}"
-										},
-										{
-											"Type": "NodeText",
-											"Data": " converts multi-select values to a comma-separated string, "
-										},
-										{
-											"Type": "NodeTextMark",
-											"TextMarkType": "strong",
-											"TextMarkTextContent": "only for multi-select"
-										}
-									]
+									"Type": "NodeText",
+									"Data": "Recording amounts/inventory/ratings with statistics → "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "Number"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ", combined with rollup fields for sum/average"
 								}
 							]
-						},
+						}
+					]
+				},
+				{
+					"ID": "20260613155453-o2opwvp",
+					"Type": "NodeListItem",
+					"Data": "-",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 45,
+						"Padding": 2,
+						"Marker": "LQ==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260613155453-o2opwvp",
+						"updated": "20260613155453"
+					},
+					"Children": [
 						{
-							"ID": "20260613155453-vuylg53",
-							"Type": "NodeListItem",
-							"Data": "-",
-							"ListData": {
-								"Tight": true,
-								"BulletChar": 45,
-								"Padding": 2,
-								"Marker": "LQ==",
-								"Num": -1
-							},
+							"ID": "20260613155453-0kjc9ro",
+							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260613155453-vuylg53",
+								"id": "20260613155453-0kjc9ro",
 								"updated": "20260613155453"
 							},
 							"Children": [
 								{
-									"ID": "20260613155453-12vdux3",
-									"Type": "NodeParagraph",
-									"Properties": {
-										"id": "20260613155453-12vdux3",
-										"updated": "20260613155453"
-									},
-									"Children": [
-										{
-											"Type": "NodeTextMark",
-											"TextMarkType": "code",
-											"TextMarkTextContent": ".action{.fieldName_end}"
-										},
-										{
-											"Type": "NodeText",
-											"Data": " retrieves the end date of a date field, "
-										},
-										{
-											"Type": "NodeTextMark",
-											"TextMarkType": "strong",
-											"TextMarkTextContent": "only for date"
-										}
-									]
+									"Type": "NodeText",
+									"Data": "Recording status workflows (To-do/In Progress/Done) → "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "Select"
 								}
 							]
-						},
+						}
+					]
+				},
+				{
+					"ID": "20260613155453-gaqeio0",
+					"Type": "NodeListItem",
+					"Data": "-",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 45,
+						"Padding": 2,
+						"Marker": "LQ==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260613155453-gaqeio0",
+						"updated": "20260613155453"
+					},
+					"Children": [
 						{
-							"ID": "20260613155453-76mi19w",
-							"Type": "NodeListItem",
-							"Data": "-",
-							"ListData": {
-								"Tight": true,
-								"BulletChar": 45,
-								"Padding": 2,
-								"Marker": "LQ==",
-								"Num": -1
-							},
+							"ID": "20260613155453-aq2i81t",
+							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260613155453-76mi19w",
+								"id": "20260613155453-aq2i81t",
 								"updated": "20260613155453"
 							},
 							"Children": [
 								{
-									"ID": "20260613155453-4ese2dh",
-									"Type": "NodeParagraph",
-									"Properties": {
-										"id": "20260613155453-4ese2dh",
-										"updated": "20260613155453"
-									},
-									"Children": [
-										{
-											"Type": "NodeTextMark",
-											"TextMarkType": "code",
-											"TextMarkTextContent": ".action{.fieldName_created}"
-										},
-										{
-											"Type": "NodeText",
-											"Data": " retrieves the creation time of the block bound to the primary key field, "
-										},
-										{
-											"Type": "NodeTextMark",
-											"TextMarkType": "strong",
-											"TextMarkTextContent": "only for primary key"
-										}
-									]
+									"Type": "NodeText",
+									"Data": "Multi-label classification (an article belonging to multiple categories) → "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "Multi-Select"
 								}
 							]
-						},
+						}
+					]
+				},
+				{
+					"ID": "20260613155453-7e61dkq",
+					"Type": "NodeListItem",
+					"Data": "-",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 45,
+						"Padding": 2,
+						"Marker": "LQ==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260613155453-7e61dkq",
+						"updated": "20260613155453"
+					},
+					"Children": [
 						{
-							"ID": "20260613155453-nb8e9pj",
-							"Type": "NodeListItem",
-							"Data": "-",
-							"ListData": {
-								"Tight": true,
-								"BulletChar": 45,
-								"Padding": 2,
-								"Marker": "LQ==",
-								"Num": -1
-							},
+							"ID": "20260613155453-fsuknze",
+							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260613155453-nb8e9pj",
+								"id": "20260613155453-fsuknze",
 								"updated": "20260613155453"
 							},
 							"Children": [
 								{
-									"ID": "20260613155453-g18d7yc",
-									"Type": "NodeParagraph",
-									"Properties": {
-										"id": "20260613155453-g18d7yc",
-										"updated": "20260613155453"
-									},
-									"Children": [
-										{
-											"Type": "NodeTextMark",
-											"TextMarkType": "code",
-											"TextMarkTextContent": ".action{.fieldName_raw}"
-										},
-										{
-											"Type": "NodeText",
-											"Data": " retrieves the raw value object of a field, applicable to all field types"
-										}
-									]
+									"Type": "NodeText",
+									"Data": "Need to relate data across databases → "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "Relation"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ", combined with "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "Rollup"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " for cross-table statistics"
 								}
 							]
-						},
+						}
+					]
+				},
+				{
+					"ID": "20260613155453-umj8fgm",
+					"Type": "NodeListItem",
+					"Data": "-",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 45,
+						"Padding": 2,
+						"Marker": "LQ==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260613155453-umj8fgm",
+						"updated": "20260613155453"
+					},
+					"Children": [
 						{
-							"ID": "20260613155453-fbqqrdz",
-							"Type": "NodeListItem",
-							"Data": "-",
-							"ListData": {
-								"Tight": true,
-								"BulletChar": 45,
-								"Padding": 2,
-								"Marker": "LQ==",
-								"Num": -1
-							},
+							"ID": "20260613155453-11lieax",
+							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260613155453-fbqqrdz",
+								"id": "20260613155453-11lieax",
 								"updated": "20260613155453"
 							},
 							"Children": [
 								{
-									"ID": "20260613155453-a6giqbo",
-									"Type": "NodeParagraph",
-									"Properties": {
-										"id": "20260613155453-a6giqbo",
-										"updated": "20260613155453"
-									},
-									"Children": [
-										{
-											"Type": "NodeTextMark",
-											"TextMarkType": "code",
-											"TextMarkTextContent": ".action{index . \"entryCreated\"}"
-										},
-										{
-											"Type": "NodeText",
-											"Data": " and "
-										},
-										{
-											"Type": "NodeTextMark",
-											"TextMarkType": "code",
-											"TextMarkTextContent": ".action{index . \"entryUpdated\"}"
-										},
-										{
-											"Type": "NodeText",
-											"Data": " access the creation/update time of the row's bound block"
-										}
-									]
+									"Type": "NodeText",
+									"Data": "Automatically recording entry time info → "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "Created Time"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " + "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "Updated Time"
 								}
 							]
-						},
+						}
+					]
+				},
+				{
+					"ID": "20260613155453-0y3ej7b",
+					"Type": "NodeListItem",
+					"Data": "-",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 45,
+						"Padding": 2,
+						"Marker": "LQ==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260613155453-0y3ej7b",
+						"updated": "20261016191345"
+					},
+					"Children": [
 						{
-							"ID": "20260613155453-85s2az3",
-							"Type": "NodeListItem",
-							"Data": "-",
-							"ListData": {
-								"Tight": true,
-								"BulletChar": 45,
-								"Padding": 2,
-								"Marker": "LQ==",
-								"Num": -1
-							},
+							"ID": "20260613155453-nvnriuj",
+							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260613155453-85s2az3",
+								"id": "20260613155453-nvnriuj",
+								"updated": "20261016191345"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Need to show the current row position → "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "Line Number"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260613155453-i1h15vb",
+					"Type": "NodeListItem",
+					"Data": "-",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 45,
+						"Padding": 2,
+						"Marker": "LQ==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260613155453-i1h15vb",
+						"updated": "20260613155453"
+					},
+					"Children": [
+						{
+							"ID": "20260613155453-y5h2pr2",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260613155453-y5h2pr2",
 								"updated": "20260613155453"
 							},
 							"Children": [
 								{
-									"ID": "20260613155453-pdzu4wn",
-									"Type": "NodeParagraph",
-									"Properties": {
-										"id": "20260613155453-pdzu4wn",
-										"updated": "20260613155453"
-									},
-									"Children": [
-										{
-											"Type": "NodeTextMark",
-											"TextMarkType": "code",
-											"TextMarkTextContent": ".action{index .id_mod \"fieldID\"}"
-										},
-										{
-											"Type": "NodeText",
-											"Data": " accesses the formatted value by field ID"
-										}
-									]
+									"Type": "NodeText",
+									"Data": "Need to upload screenshots/attachments → "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "Asset"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260613155453-tp3mzen",
+					"Type": "NodeListItem",
+					"Data": "-",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 45,
+						"Padding": 2,
+						"Marker": "LQ==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260613155453-tp3mzen",
+						"updated": "20261016191345"
+					},
+					"Children": [
+						{
+							"ID": "20260613155453-q49ejhg",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260613155453-q49ejhg",
+								"updated": "20261016191345"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Need to calculate content dynamically from other fields in the same entry → "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "Template field"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "; need defaults for new entries → Item template"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260613155453-ema8uu3",
+					"Type": "NodeListItem",
+					"Data": "-",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 45,
+						"Padding": 2,
+						"Marker": "LQ==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260613155453-ema8uu3",
+						"updated": "20260613155453"
+					},
+					"Children": [
+						{
+							"ID": "20260613155453-qbj94rc",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260613155453-qbj94rc",
+								"updated": "20260613155453"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Need clickable links/email/phone → "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "URL"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "/"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "Email"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "/"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "Phone"
 								}
 							]
 						}
@@ -2136,7 +2265,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613155453-tvixbm7",
-				"updated": "20261122113840"
+				"updated": "20261128162556"
 			},
 			"Children": [
 				{
@@ -2164,16 +2293,16 @@
 			]
 		},
 		{
-			"ID": "20261111015242-l23mmjt",
+			"ID": "20261128162031-j923mf3",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261111015242-l23mmjt",
-				"updated": "20261122113840"
+				"id": "20261128162031-j923mf3",
+				"updated": "20261128162031"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Enter the date and time in separate fields; no separator between them is needed. Each end of a date range has its own pair of fields. Time also accepts three or four digits: 930 becomes 09:30, and 1234 becomes 12:34 when confirmed or when focus leaves the fields. Incomplete or out-of-range times cannot be saved. Focus a Gregorian date input to show the calendar within the current menu or dialog; you can also type the date and time directly. In a database’s Gregorian date field, you can type or paste 2027-11-22, 2027-8-6, 2027.8.6, 2027/11/22, 2027年11月22日, or 20271122. In a date with hyphens, place the cursor in the year, month, or day and press Up or Down to adjust that part. Use Left or Right to move between selected parts. Typing a complete year or month in its selected part advances to the next part. When you enable an empty end date, it starts with the current start date and time. The calendar selects the matching day once the date is complete. For a date range, focus the start or end input to choose which date the shared calendar edits. Choose today or click a date; clear the value using the input or the surrounding interface’s clear control. Click the month and year heading to expand the editing controls; the year accepts digits only. Browsing another month or year does not save the date. In the calendar, use arrow keys to move focus, PageUp and PageDown to change months, Shift with these keys to change years, and Enter to select the focused date. While editing the month and year, Escape cancels unconfirmed changes and collapses the editing controls; otherwise, Escape follows the current menu or dialog’s behavior. Dates, times, and ranges are saved through the editing behavior or confirmation button of that interface. Lunar dates use lunar year, month, and day options within the same interface."
+					"Data": "Click a date cell and select or enter a date. Enable time or an end date when needed. Date and time use separate inputs, and a range has separate start and end values. Confirm using the current interface, then check the date or range shown in the cell. Incomplete or out-of-range times cannot be saved; browsing calendar months alone does not save a date. Input formats and keyboard controls are in the reference at the end of this chapter."
 				}
 			]
 		},
@@ -2260,7 +2389,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": Click in the cell to open the date picker. The shared date picker always displays Monday on the left and Sunday on the right, regardless of the interface language or locale; month and weekday names remain localized. In the calendar grid, Home moves to Monday and End to Sunday of the current week, including across month and year boundaries. Database calendar views retain their own week-start setting"
+									"Data": ": Click in the cell to open the date picker. Click the year and month to see all 12 months and edit the year in the heading. The calendar focuses the same day of the month, or the last day in a shorter month. Select a day to update the date field. The shared date picker always displays Monday on the left and Sunday on the right, regardless of the interface language or locale; month and weekday names remain localized. In the calendar grid, Home moves to Monday and End to Sunday of the current week, including across month and year boundaries. In a date picker with a Confirm button, double-click a date or focus it and press Enter to confirm. Database calendar views retain their own week-start setting"
 								}
 							]
 						}
@@ -4014,7 +4143,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": Images are previewed as thumbnails; other files show a type icon and filename; click to open or download"
+									"Data": ": Images are previewed as thumbnails; other files show a type icon and filename; click to open or download. In a read-only document, right-click an attachment in a table cell or touch and hold it to copy its link or export a workspace asset. Sharing and saving to the gallery depend on the device"
 								}
 							]
 						}
@@ -4175,7 +4304,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": Click in the cell to search and select one or more records from the target database's record list"
+								"Data": ": Click in the cell to search and select one or more records from the target database's record list. Click a column header to sort candidates. Each relation field remembers the last column and direction used, even after restarting SiYuan"
 								}
 							]
 						}
@@ -4376,7 +4505,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613155453-emnjshi",
-				"updated": "20260613155453"
+				"updated": "20261128162556"
 			},
 			"Children": [
 				{
@@ -4415,7 +4544,7 @@
 			},
 			"Properties": {
 				"id": "20260613155453-0l9p6s1",
-				"updated": "20260613155453"
+				"updated": "20261128162556"
 			},
 			"Children": [
 				{
@@ -4761,7 +4890,7 @@
 					},
 					"Properties": {
 						"id": "20260613155453-km0mqlw",
-						"updated": "20260613155453"
+						"updated": "20261128162556"
 					},
 					"Children": [
 						{
@@ -4769,17 +4898,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260613155453-8qfuwae",
-								"updated": "20260613155453"
+								"updated": "20261128162031"
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Notes"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": If the relation field is deleted, the corresponding rollup field is also deleted"
+									"Data": "Notes: Deleting a relation field does not automatically delete the rollup fields that depend on it. Check those rollups before deletion and configure a valid relation afterward; do not treat their previous display as a valid calculated result."
 								}
 							]
 						}
@@ -5757,460 +5881,403 @@
 			]
 		},
 		{
-			"ID": "20260613155453-gmsny8w",
+			"ID": "20261128162031-xu9s39w",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20260613155453-gmsny8w",
-				"updated": "20261016191345"
+				"id": "20261128162031-xu9s39w",
+				"updated": "20261128162031"
 			},
 			"Children": [
 				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
+					"Type": "NodeText",
+					"Data": "Reference: template variables"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20260613155453-il6daqu",
+			"Type": "NodeBlockquote",
+			"Properties": {
+				"id": "20260613155453-il6daqu",
+				"updated": "20261128162556"
+			},
+			"Children": [
+				{
+					"Type": "NodeBlockquoteMarker",
+					"Data": "> "
 				},
 				{
-					"Type": "NodeText",
-					"Data": "Tips"
+					"ID": "20260613155453-ogc2pir",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20260613155453-ogc2pir",
+						"updated": "20260613155453"
+					},
+					"Children": [
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "strong",
+							"TextMarkTextContent": "Template Syntax Reference"
+						}
+					]
+				},
+				{
+					"ID": "20260613155453-umg3u6k",
+					"Type": "NodeList",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 45,
+						"Padding": 2,
+						"Marker": "LQ==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260613155453-umg3u6k",
+						"updated": "20260613155453"
+					},
+					"Children": [
+						{
+							"ID": "20260613155453-xwj32oq",
+							"Type": "NodeListItem",
+							"Data": "-",
+							"ListData": {
+								"Tight": true,
+								"BulletChar": 45,
+								"Padding": 2,
+								"Marker": "LQ==",
+								"Num": -1
+							},
+							"Properties": {
+								"id": "20260613155453-xwj32oq",
+								"updated": "20260613155453"
+							},
+							"Children": [
+								{
+									"ID": "20260613155453-9ley2n0",
+									"Type": "NodeParagraph",
+									"Properties": {
+										"id": "20260613155453-9ley2n0",
+										"updated": "20260613155453"
+									},
+									"Children": [
+										{
+											"Type": "NodeTextMark",
+											"TextMarkType": "code",
+											"TextMarkTextContent": ".action{.fieldName}"
+										},
+										{
+											"Type": "NodeText",
+											"Data": " retrieves the formatted value of a field, applicable to all field types"
+										}
+									]
+								}
+							]
+						},
+						{
+							"ID": "20260613155453-g3ohx9k",
+							"Type": "NodeListItem",
+							"Data": "-",
+							"ListData": {
+								"Tight": true,
+								"BulletChar": 45,
+								"Padding": 2,
+								"Marker": "LQ==",
+								"Num": -1
+							},
+							"Properties": {
+								"id": "20260613155453-g3ohx9k",
+								"updated": "20260613155453"
+							},
+							"Children": [
+								{
+									"ID": "20260613155453-rqbc3ll",
+									"Type": "NodeParagraph",
+									"Properties": {
+										"id": "20260613155453-rqbc3ll",
+										"updated": "20260613155453"
+									},
+									"Children": [
+										{
+											"Type": "NodeTextMark",
+											"TextMarkType": "code",
+											"TextMarkTextContent": ".action{.fieldName_str}"
+										},
+										{
+											"Type": "NodeText",
+											"Data": " converts multi-select values to a comma-separated string, "
+										},
+										{
+											"Type": "NodeTextMark",
+											"TextMarkType": "strong",
+											"TextMarkTextContent": "only for multi-select"
+										}
+									]
+								}
+							]
+						},
+						{
+							"ID": "20260613155453-vuylg53",
+							"Type": "NodeListItem",
+							"Data": "-",
+							"ListData": {
+								"Tight": true,
+								"BulletChar": 45,
+								"Padding": 2,
+								"Marker": "LQ==",
+								"Num": -1
+							},
+							"Properties": {
+								"id": "20260613155453-vuylg53",
+								"updated": "20260613155453"
+							},
+							"Children": [
+								{
+									"ID": "20260613155453-12vdux3",
+									"Type": "NodeParagraph",
+									"Properties": {
+										"id": "20260613155453-12vdux3",
+										"updated": "20260613155453"
+									},
+									"Children": [
+										{
+											"Type": "NodeTextMark",
+											"TextMarkType": "code",
+											"TextMarkTextContent": ".action{.fieldName_end}"
+										},
+										{
+											"Type": "NodeText",
+											"Data": " retrieves the end date of a date field, "
+										},
+										{
+											"Type": "NodeTextMark",
+											"TextMarkType": "strong",
+											"TextMarkTextContent": "only for date"
+										}
+									]
+								}
+							]
+						},
+						{
+							"ID": "20260613155453-76mi19w",
+							"Type": "NodeListItem",
+							"Data": "-",
+							"ListData": {
+								"Tight": true,
+								"BulletChar": 45,
+								"Padding": 2,
+								"Marker": "LQ==",
+								"Num": -1
+							},
+							"Properties": {
+								"id": "20260613155453-76mi19w",
+								"updated": "20260613155453"
+							},
+							"Children": [
+								{
+									"ID": "20260613155453-4ese2dh",
+									"Type": "NodeParagraph",
+									"Properties": {
+										"id": "20260613155453-4ese2dh",
+										"updated": "20260613155453"
+									},
+									"Children": [
+										{
+											"Type": "NodeTextMark",
+											"TextMarkType": "code",
+											"TextMarkTextContent": ".action{.fieldName_created}"
+										},
+										{
+											"Type": "NodeText",
+											"Data": " retrieves the creation time of the block bound to the primary key field, "
+										},
+										{
+											"Type": "NodeTextMark",
+											"TextMarkType": "strong",
+											"TextMarkTextContent": "only for primary key"
+										}
+									]
+								}
+							]
+						},
+						{
+							"ID": "20260613155453-nb8e9pj",
+							"Type": "NodeListItem",
+							"Data": "-",
+							"ListData": {
+								"Tight": true,
+								"BulletChar": 45,
+								"Padding": 2,
+								"Marker": "LQ==",
+								"Num": -1
+							},
+							"Properties": {
+								"id": "20260613155453-nb8e9pj",
+								"updated": "20260613155453"
+							},
+							"Children": [
+								{
+									"ID": "20260613155453-g18d7yc",
+									"Type": "NodeParagraph",
+									"Properties": {
+										"id": "20260613155453-g18d7yc",
+										"updated": "20260613155453"
+									},
+									"Children": [
+										{
+											"Type": "NodeTextMark",
+											"TextMarkType": "code",
+											"TextMarkTextContent": ".action{.fieldName_raw}"
+										},
+										{
+											"Type": "NodeText",
+											"Data": " retrieves the raw value object of a field, applicable to all field types"
+										}
+									]
+								}
+							]
+						},
+						{
+							"ID": "20260613155453-fbqqrdz",
+							"Type": "NodeListItem",
+							"Data": "-",
+							"ListData": {
+								"Tight": true,
+								"BulletChar": 45,
+								"Padding": 2,
+								"Marker": "LQ==",
+								"Num": -1
+							},
+							"Properties": {
+								"id": "20260613155453-fbqqrdz",
+								"updated": "20260613155453"
+							},
+							"Children": [
+								{
+									"ID": "20260613155453-a6giqbo",
+									"Type": "NodeParagraph",
+									"Properties": {
+										"id": "20260613155453-a6giqbo",
+										"updated": "20260613155453"
+									},
+									"Children": [
+										{
+											"Type": "NodeTextMark",
+											"TextMarkType": "code",
+											"TextMarkTextContent": ".action{index . \"entryCreated\"}"
+										},
+										{
+											"Type": "NodeText",
+											"Data": " and "
+										},
+										{
+											"Type": "NodeTextMark",
+											"TextMarkType": "code",
+											"TextMarkTextContent": ".action{index . \"entryUpdated\"}"
+										},
+										{
+											"Type": "NodeText",
+											"Data": " access the creation/update time of the row's bound block"
+										}
+									]
+								}
+							]
+						},
+						{
+							"ID": "20260613155453-85s2az3",
+							"Type": "NodeListItem",
+							"Data": "-",
+							"ListData": {
+								"Tight": true,
+								"BulletChar": 45,
+								"Padding": 2,
+								"Marker": "LQ==",
+								"Num": -1
+							},
+							"Properties": {
+								"id": "20260613155453-85s2az3",
+								"updated": "20260613155453"
+							},
+							"Children": [
+								{
+									"ID": "20260613155453-pdzu4wn",
+									"Type": "NodeParagraph",
+									"Properties": {
+										"id": "20260613155453-pdzu4wn",
+										"updated": "20260613155453"
+									},
+									"Children": [
+										{
+											"Type": "NodeTextMark",
+											"TextMarkType": "code",
+											"TextMarkTextContent": ".action{index .id_mod \"fieldID\"}"
+										},
+										{
+											"Type": "NodeText",
+											"Data": " accesses the formatted value by field ID"
+										}
+									]
+								}
+							]
+						}
+					]
 				}
 			]
 		},
 		{
-			"ID": "20260613155453-xr3qxqc",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 45,
-				"Padding": 2,
-				"Marker": "LQ==",
-				"Num": -1
-			},
+			"ID": "20261128162031-dlharyl",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20260613155453-xr3qxqc",
-				"updated": "20261016191345"
+				"id": "20261128162031-dlharyl",
+				"updated": "20261202160705"
 			},
 			"Children": [
 				{
-					"ID": "20260613155453-w0ru0o1",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-w0ru0o1",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-t35kjmf",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-t35kjmf",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Need to bind a content block as the record body → The system auto-generates the "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Primary Key"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " field; drag blocks to the database or bind via the block icon menu"
-								}
-							]
-						}
-					]
-				},
+					"Type": "NodeText",
+					"Data": "Reference: date input and keyboard controls"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261111015242-l23mmjt",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261111015242-l23mmjt",
+				"updated": "20261201155052"
+			},
+			"Children": [
 				{
-					"ID": "20260613155453-a0igynp",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-a0igynp",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-b4ihtsm",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-b4ihtsm",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Recording amounts/inventory/ratings with statistics → "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Number"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ", combined with rollup fields for sum/average"
-								}
-							]
-						}
-					]
-				},
+					"Type": "NodeText",
+					"Data": "Pick a day from the calendar or type a date, such as 2027-8-6, 2027/8/6, 2027.8.6, or 20270806. Enter the time in the adjacent field. Typing 930 gives 09:30. For a range, enable the end date and click the start or end field to choose that end of the range. The end initially uses the start date and time."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-hx500k2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-hx500k2",
+				"updated": "20261202160705"
+			},
+			"Children": [
 				{
-					"ID": "20260613155453-o2opwvp",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-o2opwvp",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-0kjc9ro",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-0kjc9ro",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Recording status workflows (To-do/In Progress/Done) → "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Select"
-								}
-							]
-						}
-					]
-				},
+					"Type": "NodeText",
+					"Data": "Type the date digits in year, month, and day order. With time enabled, the cursor moves to the hour when the day is complete. Confirming after just three time digits, such as 123, saves 01:23. The year, month, and day keep their widths while you type. When the last part already has two digits, another digit drops the first one if the resulting date or time is valid. Press Up or Down to adjust the active part. Click a part to select it. Left, Right, Tab, and Shift+Tab move between parts. Backspace and Delete clear the active part. In the calendar, use the arrow keys to move, Page Up or Page Down to change months, and Shift with either key to change years. Press Enter to select a day."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-ldg4afw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-ldg4afw",
+				"updated": "20261201155052"
+			},
+			"Children": [
 				{
-					"ID": "20260613155453-gaqeio0",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-gaqeio0",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-aq2i81t",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-aq2i81t",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Multi-label classification (an article belonging to multiple categories) → "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Multi-Select"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-7e61dkq",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-7e61dkq",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-fsuknze",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-fsuknze",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Need to relate data across databases → "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Relation"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ", combined with "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Rollup"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " for cross-table statistics"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-umj8fgm",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-umj8fgm",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-11lieax",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-11lieax",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Automatically recording entry time info → "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Created Time"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " + "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Updated Time"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-0y3ej7b",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-0y3ej7b",
-						"updated": "20261016191345"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-nvnriuj",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-nvnriuj",
-								"updated": "20261016191345"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Need to show the current row position → "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Line Number"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-i1h15vb",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-i1h15vb",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-y5h2pr2",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-y5h2pr2",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Need to upload screenshots/attachments → "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Asset"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-tp3mzen",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-tp3mzen",
-						"updated": "20261016191345"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-q49ejhg",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-q49ejhg",
-								"updated": "20261016191345"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Need to calculate content dynamically from other fields in the same entry → "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Template field"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "; need defaults for new entries → Item template"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-ema8uu3",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-ema8uu3",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-qbj94rc",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-qbj94rc",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Need clickable links/email/phone → "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "URL"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "/"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Email"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "/"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Phone"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "Click the month and year to jump to another month. Esc cancels an unfinished month or year edit. Browsing months leaves your selected date unchanged. Complete the time before saving and confirm as usual for the panel. Use the clear control to remove a date. Lunar dates have their own options in the same panel."
 				}
 			]
 		},

@@ -6,7 +6,7 @@
 		"id": "20210110175347-2xrwoiq",
 		"title": "日记",
 		"type": "doc",
-		"updated": "20261027135536"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613180438-q02mnqc",
-				"updated": "20261027135536"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -44,7 +44,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613180438-ficw3e7",
-				"updated": "20261027135536"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -54,12 +54,44 @@
 			]
 		},
 		{
+			"ID": "20261128142011-5io348l",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-5io348l",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "主菜单"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "日记"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 打开今天的日记，写下一条待办。再从同一入口打开一次，检查是否回到刚才写的那一条。要调整日记的存放位置或初始内容，可在下方配置笔记本的存放路径和模板。"
+				}
+			]
+		},
+		{
 			"ID": "20260613180438-lbirm0p",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
 				"id": "20260613180438-lbirm0p",
-				"updated": "20261027135536"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -163,173 +195,35 @@
 							]
 						}
 					]
-				},
-				{
-					"ID": "20260613180438-z1k8myy",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613180438-z1k8myy",
-						"updated": "20261027135536"
-					},
-					"Children": [
-						{
-							"ID": "20260613180438-8dp3b89",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613180438-8dp3b89",
-								"updated": "20261027135536"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "打开规则"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：按钮和快捷键按当天的存放路径模板确定文档名称和位置，存在则打开，不存在则创建；不会按日记日期属性查找，因此原日记改名或移动后可能另建一篇"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
 		{
-			"ID": "20261008101708-5rm6q63",
+			"ID": "20260613180438-z1k8myy",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
 			"Properties": {
-				"id": "20261008101708-5rm6q63",
-				"updated": "20261027135536"
+				"id": "20260613180438-z1k8myy",
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "按日期创建和引用"
+					"Data": "为什么今天又新建了一篇日记？"
 				}
-			]
+			],
+			"HeadingLevel": 3
 		},
 		{
-			"ID": "20261008101708-71fpzn5",
+			"ID": "20260613180438-8dp3b89",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261008101708-71fpzn5",
-				"updated": "20261008101708"
+				"id": "20260613180438-8dp3b89",
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在编辑器中输入 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "[[今天"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "[[明天"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "[[9月25日"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 或 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "[[25 sept"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，可在引用补全中显示对应日期的日记候选。支持当前界面语言和英文的相对日期、月份全称及缩写，也支持 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "[[2026-09-25"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 这样的完整公历日期。"
-				}
-			]
-		},
-		{
-			"ID": "20261008101708-5vji0a1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261008101708-5vji0a1",
-				"updated": "20261008172530"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "未填写年份时使用当前年。候选项会显示真实文档名或模板解析的创建名称、完整路径和目标日期，已有日记的图标支持浮窗预览。对于 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "03/04"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 等有歧义的表达或无效日期，不显示日记候选。可改用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "YYYY-MM-DD"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 格式，普通文档搜索仍可使用。"
-				}
-			]
-		},
-		{
-			"ID": "20261008101708-0z31c9n",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261008101708-0z31c9n",
-				"updated": "20261008172530"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "已选择日记笔记本时，候选项使用上次选择的笔记本；尚未选择或原笔记本不可用时，候选项会显示各可用笔记本的完整路径，选中时保存日记笔记本。未选择候选不会创建文档。加密笔记本内只能引用本笔记本的日记，普通笔记本不能引用加密笔记本的日记。"
-				}
-			]
-		},
-		{
-			"ID": "20261008101708-m616klc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261008101708-m616klc",
-				"updated": "20261027135536"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "输入和查看候选不会创建文档。尚未创建的日记显示“新建日记”和日历加号图标。创建请求发出后移动光标，引用仍插入原输入位置；原内容被修改或删除时不覆盖新的内容。选中后优先按日记日期属性查找目标笔记本中的日记，包括已移动或重命名但保留该属性的文档。多篇匹配时优先选择模板名称和位置对应的文档，否则按 ID 升序选择。若普通按钮另建了模板位置的日记，日期候选会改为优先选择它。没有日期属性匹配时，再复用或创建模板位置的文档并插入引用。两个入口复用已有文档时均不会重新应用正文模板。路径模板、正文模板中的 now 和日记日期属性使用目标日期，实际创建和更新时间保持真实操作时间。"
+					"Data": "思源按所选笔记本当天的存放路径和文档名打开日记，找不到时就会新建。检查上次使用的笔记本，以及原日记是否被移动或改名。即使日记的日期属性没变，原路径也可能已经没有这篇文档。"
 				}
 			]
 		},
@@ -339,7 +233,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613180438-konhms4",
-				"updated": "20261016202635"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -353,7 +247,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613180438-ctys2ye",
-				"updated": "20260803171606"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -377,7 +271,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260613180438-24jbb0i",
-				"updated": "20261016202635"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -621,6 +515,126 @@
 			]
 		},
 		{
+			"ID": "20261008101708-5rm6q63",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261008101708-5rm6q63",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "按日期创建和引用"
+				}
+			]
+		},
+		{
+			"ID": "20261008101708-71fpzn5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261008101708-71fpzn5",
+				"updated": "20261008101708"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在编辑器中输入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[[今天"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[[明天"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[[9月25日"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[[25 sept"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，可在引用补全中显示对应日期的日记候选。支持当前界面语言和英文的相对日期、月份全称及缩写，也支持 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[[2026-09-25"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 这样的完整公历日期。"
+				}
+			]
+		},
+		{
+			"ID": "20261008101708-5vji0a1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261008101708-5vji0a1",
+				"updated": "20261008172530"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "未填写年份时使用当前年。候选项会显示真实文档名或模板解析的创建名称、完整路径和目标日期，已有日记的图标支持浮窗预览。对于 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "03/04"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 等有歧义的表达或无效日期，不显示日记候选。可改用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "YYYY-MM-DD"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 格式，普通文档搜索仍可使用。"
+				}
+			]
+		},
+		{
+			"ID": "20261008101708-0z31c9n",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261008101708-0z31c9n",
+				"updated": "20261008172530"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "已选择日记笔记本时，候选项使用上次选择的笔记本；尚未选择或原笔记本不可用时，候选项会显示各可用笔记本的完整路径，选中时保存日记笔记本。未选择候选不会创建文档。加密笔记本内只能引用本笔记本的日记，普通笔记本不能引用加密笔记本的日记。"
+				}
+			]
+		},
+		{
 			"ID": "20260613180438-2jqn4li",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
@@ -730,6 +744,35 @@
 				"id": "20260613180727-jq56n4m",
 				"updated": "20260613180727"
 			}
+		},
+		{
+			"ID": "20261128142011-xo7cnbm",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142011-xo7cnbm",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "日期匹配与时间参考"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261008101708-m616klc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261008101708-m616klc",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "输入和查看候选不会创建文档。尚未创建的日记显示“新建日记”和日历加号图标。创建请求发出后移动光标，引用仍插入原输入位置；原内容被修改或删除时不覆盖新的内容。选中后优先按日记日期属性查找目标笔记本中的日记，包括已移动或重命名但保留该属性的文档。多篇匹配时优先选择模板名称和位置对应的文档，否则按 ID 升序选择。若普通按钮另建了模板位置的日记，日期候选会改为优先选择它。没有日期属性匹配时，再复用或创建模板位置的文档并插入引用。两个入口复用已有文档时均不会重新应用正文模板。路径模板、正文模板中的 now 和日记日期属性使用目标日期，实际创建和更新时间保持真实操作时间。"
+				}
+			]
 		}
 	]
 }

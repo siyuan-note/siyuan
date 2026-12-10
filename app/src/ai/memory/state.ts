@@ -21,13 +21,14 @@ export const memoryModelOptions = (providers: Array<{
     enabled: boolean;
     displayName?: string;
     models: Array<{id: string; enabled: boolean; name: string; displayName?: string}>;
-}>, selected: string) => {
+}>, selected: string, builtin: {id: string; label: string}[] = []) => {
     const result = providers.filter(provider => provider.enabled).flatMap(provider =>
-        provider.models.filter(model => model.enabled).map(model => ({
+        provider.models.filter(model => model.enabled && !model.id.startsWith("builtin:")).map(model => ({
             id: model.id,
             label: [provider.displayName, model.displayName || model.name].filter(Boolean).join(" / "),
             unavailable: false,
         })));
+    result.push(...builtin.map(model => ({id: model.id, label: model.label, unavailable: false})));
     if (selected && !result.some(model => model.id === selected)) {
         result.unshift({id: selected, label: selected, unavailable: true});
     }

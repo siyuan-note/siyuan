@@ -1,5 +1,5 @@
 import {toggleMenu} from "../../menus/menuToggle";
-import {getTabContent, getTabItems, getTabTask, getTabTitle, getTabTitleBlock, hasTabsTasks, revealTabAncestors, tabsRender} from "../render/tabsRender";
+import {getTabContent, getTabItems, getTabTask, getTabTitle, getTabTitleBlock, hasTabsTasks, renderEditorTabs, revealTabAncestors} from "../render/tabsRender";
 import {repairActiveTab} from "./tabsRemoval";
 import {transaction} from "./transaction";
 import {Constants} from "../../constants";
@@ -238,7 +238,7 @@ export const initEditorTabs = (protyle: IProtyle) => {
             }
         }, true);
     }
-    tabsRender(root, {
+    renderEditorTabs(root, {
         prepare: () => prepareFocusedTabItem(protyle),
         readonly: tabs => !canEdit(protyle, tabs || root),
         restore: tabs => getTabReadingID(protyle, tabs),
@@ -306,5 +306,8 @@ export const initEditorTabs = (protyle: IProtyle) => {
             avRender(item, protyle);
             protyle.contentElement?.dispatchEvent(new Event("scroll"));
         }),
+    }, {
+        type: Constants.SIYUAN_DROP_BLOCK,
+        delay: Constants.TIMEOUT_TAB_SWITCH,
     });
 };

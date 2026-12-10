@@ -85,9 +85,71 @@ const browserCases = async (source: string, css: string) => {
     long.style.webkitLineClamp = "2";
     await nextLayout();
     check(long.firstChild.textContent === longPrefix, "a multiline theme should retain the full available prefix");
+
+    const mirrorResults = document.createElement("div");
+    mirrorResults.className = "b3-list b3-list--background";
+    mirrorResults.style.setProperty("--b3-list-hover", "rgb(34, 45, 56)");
+    mirrorResults.style.setProperty("--b3-theme-primary-lightest", "rgb(85, 98, 111)");
+    mirrorResults.style.setProperty("--b3-button-shadow", "0 2px 6px rgba(0, 0, 0, .65)");
+    document.body.append(mirrorResults);
+    const graphic = '<svg class="b3-list-item__graphic"></svg>';
+    const content = '<span class="b3-list-item__text search__av-content">Database <mark>Giffgaff</mark></span>';
+    const path = '<span class="b3-list-item__meta b3-list-item__meta--ellipsis search__mirror-path">Notebook / Mobile network providers</span>';
+    for (const mobile of [false, true]) {
+        const shape = mobile ? "b3-list-item--two" : "search__mirror-group";
+        const compact = mobile ? "" : " b3-button--small";
+        const button = `<button class="b3-button b3-button--text${compact} search__mirror-toggle">
+            <span class="fn__ellipsis">Other mirrors (2)</span></button>`;
+        const summary = mobile
+            ? `<div class="b3-list-item__first">${graphic}${content}</div><div class="fn__flex search__mirror-header">${button}${path}</div>`
+            : graphic + content + button + path;
+        const summaryLayout = mobile ? "" : " search__mirror-header fn__flex";
+        mirrorResults.innerHTML = `<div class="b3-list-item b3-list-item--focus b3-list-item--split ${shape}">
+            <div class="b3-list-item__summary${summaryLayout}">${summary}</div>
+            <div class="search__mirror-list fn__none">
+                <button class="b3-button b3-button--text search__mirror-link"><span class="fn__ellipsis">Notebook / Travel</span></button>
+                <button class="b3-button b3-button--text search__mirror-link"><span class="fn__ellipsis">Notebook / Mobile</span></button>
+            </div></div>`;
+        const row = mirrorResults.firstElementChild;
+        const header = row.querySelector(".b3-list-item__summary");
+        const icon = header.querySelector(".b3-list-item__graphic");
+        const snippet = header.querySelector(".search__av-content");
+        const breadcrumb = header.querySelector(".b3-list-item__meta");
+        const mirrors = row.querySelector(".search__mirror-list");
+        const toggle = header.querySelector<HTMLElement>(".search__mirror-toggle");
+        toggle.style.transition = "none";
+        const links = Array.from(mirrors.children);
+        for (const width of [320, 900]) {
+            mirrorResults.style.width = width + "px";
+            mirrors.classList.add("fn__none");
+            const position = (element: Element) => {
+                const {top, left} = element.getBoundingClientRect();
+                return [top, left];
+            };
+            const before = [icon, breadcrumb].map(position);
+            const buttonBounds = toggle.getBoundingClientRect();
+            const pathBounds = breadcrumb.getBoundingClientRect();
+            check(row.getBoundingClientRect().height === header.getBoundingClientRect().height &&
+                buttonBounds.right <= pathBounds.left && Math.abs((buttonBounds.top + buttonBounds.bottom) / 2 -
+                    (pathBounds.top + pathBounds.bottom) / 2) < 1,
+            "the collapsed toggle should share a row with the document path");
+            mirrors.classList.remove("fn__none");
+            check([icon, breadcrumb].every((element, index) => position(element).every((value, axis) => value === before[index][axis])),
+                "mirror expansion should preserve icon and path positions");
+            const summaryStart = snippet.getBoundingClientRect().left;
+            check(links.every(link => Math.abs(link.firstElementChild.getBoundingClientRect().left - summaryStart) < 1),
+                "mirror link text should align with the result summary");
+            check(links[0].getBoundingClientRect().top - header.getBoundingClientRect().bottom >= 4 &&
+                links[1].getBoundingClientRect().top - links[0].getBoundingClientRect().bottom >= 4,
+                "mirror links should remain individually spaced");
+            check(getComputedStyle(header).backgroundColor === "rgb(34, 45, 56)" &&
+                getComputedStyle(row).backgroundColor === "rgba(0, 0, 0, 0)",
+                "focused results should highlight the summary independently of the mirror controls");
+        }
+    }
 };
 
-test("single-line search results reveal clipped matches and adapt to list width", {
+test("search results reveal clipped matches and keep mirror controls separate from the summary", {
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 45000,
 }, async () => {
@@ -107,6 +169,29 @@ app.whenReady().then(async () => {
     try {
         await win.loadURL("about:blank");
         await win.webContents.executeJavaScript(${JSON.stringify(expression)});
+        const browser = win.webContents.debugger;
+        browser.attach("1.3");
+        await browser.sendCommand("DOM.enable");
+        await browser.sendCommand("CSS.enable");
+        const {root} = await browser.sendCommand("DOM.getDocument");
+        const query = async selector => (await browser.sendCommand("DOM.querySelector", {nodeId: root.nodeId, selector})).nodeId;
+        const toggle = await query(".search__mirror-toggle");
+        const firstLink = await query(".search__mirror-link");
+        const force = (nodeId, forcedPseudoClasses) => browser.sendCommand("CSS.forcePseudoState", {nodeId, forcedPseudoClasses});
+        await force(toggle, ["focus"]);
+        await force(firstLink, ["hover"]);
+        const styles = () => win.webContents.executeJavaScript(
+            "[...document.querySelectorAll('.search__mirror-toggle, .search__mirror-link')].map(button => { const style = getComputedStyle(button); return {background: style.backgroundColor, shadow: style.boxShadow}; })");
+        const [pointerFocus, hovered, other] = await styles();
+        if (pointerFocus.background !== "rgba(0, 0, 0, 0)" || pointerFocus.shadow !== "none" ||
+            hovered.background !== "rgb(85, 98, 111)" || other.background !== "rgba(0, 0, 0, 0)") {
+            throw new Error("Only the hovered mirror control should be highlighted after a pointer click");
+        }
+        await force(firstLink, []);
+        await force(toggle, ["focus", "focus-visible"]);
+        if ((await styles())[0].background !== "rgb(85, 98, 111)") {
+            throw new Error("Keyboard focus should remain visible on mirror controls");
+        }
         app.exit(0);
     } catch (error) {
         console.error(error);

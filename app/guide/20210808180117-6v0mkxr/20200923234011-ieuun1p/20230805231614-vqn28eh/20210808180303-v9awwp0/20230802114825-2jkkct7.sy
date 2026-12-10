@@ -6,7 +6,7 @@
 		"id": "20230802114825-2jkkct7",
 		"title": "Inbox",
 		"type": "doc",
-		"updated": "20240508010253"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230802114900-1zcvrjv",
-				"updated": "20230802115327"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -29,12 +29,91 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230802114900-tff1e21",
-				"updated": "20230802115024"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "We can collect external data through the cloud inbox, and then obtain these data from the cloud through the inbox panel in SiYuan and send them to the notebook for further sorting."
+					"Data": "Save material you want to sort later to your cloud inbox. Back in SiYuan, choose a destination notebook or parent document for each item."
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-pzgu6rl",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128154110-pzgu6rl",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Move collected content into notes"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128154110-az5sa5n",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128154110-az5sa5n",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "After content reaches the cloud, open the "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Inbox"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " panel in SiYuan and use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Refresh"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " if needed. Select an item, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Move"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in its menu, and select the destination notebook or document. Check the new document at that location."
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-yvtfp9w",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128154110-yvtfp9w",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "With an editable document open, you can instead choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Insert into current document"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to append content at the end. Successfully transferred items are removed from the cloud inbox. Check the destination content after the operation; the inbox should not be your only archive."
 				}
 			]
 		},
@@ -44,7 +123,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230802115337-7ehbupv",
-				"updated": "20230802115337"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -73,12 +152,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230802114913-l5bxvst",
-				"updated": "20230802114914"
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "API"
+					"Data": "Reference: API input"
 				}
 			]
 		},

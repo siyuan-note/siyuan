@@ -70,16 +70,19 @@ const browserCases = async (source: string, actionsSource: string, statusSource:
     let opens = 0;
     let copies = 0;
     const images: string[] = [];
+    let outlineBindings = 0;
     let visible = true;
-    const render = new Function("Constants", "copyImageOCRText", "openImageOCR", "isEncryptedBox", "isEntryVisible", "getImageOCRStatus", "copyPNGByLink", actionsSource +
+    const render = new Function("Constants", "copyImageOCRText", "openImageOCR", "isEncryptedBox", "isEntryVisible",
+        "getImageOCRStatus", "copyPNGByLink", "canCreateFlashcardFromImage", "bindFlashcardImageOutline", actionsSource +
         "\nreturn renderImageActions;")({TIMEOUT_DBLCLICK: 20}, () => copies++, () => opens++, () => false,
-        () => visible, status.getImageOCRStatus, (source: string) => images.push(source));
+        () => visible, status.getImageOCRStatus, (source: string) => images.push(source), () => false, () => outlineBindings++);
     const root = document.createElement("div");
     root.className = "protyle-wysiwyg";
     root.innerHTML = '<span class="img"><span></span><span><span class="protyle-icons"><span class="protyle-icon protyle-icon--only"></span></span><img data-src="assets/image.png"></span></span>';
     document.body.append(root);
     render(root);
     render(root);
+    check.equal(outlineBindings, 1);
     check.equal(root.querySelectorAll(".protyle-action__copy-image").length, 1);
     const copyImage = root.querySelector<HTMLElement>(".protyle-action__copy-image");
     check.match(copyImage.innerHTML, /#iconImage/);

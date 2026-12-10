@@ -6,7 +6,7 @@
 		"id": "20221016204105-qx2aq0g",
 		"title": "Heading and list layout",
 		"type": "doc",
-		"updated": "20261016202856"
+		"updated": "20261201155337"
 	},
 	"Children": [
 		{
@@ -14,12 +14,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20221016204105-0gjlrz1",
-				"updated": "20221016204517"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Here is an example for outlining via fusing heading and list."
+					"Data": "A list item can hold a heading, paragraphs, and another list. The outline below shows how this looks. Items at the same indentation are peers. Indented items belong to the item above them."
 				}
 			]
 		},
@@ -29,7 +29,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20221016204518-dys0ahb",
-				"updated": "20261016202856"
+				"updated": "20261201155337"
 			},
 			"Children": [
 				{
@@ -41,7 +41,7 @@
 					},
 					"Properties": {
 						"id": "20221016204553-uatcq2a",
-						"updated": "20261016202856"
+						"updated": "20261201155337"
 					},
 					"Children": [
 						{
@@ -49,12 +49,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20221016204553-asyt5c2",
-								"updated": "20221016212949"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "List item 1"
+									"Data": "First meeting of the coding club"
 								}
 							]
 						},
@@ -64,12 +64,12 @@
 							"HeadingLevel": 2,
 							"Properties": {
 								"id": "20221016204607-cabbkfr",
-								"updated": "20261016202856"
+								"updated": "20261201155337"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Heading 2"
+									"Data": "Before the session"
 								}
 							]
 						},
@@ -78,12 +78,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20221016204613-ms327fv",
-								"updated": "20261016202856"
+								"updated": "20261201155337"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "A simple paragraph"
+									"Data": "Bring a computer that can run the example"
 								}
 							]
 						},
@@ -92,7 +92,7 @@
 							"Type": "NodeBlockquote",
 							"Properties": {
 								"id": "20221016204626-332hpo9",
-								"updated": "20221016204628"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
@@ -104,12 +104,12 @@
 									"Type": "NodeParagraph",
 									"Properties": {
 										"id": "20221016204628-x6hk0qz",
-										"updated": "20221016204631"
+										"updated": "20261201155052"
 									},
 									"Children": [
 										{
 											"Type": "NodeText",
-											"Data": "Blockquote"
+											"Data": "Our teacher offered this advice:"
 										}
 									]
 								},
@@ -119,7 +119,7 @@
 									"ListData": {},
 									"Properties": {
 										"id": "20221016204636-3k38pnp",
-										"updated": "20221016204637"
+										"updated": "20261201155052"
 									},
 									"Children": [
 										{
@@ -131,7 +131,7 @@
 											},
 											"Properties": {
 												"id": "20221016204637-v7dir3w",
-												"updated": "20221016204637"
+												"updated": "20261201155052"
 											},
 											"Children": [
 												{
@@ -139,12 +139,12 @@
 													"Type": "NodeParagraph",
 													"Properties": {
 														"id": "20221016204637-zqanxeu",
-														"updated": "20221016204647"
+														"updated": "20261201155052"
 													},
 													"Children": [
 														{
 															"Type": "NodeText",
-															"Data": "List item in blockquote"
+															"Data": "When working in pairs, take turns"
 														}
 													]
 												},
@@ -153,7 +153,8 @@
 													"Type": "NodeList",
 													"ListData": {},
 													"Properties": {
-														"id": "20221016204650-pg8ceid"
+														"id": "20221016204650-pg8ceid",
+														"updated": "20261201155052"
 													},
 													"Children": [
 														{
@@ -164,7 +165,8 @@
 																"Marker": "Kg=="
 															},
 															"Properties": {
-																"id": "20221016204649-lvgb3uv"
+																"id": "20221016204649-lvgb3uv",
+																"updated": "20261201155052"
 															},
 															"Children": [
 																{
@@ -172,12 +174,12 @@
 																	"Type": "NodeParagraph",
 																	"Properties": {
 																		"id": "20221016204649-o1m7bu2",
-																		"updated": "20221016204654"
+																		"updated": "20261201155052"
 																	},
 																	"Children": [
 																		{
 																			"Type": "NodeText",
-																			"Data": "Sub list item 1"
+																			"Data": "One person types the example"
 																		}
 																	]
 																}
@@ -191,7 +193,8 @@
 																"Marker": "Kg=="
 															},
 															"Properties": {
-																"id": "20221016204655-8vg9m3a"
+																"id": "20221016204655-8vg9m3a",
+																"updated": "20261201155052"
 															},
 															"Children": [
 																{
@@ -199,12 +202,12 @@
 																	"Type": "NodeParagraph",
 																	"Properties": {
 																		"id": "20221016204655-tflq2bd",
-																		"updated": "20221016204658"
+																		"updated": "20261201155052"
 																	},
 																	"Children": [
 																		{
 																			"Type": "NodeText",
-																			"Data": "Sub list item 2"
+																			"Data": "The other checks the output"
 																		}
 																	]
 																}
@@ -224,7 +227,7 @@
 							"ListData": {},
 							"Properties": {
 								"id": "20221016204706-qldc5aw",
-								"updated": "20221016204712"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
@@ -236,7 +239,7 @@
 									},
 									"Properties": {
 										"id": "20221016204712-w2cy393",
-										"updated": "20221016204712"
+										"updated": "20261201155052"
 									},
 									"Children": [
 										{
@@ -244,12 +247,12 @@
 											"Type": "NodeParagraph",
 											"Properties": {
 												"id": "20221016204712-9j082cl",
-												"updated": "20221016204715"
+												"updated": "20261201155052"
 											},
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "Sub list item 1"
+													"Data": "Check that your editor opens"
 												}
 											]
 										}
@@ -263,7 +266,8 @@
 										"Marker": "Kg=="
 									},
 									"Properties": {
-										"id": "20221016204715-lxb489o"
+										"id": "20221016204715-lxb489o",
+										"updated": "20261201155052"
 									},
 									"Children": [
 										{
@@ -271,12 +275,12 @@
 											"Type": "NodeParagraph",
 											"Properties": {
 												"id": "20221016204715-r6ydgyq",
-												"updated": "20221016204718"
+												"updated": "20261201155052"
 											},
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "Sub list item 2"
+													"Data": "Create a folder for the exercise"
 												}
 											]
 										}
@@ -295,7 +299,7 @@
 					},
 					"Properties": {
 						"id": "20221016204720-q8pq8rd",
-						"updated": "20221016204723"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -304,12 +308,12 @@
 							"HeadingLevel": 2,
 							"Properties": {
 								"id": "20221016204720-6qzigum",
-								"updated": "20221016204723"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "List item 2"
+									"Data": "Run your first program"
 								}
 							]
 						},
@@ -321,7 +325,7 @@
 							},
 							"Properties": {
 								"id": "20221016204724-6kbougw",
-								"updated": "20221016204840"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
@@ -335,7 +339,7 @@
 									},
 									"Properties": {
 										"id": "20221016204729-79yut5e",
-										"updated": "20221016204729"
+										"updated": "20261201155052"
 									},
 									"Children": [
 										{
@@ -343,12 +347,12 @@
 											"Type": "NodeParagraph",
 											"Properties": {
 												"id": "20221016204729-rteyz4d",
-												"updated": "20221016204741"
+												"updated": "20261201155052"
 											},
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "Ordered list item 1"
+													"Data": "Type the example below"
 												}
 											]
 										},
@@ -392,7 +396,7 @@
 									},
 									"Properties": {
 										"id": "20221016204836-mitoclq",
-										"updated": "20221016204840"
+										"updated": "20261201155052"
 									},
 									"Children": [
 										{
@@ -400,12 +404,12 @@
 											"Type": "NodeParagraph",
 											"Properties": {
 												"id": "20221016204836-45tv7rp",
-												"updated": "20221016204840"
+												"updated": "20261201155052"
 											},
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "Ordered list item 2"
+													"Data": "Run the program and check what appears on screen"
 												}
 											]
 										}

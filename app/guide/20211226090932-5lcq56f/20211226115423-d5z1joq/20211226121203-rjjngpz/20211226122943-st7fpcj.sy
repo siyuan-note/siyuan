@@ -6,7 +6,7 @@
 		"id": "20211226122943-st7fpcj",
 		"title": "PDF 標注",
 		"type": "doc",
-		"updated": "20261027103930"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614112630-wl3an62",
-				"updated": "20261027103930"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -29,26 +29,162 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614112630-3ty572v",
-				"updated": "20260614112630"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源支援 PDF 檔案預覽和標註，可在 PDF 中對文字或區域進行標記，並將標註引用複製到文件中，實現文獻閱讀與筆記寫作的雙向聯動。"
+					"Data": "閱讀 PDF 時，可以標出一句話或框選一張圖，再把標註引用放進閱讀筆記。日後點選筆記裡的引用，就能回到 PDF 中的標註位置。"
 				}
 			]
 		},
 		{
-			"ID": "20261027103930-cfww159",
-			"Type": "NodeParagraph",
+			"ID": "20261201183337-z3lzkno",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20261027103930-cfww159",
-				"updated": "20261027103930"
+				"id": "20261201183337-z3lzkno",
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在多個檢視器中開啟同一 PDF 時，對不同標註的修改會在儲存時合併。如果同一條標註已被其他檢視器修改或刪除，過期儲存會被拒絕，並提示重新開啟 PDF。請先檢查並複製需要保留的未儲存修改，再重新開啟 PDF 載入最新標註後繼續編輯。"
+					"Data": "把 PDF 裡的一句話引用到筆記"
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-2dfbkxa",
+			"Type": "NodeList",
+			"ListData": {
+				"Typ": 1,
+				"Delimiter": 46,
+				"Start": 1
+			},
+			"Properties": {
+				"id": "20261201183337-2dfbkxa",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"ID": "20261201183337-1c78304",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Num": 1,
+						"Marker": "MS4="
+					},
+					"Properties": {
+						"id": "20261201183337-1c78304",
+						"updated": "20261201183337"
+					},
+					"Children": [
+						{
+							"ID": "20261201183337-zza8gbu",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201183337-zza8gbu",
+								"updated": "20261201183337"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "在思源文件中開啟已插入的 PDF"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261201183337-25oizqx",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Num": 2,
+						"Marker": "Mi4="
+					},
+					"Properties": {
+						"id": "20261201183337-25oizqx",
+						"updated": "20261201183337"
+					},
+					"Children": [
+						{
+							"ID": "20261201183337-tv6fekw",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201183337-tv6fekw",
+								"updated": "20261201183337"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "選取一句話，在彈出的工具列點選一種顏色。思源會標示這句話，並自動複製標註引用"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261201183337-rq2igp2",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Num": 3,
+						"Marker": "My4="
+					},
+					"Properties": {
+						"id": "20261201183337-rq2igp2",
+						"updated": "20261201183337"
+					},
+					"Children": [
+						{
+							"ID": "20261201183337-sg4opx6",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201183337-sg4opx6",
+								"updated": "20261201183337"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "切換到自己的閱讀筆記，在要放引文的位置貼上"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261201183337-xvmywy5",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Num": 4,
+						"Marker": "NC4="
+					},
+					"Properties": {
+						"id": "20261201183337-xvmywy5",
+						"updated": "20261201183337"
+					},
+					"Children": [
+						{
+							"ID": "20261201183337-verbczw",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201183337-verbczw",
+								"updated": "20261201183337"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "點按剛貼上的引用，確認 PDF 跳回原句並標示該處"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -58,7 +194,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614112630-v4stv84",
-				"updated": "20260614112630"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -143,7 +279,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614112630-7jfunno",
-				"updated": "20260614112630"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -157,12 +293,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614112630-fbwk3p4",
-				"updated": "20260614112630"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 PDF 預覽中可對文字或區域進行標註，並將標註引用複製到文件中，實現文獻閱讀與筆記寫作的聯動。"
+					"Data": "可以選取文字加上醒目提示。遇到圖表、掃描頁或其他無法選取的文字時，可改用區域標註。"
 				}
 			]
 		},
@@ -492,7 +628,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614112630-nxaozlv",
-				"updated": "20260614112631"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -645,6 +781,35 @@
 				{
 					"Type": "NodeText",
 					"Data": "文件中的標註引用錨文字支援編輯，可右鍵修改顯示文字或轉換為純文字。"
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-ussyrnl",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261201183337-ussyrnl",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "提示重新開啟 PDF 時該怎麼做？"
+				}
+			]
+		},
+		{
+			"ID": "20261027103930-cfww159",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261027103930-cfww159",
+				"updated": "20261027103930"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在多個檢視器中開啟同一 PDF 時，對不同標註的修改會在儲存時合併。如果同一條標註已被其他檢視器修改或刪除，過期儲存會被拒絕，並提示重新開啟 PDF。請先檢查並複製需要保留的未儲存修改，再重新開啟 PDF 載入最新標註後繼續編輯。"
 				}
 			]
 		},

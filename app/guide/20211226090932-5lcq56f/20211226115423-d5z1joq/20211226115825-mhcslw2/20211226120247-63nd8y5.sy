@@ -4,9 +4,9 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20211226120247-63nd8y5",
-		"title": "引用内容區塊",
+		"title": "引用內容區塊",
 		"type": "doc",
-		"updated": "20261024163828"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120337-x5qwass",
-				"updated": "20261024163828"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -29,12 +29,26 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220623200737-sx458du",
-				"updated": "20261024163828"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "區塊引用用於連結到既有內容，讓同一段筆記可以在不同情境中使用。引用顯示為可點擊的錨文字，滑鼠懸停時可以預覽被引用的內容區塊。點擊區塊引用或編輯器中的區塊連結時，摺疊標題本身、摺疊清單項目及其仍可見的首段會在原文中定位，保留上下文；目標被上層摺疊隱藏時進入聚焦模式。"
+					"Data": "在專案計畫裡引用會議紀錄中的一項決議，日後點選引用就能回到原文。筆記中可以點選的那幾個字叫「錨文字」，桌面端將滑鼠移上去可以預覽來源。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-iaf0onu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-iaf0onu",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "若引用指向已摺疊的標題、清單項目，或清單項目仍可見的第一段，點選後會在原文中定位，方便查看上下文。若目標藏在已摺疊的上層區塊中，則會單獨聚焦顯示目標區塊。"
 				}
 			]
 		},
@@ -43,7 +57,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163828-9fltrh3",
-				"updated": "20261024163828"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -58,12 +72,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024163828-qflzhzm",
-				"updated": "20261024163828"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在編輯器中輸入 "
+					"Data": "在專案計畫中，把游標放在要插入引用的位置，輸入 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -72,16 +86,30 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，繼續輸入關鍵字搜尋內容區塊。使用上下方向鍵選擇候選項，按 "
+					"Data": " 和會議決議中容易辨認的幾個字。在手機上，點選候選清單中寫有這項決議的段落。使用鍵盤時，可按上下方向鍵選取，再按 "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Enter"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 插入引用。"
+					"Data": " 插入。"
+				}
+			]
+		},
+		{
+			"ID": "20261128142011-mhnx5fd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-mhnx5fd",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "插入後會顯示可點選的引用文字。開啟它，確認到達原來的內容區塊；引用不會把原文複製成另一份筆記。先完成這一步，再依需要調整下方的錨文字或補全規則。"
 				}
 			]
 		},
@@ -157,90 +185,11 @@
 			]
 		},
 		{
-			"ID": "20261024163828-4cro9g3",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024163828-4cro9g3",
-				"updated": "20261024163828"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "自動閉合與補全"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261014130425-brzvwem",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261014130425-brzvwem",
-				"updated": "20261015221015"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "編輯器"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "雙向連結"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "自動閉合 [[ 或 【【"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中可以啟用自動閉合，預設關閉。啟用後，輸入 [[ 或 【【 會在游標後補全對應的 ]] 或 】】；輸入兩個閉合括號可跳過閉合符並完成區塊引用。按 Enter 選擇候選項也會替換閉合符；在空的 [[]] 或 【【】】 中按退格會刪除整組括號。"
-				}
-			]
-		},
-		{
-			"ID": "20261014130425-eewkoer",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261014130425-eewkoer",
-				"updated": "20261014223520"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "輸入 ]] 或 】】 完成區塊引用時，先尋找標題完全一致的文件，再尋找忽略大小寫後標題一致的文件，然後使用符合條件的日記；都未符合時依區塊引用新建文件的預設位置建立文件。行內程式碼、程式碼區塊和行內公式中不生效。輸入法文字在提交後處理，已由輸入法補全的閉合括號會保留。"
-				}
-			]
-		},
-		{
 			"ID": "20261123123905-jun9eys",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261123123905-jun9eys",
-				"updated": "20261123123905"
+				"updated": "20261128041434"
 			},
 			"Children": [
 				{
@@ -255,12 +204,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261123123905-85b2ofr",
-				"updated": "20261123123905"
+				"updated": "20261128041434"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果區塊引用和資料庫綁定的檢查耗時較長，可以在進度視窗中點擊「取消」，停止這次刪除或剪下。"
+					"Data": "此檢查預設關閉。如需在刪除或剪下被引用或綁定至資料庫的內容區塊時收到提示，請在編輯器設定中開啟「刪除或剪下前檢查區塊引用」。如果區塊引用和資料庫綁定的檢查耗時較長，可以在進度視窗中點擊「取消」，停止這次刪除或剪下。"
 				}
 			]
 		},
@@ -438,76 +387,6 @@
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20261022133332-ng7mw26",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261022133332-ng7mw26",
-				"updated": "20261022133332"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "依資料庫欄位篩選反向連結"
-				}
-			]
-		},
-		{
-			"ID": "20261022133332-9qfgdrg",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022133332-9qfgdrg",
-				"updated": "20261022133332"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在反向連結面板或底部反向連結中，開啟 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "篩選反向連結來源"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "資料庫欄位"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，選擇來源區塊已加入的資料庫，再設定欄位組合條件。只顯示綁定到所選資料庫且符合條件的反向連結來源；未設定欄位條件時，顯示所有綁定到該資料庫的反向連結來源。此操作不會修改資料庫原檢視的篩選，也不影響提及。桌面端和行動端均支援此功能。"
-				}
-			]
-		},
-		{
-			"ID": "20261022133332-ws4lowq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022133332-ws4lowq",
-				"updated": "20261022133332"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在資料庫選單中選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "重置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 可清除資料庫條件，其他來源篩選保持不變。"
 				}
 			]
 		},
@@ -929,12 +808,176 @@
 			]
 		},
 		{
+			"ID": "20261128142011-dda0ilr",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142011-dda0ilr",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "引用設定與語法參考"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261024163828-4cro9g3",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163828-4cro9g3",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "自動閉合與補全"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261014130425-brzvwem",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261014130425-brzvwem",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編輯器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "雙向連結"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "自動閉合 [[ 或 【【"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中可以啟用自動閉合，預設關閉。啟用後，輸入 [[ 或 【【 會在游標後補全對應的 ]] 或 】】；輸入兩個閉合括號可跳過閉合符並完成區塊引用。按 Enter 選擇候選項也會替換閉合符；在空的 [[]] 或 【【】】 中按退格會刪除整組括號。"
+				}
+			]
+		},
+		{
+			"ID": "20261014130425-eewkoer",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261014130425-eewkoer",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "輸入 ]] 或 】】 完成區塊引用時，先尋找標題完全一致的文件，再尋找忽略大小寫後標題一致的文件，然後使用符合條件的日記；都未符合時依區塊引用新建文件的預設位置建立文件。行內程式碼、程式碼區塊和行內公式中不生效。輸入法文字在提交後處理，已由輸入法補全的閉合括號會保留。"
+				}
+			]
+		},
+		{
+			"ID": "20261022133332-ng7mw26",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261022133332-ng7mw26",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "依資料庫欄位篩選反向連結"
+				}
+			]
+		},
+		{
+			"ID": "20261022133332-9qfgdrg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022133332-9qfgdrg",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在反向連結面板或底部反向連結中，開啟 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "篩選反向連結來源"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "資料庫欄位"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，選擇來源區塊已加入的資料庫，再設定欄位組合條件。只顯示綁定到所選資料庫且符合條件的反向連結來源；未設定欄位條件時，顯示所有綁定到該資料庫的反向連結來源。此操作不會修改資料庫原檢視的篩選，也不影響提及。桌面端和行動端均支援此功能。"
+				}
+			]
+		},
+		{
+			"ID": "20261022133332-ws4lowq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022133332-ws4lowq",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在資料庫選單中選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "重置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可清除資料庫條件，其他來源篩選保持不變。"
+				}
+			]
+		},
+		{
 			"ID": "20230420123224-22gd6st",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230420123224-22gd6st",
-				"updated": "20261024163013"
+				"updated": "20261128142011"
 			},
 			"Children": [
 				{
@@ -1090,10 +1133,10 @@
 		{
 			"ID": "20220623200754-kdtvxt1",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220623200754-kdtvxt1",
-				"updated": "20220623200754"
+				"updated": "20261128142011"
 			},
 			"Children": [
 				{

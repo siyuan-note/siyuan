@@ -7,7 +7,7 @@
 		"id": "20230405172131-yb16aax",
 		"title": "性能最佳化",
 		"type": "doc",
-		"updated": "20261024163429"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230405172204-a2fpv2e",
-				"updated": "20261024161440"
+				"updated": "20261128160511"
 			},
 			"Children": [
 				{
@@ -40,121 +40,31 @@
 			]
 		},
 		{
+			"ID": "20261128160510-j1wdips",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128160510-j1wdips",
+				"updated": "20261128160510"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "先選一個能重現延遲的操作。每次只調整一項，再用同一文件和操作比較；沒有改善就恢復原設定，避免同時改動多個參數而無法判斷原因。"
+				}
+			]
+		},
+		{
 			"ID": "20230405172204-rp9750k",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230405172204-rp9750k",
-				"updated": "20261024163429"
+				"updated": "20261128160511"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "整體性能"
-				}
-			]
-		},
-		{
-			"ID": "20230405172204-lnet9qc",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20230405172204-lnet9qc",
-				"updated": "20261024161440"
-			},
-			"Children": [
-				{
-					"ID": "20230405172204-vfsgcx7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405172204-vfsgcx7",
-						"updated": "20261024161440"
-					},
-					"Children": [
-						{
-							"ID": "20230405172204-9h9726e",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405172204-9h9726e",
-								"updated": "20261024161440"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "內容區塊數量與大小：會影響文檔展開、搜尋和資料寫入等操作，實際影響還取決於硬體和內容結構，不宜僅憑區塊數量判斷"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230405172204-9g3qlr0",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405172204-9g3qlr0",
-						"updated": "20230405172204"
-					},
-					"Children": [
-						{
-							"ID": "20230405172204-ud4rakr",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405172204-ud4rakr",
-								"updated": "20230405172204"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "系統環境：操作系統當前負載會影響整體性能"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230405172204-0muzhpd",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405172204-0muzhpd",
-						"updated": "20230630144321"
-					},
-					"Children": [
-						{
-							"ID": "20230405172204-2i19tk6",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405172204-2i19tk6",
-								"updated": "20230630144321"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "網絡環境：通過 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "網絡伺服"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 使用時網絡品質會影響請求響應時間"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
@@ -379,135 +289,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230405172204-kitngfu",
-				"updated": "20261024163429"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "編輯器性能"
-				}
-			]
-		},
-		{
-			"ID": "20230405172204-rwrw4h5",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20230405172204-rwrw4h5",
-				"updated": "20231014100319"
-			},
-			"Children": [
-				{
-					"ID": "20230405172204-73vvmgi",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405172204-73vvmgi",
-						"updated": "20231014100314"
-					},
-					"Children": [
-						{
-							"ID": "20230405172204-cawwvgz",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405172204-cawwvgz",
-								"updated": "20260730184353"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "葉子區塊大小：單個葉子區塊大小會影響編輯器性能，如果一個葉子區塊包含了大量字符，那麼編輯器可能會卡頓"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230405172204-yl6jz5a",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405172204-yl6jz5a",
-						"updated": "20231014100316"
-					},
-					"Children": [
-						{
-							"ID": "20230405172204-3q6o7u5",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405172204-3q6o7u5",
-								"updated": "20260730184353"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "動態加載區塊數：加載區塊數會影響編輯器性能，特別是對於公式區塊、代碼區塊和圖表區塊較多的情況，如果加載較多區塊，那麼編輯器可能會卡頓"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230405172204-y2kynd5",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405172204-y2kynd5",
-						"updated": "20231014100318"
-					},
-					"Children": [
-						{
-							"ID": "20230405172204-92zmfvs",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405172204-92zmfvs",
-								"updated": "20260730184353"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "代碼區塊行號：代碼區塊行號會影響編輯器性能，如果一個代碼區塊內容較多且開啟了行號顯示，那麼編輯器可能會卡頓"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230405172204-3o54nkp",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405172204-3o54nkp",
-						"updated": "20231014100319"
-					},
-					"Children": [
-						{
-							"ID": "20230405172204-klp5sm8",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405172204-klp5sm8",
-								"updated": "20231014100319"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "公式、圖片和圖表：公式、圖片和圖表會影響編輯器性能，如果文檔中包含了大量公式、圖片和圖表，那麼編輯器可能會卡頓"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
@@ -531,7 +318,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230405172204-ncmh788",
-				"updated": "20261024163429"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -543,7 +330,7 @@
 					},
 					"Properties": {
 						"id": "20230405172204-xnp4cms",
-						"updated": "20230406155740"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -551,12 +338,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230405172204-hniz9rz",
-								"updated": "20260730184353"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "避免使用過多軟換行，雖然不使用軟換行會增加區塊數，但是少使用軟換行可以減小段落區塊大小避免編輯器卡頓"
+									"Data": "編輯很長的段落時若出現卡頓，可在話題轉換處按 Enter 另起一段。Shift+Enter 只在原段內換行，整段仍屬於同一個區塊"
 								}
 							]
 						}
@@ -755,6 +542,278 @@
 				{
 					"Type": "NodeText",
 					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261128160510-yi44ynq",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128160510-yi44ynq",
+				"updated": "20261128160510"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "參考：哪些因素影響效能"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128160510-gvhdhtc",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128160510-gvhdhtc",
+				"updated": "20261128160510"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "整體效能的影響因素"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20230405172204-lnet9qc",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20230405172204-lnet9qc",
+				"updated": "20261128160511"
+			},
+			"Children": [
+				{
+					"ID": "20230405172204-vfsgcx7",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230405172204-vfsgcx7",
+						"updated": "20261024161440"
+					},
+					"Children": [
+						{
+							"ID": "20230405172204-9h9726e",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230405172204-9h9726e",
+								"updated": "20261024161440"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "內容區塊數量與大小：會影響文檔展開、搜尋和資料寫入等操作，實際影響還取決於硬體和內容結構，不宜僅憑區塊數量判斷"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20230405172204-9g3qlr0",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230405172204-9g3qlr0",
+						"updated": "20230405172204"
+					},
+					"Children": [
+						{
+							"ID": "20230405172204-ud4rakr",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230405172204-ud4rakr",
+								"updated": "20230405172204"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "系統環境：操作系統當前負載會影響整體性能"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20230405172204-0muzhpd",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230405172204-0muzhpd",
+						"updated": "20230630144321"
+					},
+					"Children": [
+						{
+							"ID": "20230405172204-2i19tk6",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230405172204-2i19tk6",
+								"updated": "20230630144321"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "網絡環境：通過 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "網絡伺服"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​ 使用時網絡品質會影響請求響應時間"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261128160510-azwbakm",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128160510-azwbakm",
+				"updated": "20261128160510"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "編輯器效能的影響因素"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20230405172204-rwrw4h5",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20230405172204-rwrw4h5",
+				"updated": "20261128160511"
+			},
+			"Children": [
+				{
+					"ID": "20230405172204-73vvmgi",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230405172204-73vvmgi",
+						"updated": "20231014100314"
+					},
+					"Children": [
+						{
+							"ID": "20230405172204-cawwvgz",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230405172204-cawwvgz",
+								"updated": "20260730184353"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "葉子區塊大小：單個葉子區塊大小會影響編輯器性能，如果一個葉子區塊包含了大量字符，那麼編輯器可能會卡頓"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20230405172204-yl6jz5a",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230405172204-yl6jz5a",
+						"updated": "20231014100316"
+					},
+					"Children": [
+						{
+							"ID": "20230405172204-3q6o7u5",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230405172204-3q6o7u5",
+								"updated": "20260730184353"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "動態加載區塊數：加載區塊數會影響編輯器性能，特別是對於公式區塊、代碼區塊和圖表區塊較多的情況，如果加載較多區塊，那麼編輯器可能會卡頓"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20230405172204-y2kynd5",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230405172204-y2kynd5",
+						"updated": "20231014100318"
+					},
+					"Children": [
+						{
+							"ID": "20230405172204-92zmfvs",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230405172204-92zmfvs",
+								"updated": "20260730184353"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "代碼區塊行號：代碼區塊行號會影響編輯器性能，如果一個代碼區塊內容較多且開啟了行號顯示，那麼編輯器可能會卡頓"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20230405172204-3o54nkp",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230405172204-3o54nkp",
+						"updated": "20231014100319"
+					},
+					"Children": [
+						{
+							"ID": "20230405172204-klp5sm8",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230405172204-klp5sm8",
+								"updated": "20231014100319"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "公式、圖片和圖表：公式、圖片和圖表會影響編輯器性能，如果文檔中包含了大量公式、圖片和圖表，那麼編輯器可能會卡頓"
+								}
+							]
+						}
+					]
 				}
 			]
 		}

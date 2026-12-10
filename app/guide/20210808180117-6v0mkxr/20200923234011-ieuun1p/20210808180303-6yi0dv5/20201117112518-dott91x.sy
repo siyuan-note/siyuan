@@ -6,7 +6,7 @@
 		"id": "20201117112518-dott91x",
 		"title": "Embed content blocks",
 		"type": "doc",
-		"updated": "20261030073929"
+		"updated": "20261128153026"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201224120448-6jnrawi",
-				"updated": "20261024163828"
+				"updated": "20261128153037"
 			},
 			"Children": [
 				{
@@ -110,6 +110,214 @@
 			]
 		},
 		{
+			"ID": "20210630172523-9xe9jj2",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20210630172523-9xe9jj2",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Start with unfinished tasks"
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-mokjmh5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128153026-mokjmh5",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Create an unchecked task item in an ordinary note, then enter the query below on its own line in another empty paragraph. Check that the task appears. If nothing appears, first check that the task is unchecked and the query uses markdown. The result displays matching content; it does not move the original task here."
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-ck4xaw6",
+			"Type": "NodeCodeBlock",
+			"Properties": {
+				"id": "20261128153026-ck4xaw6",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```"
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker",
+					"CodeBlockInfo": ""
+				},
+				{
+					"Type": "NodeCodeBlockCode",
+					"Data": "{{ SELECT * FROM blocks WHERE markdown LIKE '%[ ]%' AND subtype = 't' AND type = 'i' }}\n"
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```"
+				}
+			],
+			"IsFencedCodeBlock": true
+		},
+		{
+			"ID": "20210630172530-nyer3fx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20210630172530-nyer3fx",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To query the unfinished task list items, you need to use the "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "markdown"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " field instead of the "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "content"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " field:"
+				}
+			]
+		},
+		{
+			"ID": "20210630172551-xbk6xa8",
+			"Type": "NodeBlockQueryEmbed",
+			"Properties": {
+				"id": "20210630172551-xbk6xa8",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeOpenBrace"
+				},
+				{
+					"Type": "NodeOpenBrace"
+				},
+				{
+					"Type": "NodeBlockQueryEmbedScript",
+					"Data": "SELECT * FROM blocks WHERE markdown LIKE '%[ ]%' AND subtype = 't' AND type = 'i'"
+				},
+				{
+					"Type": "NodeCloseBrace"
+				},
+				{
+					"Type": "NodeCloseBrace"
+				}
+			]
+		},
+		{
+			"ID": "20261028115947-9l6y432",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261028115947-9l6y432",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Convert embedded results"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261028115947-x0bgqn9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028115947-x0bgqn9",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Open the embed block menu and choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Embed block"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Convert to regular blocks"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to replace the embed with independent copies of its current results, in display order. Formatting and child blocks, including folded content, are retained. Heading content follows the embed display mode and keeps the source heading levels. Nested references, embeds, and databases retain their own behavior; this operation does not freeze all linked data. Inserted headings follow normal document folding rules, so later blocks may become part of their folded sections."
+				}
+			]
+		},
+		{
+			"ID": "20261028115947-71843i7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028115947-71843i7",
+				"updated": "20261128153037"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Embed block"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Convert to block references"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to create one dynamic block reference for each current result, in display order. These references still depend on the source blocks. Both conversions can be undone. Empty results and custom JavaScript output without block results cannot be converted."
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-sxnv3xl",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128153026-sxnv3xl",
+				"updated": "20261128153026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Reference: SQL query examples"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
 			"ID": "20261024163828-j5puxdz",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -127,15 +335,15 @@
 		{
 			"ID": "20201224120448-8ew9ane",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20201224120448-8ew9ane",
-				"updated": "20261016111305"
+				"updated": "20261128153037"
 			},
 			"Children": [
 				{
 					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
+					"Data": "### "
 				},
 				{
 					"Type": "NodeText",
@@ -413,16 +621,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20201224120448-vagdm2b",
-				"updated": "20260809232000"
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "### "
-				},
-				{
 					"Type": "NodeText",
-					"Data": "Case 1"
+					"Data": "Recently updated paragraphs"
 				}
 			]
 		},
@@ -473,16 +677,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20201224120448-gx2xvjh",
-				"updated": "20261016111305"
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "### "
-				},
-				{
 					"Type": "NodeText",
-					"Data": "Case 2"
+					"Data": "Gather by tag"
 				}
 			]
 		},
@@ -549,16 +749,13 @@
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
-				"id": "20201224120448-508mr48"
+				"id": "20201224120448-508mr48",
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "### "
-				},
-				{
 					"Type": "NodeText",
-					"Data": "Case 3"
+					"Data": "Random review"
 				}
 			]
 		},
@@ -602,169 +799,17 @@
 			]
 		},
 		{
-			"ID": "20210630172523-9xe9jj2",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20210630172523-9xe9jj2",
-				"updated": "20260612202529"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Case 4"
-				}
-			]
-		},
-		{
-			"ID": "20210630172530-nyer3fx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210630172530-nyer3fx",
-				"updated": "20210630172540"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "To query the unfinished task list items, you need to use the "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "markdown"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " field instead of the "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "content"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " field:"
-				}
-			]
-		},
-		{
-			"ID": "20210630172551-xbk6xa8",
-			"Type": "NodeBlockQueryEmbed",
-			"Properties": {
-				"id": "20210630172551-xbk6xa8",
-				"updated": "20211008203637"
-			},
-			"Children": [
-				{
-					"Type": "NodeOpenBrace"
-				},
-				{
-					"Type": "NodeOpenBrace"
-				},
-				{
-					"Type": "NodeBlockQueryEmbedScript",
-					"Data": "SELECT * FROM blocks WHERE markdown LIKE '%[ ]%' AND subtype = 't' AND type = 'i'"
-				},
-				{
-					"Type": "NodeCloseBrace"
-				},
-				{
-					"Type": "NodeCloseBrace"
-				}
-			]
-		},
-		{
-			"ID": "20261028115947-9l6y432",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261028115947-9l6y432",
-				"updated": "20261028115947"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Convert embedded results"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261028115947-x0bgqn9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028115947-x0bgqn9",
-				"updated": "20261030073929"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Open the embed block menu and choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Embed block"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Convert to regular blocks"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to replace the embed with independent copies of its current results, in display order. Formatting and child blocks, including folded content, are retained. Heading content follows the embed display mode and keeps the source heading levels. Nested references, embeds, and databases retain their own behavior; this operation does not freeze all linked data. Inserted headings follow normal document folding rules, so later blocks may become part of their folded sections."
-				}
-			]
-		},
-		{
-			"ID": "20261028115947-71843i7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028115947-71843i7",
-				"updated": "20261028115947"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Embed block"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Convert to block references"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to create one dynamic block reference for each current result, in display order. These references still depend on the source blocks. Both conversions can be undone. Empty results and custom JavaScript output without block results cannot be converted."
-				}
-			]
-		},
-		{
 			"ID": "20260612202529-iytdii0",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260612202529-iytdii0",
-				"updated": "20261024162311"
+				"updated": "20261128153026"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Embed Block JavaScript Execution"
+					"Data": "Advanced reference: JavaScript embeds"
 				}
 			]
 		},
@@ -787,7 +832,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ prefix, allowing dynamic determination of which blocks to embed. This is suitable for complex scenarios where SQL queries are insufficient."
+					"Data": "​ prefix, allowing dynamic determination of which blocks to embed. This is suitable for complex scenarios where SQL queries are insufficient. Pasting a JavaScript query embed into a document inserts its source as a regular code block."
 				}
 			]
 		},

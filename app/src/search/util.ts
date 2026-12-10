@@ -1,6 +1,6 @@
 import {removeSearchCriterion} from "../config/util/resourceConfig";
 import {toggleMenu} from "../menus/menuToggle";
-import type {FileTreeGetDocRequestInput} from "../types/api";
+import type {FileTreeGetDocRequestInput, FullTextSearchBlockData} from "../types/api";
 import {updateSearchMethodControls} from "./methodCapabilities";
 import {bindSearchInput} from "./input";
 import {getAttr} from "./attrs";
@@ -24,6 +24,7 @@ import {getIconByType} from "../editor/getIcon";
 import {unicode2Emoji} from "../emoji";
 import {getFileTreeIconHTML} from "../emoji/fileTreeIcon";
 import {hasClosestBlock, hasClosestByClassName, hasClosestByTag} from "../protyle/util/hasClosest";
+import {scrollTableRowIntoView} from "../protyle/util/tableHeight";
 import {isDisabledFeature, isIPad, isNotCtrl, isPhablet, setStorageVal, updateHotkeyTip} from "../protyle/util/compatibility";
 import {newFile} from "../util/newFile";
 import {
@@ -62,6 +63,7 @@ import {getContenteditableElement} from "../protyle/wysiwyg/getBlock";
 import {IDatabaseItemOpenData, openDatabaseItem} from "../protyle/render/av/openDatabaseItem";
 import {scheduleSearchRequest} from "./request";
 import {observeSearchResultSnippets} from "./resultSnippet";
+import {getSearchResultCountText, renderSearchMirrors, renderSearchResultContent, toggleSearchMirrors} from "./mirrors";
 import {
     buildSearchRequest,
     cloneSearchConfig,
@@ -604,6 +606,11 @@ export const genSearch = (app: App, config: Config.IUILayoutTabSearchConfig, ele
                 config.hasReplace = !config.hasReplace;
                 element.querySelectorAll(".search__header")[1].classList.toggle("fn__none");
                 element.querySelector("#criteria .b3-chip--current")?.classList.remove("b3-chip--current");
+                if (config.method === 0 && config.group === 0 && searchInputElement.value) {
+                    const currentId = element.querySelector("#searchList .b3-list-item--focus")?.getAttribute("data-node-id");
+                    config.page = 1;
+                    inputEvent(element, config, edit, true, {currentId});
+                }
                 event.stopPropagation();
                 event.preventDefault();
                 break;
@@ -867,6 +874,21 @@ export const genSearch = (app: App, config: Config.IUILayoutTabSearchConfig, ele
                 break;
             } else if (target.id === "replaceBtn") {
                 replace(element, config, edit, false);
+                event.stopPropagation();
+                event.preventDefault();
+                break;
+            } else if (type === "search-mirrors" || type === "search-mirror") {
+                if (type === "search-mirrors") {
+                    toggleSearchMirrors(target);
+                } else {
+                    clearTimeout(clickTimeout);
+                    openSearchBlockEditor({
+                        rootId: target.dataset.rootId,
+                        protyle: edit.protyle,
+                        id: target.dataset.mirrorId,
+                        cb: closeCB,
+                    });
+                }
                 event.stopPropagation();
                 event.preventDefault();
                 break;
@@ -1226,18 +1248,19 @@ export const updateConfig = (element: Element, item: Config.IUILayoutTabSearchCo
 };
 
 const scrollToCurrent = (contentElement: HTMLElement, currentRange: Range, contentRect: DOMRect) => {
-    contentElement.scrollTop = contentElement.scrollTop + currentRange.getBoundingClientRect().top - contentRect.top - contentRect.height / 2;
     const tableElement = hasClosestByClassName(currentRange.startContainer, "table");
     if (tableElement) {
         const cellElement = hasClosestByTag(currentRange.startContainer, "TD") || hasClosestByTag(currentRange.startContainer, "TH");
         if (cellElement) {
-            tableElement.firstElementChild.scrollLeft = cellElement.offsetLeft;
-            if (tableElement.getAttribute("custom-pinthead") === "true") {
-                contentElement.scrollTop = contentElement.scrollTop + tableElement.getBoundingClientRect().top - contentRect.top;
-                tableElement.querySelector("table").scrollTop = cellElement.offsetTop;
+            const table = cellElement.closest("table");
+            const row = cellElement.closest("tr");
+            if (table && row) {
+                table.parentElement.scrollLeft = cellElement.offsetLeft;
+                scrollTableRowIntoView(table, row);
             }
         }
     }
+    contentElement.scrollTop += currentRange.getBoundingClientRect().top - contentRect.top - contentRect.height / 2;
 };
 
 const renderNextSearchMark = (options: {
@@ -1303,7 +1326,13 @@ export const getArticle = (options: {
     value?: string,
     matches?: IAVSearchMatch[],
 }) => {
-    const isCurrent = beginSearchPreviewRequest(options.edit.protyle);
+    const protyle = options.edit.protyle;
+    const isCurrent = beginSearchPreviewRequest(protyle);
+    const showPreview = () => {
+        if (isCurrent()) {
+            protyle.contentElement.classList.remove("fn__hidden");
+        }
+    };
     checkFold(options.id, (zoomIn) => {
         if (!isCurrent()) {
             return;
@@ -1337,13 +1366,19 @@ export const getArticle = (options: {
                 if (!isCurrent()) {
                     return;
                 }
+                if (getResponse.code !== 0) {
+                    showPreview();
+                }
                 onGet({
                     updateReadonly: true,
                     isValid: isCurrent,
+                    onAVRenderError: showPreview,
                     data: getResponse,
                     protyle: options.edit.protyle,
                     action: zoomIn ? [Constants.CB_GET_ALL, Constants.CB_GET_HTML] : [Constants.CB_GET_HTML],
                     beforeAVRender: () => {
+                        // 正文换载后等待命中定位，避免在异步渲染期间显示文档开头。
+                        protyle.contentElement.classList.add("fn__hidden");
                         options.edit.protyle.query = {
                             key: options.value || null,
                             method: options.config?.method || null,
@@ -1385,6 +1420,7 @@ export const getArticle = (options: {
                             options.edit.protyle.highlight.mark.clear();
                             options.edit.protyle.highlight.markHL.clear();
                             options.edit.protyle.highlight.ranges = [];
+                            showPreview();
                             return;
                         }
                         const contentRect = options.edit.protyle.contentElement.getBoundingClientRect();
@@ -1411,13 +1447,12 @@ export const getArticle = (options: {
                                         highlightById(options.edit.protyle, options.id, "center");
                                     }
                                 };
-                                if (observer) {
-                                    observer.disconnect();
-                                }
-                                highlightKeys();
-                                observer = new ResizeObserver(() => {
+                                try {
                                     highlightKeys();
-                                });
+                                } finally {
+                                    showPreview();
+                                }
+                                observer = new ResizeObserver(highlightKeys);
                                 observer.observe(options.edit.protyle.wysiwyg.element);
                                 setTimeout(() => {
                                     observer.disconnect();
@@ -1431,16 +1466,17 @@ export const getArticle = (options: {
                             });
                         } else {
                             const matchElements = options.edit.protyle.wysiwyg.element.querySelectorAll('span[data-type~="search-mark"]');
-                            if (matchElements.length === 0) {
-                                return;
+                            if (matchElements.length > 0) {
+                                matchElements[0].classList.add("search-mark--hl");
+                                protyle.contentElement.scrollTop += matchElements[0].getBoundingClientRect().top -
+                                    contentRect.top - contentRect.height / 2;
                             }
-                            matchElements[0].classList.add("search-mark--hl");
-                            options.edit.protyle.contentElement.scrollTop = options.edit.protyle.contentElement.scrollTop + matchElements[0].getBoundingClientRect().top - contentRect.top - contentRect.height / 2;
+                            showPreview();
                         }
                     }
                 });
-            });
-        });
+            }, undefined, showPreview);
+        }, undefined, showPreview);
     });
 };
 
@@ -1457,7 +1493,7 @@ export const replace = (element: Element, config: Config.IUILayoutTabSearchConfi
     const searchInputElement = element.querySelector("#searchInput") as HTMLTextAreaElement;
 
     const loadElement = element.querySelector("svg.fn__rotate");
-    if (!loadElement.classList.contains("fn__none")) {
+    if (!loadElement.classList.contains("fn__none") || (element.querySelector("#replaceBtn") as HTMLButtonElement).disabled) {
         return;
     }
     saveKeyList("replaceKeys", replaceInputElement.value, config);
@@ -1545,12 +1581,16 @@ export const inputEvent = (element: Element, config: Config.IUILayoutTabSearchCo
     }
     const loadingElement = element.querySelector(".fn__loading") as HTMLElement;
     loadingElement.classList.remove("fn__none");
+    const replaceButtons = element.querySelectorAll<HTMLButtonElement>("#replaceBtn, #replaceAllBtn");
+    // 搜索结果更新前不允许替换，避免选中的结果已经过期或尚未恢复。
+    replaceButtons.forEach(button => button.disabled = true);
     scheduleSearchRequest({
         element,
         delay: Constants.TIMEOUT_INPUT,
         onIdle: () => {
             if (element.isConnected) {
                 loadingElement.classList.add("fn__none");
+                replaceButtons.forEach(button => button.disabled = false);
             }
         },
         createTask(version) {
@@ -1620,12 +1660,10 @@ export const inputEvent = (element: Element, config: Config.IUILayoutTabSearchCo
                             nextElement.setAttribute("disabled", "disabled");
                         }
                         const blocks = emitBeforeSearchResultsRender(response.data.blocks, edit, requestConfig, searchInputElement);
-                        onSearch(blocks, edit, element, requestConfig, requestFocusId);
+                        onSearch(blocks, edit, element, requestConfig, requestFocusId,
+                            "databaseMirrors" in response.data ? response.data.databaseMirrors : undefined);
                         if (response.data.matchedBlockCount > 0) {
-                            let text = window.siyuan.languages.findInDoc.replace("${x}", String(response.data.matchedRootCount)).replace("${y}", String(response.data.matchedBlockCount));
-                            if ("docMode" in response.data && response.data.docMode) {
-                                text = window.siyuan.languages.matchDoc.replace("${x}", String(response.data.matchedRootCount));
-                            }
+                            const text = getSearchResultCountText(response.data, searchParam.mergeDatabaseMirrors);
                             searchResultElement.innerHTML = `${requestConfig.page}/${response.data.pageCount || 1}<span class="fn__space"></span>
 <span class="ft__on-surface">${text}</span>`;
                         } else {
@@ -1643,7 +1681,7 @@ const onSearch = (data: IBlock[], edit: Protyle, element: Element, config: Confi
                   focusId?: {
                       currentId?: string,
                       newId?: string
-                  }) => {
+                  }, databaseMirrors?: FullTextSearchBlockData["databaseMirrors"]) => {
     const groupFolded = config.group === 1 && Boolean(window.siyuan.config.search?.groupFolded);
     let resultHTML = "";
     let currentData;
@@ -1693,14 +1731,18 @@ ${countHTML}
             if (item.refCount) {
                 countHTML = `<span class="popover__block counter b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.ref}">${item.refCount}</span>`;
             }
-            resultHTML += `<div data-type="search-item" class="b3-list-item" data-node-id="${item.id}" data-root-id="${item.rootID}" data-node-type="${item.type || ""}">
+            const mirrors = renderSearchMirrors(item, databaseMirrors?.[item.id], true);
+            resultHTML += `<div data-type="search-item" class="b3-list-item${mirrors ? " b3-list-item--split search__mirror-group" : ""}" data-node-id="${item.id}" data-root-id="${item.rootID}" data-node-type="${item.type || ""}">
+${mirrors ? '<div class="b3-list-item__summary search__mirror-header fn__flex">' : ""}
 <svg class="b3-list-item__graphic popover__block" data-id="${item.id}"><use xlink:href="#${getIconByType(item.type)}"></use></svg>
 ${unicode2Emoji(item.ial.icon, "b3-list-item__graphic", true)}
-<span class="b3-list-item__text${item.type === "NodeAttributeView" ? " search__av-content" : ""}">${item.content}</span>
+${renderSearchResultContent(item)}
 ${getAttr(item)}
 ${item.tag ? `<span class="b3-list-item__meta b3-list-item__meta--ellipsis">${item.tag.replace(/#/g, "")}</span>` : ""}
-<span class="b3-list-item__meta b3-list-item__meta--ellipsis ariaLabel" data-tooltip-encoding="none" aria-label="${escapeHtmlTextAndAttr(title)}">${title}</span>
+${mirrors?.toggle ?? ""}
+<span class="b3-list-item__meta b3-list-item__meta--ellipsis ariaLabel${mirrors ? " search__mirror-path" : ""}" data-tooltip-encoding="none" aria-label="${escapeHtmlTextAndAttr(title)}">${title}</span>
 ${countHTML}
+${mirrors ? "</div>" + mirrors.list : ""}
 </div>`;
         }
     });

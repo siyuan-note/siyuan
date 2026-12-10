@@ -157,13 +157,13 @@ func TestBatchedCompactionSummaryRespectsBudgetAndLimit(t *testing.T) {
 	defer server.Close()
 	count := 0
 	summary, _, _, err := createBatchedCompactionSummary(context.Background(), newTestOpenAIClient(server.URL), "openai",
-		"test-model", strings.Repeat("important result ", 6000), limit, output, 0, time.Second, time.Second, &count, make(chan AgentEvent, 32))
+		"test-model", strings.Repeat("important result ", 6000), "", limit, output, 0, time.Second, time.Second, &count, make(chan AgentEvent, 32))
 	if err != nil || summary != "merged progress" || requests.Load() < 2 || int(requests.Load()) != count {
 		t.Fatalf("batched summary failed: %q %v requests=%d count=%d", summary, err, requests.Load(), count)
 	}
 	count = compactionMaxRequests - 1
 	_, _, _, err = createBatchedCompactionSummary(context.Background(), newTestOpenAIClient(server.URL), "openai",
-		"test-model", strings.Repeat("important result ", 6000), limit, output, 0, time.Second, time.Second, &count, make(chan AgentEvent, 32))
+		"test-model", strings.Repeat("important result ", 6000), "", limit, output, 0, time.Second, time.Second, &count, make(chan AgentEvent, 32))
 	if !errors.Is(err, errCompactionLimit) || count != compactionMaxRequests {
 		t.Fatalf("summary request limit was not enforced: %v count=%d", err, count)
 	}
@@ -339,7 +339,7 @@ func TestBatchedCompactionSummaryRejectsPartialFailure(t *testing.T) {
 	defer server.Close()
 	count := 0
 	summary, _, _, err := createBatchedCompactionSummary(context.Background(), newTestOpenAIClient(server.URL), "openai",
-		"test-model", strings.Repeat("important result ", 6000), 4096, 512, 0, time.Second, time.Second, &count, make(chan AgentEvent, 32))
+		"test-model", strings.Repeat("important result ", 6000), "", 4096, 512, 0, time.Second, time.Second, &count, make(chan AgentEvent, 32))
 	if !errors.Is(err, errCompactionSummaryFailed) || summary != "" || !strings.Contains(err.Error(), "summary access denied") || requests.Load() != 2 {
 		t.Fatalf("partial summary was accepted: %q %v requests=%d", summary, err, requests.Load())
 	}
@@ -356,7 +356,7 @@ func TestCompactionRequestBudgetIncludesRetries(t *testing.T) {
 	defer server.Close()
 	count := compactionMaxRequests - 1
 	_, _, _, err := createBatchedCompactionSummary(context.Background(), newTestOpenAIClient(server.URL), "openai",
-		"test-model", "history", 4096, 512, 3, time.Second, time.Second, &count, make(chan AgentEvent, 32))
+		"test-model", "history", "", 4096, 512, 3, time.Second, time.Second, &count, make(chan AgentEvent, 32))
 	if !errors.Is(err, errCompactionLimit) || requests.Load() != 1 || count != compactionMaxRequests {
 		t.Fatalf("summary retries bypassed the budget: %v requests=%d count=%d", err, requests.Load(), count)
 	}
@@ -380,9 +380,58 @@ func TestCompactionSummaryRejectsTruncatedOutput(t *testing.T) {
 	defer server.Close()
 	summary, _, _, err := createProtocolCompactionSummary(context.Background(), newTestOpenAIClient(server.URL), util.OpenAIProtocolChatCompletions,
 		"test-model",
-		"history", 512, 0, time.Second, time.Second, make(chan AgentEvent, 32))
-	if err == nil || summary != "" {
+		"history", "", 512, 0, time.Second, time.Second, make(chan AgentEvent, 32))
+	if !errors.Is(err, errCompactionSummaryTruncated) || summary != "" {
 		t.Fatalf("truncated summary was accepted: %q %v", summary, err)
+	}
+}
+
+func TestBatchedCompactionSummaryRecoversFromTruncation(t *testing.T) {
+	for _, split := range []bool{false, true} {
+		t.Run(map[bool]string{false: "increase output", true: "split source"}[split], func(t *testing.T) {
+			const complete = "complete summary"
+			turns := 0
+			source := strings.Repeat("prior history ", 50)
+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				var body openai.ChatCompletionRequest
+				if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+					t.Errorf("decode request: %v", err)
+					return
+				}
+				turns++
+				wantBudget := compactionSummaryMaxTokens
+				if turns == 1 || turns == 4 {
+					wantBudget = compactionSummaryBaseTokens
+				}
+				if body.MaxCompletionTokens != wantBudget || body.ReasoningEffort != "low" {
+					t.Errorf("unexpected request parameters: %d, %q", body.MaxCompletionTokens, body.ReasoningEffort)
+				}
+				content := body.Messages[1].Content
+				if turns <= 2 && content != source {
+					t.Errorf("output retry changed its source: %q", content)
+				}
+				if turns == 4 && !strings.Contains(content, complete) {
+					t.Errorf("remaining fragment did not receive the completed summary: %q", content)
+				}
+				if turns == 1 || split && turns == 2 {
+					flusher := prepareTestStream(t, w)
+					_, _ = fmt.Fprint(w, "data: {\"choices\":[{\"index\":0,\"delta\":{\"content\":\"incomplete\"},\"finish_reason\":\"length\"}]}\n\n")
+					_, _ = fmt.Fprint(w, "data: {\"choices\":[],\"usage\":{\"prompt_tokens\":8,\"completion_tokens\":3}}\n\n")
+					writeTestStreamDone(t, w, flusher)
+					return
+				}
+				writeCompactionSummaryStream(t, w, complete, 8, 3)
+			}))
+			defer server.Close()
+			var requests int
+			text, input, output, err := createBatchedCompactionSummary(context.Background(), newTestOpenAIClient(server.URL),
+				util.OpenAIProtocolChatCompletions, "test-model", source, "low", 32768, compactionSummaryMaxTokens, 0,
+				time.Second, time.Second, &requests, make(chan AgentEvent, 8))
+			want := map[bool]int{false: 2, true: 4}[split]
+			if err != nil || text != complete || requests != want || input != 8*want || output != 3*want {
+				t.Fatalf("compaction recovery = %q, %d input, %d output, %d requests, %v", text, input, output, requests, err)
+			}
+		})
 	}
 }
 

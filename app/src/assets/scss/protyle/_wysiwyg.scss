@@ -147,7 +147,8 @@ $block-rtl-selector: ".protyle-block--rtl" !default;
       }
     }
 
-    &[custom-riff-decks] {
+    &[custom-riff-decks]:not([data-flashcard-source]),
+    &[data-flashcard-source="true"] {
       box-shadow: 2px 0 0 0 var(--b3-protyle-inline-mark-background) inset;
     }
 
@@ -627,9 +628,19 @@ $block-rtl-selector: ".protyle-block--rtl" !default;
       padding: 0;
     }
 
-    &.table[custom-pinthead="true"] {
+    &.table {
       & > div:first-child {
-        max-height: 50vh;
+        --b3-table-preview-max-height: initial;
+        --b3-table-max-height: initial;
+        --b3-table-default-max-height: initial;
+        max-height: var(--b3-table-preview-max-height, var(--b3-table-max-height, var(--b3-table-default-max-height, none)));
+      }
+
+      &[custom-pinthead="true"] > div:first-child,
+      &[custom-sy-table-height] > div:first-child,
+      & > div:first-child[data-table-height-preview] {
+        width: fit-content;
+        max-width: 100%;
         overflow: auto;
 
         &::-webkit-scrollbar-track:vertical,
@@ -638,6 +649,20 @@ $block-rtl-selector: ".protyle-block--rtl" !default;
         }
       }
 
+      &[custom-pinthead="true"] > div:first-child {
+        --b3-table-default-max-height: 50vh;
+      }
+
+      &[custom-sy-table-fit-width="true"] > div:first-child {
+        width: auto;
+
+        > .protyle-action__table > .table__resize {
+          visibility: hidden;
+        }
+      }
+    }
+
+    &.table[custom-pinthead="true"] {
       table {
         border-top: 0;
         border-radius: var(--b3-table-border-radius-top-left) var(--b3-table-border-radius-top-right) var(--b3-table-border-radius-bottom-right) var(--b3-table-border-radius-bottom-left);
@@ -1173,15 +1198,6 @@ body[data-format-painter] .protyle-wysiwyg[data-readonly="false"] {
 
 // 导出 html 不需要编辑样式
 .protyle-wysiwyg[data-readonly="false"] {
-  &[contenteditable="true"] [data-node-id].table {
-    padding-bottom: 30px;
-
-    // 增列操作空间随表格内容滚动，仅在末尾露出。
-    > div:first-child > table {
-      margin-right: 26px;
-    }
-  }
-
   caption {
     cursor: pointer;
   }
@@ -1305,8 +1321,14 @@ body[data-format-painter] .protyle-wysiwyg[data-readonly="false"] {
       }
     }
 
-    .av__row .av__cell[data-dtype="block"] > .av__cell-action[data-type="copy"] {
-      display: flex;
+    .av__row .av__row-actions {
+      > [data-type="av-row-update"] {
+        display: none;
+      }
+
+      > [data-type="copy"] {
+        display: inline-flex;
+      }
     }
   }
 }

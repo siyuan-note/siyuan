@@ -8,10 +8,12 @@ package model
 
 import (
 	"bytes"
+	"encoding/json"
 	"errors"
 	"os"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/88250/lute/ast"
 	"github.com/88250/lute/parse"
@@ -29,6 +31,53 @@ func TestFindReplaceRichDocumentTitle(t *testing.T) {
 }
 
 func testFindReplaceRichDocumentTitle(t *testing.T, boxID string) {
+	t.Run("rich notebook title replacement updates the notebook name", func(t *testing.T) {
+		box := Conf.Box(boxID)
+		if err := createBoxDoc(box, boxID); err != nil {
+			t.Fatal(err)
+		}
+		title, err := GetDocTitle(boxID, boxID)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err = PerformTxSync(&Transaction{DoOperations: []*Operation{{Action: "setDocTitle", ID: boxID,
+			Data: map[string]any{"blockDOM": util.NewLute().Md2BlockDOM("**NotebookNeedle**![](assets/title.png)", false),
+				"expectedRevision": title.Revision}}}}); err != nil {
+			t.Fatal(err)
+		}
+		sql.FlushQueue()
+		client := reloadTestSocket(t)("main")
+		for _, step := range []struct{ keyword, replacement, name string }{
+			{"NotebookNeedle", "NotebookReplacement", "NotebookReplacement"},
+			{"NotebookReplacement", "", Conf.Language(16)},
+		} {
+			if err = FindReplaceInBox(step.keyword, step.replacement, map[string]bool{"docTitle": true}, []string{boxID}, nil, nil, nil, nil, 0, boxID); err != nil {
+				t.Fatal(err)
+			}
+			title, err = GetDocTitle(boxID, boxID)
+			if err != nil || title.Source == nil || title.Text != step.replacement ||
+				box.GetConf().Name != step.name || Conf.Box(boxID).Name != step.name {
+				t.Fatalf("notebook title or name was not updated: title=%+v, name=%q, error=%v", title, box.GetConf().Name, err)
+			}
+			_ = client.SetReadDeadline(time.Now().Add(3 * time.Second))
+			for {
+				var raw struct {
+					Cmd  string
+					Data json.RawMessage
+				}
+				if err = client.ReadJSON(&raw); err != nil {
+					t.Fatalf("waiting for rename to %q: %v", step.name, err)
+				}
+				if raw.Cmd == "renamenotebook" {
+					var data struct{ Box, Name string }
+					if err = json.Unmarshal(raw.Data, &data); err != nil || data.Box != boxID || data.Name != step.name {
+						t.Fatalf("unexpected notebook rename event: %s (%v)", raw.Data, err)
+					}
+					break
+				}
+			}
+		}
+	})
 	t.Run("plain title replacement preserves complete literal text", func(t *testing.T) {
 		plain := newHPathTestDoc(t, boxID, "/", "Plain", 1)
 		text := strings.Repeat("Long literal **text** / ", 40) + "FOO"

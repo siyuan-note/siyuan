@@ -1343,7 +1343,8 @@ const runBrowserCases = async (tableSnapshots: boolean, imageSnapshots = false) 
     const cleanupSource = transpileModule(modelSource.slice(modelSource.indexOf("const cleanListMindmapDOM ="),
         modelSource.indexOf("// 转换前将思维导图块还原为列表结构"))
         .replace(/^export /gm, ""), {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
-    const tabsSource = ["../../../util/escape.ts", "../tabsState.ts", "../tabsDrag.ts", "../tabsAttributes.ts", "../tabsVisibility.ts", "../tabsRender.ts"]
+    const tabsSource = ["../../../util/escape.ts", "../../../util/tabHoverSwitch.ts", "../tabsState.ts", "../tabsDrag.ts",
+        "../tabsAttributes.ts", "../tabsVisibility.ts", "../tabsRender.ts"]
         .map(file => transpileModule(readFileSync(path.join(__dirname, file), "utf8")
             .replace(/^import [\s\S]*?;\r?\n/gm, "").replace(/^export /gm, ""), {
             compilerOptions: {target: ScriptTarget.ES2021},

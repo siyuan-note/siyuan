@@ -6,7 +6,7 @@
 		"id": "20260804171006-aiagt04",
 		"title": "AI エージェント",
 		"type": "doc",
-		"updated": "20261115103438"
+		"updated": "20261203225327"
 	},
 	"Children": [
 		{
@@ -39,12 +39,193 @@
 			]
 		},
 		{
+			"ID": "20260804170112-d15eula",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804170112-d15eula",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "注意"
+				}
+			]
+		},
+		{
+			"ID": "20260804170113-f5ktrez",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20260804170113-f5ktrez",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"ID": "20260804170114-bvfhqb8",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170114-bvfhqb8",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170115-dty3okp",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170115-dty3okp",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "公開サービスと読み取り専用モードではエージェントを使用できません"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170116-xq18zqa",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170116-xq18zqa",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170117-du503kw",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170117-du503kw",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "モデルがツール呼び出しを正しくサポートしている必要があります。ツール呼び出し、推論、画像理解の能力はモデルによって異なります"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170118-ial705z",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170118-ial705z",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170119-pgnedk0",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170119-pgnedk0",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "ドキュメントや画像のデータが API プロバイダーまたは外部 MCP サービスに送信され、料金が発生する場合があります"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170120-0gnyivm",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170120-0gnyivm",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170121-73qjkk8",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170121-73qjkk8",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "エージェントが要求を誤解したり、不正確な内容を生成したりする場合があります。重要な変更の前に確認カードを確認し、実行後に結果を検証してください"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170122-2p4fm0d",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170122-2p4fm0d",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170123-m3or9r8",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170123-m3or9r8",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "メッセージ、スキル、MCP 設定に不要なパスワードや API キーを含めないでください"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"ID": "20260804170025-r2m4o0b",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170025-r2m4o0b",
-				"updated": "20261024161816"
+				"updated": "20261128151249"
 			},
 			"Children": [
 				{
@@ -118,170 +299,12 @@
 			]
 		},
 		{
-			"ID": "20260804180003-imgja01",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804180003-imgja01",
-				"updated": "20260804180003"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "エージェントはドキュメント内の画像を分析できます。画像理解の能力は現在のモデルによって異なります。画像を生成するには、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "AI を呼び出す"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "画像生成"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で画像出力に対応するモデルを設定します。MiniMax の公式 API で MiniMax-H3-Image または MiniMax-H3-Image-Highspeed を使う場合は、MiniMax の推奨に従い、画像生成のタイムアウトを 600 秒に設定してください。"
-				}
-			]
-		},
-		{
-			"ID": "20260926163337-49n3p0a",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260926163337-49n3p0a",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "カスタム指示"
-				}
-			]
-		},
-		{
-			"ID": "20260926163337-nrlrrlv",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260926163337-nrlrrlv",
-				"updated": "20260926163337"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "AI を呼び出す"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "エージェント"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "カスタム指示"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で、文体、引用方法、ノートの整理ルールなどの長期的な設定を編集します。デスクトップ版とモバイル版は同じワークスペースの指示を使用します。"
-				}
-			]
-		},
-		{
-			"ID": "20260926163337-f5ixseu",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260926163337-f5ixseu",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "指示はワークスペース内の data/storage/ai/AGENTS.md に最大 32 KiB の UTF-8 テキストとして保存されます。データ同期が有効で、同期の除外ルールに該当しなければ、ワークスペースとともに同期されます。テキストエディターで直接編集することもできます。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-v4wiksm",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-v4wiksm",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ファイルが存在しない場合や空の場合、カスタム指示は追加されません。旧パスの data/ai/AGENTS.md も引き続き読み込めます。設定で保存すると新しい場所に移行します。旧パスに対する同期の除外ルールがある場合は、保存前に更新してください。両方のファイルの内容が異なる場合は、新しいファイルに内容を統合し、古いファイルを削除してから続行してください。"
-				}
-			]
-		},
-		{
-			"ID": "20260926163337-ycm8nwf",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260926163337-ycm8nwf",
-				"updated": "20260926163337"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "保存した変更は次の会話ターンから適用されます。実行中のツール呼び出しとコンテキスト圧縮には、そのターンの開始時に読み込んだ指示が引き続き使用されます。指示はモデルのコンテキストを消費します。現在のメッセージは一般的な設定より優先されますが、指示でツール権限、承認、アクセス制御を回避することはできません。ノートブックやドキュメント単位の継承には対応しておらず、同名のノートや添付ファイルも自動では読み込みません。"
-				}
-			]
-		},
-		{
-			"ID": "20260926163337-e2pfywv",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260926163337-e2pfywv",
-				"updated": "20260926163337"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "読み込み失敗、文字コードの問題、サイズ超過があると、エラーを表示してそのターンを停止します。元のファイルは上書きも切り詰めもされません。保存前に別のウィンドウや同期によってファイルが変更された場合は、未保存の編集内容をコピーし、エディターを開き直して変更を統合してから保存してください。"
-				}
-			]
-		},
-		{
 			"ID": "20260804170027-2jaadkf",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170027-2jaadkf",
-				"updated": "20261115062149"
+				"updated": "20261128151249"
 			},
 			"Children": [
 				{
@@ -338,12 +361,41 @@
 			]
 		},
 		{
+			"ID": "20261128151227-luurwbk",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151227-luurwbk",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "最初の要約を作る"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128151227-aiwwvzx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128151227-aiwwvzx",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "通常のノートを開き、入力欄で [[ を使って一節を参照し、「この内容を三つの要点にまとめ、ノートは変更せず会話内で回答してください」と送信します。回答を原文と照合し、参照をクリックして出典を確認します。ノートに書き戻す場合は、対象の文書と位置を明示し、確認カードと保存された内容を確認してください。"
+				}
+			]
+		},
+		{
 			"ID": "20260804170030-0i7g7hj",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804170030-0i7g7hj",
-				"updated": "20260804180000"
+				"updated": "20261128151249"
 			},
 			"Children": [
 				{
@@ -374,7 +426,7 @@
 			},
 			"Properties": {
 				"id": "20260804170032-ynp1yag",
-				"updated": "20260804180000"
+				"updated": "20261128151249"
 			},
 			"Children": [
 				{
@@ -391,7 +443,7 @@
 					},
 					"Properties": {
 						"id": "20260804170033-42ym4a9",
-						"updated": "20260804180000"
+						"updated": "20261128151249"
 					},
 					"Children": [
 						{
@@ -399,12 +451,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260804170034-l7w7nbu",
-								"updated": "20260804180000"
+								"updated": "20261128151227"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "文書内のブロックをエージェントの入力欄にドラッグしてブロック参照を挿入します"
+									"Data": "文書内のブロックをエージェントの入力欄にドラッグしてブロック参照を挿入します。"
 								}
 							]
 						}
@@ -502,7 +554,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804170039-9kcdqv4",
-				"updated": "20261115103438"
+				"updated": "20261128151249"
 			},
 			"Children": [
 				{
@@ -557,211 +609,12 @@
 			]
 		},
 		{
-			"ID": "20261122191701-l0alpgh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122191701-l0alpgh",
-				"updated": "20261122191701"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ノート内のテキストを選択して「エージェントに引用」を選びます。デスクトップ版では、同じエディターから初めて引用すると、フローティング表示のエージェントパネルが開きます。その後、パネルが閉じているときに引用を追加すると、下書き内の引用の総数が短時間表示されます。ノートからの引用には、選択範囲の開始位置と終了位置、それぞれのブロック ID が含まれます。チャットでは各メッセージの引用ボタンを使います。一部分だけ引用するには、その箇所を選択してマウスボタンや指を離し、選択範囲のそばに表示される「テキストを引用」を選びます。引用は入力中の文章の中に表示され、複数追加したり個別に削除したりできます。送信後に引用をクリックすると引用元に移動します。"
-				}
-			]
-		},
-		{
-			"ID": "20261122191702-k265ug0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122191702-k265ug0",
-				"updated": "20261122191702"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "入力欄の横の「定型フレーズ」からフレーズを選ぶと、現在の下書きと一緒に送信されます。カスタムアクションは AI 編集と共通です。「管理」で追加、編集、削除できます。テンプレートの {{input}} は現在の下書きを表します。"
-				}
-			]
-		},
-		{
-			"ID": "20261115062149-bxj9hov",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261115062149-bxj9hov",
-				"updated": "20261115062149"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "デスクトップ版とモバイル版では、ローカルのセッション実行中も入力を続けられます。この間に送信すると、メッセージと参照のスナップショットが送信待ちに追加されます。入力欄の上で内容を確認し、個別に取り消せます。正常な応答が終了すると、送信時のモデルと承認設定を使って順番に送信します。停止、エラー、セッションの切り替えでは送信待ちを一時停止します。元のセッションに戻り、送信待ち一覧の送信ボタンで再開してください。送信待ちは現在のフロントエンドのメモリ内だけに保持され、再読み込みや終了で失われます。別のインスタンスで実行中のセッションでは下書きを編集できますが、この画面から送信待ちには追加できません。"
-				}
-			]
-		},
-		{
-			"ID": "20261115062149-fcud1lh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261115062149-fcud1lh",
-				"updated": "20261115062149"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "アプリがフォーカスを失ったときや非表示のときは、承認待ちの操作、未回答の質問、正常に完了した応答についてシステム通知を送信できます。通知の配信はクライアントとシステムの通知権限に依存します。画面のロックや接続の切断後もタスクが続行されることは保証されません。"
-				}
-			]
-		},
-		{
-			"ID": "20261115103438-hyubodd",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261115103438-hyubodd",
-				"updated": "20261115103438"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Windows デスクトップアプリの実行中に確認待ちの通知をクリックすると、元のワークスペースのウィンドウを表示し、対応するエージェントのセッションを開いて承認または質問カードを強調表示します。クリックは移動のみを行い、下書きの送信や操作の承認は行いません。切り替え前の下書きと未送信のメッセージ編集は保持され、戻ると復元されます。画像のアップロード中は、完了まで移動を待機します。処理済み、有効期限切れ、または利用できない対象には通知を表示し、承認権限を復元しません。終了したアプリの起動、モバイル版やブラウザー版の通知からの移動は対象外です。"
-				}
-			]
-		},
-		{
-			"ID": "20261111083018-19461a8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261111083018-19461a8",
-				"updated": "20261111084137"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "エージェントは現在の会話ターン内で、対象となる組み込み読み取りの繰り返し呼び出しに加え、失敗した呼び出しや空の結果を返す呼び出しを確認します。確認範囲は対象となる直近 10 回の呼び出しです。同じツールを同じ引数で呼び出し、同じ結果が累計 3 回返された場合はモデルに方針の変更を促し、累計 5 回でツールの使用を停止します。同じ対象から返される結果が変わると、その対象の回数をリセットします。成功した書き込みやユーザーとのやり取りによって確認範囲をリセットします。この保護の対象は限られた範囲の繰り返し呼び出しであり、進展がない状況をすべて検出できるわけではありません。"
-				}
-			]
-		},
-		{
-			"ID": "20261111083018-3e32aa4",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261111083018-3e32aa4",
-				"updated": "20261111083018"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ツール呼び出しのラウンド数が上限に達した場合や、繰り返し呼び出しによって停止した場合に、モデルから有効なテキスト応答がなければ、タスクが未完了の可能性を示す明確な中断通知を表示して保存します。ツールの使用停止はタスクの完了を意味せず、完了済みの操作を元に戻すこともありません。"
-				}
-			]
-		},
-		{
-			"ID": "20261122115000-sf8z62m",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122115000-sf8z62m",
-				"updated": "20261122115000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Android アプリでは、入力欄の下にある「画像を挿入」をタップすると、利用可能な場合はシステムのフォトピッカーが開きます。隣の「ファイルから画像を選択」をタップすると、フォルダーを参照できます。どちらの方法でも、PNG、JPEG、GIF、WebP 形式の画像を複数枚選択できます。"
-				}
-			]
-		},
-		{
-			"ID": "20261022182404-hxp98ok",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022182404-hxp98ok",
-				"updated": "20261027140312"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "入力欄は文字や画像に合わせて自動的に高くなり、パネルで利用可能な高さの上限に達するとスクロールします。デスクトップでは入力欄にマウスポインターを合わせると上端に小さなハンドルが表示され、タッチ画面では常に表示されます。ハンドルを上下にドラッグすると、現在のメッセージの入力中は高さが固定され、空の入力欄も広げられます。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-5kzoj2e",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-5kzoj2e",
-				"updated": "20261027140312"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "最小の高さはテキストを一行すべて表示できる大きさで、最大の高さはパネルの利用可能なスペースに応じて決まります。メッセージを送信すると、空になった入力欄は初期の高さに戻り、次のメッセージでは再び自動調整されます。入力中にハンドルをダブルクリックして自動調整に戻すこともできます。内容の前後にはスクロール用の余白があり、最初と最後の行を確認しやすくなっています。"
-				}
-			]
-		},
-		{
-			"ID": "20261022182404-yecrc0p",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022182404-yecrc0p",
-				"updated": "20261024153700"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "高さのハンドルにキーボードフォーカスがあるときは、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "↑"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " または "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "↓"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で高さを増減し、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Home"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で最小、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "End"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で現在利用できる最大の高さに変更できます。ドラッグ中に "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Esc"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を押すと調整を取り消します。"
-				}
-			]
-		},
-		{
 			"ID": "20260804170041-sri5ln6",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804170041-sri5ln6",
-				"updated": "20261016191953"
+				"updated": "20261202180048"
 			},
 			"Children": [
 				{
@@ -775,12 +628,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170042-fuwjiju",
-				"updated": "20261016191953"
+				"updated": "20261202180048"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ローカルのみの読み取りと検索は通常そのまま実行されます。データの作成、変更、移動、削除、インポートやネットワークリクエストでは、機能設定に従って確認カードが表示され、ローカルへの書き込み、データ送信、外部料金の可能性が示されます。オンライン検索、ウェブ取得、クラウド受信箱、オンラインのバザー照会も外部にリクエストを送信します。直接ウェブ取得と HTTP リクエストは、ダウンロードしたファイルをワークスペースに保存する場合もあります。料金の表示は有料サービスを利用する可能性を示し、毎回課金されるという意味ではありません。オンデマンドのリソース取得や書き込み前のスナップショット作成でも、同期先へのアクセスやローカルリソースへの書き込みが発生する場合があります。確認後にローカル書き込み、外部送信、料金が追加された場合、呼び出しは中止され、現在の設定で再確認が必要になります。実行、拒否、または "
+					"Data": "ローカルのみの読み取りと検索は通常そのまま実行されます。データの作成、変更、移動、削除、インポートやネットワークリクエストでは、機能設定に従って確認カードが表示され、ローカルへの書き込み、データ送信、外部料金の可能性が示されます。操作と引数を確認し、必要に応じて「元の引数を表示」を開くと JSON 全体を確認できます。ブロック ID をクリックすると、対応するブロックが開きます。オンライン検索、ウェブ取得、クラウド受信箱、オンラインのバザー照会も外部にリクエストを送信します。直接ウェブ取得と HTTP リクエストは、ダウンロードしたファイルをワークスペースに保存する場合もあります。料金の表示は有料サービスを利用する可能性を示し、毎回課金されるという意味ではありません。オンデマンドのリソース取得や書き込み前のスナップショット作成でも、同期先へのアクセスやローカルリソースへの書き込みが発生する場合があります。確認後にローカル書き込み、外部送信、料金が追加された場合、呼び出しは中止され、現在の設定で再確認が必要になります。実行、拒否、または "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -817,7 +670,64 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を使う前に、タスクの範囲とツールが信頼できることを確認してください。通常の書き込み操作では個別の確認が省略されますが、上記の必須確認は引き続き行われます。"
+					"Data": " を使う前に、タスクの範囲とツールが信頼できることを確認してください。通常の書き込み操作では個別の確認が省略されますが、上記の必須確認は引き続き行われます。新しいセッションでは、入力欄の横にある承認メニューで最後に選んだモードが使われます。承認カードでのセッション許可は現在のセッションにのみ適用されます。"
+				}
+			]
+		},
+		{
+			"ID": "20260804170109-yrnzqjt",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804170109-yrnzqjt",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "データスナップショットとロールバック"
+				}
+			]
+		},
+		{
+			"ID": "20260804170110-e38e283",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170110-e38e283",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "各ターンで最初にワークスペースのデータへ書き込む前に、エージェントはデータスナップショットを自動作成します。作成されるスナップショットは 1 ターンにつき最大 1 つです。書き込みを依頼する前に、ローカルのデータリポジトリキーを初期化してください。クラウドアカウントは不要です。未初期化の場合は、書き込み確認を求める前にこの前提条件が通知されます。読み取り操作は引き続き利用できます。自動スナップショットの作成に失敗すると、書き込みは中止されます。エラーカードの「下書きを復元」を選ぶと、元のメッセージと参照、添付ファイルが入力欄に戻り、内容を確認してから送信できます。結果が適切でない場合は、セッション内のスナップショット通知からロールバックできます。"
+				}
+			]
+		},
+		{
+			"ID": "20260804170111-8dl6p54",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170111-8dl6p54",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "スナップショットはワークスペースのデータを対象としますが、外部 MCP サービスやプラグインが外部システムに加えた変更は対象外です。回答の再生成、タスクの停止、セッションの削除でも、完了済みの書き込み操作は自動的に元に戻りません。"
+				}
+			]
+		},
+		{
+			"ID": "20261128151227-mqr4cw2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128151227-mqr4cw2",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "文書やデータベースの変更では、対象、位置、保持する内容を明示し、まず既存の内容を読むよう依頼します。実行後に対象を開いて結果を確認してください。追加操作の結果が不明な場合は、再試行前に保存済みか確認し、重複を避けます。最初の書き込みには上記のキーとスナップショットの条件が適用されます。外部システムの変更は対象外です。"
 				}
 			]
 		},
@@ -908,12 +818,278 @@
 			]
 		},
 		{
+			"ID": "20260804170057-6r79kj4",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804170057-6r79kj4",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "使用例"
+				}
+			]
+		},
+		{
+			"ID": "20260804170058-kur73rx",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20260804170058-kur73rx",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"ID": "20260804170059-09y62yn",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170059-09y62yn",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170100-4h7xr3m",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170100-4h7xr3m",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "最近の会議ノートを検索し、アクション項目をまとめて指定したプロジェクトドキュメントに書き込む"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170101-pzpqqki",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170101-pzpqqki",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170102-pp4v4gu",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170102-pp4v4gu",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "選択したブロックから、重要な結論を残した構造化された要約を作成する"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170103-skmx4c3",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170103-skmx4c3",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170104-rxb80ei",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170104-rxb80ei",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "今日のデイリーノートを作成し、今日行う 3 つのタスクを追加する"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170105-xvyeufw",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170105-xvyeufw",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170106-ckbelam",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170106-ckbelam",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "現在のドキュメント内の画像を確認し、それぞれに短い説明を作成する"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170107-q8tyerj",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170107-q8tyerj",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170108-sdv277r",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170108-sdv277r",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "文章作成ガイドラインのスキルで現在のドキュメントを確認し、必要な変更を列挙する"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261010113646-e4bfwsj",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261010113646-e4bfwsj",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "SQL クエリ、検索、動的埋め込み"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261010113646-71xuifp",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261010113646-71xuifp",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "エージェントに、ブロックの種類、行内書式、親子関係、複数の条件でノートを検索し、結果を集計するよう依頼できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261010172554-3gmocso",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261010172554-3gmocso",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "例：「過去1週間に更新されたタスクを集計して」「プロジェクト文書内の未完了のタスク項目を探して」。"
+				}
+			]
+		},
+		{
+			"ID": "20261010172554-los4ny5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261010172554-los4ny5",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "結果を確認して移動するには検索ウィンドウでの表示を、文書内に一致するブロックを継続的に表示するには動的な SQL 埋め込みの作成を依頼します。集計結果は回答に使用できますが、埋め込みブロックとして直接表示することはできません。"
+				}
+			]
+		},
+		{
+			"ID": "20261010172554-nkhymve",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261010172554-nkhymve",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "既存の埋め込みを変更するときは、変更したい検索条件を伝え、元のブロックと表示設定を保持するよう依頼してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261010173100-j0996f2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261010173100-j0996f2",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "暗号化ノートブックは、ロックを解除して対象を指定してから検索してください。そのノートブック内の埋め込みは、同じノートブックの内容だけを検索できます。"
+				}
+			]
+		},
+		{
 			"ID": "20260804170050-7cf4sou",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170050-7cf4sou",
-				"updated": "20261102182306"
+				"updated": "20261128151249"
 			},
 			"Children": [
 				{
@@ -1051,266 +1227,17 @@
 			]
 		},
 		{
-			"ID": "20261102182306-mpfox5j",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261102182306-mpfox5j",
-				"updated": "20261102182306"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "外部スキルのインストール"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261102182306-7npg8sf",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261102182306-7npg8sf",
-				"updated": "20261102182306"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "owner/repo"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "npx skills add owner/repo -g"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、および "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "https://github.com/owner/repo"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " などのリポジトリ URL では、リポジトリ全体からインストールします。まず "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "main"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を試し、ダウンロードに失敗すると "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "master"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を試します。コマンド形式はリポジトリ名の抽出にのみ使用され、コマンドの実行や "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--skill"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " などの絞り込み引数の適用は行いません。"
-				}
-			]
-		},
-		{
-			"ID": "20261102182306-ui4x6js",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261102182306-ui4x6js",
-				"updated": "20261102182306"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "https://github.com/owner/repo/tree/dev"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " などのブランチ単位の tree URL は、その参照のリポジトリ内のスキルをインストールします。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "https://github.com/owner/repo/tree/main/skills/example"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " などのサブディレクトリの tree URL は、そのディレクトリ内だけを対象にします。単一スキルのディレクトリなら1つ、コレクションなら配下のスキルをインストールします。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "/"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を含むブランチ名にも対応し、有効な参照の最長の接頭辞を優先して解決します。タグやコミット参照も使用できます。指定ディレクトリが存在しない場合やスキルがない場合はエラーとなり、リポジトリ全体のインストールには切り替わりません。"
-				}
-			]
-		},
-		{
-			"ID": "20261102182306-thicbmo",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261102182306-thicbmo",
-				"updated": "20261102182306"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "リポジトリアーカイブや "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "https://github.com/owner/repo/releases/download/v1.0/skills.zip"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " などの release ZIP URL は、展開後に "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "SKILL.md"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を含むスキルディレクトリを再帰的に検索します。コレクションでは複数のスキルを一度にインストールする場合があります。スキルディレクトリが見つかると、その内部で別のスキルを検索せず、ディレクトリと付属リソースをまとめてコピーします。ダウンロードの上限は 10 MB です。サブディレクトリの tree URL でもリポジトリアーカイブ全体のダウンロードが必要です。"
-				}
-			]
-		},
-		{
-			"ID": "20261102182306-tqnybrt",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261102182306-tqnybrt",
-				"updated": "20261102182306"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "https://github.com/owner/repo/blob/main/skills/example/SKILL.md"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " などの blob URL や "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "https://raw.githubusercontent.com/owner/repo/main/skills/example/SKILL.md"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " などの raw URL は、単一の "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "SKILL.md"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " だけをインストールし、付属のスクリプトや参考資料はダウンロードしません。単一ファイルのインストールには Front Matter の "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "name"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " が必要です。付属リソースが必要な場合は、スキルディレクトリの tree URL または ZIP を使用してください。"
-				}
-			]
-		},
-		{
-			"ID": "20261102182306-76sq5br",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261102182306-76sq5br",
-				"updated": "20261102182306"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "スキル名に基づいてワークスペースのスキルディレクトリに保存します。ZIP のインストールは同名スキルのディレクトリ全体を置き換えます。blob/raw の単一ファイルのインストールは "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "SKILL.md"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " だけを上書きし、既存のほかのファイルを保持します。再インストール前にローカルでの変更をバックアップしてください。"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " インストーラーはスキルディレクトリ外の data/storage/ai/agent/skills.json にインストール記録を保存します。スキル一覧には認証情報を除いた取得元 URL、確認できたリポジトリ参照とサブディレクトリ、判明している場合の完全なコミット SHA、インストール日時、思源のバージョン、およびすべての通常ファイルと相対パスの決定的な SHA-256 ダイジェストが表示されます。ダイジェストはインストール直後のディレクトリの状態を示し、現在の内容の完全性や信頼性を保証するものではありません。単一ファイルのインストールでは sourceScope は manifest-only です。取得元 URL は SKILL.md のみを指し、ダイジェストには保持されたリソースも含まれますが、そのリソースの取得元は今回のインストールでは確認できません。ZIP インストールの範囲は directory です。ディレクトリ名の変更は記録に反映され、削除時には記録も削除されます。記録のない既存スキルや手動作成したスキルは unknown と表示されます。上書きが中断された場合、誤った対応を残す代わりに取得元が不明になることがあります。移行時はこの記録ファイルを含むワークスペース全体をコピーしてください。記録によってスキルが自動的に有効化、更新、承認されることはありません。"
-				}
-			]
-		},
-		{
-			"ID": "20261102182306-hdyii2e",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261102182306-hdyii2e",
-				"updated": "20261102182306"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "現在、スキルの更新を確認する機能はありません。提供元のバージョンと自分で比較し、確認後に再インストールしてください。"
-				}
-			]
-		},
-		{
 			"ID": "20260804170054-qfoixg9",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170054-qfoixg9",
-				"updated": "20261102193434"
+				"updated": "20261128151249"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "MCP サービス"
-				}
-			]
-		},
-		{
-			"ID": "20261026182137-bhff56j",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261026182137-bhff56j",
-				"updated": "20261102193434"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "外部 MCP ツールは必要に応じて読み込まれます。エージェントは最初にサービス一覧のみを受け取り、必要なサービスのツール定義を読み込むと、次のモデルリクエストから利用できます。メッセージで使用するサービスを指定することもできます。読み込み状態は現在のユーザーリクエストとそのツール実行中のみ保持され、次のメッセージではリセットされます。複数のサービスを同時に読み込め、固定の数の上限はありません。モデルは不要なサービスを解除してコンテキストを節約できます。無効なツールは読み込まれず、実行の確認ポリシーも適用されます。エージェントの機能設定で組み込み mcp ツールを無効にすると外部ツール定義をすべて送信する方式に戻り、再度有効にすると必要に応じた読み込みに戻ります。mcp 検出ツールを呼び出すときは、表示名ではなく正確なサービス ID を使用します。action=list を指定して server を省略すると、利用可能なサービス ID を確認できます。エラーには、サービス名の指定、不明な ID、サービスの無効化、接続やツールの可用性の問題、機能ポリシーによる制限の違いが示されます。"
 				}
 			]
 		},
@@ -1578,87 +1505,767 @@
 			]
 		},
 		{
-			"ID": "20261010113646-e4bfwsj",
+			"ID": "20261008115720-n4ciuhi",
 			"Type": "NodeHeading",
+			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20261010113646-e4bfwsj",
-				"updated": "20261012014859"
+				"id": "20261008115720-n4ciuhi",
+				"updated": "20261128151249"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SQL クエリ、検索、動的埋め込み"
+					"Data": "CSS/JS コードスニペット"
+				}
+			]
+		},
+		{
+			"ID": "20261008115720-jxawckb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261008115720-jxawckb",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "AI エージェントに CSS/JS コードスニペットの一覧表示、読み取り、作成、変更、有効化、無効化、削除を依頼できます。例えば、「画面の文字サイズを大きくする CSS スニペットを作成し、確認できるよう無効のままにしてください」と伝えます。"
+				}
+			]
+		},
+		{
+			"ID": "20261008115720-2cca2wa",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261008115720-2cca2wa",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "セッション全体の許可や自動承認を有効にしていても、スニペットの変更は毎回確認が必要です。確認カードに表示される変更予定のコードと現在のスニペットを確認してください。新しいスニペットは無効な状態で作成され、公開サービスでは読み込まれません。CSS/JS の全体スイッチと既存スニペットの公開設定は維持されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261008115720-zx5ldnm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261008115720-zx5ldnm",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "JS を有効にする場合や、有効な JS スニペットを変更する場合、接続中のウィンドウでコードが実行されることがあります。無効化や削除では実行済みコードの効果を取り消せないため、フロントエンドの再起動が必要になる場合があります。確認中にスニペットが変更された場合、操作は拒否され、エージェントは再度読み取って確認を求めます。"
+				}
+			]
+		},
+		{
+			"ID": "20261008125238-mzmf6je",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261008125238-mzmf6je",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "スニペットの名前とコードを検索し、名前の変更や一部分の修正を依頼できます。管理ダイアログを開いている間にスニペットが変更された場合、保存は拒否され、下書きは保持されます。編集内容をコピーしてダイアログを開き直し、最新のスニペットと統合してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261128151227-tp93vwc",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151227-tp93vwc",
+				"updated": "20261203225327"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "参考と詳細設定"
 				}
 			],
 			"HeadingLevel": 2
 		},
 		{
-			"ID": "20261010113646-71xuifp",
-			"Type": "NodeParagraph",
+			"ID": "20260926163337-49n3p0a",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
 			"Properties": {
-				"id": "20261010113646-71xuifp",
-				"updated": "20261012014859"
+				"id": "20260926163337-49n3p0a",
+				"updated": "20261128151249"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "エージェントに、ブロックの種類、行内書式、親子関係、複数の条件でノートを検索し、結果を集計するよう依頼できます。"
+					"Data": "カスタム指示"
 				}
 			]
 		},
 		{
-			"ID": "20261010172554-3gmocso",
+			"ID": "20260926163337-nrlrrlv",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261010172554-3gmocso",
-				"updated": "20261012014859"
+				"id": "20260926163337-nrlrrlv",
+				"updated": "20261128151249"
 			},
 			"Children": [
 				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
 					"Type": "NodeText",
-					"Data": "例：「過去1週間に更新されたタスクを集計して」「プロジェクト文書内の未完了のタスク項目を探して」。"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "AI を呼び出す"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "エージェント"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "カスタム指示"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で、文体、引用方法、ノートの整理ルールなどの長期的な設定を編集します。デスクトップ版とモバイル版は同じワークスペースの指示を使用します。"
 				}
 			]
 		},
 		{
-			"ID": "20261010172554-los4ny5",
+			"ID": "20260926163337-f5ixseu",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261010172554-los4ny5",
-				"updated": "20261012014859"
+				"id": "20260926163337-f5ixseu",
+				"updated": "20261128151249"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "結果を確認して移動するには検索ウィンドウでの表示を、文書内に一致するブロックを継続的に表示するには動的な SQL 埋め込みの作成を依頼します。集計結果は回答に使用できますが、埋め込みブロックとして直接表示することはできません。"
+					"Data": "指示はワークスペース内の data/storage/ai/AGENTS.md に最大 32 KiB の UTF-8 テキストとして保存されます。データ同期が有効で、同期の除外ルールに該当しなければ、ワークスペースとともに同期されます。テキストエディターで直接編集することもできます。"
 				}
 			]
 		},
 		{
-			"ID": "20261010172554-nkhymve",
+			"ID": "20261024161816-v4wiksm",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261010172554-nkhymve",
-				"updated": "20261012014859"
+				"id": "20261024161816-v4wiksm",
+				"updated": "20261128151249"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "既存の埋め込みを変更するときは、変更したい検索条件を伝え、元のブロックと表示設定を保持するよう依頼してください。"
+					"Data": "ファイルが存在しない場合や空の場合、カスタム指示は追加されません。旧パスの data/ai/AGENTS.md も引き続き読み込めます。設定で保存すると新しい場所に移行します。旧パスに対する同期の除外ルールがある場合は、保存前に更新してください。両方のファイルの内容が異なる場合は、新しいファイルに内容を統合し、古いファイルを削除してから続行してください。"
 				}
 			]
 		},
 		{
-			"ID": "20261010173100-j0996f2",
+			"ID": "20260926163337-ycm8nwf",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261010173100-j0996f2",
-				"updated": "20261012014859"
+				"id": "20260926163337-ycm8nwf",
+				"updated": "20261128151249"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "暗号化ノートブックは、ロックを解除して対象を指定してから検索してください。そのノートブック内の埋め込みは、同じノートブックの内容だけを検索できます。"
+					"Data": "保存した変更は次の会話ターンから適用されます。実行中のツール呼び出しとコンテキスト圧縮には、そのターンの開始時に読み込んだ指示が引き続き使用されます。指示はモデルのコンテキストを消費します。現在のメッセージは一般的な設定より優先されますが、指示でツール権限、承認、アクセス制御を回避することはできません。ノートブックやドキュメント単位の継承には対応しておらず、同名のノートや添付ファイルも自動では読み込みません。"
+				}
+			]
+		},
+		{
+			"ID": "20260926163337-e2pfywv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260926163337-e2pfywv",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "読み込み失敗、文字コードの問題、サイズ超過があると、エラーを表示してそのターンを停止します。元のファイルは上書きも切り詰めもされません。保存前に別のウィンドウや同期によってファイルが変更された場合は、未保存の編集内容をコピーし、エディターを開き直して変更を統合してから保存してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261128151227-0pa1kiv",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151227-0pa1kiv",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "画像の入力と生成"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20260804180003-imgja01",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804180003-imgja01",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "エージェントはドキュメント内の画像を分析できます。画像理解の能力は現在のモデルによって異なります。画像を生成するには、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "AI を呼び出す"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "画像生成"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で画像出力に対応するモデルを設定します。MiniMax の公式 API で MiniMax-H3-Image または MiniMax-H3-Image-Highspeed を使う場合は、MiniMax の推奨に従い、画像生成のタイムアウトを 600 秒に設定してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261122115000-sf8z62m",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122115000-sf8z62m",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Android アプリでは、入力欄の下にある「画像を挿入」をタップすると、利用可能な場合はシステムのフォトピッカーが開きます。隣の「ファイルから画像を選択」をタップすると、フォルダーを参照できます。どちらの方法でも、PNG、JPEG、GIF、WebP 形式の画像を複数枚選択できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261128151227-7s4enz1",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151227-7s4enz1",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "入力・送信待ち・通知の参考"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261122191701-l0alpgh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122191701-l0alpgh",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ノート内のテキストを選択して「エージェントに引用」を選びます。デスクトップ版では、同じエディターから初めて引用すると、フローティング表示のエージェントパネルが開きます。その後、パネルが閉じているときに引用を追加すると、下書き内の引用の総数が短時間表示されます。ノートからの引用には、選択範囲の開始位置と終了位置、それぞれのブロック ID が含まれます。チャットでは各メッセージの引用ボタンを使います。一部分だけ引用するには、その箇所を選択してマウスボタンや指を離し、選択範囲のそばに表示される「テキストを引用」を選びます。引用は入力中の文章の中に表示され、複数追加したり個別に削除したりできます。送信後に引用をクリックすると引用元に移動します。取り消し線やハイライトなど、対応する書式は引用と一緒にエージェントへ送信されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261122191702-k265ug0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122191702-k265ug0",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "入力欄の横の「定型フレーズ」からフレーズを選ぶと、現在の下書きと組み合わせて入力欄に入ります。内容を確認してから送信できます。デスクトップでは Ctrl キー（macOS では Command キー）を押しながらフレーズをクリックすると、すぐに送信できます。カスタムアクションは AI 編集と共通です。「管理」で追加、編集、削除できます。テンプレートの {{input}} は現在の下書きを表します。"
+				}
+			]
+		},
+		{
+			"ID": "20261115062149-bxj9hov",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261115062149-bxj9hov",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "デスクトップ版とモバイル版では、ローカルのセッション実行中も入力を続けられます。この間に送信すると、メッセージと参照のスナップショットが送信待ちに追加されます。入力欄の上で内容を確認し、個別に取り消せます。正常な応答が終了すると、送信時のモデルと承認設定を使って順番に送信します。停止、エラー、セッションの切り替えでは送信待ちを一時停止します。元のセッションに戻り、送信待ち一覧の送信ボタンで再開してください。送信待ちは現在のフロントエンドのメモリ内だけに保持され、再読み込みや終了で失われます。別のインスタンスで実行中のセッションでは下書きを編集できますが、この画面から送信待ちには追加できません。"
+				}
+			]
+		},
+		{
+			"ID": "20261115062149-fcud1lh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261115062149-fcud1lh",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "アプリがフォーカスを失ったときや非表示のときは、承認待ちの操作、未回答の質問、正常に完了した応答についてシステム通知を送信できます。通知の配信はクライアントとシステムの通知権限に依存します。画面のロックや接続の切断後もタスクが続行されることは保証されません。"
+				}
+			]
+		},
+		{
+			"ID": "20261115103438-hyubodd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261115103438-hyubodd",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Windows デスクトップアプリの実行中に確認待ちの通知をクリックすると、元のワークスペースのウィンドウを表示し、対応するエージェントのセッションを開いて承認または質問カードを強調表示します。クリックは移動のみを行い、下書きの送信や操作の承認は行いません。切り替え前の下書きと未送信のメッセージ編集は保持され、戻ると復元されます。画像のアップロード中は、完了まで移動を待機します。処理済み、有効期限切れ、または利用できない対象には通知を表示し、承認権限を復元しません。終了したアプリの起動、モバイル版やブラウザー版の通知からの移動は対象外です。"
+				}
+			]
+		},
+		{
+			"ID": "20261111083018-19461a8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261111083018-19461a8",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "読み取りの繰り返しや、失敗・空の結果が続くと、保護機能によってツールの使用が停止する場合があります。進展のない繰り返しの一部を減らす機能であり、完了を保証しません。中断後は実行済みの結果を確認してから依頼を調整してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261111083018-3e32aa4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261111083018-3e32aa4",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ツール呼び出しのラウンド数が上限に達した場合や、繰り返し呼び出しによって停止した場合に、モデルから有効なテキスト応答がなければ、タスクが未完了の可能性を示す明確な中断通知を表示して保存します。ツールの使用停止はタスクの完了を意味せず、完了済みの操作を元に戻すこともありません。"
+				}
+			]
+		},
+		{
+			"ID": "20261022182404-hxp98ok",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022182404-hxp98ok",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "入力欄は内容に合わせて自動調整されます。上端のハンドルをドラッグすると高さを固定でき、ダブルクリックすると自動調整に戻ります。ハンドルはデスクトップではホバー時、タッチ画面では常に表示されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-5kzoj2e",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-5kzoj2e",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "送信後の次のメッセージは自動調整に戻ります。高さはパネルの利用可能な範囲に制限されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261022182404-yecrc0p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022182404-yecrc0p",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "高さのハンドルにキーボードフォーカスがあるときは、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "↑"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " または "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "↓"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で高さを増減し、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Home"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で最小、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "End"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で現在利用できる最大の高さに変更できます。ドラッグ中に "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Esc"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を押すと調整を取り消します。"
+				}
+			]
+		},
+		{
+			"ID": "20261102182306-mpfox5j",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261102182306-mpfox5j",
+				"updated": "20261203225327"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "参考：外部スキルのインストール"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261102182306-7npg8sf",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102182306-7npg8sf",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "owner/repo"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "npx skills add owner/repo -g"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、および "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "https://github.com/owner/repo"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " などのリポジトリ URL では、リポジトリ全体からインストールします。まず "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "main"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を試し、ダウンロードに失敗すると "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "master"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を試します。コマンド形式はリポジトリ名の抽出にのみ使用され、コマンドの実行や "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--skill"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " などの絞り込み引数の適用は行いません。"
+				}
+			]
+		},
+		{
+			"ID": "20261102182306-ui4x6js",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102182306-ui4x6js",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "https://github.com/owner/repo/tree/dev"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " などのブランチ単位の tree URL は、その参照のリポジトリ内のスキルをインストールします。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "https://github.com/owner/repo/tree/main/skills/example"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " などのサブディレクトリの tree URL は、そのディレクトリ内だけを対象にします。単一スキルのディレクトリなら1つ、コレクションなら配下のスキルをインストールします。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を含むブランチ名にも対応し、有効な参照の最長の接頭辞を優先して解決します。タグやコミット参照も使用できます。指定ディレクトリが存在しない場合やスキルがない場合はエラーとなり、リポジトリ全体のインストールには切り替わりません。"
+				}
+			]
+		},
+		{
+			"ID": "20261102182306-thicbmo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102182306-thicbmo",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "リポジトリアーカイブや "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "https://github.com/owner/repo/releases/download/v1.0/skills.zip"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " などの release ZIP URL は、展開後に "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SKILL.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を含むスキルディレクトリを再帰的に検索します。コレクションでは複数のスキルを一度にインストールする場合があります。スキルディレクトリが見つかると、その内部で別のスキルを検索せず、ディレクトリと付属リソースをまとめてコピーします。ダウンロードの上限は 10 MB です。サブディレクトリの tree URL でもリポジトリアーカイブ全体のダウンロードが必要です。"
+				}
+			]
+		},
+		{
+			"ID": "20261102182306-tqnybrt",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102182306-tqnybrt",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "https://github.com/owner/repo/blob/main/skills/example/SKILL.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " などの blob URL や "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "https://raw.githubusercontent.com/owner/repo/main/skills/example/SKILL.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " などの raw URL は、単一の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SKILL.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " だけをインストールし、付属のスクリプトや参考資料はダウンロードしません。単一ファイルのインストールには Front Matter の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "name"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " が必要です。付属リソースが必要な場合は、スキルディレクトリの tree URL または ZIP を使用してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261102182306-76sq5br",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102182306-76sq5br",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "再インストール前にローカルの変更をバックアップしてください。ZIP は同名スキルのディレクトリ全体を置き換え、blob/raw は SKILL.md だけを上書きして他のファイルを保持します。取得元とダイジェストはインストール時点の記録であり、現在の完全性や信頼性を保証しません。単一ファイルのインストールでは保持されたリソースの取得元を確認できず、既存スキルや中断したインストールは unknown と表示される場合があります。移行時は data/storage/ai/agent/skills.json の記録を含むワークスペース全体をコピーしてください。記録によってスキルが自動的に有効化、更新、承認されることはありません。"
+				}
+			]
+		},
+		{
+			"ID": "20261102182306-hdyii2e",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102182306-hdyii2e",
+				"updated": "20261203225327"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "再インストールの前に、エージェントにスキルをインストール記録と照合するよう依頼できます。skill.status にはワークスペース内の実際のディレクトリ名を指定します。ファイルのパスと内容が一致すれば clean、差分があれば dirty、比較に使えるダイジェストがなければ unknown が返ります。インストール記録にファイルごとのダイジェストがあれば、追加、変更、削除されたファイルも表示されます。単一ファイルのインストールでは変更一覧の対象は SKILL.md のみです。状態はディレクトリ全体を反映します。ディレクトリのダイジェストだけを持つ古い記録には digest-only と表示されます。GitHub の提供元で最新のコミットを確認するには、エージェントに skill.check-update の実行を依頼します。ワークスペース内のスキルのディレクトリ名を指定すると個別に、名前を省略すると GitHub からのインストールをまとめて確認できます。コミットが一致すれば up-to-date、異なれば outdated、固定コミットでのインストールなら pinned、比較できなければ unknown が返ります。"
+				}
+			]
+		},
+		{
+			"ID": "20261128151227-8eagopd",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151227-8eagopd",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "MCP - 参考と詳細設定"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261026182137-bhff56j",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261026182137-bhff56j",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "エージェントは作業に必要な外部 MCP サービスのツールを読み込みます。特定のサービスを使いたいときはメッセージで指定してください。必要なツールはメッセージごとに選び直されます。無効なツールは利用できず、確認が必要な操作では引き続き確認が表示されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-1dvqll7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-1dvqll7",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "接続を確認するには、組み込みの "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "mcp"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ツールで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "server"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を省き、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "action=list"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を実行します。以後の照会には表示されたサービス ID を使います。毎回モデルに全ツールを渡したい場合は、エージェントの機能設定でこの組み込みツールを無効にします。"
 				}
 			]
 		},
@@ -1667,15 +2274,15 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261106140529-y3ufklr",
-				"updated": "20261106140529"
+				"updated": "20261128151227"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "文書とデータベースへの書き込み"
+					"Data": "参考：文書とデータベースのツール引数"
 				}
 			],
-			"HeadingLevel": 2
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261106140529-uk3hrlq",
@@ -1734,55 +2341,12 @@
 			]
 		},
 		{
-			"ID": "20260804170109-yrnzqjt",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804170109-yrnzqjt",
-				"updated": "20260804205607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "データスナップショットとロールバック"
-				}
-			]
-		},
-		{
-			"ID": "20260804170110-e38e283",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804170110-e38e283",
-				"updated": "20260804205607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "各ターンで最初にワークスペースのデータへ書き込む前に、エージェントはデータスナップショットを自動作成します。作成されるスナップショットは 1 ターンにつき最大 1 つです。書き込みを依頼する前に、ローカルのデータリポジトリキーを初期化してください。クラウドアカウントは不要です。未初期化の場合は、書き込み確認を求める前にこの前提条件が通知されます。読み取り操作は引き続き利用できます。自動スナップショットの作成に失敗すると、書き込みは中止されます。エラーカードの「下書きを復元」を選ぶと、元のメッセージと参照、添付ファイルが入力欄に戻り、内容を確認してから送信できます。結果が適切でない場合は、セッション内のスナップショット通知からロールバックできます。"
-				}
-			]
-		},
-		{
-			"ID": "20260804170111-8dl6p54",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804170111-8dl6p54",
-				"updated": "20260804205607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "スナップショットはワークスペースのデータを対象としますが、外部 MCP サービスやプラグインが外部システムに加えた変更は対象外です。回答の再生成、タスクの停止、セッションの削除でも、完了済みの書き込み操作は自動的に元に戻りません。"
-				}
-			]
-		},
-		{
 			"ID": "20261115153000-8e0d87b",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261115153000-8e0d87b",
-				"updated": "20261115153000"
+				"updated": "20261128151249"
 			},
 			"Children": [
 				{
@@ -1802,439 +2366,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "管理対象のプラグインプロジェクトを繰り返しパッケージ化すると、成功後は最近のアーカイブを最大 8 個、合計 256 MiB まで保持します。新しいアーカイブ、ダウンロード用コピー、プロジェクトのメタデータを保存してから、必要に応じて古いアーカイブと対応するダウンロード用コピーを削除します。現在のアーカイブは常に保持します。ソースファイルとコード復元用のチェックポイントは削除しません。公開処理に失敗した場合は既存のアーカイブを保持し、削除に失敗した場合は新しいアーカイブを保持してエラーを報告します。"
-				}
-			]
-		},
-		{
-			"ID": "20261008115720-n4ciuhi",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261008115720-n4ciuhi",
-				"updated": "20261012014859"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "CSS/JS コードスニペット"
-				}
-			]
-		},
-		{
-			"ID": "20261008115720-jxawckb",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261008115720-jxawckb",
-				"updated": "20261012014859"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "AI エージェントに CSS/JS コードスニペットの一覧表示、読み取り、作成、変更、有効化、無効化、削除を依頼できます。例えば、「画面の文字サイズを大きくする CSS スニペットを作成し、確認できるよう無効のままにしてください」と伝えます。"
-				}
-			]
-		},
-		{
-			"ID": "20261008115720-2cca2wa",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261008115720-2cca2wa",
-				"updated": "20261008115720"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "セッション全体の許可や自動承認を有効にしていても、スニペットの変更は毎回確認が必要です。確認カードに表示される変更予定のコードと現在のスニペットを確認してください。新しいスニペットは無効な状態で作成され、公開サービスでは読み込まれません。CSS/JS の全体スイッチと既存スニペットの公開設定は維持されます。"
-				}
-			]
-		},
-		{
-			"ID": "20261008115720-zx5ldnm",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261008115720-zx5ldnm",
-				"updated": "20261008115720"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "JS を有効にする場合や、有効な JS スニペットを変更する場合、接続中のウィンドウでコードが実行されることがあります。無効化や削除では実行済みコードの効果を取り消せないため、フロントエンドの再起動が必要になる場合があります。確認中にスニペットが変更された場合、操作は拒否され、エージェントは再度読み取って確認を求めます。"
-				}
-			]
-		},
-		{
-			"ID": "20261008125238-mzmf6je",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261008125238-mzmf6je",
-				"updated": "20261012014859"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "スニペットの名前とコードを検索し、名前の変更や一部分の修正を依頼できます。管理ダイアログを開いている間にスニペットが変更された場合、保存は拒否され、下書きは保持されます。編集内容をコピーしてダイアログを開き直し、最新のスニペットと統合してください。"
-				}
-			]
-		},
-		{
-			"ID": "20260804170057-6r79kj4",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804170057-6r79kj4",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "使用例"
-				}
-			]
-		},
-		{
-			"ID": "20260804170058-kur73rx",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260804170058-kur73rx",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"ID": "20260804170059-09y62yn",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170059-09y62yn",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170100-4h7xr3m",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170100-4h7xr3m",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "最近の会議ノートを検索し、アクション項目をまとめて指定したプロジェクトドキュメントに書き込む"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170101-pzpqqki",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170101-pzpqqki",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170102-pp4v4gu",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170102-pp4v4gu",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "選択したブロックから、重要な結論を残した構造化された要約を作成する"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170103-skmx4c3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170103-skmx4c3",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170104-rxb80ei",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170104-rxb80ei",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "今日のデイリーノートを作成し、今日行う 3 つのタスクを追加する"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170105-xvyeufw",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170105-xvyeufw",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170106-ckbelam",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170106-ckbelam",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "現在のドキュメント内の画像を確認し、それぞれに短い説明を作成する"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170107-q8tyerj",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170107-q8tyerj",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170108-sdv277r",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170108-sdv277r",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "文章作成ガイドラインのスキルで現在のドキュメントを確認し、必要な変更を列挙する"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260804170112-d15eula",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804170112-d15eula",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "注意"
-				}
-			]
-		},
-		{
-			"ID": "20260804170113-f5ktrez",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260804170113-f5ktrez",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"ID": "20260804170114-bvfhqb8",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170114-bvfhqb8",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170115-dty3okp",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170115-dty3okp",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "公開サービスと読み取り専用モードではエージェントを使用できません"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170116-xq18zqa",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170116-xq18zqa",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170117-du503kw",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170117-du503kw",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "モデルがツール呼び出しを正しくサポートしている必要があります。ツール呼び出し、推論、画像理解の能力はモデルによって異なります"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170118-ial705z",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170118-ial705z",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170119-pgnedk0",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170119-pgnedk0",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ドキュメントや画像のデータが API プロバイダーまたは外部 MCP サービスに送信され、料金が発生する場合があります"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170120-0gnyivm",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170120-0gnyivm",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170121-73qjkk8",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170121-73qjkk8",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "エージェントが要求を誤解したり、不正確な内容を生成したりする場合があります。重要な変更の前に確認カードを確認し、実行後に結果を検証してください"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170122-2p4fm0d",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170122-2p4fm0d",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170123-m3or9r8",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170123-m3or9r8",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "メッセージ、スキル、MCP 設定に不要なパスワードや API キーを含めないでください"
-								}
-							]
-						}
-					]
 				}
 			]
 		}

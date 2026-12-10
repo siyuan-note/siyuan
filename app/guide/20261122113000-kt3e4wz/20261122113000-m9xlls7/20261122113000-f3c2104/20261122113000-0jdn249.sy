@@ -6,7 +6,7 @@
 		"id": "20261122113000-0jdn249",
 		"title": "Игнорирование поиска",
 		"type": "doc",
-		"updated": "20261122113000"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-1xroqwx",
-				"updated": "20261122113000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-sae6y19",
-				"updated": "20261122113000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Игнорирование поиска позволяет отфильтровывать ненужные результаты при выполнении поиска."
+					"Data": "Например, можно скрыть блокнот из глобального поиска и по-прежнему находить его блоки при вставке ссылки. Для этих двух видов поиска действуют отдельные фильтры. Документы остаются в индексе."
 				}
 			]
 		},
@@ -44,7 +44,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-p49uezx",
-				"updated": "20261122113000"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -157,39 +157,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-y8s7t1j",
-				"updated": "20261122113000"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Каждая строка в этих конфигурационных файлах ignore должна представлять собой полное условие фильтрации SQL; несколько строк объединяются через AND, например:"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-3xg0ck6",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"id": "20261122113000-3xg0ck6",
-				"style": "line-height: 23px;",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```"
+					"Data": "Выберите правило для нужной области, замените путь или ID из примера своим и вставьте эту строку в соответствующий файл. Каждая строка задаёт полное условие SQL. Если строк несколько, SiYuan объединяет их через "
 				},
 				{
-					"Type": "NodeCodeBlockFenceInfoMarker"
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "AND"
 				},
 				{
-					"Type": "NodeCodeBlockCode",
-					"Data": "path NOT LIKE '/20261122113000-u3pmciy%'\nbox != '20261122113000-kt3e4wz'\nid != '20261122113000-u3pmciy'\n"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```"
+					"Type": "NodeText",
+					"Data": " и применяет все условия."
 				}
 			]
 		},
@@ -199,7 +181,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-6n2jmia",
-				"updated": "20261122113000"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -211,7 +193,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-4sve9sg",
-						"updated": "20261122113000"
+						"updated": "20261201183337"
 					},
 					"Children": [
 						{
@@ -219,26 +201,57 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-0w9ibs7",
-								"updated": "20261122113000"
+								"updated": "20261201183337"
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "path NOT LIKE '/20261122113000-u3pmciy%'"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": игнорировать блоки содержимого в этом документе и его дочерних документах."
+									"Data": "Скрыть документ и его дочерние документы. Замените часть в кавычках от "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": "path"
+									"TextMarkTextContent": "/"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " использует путь из ID документов без ID блокнота; замените на фактический префикс пути документа"
+									"Data": " до знака "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "%"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " полным путём из ID документов. Для вложенного документа включите ID родителей. ID блокнота в путь не входит"
+								}
+							]
+						},
+						{
+							"ID": "20261122113000-3xg0ck6",
+							"Type": "NodeCodeBlock",
+							"IsFencedCodeBlock": true,
+							"Properties": {
+								"id": "20261122113000-3xg0ck6",
+								"style": "line-height: 23px;",
+								"updated": "20261201183337"
+							},
+							"Children": [
+								{
+									"Type": "NodeCodeBlockFenceOpenMarker",
+									"Data": "```"
+								},
+								{
+									"Type": "NodeCodeBlockFenceInfoMarker"
+								},
+								{
+									"Type": "NodeCodeBlockCode",
+									"Data": "path NOT LIKE '/20261122113000-u3pmciy%'\n"
+								},
+								{
+									"Type": "NodeCodeBlockFenceCloseMarker",
+									"Data": "```"
 								}
 							]
 						}
@@ -253,7 +266,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-8dh9k7m",
-						"updated": "20261122113000"
+						"updated": "20261201183337"
 					},
 					"Children": [
 						{
@@ -261,21 +274,38 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-hdvcwf7",
-								"updated": "20261122113000"
+								"updated": "20261201183337"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "Скрыть целый блокнот. Замените значение в кавычках на ID блокнота"
+								}
+							]
+						},
+						{
+							"ID": "20261201183337-0yykkie",
+							"Type": "NodeCodeBlock",
+							"IsFencedCodeBlock": true,
+							"Properties": {
+								"id": "20261201183337-0yykkie",
+								"updated": "20261201183337"
+							},
+							"Children": [
+								{
+									"Type": "NodeCodeBlockFenceOpenMarker",
+									"Data": "```"
 								},
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "box != '20261122113000-kt3e4wz'"
+									"Type": "NodeCodeBlockFenceInfoMarker"
 								},
 								{
-									"Type": "NodeText",
-									"Data": "​: исключить из поиска блоки содержимого в блокноте data/20261122113000-kt3e4wz"
+									"Type": "NodeCodeBlockCode",
+									"Data": "box != '20261122113000-kt3e4wz'\n"
+								},
+								{
+									"Type": "NodeCodeBlockFenceCloseMarker",
+									"Data": "```"
 								}
 							]
 						}
@@ -290,7 +320,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-2mr63qt",
-						"updated": "20261122113000"
+						"updated": "20261201183337"
 					},
 					"Children": [
 						{
@@ -298,21 +328,38 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-1sspd5p",
-								"updated": "20261122113000"
+								"updated": "20261201183337"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "Скрыть один блок. Замените значение в кавычках на ID блока"
+								}
+							]
+						},
+						{
+							"ID": "20261201183337-am770qx",
+							"Type": "NodeCodeBlock",
+							"IsFencedCodeBlock": true,
+							"Properties": {
+								"id": "20261201183337-am770qx",
+								"updated": "20261201183337"
+							},
+							"Children": [
+								{
+									"Type": "NodeCodeBlockFenceOpenMarker",
+									"Data": "```"
 								},
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "id != '20261122113000-u3pmciy'"
+									"Type": "NodeCodeBlockFenceInfoMarker"
 								},
 								{
-									"Type": "NodeText",
-									"Data": "​: исключить из поиска блок содержимого с id 20261122113000-u3pmciy"
+									"Type": "NodeCodeBlockCode",
+									"Data": "id != '20261122113000-u3pmciy'\n"
+								},
+								{
+									"Type": "NodeCodeBlockFenceCloseMarker",
+									"Data": "```"
 								}
 							]
 						}
@@ -325,12 +372,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-myoyyrx",
-				"updated": "20261122113000"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "После изменения и сохранения файла конфигурации изменения вступят в силу через 30 секунд."
+					"Data": "После сохранения подождите около 30 секунд. Например, если архивный блокнот скрыт только в "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "searchignore"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", найдите характерную фразу из его абзаца в глобальном поиске. Затем введите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "(("
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и найдите ту же фразу среди кандидатов для ссылки. Абзац должен исчезнуть из глобального поиска и остаться среди кандидатов. Чтобы вернуть его в результаты, удалите правило и сохраните файл."
 				}
 			]
 		}

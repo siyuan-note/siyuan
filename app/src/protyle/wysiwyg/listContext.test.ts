@@ -3,7 +3,6 @@ import * as assert from "node:assert/strict";
 import {
     getAppendListContext,
     getFirstListItemElement,
-    getFollowingOrderedListMarkerUpdates,
     getLastListItemElement,
     getListContext,
     getListConversionType,
@@ -289,17 +288,6 @@ describe("shouldCreateListItemChildOnEnter", () => {
         assert.equal(shouldCreateListItemChildOnEnter(true, true, false), false);
         assert.equal(shouldCreateListItemChildOnEnter(false, false, false), false);
         assert.equal(shouldCreateListItemChildOnEnter(false, true, true), false);
-    });
-});
-
-describe("getFollowingOrderedListMarkerUpdates", () => {
-    it("increments following markers after inserting a list item", () => {
-        assert.deepEqual(getFollowingOrderedListMarkerUpdates("1.", ["2.", "3."]), ["3.", "4."]);
-        assert.deepEqual(getFollowingOrderedListMarkerUpdates("2.", ["4.", "5."]), [undefined, undefined]);
-    });
-
-    it("ignores an invalid current marker", () => {
-        assert.deepEqual(getFollowingOrderedListMarkerUpdates("*", ["2."]), [undefined]);
     });
 });
 

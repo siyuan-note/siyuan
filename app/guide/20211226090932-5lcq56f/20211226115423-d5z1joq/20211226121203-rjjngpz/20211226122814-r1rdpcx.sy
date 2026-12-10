@@ -6,7 +6,7 @@
 		"id": "20211226122814-r1rdpcx",
 		"title": "虛擬引用",
 		"type": "doc",
-		"updated": "20261024163013"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -44,7 +44,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122825-sua3d6c",
-				"updated": "20261016111305"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -100,6 +100,31 @@
 				{
 					"Type": "NodeText",
 					"Data": " 開關即可。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-y38rnp9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-y38rnp9",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在筆記裡找到帶虛線底線的文字。桌面端將滑鼠移上去可預覽相符的區塊，行動裝置上點選可開啟相符的區塊。若要在筆記中留下固定的連結，請依照"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226120247-63nd8y5",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "引用內容區塊"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "中的步驟插入引用。"
 				}
 			]
 		},

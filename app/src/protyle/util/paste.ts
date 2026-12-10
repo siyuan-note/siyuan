@@ -77,7 +77,7 @@ import {
 } from "./wpsPresentation";
 import {hasDataTransferFiles} from "../upload/localDropFiles";
 import {resetPastedQueryEmbedRenderState} from "../render/embedRenderState";
-import {expandQueryEmbedsForClipboard} from "./queryEmbedClipboard";
+import {expandQueryEmbedsForClipboard, neutralizePastedJSEmbedHTML, neutralizePastedJSEmbeds} from "./queryEmbedClipboard";
 import {getHostCapabilities, sanitizeKernelHTML} from "../../util/hostCapabilities";
 import {eventBusHas, hasPluginSubscriber} from "../../plugin/EventBusCore";
 import {getTextWithoutSemanticMarkers, normalizeSemanticInlineElements, stripSemanticMarkersFromRangeText} from "./inlineElementMarker";
@@ -111,6 +111,19 @@ const pasteBlockRef = (protyle: IProtyle, range: Range, id: string, selectedText
     }
 };
 
+// 剪贴板只包含一个网址时，路径、查询或片段末尾的下划线属于链接地址。
+const getPastedURLWithTrailingUnderscore = (text: string): string | undefined => {
+    const url = text.trimEnd();
+    if (!/^https?:\/\/[^/?#]+[/?#].*_$/i.test(url) || /[\s<>\\\p{Cc}]/u.test(url)) {
+        return;
+    }
+    try {
+        return new URL(url).hostname ? url : undefined;
+    } catch {
+        return;
+    }
+};
+
 const pastePlainTextLink = (protyle: IProtyle, range: Range, text: string) => {
     const selectedText = stripSemanticMarkersFromRangeText(range).split(Constants.ZWSP).join("");
     if (!selectedText) {
@@ -130,7 +143,7 @@ const pastePlainTextLink = (protyle: IProtyle, range: Range, text: string) => {
         });
         return true;
     }
-    const linkDest = resolveLinkDest(text, protyle.lute);
+    const linkDest = getPastedURLWithTrailingUnderscore(text) || resolveLinkDest(text, protyle.lute);
     if (linkDest && (!restricted || getAVRichTextSafeURL(linkDest, !!getTableCellRichContext(protyle), true))) {
         protyle.toolbar.range = range;
         protyle.toolbar.setInlineMark(protyle, "a", "range", {type: "a", color: linkDest});
@@ -686,7 +699,7 @@ const pasteCrossBlockRange = (protyle: IProtyle, tempElement: HTMLElement, range
 
 const insertConvertedBlockDOM = (protyle: IProtyle, dom: string, range: Range) => {
     protyle.toolbar.range = range;
-    insertHTML(dom, protyle, false, true, true);
+    insertHTML(neutralizePastedJSEmbedHTML(dom, protyle.lute), protyle, false, true, true);
     protyle.wysiwyg.element.querySelectorAll('[data-type~="block-ref"]').forEach(item => {
         if (item.textContent === "") {
             fetchPost("/api/block/getRefText", {id: item.getAttribute("data-id")}, (response) => {
@@ -781,7 +794,7 @@ export const paste = async (protyle: IProtyle, event: (ClipboardEvent | DragEven
     };
     const insertAtPasteRange = (html: string, range: Range, isBlock = false, insertByCursor = false) => {
         protyle.toolbar.range = range;
-        insertHTML(html, protyle, isBlock, true, insertByCursor);
+        insertHTML(neutralizePastedJSEmbedHTML(html, protyle.lute), protyle, isBlock, true, insertByCursor);
     };
     const assetUploadOptions: IUploadInsertOptions = {
         ...uploadOptions,
@@ -1277,6 +1290,7 @@ export const paste = async (protyle: IProtyle, event: (ClipboardEvent | DragEven
         } else {
             tempElement.innerHTML = siyuanHTML;
         }
+        neutralizePastedJSEmbeds(tempElement, protyle.lute);
         normalizeSemanticInlineElements(tempElement);
         const preservePastedBlockStructure = shouldPreservePastedBlockStructure(tempElement.children);
         const startRangeBlockElement = hasClosestBlock(range.startContainer);
@@ -1726,9 +1740,10 @@ export const paste = async (protyle: IProtyle, event: (ClipboardEvent | DragEven
             textPlain = stripPastedIALDataAttributes(textPlain);
 
             // Auto-convert pasted URL to link format https://github.com/siyuan-note/siyuan/issues/17337
-            let textPlainDom = markdownMathPaste(protyle.lute, textPlain,
-                mathCompatible,
-                window.siyuan.config.editor.pasteURLAutoConvert);
+            const autoLink = window.siyuan.config.editor.pasteURLAutoConvert;
+            const url = autoLink && getPastedURLWithTrailingUnderscore(textPlain);
+            const markdown = url ? `[${escapeMarkdownPlainText(url)}](<${escapeHtml(url)}>)` : textPlain;
+            let textPlainDom = markdownMathPaste(protyle.lute, markdown, mathCompatible, autoLink);
             if (textPlainDom && textPlainDom.indexOf("data:image/") > -1) {
                 const tempElement = document.createElement("template");
                 tempElement.innerHTML = textPlainDom;

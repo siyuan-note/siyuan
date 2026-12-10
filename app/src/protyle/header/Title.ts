@@ -1,4 +1,5 @@
 import {escapeHtmlTextAndAttr} from "../../util/escape";
+import {handleFlashcardV2Badge, renderFlashcardV2Badge} from "../../card/flashcardV2Badge";
 import type {BlockQueryRequestInput} from "../../types/api";
 import {
     focusByOffset,
@@ -36,6 +37,7 @@ import {DocumentTitleEditor} from "./documentTitleEditor";
 import {renderDocumentTitlePreview} from "./documentTitlePreview";
 import type {DocumentTitleEditorValue} from "./documentTitleEditor";
 import {waitForPendingTransactions} from "../util/transactionQueue";
+import {hideElements} from "../ui/hideElements";
 /// #if MOBILE
 import {updateMobileDocumentTitle} from "../../mobile/util/mobileDocumentTitle";
 import {callMobileAppShowKeyboard} from "../../mobile/util/mobileAppUtil";
@@ -92,7 +94,6 @@ export class Title {
                 this.rename(protyle);
             });
             this.editElement.addEventListener("click", () => {
-                protyle.toolbar?.element.classList.add("fn__none");
                 void this.openEditor().catch(error => console.error(error));
             });
             this.editElement.addEventListener("input", (event: InputEvent) => {
@@ -343,6 +344,9 @@ export class Title {
         this.element.querySelector(".protyle-attr").addEventListener("click", (event: MouseEvent & {
             target: HTMLElement
         }) => {
+            if (handleFlashcardV2Badge(event, protyle)) {
+                return;
+            }
             /// #if MOBILE
             if (event.target.closest(".protyle-attr--refcount") && commonClick(event, protyle)) {
                 return;
@@ -520,6 +524,11 @@ export class Title {
             }
             this.cancelPendingInput();
             const host = document.createElement("div");
+            host.addEventListener("click", event => {
+                if (this.editElement?.contains(event.target as Node)) {
+                    this.clearBodySelection();
+                }
+            }, true);
             this.plainEditElement = this.editElement;
             const selection = getSelection();
             const range = selection?.rangeCount ? selection.getRangeAt(0) : undefined;
@@ -568,7 +577,18 @@ export class Title {
     }
 
     public async openEditor(isValid?: () => boolean) {
+        this.clearBodySelection();
         return this.openEditorWithSelection(isValid);
+    }
+
+    private clearBodySelection() {
+        const protyle = this.protyle;
+        if (protyle.toolbar?.isMultiSelectMode()) {
+            protyle.toolbar.closeMultiSelectMode();
+        }
+        if (protyle.wysiwyg?.element) {
+            hideElements(["select", "toolbar"], protyle);
+        }
     }
 
     private async openEditorWithSelection(isValid?: () => boolean, selectAll = false) {
@@ -592,7 +612,7 @@ export class Title {
                 const label = document.getElementById("toolbarNameReadonly");
                 if (!label) return;
                 const container = document.createElement("div");
-                container.className = "mobile-document-title-editor";
+                container.className = "mobile-document-title-editor fn__hidescrollbar";
                 container.dataset.documentTitleId = id;
                 container.dataset.notebookId = notebook;
                 const editable = document.createElement("div");
@@ -700,9 +720,14 @@ export class Title {
             return false;
         }
         this.element.setAttribute("data-node-id", protyle.block.rootID);
-        if (response.data.ial[Constants.CUSTOM_RIFF_DECKS]) {
-            this.element.setAttribute(Constants.CUSTOM_RIFF_DECKS, response.data.ial[Constants.CUSTOM_RIFF_DECKS]);
-        }
+        [Constants.CUSTOM_RIFF_DECKS, Constants.DATA_FLASHCARD_SOURCE].forEach((attribute) => {
+            const value = response.data.ial[attribute];
+            if (value) {
+                this.element.setAttribute(attribute, value);
+            } else {
+                this.element.removeAttribute(attribute);
+            }
+        });
         protyle.background?.render(response.data.ial, protyle.block.rootID);
         protyle.wysiwyg.renderCustom(response.data.ial);
         this.element.setAttribute("data-render", "true");
@@ -737,6 +762,7 @@ export class Title {
         if (response.data.refCount !== 0) {
             this.element.querySelector(":scope > .protyle-attr").insertAdjacentHTML("beforeend", `<div class="protyle-attr--refcount popover__block">${response.data.refCount}</div>`);
         }
+        renderFlashcardV2Badge(this.element);
         // 存在设置新建文档名模板，不能使用 Untitled 进行判断，https://ld246.com/article/1649301009888
         if (this.editElement && (protyle.block.action?.includes(Constants.CB_GET_OPENNEW) ||
             Date.now() - dayjs(response.data.id.split("-")[0]).toDate().getTime() < 2000)) {

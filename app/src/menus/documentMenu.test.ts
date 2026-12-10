@@ -34,11 +34,24 @@ const setup = (mobile = false, readonly = false, controller?: Partial<DocTreeCon
     }[]}}[] = [];
     const fileTree = {parentDocTitleClickMode: 1, sort: 0};
     const created: unknown[][] = [];
+    const flashcards: unknown[][] = [];
     const menuAttributes = new Map<string, string>();
     const menu = {element: {setAttribute: (name: string, value: string) => menuAttributes.set(name, value)},
         remove: () => { items.length = 0; }, append: (item: IMenu) => { if (!item.ignore) { items.push(item); } }};
     const keymap = Object.fromEntries(["addToDatabase", "spaceRepetition", "quickMakeCard", "search", "replace", "duplicate"]
         .map(key => [key, {custom: ""}]));
+    keymap.flashcardReviewDocumentTree = {custom: "⌥⇧F"};
+    const cardExports: Record<string, unknown> = {};
+    runInNewContext(transpileModule(readFileSync("src/card/makeCard.ts", "utf8"), {
+        compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
+    }).outputText, {
+        exports: cardExports,
+        require: (name: string) => name === "./flashcardV2" ? {
+            openFlashcardV2DocumentTree: (_app: object, ...scope: unknown[]) => flashcards.push(["tree", ...scope]),
+            openFlashcardV2ScopeSettings: (...scope: unknown[]) => flashcards.push(["settings", ...scope]),
+        } : {},
+        window: {siyuan: {languages: {}, config: {keymap: {editor: {general: keymap}}}}},
+    });
     runInNewContext(transpileModule(parse(readFileSync("src/menus/navigation.ts", "utf8"),
         {MOBILE: mobile, BROWSER: true}, false, true, "navigation.ts"), {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
@@ -73,6 +86,11 @@ const setup = (mobile = false, readonly = false, controller?: Partial<DocTreeCon
                     deleteDocTreeItems: (items: unknown[]) => treeDeletions.push(items)},
                 "../layout/tabUtil": {getDockByType: (): undefined => undefined},
                 "../layout/dock/docTree/DocTreeController": {getDocTreeController: () => controller},
+                "../card/makeCard": cardExports,
+                "../card/openCard": {openCardByScope: (_app: object, ...scope: unknown[]) => flashcards.push(["study", ...scope])},
+                "../card/flashcardV2": {openFlashcardV2ManagementByRoots: (...scope: unknown[]) => flashcards.push(["manage", ...scope]),
+                    confirmFlashcardV2RemovalByRoots: (ids: string[]) => flashcards.push(["remove", ids])},
+                "../mobile/util/closePanel": {closePanel() {}},
                 "../layout/dock/docTree/rowData": {getDocTreeItem: (element: Element) => controller?.getItemFromElement?.(element)},
                 "./navigationSelection": navigationSelection,
                 "../history/doc": {openDocHistory: (options: typeof histories[number]) => histories.push(options)},
@@ -106,7 +124,7 @@ const setup = (mobile = false, readonly = false, controller?: Partial<DocTreeCon
         assert.ok(item, id);
         return item.click(null, null);
     };
-    return {exports, open, click, options, items, requests, renames, histories, databases, confirmations, icons, deletions, treeDeletions, moves, events, created, menuAttributes, fileTree};
+    return {exports, open, click, options, items, requests, renames, histories, databases, confirmations, icons, deletions, treeDeletions, moves, events, created, menuAttributes, flashcards, fileTree};
 };
 
 for (const mobile of [false, true]) {
@@ -247,6 +265,34 @@ test("mobile notebook icon menu uses the API position and internal anchor", () =
 });
 
 for (const mobile of [false, true]) {
+    test(`document menu opens scoped flashcard actions without a mounted tree row (${mobile ? "mobile" : "desktop"})`, () => {
+        const {open, items, flashcards} = setup(mobile);
+        open();
+        const cardItems = items.find(item => item.id === "riffCard").submenu as IMenu[];
+        cardItems.find(item => item.id === "spaceRepetition").click(null, null);
+        cardItems.find(item => item.id === "manage").click(null, null);
+        const reviewTree = cardItems.find(item => item.id === "flashcardReviewDocumentTree");
+        assert.equal(reviewTree.accelerator, "⌥⇧F");
+        reviewTree.click(null, null);
+        assert.ok(!cardItems.some(item => item.id === "flashcardManageDocumentTree"));
+        cardItems.find(item => item.id === "flashcardStatisticsDocumentTree").click(null, null);
+        cardItems.find(item => item.id === "flashcardScopeSettings").click(null, null);
+        cardItems.find(item => item.id === "removeCard").click(null, null);
+        assert.equal(JSON.stringify(flashcards), JSON.stringify([
+            ["study", "doc", "doc", "Document"], ["manage", ["doc"], "Document"], ["tree", "doc", "review"],
+            ["tree", "doc", "statistics"], ["settings", "document", "doc"], ["remove", ["doc"]],
+        ]));
+    });
+
+    test(`multi-document flashcard removal uses the selected document IDs (${mobile ? "mobile" : "desktop"})`, () => {
+        const f = setup(mobile);
+        f.exports.initDocTreeMenu({} as never, {items: [menuTarget("doc"), menuTarget("peer")],
+            elements: () => f.options.elements as NodeListOf<HTMLElement>, target: f.options.target});
+        const items = f.items.find(item => item.id === "riffCard").submenu as IMenu[];
+        items.find(item => item.id === "removeCard").click(null, null);
+        assert.equal(JSON.stringify(f.flashcards), JSON.stringify([["remove", ["doc", "peer"]]]));
+    });
+
     test(`complete document menu uses explicit document targets without a tree row (${mobile ? "mobile" : "desktop"})`, () => {
         const {open, click, items, moves, deletions, databases, histories, events, options} = setup(mobile);
         open();

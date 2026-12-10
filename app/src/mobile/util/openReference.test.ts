@@ -156,6 +156,7 @@ const setup = (readonly = false, deferSheetOpen = false) => {
             editors.push(this);
         }
         enable() { assert.fail("The drawer must not override the editor's readonly policy"); }
+        disable() { this.protyle.disabled = true; }
         isUploading() { return this.uploading; }
         destroy() { this.destroyed++; registered.delete(this); }
     }
@@ -171,7 +172,7 @@ const setup = (readonly = false, deferSheetOpen = false) => {
         "../../dialog": {Dialog: DialogMock},
         "../../dialog/message": {showMessage: (value: string) => messages.push(value)},
         "../../util/escape": {escapeHtml: (value: string) => value.replace(/</g, "&lt;").replace(/>/g, "&gt;")},
-        "../../constants": {Constants: {CB_GET_ALL: "all", CB_GET_CONTEXT: "context"}},
+        "../../constants": {Constants: {CB_GET_ALL: "all", CB_GET_CONTEXT: "context", CB_GET_FOCUS: "focus"}},
         "../../protyle": {Protyle: ProtyleMock},
         "../../protyle/util/editorSave": saveAPI,
         "../../protyle/render/av/editorSession": editorSessionAPI,
@@ -248,6 +249,34 @@ const setup = (readonly = false, deferSheetOpen = false) => {
         finishDestroy: () => { destroyCallbacks.splice(0).forEach(callback => callback()); },
         disposedBindings: () => disposedBindings};
 };
+
+test("the reference drawer focuses flashcard content and returns after the bound save action", async () => {
+    const fixture = setup();
+    let closed = 0;
+    let activeCard = true;
+    let save: () => void;
+    const opening = fixture.openMobileReferencedBlock({
+        app: fixture.source.app, isCurrent: () => activeCard, onClose: () => { closed++; },
+        focusOnOpen: true, bindKeys: (_element, close) => { save = close; },
+    }, "card-block");
+    fixture.answer(0);
+    await opening;
+    assert.equal(fixture.editors[0].options.blockId, "card-block");
+    assert.deepEqual(Array.from(fixture.editors[0].options.action), ["all", "focus"]);
+    save();
+    await fixture.dialogs[0].close();
+    assert.equal(fixture.editors[0].destroyed, 1);
+    fixture.finishDestroy();
+    assert.equal(closed, 1);
+
+    const obsolete = fixture.openMobileReferencedBlock({
+        app: fixture.source.app, isCurrent: () => activeCard,
+    }, "obsolete-card-block");
+    activeCard = false;
+    fixture.answer(1);
+    await obsolete;
+    assert.equal(fixture.editors.length, 1);
+});
 
 test("bottom sheet readiness runs after reveal and is cancelled on dismissal or disposal", () => {
     const fixture = setup(false, true);

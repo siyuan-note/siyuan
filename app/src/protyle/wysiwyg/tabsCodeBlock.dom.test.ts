@@ -13,7 +13,7 @@ const browserCases = async (source: string) => {
         codeLigatures: false, codeSyntaxHighlightLineNum: true}}, languages: {}}});
     const api = new Function("Constants", "addScript", "setCodeTheme", "getContenteditableElement",
         "processRender", "avRender", "protyle", "measured", source +
-        "\nreturn {highlightRender, tabsRender, destroyTabsRender, revealTabAncestors, shown};")(
+        "\nreturn {highlightRender, tabsRender, renderEditorTabs, destroyTabsRender, revealTabAncestors, shown};")(
         {PROTYLE_CDN: ""}, () => Promise.resolve(), () => {},
         (element: Element) => element.querySelector('[contenteditable="true"]'),
         () => {}, () => {}, {}, new WeakSet());
@@ -77,6 +77,46 @@ const browserCases = async (source: string) => {
         await waitForLayout();
         check.equal(rows("second-code").children.length, 2);
         check.equal(rows("inner-second-code").children.length, 2);
+
+        let readonly = false;
+        const selected: string[] = [];
+        const block = "application/siyuan-block";
+        api.renderEditorTabs(editor, {
+            readonly: () => readonly,
+            select: (_tabs: Element, id: string) => selected.push(id),
+            activate: () => check.fail("dragging a block must not move the editor caret"),
+        }, {type: block, delay: 20});
+        const firstButton = editor.querySelector<HTMLElement>('.tabs-tab[data-tab-id="first"]');
+        const firstLabel = firstButton.querySelector(".tabs-tab-label");
+        const secondButton = editor.querySelector<HTMLElement>('.tabs-tab[data-tab-id="second"]');
+        const dispatch = (type: string, target: Element, format: string, relatedTarget?: Element) => {
+            const dataTransfer = new DataTransfer();
+            dataTransfer.setData(format, "");
+            target.dispatchEvent(new DragEvent(type, {bubbles: true, dataTransfer, relatedTarget}));
+        };
+        const waitForHover = () => new Promise<void>(resolve => setTimeout(resolve, 40));
+        dispatch("dragover", firstLabel, "application/x-siyuan-tab");
+        await waitForHover();
+        check.deepEqual(selected, [], "tab reordering does not activate a tab");
+        dispatch("dragover", firstLabel, block);
+        dispatch("dragleave", firstLabel, block, secondButton);
+        await waitForHover();
+        check.deepEqual(selected, [], "leaving a tab cancels the switch");
+        dispatch("dragover", firstLabel, block);
+        dispatch("drop", firstLabel, block);
+        await waitForHover();
+        check.deepEqual(selected, [], "dropping before the delay cancels the switch");
+        dispatch("dragover", firstLabel, block);
+        dispatch("dragleave", firstLabel, block, firstButton);
+        check.deepEqual(selected, [], "switching requires a delay");
+        await waitForHover();
+        check.deepEqual(selected, ["first"]);
+        check.equal(firstButton.getAttribute("aria-selected"), "true");
+        check.equal(editor.querySelector("#first-code").closest(".tab-item").getAttribute("data-tabs-hidden"), "false");
+        readonly = true;
+        dispatch("dragover", secondButton, block);
+        await waitForHover();
+        check.deepEqual(selected, ["first"], "locked content does not switch during a block drag");
     } finally {
         api.destroyTabsRender(editor);
         editor.remove();
@@ -85,7 +125,7 @@ const browserCases = async (source: string) => {
     return "tabs-code-lines-ok";
 };
 
-test("tab activation measures code line numbers after hidden content becomes visible", {
+test("tab activation reveals code line numbers and switches tabs during a block drag", {
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 45000,
 }, async () => {
@@ -104,7 +144,7 @@ test("tab activation measures code line numbers after hidden content becomes vis
     assert.ok(shown);
     const source = ["src/util/escape.ts", "src/protyle/util/selectionOffsets.ts",
         "src/protyle/render/foldedContent.ts", "src/protyle/render/highlightRender.ts",
-        "src/protyle/render/tabsState.ts", "src/protyle/render/tabsDrag.ts",
+        "src/util/tabHoverSwitch.ts", "src/protyle/render/tabsState.ts", "src/protyle/render/tabsDrag.ts",
         "src/protyle/render/tabsAttributes.ts", "src/protyle/render/tabsVisibility.ts",
         "src/protyle/render/tabsRender.ts"]
         .map(file => compile(readFileSync(file, "utf8"))).join("\n") + compile(`const shown = ${shown};`);

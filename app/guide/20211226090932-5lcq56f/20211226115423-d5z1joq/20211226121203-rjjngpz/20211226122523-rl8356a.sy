@@ -6,7 +6,7 @@
 		"id": "20211226122523-rl8356a",
 		"title": "在瀏覽器上使用",
 		"type": "doc",
-		"updated": "20261117222105"
+		"updated": "20261128145745"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122545-a65v8e1",
-				"updated": "20261024164212"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -23,6 +23,21 @@
 					"Data": "瀏覽器用法"
 				}
 			]
+		},
+		{
+			"ID": "20261128145745-8cs8vw3",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145745-8cs8vw3",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在本機瀏覽器開啟"
+				}
+			],
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20221025093315-nlguzfi",
@@ -84,11 +99,137 @@
 			]
 		},
 		{
+			"ID": "20261128145745-5uu2ma2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145745-5uu2ma2",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "登入後應看到該核心工作空間中的筆記本與文檔。瀏覽器使用同一份伺服器資料；關閉網頁不會關閉核心，繼續存取時需要核心保持執行。"
+				}
+			]
+		},
+		{
+			"ID": "20211226122545-lsv6dhu",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20211226122545-lsv6dhu",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "鎖屏密碼"
+				}
+			]
+		},
+		{
+			"ID": "20211226122545-psqbx03",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20211226122545-psqbx03",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "鑑權"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "登入與權杖"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "鎖屏密碼"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中設定鎖屏密碼。留空表示不啟用密碼登入；一般的非本機存取仍需要密碼或有效的 OIDC 設定。請先完成鑑權設定，再將核心開放給其他裝置。變更鎖屏密碼會中斷仍依賴舊密碼的連線。鎖屏或登出會讓目前的登入工作階段失效，共用該工作階段的其他視窗也需要重新登入。"
+				}
+			]
+		},
+		{
+			"ID": "20261117222105-sjbmejl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261117222105-sjbmejl",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "桌面端的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "跟隨系統鎖屏"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 僅支援 Windows 和 macOS。Linux 請在鎖定系統前，透過工作空間選單中的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "鎖定畫面"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 手動鎖定思源。"
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-x29fumo",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145745-x29fumo",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在同一區域網路的另一台裝置開啟"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
 			"ID": "20221025093315-v89zg6i",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20221025093315-v89zg6i",
-				"updated": "20261016112115"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -149,9 +290,24 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 替換為核心所在電腦的區域網路 IP，保留顯示的連接埠，並在防火牆中允許該連接埠。公網存取可採用以下部署方式："
+					"Data": " 替換為核心所在電腦的區域網路 IP，保留顯示的連接埠，並在防火牆中允許該連接埠。"
 				}
 			]
+		},
+		{
+			"ID": "20261128145745-etskdj0",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145745-etskdj0",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "公網部署與桌面用戶端"
+				}
+			],
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20211226122545-nuvz7sx",
@@ -268,99 +424,71 @@
 			]
 		},
 		{
-			"ID": "20211226122545-lsv6dhu",
+			"ID": "20260804120201-oidclog",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
-				"id": "20211226122545-lsv6dhu",
-				"updated": "20261024164212"
+				"id": "20260804120201-oidclog",
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "鎖屏密碼"
+					"Data": "OIDC 登入"
 				}
 			]
 		},
 		{
-			"ID": "20211226122545-psqbx03",
+			"ID": "20260804190501-oidcrf2",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20211226122545-psqbx03",
-				"updated": "20261016112115"
+				"id": "20260804190501-oidcrf2",
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
+					"Data": "有關提供者、回呼位址、准入規則、多端登入、Docker 設定和疑難排解的完整說明，請參閱 "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804190001-oidctw1",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "OIDC 登入"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "鑑權"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "登入與權杖"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "鎖屏密碼"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中設定鎖屏密碼。留空表示不啟用密碼登入；一般的非本機存取仍需要密碼或有效的 OIDC 設定。請先完成鑑權設定，再將核心開放給其他裝置。"
+					"Data": "。"
 				}
 			]
 		},
 		{
-			"ID": "20261117222105-sjbmejl",
-			"Type": "NodeParagraph",
+			"ID": "20261128145745-ypdvi74",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20261117222105-sjbmejl",
-				"updated": "20261117222105"
+				"id": "20261128145745-ypdvi74",
+				"updated": "20261128145745"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面端的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "跟隨系統鎖屏"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 僅支援 Windows 和 macOS。Linux 請在鎖定系統前，透過工作空間選單中的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "鎖定畫面"
-				},
+					"Data": "參考：鎖定畫面桌布"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261022093855-0dyhgkq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022093855-0dyhgkq",
+				"updated": "20261128145920"
+			},
+			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": " 手動鎖定思源。"
+					"Data": "桌布儲存在目前工作空間，不參與筆記同步，也不包含在設定匯出中。登入前任何能夠存取驗證頁面的人都能看到這張圖片，請勿選擇含敏感資訊的圖片。"
 				}
 			]
 		},
@@ -452,60 +580,6 @@
 				{
 					"Type": "NodeText",
 					"Data": " 返回桌布與時間，已輸入的密碼及驗證碼會保留。進入與返回均有簡短過渡動畫；系統開啟減少動態效果時直接切換。"
-				}
-			]
-		},
-		{
-			"ID": "20261022093855-0dyhgkq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022093855-0dyhgkq",
-				"updated": "20261022093855"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "桌布儲存在目前工作空間，不參與筆記同步，也不包含在設定匯出中。登入前任何能夠存取驗證頁面的人都能看到這張圖片，請勿選擇含敏感資訊的圖片。"
-				}
-			]
-		},
-		{
-			"ID": "20260804120201-oidclog",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260804120201-oidclog",
-				"updated": "20260804193000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "OIDC 登入"
-				}
-			]
-		},
-		{
-			"ID": "20260804190501-oidcrf2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804190501-oidcrf2",
-				"updated": "20260804193000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "有關提供者、回呼位址、准入規則、多端登入、Docker 設定和疑難排解的完整說明，請參閱 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260804190001-oidctw1",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "OIDC 登入"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
 				}
 			]
 		}

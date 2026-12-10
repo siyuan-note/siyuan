@@ -9,10 +9,25 @@ import (
 	"errors"
 	"net"
 	"net/http"
+	"time"
 
 	"github.com/siyuan-note/logging"
 	"github.com/soheilhy/cmux"
 )
+
+const (
+	inboundHTTPReadHeaderTimeout = 10 * time.Second
+	inboundHTTPIdleTimeout       = 60 * time.Second
+)
+
+// NewInboundHTTPServer 限制读取请求头、TLS 握手和等待下一次请求的时间。
+func NewInboundHTTPServer(handler http.Handler) *http.Server {
+	return &http.Server{
+		Handler:           handler,
+		ReadHeaderTimeout: inboundHTTPReadHeaderTimeout,
+		IdleTimeout:       inboundHTTPIdleTimeout,
+	}
+}
 
 // ServeMultiplexed 在同一个 listener 上同时承载 HTTP 与 HTTPS（含 HTTP/2）。
 //
@@ -24,6 +39,7 @@ import (
 // 一并关掉，导致 m.Serve 提前返回非关闭类错误。
 func ServeMultiplexed(ln net.Listener, handler http.Handler, certPath, keyPath string, httpServer, httpsServer *http.Server) (*http.Server, *http.Server, error) {
 	m := cmux.New(ln)
+	m.SetReadTimeout(inboundHTTPReadHeaderTimeout)
 
 	tlsL := m.Match(cmux.TLS())
 	httpL := m.Match(cmux.Any())
@@ -42,14 +58,19 @@ func ServeMultiplexed(ln net.Listener, handler http.Handler, certPath, keyPath s
 	tlsListener := tls.NewListener(tlsL, tlsConfig)
 
 	if httpServer == nil {
-		httpServer = &http.Server{Handler: handler}
-	} else {
-		httpServer.Handler = handler
+		httpServer = &http.Server{}
 	}
 	if httpsServer == nil {
-		httpsServer = &http.Server{Handler: handler}
-	} else {
-		httpsServer.Handler = handler
+		httpsServer = &http.Server{}
+	}
+	for _, server := range []*http.Server{httpServer, httpsServer} {
+		server.Handler = handler
+		if server.ReadHeaderTimeout == 0 && server.ReadTimeout == 0 {
+			server.ReadHeaderTimeout = inboundHTTPReadHeaderTimeout
+		}
+		if server.IdleTimeout == 0 && server.ReadTimeout == 0 {
+			server.IdleTimeout = inboundHTTPIdleTimeout
+		}
 	}
 
 	go func() {

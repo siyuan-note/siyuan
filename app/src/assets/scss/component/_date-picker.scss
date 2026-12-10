@@ -130,27 +130,50 @@
     min-width: 0;
   }
 
-  &__month-toggle {
-    display: block;
+  &__month-heading {
+    display: flex;
+    align-items: center;
+    gap: 4px;
     min-width: 0;
     margin-inline-end: auto;
+  }
+
+  &__month-toggle {
+    min-width: 0;
+  }
+
+  &__year {
+    flex: none;
+    width: 48px;
+
+    &:first-child {
+      margin-inline-start: 8px;
+    }
+  }
+
+  &__month-toggle > span,
+  &__months > button > span {
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  &__month-editor {
-    display: flex;
-    gap: 8px;
+  &__months {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
 
-    select {
-      flex: 1;
-      min-width: 0;
+    > button {
+      [data-frontend="mobile"] &,
+      [data-frontend="browser-mobile"] & {
+        min-height: 44px;
+      }
     }
+  }
 
-    input {
-      width: 88px;
-      min-width: 0;
-    }
+  &__months > button:focus-visible,
+  &__calendar button:focus-visible {
+    outline: 2px solid var(--b3-theme-primary);
+    outline-offset: -2px;
   }
 
   &__calendar {
@@ -165,11 +188,6 @@
     button {
       width: 100%;
       min-height: 32px;
-
-      &:focus-visible {
-        outline: 2px solid var(--b3-theme-primary);
-        outline-offset: -2px;
-      }
 
       [data-frontend="mobile"] &,
       [data-frontend="browser-mobile"] & {

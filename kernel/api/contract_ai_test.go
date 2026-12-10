@@ -9,13 +9,13 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"github.com/88250/gulu"
 	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
 	"time"
 
+	"github.com/88250/gulu"
 	"github.com/gin-gonic/gin"
 	"github.com/siyuan-note/siyuan/kernel/agent"
 	"github.com/siyuan-note/siyuan/kernel/apicontract"
@@ -60,9 +60,146 @@ func TestAPIContractAIProviderAdmissionBeforeBody(t *testing.T) {
 	}
 }
 
+type aiObservedBody struct {
+	*strings.Reader
+	read bool
+}
+
+func (body *aiObservedBody) Read(data []byte) (int, error) {
+	body.read = true
+	return body.Reader.Read(data)
+}
+
+func (body *aiObservedBody) Close() error { return nil }
+
+func TestAPIContractAIProviderCandidatePermitsDecode(t *testing.T) {
+	for _, builtin := range []bool{false, true} {
+		t.Run(fmt.Sprint(builtin), func(t *testing.T) {
+			aiContractConfiguration(t)
+			region := util.CurrentCloudRegion
+			util.CurrentCloudRegion = 0
+			t.Cleanup(func() { util.CurrentCloudRegion = region })
+			model.Conf.AI.Load().Providers = nil
+			if builtin {
+				model.Conf.SetUser(&conf.User{UserId: "candidate-test-owner", UserToken: "test-session"})
+			} else {
+				model.Conf.AI.Load().Providers = []*conf.Provider{{
+					ID: "user-provider", Enabled: true, Models: []*conf.Model{{ID: "user-model", Name: "configured", Enabled: true}},
+				}}
+			}
+			engine := gin.New()
+			engine.POST("/api/ai/editor/chat", aiEditorChat)
+			engine.POST("/api/ai/agent/chat", agentChat)
+			for _, path := range []string{"/api/ai/editor/chat", "/api/ai/agent/chat"} {
+				request := httptest.NewRequest(http.MethodPost, path, nil)
+				body := &aiObservedBody{Reader: strings.NewReader(`{"incomplete"`)}
+				request.Body = body
+				recorder := httptest.NewRecorder()
+				engine.ServeHTTP(recorder, request)
+				if !body.read || !strings.Contains(recorder.Body.String(), `"code":-1`) {
+					t.Fatalf("provider candidate did not reach decoding: %s %d %s", path, recorder.Code, recorder.Body.String())
+				}
+			}
+		})
+	}
+}
+
 func TestAPIContractAIScalarCompatibility(t *testing.T) {
-	compareSyncDecode(t, apicontract.AIChatGPT, "msg", true, true, []string{`{}`, `null`, `[]`, ``, `{"msg":null}`, `{"msg":1}`, `{"msg":"  "}`, `{"msg":" hello "}`, `{"msg":"x","unused":1e400}`}, func(r apicontract.AIMessageRequest) string { return r.Msg })
+	compareSyncDecode(t, apicontract.AIChat, "msg", true, true, []string{`{}`, `null`, `[]`, ``, `{"msg":null}`, `{"msg":1}`, `{"msg":"  "}`, `{"msg":" hello "}`, `{"msg":"x","unused":1e400}`}, func(r apicontract.AIMessageRequest) string { return r.Msg })
 	compareSyncDecode(t, apicontract.AIRemoveEditorAction, "id", true, true, []string{`{}`, `{"id":null}`, `{"id":true}`, `{"id":"  "}`, `{"id":" id "}`}, func(r apicontract.AIEditorActionIDRequest) string { return r.ID })
+}
+
+func TestAPIContractAIChatBuiltinSelection(t *testing.T) {
+	want := apicontract.AIBuiltinSelection{
+		ModelID: model.BuiltinAIModelID, BuiltinRequestKey: "request-key",
+	}
+	selection := fmt.Sprintf(`"modelId":%q,"builtinRequestKey":"request-key"`, want.ModelID)
+	chat, err := apicontract.AIChat.Decode(strings.NewReader(`{"msg":" hello ",` + selection + `}`))
+	if err != nil || chat.AIBuiltinSelection != want || chat.Msg != "hello" {
+		t.Errorf("chat decoded the built-in selection as %+v (%v)", chat, err)
+	}
+	action, err := apicontract.AIChatWithAction.Decode(strings.NewReader(`{"ids":[],"action":"summarize","background":true,` + selection + `}`))
+	if err != nil || action.AIBuiltinSelection != want || !action.Background {
+		t.Errorf("chatWithAction decoded the built-in selection as %+v (%v)", action, err)
+	}
+}
+
+func TestAPIContractAIChatBuiltinBackgroundAction(t *testing.T) {
+	aiContractConfiguration(t)
+	region := util.CurrentCloudRegion
+	util.CurrentCloudRegion = 0
+	t.Cleanup(func() { util.CurrentCloudRegion = region })
+	c, _ := gin.CreateTestContext(httptest.NewRecorder())
+	c.Request = httptest.NewRequest("POST", "/api/ai/chatWithAction", nil)
+	selection := apicontract.AIBuiltinSelection{ModelID: model.BuiltinAIModelID, BuiltinRequestKey: ""}
+	foreground := apicontract.AIActionRequest{AIBuiltinSelection: selection, Action: "Summarize"}
+	background := foreground
+	background.Background = true
+	if result := aiChatWithActionContract(c, background); result.Code() == 0 || result.Message() != "FORBIDDEN" {
+		t.Fatalf("background action bypassed its approval: %d %q", result.Code(), result.Message())
+	}
+
+	model.Conf.SetUser(nil)
+	background.Action = "Clear context"
+	if result := aiChatWithActionContract(c, background); result.Code() != 0 {
+		t.Fatal("clearing action context required a cloud session")
+	}
+	if result := aiChatContract(c, apicontract.AIMessageRequest{AIBuiltinSelection: selection, Msg: "Clear context"}); result.Code() != 0 {
+		t.Fatal("clearing chat context required a cloud session")
+	}
+}
+
+func TestAPIContractAITestModelBuiltinAdmission(t *testing.T) {
+	aiContractConfiguration(t)
+	region, readOnly := util.CurrentCloudRegion, util.ReadOnly
+	util.CurrentCloudRegion, util.ReadOnly = 0, false
+	util.SetAIModelPolicy("full")
+	t.Cleanup(func() {
+		util.CurrentCloudRegion, util.ReadOnly = region, readOnly
+		util.SetAIModelPolicy("full")
+	})
+	engine := gin.New()
+	engine.POST("/api/ai/testModel", testModel)
+	decode, err := apicontract.AITestModel.Decode(strings.NewReader(fmt.Sprintf(
+		`{"model":" deepseek-flash ","modelId":%q,"builtinRequestKey":"key"}`, model.BuiltinAIModelID)))
+	if err != nil || decode.Model != model.BuiltinAIModel || decode.ModelID != model.BuiltinAIModelID ||
+		decode.BuiltinRequestKey != "key" {
+		t.Fatalf("managed model test did not retain its explicit selection: %+v (%v)", decode, err)
+	}
+	legacy, err := apicontract.AITestModel.Decode(strings.NewReader(
+		`{"model":"  custom  ","provider":"custom","modelId":null,"snapshotId":[],"builtinRequestKey":{}}`))
+	if err != nil || legacy.Model != "custom" || legacy.Provider != "custom" || legacy.ModelID != "" {
+		t.Fatalf("legacy model test compatibility changed: %+v (%v)", legacy, err)
+	}
+	const key = "managed-smoke-test"
+	for _, policy := range []string{"full", "deepseek"} {
+		t.Run(policy, func(t *testing.T) {
+			util.SetAIModelPolicy(policy)
+			for _, sample := range []struct {
+				body, reason string
+				code         int
+			}{
+				{fmt.Sprintf(`{"model":"deepseek-flash","modelId":%q}`, model.BuiltinAIModelID), "FORBIDDEN", 0},
+				{fmt.Sprintf(`{"model":"deepseek-flash","modelId":%q,"builtinRequestKey":%q}`, model.BuiltinAIModelID, key), "AUTH_REQUIRED", 0},
+				{fmt.Sprintf(`{"model":"deepseek-flash","modelId":%q,"provider":"custom","builtinRequestKey":%q}`,
+					model.BuiltinAIModelID, key), "INVALID_REQUEST", 0},
+				{`{"model":"deepseek-flash","provider":"missing-provider","snapshotId":"ignored","builtinRequestKey":"ignored"}`, "", -1},
+			} {
+				request := httptest.NewRequest("POST", "/api/ai/testModel", strings.NewReader(sample.body))
+				request.Header.Set("X-SiYuan-App-ID", "model-test-app")
+				recorder := httptest.NewRecorder()
+				engine.ServeHTTP(recorder, request)
+				var result struct {
+					Code int                          `json:"code"`
+					Data *apicontract.AIModelTestData `json:"data"`
+				}
+				if err := json.Unmarshal(recorder.Body.Bytes(), &result); err != nil || result.Code != sample.code ||
+					(sample.reason != "" && (result.Data == nil || result.Data.Matched || result.Data.Msg == nil || *result.Data.Msg != sample.reason)) {
+					t.Fatalf("unexpected model test result for %s: %s (%v)", sample.body, recorder.Body, err)
+				}
+			}
+		})
+	}
 }
 
 func TestAPIContractAIStructErrors(t *testing.T) {

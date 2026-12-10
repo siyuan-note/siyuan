@@ -29,6 +29,8 @@ import {isEncryptedBox, parseUriInfo} from "../util/pathName";
 import {Custom} from "./dock/Custom";
 import {newCardModel} from "../card/newCardTab";
 /// #if !MOBILE
+import {newFlashcardManagementModel} from "../card/flashcardV2ManagementTab";
+import {newFlashcardStatisticsModel} from "../card/flashcardV2StatisticsTab";
 import {newDatabaseRowModel} from "../editor/databaseRow";
 import {showDatabaseRowPreview} from "../protyle/render/av/openDatabaseRow";
 /// #endif
@@ -425,8 +427,9 @@ const ensureAgentChatDock = (layout: Pick<Config.IUiLayout, "left" | "right" | "
                     const item = sub[itemIndex];
                     if (item?.type === "agentChat") {
                         const targetSections = layout[key]?.data;
-                        if (targetSections?.[sectionIndex]) {
-                            targetSections[sectionIndex].splice(itemIndex, 0, {...item});
+                        if (targetSections) {
+                            const targetSection = targetSections[sectionIndex] ??= [];
+                            targetSection.splice(itemIndex, 0, {...item});
                         }
                         return;
                     }
@@ -1006,6 +1009,10 @@ export const newModelByInitData = (app: App, tab: Tab, json: any, afterInitProty
                 data: json.customModelData
             });
         /// #if !MOBILE
+        } else if (json.customModelType === "siyuan-card-management") {
+            model = newFlashcardManagementModel(app, tab, json.customModelData);
+        } else if (json.customModelType === "siyuan-card-statistics") {
+            model = newFlashcardStatisticsModel(app, tab, json.customModelData);
         } else if (json.customModelType === "siyuan-database-row") {
             model = newDatabaseRowModel({
                 app,

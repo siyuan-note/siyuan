@@ -209,6 +209,22 @@ body.body--harmony {
   }
 }
 
+// 轮廓向下收窄时，页签和操作按钮利用顶栏已有的额外高度。
+:root[data-android-tablet-cutout-profile] .body--toolbar-hide [data-android-tablet-top-row] > .layout-tab-bar {
+  align-items: flex-end;
+
+  > .item {
+    margin-bottom: 2px;
+  }
+
+  &--readonly {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: stretch;
+  }
+}
+
 :root[data-harmony-window-controls] .body--harmony {
   --b3-window-controls-height: var(--harmony-window-controls-bottom);
 

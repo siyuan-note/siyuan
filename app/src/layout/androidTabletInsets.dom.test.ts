@@ -29,7 +29,7 @@ const exerciseLayout = async (scripts: string[], css: string, theme: string) => 
             <ul class="fn__flex layout-tab-bar">${Array.from({length: 7}, (_, index) =>
         `<li data-type="tab-header" class="item">Document ${index + 1}</li>`).join("")}</ul>
             <ul class="fn__flex-1 layout-tab-bar layout-tab-bar--readonly">
-                <li class="item item--readonly"><button id="newTab">+</button><span class="fn__flex-1"></span></li>
+                <li class="item item--readonly"><span id="newTab" class="block__icon block__icon--show">+</span><span class="fn__flex-1"></span></li>
             </ul>
         </div>
         <div class="layout-tab-container fn__flex-1"></div>
@@ -149,14 +149,26 @@ const exerciseLayout = async (scripts: string[], css: string, theme: string) => 
     tabStrip.prepend(movedTab);
 
     const available = {left: 0, right: width};
-    const rectangular = insets.getAndroidTabletTabBounds(available, available);
+    const rectangular = insets.getAndroidTabletTabBounds(available, available, 71);
+    toolbar.insertAdjacentHTML("beforeend",
+        "<button id=\"edgeAction\" data-topbar-entry=\"edge-action\" style=\"align-self: stretch\">Edge</button>");
+    const edge = element("edgeAction").getBoundingClientRect();
+    check.equal(edge.top, toolbar.getBoundingClientRect().top);
+    check.ok(edge.left > gapRight, "full-height controls far from the cutout can keep their position");
     publish(Object.assign([...cutout], {cutoutProfile: [
         [0, gapLeft * 2, gapRight * 2],
-        [4, (gapLeft + 12) * 2, (gapRight - 12) * 2],
+        [18, (gapLeft + 12) * 2, (gapRight - 12) * 2],
     ]}));
-    const outlined = insets.getAndroidTabletTabBounds(available, available);
-    check.ok(outlined.right - outlined.left >= rectangular.right - rectangular.left + 12,
-        "tabs recover the space outside the cutout outline at their height");
+    const outlined = insets.getAndroidTabletTabBounds(available, available, 71);
+    const tab = tabStrip.firstElementChild.getBoundingClientRect();
+    const action = element("newTab").getBoundingClientRect();
+    check.equal(outlined.gap.right - outlined.gap.left, rectangular.gap.right - rectangular.gap.left - 24,
+        `distant full-height controls allow a narrower gap at tab height ${tab.top}`);
+    for (const box of [tab, action]) {
+        check.ok(box.top >= 10 && box.bottom <= row.getBoundingClientRect().bottom,
+            "tabs and actions use the extra height without losing any of the hit target");
+    }
+    element("edgeAction").remove();
     publish(cutout);
 
     row.style.cssText = `box-sizing: border-box; width: 100px; margin-left: ${gapLeft - 35}px`;

@@ -42,11 +42,15 @@ export const initAndroidTabletInsets = (updateLayout: () => void) => {
             return;
         }
         const toolbarTop = toolbar.getBoundingClientRect().top;
+        const left = Math.floor(cutoutLeft * scale) - cutoutClearance;
+        const right = Math.ceil(cutoutRight * scale) + cutoutClearance;
+        const toolbarTargets = [...toolbar.querySelectorAll(":scope > .toolbar__item, :scope > [data-topbar-entry]")]
+            .map(item => item.getBoundingClientRect()).filter(box => box.right > left && box.left < right);
         const fused = document.body.classList.contains("body--toolbar-hide");
-        const targets = [
-            ...toolbar.querySelectorAll(":scope > .toolbar__item, :scope > [data-topbar-entry]"),
-            ...(fused ? document.querySelectorAll(".layout-tab-bar > .item[data-type=tab-header], .layout-tab-bar--readonly .block__icon") : []),
-        ].map(item => item.getBoundingClientRect()).filter(box => box.width > 0 && box.height > 0 &&
+        const tabTargets = fused ? [...document.querySelectorAll(
+            ".layout-tab-bar > .item[data-type=tab-header], .layout-tab-bar--readonly .block__icon"
+        )].map(item => item.getBoundingClientRect()) : [];
+        const targets = [...toolbarTargets, ...tabTargets].filter(box => box.width > 0 && box.height > 0 &&
             box.top >= toolbarTop && box.top < toolbarTop + cutoutHeight * scale);
         const top = targets.length ? Math.min(...targets.map(box => box.top - toolbarTop)) : 0;
         const sample = values.cutoutProfile?.filter(([y]) => y * scale <= Math.max(0, top - 1)).at(-1);
@@ -79,6 +83,8 @@ export const initAndroidTabletInsets = (updateLayout: () => void) => {
         const hasCutout = cutoutHeight > 0 && cutoutLeft < cutoutRight && cutoutRight < width;
         root.style.setProperty("--android-tablet-cutout-height", `${hasCutout ? Math.ceil(cutoutHeight * scale) : 0}px`);
         root.toggleAttribute("data-android-tablet-cutout", hasCutout);
+        root.toggleAttribute("data-android-tablet-cutout-profile", hasCutout && !!values.cutoutProfile?.some(([, left, right]) =>
+            left > cutoutLeft || right < cutoutRight));
         if (!hasCutout) {
             root.removeAttribute("data-android-tablet-toolbar-fallback");
             root.removeAttribute("data-android-tablet-tabs-fallback");

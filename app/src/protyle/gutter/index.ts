@@ -1449,6 +1449,13 @@ export class Gutter {
             const ids = selectsElement.filter((item) => item.getAttribute("data-type") !== "NodeThematicBreak")
                 .map((item) => item.getAttribute("data-node-id"));
             window.siyuan.menus.menu.append(new MenuItem({
+                id: "flashcardManageSelectedBlocks",
+                label: window.siyuan.languages.flashcardManageSelectedBlocks,
+                icon: "iconList",
+                click: () => openFlashcardV2ManagementByBlocks(ids, window.siyuan.languages.flashcardManageSelectedBlocks),
+            }).element);
+            window.siyuan.menus.menu.append(new MenuItem(flashcardCreationMenu(ids)).element);
+            window.siyuan.menus.menu.append(new MenuItem({
                 id: "removeCard",
                 label: window.siyuan.languages.removeCard,
                 icon: "iconTrashcan",
@@ -1456,13 +1463,6 @@ export class Gutter {
                     confirmFlashcardV2RemovalByBlocks(ids);
                 }
             }).element);
-            window.siyuan.menus.menu.append(new MenuItem({
-                id: "flashcardManageSelectedBlocks",
-                label: window.siyuan.languages.flashcardManageSelectedBlocks,
-                icon: "iconList",
-                click: () => openFlashcardV2ManagementByBlocks(ids, window.siyuan.languages.flashcardManageSelectedBlocks),
-            }).element);
-            window.siyuan.menus.menu.append(new MenuItem(flashcardCreationMenu(ids)).element);
         }
 
         if (protyle) {
@@ -2940,14 +2940,6 @@ export class Gutter {
             }).element);
         }
         if (type !== "NodeThematicBreak" && !window.siyuan.config.readonly && !isEncryptedBox(protyle.notebookId)) {
-            window.siyuan.menus.menu.append(new MenuItem({
-                id: "removeCard",
-                icon: "iconTrashcan",
-                label: window.siyuan.languages.removeCard,
-                click() {
-                    confirmFlashcardV2RemovalByBlocks([id]);
-                }
-            }).element);
             window.siyuan.menus.menu.append(new MenuItem(flashcardCreationMenu([id])).element);
             window.siyuan.menus.menu.append(new MenuItem({
                 id: "flashcardReviewSubtree",
@@ -2960,6 +2952,14 @@ export class Gutter {
                 icon: "iconList",
                 label: window.siyuan.languages.flashcardManageSubtree,
                 click: () => openFlashcardV2BlockScope(protyle.app, id, type, "manage"),
+            }).element);
+            window.siyuan.menus.menu.append(new MenuItem({
+                id: "removeCard",
+                icon: "iconTrashcan",
+                label: window.siyuan.languages.removeCard,
+                click() {
+                    confirmFlashcardV2RemovalByBlocks([id]);
+                }
             }).element);
             window.siyuan.menus.menu.append(new MenuItem({id: "separator_5", type: "separator"}).element);
         }

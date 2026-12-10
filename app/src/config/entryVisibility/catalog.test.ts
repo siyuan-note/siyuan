@@ -1591,17 +1591,19 @@ test("workspace and document flashcard menus give global and scoped actions sepa
     for (const parent of ["docTree.document.riffCard", "document.title.riffCard"]) {
         assert.deepEqual(getEntryCatalogChildren(parent).map(item => item.key), [
             "spaceRepetition", "manage", "flashcardReviewDocumentTree",
-            "flashcardStatisticsDocumentTree", "flashcardScopeSettings", "removeCard", "addToDeck",
+            "flashcardStatisticsDocumentTree", "flashcardScopeSettings", "addToDeck", "removeCard",
         ]);
     }
     assert.deepEqual(getEntryCatalogChildren("docTree.notebook.riffCard").map(item => item.key),
         ["spaceRepetition", "flashcardSessionMode", "manage", "statistics", "flashcardScopeSettings"]);
 });
 
-test("single block menu opens subtree review and management in declaration order", () => {
+test("block menus place removal after the other flashcard actions", () => {
     const entries = getEntryCatalogChildren("gutter.single").map(item => item.key);
     const source = entries.indexOf("addToDeck");
     assert.ok(source >= 0);
-    assert.deepEqual(entries.slice(source + 1, source + 3), ["flashcardReviewSubtree", "flashcardManageSubtree"]);
+    assert.deepEqual(entries.slice(source + 1, source + 4), ["flashcardReviewSubtree", "flashcardManageSubtree", "removeCard"]);
+    assert.deepEqual(getEntryCatalogChildren("gutter.multi").map(item => item.key).slice(-3),
+        ["flashcardManageSelectedBlocks", "addToDeck", "removeCard"]);
     assert.equal(getEntryCatalogNode("gutter.multi.flashcardReviewSubtree"), undefined);
 });

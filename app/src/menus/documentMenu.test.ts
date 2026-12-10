@@ -269,6 +269,7 @@ for (const mobile of [false, true]) {
         const {open, items, flashcards} = setup(mobile);
         open();
         const cardItems = items.find(item => item.id === "riffCard").submenu as IMenu[];
+        assert.deepEqual(Array.from(cardItems.slice(-2), item => item.id), ["addToDeck", "removeCard"]);
         cardItems.find(item => item.id === "spaceRepetition").click(null, null);
         cardItems.find(item => item.id === "manage").click(null, null);
         const reviewTree = cardItems.find(item => item.id === "flashcardReviewDocumentTree");
@@ -289,6 +290,7 @@ for (const mobile of [false, true]) {
         f.exports.initDocTreeMenu({} as never, {items: [menuTarget("doc"), menuTarget("peer")],
             elements: () => f.options.elements as NodeListOf<HTMLElement>, target: f.options.target});
         const items = f.items.find(item => item.id === "riffCard").submenu as IMenu[];
+        assert.deepEqual(Array.from(items, item => item.id), ["addToDeck", "removeCard"]);
         items.find(item => item.id === "removeCard").click(null, null);
         assert.equal(JSON.stringify(f.flashcards), JSON.stringify([["remove", ["doc", "peer"]]]));
     });

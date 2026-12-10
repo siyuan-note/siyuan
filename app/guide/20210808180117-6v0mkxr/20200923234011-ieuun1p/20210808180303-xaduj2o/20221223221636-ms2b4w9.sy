@@ -3170,7 +3170,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to confirm removal from the selected documents. Select child documents separately to include their cards. The confirmation shows how many cards will be removed and how many will be skipped due to unresolved conflicts."
+					"Data": " to confirm removal from the selected documents. By default, this action is last in the flashcard submenu and in the flashcard section of the block icon menu. Select child documents separately to include their cards. The confirmation shows how many cards will be removed and how many will be skipped due to unresolved conflicts."
 				}
 			]
 		},

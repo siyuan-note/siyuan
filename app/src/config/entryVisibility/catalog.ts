@@ -171,8 +171,8 @@ const docTreeCommon = (multi = false) => [
         node("spaceRepetition", lang("flashcardReviewDocument")),
         node("manage", lang("flashcardManageDocument")),
         ...(!multi ? flashcardDocumentScopeEntries() : []),
-        node("removeCard", lang("removeCard")),
         flashcardCreationEntry(),
+        node("removeCard", lang("removeCard")),
     ]),
     node("openBy", lang("openBy"), true, openChildren()),
     node("export", lang("export"), true, multi ? [
@@ -386,9 +386,9 @@ const gutterMultiple = () => [
     gutterWidth(),
     gutterHeight(),
     separator("separator_quickMakeCard"),
-    node("removeCard", lang("removeCard"), false),
     node("flashcardManageSelectedBlocks", lang("flashcardManageSelectedBlocks"), false),
     flashcardCreationEntry(false),
+    node("removeCard", lang("removeCard"), false),
 ];
 
 const gutterSingle = () => [
@@ -525,10 +525,10 @@ const gutterSingle = () => [
     gutterHeight(),
     separator("separator_4"),
     node("wechatReminder", lang("wechatReminder"), false),
-    node("removeCard", lang("removeCard"), false),
     flashcardCreationEntry(false),
     node("flashcardReviewSubtree", lang("flashcardReviewSubtree"), false),
     node("flashcardManageSubtree", lang("flashcardManageSubtree"), false),
+    node("removeCard", lang("removeCard"), false),
     separator("separator_5"),
     node("updateAndCreatedAt", () => `${window.siyuan.languages.modifiedAt} / ${window.siyuan.languages.createdAt}`, false),
 ];
@@ -918,8 +918,8 @@ export const entryCatalog: IEntryCatalogSection[] = [
                 node("spaceRepetition", lang("flashcardReviewDocument"), false),
                 node("manage", lang("flashcardManageDocument"), false),
                 ...flashcardDocumentScopeEntries(),
-                node("removeCard", lang("removeCard"), false),
                 flashcardCreationEntry(false),
+                node("removeCard", lang("removeCard"), false),
             ]),
             node("search", lang("search")),
             node("transferBlockRef", lang("transferBlockRef")),

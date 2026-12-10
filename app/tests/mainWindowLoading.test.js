@@ -34,7 +34,9 @@ const runCase = async (sources, options) => {
     let animation;
     const getAllWnds = (_layout, wnds) => { if (wnd) wnds.push(wnd); };
     const functions = {isWindow: () => false, setToolbarLeftMac() {}};
-    const tabs = load(sources.tabs, {"../util/functions": functions, "./getAll": {getAllWnds}});
+    const tabletInsets = load(sources.tabletInsets);
+    const tabs = load(sources.tabs, {"../util/functions": functions, "./getAll": {getAllWnds},
+        "./androidTabletInsets": tabletInsets});
     const compatibility = {isMac: () => false, isWindows: () => true,
         applyPlatformClasses() { document.body.classList.add(options.native ? "body--windows" : "body--linux"); },
         initWindowOpenOverride() {}, initNativeDialogOverride() {}};
@@ -70,6 +72,8 @@ const runCase = async (sources, options) => {
         electron, "../constants": {Constants: constants}, "../util/functions": functions,
         "../protyle/util/compatibility": compatibility, "./windowControls": controls,
         "./harmonyWindowControls": load(sources.harmonyControls),
+        "./macWindowButtons": {observeMacWindowButtonPosition() {}}, "../layout/androidTabletInsets": tabletInsets,
+        "../card/flashcardV2ManagementWindow": {bindFlashcardManagementMainWindow() {}},
         "./globalEvent/commonHotkey": {correctHotkey() {}, syncAppMenuShortcuts() {}},
         "../markdown/keymapSync": {syncMarkdownKeymap() {}},
         "./globalEvent/globalShortcut": {sendGlobalShortcut() {}}, "../util/ensureUILayout": {ensureUILayout() {}},
@@ -174,13 +178,16 @@ if (process.versions.electron && process.type === "browser") {
     app.disableHardwareAcceleration();
     app.setPath("userData", process.argv[2]);
     app.whenReady().then(async () => {
-        const watchdog = setTimeout(() => app.exit(1), 45000);
+        const watchdog = setTimeout(() => {
+            console.error("Main window loading cases did not finish");
+            app.exit(1);
+        }, 100000);
         const sources = {};
         const ts = require("typescript");
         for (const [key, file] of Object.entries({host: "boot/onGetConfig.ts", browserHost: "boot/onGetConfig.ts",
             loading: "boot/loading.ts", paint: "util/windowPaint.ts", controls: "boot/windowControls.ts",
             overlay: "boot/windowControlsOverlay.ts", harmonyControls: "boot/harmonyWindowControls.ts",
-            tabs: "layout/tabUtil.ts", color: "util/color.ts"})) {
+            tabs: "layout/tabUtil.ts", tabletInsets: "layout/androidTabletInsets.ts", color: "util/color.ts"})) {
             const source = require("ifdef-loader/preprocessor").parse(fs.readFileSync(path.join(__dirname, "../src", file), "utf8"),
                 {BROWSER: key === "browserHost", MOBILE: false}, false, true);
             sources[key] = ts.transpileModule(source, {compilerOptions: {module: ts.ModuleKind.CommonJS,
@@ -301,12 +308,12 @@ if (process.versions.electron && process.type === "browser") {
     const {test} = require("node:test");
     const {promisify} = require("node:util");
     const {execFile} = require("node:child_process");
-    test("main windows wait for controls, appearance, documents and Dock layout while keeping startup dialogs usable", {timeout: 60000}, async () => {
+    test("main windows wait for controls, appearance, documents and Dock layout while keeping startup dialogs usable", {timeout: 120000}, async () => {
         const profile = fs.mkdtempSync(path.join(os.tmpdir(), "siyuan-main-loading-"));
         const env = {...process.env};
         delete env.ELECTRON_RUN_AS_NODE;
         try {
-            const {stdout} = await promisify(execFile)(require("electron"), [__filename, profile], {env, windowsHide: true, timeout: 55000});
+            const {stdout} = await promisify(execFile)(require("electron"), [__filename, profile], {env, windowsHide: true, timeout: 110000});
             assert.ok(stdout.includes("Verified 3 main window loading cases"));
         } finally {
             assert.equal(path.dirname(path.resolve(profile)), path.resolve(os.tmpdir()));

@@ -1,4 +1,4 @@
-param([string]$WindowHandle, [string]$Points, [string]$AssemblyPath, [switch]$Prepare)
+param([string]$WindowHandle, [string]$Points, [string]$AssemblyPath, [switch]$Prepare, [switch]$Worker)
 
 $ErrorActionPreference = "Stop"
 
@@ -38,8 +38,23 @@ public static class SettingsHitTest {
 
 Add-Type -Path $AssemblyPath
 
-$results = @()
-foreach ($point in ($Points | ConvertFrom-Json)) {
-    $results += [SettingsHitTest]::HitTest([long]$WindowHandle, [double]$point.x, [double]$point.y)
+function Get-WindowHits([long]$Handle, $HitPoints) {
+    foreach ($point in $HitPoints) {
+        [SettingsHitTest]::HitTest($Handle, [double]$point.x, [double]$point.y)
+    }
 }
-ConvertTo-Json -InputObject $results -Compress
+
+if ($Worker) {
+    while ($null -ne ($line = [Console]::ReadLine())) {
+        try {
+            $request = ConvertFrom-Json -InputObject $line
+            $response = @{hits = @(Get-WindowHits -Handle $request.handle -HitPoints $request.points)}
+        } catch {
+            $response = @{error = $_.Exception.Message}
+        }
+        [Console]::WriteLine((ConvertTo-Json -InputObject $response -Compress))
+    }
+} else {
+    $results = @(Get-WindowHits -Handle $WindowHandle -HitPoints ($Points | ConvertFrom-Json))
+    ConvertTo-Json -InputObject $results -Compress
+}

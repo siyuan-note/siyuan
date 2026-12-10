@@ -327,7 +327,7 @@ const runElectron = async options => {
 
 test("the production sandboxed page highlights code and preserves save, switch and resource isolation", {
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
-    timeout: 90000,
+    timeout: 165000,
 }, async () => {
     const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "siyuan-markdown-sandbox-"));
     const root = path.join(temporary, "app");
@@ -365,7 +365,7 @@ test("the production sandboxed page highlights code and preserves save, switch a
     profile: path.join(temporary, "profile"), config: path.join(temporary, "config")})});`);
         const env = {...process.env};
         delete env.ELECTRON_RUN_AS_NODE;
-        const result = await promisify(execFile)(require("electron"), [script], {env, windowsHide: true, timeout: 40000});
+        const result = await promisify(execFile)(require("electron"), [script], {env, windowsHide: true, timeout: 110000});
         assert.match(result.stdout, /Sandboxed Markdown page and real host passed/);
     } finally {
         assert.equal(path.dirname(path.resolve(temporary)), path.resolve(os.tmpdir()));

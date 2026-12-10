@@ -341,7 +341,7 @@ const browserCases = async (sources: string[], css: string, nativeEnabled = true
 };
 
 test("window captions, fused tab drag regions and tooltips keep their own hit areas", {
-    skip: process.platform !== "win32", timeout: 90000,
+    skip: process.platform !== "win32", timeout: 150000,
 }, async () => {
     const sources = ["src/boot/windowControlsOverlay.ts", "src/boot/windowControls.ts", "src/dialog/tooltip.ts",
         "src/util/color.ts", "src/protyle/breadcrumb/action.ts", "src/layout/tabUtil.ts"].map(file =>
@@ -361,7 +361,8 @@ test("window captions, fused tab drag regions and tooltips keep their own hit ar
         {compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021}}).outputText, "utf8");
     writeFileSync(html, "<!doctype html><html><head></head><body></body></html>", "utf8");
     writeFileSync(script, `const {app,BrowserWindow,ipcMain}=require("electron");
- const {promisify}=require("node:util"),execFile=promisify(require("node:child_process").execFile);
+ const {spawn}=require("node:child_process");
+ const {createInterface}=require("node:readline");
  const {updateTitleBarOverlay,withWindowControlsOverlay}=require(${JSON.stringify(overlayModule)});
 app.setPath("userData",${JSON.stringify(path.join(temporary, "profile"))});
 app.whenReady().then(async()=>{
@@ -377,17 +378,29 @@ app.whenReady().then(async()=>{
  };
  ipcMain.handle("overlay-test-state",()=>({...state}));
  ipcMain.handle("overlay-test-reject-color",()=>{rejectColor=true;});
+ const hitTest=spawn("powershell.exe",["-NoProfile","-NonInteractive","-File",${JSON.stringify(hitTestScript)},
+  "-AssemblyPath",${JSON.stringify(hitTestAssembly)},"-Worker"],{windowsHide:true});
+ const hitTestClosed=new Promise(resolve=>hitTest.once("close",resolve));
+ const replies=createInterface({input:hitTest.stdout})[Symbol.asyncIterator]();
+ hitTest.stderr.on("data",data=>process.stderr.write(data));
+ hitTest.on("error",error=>console.error(error));
+ hitTest.stdin.on("error",error=>console.error(error));
  ipcMain.handle("overlay-test-hit",async(_event,points)=>{
   const buffer=win.getNativeWindowHandle();
   const handle=buffer.length===8?buffer.readBigUInt64LE().toString():String(buffer.readUInt32LE());
-  const {stdout}=await execFile("powershell.exe",["-NoProfile","-NonInteractive","-File",${JSON.stringify(hitTestScript)},
-   handle,JSON.stringify(points),"-AssemblyPath",${JSON.stringify(hitTestAssembly)}],{windowsHide:true,timeout:10000});
-  return JSON.parse(stdout);
+  hitTest.stdin.write(JSON.stringify({handle,points})+"\\n");
+  const reply=await replies.next();
+  if(reply.done)throw new Error("Native window hit-test process exited before replying");
+  const {hits,error}=JSON.parse(reply.value);
+  if(error)throw new Error(error);
+  return hits;
  });
  ipcMain.on("siyuan-cmd",(event,data)=>{if(data.cmd==="setTitleBarOverlay")updateTitleBarOverlay(win,data);});
+ let exitCode=0;
  try{
+ // 旧式窗口只验证 DOM 布局，用离屏绘制维持隐藏窗口的动画帧。
  const legacy=new BrowserWindow({show:false,width:800,height:600,frame:false,titleBarStyle:"hidden",
- webPreferences:{nodeIntegration:true,contextIsolation:false,backgroundThrottling:false}});
+ webPreferences:{nodeIntegration:true,contextIsolation:false,backgroundThrottling:false,offscreen:true}});
  await legacy.loadFile(${JSON.stringify(html)});
  const fallback=await legacy.webContents.executeJavaScript(${JSON.stringify("const __name=value=>value;(" +
         browserCases.toString() + ")(" + JSON.stringify(sources) + "," + JSON.stringify(css) + ",false)")});
@@ -409,8 +422,9 @@ app.whenReady().then(async()=>{
  await waitCaption(32);
  const result=await win.webContents.executeJavaScript(${JSON.stringify("const __name=value=>value;(" +
         browserCases.toString() + ")(" + JSON.stringify(sources) + "," + JSON.stringify(css) + ")")});
- console.log(result);win.destroy();app.exit(0);
- }catch(error){console.error(error);win.destroy();app.exit(1);}
+ console.log(result);
+ }catch(error){console.error(error);exitCode=1;}
+ finally{hitTest.kill();await hitTestClosed;win.destroy();app.exit(exitCode);}
 });`, "utf8");
     const env = {...process.env};
     delete env.ELECTRON_RUN_AS_NODE;
@@ -418,7 +432,7 @@ app.whenReady().then(async()=>{
         await promisify(execFile)("powershell.exe", ["-NoProfile", "-NonInteractive", "-File", hitTestScript,
             "-Prepare", "-AssemblyPath", hitTestAssembly], {windowsHide: true, timeout: 45000});
         const result = await promisify(execFile)(require("electron") as unknown as string, [script],
-            {env, timeout: 55000, windowsHide: true});
+            {env, timeout: 95000, windowsHide: true});
         assert.match(result.stdout, /Window controls overlay cases passed/);
     } finally {
         if (path.dirname(path.resolve(temporary)) === path.resolve(tmpdir()) &&

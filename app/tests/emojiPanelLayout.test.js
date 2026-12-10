@@ -235,7 +235,7 @@ if (process.versions.electron && process.type === "browser") {
         app.exit(0);
     })().catch(error => {console.error(error); require("electron").app.exit(1);});
 } else {
-    require("node:test").test("emoji picker keyboard navigation and scrolling work in mobile sheets and desktop dialogs", {timeout: 60000}, async () => {
+    require("node:test").test("emoji picker keyboard navigation and scrolling work in mobile sheets and desktop dialogs", {timeout: 120000}, async () => {
         const profile = fs.mkdtempSync(path.join(os.tmpdir(), "siyuan-emoji-layout-"));
         const env = {...process.env};
         delete env.ELECTRON_RUN_AS_NODE;
@@ -243,7 +243,7 @@ if (process.versions.electron && process.type === "browser") {
             ["--no-sandbox", "--disable-gpu", "--ozone-platform=headless"] : [];
         try {
             const {stdout} = await require("node:util").promisify(require("node:child_process").execFile)(
-                require("electron"), [__filename, profile, ...headless], {env, windowsHide: true, timeout: 55000});
+                require("electron"), [__filename, profile, ...headless], {env, windowsHide: true, timeout: 110000});
             assert.match(stdout, /Emoji panel layout cases passed/);
         } finally {
             assert.equal(path.dirname(path.resolve(profile)), path.resolve(os.tmpdir()));

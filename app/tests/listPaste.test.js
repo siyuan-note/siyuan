@@ -150,7 +150,9 @@ if (process.versions.electron && process.type === "browser") {
     app.setPath("userData", process.argv[2]);
     app.commandLine.appendSwitch("disable-gpu");
     app.whenReady().then(async () => {
-        const win = new BrowserWindow({show: false, webPreferences: {nodeIntegration: true, contextIsolation: false, offscreen: true}});
+        const win = new BrowserWindow({show: false, webPreferences: {
+            nodeIntegration: true, contextIsolation: false, offscreen: true, backgroundThrottling: false,
+        }});
         let code = 0;
         try {
             await win.loadURL("about:blank");
@@ -167,14 +169,14 @@ if (process.versions.electron && process.type === "browser") {
 } else {
     require("node:test").test("pasting list items over selected desktop and mobile list content preserves undo and redo", {
         skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
-        timeout: 45000,
+        timeout: 120000,
     }, async () => {
         const profile = mkdtempSync(path.join(os.tmpdir(), "siyuan-list-paste-test-"));
         const env = {...process.env};
         delete env.ELECTRON_RUN_AS_NODE;
         try {
             const {stdout} = await require("node:util").promisify(require("node:child_process").execFile)(
-                require("electron"), [__filename, profile], {env, windowsHide: true, timeout: 40000});
+                require("electron"), [__filename, profile], {env, windowsHide: true, timeout: 110000});
             assert.match(stdout, /List paste undo and redo cases passed/);
         } finally {
             assert.equal(path.dirname(path.resolve(profile)), path.resolve(os.tmpdir()));

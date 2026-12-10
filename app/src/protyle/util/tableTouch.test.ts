@@ -1953,6 +1953,55 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
             f.dispose();
         }
         if (!mobile) {
+            const f = fixture();
+            f.editor.contentEditable = "true";
+            f.editor.dataset.readonly = "false";
+            const node = f.table.closest<HTMLElement>(".table");
+            node.style.cssText = "padding:0;margin:0";
+            const scroller = f.table.parentElement;
+            f.table.style.cssText = "width:600px;margin:0";
+            const paragraph = document.createElement("div");
+            paragraph.dataset.nodeId = "20261210120000-paragaa";
+            paragraph.textContent = "Text after the wide table";
+            f.editor.append(paragraph);
+            const viewport = scroller.getBoundingClientRect();
+            const scrollbarTop = viewport.top + scroller.clientTop + scroller.clientHeight;
+            const x = Math.round(viewport.left + 40);
+            const moveAt = (y: number) => {
+                document.elementFromPoint(x, y)?.dispatchEvent(new PointerEvent("pointermove",
+                    {bubbles: true, pointerType: "mouse", clientX: x, clientY: y}));
+                f.render();
+            };
+            check.ok(scroller.scrollWidth > scroller.clientWidth && viewport.bottom - scrollbarTop >= 4,
+                styleName + " the wide table has a native horizontal scrollbar");
+            check.ok(paragraph.getBoundingClientRect().top - viewport.bottom < 16,
+                styleName + " the following paragraph leaves too little room for the outside add bar");
+            const rowButton = f.touch("[data-type='add-row']");
+            moveAt(Math.floor(scrollbarTop) - 24);
+            const heightGrip = f.touch(".protyle-table-control__table-height");
+            check.ok(!heightGrip.classList.contains("fn__none") && heightGrip.getBoundingClientRect().bottom <= scrollbarTop,
+                styleName + " the height grip also leaves the track available");
+
+            paragraph.style.marginTop = "24px";
+            moveAt(Math.ceil(viewport.bottom) + 5);
+            check.ok(rowButton.getBoundingClientRect().top >= viewport.bottom,
+                styleName + " the add bar still floats below the scrollbar when there is room");
+            paragraph.style.removeProperty("margin-top");
+
+            moveAt(Math.ceil(viewport.bottom) - 1);
+            check.equal(rowButton.classList.contains("fn__none"), true, styleName + " the scroll track does not trigger adding a row");
+            moveAt(Math.ceil(scrollbarTop) - 1);
+            check.equal(rowButton.classList.contains("fn__none"), false, styleName + " the add bar is reachable above the scrollbar");
+            const buttonRect = rowButton.getBoundingClientRect();
+            check.ok(buttonRect.bottom <= scrollbarTop, styleName + " the add bar leaves the entire track available");
+            const hitY = buttonRect.top + buttonRect.height / 2;
+            check.equal(document.elementFromPoint(x, hitY)?.closest("button"), rowButton);
+            const count = f.table.rows.length;
+            rowButton.click();
+            check.equal(f.table.rows.length, count + 1, styleName + " the relocated button can still add a row");
+            f.dispose();
+        }
+        if (!mobile) {
             for (const selected of [false, true]) {
                 const f = fixture();
                 const lastCell = f.cell(1, 2);

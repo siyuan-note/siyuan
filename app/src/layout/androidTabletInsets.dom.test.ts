@@ -84,8 +84,23 @@ const exerciseLayout = (scripts: string[], css: string, theme: string) => {
         check.ok(right ? rect.right <= width - clearance : rect.left >= clearance, `${id} clears the rounded corner`);
     }
 
+    const radius = 55;
+    publish(Object.assign([width * 2, 110, 110, 110, 110, 0, 0, 0], {
+        corners: Array.from({length: 4}, () => [110, 110, 110]),
+    }));
+    for (const [id, right, bottom] of [["barMain", false, false], ["search", true, false],
+        ["dock", false, true], ["help", true, true]] as const) {
+        const rect = element(id).getBoundingClientRect();
+        const x = right ? width - rect.right : rect.left;
+        const y = bottom ? innerHeight - rect.bottom : rect.top;
+        check.ok(x < radius, `${id} uses the arc at the hit target rather than the edge of the viewport`);
+        check.ok(Math.hypot(Math.max(0, radius - x), Math.max(0, radius - y)) <= radius,
+            `${id} retains its entire hit target within the rounded screen`);
+    }
+
     publish(cutout);
     check.equal(toolbar.getBoundingClientRect().top, 0);
+    check.equal(parseFloat(getComputedStyle(toolbar).paddingLeft), 5);
     check.ok(toolbar.getBoundingClientRect().height >= 44, "toolbar covers the cutout height");
     check.ok(element("barMain").getBoundingClientRect().right < gapLeft, "main menu is left of the cutout");
     check.ok(element("search").getBoundingClientRect().left > gapRight, "search is right of the cutout");
@@ -103,6 +118,17 @@ const exerciseLayout = (scripts: string[], css: string, theme: string) => {
     tabStrip.scrollLeft = 80;
     check.ok(tabStrip.scrollLeft > 0, "tab overflow scrolls without reordering");
     check.equal(tabStrip.firstElementChild.textContent, "Document 1");
+
+    const available = {left: 0, right: width};
+    const rectangular = insets.getAndroidTabletTabBounds(available, available);
+    publish(Object.assign([...cutout], {cutoutProfile: [
+        [0, gapLeft * 2, gapRight * 2],
+        [4, (gapLeft + 12) * 2, (gapRight - 12) * 2],
+    ]}));
+    const outlined = insets.getAndroidTabletTabBounds(available, available);
+    check.ok(outlined.right - outlined.left >= rectangular.right - rectangular.left + 12,
+        "tabs recover the space outside the cutout outline at their height");
+    publish(cutout);
 
     row.style.cssText = `box-sizing: border-box; width: 100px; margin-left: ${gapLeft - 35}px`;
     update();

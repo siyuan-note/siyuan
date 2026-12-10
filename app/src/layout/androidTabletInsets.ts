@@ -1,46 +1,119 @@
 type Cutout = {left: number; right: number};
 type HorizontalBounds = {left: number; right: number};
+type Corner = [radius: number, horizontal: number, vertical: number];
+type CutoutSample = [top: number, left: number, right: number];
+type DisplayInsets = number[] & {corners?: Corner[]; cutoutProfile?: CutoutSample[]};
 
 const cornerProperties = ["top-left", "top-right", "bottom-left", "bottom-right"];
-const cutoutClearance = 4;
+const cutoutClearance = 2;
 const minTabRowWidth = 112;
 let cutout: Cutout | undefined;
+let refreshCutout: (() => void) | undefined;
+
+const cornerPadding = ([radius, horizontal, vertical]: Corner, scale: number, edgeDistance: number) => {
+    const distance = Math.min(radius, vertical - Math.max(0, edgeDistance) / scale);
+    if (distance <= 0) return 0;
+    const inset = (horizontal - Math.sqrt(radius * radius - distance * distance)) * scale;
+    return inset > 0 ? Math.ceil(inset) + 1 : 0;
+};
+
+const edgeDistances = (bar: HTMLElement, isBottom: boolean) => {
+    const controls = Array.from(bar.children).filter(element =>
+        element.matches(".toolbar__item, [data-topbar-entry], [data-statusbar-entry]:not([data-statusbar-entry=spacer])"));
+    const boxes = controls.map(element => element.getBoundingClientRect()).filter(box => box.width > 0 && box.height > 0);
+    return [boxes[0], boxes.at(-1)].map(box => box ? (isBottom ? innerHeight - box.bottom : box.top) : 0);
+};
 
 export const initAndroidTabletInsets = (updateLayout: () => void) => {
     const root = document.documentElement;
     if (root.dataset.frontend !== "desktop" || !document.body.classList.contains("body--android") ||
         root.hasAttribute("data-android-tablet-insets")) return;
-    let values: number[];
+    const toolbar = document.getElementById("toolbar");
+    const status = document.getElementById("status");
+    if (!toolbar || !status) return;
+    let values: DisplayInsets;
     let viewportWidth = 0;
+    const syncCutout = () => {
+        if (!values) return;
+        const [width, , , , , cutoutLeft, cutoutRight, cutoutHeight] = values;
+        const scale = innerWidth / width;
+        if (!cutoutHeight || cutoutLeft >= cutoutRight || cutoutRight >= width) {
+            cutout = undefined;
+            return;
+        }
+        const toolbarTop = toolbar.getBoundingClientRect().top;
+        const fused = document.body.classList.contains("body--toolbar-hide");
+        const targets = [
+            ...toolbar.querySelectorAll(":scope > .toolbar__item, :scope > [data-topbar-entry]"),
+            ...(fused ? document.querySelectorAll(".layout-tab-bar > .item[data-type=tab-header], .layout-tab-bar--readonly .block__icon") : []),
+        ].map(item => item.getBoundingClientRect()).filter(box => box.width > 0 && box.height > 0 &&
+            box.top >= toolbarTop && box.top < toolbarTop + cutoutHeight * scale);
+        const top = targets.length ? Math.min(...targets.map(box => box.top - toolbarTop)) : 0;
+        const sample = values.cutoutProfile?.filter(([y]) => y * scale <= Math.max(0, top - 1)).at(-1);
+        cutout = {
+            left: Math.floor((sample?.[1] ?? cutoutLeft) * scale) - cutoutClearance,
+            right: Math.ceil((sample?.[2] ?? cutoutRight) * scale) + cutoutClearance,
+        };
+    };
+    refreshCutout = syncCutout;
+    const syncCorners = () => {
+        if (!values) return;
+        const scale = innerWidth / values[0];
+        const corners = values.corners;
+        const distances = corners ? [...edgeDistances(toolbar, false), ...edgeDistances(status, true)] : [];
+        let changed = false;
+        cornerProperties.forEach((name, index) => {
+            const padding = corners ? cornerPadding(corners[index], scale, distances[index]) : Math.ceil(values[index + 1] * scale);
+            const property = `--android-tablet-${name}`;
+            const next = `${padding}px`;
+            if (root.style.getPropertyValue(property) === next) return;
+            root.style.setProperty(property, next);
+            changed = true;
+        });
+        return changed;
+    };
     const sync = () => {
         viewportWidth = window.innerWidth;
-        const [width, topLeft, topRight, bottomLeft, bottomRight, cutoutLeft, cutoutRight, cutoutHeight] = values;
+        const [width, , , , , cutoutLeft, cutoutRight, cutoutHeight] = values;
         const scale = viewportWidth / width;
-        [topLeft, topRight, bottomLeft, bottomRight].forEach((value, index) => {
-            root.style.setProperty(`--android-tablet-${cornerProperties[index]}`, `${Math.ceil(value * scale)}px`);
-        });
-        cutout = cutoutHeight && cutoutLeft < cutoutRight && cutoutRight < width ? {
-            left: Math.floor(cutoutLeft * scale) - cutoutClearance,
-            right: Math.ceil(cutoutRight * scale) + cutoutClearance,
-        } : undefined;
-        root.style.setProperty("--android-tablet-cutout-height", `${cutout ? Math.ceil(cutoutHeight * scale) : 0}px`);
-        root.toggleAttribute("data-android-tablet-cutout", !!cutout);
-        if (!cutout) {
+        const hasCutout = cutoutHeight > 0 && cutoutLeft < cutoutRight && cutoutRight < width;
+        root.style.setProperty("--android-tablet-cutout-height", `${hasCutout ? Math.ceil(cutoutHeight * scale) : 0}px`);
+        root.toggleAttribute("data-android-tablet-cutout", hasCutout);
+        if (!hasCutout) {
             root.removeAttribute("data-android-tablet-toolbar-fallback");
             root.removeAttribute("data-android-tablet-tabs-fallback");
         }
+        syncCutout();
+        syncCorners();
         updateLayout();
     };
-    window.addEventListener("siyuan-android-tablet-insets", (event: CustomEvent<number[]>) => {
+    window.addEventListener("siyuan-android-tablet-insets", (event: CustomEvent<DisplayInsets>) => {
         const next = event.detail;
         if (!Array.isArray(next) || next.length !== 8 || next[0] <= 0 ||
             next.some(value => !Number.isFinite(value) || value < 0)) return;
-        values = next;
+        const corners = next.corners;
+        const profile = next.cutoutProfile;
+        values = [...next];
+        if (Array.isArray(corners) && corners.length === 4 && corners.every(corner =>
+            Array.isArray(corner) && corner.length === 3 && corner.every(value => Number.isFinite(value) && value >= 0))
+        ) values.corners = corners;
+        if (Array.isArray(profile) && profile.every(sample => Array.isArray(sample) && sample.length === 3 &&
+            sample.every(value => Number.isFinite(value) && value >= 0) &&
+            sample[1] >= next[5] && sample[1] < sample[2] && sample[2] <= next[6])) values.cutoutProfile = profile;
+        root.setAttribute("data-android-tablet-measured", "");
         sync();
     });
     window.addEventListener("resize", () => {
         if (values && viewportWidth !== window.innerWidth) sync();
     });
+    const observer = new ResizeObserver(() => {
+        if (!values) return;
+        const before = cutout;
+        syncCutout();
+        if (syncCorners() || before?.left !== cutout?.left || before?.right !== cutout?.right) updateLayout();
+    });
+    observer.observe(toolbar);
+    observer.observe(status);
     root.setAttribute("data-android-tablet-insets", "");
 };
 
@@ -56,6 +129,7 @@ const widerSegment = (bounds: HorizontalBounds, gap: Cutout) => {
 };
 
 export const fitAndroidTabletToolbar = (drag: HTMLElement) => {
+    refreshCutout?.();
     if (!cutout) return false;
     const root = document.documentElement;
     const fused = document.body.classList.contains("body--toolbar-hide");
@@ -74,8 +148,11 @@ export const fitAndroidTabletToolbar = (drag: HTMLElement) => {
 };
 
 export const fitAndroidTabletTabs = (rows: HorizontalBounds[], toolbar: HorizontalBounds) => {
+    refreshCutout?.();
     if (!cutout) return;
     const gap = cutout;
+    document.documentElement.toggleAttribute("data-android-tablet-toolbar-fallback",
+        toolbar.left > gap.left || toolbar.right < gap.right);
     const needsFallback = rows.some(row => {
         if (row.right <= gap.left || row.left >= gap.right) return false;
         const width = widerSegment({left: Math.max(row.left, toolbar.left), right: Math.min(row.right, toolbar.right)}, gap);

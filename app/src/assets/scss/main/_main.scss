@@ -118,9 +118,9 @@ body.body--harmony {
   padding-top: 0;
 }
 
-:root[data-android-tablet-insets] {
+:root[data-android-tablet-measured] {
   #toolbar {
-    padding-left: max(var(--b3-toolbar-left-mac), var(--android-tablet-top-left, 0px));
+    padding-left: max(5px, var(--android-tablet-top-left, 0px));
     padding-right: max(5px, var(--android-tablet-top-right, 0px));
   }
 

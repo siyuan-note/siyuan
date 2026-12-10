@@ -39,6 +39,9 @@
       appearance: base-select;
       white-space: nowrap;
       field-sizing: content;
+      // 将选中文字裁剪在内容区内，为主题背景中的下拉箭头保留空间。
+      overflow: clip;
+      overflow-clip-margin: content-box;
 
       &:disabled {
         opacity: .68;

@@ -92,7 +92,7 @@
     "filesize": "^11.0.35",
     "globals": "^17.14.0",
     "html-loader": "^5.1.0",
-    "html-webpack-plugin": "^5.5.0",
+    "html-webpack-plugin": "^5.6.8",
     "iconv-lite": "^0.7.3",
     "ifdef-loader": "^2.3.2",
     "mini-css-extract-plugin": "2.10.2",

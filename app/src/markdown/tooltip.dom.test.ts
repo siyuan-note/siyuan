@@ -63,7 +63,28 @@ const browserCases = async (source: string, css: string, themes: string[]) => {
         }
     }
     await ipcRenderer.invoke("tooltip-zoom", 1);
-    edge.style.left = "50px"; edge.style.top = "60px"; edge.disabled = true;
+    edge.style.left = "50px";
+    edge.style.top = "60px";
+    edge.dataset.position = "4south";
+    edge.dataset.tooltip = "Short label";
+    await tick();
+    const assertGap = (expected: number) => check.equal(parseFloat(tooltip.style.top) - edge.getBoundingClientRect().bottom, expected);
+    hover(edge);
+    assertGap(24);
+    edge.dataset.tooltip = "Updated hover label";
+    await tick();
+    assertGap(24);
+    edge.dispatchEvent(new FocusEvent("focusin", {bubbles: true}));
+    assertGap(4);
+    edge.dispatchEvent(new FocusEvent("focusout", {bubbles: true}));
+
+    edge.style.top = "2px";
+    edge.dataset.position = "north";
+    await tick();
+    hover(edge);
+    assertGap(24);
+
+    edge.style.top = "60px"; edge.disabled = true;
     edge.dataset.tooltip = "Unavailable in source mode";
     await tick();
     await ipcRenderer.invoke("tooltip-hover", 10, 10);

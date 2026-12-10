@@ -20,6 +20,8 @@ body {margin:0}.file-tree {position:absolute;top:40px;left:40px;width:232px}
 <div class="block__icon fn__none" id="hidden"><svg></svg></div>
 <div class="block__icon" disabled id="disabled"><svg></svg></div>
 </div><span class="b3-tooltips" aria-label="More">More</span></div>
+<button id="gap-target" style="position:fixed;top:100px;left:320px">Anchor</button>
+<button id="css-target" class="b3-tooltips b3-tooltips__s" style="position:fixed;top:100px;left:450px" aria-label="Help">Help</button>
 <div id="tooltip" class="tooltip fn__none"></div>`;
     const input = {} as typeof import("../util/hoverInput");
     new Function("exports", "require", sources[0])(input, () => ({isInIOS: () => false}));
@@ -149,6 +151,43 @@ body {margin:0}.file-tree {position:absolute;top:40px;left:40px;width:232px}
             }
         }
     }
+    const gapTarget = document.getElementById("gap-target");
+    const mouseover = new MouseEvent("mouseover");
+    const assertGap = (expected: number) => check.equal(parseFloat(tip.style.top) - gapTarget.getBoundingClientRect().bottom, expected);
+    tooltip.showTooltip("Default hover", gapTarget, undefined, mouseover);
+    assertGap(24);
+    gapTarget.setAttribute("data-position", "9south");
+    tooltip.showTooltip("Small explicit gap", gapTarget, undefined, mouseover);
+    assertGap(24);
+    gapTarget.setAttribute("data-position", "32south");
+    tooltip.showTooltip("Large explicit gap", gapTarget, undefined, mouseover);
+    assertGap(32);
+    gapTarget.removeAttribute("data-position");
+    tooltip.showTooltip("Keyboard focus", gapTarget);
+    assertGap(0.5);
+    tooltip.showTooltip("Validation feedback", gapTarget, "error", mouseover);
+    assertGap(0.5);
+    tooltip.showTooltip('<a href="#test">Interactive</a>', gapTarget, "memo", mouseover, 0);
+    assertGap(0);
+    tooltip.showTooltip("Adjacent link text", gapTarget, "href", mouseover, 0);
+    assertGap(0);
+    gapTarget.style.top = (innerHeight - gapTarget.offsetHeight - 34) + "px";
+    tooltip.showTooltip("Flip above", gapTarget, undefined, mouseover);
+    check.ok(parseFloat(tip.style.top) < gapTarget.getBoundingClientRect().top);
+    gapTarget.style.top = "2px";
+    gapTarget.setAttribute("data-position", "north");
+    tooltip.showTooltip("Flip below", gapTarget, undefined, mouseover);
+    assertGap(24);
+    tooltip.hideTooltip();
+
+    const cssTarget = document.getElementById("css-target");
+    const mouse = require("electron").ipcRenderer;
+    await mouse.invoke("hover", 0, 0);
+    cssTarget.focus();
+    check.equal(getComputedStyle(cssTarget, "::after").marginTop, "5px");
+    const cssTargetRect = cssTarget.getBoundingClientRect();
+    await mouse.invoke("hover", cssTargetRect.left + 8, cssTargetRect.bottom - 1);
+    check.equal(getComputedStyle(cssTarget, "::after").marginTop, "24px");
     return "Touch hover input cases passed";
 };
 

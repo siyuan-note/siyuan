@@ -66,6 +66,11 @@
   }
 }
 
+.tooltip,
+.b3-tooltips {
+  --b3-tooltips-south-gap: 24px;
+}
+
 .b3-tooltips {
   position: relative;
   cursor: pointer;
@@ -117,6 +122,12 @@
     top: 100%;
     right: 50%;
     margin-top: 5px
+  }
+
+  &__s:hover::after,
+  &__se:hover::after,
+  &__sw:hover::after {
+    margin-top: var(--b3-tooltips-south-gap);
   }
 
   &__se::after {

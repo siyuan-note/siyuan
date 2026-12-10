@@ -1,7 +1,7 @@
 {
 	"filterMatchNone": "均不满足",
 	"showLockedNotebooks": "锁定后仍在文档树显示",
-	"showLockedNotebooksDesc": "在文档树原位置显示加密笔记本名称和锁图标，点击后输入主密码解锁",
+	"showLockedNotebooksDesc": "在文档树中继续显示加密笔记本名称和锁图标。锁定后显示位置可能变化。点击笔记本并输入主密码即可解锁",
 	"tableHeightResizeTip": "调整表格可视高度",
 	"flashcardDueTime": "到期时间",
 	"flashcardQueueOrder": "本轮队列顺序",

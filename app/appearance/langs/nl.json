@@ -1,7 +1,7 @@
 {
 	"filterMatchNone": "Geen van deze matchen",
 	"showLockedNotebooks": "Vergrendelde notitieboeken in de documentboom tonen",
-	"showLockedNotebooksDesc": "De naam van het versleutelde notitieboek en het slotpictogram blijven op hun plek in de documentboom. Klik op het notitieboek en voer het hoofdwachtwoord in om het te ontgrendelen",
+	"showLockedNotebooksDesc": "De naam van het versleutelde notitieboek en het slotpictogram blijven zichtbaar in de documentboom. De positie van het notitieboek kan veranderen bij vergrendeling. Klik op het notitieboek en voer het hoofdwachtwoord in om het te ontgrendelen",
 	"tableHeightResizeTip": "Zichtbare tabelhoogte aanpassen",
 	"flashcardDueTime": "Vervaltijd",
 	"flashcardQueueOrder": "Volgorde van de herhaalwachtrij",

@@ -1,7 +1,7 @@
 {
 	"filterMatchNone": "Tidak cocok dengan satu pun",
 	"showLockedNotebooks": "Tampilkan buku catatan terkunci di pohon dokumen",
-	"showLockedNotebooksDesc": "Nama buku catatan terenkripsi dan ikon gembok tetap di posisi semula dalam pohon dokumen. Klik buku catatan dan masukkan kata sandi utama untuk membukanya",
+	"showLockedNotebooksDesc": "Nama buku catatan terenkripsi dan ikon gembok tetap terlihat di pohon dokumen. Posisi buku catatan dapat berubah saat dikunci. Klik buku catatan dan masukkan kata sandi utama untuk membukanya",
 	"tableHeightResizeTip": "Sesuaikan tinggi tabel yang terlihat",
 	"flashcardDueTime": "Waktu jatuh tempo",
 	"flashcardQueueOrder": "Urutan antrean ulasan",

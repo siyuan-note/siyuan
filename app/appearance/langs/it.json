@@ -1,7 +1,7 @@
 {
 	"filterMatchNone": "Non corrisponde a nessuno",
 	"showLockedNotebooks": "Mostra i taccuini bloccati nell’albero dei documenti",
-	"showLockedNotebooksDesc": "Il nome del taccuino cifrato e l’icona del lucchetto restano al loro posto nell’albero dei documenti. Fai clic sul taccuino e inserisci la password principale per sbloccarlo",
+	"showLockedNotebooksDesc": "Il nome del taccuino cifrato e l’icona del lucchetto restano visibili nell’albero dei documenti. Il taccuino può cambiare posizione quando viene bloccato. Fai clic sul taccuino e inserisci la password principale per sbloccarlo",
 	"tableHeightResizeTip": "Regola l’altezza visibile della tabella",
 	"flashcardDueTime": "Scadenza",
 	"flashcardQueueOrder": "Ordine della coda di ripasso",

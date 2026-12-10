@@ -1,7 +1,7 @@
 {
 	"filterMatchNone": "Không đáp ứng điều kiện nào",
 	"showLockedNotebooks": "Hiển thị sổ tay đã khóa trong cây tài liệu",
-	"showLockedNotebooksDesc": "Giữ tên sổ tay mã hóa và biểu tượng khóa ở vị trí cũ trong cây tài liệu. Nhấp vào sổ tay và nhập mật khẩu chính để mở khóa",
+	"showLockedNotebooksDesc": "Tên sổ tay mã hóa và biểu tượng khóa vẫn hiển thị trong cây tài liệu. Vị trí của sổ tay có thể thay đổi khi bị khóa. Nhấp vào sổ tay và nhập mật khẩu chính để mở khóa",
 	"tableHeightResizeTip": "Điều chỉnh chiều cao vùng hiển thị của bảng",
 	"flashcardDueTime": "Thời điểm đến hạn",
 	"flashcardQueueOrder": "Thứ tự hàng đợi ôn tập hiện tại",

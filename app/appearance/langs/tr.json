@@ -1,7 +1,7 @@
 {
 	"filterMatchNone": "Hiçbiriyle eşleşmez",
 	"showLockedNotebooks": "Kilitli not defterlerini belge ağacında göster",
-	"showLockedNotebooksDesc": "Şifreli not defterinin adı ve kilit simgesi belge ağacındaki yerinde kalır. Kilidi açmak için not defterine tıklayıp ana parolayı girin",
+	"showLockedNotebooksDesc": "Şifreli not defterinin adı ve kilit simgesi belge ağacında görünmeye devam eder. Not defteri kilitlendiğinde konumu değişebilir. Kilidi açmak için not defterine tıklayıp ana parolayı girin",
 	"tableHeightResizeTip": "Tablonun görünür yüksekliğini ayarla",
 	"flashcardDueTime": "Tekrarın vadesi",
 	"flashcardQueueOrder": "Geçerli tekrar kuyruğunun sırası",

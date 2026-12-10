@@ -1,7 +1,7 @@
 {
 	"filterMatchNone": "均不滿足",
 	"showLockedNotebooks": "鎖定後仍在文件樹顯示",
-	"showLockedNotebooksDesc": "在文件樹原位置顯示加密筆記本名稱和鎖定圖示，點擊後輸入主密碼解鎖",
+	"showLockedNotebooksDesc": "在文件樹中繼續顯示加密筆記本名稱和鎖定圖示。鎖定後顯示位置可能變動。點擊筆記本並輸入主密碼即可解鎖",
 	"tableHeightResizeTip": "調整表格的可視高度",
 	"flashcardDueTime": "到期時間",
 	"flashcardQueueOrder": "本輪佇列順序",

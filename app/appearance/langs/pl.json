@@ -1,7 +1,7 @@
 {
 	"filterMatchNone": "Nie pasuje żaden",
 	"showLockedNotebooks": "Pokazuj zablokowane notatniki w drzewie dokumentów",
-	"showLockedNotebooksDesc": "Nazwa zaszyfrowanego notatnika i ikona kłódki pozostają na swoim miejscu w drzewie dokumentów. Kliknij notatnik i wpisz hasło główne, aby go odblokować",
+	"showLockedNotebooksDesc": "Nazwa zaszyfrowanego notatnika i ikona kłódki pozostają widoczne w drzewie dokumentów. Pozycja notatnika może się zmienić po zablokowaniu. Kliknij notatnik i wpisz hasło główne, aby go odblokować",
 	"tableHeightResizeTip": "Dostosuj wysokość widocznej części tabeli",
 	"flashcardDueTime": "Termin powtórki",
 	"flashcardQueueOrder": "Kolejność bieżącej kolejki powtórek",

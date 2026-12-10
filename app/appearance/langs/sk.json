@@ -1,7 +1,7 @@
 {
 	"filterMatchNone": "Nezodpovedá žiadne",
 	"showLockedNotebooks": "Zobrazovať zamknuté zápisníky v strome dokumentov",
-	"showLockedNotebooksDesc": "Názov šifrovaného zápisníka a ikona zámku zostanú na svojom mieste v strome dokumentov. Kliknite na zápisník a zadajte hlavné heslo na odomknutie",
+	"showLockedNotebooksDesc": "Názov šifrovaného zápisníka a ikona zámku zostanú viditeľné v strome dokumentov. Poloha zápisníka sa po zamknutí môže zmeniť. Kliknite na zápisník a zadajte hlavné heslo na odomknutie",
 	"tableHeightResizeTip": "Upraviť výšku viditeľnej časti tabuľky",
 	"flashcardDueTime": "Čas splatnosti",
 	"flashcardQueueOrder": "Poradie aktuálneho frontu opakovania",

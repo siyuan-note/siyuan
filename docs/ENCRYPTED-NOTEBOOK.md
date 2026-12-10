@@ -147,7 +147,7 @@ The preference is persisted as `system.encryptedNotebookFollowSystemLock`, outsi
 #### Daily use: unlock and lock
 
 - Unlock: Click a closed encrypted notebook, enter the master password, and wait about one second for Argon2id derivation before it opens. Unlocking only affects that notebook; other encrypted notebooks stay locked
-- Unlock location: Locked notebooks appear under Closed notebooks by default. Enable Show locked notebooks in the document tree under Settings - Authentication - Encrypted Notebook to keep the notebook name and lock icon in place. The kernel closes the notebook's index database and revokes access to its encryption key while it is locked
+- Unlock location: Locked notebooks appear under Closed notebooks by default. Enable Show locked notebooks in the document tree under Settings - Authentication - Encrypted Notebook to keep the notebook name and lock icon visible in the tree. The notebook's position can change when it locks. The kernel closes the notebook's index database and revokes access to its encryption key while it is locked
 
 - Lock: Closing the notebook equals locking. The kernel stops new access, waits for or cancels in-flight work, revokes managed DEK handles and database connections, and best-effort cleans kernel-managed plaintext caches, temporary files, and tokens. Locking after use is the most important security habit because it minimizes key and plaintext exposure
 

@@ -1,7 +1,7 @@
 {
 	"filterMatchNone": "Aucune correspondance",
 	"showLockedNotebooks": "Afficher les carnets verrouillés dans l’arborescence des documents",
-	"showLockedNotebooksDesc": "Le nom du carnet chiffré et l’icône de cadenas restent à leur place dans l’arborescence. Cliquez sur le carnet et saisissez le mot de passe principal pour le déverrouiller",
+	"showLockedNotebooksDesc": "Le nom du carnet chiffré et l’icône de cadenas restent visibles dans l’arborescence des documents. Le carnet peut changer de position lors du verrouillage. Cliquez sur le carnet et saisissez le mot de passe principal pour le déverrouiller",
 	"tableHeightResizeTip": "Ajuster la hauteur visible du tableau",
 	"flashcardDueTime": "Date d’échéance",
 	"flashcardQueueOrder": "Ordre de la file de révision",

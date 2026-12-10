@@ -70,10 +70,10 @@ const browserCases = async (source: string, css: string, themes: string[]) => {
     await tick();
     const assertGap = (expected: number) => check.equal(parseFloat(tooltip.style.top) - edge.getBoundingClientRect().bottom, expected);
     hover(edge);
-    assertGap(24);
+    assertGap(16);
     edge.dataset.tooltip = "Updated hover label";
     await tick();
-    assertGap(24);
+    assertGap(16);
     edge.dispatchEvent(new FocusEvent("focusin", {bubbles: true}));
     assertGap(4);
     edge.dispatchEvent(new FocusEvent("focusout", {bubbles: true}));
@@ -82,7 +82,7 @@ const browserCases = async (source: string, css: string, themes: string[]) => {
     edge.dataset.position = "north";
     await tick();
     hover(edge);
-    assertGap(24);
+    assertGap(16);
 
     edge.style.top = "60px"; edge.disabled = true;
     edge.dataset.tooltip = "Unavailable in source mode";

@@ -155,10 +155,10 @@ body {margin:0}.file-tree {position:absolute;top:40px;left:40px;width:232px}
     const mouseover = new MouseEvent("mouseover");
     const assertGap = (expected: number) => check.equal(parseFloat(tip.style.top) - gapTarget.getBoundingClientRect().bottom, expected);
     tooltip.showTooltip("Default hover", gapTarget, undefined, mouseover);
-    assertGap(24);
+    assertGap(16);
     gapTarget.setAttribute("data-position", "9south");
     tooltip.showTooltip("Small explicit gap", gapTarget, undefined, mouseover);
-    assertGap(24);
+    assertGap(16);
     gapTarget.setAttribute("data-position", "32south");
     tooltip.showTooltip("Large explicit gap", gapTarget, undefined, mouseover);
     assertGap(32);
@@ -177,7 +177,7 @@ body {margin:0}.file-tree {position:absolute;top:40px;left:40px;width:232px}
     gapTarget.style.top = "2px";
     gapTarget.setAttribute("data-position", "north");
     tooltip.showTooltip("Flip below", gapTarget, undefined, mouseover);
-    assertGap(24);
+    assertGap(16);
     tooltip.hideTooltip();
 
     const cssTarget = document.getElementById("css-target");
@@ -187,7 +187,7 @@ body {margin:0}.file-tree {position:absolute;top:40px;left:40px;width:232px}
     check.equal(getComputedStyle(cssTarget, "::after").marginTop, "5px");
     const cssTargetRect = cssTarget.getBoundingClientRect();
     await mouse.invoke("hover", cssTargetRect.left + 8, cssTargetRect.bottom - 1);
-    check.equal(getComputedStyle(cssTarget, "::after").marginTop, "24px");
+    check.equal(getComputedStyle(cssTarget, "::after").marginTop, "16px");
     return "Touch hover input cases passed";
 };
 

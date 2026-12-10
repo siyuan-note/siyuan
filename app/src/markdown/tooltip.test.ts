@@ -44,7 +44,7 @@ const fixture = () => {
     const view = Object.assign(new EventTarget(), {
         clearTimeout, setTimeout, innerWidth: 800, innerHeight: 600,
         matchMedia: () => ({matches: false}),
-        getComputedStyle: () => ({getPropertyValue: (name: string) => name === "--b3-tooltips-south-gap" ? "24px" : ""}),
+        getComputedStyle: () => ({getPropertyValue: (name: string) => name === "--b3-tooltips-south-gap" ? "16px" : ""}),
     });
     const document = Object.assign(new EventTarget(), {defaultView: view, body: new Element(), createElement: () => new Element()});
     const root = new Element(); root.ownerDocument = document; document.body.append(root);
@@ -192,7 +192,7 @@ test("Markdown tooltip placement flips at viewport edges and follows Vditor dire
         const control = f.control("Position");
         const hover = () => {f.dispatch("pointerout", control); f.dispatch("pointerover", control);};
         hover();
-        assert.equal(f.tooltip.style.top, "144px");
+        assert.equal(f.tooltip.style.top, "136px");
         assert.equal(f.tooltip.style.left, "20px");
         control.bounds = {left: 780, right: 800, top: 580, bottom: 600, width: 20, height: 20};
         hover();
@@ -211,7 +211,7 @@ test("Markdown tooltip placement flips at viewport edges and follows Vditor dire
         control.setAttribute("aria-label", "Language<Alt+Enter>");
         hover();
         assert.equal(f.tooltip.textContent, "Language<Alt+Enter>");
-        assert.equal(f.tooltip.style.top, "44px");
+        assert.equal(f.tooltip.style.top, "36px");
         f.view.innerWidth = 100; f.view.innerHeight = 80;
         control.bounds = {left: 0, right: 20, top: 30, bottom: 50, width: 20, height: 20};
         hover();

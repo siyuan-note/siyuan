@@ -14,6 +14,7 @@ import {afterExport} from "../protyle/export/util";
 import {savePDF} from "../protyle/export/savePDF";
 import {onWindowsMsg} from "../window/onWindowsMsg";
 import {applyWindowState, initWindowControls} from "./windowControls";
+import {observeMacWindowButtonPosition} from "./macWindowButtons";
 import {dispatchEditorHistory} from "../protyle/undo/menuHistory";
 /// #endif
 import {Constants} from "../constants";
@@ -79,15 +80,6 @@ export const onGetConfig = async (isStart: boolean, app: App) => {
     /// #if !BROWSER
     await initDesktopHost();
     webFrame.setZoomFactor(window.siyuan.storage[Constants.LOCAL_ZOOM]);
-    const position = Constants.SIZE_ZOOM.find((item) => item.zoom === window.siyuan.storage[Constants.LOCAL_ZOOM]).position;
-    ipcRenderer.send(Constants.SIYUAN_CMD, {
-        cmd: "setTrafficLightPosition",
-        zoom: window.siyuan.storage[Constants.LOCAL_ZOOM],
-        position: {
-            x: position.x,
-            y: (window.siyuan.config.appearance.hideToolbar ? 5 * window.siyuan.storage[Constants.LOCAL_ZOOM] : 0) + position.y
-        },
-    });
     /// #endif
     ensureUILayout();
     initWindowEvent(app);
@@ -161,6 +153,9 @@ export const onGetConfig = async (isStart: boolean, app: App) => {
     /// #endif
     await Promise.all([layoutReady, windowReady, inlineStyleReady]);
     adjustLayout();
+    /// #if !BROWSER
+    observeMacWindowButtonPosition(document.getElementById("toolbar"));
+    /// #endif
 };
 
 export const initWindow = async (app: App) => {

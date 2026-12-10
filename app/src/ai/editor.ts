@@ -360,7 +360,7 @@ const insertEditorResult = (task: EditorTarget, content: string, aiSource: "agen
     }
     task.protyle.toolbar.range = range;
     const insertion = getInsertHTML(task, range, content, aiSource);
-    insertHTML(insertion.html, task.protyle, insertion.isBlock, true, false, undefined, undefined, undefined, aiSource);
+    insertHTML(insertion.html, task.protyle, insertion.isBlock, true, false, undefined, undefined, undefined, {aiSource});
     renderInsertedContent(task.protyle);
     return true;
 };

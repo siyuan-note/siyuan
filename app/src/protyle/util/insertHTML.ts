@@ -38,7 +38,8 @@ import {getAVBindingOperations} from "../render/av/binding";
 import {input} from "../wysiwyg/input";
 import {updateListOrder} from "../wysiwyg/list";
 import {fetchPost, fetchSyncPost} from "../../util/fetch";
-import {getTableRangeCells, isIncludeCell} from "./table";
+import {buildTableGrid, getOrCreateTableBody, getTableRangeCells, isIncludeCell} from "./table";
+import {restoreTableVirtualizationDOM} from "./tableVirtualizationDOM";
 import {getFieldIdByCellElement, getRowHTML} from "../render/av/row";
 import {setFold} from "./blockFold";
 import {removeFoldHeading} from "./heading";
@@ -846,6 +847,11 @@ interface ITablePasteTarget {
     anchorCell: HTMLTableCellElement;
 }
 
+interface IInsertHTMLOptions {
+    aiSource?: "agent" | "editor";
+    extendTableRows?: boolean;
+}
+
 const getTablePasteTarget = (range: Range): ITablePasteTarget | undefined => {
     const anchorCell = (hasClosestByTag(range.startContainer, "TD") ||
         hasClosestByTag(range.startContainer, "TH")) as HTMLTableCellElement;
@@ -860,7 +866,7 @@ const getTablePasteTarget = (range: Range): ITablePasteTarget | undefined => {
 };
 
 const processTable = (range: Range, html: string, protyle: IProtyle, blockElement: HTMLElement,
-                       pasteTarget?: ITablePasteTarget, aiSource?: "agent" | "editor") => {
+                      pasteTarget?: ITablePasteTarget, {aiSource, extendTableRows}: IInsertHTMLOptions = {}) => {
     const tempElement = document.createElement("template");
     tempElement.innerHTML = html;
     const pasteNodes = Array.from(tempElement.content.childNodes).filter(item =>
@@ -884,8 +890,12 @@ const processTable = (range: Range, html: string, protyle: IProtyle, blockElemen
         return false;
     }
     const tableElement = blockElement.querySelector("table") as HTMLTableElement;
+    if (extendTableRows) {
+        restoreTableVirtualizationDOM(tableElement);
+    }
     const tableSelectElement = blockElement.querySelector(".table__select") as HTMLElement;
-    const targetCells = getTableRangeCells(tableElement);
+    const targetGrid = buildTableGrid(tableElement);
+    const targetCells = targetGrid.cellInfos;
     let anchorCell: HTMLTableCellElement | undefined;
     if (tableSelectElement.clientWidth > 0) {
         const selectedCell = targetCells.find(item =>
@@ -908,6 +918,27 @@ const processTable = (range: Range, html: string, protyle: IProtyle, blockElemen
         return false;
     }
     const targetCellMap = new Map(targetCells.map(item => [`${item.row}:${item.col}`, item.cell]));
+    const appendedRows = document.createDocumentFragment();
+    if (extendTableRows) {
+        const lastRow = targetGrid.grid[targetGrid.rowCount - 1];
+        for (let rowIndex = targetGrid.rowCount; rowIndex < anchor.row + copyTableElement.rows.length; rowIndex++) {
+            const row = document.createElement("tr");
+            for (let col = 0; col < targetGrid.columnCount; col++) {
+                const cell = row.insertCell();
+                // 旧表格的合并单元格可能跨过末行，补行时保留其网格占位。
+                if (targetGrid.grid[rowIndex]?.[col]) {
+                    cell.classList.add("fn__none");
+                    continue;
+                }
+                const align = lastRow[col]?.style.textAlign || lastRow[col]?.getAttribute("align");
+                if (align) {
+                    cell.style.textAlign = align;
+                }
+                targetCellMap.set(`${rowIndex}:${col}`, cell);
+            }
+            appendedRows.append(row);
+        }
+    }
     const matchedCells: { source: HTMLTableCellElement; target: HTMLTableCellElement }[] = [];
     copyCells.forEach(item => {
         const target = targetCellMap.get(`${anchor.row + item.row}:${anchor.col + item.col}`);
@@ -920,6 +951,10 @@ const processTable = (range: Range, html: string, protyle: IProtyle, blockElemen
     }
     tableSelectElement.removeAttribute("style");
     const oldHTML = blockElement.outerHTML;
+    if (appendedRows.childElementCount > 0) {
+        const body = Array.from(tableElement.tBodies).at(-1) || getOrCreateTableBody(tableElement);
+        body.append(appendedRows);
+    }
     if (aiSource) {
         blockElement.setAttribute(Constants.CUSTOM_SY_AI_SOURCE, aiSource);
     }
@@ -964,10 +999,11 @@ export const insertHTML = (html: string, protyle: IProtyle, isBlock = false,
                            insertPosition?: "before" | "after",
                            undoContext?: Record<string, string>,
                            templateDocTreePlanID?: string,
-                           aiSource?: "agent" | "editor") => {
+                           options?: IInsertHTMLOptions) => {
     if (html === "") {
         return;
     }
+    const aiSource = options?.aiSource;
     if (templateDocTreePlanID) {
         isBlock = true;
     }
@@ -1036,7 +1072,7 @@ export const insertHTML = (html: string, protyle: IProtyle, isBlock = false,
         }
     }
     if (blockElement.classList.contains("table") &&
-        processTable(range, html, protyle, blockElement, tablePasteTarget, aiSource)) {
+        processTable(range, html, protyle, blockElement, tablePasteTarget, options)) {
         return;
     }
 

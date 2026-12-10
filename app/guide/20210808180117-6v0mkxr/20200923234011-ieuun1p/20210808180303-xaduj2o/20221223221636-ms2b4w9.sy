@@ -2428,7 +2428,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The main menu’s Flashcards section contains workspace-wide card management, decks, scheduling presets, statistics, and Anki package import. "
+					"Data": "The main menu’s Flashcards section contains workspace-wide card management, decks, scheduling presets, statistics, and Anki package import. You can import Anki .apkg files in the current or legacy-compatible export format, including any media they contain."
 				},
 				{
 					"Type": "NodeText",

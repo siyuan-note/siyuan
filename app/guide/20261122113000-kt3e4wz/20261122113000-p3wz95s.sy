@@ -534,6 +534,89 @@
 			]
 		},
 		{
+			"ID": "20261209090000-sh2194h",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261209090000-sh2194h",
+				"updated": "20261209090000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Нижние панели для плагинов на мобильных устройствах"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261209090000-sh2194p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261209090000-sh2194p",
+				"updated": "20261209090000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Чтобы открыть нижнюю панель с собственным содержимым, импортируйте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "openMobileSheetDialog"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " из "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Для диалога подтверждения или ввода передайте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "mobileSheet: true"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " в параметрах "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "confirm"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " или "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "openInputDialog"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". В настольном интерфейсе откроется обычный диалог. Вызовы "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "new Dialog(...)"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и вызовы без явного включения панели сохраняют прежний вид."
+				}
+			]
+		},
+		{
 			"ID": "20261128154354-y3sr1xy",
 			"Type": "NodeHeading",
 			"Properties": {

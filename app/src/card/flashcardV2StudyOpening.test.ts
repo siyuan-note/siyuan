@@ -21,7 +21,8 @@ test("scoped review options and statistics use the selected notebook or document
     const app = {};
     const calls: unknown[][] = [];
     runInNewContext(scope, {
-        exports, window: {siyuan: {languages: {flashcardReviewDocumentTree: "Document tree"}}},
+        exports, window: {siyuan: {languages: {flashcardReviewDocumentTree: "Document tree", flashcardReviewDocument: "Current document",
+            flashcardIncludeChildDocuments: "Include children"}}},
         ensureFlashcardV2: (action: () => void) => action(),
         fetchPost: (_path: string, _payload: object, callback: (response: object) => void) =>
             callback({data: {notebook: "box", path: "/parent/doc.sy"}}),
@@ -33,9 +34,10 @@ test("scoped review options and statistics use the selected notebook or document
     exports.openFlashcardV2DocumentTree(app, "doc", "review");
     exports.openFlashcardV2DocumentTree(app, "doc", "statistics");
     const treeQuery = flashcardV2DocumentTreeQuery("doc", "box", "/parent/doc.sy");
-    assert.deepEqual(calls, [
-        [app, "", "Notebook", "normal", flashcardV2LocationQuery("notebookID", "box")],
-        [app, "", "Document tree", "normal", treeQuery],
+    assert.deepEqual(structuredClone(calls), [
+        [app, "", "Notebook", "normal", flashcardV2LocationQuery("notebookID", "box"), undefined, true],
+        [app, "", "Document tree", "normal", treeQuery,
+            {name: "Current document", label: "Include children", query: flashcardV2LocationQuery("rootID", "doc")}],
         ["", treeQuery],
     ]);
 });
@@ -53,7 +55,8 @@ test("block review shortcut starts normal review directly with the same scope as
     let pending: Promise<void>;
     let scopeAvailable = true;
     runInNewContext(scope, {
-        exports, window: {siyuan: {dialogs, languages: {flashcardReviewSubtree: "Block review"}}},
+        exports, window: {siyuan: {dialogs, languages: {flashcardReviewSubtree: "Block review", flashcardReviewBlock: "Current block",
+            flashcardIncludeChildBlocks: "Include blocks"}}},
         Constants: {DIALOG_OPENCARD: "openCard"},
         ensureFlashcardV2: (action: () => Promise<void>) => { pending = action(); },
         getFlashcardV2BlockScope: async (id: string, type: string) => {
@@ -61,10 +64,7 @@ test("block review shortcut starts normal review directly with the same scope as
             assert.equal(type, "NodeHeading");
             return scopeAvailable ? blockIDs : undefined;
         },
-        flashcardManagementQuery: ({blockIDs: ids}: typeof query) => {
-            assert.equal(ids, blockIDs);
-            return query;
-        },
+        flashcardManagementQuery: ({blockIDs: ids}: typeof query) => ({blockIDs: ids}),
         openFlashcardV2ReviewSetSession: (...args: unknown[]) => calls.push(["menu", ...args]),
         openFlashcardV2ReviewSession: (...args: unknown[]) => calls.push(["direct", ...args.slice(0, 3), {...args[3] as object}]),
     });
@@ -79,9 +79,33 @@ test("block review shortcut starts normal review directly with the same scope as
     dialogs.length = 0;
     scopeAvailable = false;
     await open("directReview");
-    assert.deepEqual(calls, [
+    assert.deepEqual(structuredClone(calls), [
         ["direct", app, "", "Block review", {reviewMode: "normal", query}],
-        ["menu", app, "", "Block review", "normal", query],
+        ["menu", app, "", "Block review", "normal", query, {name: "Current block", label: "Include blocks", query: {blockIDs: ["heading"]}}],
+    ]);
+});
+
+test("configured session uses the name that matches the submitted scope", () => {
+    const source = readFileSync("src/card/flashcardV2.ts", "utf8");
+    const start = source.indexOf("const openFlashcardV2ReviewSetSession");
+    const wrapper = compile(source.slice(start, source.indexOf("const flashcardV2SourceTypeLabels", start)) +
+        "\nexports.open = openFlashcardV2ReviewSetSession;");
+    const exports: Record<string, (...args: unknown[]) => unknown> = {};
+    const calls: unknown[][] = [];
+    let configure: (options: {query?: object; reviewMode: string}) => void;
+    runInNewContext(wrapper, {
+        exports, window: {siyuan: {languages: {flashcardCustomReview: "Custom review"}}},
+        openFlashcardV2ReviewConfig: (_name: string, _mode: string, start: typeof configure) => { configure = start; },
+        openFlashcardV2ReviewSession: (...args: unknown[]) => calls.push(args),
+    });
+    const root = flashcardV2LocationQuery("rootID", "root");
+    const tree = flashcardV2DocumentTreeQuery("root", "notebook", "/root.sy");
+    exports.open({}, "", "With descendants", "normal", tree, {name: "Current document", label: "Include children", query: root});
+    configure({reviewMode: "normal"});
+    configure({reviewMode: "reinforcement", query: root});
+    assert.deepEqual(structuredClone(calls.map(call => call.slice(2))), [
+        ["With descendants", {reviewMode: "normal", query: tree}],
+        ["Current document", {reviewMode: "reinforcement", query: root}],
     ]);
 });
 
@@ -152,8 +176,8 @@ test("successful tab opening closes only the still-connected originating managem
         }}, destroy: () => calls.push("destroy")};
         const owner = {dialog: state === "replaced" ? {} : dialog, view: {close: () => calls.push("close")}};
         runInNewContext(script, {type: "study", window: {siyuan: {ws: {app: {}}}}, name: "QA",
-            reviewSetID: "qa-set", managementQuery: {}, cards: [{card: {id: "a"}}, {card: {id: "b"}}],
-            selectedCardIDs: new Set(["a"]), owner, dialog,
+            reviewSetID: "qa-set", managementQuery: {}, selectedManagementCards: () => [{card: {id: "a"}}],
+            owner, dialog,
             openFlashcardV2SubsetSession: (...args: unknown[]) => {
                 assert.equal((args[4] as unknown[]).length, 1);
                 callback = args[5] as () => void;
@@ -193,6 +217,7 @@ test("subset cancellation preserves management and confirmation passes the callb
             orderFlashcardV2StudyCards: () => ["qa"],
             flashcardV2SubsetOptions: () => ({cardIDs: ["qa"]}),
             flashcardV2ReviewOptionsHTML: () => "",
+            flashcardV2StudyOrderHTML: () => "",
             bindFlashcardV2ReviewOptions: () => () => ({reviewMode: "reinforcement",
                 includeSuspended: true, includeBuried: false, includePaused: true}),
             openFlashcardV2ReviewSession: (...args: unknown[]) => {

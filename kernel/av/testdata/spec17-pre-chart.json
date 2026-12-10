@@ -1,0 +1,11 @@
+{
+  "spec": 17, "id": "20261201000000-prechrt", "name": "Before chart views",
+  "keyValues": [{
+    "key": {"id": "20261201000001-primary", "name": "Name", "type": "block"},
+    "values": [{"id": "20261201000002-value00", "keyID": "20261201000001-primary", "blockID": "20261201000003-example", "type": "block", "isDetached": true, "block": {"content": "Example"}}]
+  }],
+  "views": [{
+    "id": "20261201000004-table00", "name": "Table", "type": "table", "pageSize": 50, "itemIds": ["20261201000003-example"],
+    "table": {"spec": 0, "id": "20261201000005-table01", "columns": [{"id": "20261201000001-primary"}]}
+  }]
+}

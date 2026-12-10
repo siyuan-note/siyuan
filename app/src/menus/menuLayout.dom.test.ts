@@ -25,13 +25,12 @@ const browserCases = async (sources: Record<string, string>, css: string,
             updateHotkeyTip: (value: string) => value},
         "util/functions": {isMobile: () => mobile},
         "layout/getTopBarHeight": {getTopBarHeight: () => 32},
-        constants: {Constants: {TIMEOUT_DBLCLICK: 10, ATTRIBUTE_MENU_KEYMAP: "data-keymap",
+        constants: {Constants: {TIMEOUT_DBLCLICK: 10, ATTRIBUTE_MENU_KEYMAP: "data-keymap", KEYCODELIST: {38: "↑", 40: "↓"},
             CUSTOM_SY_EMBED_BREADCRUMB_PARENT_PATH: "custom-sy-embed-breadcrumb-parent-path"}},
         "protyle/render/blockRender": {blockRender() {}},
         "protyle/undo": {electronUndo() {}},
         "util/escape": {escapeAttr: (value: string) => value || "", escapeHtml: (value: string) => value || "",
             escapeHtmlTextAndAttr: (value: string) => value || ""},
-        "menus/menuKeyboard": {setMenuInputCurrent() {}},
         "plugin/EventBusCore": {forEachPluginSubscriber() {}},
         "mobile/util/keyboardToolbar": {activeBlur() {}},
         "block/popoverLifecycle": {setPopoverMenuOpen() {}},
@@ -125,7 +124,7 @@ const browserCases = async (sources: Record<string, string>, css: string,
     document.head.append(style);
     Object.assign(window, {siyuan: {languages: {back: "Back"}, zIndex: 0, storage: {}, config: {appearance: {}},
         mobile: {size: {portrait: {height1: innerHeight}}}, menus: {}}});
-    const {Menu, MenuItem, markMenuInnerScroll}: typeof import("./Menu") = load("menus/Menu");
+    const {Menu, MenuItem, bindMenuKeydown, markMenuInnerScroll}: typeof import("./Menu") = load("menus/Menu");
     const {Menu: PluginMenu}: typeof import("../plugin/Menu") = load("plugin/Menu");
     const settle = async () => {
         for (let i = 0; i < 3; i++) {
@@ -305,6 +304,20 @@ const browserCases = async (sources: Record<string, string>, css: string,
     await settle();
     fitsViewport(anchored.element);
     check.ok(anchored.element.getBoundingClientRect().bottom <= rect.top + .5);
+    const arrowKey = (event: KeyboardEvent) => { if (bindMenuKeydown(event)) { event.preventDefault(); } };
+    window.addEventListener("keydown", arrowKey);
+    const items = anchored.element.querySelectorAll<HTMLButtonElement>(".b3-menu__item");
+    anchor.focus();
+    anchor.dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowDown", keyCode: 40, bubbles: true}));
+    check.equal(document.activeElement, anchor, "navigating from the trigger keeps focus outside the menu");
+    items[1].focus();
+    check.equal(anchored.element.querySelector(".b3-menu__item--current"), items[1], "tab focus updates the keyboard selection");
+    items[0].focus();
+    items[0].dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowDown", keyCode: 40, bubbles: true}));
+    check.equal(document.activeElement, items[1], "focus follows the highlighted button");
+    items[1].dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowUp", keyCode: 38, bubbles: true}));
+    check.equal(document.activeElement, items[0]);
+    window.removeEventListener("keydown", arrowKey);
     dispose(anchored);
     anchor.remove();
 
@@ -540,6 +553,15 @@ const browserCases = async (sources: Record<string, string>, css: string,
     await nativePointer("mouseDown", nativeX, nativeY);
     await nativePointer("mouseUp", nativeX, nativeY);
     check.equal(clicked, Number(nativeHit.textContent.trim().replace("Mouse item ", "")), "Native click selects the visible item");
+    const beforeSideways = followingItems.scrollTop;
+    for (let step = 1; step <= 8; step++) {
+        await nativePointer("mouseMove", nativeX + step * 3, nativeY + step);
+        await settle();
+    }
+    check.equal(followingItems.scrollTop, beforeSideways, "Moving sideways across an overflowing menu keeps its items stationary");
+    await nativePointer("mouseMove", nativeX + 24, nativeY + 30);
+    await settle();
+    check.ok(followingItems.scrollTop > beforeSideways, "Deliberate vertical movement resumes scrolling after moving sideways");
     dispose(following);
 
     const abovePointer = createMenu();
@@ -575,19 +597,78 @@ const browserCases = async (sources: Record<string, string>, css: string,
     mouseSubmenus.popup({x: 40, y: 40});
     await settle();
     const mouseParent = mouseSubmenus.element.lastElementChild.firstElementChild;
-    mouseParent.dispatchEvent(new MouseEvent("mouseover", {bubbles: true}));
+    const parentRect = mouseParent.getBoundingClientRect();
+    const parentX = parentRect.left + parentRect.width / 2;
+    const parentY = parentRect.top + parentRect.height / 2;
+    await nativePointer("mouseMove", parentX, parentY);
+    await settle();
     const mouseSubmenu = mouseParent.querySelector<HTMLElement>(".b3-menu__submenu");
     const mouseChildren = mouseSubmenu.lastElementChild as HTMLElement;
+    const mouseRootItems = mouseSubmenus.element.lastElementChild as HTMLElement;
+    const childX = mouseChildren.getBoundingClientRect().left + 16;
+    for (let step = 1; step <= 5; step++) {
+        await nativePointer("mouseMove", parentX + (childX - parentX) * step / 5, parentY + step);
+        await settle();
+    }
+    check.equal(mouseRootItems.scrollTop, 0, "Moving toward a hover submenu keeps its parent stationary");
+    check.ok(mouseChildren.contains(document.elementFromPoint(Math.round(childX), Math.round(parentY + 5))),
+        "The pointer can enter the open submenu");
     pointer(mouseChildren, .3);
     pointer(mouseChildren, .65);
     check.ok(mouseChildren.scrollTop > 0, "Submenus support movement across their own visible area");
-    const mouseRootItems = mouseSubmenus.element.lastElementChild as HTMLElement;
     check.equal(mouseRootItems.scrollTop, 0, "Moving within a submenu leaves its parent stationary");
     pointer(mouseRootItems, .3);
     pointer(mouseRootItems, .65);
     check.ok(mouseRootItems.scrollTop > 0);
     check.equal(mouseParent.classList.contains("b3-menu__item--show"), false, "Scrolling the parent closes its detached submenu");
     dispose(mouseSubmenus);
+
+    const clickMenu = createMenu();
+    addItems(clickMenu, 5);
+    clickMenu.addItem({
+        type: "readonly",
+        label: "Click to open",
+        click: opener => {
+            let submenu = opener.querySelector<HTMLElement>(":scope > .b3-menu__submenu");
+            if (!submenu) {
+                submenu = document.createElement("div");
+                submenu.className = "b3-menu__submenu";
+                submenu.innerHTML = '<div class="b3-menu__items"></div>';
+                for (let i = 0; i < 80; i++) {
+                    submenu.firstElementChild.append(new MenuItem({label: `Action ${i}`}, clickMenu).element);
+                }
+                opener.append(submenu);
+            }
+            if (opener.classList.toggle("b3-menu__item--show")) clickMenu.showSubMenu(submenu);
+            return true;
+        },
+    });
+    addItems(clickMenu, 60);
+    clickMenu.popup({x: 40, y: 40});
+    await settle();
+    const clickItems = clickMenu.element.lastElementChild as HTMLElement;
+    const clickOpener = clickItems.children[5] as HTMLElement;
+    const clickRect = clickOpener.getBoundingClientRect();
+    const clickX = clickRect.left + clickRect.width / 2;
+    const clickY = clickRect.top + clickRect.height / 2;
+    await nativePointer("mouseMove", clickX, clickY - 4);
+    await nativePointer("mouseDown", clickX, clickY - 4);
+    await nativePointer("mouseUp", clickX, clickY - 4);
+    await settle();
+    await nativePointer("mouseMove", clickX, clickY - 3);
+    await settle();
+    await nativePointer("mouseMove", clickX, clickY + 5);
+    await settle();
+    check.equal(clickItems.scrollTop, 0, "A submenu opened by clicking pauses its overflowing parent");
+    const clickChildren = clickOpener.querySelector<HTMLElement>(".b3-menu__items");
+    pointer(clickChildren, .3);
+    pointer(clickChildren, .65);
+    check.ok(clickChildren.scrollTop > 0, "The clicked submenu can still scroll independently");
+    clickOpener.click();
+    pointer(clickItems, .3);
+    pointer(clickItems, .65);
+    check.ok(clickItems.scrollTop > 0, "The parent scrolls again when the clicked submenu closes");
+    dispose(clickMenu);
 
     const lazyMouse = createMenu();
     for (let i = 0; i < 60; i++) {
@@ -859,7 +940,11 @@ const browserCases = async (sources: Record<string, string>, css: string,
     const {AgentSessionPanel} = load("layout/dock/agent/AgentSessionPanel");
     const trigger = document.createElement("button");
     document.body.append(trigger);
-    const sessions = new AgentSessionPanel(trigger, document.body, () => "", () => "Untitled", {onRename: async () => {}});
+    const deletedSessions: string[] = [];
+    const sessions = new AgentSessionPanel(trigger, document.body, () => "", () => "Untitled", {
+        onRename: async () => {},
+        onDelete: async (id: string) => { deletedSessions.push(id); },
+    });
     await sessions.render();
     const sessionRoot = document.querySelector<HTMLElement>(".agent-session-popup");
     sessionRoot.style.cssText = "position:fixed;left:40px;top:60px;width:300px";
@@ -886,13 +971,42 @@ const browserCases = async (sources: Record<string, string>, css: string,
     check.equal(sessionItems.scrollTop, renameScroll, "Renaming a session keeps the whole result list stationary");
     rename.blur();
     await settle();
-    const more = sessionItems.querySelector<HTMLElement>(".agent-session-more");
-    more.click();
+    const sessionRect = sessionItems.getBoundingClientRect();
+    const sessionX = sessionRect.left + sessionRect.width / 2;
+    const sessionY = sessionRect.top + sessionRect.height / 3;
+    await nativePointer("mouseMove", sessionX, sessionY);
+    await settle();
+    const more = document.elementFromPoint(sessionX, sessionY).closest(".b3-list-item")?.querySelector<HTMLElement>(".agent-session-more");
+    check.ok(more, "The session action is on a visible row");
+    const moreRect = more.getBoundingClientRect();
+    const moreX = moreRect.left + moreRect.width / 2;
+    const moreY = moreRect.top + moreRect.height / 2;
+    await nativePointer("mouseMove", moreX, moreY);
+    await nativePointer("mouseDown", moreX, moreY);
+    await nativePointer("mouseUp", moreX, moreY);
+    await settle();
     const sessionSubmenu = more.querySelector<HTMLElement>(".b3-menu__items");
     const beforeSubmenu = sessionItems.scrollTop;
+    await nativePointer("mouseMove", moreX - 1, moreY + 1);
+    await settle();
+    await nativePointer("mouseMove", moreX - 3, moreY + 9);
+    await settle();
+    check.equal(sessionItems.scrollTop, beforeSubmenu, "The session list stays stationary while approaching an open action submenu");
     pointer(sessionSubmenu, .3);
     pointer(sessionSubmenu, .7);
     check.equal(sessionItems.scrollTop, beforeSubmenu, "Session action submenus do not scroll their parent list");
+    const deleteRect = sessionSubmenu.querySelector('[data-action="delete"]').getBoundingClientRect();
+    const deleteX = deleteRect.left + deleteRect.width / 2;
+    const deleteY = deleteRect.top + deleteRect.height / 2;
+    await nativePointer("mouseMove", deleteX, deleteY);
+    await nativePointer("mouseDown", deleteX, deleteY);
+    await nativePointer("mouseUp", deleteX, deleteY);
+    await settle();
+    check.deepEqual(deletedSessions, [more.dataset.id], "Clicking the submenu acts on the original session");
+    const afterSubmenu = sessionItems.scrollTop;
+    pointer(sessionItems, .3);
+    pointer(sessionItems, .7);
+    check.notEqual(sessionItems.scrollTop, afterSubmenu, "The result list scrolls again when the action submenu closes");
     sessions.destroy();
     trigger.remove();
 
@@ -1021,7 +1135,7 @@ test("menus adapt to layout changes and optional whole-menu mouse scrolling", {
     timeout: 45000,
 }, async () => {
     const sources = Object.fromEntries(["menus/Menu", "menus/menuPosition", "menus/menuMouseScroll", "menus/menuGroup", "menus/sheetOpen", "menus/sheetActions", "mobile/util/mobileSheetGesture", "mobile/util/keyboardSheetState",
-        "util/setPosition", "util/zIndex", "protyle/util/hasClosest", "plugin/Menu", "menus/overlayOwnership", "protyle/render/av/openMenuPanel", "protyle/render/av/cellPanelPosition", "protyle/render/av/renderData", "protyle/render/av/viewVisibility",
+        "util/setPosition", "util/zIndex", "protyle/util/hasClosest", "plugin/Menu", "menus/menuKeyboard", "menus/overlayOwnership", "protyle/render/av/openMenuPanel", "protyle/render/av/cellPanelPosition", "protyle/render/av/renderData", "protyle/render/av/viewVisibility",
         "asset/pdf/viewerTemplate", "asset/pdf/secondary_toolbar.js", "protyle/render/av/calendar/undated", "protyle/gutter/embedBreadcrumbMenu",
         "layout/dock/agent/AgentSessionPanel", "protyle/render/listMindmap/appearance"].map(name => [name,
         transpileModule(readFileSync(path.join(__dirname, "..", name.endsWith(".js") ? name : name + ".ts"), "utf8"), {
@@ -1072,6 +1186,8 @@ app.whenReady().then(async () => {
         event.sender.sendInputEvent({type, x, y, button: "left", clickCount: 1}));
     try {
         await win.loadURL("about:blank");
+        win.webContents.debugger.attach("1.3");
+        await win.webContents.debugger.sendCommand("Emulation.setFocusEmulationEnabled", {enabled: true});
         console.log(await win.webContents.executeJavaScript(${JSON.stringify(source)}));
         win.destroy();
         app.exit(0);

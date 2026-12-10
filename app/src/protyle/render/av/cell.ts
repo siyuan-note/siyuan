@@ -1838,19 +1838,19 @@ export const renderCell = (cellValue: IAVCellValue, rowIndex = 0, showIcon = tru
         }
     }
 
+    const copyButton = `<button class="av__cell-action ariaLabel" type="button" data-position="4north" aria-label="${window.siyuan.languages.copy}" data-type="copy"><svg><use xlink:href="#iconCopy"></use></svg></button>`;
     if (cellValue.type === "block") {
         const bindLabel = cellValue.isDetached ? window.siyuan.languages.bind : window.siyuan.languages.rebind;
         const updateIcon = cellValue.isDetached ? "iconRef" : "iconRefresh";
-        text = `<span class="av__primary-container">${text}<span class="av__row-actions"><button class="av__row-action av__cell-action ariaLabel" type="button" data-position="4north" aria-label="${window.siyuan.languages.openBy}" data-type="av-row-open"><svg><use xlink:href="#iconOpen"></use></svg></button><button class="av__row-action av__cell-action ariaLabel" type="button" data-position="4north" aria-label="${bindLabel}" data-type="av-row-update"><svg><use xlink:href="#${updateIcon}"></use></svg></button><button class="av__row-action av__row-more av__cell-action ariaLabel" type="button" data-position="4north" aria-label="${window.siyuan.languages.more}" aria-haspopup="menu" data-type="av-row-more"><svg><use xlink:href="#iconMore"></use></svg></button></span></span>`;
+        return `<span class="av__primary-container">${text}<span class="av__row-actions"><button class="av__row-action av__cell-action ariaLabel" type="button" data-position="4north" aria-label="${window.siyuan.languages.openBy}" data-type="av-row-open"><svg><use xlink:href="#iconOpen"></use></svg></button><button class="av__row-action av__cell-action ariaLabel" type="button" data-position="4north" aria-label="${bindLabel}" data-type="av-row-update"><svg><use xlink:href="#${updateIcon}"></use></svg></button><button class="av__row-action av__row-more av__cell-action ariaLabel" type="button" data-position="4north" aria-label="${window.siyuan.languages.more}" aria-haspopup="menu" data-type="av-row-more"><svg><use xlink:href="#iconMore"></use></svg></button>${showCopy && cellValue.block?.content ? copyButton : ""}</span></span>`;
     }
 
     if (showCopy && cellValue.type === "rollup" && text) {
         text += `<button class="av__cell-action ariaLabel" type="button" data-position="4north" aria-label="${window.siyuan.languages.copy}" data-type="copy" data-rollup-value="${escapeAttr(encodeURIComponent(JSON.stringify(cellValue.rollup?.contents || [])))}"><svg><use xlink:href="#iconCopy"></use></svg></button>`;
-    } else if (showCopy && ((((isAVTextType(cellValue.type) && cellValue.type !== "block") || isAVDateType(cellValue.type)) && cellValue[cellValue.type as "url"]?.content) ||
+    } else if (showCopy && (((isAVTextType(cellValue.type) || isAVDateType(cellValue.type)) && cellValue[cellValue.type as "url"]?.content) ||
         cellValue.type === "lineNumber" || (cellValue.type === "location" && !isAVLocationEmpty(cellValue.location)) ||
-        (cellValue.type === "number" && cellValue.number?.isNotEmpty) ||
-        (cellValue.type === "block" && cellValue.block?.content))) {
-        text += `<button class="av__cell-action ariaLabel" type="button" data-position="4north" aria-label="${window.siyuan.languages.copy}" data-type="copy"><svg><use xlink:href="#iconCopy"></use></svg></button>`;
+        (cellValue.type === "number" && cellValue.number?.isNotEmpty))) {
+        text += copyButton;
     }
     return text;
 };

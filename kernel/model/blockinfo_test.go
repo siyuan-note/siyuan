@@ -99,7 +99,7 @@ func TestCollectBlockBreadcrumbChildren(t *testing.T) {
 		doc.AppendChild(node)
 	}
 
-	result := collectBlockBreadcrumbChildren(doc, nil, 1, 1)
+	result := collectBlockBreadcrumbChildren(doc, nil, 1, 1, nil)
 	if !result.HasMore {
 		t.Fatal("expected more breadcrumb children")
 	}
@@ -110,7 +110,7 @@ func TestCollectBlockBreadcrumbChildren(t *testing.T) {
 		t.Fatal("expected heading to have breadcrumb children")
 	}
 
-	result = collectBlockBreadcrumbChildren(doc, nil, 2, 1)
+	result = collectBlockBreadcrumbChildren(doc, nil, 2, 1, nil)
 	if result.HasMore {
 		t.Fatal("did not expect more breadcrumb children")
 	}
@@ -122,7 +122,7 @@ func TestCollectBlockBreadcrumbChildren(t *testing.T) {
 func assertBlockBreadcrumbChildIDs(t *testing.T, node *ast.Node, expected []string) {
 	t.Helper()
 	actual := []string{}
-	walkBlockBreadcrumbChildren(node, func(child *ast.Node) bool {
+	walkBlockBreadcrumbChildren(node, nil, func(child *ast.Node) bool {
 		actual = append(actual, child.ID)
 		return true
 	})

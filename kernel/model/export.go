@@ -6,6 +6,7 @@ package model
 
 import (
 	"bytes"
+	"context"
 	"encoding/csv"
 	"encoding/json"
 	"errors"
@@ -49,10 +50,49 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/av"
 	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/filesys"
+	flashcardv2 "github.com/siyuan-note/siyuan/kernel/flashcard"
 	"github.com/siyuan-note/siyuan/kernel/sql"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
+
+// .sy.zip stores the block links in riff format so older versions can still import an exported quick card.
+func addExportSYFlashcards(deck *riff.Deck, trees map[string]*parse.Tree) error {
+	ctx := context.Background()
+	status, err := GetFlashcardV2MigrationStatus(ctx)
+	if err != nil {
+		return err
+	}
+	if status.State != flashcardv2.MigrationStateActive {
+		for _, tree := range trees {
+			for _, card := range getTreeFlashcards(tree.ID) {
+				deck.AddCard(card.ID(), card.BlockID())
+			}
+		}
+		return nil
+	}
+	store, err := requireFlashcardV2Store(ctx, false)
+	if err != nil {
+		return err
+	}
+	var blockIDs []string
+	for _, tree := range trees {
+		ast.Walk(tree.Root, func(node *ast.Node, entering bool) ast.WalkStatus {
+			if entering && node.IsBlock() && node.ID != "" {
+				blockIDs = append(blockIDs, node.ID)
+			}
+			return ast.WalkContinue
+		})
+	}
+	exportedIDs, err := store.Projection().ExportableQuickCardBlockIDs(ctx, blockIDs)
+	if err != nil {
+		return err
+	}
+	for _, blockID := range exportedIDs {
+		deck.AddCard(blockID, blockID)
+	}
+	return nil
+}
 
 func getExportBlockTree(id string) *treenode.BlockTree {
 	if bt := treenode.GetBlockTree(id); bt != nil {
@@ -3141,16 +3181,16 @@ func exportSYZipWithConfig(boxID, rootDirPath, baseFolderName string, docPaths [
 		if nil != loadErr {
 			logging.LogErrorf("load deck [%s] failed: %s", baseFolderName, loadErr)
 		} else {
-			for _, tree := range trees {
-				cards := getTreeFlashcards(tree.ID)
-
-				for _, card := range cards {
-					deck.AddCard(card.ID(), card.BlockID())
-				}
+			if flashcardErr := addExportSYFlashcards(deck, trees); flashcardErr != nil {
+				logging.LogErrorf("export flashcards [%s] failed: %s", baseFolderName, flashcardErr)
+				util.PushErrMsg(flashcardErr.Error(), 7000)
+				return
 			}
 			if 0 < deck.CountCards() {
 				if saveErr := deck.Save(); nil != saveErr {
 					logging.LogErrorf("save deck [%s] failed: %s", baseFolderName, saveErr)
+					util.PushErrMsg(saveErr.Error(), 7000)
+					return
 				}
 			}
 		}

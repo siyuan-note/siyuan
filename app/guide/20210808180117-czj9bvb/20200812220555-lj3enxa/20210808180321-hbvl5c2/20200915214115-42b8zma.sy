@@ -6,7 +6,7 @@
 		"id": "20200915214115-42b8zma",
 		"title": "资源文件",
 		"type": "doc",
-		"updated": "20261204191808"
+		"updated": "20261205113603"
 	},
 	"Children": [
 		{
@@ -268,7 +268,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261130150444-df0ae74",
-				"updated": "20261204191808"
+				"updated": "20261205113603"
 			},
 			"Children": [
 				{
@@ -309,7 +309,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 选择「仅确认高风险或无法识别的文件」，让识别成功的纯文本、Markdown、JSON 和 JSON Lines、C/C++、Go、Rust、Java、C# 源码、Office、PDF、图片、音频、视频和字幕文件直接打开。含 HTML 标记的 Markdown 文件仍需确认。指向网络共享的文件链接会被拦截。"
+					"Data": " 选择「仅确认高风险或无法识别的文件」，让识别成功的纯文本、Markdown、JSON 和 JSON Lines、C/C++、Go、Rust、Java、C# 源码、Office、PDF、图片、音频、视频和字幕文件直接打开。可识别的 Office 97–2003 文件（.doc、.xls 和 .ppt）也可直接打开。后缀在免确认范围内的零字节文件也会直接打开。含 HTML 标记的 Markdown 文件仍需确认。指向网络共享的文件链接会被拦截。"
 				}
 			]
 		},
@@ -407,6 +407,20 @@
 				{
 					"Type": "NodeText",
 					"Data": "插入已有资源时，关键词也会匹配图片标题、提示文本和已有 OCR 文本。同一图片在不同文档中的标题或提示文本可以不同，任一引用匹配即可找到该资源。此全局搜索不包含加密笔记本的资源。"
+				}
+			]
+		},
+		{
+			"ID": "20261210215500-k7s6d3m",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261210215500-k7s6d3m",
+				"updated": "20261210215500"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "将 JPEG XL（.jxl）文件拖入或粘贴到文档中即可插入图片。内联预览需要浏览器或系统 WebView 支持 JPEG XL，例如使用 Electron 45 或更高版本的思源桌面端。"
 				}
 			]
 		},

@@ -1134,7 +1134,8 @@ const browserCases = async (source: string, queueSource: string, editorSource: s
         for (const running of [false, true]) {
             for (const text of ["", "**pending**"]) {
                 const {owner, queue, element, wysiwyg, table, range} = fixture();
-                api.setTableCellRich(table.querySelectorAll("th")[2], "first\n\nsecond");
+                api.setTableCellRich(table.querySelectorAll("th")[2], "- [x] Done");
+                api.renderTableCellRichElements(table);
                 api.insertRow(owner, range, table.querySelector("th"), table, count);
                 const inserted = table.querySelector("td");
                 inserted.textContent = text;
@@ -1167,6 +1168,8 @@ const browserCases = async (source: string, queueSource: string, editorSource: s
                 check.equal(current.rows[0].cells[0].textContent, "Hello");
                 check.ok(current.rows[0].cells[0].querySelector('[data-type="strong"]'));
                 check.ok(current.rows[0].cells[2].hasAttribute("data-sy-table-cell-rich"));
+                check.ok(current.rows[0].cells[2].querySelector('.li[data-subtype="t"] > .protyle-action--task'),
+                    "input that replaces the table restores the existing task list preview");
                 const host = current.rows[1].cells[0].querySelector(".table__cell-editor");
                 check.ok(host?.isConnected, "pending input finishes before mounting, including after table replacement");
                 check.equal(host.querySelector(".protyle-wysiwyg").textContent.replace(/\u200b/g, ""), text ? "pending" : "");

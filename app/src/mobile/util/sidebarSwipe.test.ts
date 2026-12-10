@@ -73,6 +73,7 @@ test("sidebar cycling follows visible tab order and dispatches plugin activation
 const createTouchHarness = (side: "left" | "right", options: {
     scrollable?: boolean, disabled?: boolean, closed?: boolean, iosDevice?: boolean,
     editorSelection?: "editor" | "outside",
+    mobileTitle?: boolean,
 } = {}) => {
     const actions: string[] = [];
     const panel = {
@@ -85,7 +86,8 @@ const createTouchHarness = (side: "left" | "right", options: {
         id: options.closed ? "editor" : side === "left" ? "sidebar" : "sidebarRight",
         tagName: "DIV", dataset: {}, parentElement: null as HTMLElement | null,
         preventSwipe: false,
-        closest: (): null => null,
+        closest: (selector: string): object | null =>
+            options.mobileTitle && selector === ".mobile-document-title-editor" ? {} : null,
         scrollWidth: options.scrollable ? 600 : 300, clientWidth: 300, scrollLeft: 100,
     };
     let now = 1000;
@@ -246,6 +248,14 @@ for (const side of ["left", "right"] as const) {
         harness.move(nextX);
         harness.end(nextX);
         assert.deepEqual(harness.actions, [`open:${side}`]);
+    });
+
+    test(`${side} sidebar leaves swipes in the top-bar title editor to native scrolling`, () => {
+        const harness = createTouchHarness(side, {closed: true, mobileTitle: true});
+        harness.start();
+        assert.equal(harness.move(nextX).defaultPrevented, false);
+        harness.end(nextX);
+        assert.deepEqual(harness.actions, []);
     });
 
     test(`${side} sidebar restores its selected tab only after a committed swipe`, () => {

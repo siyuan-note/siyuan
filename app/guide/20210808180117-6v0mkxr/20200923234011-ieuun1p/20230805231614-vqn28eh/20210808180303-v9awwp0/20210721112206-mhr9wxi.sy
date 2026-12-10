@@ -359,7 +359,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If creating, switching or deleting a cloud sync directory fails, the directory list is preserved so you can retry. If the list itself fails to load, click "
+					"Data": "When creating a directory, wait for the spinner on the Confirm button to finish. If creating, switching or deleting a cloud sync directory fails, the directory list is preserved so you can retry. If the list itself fails to load, click "
 				},
 				{
 					"Type": "NodeTextMark",

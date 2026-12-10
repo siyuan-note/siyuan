@@ -119,7 +119,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Built-in light and dark themes support compact mode. With community themes, the effect depends on the theme's layout styles; some areas may retain their original spacing."
+					"Data": "Built-in light and dark themes support compact mode. With community themes, the effect depends on the theme's layout styles; some areas may retain their original spacing. On macOS, the main window’s close, minimize and zoom buttons follow the top bar height, including when tabs are merged into the top bar."
 				}
 			]
 		},

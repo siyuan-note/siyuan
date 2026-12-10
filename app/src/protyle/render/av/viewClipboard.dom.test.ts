@@ -49,8 +49,9 @@ test("mobile view mirror copy reaches the editor from an external menu focus", a
             app.setPath('userData',${JSON.stringify(path.join(temporary, "profile"))});
             app.disableHardwareAcceleration();
             app.whenReady().then(async()=>{
-                const window=new BrowserWindow({show:false,webPreferences:{sandbox:true,contextIsolation:true,nodeIntegration:false}});
+                const window=new BrowserWindow({show:false,webPreferences:{sandbox:true,contextIsolation:true,nodeIntegration:false,backgroundThrottling:false}});
                 await window.loadURL('about:blank');
+                window.webContents.focus();
                 const result=await window.webContents.executeJavaScript(${JSON.stringify(browserCase)},true);
                 result.clipboard=await clipboard.readText();
                 process.stdout.write(JSON.stringify(result)+'\\n');app.exit(0);

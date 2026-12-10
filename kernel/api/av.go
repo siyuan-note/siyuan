@@ -615,6 +615,7 @@ var renderAttributeView = contractHandler(apicontract.RenderAttributeView, func(
 	}
 	readOnly := model.IsReadOnlyRoleContext(c)
 	var filter func(av.Viewable) av.Viewable
+	var targetItemAccess func(*av.AttributeView, string) bool
 	if readOnly {
 		access := model.GetPublishAccess()
 		if !model.CheckAttributeViewBlockAccessableByPublishAccess(c, access, request.ID, request.BlockID) {
@@ -622,6 +623,9 @@ var renderAttributeView = contractHandler(apicontract.RenderAttributeView, func(
 		}
 		filter = func(view av.Viewable) av.Viewable {
 			return model.FilterAttributeViewByPublishAccess(c, access, request.ID, request.BlockID, view)
+		}
+		targetItemAccess = func(database *av.AttributeView, itemID string) bool {
+			return model.CheckAttributeViewItemIDAccessableByPublishAccess(c, access, database, itemID)
 		}
 	}
 	create := true
@@ -636,6 +640,7 @@ var renderAttributeView = contractHandler(apicontract.RenderAttributeView, func(
 	options := model.AttributeViewRenderOptions{
 		RelationContext:  relationContext,
 		TemporaryFilters: avContractSlice(request.TemporaryFilters, fromContractAVViewFilter),
+		TargetItemAccess: targetItemAccess,
 		CalendarRange:    fromContractAVCalendarRange(request.CalendarRange), TemporarySort: fromContractAVViewSort(request.TemporarySort), Nested: fromContractAVNestedRequest(request.Nested),
 	}
 	if request.DeferHTTPTemplates && !readOnly {

@@ -90,7 +90,9 @@ var CreateQuickFlashcardSources = define[CreateQuickFlashcardSourcesRequest, Qui
 var SetFlashcardEditLater = define[SetFlashcardEditLaterRequest, FlashcardEditLaterData](
 	"setFlashcardEditLater", "/api/flashcard/setCardEditLater", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 
-// QueryFlashcards 可按到期、复习次数、间隔、难度或稳定度排序，再做分页。同值按卡片 ID 排序；按卡源分组时不使用按列排序。
+// QueryFlashcards 可按到期、复习次数、间隔、难度、稳定度、创建时间或有效优先级排序，同值按卡片 ID 排序。
+// 按卡源分组时不使用按列排序。includeTotal 为 true 时返回分页前匹配的卡片总数。
+// orderedCardIDs 限制查询范围，未指定列排序或分组时按该列表的相对顺序分页。
 // primaryBlockID 匹配主来源块；blockID 匹配任一引用块。includeConflicts 为 true 时，每张卡片返回 hasUnresolvedConflict。
 var QueryFlashcards = define[QueryFlashcardsRequest, QueryFlashcardsData](
 	"queryFlashcards", "/api/flashcard/queryCards", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")
@@ -185,6 +187,39 @@ var (
 	GetPinnedDocs    = define[EmptyRequest, []PinnedDoc]("getPinnedDocs", "/api/filetree/getPinnedDocs", AuthenticatedAccess|AdminAccess, NoBody, ResponseOptions{NonNullable: true}, "POST")
 	UpdatePinnedDocs = define[UpdatePinnedDocsRequest, Null]("updatePinnedDocs", "/api/filetree/updatePinnedDocs", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 )
+
+// 读取当前链滴账号状态。未开通视为 0；仅正常账号返回模型目录、价目、充值渠道与余额。金额单位为人民币 10⁻⁸ 元的十进制整数字符串。
+var AIBuiltinGetAccount = define[EmptyRequest, AIBuiltinAccount]("builtinAIGetAccount", "/api/ai/builtin/getAccount", AuthenticatedAccess|AdminAccess, NoBody, ResponseOptions{DataOnError: true}, "POST")
+
+// 读取北京时间内的已结算日用量。range 缺省为 month；custom 包含首尾日期。全部用量未知时 totalTokens 为 null。
+var AIBuiltinGetUsage = define[AIBuiltinUsageRequest, AIBuiltinUsage]("builtinAIGetUsage", "/api/ai/builtin/getUsage", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{DataOnError: true}, "POST")
+
+// 读取当前账号的充值原单。渠道实付按主币单位返回，入账后余额保存原入账时点。
+var AIBuiltinGetRecharge = define[AIBuiltinRechargeRequest, AIBuiltinRecharge]("builtinAIGetRecharge", "/api/ai/builtin/getRecharge", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{DataOnError: true}, "POST")
+
+// 按创建时间倒序读取当前账号已到账的充值账单，limit 默认为 20，最多 50。nextCursor 为 null 表示最后一页。
+var AIBuiltinListRechargeBills = define[AIBuiltinPageRequest, AIBuiltinRechargeBills]("builtinAIListRechargeBills", "/api/ai/builtin/listRechargeBills", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{DataOnError: true}, "POST")
+
+// 按创建时间倒序读取当前账号的赠额账单，limit 默认为 20，最多 50。
+var AIBuiltinListGrantBills = define[AIBuiltinPageRequest, AIBuiltinGrantBills]("builtinAIListGrantBills", "/api/ai/builtin/listGrantBills", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{DataOnError: true}, "POST")
+
+// 原生 iOS 取当前链滴账号的苹果消耗包原单和 appAccountToken。同一 requestKey 与同一商品返回原单。
+var AIBuiltinPrepareAppStore = define[AIBuiltinAppStoreRequest, AIBuiltinAppStoreOrder]("builtinAIPrepareAppStoreRecharge", "/api/ai/builtin/prepareAppStoreRecharge", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{DataOnError: true}, "POST")
+
+// 测试内置模型时直接发送固定测试语句。
+var AIBuiltinStream = define[AIBuiltinStreamRequest, AIBuiltinStreamFailure]("builtinAIStream", "/api/ai/builtin/stream", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, aiBuiltinStreamOptions(), "POST")
+
+// 确认当前账号、工作空间和思考级别的自动图片识别范围。仅授权，不读取图片或发起模型请求。
+var AIBuiltinAuthorizeOCR = define[AIBuiltinAutomationRequest, Null]("builtinAIAuthorizeOCR", "/api/ai/builtin/authorizeOCR", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
+
+// 确认当前账号、工作空间和思考级别的自动记忆范围。仅保存授权，不发送对话或记忆。
+var AIBuiltinAuthorizeMemory = define[AIBuiltinAutomationRequest, Null]("builtinAIAuthorizeMemory", "/api/ai/builtin/authorizeMemory", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
+
+// 按请求 ID 或稳定键读取当前账号的单次调用状态。尚待结算的消费与未知用量返回 null。
+var AIBuiltinGetRequest = define[AIBuiltinLookupRequest, AIBuiltinRequest]("builtinAIGetRequest", "/api/ai/builtin/getRequest", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{DataOnError: true}, "POST")
+
+// 取消当前账号按 ID 或稳定键指定的一次调用。原键重放读取同一终态。
+var AIBuiltinCancelRequest = define[AIBuiltinLookupRequest, AIBuiltinRequest]("builtinAICancelRequest", "/api/ai/builtin/cancelRequest", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{DataOnError: true}, "POST")
 
 func define[Request, Data any](name, path string, authorization Authorization, body BodyMode, response ResponseOptions, methods ...string) Endpoint[Request, Data] {
 	d := Definition{Name: name, Path: path, Methods: methods, Authorization: authorization, Body: body,
@@ -462,8 +497,10 @@ var (
 var (
 	// 标题结果包含可选的 `headingChildren`，表示完整文档同一容器内是否有下辖块。
 	// 空段落也算下辖块，结果不受折叠或分页影响；非标题及旧版内核省略该字段，省略不能视为空标题。
-	GetBlockTreeInfos          = define[BlocksQueryRequest, map[string]*BlockTreeInfo]("getBlockTreeInfos", "/api/block/getBlockTreeInfos", AuthenticatedAccess, JSONBody, ResponseOptions{}, "POST")
-	GetBlockBreadcrumb         = define[BlockBreadcrumbRequest, []*BlockPath]("getBlockBreadcrumb", "/api/block/getBlockBreadcrumb", AuthenticatedAccess, JSONBody, ResponseOptions{}, "POST")
+	GetBlockTreeInfos  = define[BlocksQueryRequest, map[string]*BlockTreeInfo]("getBlockTreeInfos", "/api/block/getBlockTreeInfos", AuthenticatedAccess, JSONBody, ResponseOptions{}, "POST")
+	GetBlockBreadcrumb = define[BlockBreadcrumbRequest, []*BlockPath]("getBlockBreadcrumb", "/api/block/getBlockBreadcrumb", AuthenticatedAccess, JSONBody, ResponseOptions{}, "POST")
+	// 发布只读会话只返回有权读取的子块。标签、分页和 hasChildren 均按发布权限计算；
+	// 请求不可访问的父块时返回空列表。
 	GetBlockBreadcrumbChildren = define[BlockBreadcrumbChildrenRequest, *BlockBreadcrumbChildren]("getBlockBreadcrumbChildren", "/api/block/getBlockBreadcrumbChildren", AuthenticatedAccess, JSONBody, ResponseOptions{}, "POST")
 )
 
@@ -1477,7 +1514,8 @@ var AssetOCR = define[AssetOCRRequest, AssetOCRData]("ocr", "/api/asset/ocr", Au
 // 请求上限为两分钟，提供商配置的更短超时仍生效；模型不支持图片时返回错误，不降级为纯文本请求。
 // 成功将完整文本（含换行和空白，图片无文字时可为空）保存到现有 OCR 存储并更新索引。
 // 失败、取消、拒绝或截断时保留已有文本；不返回虚构的坐标和置信度。
-var AIOCR = define[AssetPathRequest, AssetTextData]("aiOCR", "/api/ai/ocr", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
+// 保留原 OCR 请求。按量计费 OCR 需要当前图片预览的授权快照和稳定请求键。
+var AIOCR = define[AIOCRAssetRequest, AssetTextData]("aiOCR", "/api/ai/ocr", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 
 var GetOCRConfig = define[EmptyRequest, OCRConfigData]("getOCRConfig", "/api/asset/getOCRConfig", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")
 var SetOCRConfig = define[SettingOCR, SettingOCR]("setOCRConfig", "/api/asset/setOCRConfig", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "ocr", Merge: true}}, "POST")
@@ -1861,16 +1899,20 @@ var SetAttributeViewBlockAttr = define[SetAttributeViewBlockAttrRequest, AVValue
 var BatchSetAttributeViewBlockAttrs = define[BatchSetAttributeViewBlockAttrsRequest, Null]("batchSetAttributeViewBlockAttrs", "/api/av/batchSetAttributeViewBlockAttrs", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 var GetAttributeViewRowSort = define[GetAttributeViewRowSortRequest, AVRowSortPreview]("getAttributeViewRowSort", "/api/av/getAttributeViewRowSort", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")
 
-var AIChatGPT = define[AIMessageRequest, string]("chatGPT", "/api/ai/chatGPT", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")
+// AIChat 使用已配置的编辑模型处理文本。明确选择内置模型时需要提交对应的材料授权快照和请求键。
+var AIChat = define[AIMessageRequest, string]("aiChat", "/api/ai/chat", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")
 
-// AIChatGPTWithAction 使用已配置的编辑模型处理指定内容块和操作。省略 background 或传 false 时，
+// AIChatWithAction 使用已配置的编辑模型处理指定内容块和操作。省略 background 或传 false 时，
 // 进度遮罩在所有前台 AI 请求结束后关闭。传 true 时不显示全局进度和提示，取材范围和响应格式一致。
-var AIChatGPTWithAction = define[AIActionRequest, string]("chatGPTWithAction", "/api/ai/chatGPTWithAction", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")
+// 明确选择内置模型时需要提交对应的材料授权快照和请求键。
+var AIChatWithAction = define[AIActionRequest, string]("aiChatWithAction", "/api/ai/chatWithAction", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")
+
 var AIListEditorActions = define[EmptyRequest, []*AIEditorAction]("lsAIEditorActions", "/api/ai/editor/lsActions", AuthenticatedAccess|AdminAccess, NoBody, ResponseOptions{}, "POST")
 var AISaveEditorAction = define[AIEditorActionSaveRequest, *AIEditorAction]("saveAIEditorAction", "/api/ai/editor/saveAction", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 var AIRemoveEditorAction = define[AIEditorActionIDRequest, Null]("removeAIEditorAction", "/api/ai/editor/removeAction", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 
 // 按提供商协议验证实际生成能力，模型清单命中本身不代表测试通过。
+// 明确选择内置模型并提交检测快照时，使用原键发送固定的极简提示词，等待该笔结算。
 // gemini-interactions 使用原生端点、store=false 和有限输出预算，必须收到已校验的流式终止事件。
 // 测试允许无上游错误且不含工具调用的 incomplete 响应，避免思考耗尽测试预算导致误判；正常生成仍报错。
 var AITestModel = define[AIModelRequest, AIModelTestData]("testModel", "/api/ai/testModel", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")
@@ -1964,6 +2006,7 @@ var AIManageSkills = define[AISkillFileRequest, AISkillFileData]("manageSkills",
 // modelId 可覆盖智能编辑的模型，必须是已启用模型的 ID；省略、null 或空字符串沿用设置。
 // reasoningEffort 省略或为 null 时沿用设置，空字符串使用模型默认值。覆盖仅作用于本次请求。
 // 可选档位为 none、low、medium、high、xhigh、max，实际支持范围由供应商和模型决定。
+// 显式选择思源内置模型时，提供 builtinRequestKey 后可直接发送。
 var AIEditorChat = define[AIEditorChatRequest, Null]("aiEditorChat", "/api/ai/editor/chat", AuthenticatedAccess|AdminAccess, StructJSONBody, aiEditorSSEOptions(), "POST")
 
 // gemini-interactions 使用 store=false 和本地会话历史，nativeContent 版本 1 保留完整原生步骤及思考签名。
@@ -2082,11 +2125,16 @@ var SystemUploadLockScreenWallpaper = define[SystemWallpaperUploadRequest, Null]
 var SystemRemoveLockScreenWallpaper = define[EmptyRequest, Null]("removeLockScreenWallpaper", "/api/system/removeLockScreenWallpaper", AuthenticatedAccess|AdminAccess|WritableAccess, NoBody, ResponseOptions{}, "POST")
 
 // SystemGetLockScreenWallpaper 无需登录，仅返回已启用的单张壁纸，不接受文件路径或笔记本参数。
-// 成功返回 image/jpeg 且禁止缓存；未启用、文件缺失或不可读时返回无正文的 404，认证页保留默认背景。
+// 浏览器中仅允许同源页面读取或嵌入壁纸。成功返回 image/jpeg 且禁止缓存。
+// 未启用、文件缺失或不可读时返回无正文的 404，认证页保留默认背景。
 var SystemGetLockScreenWallpaper = define[EmptyRequest, BinaryContent]("getLockScreenWallpaper", "/api/system/getLockScreenWallpaper", PublicAccess, NoBody, ResponseOptions{Output: BinaryOutput, ErrorStatus: 404, ContentVariants: []HTTPContentVariant{{Status: 200, ContentType: "image/jpeg"}}, EmptyResponseStatuses: []int{404}}, "GET")
+
+// SystemLogoutAuth 撤销当前工作空间的登录会话，关闭依赖该会话的推送连接，并清除当前 Cookie 中的会话。
 var SystemLogoutAuth = define[EmptyRequest, Null]("logoutAuth", "/api/system/logoutAuth", PublicAccess, NoBody, ResponseOptions{AdditionalCodes: []int{1}}, "POST")
 var SystemOIDCMobileCallback = define[SystemOIDCMobileRequest, SystemOIDCMobileData]("oidcMobileCallback", "/api/system/oidc/mobileCallback", PublicAccess, StructJSONBody, ResponseOptions{}, "POST")
-var SystemOIDCPoll = define[SystemOIDCPollRequest, SystemOIDCPollData]("oidcPoll", "/api/system/oidc/poll", PublicAccess, StructJSONBody, ResponseOptions{}, "POST")
+
+// 桌面端使用发起登录时的会话和轮询令牌查询状态，完成登录时还需提交系统浏览器交回的一次性凭据。
+var SystemOIDCPoll = define[SystemOIDCDesktopPollRequest, SystemOIDCPollData]("oidcPoll", "/api/system/oidc/poll", PublicAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // SystemOIDCStart 发起 OIDC 登录；rememberMe 的会话有效期及本机桌面启动绑定与 loginAuth 一致。
 var SystemOIDCStart = define[SystemOIDCStartRequest, SystemOIDCStartData]("oidcStart", "/api/system/oidc/start", PublicAccess, StructJSONBody, ResponseOptions{}, "POST")
@@ -2101,6 +2149,7 @@ var SystemSetAPIToken = define[SystemAPITokenRequest, Null]("setAPIToken", "/api
 
 // SystemSetAccessAuthCode 修改锁屏密码并更新当前会话；已有有效会话保留其启动绑定及记住策略。
 // 没有有效会话时，本机桌面端新建的会话绑定本次内核启动。
+// 密码实际变更时，关闭认证已失效的主服务 WebSocket 连接。
 var SystemSetAccessAuthCode = define[SystemAccessAuthCodeRequest, Null]("setAccessAuthCode", "/api/system/setAccessAuthCode", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "system"}}, "POST")
 var SystemSetAppearanceMode = define[SystemAppearanceModeRequest, SystemAppearanceData]("setAppearanceMode", "/api/system/setAppearanceMode", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "appearance"}}, "POST")
 var SystemSetOIDC = define[SystemOIDCRequest, *SystemOIDC]("setOIDC", "/api/system/setOIDC", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "system"}}, "POST")
@@ -2182,8 +2231,16 @@ var GetFlashcardHistory = define[FlashcardV2GetFlashcardHistoryRequest, Flashcar
 // GetFlashcardEntity 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
 var GetFlashcardEntity = define[FlashcardV2GetFlashcardEntityRequest, FlashcardV2EntityData]("getFlashcardEntity", "/api/flashcard/getEntity", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")
 
-// GetFlashcardMigrationStatus 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+// GetFlashcardMigrationStatus 在启动加载结束后返回当前迁移状态；失败返回 code=-1 和空 data。
+// GetFlashcardMigrationStatus waits for any startup flashcard load before returning the migration state.
 var GetFlashcardMigrationStatus = define[EmptyRequest, FlashcardV2LegacyMigrationStatus]("getFlashcardMigrationStatus", "/api/flashcard/getMigrationStatus", AuthenticatedAccess|AdminAccess, NoBody, ResponseOptions{}, "POST")
+
+// GetFlashcardSourceBlockIDs 等待启动加载后返回输入中拥有有效闪卡的普通块 ID，忽略缺失和加密块。
+// GetFlashcardSourceBlockIDs waits for startup loading and returns IDs with active flashcards in ordinary notebooks.
+// Missing blocks and encrypted notebooks are excluded. The operation does not open storage or change cards.
+var GetFlashcardSourceBlockIDs = define[FlashcardSourceBlockIDsRequest, []string](
+	"getFlashcardSourceBlockIDs", "/api/flashcard/getSourceBlockIDs", AuthenticatedAccess|AdminAccess,
+	StructJSONBody, ResponseOptions{}, "POST")
 
 // GetFlashcardRenderModel 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
 // GetFlashcardRenderModel returns a card's rendering data. Request includeRatingIntervals to include localized
@@ -2233,6 +2290,7 @@ var PreviewFlashcardMigration = define[EmptyRequest, FlashcardV2LegacyFlashcardM
 
 // PreviewFlashcardReviewSet 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
 // 合并动态成员、纳入和排除后，按 queryCards 的同一规则排序再分页。
+// orderedCardIDs 与卡包成员和查询条件取交集，再按相同规则排序和分页。
 var PreviewFlashcardReviewSet = define[FlashcardV2PreviewFlashcardReviewSetRequest, FlashcardV2ReviewSetCardPage]("previewFlashcardReviewSet", "/api/flashcard/previewReviewSet", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // ReconcileFlashcardSource 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
@@ -2244,7 +2302,9 @@ var ResolveFlashcardConflict = define[FlashcardV2ConflictResolutionRequest, Flas
 // RestoreFlashcardSourceHistory 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
 var RestoreFlashcardSourceHistory = define[FlashcardV2RestoreSourceHistoryRequest, FlashcardV2EntityRevision]("restoreFlashcardSourceHistory", "/api/flashcard/restoreSourceHistory", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 
-// ReviewFlashcard 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+// ReviewFlashcard 记录正常或强化评分；失败返回 code=-1 和空 data。
+// 强化会话可用 requeueAgain 将 Again 卡片留在本轮，仍不更新正常排期。
+// 正常会话可用 learnAhead 提前作答本会话产生的当日短期学习或重学卡，按实际作答时间更新排期。
 var ReviewFlashcard = define[FlashcardV2ReviewRequest, FlashcardV2ReviewResult]("reviewFlashcard", "/api/flashcard/reviewCard", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // SaveFlashcardStudyPolicy 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
@@ -2253,13 +2313,23 @@ var SaveFlashcardStudyPolicy = define[FlashcardV2SaveStudyPolicyRequest, Flashca
 // SaveFlashcardTag 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
 var SaveFlashcardTag = define[FlashcardV2SaveTagRequest, FlashcardV2EntityRevision]("saveFlashcardTag", "/api/flashcard/saveTag", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 
+// PreviewFlashcardTagDeletion 返回卡片和卡源的直接分配数、子标签数、引用该标签的动态卡包以及内置标签保护状态。
+var PreviewFlashcardTagDeletion = define[FlashcardV2PreviewTagDeletionRequest, FlashcardV2TagDeletionPreview]("previewFlashcardTagDeletion", "/api/flashcard/previewTagDeletion", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")
+
+// DeleteFlashcardTag 使用预览令牌原子删除标签和分配关系。内置标签、有子标签、被动态卡包引用或预览过期时拒绝删除。
+// 使用相同操作 ID 和参数可安全重试。
+var DeleteFlashcardTag = define[FlashcardV2DeleteTagRequest, Null]("deleteFlashcardTag", "/api/flashcard/deleteTag", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
+
 // SetFlashcardReviewSetMemberships 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
 var SetFlashcardReviewSetMemberships = define[FlashcardV2SetReviewSetMembershipsRequest, FlashcardV2SetReviewSetMembershipsResult]("setFlashcardReviewSetMemberships", "/api/flashcard/setReviewSetMemberships", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // SetFlashcardTagAssignments 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
 var SetFlashcardTagAssignments = define[FlashcardV2SetTagAssignmentsRequest, FlashcardV2SetTagAssignmentsResult]("setFlashcardTagAssignments", "/api/flashcard/setTagAssignments", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 
-// StartFlashcardSession 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+// StartFlashcardSession 创建闪卡会话；失败返回 code=-1 和空 data。
+// 新建间隔复习使用默认排序且未提供 cardIDs 时，同优先级先选学习中和重学中卡片，再选到期旧卡和新卡。
+// 强化模式可用 reinforcementOrder 临时排序，并用 reinforcementLimit 设置独立总上限（1 到 500）。
+// 省略独立总上限时沿用新旧卡限额。使用独立总上限时，session.reinforcementTotal 报告截断前卡片数。
 var StartFlashcardSession = define[FlashcardV2StudyQueueRequest, FlashcardV2StudyQueueResult]("startFlashcardSession", "/api/flashcard/startSession", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // SummarizeFlashcardReviewSets 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。

@@ -18,6 +18,7 @@ import {loadDesktopHostConnection, onGetConfig} from "./boot/onGetConfig";
 import {exitAfterSettingsReset} from "./config/setting/reset";
 import {initBlockPopover} from "./block/popover";
 import {applyCloudUserState, onSetaccount} from "./config/tabs/accountUi";
+import {restorePendingBuiltinAIRequests} from "./ai/builtinPending";
 import {addScript} from "./protyle/util/addScript";
 import {ensureLute} from "./protyle/util/lute";
 import {genUUID} from "./util/genID";
@@ -373,6 +374,7 @@ export class App {
                     window.siyuan.menus = new Menus(this);
                     fetchPost("/api/setting/getCloudUser", {cached: true}, guardStartup<IWebSocketData>(async userResponse => {
                         window.siyuan.user = userResponse.data && "userId" in userResponse.data ? userResponse.data : null;
+                        restorePendingBuiltinAIRequests();
                         await ensureOnboarding();
                         await setNoteBook();
                         await initWindowWithLoading(() => onGetConfig(response.data.start, this), setTabPosition);

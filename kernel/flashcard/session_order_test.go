@@ -171,3 +171,35 @@ func assertOrderedSessionCards(t *testing.T, cards []SessionCard, expected []str
 		t.Fatalf("queue order: got %v, want %v", actual, expected)
 	}
 }
+
+func TestReinforcementTemporaryOrderPrecedesIndependentCap(t *testing.T) {
+	ctx := context.Background()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	const now = int64(1786449600000)
+	preset := testSchedulerPreset("practice-limit", false, false)
+	preset.NewLimit, preset.ReviewLimit = 0, 0
+	ids := setupDailyLimitCards(t, ctx, store, now-1000, preset, 4)
+	for i, id := range ids[:3] {
+		setReviewStateForTest(t, ctx, store, id+"-future", id, now-100, now+int64(300-i*100), 1)
+	}
+	if _, err := store.ManageCards(ctx, CardManagementRequest{OperationID: "practice-suspend", CardIDs: []string{ids[3]},
+		Action: CardActionSuspend, ChangedAt: now - 10}); err != nil {
+		t.Fatal(err)
+	}
+	request := StudyQueueRequest{OperationID: "practice-limit", SessionID: "practice-limit", Now: now,
+		ReviewMode: "reinforcement", ReinforcementLimit: 2, ReinforcementOrder: "due"}
+	result, err := store.StartStudySession(ctx, request)
+	if err != nil || result.Session.ReinforcementTotal != 3 {
+		t.Fatalf("start: %+v %v", result, err)
+	}
+	assertOrderedSessionCards(t, result.SessionCards, []string{ids[2], ids[1]})
+	retry, err := store.StartStudySession(ctx, request)
+	if err != nil || retry.Session.ReinforcementTotal != 3 || retry.Batch.BatchID != result.Batch.BatchID {
+		t.Fatalf("idempotent session retry: %+v %v", retry, err)
+	}
+	request.ReinforcementOrder = "random"
+	if _, err = store.StartStudySession(ctx, request); !errors.Is(err, ErrOperationConflict) {
+		t.Fatalf("an operation retry with a different order succeeded: %v", err)
+	}
+}

@@ -6,7 +6,7 @@ import {browserSources, canRunBrowser, runBrowserCase} from "../datePicker/test/
 import {runInNewContext} from "node:vm";
 import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
 import {FlashcardV2ManagementView} from "./flashcardV2ManagementView";
-import {countFlashcardManagementPage, flashcardManagementColumns, normalizeFlashcardManagementColumns, renderFlashcardManagementTagTree} from "./flashcardV2ManagementLayout";
+import {countFlashcardManagementPage, flashcardManagementColumns, normalizeFlashcardManagementColumns, normalizeFlashcardManagementSort, renderFlashcardManagementTagTree} from "./flashcardV2ManagementLayout";
 import {escapeAttr, escapeHtml} from "../util/escape";
 
 const surface = (inside = true) => {
@@ -20,24 +20,98 @@ const surface = (inside = true) => {
     return {element: element as unknown as HTMLElement, list, focused: () => focused};
 };
 
-test("global and pending-edit entries use the full flashcard management title", () => {
+test("pending edits restores the saved filters and scroll position once", () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
     const snippet = source.slice(source.indexOf("export const openFlashcardV2Management ="),
         source.indexOf("export const openFlashcardV2ManagementByNotebook =")).replaceAll("export const", "const");
     let global: unknown[];
-    let pending: unknown[];
-    runInNewContext(transpileModule(`${snippet}\nopenFlashcardV2Management();\nopenFlashcardV2PendingEdits();`, {
+    const pending: unknown[][] = [];
+    const resume = {
+        reviewSetID: "deck", filters: {editLater: "true", content: "draft"}, grouped: true,
+        sort: {sortBy: "due", sortDescending: true}, loadedPages: 3, scroll: {top: 320, left: 95},
+    };
+    runInNewContext(transpileModule(`${snippet}
+        let pendingEditsReturn;
+        openFlashcardV2Management();
+        openFlashcardV2PendingEdits();
+        pendingEditsReturn = resume;
+        openFlashcardV2PendingEdits();
+        openFlashcardV2PendingEdits();
+    `, {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText, {
-        window: {siyuan: {languages: {manage: "Manage", flashcardManageCards: "Manage flashcards", flashcardPendingEdits: "Pending edits"}}},
+        window: {siyuan: {
+            languages: {manage: "Manage", flashcardManageCards: "Manage flashcards", flashcardPendingEdits: "Pending edits"},
+            storage: {flashcard: {managementSort: {sortBy: "createdAt", sortDescending: false}}},
+        }},
+        Constants: {LOCAL_FLASHCARD: "flashcard"},
+        normalizeFlashcardManagementSort,
         ensureFlashcardV2: (callback: () => void) => callback(),
         openFlashcardManagement: (...values: unknown[]) => { global = values; },
-        openFlashcardV2ReviewSetCards: (...values: unknown[]) => { pending = values; },
+        FlashcardV2ManagementView,
+        openFlashcardV2ReviewSetCards: (...values: unknown[]) => pending.push(values),
+        resume,
     });
     assert.deepEqual(global, ["", "Manage flashcards", "global"]);
-    assert.equal(pending[1], "Manage flashcards");
-    assert.equal((pending[3] as {editLater: string}).editLater, "true");
-    assert.equal(pending[5], false);
+    const [first, restored, next] = pending;
+    assert.equal(first[1], "Manage flashcards");
+    assert.equal((first[3] as {editLater: string}).editLater, "true");
+    assert.equal(first[5], false);
+    assert.deepEqual((first[6] as {sort?: unknown}).sort, {sortBy: "createdAt", sortDescending: false});
+    assert.equal(restored[0], resume.reviewSetID);
+    assert.equal(restored[3], resume.filters);
+    assert.equal(restored[5], true);
+    const owner = restored[6] as {view: FlashcardV2ManagementView; sort: typeof resume.sort; loadedPages: number};
+    assert.equal(owner.sort, resume.sort);
+    assert.equal(owner.loadedPages, 3);
+    const ui = surface();
+    owner.view.restore(ui.element);
+    assert.equal(ui.list.scrollTop, resume.scroll.top);
+    assert.equal(ui.element.querySelector<HTMLElement>(".card__v2-management-list").scrollLeft, resume.scroll.left);
+    assert.equal(next[0], "");
+    assert.equal((next[3] as {content?: string}).content, undefined);
+});
+
+test("a pending edits tab restores the transferred list and a saved tab starts with the pending filter", () => {
+    const source = readFileSync("src/card/flashcardV2.ts", "utf8");
+    const mountSource = source.slice(source.indexOf("export const mountFlashcardManagement ="),
+        source.indexOf("const openFlashcardManagementTab ="));
+    const viewSource = source.slice(source.indexOf("const openFlashcardPendingEditsView ="),
+        source.indexOf("export const openFlashcardV2PendingEdits ="));
+    const transfer = {
+        reviewSetID: "deck", name: "Pending edits", layout: "gallery",
+        pendingEdits: {filters: {editLater: "true", content: "draft"}, grouped: true, sort: {sortBy: "due", sortDescending: true},
+            loadedPages: 3, scroll: {top: 320, left: 95}},
+    };
+    const controller = new AbortController();
+    const mount = {signal: controller.signal};
+    const calls: unknown[][] = [];
+    runInNewContext(transpileModule(`${mountSource.replace("export const", "const")}\n${viewSource}
+        mountFlashcardManagement(transfer, mount);
+        mountFlashcardManagement({...transfer, pendingEdits: true}, mount);
+    `, {compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021}}).outputText, {
+        transfer, mount, FlashcardV2ManagementView, normalizeFlashcardManagementSort,
+        ensureFlashcardV2: (callback: () => void) => callback(),
+        window: {siyuan: {storage: {}}}, Constants: {LOCAL_FLASHCARD: "flashcard"},
+        openFlashcardV2ReviewSetCards: (...args: unknown[]) => calls.push(args),
+    });
+    const [transferred, restored] = calls;
+    assert.equal(transferred[0], "deck");
+    assert.equal(transferred[3], transfer.pendingEdits.filters);
+    assert.equal(transferred[5], true);
+    const owner = transferred[6] as {view: FlashcardV2ManagementView; loadedPages: number; layout: string; mount: unknown; sort: unknown};
+    assert.equal(owner.mount, mount);
+    assert.equal(owner.layout, "gallery");
+    assert.equal(owner.loadedPages, 3);
+    assert.equal(owner.sort, transfer.pendingEdits.sort);
+    const ui = surface();
+    owner.view.restore(ui.element);
+    assert.equal(ui.list.scrollTop, 320);
+    assert.equal((restored[3] as {editLater: string}).editLater, "true");
+    assert.equal(restored[5], false);
+    const current = owner.view.request();
+    controller.abort();
+    assert.equal(current(), false);
 });
 
 test("management starts ungrouped and saves explicit grouping choices without changing other layout state", () => {
@@ -46,12 +120,14 @@ test("management starts ungrouped and saves explicit grouping choices without ch
     const body = source.indexOf("    const isCurrent = owner.view.request", start);
     const toggle = source.indexOf('if (type === "group")', body);
     const nextHandler = source.indexOf('if (type === "selectPage")', toggle);
+    const save = source.indexOf("const saveLayout =", body);
     const script = transpileModule(`${source.slice(start, body)}
             return grouped;
         };
-        const toggleGrouping = (target: HTMLInputElement) => {
+        ${source.slice(save, source.indexOf("const changeSort =", save))}
+        const toggleGrouping = (target: HTMLInputElement, reviewContext?: object) => {
             const type = "group";
-            const owner = {view: new FlashcardV2ManagementView()};
+            const owner = {view: new FlashcardV2ManagementView(), reviewContext};
             const reviewSetID = "", name = "Manage", filters = {}, managementOptions = undefined;
             ${source.slice(toggle, nextHandler)}
         };
@@ -73,6 +149,8 @@ test("management starts ungrouped and saves explicit grouping choices without ch
     toggleGrouping({checked: true});
     assert.equal(open("", "Manage"), true);
     toggleGrouping({checked: false});
+    assert.equal(open("", "Manage"), false);
+    toggleGrouping({checked: true}, {queueOrder: true});
     assert.equal(open("", "Manage"), false);
     assert.deepEqual(writes, [true, false]);
 });
@@ -147,6 +225,62 @@ test("changing filters clears selection and returns to the top", () => {
     assert.equal(ui.focused(), "list");
 });
 
+test("opening review queue management loads the current card ahead of the first page", async () => {
+    const source = readFileSync("src/card/flashcardV2.ts", "utf8");
+    const open = source.slice(source.indexOf("export const openFlashcardReviewManagement ="),
+        source.indexOf("const openFlashcardManagement =")).replace(/^export /, "");
+    const start = source.lastIndexOf("void (async () => {", source.indexOf("const pagesToRestore ="));
+    const page = source.slice(start, source.indexOf("\n};", start)).replace("void (async", "return (async");
+    const compileSnippet = (code: string) => transpileModule(code, {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText;
+    let input: {offset: number; filters: {context: unknown}; owner: unknown; preserve: boolean} | undefined;
+    const openManagement = new Function("FlashcardV2ManagementView", "window", "openFlashcardV2ReviewSetCards",
+        compileSnippet(open) + "return openFlashcardReviewManagement;")(
+        FlashcardV2ManagementView, {siyuan: {languages: {flashcardManageCards: "Manage"}}},
+        (_id: string, _name: string, offset: number, filters: {context: unknown}, _options: unknown, _grouped: boolean,
+            owner: unknown, preserve: boolean) => { input = {offset, filters, owner, preserve}; });
+    const load = new Function("offset", "owner", "preserve", "isCurrent", "options", "listQuery", "orderedCardIDs", "queryPage",
+        "fetchSyncPost", "renderCards", compileSnippet(page));
+    openManagement({cardID: "current", sourceID: "source", queue: true, queueCardIDs: ["first", "current"]});
+    assert.ok(input);
+    assert.equal(input.preserve, false);
+    const first = {card: {id: "first"}};
+    const current = {card: {id: "current"}};
+    let rendered: unknown[];
+    await load(input.offset, input.owner, input.preserve, () => true, {}, {root: input.filters.context}, undefined,
+        async () => ({cards: [first], nextOffset: 1, total: 2}),
+        async (endpoint: string, request: {query: {root: {children: {value: unknown}[]}}}) => {
+            assert.equal(endpoint, "/api/flashcard/queryCards");
+            assert.equal(request.query.root.children[0].value, "current");
+            assert.deepEqual(request.query.root.children[1], input.filters.context);
+            return {code: 0, data: {cards: [current]}};
+        },
+        (cards: unknown[], nextOffset: number, total: number) => { rendered = [cards, nextOffset, total]; });
+    assert.deepEqual(rendered, [[current, first], 1, 2]);
+    const orderedCards = ["current", "first", "second"];
+    openManagement({cardID: "current", sourceID: "source", queue: true, queueOrder: true, queueCardIDs: orderedCards});
+    await load(input.offset, input.owner, input.preserve, () => true, {}, undefined, orderedCards,
+        async () => ({cards: [first], nextOffset: 1, total: 2}),
+        () => assert.fail("a card filtered out of the queue should not be fetched again"),
+        (cards: unknown[], nextOffset: number, total: number) => { rendered = [cards, nextOffset, total]; });
+    assert.deepEqual(rendered, [[first], 1, 2]);
+});
+
+test("shift selection follows the loaded order in both directions and stops at a changed filter", () => {
+    const view = new FlashcardV2ManagementView();
+    const order = ["a", "c", "b", "d", "e"];
+    view.selectCard("a", true, []);
+    view.selectCard("d", true, []);
+    view.selectCard("c", true, order);
+    assert.deepEqual([...view.selected].sort(), ["a", "b", "c", "d"]);
+    view.selectCard("b", false, order);
+    assert.deepEqual([...view.selected].sort(), ["a", "c"]);
+    view.capture(surface().element, false);
+    view.selectCard("e", true, order);
+    assert.deepEqual([...view.selected], ["e"]);
+});
+
 test("refresh does not steal focus from another dialog", () => {
     const view = new FlashcardV2ManagementView();
     const ui = surface(false);
@@ -171,7 +305,7 @@ test("review set batches stay scoped, resolve one title per source, and advance 
             const page = {cardIDs: empty ? null : ["first", "second"],
                 cards: empty ? undefined : members, total: empty ? 50 : 53};
             const queryPage = runInNewContext(script, {
-                reviewSetID: "review-set", listQuery, now: 1000, grouped,
+                reviewSetID: "review-set", listQuery, options: {now: 1000}, grouped,
                 flashcardV2ManagementPageSize: 50, sort: grouped ? undefined : {sortBy: "due", sortDescending: true},
                 fetchSyncPost: async (route: string, payload: {reviewSetID?: string; query: {root: {value: string[]}};
                     options: {offset: number; groupBySource?: boolean; sortBy?: string}}) => {
@@ -208,18 +342,28 @@ test("management reuses its dialog and groups batch commands in the menu", () =>
     const openTabStart = management.indexOf('if (type === "managementTab")');
     const openTabEnd = management.indexOf('if (type === "managementLayout")', openTabStart);
     assert.ok(openTabStart > 0 && openTabEnd > openTabStart && openTabEnd < studyStart);
-    // Review and management tabs can replace the source modal. Ordinary refresh reuses it.
-    assert.doesNotMatch(management.slice(0, openTabStart) + management.slice(openTabEnd, studyStart) + management.slice(studyEnd),
+    const openSourceStart = management.indexOf("const openPendingSourceInEditor =");
+    const openSourceEnd = management.indexOf("const sidebarCounts =", openSourceStart);
+    assert.ok(openSourceStart > 0 && openSourceEnd > openSourceStart && openSourceEnd < openTabStart);
+    const openPendingSource = management.slice(openSourceStart, openSourceEnd);
+    assert.match(openPendingSource, /const action: TProtyleAction\[\] = \[Constants\.CB_GET_FOCUS, Constants\.CB_GET_CONTEXT\]/);
+    assert.doesNotMatch(openPendingSource, /Constants\.CB_GET_(?:ROOT)?SCROLL/);
+    // 打开编辑器时仅关闭独立弹窗，普通刷新继续复用管理界面。
+    assert.match(openPendingSource, /else if \(!owner\.mount\) \{[\s\S]*?dialog\.destroy\(\)/);
+    const drawerOpen = management.indexOf('if (drawerCard && type === "drawerOriginal")');
+    const drawerEnd = management.indexOf('if ((type === "preview"', drawerOpen);
+    assert.doesNotMatch(management.slice(0, openSourceStart) + management.slice(openSourceEnd, openTabStart) +
+        management.slice(openTabEnd, drawerOpen) + management.slice(drawerEnd, studyStart) + management.slice(studyEnd),
         /dialog\.destroy\(\)/);
     assert.match(management, /owner\.dialog\.element\.querySelector\("\.card__v2-management"\)\.outerHTML = content/);
     assert.match(management, /if \(!isCurrent\(\)\) \{ return; \}/);
     const reload = management.slice(management.indexOf("const reloadPage ="),
-        management.indexOf("const applyBatchAction =", management.indexOf("const reloadPage =")));
+        management.indexOf("const selectMatching =", management.indexOf("const reloadPage =")));
     assert.match(reload, /owner\.view\.refresh\(\)/);
     assert.doesNotMatch(reload, /signal\.aborted/);
     assert.doesNotMatch(management, /<select data-type="batchAction"/);
-    assert.match(management, /label: lang\.flashcardReviewState, submenu:/);
-    assert.match(management, /label: lang\.flashcardPreset, submenu:/);
+    assert.match(management, /label: lang\.flashcardReviewState, icon: "iconPause", submenu:/);
+    assert.match(management, /label: lang\.flashcardPreset, icon: "iconSettings", submenu:/);
     assert.match(management, /if \(action === "reset"\) \{\s*confirmDialog\(\{\s*title: window\.siyuan\.languages\.reset,/);
 });
 
@@ -237,8 +381,8 @@ test("batch reset waits for confirmation and only submits selected cards in the 
         owner: {}, listenerOptions: {signal: {aborted: false}},
         dialog: {element: {isConnected: true, dataset: {}}},
         createFlashcardV2Operation: () => () => ({operationID: "operation", changedAt: 1000}),
-        selectedCardIDs: new Set(["selected", "not-on-page"]),
-        cards: [{card: {id: "selected"}}, {card: {id: "not-selected"}}],
+        selectedManagementCards: () => [{card: {id: "selected"}}],
+        flashcardV2ManagementBatchSize: 200,
         window: {siyuan: {languages: {reset: "Reset", resetCardTip: "Reset ${x}"}}},
         genUUID: () => "operation", reloadPage: (): void => {},
         confirmDialog: (options: {text: string, confirm: () => void}) => {
@@ -265,7 +409,7 @@ test("management exposes desktop actions and puts flag and tag settings beside t
     for (const reviewSetID of ["", "deck"]) {
         for (const policyScope of [undefined, {type: "document"}]) {
             const html = runInNewContext("`" + tools + "`", {window: {siyuan: {languages: lang}}, lang,
-                filters: {}, filterCount: 0, reviewSetID, policyScope, escapeHtml, escapeAttr: escapeHtml,
+                filters: {}, filterCount: 0, reviewSetID, policyScope, owner: {}, escapeHtml, escapeAttr: escapeHtml,
                 availableFlashcardV2ReviewResume: () => false});
             const buttons = [...html.matchAll(/<button[^>]*data-type="([^"]+)"[^>]*>/g)];
             const visible = buttons.filter(([tag]) => !tag.includes("fn__none")).map(([, type]) => type);
@@ -279,15 +423,16 @@ test("management exposes desktop actions and puts flag and tag settings beside t
             assert.equal(visible.includes("saveReviewSet"), !reviewSetID);
             assert.equal(visible.includes("scopePolicy"), !!policyScope);
             assert.ok(!visible.includes("batchMenu"));
-            assert.doesNotMatch(html, /flagDefinitions|tagDefinitions/);
+            assert.doesNotMatch(html, /deckSettings|flagDefinitions|tagDefinitions/);
             assert.doesNotMatch(html, /data-type="batchApply"/);
             assert.doesNotMatch(html, /managementTab/);
         }
     }
-    assert.match(source, /if \(owner\.filterKey && !isMobile\(\)\)[\s\S]*?header\.insertAdjacentHTML\("afterend", [\s\S]*?data-type="managementTab"[^>]*aria-label="\$\{escapeAttr\(lang\.openInNewTab\)\}"[^>]*>\s*<svg/);
+    assert.match(source, /if \(\(owner\.filterKey \|\| owner\.pendingEdits\) && !isMobile\(\)\)[\s\S]*?header\.insertAdjacentHTML\("afterend", [\s\S]*?data-type="managementTab"[^>]*aria-label="\$\{escapeAttr\(lang\.openInNewTab\)\}"[^>]*>\s*<svg/);
     const aside = source.indexOf('<aside class="card__manage-sidebar">');
     const sidebar = source.slice(aside, source.indexOf("</aside>", aside));
     assert.deepEqual([...sidebar.matchAll(/\$\{section\("([^"]+)"/g)].map(match => match[1]), ["decks", "status", "flags", "tags"]);
+    assert.match(sidebar, /section\("decks"[^\n]*type: "deckSettings"/);
     assert.match(sidebar, /section\("flags"[\s\S]*?type: "flagDefinitions"/);
     assert.match(sidebar, /section\("tags"[^\n]*type: "tagDefinitions"/);
 });
@@ -318,6 +463,11 @@ test("status and flag filters keep their counts visible across sidebar layouts",
             view.style.width = width + "px";
             const columns = width < 720 ? 2 : 1;
             const rects = buttons.map(button => button.getBoundingClientRect());
+            if (width >= 720 && (getComputedStyle(buttons[0], "::before").content === "none" ||
+                Math.abs(buttons[0].querySelector("span").getBoundingClientRect().left -
+                    buttons[1].querySelector("span").getBoundingClientRect().left) > 1)) {
+                throw new Error("All status is missing its marker or is out of line");
+            }
             for (const [i, rect] of rects.entries()) {
                 const count = buttons[i].querySelector("small").getBoundingClientRect();
                 const firstCount = buttons[i % columns].querySelector("small").getBoundingClientRect();
@@ -353,20 +503,23 @@ test("status and flag filters keep their counts visible across sidebar layouts",
         ["全部", "", "", "false"], ["新卡", "reviewState", "new", "false"], ["旧卡", "reviewState", "review", "true"],
         ["学习", "reviewState", "learning", "false"], ["重学", "reviewState", "relearning", "false"], ["疑难", "leech", "true", "false"],
         ["待编辑", "editLater", "true", "false"], ["已搁置", "buried", "true", "false"], ["已暂停", "suspended", "true", "true"],
+        [languages.flashcardDueToday, "today", "due", "false"],
+        [languages.flashcardStatisticsTodayReviewed, "today", "reviewed", "false"],
     ]);
 });
 
 test("sidebar counts accumulate across pages and match independent status and effective tag filters", () => {
     const counts = new Map<string, number>();
     const thresholds = new Map([["suspend-only", 1], ["disabled", 0]]);
-    countFlashcardManagementPage(counts, [{card: {flag: 3, editLater: {}},
-        reviewState: {state: "review", suspended: true, buriedUntil: 23, lapses: 1},
-        effectivePresetID: "suspend-only", effectiveTagIDs: ["tag-a", "tag-a"]}], 20, thresholds);
-    countFlashcardManagementPage(counts, [{card: {flag: 0},
-        reviewState: {state: "new", suspended: false, buriedUntil: 20, lapses: 20},
-        effectivePresetID: "disabled", effectiveTagIDs: ["tag-a", "tag-b", "leech"]}], 20, thresholds);
+    const now = new Date(2026, 11, 7, 12).getTime();
+    countFlashcardManagementPage(counts, [{card: {flag: 3, generationStatus: "active", editLater: {}},
+        reviewState: {state: "review", suspended: true, buriedUntil: now + 3, lapses: 1, due: now, lastReview: now - 10},
+        effectivePriority: "learning", effectivePresetID: "suspend-only", effectiveTagIDs: ["tag-a", "tag-a"]}], now, thresholds);
+    countFlashcardManagementPage(counts, [{card: {flag: 0, generationStatus: "active"},
+        reviewState: {state: "new", suspended: false, buriedUntil: now, lapses: 20, due: now},
+        effectivePriority: "unset", effectivePresetID: "disabled", effectiveTagIDs: ["tag-a", "tag-b", "leech"]}], now, thresholds);
     assert.equal(counts.get("status:all"), 2);
-    for (const state of ["review", "new", "suspended", "buried", "editLater", "leech"]) {
+    for (const state of ["review", "new", "suspended", "buried", "editLater", "leech", "due", "reviewed"]) {
         assert.equal(counts.get("status:" + state), 1);
     }
     assert.equal(counts.get("flag:0"), 1);
@@ -400,7 +553,7 @@ test("management restores filters per entry and clearing them keeps the fixed sc
         source.indexOf("const openFlashcardV2ReviewSetEditor ="));
     const helpers = source.slice(source.indexOf("const openFlashcardManagement ="), source.indexOf("export const mountFlashcardManagement =")) +
         source.slice(source.indexOf("const saveFlashcardManagementFilters ="), source.indexOf("const openFlashcardV2ReviewSetCards ="));
-    const storage = {flashcards: {groupBySource: true, managementFilters: {
+    const storage = {flashcards: {groupBySource: true, managementSort: {sortBy: "createdAt", sortDescending: true}, managementFilters: {
         global: {flag: "2"},
         "notebook:fixed": {content: "find me", notebookID: "other"},
     }}};
@@ -412,6 +565,7 @@ test("management restores filters per entry and clearing them keeps the fixed sc
         }).outputText, {
         window: {siyuan: {storage}},
         Constants: {LOCAL_FLASHCARD: "flashcards"},
+        normalizeFlashcardManagementSort,
         FlashcardV2ManagementView,
         setStorageVal: (key: keyof typeof storage, value: typeof storage.flashcards) => assert.equal(storage[key], value),
         openFlashcardV2ReviewSetCards: (_id: string, _name: string, _offset: number, value: typeof filters,
@@ -425,6 +579,7 @@ test("management restores filters per entry and clearing them keeps the fixed sc
     assert.equal(storage.flashcards.managementFilters.global.flag, "2");
     assert.equal(storage.flashcards.groupBySource, true);
     open("", "Manage", "notebook:fixed", {notebookID: "fixed"});
+    assert.deepEqual((owner as {sort?: unknown}).sort, {sortBy: "createdAt", sortDescending: true});
     assert.equal(filters.content, undefined);
     assert.equal(filters.notebookID, "fixed");
 });
@@ -449,7 +604,9 @@ test("the source preview ignores a superseded request and a response after the m
     };
     const open = runInNewContext(script, {
         sourcePreview: {classList: {remove: () => {}}, querySelector: () => ({textContent: ""})}, sourcePreviewBody: body,
-        sourceDetails: {innerHTML: ""}, management: {dataset: {}}, lang: {}, escapeHtml, reviewStateLabel: () => "Review",
+        sourceDetails: {innerHTML: ""}, management: {dataset: {}}, owner: {showAnswer: true}, escapeHtml, reviewStateLabel: () => "Review",
+        lang: {loading: "Loading", flashcardInheritedPreset: "Inherit: ${name}", default: "Default"},
+        managementOptions: {presets: []}, tagNames: new Map(),
         deck: {querySelector: (): null => null}, loadFlashcardManagementText() {},
         listenerOptions: {signal: controller.signal},
         window: {siyuan: {languages: {loading: "Loading", emptyContent: "Empty"}},
@@ -498,6 +655,16 @@ const managementRenderers = () => {
     });
 };
 
+test("saved management sorting accepts creation time in both directions", () => {
+    for (const sortDescending of [true, false]) {
+        const sort = {sortBy: "createdAt", sortDescending};
+        assert.deepEqual(normalizeFlashcardManagementSort(JSON.parse(JSON.stringify(sort))), sort);
+    }
+    for (const invalid of [undefined, null, {sortBy: "tags", sortDescending: false}, {sortBy: "createdAt", sortDescending: "true"}]) {
+        assert.equal(normalizeFlashcardManagementSort(invalid), undefined);
+    }
+});
+
 test("grouped and ungrouped management use the same columns with sorting in the ungrouped view", () => {
     const [renderHeader, renderCards] = managementRenderers();
     const result = {
@@ -527,7 +694,7 @@ test("grouped and ungrouped management use the same columns with sorting in the 
     }
     assert.doesNotMatch(renderHeader(true, undefined, columns), /data-type="sortColumn"/);
     const sortableHeader = renderHeader(false, sort, columns);
-    assert.match(sortableHeader, /data-sort-key="due"[^>]*aria-pressed="true"[^>]*><span>Due<\/span><svg aria-hidden="true"/);
+    assert.match(sortableHeader, /data-sort-key="due"[^>]*aria-pressed="true"[^>]*><span>Due time<\/span><svg aria-hidden="true"/);
     assert.doesNotMatch(sortableHeader, /b3-button--wrap/);
 });
 
@@ -582,7 +749,7 @@ test("desktop right click opens the card or batch menu and keeps checked rows in
     }).outputText;
     const output = await runBrowserCase(async data => {
         const management = document.body.appendChild(document.createElement("div"));
-        management.innerHTML = '<button data-type="batchMenu"></button><ul><li><input type="checkbox" data-type="selectPage"></li>' +
+        management.innerHTML = '<button data-type="batchMenu"></button><button data-type="selectMatching"></button><ul><li><input type="checkbox" data-type="selectPage"></li>' +
             ["a", "b", "c"].map(id => '<li class="card__v2-managed-card" data-id="' + id +
                 '"><input type="checkbox" data-type="selectCard"><button data-type="more"></button></li>').join("") + "</ul>";
         const list = management.querySelector("ul");
@@ -591,10 +758,10 @@ test("desktop right click opens the card or batch menu and keeps checked rows in
         const opened: string[] = [];
         const open = (menu: string, position: {x: number; y: number}) => opened.push([menu, position.x, position.y].join(":"));
         const refresh = new Function("management", "list", "cards", "selectedCardIDs", "dialog", "lang",
-            "isMobile", "isBatchPending", "openBatchMenu", "openCardMenu", "listenerOptions", data.script)(
-            management, list, cards, selectedCardIDs, {element: management}, {manage: "Manage"},
+            "isMobile", "isBatchPending", "openBatchMenu", "openCardMenu", "listenerOptions", "owner", "nextOffset", data.script)(
+            management, list, cards.map(element => ({card: {id: element.dataset.id}})), selectedCardIDs, {element: management}, {manage: "Manage"},
             () => false, () => false, (_target: HTMLElement, position: {x: number; y: number}) => open("batch", position),
-            (_target: HTMLElement, row: HTMLElement, position: {x: number; y: number}) => open(row.dataset.id, position), {});
+            (_target: HTMLElement, row: HTMLElement, position: {x: number; y: number}) => open(row.dataset.id, position), {}, {}, undefined);
         refresh();
         for (const index of [0, 2, 2]) {
             const card = cards[index];
@@ -626,7 +793,9 @@ test("management gallery reserves its footer and the table keeps status badges i
     const styles = (name: string) => compile("src/assets/scss/" + name + ".scss", {logger: Logger.silent}).css;
     const result = await runBrowserCase(async (data, desktopCSS) => {
         const style = document.head.appendChild(document.createElement("style"));
-        const management = document.body.appendChild(document.createElement("div"));
+        const dialog = document.body.appendChild(document.createElement("div"));
+        dialog.className = "card__dashboard-dialog";
+        const management = dialog.appendChild(document.createElement("div"));
         management.className = "card__v2-management";
         management.style.height = "500px";
         management.innerHTML = '<div class="card__manage-results"><ul class="b3-list fn__flex-1 card__v2-management-list">' +
@@ -666,8 +835,8 @@ test("management gallery reserves its footer and the table keeps status badges i
         row.style.fontSize = "";
         management.style.width = "1280px";
         style.textContent = desktopCSS;
-        management.style.setProperty("--flashcard-management-columns", "38px 42px 1fr 64px 80px 70px 98px repeat(4, 64px) 72px");
-        ["flag", "front", "status", "due", "kind", "reps", "interval", "difficulty", "stability", "tags"].forEach((key, i) =>
+        management.style.setProperty("--flashcard-management-columns", "38px 42px 1fr 64px 80px 70px 90px 98px repeat(4, 64px) 72px");
+        ["flag", "front", "status", "due", "kind", "priority", "reps", "interval", "difficulty", "stability", "tags"].forEach((key, i) =>
             management.style.setProperty("--flashcard-column-" + key, String(i + 2)));
         management.style.setProperty("--flashcard-management-width", "820px");
         row.getBoundingClientRect();
@@ -684,9 +853,6 @@ test("management gallery reserves its footer and the table keeps status badges i
             captionMiddle('[data-sort-key="reps"] > span')) > 1) {
             throw new Error("Sortable and plain header captions are not vertically aligned");
         }
-        if (getComputedStyle(row.querySelector(".card__manage-row-actions")).backgroundColor !== "rgba(0, 0, 0, 0)") {
-            throw new Error("Row actions obscure the row background");
-        }
         const emptyAnswer = management.querySelector('[data-id="image"] [data-card-back]');
         management.dataset.answerVisible = "true";
         if (!bounds("[data-card-back]").height || emptyAnswer.getBoundingClientRect().height) {
@@ -696,7 +862,7 @@ test("management gallery reserves its footer and the table keeps status badges i
         if (bounds("[data-card-back]").height || emptyAnswer.getBoundingClientRect().height) {
             throw new Error("The answer switch did not hide the summary");
         }
-        for (const key of ["kind", "due", "reps", "interval", "difficulty", "stability"]) {
+        for (const key of ["kind", "priority", "due", "reps", "interval", "difficulty", "stability"]) {
             const selector = '[data-management-cell="' + key + '"]';
             const cell = bounds(selector);
             const heading = header.querySelector(selector).getBoundingClientRect();
@@ -714,6 +880,69 @@ test("management gallery reserves its footer and the table keeps status badges i
         const value = row.querySelector('[data-management-cell="reps"]').firstChild;
         if (reps.scrollWidth > reps.clientWidth || Math.abs(center(reps) - center(value)) > 1) {
             throw new Error(`Misaligned numeric header: label ${center(reps)}, value ${center(value)}, width ${reps.clientWidth}/${reps.scrollWidth}`);
+        }
+        management.style.width = "790px";
+        const list = management.querySelector("ul");
+        list.style.overflow = "auto";
+        row.setAttribute("data-selected", "");
+        const actions = row.querySelector<HTMLElement>(".card__manage-row-actions");
+        const drawer = dialog.appendChild(document.createElement("aside"));
+        drawer.className = "card__v2-management-source-preview";
+        drawer.style.height = "180px";
+        drawer.style.width = "300px";
+        drawer.style.setProperty("--b3-font-size", "14px");
+        drawer.style.setProperty("--b3-font-size-editor", "36px");
+        drawer.innerHTML = '<header class="card__manage-drawer-header">Source preview</header>' +
+            '<div class="card__manage-drawer-scroll"><div class="card__manage-drawer-details">' +
+            ("<p>Prompt, answer and history</p>".repeat(12)) + "</div><div data-card-source-preview-body>" +
+            ("<p>Original content</p>".repeat(12)) + '</div></div><div class="card__manage-drawer-actions">' +
+            ["Open", "Suspend", "Set due time", "More"].map(label => '<button class="b3-button">' + label + "</button>").join("") +
+            "</div>";
+        const drawerActions = drawer.querySelector<HTMLElement>(".card__manage-drawer-actions");
+        for (const [surface, editor, expected] of [["#f6f6f6", "#fff", "rgb(246, 246, 246)"],
+            ["#2c2c2c", "#1e1e1e", "rgb(44, 44, 44)"]]) {
+            dialog.style.setProperty("--b3-theme-surface", surface);
+            dialog.style.setProperty("--b3-theme-background", editor);
+            if (getComputedStyle(actions).backgroundColor !== expected) {
+                throw new Error("Pinned actions use a different surface than the dialog");
+            }
+            const footer = getComputedStyle(drawerActions);
+            if (footer.backgroundColor !== expected || footer.flexShrink !== "0") {
+                throw new Error("Source preview actions should stay pinned and match the dialog surface");
+            }
+        }
+        const scroll = drawer.querySelector<HTMLElement>(".card__manage-drawer-scroll");
+        const original = scroll.querySelector<HTMLElement>("[data-card-source-preview-body]");
+        for (const css of [desktopCSS, data.mobileCSS]) {
+            style.textContent = css;
+            if (scroll.clientHeight >= scroll.scrollHeight || getComputedStyle(original).fontSize !== "14px") {
+                throw new Error("The long details must scroll and use the compact preview font");
+            }
+            scroll.scrollTop = scroll.scrollHeight;
+            const footer = drawerActions.getBoundingClientRect();
+            if (footer.top < scroll.getBoundingClientRect().bottom || footer.bottom > drawer.getBoundingClientRect().bottom + 1 ||
+                [...drawerActions.children].some(button => button.getBoundingClientRect().bottom > footer.bottom + 1)) {
+                throw new Error("Details must keep the full action row visible after scrolling");
+            }
+        }
+        style.textContent = desktopCSS;
+        const controls = actions.querySelectorAll("button");
+        if (controls.length !== 3 || list.scrollWidth <= list.clientWidth) {
+            throw new Error("Expected three visible controls on a horizontally scrollable table");
+        }
+        for (const direction of ["ltr", "rtl"]) {
+            management.dir = direction;
+            for (const fraction of [0, 0.5, 1]) {
+                list.scrollLeft = (direction === "ltr" ? 1 : -1) * fraction * (list.scrollWidth - list.clientWidth);
+                const start = list.getBoundingClientRect().left + list.clientLeft;
+                const end = start + list.clientWidth;
+                for (const control of controls) {
+                    const {left, right, width} = control.getBoundingClientRect();
+                    if (!width || left < start - 1 || right > end + 1) {
+                        throw new Error(`Clipped row control in ${direction} at ${fraction}: ${left} to ${right}, viewport ${start} to ${end}`);
+                    }
+                }
+            }
         }
         return "Layout verified";
     }, {header, rows, mobileCSS: styles("mobile")}, styles("base"));

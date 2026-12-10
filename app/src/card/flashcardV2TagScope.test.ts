@@ -17,18 +17,50 @@ const plain = (value: unknown) => JSON.parse(JSON.stringify(value));
 
 test("tag scope is identical in management and saved review sets", () => {
     for (const tagScope of ["", "descendantOf"]) {
-        for (const tagMatch of ["any", "all"]) {
+        for (const tagMatch of ["any", "all", "none"]) {
             const filters = {tagIDs: ["parent", "other"], tagScope, tagMatch};
             const saved = context.api.reviewSetQuery({}, undefined, filters);
             const management = context.api.flashcardManagementQuery(filters);
             assert.deepEqual(plain(saved), plain(management));
-            assert.equal(saved.root.operator, tagMatch === "all" ? "and" : "or");
-            assert.ok(saved.root.children.every((child: {comparator: string}) => child.comparator === (tagScope || "equal")));
+            const group = tagMatch === "none" ? saved.root.children[0] : saved.root;
+            if (tagMatch === "none") {
+                assert.equal(saved.root.operator, "not");
+                assert.equal(saved.root.children.length, 1);
+            }
+            assert.equal(group.operator, tagMatch === "all" ? "and" : "or");
+            assert.deepEqual(plain(group.children), filters.tagIDs.map(value => ({
+                operator: "predicate", field: "tagID", comparator: tagScope || "equal", value,
+            })));
             assert.deepEqual(plain(context.api.reviewSetTagValues(saved)), filters);
             const edited = context.api.reviewSetQuery({priority: "exam"}, saved);
             assert.deepEqual(plain(edited.root.children[0]), plain(saved.root));
         }
     }
+});
+
+test("a saved single-tag exclusion can be replaced or cleared", () => {
+    const filters = {tagIDs: ["parent"], tagScope: "descendantOf", tagMatch: "none"};
+    const saved = context.api.reviewSetQuery({priority: "exam"}, undefined, filters);
+    assert.deepEqual(plain(context.api.reviewSetTagValues(saved)), filters);
+    assert.deepEqual(plain(saved.root.children[0]), {
+        operator: "not",
+        children: [{operator: "predicate", field: "tagID", comparator: "descendantOf", value: "parent"}],
+    });
+    const empty: typeof filters = {...filters, tagIDs: []};
+    assert.deepEqual(plain(context.api.reviewSetQuery({priority: "exam"}, saved, empty).root), {
+        operator: "predicate", field: "priority", comparator: "equal", value: "exam",
+    });
+    assert.equal(context.api.flashcardManagementQuery(empty), undefined);
+    assert.equal(context.api.flashcardManagementFilterCount(empty), 0);
+    const replaced = context.api.reviewSetQuery({priority: "exam"}, saved, {...filters, tagMatch: "any"});
+    assert.deepEqual(plain(replaced.root.children[0]), plain(saved.root.children[0].children[0]));
+});
+
+test("negation of an all-tags group is preserved as a custom condition", () => {
+    const both = context.api.reviewSetQuery({}, undefined, {tagIDs: ["parent", "other"], tagMatch: "all"});
+    const base = {version: 1, root: {operator: "not", children: [both.root]}};
+    assert.deepEqual(plain(context.api.reviewSetTagValues(base)), {});
+    assert.deepEqual(plain(context.api.reviewSetQuery({}, base, {tagIDs: []})), plain(base));
 });
 
 test("editing a descendant filter replaces rather than compounds it", () => {

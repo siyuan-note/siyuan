@@ -6,6 +6,7 @@ package model
 
 import (
 	"bytes"
+	"context"
 	"encoding/base64"
 	"encoding/json"
 	"errors"
@@ -25,6 +26,7 @@ import (
 	"runtime/debug"
 	"sort"
 	"strings"
+	"time"
 
 	"github.com/88250/gulu"
 	"github.com/88250/lute"
@@ -42,6 +44,7 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/cache"
 	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/filesys"
+	flashcardv2 "github.com/siyuan-note/siyuan/kernel/flashcard"
 	"github.com/siyuan-note/siyuan/kernel/sql"
 	"github.com/siyuan-note/siyuan/kernel/task"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
@@ -939,34 +942,15 @@ func importSY0(zipPath, boxID, toPath string, createNotebook, autoDetect bool, s
 		}
 	}
 
-	// 普通笔记本将关联的闪卡数据合并到默认卡包 data/storage/riff/20230218211946-2kw8jgx 中
+	// Resolve archive cards before copying the documents; install them after the new blocks are indexed.
+	var importedFlashcardIDs []string
 	storageRiffDir := filepath.Join(storage, "riff")
 	if gulu.File.IsExist(storageRiffDir) {
-		deckToImport, loadErr := riff.LoadDeck(storageRiffDir, builtinDeckID, confFlashcardReadSnapshot.RequestRetention, confFlashcardReadSnapshot.MaximumInterval, confFlashcardReadSnapshot.Weights)
-		if nil != loadErr {
-			logging.LogErrorf("load deck [%s] failed: %s", name, loadErr)
-		} else {
-			deck := Decks[builtinDeckID]
-			if nil == deck {
-				var createErr error
-				deck, createErr = createDeck0("Built-in Deck", builtinDeckID)
-				if nil == createErr {
-					Decks[deck.ID] = deck
-				}
-			}
-
-			bIDs := deckToImport.GetBlockIDs()
-			cards := deckToImport.GetCardsByBlockIDs(bIDs)
-			for _, card := range cards {
-				deck.AddCard(ast.NewNodeID(), blockIDs[card.BlockID()])
-			}
-
-			if 0 < len(cards) {
-				if saveErr := deck.Save(); nil != saveErr {
-					logging.LogErrorf("save deck [%s] failed: %s", name, saveErr)
-				}
-			}
+		deck, loadErr := riff.LoadDeck(storageRiffDir, builtinDeckID, confFlashcardReadSnapshot.RequestRetention, confFlashcardReadSnapshot.MaximumInterval, confFlashcardReadSnapshot.Weights)
+		if loadErr != nil {
+			return createdBoxID, fmt.Errorf("load imported flashcards: %w", loadErr)
 		}
+		importedFlashcardIDs = remapImportedFlashcardBlocks(deck.GetBlockIDs(), blockIDs)
 	}
 
 	if len(avIDs) == 0 {
@@ -1212,6 +1196,12 @@ func importSY0(zipPath, boxID, toPath string, createNotebook, autoDetect bool, s
 		sql.IndexTreeQueue(tree)
 		util.PushEndlessProgress(Conf.language(73) + " " + fmt.Sprintf(Conf.language(70), treenode.ReadDocumentTitle(tree.Root).Text))
 	}
+	if len(importedFlashcardIDs) > 0 {
+		if cardErr := installImportedSYFlashcards(context.Background(), boxID, importedFlashcardIDs); cardErr != nil {
+			return createdBoxID, fmt.Errorf("documents copied, but imported flashcards could not be saved: %w", cardErr)
+		}
+	}
+
 	if sortErr = applyImportedSYSort(boxID, baseTargetPath, importedSortDocs, sourceSortIDs); nil != sortErr {
 		logging.LogErrorf("apply imported document sort failed: %s", sortErr)
 	}
@@ -1223,6 +1213,63 @@ func importSY0(zipPath, boxID, toPath string, createNotebook, autoDetect bool, s
 
 	task.AppendTask(task.UpdateIDs, util.PushUpdateIDs, blockIDs)
 	return
+}
+
+func remapImportedFlashcardBlocks(oldIDs []string, blockIDs map[string]string) []string {
+	seen := map[string]bool{}
+	ret := make([]string, 0, len(oldIDs))
+	for _, oldID := range oldIDs {
+		if id := blockIDs[oldID]; id != "" && !seen[id] {
+			seen[id] = true
+			ret = append(ret, id)
+		}
+	}
+	return ret
+}
+
+func installImportedSYFlashcards(ctx context.Context, boxID string, blockIDs []string) error {
+	if IsEncryptedBox(boxID) {
+		return errors.New("flashcards cannot be imported into an encrypted notebook")
+	}
+	for _, blockID := range blockIDs {
+		if treenode.GetBlockTreeInExactBox(blockID, boxID) == nil {
+			return fmt.Errorf("imported flashcard block [%s] is missing", blockID)
+		}
+	}
+	status, err := GetFlashcardV2MigrationStatus(ctx)
+	if err != nil {
+		return err
+	}
+	if status.State == flashcardv2.MigrationStateActive {
+		store, err := requireFlashcardV2Store(ctx, true)
+		if err != nil {
+			return err
+		}
+		_, err = store.CreateQuickSources(ctx, flashcardv2.QuickSourceRequest{
+			OperationID: flashcardv2.NewID(), BlockIDs: blockIDs, CreatedAt: time.Now().UnixMilli(),
+			BlockMetadata: flashcardV2CreationMetadata(blockIDs),
+		})
+		return err
+	}
+	// Preserve the original format for workspaces whose legacy migration has not activated.
+	deckLock.Lock()
+	defer deckLock.Unlock()
+	deck := Decks[builtinDeckID]
+	if deck == nil {
+		deck, err = createDeck0("Built-in Deck", builtinDeckID)
+		if err != nil {
+			return err
+		}
+		Decks[builtinDeckID] = deck
+	}
+	for _, blockID := range blockIDs {
+		deck.AddCard(ast.NewNodeID(), blockID)
+	}
+	if err = deck.Save(); err != nil {
+		return err
+	}
+	IncSyncIfNeeded(filepath.Join(getRiffDir(), builtinDeckID+".deck"), filepath.Join(getRiffDir(), builtinDeckID+".cards"))
+	return nil
 }
 
 // importSYAssets 将包内资源写入目标存储，并建立包内路径到目标路径的精确映射。
@@ -1499,15 +1546,14 @@ func ImportData(zipPath string) (err error) {
 	defer unlockSync()
 
 	logging.LogInfof("import data from [%s]", zipPath)
-	baseName := filepath.Base(zipPath)
-	ext := filepath.Ext(baseName)
-	baseName = strings.TrimSuffix(baseName, ext)
-	unzipPath := filepath.Join(filepath.Dir(zipPath), baseName)
-	err = gulu.Zip.Unzip(zipPath, unzipPath)
+	unzipPath, err := os.MkdirTemp(filepath.Dir(zipPath), "data-import-")
 	if err != nil {
-		return
+		return err
 	}
 	defer os.RemoveAll(unzipPath)
+	if err = gulu.Zip.Unzip(zipPath, unzipPath); err != nil {
+		return err
+	}
 
 	files, err := filepath.Glob(filepath.Join(unzipPath, "*/*.sy"))
 	if err != nil {

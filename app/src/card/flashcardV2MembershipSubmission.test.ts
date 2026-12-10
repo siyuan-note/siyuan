@@ -16,6 +16,7 @@ const setup = () => {
         succeed: () => void, finish: () => void, reject: (error: Error) => void}> = [];
     const factory = runInNewContext(js(`${operation}\n${submission}\ncreateFlashcardV2MembershipSubmission;`), {
         genUUID: () => `op-${++id}`,
+        flashcardV2ManagementBatchSize: 200,
         fetchPost: (_url: string, payload: typeof requests[number]["payload"], succeed: () => void) =>
             new Promise<void>((finish, reject) => { requests.push({payload, succeed, finish, reject}); }),
     }) as () => {pending: boolean, submit: (deck: string, cards: string | string[], mode: string, cb: () => void) => Promise<boolean>};

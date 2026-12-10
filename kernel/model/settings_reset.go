@@ -191,10 +191,7 @@ func ApplyResetSettings(previousSearch *conf.Search) {
 		// 队列重建会重新加载闪卡调度参数，保留卡片和复习进度。
 		task.AppendTask(task.DatabaseIndexFull, fullReindex)
 	} else {
-		deckLock.Lock()
-		waitForSyncingStorages()
 		LoadFlashcards()
-		deckLock.Unlock()
 	}
 }
 

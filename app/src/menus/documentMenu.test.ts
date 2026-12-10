@@ -269,17 +269,18 @@ for (const mobile of [false, true]) {
         const {open, items, flashcards} = setup(mobile);
         open();
         const cardItems = items.find(item => item.id === "riffCard").submenu as IMenu[];
+        assert.deepEqual(Array.from(cardItems.slice(-2), item => item.id), ["addToDeck", "removeCard"]);
         cardItems.find(item => item.id === "spaceRepetition").click(null, null);
         cardItems.find(item => item.id === "manage").click(null, null);
         const reviewTree = cardItems.find(item => item.id === "flashcardReviewDocumentTree");
         assert.equal(reviewTree.accelerator, "⌥⇧F");
         reviewTree.click(null, null);
-        cardItems.find(item => item.id === "flashcardManageDocumentTree").click(null, null);
+        assert.ok(!cardItems.some(item => item.id === "flashcardManageDocumentTree"));
         cardItems.find(item => item.id === "flashcardStatisticsDocumentTree").click(null, null);
         cardItems.find(item => item.id === "flashcardScopeSettings").click(null, null);
         cardItems.find(item => item.id === "removeCard").click(null, null);
         assert.equal(JSON.stringify(flashcards), JSON.stringify([
-            ["study", "doc", "doc", "Document"], ["manage", ["doc"], "Document"], ["tree", "doc", "review"], ["tree", "doc", "manage"],
+            ["study", "doc", "doc", "Document"], ["manage", ["doc"], "Document"], ["tree", "doc", "review"],
             ["tree", "doc", "statistics"], ["settings", "document", "doc"], ["remove", ["doc"]],
         ]));
     });
@@ -289,6 +290,7 @@ for (const mobile of [false, true]) {
         f.exports.initDocTreeMenu({} as never, {items: [menuTarget("doc"), menuTarget("peer")],
             elements: () => f.options.elements as NodeListOf<HTMLElement>, target: f.options.target});
         const items = f.items.find(item => item.id === "riffCard").submenu as IMenu[];
+        assert.deepEqual(Array.from(items, item => item.id), ["addToDeck", "removeCard"]);
         items.find(item => item.id === "removeCard").click(null, null);
         assert.equal(JSON.stringify(f.flashcards), JSON.stringify([["remove", ["doc", "peer"]]]));
     });

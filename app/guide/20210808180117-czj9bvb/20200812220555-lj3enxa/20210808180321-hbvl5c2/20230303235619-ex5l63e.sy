@@ -6,7 +6,7 @@
 		"id": "20230303235619-ex5l63e",
 		"title": "人工智能",
 		"type": "doc",
-		"updated": "20261204105418"
+		"updated": "20261205215444"
 	},
 	"Children": [
 		{
@@ -35,6 +35,108 @@
 				{
 					"Type": "NodeText",
 					"Data": "思源提供 AI 编辑、AI 智能体和语义搜索功能。使用这些功能前，需要根据实际用途配置相应的 API 提供商和模型。官方服务商的预设 API 基础地址为只读。模型聚合平台、本地服务和自定义提供商可以编辑 API 基础地址。"
+				}
+			]
+		},
+		{
+			"ID": "20261205212628-2f17fe1",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261205212628-2f17fe1",
+				"updated": "20261205212628"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "使用思源 DeepSeek"
+				}
+			]
+		},
+		{
+			"ID": "20261205212628-13616e3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205212628-13616e3",
+				"updated": "20261205212628"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "链滴账号开通思源 DeepSeek 后，在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "AI"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "模型提供商"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 打开「思源 DeepSeek」卡片，查看余额、价格、用量和账单。在用量图表上悬停或点按，可查看当天的明细。通过链滴充值，原生 iOS 使用苹果内购。充值账单只显示已到账的订单。支付宝付款时间已过时，可在支付宝账单中查看付款状态。iOS 暂时无法读取内购商品价格时，可点击「重试」重新加载。"
+				}
+			]
+		},
+		{
+			"ID": "20261205212628-b6a939a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205212628-b6a939a",
+				"updated": "20261205212628"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在支持的模型选择器中选择 siyuan-dsf。在智能体中点击发送，思源会把消息和相关会话内容转发给 DeepSeek。智能编辑会将本次材料和编辑上下文转发给 DeepSeek。按核实用量计费，优先扣赠额。下次充值优先偿还欠费。思源会分别记住智能编辑和智能体上次选择的模型。思源按量计费模型的选择绑定当前账号和工作空间。在记忆设置选用按量计费模型后，开启自动整理前须同意后台发送范围。需要翻译记忆概览时，点击「翻译」即可发起按量计费的翻译。"
+				}
+			]
+		},
+		{
+			"ID": "20261205215444-cb42e46",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205215444-cb42e46",
+				"updated": "20261205215444"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "使用思源 DeepSeek 自动识别图片时，在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "OCR"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中选择 AI 提供商和思源按量计费模型，再打开自动识别并同意发送范围。后台发送需要这项授权。"
 				}
 			]
 		},
@@ -162,39 +264,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261126162137-uz8oru2",
-				"updated": "20261126162137"
+				"updated": "20261205212628"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "中国大陆应用商店版安卓、鸿蒙原生版和中国大陆 App Store 版使用 DeepSeek 官方服务的 deepseek-flash 模型进行 AI 编辑和智能体对话。请在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "设置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "人工智能"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "API 提供商"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 填写自己的 DeepSeek API Key。"
+					"Data": "中国大陆应用商店版安卓、鸿蒙原生版，以及中国大陆 App Store 版暂不提供 AI 功能。"
 				}
 			]
 		},

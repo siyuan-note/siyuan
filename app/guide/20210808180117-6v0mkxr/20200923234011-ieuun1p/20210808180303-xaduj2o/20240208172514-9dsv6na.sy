@@ -7,7 +7,7 @@
 		"id": "20240208172514-9dsv6na",
 		"title": "Database",
 		"type": "doc",
-		"updated": "20261204204407"
+		"updated": "20261207233911"
 	},
 	"Children": [
 		{
@@ -117,7 +117,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Databases organize entries into fields. An entry can be bound to an existing content block or exist independently. Table, list, calendar, kanban, and gallery views present the same data with their own layout, filtering, and sorting settings."
+					"Data": "Databases organize entries into fields. An entry can be bound to an existing content block or exist independently. Table, list, calendar, kanban, gallery, and chart views share the same entries and can have separate filters."
 				}
 			]
 		},
@@ -1857,6 +1857,67 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261203123101-f8u72q8",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261203123101-f8u72q8",
+				"updated": "20261203123101"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Chart View"
+				}
+			]
+		},
+		{
+			"ID": "20261203123101-yshw0eo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261203123101-yshw0eo",
+				"updated": "20261203123101"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Add View"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Chart"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to add a chart to this database. Choose a bar, line, or pie chart, then group by a text, single-select, multi-select, or date field. For example, count tasks by status, or group their completion dates by month to see a trend."
+				}
+			]
+		},
+		{
+			"ID": "20261203123101-fzjizyc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261203123101-fzjizyc",
+				"updated": "20261203123101"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Each chart uses its own filters and includes all matching records across pages. Source edits update the chart. Count records, or sum or average a numeric field. Empty numbers are skipped and zero is included. Each selected option counts once per record. Undated entries are skipped in date groups. If a field is removed, choose a replacement above the chart. With many groups, bar and line charts provide a slider, and pie charts combine smaller slices under Other. Expand the statistics table to see every group."
 				}
 			]
 		},
@@ -6368,7 +6429,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Deleting a parent promotes its surviving direct children by one level without deleting descendants or bound documents and blocks. Duplicating a parent copies its entire subtree, including collapsed or filtered-out descendants. Copies receive new item identities; a copy of a bound item is unbound and does not duplicate its body. Structural operations support undo and redo."
+					"Data": "Deleting a parent removes all its descendants from the database, including collapsed or filtered-out entries. Bound documents and blocks are kept. To keep a child entry in the database, move it out of the parent before deleting the parent. Duplicating a parent copies its entire subtree, including collapsed or filtered-out descendants. Copies receive new item identities; a copy of a bound item is unbound and does not duplicate its body. Structural operations support undo and redo."
 				}
 			]
 		},
@@ -6392,7 +6453,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240818174922-r0eubvc",
-				"updated": "20261204204407"
+				"updated": "20261207115404"
 			},
 			"Children": [
 				{
@@ -6453,6 +6514,38 @@
 			]
 		},
 		{
+			"ID": "20261207115404-82e4249",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261207115404-82e4249",
+				"updated": "20261207115404"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Keymap"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", search for “Insert 1 above” and “Insert 1 below” to assign the table shortcuts. In a database table or list view, they insert a row at the same level as the selected row or cell."
+				}
+			]
+		},
+		{
 			"ID": "20260613194213-n2rytff",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -6465,7 +6558,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261110155812-vnwu8jk",
-				"updated": "20261201155052"
+				"updated": "20261207233911"
 			},
 			"Children": [
 				{
@@ -6480,12 +6573,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261110155812-jqq7g2f",
-				"updated": "20261201155052"
+				"updated": "20261207233911"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Primary keys and text fields can hold formatted content, including paragraphs, headings, lists, quotations, code, formulas, images, and block references. Views, entry details, relations, and rollups display the formatting. Search, filters, sorting, and plain-text copying use the text itself."
+					"Data": "Primary keys and text fields can hold formatted content, including paragraphs, headings, lists, quotations, code, formulas, images, and block references. Views, entry details, relations, and rollups display the formatting. Search, filters, sorting, and plain-text copying use the text itself. In a read-only document, click a non-empty text cell in a table or list view to read its full contents, whether it contains plain or formatted text."
 				}
 			]
 		},

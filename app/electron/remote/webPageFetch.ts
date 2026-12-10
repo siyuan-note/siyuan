@@ -13,6 +13,8 @@ import type {
 } from "electron";
 import {Channel} from "../shared/channels";
 
+const PAGE_RENDERER_SETUP_TIMEOUT_MS = 5000;
+
 type WebPageFetchResult = {html: string; text: string; plain: boolean};
 
 type WebPageFetcher = (rawURL: string, resolveProxy: (url: string) => Promise<string>,
@@ -162,7 +164,7 @@ const createWebPageFetcher = ({BrowserWindow, session, lookup, timeoutMs = 30000
                 });
             }
             const fetchedWindow = new BrowserWindow({show: false, width: 1024, height: 768, webPreferences: {
-                session: fetchSession, javascript: true, offscreen: true, images: false, sandbox: true,
+                session: fetchSession, javascript: true, images: false, sandbox: true,
                 nodeIntegration: false, contextIsolation: true, webviewTag: false, webgl: false,
                 backgroundThrottling: false, disableDialogs: true, navigateOnDragDrop: false,
             }});
@@ -186,7 +188,7 @@ const createWebPageFetcher = ({BrowserWindow, session, lookup, timeoutMs = 30000
                     `});
                 })(),
                 new Promise((_resolve, reject) => {
-                    setupTimer = setTimeout(() => reject(new Error("Page renderer setup timed out")), extractionMs);
+                    setupTimer = setTimeout(() => reject(new Error("Page renderer setup timed out")), PAGE_RENDERER_SETUP_TIMEOUT_MS);
                 }),
             ]);
             clearTimeout(setupTimer);

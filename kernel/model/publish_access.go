@@ -648,7 +648,7 @@ func newPublishAccessItemFilter(c *gin.Context, publishAccess PublishAccess) *at
 				return accessable
 			}
 
-			accessable := checkAttributeViewItemIDAccessableByPublishAccess(c, publishAccess, attrView, itemID)
+			accessable := CheckAttributeViewItemIDAccessableByPublishAccess(c, publishAccess, attrView, itemID)
 			itemAccess[itemID] = accessable
 			return accessable
 		},
@@ -753,7 +753,7 @@ func FilterViewByPublishAccess(c *gin.Context, publishAccess PublishAccess, view
 	ret = viewable
 
 	switch ret.GetType() {
-	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar:
+	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeChart:
 		table := av.TableFromViewable(ret)
 		filteredRows := []*av.TableRow{}
 		for _, row := range table.Rows {
@@ -971,7 +971,7 @@ func (filter *attributeViewPublishAccessFilter) filterViewable(attrView *av.Attr
 	}
 
 	switch viewable.GetType() {
-	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar:
+	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeChart:
 		table := av.TableFromViewable(viewable)
 		filter.filterGroupValue(attrView, table.BaseInstance)
 		for _, row := range table.Rows {
@@ -1287,7 +1287,7 @@ func (filter *attributeViewPublishAccessFilter) isItemAccessable(attrView *av.At
 	if accessable, ok := access[itemID]; ok {
 		return accessable
 	}
-	accessable := checkAttributeViewItemIDAccessableByPublishAccess(filter.c, filter.publishAccess, attrView, itemID)
+	accessable := CheckAttributeViewItemIDAccessableByPublishAccess(filter.c, filter.publishAccess, attrView, itemID)
 	access[itemID] = accessable
 	return accessable
 }
@@ -1337,7 +1337,8 @@ func checkAttributeViewItemAccessableByPublishAccess(c *gin.Context, publishAcce
 	return CheckBlockIdAccessableByPublishAccess(c, publishAccess, blockValue.Block.ID)
 }
 
-func checkAttributeViewItemIDAccessableByPublishAccess(
+// CheckAttributeViewItemIDAccessableByPublishAccess 检查条目是否存在且发布读者有权读取。
+func CheckAttributeViewItemIDAccessableByPublishAccess(
 	c *gin.Context,
 	publishAccess PublishAccess,
 	attrView *av.AttributeView,

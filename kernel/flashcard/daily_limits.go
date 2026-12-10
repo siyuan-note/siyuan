@@ -8,6 +8,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 	"time"
 )
 
@@ -152,7 +153,7 @@ func (projection *Projection) limitStudyQueueByPreset(ctx context.Context, resul
 	return selected, nil
 }
 
-// SessionQueueAt 根据当前日额度临时隐藏超限卡，保留持久会话顺序，使撤销后可以重新出卡。
+// SessionQueueAt 重新检查会话范围和复习资格，保留持久会话顺序及排期。
 func (projection *Projection) SessionQueueAt(ctx context.Context, sessionID string,
 	options StudyDayOptions) ([]SessionQueueCard, error) {
 	now := options.Now
@@ -174,7 +175,36 @@ func (projection *Projection) SessionQueueAt(ctx context.Context, sessionID stri
 	if err = decodeStrictJSON(revision.Payload, &session); err != nil {
 		return nil, err
 	}
-	if session.ReviewMode != "normal" || session.Status != "active" {
+	if session.Status != "active" {
+		return queue, nil
+	}
+	eligible, err := projection.eligibleSessionCards(ctx, session, queue, now)
+	if err != nil {
+		return nil, err
+	}
+	var undoCandidates []string
+	for _, item := range queue {
+		if _, available := eligible[item.Card.ID]; item.SessionCard.Status == "reviewed" && !available {
+			undoCandidates = append(undoCandidates, item.Card.ID)
+		}
+	}
+	excluded, err := projection.excludedSessionCards(ctx, session, undoCandidates)
+	if err != nil {
+		return nil, err
+	}
+	for i := range queue {
+		_, queue[i].UndoBlocked = excluded[queue[i].Card.ID]
+	}
+	if session.ReviewMode == "reinforcement" {
+		for index := range queue {
+			item := &queue[index]
+			if item.SessionCard.Status == "queued" || item.SessionCard.Status == "shown" {
+				if _, available := eligible[item.Card.ID]; !available {
+					item.SessionCard.Status = "skipped"
+					item.SessionCard.SkipReason = "no-longer-eligible"
+				}
+			}
+		}
 		return queue, nil
 	}
 	start, end := options.ReviewDayStart, options.ReviewDayEnd
@@ -186,10 +216,6 @@ func (projection *Projection) SessionQueueAt(ctx context.Context, sessionID stri
 		return nil, err
 	}
 	budget, err := projection.dailyPresetBudget(ctx, start, end)
-	if err != nil {
-		return nil, err
-	}
-	eligible, err := projection.eligibleSessionCards(ctx, queue, now)
 	if err != nil {
 		return nil, err
 	}
@@ -221,8 +247,13 @@ func (projection *Projection) SessionQueueAt(ctx context.Context, sessionID stri
 			continue
 		}
 		current, available := eligible[item.Card.ID]
-		if !available || current.ReviewState.Due > now ||
-			(item.SessionCard.StateRevisionID != "" && item.SessionCard.StateRevisionID != current.ReviewState.StateRevisionID) {
+		if available && current.ReviewState.Due <= now {
+			available, err = projection.sessionScheduleMatches(ctx, item.SessionCard, current.ReviewState.StateRevisionID)
+			if err != nil {
+				return nil, err
+			}
+		}
+		if !available || current.ReviewState.Due > now {
 			item.SessionCard.Status = "skipped"
 			item.SessionCard.SkipReason = "no-longer-eligible"
 			continue
@@ -240,7 +271,7 @@ func (projection *Projection) SessionQueueAt(ctx context.Context, sessionID stri
 	return queue, nil
 }
 
-func (projection *Projection) eligibleSessionCards(ctx context.Context, queue []SessionQueueCard,
+func (projection *Projection) eligibleSessionCards(ctx context.Context, session StudySession, queue []SessionQueueCard,
 	now int64) (map[string]CardSearchResult, error) {
 	cardIDs := make([]string, 0, len(queue))
 	for _, item := range queue {
@@ -248,7 +279,72 @@ func (projection *Projection) eligibleSessionCards(ctx context.Context, queue []
 			cardIDs = append(cardIDs, item.Card.ID)
 		}
 	}
-	return projection.eligibleCardsByID(ctx, cardIDs, now)
+	return projection.eligibleCardsForSession(ctx, session, cardIDs, now)
+}
+
+func (projection *Projection) eligibleCardsForSession(ctx context.Context, session StudySession, cardIDs []string,
+	now int64) (map[string]CardSearchResult, error) {
+	eligible := make(map[string]CardSearchResult, len(cardIDs))
+	if len(cardIDs) == 0 {
+		return eligible, nil
+	}
+	ids, err := CanonicalJSON(cardIDs)
+	if err != nil {
+		return nil, err
+	}
+	options := CardSearchOptions{Now: now, ForStudy: true, studyCardIDsJSON: string(ids)}
+	if session.ReviewMode == "reinforcement" {
+		options.IncludeSuspended = session.IncludeSuspended
+		options.IncludeBuried = session.IncludeBuried
+		options.IncludePaused = session.IncludePaused
+	}
+	var query *QueryAST
+	if len(session.QueryAST) != 0 {
+		parsed, parseErr := ParseQueryAST(session.QueryAST)
+		if parseErr != nil {
+			return nil, parseErr
+		}
+		query = &parsed
+	}
+	results, err := projection.SearchCards(ctx, query, options)
+	if err != nil || len(results) == 0 {
+		return eligible, err
+	}
+	members := make(map[string]struct{})
+	matchSets := func(setIDs []string) error {
+		clear(members)
+		for _, setID := range setIDs {
+			page, pageErr := projection.reviewSetCardPageWithEligible(ctx, setID, nil, options, results, true)
+			if errors.Is(pageErr, errReviewSetNotFound) || errors.Is(pageErr, errReviewSetConflict) {
+				continue
+			}
+			if pageErr != nil {
+				return pageErr
+			}
+			for _, id := range page.CardIDs {
+				members[id] = struct{}{}
+			}
+		}
+		results = slices.DeleteFunc(results, func(result CardSearchResult) bool {
+			_, matched := members[result.Card.ID]
+			return !matched
+		})
+		return nil
+	}
+	if len(session.ReviewSetIDs) != 0 {
+		if err = matchSets(session.ReviewSetIDs); err != nil {
+			return nil, err
+		}
+	}
+	if session.ReviewSetID != "" && len(results) != 0 {
+		if err = matchSets([]string{session.ReviewSetID}); err != nil {
+			return nil, err
+		}
+	}
+	for _, result := range results {
+		eligible[result.Card.ID] = result
+	}
+	return eligible, nil
 }
 
 func (projection *Projection) eligibleCardsByID(ctx context.Context, cardIDs []string,

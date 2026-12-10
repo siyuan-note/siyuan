@@ -21,6 +21,14 @@ func TestAttributeViewLayoutSpecLegacyRecovery(t *testing.T) {
 	testAttributeViewLayoutSpecRecovery(t, "spec9-layouts.json", "20260921000000-layouts", 9, 10, 1)
 }
 
+func TestAttributeViewChartSpecRecovery(t *testing.T) {
+	testAttributeViewLayoutSpecRecovery(t, "spec18-chart.json", "20261201000000-chart18", 18, 18, 1)
+}
+
+func TestAttributeViewPreChartSpecRecovery(t *testing.T) {
+	testAttributeViewLayoutSpecRecovery(t, "spec17-pre-chart.json", "20261201000000-prechrt", 17, 17, 1)
+}
+
 func TestAttributeViewDeprecatedLayoutLegacyRecovery(t *testing.T) {
 	testAttributeViewLayoutSpecRecovery(t, "spec1-deprecated-layouts.json", "20261010120001-encav00", 1, 8, 2)
 }

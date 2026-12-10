@@ -45,6 +45,8 @@ type memoryTask struct {
 	automatic bool
 	epoch     uint64
 	batch     *memoryBatch
+	builtin   *builtinMemoryOperation
+	owner     string
 }
 
 // Prepared suggestions and results live only as long as the bounded task cache.
@@ -423,16 +425,28 @@ var memoryComplete = func(ctx context.Context, cfg *conf.AI, prompt string) (str
 		}
 	}
 	ctx = util.ContextWithOpenAIResponsesBaseURL(ctx, p.BaseURL)
-	ctx = util.ContextWithOpenAIResponsesDefaultSampling(ctx)
-	response, err := util.CreateOpenAICompletion(ctx, NewAIProviderClient(p, m.Name), p.Protocol, openai.ChatCompletionRequest{
-		Model: m.Name, MaxCompletionTokens: maxOutput, ReasoningEffort: cfg.Memory.ReasoningEffort,
-		Messages: []openai.ChatCompletionMessage{{Role: openai.ChatMessageRoleSystem, Content: memorySystemPrompt}, {Role: openai.ChatMessageRoleUser, Content: prompt}}}, nil)
+	content, err := callMemoryModel(ctx, NewAIProviderClient(p, m.Name), p.Protocol, m.Name, maxOutput, cfg.Memory.ReasoningEffort, prompt)
 	if err != nil {
 		memoryLogModelFailure(memoryModelDiagnostic(ctx, memoryModelProtocol(p), err))
 		return "", classifyMemoryModelError(err)
 	}
+	return content, nil
+}
+
+func callMemoryModel(ctx context.Context, client *util.AIClient, protocol, model string, maxOutput int, effort, prompt string) (string, error) {
+	ctx = util.ContextWithOpenAIResponsesDefaultSampling(ctx)
+	request := openai.ChatCompletionRequest{
+		Model: model, MaxCompletionTokens: maxOutput, ReasoningEffort: effort,
+		Messages: []openai.ChatCompletionMessage{
+			{Role: openai.ChatMessageRoleSystem, Content: memorySystemPrompt},
+			{Role: openai.ChatMessageRoleUser, Content: prompt},
+		},
+	}
+	response, err := util.CreateOpenAICompletion(ctx, client, protocol, request, nil)
+	if err != nil {
+		return "", err
+	}
 	if len(response.Choices) != 1 || response.Choices[0].FinishReason != openai.FinishReasonStop || response.Choices[0].Message.Refusal != "" {
-		memoryLogModelFailure(memoryModelDiagnostic(ctx, memoryModelProtocol(p), memoryModelError(456)))
 		return "", memoryModelError(456)
 	}
 	return response.Choices[0].Message.Content, nil
@@ -460,6 +474,38 @@ func decodeMemoryProposal(raw string) (memoryProposal, error) {
 	}
 	return p, nil
 }
+func memoryMaintainSources(ctx context.Context, q apicontract.AIMemoryMaintainRequest, automatic bool) ([]memory.Source, error) {
+	if len(q.Text) > 64*1024 || len(q.SourceIDs) > 16 || q.OperationID == "" || len(q.OperationID) > 200 {
+		return nil, errors.New("invalid memory processing request")
+	}
+	sources := []memory.Source{}
+	for _, id := range q.SourceIDs {
+		s, err := memorySource(ctx, id)
+		if err != nil {
+			return nil, err
+		}
+		sources = append(sources, s)
+	}
+	if _, eligible := automaticMemoryConversation(sources); automatic && (q.Text != "" || !eligible) {
+		return nil, errors.New("automatic memory requires one committed user conversation")
+	}
+	totalInput := len(q.Text)
+	for _, source := range sources {
+		totalInput += len(source.Evidence)
+	}
+	if totalInput > 48000 {
+		return nil, errors.New("memory sources exceed processing budget; select fewer blocks")
+	}
+
+	if len(sources) == 0 {
+		if automatic || strings.TrimSpace(q.Text) == "" {
+			return nil, errors.New("no permitted memory sources")
+		}
+		sources = append(sources, memory.Source{Kind: "user", ID: q.OperationID, Revision: memoryHash([]byte(q.Text)), Evidence: q.Text})
+	}
+	return sources, nil
+}
+
 func StartAIMemory(ctx context.Context, q apicontract.AIMemoryMaintainRequest, automatic bool) (apicontract.AIMemoryTaskStarted, error) {
 	epoch := memoryWriteEpoch.Load()
 	if memoryClearActive.Load() {
@@ -478,36 +524,30 @@ func StartAIMemory(ctx context.Context, q apicontract.AIMemoryMaintainRequest, a
 	if automatic && !cfg.Memory.Enabled {
 		return apicontract.AIMemoryTaskStarted{}, errors.New("automatic memory maintenance is disabled")
 	}
-	if err := cfg.ValidateMemoryModel(); err != nil {
+	if err := validateSelectedMemoryModel(cfg); err != nil {
 		return apicontract.AIMemoryTaskStarted{}, err
 	}
-	if len(q.Text) > 64*1024 || len(q.SourceIDs) > 16 || q.OperationID == "" || len(q.OperationID) > 200 {
-		return apicontract.AIMemoryTaskStarted{}, errors.New("invalid memory processing request")
+	sources, err := memoryMaintainSources(ctx, q, automatic)
+	if err != nil {
+		return apicontract.AIMemoryTaskStarted{}, err
 	}
-	sources := []memory.Source{}
-	for _, id := range q.SourceIDs {
-		s, err := memorySource(ctx, id)
+	var builtin *builtinMemoryOperation
+	var owner string
+	if UsesBuiltinMemoryModel(cfg) {
+		if automatic {
+			builtin, _ = ctx.Value(builtinMemoryOperationContextKey{}).(*builtinMemoryOperation)
+			if err = builtin.check(cfg); err == nil && (!builtin.automatic || builtin.name != q.OperationID) {
+				err = &BuiltinAICloudError{Reason: "FORBIDDEN"}
+			}
+		} else {
+			builtin, err = newBuiltinManualMemoryOperation(ctx, cfg, "maintain:"+q.OperationID)
+		}
 		if err != nil {
 			return apicontract.AIMemoryTaskStarted{}, err
 		}
-		sources = append(sources, s)
-	}
-	if _, eligible := automaticMemoryConversation(sources); automatic && (q.Text != "" || !eligible) {
-		return apicontract.AIMemoryTaskStarted{}, errors.New("automatic memory requires one committed user conversation")
-	}
-	totalInput := len(q.Text)
-	for _, source := range sources {
-		totalInput += len(source.Evidence)
-	}
-	if totalInput > 48000 {
-		return apicontract.AIMemoryTaskStarted{}, errors.New("memory sources exceed processing budget; select fewer blocks")
-	}
-
-	if len(sources) == 0 {
-		if automatic || strings.TrimSpace(q.Text) == "" {
-			return apicontract.AIMemoryTaskStarted{}, errors.New("no permitted memory sources")
-		}
-		sources = append(sources, memory.Source{Kind: "user", ID: q.OperationID, Revision: memoryHash([]byte(q.Text)), Evidence: q.Text})
+		owner = builtinMemoryTaskOwner(builtin.round.Session)
+	} else if q.BuiltinRequestKey != "" {
+		return apicontract.AIMemoryTaskStarted{}, &BuiltinAICloudError{Reason: "STATUS_CHANGED"}
 	}
 	identity, _ := json.Marshal(struct {
 		Text      string
@@ -516,8 +556,9 @@ func StartAIMemory(ctx context.Context, q apicontract.AIMemoryMaintainRequest, a
 		Automatic bool
 	}{q.Text, sources, memoryConfigHash(cfg), automatic})
 	request := memoryHash(identity)
+	taskKey := builtinMemoryTaskKey(util.DataDir, q.OperationID, owner)
 	memoryTasks.Lock()
-	if prior := memoryTasks.tasks[util.DataDir+"\x00"+q.OperationID]; prior != nil {
+	if prior := memoryTasks.tasks[taskKey]; prior != nil {
 		if prior.request != request {
 			memoryTasks.Unlock()
 			return apicontract.AIMemoryTaskStarted{}, errors.New("memory task input changed; start a new task")
@@ -529,16 +570,18 @@ func StartAIMemory(ctx context.Context, q apicontract.AIMemoryMaintainRequest, a
 		// An explicit retry resumes prepared suggestions; before preparation it may retry the model.
 		runCtx, cancel := context.WithTimeout(context.Background(), 3*time.Minute)
 		prior.cancel = cancel
+		prior.builtin = builtin
 		prior.epoch = epoch
 		prior.status.State, prior.status.Error = "queued", ""
 		prior.status.Results = []apicontract.AIMemoryTaskResult{}
 		memoryTasks.Unlock()
-		go runAIMemory(runCtx, cfg, q, sources, automatic, prior)
+		go runAIMemory(builtin.context(runCtx), cfg, q, sources, automatic, prior)
 		return apicontract.AIMemoryTaskStarted{TaskID: q.OperationID}, nil
 	}
 	if automatic {
 		for _, prior := range memoryTasks.tasks {
-			if prior.dataDir == util.DataDir && prior.automatic && prior.request == request && (prior.status.State == "running" || prior.status.State == "queued") {
+			if prior.dataDir == util.DataDir && prior.owner == owner && prior.automatic && prior.request == request &&
+				(prior.status.State == "running" || prior.status.State == "queued") {
 				id := prior.status.TaskID
 				memoryTasks.Unlock()
 				return apicontract.AIMemoryTaskStarted{TaskID: id}, nil
@@ -551,16 +594,19 @@ func StartAIMemory(ctx context.Context, q apicontract.AIMemoryMaintainRequest, a
 		return apicontract.AIMemoryTaskStarted{}, errors.New("memory task capacity reached")
 	}
 	runCtx, cancel := context.WithTimeout(context.Background(), 3*time.Minute)
-	t := &memoryTask{request: request, automatic: automatic, epoch: epoch, dataDir: util.DataDir, created: time.Now(), status: apicontract.AIMemoryTaskData{TaskID: q.OperationID, State: "queued", Results: []apicontract.AIMemoryTaskResult{}}, cancel: cancel}
-	memoryTasks.tasks[util.DataDir+"\x00"+q.OperationID] = t
+	t := &memoryTask{request: request, automatic: automatic, epoch: epoch, dataDir: util.DataDir, created: time.Now(),
+		status: apicontract.AIMemoryTaskData{TaskID: q.OperationID, State: "queued", Results: []apicontract.AIMemoryTaskResult{}},
+		cancel: cancel, builtin: builtin, owner: owner}
+	memoryTasks.tasks[taskKey] = t
 	memoryTasks.Unlock()
-	go runAIMemory(runCtx, cfg, q, sources, automatic, t)
+	go runAIMemory(builtin.context(runCtx), cfg, q, sources, automatic, t)
 	return apicontract.AIMemoryTaskStarted{TaskID: q.OperationID}, nil
 }
 func GetAIMemoryTask(id string) (apicontract.AIMemoryTaskData, error) {
+	owner := currentBuiltinMemoryTaskOwner()
 	memoryTasks.Lock()
 	defer memoryTasks.Unlock()
-	t := memoryTasks.tasks[util.DataDir+"\x00"+id]
+	t := findAIMemoryTaskLocked(id, owner)
 	if t == nil {
 		return apicontract.AIMemoryTaskData{}, errors.New("memory task unavailable; retry explicitly")
 	}
@@ -569,14 +615,29 @@ func GetAIMemoryTask(id string) (apicontract.AIMemoryTaskData, error) {
 	return ret, nil
 }
 func CancelAIMemory(id string) error {
+	owner := currentBuiltinMemoryTaskOwner()
 	memoryTasks.Lock()
-	defer memoryTasks.Unlock()
-	t := memoryTasks.tasks[util.DataDir+"\x00"+id]
+	t := findAIMemoryTaskLocked(id, owner)
 	if t == nil {
+		memoryTasks.Unlock()
 		return errors.New("memory task not found")
 	}
-	t.cancel()
+	stop, builtin := t.cancel, t.builtin
+	running := t.status.State == "queued" || t.status.State == "running"
+	memoryTasks.Unlock()
+	if builtin == nil || running {
+		stopBuiltinMemoryOperation(builtin, stop)
+	}
 	return nil
+}
+
+func findAIMemoryTaskLocked(id, owner string) *memoryTask {
+	if owner != "" {
+		if task := memoryTasks.tasks[builtinMemoryTaskKey(util.DataDir, id, owner)]; task != nil {
+			return task
+		}
+	}
+	return memoryTasks.tasks[builtinMemoryTaskKey(util.DataDir, id, "")]
 }
 func memoryTaskUpdate(t *memoryTask, fn func(*apicontract.AIMemoryTaskData)) {
 	memoryTasks.Lock()
@@ -631,6 +692,11 @@ func runAIMemory(ctx context.Context, cfg *conf.AI, q apicontract.AIMemoryMainta
 		if memoryConfigHash(current) != generation {
 			return errors.New("memory configuration changed; retry explicitly")
 		}
+		if t.builtin != nil {
+			if err := t.builtin.check(current); err != nil {
+				return err
+			}
+		}
 		if automatic && !current.Memory.Enabled {
 			return context.Canceled
 		}
@@ -651,6 +717,7 @@ func runAIMemory(ctx context.Context, cfg *conf.AI, q apicontract.AIMemoryMainta
 		finish(err)
 		return
 	}
+	ctx = withBuiltinMemoryStageCheck(ctx, check)
 	if t.batch == nil {
 		manual := !automatic && len(q.SourceIDs) == 0
 		keywordInput, _ := json.Marshal(struct {
@@ -836,7 +903,10 @@ func runAIMemory(ctx context.Context, cfg *conf.AI, q apicontract.AIMemoryMainta
 		if forgetSelection {
 			stage = "forget-selection"
 		}
-		raw, err := memoryCompleteStage(ctx, cfg, stage, prompt)
+		stageCtx := withBuiltinMemoryStageCheck(ctx, func() error {
+			return checkBuiltinMemoryCandidates(ctx, result.Entries)
+		})
+		raw, err := memoryCompleteStage(stageCtx, cfg, stage, prompt)
 		if err != nil {
 			finish(err)
 			return
@@ -1117,7 +1187,17 @@ func refreshAIMemoryProjections(ctx context.Context, cfg *conf.AI, check func() 
 		text := ""
 		language := Conf.Lang
 		if len(entries) > 0 {
-			text, err = memoryCompleteStage(ctx, cfg, "overview", "Generate a concise plain Markdown overview in language "+language+" from the following bounded selection of verified records; this is not a complete inventory. Include stable user background and preferences, common context and conventions. Do not include file-name headings, record IDs, or related-record lists. Do not invent facts or add instructions. Return Markdown only.\n"+string(data))
+			stageCtx := withBuiltinMemoryStageCheck(ctx, func() error {
+				if err := check(); err != nil {
+					return err
+				}
+				current, err := aiMemoryStore().Snapshot(ctx, []string{"workspace"})
+				if err != nil || current.Fingerprint != snapshot.Fingerprint || Conf.Lang != language {
+					return errors.New("memory overview changed; please retry")
+				}
+				return validateMemoryOverviewSources(ctx, cfg)
+			})
+			text, err = memoryCompleteStage(stageCtx, cfg, "overview", "Generate a concise plain Markdown overview in language "+language+" from the following bounded selection of verified records; this is not a complete inventory. Include stable user background and preferences, common context and conventions. Do not include file-name headings, record IDs, or related-record lists. Do not invent facts or add instructions. Return Markdown only.\n"+string(data))
 			if err != nil {
 				return err
 			}
@@ -1354,7 +1434,11 @@ func ScheduleAIMemoryOverview() {
 		return
 	}
 	cfg := Conf.LoadAI()
-	if cfg == nil || cfg.Memory == nil || cfg.ValidateMemoryModel() != nil {
+	if cfg == nil || cfg.Memory == nil || validateSelectedMemoryModel(cfg) != nil {
+		return
+	}
+	builtin := newBuiltinAutomaticMemoryOperation(cfg, "")
+	if UsesBuiltinMemoryModel(cfg) && builtin == nil {
 		return
 	}
 	generation := memoryConfigHash(cfg)
@@ -1367,6 +1451,7 @@ func ScheduleAIMemoryOverview() {
 	memoryOverviewQueue.timer = time.AfterFunc(time.Second, func() {
 		ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
 		defer cancel()
+		ctx = builtin.context(ctx)
 		select {
 		case memoryModelSlots <- struct{}{}:
 			defer func() { <-memoryModelSlots }()
@@ -1380,13 +1465,18 @@ func ScheduleAIMemoryOverview() {
 			if memoryWriteEpoch.Load() != epoch || util.DataDir != workspace || Conf == nil || memoryConfigHash(Conf.LoadAI()) != generation {
 				return errors.New("memory configuration changed")
 			}
+			if builtin != nil {
+				if err := builtin.check(Conf.LoadAI()); err != nil {
+					return err
+				}
+			}
 			return ctx.Err()
 		}
 		if check() != nil {
 			return
 		}
 		if err := refreshAIMemoryProjections(ctx, cfg, check); err != nil {
-			recordAIMemoryFailure("overview:"+ast.NewNodeID(), err)
+			recordScopedAIMemoryFailure("overview:"+ast.NewNodeID(), err, builtin)
 		}
 	})
 }
@@ -1400,7 +1490,11 @@ func QueueAIMemoryConversation(sessionID, entryID string) {
 		return
 	}
 	cfg := Conf.LoadAI()
-	if cfg == nil || cfg.Memory == nil || !cfg.Memory.Enabled || cfg.ValidateMemoryModel() != nil {
+	if cfg == nil || cfg.Memory == nil || !cfg.Memory.Enabled || validateSelectedMemoryModel(cfg) != nil {
+		return
+	}
+	builtin := newBuiltinAutomaticMemoryOperation(cfg, "")
+	if UsesBuiltinMemoryModel(cfg) && builtin == nil {
 		return
 	}
 	workspace := util.DataDir
@@ -1412,13 +1506,20 @@ func QueueAIMemoryConversation(sessionID, entryID string) {
 		}
 		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 		defer cancel()
+		if builtin != nil && builtin.check(Conf.LoadAI()) != nil {
+			return
+		}
 		source, err := memorySource(ctx, id)
 		if err != nil {
 			return
 		}
 		q := apicontract.AIMemoryMaintainRequest{SourceIDs: []string{id}, OperationID: "conversation:" + sessionID + ":" + entryID + ":" + source.Revision}
+		if builtin != nil {
+			builtin.name = q.OperationID
+			ctx = builtin.context(ctx)
+		}
 		if _, startErr := StartAIMemory(ctx, q, true); startErr != nil {
-			recordAIMemoryFailure(q.OperationID, startErr)
+			recordScopedAIMemoryFailure(q.OperationID, startErr, builtin)
 		}
 	})
 }
@@ -1518,11 +1619,12 @@ func validateMemoryOverviewSourcesInScope(ctx context.Context, cfg *conf.AI) err
 
 // 最近任务只在本地管理员界面显示，不随模型工具结果外传，也不跨工作空间混用。
 func RecentAIMemoryTasks() []apicontract.AIMemoryTaskData {
+	owner := currentBuiltinMemoryTaskOwner()
 	memoryTasks.Lock()
 	defer memoryTasks.Unlock()
 	tasks := []*memoryTask{}
 	for _, task := range memoryTasks.tasks {
-		if task.dataDir == util.DataDir {
+		if task.dataDir == util.DataDir && (task.owner == "" || task.owner == owner) {
 			tasks = append(tasks, task)
 		}
 	}
@@ -1554,6 +1656,10 @@ func pruneMemoryTasksLocked() {
 }
 
 func recordAIMemoryFailure(operation string, err error) {
+	recordScopedAIMemoryFailure(operation, err, nil)
+}
+
+func recordScopedAIMemoryFailure(operation string, err error, builtin *builtinMemoryOperation) {
 	if err == nil {
 		return
 	}
@@ -1564,5 +1670,14 @@ func recordAIMemoryFailure(operation string, err error) {
 		return
 	}
 	// 后台入队错误不复制供应商返回正文、凭据或来源内容。
-	memoryTasks.tasks[util.DataDir+"\x00"+operation] = &memoryTask{dataDir: util.DataDir, created: time.Now(), cancel: func() {}, status: apicontract.AIMemoryTaskData{TaskID: operation, State: "failed", Error: "Automatic memory processing could not start; check model configuration and permitted sources", Results: []apicontract.AIMemoryTaskResult{}}}
+	var owner string
+	if builtin != nil {
+		owner = builtinMemoryTaskOwner(builtin.round.Session)
+	}
+	memoryTasks.tasks[builtinMemoryTaskKey(util.DataDir, operation, owner)] = &memoryTask{
+		dataDir: util.DataDir, owner: owner, created: time.Now(), cancel: func() {},
+		status: apicontract.AIMemoryTaskData{TaskID: operation, State: "failed",
+			Error:   "Automatic memory processing could not start; check model configuration and permitted sources",
+			Results: []apicontract.AIMemoryTaskResult{}},
+	}
 }

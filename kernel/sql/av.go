@@ -366,7 +366,7 @@ func renderViewWithContext(attrView *av.AttributeView, view *av.View, query stri
 	ret = renderView(attrView, view, query, &depth, renderedAttrViews, ignoreRows, deferTemplateValues, renderContext)
 
 	// 元数据、延迟模板和日历渲染不写入缓存，避免后续渲染读取已裁剪的条目。
-	if !ignoreRows && !deferTemplateValues && view.LayoutType != av.LayoutTypeCalendar {
+	if !ignoreRows && !deferTemplateValues && view.LayoutType != av.LayoutTypeCalendar && view.LayoutType != av.LayoutTypeChart {
 		attrView.RenderedViewables[ret.GetID()] = ret
 	}
 	renderedAttrViews[attrView.ID] = attrView
@@ -385,6 +385,10 @@ func renderView(attrView *av.AttributeView, view *av.View, query string, depth *
 	case av.LayoutTypeTable:
 		ret = renderAttributeViewTable(attrView, view, query, depth, cachedAttrViews, ignoreRows, deferTemplateValues,
 			renderContext)
+	case av.LayoutTypeChart:
+		table := renderAttributeViewTable(attrView, view, query, depth, cachedAttrViews, ignoreRows, deferTemplateValues, renderContext)
+		table.Group = nil
+		ret = &av.Chart{Table: table, Settings: *view.Chart}
 	case av.LayoutTypeCalendar:
 		table := renderAttributeViewTable(attrView, view, query, depth, cachedAttrViews, ignoreRows, deferTemplateValues, renderContext)
 		settings := view.Calendar.Settings

@@ -31,8 +31,8 @@ export const mobileKeydown = (app: App, event: KeyboardEvent) => {
         }
         if (matchHotKey(window.siyuan.config.keymap.general[key], event)) {
             const protyle = getCurrentEditor()?.protyle;
-            if (protyle) {
-                execByCommand({command: key, app, protyle, previousRange: protyle.toolbar.range});
+            if (protyle || key === "flashcardManageCards") {
+                execByCommand({command: key, app, protyle, previousRange: protyle?.toolbar.range});
             }
             return true;
         }

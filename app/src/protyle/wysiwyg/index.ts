@@ -1,6 +1,9 @@
 import {toggleMenu} from "../../menus/menuToggle";
 import {bindEditorFocusMemory} from "../util/editorFocusMemory";
 import {recordNativeInputUndo} from "./nativeInputUndo";
+/// #if !BROWSER
+import {bindEditorHistory} from "../undo/menuHistory";
+/// #endif
 import {expandAndroidWordSelection, isAndroidWordSelectionPending} from "../../mobile/util/wordSelection";
 import {bindBoundedBlockDragSelect} from "./boundedBlockDragSelect";
 import {bindEmbedToolbarVisibility} from "./embedToolbarVisibility";
@@ -16,7 +19,7 @@ import {isTabTextBoundary} from "./tabsBoundary";
 import {captureCompositionText} from "./compositionCaret";
 import {isCommittedTextInput, prepareInlineMathComposition} from "./compositionInput";
 import {bindIOSTouchCaret} from "./touchCaret";
-import {usesNativeTextMenu} from "./nativeTextMenu";
+import {shouldUseNativeTextMenu} from "./nativeTextMenu";
 import {bindListMarkerCaret} from "./listMarkerCaret";
 import {clearTouchBlockSelection} from "./touchBlockSelection";
 import {getSuperBlockColumnResize} from "../../block/superBlockResize";
@@ -555,6 +558,9 @@ export class WYSIWYG {
         this.protyle = protyle;
         this.element = document.createElement("div");
         this.element.className = "protyle-wysiwyg";
+        /// #if !BROWSER
+        bindEditorHistory(protyle, this.element);
+        /// #endif
         this.disposeFocusMemory = bindEditorFocusMemory(this.element);
         this.element.setAttribute("spellcheck", window.siyuan.config.editor.spellcheck.toString());
         // Android 和 iPhone 的原生编辑限于正文节点，避免输入法修改列表等结构容器。
@@ -3802,18 +3808,17 @@ export class WYSIWYG {
             }
             const selectElements = protyle.wysiwyg.element.querySelectorAll(".protyle-wysiwyg--select");
             /// #if MOBILE
-            if (isIOSDevice() && selectElements.length === 0 && !isInEmbedBlock(target) &&
-                usesNativeTextMenu(target, this.element)) {
+            if (!event.detail.target && (!(event instanceof PointerEvent) || event.pointerType !== "mouse") &&
+                selectElements.length === 0 && !isInEmbedBlock(target) && shouldUseNativeTextMenu(target, this.element)) {
                 // 不在系统选词菜单上叠加正文浮层，保留原生选区和选择手柄。
                 protyle.toolbar.subElement.classList.add("fn__none");
-                return;
-            }
-            if (event.isTrusted && !protyle.disabled && window.JSAndroid?.prepareWordSelection &&
-                selectElements.length === 0 && target.closest('[contenteditable="true"]') && !isInEmbedBlock(target)) {
-                const blockElement = hasClosestBlock(target);
-                if (blockElement && expandAndroidWordSelection(blockElement, true)) {
-                    return;
+                if (event.isTrusted && !protyle.disabled && window.JSAndroid?.prepareWordSelection) {
+                    const blockElement = hasClosestBlock(target);
+                    if (blockElement) {
+                        expandAndroidWordSelection(blockElement, true);
+                    }
                 }
+                return;
             }
             /// #endif
             /// #if BROWSER
@@ -3834,7 +3839,10 @@ export class WYSIWYG {
                 window.siyuan.menus.menu.popup({x, y});
                 return;
             }
-            const embedElement = isInEmbedBlock(target);
+            // 数据库富文本预览会截断块祖先查询，从预览外侧定位所属的数据库和嵌入块。
+            const richTextElement = hasClosestByClassName(target, "av__celltext--rich");
+            const blockTarget = richTextElement ? richTextElement.parentElement : target;
+            const embedElement = isInEmbedBlock(blockTarget);
             if (embedElement) {
                 if (!protyle.gutter) {
                     event.preventDefault();
@@ -3853,7 +3861,7 @@ export class WYSIWYG {
                 return false;
             }
 
-            const nodeElement = hasClosestBlock(target);
+            const nodeElement = hasClosestBlock(blockTarget);
             if (!nodeElement) {
                 return false;
             }
@@ -4852,7 +4860,7 @@ export class WYSIWYG {
             }
             const target = event.target as HTMLElement;
             /// #if MOBILE
-            if (isIOSDevice() && usesNativeTextMenu(target, this.element)) {
+            if (shouldUseNativeTextMenu(target, this.element)) {
                 // 双击选词与长按共用系统文字菜单，避免正文浮层覆盖后续触摸位置。
                 protyle.toolbar.subElement.classList.add("fn__none");
                 return;

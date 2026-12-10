@@ -19,10 +19,11 @@ export const keymapBindingsHtml = (keys: string[], defaults: string[]) => {
         ${keymapActionHtml("add", "iconAdd", languages.keymapAdd)}`;
 };
 
-export const genKeymapRowHtml = (label: string, dataKey: string, item: IShortcutKeymap) => {
+export const genKeymapRowHtml = (label: string, dataKey: string, item: IShortcutKeymap, description?: string) => {
     const keys = getKeymapBindings(item);
     return `<div class="b3-list-item b3-list-item--narrow b3-list-item--hide-action config-keymap__row" data-key="${attr(dataKey)}" data-keys="${attr(JSON.stringify(keys))}" data-defaults="${attr(JSON.stringify(getDefaultKeymapBindings(item)))}">
-        <span class="b3-list-item__text">${escapeHtml(label)}</span>
+        <span class="b3-list-item__text">${escapeHtml(label)}${description ?
+            `<span class="b3-label__text config-keymap__description">${escapeHtml(description)}</span>` : ""}</span>
         <div class="config-keymap__controls">${keymapBindingsHtml(keys, getDefaultKeymapBindings(item))}</div>
     </div>`;
 };

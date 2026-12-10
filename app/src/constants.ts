@@ -240,6 +240,8 @@ export abstract class Constants {
     public static readonly LOCAL_DIALOGPOSITION = "local-dialogposition";
     public static readonly LOCAL_SESSION_FIRSTLOAD = "local-session-firstload";
     public static readonly LOCAL_AGENT_PERMISSION_MODE = "local-agent-permission-mode";
+    public static readonly LOCAL_BUILTIN_AI_REQUESTS = "local-builtin-ai-requests";
+    public static readonly LOCAL_BUILTIN_AI_AGENT_REQUESTS = "local-builtin-ai-agent-requests";
     /** @deprecated 内置偏好改用 config.appearance.outlineKeepCurrentExpand，不再读取此旧键 */
     public static readonly LOCAL_OUTLINE = "local-outline";
     public static readonly LOCAL_PLUGIN_DOCKS = "local-plugin-docks";
@@ -250,6 +252,7 @@ export abstract class Constants {
     public static readonly LOCAL_RECENT_DOCS = "local-recent-docs";
     public static readonly LOCAL_CLOSED_TABS = "local-closed-tabs";
     public static readonly LOCAL_AV_CALENDAR_MODES = "local-av-calendar-modes";
+    public static readonly LOCAL_AV_RELATION_SORT_PREFIX = "local-av-relation-sort-";
     public static readonly LOCAL_TABS_READING = "local-tabs-reading";
     public static readonly LOCAL_MINDMAP_VIEWPORTS = "local-mindmap-viewports";
     public static readonly LOCAL_MINDMAP_LAST_THEME = "local-mindmap-last-theme";
@@ -557,6 +560,8 @@ export abstract class Constants {
             agentChat: {default: "", custom: ""},
             agentSend: {default: "⌘↩", custom: "⌘↩"},
             ...createDockKeymapDefaults("darwin"),
+            flashcardReviewAll: {default: "", custom: ""},
+            flashcardManageCards: {default: "", custom: ""},
             config: {default: "⌥P", custom: "⌥P"},
             dataHistory: {default: "⌥H", custom: "⌥H"},
             toggleWin: {default: "⌥M", custom: "⌥M"},
@@ -939,7 +944,7 @@ export abstract class Constants {
 </svg>`;
 
     // assets
-    public static readonly SIYUAN_ASSETS_IMAGE: string[] = [".apng", ".ico", ".cur", ".jpg", ".jpe", ".jpeg", ".jfif", ".pjp", ".pjpeg", ".png", ".gif", ".webp", ".bmp", ".svg", ".avif", ".tiff", ".tif", ".heic", ".heif"];
+    public static readonly SIYUAN_ASSETS_IMAGE: string[] = [".apng", ".ico", ".cur", ".jpg", ".jpe", ".jpeg", ".jfif", ".pjp", ".pjpeg", ".png", ".gif", ".webp", ".bmp", ".svg", ".avif", ".jxl", ".tiff", ".tif", ".heic", ".heif"];
     public static readonly AGENT_IMAGE_MIME_TYPES: readonly string[] = ["image/png", "image/jpeg", "image/gif", "image/webp"];
     public static readonly SIYUAN_ASSETS_AUDIO: string[] = [".mp3", ".wav", ".ogg", ".m4a", ".aac", ".flac"];
     public static readonly SIYUAN_ASSETS_VIDEO: string[] = [".mov", ".weba", ".mkv", ".mp4", ".webm"];

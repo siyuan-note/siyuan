@@ -232,18 +232,23 @@ type FlashcardV2CardSchemaField struct {
 }
 
 type FlashcardV2CardSearchOptions struct {
-	Now              int64  `json:"now" api:"optional,nullable"`
-	IncludeInactive  bool   `json:"includeInactive" api:"optional,nullable"`
-	IncludeSuspended bool   `json:"includeSuspended" api:"optional,nullable"`
-	IncludeBuried    bool   `json:"includeBuried" api:"optional,nullable"`
-	IncludePaused    bool   `json:"includePaused" api:"optional,nullable"`
-	IncludeConflicts bool   `json:"includeConflicts" api:"optional,nullable"`
-	GroupBySource    bool   `json:"groupBySource" api:"optional,nullable"`
-	ReturnCards      bool   `json:"returnCards" api:"optional,nullable"`
-	SortBy           string `json:"sortBy,omitempty" api:"optional,nullable,enum=due|reps|interval|difficulty|stability"`
-	SortDescending   bool   `json:"sortDescending,omitempty" api:"optional,nullable"`
-	Limit            int    `json:"limit" api:"optional,nullable"`
-	Offset           int    `json:"offset" api:"optional,nullable"`
+	Now              int64 `json:"now" api:"optional,nullable"`
+	IncludeInactive  bool  `json:"includeInactive" api:"optional,nullable"`
+	IncludeSuspended bool  `json:"includeSuspended" api:"optional,nullable"`
+	IncludeBuried    bool  `json:"includeBuried" api:"optional,nullable"`
+	IncludePaused    bool  `json:"includePaused" api:"optional,nullable"`
+	IncludeConflicts bool  `json:"includeConflicts" api:"optional,nullable"`
+	GroupBySource    bool  `json:"groupBySource" api:"optional,nullable"`
+	ReturnCards      bool  `json:"returnCards" api:"optional,nullable"`
+	// SortBy 指定未按卡源分组的卡片排序字段。priority 使用生效的复习优先级。
+	SortBy string `json:"sortBy,omitempty" api:"optional,nullable,enum=due|reps|interval|difficulty|stability|createdAt|priority"`
+	// SortDescending 为 true 时按降序排列，默认升序。
+	SortDescending bool `json:"sortDescending,omitempty" api:"optional,nullable"`
+	// OrderedCardIDs 与卡包成员及筛选取交集，未分组且未指定 sortBy 时按给定顺序分页。
+	// 省略或传 null 匹配全部，空数组匹配零张，重复 ID 取第一次出现的位置，最多一百万项。
+	OrderedCardIDs []string `json:"orderedCardIDs" api:"optional,nullable"`
+	Limit          int      `json:"limit" api:"optional,nullable"`
+	Offset         int      `json:"offset" api:"optional,nullable"`
 }
 
 type FlashcardV2CardSearchResult struct {
@@ -263,6 +268,8 @@ type FlashcardV2CardSearchResult struct {
 	SourceRootID      string                 `json:"sourceRootID,omitempty" api:"optional,nullable"`
 	SourcePath        string                 `json:"sourcePath,omitempty" api:"optional,nullable"`
 	SourceAvailable   bool                   `json:"sourceAvailable" api:"optional,nullable"`
+	// HasUnresolvedConflict 仅在 includeConflicts 为 true 时返回，表示卡片或其依赖存在未解决的冲突。
+	HasUnresolvedConflict *bool `json:"hasUnresolvedConflict,omitempty" api:"optional"`
 }
 
 type FlashcardV2CardSource struct {
@@ -361,6 +368,9 @@ type FlashcardV2EntityMutationResult struct {
 type FlashcardV2EntityPage struct {
 	Entities []FlashcardV2EntityRevision `json:"entities" api:"optional,nullable"`
 	Total    int                         `json:"total" api:"optional,nullable"`
+	// 排期预设查询返回内置预设 ID 和调度器原始权重，普通实体查询省略。
+	DefaultPresetID      string    `json:"defaultPresetID,omitempty" api:"optional,nullable"`
+	DefaultPresetWeights []float64 `json:"defaultPresetWeights,omitempty" api:"optional,nullable"`
 }
 
 type FlashcardV2EntityRevision struct {
@@ -614,6 +624,10 @@ type FlashcardV2ReviewRequest struct {
 	BuryUntil       int64                   `json:"buryUntil,omitempty" api:"optional,nullable"`
 	AnswerResult    FlashcardV2JSON         `json:"answerResult,omitempty" api:"optional,nullable"`
 	StateRevisionID string                  `json:"stateRevisionID,omitempty" api:"optional,nullable"`
+	// RequeueAgain 仅接受强化会话的 Again 评分，记录练习并让同一张卡留在队列中。
+	RequeueAgain bool `json:"requeueAgain,omitempty" api:"optional,nullable"`
+	// LearnAhead 仅允许提前回答本会话产生的当日学习或重学卡，需要传入当前排期修订。
+	LearnAhead bool `json:"learnAhead,omitempty" api:"optional,nullable"`
 }
 
 type FlashcardV2ReviewResult struct {
@@ -710,6 +724,33 @@ type FlashcardV2SaveTagRequest struct {
 	UpdatedAt          int64  `json:"updatedAt" api:"optional,nullable"`
 }
 
+type FlashcardV2PreviewTagDeletionRequest struct {
+	TagID string `json:"tagID"`
+}
+
+type FlashcardV2TagDeletionReviewSet struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+}
+
+type FlashcardV2TagDeletionPreview struct {
+	// Token 绑定标签和分配关系的当前修订，确认后若修订发生变化则需要重新预览。
+	Token       string                            `json:"token"`
+	CardCount   int                               `json:"cardCount"`
+	SourceCount int                               `json:"sourceCount"`
+	ChildCount  int                               `json:"childCount"`
+	ReviewSets  []FlashcardV2TagDeletionReviewSet `json:"reviewSets"`
+	Protected   bool                              `json:"protected"`
+}
+
+type FlashcardV2DeleteTagRequest struct {
+	TagID       string `json:"tagID"`
+	Token       string `json:"token"`
+	OperationID string `json:"operationID"`
+	// DeletedAt 是删除操作的 Unix 毫秒时间戳，必须大于零。
+	DeletedAt int64 `json:"deletedAt"`
+}
+
 type FlashcardV2SessionCard struct {
 	ID              string                           `json:"id" api:"optional,nullable"`
 	SessionID       string                           `json:"sessionID" api:"optional,nullable"`
@@ -720,7 +761,9 @@ type FlashcardV2SessionCard struct {
 	SkipReason      string                           `json:"skipReason,omitempty" api:"optional,nullable"`
 	OptionOrder     []string                         `json:"optionOrder,omitempty" api:"optional,nullable"`
 	DynamicOptions  []FlashcardV2SessionChoiceOption `json:"dynamicOptions,omitempty" api:"optional,nullable"`
-	StepResults     FlashcardV2JSON                  `json:"stepResults,omitempty" api:"optional,nullable"`
+	// PracticeAttempt 是这张卡在强化会话中上次评分的序号；未评分或旧会话可以省略。
+	PracticeAttempt int             `json:"practiceAttempt,omitempty" api:"optional,nullable"`
+	StepResults     FlashcardV2JSON `json:"stepResults,omitempty" api:"optional,nullable"`
 }
 
 type FlashcardV2SessionCardUpdateRequest struct {
@@ -743,6 +786,8 @@ type FlashcardV2SessionQueueCard struct {
 	Card        FlashcardV2Card        `json:"card" api:"optional,nullable"`
 	ReviewState FlashcardV2ReviewState `json:"reviewState" api:"optional,nullable"`
 	RepeatDue   int64                  `json:"repeatDue,omitempty" api:"optional,nullable"`
+	// UndoBlocked 表示已评分卡片在本轮被明确移出卡包，保留已完成状态及评分。
+	UndoBlocked bool `json:"undoBlocked,omitempty" api:"optional,nullable"`
 }
 
 type FlashcardV2SetReviewSetMembershipsRequest struct {
@@ -948,33 +993,43 @@ type FlashcardV2StudyQueueRequest struct {
 	IncludeSuspended bool                 `json:"includeSuspended" api:"optional,nullable"`
 	IncludeBuried    bool                 `json:"includeBuried" api:"optional,nullable"`
 	IncludePaused    bool                 `json:"includePaused" api:"optional,nullable"`
+	// ReinforcementLimit 是强化会话所有卡片的独立总上限，范围为 1 到 500，省略或为 0 时沿用新旧卡上限。
+	ReinforcementLimit int `json:"reinforcementLimit,omitempty" api:"optional,nullable"`
+	// ReinforcementOrder 在截断前排序，仅在强化模式有效；省略时保留会话的默认顺序。
+	ReinforcementOrder string `json:"reinforcementOrder,omitempty" api:"optional,nullable,enum=due|difficulty|lapses|random"`
 }
 
 type FlashcardV2StudyQueueResult struct {
 	Batch        FlashcardV2OperationBatch `json:"batch" api:"optional,nullable"`
 	Session      FlashcardV2StudySession   `json:"session" api:"optional,nullable"`
 	SessionCards []FlashcardV2SessionCard  `json:"sessionCards" api:"optional,nullable"`
+	// 首次创建正常复习时，每日额度减少了本轮可纳入的卡片。
+	PresetDailyLimited bool `json:"presetDailyLimited,omitempty" api:"optional,nullable"`
 }
 
 type FlashcardV2StudySession struct {
-	ID               string          `json:"id" api:"optional,nullable"`
-	ReviewSetID      string          `json:"reviewSetID,omitempty" api:"optional,nullable"`
-	ReviewSetIDs     []string        `json:"reviewSetIDs,omitempty" api:"optional,nullable"`
-	CardIDs          []string        `json:"cardIDs,omitempty" api:"optional,nullable"`
-	QueryAST         FlashcardV2JSON `json:"queryAST,omitempty" api:"optional,nullable"`
-	ReviewMode       string          `json:"reviewMode" api:"optional,nullable"`
-	Status           string          `json:"status" api:"optional,nullable"`
-	Seed             string          `json:"seed" api:"optional,nullable"`
-	NewLimit         int             `json:"newLimit" api:"optional,nullable"`
-	ReviewLimit      int             `json:"reviewLimit" api:"optional,nullable"`
-	IncludeSuspended bool            `json:"includeSuspended" api:"optional,nullable"`
-	IncludeBuried    bool            `json:"includeBuried" api:"optional,nullable"`
-	IncludePaused    bool            `json:"includePaused" api:"optional,nullable"`
-	SelectionDigest  string          `json:"selectionDigest" api:"optional,nullable"`
-	StartedAt        int64           `json:"startedAt" api:"optional,nullable"`
-	ReviewDayStart   int64           `json:"reviewDayStart,omitempty" api:"optional,nullable"`
-	ReviewDayEnd     int64           `json:"reviewDayEnd,omitempty" api:"optional,nullable"`
-	EndedAt          *int64          `json:"endedAt,omitempty" api:"optional,nullable"`
+	ID                 string          `json:"id" api:"optional,nullable"`
+	ReviewSetID        string          `json:"reviewSetID,omitempty" api:"optional,nullable"`
+	ReviewSetIDs       []string        `json:"reviewSetIDs,omitempty" api:"optional,nullable"`
+	CardIDs            []string        `json:"cardIDs,omitempty" api:"optional,nullable"`
+	QueryAST           FlashcardV2JSON `json:"queryAST,omitempty" api:"optional,nullable"`
+	ReviewMode         string          `json:"reviewMode" api:"optional,nullable"`
+	Status             string          `json:"status" api:"optional,nullable"`
+	Seed               string          `json:"seed" api:"optional,nullable"`
+	NewLimit           int             `json:"newLimit" api:"optional,nullable"`
+	ReviewLimit        int             `json:"reviewLimit" api:"optional,nullable"`
+	IncludeSuspended   bool            `json:"includeSuspended" api:"optional,nullable"`
+	IncludeBuried      bool            `json:"includeBuried" api:"optional,nullable"`
+	IncludePaused      bool            `json:"includePaused" api:"optional,nullable"`
+	ReinforcementLimit int             `json:"reinforcementLimit,omitempty" api:"optional,nullable"`
+	ReinforcementOrder string          `json:"reinforcementOrder,omitempty" api:"optional,nullable,enum=due|difficulty|lapses|random"`
+	// ReinforcementTotal 是采用独立总上限时截断前符合条件的卡片数。
+	ReinforcementTotal int    `json:"reinforcementTotal,omitempty" api:"optional,nullable"`
+	SelectionDigest    string `json:"selectionDigest" api:"optional,nullable"`
+	StartedAt          int64  `json:"startedAt" api:"optional,nullable"`
+	ReviewDayStart     int64  `json:"reviewDayStart,omitempty" api:"optional,nullable"`
+	ReviewDayEnd       int64  `json:"reviewDayEnd,omitempty" api:"optional,nullable"`
+	EndedAt            *int64 `json:"endedAt,omitempty" api:"optional,nullable"`
 }
 
 type FlashcardV2TypedAnswerConfig struct {

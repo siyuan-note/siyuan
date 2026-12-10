@@ -1,5 +1,87 @@
 @use "block";
 
+.av__chart {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
+  details {
+    margin: 8px 0;
+  }
+
+  summary {
+    cursor: pointer;
+    color: var(--b3-theme-on-surface);
+  }
+
+  button:focus-visible {
+    outline: 2px solid var(--b3-theme-primary);
+    outline-offset: -2px;
+  }
+
+  table {
+    border-collapse: collapse;
+    margin-top: 8px;
+    max-width: 100%;
+  }
+
+  td, th {
+    padding: 4px 12px;
+    overflow-wrap: anywhere;
+    border-bottom: 1px solid var(--b3-border-color);
+    text-align: start;
+
+    &:last-child {
+      text-align: end;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+}
+
+.av__chart-settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px clamp(4px, 1.75%, 12px);
+  margin-block: 8px;
+}
+
+.av__chart-setting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  gap: 2px 5px;
+  max-inline-size: min(100%, 16em);
+  text-align: start;
+  white-space: nowrap;
+
+  svg {
+    inline-size: .7em;
+    block-size: .7em;
+  }
+}
+
+.av__chart-caption {
+  grid-column: 1 / -1;
+}
+
+.av__chart-pages {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.av__chart-plot {
+  display: block;
+  width: 100%;
+  height: clamp(220px, 40vh, 400px);
+}
+
+.av__cell-plain-preview {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .av__lunar-editor {
   width: 340px;
   max-width: 100%;
@@ -266,7 +348,7 @@
   .av__select-option {
     margin: 2px 0;
     width: 100%;
-    padding: 0;
+    padding: 0 8px;
     border: 0;
     border-radius: var(--b3-border-radius);
     background-color: transparent;
@@ -791,7 +873,7 @@
       transition: var(--b3-background-transition);
 
       &:hover,
-      &:focus {
+      &:focus-visible {
         background-color: var(--b3-theme-primary);
         background-color: color-mix(in srgb, var(--b3-theme-primary) 88%, black);
         box-shadow: none;
@@ -1745,11 +1827,6 @@
       white-space: nowrap;
     }
 
-    &[data-dtype="block"] > .av__cell-action[data-type="copy"],
-    &[data-dtype="block"] > .av__cellcontent > .av__cell-action[data-type="copy"] {
-      display: none;
-    }
-
     &.dragover__left::after,
     &.dragover__right::after {
       top: 0;
@@ -2492,7 +2569,7 @@
     font-size: 75%;
 
     &:hover,
-    &:focus {
+    &:focus-visible {
       background-color: var(--b3-list-hover);
       box-shadow: none;
     }

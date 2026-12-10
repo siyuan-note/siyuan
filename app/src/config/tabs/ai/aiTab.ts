@@ -17,6 +17,7 @@ import {
 import {
     genProviderCardsHtml,
     mountProviderCards,
+    mountBuiltinAIProviderCard,
     genGroupedModelPickerHtml,
     mountGroupedModelPicker,
 } from "./aiProviderUi";
@@ -393,8 +394,15 @@ const registerAiRerankGroup = (tab: SettingTabBuilder) => {
 export const registerAiTab = (tab: SettingTabBuilder) => {
     if (isDisabledFeature("ai-unrestricted-providers")) {
         const provider = window.siyuan.config.ai.providers[0];
+        const group = tab.group("providers", window.siyuan.languages.apiProvider);
+        group.slot({
+            key: "builtinAI",
+            keywords: [window.siyuan.languages.aiBuiltinProvider],
+            html: () => "<div data-builtin-ai-wallet></div>",
+            afterMount: root => mountBuiltinAIProviderCard(root),
+        });
         if (provider) {
-            tab.group("providers", window.siyuan.languages.apiProvider).textBlock("deepSeekApiKey", {
+            group.textBlock("deepSeekApiKey", {
                 title: window.siyuan.languages.apiKey,
                 desc: `${provider.displayName} · ${provider.models[0].name} · ${provider.baseURL}`,
                 mode: "input-password",
@@ -403,6 +411,16 @@ export const registerAiTab = (tab: SettingTabBuilder) => {
                 save: (value) => aiConfigApi.patch("providers", [{...provider, apiKey: value}]),
             });
         }
+        for (const scene of ["editing", "agent"] as const) {
+            const modelGroup = tab.group(scene, window.siyuan.languages[scene === "editing" ? "aiEdit" : "agentChat"]);
+            modelGroup.slot({
+                key: `${scene}ModelPicker`,
+                keywords: getModelPickerKeywords(scene),
+                html: () => genGroupedModelPickerHtml(scene),
+                afterMount: root => { mountGroupedModelPicker(root, scene); },
+            });
+        }
+        registerAiMemoryGroup(tab, true);
         return;
     }
     registerAiProvidersGroup(tab);

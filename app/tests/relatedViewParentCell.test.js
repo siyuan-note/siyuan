@@ -22,10 +22,10 @@ const cases = async (compiled, mobile) => {
     let settle;
     const languages = new Proxy({_attrView: {relatedDatabaseViewUnavailable: "Unavailable"}},
         {get: (object, key) => object[key] || String(key)});
-    window.siyuan = {config: {readonly: false}, languages};
+    window.siyuan = {config: {readonly: false}, languages, storage: {}};
     window.Lute = {NewNodeID: () => "pending-item"};
     const deps = {
-        Constants: {CUSTOM_SY_AV_VIEW: "custom-sy-av-view"},
+        Constants: {CUSTOM_SY_AV_VIEW: "custom-sy-av-view", LOCAL_AV_RELATION_SORT_PREFIX: "local-av-relation-sort-"},
         hasClosestBlock: node => node?.closest("[data-node-id]"),
         hasClosestByClassName: (node, name) => node?.closest("." + name),
         getFieldIdByCellElement: cell => cell.closest(".av__row").dataset.id,
@@ -39,12 +39,14 @@ const cases = async (compiled, mobile) => {
         bindRelationLayout: () => Object.assign(() => {}, {close() {}}),
         escapeAttr: value => value || "", escapeHtml: value => value || "", escapeHtmlTextAndAttr: value => value || "",
         getTopBarHeight: () => 0,
-        fetchPost: (url, payload, callback, _headers, _error, signal) => new Promise(resolve => {
-            check.equal(url, "/api/av/getAttributeViewRelationCandidates");
-            candidates.push({payload, complete: response => { callback(response); resolve(); }});
-            signal?.addEventListener("abort", resolve, {once: true});
-        }),
-        fetchSyncPost: (url, payload) => new Promise((resolve, reject) => {
+        processMessage: response => response.code === 0,
+        fetchSyncPost: (url, payload, _headers, processResponse, signal) => new Promise((resolve, reject) => {
+            if (url === "/api/av/getAttributeViewRelationCandidates") {
+                check.equal(processResponse, false);
+                candidates.push({payload, complete: resolve});
+                signal.addEventListener("abort", () => reject(signal.reason), {once: true});
+                return;
+            }
             check.equal(url, "/api/av/createAttributeViewRelationItem");
             creations.push({payload, resolve, reject});
         }),

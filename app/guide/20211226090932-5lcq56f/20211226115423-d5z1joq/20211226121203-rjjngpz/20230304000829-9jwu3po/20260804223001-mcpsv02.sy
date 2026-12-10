@@ -293,6 +293,34 @@
 			]
 		},
 		{
+			"ID": "20261210151500-mde2k8p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261210151500-mde2k8p",
+				"updated": "20261210151500"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "透過 export 工具的 md 操作匯出 Markdown 時，可將 refMode 設為 3，僅保留區塊引用的錨點文字。embedMode 可設為 1，將嵌入區塊匯出為引述區塊。將 yfm 設為 false 可省略 YAML 前置中繼資料。省略這些參數時，預設使用文件內錨點和跨文件註腳、保留嵌入區塊的原始內容，並加入 YAML 前置中繼資料。"
+				}
+			]
+		},
+		{
+			"ID": "20261206093000-az5n3p1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206093000-az5n3p1",
+				"updated": "20261206093000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "資料庫工具支援父子項目。使用項目 ID 指定父項，可以直接新增子項、移動既有項目或移回根層級。啟用樹狀顯示後，讀取表格或清單時可展開指定的父項。"
+				}
+			]
+		},
+		{
 			"ID": "20260926135700-8fdatrx",
 			"Type": "NodeHeading",
 			"Properties": {

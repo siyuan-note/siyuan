@@ -61,19 +61,28 @@ var queryFlashcards = contractHandler(apicontract.QueryFlashcards, func(c *gin.C
 		query = &flashcardv2.QueryAST{Version: request.Query.Version, Root: root}
 	}
 	options := request.Options
-	results, err := model.QueryFlashcardV2Cards(c.Request.Context(), query, flashcardv2.CardSearchOptions{
+	search := flashcardv2.CardSearchOptions{
 		Now: options.Now, IncludeInactive: options.IncludeInactive, IncludeSuspended: options.IncludeSuspended,
 		IncludeBuried: options.IncludeBuried, IncludePaused: options.IncludePaused,
 		IncludeConflicts: options.IncludeConflicts, GroupBySource: options.GroupBySource,
 		ReturnCards: options.ReturnCards, SortBy: options.SortBy, SortDescending: options.SortDescending,
-		Limit: options.Limit, Offset: options.Offset,
-	})
+		OrderedCardIDs: options.OrderedCardIDs, Limit: options.Limit, Offset: options.Offset,
+	}
+	ctx := c.Request.Context()
+	results, err := model.QueryFlashcardV2Cards(ctx, query, search)
 	if err != nil {
 		return apicontract.Failure[apicontract.QueryFlashcardsData](-1, err.Error())
 	}
 	data, err := flashcardSearchData(results)
 	if err != nil {
 		return apicontract.Failure[apicontract.QueryFlashcardsData](-1, err.Error())
+	}
+	if options.IncludeTotal {
+		total, countErr := model.CountFlashcardV2Cards(ctx, query, search)
+		if countErr != nil {
+			return apicontract.Failure[apicontract.QueryFlashcardsData](-1, countErr.Error())
+		}
+		data.Total = &total
 	}
 	return apicontract.Success(data)
 })

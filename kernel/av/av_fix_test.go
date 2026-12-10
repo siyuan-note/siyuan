@@ -8,9 +8,64 @@ import (
 	"encoding/json"
 	"math"
 	"os"
+	"path/filepath"
 	"reflect"
 	"testing"
+
+	"github.com/siyuan-note/siyuan/kernel/util"
 )
+
+func TestLegacyGlobalAttributesDatabaseReadAndSave(t *testing.T) {
+	dataDir := util.DataDir
+	util.DataDir = t.TempDir()
+	t.Cleanup(func() { util.DataDir = dataDir })
+
+	const fieldID = "20261201000000-field01"
+	database := &AttributeView{
+		ID:   "20261201000000-db00001",
+		Spec: 18,
+		KeyValues: []*KeyValues{
+			{Key: &Key{ID: "20261201000000-block01", Type: KeyTypeBlock}},
+			{Key: &Key{ID: fieldID, GlobalID: fieldID, Type: KeyTypeText}},
+		},
+		Views: []*View{{ID: "20261201000000-view001", LayoutType: LayoutTypeTable, Table: NewLayoutTable()}},
+	}
+	path := GetAttributeViewDataPath(database.ID)
+	data, err := json.Marshal(database)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = os.MkdirAll(filepath.Dir(path), 0700); err != nil {
+		t.Fatal(err)
+	}
+	if err = os.WriteFile(path, data, 0600); err != nil {
+		t.Fatal(err)
+	}
+	loaded, err := ParseAttributeViewForIndexInBox(database.ID, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !loaded.HasGlobalAttributes() || loaded.Spec != 18 {
+		t.Fatalf("unexpected legacy database: format %d, global attributes %t", loaded.Spec, loaded.HasGlobalAttributes())
+	}
+	if err = SaveAttributeView(loaded); err != nil {
+		t.Fatal(err)
+	}
+	reopened, err := ParseAttributeViewForIndexInBox(database.ID, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	key, err := reopened.GetKey(fieldID)
+	if err != nil || key.GlobalID != fieldID || reopened.Spec != 19 {
+		t.Fatalf("saved global field = %+v, format %d, error %v", key, reopened.Spec, err)
+	}
+
+	chart := &AttributeView{Spec: 17, Views: []*View{{LayoutType: LayoutTypeChart, Chart: NewChartSettings()}}}
+	UpgradeSpec(chart)
+	if chart.Spec != 18 || CheckSpec(chart) != nil {
+		t.Fatalf("chart-only database uses format %d", chart.Spec)
+	}
+}
 
 func TestUpgradeSpec6CardConfiguration(t *testing.T) {
 	attrView := &AttributeView{

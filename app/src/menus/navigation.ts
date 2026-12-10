@@ -398,6 +398,10 @@ const initMultiMenu = (selection: IDocTreeMenuContext, app: App) => {
     window.siyuan.menus.menu.append(new MenuItem({id: "separator_1", type: "separator"}).element);
     if (!window.siyuan.config.readonly && !encryptedNotebookId) {
         const riffCardMenu: IMenu[] = [{
+            ...flashcardCreationMenu(blockIDs),
+            icon: undefined,
+            iconHTML: "",
+        }, {
             id: "removeCard",
             iconHTML: "",
             label: window.siyuan.languages.removeCard,
@@ -405,11 +409,6 @@ const initMultiMenu = (selection: IDocTreeMenuContext, app: App) => {
                 confirmFlashcardV2RemovalByRoots(blockIDs);
             }
         }];
-        riffCardMenu.push({
-            ...flashcardCreationMenu(blockIDs),
-            icon: undefined,
-            iconHTML: "",
-        });
         window.siyuan.menus.menu.append(new MenuItem({
             id: "riffCard",
             label: window.siyuan.languages.riffCard,
@@ -612,7 +611,7 @@ const initNotebookMenu = (app: App, selection: IDocTreeMenuContext, item: IDocTr
             }, {
                 id: "flashcardSessionMode",
                 iconHTML: "",
-                label: window.siyuan.languages.flashcardSessionMode,
+                label: window.siyuan.languages.flashcardCustomReview,
                 click: () => {
                     openFlashcardV2NotebookReviewOptions(app, notebookId, name);
                     /// #if MOBILE
@@ -1081,6 +1080,10 @@ export const initDocumentMenu = (app: App, options: {
                 closePanel();
                 /// #endif
             }), {
+                ...flashcardCreationMenu([id]),
+                icon: undefined,
+                iconHTML: "",
+            }, {
                 id: "removeCard",
                 iconHTML: "",
                 label: window.siyuan.languages.removeCard,
@@ -1091,11 +1094,6 @@ export const initDocumentMenu = (app: App, options: {
                     /// #endif
                 }
             }];
-            riffCardMenu.push({
-                ...flashcardCreationMenu([id]),
-                icon: undefined,
-                iconHTML: "",
-            });
             window.siyuan.menus.menu.append(new MenuItem({
                 id: "riffCard",
                 label: window.siyuan.languages.riffCard,

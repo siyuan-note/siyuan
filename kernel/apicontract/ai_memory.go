@@ -94,6 +94,8 @@ type AIMemoryTranslateRequest struct {
 	Memory string `json:"memory"`
 	// Language 必须是当前界面语言；仅为显示翻译，不回写记忆。
 	Language string `json:"language"`
+	// 使用内置模型时，提交该概览的预览快照与本次发送键。
+	AIBuiltinMemoryConsent
 }
 type AIMemoryTranslateData struct {
 	Memory   string `json:"memory"`
@@ -103,6 +105,11 @@ type AIMemoryMaintainRequest struct {
 	Text        string   `json:"text"`
 	SourceIDs   []string `json:"sourceIDs" api:"optional"`
 	OperationID string   `json:"operationId"`
+	AIBuiltinMemoryConsent
+}
+
+type AIBuiltinMemoryConsent struct {
+	BuiltinRequestKey string `json:"builtinRequestKey,omitempty" api:"optional"`
 }
 type AIMemoryTaskRequest struct {
 	TaskID string `json:"taskId"`

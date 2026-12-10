@@ -421,7 +421,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "輸入筆記本名稱和主密碼。建立完成後，筆記本會直接開啟"
+									"Data": "輸入筆記本名稱和主密碼。主密碼為空時，「確定」按鈕無法使用。建立完成後，筆記本會直接開啟"
 								}
 							]
 						}
@@ -489,7 +489,34 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在文件面板中點擊已關閉的加密筆記本，輸入主密碼即可解鎖並開啟。每個加密筆記本分別解鎖"
+									"Data": "在文件面板中點擊已關閉的加密筆記本，輸入主密碼即可解鎖並開啟。每個加密筆記本分別解鎖。預設從「已關閉的筆記本」開啟，也可在 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "設定"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "鑑權"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "加密筆記本"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 中開啟「鎖定後仍在文件樹顯示」，直接從原位置解鎖"
 								}
 							]
 						}

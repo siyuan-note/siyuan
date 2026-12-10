@@ -13,7 +13,7 @@ const classList = () => {
         remove: (...names: string[]) => names.forEach(name => values.delete(name)), contains: (name: string) => values.has(name)};
 };
 
-test("document review uses the flashcard title and keeps its document filter", () => {
+test("document review uses its own title and keeps its document filter", () => {
     const calls: unknown[][] = [];
     const {openCardByScope} = loadModule<typeof import("./openCard")>("src/card/openCard.ts", {
         require: () => ({
@@ -28,142 +28,75 @@ test("document review uses the flashcard title and keeps its document filter", (
     openCardByScope(app, "doc", "doc-id", "Some document");
     openCardByScope(app, "notebook", "box-id", "Some notebook");
     assert.deepEqual(JSON.parse(JSON.stringify(calls.map(call => call.slice(1)))), [
-        ["", "Flashcards", {reviewMode: "normal", query: {field: "rootID", value: "doc-id"}}],
+        ["", "Some document", {reviewMode: "normal", query: {field: "rootID", value: "doc-id"}}],
         ["", "Some notebook", {reviewMode: "normal", query: {field: "notebookID", value: "box-id"}}],
     ]);
 });
 
 const globalReviewFixture = (migration = "Active") => {
     const requests: string[] = [];
-    const lookups: {resolve: (response: unknown) => void, reject: (error: Error) => void}[] = [];
-    const reviews: unknown[][] = [];
-    const cleared: string[] = [];
-    const messages: string[] = [];
-    const dialogs: {element: {getAttribute: () => string, hasAttribute: () => boolean}}[] = [];
-    const checkpoint = {sessionID: "previous", reviewSetID: "saved-deck", name: "Saved deck",
-        options: {reviewMode: "reinforcement", includePaused: true}};
-    let saved: typeof checkpoint | undefined = checkpoint;
-    const {openCard} = loadModule<typeof import("./openCard")>("src/card/openCard.ts", {
+    const reviews: string[] = [];
+    const dialogs: {element: {getAttribute: () => string; hasAttribute: () => boolean}}[] = [];
+    let deliverStatus: () => void;
+    const {openAllFlashcards, openCard} = loadModule<typeof import("./openCard")>("src/card/openCard.ts", {
         require: () => ({
             Constants: {DIALOG_OPENCARD: "review"},
             fetchPost: (url: string, _data: unknown, callback: (response: unknown) => void) => {
                 requests.push(url);
-                if (url === "/api/flashcard/getMigrationStatus") { callback({data: {state: migration}}); }
+                if (url === "/api/flashcard/getMigrationStatus") {
+                    deliverStatus = () => callback({data: {state: migration}});
+                }
             },
-            fetchSyncPost: (url: string, request: {entityType: string, entityID: string}) => {
-                assert.equal(url, "/api/flashcard/getEntity");
-                assert.equal(request.entityType, "studySession");
-                assert.equal(request.entityID, saved.sessionID);
-                return new Promise((resolve, reject) => lookups.push({resolve, reject}));
-            },
-            openFlashcardV2ReviewSession: (_app: unknown, ...args: unknown[]) => reviews.push(JSON.parse(JSON.stringify(args))),
-            openFlashcardV2ReviewPicker: (_app: unknown, preferred: boolean) => reviews.push(["picker", preferred]),
-            availableFlashcardV2ReviewResume: () => saved,
-            isFlashcardV2Object: (value: unknown) => !!value && typeof value === "object" && !Array.isArray(value),
-            clearFlashcardV2ReviewResume: (id: string) => {
-                cleared.push(id);
-                if (saved?.sessionID === id) { saved = undefined; }
-            },
-            showMessage: (message: string) => messages.push(message),
+            openFlashcardV2ReviewPicker: (_app: unknown, mode: string) => reviews.push(mode),
         }),
-        console: {error() {}},
-        window: {siyuan: {config: {}, dialogs, languages: {riffCard: "Flashcards", flashcardLoadFailed: "Failed"}}},
+        window: {siyuan: {config: {}, dialogs}},
     });
     const app = {} as Parameters<typeof openCard>[0];
-    return {requests, lookups, reviews, cleared, messages, dialogs, checkpoint,
-        open: (picker?: boolean, openOnly?: boolean) => openCard(app, picker, openOnly),
-        setSaved: (next?: typeof checkpoint) => { saved = next; }};
+    return {requests, reviews, dialogs, open: (picker?: boolean, openOnly?: boolean) => openCard(app, picker, openOnly),
+        openAll: (openOnly = false) => openAllFlashcards(app, openOnly), deliverStatus: () => deliverStatus()};
 };
 
-const flushGlobalReview = () => new Promise<void>(resolve => setImmediate(resolve));
-const freshGlobalReview = ["", "Flashcards", {reviewMode: "normal"}];
-const activeGlobalReview = {code: 0, data: {found: true, revision: {payload: {status: "active"}}}};
-
-test("menu and shortcut resume the saved global-entry review with its original scope and options", async () => {
+test("menu and global shortcut both start a new review through the preferred deck or all cards", () => {
     for (const openOnly of [false, true]) {
         const fixture = globalReviewFixture();
         fixture.open(false, openOnly);
-        fixture.lookups[0].resolve(activeGlobalReview);
-        await flushGlobalReview();
-        assert.deepEqual(fixture.reviews, [["saved-deck", "Saved deck",
-            {reviewMode: "reinforcement", includePaused: true, resumeSessionID: "previous"}]]);
-        assert.deepEqual(fixture.cleared, []);
+        fixture.deliverStatus();
+        assert.deepEqual(fixture.reviews, ["preferredOrAll"]);
+        assert.deepEqual(fixture.requests, ["/api/flashcard/getMigrationStatus"]);
     }
 });
 
-test("global review starts fresh with no checkpoint or a confirmed inactive session", async () => {
-    const withoutCheckpoint = globalReviewFixture();
-    withoutCheckpoint.setSaved();
-    withoutCheckpoint.open();
-    assert.deepEqual(withoutCheckpoint.reviews, [freshGlobalReview]);
-    assert.deepEqual(withoutCheckpoint.lookups, []);
-
-    for (const data of [{found: false}, {found: true, revision: {deleted: true}},
-        {found: true, revision: {payload: {status: "completed"}}}, {found: true, revision: {payload: {status: "abandoned"}}}]) {
-        const fixture = globalReviewFixture();
-        fixture.open();
-        fixture.lookups[0].resolve({code: 0, data});
-        await flushGlobalReview();
-        assert.deepEqual(fixture.reviews, [freshGlobalReview]);
-        assert.deepEqual(fixture.cleared, ["previous"]);
-    }
-});
-
-test("global review keeps its checkpoint on API and network failures and can retry", async () => {
-    const fixture = globalReviewFixture();
-    fixture.open();
-    fixture.lookups[0].resolve({code: -1, data: null});
-    await flushGlobalReview();
-    fixture.open();
-    fixture.lookups[1].reject(new Error("Unavailable"));
-    await flushGlobalReview();
-    fixture.open();
-    fixture.lookups[2].resolve({code: 0, data: {found: true, revision: {payload: "unexpected"}}});
-    await flushGlobalReview();
-    assert.deepEqual(fixture.reviews, []);
-    assert.deepEqual(fixture.cleared, []);
-    assert.deepEqual(fixture.messages, ["Failed", "Failed"]);
-    fixture.open();
-    fixture.lookups[3].resolve(activeGlobalReview);
-    await flushGlobalReview();
-    assert.equal(fixture.reviews.length, 1);
-});
-
-test("global review deduplicates pending lookups and ignores obsolete checkpoints", async () => {
-    const fixture = globalReviewFixture();
-    fixture.open();
-    fixture.open(false, true);
-    assert.equal(fixture.lookups.length, 1);
-    fixture.setSaved({...fixture.checkpoint, sessionID: "newer"});
-    fixture.lookups[0].resolve({code: 0, data: {found: false}});
-    await flushGlobalReview();
-    assert.deepEqual(fixture.reviews, []);
-    assert.deepEqual(fixture.cleared, []);
-    fixture.open();
-    fixture.lookups[1].resolve(activeGlobalReview);
-    await flushGlobalReview();
-    assert.deepEqual(fixture.reviews, [["saved-deck", "Saved deck",
-        {reviewMode: "reinforcement", includePaused: true, resumeSessionID: "newer"}]]);
-});
-
-test("open-only review does not open after an existing dialog appears during the lookup", async () => {
+test("open-only review checks for a dialog before and after the migration lookup", () => {
     const fixture = globalReviewFixture();
     fixture.open(false, true);
     fixture.dialogs.push({element: {getAttribute: () => "review", hasAttribute: () => false}});
-    fixture.lookups[0].resolve(activeGlobalReview);
-    await flushGlobalReview();
+    fixture.deliverStatus();
+    fixture.open(false, true);
+    assert.deepEqual(fixture.requests, ["/api/flashcard/getMigrationStatus"]);
     assert.deepEqual(fixture.reviews, []);
 });
 
-test("the preferred-deck picker and legacy review use their respective entry points", () => {
+test("explicit review of all cards bypasses the preferred deck and works before migration", () => {
+    const active = globalReviewFixture();
+    active.openAll(true);
+    active.deliverStatus();
+    assert.deepEqual(active.reviews, ["all"]);
+    const legacy = globalReviewFixture("Legacy");
+    legacy.openAll();
+    legacy.deliverStatus();
+    assert.deepEqual(legacy.requests, ["/api/flashcard/getMigrationStatus", "/api/riff/getRiffDueCards"]);
+    assert.deepEqual(legacy.reviews, []);
+});
+
+test("the toolbar picker and legacy review use their respective entry points", () => {
     const picker = globalReviewFixture();
     picker.open(true);
-    assert.deepEqual(picker.reviews, [["picker", true]]);
-    assert.deepEqual(picker.lookups, []);
+    picker.deliverStatus();
+    assert.deepEqual(picker.reviews, ["preferredOrChoose"]);
     const legacy = globalReviewFixture("Legacy");
     legacy.open();
+    legacy.deliverStatus();
     assert.deepEqual(legacy.requests, ["/api/flashcard/getMigrationStatus", "/api/riff/getRiffDueCards"]);
-    assert.deepEqual(legacy.lookups, []);
     assert.deepEqual(legacy.reviews, []);
 });
 

@@ -26,7 +26,7 @@ const setup = (mobile = true, detached = true, viewType: TAVView = "table") => {
     const classes = {contains: () => false, add: () => { events.push("select"); }};
     const cell = {dataset: {id: "value", colId: "primary", detached: detached ? "true" : undefined},
         isConnected: true, classList: classes, getClientRects: () => [{}],
-        querySelector: () => ({textContent: " Title "})};
+        querySelector: (selector: string) => selector === ".av__celltext--rich" ? null : {textContent: " Title "}};
     const row = {dataset: {id: "row"}, querySelector: () => cell, getAttribute: () => "row"};
     const block = {dataset: {avId: "database", nodeId: "carrier"},
         getAttribute: () => viewType, querySelector: () => row, querySelectorAll: (): HTMLElement[] => []};
@@ -90,6 +90,7 @@ const setup = (mobile = true, detached = true, viewType: TAVView = "table") => {
     const code = parse(readFileSync("src/protyle/render/av/action.ts", "utf8"), {MOBILE: mobile}, false, true);
     runInNewContext(transpileModule(code, {compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2022}}).outputText, {
         exports, require: (name: string) => dependencies[name] || {}, window: {siyuan},
+        getSelection: () => ({isCollapsed: true}),
         document: {createRange: () => ({selectNodeContents() { events.push("range"); }})},
     });
     const click = (clickTarget: typeof target) => exports.avClick(protyle, {target: clickTarget,

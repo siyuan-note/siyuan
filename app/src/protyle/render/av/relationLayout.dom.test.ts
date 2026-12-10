@@ -90,3 +90,69 @@ for (const surface of ["attributes", "calendar"]) {
         assert.match(result, /Relation field layout passed/);
     });
 }
+
+for (const [entry, theme, width] of [["base", "daylight", 620], ["mobile", "midnight", 320]] as const) {
+    test("database properties align multiline primary and relation values in " + entry, {
+        timeout: 45000, skip: !canRunBrowser,
+    }, async () => {
+        const css = readFileSync("appearance/themes/" + theme + "/theme.css", "utf8") +
+            compile("src/assets/scss/" + entry + ".scss", {logger: Logger.silent}).css;
+        const result = await runBrowserCase(async ({width}, css) => {
+            document.head.innerHTML = "<style>" + css + "</style>";
+            const logo = '<div class="block__logo block__logo--icon"><span class="label">Field</span></div>';
+            const icon = '<span class="b3-menu__avemoji"><svg></svg></span>';
+            const text = (contents: string, extra = "") => '<div class="av__celltext av__celltext--rich b3-typography document-title-preview ' + extra + '">' + contents + "</div>";
+            const long = "A wrapped title with several words ".repeat(16);
+            const field = (type: string, children = "", primary = "") =>
+                '<div class="block__icons av__row" ' + primary + ">" + logo +
+                '<div class="fn__flex-1 fn__flex custom-attr__avvalue" data-type="' + type + '" placeholder="Empty">' +
+                children + "</div></div>";
+            document.body.innerHTML = '<div class="custom-attr protyle-db-attr__body" style="--b3-transition:none;width:' + width + 'px">' +
+                '<div data-av-id="av"><div class="custom-attr__avheader"><span class="fn__flex-1"></span>' +
+                '<button class="block__icon block__icon--show" data-type="remove"><svg></svg></button></div>' +
+                field("select") + field("date") +
+                field("block", icon + text("<p>" + long + "</p>", "fn__flex-1") +
+                    '<button data-type="av-bind-document" class="block__icon block__icon--show fn__flex-center"><svg></svg></button>', 'data-primary="true"') +
+                field("relation", '<div class="av__cell--relation">' + icon + text("<p>" + long + "</p>") +
+                    '</div><div class="av__cell--relation">' + icon + text("<p>Second</p>") + "</div>") +
+                "</div></div>";
+            const panel = document.querySelector<HTMLElement>(".custom-attr");
+            const bounds = (selector: string) => panel.querySelector(selector).getBoundingClientRect();
+            const near = (a: number, b: number, message: string) => {
+                if (Math.abs(a - b) > 1) throw Error(message + ": " + a + " / " + b);
+            };
+            const middle = (rect: DOMRect) => rect.top + rect.height / 2;
+            for (const size of [16, 24]) {
+                panel.style.fontSize = size + "px";
+                const primary = '[data-type="block"]';
+                const relation = '[data-type="relation"]';
+                const contentLeft = (selector: string) => {
+                    const element = panel.querySelector(selector);
+                    return element.getBoundingClientRect().left + parseFloat(getComputedStyle(element).paddingLeft);
+                };
+                near(contentLeft('[data-type="select"]'), contentLeft('[data-type="date"]'), "empty value alignment");
+                near(bounds(primary + " .b3-menu__avemoji").left, bounds(relation + " .b3-menu__avemoji").left, "icon columns");
+                near(bounds(primary + " p").left, bounds(relation + " p").left, "title columns");
+                const paragraph = bounds(primary + " p");
+                const lineHeight = parseFloat(getComputedStyle(panel.querySelector(primary + " p")).lineHeight);
+                const relationLineHeight = parseFloat(getComputedStyle(panel.querySelector(relation + " p")).lineHeight);
+                near(lineHeight, relationLineHeight, "wrapped line height");
+                if (paragraph.height <= lineHeight * 2) throw Error("Expected the primary value to wrap");
+                const firstLine = paragraph.top + lineHeight / 2;
+                near(middle(bounds('[data-primary="true"] .label')), firstLine, "field label follows the first line");
+                near(middle(bounds(primary + " .b3-menu__avemoji")), firstLine, "primary icon follows the first line");
+                near(middle(bounds(relation + " .b3-menu__avemoji")), bounds(relation + " p").top + relationLineHeight / 2,
+                    "relation icon follows the first line");
+                near(middle(bounds('[data-type="av-bind-document"]')), firstLine, "binding action follows the first line");
+                near(bounds('[data-type="av-bind-document"]').right, bounds('[data-type="remove"]').right, "action column");
+                near(bounds(relation + " p").right, bounds('[data-type="remove"]').right, "relation text edge");
+                const [first, second] = panel.querySelectorAll(relation + " .av__cell--relation");
+                if (second.getBoundingClientRect().top - first.getBoundingClientRect().bottom < 3) {
+                    throw Error("Wrapped relation items need a gap between them");
+                }
+            }
+            return "Database properties aligned";
+        }, {width: String(width)}, css);
+        assert.match(result, /Database properties aligned/);
+    });
+}

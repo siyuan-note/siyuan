@@ -1007,10 +1007,10 @@ func TestCheckAttributeViewItemIDAccessableByPublishAccess(t *testing.T) {
 	c, _ := gin.CreateTestContext(httptest.NewRecorder())
 	c.Request = httptest.NewRequest(http.MethodGet, "/", nil)
 
-	if !checkAttributeViewItemIDAccessableByPublishAccess(c, PublishAccess{}, attrView, "detached-item") {
+	if !CheckAttributeViewItemIDAccessableByPublishAccess(c, PublishAccess{}, attrView, "detached-item") {
 		t.Fatal("detached attribute view item should remain accessible")
 	}
-	if checkAttributeViewItemIDAccessableByPublishAccess(c, PublishAccess{}, attrView, "missing-item") {
+	if CheckAttributeViewItemIDAccessableByPublishAccess(c, PublishAccess{}, attrView, "missing-item") {
 		t.Fatal("attribute view item without a primary value should not expose assets")
 	}
 

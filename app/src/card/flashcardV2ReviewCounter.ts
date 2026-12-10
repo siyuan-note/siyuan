@@ -9,7 +9,7 @@ import {priorityLabel, reviewStateLabel} from "./flashcardV2Study";
 type QueueProgress = ReturnType<typeof flashcardV2QueueBreakdown>;
 
 export const flashcardV2ReviewCounterHTML = (mobile: boolean) => `<button type="button" data-flashcard-counter class="b3-button b3-button--text card__v2-queue-counter" ${mobile ? 'aria-haspopup="dialog"' : 'aria-pressed="false"'} aria-label="${escapeAttr(window.siyuan.languages.flashcardSessionProgress)}">
-${mobile ? "" : '<svg aria-hidden="true"><use xlink:href="#iconInfo"></use></svg>'}<span data-flashcard-count></span></button>`;
+<span data-flashcard-count></span><svg aria-hidden="true"><use xlink:href="#iconInfo"></use></svg></button>`;
 
 const reviewDetailsHTML = (progress: QueueProgress, priority?: string) => {
     const lang = window.siyuan.languages;
@@ -87,8 +87,7 @@ export const bindFlashcardV2ReviewCounter = (root: HTMLElement, mobile: boolean,
         const lang = window.siyuan.languages;
         const newCount = `<span class="ft__error">${newCards.position}</span> / <span class="ft__primary">${newCards.total}</span>`;
         const oldCount = `<span class="ft__error">${oldCards.position}</span> / <span class="ft__success">${oldCards.total}</span>`;
-        count.innerHTML = mobile ? `<span>${escapeHtml(lang.flashcardNewCard)} ${newCount}</span> <span>${escapeHtml(lang.flashcardReviewCard)} ${oldCount}</span>` :
-            newCount + " + " + oldCount;
+        count.innerHTML = newCount + " + " + oldCount;
         count.classList.toggle("fn__none", hidden);
         button.setAttribute("aria-label", mobile ? lang.flashcardSessionProgress :
             (hidden ? lang.flashcardShowSessionCount : lang.flashcardHideSessionCount));

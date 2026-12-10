@@ -5,7 +5,6 @@ import {runInNewContext} from "node:vm";
 import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
 import * as gesture from "./mobileSheetGesture";
 import * as platform from "../../protyle/util/browserCompatibility";
-import * as nativeTextMenu from "../../protyle/wysiwyg/nativeTextMenu";
 
 const source = transpileModule(readFileSync("src/mobile/util/bindBottomSheetDrag.ts", "utf8"), {
     compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
@@ -30,7 +29,9 @@ const setup = (initialHeight = 400) => {
     const scrim = {style: {opacity: ""}};
     const api: any = {};
     const modules = {"./mobileSheetGesture": gesture, "../../protyle/util/browserCompatibility": platform,
-        "../../protyle/wysiwyg/nativeTextMenu": nativeTextMenu};
+        "../../protyle/wysiwyg/nativeTextMenu": {
+            isNativeTextSelectionHandleTouch: () => assert.fail("Android gestures do not check iOS selection handles"),
+        }};
     runInNewContext(source, {exports: api, require: (id: keyof typeof modules) => modules[id], window,
         navigator: {userAgent: "Android"}, performance: {now: () => time}, console, getComputedStyle: () => ({overflowY: "auto"})});
     const dispose = api.bindBottomSheetDrag(element, scrim, () => { closeCount++; return close(); }, {

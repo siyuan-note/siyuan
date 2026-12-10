@@ -31,6 +31,8 @@ type ReviewRequest struct {
 	BuryUntil       int64           `json:"buryUntil,omitempty"`
 	AnswerResult    json.RawMessage `json:"answerResult,omitempty"`
 	StateRevisionID string          `json:"stateRevisionID,omitempty"`
+	RequeueAgain    bool            `json:"requeueAgain,omitempty"`
+	LearnAhead      bool            `json:"learnAhead,omitempty"`
 }
 
 // ReviewResult 返回持久化事件、前后状态和本次埋藏的兄弟卡。
@@ -58,6 +60,7 @@ type schedulerInput struct {
 	BuryUntil        int64        `json:"buryUntil,omitempty"`
 	LeechThreshold   int          `json:"leechThreshold"`
 	LeechAction      string       `json:"leechAction"`
+	LearnAhead       bool         `json:"learnAhead,omitempty"`
 }
 
 // ReviewCard 以 CardID 为目标原子写入状态修订、完整复习事件和兄弟卡埋藏。
@@ -162,7 +165,7 @@ func (store *Store) ReviewCard(ctx context.Context, request ReviewRequest) (Revi
 		if queryErr != nil {
 			return ReviewResult{}, queryErr
 		}
-		if len(eligible) != 1 || eligible[0].ReviewState.Due > request.ReviewedAt {
+		if len(eligible) != 1 || !request.LearnAhead && state.Due > request.ReviewedAt {
 			return ReviewResult{}, errors.New("flashcard is no longer eligible for normal review")
 		}
 	}
@@ -191,7 +194,7 @@ func (store *Store) ReviewCard(ctx context.Context, request ReviewRequest) (Revi
 		Rating: request.Rating, ReviewedAt: request.ReviewedAt, RequestRetention: preset.RequestRetention,
 		MaximumInterval: preset.MaximumInterval, Weights: append([]float64(nil), preset.Weights...),
 		EnableShortTerm: true, EnableFuzz: false, BuryUntil: request.BuryUntil,
-		LeechThreshold: preset.LeechThreshold, LeechAction: preset.LeechAction,
+		LeechThreshold: preset.LeechThreshold, LeechAction: preset.LeechAction, LearnAhead: request.LearnAhead,
 	}
 	inputJSON, err := CanonicalJSON(input)
 	if err != nil {
@@ -385,7 +388,8 @@ func (store *Store) leechTagChanges(ctx context.Context, operationID, cardID str
 
 func (store *Store) reviewSessionCard(ctx context.Context, request ReviewRequest,
 	state ReviewState) (Change, SessionCard, error) {
-	if err := store.requireActiveSession(ctx, request.SessionID, request.ReviewSetID, request.ReviewMode); err != nil {
+	session, err := store.requireActiveSession(ctx, request.SessionID, request.ReviewSetID, request.ReviewMode)
+	if err != nil {
 		return Change{}, SessionCard{}, err
 	}
 	entityID := DeterministicID("session-card", request.SessionID, request.CardID)
@@ -401,21 +405,56 @@ func (store *Store) reviewSessionCard(ctx context.Context, request ReviewRequest
 		return Change{}, SessionCard{}, err
 	}
 	repeating := false
-	if request.ReviewMode == "normal" && request.StateRevisionID != "" && state.Due <= request.ReviewedAt {
+	if request.ReviewMode == "normal" && request.StateRevisionID != "" &&
+		(state.Due <= request.ReviewedAt || request.LearnAhead) {
 		repeating, err = store.projection.canRepeatSessionCard(ctx, sessionCard, state)
 		if err != nil {
 			return Change{}, SessionCard{}, err
+		}
+	}
+	if request.LearnAhead {
+		start, end, dayErr := reviewDayBounds(request.ReviewedAt, request.ReviewDayStart, request.ReviewDayEnd)
+		if dayErr != nil {
+			return Change{}, SessionCard{}, dayErr
+		}
+		if !repeating || state.LastReview < start || state.Due >= end {
+			return Change{}, SessionCard{}, errors.New("flashcard is not eligible for early learning in this session")
 		}
 	}
 	if sessionCard.Status != "queued" && sessionCard.Status != "shown" && !repeating {
 		return Change{}, SessionCard{}, fmt.Errorf("flashcard session card cannot be reviewed from status [%s]",
 			sessionCard.Status)
 	}
-	if request.ReviewMode == "normal" && !repeating && sessionCard.StateRevisionID != "" &&
-		sessionCard.StateRevisionID != state.StateRevisionID {
-		return Change{}, SessionCard{}, errors.New("flashcard schedule changed after the study session started")
+	eligible, err := store.projection.eligibleCardsForSession(ctx, session, []string{request.CardID}, request.ReviewedAt)
+	if err != nil {
+		return Change{}, SessionCard{}, err
+	}
+	if _, available := eligible[request.CardID]; !available {
+		return Change{}, SessionCard{}, errors.New("flashcard is no longer eligible for this study session")
+	}
+	if request.ReviewMode == "normal" && !repeating {
+		scheduleMatches := sessionCard.StateRevisionID == "" || sessionCard.StateRevisionID == state.StateRevisionID
+		if !scheduleMatches && request.StateRevisionID != "" {
+			scheduleMatches, err = store.projection.sessionScheduleMatches(ctx, sessionCard, state.StateRevisionID)
+			if err != nil {
+				return Change{}, SessionCard{}, err
+			}
+		}
+		if !scheduleMatches {
+			return Change{}, SessionCard{}, errors.New("flashcard schedule changed after the study session started")
+		}
 	}
 	sessionCard.Status = "reviewed"
+	if request.ReviewMode == "reinforcement" {
+		if err = store.projection.db.QueryRowContext(ctx, `SELECT COALESCE(MAX(json_extract(e.payload, '$.practiceAttempt')), 0) + 1
+			FROM session_cards sc JOIN entities e ON e.entity_type = ? AND e.entity_id = sc.id AND e.deleted = 0
+			WHERE sc.session_id = ?`, EntitySessionCard, request.SessionID).Scan(&sessionCard.PracticeAttempt); err != nil {
+			return Change{}, SessionCard{}, err
+		}
+		if request.RequeueAgain {
+			sessionCard.Status = "queued"
+		}
+	}
 	sessionCard.SkipReason = ""
 	if len(request.AnswerResult) > 0 {
 		sessionCard.StepResults = append(json.RawMessage(nil), request.AnswerResult...)
@@ -445,6 +484,12 @@ func (request *ReviewRequest) validate() error {
 	}
 	if request.ReviewSetID != "" && request.SessionID == "" {
 		return errors.New("flashcard review set requires a study session")
+	}
+	if request.RequeueAgain && (request.ReviewMode != "reinforcement" || request.Rating != ReviewAgain || request.SessionID == "") {
+		return errors.New("requeueing requires an Again rating in a reinforcement session")
+	}
+	if request.LearnAhead && (request.ReviewMode != "normal" || request.SessionID == "" || request.StateRevisionID == "") {
+		return errors.New("early learning requires a normal session and the current review state")
 	}
 	if request.BuryUntil < 0 {
 		return errors.New("flashcard sibling burial time must not be negative")
@@ -600,7 +645,8 @@ func reviewResultFromBatch(batch OperationBatch, request ReviewRequest) (ReviewR
 				return ReviewResult{}, ErrOperationConflict
 			}
 			var input schedulerInput
-			if err := decodeStrictJSON(payload.SchedulerInput, &input); err != nil || input.BuryUntil != request.BuryUntil {
+			if err := decodeStrictJSON(payload.SchedulerInput, &input); err != nil ||
+				input.BuryUntil != request.BuryUntil || input.LearnAhead != request.LearnAhead {
 				return ReviewResult{}, ErrOperationConflict
 			}
 			result.Event = *change.Event
@@ -623,7 +669,9 @@ func reviewResultFromBatch(batch OperationBatch, request ReviewRequest) (ReviewR
 					sessionCard.SessionID != request.SessionID {
 					return ReviewResult{}, ErrOperationConflict
 				}
-				if sessionCard.CardID == request.CardID && sessionCard.Status == "reviewed" {
+				if sessionCard.CardID == request.CardID &&
+					(sessionCard.Status == "reviewed" && !request.RequeueAgain ||
+						sessionCard.Status == "queued" && request.RequeueAgain && sessionCard.PracticeAttempt > 0) {
 					result.SessionCard = &sessionCard
 				} else if sessionCard.Status == "skipped" && sessionCard.SkipReason == "siblingBuried" {
 					result.SkippedSessionCardIDs = append(result.SkippedSessionCardIDs, sessionCard.CardID)

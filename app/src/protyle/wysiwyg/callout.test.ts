@@ -15,9 +15,10 @@ const browserCases = async (sources: string[], luteSource: string) => {
     lute.SetProtyleWYSIWYG(true);
     lute.SetCallout(true);
     Object.assign(window, {siyuan: {languages: {callout: "Callout", custom: "Custom", type: "Type"},
-        config: {editor: {spellcheck: false}, keymap: {editor: {insert: {}}}}}});
+        config: {editor: {spellcheck: false, markdown: {}}, keymap: {editor: {insert: {}}}}}});
     const root = document.createElement("div");
     root.dataset.nodeId = "document";
+    root.classList.add("protyle-wysiwyg");
     document.body.append(root);
     const protyle = {lute, wysiwyg: {element: root}, block: {showAll: false}, disabled: false} as unknown as IProtyle;
     let transactions: Array<{doOperations: IOperation[], undoOperations: IOperation[]}> = [];
@@ -305,10 +306,76 @@ const browserCases = async (sources: string[], luteSource: string) => {
     check.equal(transactions.length, 1);
     check.equal(root.querySelectorAll('[data-subtype="WARNING"]').length, 2);
     rangeBlocks = [];
-    return "Callout conversion cases passed";
+
+    const editorRange = document.createRange();
+    const enterDependencies = {
+        ...dependencies,
+        getEditorRange: () => editorRange,
+        getUndoFocusContext: () => ({
+            undoFocusId: (editorRange.startContainer as HTMLElement).parentElement.dataset.nodeId,
+        }),
+        focusByWbr: (element: HTMLElement) => {
+            const marker = element.querySelector("wbr");
+            editorRange.setStartBefore(marker);
+            editorRange.collapse(true);
+            marker.remove();
+        },
+        canEnterCodeBlock: () => false,
+        getTextWithoutSemanticMarkers: (element: Element) => element.textContent,
+        getBlockSelectionModeElement: (): undefined => undefined,
+        hasClosestByClassName: (): undefined => undefined,
+        getEmbedChildOperationContext: (): undefined => undefined,
+        isNotEditBlock: () => false,
+        prepareInlineElementBoundaryMutation: () => {},
+        getSelectionOffset: () => ({start: 0, end: 0}),
+        activateTrackedRangeInsertion: () => {},
+        scrollCenter: () => {},
+        isMobile: () => false,
+    };
+    const enterHelpers = new Function(...Object.keys(enterDependencies), sources[5] +
+        "\nreturn {genEmptyElement, insertEmptyBlock, getTopEmptyElement};")(...Object.values(enterDependencies));
+    const editor = {} as typeof import("./enter");
+    new Function("exports", "require", sources[6])(editor, () => ({...enterDependencies, ...enterHelpers}));
+
+    for (const hasBody of [false, true]) {
+        const block = setup("> [!TIP] Custom title\n> body\n");
+        block.removeAttribute("fold");
+        const content = block.querySelector(".callout-content");
+        if (!hasBody) content.replaceChildren();
+        const empty = enterHelpers.genEmptyElement(false, false) as HTMLElement;
+        content.append(empty);
+        const emptyID = empty.dataset.nodeId;
+        editorRange.selectNodeContents(empty.firstElementChild);
+        editorRange.collapse(true);
+
+        check.equal(await editor.enter(empty, editorRange, protyle), true);
+        check.equal(transactions.length, 1);
+        const {doOperations, undoOperations} = transactions[0];
+        const following = block.nextElementSibling as HTMLElement;
+        check.equal(block.querySelector(".callout-title").textContent, "Custom title");
+        check.equal(content.childElementCount, 1);
+        check.equal(following.dataset.type, "NodeParagraph");
+        check.equal(editorRange.startContainer, following.firstElementChild);
+        check.equal(doOperations.at(-1).previousID, block.dataset.nodeId);
+        check.equal(doOperations.at(-1).id, following.dataset.nodeId);
+        check.equal(undoOperations[0].id, following.dataset.nodeId);
+        if (hasBody) {
+            check.equal(doOperations[0].action, "delete");
+            check.equal(doOperations[0].id, emptyID);
+            check.equal(undoOperations[1].id, emptyID);
+            check.equal(undoOperations[1].previousID, content.firstElementChild.getAttribute("data-node-id"));
+        } else {
+            check.equal(content.firstElementChild, empty);
+            check.notEqual(following.dataset.nodeId, emptyID);
+            check.deepEqual(doOperations.map(item => item.action), ["insert"]);
+            check.deepEqual(undoOperations.map(item => item.action), ["delete"]);
+            check.equal(undoOperations[0].context.undoFocusId, emptyID);
+        }
+    }
+    return "Callout editor cases passed";
 };
 
-test("shared block menus convert blockquotes to callout types in a single undoable transaction", {
+test("callout conversion and exiting an empty paragraph use undoable transactions", {
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 45000,
 }, async () => {
@@ -322,9 +389,18 @@ test("shared block menus convert blockquotes to callout types in a single undoab
         ScriptTarget.ES2021, true);
     const menuSource = gutter.statements.filter(isClassDeclaration).find(item => item.name?.text === "Gutter")
         .members.find(item => item.name?.getText(gutter) === "calloutTypeMenus").getText(gutter);
+    const readDeclarations = (file: string, names: string[]) => {
+        const parsed = createSourceFile(file, readFileSync(path.join(__dirname, file), "utf8"), ScriptTarget.ES2021, true);
+        return parsed.statements.filter(statement => isVariableStatement(statement) &&
+            statement.declarationList.declarations.some(item => names.includes(item.name.getText(parsed))))
+            .map(statement => statement.getText(parsed).replace(/^export /, "")).join("\n");
+    };
+    const enterHelpersSource = readDeclarations("../../block/util.ts", ["genEmptyElement", "insertEmptyBlock"]) + "\n" +
+        readDeclarations("getBlock.ts", ["getTopEmptyElement"]);
     const sources = [conversionSource, readFileSync(path.join(__dirname, "calloutType.ts"), "utf8"),
         readFileSync(path.join(__dirname, "callout.ts"), "utf8"), `class CalloutMenu { ${menuSource} }`,
-        readFileSync(path.join(__dirname, "calloutShortcut.ts"), "utf8")]
+        readFileSync(path.join(__dirname, "calloutShortcut.ts"), "utf8"), enterHelpersSource,
+        readFileSync(path.join(__dirname, "enter.ts"), "utf8")]
         .map(text => transpileModule(text, {compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021}}).outputText);
     const luteSource = readFileSync("stage/protyle/js/lute/lute.min.js", "utf8");
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-callout-test-"));
@@ -346,7 +422,7 @@ app.whenReady().then(async () => {
     try {
         const result = await promisify(execFile)(require("electron") as unknown as string, [script],
             {env, windowsHide: true, timeout: 40000});
-        assert.match(result.stdout, /Callout conversion cases passed/);
+        assert.match(result.stdout, /Callout editor cases passed/);
     } finally {
         if (path.dirname(path.resolve(temporary)) === path.resolve(tmpdir()) &&
             path.basename(temporary).startsWith("siyuan-callout-test-")) {

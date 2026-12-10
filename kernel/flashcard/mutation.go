@@ -63,6 +63,9 @@ func (store *Store) mutateEntitiesLocked(ctx context.Context, operationID string
 	seen := make(map[string]struct{}, len(mutations))
 	changes := make([]Change, 0, len(mutations))
 	for _, mutation := range mutations {
+		if mutation.EntityType == EntitySchedulerPreset && mutation.EntityID == legacyPresetID && mutation.Deleted {
+			return EntityMutationResult{}, errDeleteDefaultPreset
+		}
 		key := string(mutation.EntityType) + "\x00" + mutation.EntityID
 		if _, duplicate := seen[key]; duplicate {
 			return EntityMutationResult{}, fmt.Errorf("duplicate flashcard mutation target [%s:%s]",
@@ -110,6 +113,11 @@ func (store *Store) mutateEntitiesLocked(ctx context.Context, operationID string
 		}
 		if len(payload) == 0 || !json.Valid(payload) {
 			return EntityMutationResult{}, errors.New("flashcard mutation payload must be valid JSON")
+		}
+		if mutation.EntityType == EntitySchedulerPreset && !mutation.Deleted {
+			if err = validateSchedulerPresetEdit(payload, current); err != nil {
+				return EntityMutationResult{}, err
+			}
 		}
 		revision, err := NewOperationEntityRevision(operationID, mutation.EntityType, mutation.EntityID, parents,
 			mutation.UpdatedAt, mutation.Deleted, payload)

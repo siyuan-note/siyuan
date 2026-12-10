@@ -602,11 +602,8 @@ var getBlockBreadcrumbChildren = contractHandler(apicontract.GetBlockBreadcrumbC
 	if err := holdEncryptedBlockRequests(c, boxID, append([]string{request.ID}, request.IDs...), false); err != nil {
 		return apicontract.Failure[*apicontract.BlockBreadcrumbChildren](-1, err.Error())
 	}
-	if !isBlockPublishAccessible(c, id, boxID) {
-		return apicontract.Success(&apicontract.BlockBreadcrumbChildren{Items: []*apicontract.BlockPath{}})
-	}
-
-	children, err := model.GetBlockBreadcrumbChildrenInBox(id, excludeTypes, offset, limit, boxID)
+	children, err := model.GetBlockBreadcrumbChildrenInBox(id, excludeTypes, offset, limit, boxID,
+		model.NewBlockDOMPublishAccess(c, boxID))
 	if err != nil {
 		return apicontract.Failure[*apicontract.BlockBreadcrumbChildren](-1, err.Error())
 	}

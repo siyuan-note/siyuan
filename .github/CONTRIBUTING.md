@@ -8,7 +8,7 @@
 
 ## NPM dependencies
 
-Electron 44 requires macOS 13 or later and supports only 64-bit Windows and Linux builds.
+Electron 45 requires macOS 13 or later and supports only 64-bit Windows and Linux builds.
 
 Install Node.js 24 to match CI, then install pnpm using npm: `npm install -g pnpm@12.5.1`.
 
@@ -21,10 +21,10 @@ Do not mix this method with pnpm's standalone installation scripts (`@pnpm/exe`)
 
 Set the Electron mirror environment variable and install Electron:
 
-* macOS/Linux: `ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ pnpm install electron@44.11.5 -D`
+* macOS/Linux: `ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ pnpm install electron@45.7.0 -D`
 * Windows:
   * `SET ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/`
-  * `pnpm install electron@44.11.5 -D`
+  * `pnpm install electron@45.7.0 -D`
 
 NPM mirror:
 
@@ -34,7 +34,7 @@ NPM mirror:
 
 Enter the app folder and execute:
 
-* `pnpm install electron@44.11.5 -D`
+* `pnpm install electron@45.7.0 -D`
 * `pnpm run install:electron`
 * `pnpm run dev`
 * `pnpm run start`

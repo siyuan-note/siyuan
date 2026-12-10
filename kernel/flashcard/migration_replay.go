@@ -5,6 +5,8 @@
 package flashcard
 
 import (
+	"encoding/json"
+	"errors"
 	"fmt"
 	"slices"
 	"strings"
@@ -49,8 +51,7 @@ func replayLegacyPreparation(batch *OperationBatch) (legacyMigrationVariant, leg
 	}
 
 	original := batch.Changes[:len(batch.Changes)-1]
-	changes := slices.Clone(batch.Changes)
-	changed := false
+	var changes []Change
 	for index, change := range original {
 		revision := change.Revision
 		if revision == nil {
@@ -89,21 +90,21 @@ func replayLegacyPreparation(batch *OperationBatch) (legacyMigrationVariant, leg
 			if err != nil {
 				return variant, replay, err
 			}
+			if changes == nil {
+				changes = slices.Clone(batch.Changes)
+			}
 			changes[index].Revision = &rewritten
-			changed = true
 		}
 	}
-	if !changed {
+	if changes == nil {
 		return variant, replay, nil
 	}
 
-	plan := LegacyMigrationPlan{MigrationID: payload.MigrationID, OperationID: batch.OperationID,
-		RecordDigest: payload.RecordDigest, Changes: batch.Changes, Report: LegacyMigrationReport{Complete: true}}
-	if err := plan.Validate(); err != nil {
+	if err := validateLegacyReplayPreparation(original, &payload); err != nil {
 		return variant, replay, err
 	}
 	variant = legacyMigrationVariant{payload.MigrationID, payload.RecordDigest}
-	digest, err := checksum(changes[:len(changes)-1])
+	digest, err := legacyReplayRecordDigest(changes[:len(changes)-1])
 	if err != nil {
 		return variant, replay, err
 	}
@@ -118,6 +119,35 @@ func replayLegacyPreparation(batch *OperationBatch) (legacyMigrationVariant, leg
 		return variant, replay, err
 	}
 	return variant, legacyMigrationReplay{digest: digest, prepared: prepared, inputs: payload.InputFiles}, nil
+}
+
+// 分段已经校验结构和规范载荷，迁移候选的每条修订至多有一个父修订，记录可直接编码。
+func validateLegacyReplayPreparation(records []Change, payload *MigrationPreparedPayload) error {
+	if strings.TrimSpace(payload.MigrationID) == "" {
+		return errors.New("legacy migration plan identity is incomplete")
+	}
+	if len(records) == 0 {
+		return errors.New("operation must contain at least one change")
+	}
+	digest, err := legacyReplayRecordDigest(records)
+	if err != nil {
+		return err
+	}
+	if digest != payload.RecordDigest {
+		return errors.New("legacy migration plan record digest changed")
+	}
+	if payload.EntityCount+payload.ReviewEventCount != len(records) {
+		return errors.New("legacy migration prepared event does not match its records")
+	}
+	return nil
+}
+
+func legacyReplayRecordDigest(records []Change) (string, error) {
+	encoded, err := json.Marshal(records)
+	if err != nil {
+		return "", err
+	}
+	return checksumBytes(encoded), nil
 }
 
 type legacyMigrationCollision struct {
@@ -162,9 +192,7 @@ func findLegacyMigrationCollision(batches []OperationBatch, indexes []int) (lega
 			return legacyMigrationCollision{}, nil
 		}
 		if len(*group) == 0 {
-			plan := LegacyMigrationPlan{MigrationID: payload.MigrationID, OperationID: batch.OperationID,
-				RecordDigest: payload.RecordDigest, Changes: batch.Changes, Report: LegacyMigrationReport{Complete: true}}
-			if err = plan.Validate(); err != nil {
+			if err = validateLegacyReplayPreparation(batch.Changes[:len(batch.Changes)-1], &payload); err != nil {
 				return legacyMigrationCollision{}, err
 			}
 		}
@@ -276,7 +304,7 @@ func rewriteLegacyPreparation(batch *OperationBatch, changes []Change, increment
 			payload.ReviewEventCount++
 		}
 	}
-	if payload.RecordDigest, err = checksum(changes); err != nil {
+	if payload.RecordDigest, err = legacyReplayRecordDigest(changes); err != nil {
 		return err
 	}
 	if event.Payload, err = CanonicalJSON(payload); err != nil {
@@ -340,11 +368,18 @@ func replayLegacyActivation(batch *OperationBatch, variants map[legacyMigrationV
 }
 
 func setLegacyReplayChanges(batch *OperationBatch, changes []Change) error {
-	batch.Changes = changes
-	digest, err := checksum(changes)
+	encodedChanges, err := json.Marshal(changes)
 	if err != nil {
-		return fmt.Errorf("checksum legacy flashcard replay changes: %w", err)
+		return fmt.Errorf("encode legacy flashcard replay changes: %w", err)
 	}
-	batch.OperationDigest = digest
-	return sealBatch(batch)
+	rewritten := *batch
+	rewritten.Changes = changes
+	rewritten.OperationDigest = checksumBytes(encodedChanges)
+	encodedBatch, err := json.Marshal(batchChecksumFields(&rewritten, encodedChanges))
+	if err != nil {
+		return fmt.Errorf("encode legacy flashcard replay batch: %w", err)
+	}
+	rewritten.Checksum = checksumBytes(encodedBatch)
+	*batch = rewritten
+	return nil
 }

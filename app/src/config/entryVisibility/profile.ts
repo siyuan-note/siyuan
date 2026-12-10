@@ -204,6 +204,22 @@ export const normalizeEntryVisibilityImportProfile = (
         migrateTaskStatusMenu({entries, orders});
     }
     migrateChartHeightMenu({entries, orders});
+    for (const parent of ["docTree.document.riffCard", "document.title.riffCard"]) {
+        const legacyKey = "flashcardManageDocumentTree";
+        const legacy = `${parent}.${legacyKey}`;
+        const target = `${parent}.manage`;
+        const legacyFirst = entries[legacy] === true && entries[target] === false;
+        if (legacy in entries) {
+            if (legacyFirst) { entries[target] = true; }
+            delete entries[legacy];
+        }
+        const order = orders[parent];
+        if (order?.includes(legacyKey)) {
+            const useLegacyPosition = legacyFirst || !order.includes("manage");
+            orders[parent] = order.flatMap(key => key === legacyKey ? (useLegacyPosition ? ["manage"] : []) :
+                key === "manage" && useLegacyPosition ? [] : [key]);
+        }
+    }
     const defaults = version >= 7 && (profile.defaults === "simple" || profile.defaults === "full")
         ? profile.defaults : undefined;
     if (version < 8) {

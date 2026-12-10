@@ -11,7 +11,8 @@ export const bindWorkspaceReviewOutline = (app: App, surface: HTMLElement, mobil
                                            openSource: (blockID: string) => void) => {
     const reviewContent = surface.querySelector<HTMLElement>(".card__block");
     const outline = createFlashcardOutline(app, reviewContent, openSource);
-    const modal = surface.querySelector<HTMLElement>(":scope > .b3-dialog");
+    const modalHost = () => (surface.querySelector<HTMLElement>(":scope > .b3-dialog") ??
+        surface.closest<HTMLElement>(".b3-dialog"))?.parentElement;
     const drawer = () => document.querySelector<HTMLElement>('[data-type="sidebar-outline"]')?.closest<HTMLElement>(".side-panel");
     const available = () => mobile ?
         Boolean(document.querySelector('[data-type="sidebar-outline-tab"]:not(.fn__none)')) :
@@ -22,7 +23,7 @@ export const bindWorkspaceReviewOutline = (app: App, surface: HTMLElement, mobil
     panel.tabIndex = -1;
     panel.setAttribute("aria-label", window.siyuan.languages.outline);
     let currentHost: HTMLElement;
-    let raised: {element: HTMLElement, zIndex: string, position?: string, applied: string};
+    let raised: {modal: HTMLElement, element: HTMLElement, zIndex: string, position?: string, applied: string};
     let frame = 0;
     const restore = () => {
         if (raised) {
@@ -57,8 +58,9 @@ export const bindWorkspaceReviewOutline = (app: App, surface: HTMLElement, mobil
             return false;
         }
         const topDialog = window.siyuan.dialogs.at(-1)?.element;
+        const modal = modalHost();
         if (modal) {
-            return topDialog === surface && Boolean(raised);
+            return topDialog === modal && raised?.modal === modal;
         }
         const activeCenter = document.querySelector(".layout__center .layout__wnd--active");
         if (activeCenter) {
@@ -75,7 +77,8 @@ export const bindWorkspaceReviewOutline = (app: App, surface: HTMLElement, mobil
         const visible = host && !host.closest(".fn__none") &&
             (!mobile || drawer()?.style.transform === "translateX(0px)") &&
             (mobile || Boolean(document.querySelector('.dock__item--active[data-type="outline"]')));
-        if (raised && (!visible || !surface.isConnected || surface.dataset.dialogClosing === "true")) {
+        if (raised && (!visible || !surface.isConnected || raised.modal !== modalHost() ||
+            raised.modal.dataset.dialogClosing === "true" || surface.dataset.dialogClosing === "true")) {
             restore();
         }
         attach(visible && isActive() ? host : undefined);
@@ -105,6 +108,7 @@ export const bindWorkspaceReviewOutline = (app: App, surface: HTMLElement, mobil
             refresh();
             return true;
         }
+        const modal = modalHost();
         if (mobile) {
             openDock("outline");
         } else {
@@ -114,7 +118,7 @@ export const bindWorkspaceReviewOutline = (app: App, surface: HTMLElement, mobil
             const element = mobile ? drawer() : dock.layout.element;
             if (element && !raised) {
                 const applied = String(++window.siyuan.zIndex);
-                raised = {element, zIndex: element.style.zIndex, applied};
+                raised = {modal, element, zIndex: element.style.zIndex, applied};
                 if (!mobile && getComputedStyle(element).position === "static") {
                     raised.position = element.style.position;
                     element.style.position = "relative";

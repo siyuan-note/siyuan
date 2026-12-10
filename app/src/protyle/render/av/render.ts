@@ -8,6 +8,7 @@ import {locateRequests} from "./locateState";
 import {renderCalendar} from "./calendar/render";
 import {isFoldedRenderContent} from "../foldedContent";
 import {getCalendarRequestRange} from "./calendar/state";
+import {renderDatabaseChart} from "./chart";
 import {isTableLikeView} from "./viewType";
 import {isAVRenderData} from "./renderData";
 import {fetchSyncPost} from "../../../util/fetch";
@@ -196,10 +197,10 @@ export const genTabHeaderHTML = (data: IAV, showSearch: boolean, editable: boole
                 <svg><use xlink:href="#iconFocus"></use></svg>
             </span>
             <div class="fn__space"></div>` : ""}
-            <span data-type="av-sort" aria-label="${blockElement.hasAttribute("data-readonly-sort") ? window.siyuan.languages.avTemporarySort : window.siyuan.languages.sort}" data-position="8south" class="ariaLabel block__icon${blockElement.hasAttribute("data-readonly-sort") ? " av__readonly-sort" : ""}${data.view.sorts.length > 0 ? " block__icon--active" : ""}">
+            ${data.viewType === "chart" ? "" : `<span data-type="av-sort" aria-label="${blockElement.hasAttribute("data-readonly-sort") ? window.siyuan.languages.avTemporarySort : window.siyuan.languages.sort}" data-position="8south" class="ariaLabel block__icon${blockElement.hasAttribute("data-readonly-sort") ? " av__readonly-sort" : ""}${data.view.sorts.length > 0 ? " block__icon--active" : ""}">
                 <svg><use xlink:href="#iconSort"></use></svg>
             </span>
-            <div class="fn__space"></div>
+            <div class="fn__space"></div>`}
             <button data-type="av-search-icon" aria-label="${window.siyuan.languages.search}" data-position="8south" class="ariaLabel block__icon">
                 <svg><use xlink:href="#iconSearch"></use></svg>
             </button>
@@ -810,6 +811,10 @@ export const avRender = async (element: Element, protyle: IProtyle, cb?: (data: 
         if (data.view.nested && !data.pendingHTTPTemplates?.length) {
             prepareSubItemsViewport(e, data, resetData.virtualData);
         }
+        if (data.viewType === "chart") {
+            renderDatabaseChart(e, protyle, data, cb);
+            continue;
+        }
         if (data.viewType === "calendar") {
             await renderCalendar(e, protyle, data, cb);
             continue;
@@ -1245,7 +1250,7 @@ export const refreshAV = (protyle: IProtyle, operation: IOperation) => {
             item.removeAttribute("data-render");
             const subItemsRefresh = prepareSubItemsRefresh(item, protyle, operation);
             if (["setAttrViewCardSize", "setAttrViewCardWidth", "setAttrViewCardAspectRatio",
-                "setAttrViewConditionalColors", "setAttrViewCalendar", "setAttrViewCardAspectRatioValue", "setAttrViewCardLayout", "setAttrViewColFullRow",
+                "setAttrViewConditionalColors", "setAttrViewChart", "setAttrViewCalendar", "setAttrViewCardAspectRatioValue", "setAttrViewCardLayout", "setAttrViewColFullRow",
                 "setAttrViewDisplayFieldName"].includes(operation.action) &&
                 (!operation.viewID || getViewIDByAVElement(item) === operation.viewID)) {
                 // 卡片尺寸或字段布局变化后原虚拟滚动占位高度已失效，重渲时从首项重新初始化。

@@ -2,11 +2,27 @@ import * as assert from "node:assert/strict";
 import {describe, it} from "node:test";
 import {
     constrainTableResizeCount,
+    getTableAddControlAxis,
     getTableResizeControlCenter,
     getTableResizeCount,
     getTableAddColumnEdge,
     isTableCellContentEmpty,
 } from "./tableResize";
+
+describe("getTableAddControlAxis", () => {
+    it("places the desktop control outside the edge when there is room", () => {
+        assert.deepEqual(getTableAddControlAxis(100, 20, 140), {start: 102, end: 118});
+    });
+
+    it("keeps its thickness without reaching a neighboring block or a clipped edge", () => {
+        assert.deepEqual(getTableAddControlAxis(100, 20, 108.75), {start: 92, end: 108});
+        assert.deepEqual(getTableAddControlAxis(100, 20, 100), {start: 84, end: 100});
+    });
+
+    it("does not expose a control when less than one button fits", () => {
+        assert.equal(getTableAddControlAxis(100, 88.5, 104), undefined);
+    });
+});
 
 describe("isTableCellContentEmpty", () => {
     it("ignores editor placeholders and whitespace", () => {
@@ -70,8 +86,9 @@ describe("getTableAddColumnEdge", () => {
         assert.equal(getTableAddColumnEdge(600, 350, 400), 350);
     });
 
-    it("reserves room for the complete button when the editor clips the table", () => {
-        assert.equal(getTableAddColumnEdge(600, 400, 400), 374);
-        assert.equal(getTableAddColumnEdge(395, 395, 400), 374);
+    it("keeps the whole button inside the editor when it clips the table", () => {
+        assert.equal(getTableAddColumnEdge(600, 400, 400), 382);
+        assert.equal(getTableAddColumnEdge(395, 395, 400), 382);
+        assert.equal(getTableAddColumnEdge(395, 395, 400, 24), 374);
     });
 });

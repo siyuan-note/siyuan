@@ -285,7 +285,7 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
     const tick = () => new Promise(resolve => setTimeout(resolve, 40));
     const open = mobile ? render.createSessionSurface : render.createMovableSessionSurface;
     const surface = open({title: mobile ? undefined : "Review", mobileSheet: mobile ? {initiallyExpanded: true} : undefined,
-        ...sources.bounds, content: render.sessionContent(mobile, "Review"), disableAnimation: true});
+        ...sources.bounds, content: render.sessionContent(mobile, "Review", false), disableAnimation: true});
     const progress = counter.bindFlashcardV2ReviewCounter(surface.element, mobile, () => undefined);
     try {
         const modal = document.querySelector(".b3-dialog__container");
@@ -304,7 +304,8 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         const flag = marks.querySelector('[data-type="flag"]');
         progress.update({total: 8, remaining: 6, completed: 2, new: 4, learning: 0, review: 2, relearning: 0,
             newCards: {position: 2, total: 5}, oldCards: {position: 1, total: 3}});
-        assert.equal(count.textContent, mobile ? "New cards 2 / 5 Review cards 1 / 3" : "2 / 5 + 1 / 3");
+        assert.equal(count.textContent, "2 / 5 + 1 / 3");
+        assert.equal(count.nextElementSibling.querySelector("use").getAttribute("xlink:href"), "#iconInfo");
         assert.equal(button.getAttribute("aria-description"), "New cards 2 / 5, Review cards 1 / 3");
         assert.equal(getComputedStyle(modal.querySelector(".b3-dialog__header")).display, "none");
         await tick();
@@ -344,6 +345,23 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
                 assert.equal(card.getBoundingClientRect().top, contentTop);
             } else {
                 assert.ok(Math.abs(center(button) - center(flag)) <= 2);
+                const titleText = visibleTitle.querySelector(".fn__ellipsis");
+                const original = titleText.textContent;
+                for (const width of ["600px", "340px"]) {
+                    const beforeWidth = modal.style.width;
+                    modal.style.width = width;
+                    const before = flag.getBoundingClientRect();
+                    const beforeCount = button.getBoundingClientRect();
+                    titleText.textContent = "Long flashcard deck title ".repeat(12);
+                    const after = flag.getBoundingClientRect();
+                    const afterCount = button.getBoundingClientRect();
+                    assert.ok(Math.abs(before.left - after.left) <= 1 && Math.abs(before.top - after.top) <= 1,
+                        JSON.stringify({width, theme, before, after}));
+                    assert.ok(Math.abs(beforeCount.left - afterCount.left) <= 1, "The counter stays in its slot");
+                    assert.ok(titleText.scrollWidth > titleText.clientWidth, "Long titles are truncated");
+                    titleText.textContent = original;
+                    modal.style.width = beforeWidth;
+                }
                 assert.ok(breadcrumb.getBoundingClientRect().top >= toolbar.getBoundingClientRect().bottom - 1);
                 assert.ok(breadcrumb.getBoundingClientRect().width > toolbar.getBoundingClientRect().width);
                 assert.ok(path.scrollWidth > path.clientWidth);
@@ -819,7 +837,7 @@ if (process.versions.electron && process.type === "browser") {
             const reviewSource = fs.readFileSync(path.join(__dirname, "../src/card/flashcardV2Session.ts"), "utf8");
             const reviewHeaderSource = [
                 reviewSource.slice(reviewSource.indexOf("const createSessionSurface ="), reviewSource.indexOf("let flashcardV2ReviewOpening")),
-                reviewSource.slice(reviewSource.indexOf("const sessionCompletionContent ="), reviewSource.indexOf("const renderFlashcardV2Card =")),
+                reviewSource.slice(reviewSource.indexOf("const sessionCompletionActions ="), reviewSource.indexOf("const renderFlashcardV2Card =")),
             ].join("\n");
             const layoutOptions = reviewSource.match(/positionId: Constants\.DIALOG_OPENCARD,\s*width: "([^"]+)",\s*height: "([^"]+)"/);
             assert.ok(layoutOptions);

@@ -194,10 +194,21 @@ func (projection *Projection) initialize() error {
 
 // ApplyBatch 在一个 SQLite 事务中幂等应用完整操作批次。
 func (projection *Projection) ApplyBatch(ctx context.Context, batch OperationBatch) error {
+	return projection.applyBatch(ctx, batch, false)
+}
+
+func (projection *Projection) applyBatch(ctx context.Context, batch OperationBatch, fromJournal bool) error {
 	projection.mu.Lock()
 	defer projection.mu.Unlock()
 	if projection.closed {
 		return errors.New("flashcard projection is closed")
+	}
+	if fromJournal {
+		// 投影已摄取且校验和一致的日志批次复用已有结果。
+		applied, err := validateExistingBatch(ctx, projection.db.QueryRowContext, batch)
+		if err != nil || applied {
+			return err
+		}
 	}
 	if err := validateBatch(&batch); err != nil {
 		return err
@@ -208,7 +219,7 @@ func (projection *Projection) ApplyBatch(ctx context.Context, batch OperationBat
 	}
 	defer func() { _ = tx.Rollback() }()
 
-	alreadyApplied, err := validateExistingBatch(ctx, tx, batch)
+	alreadyApplied, err := validateExistingBatch(ctx, tx.QueryRowContext, batch)
 	if err != nil {
 		return err
 	}
@@ -331,9 +342,10 @@ func (projection *Projection) ValidateBusinessChanges(ctx context.Context, chang
 	return validateBusinessReferences(ctx, tx)
 }
 
-func validateExistingBatch(ctx context.Context, tx *sql.Tx, batch OperationBatch) (bool, error) {
+func validateExistingBatch(ctx context.Context, queryRow func(context.Context, string, ...any) *sql.Row,
+	batch OperationBatch) (bool, error) {
 	var checksum string
-	err := tx.QueryRowContext(ctx, "SELECT checksum FROM operation_batches WHERE batch_id = ?", batch.BatchID).Scan(&checksum)
+	err := queryRow(ctx, "SELECT checksum FROM operation_batches WHERE batch_id = ?", batch.BatchID).Scan(&checksum)
 	if err == nil {
 		if checksum != batch.Checksum {
 			return false, ErrProjectionConflict
@@ -344,7 +356,7 @@ func validateExistingBatch(ctx context.Context, tx *sql.Tx, batch OperationBatch
 		return false, fmt.Errorf("query flashcard operation batch: %w", err)
 	}
 	var existingBatchID, existingChecksum string
-	err = tx.QueryRowContext(ctx, "SELECT batch_id, checksum FROM operation_batches WHERE writer_id = ? AND sequence = ?",
+	err = queryRow(ctx, "SELECT batch_id, checksum FROM operation_batches WHERE writer_id = ? AND sequence = ?",
 		batch.WriterID, batch.Sequence).Scan(&existingBatchID, &existingChecksum)
 	if err == nil {
 		if existingBatchID != batch.BatchID || existingChecksum != batch.Checksum {

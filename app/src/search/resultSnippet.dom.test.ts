@@ -98,7 +98,7 @@ const browserCases = async (source: string, css: string) => {
     for (const mobile of [false, true]) {
         const shape = mobile ? "b3-list-item--two" : "search__mirror-group";
         const compact = mobile ? "" : " b3-button--small";
-        const button = `<button class="b3-button b3-button--text b3-button--focus-visible${compact} search__mirror-toggle">
+        const button = `<button class="b3-button b3-button--text${compact} search__mirror-toggle">
             <span class="fn__ellipsis">Other mirrors (2)</span></button>`;
         const summary = mobile
             ? `<div class="b3-list-item__first">${graphic}${content}</div><div class="fn__flex search__mirror-header">${button}${path}</div>`
@@ -107,8 +107,8 @@ const browserCases = async (source: string, css: string) => {
         mirrorResults.innerHTML = `<div class="b3-list-item b3-list-item--focus b3-list-item--split ${shape}">
             <div class="b3-list-item__summary${summaryLayout}">${summary}</div>
             <div class="search__mirror-list fn__none">
-                <button class="b3-button b3-button--text b3-button--focus-visible search__mirror-link"><span class="fn__ellipsis">Notebook / Travel</span></button>
-                <button class="b3-button b3-button--text b3-button--focus-visible search__mirror-link"><span class="fn__ellipsis">Notebook / Mobile</span></button>
+                <button class="b3-button b3-button--text search__mirror-link"><span class="fn__ellipsis">Notebook / Travel</span></button>
+                <button class="b3-button b3-button--text search__mirror-link"><span class="fn__ellipsis">Notebook / Mobile</span></button>
             </div></div>`;
         const row = mirrorResults.firstElementChild;
         const header = row.querySelector(".b3-list-item__summary");

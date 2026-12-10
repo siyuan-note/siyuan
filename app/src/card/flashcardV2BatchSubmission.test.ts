@@ -6,7 +6,7 @@ import {ScriptTarget, transpileModule} from "typescript";
 import {escapeHtml} from "../util/escape";
 import {getFlashcardV2TagSelection} from "./flashcardV2State";
 
-const harness = (reviewSetID = "", mobile = false) => {
+const harness = (reviewSetID = "", mobile = false, targets = ["a", "b"], conflicts = new Set<string>()) => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
     const start = source.indexOf("const applyBatchAction =");
     const end = source.indexOf('management.addEventListener("contextmenu"', start);
@@ -24,8 +24,9 @@ const harness = (reviewSetID = "", mobile = false) => {
     const owner: {batchPending?: symbol, membershipSubmission?: {pending: boolean}, refreshBatch?: () => void} = {};
     const element = {isConnected: true, dataset: {dialogClosing: "false"}};
     const signal = {aborted: false};
-    const selectedCardIDs = new Set(["a", "b"]);
+    const selectedCardIDs = new Set(targets);
     const commands = new Map<string, () => void>();
+    const items = new Map<string, IMenu>();
     const forms: Array<[string, string[]]> = [];
     const formOpened = (name: string, ids: string[]) => forms.push([name, Array.from(ids)]);
     const lang = {...JSON.parse(readFileSync("appearance/langs/en.json", "utf8")),
@@ -34,7 +35,9 @@ const harness = (reviewSetID = "", mobile = false) => {
     const context = {
         reviewSetID, isMobile: () => mobile, flagDefinitions: [{flag: 2, name: "Blue"}],
         managementOptions: {presets: [{id: "preset", name: "Custom preset"}]},
-        flashcardV2FlagLabel: (flag: number) => "flag-" + flag, priorityLabel: (value: string) => value,
+        flashcardV2FlagMenuItems: (_current: number, _definitions: unknown, select: (flag: number) => void) =>
+            Array.from({length: 8}, (_, flag) => ({label: "flag-" + flag, icon: "iconFlag", click: () => select(flag)})),
+        priorityLabel: (value: string) => value,
         getFlashcardV2TagSelection,
         openFlashcardV2Tags: (_type: string, ids: string[]) => formOpened("tags", ids),
         openFlashcardV2Due: (ids: string[]) => formOpened("due", ids),
@@ -45,6 +48,7 @@ const harness = (reviewSetID = "", mobile = false) => {
         Menu: class {
             element = {classList: {add() {}}};
             addItem(item: IMenu) {
+                items.set(item.label, item);
                 if (item.submenu) { item.submenu.forEach(child => this.addItem(child)); }
                 else if (item.click) { commands.set(item.label, () => item.click(null, null)); }
             }
@@ -53,7 +57,11 @@ const harness = (reviewSetID = "", mobile = false) => {
             open() { presentation = "desktop"; }
         },
         owner, dialog: {element}, listenerOptions: {signal}, selectedCardIDs,
-        cards: [{card: {id: "a"}}, {card: {id: "b"}}],
+        selectedManagementCards: () => targets.filter(id => selectedCardIDs.has(id)).map(id => ({
+            card: {id}, hasUnresolvedConflict: conflicts.has(id),
+        })),
+        flashcardV2ManagementBatchSize: 200,
+        lang,
         genUUID: () => `operation-${++serial}`, Date, Symbol, escapeHtml,
         window: {siyuan: {languages: lang, config: {readonly: false}}},
         reloadPage: () => { refreshed++; }, showMessage: (message: string) => { errors++; messages.push(message); },
@@ -79,16 +87,55 @@ const harness = (reviewSetID = "", mobile = false) => {
         assert.ok(click, label);
         click();
     };
-    return {apply, lang, forms, presentation, owner, requests, confirms, element, signal, selectedCardIDs, messages,
+    return {apply, lang, items, forms, presentation, owner, requests, confirms, element, signal, selectedCardIDs, messages,
         refreshed: () => refreshed, errors: () => errors};
 };
 const tick = () => new Promise<void>((resolve) => setImmediate(resolve));
+
+test("matching cards are updated in bounded batches and conflicted cards are skipped", async () => {
+    const ids = Array.from({length: 203}, (_, index) => "card-" + index);
+    const h = harness("", false, ids, new Set([ids[0], ids[201]]));
+    h.apply(h.lang.flashcardReviewSuspend);
+    assert.deepEqual(Array.from(h.requests[0].payload.cardIDs as string[]), ids.slice(1, 201));
+    assert.match(h.messages[0], /201.*2/);
+    h.requests[0].complete(true);
+    await tick();
+    assert.deepEqual(Array.from(h.requests[1].payload.cardIDs as string[]), [ids[202]]);
+    assert.notEqual(h.requests[0].payload.operationID, h.requests[1].payload.operationID);
+    h.requests[1].complete(true);
+    await tick();
+    assert.equal(h.refreshed(), 1);
+});
+
+test("batch menu shows the prototype icons and a short pause label with its explanation", async () => {
+    for (const mobile of [false, true]) {
+        const {items, lang, apply, requests} = harness("", mobile);
+        for (const [label, icon] of [[lang.tag, "iconTag"], [lang.flashcardEditLater, "iconClock"],
+            [lang.flashcardReviewSet, "iconDatabase"], [lang.flashcardReviewState, "iconPause"], [lang.setDueTime, "iconCalendar"],
+            [lang.flashcardFlag, "iconFlag"], [lang.flashcardPreset, "iconSettings"], [lang.flashcardPriority, "iconUp"],
+            [lang.removeCard, "iconTrashcan"], [lang.cancel, "iconClose"]]) {
+            assert.equal(items.get(label)?.icon, icon, label);
+        }
+        const pause = items.get(lang.flashcardReviewSuspend);
+        assert.equal(pause?.icon, "iconPause");
+        assert.equal(items.has(lang.flashcardSuspendUntilResumed), false);
+        const details = {title: ""};
+        assert.ok(pause?.bind);
+        pause.bind(details as HTMLElement);
+        assert.equal(details.title, lang.flashcardSuspendUntilResumed);
+        apply(lang.flashcardReviewSuspend);
+        assert.equal(requests.length, 1);
+        assert.equal(requests[0].payload.action, "suspend");
+        requests[0].complete(true);
+        await tick();
+    }
+});
 
 const documentRemoval = () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
     const action = source.slice(source.indexOf("export const confirmFlashcardV2RemovalByRoots ="),
         source.indexOf("export const openFlashcardV2NotebookReviewOptions ="));
-    const script = transpileModule(action.replace("export const", "const") + "\nconfirmFlashcardV2RemovalByRoots;", {
+    const script = transpileModule(action.replaceAll("export const", "const") + "\nconfirmFlashcardV2RemovalByRoots;", {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText;
     const item = (id: string, sourceBlockID: string, hasUnresolvedConflict?: boolean) => ({

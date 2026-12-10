@@ -156,8 +156,7 @@ const flashcardCreationEntry = (simple = true) => node("addToDeck", lang("config
 ]);
 
 const flashcardDocumentScopeEntries = () => [
-    node("flashcardReviewDocumentTree", lang("flashcardReviewDocumentTree"), false),
-    node("flashcardManageDocumentTree", lang("flashcardManageDocumentTree"), false),
+    node("flashcardReviewDocumentTree", lang("flashcardCustomReview"), false),
     node("flashcardStatisticsDocumentTree", lang("flashcardStatisticsDocumentTree"), false),
     node("flashcardScopeSettings", lang("flashcardDocumentSettings"), false),
 ];
@@ -172,8 +171,8 @@ const docTreeCommon = (multi = false) => [
         node("spaceRepetition", lang("flashcardReviewDocument")),
         node("manage", lang("flashcardManageDocument")),
         ...(!multi ? flashcardDocumentScopeEntries() : []),
-        node("removeCard", lang("removeCard")),
         flashcardCreationEntry(),
+        node("removeCard", lang("removeCard")),
     ]),
     node("openBy", lang("openBy"), true, openChildren()),
     node("export", lang("export"), true, multi ? [
@@ -387,8 +386,9 @@ const gutterMultiple = () => [
     gutterWidth(),
     gutterHeight(),
     separator("separator_quickMakeCard"),
-    node("removeCard", lang("removeCard"), false),
+    node("flashcardManageSelectedBlocks", lang("flashcardManageSelectedBlocks"), false),
     flashcardCreationEntry(false),
+    node("removeCard", lang("removeCard"), false),
 ];
 
 const gutterSingle = () => [
@@ -525,10 +525,10 @@ const gutterSingle = () => [
     gutterHeight(),
     separator("separator_4"),
     node("wechatReminder", lang("wechatReminder"), false),
-    node("removeCard", lang("removeCard"), false),
     flashcardCreationEntry(false),
     node("flashcardReviewSubtree", lang("flashcardReviewSubtree"), false),
     node("flashcardManageSubtree", lang("flashcardManageSubtree"), false),
+    node("removeCard", lang("removeCard"), false),
     separator("separator_5"),
     node("updateAndCreatedAt", () => `${window.siyuan.languages.modifiedAt} / ${window.siyuan.languages.createdAt}`, false),
 ];
@@ -791,7 +791,9 @@ export const entryCatalog: IEntryCatalogSection[] = [
         label: lang("mainMenu"),
         sortable: false,
         children: [node("riffCard", lang("riffCard"), true, [
-            node("spaceRepetition", lang("spaceRepetition")),
+            node("spaceRepetition", lang("flashcardReviewPreferredDeck")),
+            node("flashcardReviewAll", lang("flashcardReviewAll")),
+            node("resumeReview", lang("flashcardResumePreviousReview")),
             node("manage", lang("flashcardManageCards")),
             node("reviewSets", lang("flashcardManageDecks")),
             node("presets", lang("flashcardPreset")),
@@ -823,7 +825,7 @@ export const entryCatalog: IEntryCatalogSection[] = [
             node("sort", lang("sort"), true, sortChildren("sortByFiletree")),
             node("riffCard", lang("riffCard"), false, [
                 node("spaceRepetition", lang("flashcardReviewNotebook")),
-                node("flashcardSessionMode", lang("flashcardSessionMode"), false),
+                node("flashcardSessionMode", lang("flashcardCustomReview"), false),
                 node("manage", lang("flashcardManageNotebook")),
                 node("statistics", lang("flashcardStatistics"), false),
                 node("flashcardScopeSettings", lang("flashcardNotebookSettings"), false),
@@ -916,8 +918,8 @@ export const entryCatalog: IEntryCatalogSection[] = [
                 node("spaceRepetition", lang("flashcardReviewDocument"), false),
                 node("manage", lang("flashcardManageDocument"), false),
                 ...flashcardDocumentScopeEntries(),
-                node("removeCard", lang("removeCard"), false),
                 flashcardCreationEntry(false),
+                node("removeCard", lang("removeCard"), false),
             ]),
             node("search", lang("search")),
             node("transferBlockRef", lang("transferBlockRef")),

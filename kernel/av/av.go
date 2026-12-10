@@ -328,6 +328,7 @@ type View struct {
 	LayoutType        LayoutType              `json:"type"`              // 当前布局类型
 	Table             *LayoutTable            `json:"table,omitempty"`   // 表格布局
 	LegacyMap         json.RawMessage         `json:"map,omitempty"`     // 仅保留旧地图配置，不参与渲染或修改
+	Chart             *ChartSettings          `json:"chart,omitempty"`
 	Calendar          *LayoutCalendar         `json:"calendar,omitempty"`
 	List              *LayoutList             `json:"list,omitempty"`    // 列表布局
 	Gallery           *LayoutGallery          `json:"gallery,omitempty"` // 卡片布局
@@ -361,7 +362,7 @@ type ViewData struct {
 }
 
 func (view *View) IsGroupView() bool {
-	return LayoutTypeCalendar != view.LayoutType && nil != view.Group && "" != view.Group.Field
+	return LayoutTypeCalendar != view.LayoutType && LayoutTypeChart != view.LayoutType && nil != view.Group && "" != view.Group.Field
 }
 
 // GetGroupValue 获取分组视图的分组值。
@@ -437,6 +438,7 @@ type LayoutType string
 
 const (
 	LayoutTypeTable    LayoutType = "table" // 属性视图类型 - 表格
+	LayoutTypeChart    LayoutType = "chart"
 	LayoutTypeCalendar LayoutType = "calendar"
 	LayoutTypeList     LayoutType = "list"    // 属性视图类型 - 列表
 	LayoutTypeGallery  LayoutType = "gallery" // 属性视图类型 - 卡片
@@ -1550,6 +1552,14 @@ func (av *AttributeView) Clone() (ret *AttributeView) {
 			layout.ID = ast.NewNodeID()
 			for _, column := range layout.Columns {
 				column.ID = keyIDMap[column.ID]
+			}
+		}
+		if settings := view.Chart; settings != nil {
+			if id := keyIDMap[settings.GroupKeyID]; id != "" {
+				settings.GroupKeyID = id
+			}
+			if id := keyIDMap[settings.NumberKeyID]; id != "" {
+				settings.NumberKeyID = id
 			}
 		}
 		if nil != view.Calendar {

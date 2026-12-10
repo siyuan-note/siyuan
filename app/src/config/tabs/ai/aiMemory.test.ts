@@ -16,6 +16,20 @@ class ControlStub {
     addEventListener(name: string, callback: () => void) { this.listeners.set(name, callback); }
 }
 
+const builtinFallback = (name: string) => {
+    if (name.endsWith("/builtinAccount")) return {subscribeBuiltinAIAccount: () => (): void => undefined};
+    if (name.endsWith("/builtinSelection")) return {
+        getBuiltinAIModels: (): never[] => [],
+        isBuiltinAIModelID: (id: string) => id.startsWith("builtin:"),
+    };
+    if (name.endsWith("/builtinDisclosure")) return {BuiltinAISendCancelled: class extends Error {}};
+    return {};
+};
+
+class ObserverStub {
+    observe() {}
+}
+
 test("memory descriptions are independently localized without semicolons or trailing sentence punctuation", () => {
     for (const file of readdirSync("appearance/langs").filter(name => name.endsWith(".json"))) {
         const languages = JSON.parse(readFileSync(`appearance/langs/${file}`, "utf8"));
@@ -56,6 +70,75 @@ test("memory settings expose one enable switch without changing defaults", () =>
     assert.ok(html.includes("data-memory-effort"));
     assert.equal((html.match(/class="fn__flex b3-label config-item"/g) || []).length, 2);
     assert.equal(memory.modelId, "");
+    assert.equal(memory.enabled, false);
+});
+
+test("turning on paid memory requires background consent before the scoped setting is saved", async () => {
+    const modelId = "builtin:deepseek/deepseek-flash";
+    const memory = {modelId, reasoningEffort: "max", enabled: false};
+    const calls: string[] = [];
+    let scope = "alice:1:workspace";
+    let outcome: "cancel" | "switch" | "accept" = "cancel";
+    let saveEnabled: (value: boolean) => Promise<void>;
+    class BuiltinAISendCancelled extends Error {}
+    const exported = {} as {registerAiMemoryGroup: (tab: unknown, builtinOnly?: boolean) => void};
+    runInNewContext(transpileModule(readFileSync("src/config/tabs/ai/aiMemory.ts", "utf8"), {
+        compilerOptions: {module: ModuleKind.CommonJS},
+    }).outputText, {
+        exports: exported,
+        window: {siyuan: {languages: {aiBuiltinAutomaticMemoryScope: "Scope of automatic memory"}, config: {ai: {memory, providers: []}}}},
+        document: {getElementById: (): null => null},
+        require: (name: string) => {
+            if (name.endsWith("/aiRuntime")) return {aiConfigApi: {patch: async (path: string, value: boolean) => {
+                calls.push(path);
+                memory.enabled = value;
+            }}};
+            if (name.endsWith("/builtinAccount")) return {requestBuiltinAI: async (action: string, input: Record<string, string>) => {
+                calls.push(action);
+                assert.equal(input.reasoningEffort, "max");
+            }};
+            if (name.endsWith("/builtinSelection")) return {
+                getBuiltinAIDefault: () => scope.startsWith("alice:") ? modelId : "",
+                getBuiltinAISelectionScope: () => scope,
+                isBuiltinAIModelID: (id: string) => id === modelId,
+            };
+            if (name.endsWith("/builtinDisclosure")) return {
+                BuiltinAISendCancelled,
+                confirmBuiltinAutomation: async (scopeText: string) => {
+                    assert.equal(scopeText, "Scope of automatic memory");
+                    calls.push("automaticMemory");
+                    if (outcome === "switch") scope = "bob:2:workspace";
+                    return outcome !== "cancel";
+                },
+            };
+            return {};
+        },
+    });
+    exported.registerAiMemoryGroup({group: () => ({
+        stack: (_spec: unknown, configure: (stack: unknown) => void) => {
+            const stack = {switch: (_id: string, spec: {save: typeof saveEnabled}) => { saveEnabled = spec.save; },
+                desc: () => stack, button: () => {}};
+            configure(stack);
+        },
+        slot: () => {},
+    })}, true);
+    await saveEnabled(true);
+    assert.deepEqual(calls, ["automaticMemory"]);
+    assert.equal(memory.enabled, false);
+    outcome = "switch";
+    await saveEnabled(true);
+    assert.deepEqual(calls, ["automaticMemory", "automaticMemory"]);
+    assert.equal(memory.enabled, false);
+    outcome = "accept";
+    await saveEnabled(true);
+    assert.deepEqual(calls, ["automaticMemory", "automaticMemory"]);
+    assert.equal(memory.enabled, false);
+    scope = "alice:3:workspace";
+    await saveEnabled(true);
+    assert.deepEqual(calls.slice(-3), ["automaticMemory", "authorizeMemory", "memory.enabled"]);
+    assert.equal(memory.enabled, true);
+    await saveEnabled(false);
+    assert.equal(calls.at(-1), "memory.enabled");
     assert.equal(memory.enabled, false);
 });
 
@@ -170,6 +253,7 @@ test("memory model placeholder preserves empty selection and model changes prese
     const exported = {} as {registerAiMemoryGroup: (tab: unknown) => void};
     runInNewContext(code, {
         exports: exported,
+        MutationObserver: ObserverStub,
         window: {siyuan: {languages, config: {ai: {memory, providers: new Array<string>()}}}},
         document: {createElement: () => new ControlStub()},
         require: (name: string) => {
@@ -183,7 +267,7 @@ test("memory model placeholder preserves empty selection and model changes prese
                 return {code: 0, data: {efforts: new Array<string>()}};
             }}; }
             if (name.endsWith("/message")) { return {showMessage: (error: string) => { throw new Error(error); }}; }
-            return {};
+            return builtinFallback(name);
         },
     });
     exported.registerAiMemoryGroup({group: () => ({stack: () => {}, slot: (spec: {afterMount: (root: unknown) => void}) => { mount = spec.afterMount; }})});
@@ -232,7 +316,9 @@ test("memory reasoning uses Agent options and saves, resets, and reloads model s
         compilerOptions: {module: ModuleKind.CommonJS},
     }).outputText, {
         exports: exported,
-        window: {siyuan: {languages: {}, config: {ai: {memory, providers: []}}}},
+        MutationObserver: ObserverStub,
+        window: {siyuan: {languages: {aiBuiltinAutomaticMemoryScope: "Scope of automatic memory"}, config: {ai: {memory, providers: []}}}},
+        document: {createElement: () => new ControlStub()},
         require: (name: string) => {
             if (name.endsWith("/aiRuntime")) { return {aiConfigApi: {patch: async (path: string, value: unknown) => {
                 patches.push({path, value});
@@ -247,7 +333,7 @@ test("memory reasoning uses Agent options and saves, resets, and reloads model s
             if (name.endsWith("/reasoningEffort")) { return {getReasoningEffortOptions}; }
             if (name.endsWith("/fetch")) { return {fetchSyncPost: () => new Promise(resolve => responses.push(resolve))}; }
             if (name.endsWith("/message")) { return {showMessage: (error: string) => { throw new Error(error); }}; }
-            return {};
+            return builtinFallback(name);
         },
     });
     exported.registerAiMemoryGroup({group: () => ({stack: () => {}, slot: (spec: {afterMount: (root: unknown) => void}) => { mount = spec.afterMount; }})});

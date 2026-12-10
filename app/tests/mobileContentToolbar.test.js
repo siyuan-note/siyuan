@@ -271,12 +271,24 @@ const runCases = async () => {
     documentEditor.toolbar.subElement.querySelector('[data-type="exitMultiSelectMode"]').click();
     assert.equal(documentEditor.element.querySelector(".protyle-wysiwyg--select"), null);
 
-    // iOS 正文双击保留原生文字菜单，不显示自定义内容工具栏。
-    window.contentToolbarIOS = true;
-    const nativeMenu = createEditor(false);
-    nativeMenu.editable.dispatchEvent(new MouseEvent("dblclick", {bubbles: true}));
-    assert.equal(nativeMenu.toolbar.subElement.classList.contains("fn__none"), true);
-    assert.equal(getSelection().toString(), "lph");
+    // 系统选词、拖动手柄和二次双击均沿用实时选区。
+    for (const platform of ["body--ios", "body--android", "body--harmony"]) {
+        window.contentToolbarPlatform = platform;
+        const nativeMenu = createEditor(false);
+        nativeMenu.editable.dispatchEvent(new MouseEvent("dblclick", {bubbles: true}));
+        assert.equal(nativeMenu.toolbar.subElement.classList.contains("fn__none"), true);
+        assert.equal(getSelection().toString(), "lph");
+        getSelection().extend(nativeMenu.editable.querySelector("b").firstChild, 2);
+        nativeMenu.editable.dispatchEvent(new MouseEvent("dblclick", {bubbles: true}));
+        assert.equal(nativeMenu.toolbar.subElement.classList.contains("fn__none"), true);
+        assert.equal(getSelection().toString(), "lpha be");
+    }
+    window.JSHarmony = {setNativeTextSelectionMenuDisabled() {}};
+    const harmonyApp = createEditor(false);
+    harmonyApp.toolbar.subElement.classList.add("fn__none");
+    harmonyApp.editable.dispatchEvent(new MouseEvent("dblclick", {bubbles: true}));
+    assert.equal(harmonyApp.toolbar.subElement.classList.contains("fn__none"), false);
+    delete window.JSHarmony;
     assert.deepEqual(errors, []);
 };
 
@@ -319,8 +331,8 @@ const runElectron = async () => {
             "const stripSemanticMarkersFromRangeText = range => range.toString();",
             "const getAVTemplateInteractiveElement = () => undefined; const getDiagramBlock = () => undefined;",
             "const isNotEditBlock = () => false;",
-            "const isIOSDevice = () => window.contentToolbarIOS === true;",
-            extract("protyle/wysiwyg/nativeTextMenu", ["usesNativeTextMenu"]),
+            'const resolvePlatformClass = () => window.contentToolbarPlatform || "body--windows";',
+            extract("protyle/wysiwyg/nativeTextMenu", ["usesNativeTextMenu", "shouldUseNativeTextMenu"]),
             extract("protyle/toolbar/BlockType", ["isAVCellBlockTypeEditor", "context", "getBlockTypeSelection", "updateBlockTypeButton"]),
             "window.updateContentBlockButton = updateBlockTypeButton;",
             read("protyle/toolbar/blockTypeCore"),

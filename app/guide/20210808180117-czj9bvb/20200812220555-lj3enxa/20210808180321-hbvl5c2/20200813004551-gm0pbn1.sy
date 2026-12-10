@@ -7,7 +7,7 @@
 		"id": "20200813004551-gm0pbn1",
 		"title": "快捷键",
 		"type": "doc",
-		"updated": "20261201172039"
+		"updated": "20261205203940"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260928091747-w9nonqj",
-				"updated": "20261128162557"
+				"updated": "20261205203940"
 			},
 			"Children": [
 				{
@@ -30,12 +30,48 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024161440-mb672hv",
-				"updated": "20261024161440"
+				"updated": "20261205203940"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "下表列出默认快捷键；设置过自定义快捷键后，请以设置界面为准。斜线两侧分别表示 Windows/Linux 和 macOS 按键，移动端使用外接键盘时以支持的操作为准。"
+					"Data": "下表列出默认快捷键；设置过自定义快捷键后，请以设置界面为准。斜线两侧分别表示 Windows/Linux 和 macOS 按键，移动端使用外接键盘时以支持的操作为准。在 macOS 上，使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "编辑"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "撤销"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "编辑"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "重做"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可撤销或重做正文编辑器或当前输入框中的编辑。"
 				}
 			]
 		},

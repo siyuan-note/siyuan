@@ -3,7 +3,7 @@ import {toggleMenu} from "../../../menus/menuToggle";
 import {fetchWithAppId} from "../../../util/fetchWithAppId";
 import {Model} from "../../Model";
 import type {App} from "../../../index";
-import {AgentHttpError, fetchAgentSSE, IEditorContext, ISSEResult, IToolEffects} from "./agentSSE";
+import {AGENT_USER_STOP, AgentHttpError, type BuiltinAgentTitleScope, fetchAgentSSE, IEditorContext, ISSEResult, IToolEffects} from "./agentSSE";
 import {genUUID} from "../../../util/genID";
 import {AGENT_QUOTE_SELECTOR, AgentQuote, quotePreview, readAgentQuote} from "./agentQuote";
 import {bindSelectionQuote} from "./selectionQuote";
@@ -53,7 +53,7 @@ import {
 import {bindThinkingCardToggle, updateThinkingBody} from "../../../ai/thinkingCard";
 import {getAgentReasoningEffort, setAgentReasoningEffort} from "./AgentReasoning";
 import {getReasoningEffortOptions} from "../../../ai/reasoningEffort";
-import {mountGroupedModelPicker, type IGroupedModelPicker} from "../../../config/tabs/ai/aiProviderUi";
+import {mountGroupedModelPicker, saveDefaultAIModel, type IGroupedModelPicker} from "../../../config/tabs/ai/aiProviderUi";
 import {AI_CONFIG_CHANGED_EVENT} from "../../../config/tabs/ai/aiRuntime";
 import {
     AGENT_STREAMING_MARKDOWN_CHANGED_EVENT,
@@ -63,6 +63,11 @@ import {AgentStreamingMarkdown} from "./AgentStreamingMarkdown";
 import {isEncryptedBox} from "../../../util/pathName";
 import {Menu} from "../../../plugin/Menu";
 import {getAgentDefaultModelID, getUsableAgentModels} from "./agentModel";
+import {BuiltinAIError, getBuiltinAIAccount, getBuiltinAISession, subscribeBuiltinAIAccount} from "../../../ai/builtinAccount";
+import {BuiltinAISendCancelled} from "../../../ai/builtinDisclosure";
+import {getBuiltinAIDefault, getBuiltinAIModels, getBuiltinAISelectionScope, isBuiltinAIModelID} from "../../../ai/builtinSelection";
+import {lookupBuiltinAIRequest, restorePendingBuiltinAIRequests, trackBuiltinAIRequest} from "../../../ai/builtinPending";
+import {showBuiltinAIInsufficientFunds} from "../../../config/tabs/ai/builtinAIWallet";
 import {AgentScrollStateMode, resolveAgentScrollState, resolveThinkingCardAnchor} from "./AgentScrollState";
 import {AgentSessionRuns} from "./AgentSessionRuns";
 import {AgentRunController, ManagedAgentRun, PendingAgentInteraction} from "./AgentRunController";
@@ -97,6 +102,8 @@ interface QueuedAgentMessage {
     sessionID: string;
     data: AgentComposerData;
     editorContext?: IEditorContext;
+    builtinModel?: string;
+    builtinSession?: string;
 }
 
 export interface AgentChatHost {
@@ -327,6 +334,10 @@ export class AgentChat extends Model {
     private modelSelect: HTMLButtonElement;
     private groupedModelPicker?: IGroupedModelPicker;
     private selectedModel: string;
+    private builtinSelectionSession: string;
+    private builtinDefaultOwner?: string;
+    private modelPickedForView = false;
+    private stopBuiltinAccountWatch?: () => void;
     private defaultModelID = "";
     private modelOptions: Array<{ id: string; name: string }> = [];
     // 思考等级菜单使用本地保存的偏好初始化。
@@ -379,6 +390,10 @@ export class AgentChat extends Model {
         this.sessionTitle = this.defaultTitle;
         this.initUI();
         this.bindEvents();
+        this.stopBuiltinAccountWatch = subscribeBuiltinAIAccount(() => {
+            if (getBuiltinAIAccount()?.account) restorePendingBuiltinAIRequests();
+            this.checkConfigChanged();
+        });
         // 接入 ws 以接收跨实例的会话变更通知（agentSessionChanged）。
         // AgentChat dock 是单例常驻，ws 随之常驻，与 Backlink/Bookmark 等现有 dock 一致。
         this.connect({
@@ -415,6 +430,7 @@ export class AgentChat extends Model {
     }
 
     public destroy() {
+        this.stopBuiltinAccountWatch?.();
         this.unbindSelectionQuote?.();
         this.destroyed = true;
         this.pendingNotificationTarget = undefined;
@@ -448,15 +464,18 @@ export class AgentChat extends Model {
     // 有会话内容时不重绘（避免破坏对话），refreshModelOptions 内已刷新 trigger 显示。
     private checkConfigChanged() {
         this.checkStreamingMarkdownChanged();
-        const actualOptions = getUsableAgentModels(window.siyuan.config.ai);
-        const actualDefaultModelID = getAgentDefaultModelID(window.siyuan.config.ai, actualOptions);
+        if (this.builtinDefaultOwner === undefined && this.entries.length === 0 && !this.modelPickedForView) {
+            this.builtinDefaultOwner = getBuiltinAISession() || undefined;
+        }
+        const {options: actualOptions, defaultID: actualDefaultModelID} = this.availableModels();
         const optionsChanged = actualOptions.length !== this.modelOptions.length || actualOptions.some((option, index) =>
             option.id !== this.modelOptions[index].id || option.name !== this.modelOptions[index].name);
         const defaultChanged = actualDefaultModelID !== this.defaultModelID;
-        if (!optionsChanged && !defaultChanged) {
+        const paidScopeChanged = isBuiltinAIModelID(this.selectedModel) && this.builtinSelectionSession !== getBuiltinAISelectionScope();
+        if (!optionsChanged && !defaultChanged && !paidScopeChanged) {
             return;
         }
-        this.refreshModelOptions(defaultChanged && this.entries.length === 0);
+        this.refreshModelOptions(defaultChanged && this.entries.length === 0 && !this.modelPickedForView);
         if (this.entries.length === 0 && this.messagesContainer.querySelector(".agent-welcome")) {
             this.showWelcome();
         }
@@ -735,20 +754,22 @@ export class AgentChat extends Model {
                     return;
                 }
                 if (!hasAgentModelSpecificContext(this.entries)) {
-                    this.selectedModel = nextModel;
+                    this.chooseModel(nextModel);
                     return;
                 }
                 const sessionID = this.sessionId;
+                const builtinScope = isBuiltinAIModelID(nextModel) ? getBuiltinAISelectionScope() : "";
                 confirmDialog({
                     title: window.siyuan.languages.confirm,
                     text: window.siyuan.languages.agentModelSwitchWarning,
                     confirm: () => {
                         if (this.sessionId !== sessionID || this.selectedModel !== previousModel ||
+                            (isBuiltinAIModelID(nextModel) && (!builtinScope || builtinScope !== getBuiltinAISelectionScope())) ||
                             !this.modelOptions.some(option => option.id === nextModel)) {
                                 this.updateModelLabel();
                                 return;
                             }
-                        this.selectedModel = nextModel;
+                        this.chooseModel(nextModel);
                         this.updateModelLabel();
                     },
                     cancel: () => {
@@ -878,17 +899,35 @@ export class AgentChat extends Model {
         return placeholder.split(/[,，、،؛।]/)[0] || window.siyuan.languages.agentChat;
     }
 
-    // 从 window.siyuan.config.ai 重新计算可用模型列表，幂等可重复调用。
-    // 与后端 HasAnyProvider()/GetModel() 判定一致：provider 和 model 均需 enabled。
-    // 零模型时显式置空 selectedModel（避免 undefined 透传到后端），新会话及失效选择使用有效默认模型。
+    private availableModels() {
+        const config = window.siyuan.config.ai;
+        const owned = getUsableAgentModels(config).filter(model => !isBuiltinAIModelID(model.id));
+        const builtin = getBuiltinAIModels().filter(model => model.capabilities.text).map(model => ({id: model.id, name: model.label}));
+        const customDefault = getAgentDefaultModelID(config, owned);
+        const builtinDefault = this.builtinDefaultOwner && this.builtinDefaultOwner === getBuiltinAISession() ? getBuiltinAIDefault("agent") : "";
+        return {options: [...owned, ...builtin], customDefault, defaultID: builtinDefault || customDefault};
+    }
+
+    private selectModel(modelID: string) {
+        this.selectedModel = modelID;
+        this.builtinSelectionSession = isBuiltinAIModelID(modelID) ? getBuiltinAISelectionScope() : "";
+        this.updateSendButtonState();
+    }
+
+    private chooseModel(modelID: string) {
+        this.modelPickedForView = true;
+        this.selectModel(modelID);
+        saveDefaultAIModel("agent", modelID);
+    }
+
     refreshModelOptions(resetToDefault = false) {
-        const newOptions = getUsableAgentModels(window.siyuan.config.ai);
-        this.defaultModelID = getAgentDefaultModelID(window.siyuan.config.ai, newOptions);
-        this.modelOptions = newOptions;
-        // 新会话使用默认模型；当前选择失效时也回退到有效默认模型。
-        const stillValid = this.selectedModel && newOptions.some(o => o.id === this.selectedModel);
+        const {options, defaultID, customDefault} = this.availableModels();
+        this.defaultModelID = defaultID;
+        this.modelOptions = options;
+        const stillValid = this.selectedModel && options.some(o => o.id === this.selectedModel) &&
+            (!isBuiltinAIModelID(this.selectedModel) || this.builtinSelectionSession === getBuiltinAISelectionScope());
         if (resetToDefault || !stillValid) {
-            this.selectedModel = this.defaultModelID;
+            this.selectModel(resetToDefault ? defaultID : customDefault);
         }
         this.updateModelLabel();
         this.updateSendButtonState();
@@ -1022,7 +1061,9 @@ export class AgentChat extends Model {
                     if (menu.isOpen) {
                         return;
                     }
-                    options.forEach(option => {
+                    const available = isBuiltinAIModelID(this.selectedModel)
+                        ? options.filter(option => !["medium", "xhigh"].includes(option.value)) : options;
+                    available.forEach(option => {
                         menu.addItem({
                             iconHTML: "",
                             label: escapeHtml(option.label),
@@ -1046,7 +1087,7 @@ export class AgentChat extends Model {
     // 校验会话持久化的 model ID 是否仍存在于当前配置中。有效则赋值并刷新 label，无效则保持当前选择。
     // 避免加载旧会话时把已删除模型的 stale ID 透传给后端导致静默失败。
     private applySessionModelIfValid(modelId?: string) {
-        if (modelId && this.modelOptions.some(o => o.id === modelId)) {
+        if (modelId && !isBuiltinAIModelID(modelId) && this.modelOptions.some(o => o.id === modelId)) {
             this.selectedModel = modelId;
         }
         this.updateModelLabel();
@@ -1478,6 +1519,8 @@ export class AgentChat extends Model {
         // 历史会话仍可通过会话面板点击切换查看。
         await SessionStore.init();
         this.sessionId = SessionStore.newSessionId();
+        this.modelPickedForView = false;
+        this.builtinDefaultOwner = getBuiltinAISession() || undefined;
         this.sessionCreatedAt = Date.now();
         this.sessionTitle = this.defaultTitle;
         this.pendingSessionTitle = null;
@@ -2256,8 +2299,10 @@ export class AgentChat extends Model {
         const deletedSessionID = this.sessionId;
         this.removeMirrorPlaceholder();
         this.entries = [];
-        this.refreshModelOptions(true);
         this.sessionId = SessionStore.newSessionId();
+        this.modelPickedForView = false;
+        this.builtinDefaultOwner = getBuiltinAISession() || undefined;
+        this.refreshModelOptions(true);
         this.currentTurnID = "";
         this.currentRoundID = "";
         this.sessionCreatedAt = Date.now();
@@ -2343,6 +2388,12 @@ export class AgentChat extends Model {
             return;
         }
         this.sessionId = session.id;
+        this.modelPickedForView = false;
+        this.builtinDefaultOwner = "";
+        if (isBuiltinAIModelID(this.selectedModel)) {
+            this.selectModel("");
+            this.refreshModelOptions();
+        }
         this.sessionRuns.markRead(session.id);
         void this.sessionPanel?.refresh();
         const sessionRun = this.sessionRuns.get(session.id);
@@ -2798,6 +2849,8 @@ export class AgentChat extends Model {
             await this.saveSessionBeforeNavigation();
         }
         this.sessionId = SessionStore.newSessionId();
+        this.modelPickedForView = false;
+        this.builtinDefaultOwner = getBuiltinAISession() || undefined;
         this.sessionRuns.markRead(this.sessionId);
         this.currentTurnID = "";
         this.currentRoundID = "";
@@ -2960,7 +3013,7 @@ export class AgentChat extends Model {
 
     private async sendMessage(queued?: QueuedAgentMessage) {
         if (this.destroyed || (!queued && (!this.composer || this.composer.isUploading())) ||
-            this.startingSessionID || this.sessionViewChanging) {
+            this.startingSessionID || this.sessionViewChanging || this.sessionRuns.get(this.sessionId)?.controller?.signal.aborted) {
             return;
         }
         const sessionID = this.sessionId;
@@ -2971,7 +3024,16 @@ export class AgentChat extends Model {
         const refs = sendData.references;
         const editorContext = queued ? queued.editorContext : this.captureEditorContext();
         const frontendCapabilities = listCapabilityManifests();
-        if (!text || this.modelOptions.length === 0 || (queued && queued.sessionID !== sessionID)) {
+        const selectedModel = this.getSelectedModel();
+        const builtin = isBuiltinAIModelID(selectedModel);
+        const accountSession = builtin ? getBuiltinAISelectionScope() : "";
+        if (!text || !selectedModel || this.modelOptions.length === 0 || (queued && queued.sessionID !== sessionID) ||
+            (builtin && (!accountSession || this.builtinSelectionSession !== accountSession))) {
+            return;
+        }
+        if (queued && (queued.builtinModel !== (builtin ? selectedModel : undefined) ||
+            queued.builtinSession !== (builtin ? accountSession : undefined))) {
+            this.queuedMessages.pause(sessionID);
             return;
         }
         if (!queued && (this.isCurrentSessionRunning() || this.queuedMessages.get(sessionID).length > 0)) {
@@ -2980,6 +3042,7 @@ export class AgentChat extends Model {
             }
             this.queuedMessages.add(sessionID, {
                 id: SessionStore.newSessionId(), sessionID, data: sendData, editorContext,
+                ...(builtin ? {builtinModel: selectedModel, builtinSession: accountSession} : {}),
             });
             this.composer.clear();
             this.composerResize?.reset();
@@ -2999,6 +3062,7 @@ export class AgentChat extends Model {
             this.updateSendButtonState();
         }
         if (!prepared || this.destroyed || this.sessionId !== sessionID || this.sessionViewChange !== viewChange ||
+            (builtin && (accountSession !== getBuiltinAISelectionScope() || this.getSelectedModel() !== selectedModel)) ||
             this.sessionViewChanging || this.isCurrentSessionRunning() ||
             (queued && (this.queuedMessages.isPaused(sessionID) || this.queuedMessages.get(sessionID)[0]?.id !== queued.id))) {
             return;
@@ -3018,7 +3082,6 @@ export class AgentChat extends Model {
                 this.composerResize?.reset();
             }
         }
-        const selectedModel = this.getSelectedModel();
         const reasoningEffort = this.selectedReasoningEffort;
 
         const userEntryId = SessionStore.newSessionId();
@@ -3071,12 +3134,36 @@ export class AgentChat extends Model {
         void this.sessionPanel?.refresh();
 
         try {
-            await fetchAgentSSE(
+            const title = await fetchAgentSSE(
                 text,
                 window.siyuan.config.appearance.lang,
                 refs,
                 (event: ISSEResult) => this.runController.handleEvent(run, event),
-                (err: Error) => this.handleSessionRunError(run, err, userEntryId),
+                async (err: Error) => {
+                    if (err instanceof BuiltinAISendCancelled || err instanceof BuiltinAIError) {
+                        this.queuedMessages.pause(run.sessionID);
+                        if (!run.detached && this.sessionId === run.sessionID) {
+                            this.rollbackUserEntry(userEntryId);
+                            const draft = this.composer.getSendData();
+                            if (queued || draft.text || draft.blockHTML || draft.references.length || this.composer.isUploading()) {
+                                this.queuedMessages.prepend(run.sessionID, queued || {
+                                    id: userEntryId, sessionID: run.sessionID, data: sendData, editorContext,
+                                    builtinModel: selectedModel, builtinSession: accountSession,
+                                });
+                            } else {
+                                this.composer.setData(sendData);
+                            }
+                            if (err instanceof BuiltinAIError && err.reason === "INSUFFICIENT_FUNDS") {
+                                void showBuiltinAIInsufficientFunds();
+                            } else if (err instanceof BuiltinAIError && err.message) {
+                                showMessage(err.message);
+                            }
+                            await this.saveSession();
+                        }
+                        return;
+                    }
+                    await this.handleSessionRunError(run, err, userEntryId);
+                },
                 run.controller.signal,
                 run.sessionID,
                 selectedModel,
@@ -3087,6 +3174,7 @@ export class AgentChat extends Model {
                 userEntryId,
                 SessionStore.getRevision(run.sessionID),
             );
+            if (title && !run.detached && this.sessionId === run.sessionID) this.tryGenerateTitle(title);
         } finally {
             await this.runController.finish(run);
         }
@@ -4117,7 +4205,8 @@ export class AgentChat extends Model {
     }
 
     private async regenerateResponse(userEntryID?: string, editedData?: AgentComposerData) {
-        if (this.isCurrentSessionRunning() || this.modelOptions.length === 0) {
+        if (this.isCurrentSessionRunning() || !this.selectedModel ||
+            (isBuiltinAIModelID(this.selectedModel) && this.builtinSelectionSession !== getBuiltinAISelectionScope())) {
             return;
         }
         if (editedData !== undefined && userEntryID) {
@@ -4215,7 +4304,21 @@ export class AgentChat extends Model {
                 window.siyuan.config.appearance.lang,
                 lastUserEntry.references || [],
                 (event: ISSEResult) => this.runController.handleEvent(run, event),
-                (err: Error) => this.handleSessionRunError(run, err, undefined, true),
+                async (err: Error) => {
+                    if (err instanceof BuiltinAISendCancelled || err instanceof BuiltinAIError) {
+                        if (!run.detached && this.sessionId === run.sessionID) {
+                            await this.reloadFromDisk(true);
+                            this.restorePendingEditDraft();
+                            if (err instanceof BuiltinAIError && err.reason === "INSUFFICIENT_FUNDS") {
+                                void showBuiltinAIInsufficientFunds();
+                            } else if (err instanceof BuiltinAIError && err.message) {
+                                showMessage(err.message);
+                            }
+                        }
+                        return;
+                    }
+                    await this.handleSessionRunError(run, err, undefined, true);
+                },
                 run.controller.signal,
                 run.sessionID,
                 this.getSelectedModel(),
@@ -4411,24 +4514,37 @@ export class AgentChat extends Model {
         this.currentToolLine = null;
     }
 
-    private tryGenerateTitle() {
+    private tryGenerateTitle(paid?: BuiltinAgentTitleScope) {
         if (this.hasTitled) {
+            return;
+        }
+        if (paid ? paid.session !== getBuiltinAISession() : isBuiltinAIModelID(this.getSelectedModel())) {
             return;
         }
         this.hasTitled = true;
         const requestSessionID = this.sessionId;
         const userEntry = this.entries.find((e): e is UserEntry => e.type === "user");
         const userMsg = userEntry ? quotePreview(userEntry.content, userEntry.references).slice(0, 500) : "";
-        fetchWithAppId("/api/ai/agent/title", {
-            method: "POST",
-            headers: {"Content-Type": "application/json"},
-            body: JSON.stringify({
-                message: userMsg,
-                model: this.getSelectedModel(),
-                language: window.siyuan.config.appearance.lang
-            }),
-        }).then((resp) => resp.json()).then((data) => {
-            if (data.code !== 0 || !data.data) {
+        const runTitle = async () => {
+            if (paid) {
+                if (paid.session !== getBuiltinAISession()) return;
+                await trackBuiltinAIRequest(paid.builtinRequestKey);
+                if (paid.session !== getBuiltinAISession()) return;
+            }
+            const response = await fetchWithAppId("/api/ai/agent/title", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({
+                    message: paid?.message ?? userMsg,
+                    model: paid?.model ?? this.getSelectedModel(),
+                    language: window.siyuan.config.appearance.lang,
+                    ...(paid ? {snapshotId: paid.snapshotId, builtinRequestKey: paid.builtinRequestKey} : {}),
+                }),
+            });
+            return response.json();
+        };
+        void runTitle().then((data) => {
+            if (!data || data.code !== 0 || !data.data || (paid && paid.session !== getBuiltinAISession())) {
                 return;
             }
             const generatedTitle = data.data as string;
@@ -4448,6 +4564,10 @@ export class AgentChat extends Model {
             }
         }).catch((e) => {
             console.error("agent title request error:", e);
+        }).finally(() => {
+            if (paid && paid.session === getBuiltinAISession()) {
+                void lookupBuiltinAIRequest(paid.builtinRequestKey).catch((): void => {});
+            }
         });
     }
 
@@ -4594,11 +4714,12 @@ export class AgentChat extends Model {
 
     private async stopGeneration() {
         const sessionID = this.sessionId;
+        const sessionRun = this.sessionRuns.get(sessionID);
+        if (sessionRun?.controller.signal.aborted) return;
         this.queuedMessages.pause(sessionID);
         this.pendingRecoverySessionIDs.add(sessionID);
-        const sessionRun = this.sessionRuns.get(sessionID);
         if (sessionRun?.detached) {
-            this.sessionRuns.abort(sessionID);
+            this.sessionRuns.abort(sessionID, new DOMException(AGENT_USER_STOP, "AbortError"));
             if (this.abortController === sessionRun.controller) {
                 this.abortController = null;
             }
@@ -4612,7 +4733,7 @@ export class AgentChat extends Model {
             return;
         }
         if (this.abortController) {
-            this.abortController.abort();
+            this.abortController.abort(new DOMException(AGENT_USER_STOP, "AbortError"));
             this.abortController = null;
         }
         this.flushTokenUpdate();
@@ -5434,7 +5555,8 @@ export class AgentChat extends Model {
         const modelUnavailable = this.modelOptions.length === 0;
         const uploading = this.composer?.isUploading() || false;
         const starting = this.startingSessionID === this.sessionId;
-        const disabled = (sessionRunning && !this.sessionRuns.get(this.sessionId)) || starting ||
+        const run = sessionRunning ? this.sessionRuns.get(this.sessionId) : undefined;
+        const disabled = (sessionRunning && (!run || run.controller.signal.aborted)) || starting || !this.selectedModel ||
             this.sessionViewChanging || modelUnavailable || uploading || !this.hasComposerInput();
         if (disabled) {
             this.sendBtn.setAttribute("disabled", "disabled");

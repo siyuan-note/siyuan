@@ -12,7 +12,7 @@ const browserCases = async (languages: Record<string, string>) => {
     const check: typeof assert = require("node:assert/strict");
     const {ipcRenderer} = require("electron");
     const api = (window as unknown as {MarkdownApplicationTest: typeof import("./index") & Pick<typeof import("./limits"), "MARKDOWN_RENDER_BYTES"> &
-        {createMarkdownTree: typeof import("./tree").createMarkdownTree}}).MarkdownApplicationTest;
+        {createMarkdownTree: typeof import("./tree").createMarkdownTree; createMarkdownEditor: typeof import("./editor").createMarkdownEditor}}).MarkdownApplicationTest;
     const tick = () => new Promise(resolve => setTimeout(resolve, 240));
     const original = "# Markdown 编辑器\n\n直接编辑外部文档，文件保留在原位置。\n\n## 写作与预览\n\n- 自动保存到当前文件\n- 支持 **即时渲染**、所见即所得和分屏预览\n- 关闭前保留恢复草稿\n\n| 项目 | 状态 |\n| --- | --- |\n| 本地文档 | 已保存 |\n| 相对图片 | 按目录授权访问 |\n\n> 界面沿用思源的颜色、字体与基础控件。\n";
     const format = {bom: false, newline: "\n" as const};
@@ -1583,6 +1583,41 @@ const browserCases = async (languages: Record<string, string>) => {
     check.equal(document.querySelector("#markdownEditor").textContent, languages.markdownLoadError);
     onCommand({id: "capability-close", type: "close"}); await tick(); check.equal(responses.at(-1), true);
     check.equal(clears, beforeFailureClear);
+    const diagramHost = Object.assign(document.createElement("div"), {className: "markdown-editor"});
+    document.getElementById("markdownApp").append(diagramHost);
+    const diagrams = [
+        "```mermaid\nflowchart TD\nA --> B\n```",
+        "```graphviz\ndigraph { A -> B }\n```",
+        "```mermaid\nnot a valid diagram\n```",
+    ].join("\n\n") + "\n";
+    let diagramEditAllowed = false;
+    const diagramEditor = await api.createMarkdownEditor({element: diagramHost, initialValue: diagrams,
+        cdn: new URL("./vditor", location.href).href, mode: "ir",
+        onEdit: () => {check.equal(diagramEditAllowed, true, "Diagram rendering must not become an edit");},
+    });
+    for (const mode of ["ir", "wysiwyg", "sv"] as const) {
+        diagramEditor.setMode(mode);
+        const surface = diagramHost.querySelector(mode === "sv" ? ".vditor-preview" : ".vditor-" + mode);
+        const deadline = Date.now() + 8000;
+        while (surface.querySelectorAll(".markdown-diagram").length < 2 && Date.now() < deadline) await tick();
+        check.equal(surface.querySelectorAll(".markdown-diagram").length, 2, "both diagrams render in " + mode);
+        check.ok(surface.textContent.includes("not a valid diagram"), "invalid diagram retains its source");
+        check.equal(diagramEditor.flush().content, diagrams);
+        check.equal(diagramEditor.flush().edited, false);
+        check.equal(surface.querySelector(".markdown-diagram svg"), null, "diagram SVG stays outside the document DOM");
+    }
+    diagramEditor.setValue("```text\nflowchart TD\nA --> B\n```\n");
+    diagramEditAllowed = true;
+    const editedDiagram = "```mermaid\nflowchart TD\nA --> B\n```\n";
+    const sourceInput = diagramHost.querySelector<HTMLTextAreaElement>("textarea.vditor-sv");
+    sourceInput.value = editedDiagram;
+    sourceInput.dispatchEvent(new InputEvent("input", {bubbles: true, inputType: "insertText"}));
+    const diagramDeadline = Date.now() + 8000;
+    while (!diagramHost.querySelector(".vditor-preview .markdown-diagram") && Date.now() < diagramDeadline) await tick();
+    check.ok(diagramHost.querySelector(".vditor-preview .markdown-diagram"), "editing a code fence updates the static preview");
+    check.deepEqual(diagramEditor.flush(), {content: editedDiagram, edited: true, composing: false});
+    diagramEditor.destroy();
+    diagramHost.remove();
     return "Markdown application DOM cases passed";
 };
 
@@ -1595,8 +1630,8 @@ test("Markdown file tree and compact menus preserve edits across switching, stal
     const compileSource = (name: string) => transpileModule(readFileSync(path.join(__dirname, name), "utf8")
         .replace(/^import [\s\S]*?;\r?\n/gm, "").replace(/^export /gm, "")
         .replace('require("vditor")', "globalThis.Vditor"), {compilerOptions: {target: ScriptTarget.ES2022}}).outputText;
-    const source = ["../layout/dock/docTree/DocTreeModel.ts", "../menus/menuPosition.ts", "../util/keymapBindings.ts", "../util/dockKeymap.ts", "../constants.ts", "../util/shortcut.ts", "../util/hotKeyPolicy.ts", "shortcuts.ts", "identity.ts", "limits.ts", "resourcePolicy.ts", "resourceDirectories.ts", "link.ts", "panelAnimation.ts", "editor.ts", "session.ts", "nativeBridge.ts", "errors.ts", "treeAnimation.ts", "tree.ts", "choiceMenu.ts", "windowChrome.ts", "tooltip.ts", "../util/systemFontCore.ts", "../util/fontPreview.ts", "fontPicker.ts", "appearance.ts", "index.ts"].map(compileSource).join("\n") +
-        "\nwindow.MarkdownApplicationTest = {mountMarkdownApplication, createMarkdownTree, MARKDOWN_RENDER_BYTES}; void 0;";
+    const source = ["../layout/dock/docTree/DocTreeModel.ts", "../menus/menuPosition.ts", "../util/keymapBindings.ts", "../util/dockKeymap.ts", "../constants.ts", "../util/shortcut.ts", "../util/hotKeyPolicy.ts", "shortcuts.ts", "identity.ts", "limits.ts", "resourcePolicy.ts", "resourceDirectories.ts", "link.ts", "panelAnimation.ts", "../protyle/util/addScript.ts", "diagramPreview.ts", "editor.ts", "session.ts", "nativeBridge.ts", "errors.ts", "treeAnimation.ts", "tree.ts", "choiceMenu.ts", "windowChrome.ts", "tooltip.ts", "../util/systemFontCore.ts", "../util/fontPreview.ts", "fontPicker.ts", "appearance.ts", "index.ts"].map(compileSource).join("\n") +
+        "\nwindow.MarkdownApplicationTest = {mountMarkdownApplication, createMarkdownTree, createMarkdownEditor, MARKDOWN_RENDER_BYTES}; void 0;";
     const style = compile(path.resolve(__dirname, "../assets/scss/markdown.scss")).css;
     const template = readFileSync(path.resolve(__dirname, "../assets/template/markdown/index.tpl"), "utf8")
         .replace("</head>", '<link rel="stylesheet" href="/vditor/dist/index.css"><link rel="stylesheet" href="/ui.css"></head>');
@@ -1616,7 +1651,13 @@ app.whenReady().then(async () => {
         if (pathname === "/") {response.setHeader("Content-Type","text/html; charset=utf-8"); response.end(${JSON.stringify(template)}); return;}
         if (pathname === "/ui.css") {response.setHeader("Content-Type","text/css"); response.end(${JSON.stringify(style)}); return;}
         let file;
-        if (pathname === "/vditor/dist/js/lute/lute.min.js") file = ${JSON.stringify(path.resolve(__dirname, "../../stage/protyle/js/lute/lute.min.js"))};
+        if (pathname === "/graphviz-worker.js") {
+            response.setHeader("Content-Security-Policy", "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'none'");
+            file = ${JSON.stringify(path.resolve(__dirname, "graphviz-worker.js"))};
+        } else if (pathname === "/vditor/diagrams/mermaid.min.js" || pathname === "/vditor/diagrams/viz.js") {
+            const renderer = pathname.endsWith("mermaid.min.js") ? "mermaid/mermaid.min.js" : "graphviz/viz.js";
+            file = path.join(${JSON.stringify(path.resolve(__dirname, "../../node_modules/vditor/dist/js"))}, renderer);
+        } else if (pathname === "/vditor/dist/js/lute/lute.min.js") file = ${JSON.stringify(path.resolve(__dirname, "../../stage/protyle/js/lute/lute.min.js"))};
         else if (pathname.startsWith("/vditor/")) file = path.join(${JSON.stringify(path.resolve(__dirname, "../../node_modules/vditor"))}, pathname.slice(8));
         else if (pathname.startsWith("/appearance/")) file = path.join(${JSON.stringify(path.resolve(__dirname, "../../appearance"))}, pathname.slice(12));
         if (!file || pathname.includes("..")) {response.writeHead(404);response.end();return;}

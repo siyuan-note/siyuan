@@ -25,7 +25,7 @@ import {toggleEditMode} from "../../protyle/util/toggleEditMode";
 import {rename} from "../../editor/rename";
 import {Files} from "../../layout/dock/Files";
 import {getActiveDocTreeController} from "../../layout/dock/docTree/DocTreeController";
-import {newDailyNote} from "../../util/mount";
+import {newDailyNote, openEncryptedNotebook} from "../../util/mount";
 import {hideElements} from "../../protyle/ui/hideElements";
 import {fetchPost} from "../../util/fetch";
 import {goBack, goForward} from "../../util/backForward";
@@ -53,8 +53,8 @@ import {Backlink} from "../../layout/dock/Backlink";
 import {setZoom} from "../../layout/topBar";
 /// #endif
 import {openHistory} from "../../history/history";
-import {openCard, openCardByScope} from "../../card/openCard";
-import {openFlashcardV2BlockScope, openFlashcardV2DocumentTree} from "../../card/flashcardV2";
+import {openAllFlashcards, openCard, openCardByScope} from "../../card/openCard";
+import {openFlashcardV2BlockScope, openFlashcardV2DocumentTree, openFlashcardV2Management} from "../../card/flashcardV2";
 import {lockScreen} from "../../dialog/processSystem";
 import {isWindow} from "../../util/functions";
 import {reloadProtyle} from "../../protyle/util/reload";
@@ -703,6 +703,20 @@ const fileTreeKeydown = (app: App, event: KeyboardEvent) => {
     }
 
     if (selectedItems.length === 0) {
+        const focused = controller.getFocusedItem();
+        if (focused?.unavailable && focused.kind === "notebook" && isNotCtrl(event)) {
+            if (event.key === "Enter" || event.key === " ") {
+                if (!window.siyuan.config.readonly && !event.repeat) openEncryptedNotebook(app, focused.notebookId, focused.name);
+            } else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+                void controller.focusRelative(event.key === "ArrowUp" ? -1 : 1);
+            } else if (event.key === "Home" || event.key === "End") {
+                void controller.focusBoundary(event.key === "Home" ? "first" : "last");
+            } else {
+                return false;
+            }
+            event.preventDefault();
+            return true;
+        }
         if (event.key.startsWith("Arrow") && isNotCtrl(event)) {
             void controller.focusBoundary("first");
             event.preventDefault();
@@ -1477,8 +1491,18 @@ export const windowKeyDown = (app: App, event: KeyboardEvent) => {
     if (matchDock) {
         return;
     }
-    if (!isTabWindow && matchHotKey(window.siyuan.config.keymap.general.riffCard, event)) {
-        openCard(app, false, true);
+    if (matchHotKey(window.siyuan.config.keymap.general.flashcardManageCards, event)) {
+        openFlashcardV2Management();
+        event.preventDefault();
+        return;
+    }
+    const spacedRepetition = !isTabWindow && matchHotKey(window.siyuan.config.keymap.general.riffCard, event);
+    if (!isTabWindow && (spacedRepetition || matchHotKey(window.siyuan.config.keymap.general.flashcardReviewAll, event))) {
+        if (spacedRepetition) {
+            openCard(app, false, true);
+        } else {
+            openAllFlashcards(app, true);
+        }
         if (document.activeElement && !window.siyuan.dialogs.some(item =>
             item.element.getAttribute("data-key") === Constants.DIALOG_OPENCARD)) {
             (document.activeElement as HTMLElement).blur();

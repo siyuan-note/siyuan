@@ -3,6 +3,7 @@ import {Layout} from "./index";
 import {openStandaloneDatabaseItemByURI} from "../protyle/render/av/openStandaloneDatabaseItem";
 import {withFetchTimeout} from "../util/fetchTimeout";
 import {Wnd} from "./Wnd";
+import {fitAndroidTabletToolbar} from "./androidTabletInsets";
 import {Tab} from "./Tab";
 import type {Model} from "./Model";
 import {Graph} from "./dock/Graph";
@@ -984,7 +985,7 @@ export const resizeTopBar = () => {
     }
     barMoreElement.setAttribute("data-hideids", hideIds.join(","));
 
-    if (!window.siyuan.config.appearance.hideToolbar) {
+    if (!fitAndroidTabletToolbar(dragElement) && !window.siyuan.config.appearance.hideToolbar) {
         const width = dragElement.clientWidth;
         const dragRect = dragElement.getBoundingClientRect();
         const left = dragRect.left;

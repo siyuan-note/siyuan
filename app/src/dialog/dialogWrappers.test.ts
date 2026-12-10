@@ -28,30 +28,29 @@ const setup = (mobile = true) => {
         confirm = new Control();
         element = {querySelector: (selector: string) => selector.includes("cancel") ? this.cancel :
             selector.includes("input]") ? this.input : this.confirm,
-        querySelectorAll: (): any[] => [], setAttribute() {},
+        querySelectorAll: (): any[] => [], setAttribute() {}, dataset: {} as DOMStringMap,
         addEventListener: (name: string, callback: (event: any) => void) => { this.listeners[name] = callback; }};
         listeners: Record<string, (event: any) => void> = {};
         constructor(public options: any) {}
         focusWhenReady() { events.push("deferred-focus"); }
         bindInput() {}
-        requestClose(reason: string) {
+        async requestClose(reason: string, options?: unknown) {
             if (this.options.beforeClose?.() === false) return Promise.resolve(false);
+            if (this.options.mobileSheet?.beforeClose && await this.options.mobileSheet.beforeClose(reason) === false) return false;
             events.push(reason);
-            this.options.destroyCallback?.();
-            return Promise.resolve(true);
+            this.options.destroyCallback?.(options);
+            return true;
         }
         destroy() { void this.requestClose("destroy"); }
         runPending(task: () => Promise<boolean>, options?: any) {
             pendingOptions.push(options);
-            const promise = task().then(success => {
-                if (success) void this.requestClose("confirm");
-                return success;
-            });
+            const promise = task().then(success => success && this.requestClose("confirm", options?.closeOptions));
             pending.push(promise);
             return promise;
         }
     }
     const dependencies = {AdaptiveDialog: MockDialog, Dialog: MockDialog, isMobile: () => mobile,
+        resolveMobileSheetOptions: (value: boolean | object) => value === true ? {} : value || undefined,
         escapeHtml: (value: string) => value,
         showMessage: (message: string) => messages.push(message),
         Constants: {}};
@@ -120,6 +119,40 @@ test("mobile confirmation failure retains cancellation, success does not invoke 
     accepted.listeners.click(event);
     assert.equal(await f.pending.pop(), true);
     assert.equal(cancelled, 1);
+});
+test("a confirmed action whose sheet close is vetoed still allows cancellation", async () => {
+    const f = setup();
+    let cancelled = 0;
+    const dialog = f.confirmDialog({
+        title: "Title", text: "",
+        confirm: async () => true,
+        cancel: () => cancelled++,
+        mobileSheet: {beforeClose: async (reason: string) => reason !== "confirm"},
+    });
+    dialog.listeners.click({target: {id: "confirmDialogConfirmBtn"}, detail: 0});
+    assert.equal(await f.pending.pop(), false);
+    assert.equal(cancelled, 0);
+    assert.equal(await dialog.requestClose("cancel"), true);
+    assert.equal(cancelled, 1);
+});
+test("a guarded extra action runs only after its close is allowed", async () => {
+    const f = setup();
+    let allowed = false;
+    let actions = 0;
+    const dialog = f.confirmDialog({
+        title: "Title", text: "",
+        extraAction: {label: "Other", callback: () => actions++},
+        cancel: () => assert.fail("an accepted extra action must not cancel"),
+        mobileSheet: {beforeClose: async () => allowed},
+    });
+    const click = () => dialog.listeners.click({target: {id: "extraDialogConfirmBtn"}, detail: 0});
+    click();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(actions, 0);
+    allowed = true;
+    click();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(actions, 1);
 });
 test("desktop confirmation waits for the confirm handler and keeps the dialog on failure", async () => {
     const f = setup(false);
@@ -260,4 +293,26 @@ test("mobile input touch actions preserve custom ordering and stack three or mor
     const markers = ['data-input-action="0"', "data-input-cancel", 'data-input-action="1"', "data-input-confirm", 'data-input-action="2"'];
     for (let i = 1; i < markers.length; i++) assert.ok(html.indexOf(markers[i - 1]) < html.indexOf(markers[i]));
     assert.equal((html.match(/b3-button--touch/g) || []).length, 5);
+});
+
+test("plugin input uses a sheet only for an opted-in mobile dialog", async () => {
+    const mobile = setup();
+    const options = {title: "Name", value: "Draft", onConfirm: () => true, awaitConfirm: true};
+    for (const mobileSheet of [undefined, false]) {
+        const centered = mobile.openPluginInputDialog({...options, mobileSheet});
+        assert.doesNotMatch(centered.options.content, /mobile-sheet-action-bar/);
+        centered.confirm.click();
+    }
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(mobile.events.includes("destroy"), false);
+    const sheet = mobile.openPluginInputDialog({...options, mobileSheet: true});
+    assert.match(sheet.options.content, /mobile-sheet-action-bar/);
+    sheet.confirm.click();
+    assert.equal(await mobile.pending.pop(), true);
+    const desktop = setup(false);
+    const fallback = desktop.openPluginInputDialog({...options, mobileSheet: {initiallyExpanded: true}});
+    assert.doesNotMatch(fallback.options.content, /mobile-sheet-action-bar/);
+    fallback.confirm.click();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(desktop.events.at(-1), "destroy");
 });

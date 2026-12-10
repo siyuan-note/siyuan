@@ -699,7 +699,8 @@ const pasteCrossBlockRange = (protyle: IProtyle, tempElement: HTMLElement, range
 
 const insertConvertedBlockDOM = (protyle: IProtyle, dom: string, range: Range) => {
     protyle.toolbar.range = range;
-    insertHTML(neutralizePastedJSEmbedHTML(dom, protyle.lute), protyle, false, true, true);
+    insertHTML(neutralizePastedJSEmbedHTML(dom, protyle.lute), protyle, false, true, true,
+        undefined, undefined, undefined, {extendTableRows: true});
     protyle.wysiwyg.element.querySelectorAll('[data-type~="block-ref"]').forEach(item => {
         if (item.textContent === "") {
             fetchPost("/api/block/getRefText", {id: item.getAttribute("data-id")}, (response) => {
@@ -794,7 +795,8 @@ export const paste = async (protyle: IProtyle, event: (ClipboardEvent | DragEven
     };
     const insertAtPasteRange = (html: string, range: Range, isBlock = false, insertByCursor = false) => {
         protyle.toolbar.range = range;
-        insertHTML(neutralizePastedJSEmbedHTML(html, protyle.lute), protyle, isBlock, true, insertByCursor);
+        insertHTML(neutralizePastedJSEmbedHTML(html, protyle.lute), protyle, isBlock, true, insertByCursor,
+            undefined, undefined, undefined, {extendTableRows: true});
     };
     const assetUploadOptions: IUploadInsertOptions = {
         ...uploadOptions,

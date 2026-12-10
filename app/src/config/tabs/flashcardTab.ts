@@ -1,5 +1,6 @@
 import type {SettingTabBuilder} from "../setting/builder";
 import {isBrowser, isMobile} from "../../util/functions";
+import {openFlashcardV2Presets} from "../../card/flashcardV2";
 import {resolveFlashcardOpenMode} from "../../card/flashcardOpenMode";
 
 /** 闪卡 Tab：各组注册实现（由 setting/tabs.ts 调用） */
@@ -48,43 +49,27 @@ const registerFlashcardReviewGroup = (tab: SettingTabBuilder) => {
         });
     }
 
-    group.select("flashcard.reviewMode", {
-        title: window.siyuan.languages.reviewMode,
-        desc: window.siyuan.languages.reviewModeTip,
-        options: [
-            {value: 0, label: window.siyuan.languages.reviewMode0},
-            {value: 1, label: window.siyuan.languages.reviewMode1},
-            {value: 2, label: window.siyuan.languages.reviewMode2},
-        ],
+    group.button({
+        id: "openFlashcardSchedulingPresets",
+        title: window.siyuan.languages.flashcardPreset,
+        label: window.siyuan.languages.openBy,
+        icon: "iconSettings",
+        afterMount: (root) => {
+            const button = root.querySelector<HTMLButtonElement>("#openFlashcardSchedulingPresets");
+            if (!button) { return; }
+            button.disabled = window.siyuan.config.readonly;
+            button.addEventListener("click", () => openFlashcardV2Presets(button));
+        },
     });
     group.number("flashcard.newCardLimit", {
-        title: window.siyuan.languages.flashcardNewCardLimit,
-        desc: window.siyuan.languages.flashcardNewCardLimitTip,
+        title: window.siyuan.languages.flashcardDefaultSessionNewLimit,
+        desc: window.siyuan.languages.flashcardDefaultSessionLimitTip,
         min: 0,
     });
     group.number("flashcard.reviewCardLimit", {
-        title: window.siyuan.languages.flashcardReviewCardLimit,
-        desc: window.siyuan.languages.flashcardReviewCardLimitTip,
+        title: window.siyuan.languages.flashcardDefaultSessionReviewLimit,
+        desc: window.siyuan.languages.flashcardDefaultSessionLimitTip,
         min: 0,
-    });
-    group.number("flashcard.requestRetention", {
-        title: window.siyuan.languages.flashcardFSRSParamRequestRetention,
-        desc: window.siyuan.languages.flashcardFSRSParamRequestRetentionTip,
-        min: 0.01,
-        max: 0.99,
-        step: "0.01",
-    });
-    group.number("flashcard.maximumInterval", {
-        title: window.siyuan.languages.flashcardFSRSParamMaximumInterval,
-        desc: window.siyuan.languages.flashcardFSRSParamMaximumIntervalTip,
-        min: 1,
-        max: 36500,
-    });
-    group.textBlock("flashcard.weights", {
-        spellcheck: false,
-        title: window.siyuan.languages.flashcardFSRSParamWeights,
-        desc: window.siyuan.languages.flashcardFSRSParamWeightsTip,
-        mode: "input-text",
     });
 };
 

@@ -5,6 +5,7 @@
 package api
 
 import (
+	archivezip "archive/zip"
 	"bytes"
 	"encoding/json"
 	"fmt"
@@ -215,6 +216,59 @@ func TestAPIContractImportDataUpload(t *testing.T) {
 	}
 	if err := json.Unmarshal(recorder.Body.Bytes(), &response); err != nil || response.Code != -1 || response.Msg != "request Content-Type isn't multipart/form-data" {
 		t.Fatalf("upload parse error changed: %s, %v", recorder.Body.String(), err)
+	}
+}
+
+func TestAPIContractImportDataCleansUpDamagedBackup(t *testing.T) {
+	previousConf, previousTemp := model.Conf, util.TempDir
+	model.Conf, util.TempDir = model.NewAppConf(), t.TempDir()
+	t.Cleanup(func() { model.Conf, util.TempDir = previousConf, previousTemp })
+	engine := gin.New()
+	engine.POST("/api/import/importData", importData)
+
+	var archive bytes.Buffer
+	zipWriter := archivezip.NewWriter(&archive)
+	payload := []byte("backup contents")
+	entry, err := zipWriter.CreateRaw(&archivezip.FileHeader{
+		Name: "data/assets/example.txt", Method: archivezip.Store, CRC32: 1,
+		CompressedSize64: uint64(len(payload)), UncompressedSize64: uint64(len(payload)),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = entry.Write(payload); err != nil {
+		t.Fatal(err)
+	}
+	if err = zipWriter.Close(); err != nil {
+		t.Fatal(err)
+	}
+	var body bytes.Buffer
+	writer := multipart.NewWriter(&body)
+	file, err := writer.CreateFormFile("file", "data.zip")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = archive.WriteTo(file); err != nil {
+		t.Fatal(err)
+	}
+	if err = writer.Close(); err != nil {
+		t.Fatal(err)
+	}
+	request := httptest.NewRequest("POST", "/api/import/importData", &body)
+	request.Header.Set("Content-Type", writer.FormDataContentType())
+	recorder := httptest.NewRecorder()
+	engine.ServeHTTP(recorder, request)
+	requireAPIContract(t, "POST", "/api/import/importData", recorder)
+	var response struct {
+		Code int
+		Msg  string
+	}
+	if err = json.Unmarshal(recorder.Body.Bytes(), &response); err != nil || response.Code != -1 ||
+		response.Msg != archivezip.ErrChecksum.Error() {
+		t.Fatalf("expected ZIP checksum error: %s, %v", recorder.Body, err)
+	}
+	if files, err := os.ReadDir(filepath.Join(util.TempDir, "import")); err != nil || len(files) != 0 {
+		t.Fatalf("temporary import files remain: %v, %v", files, err)
 	}
 }
 

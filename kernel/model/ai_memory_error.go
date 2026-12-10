@@ -38,6 +38,10 @@ func (e memoryModelError) Error() string {
 }
 
 func classifyMemoryModelError(err error) error {
+	var category memoryModelError
+	if errors.As(err, &category) {
+		return category
+	}
 	if errors.Is(err, context.Canceled) {
 		return memoryModelError(458)
 	}

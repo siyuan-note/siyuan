@@ -17,11 +17,14 @@ import (
 )
 
 const (
-	CurrentSpec         = 18
-	GlobalAttributeSpec = 18
+	CurrentSpec         = 19
+	GlobalAttributeSpec = 19
+	ChartSpec           = 18
 	TextImageSpec       = 17
 	PlainTextSpec       = 8
 	RichTextSpec        = 9
+	// v4.0.0 分支原先使用格式 18 保存全局属性。
+	legacyGlobalAttributeSpec = 18
 	// 单一 WGS84 位置使用独立版本，防止其他格式的内核重写坐标含义。
 	LocationSpec = 13
 )
@@ -45,6 +48,9 @@ func UpgradeSpec(av *AttributeView) {
 	upgradeSpec10(av)
 	if av.HasGlobalAttributes() && av.Spec < GlobalAttributeSpec {
 		av.Spec = GlobalAttributeSpec
+	}
+	if av.Spec < ChartSpec && slices.ContainsFunc(av.Views, (*View).hasChart) {
+		av.Spec = ChartSpec
 	}
 	if av.Spec < LocationSpec && av.HasLocation() {
 		av.Spec = LocationSpec
@@ -82,8 +88,11 @@ func upgradeSpec10(av *AttributeView) {
 }
 
 func CheckSpec(av *AttributeView) (err error) {
-	if av.HasGlobalAttributes() && av.Spec < GlobalAttributeSpec {
-		return fmt.Errorf("global attributes require format %d", GlobalAttributeSpec)
+	if av.HasGlobalAttributes() && av.Spec < legacyGlobalAttributeSpec {
+		return fmt.Errorf("global attributes require format %d", legacyGlobalAttributeSpec)
+	}
+	if av.Spec < ChartSpec && slices.ContainsFunc(av.Views, (*View).hasChart) {
+		return fmt.Errorf("database charts require format %d", ChartSpec)
 	}
 	if av.HasPrimaryBlockRich() && av.Spec < PrimaryBlockRichSpec {
 		return fmt.Errorf("primary block rich text requires format %d", PrimaryBlockRichSpec)

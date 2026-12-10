@@ -32,12 +32,17 @@ func TestPresetDailyLimitsAreSharedAcrossSetsAndFrozenSessions(t *testing.T) {
 	}
 	first, err := store.StartStudySession(ctx, StudyQueueRequest{OperationID: "daily-start-a", SessionID: "daily-a",
 		ReviewSetID: "daily-set-a", Now: now})
-	if err != nil || len(first.SessionCards) != 2 {
+	if err != nil || len(first.SessionCards) != 2 || !first.PresetDailyLimited {
 		t.Fatalf("preset limits did not cap the set queue: cards=%+v err=%v", first.SessionCards, err)
 	}
 	if _, err = store.StartStudySession(ctx, StudyQueueRequest{OperationID: "daily-start-b", SessionID: "daily-b",
 		ReviewSetID: "daily-set-b", Now: now}); err != nil {
 		t.Fatal(err)
+	}
+	limitedBySession, err := store.StartStudySession(ctx, StudyQueueRequest{OperationID: "daily-session-cap",
+		SessionID: "daily-session-cap", NewLimit: 1, ReviewLimit: 1, Now: now})
+	if err != nil || len(limitedBySession.SessionCards) != 2 || limitedBySession.PresetDailyLimited {
+		t.Fatalf("session limit reported as a daily limit: %+v, %v", limitedBySession, err)
 	}
 	var reviewed []ReviewResult
 	for index, item := range first.SessionCards {
@@ -51,7 +56,7 @@ func TestPresetDailyLimitsAreSharedAcrossSetsAndFrozenSessions(t *testing.T) {
 	}
 	third, err := store.StartStudySession(ctx, StudyQueueRequest{OperationID: "daily-start-c", SessionID: "daily-c",
 		ReviewSetID: "daily-set-b", Now: now + 10})
-	if err != nil || len(third.SessionCards) != 0 {
+	if err != nil || len(third.SessionCards) != 0 || !third.PresetDailyLimited {
 		t.Fatalf("another set received a fresh daily allowance: cards=%+v err=%v", third.SessionCards, err)
 	}
 	remaining := map[string]bool{}
@@ -117,6 +122,54 @@ func TestFrozenSessionQueueRechecksCurrentPresetBudget(t *testing.T) {
 	queue, err = store.Projection().SessionQueueAt(ctx, "frozen-session-1", StudyDayOptions{Now: now + 5})
 	if err != nil || len(queue) != 1 || queue[0].SessionCard.Status != "queued" {
 		t.Fatalf("undo did not restore the frozen queue: queue=%+v err=%v", queue, err)
+	}
+}
+
+func TestSessionQueueUsesCurrentEligibleManagementSchedule(t *testing.T) {
+	ctx := context.Background()
+	const now = int64(1786431600000)
+	for _, test := range []struct {
+		name     string
+		actions  []CardManagementRequest
+		eligible bool
+	}{
+		{"resume", []CardManagementRequest{{Action: CardActionSuspend}, {Action: CardActionResume}}, true},
+		{"unbury", []CardManagementRequest{{Action: CardActionBury, BuriedUntil: now + 1000, Reason: "user"},
+			{Action: CardActionUnbury}}, true},
+		{"due now", []CardManagementRequest{{Action: CardActionSetDue, Due: now}}, true},
+		{"future due", []CardManagementRequest{{Action: CardActionSetDue, Due: now + 1000}}, false},
+		{"reset", []CardManagementRequest{{Action: CardActionReset}}, false},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			store := newGenerationTestStore(t, ctx)
+			defer store.Close()
+			preset := testSchedulerPreset("management-schedule", false, false)
+			cardID := setupDailyLimitCards(t, ctx, store, now-1000, preset, 1)[0]
+			start, err := store.StartStudySession(ctx, StudyQueueRequest{OperationID: "start", SessionID: "session",
+				Now: now, NewLimit: 10, ReviewLimit: 10})
+			if err != nil || len(start.SessionCards) != 1 {
+				t.Fatalf("start: %+v, %v", start, err)
+			}
+			for i, request := range test.actions {
+				request.OperationID, request.CardIDs, request.ChangedAt = fmt.Sprintf("manage-%d", i), []string{cardID}, now+int64(i)+1
+				if _, err = store.ManageCards(ctx, request); err != nil {
+					t.Fatal(err)
+				}
+			}
+			queue, err := store.Projection().SessionQueueAt(ctx, start.Session.ID, StudyDayOptions{Now: now + 4})
+			if err != nil || len(queue) != 1 || (queue[0].SessionCard.Status == "queued") != test.eligible {
+				t.Fatalf("queue: %+v, %v", queue, err)
+			}
+			request := ReviewRequest{OperationID: "review", CardID: cardID, SessionID: start.Session.ID, Rating: ReviewGood,
+				ReviewMode: "normal", ReviewedAt: now + 5, StateRevisionID: start.SessionCards[0].StateRevisionID}
+			if _, err = store.ReviewCard(ctx, request); err == nil {
+				t.Fatal("accepted rating based on the stale schedule")
+			}
+			request.StateRevisionID = queue[0].ReviewState.StateRevisionID
+			if _, err = store.ReviewCard(ctx, request); (err == nil) != test.eligible {
+				t.Fatalf("rating with refreshed schedule: %v", err)
+			}
+		})
 	}
 }
 

@@ -12,6 +12,25 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/task"
 )
 
+func TestEncryptedNotebookDocumentAttrTitle(t *testing.T) {
+	if !documentTitleTestProcess(t) {
+		return
+	}
+	prepareHPathRefreshTest(t)
+	const password = "notebook-attr-title-regression"
+	if err := EnableEncryptedNotebook(password); err != nil {
+		t.Fatal(err)
+	}
+	boxID, err := CreateEncryptedBox("Encrypted notebook", password)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = Mount(boxID); err != nil {
+		t.Fatal(err)
+	}
+	testNotebookDocumentAttrTitle(t, boxID)
+}
+
 func TestEncryptedNotebookDocumentRichTitle(t *testing.T) {
 	if !documentTitleTestProcess(t) {
 		return

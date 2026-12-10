@@ -66,6 +66,8 @@ type AIAgentToolCall struct {
 	State         string                       `json:"state,omitempty" api:"optional,nullable"`
 	Attachments   []AIAgentAttachment          `json:"attachments,omitempty" api:"optional,nullable"`
 	ProviderData  *AIAgentToolCallProviderData `json:"providerData,omitempty" api:"optional,nullable"`
+	// 缺省表示历史工具结果尚无加密笔记本来源记录。
+	SourceNotebookIDs *[]string `json:"sourceNotebookIds,omitempty" api:"optional,nullable"`
 }
 
 type AISessionEntry struct {
@@ -125,6 +127,8 @@ type AIFrontendCapability struct {
 }
 
 type AIAgentChatRequest struct {
+	// 兼容先获取发送快照的客户端。直接发送思源内置模型请求时只需提供计费请求键。
+	BuiltinRequestKey    string                 `json:"builtinRequestKey,omitempty" api:"optional"`
 	SessionID            string                 `json:"sessionID" api:"optional,nullable"`
 	UserEntryID          string                 `json:"userEntryID" api:"optional,nullable"`
 	ContentRevision      *int64                 `json:"contentRevision" api:"optional,nullable"`
@@ -249,11 +253,23 @@ type AISSESnapshot struct {
 	RoundID    string `json:"roundID"`
 }
 
+// AISSEBuiltinRequest 在发送每轮付费请求前通知客户端原键，供断流后查询结算。
+type AISSEBuiltinRequest struct {
+	RequestKey string `json:"requestKey"`
+	// 直接发送时由首轮事件下发，供此轮结算后为原始消息生成标题。
+	TitleSnapshotID string `json:"titleSnapshotId,omitempty"`
+}
+
 func aiEditorSSEOptions() ResponseOptions {
 	return SSEOptions(SSEEvent[AISSEStart]("start"), SSEEvent[AISSEToken]("reasoning"), SSEEvent[AISSEToken]("content"), SSEEvent[AISSEMessage]("error"), SSEEvent[AISSEMessage]("truncated"), SSEEvent[AISSEFinish]("done"))
 }
 func aiAgentSSEOptions() ResponseOptions {
-	options := SSEOptions(SSEEvent[AISSETurn]("turn"), SSEEvent[AISSEToken]("content"), SSEEvent[AISSEThinking]("thinking"), SSEEvent[AISSEToken]("reasoning"), SSEEvent[AISSEConfirm]("confirm"), SSEEvent[AIPermissionData]("permission"), SSEEvent[AISSEToolCall]("tool_call"), SSEEvent[AISSEToolResult]("tool_result"), SSEEvent[AISSEAgentError]("error"), SSEEvent[AISSEMessage]("interrupted"), SSEEvent[AISSEUsage]("usage"), SSEEvent[AISSETurn]("done"), SSEEvent[AISSERetry]("retry"), SSEEvent[AISSEQuestion]("question"), SSEEvent[AISSEBrowserCapabilityCall]("browser_capability_call"), SSEEvent[AISSESnapshot]("snapshot"))
+	options := SSEOptions(SSEEvent[AISSETurn]("turn"), SSEEvent[AISSEToken]("content"), SSEEvent[AISSEThinking]("thinking"),
+		SSEEvent[AISSEToken]("reasoning"), SSEEvent[AISSEConfirm]("confirm"), SSEEvent[AIPermissionData]("permission"),
+		SSEEvent[AISSEToolCall]("tool_call"), SSEEvent[AISSEToolResult]("tool_result"), SSEEvent[AISSEAgentError]("error"),
+		SSEEvent[AISSEMessage]("interrupted"), SSEEvent[AISSEUsage]("usage"), SSEEvent[AISSETurn]("done"), SSEEvent[AISSERetry]("retry"),
+		SSEEvent[AISSEQuestion]("question"), SSEEvent[AISSEBrowserCapabilityCall]("browser_capability_call"),
+		SSEEvent[AISSESnapshot]("snapshot"), SSEEvent[AISSEBuiltinRequest]("builtin_request"))
 	options.AdditionalErrorStatuses = []int{409}
 	return options
 }

@@ -1238,6 +1238,7 @@ Block insert, prepend, append and update operations validate block IDs throughou
 ### Update a block
 
 * `/api/block/updateBlock`
+* Updating a content block sets its `updated` timestamp and those of its ancestors, including the document, to the current time. For the target block, this replaces any `updated` value supplied in the content.
 * Parameters
 
   ```json
@@ -1282,6 +1283,7 @@ Block insert, prepend, append and update operations validate block IDs throughou
 ### Delete a block
 
 * `/api/block/deleteBlock`
+* Deleting a content block sets the `updated` timestamps of its surviving ancestors, including the document, to the current time.
 * Parameters
 
   ```json
@@ -1514,6 +1516,7 @@ Block insert, prepend, append and update operations validate block IDs throughou
 
     * `id`: Block ID
     * `attrs`: Block attributes, custom attributes must be prefixed with `custom-`
+    * A non-empty `title` clears the untitled marker for a plain document title. For a plain notebook document title, it also updates the notebook name
 * Return value
 
   ```json
@@ -2210,7 +2213,7 @@ Incoming titles containing ASCII `/` must declare `Spec` at least `6`; otherwise
 
 ## Database
 
-A database (internally an "attribute view") stores structured data as fields (columns) and items (rows). Each database is identified by an `avID` and can be embedded into a document through one or more database blocks (`blockID`). A single database may contain multiple views (`viewID`) of different layout types: `table`, `list`, `gallery`, and `kanban`.
+A database (internally an "attribute view") stores structured data as fields (columns) and items (rows). Each database is identified by an `avID` and can be embedded into a document through one or more database blocks (`blockID`). A single database may contain multiple views (`viewID`) of different layout types: `table`, `list`, `gallery`, `kanban`, `calendar`, and `chart`.
 
 The field types (`keyType`) are:
 
@@ -2239,7 +2242,9 @@ The field types (`keyType`) are:
 
 * `/api/av/renderAttributeView`
 
-For publish readers, requests without `blockID` require at least one discoverable and accessible block containing the database. Calculations use only the rows and related values the reader is allowed to access.
+Temporary filters are decoded within the request nesting and size limits. Requests that exceed the limits are rejected before rendering.
+
+For publish readers, requests without `blockID` require at least one discoverable and accessible block containing the database. Calculations use only the rows and related values the reader is allowed to access. A target item the reader cannot access returns `itemNotFound`.
 
 Ordinary HTTP template parsing or evaluation errors are returned in the affected field while the database remains available; cancellation, notebook locking, and execution limits still terminate rendering.
 
@@ -2368,7 +2373,7 @@ Ordinary HTTP template parsing or evaluation errors are returned in the affected
   }
   ```
 
-    * `data.view`: The rendered view instance. Its shape depends on `viewType`: `table` and `list` return `columns`/`rows`/`rowCount`, while `gallery` and `kanban` return `fields`/`cards`/`cardCount`. When grouping is enabled, `groups` contains a view instance for each group, including `groupKey`/`groupValue`. `view` also includes `filters`, `sorts`, `group`, `showIcon`, `showRelationIcon`, `wrapField`, `groupFolded`, and `groupHidden`. `showIcon` controls primary-key content icons; `showRelationIcon` controls relation and rollup content icons and falls back to `showIcon` for saved layouts without that setting. Note: active filters or grouping can make the item list empty even when the total item count is greater than 0
+    * `data.view`: The rendered view instance. Its shape depends on `viewType`: `table` and `list` return `columns`/`rows`/`rowCount`, while `gallery` and `kanban` return `fields`/`cards`/`cardCount`. A `chart` returns its settings in `chart`, an empty `rows` array, and optional `chartPoints` containing `{name, value}` for the full filtered result across pages. For averages, each point also includes `samples`, the count of contributing numeric values. When grouping is enabled, `groups` contains a view instance for each group, including `groupKey`/`groupValue`. `view` also includes `filters`, `sorts`, `group`, `showIcon`, `showRelationIcon`, `wrapField`, `groupFolded`, and `groupHidden`. `showIcon` controls primary-key content icons; `showRelationIcon` controls relation and rollup content icons and falls back to `showIcon` for saved layouts without that setting. Note: active filters or grouping can make the item list empty even when the total item count is greater than 0
     * `data.view.columns[]`: Each has `id`, `name`, `type`, `icon`, `wrap`, `hidden`, `desc`, `calc`, `numberFormat`, `template`, `renderTemplate`, `pin`, `width`; `select`/`mSelect` columns additionally include `options`. Gallery and kanban fields expose the same field metadata under `data.view.fields[]`
     * `data.view.columns[].renderTemplate`: Optional display template for a normal field. It changes only the displayed content; the field's stored typed value remains unchanged
     * `data.view.rows[].id`: The table row's **item ID** (`itemID`). It also equals `value.blockID` in that row's primary-key cell. For a bound row, the bound block ID is stored in `value.block.id` in the primary-key cell; these are distinct concepts and must not be assumed equal
@@ -2534,7 +2539,7 @@ Ordinary HTTP template parsing or evaluation errors are returned in the affected
   }
   ```
 
-    * `data.av`: The full `AttributeView` definition — fields (`keyValues`), field ordering (`keyIDs`, may be `null`), and all views with their raw layout config (`table`/`list`/`gallery`/`kanban`) and item ordering (`itemIds`). Optional hierarchy configuration is stored in `subItems`, with each view's display mode in `subItemsDisplay`; groups may include `subItemsItemIds` for nested manual order, separate from flat `groupItemIds`. The compatibility `viewID` is computed as the first available view and is not persisted. Returns no rendered rows or pagination; therefore, use [Render](#Render) for computed rows
+    * `data.av`: The full `AttributeView` definition — fields (`keyValues`), field ordering (`keyIDs`, may be `null`), and all views with their raw layout config (`table`/`list`/`gallery`/`kanban`/`calendar`/`chart`) and item ordering (`itemIds`). Optional hierarchy configuration is stored in `subItems`, with each view's display mode in `subItemsDisplay`; groups may include `subItemsItemIds` for nested manual order, separate from flat `groupItemIds`. The compatibility `viewID` is computed as the first available view and is not persisted. Returns no rendered rows or pagination; therefore, use [Render](#Render) for computed rows
 
     * `data.av.automations` optionally contains database-wide rules (`spec: 1` through `10`). A `block` trigger uses `blockSource` to select notebooks/documents, block types, tags, and custom attributes; its `collect` action binds matching source blocks to this database. New scopes saved through `setAttrViewAutomations` allow at most 32 distinct notebooks/documents in total. Existing larger scopes remain readable and usable and may be retained or reduced; adding scopes while above the limit is rejected. Undo and redo preserve the original scope. Main types include every subtype; format 3 supports `h:h1` through `h:h6`, `l:u/o/t`, `i:u/o/t`, and `callout:TYPE` (case-sensitive, including custom types). Empty types impose no restriction, and multiple types use OR. Automatically created primary values may include `block.collectionRuleID`, which is maintained by the kernel. Automatic collection only adds entries. Source changes and changes to rule conditions, scope, target, or activation preserve existing rows and fields; matching again keeps the same row. Explicit cleanup checks all enabled collection rules for manual and automatic bound entries alike, preserves matches and indeterminate entries, and rechecks before removing unmatched entries; undo restores the original row and all fields. `blockSource.tagMatch` and `attributeMatch` default to `and`; format 3 also supports `or` independently within each group. Groups remain ANDed, and empty groups add no restriction. Each rule's optional `notifyOnSuccess` defaults to `true` (including `null`); successful changes are summarized once after the transaction commits. Disabled notifications do not suppress errors. No-op actions, explicit collection, undo, redo, and rolled-back transactions do not generate success messages. Format 4 adds optional `blockSource.tagTarget`: omitted/empty uses default selection, preferring an eligible list item over its first content block, `block` collects the tagged block itself, and `container` collects the nearest container meeting type and attribute conditions, deduplicated by block ID. Documents require an explicit `d` type. AND tags must occur in one source block; without tag conditions this option has no effect. Preview and actual collection share the same targets; changing this option preserves existing rows and fields. Format 5 adds optional `blockSource.documentDepth`: omitted or `null` means unlimited, `0` includes only each selected document itself, and `1` also includes its direct children. Other nonnegative integers set the maximum relative descendant depth. It applies uniformly to document scopes, not notebook scopes; scopes remain combined by union. Changing depth preserves existing rows and fields and does not backfill existing content. Format 6 adds each attribute condition's optional `nameOperator`: omitted/empty or `equals` retains exact full-name matching, `contains` matches a literal substring without requiring the `custom-` prefix, and `regex` uses Go regular expressions against the full name including that prefix. Only custom attributes are considered. Names and values are case-sensitive and must match on the same attribute; `exists` requires at least one name match and `notExists` requires none, ignoring the value. Name patterns are limited to 256 bytes; invalid expressions are rejected on save. Existing formats 1–5 retain their behavior; older readers reject format 6 without rewriting the database. Format 7 adds optional `blockSource.includeSelectedDocuments`: omitted, `null`, or `true` includes each selected document itself; `false` excludes it and all blocks inside it while descendants still follow `documentDepth`. This option is shared by document scopes and does not affect notebook scopes or other overlapping document scopes; scopes remain combined by union. With `false` and depth `0`, the corresponding document scope is empty. Changing it preserves existing rows and fields without automatic backfill or removal. Formats 1–6 remain readable; older readers reject format 7 without rewriting the database. Format 8 adds optional `blockSource.referenceID`: body block references must point to this block; a document target also includes its internal content blocks, excluding child documents. Embeds, ordinary links and references in database rich-text fields are excluded. Tags constrain the same reference source; sources are grouped using backlink parent rules before type and attribute filtering, and `tagTarget` is ignored. The target must be in the same encryption boundary. Automatic collection itself preserves existing rows and fields when references are removed or the target changes; older matches require explicit preview and collection. When deleting body block references in the editor, confirmation can also remove automatically collected entries that are confirmed to match no enabled collection rule. Manually added entries, entries still matching any enabled rule, and indeterminate entries are kept; undo atomically restores the deleted references, original entries, and field values. Formats 1–7 remain readable; older readers reject format 8 without rewriting the database. Format 9 adds an explicit `manual` trigger. Enabled saved rules process matching stored rows only when run interactively; their templates support `httpGet` and strict `fromJson` with existing HTTP permissions and budgets. Results are committed atomically to ordinary fields after all requests and conversions succeed, without holding the editing lock during network waits. A changed source or target database rejects the run; failures preserve old values. Every action reads the initial stored snapshot. Undo and redo reuse saved results without HTTP or automation cascades. Each execution permits at most 1,000 field writes and row additions; scheduling and persistent template-result caches are not provided. Formats 1–8 remain readable; older clients reject format 9 without rewriting the database. Format 10 adds bounded `printf`, `urlquery`, `dict`, `toString` and event-template `fromJson`/`httpGet`. Rules containing HTTP run as one separate undoable result transaction after edits commit, only for triggered entries. Failures preserve edits and previous results. A live originating main window continues the single-use tasks returned in transaction responses; background API writes do not run rules containing HTTP. Continuous edits are coalesced, stale results are discarded, and undo/redo do not fetch again. Formatting permits at most 64 arguments and 64 KiB serialized input/output; `printf` has bounded scalar-argument width/precision and excludes dynamic widths and argument indexes, and `dict` requires string keys and complete pairs. Formats 1–9, including disabled unfinished templates, remain readable; older clients reject format 10 without rewriting sources.
 
@@ -2809,7 +2814,7 @@ Removes one or more items (rows). Detached rows are deleted; bound blocks are un
 
 ### Change layout
 
-Switches the layout type of the view selected by the database block between `table`, `list`, `gallery`, and `kanban`. On success the server re-renders the view and returns it (same shape as [Render](#Render)).
+Switches the layout type of the view selected by the database block between `table`, `list`, `gallery`, `kanban`, `calendar`, and `chart`. On success the server re-renders the view and returns it (same shape as [Render](#Render)).
 
 The first switch to `list` initializes an independent layout with only the primary-key field visible. Subsequent switches back to this layout preserve its field visibility and ordering. Hidden fields retain their values and remain available for filtering and sorting; other layouts keep their own display settings.
 
@@ -2826,7 +2831,7 @@ The first switch to `list` initializes an independent layout with only the prima
 
     * `avID`: Database ID
     * `blockID`: The database block that owns the view
-    * `layoutType`: Target layout — one of `table`, `list`, `gallery`, `kanban`
+    * `layoutType`: Target layout — one of `table`, `list`, `gallery`, `kanban`, `calendar`, `chart`
 * Return value: same shape as [Render](#Render). When switching to `kanban` and a group is configured, `data.view` contains a `groups[]` array; each group is a view instance with `groupKey`, `groupValue`, plus kanban-specific fields (`coverFrom`, `cardAspectRatio`, `cardSize`, `fitImage`, `displayFieldName`, `fillColBackgroundColor`, `fields`)
 
 ### Set grouping

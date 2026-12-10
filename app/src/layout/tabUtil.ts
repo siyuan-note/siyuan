@@ -27,6 +27,8 @@ import {isWindow} from "../util/functions";
 import {Wnd} from "./Wnd";
 import {requestResponsiveDockLayout} from "./dock/responsive";
 import {cloneSearchConfig} from "../search/config";
+import {fitAndroidTabletTabs, getAndroidTabletTabBounds} from "./androidTabletInsets";
+import {setAndroidTabletTabStripGap} from "./androidTabletTabStrip";
 
 const MIN_TAB_DRAG_WIDTH = 24;
 const tabDragResizeTargets = new Set<HTMLElement>();
@@ -112,6 +114,17 @@ export const setTabPosition = (onlyPadding = false, onlyClear = false) => {
 const positionTabHeaders = (wndsTemp: Wnd[], centerRect: DOMRect, toolbarDragElement: HTMLElement, isWindowMode: boolean,
                             onlyPadding: boolean) => {
     const toolbarDragRect = toolbarDragElement?.getBoundingClientRect() || {left: 0, right: 0};
+    const tabletCutout = !isWindowMode && document.documentElement.hasAttribute("data-android-tablet-cutout");
+    const toolbar = toolbarDragElement?.parentElement;
+    if (tabletCutout && toolbar) {
+        const top = toolbar.getBoundingClientRect().top;
+        const rows = window.siyuan.config.appearance.hideToolbar ? wndsTemp.map(item => {
+            const element = item.headersElement.parentElement;
+            element.classList.remove("fn__none");
+            return element.getBoundingClientRect();
+        }).filter(rect => Math.abs(rect.top - top) < 1) : [];
+        fitAndroidTabletTabs(rows, toolbarDragRect);
+    }
     if (toolbarDragElement) {
         toolbarDragElement.style.setProperty("--b3-toolbar-drag-left", "8px");
         toolbarDragElement.style.setProperty("--b3-toolbar-drag-right", "8px");
@@ -124,12 +137,25 @@ const positionTabHeaders = (wndsTemp: Wnd[], centerRect: DOMRect, toolbarDragEle
             headerElement.classList.remove("fn__none");
         }
         const headerRect = headerElement.getBoundingClientRect();
+        const atTop = tabletCutout && toolbar && window.siyuan.config.appearance.hideToolbar
+            ? Math.abs(headerRect.top - toolbar.getBoundingClientRect().top) < 1
+            : headerRect.top <= 0;
+        if (tabletCutout || headerElement.hasAttribute("data-android-tablet-top-row")) {
+            headerElement.toggleAttribute("data-android-tablet-top-row", tabletCutout && atTop);
+        }
         headerElement.classList.toggle("layout-tab-row--harmony-controls", harmonyWindowControls && headerRect.top <= 0);
         headerElement.style.paddingLeft = "";
         headerElement.style.paddingRight = "";
         (headerElement.lastElementChild as HTMLElement).style.marginRight = "";
         headerElement.style.visibility = "";
-        if (headerRect.top <= 0) {
+        const actions = headerElement.lastElementChild as HTMLElement;
+        const tabletBounds = tabletCutout && atTop &&
+            getAndroidTabletTabBounds(headerRect, toolbarDragRect, parseFloat(getComputedStyle(actions).minWidth) || 71);
+        if (tabletBounds) {
+            headerElement.style.paddingLeft = Math.max(0, tabletBounds.left - headerRect.left) + "px";
+            (headerElement.lastElementChild as HTMLElement).style.marginRight =
+                Math.max(0, headerRect.right - tabletBounds.right) + "px";
+        } else if (atTop) {
             // header padding
             if (isWindowMode) {
                 if (headerRect.left === 0) {
@@ -167,6 +193,7 @@ const positionTabHeaders = (wndsTemp: Wnd[], centerRect: DOMRect, toolbarDragEle
                 }
             }
         }
+        setAndroidTabletTabStripGap(item.headersElement, tabletBounds ? tabletBounds.gap : undefined);
 
         if (onlyPadding) {
             return;
@@ -175,7 +202,7 @@ const positionTabHeaders = (wndsTemp: Wnd[], centerRect: DOMRect, toolbarDragEle
         item.element.classList.remove("layout__wnd--right", "layout__wnd--left", "layout__wnd--center");
         (item.element.querySelector(".layout-tab-container") as HTMLElement).style.backgroundColor = "";
         const dragElement = headerElement.querySelector(".item--readonly .fn__flex-1") as HTMLElement;
-        if (headerRect.top <= 0) {
+        if (atTop) {
             // header transparent
             item.element.classList.add("layout__wnd--center");
             if (!isWindowMode) {

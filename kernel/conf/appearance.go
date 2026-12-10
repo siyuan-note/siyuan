@@ -204,6 +204,7 @@ func NormalizeEntryVisibility(entryVisibility *EntryVisibility, fallback string)
 			migrateTaskStatusMenu(profile)
 		}
 		migrateChartHeightMenu(profile)
+		migrateFlashcardDocumentManagementMenu(profile)
 		if version < 8 {
 			migrateFlashcardCreationMenu(profile)
 		}

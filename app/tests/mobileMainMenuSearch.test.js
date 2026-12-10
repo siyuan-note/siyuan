@@ -37,7 +37,7 @@ const browserCases = async ({css, modules, languages}) => {
     let workspaceManager;
     const workspaceSwitches = [];
     const dependencies = {
-        Constants: {LOCAL_MOBILE_MENU_COLLAPSED: "collapsed"},
+        Constants: {LOCAL_MOBILE_MENU_COLLAPSED: "collapsed", LOCAL_FLASHCARD_RESUME: "local-flashcard-resume"},
         MOBILE_MENU_CLOSE_EVENT: "siyuan-mobile-menu-close",
         MOBILE_PLUGIN_DOCKS_CHANGE_EVENT: "siyuan-mobile-plugin-docks-change",
         setStorageVal() {},
@@ -103,6 +103,7 @@ const browserCases = async ({css, modules, languages}) => {
             const flashcards = menu.querySelector('[data-menu-group="navigation"] #menuFlashcards');
             const importer = menu.querySelector('[data-menu-group="navigation"] #menuFlashcards-anki[data-menu-search-only="true"]');
             check.ok(flashcards && visible(flashcards));
+            check.ok(menu.querySelector("#menuFlashcards-resumeReview").classList.contains("fn__none"));
             check.ok(importer && !visible(importer));
             const toolbar = menu.querySelector(".toolbar");
             const input = menu.querySelector(".mobile-main-menu__search input");
@@ -233,7 +234,8 @@ if (process.versions.electron && process.type === "browser") {
             }).css;
             const modules = ["util/escape.ts", "config/search/normalize.ts", "mobile/menu/searchFilter.ts",
                 "mobile/dock/mobileFilterInput.ts", "mobile/menu/mainMenuCollapse.ts", "mobile/menu/workspaceManager.ts",
-                "mobile/menu/workspaceMenu.ts", "card/flashcardMenu.ts", "mobile/menu/mainMenu.ts", "mobile/menu/mainMenuSearch.ts",
+                "mobile/menu/workspaceMenu.ts", "card/flashcardV2Resume.ts", "card/flashcardMenu.ts",
+                "mobile/menu/mainMenu.ts", "mobile/menu/mainMenuSearch.ts",
                 "mobile/menu/index.ts"].map(compile);
             const languages = JSON.parse(readFileSync(path.join(__dirname, "../appearance/langs/en.json"), "utf8"));
             for (const theme of ["daylight", "midnight"]) {

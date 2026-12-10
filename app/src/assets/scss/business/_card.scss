@@ -52,7 +52,13 @@
 
 .mobile-bottom-sheet-dialog {
   &[data-flashcard-v2-review] .mobile-bottom-sheet > .b3-menu__title--root {
+    // 保留标题图标上方的拖动区域，不占用顶栏的高度。
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 4px;
+    inline-size: 24px;
     height: 8px;
+    z-index: 1;
 
     &::before {
       content: none;
@@ -60,17 +66,20 @@
   }
 
   .card__v2-session-header {
+    box-sizing: border-box;
+    block-size: var(--mobile-toolbar-control-size);
     flex-wrap: nowrap;
     gap: 0;
     padding-inline: 4px;
-    overflow-x: auto;
+    overflow: auto hidden;
+    box-shadow: none;
 
     > .card__v2-session-toolbar {
       flex: none;
       flex-wrap: nowrap;
       gap: 0;
       margin-inline-start: 0;
-      padding-block: 4px;
+      padding-block: 0;
     }
 
     > .card__v2-session-marks {
@@ -80,18 +89,38 @@
     }
   }
 
+  @container flashcard-review (max-width: 380px) {
+    .card__v2-session-header .toolbar__button {
+      inline-size: 44px;
+    }
+  }
+
+  @container flashcard-review (max-width: 340px) {
+    .card__v2-session-header {
+      padding-inline: 2px;
+
+      .block__logoicon {
+        margin-inline: 0 2px;
+        padding: 0;
+      }
+    }
+  }
+
+  .card__v2-session-meta {
+    align-items: center;
+
+    > .protyle-breadcrumb__icon,
+    > .card__v2-queue-counter {
+      min-block-size: 44px;
+    }
+  }
+
   .card__v2-session-info {
-    flex: none;
+    min-block-size: 0;
     max-block-size: 30dvh;
     padding-inline: 8px;
     overflow: auto;
     box-shadow: inset 0 -1px var(--b3-border-color);
-
-    [data-flashcard-count] {
-      display: flex;
-      gap: 1em;
-      flex-wrap: wrap;
-    }
 
     .card__v2-session-breadcrumb {
       padding-inline: 0;
@@ -106,6 +135,10 @@
     padding-block-start: clamp(16px, 6vh, 4em);
   }
 
+  .card__v2-session-body {
+    min-block-size: 40px;
+  }
+
   .card__v2-session-footer {
     display: grid;
     grid-template-columns: auto 1fr auto auto;
@@ -114,13 +147,22 @@
 
     > .card__v2-session-actions {
       grid-area: 1 / 1 / 2 / -1;
-      min-block-size: min(5.5em, 14vh);
-      padding-inline: 0;
+      min-block-size: max(120px, min(7em, 20vh));
+      padding: 4px 0;
       flex-wrap: nowrap;
 
       > .b3-button {
         flex: 1 1 0;
       }
+
+      > [data-rating] {
+        padding: 4px;
+      }
+    }
+
+    .card__v2-rating-interval:not(:empty) {
+      font-size: max(11px, 0.75em);
+      line-height: 1.2;
     }
 
     > [data-flashcard-undo] {
@@ -143,6 +185,10 @@
       justify-content: center;
     }
   }
+}
+
+.card__v2-session-header .toolbar__button:focus-visible {
+  outline-offset: -2px;
 }
 
 .mobile-keyboard--open .mobile-bottom-sheet-dialog .card__v2-session-footer > .card__v2-session-actions {
@@ -360,13 +406,23 @@
     &-heading {
       align-items: center;
       gap: 4px;
+      min-inline-size: 0;
       max-inline-size: 100%;
     }
 
+    :where(.b3-dialog) &-heading {
+      flex: 0 1 clamp(9rem, 40%, 16rem);
+    }
+
     &-title {
+      flex: 1;
       min-width: 0;
       padding-block: 8px;
       font-size: 16px;
+
+      .fn__ellipsis {
+        white-space: nowrap;
+      }
     }
 
     &.fullscreen .card__v2-session-title {
@@ -449,7 +505,7 @@
       padding-right: var(--card-inline-padding-right);
     }
 
-    &--complete [data-type="review-info"],
+    &--complete &-meta,
     &--complete [data-flashcard-info],
     &--complete [data-flashcard-counter],
     &--complete [data-review-queue-action] {
@@ -839,9 +895,11 @@
       justify-content: center;
       gap: 8px;
       margin-top: 24px;
+      max-width: 100%;
 
       > .b3-button {
         min-width: 96px;
+        max-width: 100%;
       }
     }
   }
@@ -1128,6 +1186,10 @@
     height: 100%;
     min-height: 0;
 
+    &--with-actions {
+      height: auto;
+    }
+
     &-toolbar {
       display: flex;
       align-items: center;
@@ -1167,17 +1229,18 @@
     }
   }
 
-  &__v2-tag-choice[data-mixed="true"] > .b3-switch {
-    border-color: var(--b3-theme-primary);
-    background-color: var(--b3-theme-primary-lightest);
+  &__v2-selected-tags {
+    max-height: 25%;
+    overflow: auto;
+    padding: 0;
 
-    &::after {
-      z-index: 3;
-      left: 50%;
-      width: 12px;
-      height: 2px;
-      border-radius: 1px;
-      background-color: var(--b3-theme-primary);
+    &:empty {
+      display: none;
+    }
+
+    > .b3-chip {
+      max-width: 100%;
+      overflow-wrap: anywhere;
     }
   }
 
@@ -1620,6 +1683,13 @@
     }
   }
 
+  &__v2-edit-later-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+  }
+
   &__v2-managed-title {
     padding: 0;
     border: 0;
@@ -1713,6 +1783,28 @@
     }
   }
 
+  &__v2-picker-dialog.b3-dialog__container {
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+  }
+
+  &__v2-review-picker {
+    height: auto;
+
+    > .card__v2-panel-list {
+      max-height: 35vh;
+      max-height: 35dvh;
+      flex-shrink: 0;
+    }
+  }
+
+  &__v2-picker-resume {
+    max-width: 40%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   &__v2-picker-row {
     display: flex;
     align-items: center;
@@ -1734,10 +1826,16 @@
     gap: 8px;
     padding-top: 12px;
     border-top: 1px solid var(--b3-border-color);
+    word-break: normal;
+    overflow-wrap: anywhere;
 
     > label {
       align-items: center;
       gap: 8px;
+    }
+
+    > .b3-label {
+      padding-inline: 0;
     }
   }
 
@@ -1994,6 +2092,11 @@
 
 .card__v2-queue-counter {
   flex: none;
+  gap: 4px;
+
+  > svg {
+    margin-inline: 0;
+  }
 }
 
 .card__v2-queue-details {
@@ -2418,9 +2521,24 @@
 
 .card__manage-drawer-header {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+}
+
+.card__manage-drawer-scroll {
+  flex: 1;
+  min-block-size: 0;
+  overflow: auto;
+
+  > [data-card-source-preview-body] {
+    --b3-font-size-editor: var(--b3-font-size);
+
+    font-size: var(--b3-font-size-editor);
+    margin-block-start: 8px;
+    padding-inline: 0;
+  }
 }
 
 .card__manage-drawer-face {
@@ -2458,10 +2576,11 @@
 }
 
 .card__manage-drawer-actions {
-  position: sticky;
-  inset-block-end: 0;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
   padding-block-start: 8px;
-  background: var(--b3-theme-background);
+  background: var(--flashcard-management-surface, var(--b3-theme-background));
 }
 
 @container flashcard-statistics (max-width: 720px) {
@@ -2513,6 +2632,10 @@
 }
 
 @container flashcard-review (max-width: 480px) {
+  .card__v2-session-heading {
+    flex: 1 1 11rem;
+  }
+
   .card__v2-session-actions {
     flex-wrap: wrap;
 
@@ -2546,12 +2669,12 @@
 }
 
 .card__v2-management-source-preview {
-  display: grid;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
   flex: 0 0 36%;
   min-width: 0;
   gap: 8px;
-  overflow: auto;
+  min-block-size: 0;
   margin-inline-start: 8px;
   padding-inline-start: 10px;
   border-inline-start: 1px solid var(--b3-border-color);

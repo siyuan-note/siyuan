@@ -2098,7 +2098,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use the plus controls at the table edges to add rows or columns. Drag edge controls to add several or remove trailing empty rows and columns; nonempty content and merged cells are preserved. For a wide table, find the add-column control at the visible right edge; hover there on desktop or tap a cell on mobile. New columns still go at the end of the entire table."
+					"Data": "Click the floating plus at the bottom edge of the table to add a row, or the one at the right edge to add a column. On desktop, hovering over a cell’s More button hides the edge add controls. Drag edge controls to add several or remove trailing empty rows and columns; nonempty content and merged cells are preserved. For a wide table, find the add-column control at the visible right edge; hover there on desktop or tap a cell on mobile. New columns still go at the end of the entire table. Paste a range of cells starting at the selected cell. If the range extends past the last row, the table adds the needed rows. Undo restores the previous content and row count."
 				}
 			]
 		},
@@ -3517,7 +3517,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Document titles support inline styles, images, links, tags, block references, formulas, memos, and file annotation references. Edit the title above the document or in the mobile top bar, or use Rename in the document tree. F2 also works with a document selected, and renaming remains available when body editing is locked. Changes in the rename dialog are saved only after confirmation; closing it cancels the draft."
+					"Data": "Document titles support inline styles, images, links, tags, block references, formulas, memos, and file annotation references. Edit the title above the document or in the mobile top bar, or use Rename in the document tree. F2 also works with a document selected, and renaming remains available when body editing is locked. Changes in the rename dialog are saved only after confirmation; closing it cancels the draft. While editing a long title in the mobile top bar, swipe left or right to reach the rest of the title."
 				}
 			]
 		},

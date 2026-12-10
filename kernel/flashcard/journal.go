@@ -6,7 +6,6 @@ package flashcard
 
 import (
 	"crypto/sha256"
-	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -79,6 +78,11 @@ type operationEntry struct {
 	digest string
 }
 
+type segmentRead struct {
+	segment Segment
+	digest  [sha256.Size]byte
+}
+
 // Journal 管理 v2 权威操作分段。
 type Journal struct {
 	root                 string
@@ -99,12 +103,14 @@ type Journal struct {
 	writerSequences      map[string]string
 	legacyChecksums      map[string]string
 	activationAliases    map[string]string
+	segmentReads         map[string]segmentRead
 	mu                   sync.Mutex
 	closed               bool
 }
 
 // OpenJournal 打开权威日志并为当前内核运行实例创建写入者。
 func OpenJournal(root, deviceID string, options *JournalOptions) (*Journal, error) {
+	defer StartStartupPhase("open_journal")()
 	if strings.TrimSpace(deviceID) == "" {
 		return nil, errors.New("device ID is required")
 	}
@@ -367,9 +373,17 @@ func (journal *Journal) registerRawBatch(batch OperationBatch) {
 }
 
 func (journal *Journal) loadSegments() (err error) {
+	var timing *journalScanTiming
+	if startupTimingEnabled {
+		timing = &journalScanTiming{}
+		defer timing.log()
+	}
+	stopScan := StartStartupPhase("journal_segment_scan")
 	writersDir := filepath.Join(journal.root, "writers")
 	writersInfo, err := os.Lstat(writersDir)
 	if os.IsNotExist(err) {
+		stopScan()
+		journal.segmentReads = nil
 		return nil
 	}
 	if err != nil {
@@ -383,15 +397,18 @@ func (journal *Journal) loadSegments() (err error) {
 		return fmt.Errorf("read flashcard writers: %w", err)
 	}
 	segmentChecksums := map[string]string{}
+	segmentReads := make(map[string]segmentRead, len(journal.segmentReads))
 	previousCount := len(journal.rawBatches)
 	defer func() {
-		if err != nil {
-			for _, batch := range journal.rawBatches[previousCount:] {
-				delete(journal.batchChecksums, batch.BatchID)
-				delete(journal.writerSequences, writerSequenceKey(batch.WriterID, batch.Sequence))
-			}
-			journal.rawBatches = journal.rawBatches[:previousCount]
+		if err == nil {
+			journal.segmentReads = segmentReads
+			return
 		}
+		for _, batch := range journal.rawBatches[previousCount:] {
+			delete(journal.batchChecksums, batch.BatchID)
+			delete(journal.writerSequences, writerSequenceKey(batch.WriterID, batch.Sequence))
+		}
+		journal.rawBatches = journal.rawBatches[:previousCount]
 	}()
 	for _, writerEntry := range writerEntries {
 		if writerEntry.Type()&os.ModeSymlink != 0 {
@@ -427,13 +444,16 @@ func (journal *Journal) loadSegments() (err error) {
 				return fmt.Errorf("%w: segment is a symbolic link", ErrCorruptSegment)
 			}
 			path := filepath.Join(segmentsDir, entry.Name())
-			segment, loadErr := loadSegment(path)
+			read, loadErr := loadSegment(path, journal.segmentReads[path], timing)
 			if loadErr != nil {
 				return loadErr
 			}
+			segment := read.segment
 			if segment.WriterID != writerID {
 				return fmt.Errorf("%w: writer path and segment writer differ", ErrCorruptSegment)
 			}
+			read.segment.Batches = nil
+			segmentReads[path] = read
 			if previous, ok := segmentChecksums[segment.SegmentID]; ok {
 				if previous != segment.Checksum {
 					return fmt.Errorf("%w: duplicate segment ID has different content", ErrCorruptSegment)
@@ -448,6 +468,7 @@ func (journal *Journal) loadSegments() (err error) {
 			}
 		}
 	}
+	stopScan()
 	if len(journal.rawBatches) == previousCount {
 		return nil
 	}
@@ -478,18 +499,25 @@ func (journal *Journal) loadBatch(batch OperationBatch) error {
 }
 
 func (journal *Journal) buildReplayBatches() error {
+	defer StartStartupPhase("journal_build_replay")()
 	batches := slices.Clone(journal.rawBatches)
 	prepared := map[legacyMigrationVariant]legacyMigrationReplay{}
+	stop := StartStartupPhase("journal_replay_legacy_prepare")
 	for index := range batches {
 		variant, replay, err := replayLegacyPreparation(&batches[index])
 		if err != nil {
+			stop()
 			return err
 		}
 		if replay.digest != "" {
 			prepared[variant] = replay
 		}
 	}
-	if err := replayLegacyMigrationCollisions(batches, prepared); err != nil {
+	stop()
+	stop = StartStartupPhase("journal_replay_legacy_collisions")
+	err := replayLegacyMigrationCollisions(batches, prepared)
+	stop()
+	if err != nil {
 		return err
 	}
 	operations := make(map[string]operationEntry, len(batches))
@@ -534,29 +562,55 @@ func (journal *Journal) canonicalLegacyActivationID(eventID string) string {
 	return eventID
 }
 
-func loadSegment(path string) (Segment, error) {
+func loadSegment(path string, previous segmentRead, timing *journalScanTiming) (segmentRead, error) {
 	info, err := os.Lstat(path)
 	if err != nil {
-		return Segment{}, fmt.Errorf("read flashcard segment info: %w", err)
+		return segmentRead{}, fmt.Errorf("read flashcard segment info: %w", err)
 	}
 	if info.Mode()&fs.ModeSymlink != 0 || !info.Mode().IsRegular() {
-		return Segment{}, fmt.Errorf("%w: segment is not a regular file", ErrCorruptSegment)
+		return segmentRead{}, fmt.Errorf("%w: segment is not a regular file", ErrCorruptSegment)
 	}
 	if info.Size() <= 0 || info.Size() > maxSegmentBytes {
-		return Segment{}, fmt.Errorf("%w: invalid segment size [%d]", ErrCorruptSegment, info.Size())
+		return segmentRead{}, fmt.Errorf("%w: invalid segment size [%d]", ErrCorruptSegment, info.Size())
+	}
+	var started time.Time
+	if timing != nil {
+		started = time.Now()
 	}
 	data, err := filelock.ReadFile(path)
+	if timing != nil {
+		timing.read += time.Since(started)
+	}
 	if err != nil {
-		return Segment{}, fmt.Errorf("read flashcard segment: %w", err)
+		return segmentRead{}, fmt.Errorf("read flashcard segment: %w", err)
+	}
+	digest := sha256.Sum256(data)
+	// 已读批次仍在日志索引中。只有原始字节一致时才复用分段元数据。
+	if previous.segment.SegmentID != "" && previous.digest == digest {
+		return previous, nil
 	}
 	var segment Segment
-	if err = decodeStrictJSON(data, &segment); err != nil {
-		return Segment{}, fmt.Errorf("%w: decode segment [%s]: %v", ErrCorruptSegment, path, err)
+	if timing != nil {
+		started = time.Now()
 	}
-	if err = validateSegment(&segment); err != nil {
-		return Segment{}, fmt.Errorf("%w: validate segment [%s]: %v", ErrCorruptSegment, path, err)
+	err = decodeStrictJSON(data, &segment)
+	if timing != nil {
+		timing.decode += time.Since(started)
 	}
-	return segment, nil
+	if err != nil {
+		return segmentRead{}, fmt.Errorf("%w: decode segment [%s]: %v", ErrCorruptSegment, path, err)
+	}
+	if timing != nil {
+		started = time.Now()
+	}
+	err = validateSegment(&segment)
+	if timing != nil {
+		timing.validate += time.Since(started)
+	}
+	if err != nil {
+		return segmentRead{}, fmt.Errorf("%w: validate segment [%s]: %v", ErrCorruptSegment, path, err)
+	}
+	return segmentRead{segment: segment, digest: digest}, nil
 }
 
 func validateSegment(segment *Segment) error {
@@ -575,56 +629,91 @@ func validateSegment(segment *Segment) error {
 	if segment.StartSequence == 0 || segment.EndSequence < segment.StartSequence {
 		return errors.New("invalid segment sequence range")
 	}
+	encodedBatches := make([]json.RawMessage, len(segment.Batches))
 	for index := range segment.Batches {
 		batch := &segment.Batches[index]
-		if err := validateBatch(batch); err != nil {
+		fields, err := validateBatchFields(batch)
+		if err != nil {
 			return err
 		}
 		expectedSequence := segment.StartSequence + uint64(index)
 		if batch.WriterID != segment.WriterID || batch.Sequence != expectedSequence {
 			return errors.New("segment batches are not a contiguous writer sequence")
 		}
+		fields["checksum"] = batch.Checksum
+		if encodedBatches[index], err = json.Marshal(fields); err != nil {
+			return err
+		}
 	}
 	if segment.Batches[len(segment.Batches)-1].Sequence != segment.EndSequence {
 		return errors.New("segment end sequence does not match its batches")
 	}
-	copy := *segment
-	copy.Checksum = ""
-	return validateChecksum(segment.Checksum, copy)
-}
-
-func validateBatch(batch *OperationBatch) error {
-	if batch.FormatVersion != FormatVersion {
-		return fmt.Errorf("unsupported batch format version [%d]", batch.FormatVersion)
-	}
-	if _, err := uuid.Parse(batch.BatchID); err != nil {
-		return errors.New("invalid batch ID")
-	}
-	if _, err := uuid.Parse(batch.WriterID); err != nil {
-		return errors.New("invalid batch writer ID")
-	}
-	if batch.OperationID == "" || len(batch.OperationID) > 512 || batch.OperationDigest == "" || batch.DeviceID == "" ||
-		batch.Sequence == 0 || batch.RecordedAt < 0 {
-		return errors.New("batch identity is incomplete")
-	}
-	if len(batch.Changes) == 0 {
-		return errors.New("batch has no changes")
-	}
-	for index := range batch.Changes {
-		if err := batch.Changes[index].Validate(); err != nil {
-			return err
-		}
-	}
-	digest, err := checksum(batch.Changes)
+	encoded, err := json.Marshal(segmentChecksumFields(segment, encodedBatches))
 	if err != nil {
 		return err
 	}
-	if digest != batch.OperationDigest {
-		return errors.New("operation digest does not match changes")
+	return validateEncodedChecksum(segment.Checksum, encoded)
+}
+
+func validateBatch(batch *OperationBatch) error {
+	_, err := validateBatchFields(batch)
+	return err
+}
+
+// validateBatchFields 校验批次并返回可复用于分段校验的规范 JSON 字段，校验和字段留空。
+func validateBatchFields(batch *OperationBatch) (map[string]any, error) {
+	if batch.FormatVersion != FormatVersion {
+		return nil, fmt.Errorf("unsupported batch format version [%d]", batch.FormatVersion)
 	}
-	copy := *batch
-	copy.Checksum = ""
-	return validateChecksum(batch.Checksum, copy)
+	if _, err := uuid.Parse(batch.BatchID); err != nil {
+		return nil, errors.New("invalid batch ID")
+	}
+	if _, err := uuid.Parse(batch.WriterID); err != nil {
+		return nil, errors.New("invalid batch writer ID")
+	}
+	if batch.OperationID == "" || len(batch.OperationID) > 512 || batch.OperationDigest == "" || batch.DeviceID == "" ||
+		batch.Sequence == 0 || batch.RecordedAt < 0 {
+		return nil, errors.New("batch identity is incomplete")
+	}
+	if len(batch.Changes) == 0 {
+		return nil, errors.New("batch has no changes")
+	}
+	for index := range batch.Changes {
+		if err := batch.Changes[index].Validate(); err != nil {
+			return nil, err
+		}
+	}
+	changes, err := json.Marshal(batch.Changes)
+	if err != nil {
+		return nil, err
+	}
+	if checksumBytes(changes) != batch.OperationDigest {
+		return nil, errors.New("operation digest does not match changes")
+	}
+	fields := batchChecksumFields(batch, changes)
+	encoded, err := json.Marshal(fields)
+	if err != nil {
+		return nil, err
+	}
+	if err = validateEncodedChecksum(batch.Checksum, encoded); err != nil {
+		return nil, err
+	}
+	return fields, nil
+}
+
+func batchChecksumFields(batch *OperationBatch, changes json.RawMessage) map[string]any {
+	return map[string]any{
+		"batchID":         batch.BatchID,
+		"changes":         changes,
+		"checksum":        "",
+		"deviceID":        batch.DeviceID,
+		"formatVersion":   batch.FormatVersion,
+		"operationDigest": batch.OperationDigest,
+		"operationID":     batch.OperationID,
+		"recordedAt":      batch.RecordedAt,
+		"sequence":        batch.Sequence,
+		"writerID":        batch.WriterID,
+	}
 }
 
 func normalizeChanges(changes []Change) ([]Change, error) {
@@ -682,9 +771,8 @@ func sealBatch(batch *OperationBatch) error {
 	return nil
 }
 
-// 已验证的批次按规范 JSON 保存，追加时只重新编码分段外层和校验和。
-func (journal *Journal) writeSegment(path string, segment *Segment, batches []json.RawMessage) error {
-	fields := map[string]any{
+func segmentChecksumFields(segment *Segment, batches []json.RawMessage) map[string]any {
+	return map[string]any{
 		"batches":       batches,
 		"checksum":      "",
 		"endSequence":   segment.EndSequence,
@@ -694,12 +782,16 @@ func (journal *Journal) writeSegment(path string, segment *Segment, batches []js
 		"startSequence": segment.StartSequence,
 		"writerID":      segment.WriterID,
 	}
+}
+
+// 已验证的批次按规范 JSON 保存，追加时只重新编码分段外层和校验和。
+func (journal *Journal) writeSegment(path string, segment *Segment, batches []json.RawMessage) error {
+	fields := segmentChecksumFields(segment, batches)
 	data, err := json.Marshal(fields)
 	if err != nil {
 		return fmt.Errorf("encode flashcard segment checksum: %w", err)
 	}
-	digest := sha256.Sum256(data)
-	checksum := hex.EncodeToString(digest[:])
+	checksum := checksumBytes(data)
 	fields["checksum"] = checksum
 	data, err = json.Marshal(fields)
 	if err != nil {

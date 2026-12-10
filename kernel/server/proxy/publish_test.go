@@ -159,6 +159,28 @@ func TestPublishSessionCookieAttributes(t *testing.T) {
 	// 构建账户及其 token，Basic Auth 成功后由会话认证路径转发
 	model.InitPublishAccounts()
 
+	t.Run("publish credentials honor the publish throttle", func(t *testing.T) {
+		const ip = "192.0.2.88"
+		key := "publish-basic:" + ip
+		t.Cleanup(func() { util.AuthThrottleReset(key) })
+		for range 6 {
+			util.AuthThrottleFail(key)
+		}
+		backend := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+			w.WriteHeader(http.StatusNoContent)
+		}))
+		defer backend.Close()
+		handler := newPublishReverseProxy(mustParseURL(t, backend.URL), transport)
+		request := httptest.NewRequest(http.MethodGet, "/published", nil)
+		request.RemoteAddr = ip + ":1234"
+		request.SetBasicAuth(username, password)
+		response := httptest.NewRecorder()
+		handler.ServeHTTP(response, request)
+		if response.Code != http.StatusTooManyRequests || response.Header().Get("Retry-After") == "" {
+			t.Fatalf("publish lockout not enforced: %d %v", response.Code, response.Header())
+		}
+	})
+
 	tests := []struct {
 		name       string
 		plaintext  bool

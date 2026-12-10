@@ -1,5 +1,6 @@
 import {Constants} from "../constants";
-import {ipcRenderer, webFrame} from "electron";
+import {webFrame} from "electron";
+import {updateMacWindowButtonPosition} from "../boot/macWindowButtons";
 import {fetchPost} from "../util/fetch";
 import {adjustLayout, getInstanceById, JSONToCenter} from "../layout/util";
 import {refreshLayoutDocumentIcons} from "../layout/documentIcons";
@@ -27,12 +28,7 @@ export const init = async (app: App) => {
     applyPlatformClasses();
     await initDesktopHost();
     webFrame.setZoomFactor(window.siyuan.storage[Constants.LOCAL_ZOOM]);
-    const position = Constants.SIZE_ZOOM.find((item) => item.zoom === window.siyuan.storage[Constants.LOCAL_ZOOM]).position;
-    ipcRenderer.send(Constants.SIYUAN_CMD, {
-        cmd: "setTrafficLightPosition",
-        zoom: window.siyuan.storage[Constants.LOCAL_ZOOM],
-        position
-    });
+    updateMacWindowButtonPosition(window.siyuan.storage[Constants.LOCAL_ZOOM]);
     initWindowEvent(app);
     const layoutReady = new Promise<void>((resolve) => {
         fetchPost("/api/system/getEmojiConf", {}, async response => {

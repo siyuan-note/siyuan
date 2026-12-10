@@ -551,6 +551,9 @@ const checkLayout = async () => {
         if (element.classList.contains("fn__none")) continue;
         const title = element.querySelector(".config-bazaar__title");
         const bounds = title.getBoundingClientRect();
+        const firstCard = element.querySelector(".config-bazaar__content .b3-card").getBoundingClientRect();
+        assert.ok(Math.abs(firstCard.top - bounds.bottom - (mobile ? 12 : 1)) < 1,
+            `${type}: the first card has the expected gap below the filters`);
         assert.ok(bounds.left >= -1 && bounds.right <= innerWidth + 1, `${type}: title fits the viewport`);
         assert.ok(element.scrollWidth <= element.clientWidth + 1, `${type}: no horizontal panel overflow`);
         const controls = title.querySelectorAll("select, .config-bazaar__filter-row");

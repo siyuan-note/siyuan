@@ -7,19 +7,18 @@ import {scrollInputIntoView} from "../mobile/util/visibleViewport";
 import {isNotCtrl} from "../protyle/util/compatibility";
 import {showMessage} from "./message";
 
-export type DialogCloseReason = "confirm" | "cancel" | "scrim" | "drag" | "back" | "escape" | "programmatic" | "invalidate";
+export type DialogCloseReason = "confirm" | "cancel" | "scrim" | "drag" | "back" | "escape" | "programmatic";
 export type MobileSheetOptions = {
     initiallyExpanded?: boolean,
     beforeClose?: (reason: DialogCloseReason) => boolean | Promise<boolean>
 };
 const passive = (reason: DialogCloseReason) => ["scrim", "drag", "back", "escape"].includes(reason);
 
-// 内部业务显式接入；不改变插件导出的 Dialog 或桌面默认行为。
 const adaptedDialogs = new WeakSet<Dialog>();
 
 type AdaptiveDialogOptions = ConstructorParameters<typeof Dialog>[0] & {mobileSheet?: MobileSheetOptions};
 
-type TPendingOptions = {close?: boolean, disableButtons?: boolean, failureMessage?: string};
+type TPendingOptions = {close?: boolean, closeOptions?: IObject, disableButtons?: boolean, failureMessage?: string};
 
 export interface AdaptiveDialog extends Dialog {
     requestClose(reason: DialogCloseReason, options?: IObject): Promise<boolean>;
@@ -46,7 +45,7 @@ const createAdaptiveDialogClass = () => {
         private disposeSheet: ReturnType<typeof bindBottomSheetDialog>;
         private disposeEvents: () => void;
 
-        constructor(options: ConstructorParameters<typeof Dialog>[0] & {mobileSheet?: MobileSheetOptions}) {
+        constructor(options: AdaptiveDialogOptions) {
             const state: {owner?: AdaptiveDialogImplementation} = {};
             const mobile = isMobile();
             super(mobile ? {
@@ -177,12 +176,10 @@ const createAdaptiveDialogClass = () => {
 
         public invalidate(options?: IObject) {
             this.invalidating = true;
-            this.reason = "invalidate";
             try {
                 // 权限/源失效必须绕过业务的未保存询问；资源清理由 destroyCallback 统一执行。
                 super.destroy(options);
             } finally {
-                this.reason = undefined;
                 this.invalidating = false;
             }
         }
@@ -218,7 +215,7 @@ const createAdaptiveDialogClass = () => {
                 release();
             }
             if (!success || this.disposed || this.element.dataset.dialogClosing === "true") return false;
-            if (options.close !== false) return this.requestClose("confirm");
+            if (options.close !== false) return this.requestClose("confirm", options.closeOptions);
             return true;
         }
 
@@ -268,6 +265,12 @@ export const AdaptiveDialog = function(options: AdaptiveDialogOptions) {
     implementation ||= createAdaptiveDialogClass();
     return new implementation(options);
 } as unknown as new(options: AdaptiveDialogOptions) => AdaptiveDialog;
+
+export const resolveMobileSheetOptions = (mobileSheet?: boolean | MobileSheetOptions): MobileSheetOptions | undefined =>
+    mobileSheet === true ? {} : mobileSheet || undefined;
+
+export const openMobileSheetDialog = (options: AdaptiveDialogOptions): Dialog =>
+    isMobile() ? new AdaptiveDialog(options) : new Dialog(options);
 
 export const requestDialogClose = (dialog: Dialog, reason: DialogCloseReason) => {
     if (adaptedDialogs.has(dialog)) return (dialog as AdaptiveDialog).requestClose(reason);

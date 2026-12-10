@@ -300,10 +300,14 @@ var importData = contractHandler(apicontract.ImportData, func(c *gin.Context, re
 	if err != nil {
 		return apicontract.Failure[apicontract.Null](-1, "create temp import dir failed")
 	}
-	dataZipPath := filepath.Join(importDir, util.CurrentTimeSecondsStr()+".zip")
-	defer os.RemoveAll(dataZipPath)
+	dataZipFile, err := os.CreateTemp(importDir, "data-*.zip")
+	if err != nil {
+		logging.LogErrorf("create temp file failed: %s", err)
+		return apicontract.Failure[apicontract.Null](-1, "create temp file failed")
+	}
+	dataZipPath := dataZipFile.Name()
+	defer os.Remove(dataZipPath)
 
-	var dataZipFile *os.File
 	var fileReader io.ReadCloser
 	defer func() {
 		if dataZipFile != nil {
@@ -314,11 +318,6 @@ var importData = contractHandler(apicontract.ImportData, func(c *gin.Context, re
 		}
 	}()
 
-	dataZipFile, err = os.Create(dataZipPath)
-	if err != nil {
-		logging.LogErrorf("create temp file failed: %s", err)
-		return apicontract.Failure[apicontract.Null](-1, "create temp file failed")
-	}
 	file := request.File
 	logging.LogInfof("import data [name=%s, size=%d]", file.Filename, file.Size)
 	fileReader, err = file.Open()

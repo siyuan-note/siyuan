@@ -49,6 +49,8 @@ func TableFromViewable(viewable Viewable) *Table {
 		return instance
 	case *List:
 		return instance.Table
+	case *Chart:
+		return instance.Table
 	case *Calendar:
 		return instance.Table
 	}

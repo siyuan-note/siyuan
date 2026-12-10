@@ -55,6 +55,15 @@ test("version 7 profiles preserve sparse defaults and old profiles remain indepe
     assert.equal(isEntryVisibilityImportVersionSupported(7, 6), false);
 });
 
+test("merged document card management retains the visible menu position and plugin slots", () => {
+    const parent = "docTree.document.riffCard";
+    const result = normalizeEntryVisibilityImportProfile({name: "Custom", defaults: "simple", entries: {
+        [parent + ".manage"]: false, [parent + ".flashcardManageDocumentTree"]: true,
+    }, orders: {[parent]: ["manage", "plugin:example", "flashcardManageDocumentTree", "removeCard"]}}, 8, {});
+    assert.deepEqual(result.entries, {[parent + ".manage"]: true});
+    assert.deepEqual(result.orders[parent], ["plugin:example", "manage", "removeCard"]);
+});
+
 test("mobile toolbar contexts expose relevant entries and hide caret references by default", () => {
     const input = getMobileToolbarContextPath(false);
     const selection = getMobileToolbarContextPath(true);

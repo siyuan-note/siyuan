@@ -36,7 +36,6 @@ export const flashcardV2SubsetOptions = (reviewSetID: string, query: IFlashcardQ
         ...(reviewSetID ? {reviewSetIDs: [reviewSetID]} : {}),
         ...(query ? {query} : {}),
         ...(cardIDs ? {cardIDs: [...cardIDs]} : {}),
-        ...(reviewMode === "reinforcement" && cardIDs ? {practiceLimit: cardIDs.length} : {}),
     };
 };
 

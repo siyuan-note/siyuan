@@ -47,6 +47,18 @@ func TestTransactionRequestCompatibility(t *testing.T) {
 	}
 }
 
+func TestTransactionCascadeSubItemsContract(t *testing.T) {
+	const body = `{"transactions":[{"doOperations":[{"action":"removeAttrViewBlock","srcIDs":["parent"],"context":{"cascadeSubItems":true}}]}],"reqId":1}`
+	request, err := PerformTransactions.Decode(strings.NewReader(body))
+	if err != nil || request.DecodeError != nil {
+		t.Fatalf("decode cascade context: %v, %v", err, request.DecodeError)
+	}
+	data, err := json.Marshal(request.Transactions[0].DoOperations[0].Context)
+	if err != nil || string(data) != `{"cascadeSubItems":true}` {
+		t.Fatalf("cascade context: %s, %v", data, err)
+	}
+}
+
 func TestTransactionFiniteActionSchemas(t *testing.T) {
 	bundle, err := BuildBundle()
 	if err != nil {

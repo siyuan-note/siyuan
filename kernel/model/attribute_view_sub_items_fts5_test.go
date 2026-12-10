@@ -224,6 +224,53 @@ func TestSubItemsDeletePromotesAndUndoRestores(t *testing.T) {
 	}
 }
 
+func TestSubItemsCascadeDeleteAndUndoRestores(t *testing.T) {
+	for _, bound := range []bool{false, true} {
+		t.Run(map[bool]string{true: "bound", false: "detached"}[bound], func(t *testing.T) {
+			fixture, source, op, undo := setupSubItemsTest(t, bound)
+			ids := slices.Clone(source.Views[0].ItemIDs)
+			op.SrcIDs = []string{ids[1], ids[2]}
+			op.Context = map[string]any{"cascadeSubItems": true}
+			tx := &Transaction{DoOperations: []*Operation{op}, UndoOperations: undo, fromAPI: true}
+			if err := PerformTxSync(tx); err != nil {
+				t.Fatal(err)
+			}
+			assertDeleted := func() {
+				t.Helper()
+				current := readAttributeViewItemsTest(t, source.ID)
+				if !slices.Equal(current.Views[0].ItemIDs, ids[:1]) {
+					t.Fatalf("unexpected survivors: %v", current.Views[0].ItemIDs)
+				}
+				if bound {
+					if _, err := LoadTreeByBlockID(fixture.targetID); err != nil {
+						t.Fatalf("bound source was removed: %v", err)
+					}
+				}
+			}
+			assertDeleted()
+			if !slices.Equal(op.SrcIDs, ids[1:]) {
+				t.Fatalf("incorrect cascading operation IDs: %v", op.SrcIDs)
+			}
+			for range 2 {
+				if err := PerformTxSync(&Transaction{isReplay: true, DoOperations: cloneOperations(tx.UndoOperations)}); err != nil {
+					t.Fatal(err)
+				}
+				current := readAttributeViewItemsTest(t, source.ID)
+				if !slices.Equal(current.Views[0].ItemIDs, ids) {
+					t.Fatalf("undo changed order: %v", current.Views[0].ItemIDs)
+				}
+				for i := 1; i < len(ids); i++ {
+					assertSubItemsParent(t, source.ID, ids[i], ids[i-1])
+				}
+				if err := PerformTxSync(&Transaction{isReplay: true, DoOperations: cloneOperations(tx.DoOperations)}); err != nil {
+					t.Fatal(err)
+				}
+				assertDeleted()
+			}
+		})
+	}
+}
+
 func TestSubItemsCellBatchAndAtomicRejection(t *testing.T) {
 	fixture, source, _, _ := setupSubItemsTest(t, false)
 	ids := source.Views[0].ItemIDs

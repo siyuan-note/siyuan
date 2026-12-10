@@ -4304,7 +4304,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": Click in the cell to search and select one or more records from the target database's record list"
+								"Data": ": Click in the cell to search and select one or more records from the target database's record list. Click a column header to sort candidates. Each relation field remembers the last column and direction used, even after restarting SiYuan"
 								}
 							]
 						}

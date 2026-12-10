@@ -1,5 +1,15 @@
 export const TABLE_ADD_CONTROL_THICKNESS = 16;
-export const TABLE_ADD_CONTROL_GAP = 10;
+export const TABLE_TOUCH_ADD_CONTROL_THICKNESS = 24;
+export const TABLE_ADD_CONTROL_GAP = 2;
+
+export const getTableAddControlAxis = (edge: number, start: number, limit: number) => {
+    const thickness = TABLE_ADD_CONTROL_THICKNESS;
+    const end = Math.min(Math.round(edge + TABLE_ADD_CONTROL_GAP) + thickness, Math.floor(limit));
+    if (end - thickness < Math.ceil(start)) {
+        return;
+    }
+    return {start: end - thickness, end};
+};
 
 export const isTableCellContentEmpty = (text: string, hasNonTextContent: boolean) => {
     return !hasNonTextContent && text.replace(/[\u200B-\u200D\uFEFF]/g, "").trim() === "";
@@ -49,7 +59,8 @@ export const getTableResizeControlCenter = (edge: number, viewportStart: number,
     return Math.min(Math.max(edge + controlGap + halfSize, min), max);
 };
 
-export const getTableAddColumnEdge = (tableRight: number, viewportRight: number, contentRight: number) => {
+export const getTableAddColumnEdge = (tableRight: number, viewportRight: number, contentRight: number,
+                                      controlSize = TABLE_ADD_CONTROL_THICKNESS) => {
     // 表格右边界滚出视口时，添加入口仍需留在正文可视区域内。
-    return Math.min(tableRight, viewportRight, contentRight - TABLE_ADD_CONTROL_GAP - TABLE_ADD_CONTROL_THICKNESS);
+    return Math.min(tableRight, viewportRight, contentRight - TABLE_ADD_CONTROL_GAP - controlSize);
 };

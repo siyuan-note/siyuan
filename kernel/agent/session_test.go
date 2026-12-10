@@ -369,11 +369,12 @@ func TestRuntimeRecoveryCommitDoesNotDuplicateHistory(t *testing.T) {
 			Content:          "server authoritative content",
 			ReasoningContent: "server authoritative reasoning",
 			ToolCalls: []AgentToolCall{{
-				ID:            "call-1",
-				Name:          "external_write",
-				Arguments:     map[string]any{"action": "write"},
-				ArgumentsJSON: "{\n  \"action\": \"write\"\n}",
-				State:         "executing",
+				ID:                "call-1",
+				Name:              "external_write",
+				Arguments:         map[string]any{"action": "write"},
+				ArgumentsJSON:     "{\n  \"action\": \"write\"\n}",
+				State:             "executing",
+				SourceNotebookIDs: &[]string{},
 			}},
 		}},
 	}
@@ -478,6 +479,9 @@ func TestRuntimeRecoveryCommitDoesNotDuplicateHistory(t *testing.T) {
 		if assistant["reasoningContent"] != "server authoritative reasoning" || toolCall["id"] != "call-1" ||
 			toolCall["argumentsJSON"] != "{\n  \"action\": \"write\"\n}" {
 			t.Fatalf("committed session lost the complete assistant context: %#v", assistant)
+		}
+		if sources, ok := toolCall["sourceNotebookIds"].([]any); !ok || len(sources) != 0 {
+			t.Fatalf("committed session lost the checked empty notebook scope: %#v", toolCall)
 		}
 	}
 	repeatedCommit := map[string]any{}

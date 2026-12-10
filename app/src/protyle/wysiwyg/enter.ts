@@ -185,13 +185,19 @@ export const enter = async (blockElement: HTMLElement, range: Range, protyle: IP
         return true;
     }
 
-    // bq || callout
+    const isLastCalloutBlock = blockElement.parentElement.classList.contains("callout-content") &&
+        !blockElement.nextElementSibling;
     if (getTextWithoutSemanticMarkers(editableElement).split(Constants.ZWSP).join("").replace(/\n/g, "") === "" &&
-        ((blockElement.nextElementSibling && blockElement.nextElementSibling.classList.contains("protyle-attr") &&
-                blockElement.parentElement.getAttribute("data-type") === "NodeBlockquote") ||
-            (blockElement.parentElement.classList.contains("callout-content") && !blockElement.nextElementSibling))) {
-        if (embedContext && !embedContext.boundaryElement.contains(getParentBlock(blockElement).parentElement)) {
+        (isLastCalloutBlock || (blockElement.nextElementSibling?.classList.contains("protyle-attr") &&
+            blockElement.parentElement.getAttribute("data-type") === "NodeBlockquote"))) {
+        let parentBlockElement = getParentBlock(blockElement);
+        if (embedContext && !embedContext.boundaryElement.contains(parentBlockElement.parentElement)) {
             return;
+        }
+        // 提示块保留唯一的正文块，光标进入提示块之后的新段落。
+        if (isLastCalloutBlock && !getPreviousBlockSibling(blockElement)) {
+            await insertEmptyBlock(protyle, "afterend", parentBlockElement);
+            return true;
         }
         activateTrackedRangeInsertion(trackedRangeInsertion);
         range.insertNode(document.createElement("wbr"));
@@ -208,7 +214,6 @@ export const enter = async (blockElement: HTMLElement, range: Range, protyle: IP
             id: topId,
             data: topElement.outerHTML,
         };
-        let parentBlockElement = getParentBlock(blockElement);
         if (topId === blockId) {
             doInsert.previousID = parentBlockElement.getAttribute("data-node-id");
             undoInsert.previousID = blockElement.previousElementSibling.getAttribute("data-node-id");

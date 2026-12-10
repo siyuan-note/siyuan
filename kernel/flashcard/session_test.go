@@ -8,6 +8,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"slices"
 	"testing"
 )
 
@@ -237,7 +238,7 @@ func TestReviewSetQueueOrdersAreStable(t *testing.T) {
 	assertOrder := func(mode string, expected []string) {
 		t.Helper()
 		results := append([]CardSearchResult(nil), fixtures...)
-		sortStudyQueue(results, ReviewSetOrder{Mode: mode}, "stable-seed")
+		sortStudyQueue(results, ReviewSetOrder{Mode: mode}, "stable-seed", true)
 		actual := make([]string, len(results))
 		for index := range results {
 			actual[index] = results[index].Card.ID
@@ -253,8 +254,8 @@ func TestReviewSetQueueOrdersAreStable(t *testing.T) {
 	assertOrder(ReviewSetOrderAdded, []string{"card-b", "card-c", "card-a"})
 	randomFirst := append([]CardSearchResult(nil), fixtures...)
 	randomSecond := append([]CardSearchResult(nil), fixtures...)
-	sortStudyQueue(randomFirst, ReviewSetOrder{Mode: ReviewSetOrderRandom}, "stable-seed")
-	sortStudyQueue(randomSecond, ReviewSetOrder{Mode: ReviewSetOrderRandom}, "stable-seed")
+	sortStudyQueue(randomFirst, ReviewSetOrder{Mode: ReviewSetOrderRandom}, "stable-seed", true)
+	sortStudyQueue(randomSecond, ReviewSetOrder{Mode: ReviewSetOrderRandom}, "stable-seed", true)
 	for index := range randomFirst {
 		if randomFirst[index].Card.ID != randomSecond[index].Card.ID {
 			t.Fatalf("random review set order changed for the same seed: first=%v second=%v", randomFirst, randomSecond)
@@ -262,5 +263,53 @@ func TestReviewSetQueueOrdersAreStable(t *testing.T) {
 	}
 	if _, err := parseReviewSetOrder(json.RawMessage(`{"mode":"unknown"}`)); err == nil {
 		t.Fatal("expected an unsupported review set order to fail")
+	}
+}
+
+func TestDefaultSpacedReviewQueueRanksStatesBeforeDue(t *testing.T) {
+	card := func(id, state, priority string, due, createdAt int64) CardSearchResult {
+		return CardSearchResult{Card: Card{ID: id, CreatedAt: createdAt}, EffectivePriority: priority,
+			ReviewState: ReviewState{ReviewStateSnapshot: ReviewStateSnapshot{State: state, Due: due}}}
+	}
+	fixtures := []CardSearchResult{
+		card("legacy-new-b", "new", "", 0, 2),
+		card("review", "review", "", 10, 3),
+		card("learning", "learning", "", 20, 4),
+		card("relearning", "relearning", "", 15, 5),
+		card("legacy-new-z", "new", "", 0, 1),
+		card("legacy-new-a", "new", "", 0, 2),
+		card("exam-new", "new", "exam", 5, 6),
+	}
+	tests := []struct {
+		name   string
+		mode   string
+		spaced bool
+		want   []string
+	}{
+		{"default spaced review", ReviewSetOrderPriorityDue, true,
+			[]string{"exam-new", "relearning", "learning", "review", "legacy-new-z", "legacy-new-a", "legacy-new-b"}},
+		{"due sort", ReviewSetOrderDue, true,
+			[]string{"legacy-new-a", "legacy-new-b", "legacy-new-z", "exam-new", "review", "relearning", "learning"}},
+		{"default reinforcement", ReviewSetOrderPriorityDue, false,
+			[]string{"exam-new", "legacy-new-a", "legacy-new-b", "legacy-new-z", "review", "relearning", "learning"}},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			queue := slices.Clone(fixtures)
+			sortStudyQueue(queue, ReviewSetOrder{Mode: test.mode}, "stable-seed", test.spaced)
+			got := make([]string, len(queue))
+			for index, item := range queue {
+				got[index] = item.Card.ID
+			}
+			if !slices.Equal(got, test.want) {
+				t.Fatalf("got %v, want %v", got, test.want)
+			}
+			if test.mode == ReviewSetOrderPriorityDue && test.spaced {
+				picked := limitStudyQueue(queue, 2, 1)
+				if len(picked) != 3 || picked[1].Card.ID != "relearning" {
+					t.Fatalf("old-card quota did not go to a due learning card: %+v", picked)
+				}
+			}
+		})
 	}
 }

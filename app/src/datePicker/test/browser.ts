@@ -10,10 +10,11 @@ export const browserSources = (files: Record<string, string>) => Object.fromEntr
     [key, transpileModule(readFileSync(path, "utf8"), {compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021}}).outputText]));
 
 export const runBrowserCase = async (callback: (sources: Record<string, string>, css: string) => Promise<string>,
-                                     sources: Record<string, string>, css = "", options: {width?: number; height?: number;
+                                     sources: Record<string, string>, css = "", options: {width?: number; height?: number; show?: boolean;
     interact?: (window: import("electron").BrowserWindow) => Promise<string>} = {}) => {
     const width = options.width || 900;
     const height = options.height || 900;
+    const show = options.show !== false;
     const temporary = mkdtempSync(join(tmpdir(), "siyuan-date-picker-"));
     const callbackSource = transpileModule(`(${callback.toString()})`, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText.trim().replace(/;$/, "");
     const expression = `const __name = value => value; ${callbackSource}(${JSON.stringify(sources)},${JSON.stringify(css)})`;
@@ -23,8 +24,8 @@ export const runBrowserCase = async (callback: (sources: Record<string, string>,
         const script = join(temporary, "run.cjs");
         writeFileSync(script, `const {app,BrowserWindow,screen}=require("electron"); const __name=value=>value;
 app.setPath("userData",${JSON.stringify(join(temporary, "profile"))});app.commandLine.appendSwitch("disable-gpu");
-app.whenReady().then(async()=>{const win=new BrowserWindow({show:false,useContentSize:true,width:${width},height:${height},webPreferences:{contextIsolation:false}});
-try{win.setMenu(null);await win.loadURL("data:text/html,<html><body></body></html>");win.show();win.focus();
+app.whenReady().then(async()=>{const win=new BrowserWindow({show:false,useContentSize:true,width:${width},height:${height},webPreferences:{contextIsolation:false,backgroundThrottling:${show}}});
+try{win.setMenu(null);await win.loadURL("data:text/html,<html><body></body></html>");if(${show}){win.show();win.focus();}
 win.setContentSize(${width},${height});
 let viewport;
 for(let attempt=0;attempt<50;attempt++){

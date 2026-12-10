@@ -2,6 +2,7 @@ import {toggleMenu} from "../menus/menuToggle";
 import {copyDocumentTitlePreview} from "../protyle/header/documentTitlePreview";
 import {getFlashcardV2InlineEditor} from "../card/flashcardV2InlineEditor";
 import {Layout} from "./index";
+import {revealAndroidTabletTab} from "./androidTabletTabStrip";
 import {genUUID} from "../util/genID";
 import {
     fixWndFlex1,
@@ -665,6 +666,7 @@ export class Wnd {
         if (!currentElement) {
             return;
         }
+        if (revealAndroidTabletTab(this.headersElement, currentElement)) return;
         if (currentElement.offsetLeft + currentElement.clientWidth > this.headersElement.scrollLeft + this.headersElement.clientWidth) {
             this.headersElement.scrollLeft = currentElement.offsetLeft + currentElement.clientWidth - this.headersElement.clientWidth;
         } else if (currentElement.offsetLeft < this.headersElement.scrollLeft) {

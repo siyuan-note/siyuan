@@ -63,16 +63,18 @@ func GetDocInfoInBox(blockID, boxID string) (ret *BlockInfo, err error) {
 	}
 	ret = getDocInfoByTree(blockID, tree)
 	if !IsEncryptedBox(tree.Box) {
-		if ids := FlashcardSourceBlockIDs(context.Background(), []string{ret.RootID}); ids != nil {
-			setDocFlashcardSourceMarker(ret, len(ids) > 0)
+		if flashcardStartup.Load() != nil {
+			setDocFlashcardSourceMarker(ret, flashcardSourcePending)
+		} else if ids := FlashcardSourceBlockIDs(context.Background(), []string{ret.RootID}); ids != nil {
+			setDocFlashcardSourceMarker(ret, flashcardSourceMarker(len(ids) > 0, true))
 		}
 	}
 	return
 }
 
-func setDocFlashcardSourceMarker(info *BlockInfo, active bool) {
-	if value := flashcardSourceMarker(active, info.IAL[NodeAttrRiffDecks] != ""); value != "" {
-		info.IAL[nodeAttrFlashcardSource] = value
+func setDocFlashcardSourceMarker(info *BlockInfo, marker string) {
+	if marker != "" && (marker != "false" || info.IAL[NodeAttrRiffDecks] != "") {
+		info.IAL[nodeAttrFlashcardSource] = marker
 	}
 }
 
@@ -656,9 +658,12 @@ func BuildBlockBreadcrumbInBox(id string, excludeTypes []string, boxID string) (
 	return
 }
 
-func GetBlockBreadcrumbChildrenInBox(id string, excludeTypes []string, offset, limit int, boxID string) (
+func GetBlockBreadcrumbChildrenInBox(id string, excludeTypes []string, offset, limit int, boxID string, access *BlockDOMPublishAccess) (
 	ret *BlockBreadcrumbChildren, err error) {
 	ret = &BlockBreadcrumbChildren{Items: []*BlockPath{}}
+	if access != nil && !access.allowsRoot(id) {
+		return
+	}
 	if offset < 0 {
 		offset = 0
 	}
@@ -674,19 +679,19 @@ func GetBlockBreadcrumbChildrenInBox(id string, excludeTypes []string, offset, l
 		return
 	}
 	node := treenode.GetNodeInTree(tree, id)
-	if nil == node {
+	if !access.allowsNode(node) {
 		return
 	}
 
-	ret = collectBlockBreadcrumbChildren(node, excludeTypes, offset, limit)
+	ret = collectBlockBreadcrumbChildren(node, excludeTypes, offset, limit, access)
 	return
 }
 
-func collectBlockBreadcrumbChildren(node *ast.Node, excludeTypes []string, offset, limit int) (
+func collectBlockBreadcrumbChildren(node *ast.Node, excludeTypes []string, offset, limit int, access *BlockDOMPublishAccess) (
 	ret *BlockBreadcrumbChildren) {
 	ret = &BlockBreadcrumbChildren{Items: []*BlockPath{}}
 	index := 0
-	walkBlockBreadcrumbChildren(node, func(child *ast.Node) bool {
+	walkBlockBreadcrumbChildren(node, access, func(child *ast.Node) bool {
 		if index < offset {
 			index++
 			return true
@@ -696,8 +701,8 @@ func collectBlockBreadcrumbChildren(node *ast.Node, excludeTypes []string, offse
 			return false
 		}
 
-		item := buildBlockBreadcrumbChild(child, excludeTypes)
-		item.HasChildren = hasBlockBreadcrumbChildren(child)
+		item := buildBlockBreadcrumbChild(child, excludeTypes, access)
+		item.HasChildren = hasBlockBreadcrumbChildren(child, access)
 		ret.Items = append(ret.Items, item)
 		index++
 		return true
@@ -705,11 +710,14 @@ func collectBlockBreadcrumbChildren(node *ast.Node, excludeTypes []string, offse
 	return
 }
 
-func walkBlockBreadcrumbChildren(node *ast.Node, walker func(child *ast.Node) bool) {
+func walkBlockBreadcrumbChildren(node *ast.Node, access *BlockDOMPublishAccess, walker func(child *ast.Node) bool) {
 	if nil == node {
 		return
 	}
 
+	visit := func(child *ast.Node) bool {
+		return (access != nil && !access.allowsID(child.ID)) || walker(child)
+	}
 	if ast.NodeHeading == node.Type {
 		headingLevels := []int{node.HeadingLevel}
 		for child := node.Next; nil != child; child = child.Next {
@@ -723,11 +731,11 @@ func walkBlockBreadcrumbChildren(node *ast.Node, walker func(child *ast.Node) bo
 				for 1 < len(headingLevels) && headingLevels[len(headingLevels)-1] >= child.HeadingLevel {
 					headingLevels = headingLevels[:len(headingLevels)-1]
 				}
-				if 1 == len(headingLevels) && !walker(child) {
+				if 1 == len(headingLevels) && !visit(child) {
 					return
 				}
 				headingLevels = append(headingLevels, child.HeadingLevel)
-			} else if 1 == len(headingLevels) && !walker(child) {
+			} else if 1 == len(headingLevels) && !visit(child) {
 				return
 			}
 		}
@@ -747,25 +755,30 @@ func walkBlockBreadcrumbChildren(node *ast.Node, walker func(child *ast.Node) bo
 			for 0 < len(headingLevels) && headingLevels[len(headingLevels)-1] >= child.HeadingLevel {
 				headingLevels = headingLevels[:len(headingLevels)-1]
 			}
-			if 0 == len(headingLevels) && !walker(child) {
+			if 0 == len(headingLevels) && !visit(child) {
 				return
 			}
 			headingLevels = append(headingLevels, child.HeadingLevel)
-		} else if 0 == len(headingLevels) && !walker(child) {
+		} else if 0 == len(headingLevels) && !visit(child) {
 			return
 		}
 	}
 }
 
-func hasBlockBreadcrumbChildren(node *ast.Node) (ret bool) {
-	walkBlockBreadcrumbChildren(node, func(child *ast.Node) bool {
+func hasBlockBreadcrumbChildren(node *ast.Node, access *BlockDOMPublishAccess) (ret bool) {
+	walkBlockBreadcrumbChildren(node, access, func(child *ast.Node) bool {
 		ret = true
 		return false
 	})
 	return
 }
 
-func buildBlockBreadcrumbChild(node *ast.Node, excludeTypes []string) (ret *BlockPath) {
+func buildBlockBreadcrumbChild(node *ast.Node, excludeTypes []string, access *BlockDOMPublishAccess) (ret *BlockPath) {
+	if access != nil {
+		// 容器的面包屑名称可能来自叶子块，从过滤后的副本计算名称。
+		node = cloneRenderNode(node)
+		access.removeDeniedDescendants(node)
+	}
 	maxNameLen := 1024
 	fc := stripInlineMemoContent(treenode.FirstLeafBlock(node))
 	name := node.IALAttr("name")

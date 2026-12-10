@@ -60,3 +60,22 @@ test("tag checkboxes announce escaped complete paths while retaining mixed and c
         assert.doesNotMatch(html, /tabindex="-1"/);
     }
 });
+
+test("flashcard tag deletion is a named action in the tag settings list", () => {
+    const script = source.slice(source.indexOf("const flashcardTagPath ="),
+        source.indexOf("const flashcardTagDescendants ="));
+    const code = transpileModule(`${script}\nrenderFlashcardTagChoices(tags, new Set(), new Set(), definitionsOnly);`, {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText;
+    for (const definitionsOnly of [false, true]) {
+        const html = runInNewContext(code, {
+            tags: [{id: "tag", name: 'Tag "name"'}], definitionsOnly,
+            escapeAttr, escapeHtml: escapeAttr, isMobile: () => false,
+            window: {siyuan: {languages: {edit: "Edit", delete: "Delete"}}},
+        });
+        assert.equal(html.includes('data-type="deleteTag"'), definitionsOnly);
+        if (definitionsOnly) {
+            assert.match(html, /<button type="button" data-type="deleteTag"[^>]* aria-label="Delete" aria-description="Tag &quot;name&quot;"/);
+        }
+    }
+});

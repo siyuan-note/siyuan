@@ -237,7 +237,8 @@ const runElectron = async () => {
             compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022},
         }).outputText]));
     sources.render = extract("getTableHTMLs", "../src/protyle/render/av/render.ts");
-    sources.action = extract("avClick", "../src/protyle/render/av/action.ts");
+    sources.action = extract("followAVRichTextLink", "../src/protyle/render/av/action.ts") +
+        "\n" + extract("avClick", "../src/protyle/render/av/action.ts");
     sources.paging = extract("getPageSize", "../src/protyle/render/av/groups.ts");
     const win = new BrowserWindow({show: false, webPreferences: {nodeIntegration: true, contextIsolation: false}});
     try {

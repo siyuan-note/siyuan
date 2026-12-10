@@ -38,44 +38,46 @@ var Conf *AppConf
 
 // AppConf 维护应用元数据，保存在 ~/.siyuan/conf.json。
 type AppConf struct {
-	LogLevel       string                       `json:"logLevel"`       // 日志级别：off, trace, debug, info, warn, error, fatal
-	Appearance     ConfSection[conf.Appearance] `json:"appearance"`     // 外观
-	Langs          []*conf.Lang                 `json:"langs"`          // 界面语言列表
-	Lang           string                       `json:"lang"`           // 选择的界面语言，同 Appearance.Lang
-	FileTree       ConfSection[conf.FileTree]   `json:"fileTree"`       // 文档面板
-	Tag            ConfSection[conf.Tag]        `json:"tag"`            // 标签面板
-	Editor         ConfSection[conf.Editor]     `json:"editor"`         // 编辑器配置
-	Export         ConfSection[conf.Export]     `json:"export"`         // 导出配置
-	Graph          ConfSection[conf.Graph]      `json:"graph"`          // 关系图配置
-	UILayout       ConfSection[conf.UILayout]   `json:"uiLayout"`       // 界面布局，通过 SetUILayout 更新
-	UserData       string                       `json:"userData"`       // 社区用户信息，对 User 加密存储
-	User           *conf.User                   `json:"-"`              // 社区用户内存结构，不持久化。不要直接使用，使用 GetUser() 和 SetUser() 方法
-	ReadOnly       bool                         `json:"readonly"`       // 是否是以只读模式运行
-	ServerAddrs    []string                     `json:"serverAddrs"`    // 本地服务器地址列表
-	AccessAuthCode string                       `json:"accessAuthCode"` // 锁屏密码
-	OIDC           *conf.OIDC                   `json:"oidc"`           // OpenID Connect 登录
-	System         ConfSection[conf.System]     `json:"system"`         // 系统配置
-	Keymap         ConfSection[conf.Keymap]     `json:"keymap"`         // 快捷键配置
-	Sync           ConfSection[conf.Sync]       `json:"sync"`           // 同步配置
-	Search         ConfSection[conf.Search]     `json:"search"`         // 搜索配置
-	Flashcard      ConfSection[conf.Flashcard]  `json:"flashcard"`      // 闪卡配置
-	AI             ConfSection[conf.AI]         `json:"ai"`             // 人工智能配置
-	OCR            ConfSection[conf.OCR]        `json:"ocr"`            // 本地图片文字识别
-	Secrets        ConfSection[conf.Secrets]    `json:"secrets"`        // 全局密钥库
-	Variables      ConfSection[conf.Variables]  `json:"variables"`      // 全局变量库
-	Bazaar         ConfSection[conf.Bazaar]     `json:"bazaar"`         // 集市配置
-	Stat           ConfSection[conf.Stat]       `json:"stat"`           // 统计
-	Api            ConfSection[conf.API]        `json:"api"`            // API
-	Repo           ConfSection[conf.Repo]       `json:"repo"`           // 数据仓库
-	NotebookCrypto *conf.NotebookCrypto         `json:"notebookCrypto"` // 加密笔记本密钥管理
-	Publish        ConfSection[conf.Publish]    `json:"publish"`        // 发布服务
-	Onboarding     ConfSection[conf.Onboarding] `json:"onboarding"`     // 首次使用引导
-	ShowChangelog  bool                         `json:"showChangelog"`  // 是否显示版本更新日志
-	CloudRegion    int                          `json:"cloudRegion"`    // 云端区域，0：中国大陆，1：北美
-	Snippet        ConfSection[conf.Snpt]       `json:"snippet"`        // 代码片段
-	DataIndexState int                          `json:"dataIndexState"` // 数据索引状态，0：已索引，1：未索引
-	CookieKey      string                       `json:"cookieKey"`      // 用于加密 Cookie 的密钥
-	ConfVersion    int                          `json:"confVersion"`    // 配置格式版本，用于判定需要执行的迁移
+	LogLevel            string                       `json:"logLevel"`   // 日志级别：off, trace, debug, info, warn, error, fatal
+	Appearance          ConfSection[conf.Appearance] `json:"appearance"` // 外观
+	Langs               []*conf.Lang                 `json:"langs"`      // 界面语言列表
+	Lang                string                       `json:"lang"`       // 选择的界面语言，同 Appearance.Lang
+	FileTree            ConfSection[conf.FileTree]   `json:"fileTree"`   // 文档面板
+	Tag                 ConfSection[conf.Tag]        `json:"tag"`        // 标签面板
+	Editor              ConfSection[conf.Editor]     `json:"editor"`     // 编辑器配置
+	Export              ConfSection[conf.Export]     `json:"export"`     // 导出配置
+	Graph               ConfSection[conf.Graph]      `json:"graph"`      // 关系图配置
+	UILayout            ConfSection[conf.UILayout]   `json:"uiLayout"`   // 界面布局，通过 SetUILayout 更新
+	UserData            string                       `json:"userData"`   // 社区用户信息，对 User 加密存储
+	User                *conf.User                   `json:"-"`          // 社区用户内存结构，不持久化。不要直接使用，使用 GetUser() 和 SetUser() 方法
+	builtinAIUserRegion int
+	builtinAIUserEpoch  uint64
+	ReadOnly            bool                         `json:"readonly"`       // 是否是以只读模式运行
+	ServerAddrs         []string                     `json:"serverAddrs"`    // 本地服务器地址列表
+	AccessAuthCode      string                       `json:"accessAuthCode"` // 锁屏密码
+	OIDC                *conf.OIDC                   `json:"oidc"`           // OpenID Connect 登录
+	System              ConfSection[conf.System]     `json:"system"`         // 系统配置
+	Keymap              ConfSection[conf.Keymap]     `json:"keymap"`         // 快捷键配置
+	Sync                ConfSection[conf.Sync]       `json:"sync"`           // 同步配置
+	Search              ConfSection[conf.Search]     `json:"search"`         // 搜索配置
+	Flashcard           ConfSection[conf.Flashcard]  `json:"flashcard"`      // 闪卡配置
+	AI                  ConfSection[conf.AI]         `json:"ai"`             // 人工智能配置
+	OCR                 ConfSection[conf.OCR]        `json:"ocr"`            // 本地图片文字识别
+	Secrets             ConfSection[conf.Secrets]    `json:"secrets"`        // 全局密钥库
+	Variables           ConfSection[conf.Variables]  `json:"variables"`      // 全局变量库
+	Bazaar              ConfSection[conf.Bazaar]     `json:"bazaar"`         // 集市配置
+	Stat                ConfSection[conf.Stat]       `json:"stat"`           // 统计
+	Api                 ConfSection[conf.API]        `json:"api"`            // API
+	Repo                ConfSection[conf.Repo]       `json:"repo"`           // 数据仓库
+	NotebookCrypto      *conf.NotebookCrypto         `json:"notebookCrypto"` // 加密笔记本密钥管理
+	Publish             ConfSection[conf.Publish]    `json:"publish"`        // 发布服务
+	Onboarding          ConfSection[conf.Onboarding] `json:"onboarding"`     // 首次使用引导
+	ShowChangelog       bool                         `json:"showChangelog"`  // 是否显示版本更新日志
+	CloudRegion         int                          `json:"cloudRegion"`    // 云端区域，0：中国大陆，1：北美
+	Snippet             ConfSection[conf.Snpt]       `json:"snippet"`        // 代码片段
+	DataIndexState      int                          `json:"dataIndexState"` // 数据索引状态，0：已索引，1：未索引
+	CookieKey           string                       `json:"cookieKey"`      // 用于加密 Cookie 的密钥
+	ConfVersion         int                          `json:"confVersion"`    // 配置格式版本，用于判定需要执行的迁移
 
 	MCPOAuth string `json:"mcpOAuth"` // MCP OAuth 凭据密文
 
@@ -223,11 +225,13 @@ func (conf *AppConf) SetAI(ctx context.Context, ai *conf.AI) error {
 	if util.CurrentAIModelPolicy() != util.AIModelsFull {
 		return util.ErrAIModelPolicy
 	}
+	previous := conf.AI.Load()
 	bindings := chatGPTAccountBindingIDs(ai)
-	if reflect.DeepEqual(bindings, chatGPTAccountBindingIDs(conf.AI.Load())) || util.ReadOnly {
+	if reflect.DeepEqual(bindings, chatGPTAccountBindingIDs(previous)) || util.ReadOnly {
 		conf.AI.Store(ai)
 		if !util.ReadOnly {
 			conf.saveLocked()
+			revokeBuiltinMemoryScopeOnChange(previous, ai)
 		}
 		return nil
 	}
@@ -245,6 +249,7 @@ func (conf *AppConf) SetAI(ctx context.Context, ai *conf.AI) error {
 	conf.AI.Store(ai)
 	applyConfRuntime(conf)
 	recordPersistedConf(data)
+	revokeBuiltinMemoryScopeOnChange(previous, ai)
 	return nil
 }
 
@@ -254,13 +259,15 @@ func (appConf *AppConf) SetDistributionDeepSeekKey(request *conf.AI) error {
 	if util.CurrentAIModelPolicy() != util.AIModelsDeepSeek {
 		return util.ErrAIModelPolicy
 	}
-	next, err := appConf.AI.Load().WithDistributionDeepSeekKey(request)
+	previous := appConf.AI.Load()
+	next, err := previous.WithDistributionDeepSeekKey(request)
 	if err != nil {
 		return err
 	}
 	appConf.AI.Store(next)
 	if !util.ReadOnly {
 		appConf.saveLocked()
+		revokeBuiltinMemoryScopeOnChange(previous, next)
 	}
 	return nil
 }
@@ -280,6 +287,11 @@ func (conf *AppConf) GetUser() *conf.User {
 func (conf *AppConf) SetUser(user *conf.User) {
 	conf.userLock.Lock()
 	defer conf.userLock.Unlock()
+	if conf.User == nil || user == nil || conf.User.UserId != user.UserId ||
+		conf.User.UserToken != user.UserToken || conf.builtinAIUserRegion != conf.CloudRegion {
+		conf.builtinAIUserEpoch++
+	}
+	conf.builtinAIUserRegion = conf.CloudRegion
 	conf.User = user
 }
 
@@ -934,6 +946,9 @@ func ExitKernel() {
 		if nil != util.WebSocketServer {
 			diagnostic.Stage("close frontend websockets")
 			util.WebSocketServer.Close()
+		}
+		if nil != util.AuthWebSocketServer {
+			util.AuthWebSocketServer.Close()
 		}
 		util.HttpServing = false
 		diagnostic.Finish()

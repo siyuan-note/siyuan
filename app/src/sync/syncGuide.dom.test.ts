@@ -9,7 +9,7 @@ import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
 
 const {parse} = require("ifdef-loader/preprocessor");
 
-const browserCases = async (sources: string[], styles: string[]) => {
+const browserCases = async (sources: string[], styles: string[], inputSource: string) => {
     const check: typeof assert = require("node:assert/strict");
     for (const [mobile, code] of sources.entries()) {
         const style = document.createElement("style");
@@ -33,6 +33,9 @@ const browserCases = async (sources: string[], styles: string[]) => {
                 destroy() { this.element.remove(); }
                 invalidate() { this.destroy(); }
                 focusWhenReady(target: () => HTMLElement) { target()?.focus(); }
+                bindInput(input: HTMLInputElement, enter: () => void) {
+                    input.addEventListener("keydown", event => { if (event.key === "Enter") enter(); });
+                }
                 async runPending(task: () => Promise<boolean>, options: {close?: boolean} = {}) {
                     if (this.pending) return false;
                     this.pending = true;
@@ -72,14 +75,21 @@ const browserCases = async (sources: string[], styles: string[]) => {
                         }});
                     })}},
             };
-            const guide = {} as {syncGuide: () => void,
-                renderSyncCloudList: (element: Element, reload: boolean) => void};
-            new Function("exports", "require", "window", "document", code)(guide,
-                (name: string) => dependencies[name] || {},
-                {siyuan: {config, languages: new Proxy({}, {get: (_target, name) => name === "_kernel" ?
+            const browserWindow = {siyuan: {config, languages: new Proxy({}, {get: (_target, name) => name === "_kernel" ?
                     {464: "Review the latest preview and choose again"} : name === "syncSourcePreview" ?
                     "Local ${local}; cloud ${cloud}; ${device}; upload ${upload}; overwrite ${overwrite}; remove ${remove}" :
-                    name === "syncManualPreview" ? "Manual: ${local} local; ${cloud} cloud; overwrite ${overwrite}; remove ${remove}" : String(name)})}}, document);
+                    name === "syncManualPreview" ? "Manual: ${local} local; ${cloud} cloud; overwrite ${overwrite}; remove ${remove}" : String(name)})}};
+            const inputDialog = {};
+            const getDependency = (name: string) => dependencies[name] || {};
+            dependencies["./adaptiveDialog"] = dependencies["../dialog/adaptiveDialog"];
+            new Function("exports", "require", "window", "document", inputSource)(
+                inputDialog, getDependency, browserWindow, document);
+            dependencies["../dialog/inputDialog"] = inputDialog;
+            const guide = {} as {syncGuide: () => void,
+                addCloudName: (element: Element) => void,
+                renderSyncCloudList: (element: Element, reload: boolean) => void};
+            new Function("exports", "require", "window", "document", code)(guide,
+                getDependency, browserWindow, document);
             guide.syncGuide();
             if (initializeKey) {
                 document.querySelectorAll<HTMLInputElement>(".b3-text-field").forEach(input => { input.value = "test"; });
@@ -115,6 +125,45 @@ const browserCases = async (sources: string[], styles: string[]) => {
                 check.ok(listHeight < innerHeight * 0.4 - 40, "one directory does not reserve an empty fixed-height region");
             } else {
                 check.ok(Math.abs(listHeight - innerHeight * 0.4) < 1, "desktop keeps its directory viewport height");
+            }
+
+            if (!initializeKey) {
+                guide.addCloudName(list);
+                const confirm = document.querySelector<HTMLButtonElement>("[data-input-confirm]");
+                const input = document.querySelector<HTMLInputElement>("[data-dialog-input]");
+                confirm.click();
+                const spinner = confirm.firstElementChild;
+                check.ok(spinner.classList.contains("b3-loading--small"));
+                check.equal(spinner.getAttribute("aria-hidden"), "true");
+                check.equal(getComputedStyle(spinner, "::before").animationName,
+                    matchMedia("(prefers-reduced-motion: reduce)").matches ? "none" : "b3-loading-spin");
+                check.equal(confirm.textContent, "confirm");
+                check.equal(confirm.disabled, true);
+                check.equal(confirm.getAttribute("aria-busy"), "true");
+                confirm.click();
+                input.dispatchEvent(new KeyboardEvent("keydown", {key: "Enter"}));
+                check.equal(requests.length, 1);
+                const failed = requests.shift();
+                check.equal(failed.url, "/api/sync/createCloudSyncDir");
+                check.deepEqual(failed.data, {name: "main"});
+                failed.reply({code: -1});
+                await new Promise(resolve => setTimeout(resolve, 0));
+                check.equal(confirm.isConnected, true);
+                check.equal(confirm.disabled, false);
+                check.equal(confirm.hasAttribute("aria-busy"), false);
+                check.equal(confirm.firstElementChild, null);
+                input.dispatchEvent(new KeyboardEvent("keydown", {key: "Enter"}));
+                check.equal(confirm.disabled, true);
+                check.equal(requests.length, 1);
+                requests.shift().reply({code: 0});
+                await new Promise(resolve => setTimeout(resolve, 0));
+                check.equal(confirm.isConnected, false);
+                const afterCreate = requests.shift();
+                check.equal(afterCreate.url, "/api/sync/listCloudSyncDir");
+                afterCreate.reply({code: 0, data: {
+                    syncDirs: [{cloudName: "main", hSize: "1 MB", updated: "2026-11-01"}], checkedSyncDir: "main",
+                }});
+                await new Promise(resolve => setTimeout(resolve, 0));
             }
 
             guide.renderSyncCloudList(list, false);
@@ -287,6 +336,9 @@ test("sync setup, manual and changed-source previews, and error notifications wo
         parse(source, {MOBILE: mobile, BROWSER: true}, false, true), {
             compilerOptions: {target: ScriptTarget.ES2021, module: ModuleKind.CommonJS},
         }).outputText);
+    const inputSource = transpileModule(readFileSync("src/dialog/inputDialog.ts", "utf8"), {
+        compilerOptions: {target: ScriptTarget.ES2021, module: ModuleKind.CommonJS},
+    }).outputText;
     const sass = require("sass");
     const styles = ["base", "mobile"].map(name => sass.compile(path.resolve("src/assets/scss/" + name + ".scss"), {
         logger: sass.Logger.silent,
@@ -294,7 +346,7 @@ test("sync setup, manual and changed-source previews, and error notifications wo
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-sync-guide-test-"));
     const script = path.join(temporary, "run.cjs");
     const browserSource = `(async () => { const __name = value => value;
-try { return {result: await (${browserCases.toString()})(${JSON.stringify(sources)}, ${JSON.stringify(styles)})}; }
+try { return {result: await (${browserCases.toString()})(${JSON.stringify(sources)}, ${JSON.stringify(styles)}, ${JSON.stringify(inputSource)})}; }
 catch (error) { return {error: error.stack}; } })()`;
     writeFileSync(script, `const {app, BrowserWindow} = require("electron");
 app.setPath("userData", ${JSON.stringify(path.join(temporary, "profile"))});

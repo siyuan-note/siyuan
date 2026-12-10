@@ -118,6 +118,113 @@ body.body--harmony {
   padding-top: 0;
 }
 
+:root[data-android-tablet-measured] {
+  #toolbar {
+    padding-left: max(5px, var(--android-tablet-top-left, 0px));
+    padding-right: max(5px, var(--android-tablet-top-right, 0px));
+  }
+
+  #status {
+    padding-left: max(7px, var(--android-tablet-bottom-left, 0px));
+    padding-right: max(7px, var(--android-tablet-bottom-right, 0px));
+  }
+}
+
+:root[data-android-tablet-cutout] {
+  --android-tablet-top-offset: 0px;
+  --android-tablet-top-clearance: var(--android-tablet-cutout-height);
+
+  &[data-android-tablet-toolbar-fallback],
+  &[data-android-tablet-tabs-fallback] {
+    --android-tablet-top-offset: var(--android-tablet-cutout-height);
+    --android-tablet-top-clearance: 0px;
+  }
+
+  body {
+    padding-top: var(--android-tablet-top-offset);
+  }
+
+  #toolbar {
+    height: max(var(--b3-ui-toolbar-height, 32px), var(--android-tablet-top-clearance));
+    flex-shrink: 0;
+  }
+
+  .body--toolbar-hide {
+    --android-tablet-row-height: max(var(--b3-ui-panel-height, 42px), var(--android-tablet-top-clearance));
+
+    #toolbar {
+      top: var(--android-tablet-top-offset);
+      height: var(--android-tablet-row-height);
+    }
+
+    [data-android-tablet-top-row] {
+      min-height: var(--android-tablet-row-height);
+    }
+
+    #dockLeft,
+    #dockRight,
+    .layout__dockl:not(.layout--float),
+    .layout__dockr:not(.layout--float) {
+      margin-top: var(--android-tablet-row-height);
+    }
+
+    #dockLeft:not(.dock--float),
+    #dockRight:not(.dock--float) {
+      height: calc(100% - var(--android-tablet-row-height));
+    }
+  }
+
+  .fullscreen {
+    top: var(--android-tablet-cutout-height);
+    max-height: calc(100vh - var(--android-tablet-cutout-height));
+  }
+
+  .layout-tab-bar[data-android-tablet-tab-strip] {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-anchor: none;
+    clip-path: polygon(evenodd,
+      0 0, var(--android-tablet-tab-gap-left, 50%) 0, var(--android-tablet-tab-gap-left, 50%) 100%, 0 100%, 0 0,
+      var(--android-tablet-tab-gap-right, 50%) 0, 100% 0, 100% 100%, var(--android-tablet-tab-gap-right, 50%) 100%,
+      var(--android-tablet-tab-gap-right, 50%) 0);
+
+    & + .layout-tab-bar--readonly {
+      flex: 0 0 auto;
+      margin-left: 0;
+    }
+
+    &::after {
+      content: "";
+      flex: 0 0 var(--android-tablet-tab-tail, 0px);
+    }
+
+    > .item {
+      max-width: var(--android-tablet-tab-max-width, 186px);
+      transition-property: background-color, color, box-shadow;
+
+      &[data-android-tablet-tab-break] {
+        margin-left: var(--android-tablet-tab-margin-left);
+      }
+    }
+  }
+}
+
+// 轮廓向下收窄时，页签和操作按钮利用顶栏已有的额外高度。
+:root[data-android-tablet-cutout-profile] .body--toolbar-hide [data-android-tablet-top-row] > .layout-tab-bar {
+  align-items: flex-end;
+
+  > .item {
+    margin-bottom: 2px;
+  }
+
+  &--readonly {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: stretch;
+  }
+}
+
 :root[data-harmony-window-controls] .body--harmony {
   --b3-window-controls-height: var(--harmony-window-controls-bottom);
 

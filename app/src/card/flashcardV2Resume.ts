@@ -1,7 +1,7 @@
 import {Constants} from "../constants";
 import {setStorageVal} from "../protyle/util/compatibility";
 import {fetchSyncPost} from "../util/fetch";
-import {selectFlashcardV2Queue} from "./flashcardV2Queue";
+import {canLearnFlashcardV2Ahead, selectFlashcardV2LearnAhead, selectFlashcardV2Queue, selectFlashcardV2Reinforcement} from "./flashcardV2Queue";
 import type {IFlashcardV2ReviewHistoryEntry, IFlashcardV2ReviewSessionOptions} from "./flashcardV2Session";
 
 export interface IFlashcardV2ReviewResume {
@@ -11,6 +11,7 @@ export interface IFlashcardV2ReviewResume {
     name: string;
     options: IFlashcardV2ReviewSessionOptions;
     cardID?: string;
+    learningAhead?: boolean;
     initialNewCardIDs: string[];
     deferredCardIDs: string[];
     ratings: [string, string][];
@@ -68,11 +69,13 @@ export const clearFlashcardV2ReviewResume = (sessionID: string) => {
     }
 };
 
-export const selectFlashcardV2Resume = (queue: Parameters<typeof selectFlashcardV2Queue>[0], now: number,
-    resume: Pick<IFlashcardV2ReviewResume, "cardID" | "deferredCardIDs">) => {
+export const selectFlashcardV2Resume = (queue: Parameters<typeof selectFlashcardV2LearnAhead>[0], now: number,
+    resume: Pick<IFlashcardV2ReviewResume, "cardID" | "deferredCardIDs" | "learningAhead">, reinforcement = false) => {
     const selected = resume.cardID ? queue.findIndex(item => item.card.id === resume.cardID) : -1;
-    if (selected >= 0 && selectFlashcardV2Queue([queue[selected]], now).index >= 0) {
+    if (selected >= 0 && (selectFlashcardV2Queue([queue[selected]], now).index >= 0 ||
+        !reinforcement && resume.learningAhead && canLearnFlashcardV2Ahead(queue[selected], now))) {
         return {index: selected, nextDue: 0};
     }
-    return selectFlashcardV2Queue(queue, now, resume.deferredCardIDs);
+    return reinforcement ? selectFlashcardV2Reinforcement(queue, resume.deferredCardIDs) :
+        selectFlashcardV2Queue(queue, now, resume.deferredCardIDs);
 };

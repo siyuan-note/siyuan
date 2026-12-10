@@ -12,6 +12,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/open-spaced-repetition/go-fsrs/v3"
@@ -227,6 +228,56 @@ func TestLegacyMigrationAvailabilityConflictReplaysWithoutLosingReviews(t *testi
 	}
 	if _, err = os.Stat(snapshot.Path); err != nil {
 		t.Fatalf("original snapshot is missing: %v", err)
+	}
+}
+
+func TestLegacyMigrationReplayRejectsInvalidPreparedRecords(t *testing.T) {
+	ctx := context.Background()
+	legacy, options := legacyMigrationReplayFixture(t)
+	plan, err := PrepareLegacyMigration(ctx, legacy, options)
+	if err != nil {
+		t.Fatal(err)
+	}
+	plan = orphanedLegacyMigrationPlan(t, plan, 0)
+	for _, test := range []struct {
+		name   string
+		change func(*MigrationPreparedPayload)
+		want   string
+	}{
+		{"record digest", func(payload *MigrationPreparedPayload) { payload.RecordDigest = "incorrect" },
+			"legacy migration plan record digest changed"},
+		{"record count", func(payload *MigrationPreparedPayload) { payload.ReviewEventCount++ },
+			"legacy migration prepared event does not match its records"},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			changes := slices.Clone(plan.Changes)
+			last := &changes[len(changes)-1]
+			prepared := *last.Event
+			var payload MigrationPreparedPayload
+			if err := decodeStrictJSON(prepared.Payload, &payload); err != nil {
+				t.Fatal(err)
+			}
+			test.change(&payload)
+			prepared.Payload = mustCanonicalJSON(t, payload)
+			last.Event = &prepared
+
+			// 封存通过分段校验、但迁移摘要与记录不符的旧批次。
+			root := t.TempDir()
+			journal, err := OpenJournal(root, "legacy-writer", nil)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if _, _, err = journal.Append(plan.OperationID, changes); err != nil {
+				t.Fatal(err)
+			}
+			if err = journal.Close(); err != nil {
+				t.Fatal(err)
+			}
+			if _, err = OpenJournal(root, "reader", nil); !errors.Is(err, ErrCorruptSegment) ||
+				!strings.Contains(err.Error(), test.want) {
+				t.Fatalf("expected %q, got %v", test.want, err)
+			}
+		})
 	}
 }
 

@@ -1,16 +1,21 @@
 import {Dialog} from "../dialog";
-import {bindDatePicker} from "../datePicker/binding";
+import {bindDatePicker, isDatePickerOpen} from "../datePicker/binding";
 import {fetchPost} from "../util/fetch";
 import {isMobile} from "../util/functions";
 import {createFlashcardV2Operation, submitFlashcardV2Form, validateFlashcardV2Fields} from "./flashcardV2Form";
 import {flashcardV2DueAfterDays, flashcardV2LocalDateTime} from "./flashcardV2Calendar";
 
 // 单卡、批量和复习中的改期共享日期选择和失败重试行为。
-export const openFlashcardV2Due = (cardIDs: string[], due: number, callback: () => void) => {
+export const openFlashcardV2Due = (cardIDs: string[], due: number, callback: () => void, batchSize = cardIDs.length) => {
     const lang = window.siyuan.languages;
-    const operation = createFlashcardV2Operation();
+    let operation = createFlashcardV2Operation();
+    let submittedDue: number;
+    let completed = 0;
+    let changed = false;
+    const batches = Math.ceil(cardIDs.length / Math.max(batchSize, 1));
     const dialog = new Dialog({
         title: lang.setDueTime,
+        destroyCallback: () => { if (changed) { callback(); } },
         width: isMobile() ? "92vw" : "460px",
         content: `<div class="b3-dialog__content card__v2-form">
 <div class="ft__on-surface">${lang.flashcardDueTip}</div>
@@ -27,20 +32,38 @@ export const openFlashcardV2Due = (cardIDs: string[], due: number, callback: () 
         });
     });
     dialog.element.querySelector('[data-action="cancel"]').addEventListener("click", () => dialog.destroy());
-    dialog.element.querySelector('[data-action="save"]').addEventListener("click", () => {
+    const save = dialog.element.querySelector<HTMLButtonElement>('[data-action="save"]');
+    save.setAttribute("aria-keyshortcuts", "Enter");
+    save.addEventListener("click", () => {
         if (!validateFlashcardV2Fields(dialog.element)) {
             return;
         }
-        const payload = {cardIDs, action: "setDue", due: new Date(input.value).getTime()};
+        const nextDue = new Date(input.value).getTime();
+        if (submittedDue !== nextDue) {
+            submittedDue = nextDue;
+            completed = 0;
+        }
         void submitFlashcardV2Form(dialog.element, async () => {
-            let saved = false;
-            await fetchPost("/api/flashcard/manageCards", {...payload, ...operation(payload)}, () => {
-                saved = true;
-                dialog.destroy();
-                callback();
-            });
-            return saved;
+            while (completed < batches) {
+                const payload = {cardIDs: cardIDs.slice(completed * batchSize, (completed + 1) * batchSize),
+                    action: "setDue", due: nextDue};
+                let saved = false;
+                await fetchPost("/api/flashcard/manageCards", {...payload, ...operation(payload)}, () => { saved = true; });
+                if (!saved) { return false; }
+                changed = true;
+                completed++;
+                operation = createFlashcardV2Operation();
+            }
+            dialog.destroy();
+            return true;
         });
+    });
+    dialog.element.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" || event.repeat || event.isComposing || event.keyCode === 229 ||
+            event.defaultPrevented || isDatePickerOpen(input) || (event.target as HTMLElement).closest("button")) { return; }
+        event.preventDefault();
+        event.stopPropagation();
+        save.click();
     });
     input.focus();
 };

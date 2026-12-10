@@ -1236,6 +1236,7 @@ if (response.code === 0 && response.data) {
 ### 更新块
 
 * `/api/block/updateBlock`
+* 更新内容块时，将该块及其祖先块（包括所属文档）的 `updated` 设为当前时间。目标块在传入内容中携带的 `updated` 会被覆盖。
 * 参数
 
   ```json
@@ -1280,6 +1281,7 @@ if (response.code === 0 && response.data) {
 ### 删除块
 
 * `/api/block/deleteBlock`
+* 删除内容块时，将其仍存在的祖先块（包括所属文档）的 `updated` 设为当前时间。
 * 参数
 
   ```json
@@ -1511,6 +1513,7 @@ if (response.code === 0 && response.data) {
 
     * `id`：块 ID
     * `attrs`：块属性，自定义属性必须以 `custom-` 作为前缀
+    * 为纯文本标题写入非空的 `title` 时，会清除无标题标记；若目标是笔记本文档，还会同步笔记本名称
 * 返回值
 
   ```json
@@ -2206,7 +2209,7 @@ if (response.code === 0 && response.data) {
 
 ## 数据库
 
-数据库（内核中为“属性视图”）以字段（列）和条目（行）的形式存储结构化数据。每个数据库由 `avID` 标识，可通过一个或多个数据库块（`blockID`）嵌入到文档中。一个数据库可包含多个不同布局类型的视图（`viewID`）：`table`（表格）、`list`（列表）、`gallery`（卡片）和 `kanban`（看板）。
+数据库（内核中为“属性视图”）以字段（列）和条目（行）的形式存储结构化数据。每个数据库由 `avID` 标识，可通过一个或多个数据库块（`blockID`）嵌入到文档中。一个数据库可包含多个不同布局类型的视图（`viewID`）：`table`（表格）、`list`（列表）、`gallery`（卡片）、`kanban`（看板）、`calendar`（日历）和 `chart`（图表）。
 
 字段类型（`keyType`）如下：
 
@@ -2235,7 +2238,9 @@ if (response.code === 0 && response.data) {
 
 * `/api/av/renderAttributeView`
 
-发布读者未指定 `blockID` 时，数据库须至少有一个可发现且读者有权访问的数据库块。统计仅使用该读者有权访问的行和关联值。
+临时筛选受请求的嵌套深度和大小限制。超过限制的请求会在渲染前被拒绝。
+
+发布读者未指定 `blockID` 时，数据库须至少有一个可发现且读者有权访问的数据库块。统计仅使用该读者有权访问的行和关联值。读者无权访问目标条目时，定位状态返回 `itemNotFound`。
 
 普通 HTTP 模板解析或求值错误在对应字段中返回，数据库仍可显示；取消、笔记本锁定和执行超限仍终止渲染。
 
@@ -2364,7 +2369,7 @@ if (response.code === 0 && response.data) {
   }
   ```
 
-    * `data.view`: 渲染后的视图实例。结构随 `viewType` 而变：`table` 和 `list` 返回 `columns`/`rows`/`rowCount`，`gallery` 和 `kanban` 返回 `fields`/`cards`/`cardCount`。启用分组时，`groups` 包含各分组的视图实例，每个实例含 `groupKey`/`groupValue`。`view` 还包含 `filters`/`sorts`/`group`/`showIcon`/`showRelationIcon`/`wrapField`/`groupFolded`/`groupHidden`。`showIcon` 控制主键内容图标；`showRelationIcon` 控制关联、汇总内容图标，已保存的布局缺少该设置时沿用 `showIcon`。注意：启用的过滤或分组可能使条目列表为空，即使条目总数大于 0
+    * `data.view`: 渲染后的视图实例。结构随 `viewType` 而变：`table` 和 `list` 返回 `columns`/`rows`/`rowCount`，`gallery` 和 `kanban` 返回 `fields`/`cards`/`cardCount`。`chart` 视图在 `chart` 中返回设置，`rows` 为空数组，`chartPoints` 存放对所有页的筛选结果汇总得到的 `{name, value}`，没有统计结果时可省略。计算平均值时，各分组还返回有效数值的个数 `samples`。启用分组时，`groups` 包含各分组的视图实例，每个实例含 `groupKey`/`groupValue`。`view` 还包含 `filters`/`sorts`/`group`/`showIcon`/`showRelationIcon`/`wrapField`/`groupFolded`/`groupHidden`。`showIcon` 控制主键内容图标；`showRelationIcon` 控制关联、汇总内容图标，已保存的布局缺少该设置时沿用 `showIcon`。注意：启用的过滤或分组可能使条目列表为空，即使条目总数大于 0
     * `data.view.columns[]`: 每列含 `id`/`name`/`type`/`icon`/`wrap`/`hidden`/`desc`/`calc`/`numberFormat`/`template`/`renderTemplate`/`pin`/`width`；`select`/`mSelect` 列还额外包含 `options`。画廊和看板字段在 `data.view.fields[]` 中返回相同的字段元数据
     * `data.view.columns[].renderTemplate`: 普通字段可选的显示模板，仅改变显示内容，字段原有类型的存储值保持不变
     * `data.view.rows[].id`: 表格行的**条目 ID**（`itemID`），也等于该行主键单元格的 `value.blockID`。对于绑定行，绑定块 ID 位于主键单元格的 `value.block.id`；二者是不同概念，不能假设相等
@@ -2530,7 +2535,7 @@ if (response.code === 0 && response.data) {
   }
   ```
 
-    * `data.av`: 完整的 `AttributeView` 定义——字段（`keyValues`）、字段顺序（`keyIDs`，可能为 `null`），以及所有视图的原始布局配置（`table`/`list`/`gallery`/`kanban`）和条目顺序（`itemIds`）。可选的层级配置位于 `subItems`，各视图的显示方式位于 `subItemsDisplay`；分组可包含独立的树形手动顺序 `subItemsItemIds`，不改变平铺成员顺序 `groupItemIds`。兼容字段 `viewID` 动态取第一个可用视图，不会持久化。返回值不含渲染后的行或分页；需要计算后的行数据请使用 [渲染](#渲染)
+    * `data.av`: 完整的 `AttributeView` 定义——字段（`keyValues`）、字段顺序（`keyIDs`，可能为 `null`），以及所有视图的原始布局配置（`table`/`list`/`gallery`/`kanban`/`calendar`/`chart`）和条目顺序（`itemIds`）。可选的层级配置位于 `subItems`，各视图的显示方式位于 `subItemsDisplay`；分组可包含独立的树形手动顺序 `subItemsItemIds`，不改变平铺成员顺序 `groupItemIds`。兼容字段 `viewID` 动态取第一个可用视图，不会持久化。返回值不含渲染后的行或分页；需要计算后的行数据请使用 [渲染](#渲染)
 
     * `data.av.automations` 可选，保存数据库共享的规则（`spec: 1` 至 `10`）。`block` 触发器通过 `blockSource` 指定笔记本/文档范围、块类型、标签和自定义属性，`collect` 动作将符合条件的原块绑定到当前数据库。通过 `setAttrViewAutomations` 保存新增范围时，笔记本与文档分别去重后合计最多 32 项。既有超限范围仍可读取和使用，可保留或删减；超限时新增范围会被拒绝。撤销重做保留原范围。主类型包含全部子类型；格式 3 支持 `h:h1` 至 `h:h6`、`l:u/o/t`、`i:u/o/t` 和 `callout:TYPE`（区分大小写，允许自定义提示类型）。类型为空不限制，多个类型取任一匹配。自动创建的主键值可能包含由内核维护的 `block.collectionRuleID`。自动收集只添加条目，原文变化及规则条件、范围、对象或启用状态变化均保留已有条目和字段，再次匹配仍使用原条目。主动清理按全部启用的收集规则统一检查手动和自动绑定条目，保留匹配或无法判断的条目，执行前复查后仅移出确认不匹配的条目；撤销恢复原条目及全部字段。 `blockSource.tagMatch` 和 `attributeMatch` 缺省为 `and`，格式 3 支持各组独立设置 `or`；组间仍取与关系，空组不限制。 每条规则的可选 `notifyOnSuccess` 缺省或 `null` 为 `true`，实际变更在事务提交成功后合并通知；关闭不影响错误提示。无变化、手动收集、撤销重做及回滚事务不发送成功通知。 格式 4 增加可选的 `blockSource.tagTarget`：缺省或空字符串使用默认选择，优先收集合格列表项而非其首个内容块，`block` 收集标签所在块，`container` 选择最近的符合类型和属性条件的容器并按块 ID 去重；文档需显式选择 `d`。全部标签须在同一个来源块中，无标签条件时此选项不影响筛选。预览与实际收集对象一致，切换保留已有条目及字段。 格式 5 增加可选的 `blockSource.documentDepth`：缺省或 `null` 表示不限，`0` 仅包含每个选中文档本身，`1` 还包含一级子文档，其他非负整数指定最大相对后代深度。该设置统一限制文档范围，不影响笔记本范围，各范围仍取并集。修改深度保留已有条目和字段，不自动补收存量内容。 格式 6 为每条属性条件增加可选的 `nameOperator`：缺省、空字符串或 `equals` 保持完整名称精确匹配，`contains` 按字面子串匹配且无需输入 `custom-` 前缀，`regex` 使用 Go 正则语法匹配包含该前缀的完整名称。仅匹配自定义属性，名称和值区分大小写，且必须由同一条属性同时满足；`exists` 要求至少一个名称匹配，`notExists` 要求没有名称匹配，两者忽略属性值。名称模式最多 256 字节，非法正则拒绝保存。既有格式 1–5 的行为保持不变，旧读取器拒绝格式 6 且不改写数据库。 格式 7 增加可选的 `blockSource.includeSelectedDocuments`：缺省、`null` 或 `true` 包含每个所选文档自身；`false` 排除该文档及其内部所有块，子文档仍按 `documentDepth` 匹配。该设置由所有文档范围共用，不影响笔记本范围或其他重叠文档范围，各范围仍取并集。`false` 与深度 `0` 组合时，对应文档范围为空。修改后保留已有条目和字段，不自动补收或移出。格式 1–6 仍可读取，旧读取器拒绝格式 7 且不改写数据库。 格式 8 增加可选的 `blockSource.referenceID`：匹配正文中指向该块的块引用，文档目标还包含内部内容块，不含子文档；不包含嵌入块、普通链接和数据库富文本字段中的引用。标签约束同一引用来源块，来源按反链父块规则归并后再匹配类型和属性，`tagTarget` 不参与选择。目标必须位于同一加密边界。自动收集本身在移除引用或更改目标后保留已有条目和字段，历史内容需预览后显式补收。编辑器删除正文块引用时，可在确认后同步移出明确不再符合任何启用收集规则的自动收集条目；手动条目、仍符合任一启用规则的条目及无法判断的条目保留，撤销会原子恢复被删引用、原条目及字段值。既有格式 1–7 仍可读取，旧客户端会拒绝格式 8 且不改写数据库。 格式 9 增加显式的 `manual` 触发器，已启用且已保存的规则仅在交互式手动执行时处理符合条件的存储条目；模板支持 `httpGet` 和严格的 `fromJson`，沿用现有 HTTP 权限和执行预算。全部请求与类型转换成功后，结果原子写入普通字段，网络等待期间不持有编辑事务锁。来源或目标数据库变化会拒绝执行，失败保留原值。所有动作读取执行开始时的存储快照，撤销重做复用已保存结果，不发起 HTTP 请求或自动化级联。每次最多进行 1,000 次字段写入和条目新增，不提供定时执行或持久化模板结果缓存。格式 1–8 仍可读取，旧客户端拒绝格式 9 且不改写数据库。 格式 10 增加有界的 `printf`、`urlquery`、`dict`、`toString` 和事件模板中的 `fromJson`/`httpGet`。含 HTTP 的整条规则在编辑提交后，仅对触发条目执行，并将结果单独提交和撤销；失败保留编辑及原结果。发起编辑的有效主窗口继续事务响应中的单次任务，无窗口的 API 写入不执行含 HTTP 的规则。连续编辑合并处理，过期结果丢弃，撤销重做不重新联网。格式化最多 64 个参数，序列化输入和字符串输出最多 64 KiB；`printf` 限制标量参数的宽度和精度，不支持动态宽度或参数索引，`dict` 要求字符串键及完整键值对。既有格式 1–9（含停用的未完成模板）仍可读取，旧客户端拒绝格式 10 且不改写来源。
 
@@ -2805,7 +2810,7 @@ if (response.code === 0 && response.data) {
 
 ### 切换布局
 
-在 `table`（表格）、`list`（列表）、`gallery`（卡片）和 `kanban`（看板）之间切换数据库块所选视图的布局类型。成功时服务端会重新渲染并返回视图（结构与 [渲染](#渲染) 相同）。
+在 `table`（表格）、`list`（列表）、`gallery`（卡片）、`kanban`（看板）、`calendar`（日历）和 `chart`（图表）之间切换数据库块所选视图的布局类型。成功时服务端会重新渲染并返回视图（结构与 [渲染](#渲染) 相同）。
 
 首次切换到 `list` 时，会初始化独立布局，默认仅显示主键字段。之后切换回该布局会保留字段显隐和顺序。隐藏字段的值保持不变，仍可用于过滤和排序；其他布局保留各自的显示设置。
 
@@ -2822,7 +2827,7 @@ if (response.code === 0 && response.data) {
 
     * `avID`: 数据库 ID
     * `blockID`: 拥有该视图的数据库块
-    * `layoutType`: 目标布局——`table`、`list`、`gallery`、`kanban` 之一
+    * `layoutType`: 目标布局——`table`、`list`、`gallery`、`kanban`、`calendar`、`chart` 之一
 * 返回值：与 [渲染](#渲染) 返回结构相同。当切换到 `kanban` 且已配置分组时，`data.view` 包含 `groups[]` 数组；每个分组是视图实例，含 `groupKey`、`groupValue`，以及看板特有字段（`coverFrom`、`cardAspectRatio`、`cardSize`、`fitImage`、`displayFieldName`、`fillColBackgroundColor`、`fields`）
 
 ### 设置分组

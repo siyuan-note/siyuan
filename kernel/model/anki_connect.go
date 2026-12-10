@@ -73,17 +73,17 @@ func AuthorizeAnkiConnect(c *gin.Context, key string) error {
 		key = c.Query("token")
 	}
 	if key != "" {
-		ip := c.ClientIP()
-		if retryAfter := util.AuthThrottleCheck(ip); retryAfter > 0 {
-			util.AuthThrottleFail(ip)
+		throttleKey := apiTokenThrottleKey(c.ClientIP())
+		if retryAfter := util.AuthThrottleCheck(throttleKey); retryAfter > 0 {
+			util.AuthThrottleFail(throttleKey)
 			c.Header("Retry-After", strconv.Itoa(retryAfter))
 			return errors.New("too many authentication attempts")
 		}
 		if confAPISnapshot == nil || confAPISnapshot.Token == "" || !util.AuthCodeEquals(confAPISnapshot.Token, key) {
-			util.AuthThrottleFail(ip)
+			util.AuthThrottleFail(throttleKey)
 			return errors.New("valid api key must be provided")
 		}
-		util.AuthThrottleReset(ip)
+		util.AuthThrottleReset(throttleKey)
 		c.Set(RoleContextKey, RoleAdministrator)
 		return nil
 	}

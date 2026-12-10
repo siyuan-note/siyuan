@@ -258,10 +258,37 @@ const browserCases = async (sources: Record<string, string>, resizeSource: strin
             "previews retain centered block placement");
         preview.remove();
     }
+    root.dataset.readonly = "true";
+    root.contentEditable = "false";
+    const readOnlyDiagram = await create();
+    readOnlyDiagram.querySelector(".protyle-icons").innerHTML = '<span hidden><svg><use href="#iconMore"/></svg></span>';
+    const diagram = {} as typeof import("../preview/diagram");
+    let previewURL: string;
+    let closePreview: () => void;
+    new Function("exports", "require", sources.diagram)(diagram, () => ({
+        Constants: {PROTYLE_CDN: ""}, addScript: async () => {},
+        previewImages: (_urls: string[], url: string, onHidden: () => void) => {
+            previewURL = url;
+            closePreview = onHidden;
+        },
+    }));
+    await diagram.previewDiagram(readOnlyDiagram);
+    try {
+        check.ok(previewURL);
+        const preview = new Image();
+        preview.src = previewURL;
+        await preview.decode();
+        const svg = readOnlyDiagram.querySelector<SVGSVGElement>('[contenteditable="false"] > svg');
+        check.ok(preview.naturalWidth >= Math.floor(svg.viewBox.baseVal.width),
+            "the image viewer receives the diagram SVG from a read-only document");
+        check.ok(preview.naturalHeight >= Math.floor(svg.viewBox.baseVal.height));
+    } finally {
+        closePreview?.();
+    }
     return "Mermaid resize cases passed";
 };
 
-test("Mermaid automatic widths and width handles support alignment, visibility, replay, zoom and touch", {
+test("Mermaid resize handles and diagram previews work in editable and read-only documents", {
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 60000,
 }, async () => {
@@ -282,6 +309,7 @@ test("Mermaid automatic widths and width handles support alignment, visibility, 
         .outputText + "\nreturn resize.call(this);";
     const sources = {
         renderer: compile("src/protyle/render/mermaidRender.ts"), image: compile("src/protyle/render/imageResize.ts"),
+        diagram: compile("src/protyle/preview/diagram.ts"),
         closest: compile("src/protyle/util/hasClosest.ts"),
         lute: readFileSync("stage/protyle/js/lute/lute.min.js", "utf8"),
         mermaid: readFileSync("stage/protyle/js/mermaid/mermaid.min.js", "utf8"),

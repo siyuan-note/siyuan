@@ -388,7 +388,7 @@ func createProtocolImageCompatibleStream(
 	}
 	stream, firstResponse, cancel, err = createProtocolStreamWithRetry(
 		ctx, client, protocol, req, input, maxRetries, requestTimeout, streamIdleTimeout, retryDelay, ch)
-	if err == nil || downgraded || !containsImageInput(requestMessages) || !isImageInputUnsupportedError(err) {
+	if err == nil || client.IsManaged() || downgraded || !containsImageInput(requestMessages) || !isImageInputUnsupportedError(err) {
 		return
 	}
 	unsupportedDetected = true

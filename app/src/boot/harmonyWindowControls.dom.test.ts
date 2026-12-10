@@ -13,7 +13,8 @@ const browserCases = async (source: string, topBarSource: string, css: string, t
     const exports: typeof import("./harmonyWindowControls") = {} as typeof import("./harmonyWindowControls");
     new Function("exports", source)(exports);
     const topBar: Pick<typeof import("../layout/util"), "resizeTopBar"> = {} as Pick<typeof import("../layout/util"), "resizeTopBar">;
-    new Function("exports", "Constants", topBarSource)(topBar, {MENU_BAR_MAIN_MENU: "barMain"});
+    new Function("exports", "Constants", "fitAndroidTabletToolbar", topBarSource)(
+        topBar, {MENU_BAR_MAIN_MENU: "barMain"}, () => false);
     const style = document.createElement("style");
     style.textContent = theme + css;
     document.head.append(style);

@@ -316,11 +316,11 @@ export const mainMenu = async (app: App, rect: DOMRect, openOnly = false, target
                             label: window.siyuan.languages.riffCard,
                             type: "submenu",
                             icon: "iconRiffCard",
-                            submenu: flashcardMenuActions.map(action => ({
+                            submenu: flashcardMenuActions.filter(action => !action.mobileOnly && !action.hidden?.()).map(action => ({
                                 id: action.id,
                                 icon: action.icon,
                                 label: window.siyuan.languages[action.label],
-                                accelerator: action.id === "spaceRepetition" ? window.siyuan.config.keymap.general.riffCard.custom : undefined,
+                                accelerator: action.keymap ? window.siyuan.config.keymap.general[action.keymap]?.custom : undefined,
                                 click: () => action.run(app),
                             })),
                         }).element);

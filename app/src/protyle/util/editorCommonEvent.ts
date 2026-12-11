@@ -2166,12 +2166,14 @@ export const dropEvent = (protyle: IProtyle, editorElement: HTMLElement) => {
                     const blockElement = hasClosestBlock(targetElement);
                     if (blockElement) {
                         const bodyElement = hasClosestByClassName(targetElement, "av__body");
-                        let previousID = "";
-                        if (targetElement.classList.contains("dragover__bottom") || targetElement.classList.contains("dragover__right")) {
-                            previousID = targetElement.getAttribute("data-id") || "";
-                        } else if (targetElement.classList.contains("dragover__top") || targetElement.classList.contains("dragover__left")) {
-                            previousID = getAVPreviousItemID(bodyElement, targetElement.getAttribute("data-id"));
-                        }
+                        const position = getBlockDragInsertPosition(targetElement);
+                        const targetID = targetElement.getAttribute("data-id") || "";
+                        const parentID = blockElement.hasAttribute("data-sub-items-nested") ?
+                            targetElement.getAttribute("data-parent-id") ?? undefined : undefined;
+                        const nextID = parentID !== undefined && position === "before" &&
+                            !getAVData(blockElement)?.view.sorts?.length ? targetID : undefined;
+                        const previousID = position === "after" ? targetID :
+                            position === "before" ? getAVPreviousItemID(bodyElement, targetID) : "";
                         const avID = blockElement.getAttribute("data-av-id");
                         const newUpdated = dayjs().format("YYYYMMDDHHmmss");
                         const srcs: IOperationSrcs[] = [];
@@ -2186,7 +2188,9 @@ export const dropEvent = (protyle: IProtyle, editorElement: HTMLElement) => {
                         transaction(protyle, [{
                             action: "insertAttrViewBlock",
                             avID,
+                            parentID,
                             previousID,
+                            nextID,
                             srcs,
                             blockID: blockElement.dataset.nodeId,
                             groupID,
@@ -2205,13 +2209,15 @@ export const dropEvent = (protyle: IProtyle, editorElement: HTMLElement) => {
                             id: blockElement.dataset.nodeId,
                             data: blockElement.getAttribute("updated")
                         }]);
-                        insertAttrViewBlockAnimation({
-                            protyle,
-                            blockElement,
-                            srcIDs: ids,
-                            previousId: previousID,
-                            groupID
-                        });
+                        if (parentID === undefined) {
+                            insertAttrViewBlockAnimation({
+                                protyle,
+                                blockElement,
+                                srcIDs: ids,
+                                previousId: previousID,
+                                groupID
+                            });
+                        }
                         blockElement.setAttribute("updated", newUpdated);
                     }
                 } else {

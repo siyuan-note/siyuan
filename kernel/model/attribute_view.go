@@ -6388,12 +6388,12 @@ func (tx *Transaction) doInsertAttrViewBlock(operation *Operation) (ret *TxErr) 
 		}
 		return
 	}
-	if operation.ParentID != "" {
+	if operation.ParentID != "" || operation.NextID != "" {
 		parentView, err := avParseView(operation.AvID, operation.BlockID)
 		if err != nil {
 			return &TxErr{code: TxErrHandleAttributeView, id: operation.AvID, msg: err.Error()}
 		}
-		if !parentView.HasSubItems() || parentView.GetBlockValue(operation.ParentID) == nil {
+		if operation.ParentID != "" && (!parentView.HasSubItems() || parentView.GetBlockValue(operation.ParentID) == nil) {
 			return &TxErr{code: TxErrHandleAttributeView, id: operation.AvID, msg: "database parent entry does not exist"}
 		}
 		if _, err = tx.readAttributeViewForMutation(operation.AvID, operation.BlockID, av.GetAVBoxID(operation.AvID)); err != nil {
@@ -6401,33 +6401,16 @@ func (tx *Transaction) doInsertAttrViewBlock(operation *Operation) (ret *TxErr) 
 		}
 	}
 	result, err := addAttributeViewBlocks(tx, operation.Srcs, operation.AvID, operation.BlockID, operation.ViewID,
-		operation.GroupID, operation.PreviousID, operation.IgnoreDefaultFill, operation.attributeViewAutomation, operation.attributeViewCollectionRuleID)
+		operation.GroupID, operation.PreviousID, operation.IgnoreDefaultFill, operation.attributeViewAutomation, operation, operation.attributeViewCollectionRuleID)
 	if err != nil {
 		return &TxErr{code: TxErrHandleAttributeView, id: operation.AvID, msg: err.Error()}
-	}
-	if operation.ParentID != "" && len(result.InsertedItemIDs) > 0 {
-		current, parseErr := avParseView(operation.AvID, operation.BlockID)
-		if parseErr != nil {
-			return &TxErr{code: TxErrHandleAttributeView, id: operation.AvID, msg: parseErr.Error()}
-		}
-		parents := map[string]string{}
-		for _, id := range result.InsertedItemIDs {
-			parents[id] = operation.ParentID
-		}
-		if err = current.SetSubItemsParents(parents); err == nil {
-			regenAttrViewGroups(current)
-			err = avSaveView(current, operation.BlockID)
-		}
-		if err != nil {
-			return &TxErr{code: TxErrHandleAttributeView, id: operation.AvID, msg: err.Error()}
-		}
 	}
 	operation.RetData = result
 	return
 }
 
 func AddAttributeViewBlock(tx *Transaction, srcs []map[string]any, avID, dbBlockID, viewID, groupID, previousItemID string, ignoreDefaultFill bool) (err error) {
-	_, err = addAttributeViewBlocks(tx, srcs, avID, dbBlockID, viewID, groupID, previousItemID, ignoreDefaultFill, false)
+	_, err = addAttributeViewBlocks(tx, srcs, avID, dbBlockID, viewID, groupID, previousItemID, ignoreDefaultFill, false, nil)
 	return
 }
 
@@ -6437,18 +6420,25 @@ type insertAttrViewBlockResult struct {
 }
 
 func addAttributeViewBlocks(tx *Transaction, srcs []map[string]any, avID, dbBlockID, viewID, groupID, previousItemID string,
-	ignoreDefaultFill, databaseScope bool, collectionRuleIDs ...string) (result *insertAttrViewBlockResult, err error) {
+	ignoreDefaultFill, databaseScope bool, placement *Operation, collectionRuleIDs ...string) (result *insertAttrViewBlockResult, err error) {
 	result = &insertAttrViewBlockResult{}
 	if 0 == len(srcs) {
 		return
 	}
-	slices.Reverse(srcs) // https://github.com/siyuan-note/siyuan/issues/11286
+	// 批量添加按逆序写入同一锚点，保留原始来源顺序供事务重做。
+	srcs = slices.Clone(srcs)
+	slices.Reverse(srcs)
 	attrView, err := tx.parseAttributeViewForOperation(avID, dbBlockID)
 	if err != nil {
 		return
 	}
 	if err = tx.rememberAutomationView(attrView, dbBlockID); err != nil {
 		return
+	}
+	if placement != nil && placement.NextID != "" {
+		if err = validateAttributeViewInsertNextSibling(attrView, placement); err != nil {
+			return
+		}
 	}
 
 	// 整批校验完成后再写入，避免后续条目越界时已修改前面的绑定。
@@ -6517,7 +6507,21 @@ func addAttributeViewBlocks(tx *Transaction, srcs []map[string]any, avID, dbBloc
 			return
 		}
 	}
+	if placement != nil && placement.ParentID != "" && len(result.InsertedItemIDs) > 0 {
+		parents := map[string]string{}
+		for _, id := range result.InsertedItemIDs {
+			parents[id] = placement.ParentID
+		}
+		if err = attrView.SetSubItemsParents(parents); err != nil {
+			return
+		}
+	}
 	regenAttrViewGroups(attrView)
+	if placement != nil && len(result.InsertedItemIDs) > 0 {
+		if err = orderInsertedAttributeViewSubItems(attrView, placement, result.InsertedItemIDs); err != nil {
+			return
+		}
+	}
 	err = av.SaveAttributeView(attrView)
 	return
 }

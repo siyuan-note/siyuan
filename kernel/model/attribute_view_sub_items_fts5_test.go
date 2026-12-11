@@ -819,3 +819,67 @@ func TestSubItemsRootPromotionAndSiblingAnchors(t *testing.T) {
 		t.Fatal("automatic sorting rewrote manual order")
 	}
 }
+
+func TestInsertBoundDocumentsAtNestedSibling(t *testing.T) {
+	for _, scenario := range []string{"before root", "before child", "after child"} {
+		t.Run(scenario, func(t *testing.T) {
+			fixture, source, _, _ := setupSubItemsTest(t, false)
+			view := source.Views[0]
+			parent, root, first, second := view.ItemIDs[0], view.ItemIDs[1], view.ItemIDs[2], view.ItemIDs[3]
+			if err := source.SetSubItemsParents(map[string]string{root: "", first: parent, second: parent}); err != nil {
+				t.Fatal(err)
+			}
+			original := []string{first, second, parent, root}
+			view.ItemIDs = slices.Clone(original)
+			view.SubItemsDisplay = "nested"
+			if err := av.SaveAttributeView(source); err != nil {
+				t.Fatal(err)
+			}
+
+			a, b := ast.NewNodeID(), ast.NewNodeID()
+			op := &Operation{Action: "insertAttrViewBlock", AvID: source.ID, BlockID: fixture.sourceID, ViewID: view.ID,
+				Srcs: []map[string]any{
+					{"id": fixture.sourceID, "itemID": a, "isDetached": false},
+					{"id": fixture.targetID, "itemID": b, "isDetached": false},
+				}}
+			var expected []string
+			switch scenario {
+			case "before root":
+				op.PreviousID, op.NextID = second, root
+				expected = []string{first, second, parent, a, b, root}
+			case "before child":
+				op.ParentID, op.PreviousID, op.NextID = parent, first, second
+				expected = []string{first, a, b, second, parent, root}
+			case "after child":
+				op.ParentID, op.PreviousID = parent, first
+				expected = []string{first, a, b, second, parent, root}
+			}
+			tx := &Transaction{fromAPI: true, DoOperations: []*Operation{op}, UndoOperations: []*Operation{
+				{Action: "removeAttrViewBlock", AvID: source.ID, BlockID: fixture.sourceID, SrcIDs: []string{a, b}},
+			}}
+			if err := PerformTxSync(tx); err != nil {
+				t.Fatal(err)
+			}
+			assertPlacement := func() {
+				t.Helper()
+				got := readAttributeViewItemsTest(t, source.ID).GetView(view.ID).ItemIDs
+				if !slices.Equal(got, expected) {
+					t.Fatalf("item order: got %v, want %v", got, expected)
+				}
+				assertSubItemsParent(t, source.ID, a, op.ParentID)
+				assertSubItemsParent(t, source.ID, b, op.ParentID)
+			}
+			assertPlacement()
+			if err := PerformTxSync(&Transaction{isReplay: true, DoOperations: cloneOperations(tx.UndoOperations)}); err != nil {
+				t.Fatal(err)
+			}
+			if got := readAttributeViewItemsTest(t, source.ID).GetView(view.ID).ItemIDs; !slices.Equal(got, original) {
+				t.Fatalf("undo order: got %v, want %v", got, original)
+			}
+			if err := PerformTxSync(&Transaction{isReplay: true, DoOperations: cloneOperations(tx.DoOperations)}); err != nil {
+				t.Fatal(err)
+			}
+			assertPlacement()
+		})
+	}
+}

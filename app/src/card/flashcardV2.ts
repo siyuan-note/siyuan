@@ -482,16 +482,20 @@ export const ensureFlashcardV2 = (callback: () => void, readiness?: IFlashcardV2
         .finally(() => { if (!statusReceived) readiness?.cancelled(); });
 };
 
-const renderReviewSet = (revision: IFlashcardEntityRevision<IReviewSet>, summary?: IFlashcardReviewSetSummary) => {
-    const summaryHTML = summary ? `<span class="b3-list-item__meta">${window.siyuan.languages.riffCard} ${summary.cards}</span>
-<span class="b3-list-item__meta">${window.siyuan.languages.flashcardDueCard} ${summary.due}</span>` : "";
+const renderReviewSet = (revision: IFlashcardEntityRevision<IReviewSet>, summary?: IFlashcardReviewSetSummary | null) => {
+    const lang = window.siyuan.languages;
+    const summaryHTML = summary ? `<span class="b3-list-item__meta">${lang.riffCard} ${summary.cards}</span>
+<span class="b3-list-item__meta">${lang.flashcardDueCard} ${summary.due}</span>` : "";
+    const reviewAction = summary === null ?
+        `<button type="button" data-type="reviewSetConflict" class="b3-button b3-button--text" title="${escapeAttr(lang.flashcardConflictTip)}" aria-description="${escapeAttr(lang.flashcardConflictTip)}">${escapeHtml(lang.conflict)}</button>` :
+        `<button type="button" data-type="review" class="b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${lang.continueReview1}"><svg><use xlink:href="#iconPlayOutline"></use></svg></button>`;
     return `<li class="b3-list-item b3-list-item--narrow card__v2-review-set" data-id="${escapeAttr(revision.entityID)}" data-revision="${escapeAttr(revision.revisionID)}" data-review-mode="${escapeAttr(revision.payload.defaultReviewMode || "normal")}">
 <svg class="b3-list-item__graphic"><use xlink:href="#iconRiffCard"></use></svg>
 <button type="button" data-type="cards" class="b3-list-item__text">${escapeHtml(getFlashcardDeckDisplayName(revision.payload))}</button>
 <span class="b3-list-item__meta">${revision.payload.defaultReviewMode === "reinforcement" ? window.siyuan.languages.flashcardReviewReinforcement : window.siyuan.languages.flashcardReviewNormal}</span>
 ${revision.payload.queryAST ? `<span class="b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.filter}"><svg><use xlink:href="#iconFilter"></use></svg></span>` : ""}
 ${summaryHTML}
-<button type="button" data-type="review" class="b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.continueReview1}"><svg><use xlink:href="#iconPlayOutline"></use></svg></button>
+${reviewAction}
 <button type="button" data-type="statistics" class="b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.flashcardStatistics}"><svg><use xlink:href="#iconChartColumnIncreasing"></use></svg></button>
 <button type="button" data-type="edit" class="b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.edit}"><svg><use xlink:href="#iconEdit"></use></svg></button>
 <button type="button" data-type="delete" class="b3-list-item__action b3-list-item__action--warning b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.delete}"><svg><use xlink:href="#iconTrashcan"></use></svg></button>
@@ -505,7 +509,9 @@ const loadFlashcardV2ReviewSetSummaries = (reviewSetIDs: string[],
         return;
     }
     fetchPost("/api/flashcard/summarizeReviewSets", {reviewSetIDs, now: Date.now()}, (response) => {
-        callback(response.data.summaries as Record<string, IFlashcardReviewSetSummary>);
+        if (response.data.summaries) {
+            callback(response.data.summaries);
+        }
     });
 };
 
@@ -2318,8 +2324,8 @@ ${flashcardTagFilterFields(options.tags, filters)}
 const flashcardV2ManagementPageSize = 60;
 const flashcardV2ManagementBatchSize = 200;
 
-const openFlashcardV2Conflicts = (callback: () => void) => {
-    fetchPost("/api/flashcard/listConflicts", {limit: 1000}, (response) => {
+const openFlashcardV2Conflicts = (callback: () => void, reviewSetID?: string) =>
+    fetchPost("/api/flashcard/listConflicts", reviewSetID ? {limit: 1, reviewSetID} : {limit: 1000}, (response) => {
         const conflicts = response.data as IFlashcardEntityConflict[];
         const progress = new FlashcardV2ConflictProgress();
         const operations = conflicts.map(() => createFlashcardV2Operation());
@@ -2337,7 +2343,7 @@ const openFlashcardV2Conflicts = (callback: () => void) => {
             width: isMobile() ? "96vw" : "760px",
             height: "70vh",
             beforeClose: () => dialog.element.getAttribute("aria-busy") !== "true",
-            destroyCallback: () => { if (changed) { callback(); } },
+            destroyCallback: () => { if (changed || (reviewSetID && conflicts.length === 0)) { callback(); } },
             content: `<div class="b3-dialog__content card__v2-conflicts">
 ${conflicts.length === 0 ? `<div class="card__empty">${window.siyuan.languages.emptyContent}</div>` : conflicts.map((conflict, conflictIndex) => `<div class="card__v2-conflict" data-conflict-index="${conflictIndex}">
 <div class="card__v2-section-title">${escapeHtml(entityLabels[conflict.entityType] || conflict.entityType)}</div>
@@ -2389,7 +2395,6 @@ ${summary.map(field => `<div class="fn__flex"><span class="ft__secondary">${esca
             });
         });
     });
-};
 
 interface IFlashcardManagementDialog {
     filterKey?: string;
@@ -4728,7 +4733,7 @@ const showFlashcardV2ReviewSets = (app: App, owner?: {
             if (owner && !owner.canOpen()) { return; }
             const revisions: IFlashcardEntityRevision<IReviewSet>[] =
                 response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardReviewSet));
-            const summaries: Record<string, IFlashcardReviewSetSummary> = {};
+            const summaries = new Map<string, IFlashcardReviewSetSummary | null>();
             let changed = false;
             let selectedID: string;
             const dialog = new Dialog({
@@ -4752,18 +4757,22 @@ const showFlashcardV2ReviewSets = (app: App, owner?: {
                 if (item) {
                     const active = document.activeElement as HTMLElement;
                     const action = item.contains(active) ? active.dataset.type : undefined;
-                    item.outerHTML = renderReviewSet(revision, summaries[revision.entityID]);
+                    item.outerHTML = renderReviewSet(revision, summaries.get(revision.entityID));
                     if (action) {
-                        [...dialog.element.querySelectorAll<HTMLElement>(".b3-list-item")]
-                            .find((element) => element.dataset.id === revision.entityID)
-                            ?.querySelector<HTMLElement>(`[data-type="${action}"]`)?.focus();
+                        const replacement = [...dialog.element.querySelectorAll<HTMLElement>(".b3-list-item")]
+                            .find((element) => element.dataset.id === revision.entityID);
+                        (replacement?.querySelector<HTMLElement>(`[data-type="${action}"]`) ??
+                            replacement?.querySelector<HTMLElement>('[data-type="cards"]'))?.focus();
                     }
                 }
             };
-            const refreshReviewSetSummary = (revision: IFlashcardEntityRevision<IReviewSet>) => {
-                loadFlashcardV2ReviewSetSummaries([revision.entityID], (loaded) => {
-                    Object.assign(summaries, loaded);
-                    refreshReviewSet(revision);
+            const refreshReviewSetSummaries = (requested: typeof revisions) => {
+                loadFlashcardV2ReviewSetSummaries(requested.map(revision => revision.entityID), (loaded) => {
+                    requested.forEach(revision => {
+                        if (!revisions.includes(revision) || !dialog.element.isConnected) { return; }
+                        summaries.set(revision.entityID, Object.hasOwn(loaded, revision.entityID) ? loaded[revision.entityID] : null);
+                        refreshReviewSet(revision);
+                    });
                 });
             };
             dialog.element.addEventListener("click", (event) => {
@@ -4784,19 +4793,42 @@ const showFlashcardV2ReviewSets = (app: App, owner?: {
                             dialog.element.querySelector(".b3-list").insertAdjacentHTML("afterbegin",
                                 renderReviewSet(saved));
                             input.value = "";
-                            refreshReviewSetSummary(saved);
+                            refreshReviewSetSummaries([saved]);
                         }, initialName);
                         return;
                     }
                     const item = target.closest(".b3-list-item") as HTMLElement;
+                    if (type === "reviewSetConflict" && item) {
+                        const button = target as HTMLButtonElement;
+                        const reviewSetID = item.dataset.id;
+                        button.disabled = true;
+                        void openFlashcardV2Conflicts(() => {
+                            if (!dialog.element.isConnected) { return; }
+                            void fetchPost("/api/flashcard/getEntity", {entityType: "reviewSet", entityID: reviewSetID}, (latest) => {
+                                const index = revisions.findIndex(revision => revision.entityID === reviewSetID);
+                                if (index < 0 || !dialog.element.isConnected) { return; }
+                                changed = true;
+                                if (!latest.data.found || latest.data.revision.deleted) {
+                                    revisions.splice(index, 1);
+                                    summaries.delete(reviewSetID);
+                                    item.remove();
+                                    return;
+                                }
+                                const revision = readFlashcardV2Revision(latest.data.revision, isFlashcardReviewSet);
+                                revisions[index] = revision;
+                                refreshReviewSetSummaries([revision]);
+                            });
+                        }, reviewSetID).finally(() => { button.disabled = false; });
+                        return;
+                    }
                     if (type === "edit" && item) {
                         const index = revisions.findIndex((entry) => entry.entityID === item.dataset.id);
                         if (index >= 0) {
                             openFlashcardV2ReviewSetEditor(revisions[index], (saved) => {
                                 changed = true;
                                 revisions[index] = saved;
-                                item.outerHTML = renderReviewSet(saved, summaries[saved.entityID]);
-                                refreshReviewSetSummary(saved);
+                                refreshReviewSet(saved);
+                                refreshReviewSetSummaries([saved]);
                             });
                         }
                         return;
@@ -4852,10 +4884,7 @@ const showFlashcardV2ReviewSets = (app: App, owner?: {
                     target = target.parentElement;
                 }
             });
-            loadFlashcardV2ReviewSetSummaries(revisions.map((revision) => revision.entityID), (loaded) => {
-                Object.assign(summaries, loaded);
-                revisions.forEach(refreshReviewSet);
-            });
+            refreshReviewSetSummaries([...revisions]);
         });
 
 export const openFlashcardV2ReviewSets = (app: App) => {

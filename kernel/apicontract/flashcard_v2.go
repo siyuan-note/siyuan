@@ -1080,7 +1080,8 @@ type FlashcardV2GetFlashcardStudyPolicyRequest struct {
 }
 
 type FlashcardV2ListFlashcardConflictsRequest struct {
-	Limit int `json:"limit" api:"optional,nullable"`
+	Limit       int    `json:"limit" api:"optional,nullable"`
+	ReviewSetID string `json:"reviewSetID" api:"optional,nullable"`
 }
 
 type FlashcardV2ListFlashcardEntitiesRequest struct {

@@ -2493,7 +2493,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 标题右侧的设置按钮即可管理卡包。"
+					"Data": " 标题右侧的设置按钮即可管理卡包。卡包出现冲突时，点击该卡包旁的"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "冲突"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，选择要保留的版本。"
 				}
 			]
 		},

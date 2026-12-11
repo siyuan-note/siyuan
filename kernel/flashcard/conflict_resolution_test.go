@@ -49,9 +49,12 @@ func TestEntityConflictCanBeListedAndResolvedBySelectedBranch(t *testing.T) {
 		[]Change{{Kind: RecordEntityRevision, Revision: &second}}); err != nil {
 		t.Fatal(err)
 	}
-	groups, err := store.Projection().ListEntityConflicts(ctx, 10)
+	groups, err := store.Projection().ListEntityConflicts(ctx, 10, "")
 	if err != nil || len(groups) != 1 || len(groups[0].Revisions) != 2 {
 		t.Fatalf("unexpected conflict groups: groups=%+v err=%v", groups, err)
+	}
+	if groups, err = store.Projection().ListEntityConflicts(ctx, 1, sourceID); err != nil || len(groups) != 0 {
+		t.Fatalf("review set filter returned a card source: groups=%+v err=%v", groups, err)
 	}
 	request := ConflictResolutionRequest{OperationID: "conflict-resolution-merge", EntityType: EntityCardSource,
 		EntityID: sourceID, SelectedRevision: first.RevisionID, ResolvedAt: 300}

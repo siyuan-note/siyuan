@@ -35875,6 +35875,16 @@
               "type": "null"
             }
           ]
+        },
+        "reviewSetID": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "additionalProperties": false

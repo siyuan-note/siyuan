@@ -33,15 +33,20 @@ type ConflictResolutionRequest struct {
 	ValidateSelected func(EntityRevision) error `json:"-"`
 }
 
-// ListEntityConflicts 返回尚未被合并修订覆盖的版本化实体冲突。
-func (projection *Projection) ListEntityConflicts(ctx context.Context, limit int) ([]EntityConflictGroup, error) {
+// ListEntityConflicts 返回未解决的实体冲突，可限定到指定复习集。
+func (projection *Projection) ListEntityConflicts(ctx context.Context, limit int, reviewSetID string) ([]EntityConflictGroup, error) {
 	if limit <= 0 || limit > 1000 {
 		return nil, errors.New("flashcard conflict limit is invalid")
 	}
-	rows, err := projection.db.QueryContext(ctx, `SELECT entity_type, entity_id, selected_revision_id,
-		MAX(detected_at) FROM entity_conflicts WHERE resolved = 0
-		GROUP BY entity_type, entity_id, selected_revision_id ORDER BY MAX(detected_at), entity_type, entity_id LIMIT ?`,
-		limit)
+	query := `SELECT entity_type, entity_id, selected_revision_id,
+		MAX(detected_at) FROM entity_conflicts WHERE resolved = 0`
+	var args []any
+	if reviewSetID != "" {
+		query += " AND entity_type = ? AND entity_id = ?"
+		args = append(args, EntityReviewSet, reviewSetID)
+	}
+	query += " GROUP BY entity_type, entity_id, selected_revision_id ORDER BY MAX(detected_at), entity_type, entity_id LIMIT ?"
+	rows, err := projection.db.QueryContext(ctx, query, append(args, limit)...)
 	if err != nil {
 		return nil, fmt.Errorf("query flashcard entity conflicts: %w", err)
 	}

@@ -1624,7 +1624,7 @@ export type FlashcardV2LegacyMigrationReport = { "ArchivedCards": number; "Compl
 
 export type FlashcardV2LegacyMigrationStatus = { "activated"?: FlashcardV2Event; "diverged"?: FlashcardV2Event; "migrationID"?: string; "prepared"?: FlashcardV2Event; "state": string; };
 
-export type FlashcardV2ListFlashcardConflictsRequestInput = { "limit"?: number | null; };
+export type FlashcardV2ListFlashcardConflictsRequestInput = { "limit"?: number | null; "reviewSetID"?: string | null; };
 
 export type FlashcardV2ListFlashcardEntitiesRequestInput = { "entityType"?: string | null; "options"?: FlashcardV2EntityListOptionsInput | null; };
 
@@ -7130,7 +7130,8 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin"];
     };
     /**
-     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     * 返回未解决的闪卡实体冲突。limit 取 1 到 1000；reviewSetID 非空时只查询该复习集。
+     * 省略 reviewSetID、传 null 或空字符串时列出所有类型的冲突；失败返回 code=-1 和空 data。
      */
     "/api/flashcard/listConflicts": {
         request: FlashcardV2ListFlashcardConflictsRequestInput;
@@ -7364,7 +7365,8 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin","writable"];
     };
     /**
-     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     * 批量返回复习集的卡片数和到期数。成功响应的 summaries 省略有未解决冲突的复习集。
+     * 请求最多包含 1000 个不同的复习集，now 为正数的毫秒时间戳；复习集不存在或查询失败时返回 code=-1 和空 data。
      */
     "/api/flashcard/summarizeReviewSets": {
         request: FlashcardV2SummarizeFlashcardReviewSetsRequestInput;

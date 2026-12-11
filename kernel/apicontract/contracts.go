@@ -2261,7 +2261,8 @@ var ImportAnkiFlashcardPackage = define[FlashcardV2AnkiUploadRequest, FlashcardV
 // InspectInvalidFlashcardSources 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
 var InspectInvalidFlashcardSources = define[EmptyRequest, FlashcardV2InvalidSourcesReport]("inspectInvalidFlashcardSources", "/api/flashcard/inspectInvalidSources", AuthenticatedAccess|AdminAccess, NoBody, ResponseOptions{}, "POST")
 
-// ListFlashcardConflicts 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+// ListFlashcardConflicts 返回未解决的闪卡实体冲突。limit 取 1 到 1000；reviewSetID 非空时只查询该复习集。
+// 省略 reviewSetID、传 null 或空字符串时列出所有类型的冲突；失败返回 code=-1 和空 data。
 var ListFlashcardConflicts = define[FlashcardV2ListFlashcardConflictsRequest, []FlashcardV2EntityConflictGroup]("listFlashcardConflicts", "/api/flashcard/listConflicts", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // ListFlashcardEntities 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
@@ -2326,7 +2327,8 @@ var SetFlashcardTagAssignments = define[FlashcardV2SetTagAssignmentsRequest, Fla
 // 省略独立总上限时沿用新旧卡限额。使用独立总上限时，session.reinforcementTotal 报告截断前卡片数。
 var StartFlashcardSession = define[FlashcardV2StudyQueueRequest, FlashcardV2StudyQueueResult]("startFlashcardSession", "/api/flashcard/startSession", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 
-// SummarizeFlashcardReviewSets 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+// SummarizeFlashcardReviewSets 批量返回复习集的卡片数和到期数。成功响应的 summaries 省略有未解决冲突的复习集。
+// 请求最多包含 1000 个不同的复习集，now 为正数的毫秒时间戳；复习集不存在或查询失败时返回 code=-1 和空 data。
 var SummarizeFlashcardReviewSets = define[FlashcardV2SummarizeFlashcardReviewSetsRequest, FlashcardV2SummariesData]("summarizeFlashcardReviewSets", "/api/flashcard/summarizeReviewSets", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // UndoFlashcardReview 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。

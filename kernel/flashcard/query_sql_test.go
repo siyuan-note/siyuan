@@ -7,6 +7,7 @@ package flashcard
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"slices"
 	"sort"
 	"testing"
@@ -430,6 +431,61 @@ func TestReviewSetSummariesCountMembersAndCurrentlyDueCards(t *testing.T) {
 	if _, err = store.Projection().ReviewSetSummaries(ctx,
 		[]string{"review-set-query", "review-set-query"}, now); err == nil {
 		t.Fatal("expected duplicate review set summary request to fail")
+	}
+}
+
+func TestReviewSetSummariesSkipConflictedSetsUntilResolved(t *testing.T) {
+	ctx := t.Context()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	const now = int64(1786431600000)
+	setupQueryFixtures(t, ctx, store, now)
+	projection := store.Projection()
+	healthyID := "review-set-query"
+	set := ReviewSet{ID: "conflicted-set", Name: "Original", DefaultReviewMode: "normal", ReviewLimit: 20,
+		QueryAST: mustRawJSON(t, QueryAST{Version: QueryVersion, Root: QueryExpression{Operator: QueryMatchAll}})}
+	apply := func(op string, parents []string, at int64) EntityRevision {
+		t.Helper()
+		revision, err := NewOperationEntityRevision(op, EntityReviewSet, set.ID, parents, at, false, set)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err = store.Apply(ctx, op, []Change{{Kind: RecordEntityRevision, Revision: &revision}}); err != nil {
+			t.Fatal(err)
+		}
+		return revision
+	}
+	root := apply("add-review-set", nil, now)
+	set.Name = "First branch"
+	first := apply("first-review-set-branch", []string{root.RevisionID}, now+1)
+	set.Name = "Second branch"
+	apply("second-review-set-branch", []string{root.RevisionID}, now+2)
+	ids := []string{set.ID, healthyID}
+	summaries, err := projection.ReviewSetSummaries(ctx, ids, now)
+	if err != nil || len(summaries) != 1 || summaries[healthyID].Cards != 2 {
+		t.Fatalf("expected the healthy set summary: summaries=%+v err=%v", summaries, err)
+	}
+	if summaries, err = projection.ReviewSetSummaries(ctx, ids[:1], now); err != nil || summaries == nil || len(summaries) != 0 {
+		t.Fatalf("expected an empty map for a conflicted set: summaries=%+v err=%v", summaries, err)
+	}
+	if _, err = projection.ReviewSetSummaries(ctx, []string{"missing-set", healthyID}, now); !errors.Is(err, errReviewSetNotFound) {
+		t.Fatalf("expected the missing review set error: %v", err)
+	}
+	if _, err = store.StartStudySession(ctx, StudyQueueRequest{OperationID: "blocked-study", SessionID: "blocked",
+		ReviewSetID: set.ID, Now: now}); !errors.Is(err, errReviewSetConflict) {
+		t.Fatalf("expected conflicted study to be blocked: %v", err)
+	}
+	groups, err := projection.ListEntityConflicts(ctx, 1, set.ID)
+	if err != nil || len(groups) != 1 || groups[0].EntityID != set.ID || len(groups[0].Revisions) != 2 {
+		t.Fatalf("expected both branches of the requested set: groups=%+v err=%v", groups, err)
+	}
+	if _, err = store.ResolveEntityConflict(ctx, ConflictResolutionRequest{OperationID: "merge-review-set",
+		EntityType: EntityReviewSet, EntityID: set.ID, SelectedRevision: first.RevisionID, ResolvedAt: now + 3}); err != nil {
+		t.Fatal(err)
+	}
+	summaries, err = projection.ReviewSetSummaries(ctx, ids, now)
+	if err != nil || len(summaries) != 2 || summaries[set.ID].Cards != 4 || summaries[healthyID].Cards != 2 {
+		t.Fatalf("expected summaries for both sets after resolution: summaries=%+v err=%v", summaries, err)
 	}
 }
 

@@ -2482,7 +2482,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " の横にある設定ボタンを押すと、デッキを管理できます。"
+					"Data": " の横にある設定ボタンを押すと、デッキを管理できます。デッキに競合がある場合は、そのデッキの横にある"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "競合しています"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "を押し、残すバージョンを選びます。"
 				}
 			]
 		},

@@ -744,7 +744,7 @@ func PreviewFlashcardV2ReviewSet(ctx context.Context, reviewSetID string,
 	return page, nil
 }
 
-// SummarizeFlashcardV2ReviewSets 返回复习集列表的成员数量和当前到期数量。
+// SummarizeFlashcardV2ReviewSets 返回无未解决冲突的复习集的成员数量和当前到期数量。
 func SummarizeFlashcardV2ReviewSets(ctx context.Context, reviewSetIDs []string,
 	now int64) (map[string]flashcardv2.ReviewSetSummary, error) {
 	store, err := requireFlashcardV2Store(ctx, false)
@@ -841,13 +841,13 @@ func ManageFlashcardV2SourceLifecycle(ctx context.Context,
 	return store.ManageSourceLifecycle(ctx, request)
 }
 
-// ListFlashcardV2Conflicts 返回需要用户选择内容分支的未解决冲突。
-func ListFlashcardV2Conflicts(ctx context.Context, limit int) ([]flashcardv2.EntityConflictGroup, error) {
+// ListFlashcardV2Conflicts 返回未解决冲突，可限定到指定复习集。
+func ListFlashcardV2Conflicts(ctx context.Context, limit int, reviewSetID string) ([]flashcardv2.EntityConflictGroup, error) {
 	store, err := requireFlashcardV2Store(ctx, false)
 	if err != nil {
 		return nil, err
 	}
-	return store.Projection().ListEntityConflicts(ctx, limit)
+	return store.Projection().ListEntityConflicts(ctx, limit, reviewSetID)
 }
 
 // ResolveFlashcardV2Conflict 以用户选择的分支生成覆盖全部并发父修订的合并修订。

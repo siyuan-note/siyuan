@@ -77,6 +77,11 @@ func TestAPIContractFlashcardMigratedRequestCompatibility(t *testing.T) {
 		apicontract.StartFlashcardSession, []string{`{"ReviewSetID":"set","newLimit":0,"query":null}`, `{"now":null,"includeSuspended":null}`})
 	compareFlashcardRequest[apicontract.FlashcardV2GetFlashcardSessionQueueRequest, apicontract.FlashcardV2QueueData, getFlashcardSessionQueueRequest](t,
 		apicontract.GetFlashcardSessionQueue, []string{`{"sessionID":"session","now":123,"reviewDayStart":1,"reviewDayEnd":2}`})
+	compareFlashcardRequest[apicontract.FlashcardV2ListFlashcardConflictsRequest, []apicontract.FlashcardV2EntityConflictGroup, listFlashcardConflictsRequest](t,
+		apicontract.ListFlashcardConflicts, []string{
+			`{"limit":1000}`, `{"limit":1,"reviewSetID":null}`, `{"limit":1,"reviewSetID":""}`,
+			`{"limit":1,"reviewSetID":"deck"}`, `{"limit":1,"reviewSetID":false}`,
+		})
 	for _, entry := range []struct {
 		body string
 		want int
@@ -151,6 +156,11 @@ func TestAPIContractFlashcardMigratedResponseCompatibility(t *testing.T) {
 		flashcardv2.EntityRevision{Payload: json.RawMessage(`{"n":9007199254740993}`)})
 	compareFlashcardResponse[apicontract.FlashcardV2ReviewResult](t, "/api/flashcard/reviewCard", flashcardv2.ReviewResult{})
 	compareFlashcardResponse[apicontract.FlashcardV2StatisticsResult](t, "/api/flashcard/getStatistics", flashcardv2.StatisticsResult{})
+	for _, summaries := range []map[string]flashcardv2.ReviewSetSummary{{}, {"healthy": {ReviewSetID: "healthy"}}} {
+		compareFlashcardResponse[apicontract.FlashcardV2SummariesData](t, "/api/flashcard/summarizeReviewSets", struct {
+			Summaries map[string]flashcardv2.ReviewSetSummary `json:"summaries"`
+		}{summaries})
+	}
 	point := flashcardv2.StatisticsDistributionPoint{Min: 1, Max: math.Inf(1), Count: 2}
 	converted, err := convertFlashcardPayload[apicontract.FlashcardV2StatisticsDistributionPoint](point)
 	if err != nil || converted.Max != nil || converted.Min != 1 || converted.Count != 2 {

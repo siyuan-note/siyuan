@@ -485,7 +485,7 @@ func (result CardSearchResult) isStudyEligible(now int64) bool {
 		!result.ReviewState.Suspended && result.ReviewState.BuriedUntil <= now && result.EffectivePriority != "paused"
 }
 
-// ReviewSetSummaries 批量计算复习集列表摘要，避免前端为每个复习集分别发起请求。
+// ReviewSetSummaries 批量计算复习集列表摘要，跳过有未解决冲突的复习集。
 func (projection *Projection) ReviewSetSummaries(ctx context.Context, reviewSetIDs []string,
 	now int64) (map[string]ReviewSetSummary, error) {
 	if now <= 0 || len(reviewSetIDs) > 1000 {
@@ -516,6 +516,9 @@ func (projection *Projection) ReviewSetSummaries(ctx context.Context, reviewSetI
 	for _, reviewSetID := range reviewSetIDs {
 		page, pageErr := projection.reviewSetCardPageWithEligible(ctx, reviewSetID, nil, options,
 			eligibleResults, true)
+		if errors.Is(pageErr, errReviewSetConflict) {
+			continue
+		}
 		if pageErr != nil {
 			return nil, pageErr
 		}

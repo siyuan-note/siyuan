@@ -125,7 +125,8 @@ type getFlashcardHistoryRequest struct {
 }
 
 type listFlashcardConflictsRequest struct {
-	Limit int `json:"limit"`
+	Limit       int    `json:"limit"`
+	ReviewSetID string `json:"reviewSetID"`
 }
 
 type deleteFlashcardReviewSetRequest struct {
@@ -281,7 +282,7 @@ var listFlashcardConflicts = contractHandler(apicontract.ListFlashcardConflicts,
 	if err != nil {
 		return apicontract.Failure[[]apicontract.FlashcardV2EntityConflictGroup](-1, err.Error())
 	}
-	result, err := model.ListFlashcardV2Conflicts(c.Request.Context(), request.Limit)
+	result, err := model.ListFlashcardV2Conflicts(c.Request.Context(), request.Limit, request.ReviewSetID)
 	if err != nil {
 		return apicontract.Failure[[]apicontract.FlashcardV2EntityConflictGroup](-1, err.Error())
 	}

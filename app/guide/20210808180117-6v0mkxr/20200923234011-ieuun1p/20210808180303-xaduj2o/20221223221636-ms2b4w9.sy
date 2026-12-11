@@ -2489,7 +2489,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to open the deck manager."
+					"Data": " to open the deck manager. If a deck has a conflict, select "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Conflict"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " beside that deck and choose the version to keep."
 				}
 			]
 		},

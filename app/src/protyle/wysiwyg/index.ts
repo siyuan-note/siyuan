@@ -3801,6 +3801,9 @@ export class WYSIWYG {
         });
 
         let beforeContextmenuRange: Range;
+        /// #if MOBILE
+        let lastTouchPointerDown = -Infinity;
+        /// #endif
         this.element.addEventListener("contextmenu", async (event: MouseEvent & { detail: any }) => {
             if (event.shiftKey || protyle.toolbar.isMultiSelectMode()) {
                 return;
@@ -3813,7 +3816,11 @@ export class WYSIWYG {
             }
             const selectElements = protyle.wysiwyg.element.querySelectorAll(".protyle-wysiwyg--select");
             /// #if MOBILE
-            if (!event.detail.target && (!(event instanceof PointerEvent) || event.pointerType !== "mouse") &&
+            // Android WebView 双击选词时会派发无鼠标按钮的 contextmenu，指针类型却是 mouse。
+            const mouseContextMenu = event instanceof PointerEvent && event.pointerType === "mouse" &&
+                (event.button !== -1 || event.timeStamp < lastTouchPointerDown ||
+                    event.timeStamp - lastTouchPointerDown >= Constants.TIMEOUT_LONGPRESS);
+            if (!event.detail.target && !mouseContextMenu &&
                 selectElements.length === 0 && !isInEmbedBlock(target) && shouldUseNativeTextMenu(target, this.element)) {
                 // 不在系统选词菜单上叠加正文浮层，保留原生选区和选择手柄。
                 protyle.toolbar.subElement.classList.add("fn__none");
@@ -4066,6 +4073,9 @@ export class WYSIWYG {
         });
 
         this.element.addEventListener("pointerdown", (event: PointerEvent) => {
+            /// #if MOBILE
+            lastTouchPointerDown = event.pointerType === "touch" ? event.timeStamp : -Infinity;
+            /// #endif
             clearTouchBlockSelection(protyle, event);
             if (getSelection().rangeCount > 0) {
                 beforeContextmenuRange = getSelection().getRangeAt(0);

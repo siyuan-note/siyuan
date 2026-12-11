@@ -51,7 +51,7 @@ const sources = () => {
             ["usesNativeTextMenu", "shouldUseNativeTextMenu"].includes(item.name.getText(nativeMenu))));
     assert.equal(nativeMenuGuards.length, 2);
     return [false, true].map(mobile => ts.transpileModule(preprocess(
-        `const bind = function(protyle) {let beforeContextmenuRange; ${bindings.join(";\n")};};\n` +
+        `const bind = function(protyle) {let beforeContextmenuRange, lastTouchPointerDown = -Infinity; ${bindings.join(";\n")};};\n` +
         range.getText(selection).replace("export ", "") + "\n" + wordSelection + "\n" + touchSelection + "\n" +
         nativeMenuGuards.map(node => node.getText(nativeMenu).replace("export ", "")).join("\n"), mobile), {
         compilerOptions: {target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS},
@@ -77,6 +77,7 @@ const cases = async compiled => {
         protyle.toolbar.element.classList.add("fn__none");
         const closest = node => (node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement).closest("[data-node-id]");
         const dependencies = {
+            Constants: {TIMEOUT_LONGPRESS: 460},
             isMobile: () => mobile,
             resolvePlatformClass: () => platform,
             getBlockSelectionModeElement: () => undefined,
@@ -190,7 +191,22 @@ const cases = async compiled => {
                 clientX: 20, clientY: 20, stopPropagation() {}, preventDefault() {}});
             check.equal(menus.length, 1, "an explicit keyboard menu still opens");
             menus.length = 0;
-            const mouseMenu = new PointerEvent("contextmenu", {pointerType: "mouse", cancelable: true, clientX: 20, clientY: 20});
+            const touchWordMenu = new PointerEvent("contextmenu", {pointerType: "mouse", button: -1, cancelable: true});
+            pointerdown(blocks[1].firstElementChild, "touch");
+            Object.defineProperties(touchWordMenu, {target: {value: blocks[1].firstElementChild}, timeStamp: {value: performance.now()}});
+            await callbacks.contextmenu(touchWordMenu);
+            check.equal(touchWordMenu.defaultPrevented, false, "Android double tap keeps the native text menu");
+            check.equal(menus.length, 0);
+
+            const lateMenu = new PointerEvent("contextmenu", {pointerType: "mouse", button: -1, cancelable: true});
+            Object.defineProperties(lateMenu, {target: {value: blocks[1].firstElementChild}, timeStamp: {value: performance.now() + 1000}});
+            await callbacks.contextmenu(lateMenu);
+            check.equal(lateMenu.defaultPrevented, true, "an earlier touch does not claim a later menu request");
+            check.equal(menus.length, 1);
+            menus.length = 0;
+
+            const mouseMenu = new PointerEvent("contextmenu", {pointerType: "mouse", button: 2, cancelable: true, clientX: 20, clientY: 20});
+            pointerdown(blocks[1].firstElementChild, "mouse");
             Object.defineProperty(mouseMenu, "target", {value: blocks[1].firstElementChild});
             await callbacks.contextmenu(mouseMenu);
             check.equal(mouseMenu.defaultPrevented, true);

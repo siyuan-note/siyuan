@@ -368,6 +368,8 @@ func NormalizeSync(sync *Sync) *Sync {
 		sync.S3 = &S3{PathStyle: true, SkipTlsVerify: true}
 	}
 	sync.S3.Endpoint = util.NormalizeEndpoint(sync.S3.Endpoint)
+	sync.S3.AccessKey = strings.TrimSpace(sync.S3.AccessKey)
+	sync.S3.SecretKey = strings.TrimSpace(sync.S3.SecretKey)
 	sync.S3.Timeout = util.NormalizeTimeout(sync.S3.Timeout)
 	sync.S3.ConcurrentReqs = util.NormalizeConcurrentReqs(sync.S3.ConcurrentReqs, ProviderS3)
 	if nil == sync.WebDAV {

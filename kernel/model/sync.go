@@ -1037,6 +1037,8 @@ func formatRepoErrorMsg(err error) string {
 		}
 	} else if errors.Is(err, dejavu.ErrCloudLocked) {
 		msg = Conf.Language(189)
+	} else if errors.Is(err, dejavu.ErrSiYuanSyncPublishPending) {
+		msg = Conf.Language(482)
 	} else if errors.Is(err, dejavu.ErrCloudSyncChanged) {
 		msg = Conf.Language(478)
 	} else if errors.Is(err, dejavu.ErrRepoFatal) {

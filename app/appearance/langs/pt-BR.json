@@ -4313,6 +4313,7 @@
 		"478": "O estado da sincronização na nuvem mudou. Tente novamente",
 		"479": "O tempo de espera pela confirmação de salvamento antes da sincronização terminou. Traga a janela para o primeiro plano e tente novamente",
 		"480": "O provedor truncou o resumo do contexto ao atingir o limite de saída. Sua conversa foi preservada",
-		"481": "Abrir SiYuan"
+		"481": "Abrir SiYuan",
+		"482": "A nuvem oficial ainda não confirmou o novo instantâneo. Tente sincronizar novamente em instantes"
 	}
 }

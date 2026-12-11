@@ -1,4 +1,6 @@
 {
+	"calendarEndDateField": "終了日フィールド",
+	"calendarSameDateFieldEnd": "同じフィールドの終了日を使用",
 	"filterMatchNone": "いずれにも一致しない",
 	"showLockedNotebooks": "ロックされたノートブックをドキュメントツリーに表示",
 	"showLockedNotebooksDesc": "暗号化ノートブックの名前と鍵アイコンをドキュメントツリーに表示します。ロックすると表示位置が変わることがあります。ノートブックをクリックし、マスターパスワードを入力するとロックを解除できます",

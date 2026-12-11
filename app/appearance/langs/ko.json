@@ -1,4 +1,6 @@
 {
+	"calendarEndDateField": "종료 날짜 필드",
+	"calendarSameDateFieldEnd": "같은 필드의 종료 날짜 사용",
 	"filterMatchNone": "어느 것도 일치하지 않음",
 	"showLockedNotebooks": "잠긴 노트북을 문서 트리에 표시",
 	"showLockedNotebooksDesc": "암호화된 노트북의 이름과 잠금 아이콘을 문서 트리에 계속 표시합니다. 잠그면 노트북의 표시 위치가 바뀔 수 있습니다. 노트북을 클릭하고 마스터 비밀번호를 입력하면 잠금을 해제할 수 있습니다",

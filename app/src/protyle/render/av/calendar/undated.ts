@@ -50,12 +50,15 @@ export const bindCalendarUndated = (options: {
     const list = panel.querySelector<HTMLElement>("[data-calendar-undated-list]");
     const count = panel.querySelector<HTMLElement>("[data-calendar-undated-count]");
     const more = panel.querySelector<HTMLButtonElement>("[data-calendar-undated-more]");
-    const dateKeyID = (data.view as IAVTable).calendar.dateKeyID;
+    const settings = (data.view as IAVTable).calendar;
+    const dateKeyID = settings.dateKeyID;
+    const endDateKeyID = settings.endDateKeyID !== dateKeyID ? settings.endDateKeyID : undefined;
     const mobile = isMobile();
     const resetMouseScroll = mobile ? undefined : bindMenuMouseScroll(panel, () =>
         !isInMobileApp() && window.siyuan.config.appearance?.menuMouseScroll === true);
     const normalizedQuery = query.trim();
-    const cache = state.undatedCache?.dateKeyID === dateKeyID && state.undatedCache.query === normalizedQuery &&
+    const cache = state.undatedCache?.dateKeyID === dateKeyID &&
+        state.undatedCache.endDateKeyID === endDateKeyID && state.undatedCache.query === normalizedQuery &&
         state.undatedCache.search === state.undatedSearch.trim() ? state.undatedCache : undefined;
     let rows: IAVRow[] = cache ? [...cache.rows] : [];
     let total = cache?.total || 0;
@@ -70,7 +73,7 @@ export const bindCalendarUndated = (options: {
     const countRequest = new AbortController();
 
     const updateUndatedCount = (value: number) => {
-        state.undatedCount = {dateKeyID, query: normalizedQuery, total: value};
+        state.undatedCount = {dateKeyID, endDateKeyID, query: normalizedQuery, total: value};
         toggle.classList.toggle("fn__none", value === 0);
     };
     const refreshCount = async () => {
@@ -110,7 +113,7 @@ export const bindCalendarUndated = (options: {
         });
     };
     const renderRows = () => {
-        state.undatedCache = {dateKeyID, query: normalizedQuery, search: state.undatedSearch.trim(), rows: [...rows], total, page};
+        state.undatedCache = {dateKeyID, endDateKeyID, query: normalizedQuery, search: state.undatedSearch.trim(), rows: [...rows], total, page};
         if (!state.undatedSearch.trim()) {
             updateUndatedCount(total);
         }
@@ -255,7 +258,8 @@ export const bindCalendarUndated = (options: {
             return false;
         }
         const remaining = Math.max(0, total - 1);
-        const knownUndatedCount = state.undatedCount?.dateKeyID === dateKeyID && state.undatedCount.query === normalizedQuery ?
+        const knownUndatedCount = state.undatedCount?.dateKeyID === dateKeyID &&
+            state.undatedCount.endDateKeyID === endDateKeyID && state.undatedCount.query === normalizedQuery ?
             state.undatedCount.total : total;
         const remainingUndated = Math.max(0, knownUndatedCount - 1);
         const closeMobileSheet = mobile && state.undatedOpen && remainingUndated === 0;

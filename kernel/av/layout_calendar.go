@@ -16,6 +16,7 @@ import (
 // CalendarSettings 保存日历的字段绑定和显示设置；浏览日期和月周切换由各编辑器独立维护。
 type CalendarSettings struct {
 	DateKeyID        string `json:"dateKeyID"`
+	EndDateKeyID     string `json:"endDateKeyID,omitempty"`
 	ColorKeyID       string `json:"colorKeyID"`
 	WeekStart        int    `json:"weekStart"`
 	RowLimit         int    `json:"rowLimit,omitempty"`
@@ -192,6 +193,75 @@ func CalendarInterval(value *Value, location *time.Location) (start, end int64, 
 	return
 }
 
+func calendarPrimaryDate(value *Value) *ValueDate {
+	if value == nil {
+		return nil
+	}
+	switch value.Type {
+	case KeyTypeDate:
+		return value.Date
+	case KeyTypeCreated:
+		if value.Created != nil {
+			return &ValueDate{Content: value.Created.Content, IsNotEmpty: value.Created.IsNotEmpty}
+		}
+	case KeyTypeUpdated:
+		if value.Updated != nil {
+			return &ValueDate{Content: value.Updated.Content, IsNotEmpty: value.Updated.IsNotEmpty}
+		}
+	}
+	return nil
+}
+
+// 独立字段只使用各自的主日期；全天结束日期包含当天。
+func calendarSplitInterval(first, last *Value, location *time.Location) (start, end int64, ok bool) {
+	startDate, endDate := calendarPrimaryDate(first), calendarPrimaryDate(last)
+	hasStart, hasEnd := startDate != nil && startDate.IsNotEmpty, endDate != nil && endDate.IsNotEmpty
+	if !hasStart && !hasEnd {
+		return
+	}
+	dayBoundary := func(content int64, days int) int64 {
+		date := time.UnixMilli(content).In(location)
+		return time.Date(date.Year(), date.Month(), date.Day()+days, 0, 0, 0, 0, location).UnixMilli()
+	}
+	if !hasStart {
+		startDate = endDate
+	}
+	start = startDate.Content
+	end = start
+	if startDate.IsNotTime {
+		start = dayBoundary(startDate.Content, 0)
+		end = dayBoundary(startDate.Content, 1)
+	}
+	if hasStart && hasEnd {
+		candidate := endDate.Content
+		if endDate.IsNotTime {
+			candidate = dayBoundary(endDate.Content, 1)
+		}
+		if candidate > start || candidate == start && !startDate.IsNotTime && !endDate.IsNotTime {
+			end = candidate
+		}
+	}
+	return start, end, true
+}
+
+// 每个字段的显示模板按字段自己的日期格式编译，在区间筛选和定位时共用。
+func calendarColumnReader(key *TableColumn, location *time.Location) func(*TableRow) *Value {
+	if key == nil || !IsCalendarDateType(key.Type) {
+		return func(*TableRow) *Value { return nil }
+	}
+	if key.Type != KeyTypeDate || strings.TrimSpace(key.RenderTemplate) == "" {
+		return func(row *TableRow) *Value { return row.GetValue(key.ID) }
+	}
+	parseDate := newCalendarTemplateDateParser(key.DateFormat)
+	return func(row *TableRow) *Value {
+		var date *ValueDate
+		if value := row.GetValue(key.ID); value != nil && value.HasRenderTemplate {
+			date = parseDate(value.RenderedContent, location)
+		}
+		return &Value{Type: KeyTypeDate, Date: date}
+	}
+}
+
 // FilterCalendarRows 在筛选和排序之后按区间交集取条目，不受表格页大小影响。
 func FilterCalendarRows(calendar *Calendar, dateRange *CalendarRange, targetItemID string) error {
 	location, err := dateRange.Location()
@@ -207,24 +277,24 @@ func FilterCalendarRows(calendar *Calendar, dateRange *CalendarRange, targetItem
 		calendar.RowCount = 0
 		return nil
 	}
-	rows := make([]*TableRow, 0, len(calendar.Rows))
-	computed := key.Type == KeyTypeDate && strings.TrimSpace(key.RenderTemplate) != ""
-	var parseDate func(string, *time.Location) *ValueDate
-	if computed {
-		parseDate = newCalendarTemplateDateParser(key.DateFormat)
+	readStart := calendarColumnReader(key, location)
+	var readEnd func(*TableRow) *Value
+	if endID := calendar.Calendar.EndDateKeyID; endID != "" && endID != key.ID {
+		readEnd = calendarColumnReader(calendar.GetColumn(endID), location)
 	}
+	rows := make([]*TableRow, 0, len(calendar.Rows))
+	canSchedule := key.Type == KeyTypeDate && strings.TrimSpace(key.RenderTemplate) == ""
 	for _, row := range calendar.Rows {
-		value := row.GetValue(key.ID)
-		if computed {
-			var date *ValueDate
-			if value != nil && value.HasRenderTemplate {
-				date = parseDate(value.RenderedContent, location)
-			}
-			value = &Value{Type: KeyTypeDate, Date: date}
+		value := readStart(row)
+		var start, end int64
+		var ok bool
+		if readEnd == nil {
+			start, end, ok = CalendarInterval(value, location)
+		} else {
+			start, end, ok = calendarSplitInterval(value, readEnd(row), location)
 		}
-		start, end, ok := CalendarInterval(value, location)
 		if !ok {
-			if key.Type == KeyTypeDate && !computed {
+			if canSchedule {
 				calendar.UndatedRows = append(calendar.UndatedRows, row)
 			}
 			continue

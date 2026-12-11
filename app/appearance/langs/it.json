@@ -1,4 +1,6 @@
 {
+	"calendarEndDateField": "Campo data di fine",
+	"calendarSameDateFieldEnd": "Usa la data di fine dello stesso campo",
 	"filterMatchNone": "Non corrisponde a nessuno",
 	"showLockedNotebooks": "Mostra i taccuini bloccati nell’albero dei documenti",
 	"showLockedNotebooksDesc": "Il nome del taccuino cifrato e l’icona del lucchetto restano visibili nell’albero dei documenti. Il taccuino può cambiare posizione quando viene bloccato. Fai clic sul taccuino e inserisci la password principale per sbloccarlo",

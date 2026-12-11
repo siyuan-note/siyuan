@@ -1,4 +1,6 @@
 {
+	"calendarEndDateField": "Champ de date de fin",
+	"calendarSameDateFieldEnd": "Utiliser la date de fin du même champ",
 	"filterMatchNone": "Aucune correspondance",
 	"showLockedNotebooks": "Afficher les carnets verrouillés dans l’arborescence des documents",
 	"showLockedNotebooksDesc": "Le nom du carnet chiffré et l’icône de cadenas restent visibles dans l’arborescence des documents. Le carnet peut changer de position lors du verrouillage. Cliquez sur le carnet et saisissez le mot de passe principal pour le déverrouiller",

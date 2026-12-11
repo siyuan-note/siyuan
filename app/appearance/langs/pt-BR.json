@@ -1,4 +1,6 @@
 {
+	"calendarEndDateField": "Campo de data de término",
+	"calendarSameDateFieldEnd": "Usar a data de término do mesmo campo",
 	"filterMatchNone": "Não corresponder a nenhum",
 	"showLockedNotebooks": "Mostrar cadernos bloqueados na árvore de documentos",
 	"showLockedNotebooksDesc": "O nome do caderno criptografado e o ícone de cadeado continuam visíveis na árvore de documentos. O caderno pode mudar de posição ao ser bloqueado. Clique no caderno e digite a senha mestra para desbloqueá-lo",

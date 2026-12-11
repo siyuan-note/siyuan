@@ -1,4 +1,6 @@
 {
+	"calendarEndDateField": "结束日期字段",
+	"calendarSameDateFieldEnd": "使用同一字段的结束日期",
 	"filterMatchNone": "均不满足",
 	"showLockedNotebooks": "锁定后仍在文档树显示",
 	"showLockedNotebooksDesc": "在文档树中继续显示加密笔记本名称和锁图标。锁定后显示位置可能变化。点击笔记本并输入主密码即可解锁",

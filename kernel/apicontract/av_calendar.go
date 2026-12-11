@@ -16,6 +16,10 @@ type AVCalendarSettings struct {
 	// 按 CalendarRange 的时区解释，省略区间时使用内核本地时区；空值、无效日期和其他格式不显示，也不进入待安排列表。
 	// 空字符串表示未绑定；字段缺失或类型变化时保留绑定，日历返回空行，不自动改绑或回填日期。
 	DateKeyID string `json:"dateKeyID"`
+	// 可选结束日期字段，支持与开始字段相同的日期类型和显示模板规则。
+	// 省略、空字符串或同一个字段沿用开始字段单元格中的区间。使用不同字段时只取两列的主日期。
+	// 只填写一列时在该日期显示条目。结束绑定失效时保留绑定，按开始字段的主日期显示。
+	EndDateKeyID string `json:"endDateKeyID,omitempty" api:"optional"`
 	// 可选单选字段，使用已有选项颜色；空字符串表示不使用字段颜色。
 	ColorKeyID string `json:"colorKeyID"`
 	// 一周起始日，0 为星期日，1 为星期一，依次至 6 为星期六。

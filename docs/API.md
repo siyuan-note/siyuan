@@ -2242,6 +2242,8 @@ The field types (`keyType`) are:
 
 * `/api/av/renderAttributeView`
 
+For a calendar layout, `data.view.calendar.endDateKeyID` optionally selects a separate end field. With two distinct fields, the range uses each field’s primary date. If either is missing, the entry appears on the available date. When the end field is omitted or matches the start field, the range comes from the start cell.
+
 Temporary filters are decoded within the request nesting and size limits. Requests that exceed the limits are rejected before rendering.
 
 For publish readers, requests without `blockID` require at least one discoverable and accessible block containing the database. Calculations use only the rows and related values the reader is allowed to access. A target item the reader cannot access returns `itemNotFound`.

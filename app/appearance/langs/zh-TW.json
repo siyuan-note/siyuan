@@ -1,4 +1,6 @@
 {
+	"calendarEndDateField": "結束日期欄位",
+	"calendarSameDateFieldEnd": "使用同一欄位的結束日期",
 	"filterMatchNone": "均不滿足",
 	"showLockedNotebooks": "鎖定後仍在文件樹顯示",
 	"showLockedNotebooksDesc": "在文件樹中繼續顯示加密筆記本名稱和鎖定圖示。鎖定後顯示位置可能變動。點擊筆記本並輸入主密碼即可解鎖",

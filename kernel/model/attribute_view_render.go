@@ -1211,7 +1211,7 @@ func shouldDeferAttributeViewTemplateValues(attrView *av.AttributeView, view *av
 	}
 	// 日历日期模板参与区间筛选和定位，必须在筛选条目之前完成计算。
 	if view.LayoutType == av.LayoutTypeCalendar && view.Calendar != nil &&
-		renderTemplateKeyIDs[view.Calendar.Settings.DateKeyID] {
+		(renderTemplateKeyIDs[view.Calendar.Settings.DateKeyID] || renderTemplateKeyIDs[view.Calendar.Settings.EndDateKeyID]) {
 		return false
 	}
 

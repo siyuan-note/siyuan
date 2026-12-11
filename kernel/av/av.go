@@ -1562,6 +1562,9 @@ func (av *AttributeView) Clone() (ret *AttributeView) {
 			if id := keyIDMap[view.Calendar.Settings.DateKeyID]; id != "" {
 				view.Calendar.Settings.DateKeyID = id
 			}
+			if id := keyIDMap[view.Calendar.Settings.EndDateKeyID]; id != "" {
+				view.Calendar.Settings.EndDateKeyID = id
+			}
 			if id := keyIDMap[view.Calendar.Settings.ColorKeyID]; id != "" {
 				view.Calendar.Settings.ColorKeyID = id
 			}

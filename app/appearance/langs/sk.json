@@ -1,4 +1,6 @@
 {
+	"calendarEndDateField": "Pole dátumu ukončenia",
+	"calendarSameDateFieldEnd": "Použiť dátum ukončenia z toho istého poľa",
 	"filterMatchNone": "Nezodpovedá žiadne",
 	"showLockedNotebooks": "Zobrazovať zamknuté zápisníky v strome dokumentov",
 	"showLockedNotebooksDesc": "Názov šifrovaného zápisníka a ikona zámku zostanú viditeľné v strome dokumentov. Poloha zápisníka sa po zamknutí môže zmeniť. Kliknite na zápisník a zadajte hlavné heslo na odomknutie",

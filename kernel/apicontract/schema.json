@@ -9672,6 +9672,9 @@
         "displayFieldName": {
           "type": "boolean"
         },
+        "endDateKeyID": {
+          "type": "string"
+        },
         "rowLimit": {
           "type": "integer"
         },
@@ -9697,6 +9700,9 @@
         },
         "displayFieldName": {
           "type": "boolean"
+        },
+        "endDateKeyID": {
+          "type": "string"
         },
         "rowLimit": {
           "type": "integer"

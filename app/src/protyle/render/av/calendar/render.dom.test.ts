@@ -21,6 +21,7 @@ const browserCases = async (source: string, css: string) => {
     window.addEventListener("error", event => pageErrors.push(event.message));
     window.addEventListener("unhandledrejection", event => pageErrors.push(String(event.reason)));
     const previews: string[] = [];
+    const transactions: {doOperations: IOperation[]; undoOperations: IOperation[]}[] = [];
     const dependencies = {
         Constants: {ZWSP: "", TIMEOUT_LONGPRESS: 10}, AV_DATE_TYPES: ["date"],
         isMobile: () => mobile,
@@ -36,7 +37,11 @@ const browserCases = async (source: string, css: string) => {
         escapeHtmlTextAndAttr: (value: string) => value || "",
         replaceAVContainer: (block: HTMLElement, html: string) => { block.innerHTML = html; },
         openDatabaseRowByData: (_protyle: unknown, data: {itemID: string}) => previews.push(data.itemID),
-        getCalendarDropDay: () => start,
+        dayjs: () => ({format: () => "20261211000000"}),
+        transaction: (_editor: IProtyle, doOperations: IOperation[], undoOperations: IOperation[]) => {
+            transactions.push({doOperations, undoOperations});
+        },
+        getCalendarDropDay: (_root: HTMLElement, x: number) => start + (x >= 30 ? 2 : 0) * 86400000,
         createCalendarPreviewLayout: () => { dragSessions++; return {place() {}, destroy() {}}; },
     };
     const api = new Function(...Object.keys(dependencies), source + "; return {renderCalendar};")(...Object.values(dependencies));
@@ -99,6 +104,40 @@ const browserCases = async (source: string, css: string) => {
         await click(block.querySelector<HTMLElement>('[data-calendar-item="detached"] .av__celltext'));
         check.deepEqual(previews, ["bound", "detached"], "card space and detached titles retain row previews");
         previews.length = 0;
+
+        const split = {viewID: "calendar", view: {
+            calendar: {dateKeyID: "date", endDateKeyID: "deadline", weekStart: 0}, calendarRange: range,
+            columns: [...data.view.columns, {id: "deadline", type: "date", hidden: true}],
+            rows: [{id: "split", cells: [
+                ...data.view.rows[0].cells,
+                {id: "deadline", value: {type: "date", keyID: "deadline",
+                    date: {content: start + 86400000, isNotEmpty: true, isNotTime: true}}},
+            ]}],
+        }};
+        await api.renderCalendar(block, {app: {}, options: {}}, split);
+        const drag = (selector: string, pointerType: "mouse" | "touch") => {
+            const target = block.querySelector<HTMLElement>(selector);
+            check.ok(target, selector);
+            const pointer = (type: string, clientX: number) => new PointerEvent(type, {
+                bubbles: true, cancelable: true, button: 0, pointerId: 1, pointerType, clientX, clientY: 20,
+            });
+            target.dispatchEvent(pointer("pointerdown", 10));
+            document.dispatchEvent(pointer("pointermove", 30));
+            document.dispatchEvent(pointer("pointerup", 30));
+        };
+        const dateWrites = (operations: IOperation[]) => operations.filter(operation => operation.action === "updateAttrViewCell")
+            .map(operation => [operation.keyID, operation.data.date.content]);
+        if (!mobile) {
+            drag("[data-calendar-move]", "mouse");
+            const move = transactions.pop();
+            check.deepEqual(dateWrites(move.doOperations), [["date", start + 2 * 86400000], ["deadline", start + 3 * 86400000]]);
+            check.deepEqual(dateWrites(move.undoOperations), [["date", start], ["deadline", start + 86400000]]);
+        }
+        drag('[data-calendar-resize="end"]', mobile ? "touch" : "mouse");
+        const resize = transactions.pop();
+        check.deepEqual(dateWrites(resize.doOperations), [["deadline", start + 2 * 86400000]]);
+        check.deepEqual(dateWrites(resize.undoOperations), [["deadline", start + 86400000]]);
+
         editor.remove();
     }
     check.deepEqual(pageErrors, [], "native interactions do not throw in event handlers");

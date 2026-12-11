@@ -1,4 +1,6 @@
 {
+	"calendarEndDateField": "Enddatumsfeld",
+	"calendarSameDateFieldEnd": "Enddatum aus demselben Feld verwenden",
 	"filterMatchNone": "Keine erfüllen",
 	"showLockedNotebooks": "Gesperrte Notizbücher im Dokumentbaum anzeigen",
 	"showLockedNotebooksDesc": "Name und Schlosssymbol des verschlüsselten Notizbuchs bleiben im Dokumentbaum sichtbar. Beim Sperren kann sich seine Position ändern. Zum Entsperren auf das Notizbuch klicken und das Hauptpasswort eingeben",

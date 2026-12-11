@@ -1,4 +1,6 @@
 {
+	"calendarEndDateField": "Trường ngày kết thúc",
+	"calendarSameDateFieldEnd": "Dùng ngày kết thúc từ cùng trường",
 	"filterMatchNone": "Không đáp ứng điều kiện nào",
 	"showLockedNotebooks": "Hiển thị sổ tay đã khóa trong cây tài liệu",
 	"showLockedNotebooksDesc": "Tên sổ tay mã hóa và biểu tượng khóa vẫn hiển thị trong cây tài liệu. Vị trí của sổ tay có thể thay đổi khi bị khóa. Nhấp vào sổ tay và nhập mật khẩu chính để mở khóa",

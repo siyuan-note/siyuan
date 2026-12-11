@@ -35,6 +35,9 @@ func TestAttributeViewCalendarSettingsAndFields(t *testing.T) {
 	date := av.NewKey(ast.NewNodeID(), "Date", "", av.KeyTypeDate)
 	addAttributeViewKey(attrView, view, date, "")
 	view.Calendar.Settings.DateKeyID = date.ID
+	deadline := av.NewKey(ast.NewNodeID(), "Deadline", "", av.KeyTypeDate)
+	addAttributeViewKey(attrView, view, deadline, "")
+	view.Calendar.Settings.EndDateKeyID = deadline.ID
 	view.Calendar.Settings.ColorKeyID = attrView.KeyValues[1].Key.ID
 	if getAttributeViewField(view, date.ID) == nil {
 		t.Fatal("new date field is missing from calendar")
@@ -54,7 +57,7 @@ func TestAttributeViewCalendarSettingsAndFields(t *testing.T) {
 		if err := changeAttrViewLayout(attrView, view, av.LayoutTypeCalendar); nil != err {
 			t.Fatal(err)
 		}
-		if view.Calendar != calendar || view.Calendar.Settings.DateKeyID != date.ID {
+		if view.Calendar != calendar || view.Calendar.Settings.DateKeyID != date.ID || view.Calendar.Settings.EndDateKeyID != deadline.ID {
 			t.Fatal("calendar settings were lost")
 		}
 	}
@@ -72,10 +75,13 @@ func TestAttributeViewCalendarSettingsAndFields(t *testing.T) {
 	}
 	copySettings := copy.Views[0].Calendar.Settings
 	copyDate, dateErr := copy.GetKey(copySettings.DateKeyID)
+	copyDeadline, deadlineErr := copy.GetKey(copySettings.EndDateKeyID)
 	copyColor, colorErr := copy.GetKey(copySettings.ColorKeyID)
-	if dateErr != nil || colorErr != nil || copyDate.Type != av.KeyTypeDate || copyColor.Type != av.KeyTypeSelect ||
-		copySettings.DateKeyID == date.ID || copySettings.ColorKeyID == view.Calendar.Settings.ColorKeyID {
-		t.Fatal("database clone must bind its own date and color fields")
+	if dateErr != nil || deadlineErr != nil || colorErr != nil || copyDate.Type != av.KeyTypeDate ||
+		copyDeadline.Type != av.KeyTypeDate || copyDeadline.Name != deadline.Name || copyColor.Type != av.KeyTypeSelect ||
+		copySettings.DateKeyID == date.ID || copySettings.EndDateKeyID == deadline.ID ||
+		copySettings.ColorKeyID == view.Calendar.Settings.ColorKeyID {
+		t.Fatal("database clone must bind its own start, end and color fields")
 	}
 	if err := av.SaveAttributeView(attrView); nil != err {
 		t.Fatal(err)

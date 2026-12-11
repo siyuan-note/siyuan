@@ -1,4 +1,6 @@
 {
+	"calendarEndDateField": "Bitiş tarihi alanı",
+	"calendarSameDateFieldEnd": "Aynı alandaki bitiş tarihini kullan",
 	"filterMatchNone": "Hiçbiriyle eşleşmez",
 	"showLockedNotebooks": "Kilitli not defterlerini belge ağacında göster",
 	"showLockedNotebooksDesc": "Şifreli not defterinin adı ve kilit simgesi belge ağacında görünmeye devam eder. Not defteri kilitlendiğinde konumu değişebilir. Kilidi açmak için not defterine tıklayıp ana parolayı girin",

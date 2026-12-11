@@ -91,6 +91,28 @@ test("calendar layout submenus filter choices, mark selection and preserve undo"
     }
 });
 
+test("calendar end date has its own undoable choice and excludes the start field", () => {
+    const {methods, transactions, window, menus} = setup();
+    Object.assign(window.siyuan.languages, {calendarSameDateFieldEnd: "Use end date from the same field"});
+    const current = data();
+    const view = current.view as IAVTable;
+    view.calendar.dateKeyID = "date";
+    view.columns = [{id: "date", type: "date", name: "Start"}, {id: "deadline", type: "date", name: "Deadline"},
+        {id: "text", type: "text", name: "Text"}];
+    let click: (event: {preventDefault: () => void; stopPropagation: () => void}) => void;
+    const button = {tagName: "BUTTON", dataset: {calendarSetting: "endDateKeyID"},
+        addEventListener: (_name: string, handler: typeof click) => { click = handler; }};
+    methods.bindCalendarSettings({protyle: {options: {}} as IProtyle, blockElement: block, data: current,
+        menuElement: {querySelectorAll: () => [button]} as unknown as Element});
+    click({preventDefault() {}, stopPropagation() {}});
+    assert.deepEqual(Array.from(menus[0], item => [item.label, item.checked]),
+        [["Use end date from the same field", true], ["Deadline", false]]);
+    menus[0][1].click();
+    assert.equal(settingsOf(transactions[0].do[0]).dateKeyID, "date");
+    assert.equal(settingsOf(transactions[0].do[0]).endDateKeyID, "deadline");
+    assert.equal(settingsOf(transactions[0].undo[0]).endDateKeyID, undefined);
+});
+
 test("calendar settings and field creation remain read-only in publish and archived editors", () => {
     const {methods, transactions, window} = setup();
     for (const mode of ["disabled", "publish", "created", "snapshot"]) {

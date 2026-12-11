@@ -1,4 +1,6 @@
 {
+	"calendarEndDateField": "Pole daty zakończenia",
+	"calendarSameDateFieldEnd": "Użyj daty zakończenia z tego samego pola",
 	"filterMatchNone": "Nie pasuje żaden",
 	"showLockedNotebooks": "Pokazuj zablokowane notatniki w drzewie dokumentów",
 	"showLockedNotebooksDesc": "Nazwa zaszyfrowanego notatnika i ikona kłódki pozostają widoczne w drzewie dokumentów. Pozycja notatnika może się zmienić po zablokowaniu. Kliknij notatnik i wpisz hasło główne, aby go odblokować",

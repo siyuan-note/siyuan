@@ -1,4 +1,6 @@
 {
+	"calendarEndDateField": "End date field",
+	"calendarSameDateFieldEnd": "Use end date from the same field",
 	"filterMatchNone": "Match none",
 	"showLockedNotebooks": "Show locked notebooks in the document tree",
 	"showLockedNotebooksDesc": "Keep the encrypted notebook name and lock icon visible in the document tree. The notebook may move when locked. Click the notebook and enter the master password to unlock it",

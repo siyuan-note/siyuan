@@ -57,21 +57,52 @@ const openCalendarItem = (protyle: IProtyle, blockElement: HTMLElement, row: IAV
     });
 };
 
-const updateCalendarDate = (protyle: IProtyle, blockElement: HTMLElement,
-                            event: Pick<ICalendarEvent, "row" | "date">, date: IAVCellDateValue,
-                            onUpdated?: () => void) => {
-    if (!isCalendarDateEditable(event.date.value) || !canEditCalendar(protyle)) {
+type CalendarDateChange = {cell: IAVCell; date: IAVCellDateValue};
+
+const updateCalendarDates = (protyle: IProtyle, blockElement: HTMLElement, row: IAVRow,
+                             changes: CalendarDateChange[], onUpdated?: () => void) => {
+    if (!changes.length || !canEditCalendar(protyle) || changes.some(({cell}) => !isCalendarDateEditable(cell?.value))) {
         return;
     }
-    const operation = {
-        action: "updateAttrViewCell" as const, avID: blockElement.dataset.avId, blockID: blockElement.dataset.nodeId,
-        id: event.date.id || event.date.value.id, keyID: event.date.value.keyID, rowID: event.row.id,
-    };
-    transaction(protyle, [{...operation, data: {type: "date", date}}, {
-        action: "doUpdateUpdated", id: blockElement.dataset.nodeId, data: dayjs().format("YYYYMMDDHHmmss"),
-    }], [{...operation, data: {type: "date", date: {...event.date.value.date}}}, {
-        action: "doUpdateUpdated", id: blockElement.dataset.nodeId, data: blockElement.getAttribute("updated"),
-    }], {callback: onUpdated});
+    const doOperations: IOperation[] = [];
+    const undoOperations: IOperation[] = [];
+    changes.forEach(({cell, date}) => {
+        const operation = {
+            action: "updateAttrViewCell" as const, avID: blockElement.dataset.avId, blockID: blockElement.dataset.nodeId,
+            id: cell.id || cell.value.id, keyID: cell.value.keyID, rowID: row.id,
+        };
+        doOperations.push({...operation, data: {type: "date", date}});
+        undoOperations.push({...operation, data: {type: "date", date: {...cell.value.date}}});
+    });
+    const updated = {action: "doUpdateUpdated" as const, id: blockElement.dataset.nodeId};
+    doOperations.push({...updated, data: dayjs().format("YYYYMMDDHHmmss")});
+    undoOperations.push({...updated, data: blockElement.getAttribute("updated")});
+    transaction(protyle, doOperations, undoOperations, {callback: onUpdated});
+};
+
+const getEndDateKeyID = (settings: IAVCalendarSettings) => settings.endDateKeyID !== settings.dateKeyID ?
+    settings.endDateKeyID || "" : "";
+
+const canDragCalendarEvent = (view: IAVTable, event: ICalendarEvent, endpoint?: "start" | "end") => {
+    if (event.invalid) {
+        return false;
+    }
+    const editable = (cell: IAVCell) => isCalendarDateEditable(cell?.value) &&
+        !view.columns.find(field => field.id === cell.value.keyID)?.renderTemplate?.trim();
+    const startEditable = editable(event.date);
+    if (!getEndDateKeyID(view.calendar)) {
+        return startEditable;
+    }
+    const endEditable = editable(event.endDate);
+    return endpoint === "start" ? startEditable : endpoint === "end" ? endEditable : startEditable && endEditable;
+};
+
+const getEventInterval = (view: IAVTable, date: IAVCell, endDate?: IAVCell) => {
+    const startColumn = view.columns.find(field => field.id === view.calendar.dateKeyID);
+    const endID = getEndDateKeyID(view.calendar);
+    const endColumn = view.columns.find(field => field.id === endID);
+    return getCalendarInterval(date?.value, startColumn?.dateFormat,
+        endID ? {value: endDate?.value, format: endColumn?.dateFormat} : undefined);
 };
 
 const getEventHTML = (segment: ICalendarSegment, view: IAVTable, editable: boolean) => {
@@ -82,14 +113,29 @@ const getEventHTML = (segment: ICalendarSegment, view: IAVTable, editable: boole
     const option = !view.conditionalColors ? colorField?.options?.find(item => item.name === colorValue?.mSelect?.[0]?.content) : undefined;
     const background = getConditionalBackground(event.row.conditionalColors?.background) ||
         (option ? getAVBackgroundColor(option) : "");
-    const dateValue = event.date.value;
-    const column = view.columns.find(field => field.id === dateValue.keyID);
-    const rawDate = getCalendarDate(dateValue, column?.dateFormat);
+    const split = !!getEndDateKeyID(view.calendar);
+    const firstValue = event.date?.value;
+    const endValue = event.endDate?.value;
+    const firstColumn = view.columns.find(field => field.id === firstValue?.keyID);
+    const endColumn = view.columns.find(field => field.id === endValue?.keyID);
+    const firstDate = getCalendarDate(firstValue, firstColumn?.dateFormat);
+    const lastDate = getCalendarDate(endValue, endColumn?.dateFormat);
+    const endOnly = split && !firstDate?.isNotEmpty;
+    const dateValue = endOnly ? endValue : firstValue;
+    const column = endOnly ? endColumn : firstColumn;
+    const rawDate = endOnly ? lastDate : firstDate;
     const showTime = dateValue.type === "date" ? !rawDate.isNotTime : !!column?.[dateValue.type as "created" | "updated"]?.includeTime;
     const formatTime = (value: number) => new Date(value).toLocaleTimeString(window.siyuan.config.lang, {hour: "2-digit", minute: "2-digit"});
     const time = showTime ? formatTime(event.start) + (event.end > event.start && calendarDay(event.start) === calendarDay(event.end) ? ` - ${formatTime(event.end)}` : "") : "";
-    const drag = editable && isCalendarDateEditable(dateValue) && !event.invalid;
-    const title = `${primary?.value?.block?.content || window.siyuan.languages.untitled}\n${rawDate.formattedContent || ""}${event.invalid ? `\n${window.siyuan.languages.calendarInvalidRange}` : ""}`;
+    const drag = editable && canDragCalendarEvent(view, event);
+    const resizeStart = editable && canDragCalendarEvent(view, event, "start");
+    const resizeEnd = editable && canDragCalendarEvent(view, event, "end");
+    const displayDates = split ? [firstDate, lastDate].filter(date => date?.isNotEmpty).map(date => {
+        const value = new Date(date.content);
+        return date.isNotTime ? value.toLocaleDateString(window.siyuan.config.lang) :
+            value.toLocaleString(window.siyuan.config.lang);
+    }).join(" - ") : rawDate.formattedContent || "";
+    const title = `${primary?.value?.block?.content || window.siyuan.languages.untitled}\n${displayDates}${event.invalid ? `\n${window.siyuan.languages.calendarInvalidRange}` : ""}`;
     const fields = event.row.cells.map((cell, index) => {
         const field = view.columns[index];
         if (!field || field.hidden || !cell.value ||
@@ -106,15 +152,16 @@ const getEventHTML = (segment: ICalendarSegment, view: IAVTable, editable: boole
     }).join("");
     const itemID = escapeHtmlTextAndAttr(event.row.id);
     return `<div class="av__calendar-item${starts ? " av__calendar-item--start" : ""}${ends ? " av__calendar-item--end" : ""}" role="button" tabindex="0" data-calendar-item="${itemID}" data-id="${itemID}" title="${escapeAttr(title)}" style="grid-column:${segment.column + 1}/span ${segment.span};grid-row:${segment.lane + 1};${background ? `--b3-av-calendar-background:${background}` : ""}">
-        ${drag && starts ? `<span class="av__calendar-resize av__calendar-resize--start" data-calendar-resize="start" title="${window.siyuan.languages.calendarResizeStart}"></span>` : ""}
+        ${resizeStart && starts ? `<span class="av__calendar-resize av__calendar-resize--start" data-calendar-resize="start" title="${window.siyuan.languages.calendarResizeStart}"></span>` : ""}
         ${drag && !isMobile() ? `<span class="av__calendar-move" data-calendar-move title="${window.siyuan.languages.move}"><svg><use xlink:href="#iconDrag"></use></svg></span>` : ""}
         <div class="av__calendar-item-content">${time ? `<span class="av__calendar-time">${time}</span>` : ""}${event.invalid ? '<svg class="av__calendar-warning"><use xlink:href="#iconInfo"></use></svg>' : ""}${fields || escapeHtml(primary?.value?.block?.content || window.siyuan.languages.untitled)}</div>
-        ${drag && ends ? `<span class="av__calendar-resize av__calendar-resize--end" data-calendar-resize="end" title="${window.siyuan.languages.calendarResizeEnd}"></span>` : ""}
+        ${resizeEnd && ends ? `<span class="av__calendar-resize av__calendar-resize--end" data-calendar-resize="end" title="${window.siyuan.languages.calendarResizeEnd}"></span>` : ""}
     </div>`;
 };
 
 const bindCalendarDrag = (root: HTMLElement, protyle: IProtyle, blockElement: HTMLElement,
                           events: Map<string, ICalendarEvent>, view: IAVTable) => {
+    const split = !!getEndDateKeyID(view.calendar);
     let suppressClick = false;
     root.addEventListener("click", event => {
         if (suppressClick) {
@@ -135,18 +182,56 @@ const bindCalendarDrag = (root: HTMLElement, protyle: IProtyle, blockElement: HT
         const clearPreview = () => {
             root.querySelectorAll(".av__calendar-preview-layer").forEach(element => element.remove());
         };
-        const candidate = () => destination === undefined || origin === undefined ? undefined :
-            endpoint ? resizeCalendarDate(entry.date.value.date, endpoint, destination) :
-                moveCalendarDate(entry.date.value.date, calendarDayDistance(origin, destination));
-        const preview = () => {
-            clearPreview();
-            const date = candidate();
-            root.classList.toggle("av__calendar--invalid", !date);
-            if (!date) {
+        const candidate = () => {
+            if (destination === undefined || origin === undefined) {
                 return;
             }
-            const value = {...entry.date.value, date};
-            const next = {...entry, ...getCalendarInterval(value), date: {...entry.date, value}};
+            let changes: CalendarDateChange[];
+            if (!split) {
+                const current = entry.date.value.date;
+                const date = endpoint ? resizeCalendarDate(current, endpoint, destination) :
+                    moveCalendarDate(current, calendarDayDistance(origin, destination));
+                if (!date) {
+                    return;
+                }
+                changes = [{cell: entry.date, date}];
+            } else if (endpoint) {
+                const cell = endpoint === "start" ? entry.date : entry.endDate;
+                const current = cell.value.date;
+                const base = current?.isNotEmpty ? current.content : destination;
+                let content = addCalendarDays(base, calendarDayDistance(base, destination));
+                if (endpoint === "end" && current?.isNotEmpty && !current.isNotTime &&
+                    entry.end > entry.start && calendarDay(base) === base) {
+                    // 午夜结束端点的手柄显示在前一天。
+                    content = addCalendarDays(content, 1);
+                }
+                changes = [{cell, date: {...current, content, isNotEmpty: true,
+                    isNotTime: current?.isNotEmpty ? current.isNotTime : true}}];
+            } else {
+                const days = calendarDayDistance(origin, destination);
+                changes = [entry.date, entry.endDate].filter(cell => cell.value.date?.isNotEmpty).map(cell => ({
+                    cell, date: {...cell.value.date, content: addCalendarDays(cell.value.date.content, days)},
+                }));
+            }
+            const updatedCell = (cell?: IAVCell) => {
+                const change = changes.find(item => item.cell === cell);
+                return change ? {...cell, value: {...cell.value, date: change.date}} : cell;
+            };
+            const date = updatedCell(entry.date);
+            const endDate = updatedCell(entry.endDate);
+            const interval = getEventInterval(view, date, endDate);
+            if (interval && !interval.invalid) {
+                return {changes, next: {...entry, ...interval, date, endDate}};
+            }
+        };
+        const preview = () => {
+            clearPreview();
+            const result = candidate();
+            root.classList.toggle("av__calendar--invalid", !result);
+            if (!result) {
+                return;
+            }
+            const {next} = result;
             root.querySelectorAll<HTMLElement>("[data-calendar-week]").forEach(week => {
                 const segment = packCalendarWeek([next], Number(week.dataset.calendarWeek))[0];
                 if (!segment) {
@@ -216,9 +301,10 @@ const bindCalendarDrag = (root: HTMLElement, protyle: IProtyle, blockElement: HT
                     destination = getCalendarDropDay(root, clientX, clientY);
                 }
                 if (dragging && root.isConnected) {
-                    const date = candidate();
-                    if (date && JSON.stringify(date) !== JSON.stringify(entry.date.value.date)) {
-                        updateCalendarDate(protyle, blockElement, entry, date);
+                    const result = candidate();
+                    if (result) {
+                        const changed = result.changes.filter(({cell, date}) => JSON.stringify(date) !== JSON.stringify(cell.value.date));
+                        updateCalendarDates(protyle, blockElement, entry.row, changed);
                     }
                 }
                 clean();
@@ -235,7 +321,7 @@ const bindCalendarDrag = (root: HTMLElement, protyle: IProtyle, blockElement: HT
         const item = target.closest<HTMLElement>("[data-calendar-item]");
         const entry = item && events.get(item.dataset.calendarItem);
         const endpoint = target.closest<HTMLElement>("[data-calendar-resize]")?.dataset.calendarResize as "start" | "end" | undefined;
-        if (target.closest('[role="checkbox"]') || event.button !== 0 || !entry || entry.invalid || !isCalendarDateEditable(entry.date.value) || !canEditCalendar(protyle) ||
+        if (target.closest('[role="checkbox"]') || event.button !== 0 || !entry || !canDragCalendarEvent(view, entry, endpoint) || !canEditCalendar(protyle) ||
             event.pointerType === "touch" && !endpoint && !target.closest("[data-calendar-move]")) {
             return;
         }
@@ -291,7 +377,7 @@ const bindCalendarDrag = (root: HTMLElement, protyle: IProtyle, blockElement: HT
         }
         const item = target.closest<HTMLElement>("[data-calendar-item]");
         const entry = item && events.get(item.dataset.calendarItem);
-        if (!entry || entry.invalid || !isCalendarDateEditable(entry.date.value)) {
+        if (!entry || !canDragCalendarEvent(view, entry)) {
             return;
         }
         const touch = event.touches[0];
@@ -374,6 +460,7 @@ export const renderCalendar = async (blockElement: HTMLElement, protyle: IProtyl
         state.rowLimit = rowLimit;
     }
     const dateColumn = view.columns.find(field => field.id === view.calendar.dateKeyID && isCalendarDateColumn(field));
+    const endDateKeyID = getEndDateKeyID(view.calendar);
     state.weekStart = view.calendar.weekStart;
     state.dateType = dateColumn?.type;
     state.dateHasTemplate = !!dateColumn?.renderTemplate?.trim();
@@ -394,14 +481,16 @@ export const renderCalendar = async (blockElement: HTMLElement, protyle: IProtyl
     const query = search?.textContent || "";
     const isSearching = search === document.activeElement;
     const selection = captureAvSearchSelection(search);
-    const hasUndated = !!dateColumn && state.undatedCount?.dateKeyID === dateColumn.id && state.undatedCount.query === query.trim() &&
+    const hasUndated = !!dateColumn && state.undatedCount?.dateKeyID === dateColumn.id &&
+        (state.undatedCount.endDateKeyID || "") === endDateKeyID && state.undatedCount.query === query.trim() &&
         state.undatedCount.total > 0;
     const events: ICalendarEvent[] = [];
     view.rows.forEach((row, rowIndex) => {
         const date = row.cells.find(cell => cell.value?.keyID === dateColumn?.id);
-        const interval = getCalendarInterval(date?.value, dateColumn?.dateFormat);
+        const endDate = endDateKeyID ? row.cells.find(cell => cell.value?.keyID === endDateKeyID) : undefined;
+        const interval = getEventInterval(view, date, endDate);
         if (interval) {
-            events.push({...interval, row, date, rowIndex});
+            events.push({...interval, row, date, endDate, rowIndex});
         }
     });
     const eventsByID = new Map(events.map(event => [event.row.id, event]));
@@ -491,9 +580,9 @@ export const renderCalendar = async (blockElement: HTMLElement, protyle: IProtyl
     if (editable && dateEditable) {
         bindCalendarUndated({root, blockElement, data, state, query,
             onOpen: row => openCalendarItem(protyle, blockElement, row),
-            onSchedule: (row, cell, day, onUpdated) => updateCalendarDate(protyle, blockElement,
-                {row, date: cell},
-                {content: day, isNotEmpty: true, isNotTime: true, hasEndDate: false, isNotEmpty2: false}, onUpdated)});
+            onSchedule: (row, cell, day, onUpdated) => updateCalendarDates(protyle, blockElement, row, [{
+                cell, date: {content: day, isNotEmpty: true, isNotTime: true, hasEndDate: false, isNotEmpty2: false},
+            }], onUpdated)});
     }
     const toggleCheckbox = (target: HTMLElement) => {
         const field = target.closest<HTMLElement>('.av__calendar-field[role="checkbox"]');
@@ -597,9 +686,17 @@ export const renderCalendar = async (blockElement: HTMLElement, protyle: IProtyl
                     Math.max(0, Math.min(6, Math.floor((event.clientX - rect.left) / (rect.width / 7)))));
                 menu.addItem({icon: "iconAdd", label: window.siyuan.languages.calendarNewOnDate,
                     click: () => create(day)});
-                menu.addItem({icon: "iconTrashcan", label: window.siyuan.languages.calendarClearDate,
-                    click: () => updateCalendarDate(protyle, blockElement, entry,
-                        {...entry.date.value.date, isNotEmpty: false, isNotEmpty2: false})});
+                const cells = endDateKeyID ? [entry.date, entry.endDate].filter(cell => {
+                    const column = view.columns.find(field => field.id === cell?.value?.keyID);
+                    return getCalendarDate(cell?.value, column?.dateFormat)?.isNotEmpty;
+                }) : [entry.date];
+                if (cells.length && cells.every(cell => isCalendarDateEditable(cell?.value))) {
+                    menu.addItem({icon: "iconTrashcan", label: window.siyuan.languages.calendarClearDate,
+                        click: () => updateCalendarDates(protyle, blockElement, entry.row, cells.map(cell => ({
+                            cell, date: {...cell.value.date, isNotEmpty: false,
+                                isNotEmpty2: endDateKeyID ? cell.value.date.isNotEmpty2 : false},
+                        })))});
+                }
             }
         }});
     });

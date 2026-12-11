@@ -1106,7 +1106,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Date field: Choose one date, created time, or updated time field in the layout settings. If no suitable field exists, the calendar prompts you to choose or create one. It does not fill ordinary dates for existing entries; entries without a date stay out of the grid. With an ordinary date field, they remain available in the undated list"
+									"Data": "Date field: Choose one date, created time, or updated time field in the layout settings. If no suitable field exists, the calendar prompts you to choose or create one. It does not fill ordinary dates for existing entries; entries without a date stay out of the grid. With an ordinary date field, they remain available in the undated list. If you track start and end dates in separate columns, choose the second column under End date field. The calendar uses the primary date from each column. If only one date is filled in, the entry appears on that day. By default, the calendar uses the end date from the same field. When both columns are editable, dragging the entry moves both dates, and dragging a handle changes only that date"
 								}
 							]
 						}

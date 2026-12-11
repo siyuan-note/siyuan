@@ -79,8 +79,9 @@ type operationEntry struct {
 }
 
 type segmentRead struct {
-	segment Segment
-	digest  [sha256.Size]byte
+	segment   Segment
+	digest    [sha256.Size]byte
+	multipart bool
 }
 
 // Journal 管理 v2 权威操作分段。
@@ -233,10 +234,11 @@ func (journal *Journal) Append(operationID string, changes []Change) (OperationB
 	if err != nil {
 		return OperationBatch{}, false, err
 	}
-	digest, err := checksum(normalizedChanges)
+	encodedChanges, err := json.Marshal(normalizedChanges)
 	if err != nil {
-		return OperationBatch{}, false, fmt.Errorf("checksum operation changes: %w", err)
+		return OperationBatch{}, false, fmt.Errorf("encode operation changes: %w", err)
 	}
+	digest := checksumBytes(encodedChanges)
 	if existing, ok := journal.operations[operationID]; ok {
 		if existing.digest != digest {
 			return OperationBatch{}, false, ErrOperationConflict
@@ -244,34 +246,14 @@ func (journal *Journal) Append(operationID string, changes []Change) (OperationB
 		return cloneBatch(existing.batch), false, nil
 	}
 
-	journal.nextSequence++
-	batch := OperationBatch{
-		FormatVersion:   FormatVersion,
-		BatchID:         NewID(),
-		OperationID:     operationID,
-		OperationDigest: digest,
-		DeviceID:        journal.deviceID,
-		WriterID:        journal.writerID,
-		Sequence:        journal.nextSequence,
-		RecordedAt:      journal.now().UnixMilli(),
-		Changes:         normalizedChanges,
-	}
-	if err = sealBatch(&batch); err != nil {
-		journal.nextSequence--
-		return OperationBatch{}, false, err
-	}
-	if err = validateBatch(&batch); err != nil {
-		journal.nextSequence--
-		return OperationBatch{}, false, err
-	}
-	encoded, err := CanonicalJSON(batch)
-	if err == nil {
-		err = journal.appendBatch(batch, encoded)
-	}
+	batch, encoded, err := journal.encodeBatch(journal.nextSequence+1, operationID, normalizedChanges, encodedChanges)
 	if err != nil {
-		journal.nextSequence--
 		return OperationBatch{}, false, err
 	}
+	if err = journal.appendBatch(batch, encoded); err != nil {
+		return OperationBatch{}, false, err
+	}
+	journal.nextSequence = batch.Sequence
 	journal.registerBatch(batch)
 	if len(journal.active.Batches) >= journal.maxBatchesPerSegment || journal.activeBatchBytes >= targetSegmentBatchBytes {
 		if err = journal.sealActive(); err != nil {
@@ -279,6 +261,32 @@ func (journal *Journal) Append(operationID string, changes []Change) (OperationB
 		}
 	}
 	return cloneBatch(batch), true, nil
+}
+
+func (journal *Journal) encodeBatch(sequence uint64, operationID string, changes []Change, encodedChanges json.RawMessage) (OperationBatch, json.RawMessage, error) {
+	batch := OperationBatch{
+		FormatVersion:   FormatVersion,
+		BatchID:         NewID(),
+		OperationID:     operationID,
+		OperationDigest: checksumBytes(encodedChanges),
+		DeviceID:        journal.deviceID,
+		WriterID:        journal.writerID,
+		Sequence:        sequence,
+		RecordedAt:      journal.now().UnixMilli(),
+		Changes:         changes,
+	}
+	fields := batchChecksumFields(&batch, encodedChanges)
+	encoded, err := json.Marshal(fields)
+	if err != nil {
+		return OperationBatch{}, nil, err
+	}
+	batch.Checksum = checksumBytes(encoded)
+	if err = validateBatch(&batch); err != nil {
+		return OperationBatch{}, nil, err
+	}
+	fields["checksum"] = batch.Checksum
+	encoded, err = json.Marshal(fields)
+	return batch, encoded, err
 }
 
 // Close 封存当前活动分段。
@@ -300,6 +308,9 @@ func (journal *Journal) Close() error {
 }
 
 func (journal *Journal) appendBatch(batch OperationBatch, data json.RawMessage) error {
+	if len(data) >= journal.maxSegmentBytes {
+		return errSegmentTooLarge
+	}
 	// 单个大批次仍使用分段硬上限，独占一个分段。
 	if journal.active != nil && journal.activeBatchBytes+len(data) > min(targetSegmentBatchBytes, journal.maxSegmentBytes) {
 		if err := journal.sealActive(); err != nil {
@@ -586,7 +597,8 @@ func loadSegment(path string, previous segmentRead, timing *journalScanTiming) (
 	}
 	digest := sha256.Sum256(data)
 	// 已读批次仍在日志索引中。只有原始字节一致时才复用分段元数据。
-	if previous.segment.SegmentID != "" && previous.digest == digest {
+	unchanged := previous.segment.SegmentID != "" && previous.digest == digest
+	if unchanged && !previous.multipart {
 		return previous, nil
 	}
 	var segment Segment
@@ -594,11 +606,21 @@ func loadSegment(path string, previous segmentRead, timing *journalScanTiming) (
 		started = time.Now()
 	}
 	err = decodeStrictJSON(data, &segment)
+	multipart := err != nil
+	if multipart {
+		var descriptor migrationSegmentDescriptor
+		if decodeStrictJSON(data, &descriptor) == nil {
+			segment, err = readMigrationSegment(path, descriptor, unchanged)
+		}
+	}
 	if timing != nil {
 		timing.decode += time.Since(started)
 	}
 	if err != nil {
-		return segmentRead{}, fmt.Errorf("%w: decode segment [%s]: %v", ErrCorruptSegment, path, err)
+		return segmentRead{}, fmt.Errorf("%w: decode segment [%s]: %w", ErrCorruptSegment, path, err)
+	}
+	if unchanged {
+		return previous, nil
 	}
 	if timing != nil {
 		started = time.Now()
@@ -610,7 +632,7 @@ func loadSegment(path string, previous segmentRead, timing *journalScanTiming) (
 	if err != nil {
 		return segmentRead{}, fmt.Errorf("%w: validate segment [%s]: %v", ErrCorruptSegment, path, err)
 	}
-	return segmentRead{segment: segment, digest: digest}, nil
+	return segmentRead{segment: segment, digest: digest, multipart: multipart}, nil
 }
 
 func validateSegment(segment *Segment) error {
@@ -760,17 +782,6 @@ func normalizeChanges(changes []Change) ([]Change, error) {
 	return ret, nil
 }
 
-func sealBatch(batch *OperationBatch) error {
-	batch.Checksum = ""
-	value := *batch
-	digest, err := checksum(value)
-	if err != nil {
-		return fmt.Errorf("checksum flashcard batch: %w", err)
-	}
-	batch.Checksum = digest
-	return nil
-}
-
 func segmentChecksumFields(segment *Segment, batches []json.RawMessage) map[string]any {
 	return map[string]any{
 		"batches":       batches,
@@ -786,25 +797,33 @@ func segmentChecksumFields(segment *Segment, batches []json.RawMessage) map[stri
 
 // 已验证的批次按规范 JSON 保存，追加时只重新编码分段外层和校验和。
 func (journal *Journal) writeSegment(path string, segment *Segment, batches []json.RawMessage) error {
+	data, checksum, err := encodeSegment(segment, batches)
+	if err != nil {
+		return err
+	}
+	if len(data) > journal.maxSegmentBytes {
+		return errSegmentTooLarge
+	}
+	if err = filelock.WriteFile(path, data); err != nil {
+		return fmt.Errorf("write flashcard segment: %w", err)
+	}
+	segment.Checksum = checksum
+	return nil
+}
+
+func encodeSegment(segment *Segment, batches []json.RawMessage) ([]byte, string, error) {
 	fields := segmentChecksumFields(segment, batches)
 	data, err := json.Marshal(fields)
 	if err != nil {
-		return fmt.Errorf("encode flashcard segment checksum: %w", err)
+		return nil, "", fmt.Errorf("encode flashcard segment checksum: %w", err)
 	}
 	checksum := checksumBytes(data)
 	fields["checksum"] = checksum
 	data, err = json.Marshal(fields)
 	if err != nil {
-		return fmt.Errorf("encode flashcard segment: %w", err)
+		return nil, "", fmt.Errorf("encode flashcard segment: %w", err)
 	}
-	if len(data)+1 > journal.maxSegmentBytes {
-		return errSegmentTooLarge
-	}
-	if err = filelock.WriteFile(path, append(data, '\n')); err != nil {
-		return fmt.Errorf("write flashcard segment: %w", err)
-	}
-	segment.Checksum = checksum
-	return nil
+	return append(data, '\n'), checksum, nil
 }
 
 func (journal *Journal) segmentsDir() string {

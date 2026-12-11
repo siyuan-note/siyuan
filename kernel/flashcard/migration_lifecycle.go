@@ -91,13 +91,6 @@ func (store *Store) ActivateLegacyMigration(ctx context.Context, legacyRoot stri
 	if err = store.projection.ValidateBusinessChanges(ctx, plan.Changes); err != nil {
 		return LegacyActivationResult{}, fmt.Errorf("validate migrated flashcard references: %w", err)
 	}
-	preparedBatch, err := store.applyLocked(ctx, plan.OperationID, plan.Changes)
-	if err != nil {
-		return LegacyActivationResult{}, err
-	}
-	if err = store.projection.QuickCheck(ctx); err != nil {
-		return LegacyActivationResult{}, fmt.Errorf("validate migrated flashcard projection: %w", err)
-	}
 	prepared := plan.Changes[len(plan.Changes)-1].Event
 	payload := MigrationActivatedPayload{
 		MigrationID: plan.MigrationID, PreparedEventID: prepared.EventID,
@@ -118,8 +111,27 @@ func (store *Store) ActivateLegacyMigration(ctx context.Context, legacyRoot stri
 		return LegacyActivationResult{}, err
 	}
 	operationID := strings.TrimSuffix(plan.OperationID, ":prepare") + ":activate"
-	activationBatch, err := store.applyLocked(ctx, operationID, []Change{{Kind: RecordEvent, Event: &activation}})
-	if err != nil {
+	activationChange := Change{Kind: RecordEvent, Event: &activation}
+	preparedBatch, err := store.applyLocked(ctx, plan.OperationID, plan.Changes)
+	oversize := errors.Is(err, errSegmentTooLarge)
+	if err != nil && !oversize {
+		return LegacyActivationResult{}, err
+	}
+	if err = store.projection.QuickCheck(ctx); err != nil {
+		return LegacyActivationResult{}, fmt.Errorf("validate migrated flashcard projection: %w", err)
+	}
+	var activationBatch OperationBatch
+	if oversize {
+		preparedBatch, activationBatch, err = store.journal.appendMigration(plan, operationID, activationChange)
+		if err != nil {
+			return LegacyActivationResult{}, err
+		}
+		for _, batch := range []OperationBatch{preparedBatch, activationBatch} {
+			if err = store.projection.applyBatch(ctx, batch, true); err != nil {
+				return LegacyActivationResult{}, store.invalidateLocked(fmt.Errorf("apply flashcard migration projection: %w", err))
+			}
+		}
+	} else if activationBatch, err = store.applyLocked(ctx, operationID, []Change{activationChange}); err != nil {
 		return LegacyActivationResult{}, err
 	}
 	status, err = store.LegacyMigrationStatus(ctx)

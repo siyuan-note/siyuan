@@ -7,6 +7,7 @@ package flashcard
 import (
 	"bytes"
 	"context"
+	"fmt"
 	"os"
 	"path/filepath"
 	"testing"
@@ -343,6 +344,116 @@ func TestDivergedLegacyMigrationRebasesExistingEntities(t *testing.T) {
 	if err = decodeStrictJSON(historyAliasRevision.Payload, &historyAlias); err != nil ||
 		historyAlias.CardID != activeCardID {
 		t.Fatalf("incremental legacy history alias did not follow the restored card: alias=%+v err=%v", historyAlias, err)
+	}
+}
+
+func TestDivergedLegacyMigrationAdvancesWatermarkWithoutNewRecords(t *testing.T) {
+	for _, tc := range []struct {
+		name         string
+		segmentLimit int
+	}{
+		{name: "standard"},
+		{name: "multipart", segmentLimit: 2300},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			ctx := context.Background()
+			legacyRoot, options := legacyMigrationReplayFixture(t)
+			first, err := PrepareLegacyMigration(ctx, legacyRoot, options)
+			if err != nil {
+				t.Fatal(err)
+			}
+			sourceRoot := filepath.Join(t.TempDir(), "v2")
+			source, err := OpenStore(ctx, sourceRoot, filepath.Join(t.TempDir(), "source.db"), "device-a",
+				&JournalOptions{WriterID: testWriterA, MaxSegmentBytes: tc.segmentLimit})
+			if err != nil {
+				t.Fatal(err)
+			}
+			t.Cleanup(func() { _ = source.Close() })
+			if _, err = source.ActivateLegacyMigration(ctx, legacyRoot, first); err != nil {
+				t.Fatal(err)
+			}
+
+			extraLog := filepath.Join(legacyRoot, "logs", "202609.msgpack")
+			writeMsgpack(t, extraLog, []*riff.Log{})
+			activate := func() (LegacyMigrationPlan, LegacyActivationResult) {
+				t.Helper()
+				status, statusErr := source.CheckLegacyDivergence(ctx, legacyRoot)
+				if statusErr != nil || status.State != MigrationStateLegacyDiverged {
+					t.Fatalf("expected divergence for changed inputs, got %s (%v)", status.State, statusErr)
+				}
+				plan, planErr := PrepareLegacyMigration(ctx, legacyRoot, options)
+				if planErr != nil {
+					t.Fatal(planErr)
+				}
+				if plan.Report != first.Report {
+					t.Fatalf("the input change should leave the preview counts unchanged: %+v", plan.Report)
+				}
+				result, activationErr := source.ActivateLegacyMigration(ctx, legacyRoot, plan)
+				if activationErr != nil || result.Status.State != MigrationStateActive {
+					t.Fatalf("empty increment did not reactivate flashcards: %s (%v)", result.Status.State, activationErr)
+				}
+				if len(result.PreparedBatch.Changes) != 1 || result.PreparedBatch.Changes[0].Revision != nil ||
+					len(result.ActivationBatch.Changes) != 1 {
+					t.Fatal("empty increment must only record the preparation and activation events")
+				}
+				status, statusErr = source.CheckLegacyDivergence(ctx, legacyRoot)
+				if statusErr != nil || status.State != MigrationStateActive {
+					t.Fatalf("rechecking the same files must keep flashcards active: %s (%v)", status.State, statusErr)
+				}
+				return plan, result
+			}
+
+			previous, earlier := activate()
+			if err = os.Rename(extraLog, extraLog+".bak"); err != nil {
+				t.Fatal(err)
+			}
+			activate()
+			if err = os.Rename(extraLog+".bak", extraLog); err != nil {
+				t.Fatal(err)
+			}
+			plan, result := activate()
+			if plan.MigrationID != previous.MigrationID || result.Status.Activated.EventID == earlier.Status.Activated.EventID {
+				t.Fatal("the same legacy input after a new divergence must get a distinct activation")
+			}
+
+			if err = source.Close(); err != nil {
+				t.Fatal(err)
+			}
+			segmentPattern := fmt.Sprintf("%020d-%020d-*.json", result.PreparedBatch.Sequence, result.ActivationBatch.Sequence)
+			segments, err := filepath.Glob(filepath.Join(sourceRoot, "writers", testWriterA, "segments", segmentPattern))
+			if err != nil || len(segments) != 1 {
+				t.Fatalf("the preparation and activation must share one segment: %v (%v)", segments, err)
+			}
+			encoded, err := os.ReadFile(segments[0])
+			wantMultipart := tc.segmentLimit != 0
+			if err != nil || bytes.Contains(encoded, []byte(`"migrationSegmentVersion"`)) != wantMultipart {
+				t.Fatalf("unexpected migration segment format, want multipart=%t (%v)", wantMultipart, err)
+			}
+			receiverRoot := filepath.Join(t.TempDir(), "v2")
+			copyMigrationWriter(t, receiverRoot, sourceRoot, testWriterA)
+			receiver, err := OpenStore(ctx, receiverRoot, filepath.Join(t.TempDir(), "receiver.db"), "device-b",
+				&JournalOptions{WriterID: testWriterB})
+			if err != nil {
+				t.Fatal(err)
+			}
+			t.Cleanup(func() { _ = receiver.Close() })
+			retried, err := receiver.ActivateLegacyMigration(ctx, legacyRoot, plan)
+			if err != nil || retried.Status.State != MigrationStateActive ||
+				retried.PreparedBatch.BatchID != result.PreparedBatch.BatchID ||
+				retried.ActivationBatch.BatchID != result.ActivationBatch.BatchID {
+				t.Fatalf("retry after sync did not reuse the committed migration: %v", err)
+			}
+
+			cards, err := receiver.Projection().LegacyQuickCards(ctx, "replay")
+			if err != nil || len(cards) != 1 || cards[0].ReviewState.Reps != 3 ||
+				cards[0].ReviewState.Due != replayReview+86400000 {
+				t.Fatalf("the original card or its schedule changed: %+v (%v)", cards, err)
+			}
+			var reviews int
+			if err = receiver.projection.db.QueryRowContext(ctx, "SELECT COUNT(*) FROM review_events").Scan(&reviews); err != nil || reviews != 1 {
+				t.Fatalf("the original review was lost or duplicated: count=%d err=%v", reviews, err)
+			}
+		})
 	}
 }
 

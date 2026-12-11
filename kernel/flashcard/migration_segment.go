@@ -65,9 +65,16 @@ func (journal *Journal) appendMigration(plan LegacyMigrationPlan, activationID s
 	if err != nil {
 		return OperationBatch{}, OperationBatch{}, err
 	}
-	partSize := min(migrationSegmentPartSize, journal.maxSegmentBytes)
-	if err = writeMigrationSegment(journal.sealedSegmentPath(&segment), segment.SegmentID, data, partSize); err != nil {
-		return OperationBatch{}, OperationBatch{}, err
+	path := journal.sealedSegmentPath(&segment)
+	if len(data) <= journal.maxSegmentBytes {
+		if err = filelock.WriteFile(path, data); err != nil {
+			return OperationBatch{}, OperationBatch{}, fmt.Errorf("publish flashcard migration segment: %w", err)
+		}
+	} else {
+		partSize := min(migrationSegmentPartSize, journal.maxSegmentBytes)
+		if err = writeMigrationSegment(path, segment.SegmentID, data, partSize); err != nil {
+			return OperationBatch{}, OperationBatch{}, err
+		}
 	}
 	journal.nextSequence = activated.Sequence
 	journal.registerBatch(prepared)
@@ -159,7 +166,7 @@ func readMigrationSegment(path string, descriptor migrationSegmentDescriptor, un
 		return Segment{}, errors.New("invalid flashcard migration segment")
 	}
 	prepared, activated := segment.Batches[0], segment.Batches[1]
-	if len(prepared.Changes) < 2 || len(activated.Changes) != 1 ||
+	if len(prepared.Changes) < 1 || len(activated.Changes) != 1 ||
 		!strings.HasPrefix(prepared.OperationID, "legacy-migration:") || !strings.HasSuffix(prepared.OperationID, ":prepare") ||
 		activated.OperationID != strings.TrimSuffix(prepared.OperationID, ":prepare")+":activate" {
 		return Segment{}, errors.New("invalid batches in flashcard migration segment")
@@ -183,7 +190,9 @@ func readMigrationSegment(path string, descriptor migrationSegmentDescriptor, un
 		!sameLegacyFingerprints(activatedPayload.InputFiles, preparedPayload.InputFiles) {
 		return Segment{}, errors.New("flashcard migration activation does not match its preparation")
 	}
-	if err := validateLegacyReplayPreparation(prepared.Changes[:len(prepared.Changes)-1], &preparedPayload); err != nil {
+	records := prepared.Changes[:len(prepared.Changes)-1]
+	allowEmpty := len(records) == 0 && isIncrementalLegacyPreparation(prepared.OperationID, preparedPayload.MigrationID, preparedEvent)
+	if err := validateLegacyReplayPreparation(records, &preparedPayload, allowEmpty); err != nil {
 		return Segment{}, err
 	}
 	return segment, nil

@@ -18,6 +18,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/google/uuid"
 	"github.com/open-spaced-repetition/go-fsrs/v3"
 	"github.com/siyuan-note/filelock"
 	"github.com/siyuan-note/riff"
@@ -242,6 +243,10 @@ func PrepareLegacyMigration(ctx context.Context, legacyRoot string,
 
 // Validate 重新计算候选摘要并验证全部权威记录。
 func (plan *LegacyMigrationPlan) Validate() error {
+	return plan.validate(false)
+}
+
+func (plan *LegacyMigrationPlan) validate(allowEmptyIncrement bool) error {
 	if plan == nil || strings.TrimSpace(plan.MigrationID) == "" || strings.TrimSpace(plan.OperationID) == "" {
 		return errors.New("legacy migration plan identity is incomplete")
 	}
@@ -255,11 +260,16 @@ func (plan *LegacyMigrationPlan) Validate() error {
 	if prepared.Kind != RecordEvent || prepared.Event == nil || prepared.Event.EventType != EventMigrationPrepared {
 		return errors.New("legacy migration plan lacks its prepared event")
 	}
-	normalized, err := normalizeChanges(plan.Changes[:len(plan.Changes)-1])
-	if err != nil {
-		return err
+	records := plan.Changes[:len(plan.Changes)-1]
+	if len(records) != 0 || !allowEmptyIncrement ||
+		!isIncrementalLegacyPreparation(plan.OperationID, plan.MigrationID, prepared.Event) {
+		var err error
+		records, err = normalizeChanges(records)
+		if err != nil {
+			return err
+		}
 	}
-	digest, err := checksum(normalized)
+	digest, err := checksum(records)
 	if err != nil {
 		return err
 	}
@@ -274,10 +284,24 @@ func (plan *LegacyMigrationPlan) Validate() error {
 		return err
 	}
 	if payload.MigrationID != plan.MigrationID || payload.RecordDigest != plan.RecordDigest ||
-		payload.EntityCount+payload.ReviewEventCount != len(plan.Changes)-1 {
+		payload.EntityCount < 0 || payload.ReviewEventCount < 0 ||
+		payload.EntityCount+payload.ReviewEventCount != len(records) {
 		return errors.New("legacy migration prepared event does not match its records")
 	}
 	return nil
+}
+
+func isIncrementalLegacyPreparation(operationID, migrationID string, prepared *Event) bool {
+	if prepared.EventType != EventMigrationPrepared || prepared.EntityID != migrationID ||
+		prepared.EventID != DeterministicID("migration-prepared-event", operationID) {
+		return false
+	}
+	baseActivation, ok := strings.CutPrefix(operationID, "legacy-migration:"+migrationID+":incremental:")
+	if !ok {
+		return false
+	}
+	baseActivation, ok = strings.CutSuffix(baseActivation, ":prepare")
+	return ok && uuid.Validate(baseActivation) == nil
 }
 
 func (options *LegacyMigrationOptions) validate() error {

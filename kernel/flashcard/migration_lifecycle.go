@@ -76,6 +76,11 @@ func (store *Store) ActivateLegacyMigration(ctx context.Context, legacyRoot stri
 	if err != nil {
 		return LegacyActivationResult{}, err
 	}
+	if status.State == MigrationStateActive && status.MigrationID == plan.MigrationID && status.Activated != nil {
+		if completed, found, retryErr := store.completedEmptyLegacyMigration(ctx, plan, status); found || retryErr != nil {
+			return completed, retryErr
+		}
+	}
 	if err = validateLegacyMigrationContinuation(status, plan); err != nil {
 		return LegacyActivationResult{}, err
 	}
@@ -84,7 +89,7 @@ func (store *Store) ActivateLegacyMigration(ctx context.Context, legacyRoot stri
 		if err != nil {
 			return LegacyActivationResult{}, err
 		}
-		if err = plan.Validate(); err != nil {
+		if err = plan.validate(true); err != nil {
 			return LegacyActivationResult{}, err
 		}
 	}
@@ -92,6 +97,7 @@ func (store *Store) ActivateLegacyMigration(ctx context.Context, legacyRoot stri
 		return LegacyActivationResult{}, fmt.Errorf("validate migrated flashcard references: %w", err)
 	}
 	prepared := plan.Changes[len(plan.Changes)-1].Event
+	emptyIncrement := len(plan.Changes) == 1
 	payload := MigrationActivatedPayload{
 		MigrationID: plan.MigrationID, PreparedEventID: prepared.EventID,
 		InputFiles: append([]LegacyFileFingerprint(nil), plan.InputFiles...), RecordDigest: plan.RecordDigest,
@@ -107,21 +113,29 @@ func (store *Store) ActivateLegacyMigration(ctx context.Context, legacyRoot stri
 		EventID:   DeterministicID("migration-activated-event", plan.MigrationID, plan.RecordDigest),
 		EntityID:  plan.MigrationID, OccurredAt: prepared.OccurredAt, Payload: payloadJSON,
 	}
+	if emptyIncrement {
+		// 相同的旧文件可能再次同步回来，激活事件仍须对应本次增量准备。
+		activation.EventID = DeterministicID("migration-activated-event", plan.MigrationID, plan.RecordDigest, prepared.EventID)
+	}
 	if err = activation.Validate(); err != nil {
 		return LegacyActivationResult{}, err
 	}
 	operationID := strings.TrimSuffix(plan.OperationID, ":prepare") + ":activate"
 	activationChange := Change{Kind: RecordEvent, Event: &activation}
-	preparedBatch, err := store.applyLocked(ctx, plan.OperationID, plan.Changes)
-	oversize := errors.Is(err, errSegmentTooLarge)
-	if err != nil && !oversize {
-		return LegacyActivationResult{}, err
+	var preparedBatch OperationBatch
+	paired := emptyIncrement
+	if !paired {
+		preparedBatch, err = store.applyLocked(ctx, plan.OperationID, plan.Changes)
+		paired = errors.Is(err, errSegmentTooLarge)
+		if err != nil && !paired {
+			return LegacyActivationResult{}, err
+		}
 	}
 	if err = store.projection.QuickCheck(ctx); err != nil {
 		return LegacyActivationResult{}, fmt.Errorf("validate migrated flashcard projection: %w", err)
 	}
 	var activationBatch OperationBatch
-	if oversize {
+	if paired {
 		preparedBatch, activationBatch, err = store.journal.appendMigration(plan, operationID, activationChange)
 		if err != nil {
 			return LegacyActivationResult{}, err
@@ -139,6 +153,30 @@ func (store *Store) ActivateLegacyMigration(ctx context.Context, legacyRoot stri
 		return LegacyActivationResult{}, err
 	}
 	return LegacyActivationResult{PreparedBatch: preparedBatch, ActivationBatch: activationBatch, Status: status}, nil
+}
+
+func (store *Store) completedEmptyLegacyMigration(ctx context.Context, plan LegacyMigrationPlan,
+	status LegacyMigrationStatus) (LegacyActivationResult, bool, error) {
+	var payload MigrationActivatedPayload
+	if err := decodeStrictJSON(status.Activated.Payload, &payload); err != nil {
+		return LegacyActivationResult{}, false, err
+	}
+	if payload.RecordDigest != checksumBytes([]byte("[]")) || !sameLegacyFingerprints(payload.InputFiles, plan.InputFiles) {
+		return LegacyActivationResult{}, false, nil
+	}
+	var operationID string
+	if err := store.projection.db.QueryRowContext(ctx, `SELECT b.operation_id FROM events e
+		JOIN operation_batches b ON b.batch_id = e.batch_id WHERE e.event_id = ?`, status.Activated.EventID).
+		Scan(&operationID); err != nil {
+		return LegacyActivationResult{}, false, fmt.Errorf("find completed incremental flashcard migration: %w", err)
+	}
+	preparedBatch, prepared := store.journal.FindOperation(strings.TrimSuffix(operationID, ":activate") + ":prepare")
+	activationBatch, activated := store.journal.FindOperation(operationID)
+	if !prepared || !activated || len(preparedBatch.Changes) != 1 || preparedBatch.Changes[0].Event == nil ||
+		preparedBatch.Changes[0].Event.EventID != payload.PreparedEventID {
+		return LegacyActivationResult{}, false, errors.New("completed incremental flashcard migration lacks its authority batches")
+	}
+	return LegacyActivationResult{PreparedBatch: preparedBatch, ActivationBatch: activationBatch, Status: status}, true, nil
 }
 
 func validateLegacyMigrationContinuation(status LegacyMigrationStatus, plan LegacyMigrationPlan) error {

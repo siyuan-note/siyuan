@@ -22,7 +22,7 @@ const browserCases = async (source: string, hideSource: string, selectionSource:
     };
     for (const mobile of [false, true]) {
         for (const mode of ["default", "empty", "late-unlock", "slow-new", "other-focus", "body-click", "body-input",
-            "hidden", "switched", "destroyed", "readonly", "history", "existing", "body-selection"]) {
+            "hidden", "switched", "destroyed", "readonly", "history", "existing", "preview", "body-selection"]) {
             let accept: (response: unknown) => void;
             const container = document.createElement("div");
             container.innerHTML = '<div class="protyle-title"><div class="protyle-title__input" contenteditable="true"></div>' +
@@ -61,7 +61,7 @@ const browserCases = async (source: string, hideSource: string, selectionSource:
                         host.addEventListener("click", event => event.stopPropagation());
                         onEditable(editable);
                     }
-                    focus() { this.wysiwyg.focus(); }
+                    focus() { (mobile ? this.wysiwyg.firstElementChild as HTMLElement : this.wysiwyg).focus(); }
                     setReadonly() {}
                     destroy() {}
                 }};
@@ -110,7 +110,18 @@ const browserCases = async (source: string, hideSource: string, selectionSource:
                 continue;
             }
             const text = mode === "empty" ? "" : "Template default title";
-            title.render(protyle, {data: {id: protyle.block.rootID, ial: {title: text}, refCount: 0}});
+            if (mode === "preview") other.focus();
+            title.render(protyle, {data: {id: protyle.block.rootID, ial: {title: text}, refCount: 0}}, mode === "preview");
+            if (mode === "preview") {
+                accept!({code: 0, data: {text, empty: false, blockDOM: "title", revision: "r0"}});
+                await new Promise(resolve => setTimeout(resolve, 0));
+                check.equal(document.activeElement, other, "recent documents do not take focus from search");
+                await title.openEditor();
+                check.ok(title.element.contains(document.activeElement), "the preview title remains editable on request");
+                container.remove();
+                other.remove();
+                continue;
+            }
             check.equal(title.editElement.contentEditable, "false", "plain title remains protected while its source loads");
             // Body rendering can clear the old readonly title's selection before the source response arrives.
             getSelection()!.removeAllRanges();

@@ -1371,6 +1371,7 @@ export const getArticle = (options: {
                 }
                 onGet({
                     updateReadonly: true,
+                    suppressFocus: true,
                     isValid: isCurrent,
                     onAVRenderError: showPreview,
                     data: getResponse,
@@ -1393,7 +1394,7 @@ export const getArticle = (options: {
                     afterCB: () => {
                         // Title metadata belongs to the document applied by onGet, which may wait for an unsaved title.
                         if (options.edit.protyle.options.render.title) {
-                            options.edit.protyle.title.render(options.edit.protyle, response);
+                            options.edit.protyle.title.render(options.edit.protyle, response, true);
                         }
                     },
                     afterAVRender: async () => {

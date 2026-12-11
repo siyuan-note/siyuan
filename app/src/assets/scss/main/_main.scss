@@ -225,6 +225,11 @@ body.body--harmony {
   }
 }
 
+.body--harmony.body--toolbar-hide .layout__wnd--center > [data-type="wnd"] > .fn__flex > .layout-tab-bar--readonly {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
 :root[data-harmony-window-controls] .body--harmony {
   --b3-window-controls-height: var(--harmony-window-controls-bottom);
 

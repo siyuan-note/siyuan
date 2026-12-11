@@ -8,7 +8,7 @@ import {promisify} from "node:util";
 import {compile, Logger} from "sass";
 import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
 
-const browserCases = async (source: string, topBarSource: string, css: string, theme: string, withBridge: boolean) => {
+const browserCases = async (source: string, topBarSource: string, touchSource: string, css: string, theme: string, withBridge: boolean) => {
     const check: typeof assert = require("node:assert/strict");
     const exports: typeof import("./harmonyWindowControls") = {} as typeof import("./harmonyWindowControls");
     new Function("exports", source)(exports);
@@ -24,18 +24,109 @@ const browserCases = async (source: string, topBarSource: string, css: string, t
     ${Array.from({length: 5}, (_, index) => `<button class="toolbar__item" id="extra-${index}">Extra</button>`).join("")}
     <button class="toolbar__item" id="visibleControl">Search</button><button class="toolbar__item" id="barMore">...</button>
     <div class="toolbar__window-gap"></div><div id="windowControls"></div></div>
-    <div id="dockLeft"></div><div class="layout-tab-row--harmony-controls"></div>`;
+    <div id="dockLeft"></div>
+    <div class="layout__wnd--center"><div data-type="wnd"><div class="fn__flex layout-tab-row--harmony-controls">
+    <ul class="fn__flex layout-tab-bar"><li id="tabLabel" class="item">Document</li></ul>
+    <ul class="layout-tab-bar layout-tab-bar--readonly fn__flex-1"><li class="item item--readonly">
+    <span class="block__icon block__icon--show" data-type="new"><svg></svg></span>
+    <span class="fn__flex-1"></span>
+    <span class="block__icon block__icon--show" data-type="more"><svg></svg></span>
+    </li></ul></div></div></div>`;
+    const checkTabActionAlignment = () => {
+        const center = (element: Element) => {
+            const rect = element.getBoundingClientRect();
+            return rect.top + rect.height / 2;
+        };
+        const tabCenter = center(document.getElementById("tabLabel"));
+        const actions = document.querySelectorAll(".layout-tab-bar--readonly .block__icon");
+        check.equal(actions.length, 2);
+        actions.forEach(action => check.ok(Math.abs(center(action) - tabCenter) < 1,
+            `${action.getAttribute("data-type")} is centered with the tab`));
+    };
     const toolbar = document.getElementById("toolbar");
     const control = document.getElementById("visibleControl");
+    if (withBridge) {
+        document.documentElement.dataset.frontend = "desktop";
+        const touch: typeof import("../layout/harmonyTopBarTouch") = {} as typeof import("../layout/harmonyTopBarTouch");
+        new Function("exports", "require", touchSource)(touch, () => ({Constants: {SIZE_DRAG_THRESHOLD: 5}}));
+        touch.bindHarmonyTopBarTouch(toolbar);
+
+        let activations = 0;
+        control.addEventListener("click", () => activations++);
+        const press = (target: Element, type: string, x = 100, pointerType = "touch") => target.dispatchEvent(
+            new PointerEvent(type, {bubbles: true, cancelable: true, pointerId: 8, isPrimary: true, pointerType,
+                clientX: x, clientY: 14}));
+        const tap = (end = control, endX = 100) => {
+            press(control, "pointerdown");
+            press(end, "pointerup", endX);
+        };
+
+        tap();
+        press(toolbar, "click", 95);
+        check.equal(activations, 1, "restores a touch click retargeted to the toolbar");
+        press(toolbar, "click");
+        check.equal(activations, 1, "uses a touch only once");
+
+        tap();
+        press(control, "click");
+        check.equal(activations, 2, "a click on the button runs once");
+        tap();
+        press(toolbar, "click", 100, "mouse");
+        check.equal(activations, 2, "a mouse click leaves the toolbar background inactive");
+
+        tap(toolbar);
+        press(toolbar, "click");
+        tap(control, 115);
+        press(toolbar, "click");
+        press(control, "pointerdown");
+        press(control, "pointercancel");
+        press(toolbar, "click");
+        tap();
+        press(document.getElementById("dockLeft"), "pointerdown");
+        press(toolbar, "click");
+        tap();
+        control.setAttribute("disabled", "");
+        press(toolbar, "click");
+        control.removeAttribute("disabled");
+        check.equal(activations, 2, "does not restore canceled, moved, outside or disabled actions");
+
+        for (const id of ["toolbarVIP", "toolbarTitle"]) {
+            const item = document.createElement("div");
+            item.id = id;
+            item.dataset.topbarEntry = id;
+            item.innerHTML = '<div class="toolbar__item"><svg><use href="#iconVIP"></use></svg></div>';
+            toolbar.insertBefore(item, control);
+            const icon = item.querySelector("use");
+            let clicks = 0;
+            item.addEventListener("click", () => clicks++);
+            press(icon, "pointerdown");
+            press(icon, "pointerup");
+            press(toolbar, "click");
+            check.equal(clicks, 1, "a nested account icon recovers the click on its toolbar entry");
+            press(icon, "pointerdown");
+            press(icon, "pointerup");
+            press(icon, "click");
+            check.equal(clicks, 2, "a regular account click activates its entry once");
+            item.remove();
+        }
+    }
     const root = document.documentElement;
     const gap = toolbar.querySelector<HTMLElement>(".toolbar__window-gap");
     const geometry = {windowWidth: innerWidth * 2, rightInset: 280, bottom: 100, movable: true};
     let dragArea: number[] = [];
+    let dragAreas: number[][] = [];
+    const supportsDragAreas = innerWidth >= 500;
     if (withBridge) {
         window.SiYuanHarmonyWindowControls = {
             connect: () => JSON.stringify(geometry),
             setDragArea: (...area: number[]) => { dragArea = area; },
         };
+        if (supportsDragAreas) {
+            Object.assign(window.SiYuanHarmonyWindowControls, {setDragAreas: (value: string) => {
+                dragAreas = JSON.parse(value) as number[][];
+                dragArea = dragAreas[0] || [0, 0, 0, 0];
+            }});
+        }
         window.siyuan = {config: {appearance: {hideToolbar: false}}} as typeof window.siyuan;
         window.addEventListener("resize", topBar.resizeTopBar);
     }
@@ -45,6 +136,8 @@ const browserCases = async (source: string, topBarSource: string, css: string, t
     if (!withBridge) {
         check.equal(root.hasAttribute("data-harmony-window-controls"), false);
         check.equal(gap.clientWidth, 0);
+        document.body.classList.add("body--toolbar-hide");
+        checkTabActionAlignment();
         return;
     }
     await waitForLayout();
@@ -61,12 +154,42 @@ const browserCases = async (source: string, topBarSource: string, css: string, t
     }
 
     document.body.classList.add("body--toolbar-hide");
+    if (supportsDragAreas) {
+        const rail = document.getElementById("drag");
+        const row = document.querySelector<HTMLElement>(".layout-tab-row--harmony-controls");
+        toolbar.style.top = "0";
+        document.getElementById("dockLeft").style.position = "fixed";
+        const spacer = row.querySelector<HTMLElement>(".layout-tab-bar--readonly .fn__flex-1");
+        const toolbarLeft = rail.getBoundingClientRect().left;
+        rail.style.setProperty("--b3-toolbar-drag-left", "60px");
+        row.style.paddingLeft = toolbarLeft + 60 + "px";
+        row.style.paddingRight = innerWidth - rail.getBoundingClientRect().right + "px";
+        spacer.style.alignSelf = "stretch";
+        window.dispatchEvent(new Event("siyuan-harmony-tab-layout"));
+        await waitForLayout();
+        const hitsDragArea = (x: number, y: number) => dragAreas.some(([left, top, right, bottom]) =>
+            left <= x * 2 && x * 2 < right && top <= y * 2 && y * 2 < bottom);
+        const hitsCenter = (element: Element) => {
+            const box = element.getBoundingClientRect();
+            return hitsDragArea(box.left + box.width / 2, box.top + box.height / 2);
+        };
+        check.ok(hitsDragArea(toolbarLeft + 30, toolbar.clientHeight / 2), "space before the first tab can move the window");
+        check.ok(hitsCenter(spacer), "space between new tab and the tab menu can move the window");
+        row.querySelectorAll("#tabLabel, .block__icon").forEach(action =>
+            check.equal(hitsCenter(action), false, "tab controls remain clickable"));
+        spacer.style.flex = "0 0 0px";
+        await waitForLayout();
+        check.equal(dragAreas.length, 2, "shrinking tabs removes the middle drag area");
+        spacer.style.flex = "";
+        await waitForLayout();
+    }
     const overlay = document.createElement("div");
     Object.assign(overlay.style, {position: "fixed", inset: "0", zIndex: "100"});
     document.body.append(overlay);
     await waitForLayout();
     check.deepEqual(dragArea, [0, 0, 0, 0]);
     check.equal(document.querySelector(".layout-tab-row--harmony-controls").clientHeight, 50);
+    checkTabActionAlignment();
     check.equal(getComputedStyle(document.getElementById("dockLeft")).marginTop, "50px");
     overlay.remove();
 
@@ -92,6 +215,7 @@ test("Harmony desktop shares a row with native buttons and excludes the drag gap
         .match(/^export const resizeTopBar = .*?^};/ms)?.[0];
     assert.ok(topBarText);
     const topBarSource = compileTypeScript(topBarText);
+    const touchSource = compileTypeScript(readFileSync(join(__dirname, "../layout/harmonyTopBarTouch.ts"), "utf8"));
     const css = compile(join(__dirname, "../assets/scss/base.scss"), {logger: Logger.silent}).css;
     const themes = ["daylight", "midnight"].map(theme =>
         readFileSync(join(__dirname, `../../appearance/themes/${theme}/theme.css`), "utf8"));
@@ -102,7 +226,7 @@ app.setPath("userData",${JSON.stringify(join(directory, "profile"))});
 app.commandLine.appendSwitch("disable-gpu");
 const run=(win,theme,bridge)=>win.webContents.executeJavaScript(
     "(()=>{const __name=value=>value;return ("+${JSON.stringify(browserCases.toString())}+")("+
-    [${JSON.stringify(source)},${JSON.stringify(topBarSource)},${JSON.stringify(css)},theme,bridge].map(value=>JSON.stringify(value)).join(",")+");})()"
+    [${JSON.stringify(source)},${JSON.stringify(topBarSource)},${JSON.stringify(touchSource)},${JSON.stringify(css)},theme,bridge].map(value=>JSON.stringify(value)).join(",")+");})()"
 );
 app.whenReady().then(async()=>{
     const win=new BrowserWindow({show:false,width:960,height:680,useContentSize:true,

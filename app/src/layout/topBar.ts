@@ -33,6 +33,7 @@ import {openCard} from "../card/openCard";
 import {openFlashcardV2ToolbarMenu} from "../card/flashcardV2";
 import {getWorkspaceName, setTitle} from "../util/processTitle";
 import {bindTopBarDrag} from "./topBarDrag";
+import {bindHarmonyTopBarTouch} from "./harmonyTopBarTouch";
 import {
     applyTopBarEntryVisibility,
     setEntryOrderValue,
@@ -119,6 +120,7 @@ ${isInMobileApp() ? `<div id="barExit" data-topbar-entry="barExit" class="ft__er
 <div class="fn__flex" id="windowControls"></div>`;
     applyTopBarEntryVisibility();
     bindTopBarDrag(toolbarElement, (order) => setEntryOrderValue(TOP_BAR_ROOT_PATH, order));
+    bindHarmonyTopBarTouch(toolbarElement);
     const updateTopBarLayout = () => {
         applyTopBarEntryVisibility();
         resizeTopBar();

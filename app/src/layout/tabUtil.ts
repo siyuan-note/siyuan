@@ -225,6 +225,9 @@ const positionTabHeaders = (wndsTemp: Wnd[], centerRect: DOMRect, toolbarDragEle
             (dragElement.style as CSSStyleDeclarationElectron).WebkitAppRegion = "";
         }
     });
+    if (harmonyWindowControls) {
+        window.dispatchEvent(new Event("siyuan-harmony-tab-layout"));
+    }
 };
 
 export const getActiveTab = (wndActive = true) => {

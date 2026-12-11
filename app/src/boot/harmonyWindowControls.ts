@@ -5,6 +5,8 @@ interface IHarmonyWindowControlsGeometry {
     movable: boolean;
 }
 
+type DragBounds = [left: number, top: number, right: number, bottom: number];
+
 const getGeometry = (value: unknown): IHarmonyWindowControlsGeometry | undefined => {
     if (!value || typeof value !== "object" || !("windowWidth" in value) || !("rightInset" in value) ||
         !("bottom" in value) || !("movable" in value)) {
@@ -26,12 +28,62 @@ export const initHarmonyWindowControls = () => {
         return;
     }
     const root = document.documentElement;
+    const rail = toolbar.querySelector<HTMLElement>("#drag");
+    const multiAreaBridge = bridge as typeof bridge & {setDragAreas?(bounds: string): void};
+    const supportsDragAreas = typeof multiAreaBridge.setDragAreas === "function";
     let geometry: IHarmonyWindowControlsGeometry | undefined;
     let dragArea = "";
     let frame = 0;
+    let tabSpacers: HTMLElement[] = [];
+
+    const getDragAreas = (): DragBounds[] => {
+        if (!geometry?.movable || window.innerWidth <= 0) {
+            return [];
+        }
+        const scale = geometry.windowWidth / window.innerWidth;
+        const rightLimit = geometry.windowWidth - geometry.rightInset;
+        const toolbarRect = toolbar.getBoundingClientRect();
+        const bounds: DragBounds[] = [];
+        const addBounds = (element: HTMLElement, clipLeft = toolbarRect.left, clipRight = toolbarRect.right) => {
+            const rect = element.getBoundingClientRect();
+            const left = Math.max(rect.left, clipLeft, 0);
+            const right = Math.min(rect.right, clipRight, rightLimit / scale);
+            const top = Math.max(rect.top, toolbarRect.top, 0);
+            const bottom = Math.min(rect.bottom, toolbarRect.bottom);
+            if (left < right && top < bottom &&
+                document.elementFromPoint((left + right) / 2, (top + bottom) / 2) === element) {
+                bounds.push([left * scale, top * scale, Math.min(right * scale, rightLimit), bottom * scale]);
+            }
+        };
+
+        addBounds(gap);
+        if (!rail || rail.dataset.topbarReordering === "true") {
+            return bounds;
+        }
+        if (!document.body.classList.contains("body--toolbar-hide")) {
+            addBounds(rail);
+            return bounds;
+        }
+        const railRect = rail.getBoundingClientRect();
+        // 沿用桌面端由页签布局给出的两侧留白，以及页签操作按钮之间的空白。
+        const leftWidth = parseFloat(getComputedStyle(rail, "::before").width) || 0;
+        const rightWidth = parseFloat(getComputedStyle(rail, "::after").width) || 0;
+        addBounds(rail, railRect.left, railRect.left + leftWidth);
+        addBounds(rail, railRect.right - rightWidth, railRect.right);
+        tabSpacers.forEach(spacer => addBounds(spacer, railRect.left, railRect.right));
+        return bounds;
+    };
 
     const updateDragArea = () => {
         frame = 0;
+        if (supportsDragAreas) {
+            const next = JSON.stringify(getDragAreas());
+            if (next !== dragArea) {
+                multiAreaBridge.setDragAreas(next);
+                dragArea = next;
+            }
+            return;
+        }
         const rect = gap.getBoundingClientRect();
         const visible = geometry?.movable && window.innerWidth > 0 && rect.width > 0 && rect.height > 0 &&
             document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2) === gap;
@@ -80,6 +132,20 @@ export const initHarmonyWindowControls = () => {
     const observer = new MutationObserver(scheduleDragArea);
     observer.observe(toolbar, {attributes: true, attributeFilter: ["class", "data-hide"], childList: true, subtree: true});
     observer.observe(document.body, {attributes: true, attributeFilter: ["class"], childList: true});
+    if (supportsDragAreas && rail) {
+        resizeObserver.observe(rail);
+        observer.observe(rail, {attributes: true, attributeFilter: ["style", "data-topbar-reordering"]});
+        const updateTabSpacers = () => {
+            const next = Array.from(document.querySelectorAll<HTMLElement>(
+                ".layout-tab-row--harmony-controls > .layout-tab-bar--readonly .item--readonly > .fn__flex-1"));
+            tabSpacers.filter(spacer => !next.includes(spacer)).forEach(spacer => resizeObserver.unobserve(spacer));
+            next.filter(spacer => !tabSpacers.includes(spacer)).forEach(spacer => resizeObserver.observe(spacer));
+            tabSpacers = next;
+            scheduleDragArea();
+        };
+        window.addEventListener("siyuan-harmony-tab-layout", updateTabSpacers);
+        updateTabSpacers();
+    }
     applyGeometry();
     if (geometry) {
         window.dispatchEvent(new Event("resize"));

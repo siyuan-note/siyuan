@@ -60,7 +60,7 @@ const loadTabUtil = (headerTop: number, frontend = "desktop-window", platform = 
         saved.set(key, Object.getOwnPropertyDescriptor(globalThis, key));
     }
     Object.assign(globalThis, {
-        window: {siyuan: {layout: {layout: center, centerLayout: center}, config: {appearance: {hideToolbar: true}}}},
+        window: {dispatchEvent() {}, siyuan: {layout: {layout: center, centerLayout: center}, config: {appearance: {hideToolbar: true}}}},
         document: {
             getElementById: () => frontend === "desktop-window" ? null : toolbarDrag,
             querySelector: () => ({getBoundingClientRect: () => ({left: 780, right: 900, width: 120})}),

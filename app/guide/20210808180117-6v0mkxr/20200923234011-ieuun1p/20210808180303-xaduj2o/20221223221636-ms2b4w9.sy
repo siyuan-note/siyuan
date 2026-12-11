@@ -1452,7 +1452,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The review counter shows new-card progress first and existing-card progress second. Cards are grouped by their state when the session starts and stay in that group after ratings in this session. On desktop, hover over the counts to see the breakdown and click to hide or show them. On mobile, tap the eye icon to hide or show the counts and tap the info icon to see the breakdown."
+					"Data": "The review counter shows new-card progress first and existing-card progress second. Cards are grouped by their state when the session starts and stay in that group after ratings in this session. On desktop, hover over the counts to see the breakdown and click to hide or show them. On mobile, counts stay visible during review. Tap the counts or the info icon to see the breakdown."
 				}
 			]
 		},

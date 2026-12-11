@@ -405,16 +405,14 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
                     }
                 }
                 new Function("exports", "require", data.counterSource)(exports, () =>
-                    ({escapeHtml: String, showMessage: (): void => undefined, reviewStateLabel: String, AdaptiveDialog}));
+                    ({escapeHtml: String, reviewStateLabel: String, AdaptiveDialog}));
                 Object.assign(window, {siyuan: {languages: {flashcardNewCard: "New", flashcardReviewCard: "Review",
-                    flashcardHideSessionCount: "Hide counts", flashcardShowSessionCount: "Show counts",
-                    flashcardSessionCompleted: "Completed", close: "Close"}}});
+                    flashcardSessionProgress: "Review progress", flashcardSessionCompleted: "Completed", close: "Close"}}});
                 const bound = exports.bindFlashcardV2ReviewCounter(surface, true, () => undefined);
                 const panel = surface.querySelector<HTMLElement>("[data-flashcard-info]");
                 const meta = surface.querySelector(".card__v2-session-meta");
                 const toggle = meta.querySelector<HTMLButtonElement>('[data-type="review-info"]');
                 const counterButton = meta.querySelector<HTMLButtonElement>("[data-flashcard-counter]");
-                const detailButton = meta.querySelector<HTMLButtonElement>("[data-flashcard-progress]");
                 const count = counterButton.querySelector<HTMLElement>("[data-flashcard-count]");
                 const progress = {newCards: {position: 1, total: 3}, oldCards: {position: 2, total: 4},
                     completed: 2, remaining: 5, total: 7, new: 3, learning: 0, review: 4, relearning: 0, skipped: 0};
@@ -422,11 +420,12 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
                 const position = counterButton.getBoundingClientRect();
                 const pill = toggle.querySelector<HTMLElement>(".protyle-breadcrumb__icon");
                 if (!panel.hidden || !position.width || position.left <= toggle.getBoundingClientRect().right ||
-                    [counterButton, detailButton, toggle].some(button => button.offsetWidth < 44 || button.offsetHeight < 44) ||
+                    [counterButton, toggle].some(button => button.offsetWidth < 44 || button.offsetHeight < 44) ||
                     pill.offsetHeight !== 24 ||
                     count.textContent !== "1 / 3 + 2 / 4" ||
-                    counterButton.querySelector("use").getAttribute("xlink:href") !== "#iconEyeoff" ||
-                    detailButton.querySelector("use").getAttribute("xlink:href") !== "#iconInfo") {
+                    meta.querySelectorAll("button").length !== 2 ||
+                    counterButton.querySelector("use").getAttribute("xlink:href") !== "#iconInfo" ||
+                    counterButton.getAttribute("aria-haspopup") !== "dialog" || counterButton.hasAttribute("aria-pressed")) {
                     throw Error("Progress is visible and tappable beside the collapsed breadcrumb");
                 }
                 toggle.click();
@@ -437,22 +436,19 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
                 toggle.click();
                 if (!panel.hidden || toggle.getAttribute("aria-expanded") !== "false") { throw Error("Collapse breadcrumb"); }
                 counterButton.click();
-                bound.update({...progress, newCards: {position: 2, total: 3}});
-                if (count.offsetWidth || counterButton.getAttribute("aria-label") !== "Show counts" ||
-                    counterButton.getAttribute("aria-pressed") !== "true" ||
-                    counterButton.querySelector("use").getAttribute("xlink:href") !== "#iconEye") {
-                    throw Error("Counts must stay hidden after a progress update");
-                }
-                detailButton.click();
                 const details = document.querySelector("[data-flashcard-queue-details]");
-                if (!details?.textContent.includes("Completed2") || count.offsetWidth) {
-                    throw Error("Details must open without revealing the counts");
+                if (!details?.textContent.includes("Completed2") || !count.offsetWidth) {
+                    throw Error("Opening details must keep the counts visible");
+                }
+                bound.update({...progress, completed: 3, newCards: {position: 2, total: 3}});
+                if (!details.textContent.includes("Completed3") || !count.offsetWidth ||
+                    String(count.textContent) !== "2 / 3 + 2 / 4") {
+                    throw Error("A progress update must refresh both the counts and details");
                 }
                 document.querySelector<HTMLButtonElement>(".b3-dialog__action button").click();
-                counterButton.click();
                 if (!count.offsetWidth || String(count.textContent) !== "2 / 3 + 2 / 4" ||
-                    counterButton.getAttribute("aria-pressed") !== "false" || document.querySelector("[data-flashcard-queue-details]")) {
-                    throw Error("Restoring counts must show the latest progress");
+                    document.querySelector("[data-flashcard-queue-details]")) {
+                    throw Error("Closing details must keep the latest counts visible");
                 }
                 const reference = document.createElement("div");
                 reference.className = "toolbar toolbar--border mobile-topbar";

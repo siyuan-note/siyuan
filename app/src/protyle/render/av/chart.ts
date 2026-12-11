@@ -171,7 +171,10 @@ export const renderDatabaseChart = (block: HTMLElement, protyle: IProtyle, data:
             <svg aria-hidden="true"><use xlink:href="#iconDown"></use></svg>
         </button>`;
     }).join("") : "";
-    const table = configured && points.length ? `<details${cannotShowPie ? " open" : ""}><summary>${escapeHtml(lang.statistics)}</summary>
+    const table = configured && points.length ? `<details${cannotShowPie ? " open" : ""}><summary>
+        <svg class="b3-list-item__arrow" aria-hidden="true"><use xlink:href="#iconRight"></use></svg>
+        <span>${escapeHtml(lang.statistics)}</span>
+        </summary>
         <table><thead><tr><th>${escapeHtml(lang.group)}</th><th>${escapeHtml(lang.calc)}</th></tr></thead><tbody></tbody></table></details>` : "";
     const message = !configured ? lang.avChartSelectFields : !points.length ? lang.emptyContent : cannotShowPie ? lang.avChartPieValues : "";
     block.removeAttribute(Constants.ATTRIBUTE_V_SCROLL);

@@ -109,9 +109,18 @@ const chartCases = async (sources: Record<string, string>, css: string) => {
             check(option.legend[0].show && option.series[0].label.position === "inside", "narrow pie keeps category labels in its legend");
         }
         check(element.querySelectorAll("tbody tr").length === 0, "collapsed table defers rows");
-        element.querySelector("details").open = true;
+        const summary = element.querySelector("summary");
+        const arrow = summary.querySelector("svg");
+        check(arrow?.getAttribute("aria-hidden") === "true" &&
+            arrow.querySelector("use")?.getAttribute("xlink:href") === "#iconRight", "statistics uses the shared disclosure arrow");
+        check(getComputedStyle(summary).listStyleType === "none" && getComputedStyle(arrow).transform === "none", "collapsed statistics shows only the right-facing arrow");
+        summary.click();
         await tick();
         check(element.querySelector("tbody td").textContent === "<category>" && !element.querySelector("category"), "safe category label");
+        arrow.getAnimations().forEach(animation => animation.finish());
+        check(new DOMMatrix(getComputedStyle(arrow).transform).b === 1, "expanded statistics points the arrow down");
+        summary.click();
+        check(!element.querySelector("details").open, "clicking the summary again collapses statistics");
         plot.remove();
         check(!window.echarts.getInstanceById(chartID), "detached canvas disposed");
     }

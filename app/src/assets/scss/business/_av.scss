@@ -9,9 +9,22 @@
     margin: 8px 0;
   }
 
-  summary {
+  details > summary {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-block-size: var(--b3-ui-list-height, 28px);
+    list-style: none;
     cursor: pointer;
     color: var(--b3-theme-on-surface);
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  details[open] > summary > .b3-list-item__arrow {
+    transform: rotate(90deg);
   }
 
   button:focus-visible {

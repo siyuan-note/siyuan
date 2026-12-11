@@ -4,7 +4,7 @@ import {resolve} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
 import {ModuleKind, transpileModule} from "typescript";
-import {resolveEntryOrder} from "./order";
+import {reorderEntrySlots, resolveEntryOrder} from "./order";
 import {resetEntryProfileOrder} from "./profile";
 import * as catalog from "./catalog";
 import * as profileVisibility from "./profile";
@@ -23,20 +23,48 @@ test("obsolete application preferences preserve the desktop main menu's fixed sl
     const runtime = {} as typeof import("./runtime");
     const config = {active: "custom", profiles: [{id: "custom", entries: {"application.markdownEditor": false}}]};
     const window = {siyuan: {config: {appearance: {entryVisibility: config}}}};
+    const Constants = {MENU_BAR_MAIN_MENU: "barMainMenu"};
     runInNewContext(compiled, {exports: runtime, window, require: () => ({
-        ...catalog, ...profileVisibility, Constants: {},
+        ...catalog, ...profileVisibility, Constants, isDockOrderScope, reorderEntrySlots, resolveEntryOrder,
     })});
+    class MenuElement {
+        parent?: MenuElement;
+        children: MenuElement[] = [];
+        classList = {contains: (name: string) => name === this.className};
+        constructor(public id = "", private className = "", private submenu?: MenuElement) {}
+        get isConnected() { return !!this.parent; }
+        get childElementCount() { return this.children.length; }
+        getAttribute(name: string) { return name === "data-id" ? this.id : null; }
+        querySelector(selector: string) {
+            return selector.startsWith(":scope > .b3-menu__submenu") ? this.submenu :
+                this.children.find(child => child.classList.contains("b3-menu__item"));
+        }
+        remove() {
+            if (this.parent) {
+                this.parent.children.splice(this.parent.children.indexOf(this), 1);
+                this.parent = undefined;
+            }
+        }
+        append(child: MenuElement) {
+            child.remove();
+            child.parent = this;
+            this.children.push(child);
+        }
+    }
+    const layouts = new MenuElement();
+    layouts.append(new MenuElement()); // 布局子菜单用自定义容器渲染搜索框和已保存布局。
+    const empty = new MenuElement();
+    empty.append(new MenuElement("separator_3", "b3-menu__separator"));
     const ids = ["config", "separator_1", "workspaceList", "layout", "separator_2", "safeQuit"];
-    const children = ids.map(id => ({
-        id, removed: false,
-        getAttribute: () => id,
-        classList: {contains: (name: string) => name === (id.startsWith("separator") ? "b3-menu__separator" : "b3-menu__item")},
-        querySelector: (): undefined => undefined,
-        remove() { this.removed = true; },
-    }));
-    const menu = {dataset: {name: "barMainMenu"}, querySelector: () => ({children})};
+    const items = new MenuElement();
+    for (const id of ids) {
+        items.append(new MenuElement(id, id.startsWith("separator") ? "b3-menu__separator" : "b3-menu__item",
+            id === "layout" ? layouts : undefined));
+    }
+    items.append(new MenuElement("emptySubmenu", "b3-menu__item", empty));
+    const menu = {dataset: {name: Constants.MENU_BAR_MAIN_MENU}, querySelector: () => items};
     runtime.applyMenuEntryVisibility(menu as unknown as HTMLElement);
-    assert.deepEqual(children.filter(item => !item.removed).map(item => item.id), ids);
+    assert.deepEqual(items.children.map(item => item.id), ids);
 });
 
 test("new profiles follow changed catalog defaults while explicit and legacy values stay fixed", () => {

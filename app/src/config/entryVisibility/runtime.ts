@@ -288,7 +288,8 @@ const normalizeSeparators = (itemsElement: Element) => {
         const submenu = item.querySelector(":scope > .b3-menu__submenu > .b3-menu__items");
         if (submenu) {
             normalizeSeparators(submenu);
-            if (!submenu.querySelector(":scope > .b3-menu__item")) {
+            // 自定义子菜单也可以直接包含搜索框、列表等内容。
+            if (!submenu.childElementCount) {
                 item.remove();
             }
         }

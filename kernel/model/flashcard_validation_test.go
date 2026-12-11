@@ -6,12 +6,58 @@ package model
 
 import (
 	"context"
+	"encoding/json"
+	"path/filepath"
 	"slices"
 	"testing"
 
+	flashcardv2 "github.com/siyuan-note/siyuan/kernel/flashcard"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
+
+func TestFlashcardConflictSelectionPreservesMissingReferenceWithoutBypassingEncryption(t *testing.T) {
+	oldConf, oldLangs := Conf, util.Langs
+	oldDB := util.BlockTreeDBPath
+	Conf = &AppConf{Lang: "en"}
+	util.Langs = map[string]map[int]string{"en": {180: "block does not exist", 313: "encrypted notebook is unsupported"}}
+	util.BlockTreeDBPath = filepath.Join(t.TempDir(), "blocktree.db")
+	treenode.InitBlockTree(true)
+	t.Cleanup(func() {
+		treenode.CloseDatabase()
+		util.BlockTreeDBPath, Conf, util.Langs = oldDB, oldConf, oldLangs
+		if oldDB != "" {
+			treenode.InitBlockTree(false)
+		}
+	})
+	const encryptedBoxID = "20261211000000-enctest"
+	tree := treenode.NewTree(encryptedBoxID, "/20261211000001-enctest.sy", "/Flashcard", "Flashcard")
+	treenode.UpsertBlockTree(tree)
+	markRuntimeEncryptedBox(encryptedBoxID)
+	t.Cleanup(func() { forgetRuntimeEncryptedBox(encryptedBoxID) })
+
+	for _, tc := range []struct {
+		name, blockID, want string
+		preservesSourceRef  bool
+	}{
+		{name: "missing unchanged", blockID: "20261211000002-missing", preservesSourceRef: true},
+		{name: "missing changed", blockID: "20261211000002-missing", want: "block does not exist"},
+		{name: "encrypted unchanged", blockID: tree.Root.ID, preservesSourceRef: true, want: "encrypted notebook is unsupported"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			payload, err := json.Marshal(flashcardv2.CardSourceRef{EntityType: "block", EntityID: tc.blockID})
+			if err != nil {
+				t.Fatal(err)
+			}
+			err = validateFlashcardV2ConflictSelection(flashcardv2.EntityRevision{
+				EntityType: flashcardv2.EntityCardSourceRef, Payload: payload,
+			}, tc.preservesSourceRef)
+			if tc.want == "" && err != nil || tc.want != "" && (err == nil || err.Error() != tc.want) {
+				t.Fatalf("want %q, got %v", tc.want, err)
+			}
+		})
+	}
+}
 
 func TestValidateFlashcardBlockIDsReportsSpecificFailure(t *testing.T) {
 	oldConf, oldLangs := Conf, util.Langs

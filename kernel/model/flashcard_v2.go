@@ -857,10 +857,17 @@ func ResolveFlashcardV2Conflict(ctx context.Context,
 	if err != nil {
 		return flashcardv2.EntityRevision{}, err
 	}
-	request.ValidateSelected = func(revision flashcardv2.EntityRevision) error {
-		return validateFlashcardV2EntityBoundary(revision.EntityType, revision.Deleted, revision.Payload)
-	}
+	request.ValidateSelected = validateFlashcardV2ConflictSelection
 	return store.ResolveEntityConflict(ctx, request)
+}
+
+func validateFlashcardV2ConflictSelection(revision flashcardv2.EntityRevision, preservesSourceRef bool) error {
+	err := validateFlashcardV2EntityBoundary(revision.EntityType, revision.Deleted, revision.Payload)
+	var missing flashcardBlockMissingError
+	if preservesSourceRef && errors.As(err, &missing) {
+		return nil
+	}
+	return err
 }
 
 // CreateFlashcardV2AdvancedSource 由有序普通块创建分组挖空或有序多空卡源。

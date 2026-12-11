@@ -7273,7 +7273,8 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin","writable"];
     };
     /**
-     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     * 按选中的版本合并闪卡冲突。当现行卡源引用与所有冲突分支的内容完全一致时，
+     * 来源块暂不可用仍可合并修订，加密笔记本限制仍然适用。失败返回 code=-1 和空 data。
      */
     "/api/flashcard/resolveConflict": {
         request: FlashcardV2ConflictResolutionRequestInput;

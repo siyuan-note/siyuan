@@ -10,6 +10,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"slices"
 	"sort"
 	"strings"
 )
@@ -25,12 +26,13 @@ type EntityConflictGroup struct {
 
 // ConflictResolutionRequest 描述用户选择一个分支并生成合并修订的操作。
 type ConflictResolutionRequest struct {
-	OperationID      string                     `json:"operationID"`
-	EntityType       EntityType                 `json:"entityType"`
-	EntityID         string                     `json:"entityID"`
-	SelectedRevision string                     `json:"selectedRevisionID"`
-	ResolvedAt       int64                      `json:"resolvedAt"`
-	ValidateSelected func(EntityRevision) error `json:"-"`
+	OperationID      string     `json:"operationID"`
+	EntityType       EntityType `json:"entityType"`
+	EntityID         string     `json:"entityID"`
+	SelectedRevision string     `json:"selectedRevisionID"`
+	ResolvedAt       int64      `json:"resolvedAt"`
+
+	ValidateSelected func(revision EntityRevision, preservesSourceRef bool) error `json:"-"`
 }
 
 // ListEntityConflicts 返回未解决的实体冲突，可限定到指定复习集。
@@ -130,8 +132,15 @@ func (store *Store) ResolveEntityConflict(ctx context.Context,
 		return EntityRevision{}, errDeleteDefaultPreset
 	}
 	if request.ValidateSelected != nil {
-		if err = request.ValidateSelected(selected); err != nil {
+		currentRef, refErr := store.projection.unchangedSourceRefRevision(ctx, selected, revisionIDs)
+		if refErr != nil {
+			return EntityRevision{}, refErr
+		}
+		if err = request.ValidateSelected(selected, currentRef != ""); err != nil {
 			return EntityRevision{}, err
+		}
+		if currentRef != "" && !slices.Contains(revisionIDs, currentRef) {
+			revisionIDs = append(revisionIDs, currentRef)
 		}
 	}
 	payload, err := conflictResolutionPayload(request.OperationID, selected)
@@ -151,6 +160,27 @@ func (store *Store) ResolveEntityConflict(ctx context.Context,
 		return EntityRevision{}, err
 	}
 	return merge, nil
+}
+
+// unchangedSourceRefRevision 仅在当前引用与全部待合并分支完全一致时返回当前修订。
+func (projection *Projection) unchangedSourceRefRevision(ctx context.Context, selected EntityRevision, revisionIDs []string) (string, error) {
+	if selected.EntityType != EntityCardSourceRef || selected.Deleted {
+		return "", nil
+	}
+	current, found, err := projection.CurrentEntity(ctx, selected.EntityType, selected.EntityID)
+	if err != nil || !found || current.Deleted || !bytes.Equal(current.Payload, selected.Payload) {
+		return "", err
+	}
+	for _, revisionID := range revisionIDs {
+		if revisionID == current.RevisionID || revisionID == selected.RevisionID {
+			continue
+		}
+		revision, found, err := projection.entityRevisionByID(ctx, revisionID)
+		if err != nil || !found || revision.Deleted || !bytes.Equal(revision.Payload, selected.Payload) {
+			return "", err
+		}
+	}
+	return current.RevisionID, nil
 }
 
 func (store *Store) conflictResolutionFromBatch(ctx context.Context, batch OperationBatch,

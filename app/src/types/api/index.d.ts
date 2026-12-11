@@ -7131,7 +7131,8 @@ export interface APIPOSTRoutes {
     };
     /**
      * 返回未解决的闪卡实体冲突。limit 取 1 到 1000；reviewSetID 非空时只查询该复习集。
-     * 省略 reviewSetID、传 null 或空字符串时列出所有类型的冲突；失败返回 code=-1 和空 data。
+     * 省略 reviewSetID、传 null 或空字符串时列出所有类型的冲突。复习集冲突优先，两类均按发现时间排列。
+     * 结果在排序后按 limit 截取；失败返回 code=-1 和空 data。
      */
     "/api/flashcard/listConflicts": {
         request: FlashcardV2ListFlashcardConflictsRequestInput;

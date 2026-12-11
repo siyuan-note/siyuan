@@ -197,6 +197,63 @@ func TestEntityConflictCanBeListedAndResolvedBySelectedBranch(t *testing.T) {
 	}
 }
 
+func TestListEntityConflictsPrioritizesReviewSetsBeforeLimit(t *testing.T) {
+	ctx := t.Context()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	projection := store.Projection()
+	for _, fixture := range []struct {
+		entityType EntityType
+		entityID   string
+		payload    any
+		detectedAt int64
+	}{
+		{EntityTag, "tag-newer", Tag{ID: "tag-newer", Name: "tag-newer", NormalizedName: "tag-newer"}, 20},
+		{EntityTag, "tag-older", Tag{ID: "tag-older", Name: "tag-older", NormalizedName: "tag-older"}, 10},
+		{EntityReviewSet, "set-newer", ReviewSet{ID: "set-newer", Name: "Newer", DefaultReviewMode: "normal"}, 40},
+		{EntityReviewSet, "set-older", ReviewSet{ID: "set-older", Name: "Older", DefaultReviewMode: "normal"}, 30},
+	} {
+		for index, branch := range []string{"-first", "-second"} {
+			operationID := fixture.entityID + branch
+			revision, err := NewOperationEntityRevision(operationID, fixture.entityType, fixture.entityID,
+				nil, int64(index+1), false, fixture.payload)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if _, err = store.Apply(ctx, operationID, []Change{{Kind: RecordEntityRevision, Revision: &revision}}); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if _, err := projection.db.ExecContext(ctx, `UPDATE entity_conflicts SET detected_at = ?
+			WHERE entity_type = ? AND entity_id = ?`, fixture.detectedAt, fixture.entityType, fixture.entityID); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, tc := range []struct {
+		name, reviewSetID string
+		limit             int
+		want              []string
+	}{
+		{name: "review sets survive truncation", limit: 1, want: []string{"set-older"}},
+		{name: "each group keeps discovery order", limit: 4, want: []string{"set-older", "set-newer", "tag-older", "tag-newer"}},
+		{name: "single deck filter", reviewSetID: "set-newer", limit: 1, want: []string{"set-newer"}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			groups, err := projection.ListEntityConflicts(ctx, tc.limit, tc.reviewSetID)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var got []string
+			for _, group := range groups {
+				got = append(got, group.EntityID)
+			}
+			if !slices.Equal(got, tc.want) {
+				t.Fatalf("conflict groups: got %v, want %v", got, tc.want)
+			}
+		})
+	}
+}
+
 func TestReviewStateConflictResolutionRewritesStateRevisionID(t *testing.T) {
 	ctx := context.Background()
 	store := newGenerationTestStore(t, ctx)

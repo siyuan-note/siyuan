@@ -188,6 +188,8 @@ export const getAssetName = (assetPath: string) => {
     return pathPosix().basename(pathWithoutQuery, getAssetExtension(pathWithoutQuery)).replace(/-\d{14}-\w{7}$/, "");
 };
 
+export const isFileURL = (link: string) => /^file:/i.test(link.trim());
+
 export const isLocalPath = (link: string) => {
     if (!link) {
         return false;
@@ -199,7 +201,7 @@ export const isLocalPath = (link: string) => {
     }
 
     link = link.toLowerCase();
-    if (link.startsWith("assets/") || link.startsWith("file://") || link.startsWith("\\\\") /* Windows 网络共享路径 */) {
+    if (link.startsWith("assets/") || isFileURL(link) || link.startsWith("\\\\") /* Windows 网络共享路径 */) {
         return true;
     }
 
@@ -215,7 +217,7 @@ export const isNetworkFilePath = (link: string) => {
     if (/^[\\/]{2}/.test(address)) {
         return true;
     }
-    if (!/^file:\/\//i.test(address)) {
+    if (!isFileURL(address)) {
         return false;
     }
     try {

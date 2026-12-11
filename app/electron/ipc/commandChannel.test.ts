@@ -3,6 +3,7 @@ import {EventEmitter, once} from "node:events";
 import {mkdir, mkdtemp, rm, writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import * as path from "node:path";
+import {pathToFileURL} from "node:url";
 import {test} from "node:test";
 import type {BrowserWindow, IpcMain, MessageBoxOptions} from "electron";
 import {mockElectron, resetElectronStub} from "../fixtures/electronStub";
@@ -67,6 +68,21 @@ test("desktop opening confirms by default and only exempts recognized local docu
     assert.deepEqual(opened, [link]);
     send("showItemInFolder", link);
     assert.deepEqual(revealed, [link]);
+
+    const attachment = path.resolve("sample attachment.txt");
+    const attachmentURL = pathToFileURL(attachment).href;
+    answer = 0;
+    send("openPath", attachmentURL);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(prompts.at(-1)?.detail, attachment);
+    assert.deepEqual(opened, [link]);
+
+    answer = 1;
+    send("openPath", attachmentURL);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(opened, [link, attachment]);
+    send("showItemInFolder", attachmentURL);
+    assert.deepEqual(revealed, [link, attachment]);
 
     const temp = await mkdtemp(path.join(tmpdir(), "siyuan-local-open-"));
     t.after(() => rm(temp, {recursive: true, force: true}));
@@ -190,6 +206,7 @@ test("desktop opening confirms by default and only exempts recognized local docu
     }
     await saveMode("risky-or-unknown");
     await check(text, "open");
+    await check(pathToFileURL(text).href, "open");
     await check(markdown, "open");
     await check(markdownLong, "open");
     await check(markdownWithHTML, "prompt");

@@ -14,6 +14,7 @@ import {
     getDisplayName,
     getDocDisplayName,
     isEncryptedBox,
+    isFileURL,
     isNetworkFilePath,
     useShell
 } from "../util/pathName";
@@ -974,16 +975,15 @@ export const openBy = (url: string, type: "folder" | "app") => {
         }
         return;
     }
-    let address = "";
-    if ("windows" === window.siyuan.config.system.os) {
-        // `file://` 协议兼容 Window 平台使用 `/` 作为目录分割线 https://github.com/siyuan-note/siyuan/issues/5681
-        address = url.replace("file:///", "").replace("file://\\", "").replace("file://", "").replace(/\//g, "\\");
-    } else {
-        address = url.replace("file://", "");
+    // 拖入文件名中的 Markdown 括号转义不属于文件路径。
+    let address = url.replace(/\\([()])/g, "$1");
+    if (isFileURL(address)) {
+        useShell(type === "app" ? "openPath" : "showItemInFolder", address);
+        return;
     }
-
-    // 拖入文件名包含 `)` 、`(` 的文件以 `file://` 插入后链接解析错误 https://github.com/siyuan-note/siyuan/issues/5786
-    address = address.replace(/\\\)/g, ")").replace(/\\\(/g, "(");
+    if ("windows" === window.siyuan.config.system.os) {
+        address = address.replace(/\//g, "\\");
+    }
     if (type === "app") {
         useShell("openPath", address);
     } else if (type === "folder") {

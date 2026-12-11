@@ -7,9 +7,11 @@ import * as escape from "./escape";
 import * as mergePathSegments from "./mergePathSegments";
 
 const names = loadModule<typeof import("./pathName")>("src/util/pathName.ts", {
+    URL,
     window: {siyuan: {languages: {_kernel: {16: "Untitled"}}}},
     require: (id: string) => id === "path" ? path : id === "./escape" ? escape :
-        id === "./mergePathSegments" ? mergePathSegments : {},
+        id === "./mergePathSegments" ? mergePathSegments :
+            id === "../protyle/util/compatibility" ? {isWindows: () => false} : {},
 }, ScriptTarget.ES2021);
 
 test("document display names preserve complete literal titles", () => {
@@ -46,6 +48,15 @@ test("asset names and extensions ignore query strings and fragments", () => {
         assert.equal(names.getAssetExtension(assetPath), extension, assetPath);
         assert.equal(names.getAssetName(assetPath), name, assetPath);
     }
+});
+
+test("file URLs classify as local file links and retain the network-path check", () => {
+    for (const address of ["file:///notes/report.txt", "file://localhost/notes/report.txt", "File:///notes/report.txt"]) {
+        assert.equal(names.isLocalPath(address), true, address);
+        assert.equal(names.isNetworkFilePath(address), false, address);
+    }
+    assert.equal(names.isNetworkFilePath("file://files.invalid/shared/report.txt"), true);
+    assert.equal(names.isLocalPath("https://example.com/report.txt"), false);
 });
 
 test("storage paths keep valid segments inside the root", () => {

@@ -34,7 +34,7 @@ test("filter grid declares its own spacing and wide field spans either column co
     assert.match(filter, /height: "70vh"/);
 });
 
-test("the deck tag controls restore the match mode and remain interactive", {skip: !canRunBrowser, timeout: 45000}, async () => {
+test("the tag filter searches paths and keeps hidden selections in the query", {skip: !canRunBrowser, timeout: 45000}, async () => {
     const bindStart = source.indexOf("const bindFlashcardTagFilter =");
     const renderer = source.slice(source.indexOf("const flashcardTagFilterFields ="), bindStart);
     const render = transpileModule(renderer + '\nflashcardTagFilterFields(tags, {tagMatch: "none"});', {
@@ -45,7 +45,7 @@ test("the deck tag controls restore the match mode and remain interactive", {ski
     }).outputText;
     const languages = JSON.parse(readFileSync("appearance/langs/en.json", "utf8"));
     const html = runInNewContext(render, {
-        window: {siyuan: {languages}}, tags: [{id: "a", name: "First"}, {id: "b", name: "Second"}],
+        window: {siyuan: {languages}}, tags: [{id: "a", name: "First"}, {id: "b", name: "Parent / Second"}],
         flashcardTagPath: (tag: {name: string}) => tag.name, flashcardV2DisclosureIcon: "", escapeAttr, escapeHtml,
     });
     const css = compile("src/assets/scss/base.scss", {logger: Logger.silent}).css;
@@ -56,15 +56,33 @@ test("the deck tag controls restore the match mode and remain interactive", {ski
         const [root] = document.querySelectorAll("details");
         root.open = true;
         const bind = new Function("window", fixture.binding + "\nreturn bindFlashcardTagFilter;");
-        const filter = bind({siyuan: {languages: {tag: "Tags"}}})(document.body);
+        let filterChanges = 0;
+        const filter = bind({siyuan: {languages: {tag: "Tags"}}})(document.body, () => { filterChanges++; });
         if (filter.values().tagMatch !== "none") { throw new Error("Saved match mode was not restored"); }
         const checkboxes = document.querySelectorAll<HTMLInputElement>("[data-tag-filter]");
-        for (const checkbox of checkboxes) {
+        const search = root.querySelector<HTMLInputElement>("[data-tag-search]");
+        const empty = root.querySelector<HTMLElement>("[data-tag-filter-empty]");
+        const searchFor = (query: string) => {
+            search.value = query;
+            search.dispatchEvent(new Event("input", {bubbles: true}));
+            search.dispatchEvent(new Event("change", {bubbles: true}));
+            return Array.from(checkboxes).filter(box => box.getClientRects().length).map(box => box.dataset.tagFilter);
+        };
+        const selectTag = (checkbox: HTMLInputElement) => {
             const rect = checkbox.getBoundingClientRect();
             const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
             if (hit !== checkbox) { throw new Error("Tag checkbox is covered: " + hit?.outerHTML); }
             checkbox.click();
-        }
+        };
+        if (searchFor("first").join() !== "a") { throw new Error("First tag should match its name"); }
+        selectTag(checkboxes[0]);
+        if (searchFor(" PARENT ").join() !== "b") { throw new Error("Second tag should match its parent path"); }
+        selectTag(checkboxes[1]);
+        if (searchFor("missing").length || !empty.getClientRects().length) { throw new Error("Missing matches should show the empty state"); }
+        if (searchFor("").join() !== "a,b" || empty.getClientRects().length ||
+            !Array.from(checkboxes).every(box => box.checked)) { throw new Error("Clearing the search should restore both checked tags"); }
+        searchFor("parent");
+        if (filterChanges !== 2) { throw new Error("Only selecting the two tags should change the filter"); }
         const match = root.querySelector<HTMLSelectElement>('[data-type="tagMatch"]');
         match.value = "all";
         if (filter.values().tagMatch !== "all") { throw new Error("Match all was not applied"); }

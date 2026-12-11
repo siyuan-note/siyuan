@@ -2740,6 +2740,47 @@
 			]
 		},
 		{
+			"ID": "20261211110000-0df847a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261211110000-0df847a",
+				"updated": "20261211110000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在閃卡管理中開啟 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "篩選"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "標籤"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，可依名稱或路徑搜尋標籤。變更搜尋詞會保留已勾選的標籤。套用篩選後，點按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "開始學習"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 即可學習符合條件的卡片。"
+				}
+			]
+		},
+		{
 			"ID": "20261128142554-sxnfipv",
 			"Type": "NodeParagraph",
 			"Properties": {

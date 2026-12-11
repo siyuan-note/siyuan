@@ -2720,6 +2720,47 @@
 			]
 		},
 		{
+			"ID": "20261211110000-6d42d57",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261211110000-6d42d57",
+				"updated": "20261211110000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "カード管理で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "フィルタ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "タグ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を開くと、名前やパスでタグを検索できます。検索語を変えてもタグの選択は保持されます。絞り込みを適用し、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "学習を開始"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選ぶと、条件に合うカードを学習できます。"
+				}
+			]
+		},
+		{
 			"ID": "20261128140431-l27opjo",
 			"Type": "NodeParagraph",
 			"Properties": {

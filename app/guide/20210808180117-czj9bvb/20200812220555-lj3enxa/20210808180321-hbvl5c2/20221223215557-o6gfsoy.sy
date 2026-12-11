@@ -2740,6 +2740,47 @@
 			]
 		},
 		{
+			"ID": "20261211110000-e442f06",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261211110000-e442f06",
+				"updated": "20261211110000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在闪卡管理中打开 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "筛选"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "标签"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，可按名称或路径搜索标签。更改搜索词会保留已勾选的标签。应用筛选后，点击 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "开始学习"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 即可学习符合条件的卡片。"
+				}
+			]
+		},
+		{
 			"ID": "20261128142554-gkgny1n",
 			"Type": "NodeParagraph",
 			"Properties": {

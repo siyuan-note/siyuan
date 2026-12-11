@@ -2736,6 +2736,47 @@
 			]
 		},
 		{
+			"ID": "20261211110000-e94213a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261211110000-e94213a",
+				"updated": "20261211110000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In card management, open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Filter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Tag"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to find tags by name or path. Changing the search text preserves your selections. Apply the filters, then choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Start studying"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to study the matching cards."
+				}
+			]
+		},
+		{
 			"ID": "20261128140431-ywfqg4i",
 			"Type": "NodeParagraph",
 			"Properties": {

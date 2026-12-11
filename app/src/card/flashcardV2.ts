@@ -322,7 +322,9 @@ const flashcardTagFilterFields = (tags: IFlashcardTag[], filters: Pick<IFlashcar
     const tagMap = new Map(tags.map(tag => [tag.id, tag]));
     const selected = new Set(filters.tagIDs || (filters.tagID ? [filters.tagID] : []));
     return `<details class="card__v2-details card__v2-disclosure card__v2-form-field--wide" data-tag-filter-fields><summary>${flashcardV2DisclosureIcon}<span data-tag-filter-summary></span></summary>
-<div class="card__v2-filter-tags">${tags.map(tag => `<label class="card__v2-checkbox"><input type="checkbox" data-tag-filter="${escapeAttr(tag.id)}"${selected.has(tag.id) ? " checked" : ""}><span>${escapeHtml(flashcardTagPath(tag, tagMap))}</span></label>`).join("") || escapeHtml(lang.emptyContent)}</div>
+<input data-tag-search type="search" class="b3-text-field fn__block" placeholder="${escapeAttr(lang.search)}" aria-label="${escapeAttr(lang.search)}"${tags.length ? "" : " disabled"}>
+<div class="card__v2-filter-tags">${tags.map(tag => `<label class="card__v2-checkbox"><input type="checkbox" data-tag-filter="${escapeAttr(tag.id)}"${selected.has(tag.id) ? " checked" : ""}><span>${escapeHtml(flashcardTagPath(tag, tagMap))}</span></label>`).join("")}
+<span data-tag-filter-empty class="${tags.length ? "fn__none" : ""}">${escapeHtml(lang.emptyContent)}</span></div>
 <label class="b3-label b3-label--inner fn__block"><div class="b3-label__text">${lang.tag}</div><select data-type="tagMatch" class="b3-select fn__block">
 <option value="any">${lang.filterMatchAny}</option>
 <option value="all"${filters.tagMatch === "all" ? " selected" : ""}>${lang.filterMatchAll}</option>
@@ -330,7 +332,7 @@ const flashcardTagFilterFields = (tags: IFlashcardTag[], filters: Pick<IFlashcar
 <label class="b3-label b3-label--inner fn__block"><div class="b3-label__text">${lang.flashcardTagScope}</div><select data-type="tagScope" class="b3-select fn__block"><option value="">${lang.flashcardTagOnly}</option><option value="descendantOf"${filters.tagScope === "descendantOf" ? " selected" : ""}>${lang.flashcardTagWithChildren}</option></select></label></details>`;
 };
 
-const bindFlashcardTagFilter = (element: HTMLElement) => {
+const bindFlashcardTagFilter = (element: HTMLElement, onChange?: () => void) => {
     const root = element.querySelector<HTMLElement>("[data-tag-filter-fields]");
     const inputs = [...root.querySelectorAll<HTMLInputElement>("[data-tag-filter]")];
     const scope = root.querySelector<HTMLSelectElement>('[data-type="tagScope"]');
@@ -341,10 +343,30 @@ const bindFlashcardTagFilter = (element: HTMLElement) => {
         const count = selected().length;
         root.querySelector("[data-tag-filter-summary]").textContent = count ? `${label} (${count})` : label;
     };
-    root.addEventListener("change", updateSummary);
+    const search = root.querySelector<HTMLInputElement>("[data-tag-search]");
+    const empty = root.querySelector<HTMLElement>("[data-tag-filter-empty]");
+    const choices = inputs.map(input => {
+        const label = input.closest("label");
+        return {label, name: label.textContent.toLowerCase()};
+    });
+    search.addEventListener("input", () => {
+        const query = search.value.trim().toLowerCase();
+        let hasMatch = false;
+        choices.forEach(({label, name}) => {
+            const matches = name.includes(query);
+            label.classList.toggle("fn__none", !matches);
+            hasMatch ||= matches;
+        });
+        empty.classList.toggle("fn__none", hasMatch);
+    });
+    root.addEventListener("change", event => {
+        if (event.target !== search) {
+            updateSummary();
+            onChange?.();
+        }
+    });
     updateSummary();
     return {
-        root,
         values: (): Pick<IFlashcardManagementFilters, "tagIDs" | "tagScope" | "tagMatch"> => ({
             tagIDs: selected(), tagScope: scope.value,
             tagMatch: match.value === "all" || match.value === "none" ? match.value : "any",
@@ -792,8 +814,7 @@ ${flashcardTagFilterFields(tags, tagFilters)}
         queryEnabled.addEventListener("change", updateQueryEnabled);
         let filtersChanged = revision === undefined && initialQuery === undefined;
         let tagsChanged = false;
-        const tagFilter = bindFlashcardTagFilter(dialog.element);
-        tagFilter.root.addEventListener("change", () => { filtersChanged = tagsChanged = true; });
+        const tagFilter = bindFlashcardTagFilter(dialog.element, () => { filtersChanged = tagsChanged = true; });
         filterElements.forEach((element) => element.addEventListener("change", () => filtersChanged = true));
         const entityID = revision?.entityID || genUUID();
         const operationFor = createFlashcardV2Operation();

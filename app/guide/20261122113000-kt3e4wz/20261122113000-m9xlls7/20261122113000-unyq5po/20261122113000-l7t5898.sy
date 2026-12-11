@@ -2740,6 +2740,47 @@
 			]
 		},
 		{
+			"ID": "20261211110000-a0280f4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261211110000-a0280f4",
+				"updated": "20261211110000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "В управлении карточками откройте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Фильтр"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Тег"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", чтобы найти теги по имени или пути. При изменении поискового запроса выбранные теги сохраняются. Примените фильтр и нажмите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Начать обучение"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", чтобы начать обучение по найденным карточкам."
+				}
+			]
+		},
+		{
 			"ID": "20261128140431-89ambrw",
 			"Type": "NodeParagraph",
 			"Properties": {

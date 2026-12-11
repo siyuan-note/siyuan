@@ -994,7 +994,7 @@ ${mobile ? `<span class="toolbar__title toolbar__title--readonly">${flashcardSes
 </div>
 </div>
 ${mobile ? `<div class="protyle-breadcrumb card__v2-session-meta">
-    <button type="button" class="protyle-breadcrumb__icon" data-type="review-info" aria-expanded="false">${escapeHtml(lang.breadcrumb)}</button>
+    <button type="button" class="b3-button b3-button--text" data-type="review-info" aria-expanded="false"><span class="protyle-breadcrumb__icon">${escapeHtml(lang.breadcrumb)}</span></button>
     <span class="protyle-breadcrumb__space"></span>
     ${flashcardV2ReviewCounterHTML(true)}
 </div>

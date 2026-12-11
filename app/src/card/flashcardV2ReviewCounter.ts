@@ -8,8 +8,13 @@ import {priorityLabel, reviewStateLabel} from "./flashcardV2Study";
 
 type QueueProgress = ReturnType<typeof flashcardV2QueueBreakdown>;
 
-export const flashcardV2ReviewCounterHTML = (mobile: boolean) => `<button type="button" data-flashcard-counter class="b3-button b3-button--text card__v2-queue-counter" ${mobile ? 'aria-haspopup="dialog"' : 'aria-pressed="false"'} aria-label="${escapeAttr(window.siyuan.languages.flashcardSessionProgress)}">
-<span data-flashcard-count></span><svg aria-hidden="true"><use xlink:href="#iconInfo"></use></svg></button>`;
+export const flashcardV2ReviewCounterHTML = (mobile: boolean) => {
+    const lang = window.siyuan.languages;
+    return `<button type="button" data-flashcard-counter class="b3-button b3-button--text card__v2-queue-counter" aria-pressed="false" aria-label="${escapeAttr(lang.flashcardHideSessionCount)}">
+<span data-flashcard-count></span><svg aria-hidden="true"><use xlink:href="#${mobile ? "iconEyeoff" : "iconInfo"}"></use></svg></button>
+${mobile ? `<button type="button" data-flashcard-progress class="b3-button b3-button--text card__v2-queue-counter" aria-haspopup="dialog" aria-label="${escapeAttr(lang.flashcardSessionProgress)}">
+<svg aria-hidden="true"><use xlink:href="#iconInfo"></use></svg></button>` : ""}`;
+};
 
 const reviewDetailsHTML = (progress: QueueProgress, priority?: string) => {
     const lang = window.siyuan.languages;
@@ -29,6 +34,7 @@ const reviewDetailsHTML = (progress: QueueProgress, priority?: string) => {
 export const bindFlashcardV2ReviewCounter = (root: HTMLElement, mobile: boolean, cardID: () => string | undefined) => {
     const button = root.querySelector<HTMLButtonElement>("[data-flashcard-counter]");
     const count = button.querySelector<HTMLElement>("[data-flashcard-count]");
+    const icon = mobile ? button.querySelector("use") : null;
     const listeners = new AbortController();
     const options = {signal: listeners.signal};
     if (mobile) {
@@ -89,8 +95,8 @@ export const bindFlashcardV2ReviewCounter = (root: HTMLElement, mobile: boolean,
         const oldCount = `<span class="ft__error">${oldCards.position}</span> / <span class="ft__success">${oldCards.total}</span>`;
         count.innerHTML = newCount + " + " + oldCount;
         count.classList.toggle("fn__none", hidden);
-        button.setAttribute("aria-label", mobile ? lang.flashcardSessionProgress :
-            (hidden ? lang.flashcardShowSessionCount : lang.flashcardHideSessionCount));
+        button.setAttribute("aria-label", hidden ? lang.flashcardShowSessionCount : lang.flashcardHideSessionCount);
+        icon?.setAttribute("xlink:href", hidden ? "#iconEye" : "#iconEyeoff");
         button.setAttribute("aria-description", hidden ? "" :
             `${lang.flashcardNewCard} ${newCards.position} / ${newCards.total}, ${lang.flashcardReviewCard} ${oldCards.position} / ${oldCards.total}`);
         if (details || tooltip && tooltipOpen()) {
@@ -98,7 +104,19 @@ export const bindFlashcardV2ReviewCounter = (root: HTMLElement, mobile: boolean,
         }
     };
     button.addEventListener("click", () => {
-        if (mobile) {
+        if (!progress) {
+            return;
+        }
+        hidden = !hidden;
+        button.setAttribute("aria-pressed", String(hidden));
+        update(progress);
+        showMessage(window.siyuan.languages[hidden ? "flashcardReviewCountHidden" : "flashcardReviewCountShown"], 1800);
+    }, options);
+    if (mobile) {
+        root.querySelector<HTMLButtonElement>("[data-flashcard-progress]").addEventListener("click", () => {
+            if (!progress) {
+                return;
+            }
             if (details) {
                 details.destroy();
                 return;
@@ -112,14 +130,8 @@ export const bindFlashcardV2ReviewCounter = (root: HTMLElement, mobile: boolean,
             });
             details.element.querySelector(".b3-dialog__action button").addEventListener("click", () => details.destroy());
             renderDetails();
-        } else {
-            hidden = !hidden;
-            button.setAttribute("aria-pressed", String(hidden));
-            update(progress);
-            showMessage(window.siyuan.languages[hidden ? "flashcardReviewCountHidden" : "flashcardReviewCountShown"], 1800);
-        }
-    }, options);
-    if (!mobile) {
+        }, options);
+    } else {
         button.addEventListener("mouseenter", (event) => {
             tooltip = true;
             renderDetails(event);

@@ -521,6 +521,7 @@ func rollbackDocHistory(historyPath string, removeOldDoc func(string, []byte) er
 	}
 	sql.RemoveTreeQueue(boxID, rootID)
 	treenode.IndexBlockTree(tree)
+	av.BatchUpsertBlockRel(tree.Root.ChildrenByType(ast.NodeAttributeView))
 	sql.IndexTreeQueue(tree)
 	ReloadFiletree()
 	ReloadProtyle(tree.ID)

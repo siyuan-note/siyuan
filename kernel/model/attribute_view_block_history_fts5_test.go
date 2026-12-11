@@ -19,6 +19,7 @@ import (
 	"github.com/88250/lute/parse"
 	"github.com/siyuan-note/siyuan/kernel/av"
 	"github.com/siyuan-note/siyuan/kernel/cache"
+	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/filesys"
 	"github.com/siyuan-note/siyuan/kernel/sql"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
@@ -189,6 +190,83 @@ func TestAttributeViewDeletedDocumentHistory(t *testing.T) {
 				t.Fatal("document history did not restore its database bindings")
 			}
 		}
+	}
+}
+
+func TestAttributeViewCarrierHistoryRestoresCrossNotebookBinding(t *testing.T) {
+	fixture, database, _, _ := setupAttributeViewItemsTest(t, false)
+	originalWorkspace := util.WorkspaceDir
+	util.WorkspaceDir = filepath.Dir(util.HistoryDir)
+	t.Cleanup(func() { util.WorkspaceDir = originalWorkspace })
+
+	boundBox := &Box{ID: ast.NewNodeID()}
+	if err := boundBox.SaveConf(conf.NewBoxConf()); err != nil {
+		t.Fatal(err)
+	}
+	bound := addFileOperationTestDoc(t, &fileOperationTestFixture{box: boundBox}, ast.NewNodeID(), "Bound", false)
+	bound.Root.SetIALAttr(av.NodeAttrNameAvs, database.ID)
+	if _, err := filesys.WriteTree(bound); err != nil {
+		t.Fatal(err)
+	}
+	treenode.UpsertBlockTree(bound)
+	sql.IndexTreeQueue(bound)
+	row := database.GetBlockKeyValues().Values[0]
+	row.IsDetached, row.Block.ID = false, bound.ID
+	if err := av.SaveAttributeView(database); err != nil {
+		t.Fatal(err)
+	}
+
+	carrierTree, err := LoadTreeByBlockID(fixture.sourceID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	carrier := &ast.Node{Type: ast.NodeAttributeView, ID: ast.NewNodeID(), AttributeViewID: database.ID, AttributeViewType: "table"}
+	carrier.SetIALAttr("id", carrier.ID)
+	carrier.SetIALAttr(av.NodeAttrView, database.Views[0].ID)
+	carrierTree.Root.AppendChild(carrier)
+	if _, err = filesys.WriteTree(carrierTree); err != nil {
+		t.Fatal(err)
+	}
+	treenode.UpsertBlockTree(carrierTree)
+	av.BatchUpsertBlockRel([]*ast.Node{carrier})
+	sql.FlushQueue()
+
+	assertBinding := func() {
+		t.Helper()
+		if mirrors := treenode.GetMirrorAttrViewBlockIDs(database.ID); !slices.Equal(mirrors, []string{carrier.ID}) {
+			t.Fatalf("database mirrors = %v, want [%s]", mirrors, carrier.ID)
+		}
+		rows := GetBlockAttributeViewKeys(bound.ID)
+		if len(rows) != 1 || rows[0].AvID != database.ID || !slices.Equal(rows[0].BlockIDs, []string{carrier.ID}) {
+			t.Fatalf("bound document database keys = %+v, want database %s", rows, database.ID)
+		}
+		if restored := readAttributeViewItemsTest(t, database.ID).GetBlockValue(row.BlockID); restored == nil || restored.IsDetached || restored.Block.ID != bound.ID {
+			t.Fatalf("original row %s no longer binds to %s", row.BlockID, bound.ID)
+		}
+	}
+	assertBinding()
+	if _, err = removeDoc(fixture.box, fixture.sourcePath, util.NewLute()); err != nil {
+		t.Fatal(err)
+	}
+	sql.FlushQueue()
+	if mirrors := treenode.GetMirrorAttrViewBlockIDs(database.ID); len(mirrors) != 0 {
+		t.Fatalf("deleted document remains registered: %v", mirrors)
+	}
+	paths, err := filepath.Glob(filepath.Join(util.HistoryDir, "*-delete", fixture.box.ID, fixture.sourceID+".sy"))
+	if err != nil || len(paths) != 1 {
+		t.Fatalf("deleted document history is missing: %v, %v", paths, err)
+	}
+	historyPath, err := filepath.Rel(util.WorkspaceDir, paths[0])
+	if err != nil {
+		t.Fatal(err)
+	}
+	for range 2 {
+		if err = RollbackDocHistory(historyPath); err != nil {
+			t.Fatal(err)
+		}
+		sql.FlushQueue()
+		backgroundRefreshWaitGroup.Wait()
+		assertBinding()
 	}
 }
 

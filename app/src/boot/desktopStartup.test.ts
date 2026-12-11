@@ -57,6 +57,7 @@ const start = (failure?: string, render: (target: EventTarget) => Promise<void> 
         ipcRenderer: {send: () => calls.push("shown")}, onSetaccount() {}, setTitle() {}, initMessage() {},
         isInMobileApp: () => false, isIOSDevice: () => false, isChromeBrowser: () => true, showMessage() {},
         mainWs: {flushMainMessages: () => calls.push("flushed")}, bootSync() {}, exitAfterSettingsReset() {},
+        watchAndroidFoldableLayout() {},
     };
     new Function(...Object.keys(values), compiled)(...Object.values(values));
     return {stages, errors, calls, language: () => language, ready: () => ready,

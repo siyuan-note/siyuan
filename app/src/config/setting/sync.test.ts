@@ -544,15 +544,21 @@ for (const mobile of [false, true]) {
         let icon = "#iconCloudSucc";
         const useElement = {setAttribute: (_name: string, value: string) => { icon = value; }, parentElement: {classList}};
         const element = {classList, querySelector: () => useElement, firstElementChild: {classList}};
-        const document = {querySelector: () => mobile ? useElement : element};
-        const window = {siyuan: {config}};
+        const toolbar = {setAttribute() {}};
+        const menuLabel = {textContent: ""};
+        const document = {querySelector: (selector: string) => ({
+            "#barSync": element, "#menuSyncNow use": useElement, "#toolbarSync use": useElement,
+            "#menuSyncNow .b3-menu__label": menuLabel, "#toolbarSync": toolbar,
+        })[selector]};
+        const window = {siyuan: {config, languages: {syncNow: "Sync now", accountSync: "Account sync"}}};
         const systemSource = createSourceFile("processSystem.ts", parse(readFileSync("src/dialog/processSystem.ts", "utf8"),
             {MOBILE: mobile, BROWSER: mobile}, false, true), ScriptTarget.ES2021, true);
         const processSync = systemSource.statements.filter(statement => isVariableStatement(statement) &&
             statement.declarationList.declarations.some(item => ["lastSyncResult", "processSync"].includes(item.name.getText(systemSource))))
             .map(statement => statement.getText(systemSource)).join("\n");
         const runtime = {} as {processSync: () => void};
-        runInNewContext(compile(processSync), {exports: runtime, window, document, needSubscribe: () => false});
+        runInNewContext(compile(processSync), {exports: runtime, window, document, needSubscribe: () => false,
+            Constants: {SYNC_RESULT_CLOUD_PENDING: 3}});
         let refreshes = 0;
         const exports = {} as {refreshSettingConfig: (namespace: string) => Promise<void>};
         runInNewContext(compile(readFileSync("src/config/setting/sync.ts", "utf8")), {

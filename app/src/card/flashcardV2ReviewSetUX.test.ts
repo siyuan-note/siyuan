@@ -2,7 +2,8 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, forEachChild, isVariableStatement, ModuleKind, ScriptTarget, transpileModule, type Node,
+    type VariableStatement} from "typescript";
 import {loadModule} from "../testSupport/loadModule";
 
 const source = readFileSync("src/card/flashcardV2.ts", "utf8");
@@ -88,8 +89,17 @@ test("review-set actions remain visible and use native keyboard-activatable butt
 });
 
 test("summary refresh restores the focused action without stealing focus outside the row", () => {
-    const snippet = source.slice(source.indexOf("const refreshReviewSet ="),
-        source.indexOf("const refreshReviewSetSummary ="));
+    const file = createSourceFile("flashcardV2.ts", source, ScriptTarget.ES2021, true);
+    const findRefreshReviewSet = (node: Node): VariableStatement | undefined => {
+        if (isVariableStatement(node) && node.declarationList.declarations.some(declaration =>
+            declaration.name.getText(file) === "refreshReviewSet")) {
+            return node;
+        }
+        return forEachChild(node, findRefreshReviewSet);
+    };
+    const statement = findRefreshReviewSet(file);
+    assert.ok(statement);
+    const snippet = statement.getText(file);
     const script = transpileModule(`${snippet}\nrefreshReviewSet(revision);`, {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText;
@@ -107,7 +117,11 @@ test("summary refresh restores the focused action without stealing focus outside
         runInNewContext(script, {
             document: {activeElement: {dataset: {type: "review"}}},
             dialog: {element: {querySelectorAll: () => [replaced ? newItem : oldItem]}},
-            revision: {entityID: "set"}, summaries: {}, renderReviewSet: () => "row",
+            revision: {entityID: "set"}, summaries: new Map([["set", {cards: 2, due: 1}]]),
+            renderReviewSet: (_revision: unknown, summary: {cards: number, due: number}) => {
+                assert.deepEqual(summary, {cards: 2, due: 1});
+                return "row";
+            },
         });
         assert.ok(replaced);
         assert.equal(focused, inside ? '[data-type="review"]' : "");

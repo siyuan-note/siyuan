@@ -485,10 +485,16 @@ func rollbackDocHistory(historyPath string, removeOldDoc func(string, []byte) er
 	}
 	remapDuplicateDocTreeReferences(tree.Root, remappedIDs)
 
-	// 仅重新索引该文档，不进行全量索引
-	// Reindex only the current document after rolling back the document https://github.com/siyuan-note/siyuan/issues/12320
-	// 写回成功后再替换索引和清理旧路径，失败时保留当前文档并向调用方返回错误。
+	// 写回成功后仅更新回滚文档和实际补写反向关联的文档索引。
+	var backlinkRepairs []attributeViewBacklinkRepair
 	if !needResetTree {
+		avBoxID := ""
+		if encrypted {
+			avBoxID = origBoxID
+		}
+		if backlinkRepairs, err = boundRecovery.restoreRetainedAttributeViewBacklinks(tree, rootID, avBoxID, avIDs); err != nil {
+			return
+		}
 		if err = boundRecovery.restoreBoundAttributeViewHistory(tree, filepath.Join(util.HistoryDir, parts[0])); err != nil {
 			return
 		}
@@ -523,6 +529,13 @@ func rollbackDocHistory(historyPath string, removeOldDoc func(string, []byte) er
 	treenode.IndexBlockTree(tree)
 	av.BatchUpsertBlockRel(tree.Root.ChildrenByType(ast.NodeAttributeView))
 	sql.IndexTreeQueue(tree)
+	for _, repair := range backlinkRepairs {
+		for _, id := range repair.blockIDs {
+			cache.RemoveBlockIALInBox(id, repair.tree.Box)
+			cache.RemoveBlockIALInBox(id, "")
+		}
+		sql.UpsertTreeQueue(repair.tree)
+	}
 	ReloadFiletree()
 	ReloadProtyle(tree.ID)
 
@@ -540,6 +553,9 @@ func rollbackDocHistory(historyPath string, removeOldDoc func(string, []byte) er
 	go func() {
 		defer backgroundRefreshWaitGroup.Done()
 		sql.FlushQueue()
+		for _, repair := range backlinkRepairs {
+			ReloadProtyle(repair.tree.ID)
+		}
 
 		tree, _ = LoadTreeByBlockID(restoredID)
 		if nil == tree {

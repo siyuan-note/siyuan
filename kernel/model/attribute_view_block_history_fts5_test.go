@@ -194,6 +194,15 @@ func TestAttributeViewDeletedDocumentHistory(t *testing.T) {
 }
 
 func TestAttributeViewCarrierHistoryRestoresCrossNotebookBinding(t *testing.T) {
+	for _, binding := range []string{"retained", "detached", "rebound", "replaced"} {
+		t.Run(binding, func(t *testing.T) {
+			testAttributeViewCarrierHistoryCrossNotebookBinding(t, binding)
+		})
+	}
+}
+
+func testAttributeViewCarrierHistoryCrossNotebookBinding(t *testing.T, binding string) {
+	t.Helper()
 	fixture, database, _, _ := setupAttributeViewItemsTest(t, false)
 	originalWorkspace := util.WorkspaceDir
 	util.WorkspaceDir = filepath.Dir(util.HistoryDir)
@@ -205,6 +214,7 @@ func TestAttributeViewCarrierHistoryRestoresCrossNotebookBinding(t *testing.T) {
 	}
 	bound := addFileOperationTestDoc(t, &fileOperationTestFixture{box: boundBox}, ast.NewNodeID(), "Bound", false)
 	bound.Root.SetIALAttr(av.NodeAttrNameAvs, database.ID)
+	bound.Root.SetIALAttr("custom-preserved", "keep")
 	if _, err := filesys.WriteTree(bound); err != nil {
 		t.Fatal(err)
 	}
@@ -233,6 +243,16 @@ func TestAttributeViewCarrierHistoryRestoresCrossNotebookBinding(t *testing.T) {
 
 	assertBinding := func() {
 		t.Helper()
+		stored, _, loadErr := filesys.LoadTreeSnapshot(bound.Box, bound.Path, util.NewLute())
+		if loadErr != nil {
+			t.Fatal(loadErr)
+		}
+		if got := stored.Root.IALAttr(av.NodeAttrNameAvs); got != database.ID {
+			t.Fatalf("stored database backlink = %q, want %q", got, database.ID)
+		}
+		if got := stored.Root.IALAttr("custom-preserved"); got != "keep" {
+			t.Fatalf("unrelated document attribute = %q, want keep", got)
+		}
 		if mirrors := treenode.GetMirrorAttrViewBlockIDs(database.ID); !slices.Equal(mirrors, []string{carrier.ID}) {
 			t.Fatalf("database mirrors = %v, want [%s]", mirrors, carrier.ID)
 		}
@@ -252,6 +272,17 @@ func TestAttributeViewCarrierHistoryRestoresCrossNotebookBinding(t *testing.T) {
 	if mirrors := treenode.GetMirrorAttrViewBlockIDs(database.ID); len(mirrors) != 0 {
 		t.Fatalf("deleted document remains registered: %v", mirrors)
 	}
+	if keys := GetBlockAttributeViewKeys(bound.ID); len(keys) != 0 {
+		t.Fatalf("deleted database still appears on bound document: %+v", keys)
+	}
+	sql.FlushQueue()
+	stored, unboundSource, err := filesys.LoadTreeSnapshot(bound.Box, bound.Path, util.NewLute())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := stored.Root.IALAttr(av.NodeAttrNameAvs); got != "" {
+		t.Fatalf("deleted database backlink was not cleared: %q", got)
+	}
 	paths, err := filepath.Glob(filepath.Join(util.HistoryDir, "*-delete", fixture.box.ID, fixture.sourceID+".sy"))
 	if err != nil || len(paths) != 1 {
 		t.Fatalf("deleted document history is missing: %v, %v", paths, err)
@@ -260,13 +291,57 @@ func TestAttributeViewCarrierHistoryRestoresCrossNotebookBinding(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for range 2 {
+	if binding != "retained" {
+		current := readAttributeViewItemsTest(t, database.ID)
+		currentRow := current.GetBlockValue(row.BlockID)
+		switch binding {
+		case "detached":
+			currentRow.IsDetached = true
+			currentRow.Block.ID = currentRow.BlockID
+		case "rebound":
+			other := addFileOperationTestDoc(t, &fileOperationTestFixture{box: boundBox}, ast.NewNodeID(), "Other", false)
+			currentRow.Block.ID = other.ID
+		case "replaced":
+			currentRow.BlockID = ast.NewNodeID()
+		}
+		if err = av.SaveAttributeView(current); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	rollback := func() {
+		t.Helper()
 		if err = RollbackDocHistory(historyPath); err != nil {
 			t.Fatal(err)
 		}
 		sql.FlushQueue()
 		backgroundRefreshWaitGroup.Wait()
-		assertBinding()
+	}
+	rollback()
+	if binding != "retained" {
+		_, after, loadErr := filesys.LoadTreeSnapshot(bound.Box, bound.Path, util.NewLute())
+		if loadErr != nil {
+			t.Fatal(loadErr)
+		}
+		if !bytes.Equal(unboundSource, after) {
+			t.Fatalf("rollback rewrote a binding document after its row was %s", binding)
+		}
+		return
+	}
+
+	assertBinding()
+	_, first, err := filesys.LoadTreeSnapshot(bound.Box, bound.Path, util.NewLute())
+	if err != nil {
+		t.Fatal(err)
+	}
+	rollback()
+	assertBinding()
+	_, repeated, err := filesys.LoadTreeSnapshot(bound.Box, bound.Path, util.NewLute())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(first, repeated) {
+		t.Fatal("repeated rollback rewrote the binding document")
 	}
 }
 

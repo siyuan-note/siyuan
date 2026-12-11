@@ -2703,6 +2703,12 @@ func (r *ValueRollup) calcContents(calc *RollupCalc, destKey *Key) {
 	}
 
 	switch calc.Operator {
+	case CalcOperatorAverage, CalcOperatorMedian, CalcOperatorMin, CalcOperatorMax, CalcOperatorRange:
+		// 只筛选本次汇总构建的数值输入，日期跨度沿用日期字段的规则。
+		r.Contents = slices.DeleteFunc(r.Contents, isEmptyRollupNumberInput)
+	}
+
+	switch calc.Operator {
 	case CalcOperatorNone:
 	case CalcOperatorUniqueValues:
 		var newContents []*Value

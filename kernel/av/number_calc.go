@@ -27,14 +27,8 @@ func calculationNumber(value *Value) float64 {
 	return result
 }
 
-// nonEmptyValues 返回非空值，空值不参与平均值、中位数、最小值、最大值和极差计算。
-func nonEmptyValues(values []*Value) (ret []*Value) {
-	for _, value := range values {
-		if !value.IsEmpty() {
-			ret = append(ret, value)
-		}
-	}
-	return
+func isEmptyRollupNumberInput(value *Value) bool {
+	return nil == value || (KeyTypeNumber == value.Type || KeyTypeTemplate == value.Type) && value.IsEmpty()
 }
 
 func (sum *decimalSum) add(value float64) {

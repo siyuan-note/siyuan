@@ -1596,7 +1596,10 @@ func calcFieldRollup(collection Collection, field Field, fieldIndex int) {
 		for _, item := range collection.GetItems() {
 			values := item.GetValues()
 			if nil != values[fieldIndex] && nil != values[fieldIndex].Rollup && 0 < len(values[fieldIndex].Rollup.Contents) {
-				for _, content := range nonEmptyValues(values[fieldIndex].Rollup.Contents) {
+				for _, content := range values[fieldIndex].Rollup.Contents {
+					if isEmptyRollupNumberInput(content) {
+						continue
+					}
 					val := calculationNumber(content)
 					sum.add(val)
 					count++
@@ -1611,7 +1614,10 @@ func calcFieldRollup(collection Collection, field Field, fieldIndex int) {
 		for _, item := range collection.GetItems() {
 			values := item.GetValues()
 			if nil != values[fieldIndex] && nil != values[fieldIndex].Rollup && 0 < len(values[fieldIndex].Rollup.Contents) {
-				for _, content := range nonEmptyValues(values[fieldIndex].Rollup.Contents) {
+				for _, content := range values[fieldIndex].Rollup.Contents {
+					if isEmptyRollupNumberInput(content) {
+						continue
+					}
 					val := calculationNumber(content)
 					calcValues = append(calcValues, val)
 				}
@@ -1630,7 +1636,10 @@ func calcFieldRollup(collection Collection, field Field, fieldIndex int) {
 		for _, item := range collection.GetItems() {
 			values := item.GetValues()
 			if nil != values[fieldIndex] && nil != values[fieldIndex].Rollup && 0 < len(values[fieldIndex].Rollup.Contents) {
-				for _, content := range nonEmptyValues(values[fieldIndex].Rollup.Contents) {
+				for _, content := range values[fieldIndex].Rollup.Contents {
+					if isEmptyRollupNumberInput(content) {
+						continue
+					}
 					val := calculationNumber(content)
 					if val < minVal {
 						minVal = val
@@ -1646,7 +1655,10 @@ func calcFieldRollup(collection Collection, field Field, fieldIndex int) {
 		for _, item := range collection.GetItems() {
 			values := item.GetValues()
 			if nil != values[fieldIndex] && nil != values[fieldIndex].Rollup && 0 < len(values[fieldIndex].Rollup.Contents) {
-				for _, content := range nonEmptyValues(values[fieldIndex].Rollup.Contents) {
+				for _, content := range values[fieldIndex].Rollup.Contents {
+					if isEmptyRollupNumberInput(content) {
+						continue
+					}
 					val := calculationNumber(content)
 					if val > maxVal {
 						maxVal = val
@@ -1663,7 +1675,10 @@ func calcFieldRollup(collection Collection, field Field, fieldIndex int) {
 		for _, item := range collection.GetItems() {
 			values := item.GetValues()
 			if nil != values[fieldIndex] && nil != values[fieldIndex].Rollup && 0 < len(values[fieldIndex].Rollup.Contents) {
-				for _, content := range nonEmptyValues(values[fieldIndex].Rollup.Contents) {
+				for _, content := range values[fieldIndex].Rollup.Contents {
+					if isEmptyRollupNumberInput(content) {
+						continue
+					}
 					val := calculationNumber(content)
 					if val < minVal {
 						minVal = val

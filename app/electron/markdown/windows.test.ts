@@ -9,7 +9,8 @@ const {MarkdownDesktopHost} = require("./host");
 const {windowControls} = require("../fixtures/windowControlsStub.cjs");
 const {isDevToolsShortcut, toggleDevTools} = require("../window/devToolsDock");
 
-const fixture = async (t, options: {platform?: NodeJS.Platform; failLoad?: boolean; theme?: string; dark?: boolean; onAppearance?: () => void} = {}) => {
+const fixture = async (t, options: {platform?: NodeJS.Platform; failLoad?: boolean; theme?: string; dark?: boolean; onAppearance?: () => void;
+    openBlockLink?: (blockID: string, source?: string) => boolean} = {}) => {
     const directory = await fs.mkdtemp(path.join(os.tmpdir(), "siyuan-markdown-windows-"));
     const appDirectory = path.join(directory, "app");
     const build = path.join(appDirectory, "stage", "build", "markdown");
@@ -81,6 +82,7 @@ const fixture = async (t, options: {platform?: NodeJS.Platform; failLoad?: boole
         ipcMain: {handle: (_channel, callback) => { receive = callback; }}, dialog,
         shell: {openExternal: async url => opens.push(url), showItemInFolder: file => reveals.push(file)}, rootDirectory: appDirectory,
         configDirectory: path.join(directory, "config"), platform: options.platform, host, onEmpty: () => emptied++, onAppearance: options.onAppearance,
+        openBlockLink: options.openBlockLink,
         // 标题栏按钮区由主进程注入，Markdown 模块不直接依赖 window 目录。
         windowControls,
         devTools: {isShortcut: isDevToolsShortcut, toggle: toggleDevTools},
@@ -590,6 +592,27 @@ test("explicit links permit only web and email schemes", async t => {
         await assert.rejects(call(window, "link", url));
     }
     assert.deepEqual(opens, ["https://example.com/path", "mailto:test@example.com"]);
+});
+
+test("block links pass only a validated block ID to the source workspace", async t => {
+    const destinations: Array<[string, string | undefined]> = [];
+    const {manager, call, opens} = await fixture(t, {openBlockLink(blockID, source) {
+        destinations.push([blockID, source]);
+        return !!source;
+    }});
+    const window = await manager.open(undefined, undefined, "source-workspace");
+    const blockID = "20201225220955-f8lsff2";
+    assert.equal(await call(window, "block-link", blockID), true);
+    assert.deepEqual(destinations, [[blockID, "source-workspace"]]);
+    assert.equal(await call(window, "block-link", blockID + "?focus=1"), false);
+    assert.equal(await call(window, "block-link", "https://example.com"), false);
+    await assert.rejects(call(window, "block-link", blockID, {senderFrame: {url: window.url}}));
+    await assert.rejects(call(window, "link", "siyuan://blocks/" + blockID));
+    assert.deepEqual(destinations, [[blockID, "source-workspace"]]);
+    assert.deepEqual(opens, []);
+    const independent = await manager.open();
+    assert.equal(await call(independent, "block-link", blockID), false);
+    assert.deepEqual(destinations.at(-1), [blockID, undefined]);
 });
 
 test("relative document links switch within the file-tree root and reuse an occupied window", async t => {

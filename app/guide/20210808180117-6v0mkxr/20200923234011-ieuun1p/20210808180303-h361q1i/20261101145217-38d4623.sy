@@ -43,7 +43,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to open an independent window. It works without opening a workspace or starting a local kernel. While this window is open, you can also start SiYuan normally to open the workspace interface."
+					"Data": " to open an independent window. It works without opening a workspace or starting a local kernel. While this window is open, you can also start SiYuan normally to open the workspace interface. On desktop, follow a SiYuan block link in the standalone Markdown editor to navigate to an open workspace. Open the workspace that contains the target block first."
 				}
 			]
 		},

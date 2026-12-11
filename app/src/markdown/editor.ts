@@ -3,6 +3,7 @@ import {createMarkdownDiagramPreview} from "./diagramPreview";
 import {createMarkdownCapabilityToken} from "./identity";
 import {MARKDOWN_DOCUMENT_BYTES, MARKDOWN_RENDER_BYTES, MARKDOWN_RECOVERY_BYTES, markdownByteLength} from "./limits";
 import {externalMarkdownLink, markdownLinkDestination} from "./link";
+import {getBlockLinkID} from "../util/nodeID";
 import {createMarkdownPanelAnimation} from "./panelAnimation";
 import {createMarkdownResourcePolicy, isRelativeMarkdownResource, MarkdownResourceResolver} from "./resourcePolicy";
 
@@ -81,6 +82,7 @@ export interface MarkdownEditorOptions {
     onHistoryChange?(state: {canUndo: boolean; canRedo: boolean}): void;
     onOutlineChange?(state: MarkdownOutlineState): void;
     onLink?(url: string): void;
+    onBlockLink?(blockID: string): void;
     onDocumentLink?(reference: string): void;
     resolveResource?: MarkdownResourceResolver;
     onResourceUnavailable?(reference?: string): void;
@@ -369,7 +371,9 @@ export const createMarkdownEditor = async (options: MarkdownEditorOptions,
     const followLink = (link: Element) => {
         const destination = markdownLinkDestination(link, policy.originalAttribute);
         if (!destination) return;
-        if (externalMarkdownLink(destination)) options.onLink?.(destination);
+        const blockID = getBlockLinkID(destination);
+        if (blockID && options.onBlockLink) options.onBlockLink(blockID);
+        else if (externalMarkdownLink(destination)) options.onLink?.(destination);
         else options.onDocumentLink?.(destination);
     };
 

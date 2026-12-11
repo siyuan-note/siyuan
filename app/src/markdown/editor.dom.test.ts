@@ -47,7 +47,7 @@ const browserCases = async (cdn: string, lutePath: string, imagesOrigin: string)
     const policy = api.createMarkdownResourcePolicy(document);
     for (const [destination, visible] of [["https://example.com/path?q=a&b=c#part", true], ["http://example.com/", true],
         ["mailto:test@example.com", true], ["javascript:alert(1)", false], ["data:text/html,test", false],
-        ["file:///private.md", false], ["https://example.com/a\nb", false]] as const) {
+        ["file:///private.md", false], ["siyuan://blocks/20201225220955-f8lsff2", false], ["https://example.com/a\nb", false]] as const) {
         const original = document.createElement("a");
         original.setAttribute("href", destination);
         original.setAttribute("ping", "https://invalid.example/track");
@@ -66,6 +66,24 @@ const browserCases = async (cdn: string, lutePath: string, imagesOrigin: string)
     resource.innerHTML = policy.sanitize('<link href="https://invalid.example/style.css" rel="stylesheet">');
     check.equal(resource.content.querySelector("link"), null, "the href exception applies only to anchors");
     policy.destroy();
+    for (const mode of ["ir", "wysiwyg"] as const) {
+        const blockID = "20201225220955-f8lsff2";
+        const initialValue = "[SiYuan help](siyuan://blocks/" + blockID + ")\n";
+        const opened: string[] = [];
+        const external: string[] = [];
+        const element = document.createElement("div");
+        document.body.append(element);
+        const editor = await api.createMarkdownEditor({element, initialValue, mode, cdn, lutePath, onEdit() {},
+            onBlockLink: id => opened.push(id), onLink: url => external.push(url)});
+        const link = element.querySelector(mode === "ir" ? '.vditor-ir [data-type="a"]' : ".vditor-wysiwyg a");
+        check.ok(link, "renders the block link in " + mode);
+        editor.focus();
+        link.dispatchEvent(new MouseEvent("click", {bubbles: true, cancelable: true, ...primaryModifier}));
+        check.deepEqual(opened, [blockID], mode);
+        check.deepEqual(external, []);
+        check.equal(editor.flush().content, initialValue);
+        editor.destroy(); element.remove();
+    }
     for (const mode of ["ir", "wysiwyg"] as const) {
         const element = document.createElement("div");
         document.body.append(element);
@@ -837,7 +855,7 @@ test("Vditor 4.0.2-alpha.14 adapter preserves content and isolates programmatic,
     const compile = (name: string) => transpileModule(readFileSync(path.join(__dirname, name), "utf8")
         .replace(/^import [\s\S]*?;\r?\n/gm, "").replace(/^export /gm, "")
         .replace('require("vditor")', "globalThis.Vditor"), {compilerOptions: {target: ScriptTarget.ES2022}}).outputText;
-    const bundle = compile("identity.ts") + "\n" + compile("limits.ts") + "\n" + compile("resourcePolicy.ts") + "\n" + compile("link.ts") + "\n" + compile("panelAnimation.ts") + "\n" + compile("../protyle/util/addScript.ts") + "\n" + compile("diagramPreview.ts") + "\n" + compile("editor.ts") +
+    const bundle = compile("identity.ts") + "\n" + compile("limits.ts") + "\n" + compile("resourcePolicy.ts") + "\n" + compile("link.ts") + "\n" + compile("../util/nodeID.ts") + "\n" + compile("panelAnimation.ts") + "\n" + compile("../protyle/util/addScript.ts") + "\n" + compile("diagramPreview.ts") + "\n" + compile("editor.ts") +
         "\nwindow.MarkdownEditorTest = {createMarkdownEditor, createMarkdownResourcePolicy};";
     const html = path.join(temporary, "index.html");
     writeFileSync(html, '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" ' +

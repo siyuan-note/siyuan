@@ -364,6 +364,47 @@ func TestManualSyncPreviewForUnchangedSource(t *testing.T) {
 	}
 }
 
+func TestManualSyncPreviewRechecksContentAtConfirmation(t *testing.T) {
+	prepareAssetDownloadRepoTest(t)
+	UpdateSyncConf(func(s *conf.Sync) { s.Mode = 3 })
+	before, err := GetSyncSourceState()
+	if err != nil || before.Pending || before.Source == "" || before.LocalID == "" || before.CloudID == "" {
+		t.Fatalf("same-source manual preview: %+v %v", before, err)
+	}
+
+	path := filepath.Join(util.DataDir, "seed.txt")
+	info, err := os.Stat(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	const edited = "EDIT"
+	if info.Size() != int64(len(edited)) {
+		t.Fatalf("expected a same-size edit, fixture size: %d", info.Size())
+	}
+	if err = os.WriteFile(path, []byte(edited), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err = os.Chtimes(path, info.ModTime(), info.ModTime()); err != nil {
+		t.Fatal(err)
+	}
+
+	preview, err := GetSyncSourceState()
+	if err != nil || preview.LocalID != before.LocalID {
+		t.Fatalf("preview did not reuse the file observation: %+v %v", preview, err)
+	}
+	decision := SyncSourceDecision{Source: preview.Source, LocalID: preview.LocalID, CloudID: preview.CloudID}
+	if err = syncRepoDownloadWithDecision([]SyncSourceDecision{decision}); !errors.Is(err, dejavu.ErrSyncSourcePreviewChanged) {
+		t.Fatalf("manual download accepted a stale preview: %v", err)
+	}
+	if data, err := os.ReadFile(path); err != nil || string(data) != edited {
+		t.Fatalf("stale download changed the edited file: %q %v", data, err)
+	}
+	refreshed, err := GetSyncSourceState()
+	if err != nil || refreshed.LocalID == preview.LocalID || refreshed.OverwriteFiles < 1 {
+		t.Fatalf("refreshed preview did not show the edit: %+v %v", refreshed, err)
+	}
+}
+
 func TestPurgeRepoMigratesSyncSourceBinding(t *testing.T) {
 	_, repo, _ := prepareAssetDownloadRepoTest(t)
 	if err := repo.EnsureAllAssets(nil); err != nil {

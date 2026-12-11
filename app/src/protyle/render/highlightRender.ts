@@ -6,6 +6,7 @@ import {getContenteditableElement} from "../wysiwyg/getBlock";
 import {setCodeTheme} from "./util";
 import {escapeHtml} from "../../util/escape";
 import {isFoldedRenderContent} from "./foldedContent";
+import {isHiddenTabContent} from "./tabsVisibility";
 
 const focusCodeByOffset = (element: Element, start: number, end: number) => {
     const range = createRangeByOffsets(getContenteditableElement(element) || element, start, end);
@@ -140,6 +141,10 @@ export const highlightRender = (element: Element, cdn = Constants.PROTYLE_CDN, z
 };
 
 export const lineNumberRender = (hljsElement: HTMLElement, zoom = 1) => {
+    // 隐藏页签没有布局尺寸，显示时由页签的 shown 回调测量行号。
+    if (isHiddenTabContent(hljsElement)) {
+        return;
+    }
     const lineNumber = hljsElement.parentElement.getAttribute("lineNumber");
     if (lineNumber === "false") {
         return;

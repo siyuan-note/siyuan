@@ -50,10 +50,12 @@ const browserCases = async (source: string) => {
         api.highlightRender(editor);
         await waitForLayout();
         check.equal(rows("first-code").children.length, 2);
-        // 隐藏代码已经高亮，但普通行号为空，换行行号的测量高度为零。
+        // 隐藏代码已高亮，行号只在对应页签显示后测量。
         check.equal(editor.querySelector("#second-code .hljs").getAttribute("data-render"), "true");
-        check.equal(rows("second-code").children.length, 0);
-        check.equal((rows("wrapped-code").firstElementChild as HTMLElement).style.height, "0px");
+        check.equal(rows("second-code").getClientRects().length, 0);
+        for (const id of ["second-code", "wrapped-code", "inner-first-code", "inner-second-code"]) {
+            check.equal(rows(id).children.length, 0, id);
+        }
         const highlightedText = editor.querySelector('#second-code [contenteditable="true"]');
         const highlightedNode = highlightedText.firstChild;
         api.revealTabAncestors(editor, editor.querySelector("#second-code"), false);
@@ -64,7 +66,7 @@ const browserCases = async (source: string) => {
             check.ok(parseFloat((rows(id).nextElementSibling as HTMLElement).style.paddingLeft) > 16, id);
         }
         check.ok((rows("wrapped-code").firstElementChild as HTMLElement).clientHeight > 22);
-        check.equal(rows("inner-second-code").children.length, 0, "nested hidden content stays unmeasured");
+        check.equal(rows("inner-second-code").children.length, 0, "nested hidden line numbers stay unmeasured");
         check.equal(editor.querySelector("#disabled-code .hljs").firstElementChild.className, "fn__none");
         check.equal(highlightedText.firstChild, highlightedNode, "switching preserves highlighted text nodes");
         check.equal(highlightedText.textContent, text);
@@ -142,7 +144,7 @@ test("tab activation reveals code line numbers and switches tabs during a block 
     };
     visit(ast);
     assert.ok(shown);
-    const source = ["src/util/escape.ts", "src/protyle/util/selectionOffsets.ts",
+    const source = ["src/util/escape.ts", "src/protyle/util/selectionOffsets.ts", "src/protyle/util/backlinkFontSize.ts",
         "src/protyle/render/foldedContent.ts", "src/protyle/render/highlightRender.ts",
         "src/util/tabHoverSwitch.ts", "src/protyle/render/tabsState.ts", "src/protyle/render/tabsDrag.ts",
         "src/protyle/render/tabsAttributes.ts", "src/protyle/render/tabsVisibility.ts",

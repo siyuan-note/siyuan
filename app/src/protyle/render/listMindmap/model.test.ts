@@ -6265,7 +6265,8 @@ test("list mindmap mutations preserve block data in the real DOM and Lute", {
     let mouseDownBinding: import("typescript").CallExpression;
     const findMouseDown = (node: import("typescript").Node) => {
         if (typescript.isCallExpression(node) && node.expression.getText(wysiwygSource) === "this.element.addEventListener" &&
-            node.arguments[0]?.getText(wysiwygSource) === '"mousedown"') {
+            node.arguments[0]?.getText(wysiwygSource) === '"mousedown"' && node.arguments.length === 2) {
+            assert.equal(mouseDownBinding, undefined);
             mouseDownBinding = node;
         }
         typescript.forEachChild(node, findMouseDown);

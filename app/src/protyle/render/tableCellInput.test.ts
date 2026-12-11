@@ -717,7 +717,8 @@ const browserCases = async (source: string, queueSource: string, editorSource: s
             const {owner, element, table} = fixture();
             element.style.width = "840px";
             const scroller = table.firstElementChild as HTMLElement;
-            scroller.style.cssText = "width:800px;overflow-x:auto";
+            // 给横向滚动条留出空间，让最后一行的文字也能被点击。
+            scroller.style.cssText = "width:800px;overflow-x:auto;padding-bottom:24px";
             const grid = table.querySelector("table");
             grid.style.tableLayout = "auto";
             grid.style.width = "";
@@ -1402,7 +1403,8 @@ test("table cell editors preserve input, viewport and alignment, and consume tab
     let mouseDownBinding: import("typescript").CallExpression;
     const findMouseDown = (node: import("typescript").Node) => {
         if (isCallExpression(node) && node.expression.getText(wysiwyg) === "this.element.addEventListener" &&
-            node.arguments[0]?.getText(wysiwyg) === '"mousedown"') {
+            node.arguments[0]?.getText(wysiwyg) === '"mousedown"' && node.arguments.length === 2) {
+            assert.equal(mouseDownBinding, undefined);
             mouseDownBinding = node;
         }
         forEachChild(node, findMouseDown);

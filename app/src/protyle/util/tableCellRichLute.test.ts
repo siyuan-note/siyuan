@@ -855,7 +855,8 @@ test("table cells insert code through slash and Enter without losing soft breaks
         .map(file => compile(read(file))).join("\n") +
         "\nbindLiteCodeActions(host, fragment.protyle, {signal, canEdit, beforeChange, onChange: commit});";
     const selectionSource = compile(read("selectionOffsets.ts")) + "\n" + compile(read("selection.ts")) + "\n" + compile(read("tableCellRichSelection.ts"));
-    const highlightSource = compile(read("../render/highlightRender.ts"));
+    const highlightSource = ["backlinkFontSize.ts", "../render/tabsVisibility.ts", "../render/highlightRender.ts"]
+        .map(file => compile(read(file))).join("\n");
     const extract = (file: string, names: string[]) => {
         const parsed = createSourceFile(file, read(file), ScriptTarget.Latest, true);
         return parsed.statements.filter(isVariableStatement).filter(statement =>

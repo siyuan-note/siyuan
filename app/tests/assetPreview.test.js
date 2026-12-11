@@ -24,6 +24,8 @@ const sources = () => {
         pdfTheme: compile("asset/pdfViewer.ts"),
         mobilePDF: compile("mobile/pdf.ts"),
         highlight: compile("protyle/render/highlightRender.ts"),
+        tabsVisibility: compile("protyle/render/tabsVisibility.ts"),
+        backlinkFontSize: compile("protyle/util/backlinkFontSize.ts"),
         languages: JSON.parse(readFileSync(path.join(__dirname, "../appearance/langs/en.json"), "utf8")),
         styles: ["base", "mobile"].map(name => require("sass").compile(
             path.join(__dirname, `../src/assets/scss/${name}.scss`), {logger: {warn() {}, debug() {}}}).css),
@@ -51,7 +53,7 @@ const runCases = async source => {
     const Constants = {SIYUAN_ASSETS_IMAGE: [".png"], SIYUAN_ASSETS_AUDIO: [".mp3"], SIYUAN_ASSETS_VIDEO: [".mp4"]};
     let mobile = false;
     window.siyuan = {languages: source.languages, config: {
-        appearance: {mode: 0, pdfTheme: {light: "light", dark: "dark"}}, editor: {}, readonly: false,
+        appearance: {mode: 0, pdfTheme: {light: "light", dark: "dark"}}, editor: {fontSize: 16}, readonly: false,
     }, storage: {}};
     const themePatches = [];
     const viewerTemplate = load(source.viewerTemplate, {
@@ -65,6 +67,8 @@ const runCases = async source => {
         }},
     });
     const highlight = load(source.highlight, {
+        "../util/backlinkFontSize": load(source.backlinkFontSize),
+        "./tabsVisibility": load(source.tabsVisibility),
         "../util/addScript": {addScript: () => Promise.resolve()},
         "../../constants": {Constants}, "./util": {setCodeTheme() {}},
         "./foldedContent": {isFoldedRenderContent: () => false},

@@ -63,7 +63,10 @@ import {emitToPlugins} from "./plugin/EventBusCore";
 /// #if !BROWSER
 import {ipcRenderer} from "electron";
 /// #endif
-import {getDockByType, setTabPosition} from "./layout/tabUtil";
+import {getActiveTab, getDockByType, setTabPosition} from "./layout/tabUtil";
+import {exportLayout} from "./layout/util";
+import {Editor} from "./editor";
+import {watchAndroidFoldableLayout} from "./util/androidFoldableLayout";
 import {Files} from "./layout/dock/Files";
 import {Tag} from "./layout/dock/Tag";
 import {appearanceConfigApi, refreshAppearance} from "./config/tabs/appearanceRuntime";
@@ -397,6 +400,14 @@ export class App {
                         bootSync();
                         exitAfterSettingsReset();
                         completeStartup();
+                        watchAndroidFoldableLayout("desktop", () => {
+                            const editor = getActiveTab(false)?.model;
+                            return editor instanceof Editor ? editor.editor?.protyle.block.rootID : undefined;
+                        }, async () => {
+                            let saved = false;
+                            await exportLayout({errorExit: false, cb: () => { saved = true; }});
+                            return saved;
+                        });
                         fetchPost("/api/setting/getCloudUser", {});
                     }), undefined, startupRequestFailed);
                 }), reportStartupError);

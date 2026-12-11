@@ -369,7 +369,7 @@ export const initFramework = async (app: App, isStart: boolean) => {
     } else {
         await window.siyuan.mobile.tabs.removeMissingTabs();
     }
-    const systemURL = window.JSAndroid?.getBlockURL() || new URLSearchParams(window.location.search).get("url");
+    const systemURL = new URLSearchParams(window.location.search).get("url") || window.JSAndroid?.getBlockURL();
     processMobileSystemUri(app, systemURL);
     if (getOpenNotebookCount() > 0) {
         if (window.JSAndroid && parseSiYuanUriInfo(systemURL) && window.openFileByURL(systemURL)) {

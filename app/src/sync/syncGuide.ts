@@ -394,7 +394,7 @@ const chooseSyncDirection = (state: import("../types/api").SyncSourceState, refr
                 await refreshPreview();
                 return false;
             }
-            return code === 0;
+            return code === 0 || code === Constants.SYNC_RESULT_CLOUD_PENDING;
         });
     });
     if (refresh) {

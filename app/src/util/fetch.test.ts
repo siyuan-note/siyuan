@@ -35,7 +35,8 @@ const loadFetchPost = (fetchImplementation: typeof fetch = () => new Promise(() 
                 case "../template/http": return {beginTemplateHTTPRequest: () => templateRequest,
                     getTemplateHTTPWindow: () => ({app: "app", session: "main"})};
                 case "../protyle/render/av/automaticHTTP": return {scheduleAutomaticHTTP: (jobs: unknown[]) => scheduled.push(jobs)};
-                case "../constants": return {Constants: {SIYUAN_QUIT: "quit", SIYUAN_SYNC_NOTICE_HEADER: "X-Siyuan-Sync-Notice"}};
+                case "../constants": return {Constants: {SIYUAN_QUIT: "quit", SIYUAN_SYNC_NOTICE_HEADER: "X-Siyuan-Sync-Notice",
+                    SYNC_RESULT_CLOUD_PENDING: 3}};
                 case "electron": return {ipcRenderer: {send: (...args: unknown[]) => sends.push(args)}};
                 case "./processMessage": return {processMessage: processResponse};
                 case "./kernelFault": return {kernelError: () => { kernelChecks++; }};
@@ -228,6 +229,19 @@ it("shows a sync notice once in either delivery order and displays a different I
         processMessage({...pushed, data: {...pushed.data, id: otherId}});
         assert.deepEqual(displayed, [[msg, 10000, "info", id], [msg, 10000, "info", otherId]]);
     }
+});
+
+it("leaves pending cloud confirmation to the sync status", async () => {
+    const {fetchPost, notifications} = loadFetchPost(async () => new Response(JSON.stringify({
+        code: -1, msg: "Waiting for the cloud", data: null,
+    }), {headers: {"Content-Type": "application/json", "X-Siyuan-Sync-Notice": "pending"}}), () => {
+        assert.fail("pending sync reached the error notice handler");
+    });
+    let result: number;
+    await fetchPost("/api/sync/performSync", {}, (response: IWebSocketData) => { result = response.code; },
+        {"X-Siyuan-Sync-Notice": "2"});
+    assert.equal(result, 3);
+    assert.deepEqual(notifications, []);
 });
 
 it("keeps the standard sync error path for legacy, invalid or unrequested notice metadata", async () => {

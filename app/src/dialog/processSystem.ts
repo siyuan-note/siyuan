@@ -464,7 +464,8 @@ export const downloadProgress = (data: { id: string, percent: number }) => {
 let lastSyncResult: number;
 
 export const processSync = (data?: IWebSocketData) => {
-    if (data?.code === 1 || data?.code === 2) {
+    const finished = data?.code === 1 || data?.code === 2 || data?.code === Constants.SYNC_RESULT_CLOUD_PENDING;
+    if (finished) {
         lastSyncResult = data.code;
     }
     if (data?.code === 1) {
@@ -473,11 +474,18 @@ export const processSync = (data?: IWebSocketData) => {
     const syncDisabled = !window.siyuan.config.sync.enabled || (0 === window.siyuan.config.sync.provider && needSubscribe(""));
     // A configuration response started before the latest event must not overwrite its result.
     const result = lastSyncResult ?? window.siyuan.config.sync.lastResult;
+    const cloudPending = !syncDisabled && window.siyuan.config.sync.provider === 0 && result === Constants.SYNC_RESULT_CLOUD_PENDING;
     const syncIcon = syncDisabled ? "#iconCloudOff" : result === 2 ? "#iconCloudError" :
-        result === 1 ? "#iconCloudSucc" : "#iconCloud";
+        result === 1 ? "#iconCloudSucc" : cloudPending ? "#iconClock" : "#iconCloud";
     /// #if MOBILE
     const menuSyncUseElement = document.querySelector("#menuSyncNow use");
     const barSyncUseElement = document.querySelector("#toolbarSync use");
+    const pendingLabel = cloudPending ? window.siyuan.languages._kernel[482] : "";
+    const menuSyncLabel = document.querySelector("#menuSyncNow .b3-menu__label");
+    if (menuSyncLabel) {
+        menuSyncLabel.textContent = pendingLabel || window.siyuan.languages.syncNow;
+    }
+    document.querySelector("#toolbarSync")?.setAttribute("aria-label", pendingLabel || window.siyuan.languages.accountSync);
     if (!data) {
         if (barSyncUseElement?.parentElement?.classList.contains("fn__rotate")) {
             // 同步进行中时保持旋转状态，待同步完成后由同步结果消息更新图标 https://github.com/siyuan-note/siyuan/issues/18597
@@ -494,10 +502,7 @@ export const processSync = (data?: IWebSocketData) => {
         barSyncUseElement?.parentElement?.classList.add("fn__rotate");
         menuSyncUseElement?.setAttribute("xlink:href", "#iconRefresh");
         barSyncUseElement?.setAttribute("xlink:href", "#iconRefresh");
-    } else if (data.code === 2) {    // error
-        menuSyncUseElement?.setAttribute("xlink:href", syncIcon);
-        barSyncUseElement?.setAttribute("xlink:href", syncIcon);
-    } else if (data.code === 1) {   // success
+    } else if (finished) {
         menuSyncUseElement?.setAttribute("xlink:href", syncIcon);
         barSyncUseElement?.setAttribute("xlink:href", syncIcon);
     }
@@ -521,10 +526,7 @@ export const processSync = (data?: IWebSocketData) => {
         iconElement.classList.add("toolbar__item--active");
         iconElement.firstElementChild.classList.add("fn__rotate");
         useElement.setAttribute("xlink:href", "#iconRefresh");
-    } else if (data.code === 2) {    // error
-        iconElement.classList.remove("toolbar__item--active");
-        useElement.setAttribute("xlink:href", syncIcon);
-    } else if (data.code === 1) {   // success
+    } else if (finished) {
         iconElement.classList.remove("toolbar__item--active");
         useElement.setAttribute("xlink:href", syncIcon);
     }

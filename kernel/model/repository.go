@@ -2046,6 +2046,9 @@ func newSyncContext() map[string]any {
 }
 
 func formatSyncRepoErrorMsg(err error) string {
+	if IsSyncCloudPending(err) {
+		return Conf.Language(482)
+	}
 	if errors.Is(err, context.Canceled) {
 		return Conf.Language(433)
 	}

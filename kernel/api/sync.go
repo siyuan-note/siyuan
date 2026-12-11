@@ -323,6 +323,13 @@ func syncSourceDecisionFailure(c *gin.Context, err error) apicontract.Response[a
 }
 
 func performSyncFailure(c *gin.Context, err error) apicontract.Response[apicontract.Null] {
+	if model.IsSyncCloudPending(err) {
+		if c.GetHeader(syncNoticeHeader) == "2" {
+			// 同步状态由 WebSocket 更新，HTTP 调用保留未完成结果；客户端据此跳过错误通知。
+			c.Header(syncNoticeHeader, "pending")
+		}
+		return apicontract.Failure[apicontract.Null](-1, model.Conf.Language(482))
+	}
 	if version := c.GetHeader(syncNoticeHeader); version == "1" || version == "2" {
 		notice, pushed := model.SyncErrorNoticeFor(err)
 		if version == "2" && notice.ID != "" {

@@ -35,6 +35,9 @@ import (
 )
 
 func publishSyncResult(code int, syncErr error) {
+	if IsSyncCloudPending(syncErr) {
+		code = conf.SyncResultCloudPending
+	}
 	snapshot := UpdateSyncConf(func(s *conf.Sync) {
 		s.LastResult = code
 		if syncErr != nil {
@@ -226,8 +229,13 @@ func finishBootSync(revision uint64, cloudPublished bool, err error) {
 	code := 1
 	if err != nil {
 		code = 2
-		BootSyncSucc.Store(1)
-		if util.IsBooted() && !errors.Is(err, context.Canceled) && !errors.Is(err, errSyncRemoteRequestSkipped) {
+		cloudPending := IsSyncCloudPending(err)
+		if cloudPending {
+			BootSyncSucc.Store(-1)
+		} else {
+			BootSyncSucc.Store(1)
+		}
+		if util.IsBooted() && !cloudPending && !errors.Is(err, context.Canceled) && !errors.Is(err, errSyncRemoteRequestSkipped) {
 			msg := formatSyncRepoErrorMsg(err)
 			UpdateSyncConf(func(s *conf.Sync) { s.Stat = msg })
 			pushSyncStatusBar(msg)

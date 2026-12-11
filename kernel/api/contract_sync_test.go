@@ -20,6 +20,7 @@ import (
 
 	"github.com/88250/gulu"
 	"github.com/gin-gonic/gin"
+	"github.com/siyuan-note/dejavu"
 	"github.com/siyuan-note/siyuan/kernel/apicontract"
 	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/model"
@@ -251,6 +252,40 @@ func TestAPIContractSyncFailuresPreserveLastSuccess(t *testing.T) {
 				t.Fatalf("unexpected sync status: %s (%v)", recorder.Body.String(), err)
 			}
 		})
+	}
+}
+
+func TestAPIContractSyncCloudPending(t *testing.T) {
+	syncTestConfiguration(t)
+	const pending = "Waiting for the cloud"
+	langs := util.Langs
+	t.Cleanup(func() { util.Langs = langs })
+	util.Langs = map[string]map[int]string{"en": {482: pending}}
+	engine := gin.New()
+	engine.POST("/api/sync/performSync", contractHandler(apicontract.PerformSync,
+		func(c *gin.Context, request apicontract.PerformSyncRequest) apicontract.Response[apicontract.Null] {
+			return performSyncFailure(c, dejavu.ErrSiYuanSyncPublishPending)
+		}))
+	for _, version := range []string{"", "1", "2"} {
+		req := httptest.NewRequest("POST", "/api/sync/performSync", strings.NewReader(`{}`))
+		req.Header.Set(syncNoticeHeader, version)
+		recorder := httptest.NewRecorder()
+		engine.ServeHTTP(recorder, req)
+		requireAPIContract(t, "POST", "/api/sync/performSync", recorder)
+		wantHeader := ""
+		if version == "2" {
+			wantHeader = "pending"
+		}
+		if got := recorder.Header().Get(syncNoticeHeader); got != wantHeader {
+			t.Fatalf("notice header for %q = %q, want %q", version, got, wantHeader)
+		}
+		var result struct {
+			Code int
+			Msg  string
+		}
+		if err := json.Unmarshal(recorder.Body.Bytes(), &result); err != nil || result.Code != -1 || result.Msg != pending {
+			t.Fatalf("unexpected pending response: %s (%v)", recorder.Body.String(), err)
+		}
 	}
 }
 

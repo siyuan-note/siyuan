@@ -4314,6 +4314,6 @@
 		"479": "Se agotó el tiempo de espera de la confirmación de guardado antes de sincronizar. Trae la ventana al primer plano y vuelve a intentarlo",
 		"480": "El proveedor truncó el resumen del contexto al alcanzar su límite de salida. Se ha conservado tu conversación",
 		"481": "Abrir SiYuan",
-		"482": "La nube oficial aún no ha confirmado la nueva instantánea. Vuelve a intentar la sincronización en breve"
+		"482": "Esperando que la nube confirme la nueva instantánea"
 	}
 }

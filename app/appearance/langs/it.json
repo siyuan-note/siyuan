@@ -4314,6 +4314,6 @@
 		"479": "Tempo scaduto in attesa della conferma di salvataggio prima della sincronizzazione. Riporta la finestra in primo piano e riprova",
 		"480": "Il provider ha troncato il riepilogo del contesto al limite di output. La conversazione è stata conservata",
 		"481": "Apri SiYuan",
-		"482": "Il cloud ufficiale non ha ancora confermato il nuovo snapshot. Riprova a sincronizzare tra poco"
+		"482": "In attesa che il cloud confermi il nuovo snapshot"
 	}
 }

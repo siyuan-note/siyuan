@@ -4314,6 +4314,6 @@
 		"479": "Čas čakania na potvrdenie uloženia pred synchronizáciou vypršal. Presuňte okno do popredia a skúste to znova",
 		"480": "Poskytovateľ skrátil súhrn kontextu po dosiahnutí limitu výstupu. Vaša konverzácia zostala zachovaná",
 		"481": "Otvoriť SiYuan",
-		"482": "Oficiálny cloud ešte nepotvrdil novú snímku. Skúste o chvíľu synchronizovať znova"
+		"482": "Čaká sa na potvrdenie novej snímky cloudom"
 	}
 }

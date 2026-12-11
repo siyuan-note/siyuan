@@ -53,7 +53,7 @@ const browserCases = async (sources: string[], styles: string[], inputSource: st
                 "./checkoutProgress": {openSyncCheckoutProgress: () => false},
                 "../util/functions": {isMobile: () => !!mobile},
                 "../constants": {Constants: {DIALOG_SYNCCHOOSEDIR: "choose-dir", DIALOG_SETPASSWORD: "set-password",
-                    SIYUAN_SYNC_NOTICE_HEADER: "X-Siyuan-Sync-Notice"}},
+                    SIYUAN_SYNC_NOTICE_HEADER: "X-Siyuan-Sync-Notice", SYNC_RESULT_CLOUD_PENDING: 3}},
                 "../util/hostCapabilities": {sanitizeKernelHTML: (value: string) => value},
                 "../dialog/processSystem": {processSync() {}},
                 "../dialog/confirmDialog": {confirmDialog: ({confirm}: {confirm: () => void}) =>
@@ -253,6 +253,14 @@ const browserCases = async (sources: string[], styles: string[], inputSource: st
                 requests.shift().reply({code: 0});
                 await new Promise(resolve => setTimeout(resolve, 0));
                 check.equal(buttons[1].isConnected, false);
+                guide.syncGuide();
+                requests.shift().reply({code: 0, data: {pending: true, source: "pending-cloud", localID: "local", cloudID: "cloud"}});
+                document.querySelector<HTMLInputElement>('input[name="upload"][value="true"]').checked = true;
+                document.querySelectorAll<HTMLButtonElement>(".b3-dialog__action button")[1].click();
+                requests.shift().reply({code: 3});
+                await new Promise(resolve => setTimeout(resolve, 0));
+                check.equal(document.querySelector('input[name="upload"]'), null, "cloud confirmation dismisses the direction dialog");
+                check.equal(requests.length, 0);
                 guide.syncGuide();
                 requests.shift().reply({code: 0, data: {pending: true, source: "another-source", localID: "local", cloudID: "cloud"}});
                 document.querySelector<HTMLInputElement>('input[name="upload"][value="true"]').checked = true;

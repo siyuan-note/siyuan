@@ -144,6 +144,10 @@ export const fetchPost = ((
         }
         if (typeof response === "object" && typeof response.msg === "string" && typeof response.code === "number") {
             if (response.code === -1) {
+                if (syncNotice === "pending") {
+                    cb?.({...response, code: Constants.SYNC_RESULT_CLOUD_PENDING});
+                    return;
+                }
                 const notice = syncNotice?.match(/^(sync-notice-[a-z0-9]{16});(0|-1);(\d+)$/);
                 if (notice) {
                     processMessage({cmd: "msg", msg: response.msg, code: Number(notice[2]),

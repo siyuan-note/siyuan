@@ -36,6 +36,7 @@ func TestAutoSyncPauseExcludesTransientSyncChangesAndSourceDecisions(t *testing.
 		recordAutoSyncFailure(fmt.Errorf("wrapped: %w", dejavu.ErrSyncSourceChanged))
 		recordAutoSyncFailure(dejavu.ErrSyncSourcePreviewChanged)
 		recordAutoSyncFailure(fmt.Errorf("wrapped: %w", dejavu.ErrCloudSyncChanged))
+		recordAutoSyncFailure(fmt.Errorf("wrapped: %w", dejavu.ErrSiYuanSyncPublishPending))
 	}
 	if autoSyncErrCount.Load() != 7 {
 		t.Fatal("a retryable sync interruption triggered automatic backoff")

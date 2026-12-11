@@ -4314,6 +4314,6 @@
 		"479": "Le délai de confirmation de l’enregistrement avant la synchronisation a expiré. Ramenez la fenêtre au premier plan et réessayez",
 		"480": "Le fournisseur a tronqué le résumé du contexte à sa limite de sortie. Votre conversation a été conservée",
 		"481": "Ouvrir SiYuan",
-		"482": "Le cloud officiel n’a pas encore confirmé le nouvel instantané. Réessayez la synchronisation dans quelques instants"
+		"482": "En attente de confirmation du nouvel instantané par le cloud"
 	}
 }

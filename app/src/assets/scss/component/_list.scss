@@ -19,6 +19,11 @@
   pointer-events: none;
 }
 
+.file-tree__items > [role="tree"]:focus-visible {
+  outline: 1px solid var(--b3-theme-primary, Highlight);
+  outline-offset: -1px;
+}
+
 .file-tree__row {
   --file-tree-indent: 16px;
   --file-tree-toggle-size: 22px;

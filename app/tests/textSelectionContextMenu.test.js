@@ -18,6 +18,9 @@ const sources = () => {
     };
     visit(editor);
     assert.equal(bindings.length, 2);
+    const editorSource = editor.getFullText();
+    const setup = editorSource.slice(editorSource.indexOf("        let beforeContextmenuRange: Range;"),
+        editorSource.indexOf(bindings[0]));
     const selection = ts.createSourceFile("selection.ts", readFileSync(path.join(__dirname,
         "../src/protyle/util/selection.ts"), "utf8"), ts.ScriptTarget.Latest, true);
     const range = selection.statements.find(node => ts.isVariableStatement(node) &&
@@ -51,7 +54,7 @@ const sources = () => {
             ["usesNativeTextMenu", "shouldUseNativeTextMenu"].includes(item.name.getText(nativeMenu))));
     assert.equal(nativeMenuGuards.length, 2);
     return [false, true].map(mobile => ts.transpileModule(preprocess(
-        `const bind = function(protyle) {let beforeContextmenuRange, lastTouchPointerDown = -Infinity; ${bindings.join(";\n")};};\n` +
+        `const bind = function(protyle) {${setup}${bindings.join(";\n")};};\n` +
         range.getText(selection).replace("export ", "") + "\n" + wordSelection + "\n" + touchSelection + "\n" +
         nativeMenuGuards.map(node => node.getText(nativeMenu).replace("export ", "")).join("\n"), mobile), {
         compilerOptions: {target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS},
@@ -79,6 +82,7 @@ const cases = async compiled => {
         const dependencies = {
             Constants: {TIMEOUT_LONGPRESS: 460},
             isMobile: () => mobile,
+            isInAndroid: () => platform === "body--android",
             resolvePlatformClass: () => platform,
             getBlockSelectionModeElement: () => undefined,
             isInEmbedBlock: () => undefined,
@@ -106,7 +110,7 @@ const cases = async compiled => {
         const addEventListener = root.addEventListener.bind(root);
         root.addEventListener = (name, callback) => {
             callbacks[name] = callback;
-            if (name === "pointerdown") addEventListener(name, callback);
+            if (name !== "contextmenu") addEventListener(name, callback);
         };
         bind.call({element: root}, protyle);
         delete root.addEventListener;
@@ -191,11 +195,23 @@ const cases = async compiled => {
                 clientX: 20, clientY: 20, stopPropagation() {}, preventDefault() {}});
             check.equal(menus.length, 1, "an explicit keyboard menu still opens");
             menus.length = 0;
-            const touchWordMenu = new PointerEvent("contextmenu", {pointerType: "mouse", button: -1, cancelable: true});
-            pointerdown(blocks[1].firstElementChild, "touch");
-            Object.defineProperties(touchWordMenu, {target: {value: blocks[1].firstElementChild}, timeStamp: {value: performance.now()}});
-            await callbacks.contextmenu(touchWordMenu);
-            check.equal(touchWordMenu.defaultPrevented, false, "Android double tap keeps the native text menu");
+            const editable = blocks[1].firstElementChild;
+            pointerdown(editable, "touch");
+            editable.dispatchEvent(new MouseEvent("mousedown", {button: 0, detail: 2, bubbles: true}));
+            for (const selected of [true, false]) {
+                if (!selected) selection.collapse(texts[1], 8);
+                const touchWordMenu = new PointerEvent("contextmenu", {pointerType: "mouse", button: -1, cancelable: true});
+                Object.defineProperty(touchWordMenu, "target", {value: editable});
+                await callbacks.contextmenu(touchWordMenu);
+                check.equal(touchWordMenu.defaultPrevented, selected);
+                check.equal(menus.length, 0, "the toolbar opens in dblclick");
+            }
+            selection.setBaseAndExtent(texts[1], 7, texts[1], 10);
+            pointerdown(editable, "touch");
+            const longPressMenu = new PointerEvent("contextmenu", {pointerType: "touch", button: -1, cancelable: true});
+            Object.defineProperty(longPressMenu, "target", {value: editable});
+            await callbacks.contextmenu(longPressMenu);
+            check.equal(longPressMenu.defaultPrevented, false, "Android long press keeps the native text menu");
             check.equal(menus.length, 0);
 
             const lateMenu = new PointerEvent("contextmenu", {pointerType: "mouse", button: -1, cancelable: true});

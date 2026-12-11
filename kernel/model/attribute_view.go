@@ -9243,11 +9243,10 @@ func bindBlockAv0(tx *Transaction, avID string, node *ast.Node, tree *parse.Tree
 	if err := tx.validateAttributeViewBinding(avID, tree); err != nil {
 		return
 	}
-	attrs := parse.IAL2Map(node.KramdownIAL)
-	if "" == attrs[av.NodeAttrNameAvs] {
-		attrs[av.NodeAttrNameAvs] = avID
-	} else {
-		avIDs := strings.Split(attrs[av.NodeAttrNameAvs], ",")
+	// 只更新绑定属性，避免把文档的占位标题写成普通标题。
+	attrs := map[string]string{av.NodeAttrNameAvs: avID}
+	if existing := node.IALAttr(av.NodeAttrNameAvs); existing != "" {
+		avIDs := strings.Split(existing, ",")
 		avIDs = append(avIDs, avID)
 		avIDs = gulu.Str.RemoveDuplicatedElem(avIDs)
 		attrs[av.NodeAttrNameAvs] = strings.Join(avIDs, ",")

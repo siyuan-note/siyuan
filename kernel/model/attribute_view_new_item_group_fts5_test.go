@@ -12,8 +12,54 @@ import (
 
 	"github.com/88250/lute/ast"
 	"github.com/siyuan-note/siyuan/kernel/av"
+	"github.com/siyuan-note/siyuan/kernel/treenode"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
+
+func TestAttributeViewNewDocumentTitlePlaceholder(t *testing.T) {
+	fixture := setupTemplateDocTreeTransactionTest(t)
+	database := addTemplateAttributeViewTestFixture(t, fixture, ast.NewNodeID())
+	view := database.attrView
+	originalLangs := util.Langs
+	t.Cleanup(func() { util.Langs = originalLangs })
+	const untitled = "Untitled"
+	util.Langs = map[string]map[int]string{"en": {16: untitled}}
+
+	for _, test := range []struct {
+		name, primary string
+		empty         bool
+	}{
+		{"blank title", "", true},
+		{"literal placeholder text", untitled, false},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			template := &av.NewItemTemplate{
+				ID: ast.NewNodeID(), Name: "New document", TargetType: av.NewItemTargetDocument,
+				PrimaryKeyTemplate: test.primary, OpenAfterCreate: new(true),
+			}
+			stored := readAttributeViewItemsTest(t, view.ID)
+			config := &av.NewItemTemplatesConfig{Templates: []*av.NewItemTemplate{template}}
+			if err := stored.SetNewItemTemplates(config); err != nil {
+				t.Fatal(err)
+			}
+			if err := av.SaveAttributeView(stored); err != nil {
+				t.Fatal(err)
+			}
+			created, err := CreateAttributeViewItem(view.ID, database.nodes[0].ID, view.Views[0].ID, template.ID, "", "")
+			if err != nil {
+				t.Fatal(err)
+			}
+			tree, err := LoadTreeByBlockID(created.BlockID)
+			if err != nil {
+				t.Fatal(err)
+			}
+			title := treenode.ReadDocumentTitle(tree.Root)
+			if title.Text != untitled || title.Empty != test.empty {
+				t.Fatalf("unexpected title for a new database document: %+v", title)
+			}
+		})
+	}
+}
 
 func TestCreateAttributeViewItemPreservesFilteredGroups(t *testing.T) {
 	for _, layout := range []av.LayoutType{av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeGallery, av.LayoutTypeKanban} {

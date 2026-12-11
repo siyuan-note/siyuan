@@ -12,23 +12,29 @@ const sourceFor = (file: string, mobile: boolean) => createSourceFile(file,
 const compile = (source: string) => transpileModule(source, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
 
 for (const mobile of [false, true]) {
-    test(`bottom backlink switch uses the existing editor setting (mobile=${mobile})`, () => {
+    test(`backlink settings include the bottom panel switch and a font size slider (mobile=${mobile})`, () => {
         const source = sourceFor("editorTab.ts", mobile);
         const registration = source.statements.find(node => node.getText(source).startsWith("const registerEditorBidirectionalGroup ="));
         assert.ok(registration);
         const switches: string[] = [];
-        const numberControls: string[] = [];
-        const group = new Proxy({}, {get: (_, kind: string) => (id: string) => {
+        type RangeSpec = {min: number; max: number; step: number; includeZero?: boolean};
+        const ranges = new Map<string, RangeSpec>();
+        const group = new Proxy({}, {get: (_, kind: string) => (id: string, spec: RangeSpec) => {
             if (kind === "switch") switches.push(id);
-            if (kind === "number") numberControls.push(id);
+            if (kind === "range") ranges.set(id, spec);
         }});
         runInNewContext(compile(registration.getText(source)) + "\nregisterEditorBidirectionalGroup(tab);", {
             tab: {group: () => group}, isMobile: () => mobile,
-            Constants: {EDITOR_FONT_SIZE_MAX: 72},
+            Constants: {EDITOR_FONT_SIZE_MIN: 9, EDITOR_FONT_SIZE_MAX: 72},
             window: {siyuan: {languages: new Proxy({}, {get: (_, key) => String(key)})}},
         });
         assert.equal(switches.filter(id => id === "editor.backlinkShowBottom").length, 1);
-        assert.equal(numberControls.filter(id => id === "editor.backlinkFontSize").length, 1);
+        const slider = ranges.get("editor.backlinkFontSize");
+        assert.ok(slider);
+        assert.equal(slider.min, 9);
+        assert.equal(slider.max, 72);
+        assert.equal(slider.step, 1);
+        assert.equal(slider.includeZero, true);
     });
 
     test(`bottom backlink settings update the active platform and await mobile saves (mobile=${mobile})`, async () => {

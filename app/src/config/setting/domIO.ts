@@ -48,6 +48,17 @@ export const snapRangeValue = (value: number, min: number, max: number, step: nu
     return values.reduce((best, n) => (Math.abs(n - v) < Math.abs(best - v) ? n : best), values[0]);
 };
 
+// 支持 0 时，首档映射到默认值，后续档位从实际下限开始。
+export const getRangeValueLabel = (range: HTMLInputElement): string =>
+    range.hasAttribute("data-zero-at-min") && range.value === range.min ? "0" : range.value;
+
+export const updateRangeValueLabel = (range: HTMLInputElement) => {
+    const value = getRangeValueLabel(range);
+    range.parentElement.setAttribute("aria-label", value);
+    if (range.hasAttribute("data-zero-at-min")) range.setAttribute("aria-valuetext", value);
+    return value;
+};
+
 /** 同步 range 行内滑块与移动端下拉的显示值；非 range 行返回 undefined */
 export const syncRangeRowValue = (el: HTMLElement): number | undefined => {
     const wrap = el?.closest(".config-range");
@@ -64,8 +75,8 @@ export const syncRangeRowValue = (el: HTMLElement): number | undefined => {
     const step = parseFloat(rangeEl.step);
     const raw = el === selectEl ? parseInt(selectEl.value, 10) : normalizeNumberInputValue(rangeEl);
     const snapped = snapRangeValue(Number.isNaN(raw) ? min : raw, min, max, step);
-    const valueStr = String(snapped);
-    rangeEl.value = valueStr;
-    selectEl.value = valueStr;
-    return snapped;
+    rangeEl.value = String(snapped);
+    const value = updateRangeValueLabel(rangeEl);
+    selectEl.value = value;
+    return Number(value);
 };

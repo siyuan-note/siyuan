@@ -112,7 +112,7 @@ Start `kernel/**/*.go` and `app/electron/main.ts` with these exact lines and a b
 
 ### Bundled guides
 
-- Check and update relevant English, Simplified Chinese, Traditional Chinese, Japanese and Russian guide sections alongside user-visible changes, including shortcuts and removals. Enumerate `app/guide/` and find each counterpart via [`Constants.HELP_PATH`](app/src/constants.ts).
+- Update bundled guides when a change makes existing instructions inaccurate or introduces a workflow that needs documentation. When editing guides, keep the English, Simplified Chinese, Traditional Chinese, Japanese and Russian versions aligned. Enumerate `app/guide/` and find each counterpart via [`Constants.HELP_PATH`](app/src/constants.ts).
 - Follow the [`.sy` format](docs/SY-FORMAT.md). Translate text, preserve document and block IDs, give new blocks fresh IDs and validate edited JSON.
 - End guide prose with appropriate locale punctuation, using a colon to introduce following content where needed. Omit final periods and their locale equivalents in list items. Preserve natural punctuation in headings, navigation or reference directories, short labels, standalone links and technical syntax.
 - Use one `NodeTextMark` with `TextMarkType: "kbd"` per UI path level and plain `NodeText` for separators. Use one ASCII space between the path and adjacent prose, except at block boundaries, after full-width punctuation or before punctuation.

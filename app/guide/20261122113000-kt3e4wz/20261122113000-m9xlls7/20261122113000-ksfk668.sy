@@ -379,7 +379,43 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " Панель загружается по мере приближения к ней, появляется после загрузки конца документа и скрывается при отсутствии результатов."
+					"Data": " Панель загружается по мере приближения к ней, появляется после загрузки конца документа и скрывается при отсутствии результатов. Размер текста развёрнутых обратных ссылок и упоминаний можно изменить в разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Редактор"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Двусторонние ссылки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Размер шрифта текста обратных ссылок"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Значение 0 сохраняет размер по умолчанию."
 				}
 			]
 		},

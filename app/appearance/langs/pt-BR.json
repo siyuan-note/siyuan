@@ -1,4 +1,6 @@
 {
+	"backlinkFontSize": "Tamanho da fonte do conteúdo dos backlinks",
+	"backlinkFontSizeTip": "Aplica-se ao conteúdo expandido de backlinks e menções. Use 0 para manter o tamanho padrão. Outros valores são limitados a 9–72 px",
 	"calendarEndDateField": "Campo de data de término",
 	"calendarSameDateFieldEnd": "Usar a data de término do mesmo campo",
 	"filterMatchNone": "Não corresponder a nenhum",

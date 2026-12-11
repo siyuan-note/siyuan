@@ -385,7 +385,43 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to view backlinks and mentions at the end of the document. The panel loads as you approach it. It appears after the end of the document is loaded and is hidden when there are no results."
+					"Data": " to view backlinks and mentions at the end of the document. The panel loads as you approach it. It appears after the end of the document is loaded and is hidden when there are no results. Adjust the text size of expanded backlinks and mentions under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Editor"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Bidirectional Links"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Backlink content font size"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Use 0 for the default size."
 				}
 			]
 		},

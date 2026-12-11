@@ -651,6 +651,8 @@ declare namespace Config {
          * Whether to show backlinks at the bottom of the document
          */
         backlinkShowBottom: boolean;
+        /** 反链和提及展开正文的像素字号，0 沿用默认字号 */
+        backlinkFontSize: number;
         /**
          * Backlink sort mode
          */

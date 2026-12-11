@@ -1,4 +1,6 @@
 {
+	"backlinkFontSize": "Taille du texte des liens retour",
+	"backlinkFontSizeTip": "S’applique au contenu développé des liens retour et des mentions. Choisissez 0 pour conserver la taille par défaut. Les autres valeurs sont limitées à 9–72 px",
 	"calendarEndDateField": "Champ de date de fin",
 	"calendarSameDateFieldEnd": "Utiliser la date de fin du même champ",
 	"filterMatchNone": "Aucune correspondance",

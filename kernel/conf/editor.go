@@ -100,6 +100,7 @@ type Editor struct {
 	BacklinkContainChildren         bool           `json:"backlinkContainChildren"`         // 反向链接是否包含子块进行计算
 	BacklinkHideReference           bool           `json:"backlinkHideReference"`           // 反链面板是否隐藏传递型纯引用块
 	BacklinkShowBottom              bool           `json:"backlinkShowBottom"`              // 是否在文档底部显示反向链接
+	BacklinkFontSize                int            `json:"backlinkFontSize"`                // 反链和提及的展开正文像素字号，0 沿用默认字号
 	BacklinkSort                    *int           `json:"backlinkSort"`                    // 反向链接排序方式
 	BacklinkGlobalSort              int            `json:"backlinkGlobalSort"`              // 0 文档分组，1 全局锚文本升序，2 全局锚文本降序
 	BacklinkBlockSort               int            `json:"backlinkBlockSort"`               // 文档内引用排序：0 正文顺序，1 锚文本升序，2 锚文本降序
@@ -251,6 +252,7 @@ func NewEditor() *Editor {
 		BackmentionExpandCount:          -1,
 		BacklinkContainChildren:         true,
 		BacklinkShowBottom:              false,
+		BacklinkFontSize:                0,
 		BacklinkSort:                    new(util.SortModeUpdatedDESC),
 		BackmentionSort:                 new(util.SortModeUpdatedDESC),
 		HeadingNumber:                   false,

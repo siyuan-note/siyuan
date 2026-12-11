@@ -53996,6 +53996,16 @@
             }
           ]
         },
+        "backlinkFontSize": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "backlinkGlobalSort": {
           "anyOf": [
             {
@@ -58933,6 +58943,9 @@
         "backlinkExpandCount": {
           "type": "integer"
         },
+        "backlinkFontSize": {
+          "type": "integer"
+        },
         "backlinkGlobalSort": {
           "type": "integer"
         },
@@ -59305,6 +59318,7 @@
         "backlinkBlockSort",
         "backlinkContainChildren",
         "backlinkExpandCount",
+        "backlinkFontSize",
         "backlinkGlobalSort",
         "backlinkHideReference",
         "backlinkMentionExclude",
@@ -59509,6 +59523,16 @@
           ]
         },
         "backlinkExpandCount": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "backlinkFontSize": {
           "anyOf": [
             {
               "type": "integer"

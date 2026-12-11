@@ -128,6 +128,9 @@ func NormalizeEditor(editor *Editor) *Editor {
 	if editor.FontSize < 9 || editor.FontSize > 72 {
 		editor.FontSize = 16
 	}
+	if editor.BacklinkFontSize != 0 {
+		editor.BacklinkFontSize = min(max(editor.BacklinkFontSize, 9), 72)
+	}
 	if editor.BacklinkGlobalSort < 0 || editor.BacklinkGlobalSort > 2 {
 		editor.BacklinkGlobalSort = defaults.BacklinkGlobalSort
 	}

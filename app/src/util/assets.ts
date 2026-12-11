@@ -1,3 +1,4 @@
+import {BACKLINK_EDITOR_SELECTOR} from "../protyle/util/backlinkFontSize";
 import {config as configApi} from "../config/util/configApi";
 import {Constants} from "../constants";
 import {getBodyGradientImage} from "./bodyGradient";
@@ -384,6 +385,11 @@ export const setInlineStyle = async (set = true, servePath = "../../../", export
 .b3-typography :where(strong code:not(.hljs)) { font-weight: inherit }${window.siyuan.config.editor.justify ? "\n.protyle-wysiwyg [data-node-id] { text-align: justify }" : ""}`;
     if (editorFontFamilies) {
         style += `\n.b3-typography:not(.b3-typography--default), .protyle-wysiwyg, .protyle-title {${editorFontWeight ? `font-weight: ${editorFontWeight};` : ""}font-family: var(--b3-font-family-emoji-reset), var(--b3-font-family-editor), var(--b3-font-family)}`;
+    }
+    const backlinkFontSize = window.siyuan.config.editor.backlinkFontSize;
+    if (set && backlinkFontSize > 0) {
+        style += `\n${BACKLINK_EDITOR_SELECTOR} { --b3-font-size-editor: ${backlinkFontSize}px }
+${BACKLINK_EDITOR_SELECTOR} > .protyle-content > .protyle-wysiwyg { font-size: var(--b3-font-size-editor) }`;
     }
     // pad 端菜单移除显示，如工作空间
     if ("ontouchend" in document) {

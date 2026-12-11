@@ -409,6 +409,13 @@ const registerEditorBidirectionalGroup = (tab: SettingTabBuilder) => {
         title: window.siyuan.languages.backlinkShowBottom,
         desc: window.siyuan.languages.backlinkShowBottomTip,
     });
+    group.number("editor.backlinkFontSize", {
+        title: window.siyuan.languages.backlinkFontSize,
+        desc: window.siyuan.languages.backlinkFontSizeTip,
+        min: 0,
+        max: Constants.EDITOR_FONT_SIZE_MAX,
+        unit: "px",
+    });
     group.number("editor.backlinkExpandCount", {
         title: window.siyuan.languages.backlinkExpand,
         desc: window.siyuan.languages.backlinkExpandTip,

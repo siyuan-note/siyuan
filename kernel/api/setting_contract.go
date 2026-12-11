@@ -462,6 +462,7 @@ func settingEditorPayload(value *conf.Editor) *apicontract.SettingEditor {
 	result.BacklinkContainChildren = value.BacklinkContainChildren
 	result.BacklinkHideReference = value.BacklinkHideReference
 	result.BacklinkShowBottom = value.BacklinkShowBottom
+	result.BacklinkFontSize = value.BacklinkFontSize
 	result.BacklinkSort = value.BacklinkSort
 	result.BacklinkGlobalSort = value.BacklinkGlobalSort
 	result.BacklinkBlockSort = value.BacklinkBlockSort

@@ -1,4 +1,6 @@
 {
+	"backlinkFontSize": "Veľkosť písma obsahu spätných odkazov",
+	"backlinkFontSizeTip": "Platí pre rozbalený obsah spätných odkazov a zmienok. Hodnota 0 použije predvolenú veľkosť. Ostatné hodnoty sú obmedzené na 9 až 72 pixelov",
 	"calendarEndDateField": "Pole dátumu ukončenia",
 	"calendarSameDateFieldEnd": "Použiť dátum ukončenia z toho istého poľa",
 	"filterMatchNone": "Nezodpovedá žiadne",

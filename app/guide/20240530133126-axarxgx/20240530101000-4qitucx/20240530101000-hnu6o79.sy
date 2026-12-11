@@ -397,7 +397,43 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を有効にすると、文書末尾にバックリンクとメンションを表示できます。パネルに近づくと読み込まれます。本文の末尾が読み込まれた後に表示され、結果がない場合は非表示になります。"
+					"Data": " を有効にすると、文書末尾にバックリンクとメンションを表示できます。パネルに近づくと読み込まれます。本文の末尾が読み込まれた後に表示され、結果がない場合は非表示になります。展開したバックリンクとメンションの本文サイズは "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "エディタ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "双方向リンク"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "バックリンク本文の文字サイズ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で調整できます。0 にすると既定のサイズになります。"
 				}
 			]
 		},

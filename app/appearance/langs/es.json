@@ -1,4 +1,6 @@
 {
+	"backlinkFontSize": "Tamaño de letra del contenido de los enlaces entrantes",
+	"backlinkFontSizeTip": "Se aplica al contenido desplegado de los enlaces entrantes y las menciones. Usa 0 para conservar el tamaño predeterminado. Los demás valores se limitan a entre 9 y 72 px",
 	"calendarEndDateField": "Campo de fecha de fin",
 	"calendarSameDateFieldEnd": "Usar la fecha de fin del mismo campo",
 	"filterMatchNone": "No coincide con ninguno",

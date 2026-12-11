@@ -1,4 +1,6 @@
 {
+	"backlinkFontSize": "Lettergrootte van terugverwijzingsinhoud",
+	"backlinkFontSizeTip": "Geldt voor uitgeklapte inhoud van terugverwijzingen en vermeldingen. Stel in op 0 voor de standaardgrootte. Andere waarden worden begrensd op 9 tot 72 pixels",
 	"calendarEndDateField": "Einddatumveld",
 	"calendarSameDateFieldEnd": "Einddatum uit hetzelfde veld gebruiken",
 	"filterMatchNone": "Geen van deze matchen",

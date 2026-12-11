@@ -371,7 +371,43 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中启用此功能，在文档末尾查看反链和提及。面板在接近时加载，正文末尾加载完成后才会显示，无结果时自动隐藏。"
+					"Data": " 中启用此功能，在文档末尾查看反链和提及。面板在接近时加载，正文末尾加载完成后才会显示，无结果时自动隐藏。在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "编辑器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "双向链接"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "反链正文字号"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中可调整展开后的反链和提及正文字号。设为 0 时沿用默认字号。"
 				}
 			]
 		},

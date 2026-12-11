@@ -5,14 +5,15 @@ import {test} from "node:test";
 import {runInNewContext} from "node:vm";
 import * as ts from "typescript";
 import {getEmojiFontStyle} from "./emojiFont";
+import {BACKLINK_EDITOR_SELECTOR} from "../protyle/util/backlinkFontSize";
 
 const source = ts.transpileModule(readFileSync(join(__dirname, "assets.ts"), "utf8"), {
     compilerOptions: {module: ts.ModuleKind.CommonJS},
 }).outputText;
 
-test("database field layout preference updates existing global styles and defaults to row-first two columns", async () => {
+const inlineStyles = () => {
     const api = {} as typeof import("./assets");
-    const editor: {fontSize: number, databaseAttrLayout?: number} = {fontSize: 16};
+    const editor: {fontSize: number, databaseAttrLayout?: number, backlinkFontSize?: number} = {fontSize: 16};
     const style = {innerHTML: ""};
     runInNewContext(source, {
         exports: api,
@@ -24,15 +25,37 @@ test("database field layout preference updates existing global styles and defaul
                 isWin11: async () => false, resolvePlatformClass: () => "body--windows",
             };
             if (id === "./hostCapabilities") return {getHostCapabilities: () => ({customAppearance: false})};
+            if (id === "../protyle/util/backlinkFontSize") return {BACKLINK_EDITOR_SELECTOR};
             return new Proxy({}, {get: () => () => ""});
         },
     });
+    return {api, editor, style};
+};
+
+test("database field layout preference updates existing global styles and defaults to row-first two columns", async () => {
+    const {api, editor, style} = inlineStyles();
     for (const value of [undefined, 0, 1, 2]) {
         editor.databaseAttrLayout = value;
         await api.setInlineStyle();
         assert.match(style.innerHTML, new RegExp(`--b3-database-attr-columns: ${value === 0 ? 1 : 2}`));
         assert.match(style.innerHTML, new RegExp(`--b3-database-attr-column-flow: ${value === 2 ? 1 : 0}`));
     }
+});
+
+test("a custom backlink font size updates live styles for expanded content only", async () => {
+    const {api, editor, style} = inlineStyles();
+    await api.setInlineStyle();
+    assert.ok(!style.innerHTML.includes(BACKLINK_EDITOR_SELECTOR));
+    editor.backlinkFontSize = 28;
+    await api.setInlineStyle();
+    assert.ok(style.innerHTML.includes(":root { --b3-font-size-editor: 16px"));
+    assert.ok(style.innerHTML.includes(BACKLINK_EDITOR_SELECTOR + " { --b3-font-size-editor: 28px }"));
+    assert.ok(style.innerHTML.includes(BACKLINK_EDITOR_SELECTOR + " > .protyle-content > .protyle-wysiwyg"));
+    const exportedStyles = await api.setInlineStyle(false);
+    assert.ok(!exportedStyles.includes(BACKLINK_EDITOR_SELECTOR));
+    editor.backlinkFontSize = 0;
+    await api.setInlineStyle();
+    assert.ok(!style.innerHTML.includes(BACKLINK_EDITOR_SELECTOR));
 });
 
 for (const [name, platformClass, win11, apple] of [

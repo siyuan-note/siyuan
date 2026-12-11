@@ -1,4 +1,6 @@
 {
+	"backlinkFontSize": "백링크 본문 글꼴 크기",
+	"backlinkFontSizeTip": "펼친 백링크와 멘션의 본문에 적용됩니다. 0으로 설정하면 기본 크기를 사용합니다. 그 외 값은 9~72px로 제한됩니다",
 	"calendarEndDateField": "종료 날짜 필드",
 	"calendarSameDateFieldEnd": "같은 필드의 종료 날짜 사용",
 	"filterMatchNone": "어느 것도 일치하지 않음",

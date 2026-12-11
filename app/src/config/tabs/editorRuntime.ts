@@ -80,9 +80,13 @@ const runtime = createSectionRuntime<Config.IEditor>({
         changed: () => true,
         apply: async (old, next) => {
             await setInlineStyle();
-            if (old.fontSize !== next.fontSize || !objEquals(old.fontFamilies, next.fontFamilies)) refreshHeadingNumberMeasurements();
-            if (!objEquals(old.codeFontFamilies, next.codeFontFamilies)) {
+            if (old.fontSize !== next.fontSize || old.backlinkFontSize !== next.backlinkFontSize ||
+                !objEquals(old.fontFamilies, next.fontFamilies)) refreshHeadingNumberMeasurements();
+            const codeFontChanged = !objEquals(old.codeFontFamilies, next.codeFontFamilies);
+            const backlinkSizeChanged = old.backlinkFontSize !== next.backlinkFontSize;
+            if (codeFontChanged || backlinkSizeChanged) {
                 getAllEditor().forEach(({protyle}) => {
+                    if (!codeFontChanged && !protyle.options.backlinkData) return;
                     protyle.wysiwyg.element.querySelectorAll(".code-block .protyle-linenumber__rows")
                         .forEach((rowsElement: HTMLElement) => lineNumberRender(rowsElement.parentElement));
                 });

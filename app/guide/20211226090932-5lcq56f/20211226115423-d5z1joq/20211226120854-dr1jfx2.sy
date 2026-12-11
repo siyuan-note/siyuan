@@ -371,7 +371,43 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中啟用此功能，在文件末尾查看反向連結和提及。面板在接近時載入，正文末尾載入完成後才會顯示，沒有結果時自動隱藏。"
+					"Data": " 中啟用此功能，在文件末尾查看反向連結和提及。面板在接近時載入，正文末尾載入完成後才會顯示，沒有結果時自動隱藏。在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編輯器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "雙向連結"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "反向連結正文字級"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中可調整展開後的反向連結和提及正文字級。設為 0 時沿用預設字級。"
 				}
 			]
 		},

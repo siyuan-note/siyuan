@@ -1,4 +1,6 @@
 {
+	"backlinkFontSize": "Backlink content font size",
+	"backlinkFontSizeTip": "Applies to expanded backlink and mention content. Set to 0 to use the default size. Other values are limited to 9–72 px",
 	"calendarEndDateField": "End date field",
 	"calendarSameDateFieldEnd": "Use end date from the same field",
 	"filterMatchNone": "Match none",

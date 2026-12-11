@@ -69,6 +69,48 @@ func TestSetEditorNullRestoresDefault(t *testing.T) {
 	}
 }
 
+func TestAPIContractSettingBacklinkFontSize(t *testing.T) {
+	previousConf, previousReadOnly, previousMarkdown := model.Conf, util.ReadOnly, util.MarkdownSettings.Load()
+	t.Cleanup(func() {
+		model.Conf, util.ReadOnly = previousConf, previousReadOnly
+		util.MarkdownSettings.Store(previousMarkdown)
+	})
+	util.ReadOnly = true
+	model.Conf = model.NewAppConf()
+	editor := conf.NewEditor()
+	editor.FontSize = 20
+	model.Conf.Editor.Store(editor)
+
+	code, message, _ := settingContractRequest(t, "patch", patchSetting, `{"editor":{"backlinkFontSize":28}}`)
+	if code != 0 || model.Conf.Editor.Load().BacklinkFontSize != 28 {
+		t.Fatalf("backlink size patch failed: code=%d, message=%s", code, message)
+	}
+	for _, entry := range []struct {
+		body string
+		want int
+	}{
+		{`{}`, 28},
+		{`{"backlinkFontSize":8}`, 9},
+		{`{"backlinkFontSize":100}`, 72},
+		{`{"backlinkFontSize":0}`, 0},
+		{`{"backlinkFontSize":24}`, 24},
+		{`{"backlinkFontSize":null}`, 0},
+	} {
+		code, message, data := settingContractRequest(t, "setEditor", setEditor, entry.body)
+		current := model.Conf.Editor.Load()
+		if code != 0 || current.BacklinkFontSize != entry.want || current.FontSize != 20 {
+			t.Fatalf("unexpected editor settings after %s: code=%d message=%s data=%s", entry.body, code, message, data)
+		}
+		var response struct {
+			BacklinkFontSize *int `json:"backlinkFontSize"`
+		}
+		if err := json.Unmarshal(data, &response); err != nil || response.BacklinkFontSize == nil ||
+			*response.BacklinkFontSize != entry.want {
+			t.Fatalf("unexpected editor response after %s: %s", entry.body, data)
+		}
+	}
+}
+
 func TestAPIContractSettingEditorLegacyFont(t *testing.T) {
 	for _, route := range []struct {
 		name    string

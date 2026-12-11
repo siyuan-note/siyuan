@@ -1,3 +1,4 @@
+import {getEditorContextFontSize} from "../util/backlinkFontSize";
 import {addScript} from "../util/addScript";
 import {Constants} from "../../constants";
 import {createRangeByOffsets, focusByRange, getSelectionOffset} from "../util/selectionOffsets";
@@ -147,11 +148,14 @@ export const lineNumberRender = (hljsElement: HTMLElement, zoom = 1) => {
         return;
     }
     const codeElement = hljsElement.lastElementChild as HTMLElement;
-    if (hljsElement.firstElementChild.clientHeight === codeElement.clientHeight && codeElement.style.wordBreak !== "break-word") {
+    const block = hljsElement.parentElement;
+    const lineHeight = `${((parseInt(block.style.fontSize) || getEditorContextFontSize(hljsElement)) * 1.625 * 0.85).toFixed(0)}px`;
+    if (block.style.lineHeight === lineHeight && hljsElement.firstElementChild.clientHeight === codeElement.clientHeight &&
+        codeElement.style.wordBreak !== "break-word") {
         return;
     }
     // clientHeight 总是取的整数
-    hljsElement.parentElement.style.lineHeight = `${((parseInt(hljsElement.parentElement.style.fontSize) || window.siyuan.config.editor.fontSize) * 1.625 * 0.85).toFixed(0)}px`;
+    block.style.lineHeight = lineHeight;
     const lineList = codeElement.textContent.split(/\r\n|\r|\n|\u2028|\u2029/g);
     if (lineList[lineList.length - 1] === "" && lineList.length > 1) {
         lineList.pop();

@@ -1,4 +1,6 @@
 {
+	"backlinkFontSize": "Rozmiar czcionki treści linków zwrotnych",
+	"backlinkFontSizeTip": "Dotyczy rozwiniętej treści linków zwrotnych i wzmianek. Ustaw 0, aby użyć domyślnego rozmiaru. Pozostałe wartości są ograniczone do zakresu 9–72 pikseli",
 	"calendarEndDateField": "Pole daty zakończenia",
 	"calendarSameDateFieldEnd": "Użyj daty zakończenia z tego samego pola",
 	"filterMatchNone": "Nie pasuje żaden",

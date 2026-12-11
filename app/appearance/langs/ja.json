@@ -1,4 +1,6 @@
 {
+	"backlinkFontSize": "バックリンク本文の文字サイズ",
+	"backlinkFontSizeTip": "展開したバックリンクとメンションの本文に適用します。0 で既定のサイズを使用し、その他の値は 9～72 px の範囲に収まります",
 	"calendarEndDateField": "終了日フィールド",
 	"calendarSameDateFieldEnd": "同じフィールドの終了日を使用",
 	"filterMatchNone": "いずれにも一致しない",

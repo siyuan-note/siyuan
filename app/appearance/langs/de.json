@@ -1,4 +1,6 @@
 {
+	"backlinkFontSize": "Schriftgröße für Rückverweis-Inhalte",
+	"backlinkFontSizeTip": "Gilt für aufgeklappte Inhalte von Rückverweisen und Erwähnungen. 0 verwendet die Standardgröße, andere Werte werden auf 9 bis 72 Pixel begrenzt",
 	"calendarEndDateField": "Enddatumsfeld",
 	"calendarSameDateFieldEnd": "Enddatum aus demselben Feld verwenden",
 	"filterMatchNone": "Keine erfüllen",

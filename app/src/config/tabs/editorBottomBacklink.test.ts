@@ -17,14 +17,18 @@ for (const mobile of [false, true]) {
         const registration = source.statements.find(node => node.getText(source).startsWith("const registerEditorBidirectionalGroup ="));
         assert.ok(registration);
         const switches: string[] = [];
+        const numberControls: string[] = [];
         const group = new Proxy({}, {get: (_, kind: string) => (id: string) => {
             if (kind === "switch") switches.push(id);
+            if (kind === "number") numberControls.push(id);
         }});
         runInNewContext(compile(registration.getText(source)) + "\nregisterEditorBidirectionalGroup(tab);", {
             tab: {group: () => group}, isMobile: () => mobile,
+            Constants: {EDITOR_FONT_SIZE_MAX: 72},
             window: {siyuan: {languages: new Proxy({}, {get: (_, key) => String(key)})}},
         });
         assert.equal(switches.filter(id => id === "editor.backlinkShowBottom").length, 1);
+        assert.equal(numberControls.filter(id => id === "editor.backlinkFontSize").length, 1);
     });
 
     test(`bottom backlink settings update the active platform and await mobile saves (mobile=${mobile})`, async () => {

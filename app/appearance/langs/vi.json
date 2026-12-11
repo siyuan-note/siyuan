@@ -1,4 +1,6 @@
 {
+	"backlinkFontSize": "Cỡ chữ nội dung liên kết ngược",
+	"backlinkFontSizeTip": "Áp dụng cho nội dung mở rộng của liên kết ngược và lượt đề cập. Đặt thành 0 để dùng cỡ mặc định. Các giá trị khác được giới hạn trong khoảng 9–72 px",
 	"calendarEndDateField": "Trường ngày kết thúc",
 	"calendarSameDateFieldEnd": "Dùng ngày kết thúc từ cùng trường",
 	"filterMatchNone": "Không đáp ứng điều kiện nào",

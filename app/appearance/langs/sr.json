@@ -1,4 +1,6 @@
 {
+	"backlinkFontSize": "Величина фонта садржаја повратних веза",
+	"backlinkFontSizeTip": "Примењује се на проширени садржај повратних веза и помињања. Вредност 0 задржава подразумевану величину. Остале вредности су ограничене на 9 до 72 пиксела",
 	"calendarEndDateField": "Поље датума завршетка",
 	"calendarSameDateFieldEnd": "Користи датум завршетка из истог поља",
 	"filterMatchNone": "Bez poklapanja sa bilo kojom",

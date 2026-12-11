@@ -31,6 +31,7 @@ const runRendererCase = async (sources, expected) => {
     const windowState = deferred();
     const snippets = deferred();
     const workspace = deferred();
+    const layoutRequested = deferred();
     const calls = [];
     const constants = {LOCAL_ZOOM: "zoom", SIZE_ZOOM: [{zoom: 1, position: {x: 0, y: 0}}],
         SIYUAN_CMD: "cmd", SIYUAN_GET: "get", TIMEOUT_SNIPPET_LOAD: 5000};
@@ -39,13 +40,14 @@ const runRendererCase = async (sources, expected) => {
         webFrame: {setZoomFactor() {}}};
     const functions = {isWindow: () => true, setToolbarLeftMac() {}};
     const compatibility = {isMac: () => false, applyPlatformClasses() {}};
+    const macWindowButtons = load(sources.macWindowButtons, {electron, "../constants": {Constants: constants}});
     const overlay = load(sources.overlay, {electron, "../constants": {Constants: constants},
         "../util/color": load(sources.color)});
     const controls = load(sources.controls, {electron, "../constants": {Constants: constants}, "../util/functions": functions,
         "./windowControlsOverlay": overlay});
     const {initWindow} = load(sources.host, {
         electron, "../constants": {Constants: constants}, "../util/functions": functions,
-        "../protyle/util/compatibility": compatibility, "./windowControls": controls,
+        "../protyle/util/compatibility": compatibility, "./windowControls": controls, "./macWindowButtons": macWindowButtons,
         "./globalEvent/commonHotkey": {syncAppMenuShortcuts() {}},
         "../markdown/keymapSync": {syncMarkdownKeymap() {}},
         "../window/closeWin": {closeWindow: () => calls.push("close")},
@@ -59,11 +61,13 @@ const runRendererCase = async (sources, expected) => {
     });
     let wnd;
     const getAllWnds = (_layout, wnds) => { if (wnd) wnds.push(wnd); };
-    const tabUtil = load(sources.tabs, {"../util/functions": functions, "./getAll": {getAllWnds}});
+    const tabUtil = load(sources.tabs, {"../util/functions": functions, "./getAll": {getAllWnds},
+        "./androidTabletInsets": load(sources.tabletInsets), "./androidTabletTabStrip": load(sources.tabletTabStrip)});
     const app = {layout: {layout: {element: document.getElementById("layouts"), addWnd() {}}}};
     window.siyuan.layout = app.layout;
     const {init} = load(sources.init, {
         electron, "../constants": {Constants: constants},
+        "../boot/macWindowButtons": macWindowButtons,
         "../boot/onGetConfig": {initDesktopHost: async () => {}, initWindow},
         "../boot/globalEvent/event": {initWindowEvent() {}},
         "../layout/status": {initStatus() {}},
@@ -94,8 +98,9 @@ const runRendererCase = async (sources, expected) => {
             assert.equal(timeout, 5000);
             return snippets.promise;
         }},
-        "../util/fetch": {fetchPost: (_url, _data, callback) => {
-            window.releaseLayout = () => callback({data: []});
+        "../util/fetch": {fetchPost: (url, _data, callback) => {
+            assert.equal(url, "/api/system/getEmojiConf");
+            layoutRequested.resolve(() => callback({data: []}));
         }},
         "../plugin/loader": {afterLayoutReady() {}},
         "./workspace": {getWindowWorkspaceLayout() {}, activateWindowWorkspace() {}},
@@ -124,8 +129,12 @@ const runRendererCase = async (sources, expected) => {
     }), tabUtil.setTabPosition)
         .then(() => { done = true; });
     assert.equal(loader.getAttribute("aria-label"), "Loading...");
+    const releaseLayout = await Promise.race([
+        layoutRequested.promise,
+        initialized.then(() => assert.fail("window initialized without requesting its layout data")),
+    ]);
     window.releaseInitialization = async () => {
-        window.releaseLayout();
+        releaseLayout();
         const gates = {workspace, state: windowState, snippets};
         Object.entries(gates).forEach(([name, gate]) => {
             if (name !== expected.gate) gate.resolve(false);
@@ -182,7 +191,8 @@ if (process.versions.electron && process.type === "browser") {
         for (const [key, file] of Object.entries({assets: "util/assets.ts", appearance: "window/appearance.ts",
             paint: "util/windowPaint.ts", loading: "boot/loading.ts", init: "window/init.ts",
             host: "boot/onGetConfig.ts", controls: "boot/windowControls.ts", overlay: "boot/windowControlsOverlay.ts",
-            tabs: "layout/tabUtil.ts", color: "util/color.ts"})) {
+            tabs: "layout/tabUtil.ts", tabletInsets: "layout/androidTabletInsets.ts", tabletTabStrip: "layout/androidTabletTabStrip.ts",
+            macWindowButtons: "boot/macWindowButtons.ts", color: "util/color.ts"})) {
             const source = require("ifdef-loader/preprocessor").parse(
                 fs.readFileSync(path.join(__dirname, "../src", file), "utf8"), {MOBILE: false, BROWSER: false}, false, true);
             sources[key] = ts.transpileModule(source, {

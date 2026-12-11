@@ -295,7 +295,8 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         const breadcrumb = path.parentElement;
         const card = modal.querySelector(".card__v2-session-content");
         const header = modal.querySelector(".card__v2-session-header");
-        const infoToggle = header.querySelector('[data-type="review-info"]');
+        const meta = modal.querySelector(".card__v2-session-meta");
+        const infoToggle = meta?.querySelector('[data-type="review-info"]');
         const info = modal.querySelector("[data-flashcard-info]");
         const button = modal.querySelector("[data-flashcard-counter]");
         const count = button.querySelector("[data-flashcard-count]");
@@ -322,12 +323,16 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         modal.style.width = mobile ? "360px" : "min(800px, 96vw)";
         for (const [theme, css] of sources.themes) {
             style.textContent = css + "\n" + layoutCSS;
-            const title = mobile ? infoToggle : visibleTitle;
+            const title = mobile ? header.querySelector(".toolbar__title") : visibleTitle;
+            assert.ok(title && flag, "the title and flag are in the review header");
             assert.ok(Math.abs(center(title) - center(flag)) <= 2,
                 JSON.stringify({mobile, theme, title: center(title), flag: center(flag)}));
             const contentTop = card.getBoundingClientRect().top;
             path.innerHTML = '<button class="protyle-breadcrumb__item"><span class="protyle-breadcrumb__text">Topic</span></button>'.repeat(30);
             if (mobile) {
+                assert.ok(infoToggle && meta.contains(button), "the disclosure and progress are in the metadata row");
+                assert.ok(meta.getBoundingClientRect().top >= header.getBoundingClientRect().bottom - 1);
+                assert.ok(Math.abs(center(infoToggle) - center(button)) <= 2);
                 assert.ok(!toolbar.contains(flag));
                 assert.equal(getComputedStyle(flag.querySelector("svg")).width, "20px");
                 assert.ok(flag.getBoundingClientRect().bottom <= contentTop + 1);
@@ -338,7 +343,7 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
                 assert.equal(info.hidden, false);
                 assert.equal(infoToggle.getAttribute("aria-expanded"), "true");
                 assert.equal(path.checkVisibility(), true);
-                assert.ok(info.getBoundingClientRect().top >= header.getBoundingClientRect().bottom - 1);
+                assert.ok(info.getBoundingClientRect().top >= meta.getBoundingClientRect().bottom - 1);
                 assert.ok(card.getBoundingClientRect().top > contentTop);
                 infoToggle.click();
                 assert.equal(path.checkVisibility(), false);
@@ -432,7 +437,8 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         marks.classList.add("fn__none");
         header.parentElement.classList.add("card__v2-session--complete");
         if (mobile) {
-            assert.equal(getComputedStyle(infoToggle).display, "none");
+            assert.equal(meta.checkVisibility(), false);
+            assert.equal(infoToggle.checkVisibility(), false);
         } else {
             assert.notEqual(getComputedStyle(visibleTitle).display, "none");
         }

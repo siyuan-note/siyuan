@@ -52,34 +52,46 @@ const browserCases = async (directory: string, css: string, theme: string) => {
     };
     const api = load("colorPicker/index");
     const owner = document.createElement("button"); document.body.append(owner);
-    const wait = () => new Promise(resolve => setTimeout(resolve, 240));
-    const open = () => api.openInternalColorPicker({value: "#123456", ownerElement: owner});
-    const current = () => (window as any).siyuan.dialogs.at(-1).element as HTMLElement;
-    const handle = open();
-    const root = current();
-    await wait();
+    const waitFor = async (ready: () => boolean, message: string) => {
+        const deadline = performance.now() + 5000;
+        while (!ready()) {
+            check.ok(performance.now() < deadline, message);
+            await new Promise(resolve => setTimeout(resolve, 10));
+        }
+    };
+    const open = async () => {
+        const handle = api.openInternalColorPicker({value: "#123456", ownerElement: owner});
+        const root = (window as any).siyuan.dialogs.at(-1).element as HTMLElement;
+        const sheet = root.querySelector<HTMLElement>(".mobile-bottom-sheet");
+        check.ok(sheet);
+        await waitFor(() => root.classList.contains("b3-dialog--open") &&
+            getComputedStyle(sheet).visibility === "visible" && sheet.getAnimations().length === 0,
+        "the mobile color picker finishes opening");
+        return {handle, root, sheet};
+    };
+    const waitForClose = (root: HTMLElement) => waitFor(() => !root.isConnected, "the mobile color picker closes");
+    const {handle, root, sheet} = await open();
     check.ok(root.classList.contains("mobile-bottom-sheet-dialog"));
-    const sheet = root.querySelector<HTMLElement>(".mobile-bottom-sheet");
     check.ok(sheet.querySelector(".b3-menu__title"));
     check.equal(sheet.querySelector(".b3-dialog__close"), null);
     const bounds = sheet.getBoundingClientRect();
-    check.ok(bounds.top >= -1 && bounds.bottom <= innerHeight + 1);
+    check.ok(bounds.top >= -1 && bounds.bottom <= innerHeight + 1, "the color editor fits inside the viewport");
     check.ok(Math.abs(bounds.bottom - innerHeight) <= 1, "the color editor is anchored to the viewport bottom");
     const hex = root.querySelector<HTMLInputElement>('input[type="text"]');
     hex.value = "#abcdef"; hex.dispatchEvent(new Event("input", {bubbles: true}));
     root.querySelector<HTMLElement>(".b3-button--cancel").click();
     check.equal((await handle.result).type, "cancel");
-    await wait();
-    const confirmed = open();
-    await wait();
-    const edited = current().querySelector<HTMLInputElement>('input[type="text"]');
+    await waitForClose(root);
+    const confirmed = await open();
+    const edited = confirmed.root.querySelector<HTMLInputElement>('input[type="text"]');
     edited.value = "#abc"; edited.dispatchEvent(new Event("input", {bubbles: true}));
-    current().querySelector<HTMLElement>(".b3-dialog__action .b3-button:not(.b3-button--cancel)").click();
-    check.deepEqual(await confirmed.result, {type: "confirm", value: {hex: "#aabbcc", rgb: {r: 170, g: 187, b: 204}}, changed: true});
-    await wait();
-    const dismissed = open(); await wait();
-    current().querySelector<HTMLElement>(".b3-dialog__scrim").click();
-    check.deepEqual(await dismissed.result, {type: "cancel", reason: "dismiss"});
+    confirmed.root.querySelector<HTMLElement>(".b3-dialog__action .b3-button:not(.b3-button--cancel)").click();
+    check.deepEqual(await confirmed.handle.result, {type: "confirm", value: {hex: "#aabbcc", rgb: {r: 170, g: 187, b: 204}}, changed: true});
+    await waitForClose(confirmed.root);
+    const dismissed = await open();
+    dismissed.root.querySelector<HTMLElement>(".b3-dialog__scrim").click();
+    check.deepEqual(await dismissed.handle.result, {type: "cancel", reason: "dismiss"});
+    await waitForClose(dismissed.root);
 };
 
 for (const scheme of ["daylight", "midnight"]) {

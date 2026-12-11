@@ -342,6 +342,7 @@ test("mobile and desktop review group marks, management and scheduling controls"
     assert.doesNotMatch(render.mobile, /data-type="review-placement"|data-type="review-fullscreen"/);
     assert.match(render.desktop, /data-type="edit-later"[^>]*data-tooltip-shortcut="T"[^>]*>[\s\S]*?#iconClock/);
     assert.match(render.desktop, /data-type="schedule"[^>]*>[\s\S]*?#iconCalendar/);
+    assert.match(source, /id: "flashcardV2Skip",\s*icon: "iconForward",\s*label: lang\.skip/);
     assert.match(render.desktop, /data-type="read-aloud"[^>]*aria-keyshortcuts="R"/);
     for (const html of [render.desktop, render.mobile]) {
         assert.match(html, /data-type="study-later"[^>]*aria-keyshortcuts="Z"/);
@@ -428,6 +429,13 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
                     counterButton.getAttribute("aria-haspopup") !== "dialog" || counterButton.hasAttribute("aria-pressed")) {
                     throw Error("Progress is visible and tappable beside the collapsed breadcrumb");
                 }
+                toggle.focus();
+                const focus = getComputedStyle(toggle);
+                if (!toggle.matches(":focus-visible") || focus.outlineStyle === "none" ||
+                    focus.backgroundColor !== getComputedStyle(pill).backgroundColor) {
+                    throw Error("The breadcrumb must keep a focus outline and use its neutral background");
+                }
+                toggle.blur();
                 toggle.click();
                 if (panel.hidden || toggle.getAttribute("aria-expanded") !== "true" ||
                     counterButton.getBoundingClientRect().top !== position.top) {

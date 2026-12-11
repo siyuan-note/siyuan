@@ -994,7 +994,7 @@ ${mobile ? `<span class="toolbar__title toolbar__title--readonly">${flashcardSes
 </div>
 </div>
 ${mobile ? `<div class="protyle-breadcrumb card__v2-session-meta">
-    <button type="button" class="b3-button b3-button--text" data-type="review-info" aria-expanded="false"><span class="protyle-breadcrumb__icon">${escapeHtml(lang.breadcrumb)}</span></button>
+    <button type="button" class="b3-button b3-button--neutral" data-type="review-info" aria-expanded="false"><span class="protyle-breadcrumb__icon">${escapeHtml(lang.breadcrumb)}</span></button>
     <span class="protyle-breadcrumb__space"></span>
     ${flashcardV2ReviewCounterHTML(true)}
 </div>
@@ -2734,6 +2734,7 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                         if (scheduling) {
                             menu.addItem({
                                 id: "flashcardV2Skip",
+                                icon: "iconForward",
                                 label: lang.skip,
                                 accelerator: "0 / X",
                                 ...reviewActionTip(lang.skip, lang.flashcardReviewSkipTip),

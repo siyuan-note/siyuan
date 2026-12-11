@@ -6,7 +6,7 @@
 		"id": "20230808120348-lgcp9zm",
 		"title": "数据备份",
 		"type": "doc",
-		"updated": "20261201173223"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230808120348-jzidvij",
-				"updated": "20260614144934"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -29,23 +29,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230808120348-t1mk2y9",
-				"updated": "20260614144934"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "数据备份指的是将"
+					"Data": "想为某个时间点留一份备用副本，可以把当时的数据"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20220615112531-5yos96d",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "数据快照"
+					"TextMarkTextContent": "快照"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "上传到云端，用于灾难恢复。与数据同步不同：同步的目的是保持多设备数据一致，备份是手动上传快照存档以备不时之需。"
+					"Data": "上传到云端。需要找回时，再把快照下载到设备上。"
 				}
 			]
 		},

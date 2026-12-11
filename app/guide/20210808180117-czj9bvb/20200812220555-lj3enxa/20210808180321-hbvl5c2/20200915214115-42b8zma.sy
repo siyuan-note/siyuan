@@ -6,7 +6,7 @@
 		"id": "20200915214115-42b8zma",
 		"title": "资源文件",
 		"type": "doc",
-		"updated": "20261205113603"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210503095355-r83044o",
-				"updated": "20261128144607"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -33,21 +33,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210503095358-zr3uijl",
-				"updated": "20220711121657"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "通过编辑器插入的附件会被认为是资源文件，默认放置在 "
+					"Data": "插入到笔记里的图片和附件称为资源文件。思源默认把它们保存在工作空间的 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "工作空间/data/assets/"
+					"TextMarkTextContent": "data/assets/"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 文件夹下。"
+					"Data": " 文件夹中。"
 				}
 			]
 		},
@@ -82,7 +82,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201210194734-lr6v0s2",
-				"updated": "20261201155052"
+				"updated": "20261211131818"
 			},
 			"Children": [
 				{
@@ -268,12 +268,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261130150444-df0ae74",
-				"updated": "20261205113603"
+				"updated": "20261211131818"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面端使用系统默认应用打开文件或文件夹前会显示完整路径并请求确认。可在 "
+					"Data": "桌面端用系统默认应用打开文件或文件夹前，会显示完整路径并请你确认。可在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -309,7 +309,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 选择「仅确认高风险或无法识别的文件」，让识别成功的纯文本、Markdown、JSON 和 JSON Lines、C/C++、Go、Rust、Java、C# 源码、Office、PDF、图片、音频、视频和字幕文件直接打开。可识别的 Office 97–2003 文件（.doc、.xls 和 .ppt）也可直接打开。后缀在免确认范围内的零字节文件也会直接打开。含 HTML 标记的 Markdown 文件仍需确认。指向网络共享的文件链接会被拦截。"
+					"Data": " 选择「仅确认高风险或无法识别的文件」。识别为常见文档、图片或音视频的文件可直接打开，含 HTML 的 Markdown 仍需确认。网络共享文件会被拦截。"
 				}
 			]
 		},

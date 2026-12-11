@@ -6,7 +6,7 @@
 		"id": "20260613155453-sgecaav",
 		"title": "Field Types",
 		"type": "doc",
-		"updated": "20261202160705"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613155453-piff4he",
-				"updated": "20261128162556"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -33,12 +33,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613155453-fj7c7pk",
-				"updated": "20261016191345"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The following table lists all field types and their core characteristics. Table calculations are statistics in the column footer; available methods depend on the field type."
+					"Data": "Choose a field type based on what you want to enter in the column. The table below also shows which calculations are available at the bottom of each column."
 				}
 			]
 		},
@@ -2265,7 +2265,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613155453-tvixbm7",
-				"updated": "20261128162556"
+				"updated": "20261211131818"
 			},
 			"Children": [
 				{
@@ -2318,7 +2318,7 @@
 			},
 			"Properties": {
 				"id": "20260613155453-pjxds7m",
-				"updated": "20261024163429"
+				"updated": "20261211131818"
 			},
 			"Children": [
 				{
@@ -2371,7 +2371,7 @@
 					},
 					"Properties": {
 						"id": "20260613155453-609e1jo",
-						"updated": "20260613155453"
+						"updated": "20261211131818"
 					},
 					"Children": [
 						{
@@ -2379,7 +2379,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260613155453-un2imsf",
-								"updated": "20260613155453"
+								"updated": "20261211131818"
 							},
 							"Children": [
 								{
@@ -2389,7 +2389,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": Click in the cell to open the date picker. Click the year and month to see all 12 months and edit the year in the heading. The calendar focuses the same day of the month, or the last day in a shorter month. Select a day to update the date field. The shared date picker always displays Monday on the left and Sunday on the right, regardless of the interface language or locale; month and weekday names remain localized. In the calendar grid, Home moves to Monday and End to Sunday of the current week, including across month and year boundaries. In a date picker with a Confirm button, double-click a date or focus it and press Enter to confirm. Database calendar views retain their own week-start setting"
+									"Data": ": Click a cell to open the calendar. To go to another month or year, click the month and year heading to choose a month or enter a year. Double-click a date to select it, or use the arrow keys and press Enter"
 								}
 							]
 						}
@@ -4304,7 +4304,7 @@
 								},
 								{
 									"Type": "NodeText",
-								"Data": ": Click in the cell to search and select one or more records from the target database's record list. Click a column header to sort candidates. Each relation field remembers the last column and direction used, even after restarting SiYuan"
+									"Data": ": Click in the cell to search and select one or more records from the target database's record list. Click a column header to sort candidates. Each relation field remembers the last column and direction used, even after restarting SiYuan"
 								}
 							]
 						}
@@ -6229,7 +6229,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128162031-dlharyl",
-				"updated": "20261202160705"
+				"updated": "20261211131818"
 			},
 			"Children": [
 				{
@@ -6258,12 +6258,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-hx500k2",
-				"updated": "20261202160705"
+				"updated": "20261211131818"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Type the date digits in year, month, and day order. With time enabled, the cursor moves to the hour when the day is complete. Confirming after just three time digits, such as 123, saves 01:23. The year, month, and day keep their widths while you type. When the last part already has two digits, another digit drops the first one if the resulting date or time is valid. Press Up or Down to adjust the active part. Click a part to select it. Left, Right, Tab, and Shift+Tab move between parts. Backspace and Delete clear the active part. In the calendar, use the arrow keys to move, Page Up or Page Down to change months, and Shift with either key to change years. Press Enter to select a day."
+					"Data": "Type the date in year, month, and day order, followed by hours and minutes if needed. Use the left and right arrows to move between parts and the up and down arrows to change the current value."
 				}
 			]
 		},

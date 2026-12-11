@@ -7,7 +7,7 @@
 		"id": "20230429115711-ejbts4s",
 		"title": "Glossary",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230429115740-9l80any",
-				"updated": "20261024161440"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -30,12 +30,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429115740-yhr68al",
-				"updated": "20261024161440"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "This glossary explains terms used throughout the guide and their specific meaning in SiYuan."
+					"Data": "Look up unfamiliar terms here to see what they mean in SiYuan."
 				}
 			]
 		},
@@ -44,21 +44,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429115740-1d51yn2",
-				"updated": "20230429120317"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Please "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Note"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​, when it comes to specific functions, the following content is mainly introduced on the desktop."
+					"Data": "Most examples use the desktop app."
 				}
 			]
 		},

@@ -6,7 +6,7 @@
 		"id": "20230304000547-ibldj1z",
 		"title": "Artificial Intelligence",
 		"type": "doc",
-		"updated": "20261205215444"
+		"updated": "20261211131818"
 	},
 	"Children": [
 		{
@@ -44,7 +44,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261205212628-a71ad18",
-				"updated": "20261205212628"
+				"updated": "20261211131818"
 			},
 			"Children": [
 				{
@@ -58,12 +58,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261205212628-0887587",
-				"updated": "20261205212628"
+				"updated": "20261211131818"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If your LD246 account has access to SiYuan DeepSeek, open "
+					"Data": "After enabling SiYuan DeepSeek for your account, go to "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -90,7 +90,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and open the SiYuan DeepSeek card to see your balance, prices, usage, and bills. Hover over or tap the usage charts to see the figures for each day. Recharge through LD246 or use the App Store purchase on native iOS. Recharge history shows credited orders. If the Alipay payment window expires, check the payment status in Alipay. If the iOS app cannot load the App Store price, tap Retry to reload it."
+					"Data": " to see your balance, prices, usage, and bills. Top up via LD246, or through in-app purchases in the native iOS app."
 				}
 			]
 		},
@@ -99,12 +99,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261205212628-fcacecc",
-				"updated": "20261205212628"
+				"updated": "20261211131818"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose siyuan-dsf in a supported model selector. In Agent, clicking Send forwards the message and relevant conversation context to DeepSeek. Intelligent editing sends the material and the current editing context to DeepSeek. Charges use verified usage, using gift credit first. The next recharge pays off any outstanding debt. SiYuan remembers the last model selected in the editor and Agent separately. The managed model selection belongs to the current account and workspace. In the Memory settings, select the paid model and approve the background sending scope before enabling automatic organization. Choose Translate in the memory overview to start a paid translation."
+					"Data": "Choose siyuan-dsf in the model picker. Agent sends your message and relevant conversation to DeepSeek. AI editing sends the material and editing context. You pay for recorded usage, with credits used first. Automatic memory updates and image recognition require consent to the data sent in the background."
 				}
 			]
 		},

@@ -6,7 +6,7 @@
 		"id": "20240517031132-jmr5ihm",
 		"title": "Publish service",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260315160303-zox2zes",
-				"updated": "20260315160305"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260315160303-oj2v1y6",
-				"updated": "20260315160305"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SiYuan supports publishing the contents of the current workspace over a local area network (LAN) in read-only mode."
+					"Data": "Turn on the publish service to let people on the same local network read your notes in a browser. Readers can view the content you choose to publish. Published notes are read-only."
 				}
 			]
 		},
@@ -770,7 +770,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128154110-jqe0qby",
-				"updated": "20261128154110"
+				"updated": "20261211131818"
 			},
 			"Children": [
 				{
@@ -799,12 +799,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122115437-uy7h2ma",
-				"updated": "20261128154408"
+				"updated": "20261211131818"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The publish service applies access rules to backlinks and database names. The custom emoji catalog lists only emoji referenced by documents the reader can access. Block and inline memos stay private in published documents, query embeds, and backlink previews. Backlink and mention filters use reader-visible content. Published documents, outlines, export previews, and search omit blocks disabled for publishing and the sections under disabled headings. Full-text and block reference search use visible text and omit block memos, inline memos, and raw block attributes. Full-text, semantic, and block reference search exclude database blocks for publish readers. Readers see the annotated text in an export preview. The inline memo itself stays private, even when memo export is enabled."
+					"Data": "Readers can search and preview only content they have permission to see. The outline and search results also hide blocks excluded from publishing and content under restricted headings. Block and inline notes are private, including in export preview. Reader searches omit database blocks."
 				}
 			]
 		}

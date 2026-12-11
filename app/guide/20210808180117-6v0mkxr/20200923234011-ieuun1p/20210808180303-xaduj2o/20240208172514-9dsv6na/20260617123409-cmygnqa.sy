@@ -6,7 +6,7 @@
 		"id": "20260617123409-cmygnqa",
 		"title": "Table Calculation",
 		"type": "doc",
-		"updated": "20261024161816"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260617123606-x0dt9wd",
-				"updated": "20260617123606"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260617123606-9x9bs6v",
-				"updated": "20260617123606"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The bottom of a database table supports summary calculations for each column. Click the calculation bar at the bottom of a column to choose a calculation method. All field types except line number support table calculations."
+					"Data": "To add a column of numbers, click its calculation field at the bottom of the database table and choose Sum. The available calculations depend on the field type. The row-number column has no calculation field."
 				}
 			]
 		},

@@ -7,7 +7,7 @@
 		"id": "20211226115043-afhev0g",
 		"title": "資料安全",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226115155-regsto0",
-				"updated": "20261024161440"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -118,12 +118,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226115155-kznvu4y",
-				"updated": "20261024161440"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "下面介紹不同儲存方式的保護範圍和使用時需要注意的事項。"
+					"Data": "在這裡可以查看筆記儲存在哪裡、誰能存取，以及如何為誤刪或裝置故障做好備份。"
 				}
 			]
 		},

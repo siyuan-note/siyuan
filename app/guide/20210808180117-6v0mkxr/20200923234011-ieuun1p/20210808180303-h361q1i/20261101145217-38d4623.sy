@@ -6,7 +6,7 @@
 		"id": "20261101145217-38d4623",
 		"title": "Standalone Markdown editor",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -507,7 +507,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-94c2a68",
-				"updated": "20261201155052"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -608,12 +608,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-84cf6d4",
-				"updated": "20261103141758"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "HTTP and HTTPS images, including SVG badges, are displayed directly without folder authorization. Protocol-relative image URLs use HTTPS. Image loading does not change the Markdown links. Audio, video, embedded pages, scripts, and remote diagram services remain blocked. Ordinary HTTP, HTTPS, and email links open through the system only after you click them. Math uses local resources. Mermaid and Graphviz code blocks can be previewed offline in all three editing modes. Diagrams that cannot be rendered and other diagram types are shown as source."
+					"Data": "The editor can display images from HTTP or HTTPS links. Mermaid and Graphviz diagrams can preview offline. If a diagram fails to render, you see its source. Click a web or email link to open it in the system app. The editor blocks scripts, remote diagram services, audio, video, and embedded pages."
 				}
 			]
 		},

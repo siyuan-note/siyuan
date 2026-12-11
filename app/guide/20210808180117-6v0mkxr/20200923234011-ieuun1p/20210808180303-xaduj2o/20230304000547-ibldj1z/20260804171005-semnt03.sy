@@ -6,7 +6,7 @@
 		"id": "20260804171005-semnt03",
 		"title": "Semantic Search",
 		"type": "doc",
-		"updated": "20261128150301"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170124-fq78c5k",
-				"updated": "20260804180000"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170125-j1n3peq",
-				"updated": "20260804180000"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Semantic search finds content with similar meaning by comparing text vectors. Full-text search depends on the presence of keywords, while semantic search can find notes that use different wording for related topics."
+					"Data": "Try semantic search when you remember the idea but not the exact words. For example, searching for “project delayed” can find a note that says “delivery date moved back”."
 				}
 			]
 		},

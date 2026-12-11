@@ -7,7 +7,7 @@
 		"id": "20210117211155-56n4odu",
 		"title": "数据安全",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210117212652-vpmkfab",
-				"updated": "20261024161440"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -122,12 +122,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210117213032-48sgu29",
-				"updated": "20261024161440"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "下面介绍不同存储方式的保护范围和使用时需要注意的事项。"
+					"Data": "在这里可以查看笔记保存在哪里、谁能访问，以及怎样为误删或设备损坏做好备份。"
 				}
 			]
 		},

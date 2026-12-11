@@ -7,7 +7,7 @@
 		"id": "20240530101000-gc0tuyd",
 		"title": "データバックアップ",
 		"type": "doc",
-		"updated": "20261201173238"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240530101000-1071qb0",
-				"updated": "20240530101000"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -30,23 +30,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614145039-oghhabl",
-				"updated": "20260614145051"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "データバックアップとは、"
+					"Data": "ある時点の状態をバックアップしておくには、その時点の"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20240530101000-sy5cmkg",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "データスナップショット"
+					"TextMarkTextContent": "スナップショット"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "をクラウドにアップロードすることです。データ同期とは異なります：同期の目的は複数デバイス間のデータを一致させることですが、バックアップは万一に備えて手動でスナップショットをアップロードして保存することです。"
+					"Data": "をクラウドにアップロードします。必要になったら、端末にダウンロードできます。"
 				}
 			]
 		},

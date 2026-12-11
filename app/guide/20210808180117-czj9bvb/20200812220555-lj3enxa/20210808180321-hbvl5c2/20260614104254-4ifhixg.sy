@@ -6,7 +6,7 @@
 		"id": "20260614104254-4ifhixg",
 		"title": "网络代理",
 		"type": "doc",
-		"updated": "20261128160020"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614104306-6elp82o",
-				"updated": "20260614104306"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614104306-l33oydh",
-				"updated": "20260614104306"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源支持通过设置网络代理来转发网络请求，适用于网络受限或需要通过代理访问网络服务的场景。"
+					"Data": "如果所在网络要求通过代理访问外部服务，可以在思源中填入代理地址。"
 				}
 			]
 		},

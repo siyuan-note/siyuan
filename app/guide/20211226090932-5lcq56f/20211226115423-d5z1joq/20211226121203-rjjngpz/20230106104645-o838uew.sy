@@ -6,7 +6,7 @@
 		"id": "20230106104645-o838uew",
 		"title": "工作空間",
 		"type": "doc",
-		"updated": "20261128144423"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230106104714-um1pzdl",
-				"updated": "20261128144607"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230106104714-n8953p0",
-				"updated": "20230106104714"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "工作空間用於保存資料、歷史、配置和運行時所需要的文件。"
+					"Data": "工作空間是思源存放筆記的資料夾。相關的附件、歷史紀錄和設定也會保存在這裡。"
 				}
 			]
 		},

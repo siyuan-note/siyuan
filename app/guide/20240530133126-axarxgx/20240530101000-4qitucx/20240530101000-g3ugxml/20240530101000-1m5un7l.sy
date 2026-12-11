@@ -7,7 +7,7 @@
 		"id": "20240530101000-1m5un7l",
 		"title": "アセット",
 		"type": "doc",
-		"updated": "20261205113603"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -17,7 +17,7 @@
 			"Properties": {
 				"ID": "20240530101000-you29ty",
 				"id": "20240530101000-penh301",
-				"updated": "20261128144608"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -32,21 +32,21 @@
 			"Properties": {
 				"ID": "20240530101000-ennlr9t",
 				"id": "20240530101000-um3rv5x",
-				"updated": "20240530101000"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "エディタから挿入された添付ファイルはアセットファイルとみなされ、デフォルトで "
+					"Data": "ノートに挿入した画像や添付ファイルをアセットと呼びます。既定ではワークスペースの "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "workspace/data/assets/"
+					"TextMarkTextContent": "data/assets/"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ フォルダに配置されます。"
+					"Data": " フォルダーに保存されます。"
 				}
 			]
 		},
@@ -82,7 +82,7 @@
 			"Properties": {
 				"ID": "20240530101000-o6et1uc",
 				"id": "20240530101000-m11xu1w",
-				"updated": "20261128144608"
+				"updated": "20261211131818"
 			},
 			"Children": [
 				{
@@ -272,12 +272,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261130150444-ff279bb",
-				"updated": "20261205113603"
+				"updated": "20261211131818"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "デスクトップ版では、既定のアプリでファイルやフォルダーを開く前に、完全なパスを表示して確認を求めます。"
+					"Data": "デスクトップでは、既定のアプリでファイルやフォルダーを開く前に、パス全体を表示して確認します。"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -313,7 +313,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で「危険性が高いか形式を識別できないファイルのみ確認」を選ぶと、識別できたテキスト、Markdown、JSON・JSON Lines、C/C++・Go・Rust・Java・C# のソースコード、Office、PDF、画像、音声、動画、字幕ファイルを直接開けます。識別できた Office 97–2003 ファイル（.doc、.xls、.ppt）も直接開けます。確認を省略できる拡張子であれば、0 バイトのファイルも直接開けます。HTML マークアップを含む Markdown ファイルは引き続き確認が必要です。ネットワーク共有上のファイルへのリンクは開けません。"
+					"Data": " では、危険性の高いファイルや判別できないファイルだけを確認する設定も選べます。認識できる一般的な文書、画像、音声、動画はそのまま開けます。HTML を含む Markdown には確認が必要です。ネットワーク共有へのリンクはブロックされます。"
 				}
 			]
 		},

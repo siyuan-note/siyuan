@@ -6,7 +6,7 @@
 		"id": "20210505164949-c085p1d",
 		"title": "Web Clipping",
 		"type": "doc",
-		"updated": "20261024163429"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -14,7 +14,8 @@
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20210505165011-7ovy57s"
+				"id": "20210505165011-7ovy57s",
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -32,12 +33,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210505165011-6extglt",
-				"updated": "20210505165028"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "\"Web Clipping\" refers to copying the content on the Web page to SiYuan, and keeping its original format as much as possible."
+					"Data": "When you find something you want to keep from a web page, clip it to SiYuan. Clipping preserves as much of the original formatting as possible."
 				}
 			]
 		},

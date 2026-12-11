@@ -6,7 +6,7 @@
 		"id": "20210824201257-cy7icrc",
 		"title": "挂件",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210824201352-apdkqps",
-				"updated": "20261128154408"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210824201352-z3731rx",
-				"updated": "20261128154110"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "挂件是插入文档的小工具，以内容块的形式显示和使用。挂件可以通过 API 读写数据。"
+					"Data": "挂件是可以插入笔记的小工具，插入后以内容块的形式显示。挂件可通过 API 读取或修改数据。"
 				}
 			]
 		},

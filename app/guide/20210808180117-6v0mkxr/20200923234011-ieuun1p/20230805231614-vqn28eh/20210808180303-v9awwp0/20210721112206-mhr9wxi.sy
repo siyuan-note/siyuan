@@ -6,7 +6,7 @@
 		"id": "20210721112206-mhr9wxi",
 		"title": "Data sync",
 		"type": "doc",
-		"updated": "20261203182003"
+		"updated": "20261211132408"
 	},
 	"Children": [
 		{
@@ -315,7 +315,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210721112403-77frbcy",
-				"updated": "20261201155052"
+				"updated": "20261211132408"
 			},
 			"Children": [
 				{
@@ -354,21 +354,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261103104841-cb869f1",
-				"updated": "20261103110957"
+				"updated": "20261211131818"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When creating a directory, wait for the spinner on the Confirm button to finish. If creating, switching or deleting a cloud sync directory fails, the directory list is preserved so you can retry. If the list itself fails to load, click "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Retry"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to reload it. If enabling synchronization or submitting a sync direction fails, the wizard keeps the current page for retry. If the source or data changed after preview, the wizard refreshes the preview and clears the selected direction. Review the new counts and choose a direction again before confirming; synchronization does not retry automatically. If refreshing fails, click Refresh to try again."
+					"Data": "If a cloud directory operation fails, retry it on the same page. If the sync preview is out of date, refresh it, review the updated change counts, and select the sync direction again."
 				}
 			]
 		},
@@ -471,7 +462,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261011151543-4pvea6y",
-				"updated": "20261203182003"
+				"updated": "20261211132408"
 			},
 			"Children": [
 				{
@@ -485,7 +476,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261011151543-l4oq2bn",
-				"updated": "20261024164212"
+				"updated": "20261211132408"
 			},
 			"Children": [
 				{
@@ -509,6 +500,10 @@
 				{
 					"Type": "NodeText",
 					"Data": ", select S3, WebDAV, or the local file system, then click the configuration button in the sync service configuration row. The local file system is available with standard desktop and Docker kernels, not mobile kernels; its path is on the kernel’s machine or inside its container, not on the device running the browser."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " On macOS, use a dedicated sync folder on a locally mounted exFAT volume and keep other apps from writing to it."
 				}
 			]
 		},
@@ -540,12 +535,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261020224352-z87gp3i",
-				"updated": "20261020224352"
+				"updated": "20261211132408"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "For WebDAV, click "
+					"Data": "For WebDAV, enter the address first. Under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -554,16 +549,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " under "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Cloud sync directory"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to list the directories at the address entered in the dialog, then select the directory you want to test. Click "
+					"Data": ", refresh the list and choose a directory. Before saving, use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -572,7 +558,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " before saving to check the current S3, WebDAV, or local filesystem draft without saving it. WebDAV checks directory creation and probe read/write access; the local filesystem checks directory read/write access. The probe is cleaned up where possible. If the test fails, follow the diagnostic and try again; your saved configuration is retained."
+					"Data": " to check the settings you entered. If the test fails, follow the prompt and try again."
 				}
 			]
 		},
@@ -627,12 +613,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261102113000-c64909d",
-				"updated": "20261203182003"
+				"updated": "20261211131818"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Before changing the sync provider, endpoint, or directory, SiYuan saves open editors and creates a complete snapshot of the current data. When the new source is nonempty, automatic merging stops. Click Sync to review the local and source file counts, source time and device, and the number of files to upload, overwrite, or delete. Choose either upload from local data or restore from the source; neither direction is selected by default. Uploading publishes the current local snapshot without deleting extra stored objects in the source; restoring replaces local data according to the source. In Auto and Manual modes, an empty source receives local data directly. If the first sync fails before saving recoverable progress or committing the data, review and confirm the source again. Saved progress resumes in the selected direction; asset downloads that fail after the data is committed can be retried directly. The snapshot created before the change remains available in Data history. The same confirmation is required when the recorded sync source or baseline is inconsistent; this does not necessarily mean you switched storage services."
+					"Data": "Before changing the sync location, SiYuan saves open edits and takes a local snapshot. The first sync to an empty location uploads local data. If the new location already contains data, review what will be uploaded, replaced, or deleted, then choose to upload local data or restore from the new location. If the preview changes, check it and confirm again. The pre-switch snapshot is available in Data history."
 				}
 			]
 		},
@@ -678,12 +664,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261020231029-lr7z60a",
-				"updated": "20261201155052"
+				"updated": "20261211131818"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Sync usually runs in the background. Click the rotating sync icon to see the current stage. While a file is being restored, the speed and time estimate apply to that file. When synchronization moves on to indexing or uploading, the panel shows that stage instead."
+					"Data": "Sync usually runs in the background. Click the sync icon to see its progress. Resume editing when local changes have been applied and documents have refreshed. To stop partway through, choose Cancel and wait for recovery to finish."
 				}
 			]
 		},

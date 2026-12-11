@@ -6,7 +6,7 @@
 		"id": "20201117112518-dott91x",
 		"title": "Embed content blocks",
 		"type": "doc",
-		"updated": "20261128153026"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201224120448-6jnrawi",
-				"updated": "20261128153037"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -33,12 +33,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210111230452-5lclhuo",
-				"updated": "20261024163828"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Embedded blocks display blocks selected by a query at the current position. Use them to gather tasks, organize a topic, or view notes from several places together."
+					"Data": "To see tasks from several notes in one place, add an embedded block. Enter a query, and SiYuan displays the matching blocks there."
 				}
 			]
 		},

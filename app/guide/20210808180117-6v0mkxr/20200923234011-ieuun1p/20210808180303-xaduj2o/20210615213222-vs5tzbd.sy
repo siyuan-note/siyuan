@@ -6,7 +6,7 @@
 		"id": "20210615213222-vs5tzbd",
 		"title": "Data history",
 		"type": "doc",
-		"updated": "20261201174003"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -1547,7 +1547,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220615120602-drz9hwc",
-				"updated": "20261201172039"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -1562,7 +1562,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220615120602-iya2886",
-				"updated": "20261016111431"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -1746,12 +1746,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220722002536-k5ij0q6",
-				"updated": "20220722002536"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "All in all, it is important to ensure that all devices use the same key, otherwise data snapshots will not be available across devices, such as syncing data snapshots through the cloud."
+					"Data": "To sync or open the same snapshot across devices, use the same data repository key on each device."
 				}
 			]
 		},
@@ -2334,7 +2334,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220615120602-cikdh3o",
-				"updated": "20261201172039"
+				"updated": "20261211131818"
 			},
 			"Children": [
 				{
@@ -2380,12 +2380,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261102161000-d285b6d",
-				"updated": "20261102161000"
+				"updated": "20261211131818"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Snapshot rollback pauses synchronization. After a successful rollback, the reloaded window shows a confirmation until you dismiss it. If it fails before any files could have been changed, the original sync setting is restored and a full index rebuild is skipped. If files may already have been changed, synchronization stays paused and the error explains how to re-enable it; check the recovered data first. The error also includes the failed stage and available object details. The backup created before rollback is retained."
+					"Data": "Rolling back a snapshot pauses sync and keeps a backup of the previous state. SiYuan shows a message when rollback finishes. If it fails and sync remains paused, check your documents and attachments before following the prompt to resume sync."
 				}
 			]
 		},

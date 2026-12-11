@@ -6,7 +6,7 @@
 		"id": "20200924100906-0u4zfq3",
 		"title": "Window and Tab",
 		"type": "doc",
-		"updated": "20261128144715"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613204526-iql8y2x",
-				"updated": "20260809232000"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613204526-elo1esx",
-				"updated": "20260809232000"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SiYuan provides tabs on both desktop and mobile. Desktop also supports split views and multiple windows, while mobile provides a tab overview adapted to touch operation."
+					"Data": "Keep several notes open and switch between them with tabs. On desktop, you can put two notes side by side or open them in separate windows. On mobile, use the tab overview to find open notes."
 				}
 			]
 		},

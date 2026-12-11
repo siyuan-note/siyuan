@@ -6,7 +6,7 @@
 		"id": "20210110181011-fbhoesf",
 		"title": "Daily notes",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613180619-15jwt8e",
-				"updated": "20261201183337"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613180619-3ykl8f4",
-				"updated": "20260613180619"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "A diary is a way to quickly create and locate documents by date. It is useful for daily journaling, work logs, daily to-do lists, and more."
+					"Data": "Use daily notes to track what happened, what you worked on, or what you need to do. To revisit a day, find its note by date."
 				}
 			]
 		},

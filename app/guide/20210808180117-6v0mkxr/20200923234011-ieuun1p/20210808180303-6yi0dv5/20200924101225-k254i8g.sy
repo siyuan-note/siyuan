@@ -6,7 +6,7 @@
 		"id": "20200924101225-k254i8g",
 		"title": "Content Block Type",
 		"type": "doc",
-		"updated": "20261204214035"
+		"updated": "20261211132321"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091538-4b3n4al",
-				"updated": "20261016111305"
+				"updated": "20261211132321"
 			},
 			"Children": [
 				{
@@ -33,12 +33,16 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104091538-ngfa912",
-				"updated": "20210302223854"
+				"updated": "20261211132321"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Hover the mouse over the content block and the corresponding icon will appear on the left side of the content block. For format usage, please refer to "
+					"Data": "Hover over a block to see its icon on the left. The icon tells you whether it is a paragraph, heading, list, or another type of block."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " See the examples in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1474,7 +1478,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091538-a55chyw",
-				"updated": "20261201172039"
+				"updated": "20261211132321"
 			},
 			"Children": [
 				{
@@ -1746,7 +1750,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091538-38bsz5r",
-				"updated": "20261201172039"
+				"updated": "20261211132321"
 			},
 			"Children": [
 				{
@@ -1919,7 +1923,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-wq0dl71",
-				"updated": "20261201172039"
+				"updated": "20261211132321"
 			},
 			"Children": [
 				{
@@ -2037,7 +2041,7 @@
 			"HeadingLevel": 5,
 			"Properties": {
 				"id": "20261201172039-yoiiu2r",
-				"updated": "20261204214035"
+				"updated": "20261211132321"
 			},
 			"Children": [
 				{
@@ -2093,12 +2097,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024164212-opy4eoa",
-				"updated": "20261128153026"
+				"updated": "20261211132321"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Click the floating plus at the bottom edge of the table to add a row, or the one at the right edge to add a column. On desktop, hovering over a cell’s More button hides the edge add controls. Drag edge controls to add several or remove trailing empty rows and columns; nonempty content and merged cells are preserved. For a wide table, find the add-column control at the visible right edge; hover there on desktop or tap a cell on mobile. New columns still go at the end of the entire table. Paste a range of cells starting at the selected cell. If the range extends past the last row, the table adds the needed rows. Undo restores the previous content and row count."
+					"Data": "Use the plus below the table to add a row, or the plus on the right to add a column. Drag an edge control to add or remove several rows or columns at once. Existing content and merged cells are preserved. Choose a starting cell before pasting copied cells. The table adds any rows needed, and Undo restores both the contents and the row count. If the table is wider than the window, use the plus at the visible right edge to add a column at the end."
 				}
 			]
 		},

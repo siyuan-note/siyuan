@@ -6,7 +6,7 @@
 		"id": "20220708102441-u6wopo9",
 		"title": "資料備份",
 		"type": "doc",
-		"updated": "20261201173238"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220708102525-9u6agxx",
-				"updated": "20260614145114"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -29,23 +29,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220708102525-ndq4bzu",
-				"updated": "20260614145114"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "資料備份指的是將"
+					"Data": "想為某個時間點留一份備用副本，可以把當時的資料"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20220615120134-cdqs2gt",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "資料快照"
+					"TextMarkTextContent": "快照"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "上傳到雲端，用於災難復原。與資料同步不同：同步的目的是保持多裝置資料一致，備份是手動上傳快照存檔以備不時之需。"
+					"Data": "上傳到雲端。需要找回時，再將快照下載到裝置。"
 				}
 			]
 		},

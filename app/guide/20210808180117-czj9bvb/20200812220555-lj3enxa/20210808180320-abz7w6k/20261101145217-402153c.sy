@@ -6,7 +6,7 @@
 		"id": "20261101145217-402153c",
 		"title": "独立 Markdown 编辑器",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -507,7 +507,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-edb7eca",
-				"updated": "20261201155052"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -608,12 +608,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-a2b4469",
-				"updated": "20261103141758"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "HTTP 和 HTTPS 网络图片直接显示，包括 SVG 徽章，无需目录授权；协议相对图片地址使用 HTTPS。图片加载不会修改 Markdown 中的原始链接。音视频、嵌入页面、脚本和远端图表服务仍被阻止。普通 HTTP、HTTPS 和邮件链接仅在点击后交给系统打开。数学公式使用本地资源。Mermaid 和 Graphviz 代码块在三种编辑模式下均可离线预览。渲染失败的图表和其他类型的图表按源码显示。"
+					"Data": "普通图片链接使用 HTTP 或 HTTPS 时，编辑器可以直接显示图片。Mermaid 和 Graphviz 图表也可离线预览，渲染失败时会显示源码。普通网页和邮件链接在点按后交给系统打开。编辑器会阻止脚本、远端图表服务、音视频和嵌入页面。"
 				}
 			]
 		},

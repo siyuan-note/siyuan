@@ -8,7 +8,7 @@
 		"id": "20240530101000-mpln2lp",
 		"title": "用語集",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -18,7 +18,7 @@
 			"Properties": {
 				"ID": "20240530101000-jq8jkpa",
 				"id": "20240530101000-jvis6t0",
-				"updated": "20261024161440"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -33,12 +33,12 @@
 			"Properties": {
 				"ID": "20240530101000-0czawoj",
 				"id": "20240530101000-dsq1inp",
-				"updated": "20261024161440"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "この用語集では、ガイドで使う主な用語と、SiYuan における意味を説明します。"
+					"Data": "ガイドで分からない用語が出てきたら、思源での意味をここで調べられます。"
 				}
 			]
 		},
@@ -48,21 +48,12 @@
 			"Properties": {
 				"ID": "20240530101000-5te4ctj",
 				"id": "20240530101000-yhf1b7l",
-				"updated": "20240530101000"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意事項"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​: 具体的な機能はデスクトップ版を例に紹介します。"
+					"Data": "操作例では主にデスクトップ版を使います。"
 				}
 			]
 		},

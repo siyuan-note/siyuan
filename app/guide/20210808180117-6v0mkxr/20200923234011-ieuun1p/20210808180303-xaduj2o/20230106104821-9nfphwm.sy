@@ -6,7 +6,7 @@
 		"id": "20230106104821-9nfphwm",
 		"title": "Workspace",
 		"type": "doc",
-		"updated": "20261128144423"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230106105213-sccf0w7",
-				"updated": "20261128144607"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230106105213-918yzws",
-				"updated": "20230106105213"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The workspace is used to save data, history, configuration and files needed at runtime."
+					"Data": "A workspace is the folder where SiYuan keeps your notes, along with their attachments, history, and settings."
 				}
 			]
 		},

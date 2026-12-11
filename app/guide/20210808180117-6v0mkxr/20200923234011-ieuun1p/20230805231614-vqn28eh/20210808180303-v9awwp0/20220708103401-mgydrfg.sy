@@ -6,7 +6,7 @@
 		"id": "20220708103401-mgydrfg",
 		"title": "Data backup",
 		"type": "doc",
-		"updated": "20261201173238"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220708103921-t25la2x",
-				"updated": "20260614145014"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -29,23 +29,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220708103921-2vmuuiv",
-				"updated": "20260614145014"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Data backup refers to uploading "
+					"Data": "To keep a backup from a particular point in time, upload that "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20220615120602-drz9hwc",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "data snapshots"
+					"TextMarkTextContent": "snapshot"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to the cloud for disaster recovery. Unlike data sync: the purpose of sync is to keep data consistent across multiple devices, while backup is manually uploading snapshots for safekeeping."
+					"Data": " to the cloud. If you need it later, download the snapshot to your device."
 				}
 			]
 		},

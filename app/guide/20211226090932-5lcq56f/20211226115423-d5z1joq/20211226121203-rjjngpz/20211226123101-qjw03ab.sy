@@ -6,7 +6,7 @@
 		"id": "20211226123101-qjw03ab",
 		"title": "小工具",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226123118-0v3r4kb",
-				"updated": "20261128154408"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226123118-jglr3dm",
-				"updated": "20261128154110"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "小工具是插入文檔的工具，以內容區塊的形式顯示和使用。小工具可以透過 API 讀寫資料。"
+					"Data": "小工具可以插入筆記，插入後會以區塊顯示。小工具可透過 API 讀取或修改資料。"
 				}
 			]
 		},

@@ -6,7 +6,7 @@
 		"id": "20210331201142-4g923es",
 		"title": "Block hyperlink",
 		"type": "doc",
-		"updated": "20261128151639"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210331201142-dwke6pz",
-				"updated": "20210331201208"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -33,12 +33,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210331201206-pqjejoj",
-				"updated": "20210331201214"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If you need to pull up the SiYuan desktop application in other places (such as a browser or software that supports hyperlinks), you can use the "
+					"Data": "A link beginning with "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -47,7 +47,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " hyperlink."
+					"Data": " opens the desktop app at a specific block. Paste it into a browser or another app that supports links."
 				}
 			]
 		},

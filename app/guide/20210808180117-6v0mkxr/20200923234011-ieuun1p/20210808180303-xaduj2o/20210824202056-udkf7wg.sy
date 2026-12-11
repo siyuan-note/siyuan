@@ -6,7 +6,7 @@
 		"id": "20210824202056-udkf7wg",
 		"title": "Widgets",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210824202107-oi62h64",
-				"updated": "20261128154408"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210824202107-faidvkw",
-				"updated": "20261128154110"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Widgets are small tools inserted into documents as content blocks. They can read or write data through APIs."
+					"Data": "Widgets are small tools you can insert into notes as blocks. A widget can read or change data through the API."
 				}
 			]
 		},

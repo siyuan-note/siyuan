@@ -6,7 +6,7 @@
 		"id": "20211226122728-cnqf7rz",
 		"title": "區塊超連結",
 		"type": "doc",
-		"updated": "20261128151639"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122740-cgomf0c",
-				"updated": "20211226012956"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226122740-kk4ouz2",
-				"updated": "20211228134957"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果你需要在其他地方（比如瀏覽器或者支援超連結跳轉的軟體）打開思源桌面端應用程式，可以使用 "
+					"Data": "把以 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -43,7 +43,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 超連結。"
+					"Data": " 開頭的連結貼到瀏覽器或其他支援連結的應用程式，就可以從那裡開啟思源桌面端，跳到對應的區塊。"
 				}
 			]
 		},

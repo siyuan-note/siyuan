@@ -6,7 +6,7 @@
 		"id": "20230106101434-e6g4av3",
 		"title": "工作空间",
 		"type": "doc",
-		"updated": "20261128144423"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230106101434-otjrwff",
-				"updated": "20261128144607"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230106102148-fhchfw0",
-				"updated": "20230106103611"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "工作空间用于保存数据、历史、配置和运行时所需要的文件。"
+					"Data": "工作空间是思源用来保存笔记的文件夹。与这些笔记有关的附件、历史和设置也保存在这里。"
 				}
 			]
 		},

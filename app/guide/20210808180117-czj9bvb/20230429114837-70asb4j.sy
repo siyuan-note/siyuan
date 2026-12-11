@@ -7,7 +7,7 @@
 		"id": "20230429114837-70asb4j",
 		"title": "术语表",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230429114837-3y8u0uj",
-				"updated": "20261024161440"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -40,12 +40,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429114837-d5s8qi7",
-				"updated": "20261024161440"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "本章解释指南中常见的术语，并说明它们在思源中的具体含义。"
+					"Data": "在指南里遇到不熟悉的词，可以在这里查它在思源里的含义。"
 				}
 			]
 		},
@@ -54,21 +54,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429114837-z07wqvi",
-				"updated": "20230429102742"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "请"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​，以下内容在涉及到具体功能时主要以桌面端为主进行介绍。"
+					"Data": "操作示例以桌面端为主。"
 				}
 			]
 		},

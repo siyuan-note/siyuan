@@ -7,7 +7,7 @@
 		"id": "20261122113000-kcymztr",
 		"title": "Глоссарий",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-fpujdu7",
-				"updated": "20261126195512"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -40,12 +40,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-2vohjl7",
-				"updated": "20261126150544"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "В этом разделе объясняются термины, которые встречаются в руководстве, и их значение в SiYuan."
+					"Data": "Здесь можно узнать, что означают незнакомые термины в руководстве SiYuan."
 				}
 			]
 		},
@@ -54,17 +54,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-4zrtoeg",
-				"updated": "20261126195512"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Примечание"
-				},
-				{
 					"Type": "NodeText",
-					"Data": "​: описания функций в этом разделе относятся прежде всего к настольной версии SiYuan."
+					"Data": "В большинстве примеров используется настольное приложение."
 				}
 			]
 		},

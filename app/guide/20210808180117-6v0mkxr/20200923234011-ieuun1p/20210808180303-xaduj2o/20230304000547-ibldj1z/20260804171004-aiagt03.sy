@@ -6,7 +6,7 @@
 		"id": "20260804171004-aiagt03",
 		"title": "AI Agent",
 		"type": "doc",
-		"updated": "20261203225327"
+		"updated": "20261211131818"
 	},
 	"Children": [
 		{
@@ -308,7 +308,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170027-iffmsq0",
-				"updated": "20261128151248"
+				"updated": "20261211131818"
 			},
 			"Children": [
 				{
@@ -618,7 +618,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804170041-m6wpz84",
-				"updated": "20261202180048"
+				"updated": "20261211131818"
 			},
 			"Children": [
 				{
@@ -632,12 +632,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170042-d73n5cg",
-				"updated": "20261202180048"
+				"updated": "20261211131818"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Local-only reads and searches usually run immediately. Operations that create, modify, move, delete or import data, or send network requests, display confirmation cards according to capability settings. The cards identify possible local writes, data egress and external charges. Check the action and its parameters first. Expand the raw parameters to inspect the full JSON. Click a block ID to open the corresponding block. Online search, web fetching, the cloud inbox and online Bazaar queries send requests externally; direct web fetching and HTTP requests may also save downloads in the workspace. A cost flag means a paid service may be involved, not that every call necessarily incurs a charge. Downloading on-demand assets or preparing a snapshot before a write may also contact the sync provider and write local resources. If local writes, data egress or charges are added after confirmation, the call is stopped and must be confirmed again with the current configuration."
+					"Data": "Agent can usually read and search locally right away. Capability settings determine when it asks before changing data, sending a request, or taking an action that could incur a charge. The confirmation card shows the action, its target, and possible effects. Check these before allowing, refusing, or allowing for the session. Capabilities that always require confirmation and snippet changes still prompt. If the scope grows after approval, SiYuan pauses and asks again."
 				}
 			]
 		},
@@ -1597,7 +1597,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128151227-14y965o",
-				"updated": "20261203225327"
+				"updated": "20261211131818"
 			},
 			"Children": [
 				{
@@ -2031,7 +2031,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261102182306-o2wjkat",
-				"updated": "20261203225327"
+				"updated": "20261211131818"
 			},
 			"Children": [
 				{
@@ -2247,12 +2247,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261102182306-545dgka",
-				"updated": "20261203225327"
+				"updated": "20261211131818"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To check for local changes before reinstalling, ask the agent to compare the skill with its installation record. Use the exact workspace directory name for skill.status. The result is clean if the file paths and contents match, dirty if they differ, or unknown if there is no usable installation digest. When the installation record contains file digests, the check lists added, modified, and deleted files. For a single-file installation, this list covers SKILL.md only. The status still reflects the entire directory. Older records with only a directory digest show digest-only. Ask the agent to run skill.check-update to query GitHub for the current upstream commit. Give the workspace skill directory name to check one installation or omit it to check all GitHub installations. Results show up-to-date for a matching commit, outdated for a different commit, pinned for a fixed commit, or unknown when the comparison is unavailable."
+					"Data": "Before reinstalling a skill, ask Agent to check for local changes and upstream updates. To check one skill, give its folder name in the workspace. If the installation record contains file checksums, you can also see which files changed. For a skill pinned to a commit, choose a new version manually."
 				}
 			]
 		},

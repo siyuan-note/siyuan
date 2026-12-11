@@ -6,7 +6,7 @@
 		"id": "20200924100744-br924ar",
 		"title": "Assets",
 		"type": "doc",
-		"updated": "20261205113603"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210503095708-2g6bgl4",
-				"updated": "20261128144607"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -33,21 +33,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210503095710-1vp1uxw",
-				"updated": "20220711121739"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Attachments inserted through the editor will be regarded as asset files and will be placed in the "
+					"Data": "Images and attachments inserted into notes are called assets. By default, SiYuan saves them in the workspace’s "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "workspace/data/assets/"
+					"TextMarkTextContent": "data/assets/"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " folder by default."
+					"Data": " folder."
 				}
 			]
 		},
@@ -82,7 +82,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201210194734-v2rmiaq",
-				"updated": "20261128144607"
+				"updated": "20261211131818"
 			},
 			"Children": [
 				{
@@ -268,12 +268,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261130150444-8eb268e",
-				"updated": "20261205113603"
+				"updated": "20261211131818"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On desktop, SiYuan shows the full path and asks for confirmation before opening a file or folder with the default application. Under "
+					"Data": "On desktop, SiYuan shows the full path and asks for confirmation before opening a file or folder in the system’s default app. In "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -309,7 +309,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " choose the option to confirm only high-risk or unrecognized files if you want recognized plain text, Markdown, JSON and JSON Lines, C/C++, Go, Rust, Java, C#, Office, PDF, image, audio, video, and subtitle files to open immediately. Recognized Office 97–2003 files with the .doc, .xls, and .ppt extensions can also open immediately. Zero-byte files with one of the extensions allowed by this option also open immediately. Markdown with HTML markup still requires confirmation. File links to network shares are blocked."
+					"Data": " choose to confirm only high-risk or unrecognized files. Recognized common documents, images, audio, and video can open directly. Markdown containing HTML still requires confirmation. Network-share links are blocked."
 				}
 			]
 		},

@@ -6,7 +6,7 @@
 		"id": "20211226123241-51pujtr",
 		"title": "剪藏",
 		"type": "doc",
-		"updated": "20261024163429"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226123253-t5g675w",
-				"updated": "20230630112320"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226123253-7n22kwr",
-				"updated": "20211226015456"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "“剪藏”是指將 Web 頁面上的內容複製到思源中，並盡量保持其原始格式。"
+					"Data": "看到想保留的網頁內容，可以用剪藏把它存進思源。思源會盡量保留網頁原有的排版。"
 				}
 			]
 		},

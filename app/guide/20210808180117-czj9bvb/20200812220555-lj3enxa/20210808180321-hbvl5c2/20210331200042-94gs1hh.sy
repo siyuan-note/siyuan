@@ -6,7 +6,7 @@
 		"id": "20210331200042-94gs1hh",
 		"title": "块超链接",
 		"type": "doc",
-		"updated": "20261128151639"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210331200225-rckl95w",
-				"updated": "20210331200233"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -33,12 +33,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210331200042-chf3lo7",
-				"updated": "20210331200225"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果你需要在其他地方（比如浏览器或者支持超链接跳转的软件）拉起思源桌面端应用程序，可以使用 "
+					"Data": "把以 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -47,7 +47,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 超链接。"
+					"Data": " 开头的链接贴到浏览器或其他应用中，就可以从那里打开思源桌面端，跳到对应的内容块。"
 				}
 			]
 		},

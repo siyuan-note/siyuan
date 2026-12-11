@@ -238,6 +238,49 @@ func TestContentToolDescriptionsReachMCPClients(t *testing.T) {
 	}
 }
 
+func TestFlashcardMCPToolsAdvertiseReadAndWriteEffects(t *testing.T) {
+	server, httpServer := newTestHTTPServer(t)
+	want := map[string]bool{
+		"flashcard_list_review_sets": true, "flashcard_get_review_set": true,
+		"flashcard_query_cards": true, "flashcard_get_stats": true,
+		"flashcard_add_cards": false, "flashcard_update_card": false, "flashcard_remove_cards": false,
+	}
+	for name := range want {
+		tool := tools.GetTool(name)
+		if tool == nil || tool.AgentOnly || tool.Source != "native" {
+			t.Fatalf("flashcard tool is missing from the shared registry: %s", name)
+		}
+		effects, found := tool.EffectsFor("")
+		if readOnly := want[name]; !found || !effects.LocalRead || effects.LocalWrite == readOnly {
+			t.Fatalf("unexpected effects for %s: %+v", name, effects)
+		}
+		syncTool(server, name, tool)
+	}
+	client := mcpsdk.NewClient(&mcpsdk.Implementation{Name: "flashcard-mcp-test", Version: "1.0.0"}, nil)
+	session, err := client.Connect(t.Context(), &mcpsdk.StreamableClientTransport{Endpoint: httpServer.URL}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { session.Close() })
+	result, err := session.ListTools(t.Context(), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tool := range result.Tools {
+		expected, found := want[tool.Name]
+		if !found {
+			continue
+		}
+		if readOnly := tool.Annotations != nil && tool.Annotations.ReadOnlyHint; readOnly != expected {
+			t.Fatalf("MCP client received the wrong read-only hint for %s", tool.Name)
+		}
+		delete(want, tool.Name)
+	}
+	if len(want) != 0 {
+		t.Fatalf("MCP client did not receive all flashcard tools: %v", want)
+	}
+}
+
 func TestToolProjectionPolicyAndExecutionRecheck(t *testing.T) {
 	server := newServer()
 	allowed := true

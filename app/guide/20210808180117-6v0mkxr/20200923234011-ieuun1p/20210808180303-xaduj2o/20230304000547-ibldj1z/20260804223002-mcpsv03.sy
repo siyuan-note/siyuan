@@ -39,6 +39,20 @@
 			]
 		},
 		{
+			"ID": "20261211172003-eyuytbf",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261211172003-eyuytbf",
+				"updated": "20261211172000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The flashcard tools list and inspect review sets, search cards, show statistics, and add, manage or soft-delete cards. Choose an existing review set when adding cards. Questions and answers are saved as plain-text blocks in the AI Flashcards notebook. The tool reports each card separately and reuses a forward card for exactly matching pairs added by the tool to the same set. Reuse the operation ID and inputs when retrying. Edit the source blocks to change a question or answer. Soft deletion preserves those blocks and the review history."
+				}
+			]
+		},
+		{
 			"ID": "20260804223110-mcpen10",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,

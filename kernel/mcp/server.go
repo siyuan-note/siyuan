@@ -145,6 +145,8 @@ func newServer() *mcpsdk.Server {
 		Version: util.Ver,
 	}, &mcpsdk.ServerOptions{
 		Capabilities: &mcpsdk.ServerCapabilities{},
+		Instructions: "When citing a SiYuan block in a response to the user, use a Markdown link with the block ID returned by SiYuan, " +
+			"for example [Block title](siyuan://blocks/20261211000000-abcdefg). Use the actual block ID in the link.",
 	})
 	server.AddReceivingMiddleware(privateCacheMiddleware())
 	return server

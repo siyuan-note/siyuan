@@ -119,8 +119,12 @@ func TestModernProtocolClient(t *testing.T) {
 		session.Close()
 	})
 
-	if result := session.InitializeResult(); result == nil || result.ProtocolVersion != protocolVersion20260728 {
+	result := session.InitializeResult()
+	if result == nil || result.ProtocolVersion != protocolVersion20260728 {
 		t.Fatalf("unexpected protocol version: %#v", result)
+	}
+	if !strings.Contains(result.Instructions, "[Block title](siyuan://blocks/20261211000000-abcdefg)") {
+		t.Fatalf("modern client did not receive block link instructions: %q", result.Instructions)
 	}
 	if session.ID() != "" {
 		t.Fatalf("modern protocol must not create a session ID: %q", session.ID())
@@ -742,11 +746,15 @@ func TestLegacyProtocolSession(t *testing.T) {
 			var initializeResponse struct {
 				Result struct {
 					ProtocolVersion string `json:"protocolVersion"`
+					Instructions    string `json:"instructions"`
 				} `json:"result"`
 			}
 			decodeResponse(t, response, &initializeResponse)
 			if initializeResponse.Result.ProtocolVersion != protocolVersion {
 				t.Fatalf("unexpected legacy protocol version: %q", initializeResponse.Result.ProtocolVersion)
+			}
+			if !strings.Contains(initializeResponse.Result.Instructions, "[Block title](siyuan://blocks/20261211000000-abcdefg)") {
+				t.Fatalf("legacy client did not receive block link instructions: %q", initializeResponse.Result.Instructions)
 			}
 
 			response = postMCP(t, httpServer.URL,

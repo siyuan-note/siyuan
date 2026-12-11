@@ -20,6 +20,13 @@ func (projection *Projection) eventExists(ctx context.Context, eventID string) (
 	return found != 0, nil
 }
 
+func (projection *Projection) eventOperationID(ctx context.Context, eventID string) (string, error) {
+	var operationID string
+	err := projection.db.QueryRowContext(ctx, `SELECT b.operation_id FROM events e
+		JOIN operation_batches b ON b.batch_id = e.batch_id WHERE e.event_id = ?`, eventID).Scan(&operationID)
+	return operationID, err
+}
+
 // DomainEvents 返回指定类型的不可变领域事件，并使用稳定顺序。
 func (projection *Projection) DomainEvents(ctx context.Context, eventTypes ...string) ([]Event, error) {
 	if len(eventTypes) == 0 {

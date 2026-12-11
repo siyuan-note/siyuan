@@ -114,11 +114,9 @@ type MigrationPreparedPayload struct {
 }
 
 type legacyDeckInput struct {
-	id        string
-	metadata  riff.Deck
-	cards     map[string]*riff.FSRSCard
-	deckFile  legacyFileInput
-	cardsFile *legacyFileInput
+	id       string
+	metadata riff.Deck
+	cards    map[string]*riff.FSRSCard
 }
 
 type legacyLogInput struct {
@@ -296,12 +294,21 @@ func isIncrementalLegacyPreparation(operationID, migrationID string, prepared *E
 		prepared.EventID != DeterministicID("migration-prepared-event", operationID) {
 		return false
 	}
-	baseActivation, ok := strings.CutPrefix(operationID, "legacy-migration:"+migrationID+":incremental:")
+	_, _, ok := legacyIncrementalPreparationIDs(operationID, migrationID)
+	return ok
+}
+
+func legacyIncrementalPreparationIDs(operationID, migrationID string) (base, variant string, ok bool) {
+	identity, ok := strings.CutPrefix(operationID, "legacy-migration:"+migrationID+":incremental:")
 	if !ok {
-		return false
+		return "", "", false
 	}
-	baseActivation, ok = strings.CutSuffix(baseActivation, ":prepare")
-	return ok && uuid.Validate(baseActivation) == nil
+	identity, ok = strings.CutSuffix(identity, ":prepare")
+	if !ok {
+		return "", "", false
+	}
+	base, variant, versioned := strings.Cut(identity, ":")
+	return base, variant, uuid.Validate(base) == nil && (!versioned || uuid.Validate(variant) == nil)
 }
 
 func (options *LegacyMigrationOptions) validate() error {
@@ -343,58 +350,48 @@ func readLegacyInputs(root string) ([]legacyDeckInput, []legacyLogInput, []Legac
 	if err != nil {
 		return nil, nil, nil, fmt.Errorf("read legacy flashcard root: %w", err)
 	}
-	var decks []legacyDeckInput
+	decksByID := map[string]*legacyDeckInput{}
 	var fingerprints []LegacyFileFingerprint
-	for _, entry := range entries {
-		if entry.IsDir() || !strings.HasSuffix(entry.Name(), ".deck") {
-			continue
-		}
-		if entry.Type()&os.ModeSymlink != 0 {
-			return nil, nil, nil, errors.New("legacy flashcard deck is a symbolic link")
-		}
-		deckID := strings.TrimSuffix(entry.Name(), ".deck")
+	for _, name := range legacyDeckFilePaths(entries) {
+		ext := filepath.Ext(name)
+		deckID := strings.TrimSuffix(name, ext)
 		if strings.TrimSpace(deckID) == "" {
 			return nil, nil, nil, errors.New("legacy flashcard deck ID is empty")
 		}
-		deckFile, readErr := readLegacyFile(root, entry.Name())
+		file, readErr := readLegacyFile(root, name)
 		if readErr != nil {
 			return nil, nil, nil, readErr
 		}
-		var metadata riff.Deck
-		if readErr = msgpack.Unmarshal(deckFile.data, &metadata); readErr != nil {
-			return nil, nil, nil, fmt.Errorf("decode legacy flashcard deck [%s]: %w", deckID, readErr)
+		deck := decksByID[deckID]
+		if deck == nil {
+			// 同步可能先收到卡片文件。卡包元数据缺失时用文件名恢复原有卡包身份。
+			deck = &legacyDeckInput{id: deckID, metadata: riff.Deck{ID: deckID, Name: deckID}}
+			decksByID[deckID] = deck
 		}
-		if metadata.ID != "" && metadata.ID != deckID {
-			return nil, nil, nil, fmt.Errorf("legacy flashcard deck [%s] has a mismatched ID", deckID)
-		}
-		metadata.ID = deckID
-		if metadata.Name == "" {
-			metadata.Name = deckID
-		}
-		cards := map[string]*riff.FSRSCard{}
-		var cardsFile *legacyFileInput
-		cardsName := deckID + ".cards"
-		if _, statErr := os.Lstat(filepath.Join(root, cardsName)); statErr == nil {
-			file, cardsErr := readLegacyFile(root, cardsName)
-			if cardsErr != nil {
-				return nil, nil, nil, cardsErr
+		switch ext {
+		case ".deck":
+			var metadata riff.Deck
+			if readErr = msgpack.Unmarshal(file.data, &metadata); readErr != nil {
+				return nil, nil, nil, fmt.Errorf("decode legacy flashcard deck [%s]: %w", deckID, readErr)
 			}
-			if cardsErr = msgpack.Unmarshal(file.data, &cards); cardsErr != nil {
-				return nil, nil, nil, fmt.Errorf("decode legacy flashcard cards [%s]: %w", deckID, cardsErr)
+			if metadata.ID != "" && metadata.ID != deckID {
+				return nil, nil, nil, fmt.Errorf("legacy flashcard deck [%s] has a mismatched ID", deckID)
 			}
-			cardsFile = &file
-			fingerprints = append(fingerprints, file.fingerprint)
-		} else if !os.IsNotExist(statErr) {
-			return nil, nil, nil, fmt.Errorf("inspect legacy flashcard cards [%s]: %w", deckID, statErr)
+			metadata.ID = deckID
+			if metadata.Name == "" {
+				metadata.Name = deckID
+			}
+			deck.metadata = metadata
+		case ".cards":
+			if readErr = msgpack.Unmarshal(file.data, &deck.cards); readErr != nil {
+				return nil, nil, nil, fmt.Errorf("decode legacy flashcard cards [%s]: %w", deckID, readErr)
+			}
 		}
-		fingerprints = append(fingerprints, deckFile.fingerprint)
-		decks = append(decks, legacyDeckInput{
-			id:        deckID,
-			metadata:  metadata,
-			cards:     cards,
-			deckFile:  deckFile,
-			cardsFile: cardsFile,
-		})
+		fingerprints = append(fingerprints, file.fingerprint)
+	}
+	decks := make([]legacyDeckInput, 0, len(decksByID))
+	for _, deck := range decksByID {
+		decks = append(decks, *deck)
 	}
 	sort.Slice(decks, func(i, j int) bool { return decks[i].id < decks[j].id })
 	logs, logFingerprints, err := readLegacyLogs(root)
@@ -407,6 +404,16 @@ func readLegacyInputs(root string) ([]legacyDeckInput, []legacyLogInput, []Legac
 	fingerprints = append(fingerprints, logFingerprints...)
 	sort.Slice(fingerprints, func(i, j int) bool { return fingerprints[i].Path < fingerprints[j].Path })
 	return decks, logs, fingerprints, nil
+}
+
+func legacyDeckFilePaths(entries []fs.DirEntry) []string {
+	var paths []string
+	for _, entry := range entries {
+		if !entry.IsDir() && (strings.HasSuffix(entry.Name(), ".deck") || strings.HasSuffix(entry.Name(), ".cards")) {
+			paths = append(paths, entry.Name())
+		}
+	}
+	return paths
 }
 
 func readLegacyLogs(root string) ([]legacyLogInput, []LegacyFileFingerprint, error) {

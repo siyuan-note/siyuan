@@ -527,6 +527,9 @@ func (journal *Journal) buildReplayBatches() error {
 	stop()
 	stop = StartStartupPhase("journal_replay_legacy_collisions")
 	err := replayLegacyMigrationCollisions(batches, prepared)
+	if err == nil {
+		err = replayCollidingLegacyIncrements(batches)
+	}
 	stop()
 	if err != nil {
 		return err

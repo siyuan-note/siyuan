@@ -1776,7 +1776,7 @@ export type GetAttributeViewPasteRowsRequestInput = { "avID": string; "blockID":
 
 export type GetAttributeViewPrimaryKeyValuesRequestInput = { "blockID"?: string | null; "blockIDs"?: Array<string> | null; "id": string; "keyword"?: string | null; "page"?: number | null; "pageSize"?: number | null; "relationDependencyContext"?: AVRelationDependencyContextInput | null; };
 
-export type GetAttributeViewRelationCandidatesRequestInput = { "avID"?: string | null; "blockID"?: string | null; "excludeItemIDs"?: Array<string> | null; "id"?: string | null; "includeNewItemPreview"?: boolean | null; "keyID"?: string | null; "keyword"?: string | null; "page"?: number | null; "pageSize"?: number | null; "relationCellContext"?: AVRelationCellContextInput | null; "relationContext"?: AVRelationContextInput | null; "selectedBlockIDs"?: Array<string> | null; "sort"?: AVRelationCandidateSortInput | null; };
+export type GetAttributeViewRelationCandidatesRequestInput = { "avID"?: string | null; "blockID"?: string | null; "excludeItemIDs"?: Array<string> | null; "excludeLinked"?: boolean | null; "id"?: string | null; "includeNewItemPreview"?: boolean | null; "keyID"?: string | null; "keyword"?: string | null; "page"?: number | null; "pageSize"?: number | null; "relationCellContext"?: AVRelationCellContextInput | null; "relationContext"?: AVRelationContextInput | null; "selectedBlockIDs"?: Array<string> | null; "sort"?: AVRelationCandidateSortInput | null; };
 
 export type GetAttributeViewRequestInput = { "blockID"?: string | null; "id": string; "relationDependencyContext"?: AVRelationDependencyContextInput | null; "relationFieldContext"?: AVRelationFieldContextInput | null; };
 
@@ -4871,6 +4871,8 @@ export interface APIPOSTRoutes {
      * 全部候选排序后分页，仅影响本次查询，不修改视图和 selectedRows 顺序。
      * 省略 sort 时按创建时间倒序；不存在的字段或无效方向返回错误。
      * keyword 在分页前匹配字段内容；无显示模板的空主键也匹配当前语言的未命名占位文字，遵循搜索大小写设置。
+     * 仅在提供 relationContext 且 excludeLinked 为 true 时，计数和分页前从 rows 排除该字段已关联的条目。
+     * 不排除未关联的子条目，selectedRows 保持不变。省略或传 null 时保留原有候选。
      */
     "/api/av/getAttributeViewRelationCandidates": {
         request: GetAttributeViewRelationCandidatesRequestInput;

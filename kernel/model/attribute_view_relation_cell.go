@@ -94,7 +94,7 @@ func GetAttributeViewRelationCellCandidates(avID, keyID, blockID, keyword string
 	name string, carriers []string, colors []*av.AttributeViewCustomColor, columns []*av.TableColumn,
 	selected, rows []*av.TableRow, total int, err error) {
 	return getAttributeViewRelationCandidatesWithContext(avID, keyID, keyword, selectedIDs, page, pageSize, candidateSort,
-		excludes, nil, context, blockID)
+		excludes, nil, context, false, blockID)
 }
 
 func PreviewAttributeViewRelationCellItem(avID, blockID, keyID, keyword string, context *AttributeViewRelationCellContext) *AttributeViewRelationItemPreview {

@@ -253,7 +253,7 @@ var getAttributeViewRelationCandidates = contractHandler(apicontract.GetAttribut
 	if cellContext != nil {
 		name, blockIDs, colors, columns, selectedRows, rows, total, err = model.GetAttributeViewRelationCellCandidates(avID, request.KeyID, request.BlockID, request.Keyword, avNonemptyStrings(request.SelectedBlockIDs), avPage(request.Page, 1), avPage(request.PageSize, -1), candidateSort, avNonemptyStrings(request.ExcludeItemIDs), cellContext)
 	} else {
-		name, blockIDs, colors, columns, selectedRows, rows, total, err = model.GetAttributeViewRelationDetailCandidates(avID, request.KeyID, request.Keyword, avNonemptyStrings(request.SelectedBlockIDs), avPage(request.Page, 1), avPage(request.PageSize, -1), candidateSort, avNonemptyStrings(request.ExcludeItemIDs), relationContext, request.BlockID)
+		name, blockIDs, colors, columns, selectedRows, rows, total, err = model.GetAttributeViewRelationDetailCandidates(avID, request.KeyID, request.Keyword, avNonemptyStrings(request.SelectedBlockIDs), avPage(request.Page, 1), avPage(request.PageSize, -1), candidateSort, avNonemptyStrings(request.ExcludeItemIDs), relationContext, request.ExcludeLinked, request.BlockID)
 	}
 	if err != nil {
 		return apicontract.Failure[apicontract.AVRelationCandidatesData](-1, err.Error())

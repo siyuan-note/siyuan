@@ -137,3 +137,46 @@ test("blank clicks dismiss even while the related host is inactive", () => {
     f.click(new Target());
     assert.equal(f.isVisible(), false);
 });
+
+test("related view picker excludes linked entries on open, search and subsequent pages", async () => {
+    const requests: {keyword: string, page: number, excludeLinked: boolean}[] = [];
+    const input = {value: "", addEventListener: (_: string, handler: () => void) => { search = handler; }};
+    let search: () => void;
+    let more: () => void;
+    const button = {classList: {toggle() {}}, addEventListener: (_: string, handler: () => void) => { more = handler; }};
+    const list = {innerHTML: "", addEventListener() {}, insertAdjacentHTML(_position: string, html: string) { this.innerHTML += html; }};
+    const element = {isConnected: true, querySelector: (selector: string) => {
+        if (selector === "input") return input;
+        if (selector.includes("more")) return button;
+        return list;
+    }};
+    const imports: Record<string, unknown> = {
+        "../../../dialog/adaptiveDialog": {AdaptiveDialog: class {
+            element = element;
+            focusWhenReady() {}
+        }},
+        "../../../constants": {Constants: {TIMEOUT_INPUT: 0}},
+        "../../../util/fetch": {fetchSyncPost: async (_: string, request: typeof requests[number]) => {
+            requests.push(request);
+            return {code: 0, data: {rows: [{id: "entry", cells: [{valueType: "block", value: {block: {content: "target"}}}]}], total: 21}};
+        }},
+        "../../../util/escape": {escapeHtmlTextAndAttr: (text: string) => text},
+        "./host": {canEditAVHost: () => true},
+    };
+    const {RelatedAVView} = evaluateModule<{RelatedAVView: {prototype: object}}>(relatedSource, {
+        AbortController, clearTimeout, setTimeout: (callback: () => void) => callback(),
+        window: {siyuan: {languages: {_attrView: {}}}},
+        require: (id: string) => imports[id] || {},
+    });
+    const view = Object.assign(Object.create(RelatedAVView.prototype), {definition: {}, host: {relationContext: {}}});
+    view.openCandidates();
+    await new Promise<void>(resolve => setImmediate(resolve));
+    input.value = "target";
+    search();
+    await new Promise<void>(resolve => setImmediate(resolve));
+    more();
+    await new Promise<void>(resolve => setImmediate(resolve));
+    assert.equal(list.innerHTML.match(/data-item-id/g)?.length, 2);
+    assert.deepEqual(requests.map(({keyword, page, excludeLinked}) => [keyword, page, excludeLinked]),
+        [["", 1, true], ["target", 1, true], ["target", 2, true]]);
+});

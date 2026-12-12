@@ -130,6 +130,7 @@ type GetAttributeViewRelationCandidatesRequest struct {
 	// 表内关联单元格使用根明细上下文及当前成员条目，avID/keyID 指向该表的关联字段。
 	// 与 relationContext 互斥；blockID 是根来源的真实上下文，不充当表内字段或候选目标的载体。
 	RelationCellContext *AVRelationCellContext `json:"relationCellContext" api:"optional,nullable"`
+	ExcludeLinked       bool                   `json:"excludeLinked" api:"optional,nullable"`
 	// ExcludeItemIDs 在计数和分页前排除指定条目及其后代。
 	ExcludeItemIDs []string `json:"excludeItemIDs" api:"optional,nullable,filterstrings"`
 	// 按需返回目标数据库默认条目的名称预览；省略时保持候选查询响应。

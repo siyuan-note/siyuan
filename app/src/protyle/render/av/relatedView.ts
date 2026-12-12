@@ -635,7 +635,7 @@ ${this.host.readonly() ? "" : `<button type="button" class="b3-button b3-button-
                 const response = await fetchSyncPost("/api/av/getAttributeViewRelationCandidates", {
                     avID: this.definition.sourceAvID, keyID: this.definition.keyID, blockID: this.host.sourceBlockID,
                     relationContext: this.host.relationContext,
-                    keyword, page, pageSize: 20, selectedBlockIDs: [], includeNewItemPreview: true,
+                    keyword, page, pageSize: 20, excludeLinked: true, includeNewItemPreview: true,
                 }, undefined, false, request.signal);
                 if (request.signal.aborted || !valid()) return;
                 if (response.code !== 0 || !response.data) {

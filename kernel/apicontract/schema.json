@@ -39657,6 +39657,16 @@
             }
           ]
         },
+        "excludeLinked": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "id": {
           "anyOf": [
             {

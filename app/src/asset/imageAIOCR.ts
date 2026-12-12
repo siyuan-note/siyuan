@@ -55,7 +55,7 @@ export const reImageAIOCR = async (path: string, modelId?: string) => {
 export const selectImageAIOCRModel = async (path: string) => {
     if (pending.has(path) || choosing.has(path)) return;
     choosing.add(path);
-    await refreshBuiltinAIAccount();
+    await refreshBuiltinAIAccount(false);
     const models = getBuiltinAIModels().filter(model => model.capabilities.vision);
     if (!models.length) {
         choosing.delete(path);

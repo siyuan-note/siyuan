@@ -1,6 +1,7 @@
 import {
     getBuiltinAIAccount,
     getBuiltinAISession,
+    markBuiltinAIRechargeOpened,
     refreshBuiltinAIAccount,
     requestBuiltinAI,
     subscribeBuiltinAIAccount,
@@ -43,7 +44,7 @@ const purchaseControl = (account: AIBuiltinAccount | undefined) => {
     if (!userId || snapshot?.session !== getBuiltinAISession() || snapshot.account !== account) return "";
     const url = new URL("https://ld246.com/ai/recharge");
     url.searchParams.set("expectedUserId", userId);
-    return `<a class="${walletButtonClass("outline")}" href="${escape(url.toString())}" target="_blank" rel="noopener">${escape(label)}</a>`;
+    return `<a class="${walletButtonClass("outline")}" href="${escape(url.toString())}" target="_blank" rel="noopener" data-wallet="alipay">${escape(label)}</a>`;
 };
 
 const localDate = (instant: number) => new Intl.DateTimeFormat(undefined, {
@@ -126,6 +127,7 @@ ${account.debtUnits && BigInt(account.debtUnits) > 0n ? metric(lang.aiBuiltinDeb
 </div><div class="config-ai-wallet__actions">${purchaseControl(account)}</div>`;
     const appStore = body.querySelector<HTMLButtonElement>('[data-wallet="appstore"]');
     if (appStore) appStore.onclick = () => showBuiltinAIRecharge(account);
+    body.querySelector('[data-wallet="alipay"]')?.addEventListener("click", markBuiltinAIRechargeOpened);
 };
 
 const showPrices = (account: AIBuiltinAccount, body: HTMLElement) => {
@@ -428,16 +430,17 @@ ${canTest ? control("test", lang.testConnection, "text") : ""}
         onUpdate();
     });
     const handleDetailClick = (event: MouseEvent) => {
-        const button = (event.target as HTMLElement).closest<HTMLButtonElement>("button[data-wallet]");
+        const button = (event.target as HTMLElement).closest<HTMLElement>("[data-wallet]");
         const account = getBuiltinAIAccount()?.account;
         if (!button || account?.accountStatus !== 1) return;
         switch (button.dataset.wallet) {
+            case "alipay": markBuiltinAIRechargeOpened(); break;
             case "retry": void refreshBuiltinAIAccount(); break;
             case "appstore": showBuiltinAIRecharge(account); break;
             case "test": {
                 const model = getBuiltinAIModels()[0];
                 const session = getBuiltinAISession();
-                if (!model || button.disabled) break;
+                if (!model || !(button instanceof HTMLButtonElement) || button.disabled) break;
                 button.disabled = true;
                 void testBuiltinAIModel(model.id).then(connected => {
                     if (connected && session === getBuiltinAISession()) {

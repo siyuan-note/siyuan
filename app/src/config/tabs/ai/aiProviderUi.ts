@@ -1259,7 +1259,7 @@ export const mountGroupedModelPicker = (
         if (group === "imageGeneration") return;
         const session = getBuiltinAISession();
         if (!session) return;
-        void refreshBuiltinAIAccount().then(() => {
+        void refreshBuiltinAIAccount(false).then(() => {
             if (element.isConnected && session === getBuiltinAISession()) update();
         }).catch((): void => {});
     };

@@ -1,4 +1,4 @@
-import {getCloudUserSession, CLOUD_USER_CHANGED_EVENT} from "../config/tabs/cloudUser";
+import {createCloudUserRefresh, getCloudUserSession, CLOUD_USER_CHANGED_EVENT} from "../config/tabs/cloudUser";
 import {fetchWithAppId} from "../util/fetchWithAppId";
 import {withFetchTimeout} from "../util/fetchTimeout";
 import type {AIBuiltinAccount, APIPOSTRoutes} from "../types/api";
@@ -54,15 +54,16 @@ interface AccountSnapshot {
     session: string;
     account?: AIBuiltinAccount;
     failed?: boolean;
-    pending?: Promise<void>;
 }
 let current: AccountSnapshot;
+let rechargeSession = "";
 const listeners = new Set<() => void>();
 
 const notify = () => listeners.forEach(listener => listener());
 
 const invalidate = () => {
     current = undefined;
+    rechargeSession = "";
     notify();
     void refreshBuiltinAIAccount();
 };
@@ -72,7 +73,27 @@ export const getBuiltinAIAccount = () => {
     return session && current?.session === session ? current : undefined;
 };
 
-export const refreshBuiltinAIAccount = async () => {
+const requestAccountRefresh = createCloudUserRefresh(async (session) => {
+    const snapshot = current;
+    if (snapshot?.session !== session || session !== getBuiltinAISession()) {
+        return;
+    }
+    try {
+        snapshot.account = await requestBuiltinAI("getAccount", {});
+        snapshot.failed = false;
+    } catch (error) {
+        snapshot.failed = true;
+        if (error instanceof BuiltinAIError && ["AUTH_REQUIRED", "AI_NOT_ENABLED", "AI_RESTRICTED", "STATUS_CHANGED"].includes(error.reason)) {
+            snapshot.account = undefined;
+        }
+    } finally {
+        if (getBuiltinAIAccount() === snapshot) {
+            notify();
+        }
+    }
+});
+
+export const refreshBuiltinAIAccount = async (force = true) => {
     const session = getBuiltinAISession();
     if (!session) {
         return;
@@ -80,29 +101,18 @@ export const refreshBuiltinAIAccount = async () => {
     if (current?.session !== session) {
         current = {session};
     }
-    const snapshot = current;
-    if (!snapshot.pending) {
-        snapshot.pending = requestBuiltinAI("getAccount", {}).then(account => {
-            snapshot.account = account;
-            snapshot.failed = false;
-        }, (error: unknown) => {
-            snapshot.failed = true;
-            if (error instanceof BuiltinAIError && ["AUTH_REQUIRED", "AI_NOT_ENABLED", "AI_RESTRICTED", "STATUS_CHANGED"].includes(error.reason)) {
-                snapshot.account = undefined;
-            }
-        }).finally(() => {
-            snapshot.pending = undefined;
-            if (getBuiltinAIAccount() === snapshot) {
-                notify();
-            }
-        });
-    }
-    return snapshot.pending;
+    return requestAccountRefresh(session, force);
+};
+
+export const markBuiltinAIRechargeOpened = () => {
+    rechargeSession = getBuiltinAISession();
 };
 
 const refreshVisible = () => {
     if (!document.hidden) {
-        void refreshBuiltinAIAccount();
+        const force = Boolean(rechargeSession && rechargeSession === getBuiltinAISession());
+        rechargeSession = "";
+        void refreshBuiltinAIAccount(force);
     }
 };
 
@@ -114,7 +124,7 @@ export const subscribeBuiltinAIAccount = (listener: () => void) => {
     }
     listeners.add(listener);
     listener();
-    void refreshBuiltinAIAccount();
+    void refreshBuiltinAIAccount(false);
     return () => {
         listeners.delete(listener);
         if (!listeners.size) {

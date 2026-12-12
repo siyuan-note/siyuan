@@ -9,7 +9,7 @@
 .b3-menu {
   position: fixed;
   border-radius: var(--b3-border-radius-b);
-  box-shadow: var(--b3-dialog-shadow);
+  box-shadow: var(--b3-menu-shadow, var(--b3-dialog-shadow));
   border: 1px solid var(--b3-theme-surface-lighter);
   background-color: var(--b3-menu-background);
   padding: var(--b3-ui-menu-padding, 8px 0);
@@ -488,15 +488,15 @@
     }
 
     &--selected {
-      color: var(--b3-theme-primary);
+      color: var(--b3-theme-primary-text, var(--b3-theme-primary));
     }
 
     &--warning:hover,
     &--warning.b3-menu__item--current {
-      color: var(--b3-theme-error);
+      color: var(--b3-theme-error-text, var(--b3-theme-error));
 
       & > .b3-menu__icon {
-        color: var(--b3-theme-error);
+        color: inherit;
       }
     }
 
@@ -574,7 +574,7 @@
 
     &--warning:hover,
     &--warning:focus-visible {
-      color: var(--b3-theme-error);
+      color: var(--b3-theme-error-text, var(--b3-theme-error));
     }
 
     &--hint:hover {
@@ -675,7 +675,7 @@
     background-color: var(--b3-menu-background);
     padding: 8px 0;
     position: fixed;
-    box-shadow: var(--b3-dialog-shadow);
+    box-shadow: var(--b3-menu-shadow, var(--b3-dialog-shadow));
     z-index: 1;
     cursor: default;
   }

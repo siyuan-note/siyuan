@@ -7,9 +7,9 @@
     --b3-theme-secondary: #ff9200;
     --b3-theme-background: #fff;
     --b3-theme-background-light: #dfe0e1;
-    --b3-theme-surface: #f6f6f6;
+    --b3-theme-surface: #f5f6f8;
     --b3-theme-surface-light: rgba(243, 243, 243, .86);
-    --b3-theme-surface-lighter: #e0e0e0;
+    --b3-theme-surface-lighter: #e0e4ea;
     --b3-theme-error: #d23f31;
     --b3-theme-success: #65b84d;
 
@@ -17,10 +17,12 @@
     --b3-theme-on-primary: #fff;
     --b3-theme-on-secondary: #fff;
     --b3-theme-on-background: #222;
-    --b3-theme-on-surface: #5f6368;
-    --b3-theme-on-surface-light: rgba(95, 99, 104, .68);
+    --b3-theme-on-surface: #59616d;
+    --b3-theme-on-surface-light: #69717e;
     --b3-theme-on-surface-lighter: #C8CCD6;
     --b3-theme-on-error: #fff;
+    --b3-theme-primary-text: #2156b5;
+    --b3-theme-error-text: #af3026;
 
     /* 字体 */
     /* "Segoe UI" 和 Noto-COLRv1-2.047 冲突，故移除 */
@@ -38,14 +40,15 @@
     --b3-font-size: 14px;
 
     /* 背景 */
-    --b3-body-background: #EBECF0;
+    --b3-body-background: #eceef2;
+    --b3-sidebar-background: #f8f9fb;
     --b3-body-background-hl-opacity: 0.24;
     --b3-body-background-hl: 219, 86%, 57%;
     --b3-layout-space: 4px;
     --b3-layout-space-margin: -4px;
 
     /* 顶部工具栏 */
-    --b3-toolbar-color: var(--b3-theme-on-surface-light);
+    --b3-toolbar-color: #606a78;
     --b3-toolbar-hover: rgba(255, 255, 255, .68);
     --b3-toolbar-left-mac: 74px;
 
@@ -59,8 +62,9 @@
     --b3-scroll-color: rgba(0, 0, 0, .2);
 
     /* 列表 */
-    --b3-list-hover: rgba(0, 0, 0, .075);
-    --b3-list-icon-hover: rgba(33, 34, 36, .1);
+    --b3-list-hover: rgba(40, 55, 80, .06);
+    --b3-list-icon-hover: rgba(40, 55, 80, .1);
+    --b3-list-focus: var(--b3-theme-primary-lightest);
 
     /* 列表脑图父子连线：线宽使用正数或 px，表示缩放前的像素值；节点自定义样式优先于普通状态 */
     --b3-mindmap-line-color: var(--b3-border-color);
@@ -89,7 +93,7 @@
 
     /* 菜单 */
     --b3-menu-background: var(--b3-theme-background);
-    --b3-menu-icon-color: rgba(0, 0, 0, .6);
+    --b3-menu-icon-color: var(--b3-theme-on-surface);
 
     /* 提示 */
     --b3-tooltips-background: #312f35;
@@ -98,10 +102,10 @@
     --b3-tooltips-shadow: 0 2px 8px rgba(0, 0, 0, .1);
 
     /* 为空提示 */
-    --b3-empty-color: var(--b3-theme-on-surface-light);
+    --b3-empty-color: #7a8390;
 
     /* 遮罩 */
-    --b3-mask-background: rgba(220, 220, 220, .4);
+    --b3-mask-background: rgba(32, 44, 64, .12);
 
     /* 卡片背景 */
     --b3-card-error-color: #790600;
@@ -164,12 +168,16 @@
     --b3-switch-checked-hover: #d3e3fd;
     --b3-switch-checked-hover2: rgba(31, 31, 31, .06);
 
-    /* 阴影 */
-    --b3-dock-shadow-color: rgba(0, 0, 0, .2);
+    /* 操作与浮层 */
+    --b3-button-background: #306bdd;
+    --b3-button-hover: rgba(53, 117, 240, .07);
+    --b3-button-active: rgba(53, 117, 240, .14);
+    --b3-dock-shadow-color: rgba(22, 34, 52, .13);
     --b3-point-shadow: 0 0 1px 0 rgba(0, 0, 0, .1), 0 0 2px 0 rgba(0, 0, 0, .2);
-    --b3-dialog-shadow: 0 8px 24px rgba(0, 0, 0, .2);
-    --b3-button-shadow: 0 1px 2px 0 rgb(0 0 0 / .3), 0 1px 3px 1px rgb(0 0 0 /.15);
-    --b3-button-active-shadow: 0 2px 3px 1px rgb(0 0 0 / .3), 0 2px 4px 2px rgb(0 0 0 /.15);
+    --b3-dialog-shadow: 0 12px 36px rgba(22, 34, 52, .14), 0 2px 8px rgba(22, 34, 52, .06);
+    --b3-menu-shadow: 0 5px 16px rgba(22, 34, 52, .1), 0 1px 4px rgba(22, 34, 52, .06);
+    --b3-button-shadow: 0 1px 3px rgba(22, 34, 52, .2);
+    --b3-button-active-shadow: inset 0 1px 3px rgba(22, 34, 52, .22);
 
     /* 图表颜色 */
     --b3-graph-p-point: #076f7e;

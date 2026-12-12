@@ -1,15 +1,35 @@
+// 不增加状态选择器的优先级，保留主题和组合控件的覆盖能力。
+@mixin feedback($hover, $active, $shadow: none, $active-shadow: $shadow) {
+  &:where(:not(:disabled, [aria-disabled="true"])) {
+    &:hover,
+    &:focus-visible {
+      background-color: $hover;
+      box-shadow: $shadow;
+    }
+
+    &:active {
+      background-color: $active;
+      box-shadow: $active-shadow;
+    }
+  }
+}
+
+$fill: var(--b3-button-background, var(--b3-theme-primary, ButtonFace));
+$hover: var(--b3-button-hover, var(--b3-theme-primary-lightest));
+$active: var(--b3-button-active, var(--b3-theme-primary-lighter));
+
 .b3-button {
   cursor: pointer;
   color: var(--b3-theme-on-primary, ButtonText);
   border-radius: var(--b3-border-radius, 4px);
   line-height: 20px;
   padding: 4px 8px;
-  background-color: var(--b3-theme-primary, ButtonFace);
+  background-color: $fill;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: box-shadow 280ms ease;
+  transition: box-shadow 120ms ease;
   border: 0;
   box-sizing: border-box;
   text-align: center;
@@ -25,15 +45,11 @@
     color: var(--b3-loading-color, inherit);
   }
 
-  &:hover,
-  &:focus-visible,
-  &--progress {
-    text-decoration: none;
-    box-shadow: var(--b3-button-shadow);
-  }
+  @include feedback(null, null, var(--b3-button-shadow), var(--b3-button-active-shadow));
 
-  &:active {
-    box-shadow: var(--b3-button-active-shadow)
+  &:hover,
+  &:focus-visible {
+    text-decoration: none;
   }
 
   &:focus-visible {
@@ -43,6 +59,7 @@
 
   &--progress {
     position: relative;
+    box-shadow: var(--b3-button-shadow);
     background-color: transparent;
     height: 28px;
 
@@ -98,35 +115,15 @@
   }
 
   &--text {
-    color: var(--b3-theme-primary);
+    color: var(--b3-theme-primary-text, var(--b3-theme-primary));
     background-color: transparent;
-
-    &:hover,
-    &:focus-visible {
-      background-color: var(--b3-theme-primary-lightest);
-      box-shadow: none;
-    }
-
-    &:active {
-      background-color: var(--b3-theme-primary-lighter);
-      box-shadow: none;
-    }
+    @include feedback($hover, $active);
   }
 
   &--primary {
     color: var(--b3-theme-on-primary, ButtonText);
-    background-color: var(--b3-theme-primary, ButtonFace);
-
-    &:hover,
-    &:focus-visible {
-      background-color: var(--b3-theme-primary, ButtonFace);
-      box-shadow: var(--b3-button-shadow);
-    }
-
-    &:active {
-      background-color: var(--b3-theme-primary, ButtonFace);
-      box-shadow: var(--b3-button-active-shadow);
-    }
+    background-color: $fill;
+    @include feedback($fill, $fill, var(--b3-button-shadow), var(--b3-button-active-shadow));
   }
 
   &--neutral,
@@ -135,16 +132,7 @@
     color: var(--b3-theme-on-surface);
     background-color: transparent;
 
-    &:hover,
-    &:focus-visible {
-      background-color: var(--b3-list-hover);
-      box-shadow: none;
-    }
-
-    &:active {
-      background-color: var(--b3-list-icon-hover);
-      box-shadow: none;
-    }
+    @include feedback(var(--b3-list-hover), var(--b3-list-icon-hover));
   }
 
   &--secondary {
@@ -152,38 +140,20 @@
   }
 
   &--outline {
-    color: var(--b3-theme-primary, ButtonText);
-    box-shadow: inset 0 0 0 .6px var(--b3-theme-primary);
+    color: var(--b3-theme-primary-text, var(--b3-theme-primary, ButtonText));
+    box-shadow: inset 0 0 0 .6px currentColor;
     background-color: transparent;
     text-decoration: none;
 
-    &:hover,
-    &:focus-visible {
-      background-color: var(--b3-theme-primary-lightest);
-      box-shadow: inset 0 0 0 1px var(--b3-theme-primary);
-    }
-
-    &:active {
-      background-color: var(--b3-theme-primary-lighter);
-      box-shadow: inset 0 0 0 1px var(--b3-theme-primary);
-    }
+    @include feedback($hover, $active, inset 0 0 0 1px currentColor);
   }
 
   &--remove {
-    color: var(--b3-theme-error);
-    box-shadow: inset 0 0 0 .6px var(--b3-theme-error);
+    color: var(--b3-theme-error-text, var(--b3-theme-error));
+    box-shadow: inset 0 0 0 .6px currentColor;
     background-color: transparent;
 
-    &:hover,
-    &:focus-visible {
-      background-color: var(--b3-card-error-background);
-      box-shadow: inset 0 0 0 1px var(--b3-theme-error);
-    }
-
-    &:active {
-      background-color: var(--b3-card-error-background);
-      box-shadow: inset 0 0 0 1px var(--b3-theme-error);
-    }
+    @include feedback(var(--b3-card-error-background), var(--b3-card-error-background), inset 0 0 0 1px currentColor);
   }
 
   &--secondary.b3-button--overlay {
@@ -193,8 +163,8 @@
   }
 
   &--outline.b3-button--overlay {
-    --b3-button-overlay-hover: var(--b3-theme-primary-lightest);
-    --b3-button-overlay-active: var(--b3-theme-primary-lighter);
+    --b3-button-overlay-hover: #{$hover};
+    --b3-button-overlay-active: #{$active};
   }
 
   &--remove.b3-button--overlay {
@@ -228,10 +198,7 @@
     background-color: #fafbfc;
     color: var(--b3-theme-primary);
 
-    &:hover,
-    &:focus-visible {
-      background-color: #f3f4f6;
-    }
+    @include feedback(#f3f4f6, #f3f4f6, var(--b3-button-shadow), var(--b3-button-active-shadow));
   }
 
   &--error {

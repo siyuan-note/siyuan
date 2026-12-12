@@ -32,6 +32,11 @@
     }
   }
 
+  &:focus-visible {
+    outline: 2px solid var(--b3-theme-primary, Highlight);
+    outline-offset: 2px;
+  }
+
   // Windows 与 Linux 启用 base-select 统一样式，具体能力由 @supports 判定
   .body--windows &,
   .body--linux & {
@@ -51,7 +56,7 @@
         appearance: base-select;
         color: var(--b3-theme-on-background);
         border-radius: var(--b3-border-radius-b);
-        box-shadow: var(--b3-dialog-shadow);
+        box-shadow: var(--b3-menu-shadow, var(--b3-dialog-shadow));
         border: 1px solid var(--b3-theme-surface-lighter);
         background-color: var(--b3-menu-background);
         padding: 8px;
@@ -75,7 +80,7 @@
         }
 
         &:checked {
-          color: var(--b3-theme-primary);
+          color: var(--b3-theme-primary-text, var(--b3-theme-primary));
         }
 
         &:hover {

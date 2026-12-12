@@ -24,7 +24,7 @@
   }
 
   span[data-type~="search-mark"] {
-    background-color: var(--b3-protyle-inline-mark-background);
+    background-color: var(--b3-search-mark-background, var(--b3-protyle-inline-mark-background));
     color: var(--b3-protyle-inline-mark-color);
 
     &.search-mark--hl {

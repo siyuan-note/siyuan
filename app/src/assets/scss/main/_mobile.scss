@@ -490,11 +490,11 @@ body.mobile-keyboard--open {
 
 #sidebar,
 #sidebarRight {
-  background-color: var(--b3-theme-background);
+  background-color: var(--b3-sidebar-background, var(--b3-theme-background));
 
   .toolbar {
     &--dark {
-      background-color: var(--b3-theme-background);
+      background-color: var(--b3-sidebar-background, var(--b3-theme-background));
     }
 
     &__icon {

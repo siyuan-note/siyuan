@@ -443,6 +443,7 @@
 
     & > .config__side {
       user-select: none;
+      background-color: var(--b3-sidebar-background, transparent);
       width: 280px;
       display: flex;
       flex-direction: column;

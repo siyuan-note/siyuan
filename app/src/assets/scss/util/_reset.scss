@@ -314,7 +314,7 @@ audio:not([controls]) {
 a {
   outline: 0;
   text-decoration: underline;
-  color: var(--b3-theme-primary);
+  color: var(--b3-theme-primary-text, var(--b3-theme-primary));
 }
 
 sub,

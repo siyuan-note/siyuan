@@ -5,7 +5,7 @@ import {compile, Logger} from "sass";
 import {browserSources, canRunBrowser, runBrowserCase} from "../../datePicker/test/browser";
 
 for (const [entry, theme] of [["base", "daylight"], ["base", "midnight"], ["mobile", "daylight"], ["mobile", "midnight"]]) {
-    test("settings buttons distinguish pointer and keyboard focus in " + entry + " with " + theme, {
+    test("settings distinguish selection, pointer and keyboard focus in " + entry + " with " + theme, {
         timeout: 45000, skip: !canRunBrowser,
     }, async () => {
         const css = readFileSync("appearance/themes/" + theme + "/theme.css", "utf8") +
@@ -79,7 +79,25 @@ for (const [entry, theme] of [["base", "daylight"], ["base", "midnight"], ["mobi
             document.body.insertAdjacentHTML("beforeend",
                 '<button id="otherOutline" class="b3-button b3-button--outline">Outside settings</button>' +
                 '<div class="av__new"><button id="newRow" class="b3-button">New row</button></div>' +
-                '<button id="loadMore" class="b3-button av__button">Load more</button>');
+                '<button id="loadMore" class="b3-button av__button">Load more</button>' +
+                '<input type="checkbox" class="b3-switch"><select class="b3-select"><option>Default</option></select>' +
+                '<input type="range" class="b3-slider">' +
+                '<ul class="b3-list b3-list--background"><li class="b3-list-item b3-list-item--focus"><mark>About</mark></li>' +
+                '<li class="b3-list-item" id="hoverRow">Appearance</li></ul>');
+            appearance.style.backgroundColor = "var(--b3-theme-surface)";
+            const luminance = (color: string) => {
+                const [r, g, b] = color.match(/[\d.]+/g).slice(0, 3).map(channel => Number(channel) / 255)
+                    .map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4);
+                return .2126 * r + .7152 * g + .0722 * b;
+            };
+            for (const selector of [".b3-list mark", ".b3-button--primary", ".b3-button--text", ".b3-button--remove", "#importFont"]) {
+                const style = getComputedStyle(document.querySelector(selector));
+                const foreground = luminance(style.color);
+                const background = luminance(style.backgroundColor === "rgba(0, 0, 0, 0)" ?
+                    getComputedStyle(appearance).backgroundColor : style.backgroundColor);
+                const contrast = (Math.max(foreground, background) + .05) / (Math.min(foreground, background) + .05);
+                if (contrast < 4.5) throw Error(selector + " text contrast is too low: " + contrast);
+            }
             return "";
         }, browserSources({
             about: "src/config/tabs/aboutTab.ts",
@@ -108,6 +126,15 @@ for (const [entry, theme] of [["base", "daylight"], ["base", "midnight"], ["mobi
                     const point = {x: action.x, y: action.y};
                     await contents.debugger.sendCommand("Input.dispatchMouseEvent", {type: "mouseMoved", ...point});
                     await contents.debugger.sendCommand("Input.dispatchMouseEvent", {type: "mousePressed", ...point, button: "left", clickCount: 1});
+                    if (action.disabled || action.id === "primary") {
+                        const pressed = (await read())[index];
+                        if (action.disabled && (pressed.shadow !== action.shadow || pressed.background !== action.background)) {
+                            throw Error("Disabled button shows pointer feedback");
+                        }
+                        if (action.id === "primary" && !pressed.shadow.includes("inset")) {
+                            throw Error("Pressed primary button should have an inset shadow");
+                        }
+                    }
                     await contents.debugger.sendCommand("Input.dispatchMouseEvent", {type: "mouseReleased", ...point, button: "left", clickCount: 1});
                     await contents.debugger.sendCommand("Input.dispatchMouseEvent", {type: "mouseMoved", x: 16, y: 450});
                     const focused = (await read())[index];
@@ -120,14 +147,40 @@ for (const [entry, theme] of [["base", "daylight"], ["base", "midnight"], ["mobi
                             JSON.stringify({initial: action, afterClick: focused}));
                     }
                 }
-                const tab = {key: "Tab", code: "Tab", windowsVirtualKeyCode: 9, modifiers: 8};
-                for (const action of initial.slice(0, -1).filter(button => !button.disabled).reverse()) {
+                const pressTab = async (backward = false) => {
+                    const tab = {key: "Tab", code: "Tab", windowsVirtualKeyCode: 9, modifiers: backward ? 8 : 0};
                     await contents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyDown", ...tab});
                     await contents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyUp", ...tab});
+                };
+                const controls = ["b3-switch", "b3-select", "b3-slider"];
+                for (const control of controls) {
+                    await pressTab();
+                    const visible = await contents.executeJavaScript(`
+                        document.activeElement.matches(".${control}:focus-visible") &&
+                        getComputedStyle(document.activeElement).outlineStyle === "solid"`);
+                    if (!visible) throw Error("Keyboard focus must be visible on " + control);
+                }
+                for (let i = 0; i < controls.length; i++) await pressTab(true);
+                for (const action of initial.slice(0, -1).filter(button => !button.disabled).reverse()) {
+                    await pressTab(true);
                     const keyboard = (await read()).find(button => button.focused);
                     if (keyboard?.id !== action.id || !keyboard.visible || keyboard.outline !== "solid") {
                         throw Error("Keyboard focus must be visible on " + action.id + ": " + JSON.stringify(keyboard));
                     }
+                }
+                const {point, idle, selected} = await contents.executeJavaScript(`(() => {
+                    const row = document.getElementById("hoverRow");
+                    const rect = row.getBoundingClientRect();
+                    return {
+                        point: {x: Math.round(rect.left + rect.width / 2), y: Math.round(rect.top + rect.height / 2)},
+                        idle: getComputedStyle(row).backgroundColor,
+                        selected: getComputedStyle(row.previousElementSibling).backgroundColor
+                    };
+                })()`);
+                await contents.debugger.sendCommand("Input.dispatchMouseEvent", {type: "mouseMoved", ...point});
+                const hovered = await contents.executeJavaScript('getComputedStyle(document.getElementById("hoverRow")).backgroundColor');
+                if (new Set([idle, selected, hovered]).size !== 3) {
+                    throw Error("List states must have distinct backgrounds: " + JSON.stringify({idle, selected, hovered}));
                 }
                 return "Settings focus passed";
             },

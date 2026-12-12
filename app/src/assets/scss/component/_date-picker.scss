@@ -137,7 +137,10 @@
     align-items: center;
     gap: 4px;
     min-width: 0;
-    margin-inline-end: auto;
+  }
+
+  &__today {
+    margin-inline-start: auto;
   }
 
   &__month-toggle {

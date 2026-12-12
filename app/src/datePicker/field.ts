@@ -499,7 +499,6 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
     year.addEventListener("input", () => previewYear());
     year.addEventListener("compositionstart", () => notify());
     year.addEventListener("compositionend", () => { previewYear(); notify(); });
-    toolbar.append(monthHeading, previous, next);
     const calendar = doc.createElement("table");
     calendar.className = "date-picker__calendar";
     calendar.dir = "ltr";
@@ -754,6 +753,7 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
     const shortcuts = doc.createElement("div");
     shortcuts.className = "date-picker__shortcuts";
     const today = makeButton(lang.calendarToday);
+    today.classList.add("date-picker__today");
     today.disabled = !dateInput || candidate(localToday()) === undefined;
     today.addEventListener("click", () => selectDay(localToday()));
     const clear = makeButton(lang.clear);
@@ -766,7 +766,7 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
         options.onChange?.("clear");
         options.onSelect?.();
     });
-    if (dateInput) { toolbar.insertBefore(today, previous); }
+    if (dateInput) { toolbar.append(monthHeading, previous, next, today); }
     shortcuts.append(clear);
     if (!options.hideFields) { root.append(fields); }
     if (dateInput) { root.append(toolbar, months, calendar); }

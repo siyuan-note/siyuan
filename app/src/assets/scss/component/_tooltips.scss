@@ -2,16 +2,17 @@
   user-select: none; // 同步悬浮需要点击链接，因此不能使用  pointer-events: none;
   position: fixed;
   z-index: 1000000;
-  padding: 4px 8px;
+  padding: 5px 9px;
   font-size: 12px;
   font-weight: normal;
   color: var(--b3-tooltips-color);
   word-wrap: break-word;
   background-color: var(--b3-tooltips-background);
   border-radius: var(--b3-border-radius);
-  line-height: 17px;
+  line-height: 18px;
   width: max-content;
-  max-width: 320px;
+  max-width: min(320px, 100vw - 16px);
+  box-shadow: var(--b3-tooltips-shadow);
   animation-name: zoomIn;
   animation-duration: 150ms;
   animation-delay: 300ms;
@@ -35,6 +36,11 @@
 
   .ft__on-surface {
     color: var(--b3-tooltips-second-color);
+  }
+
+  small {
+    font-size: inherit;
+    font-variant-numeric: tabular-nums;
   }
 }
 
@@ -78,7 +84,7 @@
 
   &::after {
     z-index: 1000000;
-    padding: 4px 8px;
+    padding: 5px 9px;
     font-size: 12px;
     font-weight: normal;
     color: var(--b3-tooltips-color);
@@ -87,7 +93,7 @@
     content: attr(aria-label);
     background-color: var(--b3-tooltips-background);
     border-radius: var(--b3-border-radius);
-    line-height: 17px;
+    line-height: 18px;
     transform: scale(.9);
     max-width: 60vw;
     overflow: hidden;

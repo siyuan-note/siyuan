@@ -465,72 +465,62 @@ let lastSyncResult: number;
 
 export const processSync = (data?: IWebSocketData) => {
     const finished = data?.code === 1 || data?.code === 2 || data?.code === Constants.SYNC_RESULT_CLOUD_PENDING;
-    if (finished) {
+    // 只有实时消息中的 0 表示同步中，不能用启动时的配置值恢复动画。
+    if (finished || data?.code === 0) {
         lastSyncResult = data.code;
     }
     if (data?.code === 1) {
         window.dispatchEvent(new CustomEvent("siyuan-sync-success"));
     }
+    const syncing = lastSyncResult === 0;
     const syncDisabled = !window.siyuan.config.sync.enabled || (0 === window.siyuan.config.sync.provider && needSubscribe(""));
-    // A configuration response started before the latest event must not overwrite its result.
     const result = lastSyncResult ?? window.siyuan.config.sync.lastResult;
     const cloudPending = !syncDisabled && window.siyuan.config.sync.provider === 0 && result === Constants.SYNC_RESULT_CLOUD_PENDING;
     const syncIcon = syncDisabled ? "#iconCloudOff" : result === 2 ? "#iconCloudError" :
         result === 1 ? "#iconCloudSucc" : cloudPending ? "#iconClock" : "#iconCloud";
+    const updateIcon = (element: Element) => {
+        const use = element?.querySelector("use");
+        if (!use) {
+            return;
+        }
+        const svg = use.parentElement;
+        const loading = element.querySelector(".b3-loading");
+        element.setAttribute("aria-busy", String(syncing));
+        if (!syncing) {
+            if (loading) {
+                loading.remove();
+                svg.classList.remove("fn__none");
+            }
+            use.setAttribute("xlink:href", syncIcon);
+        } else if (!loading) {
+            const spinner = document.createElement("span");
+            spinner.className = "b3-loading b3-loading--small" + (svg.classList.contains("b3-menu__icon") ? " b3-menu__icon" : "");
+            spinner.setAttribute("aria-hidden", "true");
+            svg.classList.add("fn__none");
+            svg.after(spinner);
+        }
+    };
     /// #if MOBILE
-    const menuSyncUseElement = document.querySelector("#menuSyncNow use");
-    const barSyncUseElement = document.querySelector("#toolbarSync use");
+    const toolbar = document.querySelector("#toolbarSync");
     const pendingLabel = cloudPending ? window.siyuan.languages._kernel[482] : "";
     const menuSyncLabel = document.querySelector("#menuSyncNow .b3-menu__label");
     if (menuSyncLabel) {
         menuSyncLabel.textContent = pendingLabel || window.siyuan.languages.syncNow;
     }
-    document.querySelector("#toolbarSync")?.setAttribute("aria-label", pendingLabel || window.siyuan.languages.accountSync);
-    if (!data) {
-        if (barSyncUseElement?.parentElement?.classList.contains("fn__rotate")) {
-            // 同步进行中时保持旋转状态，待同步完成后由同步结果消息更新图标 https://github.com/siyuan-note/siyuan/issues/18597
-            return;
-        }
-        menuSyncUseElement?.setAttribute("xlink:href", syncIcon);
-        barSyncUseElement?.setAttribute("xlink:href", syncIcon);
-        return;
-    }
-    menuSyncUseElement?.parentElement?.classList.remove("fn__rotate");
-    barSyncUseElement?.parentElement?.classList.remove("fn__rotate");
-    if (data.code === 0) {  // syncing
-        menuSyncUseElement?.parentElement?.classList.add("fn__rotate");
-        barSyncUseElement?.parentElement?.classList.add("fn__rotate");
-        menuSyncUseElement?.setAttribute("xlink:href", "#iconRefresh");
-        barSyncUseElement?.setAttribute("xlink:href", "#iconRefresh");
-    } else if (finished) {
-        menuSyncUseElement?.setAttribute("xlink:href", syncIcon);
-        barSyncUseElement?.setAttribute("xlink:href", syncIcon);
-    }
+    toolbar?.setAttribute("aria-label", pendingLabel || window.siyuan.languages.accountSync);
+    updateIcon(toolbar);
+    updateIcon(document.querySelector("#menuSyncNow"));
     /// #else
     const iconElement = document.querySelector("#barSync");
     if (!iconElement) {
         return;
     }
-    const useElement = iconElement.querySelector("use");
+    iconElement.classList.toggle("toolbar__item--active", syncing);
+    updateIcon(iconElement);
+    /// #endif
     if (!data) {
-        if (iconElement.classList.contains("toolbar__item--active")) {
-            // 同步进行中时保持旋转状态，待同步完成后由同步结果消息更新图标 https://github.com/siyuan-note/siyuan/issues/18597
-            return;
-        }
-        iconElement.classList.remove("toolbar__item--active");
-        useElement.setAttribute("xlink:href", syncIcon);
         return;
     }
-    iconElement.firstElementChild.classList.remove("fn__rotate");
-    if (data.code === 0) {  // syncing
-        iconElement.classList.add("toolbar__item--active");
-        iconElement.firstElementChild.classList.add("fn__rotate");
-        useElement.setAttribute("xlink:href", "#iconRefresh");
-    } else if (finished) {
-        iconElement.classList.remove("toolbar__item--active");
-        useElement.setAttribute("xlink:href", syncIcon);
-    }
-    /// #endif
     if (data.code === 0) {
         emitToPlugins("sync-start", data);
     } else if (data.code === 1) {

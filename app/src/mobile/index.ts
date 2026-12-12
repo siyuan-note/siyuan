@@ -80,7 +80,7 @@ import {appearanceConfigApi} from "../config/tabs/appearanceRuntime";
 import {openByMobile} from "../editor/openLink";
 import {initHarmonyTextSelectionMenu} from "../util/harmonyTextSelectionMenu";
 import {initMobileSelect} from "./util/nativeSelect";
-import {updateMobileTopBarLayout} from "./util/mobileTopBar";
+import {MOBILE_TOP_BAR_MERGE_QUERY, updateMobileTopBarLayout} from "./util/mobileTopBar";
 import {bindMobileOrientationChange} from "./util/orientation";
 import {showMobileBars} from "./util/mobileBars";
 import {initializeEnglishCommandTranslations} from "../command/english";
@@ -217,6 +217,7 @@ class App {
             }
         });
         // 判断手机横竖屏状态
+        window.matchMedia(MOBILE_TOP_BAR_MERGE_QUERY).addEventListener("change", updateMobileTopBarLayout);
         bindMobileOrientationChange(() => {
             updateCardHV();
             updateMobileTopBarLayout();

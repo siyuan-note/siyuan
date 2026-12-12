@@ -11,36 +11,78 @@ const createSync = (mobile: boolean, result?: number) => {
     const end = source.indexOf("\n};", start) + 4;
     const code = transpileModule(parse(source.slice(start, end).replace("export const", "const"),
         {MOBILE: mobile}, false, true), {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
-    const classes = new Set<string>();
-    const classList = {contains: (name: string) => classes.has(name),
-        add: (name: string) => classes.add(name), remove: (name: string) => classes.delete(name)};
-    const icons: Record<string, string> = {};
     const menuLabel = {textContent: ""};
     const labels: Record<string, string> = {};
     const events: string[] = [];
-    const icon = (name: string) => ({parentElement: {classList},
-        setAttribute: (_key: string, value: string) => { icons[name] = value; }});
-    const desktop = icon("desktop");
+    const createControl = (menu = false) => {
+        const classes = new Set<string>(menu ? ["b3-menu__icon"] : []);
+        let loading: {className: string, remove?: () => void};
+        let icon = "";
+        const svg = {
+            classList: {
+                add: (name: string) => classes.add(name),
+                contains: (name: string) => classes.has(name),
+                remove: (name: string) => classes.delete(name),
+            },
+            after(spinner: typeof loading) {
+                assert.equal(loading, undefined);
+                spinner.remove = () => { loading = undefined; };
+                loading = spinner;
+            },
+        };
+        const use = {parentElement: svg, setAttribute: (_key: string, value: string) => { icon = value; }};
+        return {
+            classList: {toggle(name: string, on: boolean) { return on ? classes.add(name) : classes.delete(name); }},
+            querySelector: (selector: string) => selector === "use" ? use : loading,
+            setAttribute: (key: string, value: string) => { labels[key] = value; },
+            get loading() { return loading; },
+            check(value: string) {
+                assert.equal(classes.has("fn__none"), !!loading);
+                if (!mobile) assert.equal(classes.has("toolbar__item--active"), !!loading);
+                if (value === "loading") {
+                    assert.equal(loading.className, "b3-loading b3-loading--small" + (menu ? " b3-menu__icon" : ""));
+                } else {
+                    assert.equal(loading, undefined);
+                    assert.equal(icon, value);
+                }
+            },
+        };
+    };
+    const bar = createControl();
+    let menu = createControl(true);
     const config = {sync: {enabled: true, provider: 3, lastResult: result}};
     const process = new Function("window", "document", "needSubscribe", "emitToPlugins", "CustomEvent", "Constants", code + ";return processSync;")(
         {siyuan: {config, languages: {_kernel: {482: "Waiting for the cloud"}, syncNow: "Sync now", accountSync: "Account and sync"}}, dispatchEvent() {}},
         {querySelector: (selector: string) => {
-            if (selector === "#barSync") return {classList, firstElementChild: {classList}, querySelector: () => desktop};
             if (selector === "#menuSyncNow .b3-menu__label") return menuLabel;
-            if (selector === "#toolbarSync") return {setAttribute: (key: string, value: string) => { labels[key] = value; }};
-            return icon(selector);
-        }},
+            if (selector === "#menuSyncNow") return menu;
+            if (selector === (mobile ? "#toolbarSync" : "#barSync")) return bar;
+        }, createElement: () => ({setAttribute() {}})},
         () => false, (name: string) => events.push(name), class {}, {SYNC_RESULT_CLOUD_PENDING: 3},
     ) as (data?: {code: number}) => void;
     const check = (value: string) => {
-        for (const name of mobile ? ["#menuSyncNow use", "#toolbarSync use"] : ["desktop"]) {
-            assert.equal(icons[name], value, name);
-        }
+        bar.check(value);
+        if (mobile) menu.check(value);
+        assert.equal(labels["aria-busy"], String(value === "loading"));
     };
-    return {process, config, check, classes, menuLabel, labels, events};
+    return {process, config, check, bar, menuLabel, labels, events, rebuildMenu() { menu = createControl(true); }};
 };
 
 for (const mobile of [false, true]) {
+    test(`sync keeps one loading indicator across refreshes (${mobile ? "mobile" : "desktop"})`, () => {
+        const h = createSync(mobile, 1);
+        h.process({code: 0});
+        h.check("loading");
+        const spinner = h.bar.loading;
+        h.rebuildMenu();
+        h.process();
+        h.check("loading");
+        assert.equal(h.bar.loading, spinner);
+        h.process({code: 2});
+        h.check("#iconCloudError");
+        assert.deepEqual(h.events, ["sync-start", "sync-fail"]);
+    });
+
     test(`pending cloud confirmation has a neutral status and recovers after success (${mobile ? "mobile" : "desktop"})`, () => {
         const h = createSync(mobile, 1);
         h.config.sync.provider = 0;
@@ -77,9 +119,9 @@ for (const mobile of [false, true]) {
         h.check("#iconCloudOff");
         h.config.sync.enabled = true;
         h.process({code: 0});
-        h.check("#iconRefresh");
+        h.check("loading");
         h.process();
-        h.check("#iconRefresh");
+        h.check("loading");
         h.process({code: 1});
         h.check("#iconCloudSucc");
         h.config.sync.lastResult = 2;

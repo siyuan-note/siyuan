@@ -532,17 +532,17 @@
       height: 16px;
       width: 16px;
       flex-shrink: 0;
-      color: var(--b3-theme-on-surface);
-
-      &:hover {
-        color: var(--b3-theme-on-background);
-      }
+      color: inherit;
     }
 
-    &:hover,
-    &--active {
+    &:hover:not(.protyle-breadcrumb__item--active) {
       color: var(--b3-theme-on-background);
       background-color: var(--b3-list-hover);
+    }
+
+    &--active {
+      color: var(--b3-theme-primary-text, var(--b3-theme-primary));
+      background-color: var(--b3-list-focus, var(--b3-list-hover));
     }
   }
 }
@@ -884,7 +884,8 @@
   }
 }
 
-.protyle-top:hover .protyle-background--enable {
+.protyle-top:hover .protyle-background--enable,
+.protyle-top:focus-within .protyle-background--enable {
   .protyle-background__action,
   .protyle-background__img .protyle-icons {
     opacity: .86;
@@ -923,6 +924,16 @@
   &__action {
     transition: opacity 150ms linear;
     opacity: 0;
+  }
+
+  // 标签和文档操作共享一行，窄栏或长译文仍能自然换行。
+  .b3-chips__doctag,
+  &__ia > .protyle-background__action {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    vertical-align: top;
+    max-width: 100%;
   }
 
   &--hide-actions &__action {
@@ -993,6 +1004,23 @@
 
   &:hover .protyle-title__icon {
     opacity: 1;
+  }
+
+  > .protyle-attr {
+    top: -14px;
+    max-width: 100%;
+    font-variant-numeric: tabular-nums;
+
+    > div:not(.protyle-attr--refcount) {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      border-radius: var(--b3-border-radius);
+
+      &:hover {
+        background-color: var(--b3-list-hover);
+      }
+    }
   }
 
   &[custom-riff-decks]:not([data-flashcard-source]),

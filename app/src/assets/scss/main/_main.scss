@@ -395,6 +395,13 @@ body.body--harmony {
       width: 15.5px;
     }
 
+    > .b3-loading {
+      width: 15.5px;
+      height: 15.5px;
+      color: var(--b3-loading-color, inherit);
+      pointer-events: none;
+    }
+
     svg.toolbar__svg {
       width: 12px;
       height: 15.5px;
@@ -592,14 +599,26 @@ html.window-controls-overlay {
 
   &__counter {
     display: flex;
-    flex-shrink: 0;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: auto hidden;
+    scrollbar-width: none;
     font-size: 12px;
+    color: var(--b3-theme-on-background);
+    font-variant-numeric: tabular-nums;
+
+    > .fn__space {
+      width: 10px;
+    }
   }
 
   &__backgroundtask {
     display: flex;
     color: var(--b3-theme-on-surface);
     font-size: 12px;
+    align-items: center;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
   }
 
   &__format-painter {

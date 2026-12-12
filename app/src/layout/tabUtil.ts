@@ -370,26 +370,26 @@ export const newCenterEmptyTab = (app: App) => {
     return new Tab({
         panel: `<div class="layout__empty">
     <img class="${!window.siyuan.config.readonly ? "fn__none" : ""}" src="/stage/icon.png" style="width: 256px;margin-top: -48px;">
-    <div class="b3-list" style="margin: 0 auto">
+    <div class="b3-list b3-list--background">
         <div class="b3-list-item" id="editorEmptySearch">
             <svg class="b3-list-item__graphic"><use xlink:href="#iconSearch"></use></svg>
             <span>${window.siyuan.languages.search}</span>
-            <span class="b3-list-item__meta">${updateHotkeyTip(window.siyuan.config.keymap.general.globalSearch.custom)}</span>
+            <kbd class="b3-list-item__meta fn__kbd">${updateHotkeyTip(window.siyuan.config.keymap.general.globalSearch.custom)}</kbd>
         </div>
         <div id="editorEmptyRecent" class="b3-list-item">
             <svg class="b3-list-item__graphic"><use xlink:href="#iconRecentDocs"></use></svg>
             <span>${window.siyuan.languages.recentDocs}</span>
-            <span class="b3-list-item__meta">${updateHotkeyTip(window.siyuan.config.keymap.general.recentDocs.custom)}</span>
+            <kbd class="b3-list-item__meta fn__kbd">${updateHotkeyTip(window.siyuan.config.keymap.general.recentDocs.custom)}</kbd>
         </div>
         <div id="editorEmptyHistory" class="b3-list-item${window.siyuan.config.readonly ? " fn__none" : ""}">
             <svg class="b3-list-item__graphic"><use xlink:href="#iconHistory"></use></svg>
             <span>${window.siyuan.languages.dataHistory}</span>
-            <span class="b3-list-item__meta">${updateHotkeyTip(window.siyuan.config.keymap.general.dataHistory.custom)}</span>
+            <kbd class="b3-list-item__meta fn__kbd">${updateHotkeyTip(window.siyuan.config.keymap.general.dataHistory.custom)}</kbd>
         </div>
         <div class="b3-list-item${window.siyuan.config.readonly ? " fn__none" : ""}" id="editorEmptyFile">
             <svg class="b3-list-item__graphic"><use xlink:href="#iconAddDoc"></use></svg>
             <span>${window.siyuan.languages.newFile}</span>
-            <span class="b3-list-item__meta">${updateHotkeyTip(window.siyuan.config.keymap.general.newFile.custom)}</span>
+            <kbd class="b3-list-item__meta fn__kbd">${updateHotkeyTip(window.siyuan.config.keymap.general.newFile.custom)}</kbd>
         </div>
         <div class="b3-list-item${window.siyuan.config.readonly ? " fn__none" : ""}" id="editorEmptyNewNotebook">
             <svg class="b3-list-item__graphic"><use xlink:href="#iconNewNoteBook"></use></svg>

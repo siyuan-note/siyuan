@@ -102,8 +102,11 @@
 
     /* 提示 */
     --b3-tooltips-background: #030303;
-    --b3-tooltips-color: var(--b3-theme-on-surface-light);
-    --b3-tooltips-second-color: #7d7c7a;
+    --b3-tooltips-color: var(--b3-theme-on-background);
+    --b3-tooltips-second-color: #a9abb3;
+    --b3-snackbar-background: #353a43;
+    --b3-snackbar-color: #ecedf0;
+    --b3-snackbar-error: #ffaaa2;
     --b3-tooltips-shadow: 0 2px 8px rgba(0, 0, 0, .5);
 
     /* 为空提示 */
@@ -209,7 +212,7 @@
     --b3-graph-hl-line: #d23f31;
 
     /* 代码片段背景 */
-    --b3-protyle-code-background: rgba(240, 246, 252, .15);
+    --b3-protyle-code-background: rgba(222, 231, 245, .1);
 
     /* 所见即所得行内元素颜色 */
     --b3-protyle-inline-strong-color: inherit;
@@ -219,8 +222,8 @@
     --b3-protyle-inline-link-color: #8ab4f8;
     --b3-protyle-inline-mark-background: #b29100;
     --b3-protyle-inline-mark-color: var(--b3-theme-on-background);
-    --b3-protyle-inline-tag-color: rgba(255, 255, 255, .55);
-    --b3-protyle-inline-blockref-color: #b388ff;
+    --b3-protyle-inline-tag-color: #adb7c5;
+    --b3-protyle-inline-blockref-color: #bd9afa;
     --b3-protyle-inline-fileref-color: var(--b3-theme-secondary);
 
     /* PDF */

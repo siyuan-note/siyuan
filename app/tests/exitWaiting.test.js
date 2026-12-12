@@ -264,12 +264,13 @@ if (process.versions.electron && process.type === "browser") {
                     requestAnimationFrame(wait);
                 })`);
                 const failed = await win.webContents.executeJavaScript(`(() => {
-                    const buttons = [...document.querySelectorAll("button")];
+                    const dialog = document.querySelector(".b3-dialog__container");
+                    const buttons = [...dialog.querySelectorAll("button")];
                     const key = new KeyboardEvent("keydown", {key: "a", bubbles: true, cancelable: true});
                     document.body.dispatchEvent(key);
                     return {count: buttons.length, focus: document.activeElement === buttons[1],
                         waiting: !!document.getElementById("exitProgress"), inputBlocked: key.defaultPrevented,
-                        message: document.querySelector('[role="alert"]').textContent, response: window.exitResponse};
+                        message: dialog.querySelector('[role="alert"]').textContent, response: window.exitResponse};
                 })()`);
                 assert.equal(failed.count, 2);
                 assert.equal(failed.waiting, false);

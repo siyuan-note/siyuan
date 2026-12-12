@@ -19,21 +19,40 @@
   pointer-events: none;
 }
 
-.file-tree__items > [role="tree"]:focus-visible {
-  outline: 1px solid var(--b3-theme-primary, Highlight);
-  outline-offset: -1px;
+.file-tree__items > [role="tree"],
+[data-pin-list] > [role="tree"] {
+  container: file-tree / inline-size;
+
+  &:focus-visible {
+    outline: 1px solid var(--b3-theme-primary, Highlight);
+    outline-offset: -1px;
+  }
 }
 
 .file-tree__row {
   --file-tree-indent: 16px;
   --file-tree-toggle-size: 22px;
   --file-tree-toggle-padding: 4px;
-  --file-tree-toggle-left: calc(var(--file-tree-depth) * var(--file-tree-indent) + var(--file-tree-toggle-padding));
-  --file-toggle-width: calc(var(--file-tree-depth) * var(--file-tree-indent) + var(--file-tree-toggle-size));
+  --file-tree-offset: calc(var(--file-tree-depth) * var(--file-tree-indent));
+  --file-tree-toggle-left: calc(var(--file-tree-offset) + var(--file-tree-toggle-padding));
+  --file-toggle-width: calc(var(--file-tree-offset) + var(--file-tree-toggle-size));
   --file-action-offset: var(--file-toggle-width);
 
   > .b3-list-item__icon {
     font-family: var(--b3-font-family-emoji-file-tree, "Emojis File Tree", var(--b3-font-family-emoji));
+  }
+}
+
+// 窄面板优先给文档名留空间，拖放提示和展开热区沿用相同的缩进。
+@container file-tree (min-width: 0px) {
+  .file-tree__row {
+    --file-tree-indent: clamp(8px, 25cqi - 50px, 16px);
+    --file-tree-offset: min(calc(var(--file-tree-depth) * var(--file-tree-indent)), max(0px, 100cqi - 174px));
+
+    &.b3-list-item--hide-action:not(:hover) > .b3-list-item__action {
+      display: flex;
+      visibility: hidden;
+    }
   }
 }
 

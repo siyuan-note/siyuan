@@ -542,22 +542,32 @@ for (const mobile of [false, true]) {
         const classList = {contains: (value: string) => classes.has(value), add: (value: string) => classes.add(value),
             remove: (value: string) => classes.delete(value)};
         let icon = "#iconCloudSucc";
-        const useElement = {setAttribute: (_name: string, value: string) => { icon = value; }, parentElement: {classList}};
-        const element = {classList, querySelector: () => useElement, firstElementChild: {classList}};
-        const toolbar = {setAttribute() {}};
+        let loading: object;
+        const useElement = {
+            setAttribute: (_name: string, value: string) => { icon = value; },
+            parentElement: {classList, after(spinner: object) { loading = spinner; }},
+        };
+        let busy = false;
+        const element = {
+            classList: {toggle(_key: string, value: boolean) { busy = value; }},
+            querySelector: (selector: string) => selector === "use" ? useElement : loading,
+            setAttribute(key: string, value: string) { if (key === "aria-busy") busy = value === "true"; },
+        };
         const menuLabel = {textContent: ""};
-        const document = {querySelector: (selector: string) => ({
-            "#barSync": element, "#menuSyncNow use": useElement, "#toolbarSync use": useElement,
-            "#menuSyncNow .b3-menu__label": menuLabel, "#toolbarSync": toolbar,
-        })[selector]};
+        const document = {
+            createElement: () => ({setAttribute() {}}),
+            querySelector: (selector: string) => ({
+                "#barSync": element, "#menuSyncNow .b3-menu__label": menuLabel, "#toolbarSync": element,
+            })[selector],
+        };
         const window = {siyuan: {config, languages: {syncNow: "Sync now", accountSync: "Account sync"}}};
         const systemSource = createSourceFile("processSystem.ts", parse(readFileSync("src/dialog/processSystem.ts", "utf8"),
             {MOBILE: mobile, BROWSER: mobile}, false, true), ScriptTarget.ES2021, true);
         const processSync = systemSource.statements.filter(statement => isVariableStatement(statement) &&
             statement.declarationList.declarations.some(item => ["lastSyncResult", "processSync"].includes(item.name.getText(systemSource))))
             .map(statement => statement.getText(systemSource)).join("\n");
-        const runtime = {} as {processSync: () => void};
-        runInNewContext(compile(processSync), {exports: runtime, window, document, needSubscribe: () => false,
+        const runtime = {} as {processSync: (data?: {code: number}) => void};
+        runInNewContext(compile(processSync), {exports: runtime, window, document, needSubscribe: () => false, emitToPlugins() {},
             Constants: {SYNC_RESULT_CLOUD_PENDING: 3}});
         let refreshes = 0;
         const exports = {} as {refreshSettingConfig: (namespace: string) => Promise<void>};
@@ -574,13 +584,14 @@ for (const mobile of [false, true]) {
         assert.equal(icon, "#iconCloudOff");
         await exports.refreshSettingConfig("sync");
         assert.equal(refreshes, 1);
-        icon = "#iconRefresh";
-        classes.add(mobile ? "fn__rotate" : "toolbar__item--active");
+        runtime.processSync({code: 0});
+        const spinner = loading;
         next = {enabled: true, provider: 0};
         await exports.refreshSettingConfig("sync");
         assert.equal(refreshes, 2);
         assert.equal(config.sync.enabled, true);
-        assert.equal(icon, "#iconRefresh");
-        assert.ok(classes.has(mobile ? "fn__rotate" : "toolbar__item--active"));
+        assert.ok(busy);
+        assert.equal(loading, spinner);
+        assert.ok(classes.has("fn__none"));
     });
 }

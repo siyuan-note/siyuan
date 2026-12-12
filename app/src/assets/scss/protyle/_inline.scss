@@ -23,6 +23,11 @@
     border-bottom: 1px solid;
   }
 
+  span[data-type~="tag"]:not(:hover),
+  span[data-type~="a"]:not(:hover) {
+    border-bottom-color: color-mix(in srgb, currentColor 50%, transparent);
+  }
+
   span[data-type~="search-mark"] {
     background-color: var(--b3-search-mark-background, var(--b3-protyle-inline-mark-background));
     color: var(--b3-protyle-inline-mark-color);
@@ -61,6 +66,7 @@
     // 按固定长度绘制虚线，并在换行后的每段文字下方重复显示。
     padding-bottom: 2px;
     background-image: repeating-linear-gradient(to right, var(--protyle-ref-line-color) 0 6px, transparent 6px 9px);
+    background-image: repeating-linear-gradient(to right, color-mix(in srgb, var(--protyle-ref-line-color) 76%, transparent) 0 6px, transparent 6px 9px);
     background-position: left bottom;
     background-size: 9px 1px;
     background-repeat: repeat-x;

@@ -208,6 +208,15 @@ export class Wnd {
         if (!dragElement) {
             return;
         }
+        // 页签栏还会因分屏和侧栏伸缩而变窄，手动横向滚动时保留浏览位置。
+        let headerWidth = 0;
+        new ResizeObserver(([entry]) => {
+            const width = entry.contentRect.width;
+            if (width > 0 && width !== headerWidth) {
+                this.showHeading();
+            }
+            headerWidth = width;
+        }).observe(this.headersElement);
         this.headersElement.addEventListener("mousedown", (event) => {
             // 点击鼠标滚轮关闭
             if (event.button !== 1) {

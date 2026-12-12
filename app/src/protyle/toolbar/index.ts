@@ -295,7 +295,8 @@ export class Toolbar {
         const left = triggerRect ?
             triggerRect.left + (triggerRect.width - element.clientWidth) / 2 :
             this.rangePosition.left - element.clientWidth / horizontalDivisor;
-        setPosition(element, left, y);
+        const x = element === this.element ? Math.max(8, Math.min(left, window.innerWidth - element.offsetWidth - 8)) : left;
+        setPosition(element, x, y);
         return y;
     }
 

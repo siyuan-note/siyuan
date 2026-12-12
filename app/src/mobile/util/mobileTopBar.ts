@@ -1,6 +1,7 @@
 import {isMobileLandscape} from "./orientation";
 
 const MOBILE_TOP_BAR_ELEMENT_IDS = ["toolbarSidebarLeft", "toolbarName", "toolbarNameReadonly", "toolbarSync", "toolbarSidebarRight"] as const;
+export const MOBILE_TOP_BAR_MERGE_QUERY = "(min-width: 480px)";
 
 let topBarElements: HTMLElement[];
 let mergedBreadcrumbSpace: HTMLElement | undefined;
@@ -40,7 +41,8 @@ export const updateMobileTopBarLayout = () => {
 
     const breadcrumbSpace = editorElement.querySelector<HTMLElement>(".protyle-breadcrumb__space") ||
         document.querySelector<HTMLElement>(".protyle-breadcrumb--fullscreen .protyle-breadcrumb__space");
-    const merged = isMobileLandscape() &&
+    // 分屏或窄窗口下即使设备横置，也要为标题和两侧操作保留空间。
+    const merged = isMobileLandscape() && window.matchMedia(MOBILE_TOP_BAR_MERGE_QUERY).matches &&
         !editorElement.classList.contains("fn__none") && Boolean(breadcrumbSpace);
     const targetElement = merged ? breadcrumbSpace : topBarElement;
     if (!targetElement) {

@@ -6,6 +6,9 @@
     // 需高于 .layout__resize
     z-index: 7;
     position: fixed;
+    width: max-content;
+    max-width: calc(100vw - 16px);
+    flex-wrap: wrap;
 
     &__item {
       display: inline-flex;

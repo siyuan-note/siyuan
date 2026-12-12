@@ -124,8 +124,16 @@ body.mobile-keyboard--open {
 
   > .protyle-breadcrumb__icon {
     min-width: 0;
+    min-height: var(--mobile-breadcrumb-control-size, 36px);
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  &__actions > .block__icon {
+    min-width: var(--mobile-breadcrumb-control-size, 36px);
+    min-height: var(--mobile-breadcrumb-control-size, 36px);
+    justify-content: center;
+    margin-left: var(--mobile-breadcrumb-control-gap, 0);
   }
 
   &--fullscreen {
@@ -181,6 +189,13 @@ body.mobile-keyboard--open {
     --file-tree-indent: 22px;
     --file-tree-toggle-size: 32px;
     --file-tree-toggle-padding: 8px;
+  }
+
+  @container file-tree (min-width: 0px) {
+    .file-tree__row {
+      --file-tree-indent: clamp(12px, 25cqi - 64px, 22px);
+      --file-tree-offset: min(calc(var(--file-tree-depth) * var(--file-tree-indent)), max(0px, 100cqi - 224px));
+    }
   }
 
   .b3-list-item__toggle--hl {
@@ -357,6 +372,11 @@ body.mobile-keyboard--open {
     svg {
       width: 20px;
       height: 20px;
+    }
+
+    > .b3-loading {
+      color: var(--b3-loading-color, inherit);
+      pointer-events: none;
     }
 
     &:active {
@@ -786,10 +806,14 @@ body.mobile-topbar--merged {
   // 绝对定位的主编辑器需继承键盘占位，保持软键盘与工具栏菜单切换时的滚动视口高度。
   padding-bottom: inherit;
 
-  &.protyle--database-row-navigation > .protyle-breadcrumb > .protyle-breadcrumb__icon {
-    min-width: 24px;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  &.protyle--database-row-navigation {
+    // 数据库行预览还需容纳前后两条记录的导航按钮。
+    --mobile-breadcrumb-control-size: 24px;
+    --mobile-breadcrumb-control-gap: 8px;
+
+    > .protyle-breadcrumb > .protyle-breadcrumb__icon {
+      min-width: var(--mobile-breadcrumb-control-size);
+    }
   }
 
   > .protyle-breadcrumb {
@@ -1730,15 +1754,17 @@ body.mobile-topbar--merged {
 
 #empty {
   flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  display: grid;
+  grid-template-columns: fit-content(calc(100% - 24px));
+  align-content: safe center;
   justify-content: center;
+  overflow: auto;
   box-sizing: border-box;
   padding-bottom: var(--mobile-bottom-bar-offset);
 
   .b3-list-item {
-    width: 200px;
+    min-width: 0;
+    min-height: 44px;
   }
 }
 
@@ -1760,6 +1786,14 @@ body.mobile-topbar--merged {
     width: auto !important;
     min-width: 0 !important;
     max-width: none !important;
+
+    &[data-name="breadcrumb-mobile-path"]:not(.b3-menu--expanded) {
+      max-height: max-content;
+
+      > .b3-menu__items {
+        flex-basis: auto;
+      }
+    }
   }
 
   &__accelerator--hotkey {
@@ -2429,7 +2463,7 @@ body.mobile-topbar--merged {
 }
 
 .b3-snackbars {
-  --b3-snackbar-top: calc(var(--mobile-top-safe-area) + 35px);
+  --b3-snackbar-top: calc(var(--mobile-top-safe-area) + max(var(--mobile-topbar-height), var(--mobile-breadcrumb-height)) + 4px);
 }
 
 @media (max-width: 520px) {

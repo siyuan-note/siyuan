@@ -116,9 +116,12 @@ data-message-id="${safeMessageId || ""}">${safeMessage}</div>`);
     const id = safeMessageId || genUUID();
     const existElement = messagesElement.querySelector(`.b3-snackbar[data-id="${id}"]`);
     const messageVersion = safeMessage + (type === "error" ? " v" + Constants.SIYUAN_VERSION : "");
+    const errorIcon = type === "error" ? '<svg class="b3-snackbar__error" aria-hidden="true"><use xlink:href="#iconTriangleAlert"></use></svg>' : "";
+    const closeButton = timeout === 0 ? `<button type="button" class="b3-snackbar__close" aria-label="${window.siyuan.languages.close}"><svg><use xlink:href="#iconClose"></use></svg></button>` : "";
+    const content = `<div data-type="textMenu" class="b3-snackbar__content${timeout === 0 ? " b3-snackbar__content--close" : ""}">${messageVersion}</div>${errorIcon}${closeButton}`;
     if (existElement) {
         window.clearTimeout(parseInt(existElement.getAttribute("data-timeoutid")));
-        existElement.innerHTML = `<div data-type="textMenu" class="b3-snackbar__content${timeout === 0 ? " b3-snackbar__content--close" : ""}">${messageVersion}</div>${timeout === 0 ? '<svg class="b3-snackbar__close"><use xlink:href="#iconCloseRound"></use></svg>' : ""}`;
+        existElement.innerHTML = content;
         if (type === "error") {
             existElement.classList.add("b3-snackbar--error");
         } else {
@@ -133,10 +136,8 @@ data-message-id="${safeMessageId || ""}">${safeMessage}</div>`);
         // 复用已有通知时同样返回 id，调用方才能按 id 关闭它
         return id;
     }
-    let messageHTML = `<div data-id="${id}" class="b3-snackbar--hide b3-snackbar${type === "error" ? " b3-snackbar--error" : ""}"><div data-type="textMenu" class="b3-snackbar__content${timeout === 0 ? " b3-snackbar__content--close" : ""}">${messageVersion}</div>`;
-    if (timeout === 0) {
-        messageHTML += '<svg class="b3-snackbar__close"><use xlink:href="#iconCloseRound"></use></svg>';
-    } else if (timeout !== -1) { // -1 时需等待请求完成后手动关闭
+    let messageHTML = `<div data-id="${id}" class="b3-snackbar--hide b3-snackbar${type === "error" ? " b3-snackbar--error" : ""}">${content}`;
+    if (timeout !== 0 && timeout !== -1) { // -1 时需等待请求完成后手动关闭
         const timeoutId = window.setTimeout(() => {
             hideMessage(id);
         }, timeout);

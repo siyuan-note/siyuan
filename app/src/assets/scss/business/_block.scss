@@ -5,7 +5,7 @@
     font-size: 14px;
     background-color: var(--b3-theme-background);
     position: absolute;
-    box-shadow: var(--b3-dialog-shadow);
+    box-shadow: var(--b3-menu-shadow, var(--b3-dialog-shadow));
     width: 60vw;
     word-break: break-word;
     border-radius: var(--b3-border-radius-b);
@@ -21,6 +21,22 @@
 
     &--open {
       opacity: 1;
+    }
+
+    @media (pointer: fine) {
+      > .block__icons,
+      .protyle-breadcrumb {
+        --b3-ui-panel-height: 34px;
+      }
+    }
+
+    .protyle-breadcrumb__text {
+      max-width: min(112px, 24vw);
+    }
+
+    .protyle-title__input {
+      font-size: 1.5em;
+      line-height: 1.45;
     }
 
     &--backlinks {

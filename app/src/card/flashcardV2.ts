@@ -5470,10 +5470,16 @@ const prepareFlashcardV2InlineOcclusions = (blockIDs: string[], doms: Record<str
     const resolved = resolveFlashcardV2InlineOcclusions(blocks.flatMap(({blockID, marks}) =>
         marks.map((mark) => ({id: mark.dataset.occlusionId, blockID, label: mark.textContent || ""}))),
     () => Lute.NewNodeID());
+    const continuations = new Set<string>();
     let index = 0;
     const sources = blocks.map(({blockID, template, marks}) => {
         const changes = marks.flatMap((mark, position) => {
             const id = resolved.ids[index++];
+            // 字色等格式会把连续高亮拆成多个节点。只关联直接相邻且都没有挖空 ID 的标记，保留各自的 ID 供单独分组。
+            const previous = marks[position - 1];
+            if (previous && mark.previousSibling === previous && !previous.dataset.occlusionId && !mark.dataset.occlusionId) {
+                continuations.add(id);
+            }
             return mark.dataset.occlusionId === id ? [] : [{id, position}];
         });
         return {blockID, template, changes};
@@ -5487,7 +5493,7 @@ const prepareFlashcardV2InlineOcclusions = (blockIDs: string[], doms: Record<str
         included.forEach(({id, position}) => { marks[position].dataset.occlusionId = id; });
         return [{id: blockID, data: copy.firstElementChild.outerHTML, dataType: "dom" as const}];
     });
-    return {targets: resolved.targets, pending, updates};
+    return {targets: resolved.targets, continuations, pending, updates};
 };
 
 const bindFlashcardV2ImageEditor = (element: Element, assetID: string,
@@ -6741,27 +6747,28 @@ const openFlashcardV2AdvancedSourceEditor = (blockIDs: string[], edit?: IFlashca
                 }));
                 const initialGroups = edit?.sourceType === "cloze" ?
                     [...(edit.generationConfig.groups || [])].sort((left, right) => left.displayOrder - right.displayOrder) : [];
-                const clozeGroupOrder = initialGroups.length > 0 ? initialGroups.map((group) => group.id) :
-                    clozeTargets.map(() => genUUID());
+                const clozeGroupOrder = initialGroups.map((group) => group.id);
                 const selectedGroup = selectedTarget && initialGroups.length > 0 ? genUUID() : undefined;
                 if (selectedGroup) { clozeGroupOrder.push(selectedGroup); }
-                const initialGroupIDs = (target: IFlashcardV2InlineOcclusion) => {
+                const initialGroupIDs = clozeTargets.map((target, index) => {
+                    if (initialGroups.length === 0) {
+                        if (edit || index === 0 || !preparedInline.continuations.has(target.id)) {
+                            clozeGroupOrder.push(genUUID());
+                        }
+                        return new Set([clozeGroupOrder[clozeGroupOrder.length - 1]]);
+                    }
                     if (target === selectedTarget && selectedGroup) { return new Set([selectedGroup]); }
                     const occlusionID = initialOcclusionIDs.has(target.id) ? target.id :
                         referenceOcclusionByBlock.get(target.blockID);
-                    return new Set(edit?.generationConfig.occlusions?.find((occlusion) =>
-                        occlusion.id === occlusionID)?.groupIDs || []);
-                };
+                    const groups = edit.generationConfig.occlusions?.find((occlusion) => occlusion.id === occlusionID)?.groupIDs;
+                    return new Set(groups?.length ? groups : [clozeGroupOrder[index]]);
+                });
                 const clozeTargetHTML = (target: IFlashcardV2InlineOcclusion, targetIndex: number,
                     selected: ReadonlySet<string>) =>
                     `<label class="b3-label b3-label--inner card__v2-advanced-field"><div class="b3-label__text">${escapeHtml(target.label)}</div><select data-type="clozeGroups" data-target-index="${targetIndex}" class="b3-select fn__block" multiple size="${Math.min(6, Math.max(2, clozeTargets.length))}">${clozeGroupOrder.map((groupID, groupIndex) => `<option value="${escapeAttr(groupID)}"${selected.has(groupID) ? " selected" : ""}>${groupIndex + 1}</option>`).join("")}</select></label>`;
                 const clozeEditorHTML = `<div data-type="clozeEditor" class="card__v2-advanced-section">
 <div data-type="clozeTargets" class="card__v2-advanced-targets">
-${clozeTargets.map((target, targetIndex) => {
-                    const selected = initialGroupIDs(target);
-                    return clozeTargetHTML(target, targetIndex, selected.size > 0 ? selected :
-                        new Set([clozeGroupOrder[targetIndex]]));
-                }).join("")}
+${clozeTargets.map((target, index) => clozeTargetHTML(target, index, initialGroupIDs[index])).join("")}
 </div>
 ${clozeTargets.length === 0 ? `<div data-type="clozeEmpty" class="card__empty">${window.siyuan.languages.emptyContent}</div>` : ""}
 ${newInlineTargets.length > 0 ? `<div class="card__v2-advanced-section-action"><button data-type="includeNewMarks" class="b3-button b3-button--outline">${window.siyuan.languages.flashcardIncludeNewMarks} (${newInlineTargets.length})</button></div>` : ""}

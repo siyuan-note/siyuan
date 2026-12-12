@@ -408,6 +408,85 @@ test("desktop review details stay open over counter descendants and close with t
     assert.deepEqual(result, {remainsVisible: true, iconVisible: true, left: true, ownsTooltip: true, destroyed: true});
 });
 
+const adjacentClozeCase = async (program: string, occlusion: string, form: string) => {
+    let sequence = 0;
+    const genUUID = () => "id-" + ++sequence;
+    const load = (script: string) => {
+        const exports = {};
+        new Function("exports", "require", script)(exports, () => ({genUUID}));
+        return exports;
+    };
+    const phrase = '<span data-type="mark text" style="color:red">长期执政</span><span data-type="mark">的马克思主义</span>' +
+        '<span data-type="mark strong">政党</span>';
+    let dom = "<div>" + phrase + "、怎么建设" + phrase + "</div>";
+    let saved: {inlineOcclusions: {id: string}[], clozeGroups: {id: string, occlusionIDs: string[]}[]};
+    const deps = {
+        ...load(occlusion), ...load(form), genUUID, Lute: {NewNodeID: genUUID},
+        ensureFlashcardV2: (ready: () => void) => ready(), listFlashcardV2PluginTypes: (): never[] => [],
+        flashcardV2ImageSource: (): undefined => undefined, escapeAttr: String, escapeHtml: String, isMobile: () => false,
+        markFlashcardV2SourceBlock: (): void => undefined,
+        FlashcardV2DraftPreview: class { invalidate() {} },
+        Dialog: class {
+            element = document.body;
+            constructor({content}: {content: string}) { this.element.innerHTML = content; }
+            destroy() { this.element.replaceChildren(); }
+        },
+        fetchPost: (url: string, request: typeof saved & {blocks: {data: string}[]}, reply: (response?: unknown) => void) => {
+            switch (url) {
+                case "/api/flashcard/listEntities": return reply({data: {entities: []}});
+                case "/api/block/getBlockDOMs": return reply({data: {block: dom}});
+                case "/api/block/batchUpdateBlock": dom = request.blocks[0].data; return reply();
+                case "/api/flashcard/createAdvancedSource": saved = request; return reply();
+                default: throw new Error(url);
+            }
+        },
+    };
+    const open = new Function(...Object.keys(deps), program + "\nreturn openFlashcardV2AdvancedSourceEditor;")(...Object.values(deps));
+    const choices = () => [...document.querySelectorAll<HTMLSelectElement>('select[data-type="clozeGroups"]')];
+    const groups = () => choices().map(select => select.selectedIndex);
+    open(["block"]);
+    const defaults = groups();
+    const groupCount = choices()[0].length;
+    document.querySelector<HTMLButtonElement>('[data-type="addClozeGroup"]').click();
+    const options = choices()[1].nextElementSibling.querySelectorAll("input");
+    options[2].click();
+    options[0].click();
+    const split = groups();
+    document.querySelector<HTMLButtonElement>(".b3-dialog__action .b3-button--text").click();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    const ids = saved.inlineOcclusions.map(({id}) => id);
+    const template = document.createElement("template");
+    template.innerHTML = dom;
+    const written = [...template.content.querySelectorAll("[data-occlusion-id]")].map(mark => mark.getAttribute("data-occlusion-id"));
+    open(["block"], {sourceType: "cloze", references: [], generationConfig: {
+        groups: saved.clozeGroups, occlusions: ids.map(id => ({id,
+            groupIDs: saved.clozeGroups.filter(group => group.occlusionIDs.includes(id)).map(group => group.id)})),
+    }});
+    const reopened = groups();
+    dom = '<div><span data-type="mark" data-occlusion-id="old">old</span>' + phrase + " " + phrase +
+        "<br>" + phrase + "</div>";
+    open(["block"]);
+    return {defaults, groupCount, split, ids, written, reopened, separated: groups()};
+};
+
+test("new cloze groups follow continuous highlights and retain separate IDs and manual assignments", async () => {
+    const source = readFileSync("src/card/flashcardV2.ts", "utf8");
+    const snippet = source.slice(source.indexOf("const prepareFlashcardV2InlineOcclusions ="), source.indexOf("const bindFlashcardV2ImageEditor =")) +
+        source.slice(source.indexOf("const flashcardV2AdvancedEditMode ="), source.indexOf("const flashcardV2AdvancedModeLabel =")) +
+        source.slice(source.indexOf("const openFlashcardV2AdvancedSourceEditor ="), source.indexOf("const openFlashcardV2AdvancedSourcePicker ="));
+    const program = transpileModule(snippet, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
+    const scripts = [program, authoringSource("flashcardV2Occlusion.ts"), authoringSource("flashcardV2Form.ts")];
+    const result = await runInAuthoringBrowser("window.siyuan={languages:{}};(" + adjacentClozeCase.toString() +
+        ")(..." + JSON.stringify(scripts) + ");");
+    assert.deepEqual(result.defaults, [0, 0, 0, 1, 1, 1]);
+    assert.equal(result.groupCount, 2);
+    assert.deepEqual(result.split, [0, 2, 0, 1, 1, 1]);
+    assert.equal(new Set(result.ids).size, 6);
+    assert.deepEqual(result.written, result.ids);
+    assert.deepEqual(result.reopened, result.split);
+    assert.deepEqual(result.separated, [0, 1, 1, 1, 2, 2, 2, 3, 3, 3]);
+});
+
 interface IQuickClozeTestRequest {
     clozeGroups?: {id: string, displayOrder: number, occlusionIDs: string[]}[];
     expectedRevision?: string;

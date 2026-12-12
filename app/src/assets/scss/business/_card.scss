@@ -593,6 +593,16 @@
     > * {
       visibility: hidden;
     }
+
+    &--join-start {
+      border-start-start-radius: 0;
+      border-end-start-radius: 0;
+    }
+
+    &--join-end {
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
+    }
   }
 
   &__v2-image-occlusion {

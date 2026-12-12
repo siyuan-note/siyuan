@@ -3248,11 +3248,12 @@ type AvSearchTempResult struct {
 }
 
 type SearchAttributeViewOptions struct {
-	Keyword            string
-	ExcludeAvIDs       []string
-	CurrentAvID        string
-	CurrentBlockID     string
-	IncludeViewMatches bool
+	Keyword              string
+	ExcludeAvIDs         []string
+	ExcludeBoundBlockIDs []string
+	CurrentAvID          string
+	CurrentBlockID       string
+	IncludeViewMatches   bool
 }
 
 type attributeViewSearchCacheWarmup struct {
@@ -3400,6 +3401,54 @@ func SearchAttributeView(keyword string, excludeAvIDs []string, currentAvID, cur
 	})
 }
 
+func boundAttributeViewExclusions(blockIDs []string, boxID string) map[string]bool {
+	if len(blockIDs) == 0 {
+		return nil
+	}
+	// 同时包含全部选中块的数据库必定绑定了第一个块。只读取它指向的数据库，避免逐库解析。
+	tree, err := LoadTreeByBlockIDInExactBox(blockIDs[0], boxID)
+	if err != nil {
+		return nil
+	}
+	node := treenode.GetNodeInTree(tree, blockIDs[0])
+	if node == nil {
+		return nil
+	}
+	selected := make(map[string]bool, len(blockIDs))
+	for _, id := range blockIDs {
+		if !ast.IsNodeIDPattern(id) {
+			return nil
+		}
+		selected[id] = true
+	}
+	excluded := map[string]bool{}
+	for id := range strings.SplitSeq(node.IALAttr(av.NodeAttrNameAvs), ",") {
+		if !ast.IsNodeIDPattern(id) {
+			continue
+		}
+		// 复制块可能保留原块的属性，按主键实际绑定的块 ID 复核。
+		database, err := av.ParseAttributeViewWithStorageContext(id, boxID)
+		if err != nil {
+			continue
+		}
+		primary := database.GetBlockKeyValues()
+		if primary == nil {
+			continue
+		}
+		missing := maps.Clone(selected)
+		for _, value := range primary.Values {
+			if value != nil && !value.IsDetached && value.Block != nil {
+				delete(missing, value.Block.ID)
+				if len(missing) == 0 {
+					excluded[id] = true
+					break
+				}
+			}
+		}
+	}
+	return excluded
+}
+
 func SearchAttributeViewWithOptions(options SearchAttributeViewOptions) (ret []*AvSearchResult) {
 	searchStart := time.Now()
 	var waitSyncElapsed, readDirElapsed, getBlockRelsElapsed, scanElapsed, readNameElapsed time.Duration
@@ -3467,6 +3516,7 @@ func SearchAttributeViewWithOptions(options SearchAttributeViewOptions) (ret []*
 		return
 	}
 
+	boundExclusions := boundAttributeViewExclusions(options.ExcludeBoundBlockIDs, boxID)
 	scanStart := time.Now()
 	for _, entry := range entries {
 		if entry.IsDir() {
@@ -3488,7 +3538,7 @@ func SearchAttributeViewWithOptions(options SearchAttributeViewOptions) (ret []*
 		warmupAvIDs = append(warmupAvIDs, id)
 		warmupSignature = updateAttributeViewSearchCacheWarmupSignature(warmupSignature, id, info)
 
-		if gulu.Str.Contains(id, options.ExcludeAvIDs) {
+		if boundExclusions[id] || gulu.Str.Contains(id, options.ExcludeAvIDs) {
 			continue
 		}
 		eligibleFileCount++

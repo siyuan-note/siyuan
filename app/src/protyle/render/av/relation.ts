@@ -60,6 +60,7 @@ interface IOpenSearchAVOptions {
     position?: IPosition;
     callback?: (element: HTMLElement) => void;
     purpose: TSearchAVPurpose;
+    boundBlockIDs?: string[];
     blockID?: string;
 }
 
@@ -74,7 +75,8 @@ const genSearchList = (element: Element, keyword: string, options: IOpenSearchAV
     fetchPost("/api/av/searchAttributeView", {
         keyword,
         avID: options.avID,
-        blockID: options.blockID,
+        blockID: options.blockID || options.boundBlockIDs?.[0],
+        excludeBoundBlockIDs: options.boundBlockIDs,
         excludes: (showViews && options.avID) ? [options.avID] : undefined,
         includeViewMatches: showViews,
     }, (response) => {

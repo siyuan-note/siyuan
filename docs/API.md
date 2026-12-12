@@ -2625,6 +2625,7 @@ Ordinary HTTP template parsing or evaluation errors are returned in the affected
 
     * `keyword`: Search keyword (matches database name)
     * `excludes`: Optional list of database IDs to exclude from the results
+    * `excludeBoundBlockIDs`: Optional block IDs. Excludes databases bound to all listed blocks and their child views before limiting results, regardless of view filters. Omit or pass `null` or `[]` to keep the original results
     * `includeViewMatches`: Optional. When `true`, view names are also searched and matching child views contain `"matched": true`
 * Return value (real response):
 

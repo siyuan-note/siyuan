@@ -51834,6 +51834,19 @@
             }
           ]
         },
+        "excludeBoundBlockIDs": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "excludes": {
           "anyOf": [
             {

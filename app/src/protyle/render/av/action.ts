@@ -1355,6 +1355,7 @@ export const avContextmenu = (protyle: IProtyle, rowElement: HTMLElement | undef
                     avID: blockElement.getAttribute("data-av-id"),
                     target: anchorElement,
                     purpose: "addToDatabase",
+                    boundBlockIDs: primaryRows.some(item => item.isDetached) ? undefined : ids,
                     blockID: blockElement.getAttribute("data-node-id"),
                     callback: (listItemElement) => {
                         const srcs: IOperationSrcs[] = [];

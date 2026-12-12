@@ -2452,7 +2452,7 @@ export type SearchAssetRequestInput = { "exts"?: Array<string> | null; "includeM
 
 export type SearchAttributeViewRelationKeyRequestInput = { "avID": string; "keyword": string; };
 
-export type SearchAttributeViewRequestInput = { "avID"?: string | null; "blockID"?: string | null; "excludes"?: Array<string> | null; "includeViewMatches"?: boolean | null; "keyword": string; };
+export type SearchAttributeViewRequestInput = { "avID"?: string | null; "blockID"?: string | null; "excludeBoundBlockIDs"?: Array<string> | null; "excludes"?: Array<string> | null; "includeViewMatches"?: boolean | null; "keyword": string; };
 
 export type SearchAttributeViewRollupDestKeysRequestInput = { "avID": string; "keyword": string; };
 
@@ -5075,6 +5075,10 @@ export interface APIPOSTRoutes {
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated","admin","writable"];
     };
+    /**
+     * excludeBoundBlockIDs 可选，在限制结果数量前排除已绑定全部指定块的数据库及其视图。
+     * 按块 ID 匹配，不受视图筛选影响。省略、null 或空数组均保留原有结果，可与 excludes 叠加。
+     */
     "/api/av/searchAttributeView": {
         request: SearchAttributeViewRequestInput;
         response: { "code": 0; "data": AVSearchData; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };

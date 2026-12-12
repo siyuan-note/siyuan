@@ -2621,6 +2621,7 @@ if (response.code === 0 && response.data) {
 
     * `keyword`: 搜索关键字（匹配数据库名称）
     * `excludes`: 可选，需从结果中排除的数据库 ID 列表
+    * `excludeBoundBlockIDs`: 可选，在限制结果数量前排除已绑定全部指定块的数据库及其下属视图，不受视图筛选影响。省略、传入 `null` 或 `[]` 时保留原有结果
     * `includeViewMatches`: 可选，设为 `true` 时同时搜索视图名称，命中的子视图包含 `"matched": true`
 * 返回值（真实响应）：
 

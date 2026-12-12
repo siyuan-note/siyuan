@@ -346,11 +346,12 @@ type CreateAttributeViewItemDocsRequest struct {
 }
 
 type SearchAttributeViewRequest struct {
-	Keyword            string   `json:"keyword"`
-	AvID               string   `json:"avID" api:"optional,nullable"`
-	BlockID            string   `json:"blockID" api:"optional,nullable"`
-	Excludes           []string `json:"excludes" api:"optional,nullable"`
-	IncludeViewMatches bool     `json:"includeViewMatches" api:"optional,nullable"`
+	Keyword              string   `json:"keyword"`
+	AvID                 string   `json:"avID" api:"optional,nullable"`
+	BlockID              string   `json:"blockID" api:"optional,nullable"`
+	Excludes             []string `json:"excludes" api:"optional,nullable"`
+	ExcludeBoundBlockIDs []string `json:"excludeBoundBlockIDs" api:"optional,nullable"`
+	IncludeViewMatches   bool     `json:"includeViewMatches" api:"optional,nullable"`
 }
 
 type RenderSnapshotAttributeViewRequest struct {

@@ -111,7 +111,8 @@ test("row navigation replaces only its original desktop preview across bound and
         {MOBILE: false, BROWSER: true}, false, true), {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText, {exports, require: (name: string) => modules[name] || {},
-        window: {setTimeout, clearTimeout, siyuan: {config: {editor: {databaseAttrShow: true}}, languages: {untitled: "Untitled"}}},
+        window: {setTimeout, clearTimeout, siyuan: {config: {editor: {databaseAttrShow: true}, fileTree: {noSplitScreenWhenOpenTab: true}},
+            languages: {untitled: "Untitled"}}},
         document: {body: {append() {}}, createElement: element},
         MutationObserver: class {
             constructor(callback: () => void) { checkSource = callback; }

@@ -684,7 +684,7 @@ export const createAttributeViewItem = (options: {
                 boundBlockID: response.data.blockID, isDetached: response.data.isDetached,
                 focusPrimary: true,
                 focusTitle: response.data.openAfterCreate === true && !response.data.isDetached,
-            }, response.data.openInCurrentTab ? {currentPane: true} : undefined);
+            }, {currentPane: !!response.data.openInCurrentTab});
         }
     }).finally(() => { delete options.blockElement.dataset.creatingItem; });
 };

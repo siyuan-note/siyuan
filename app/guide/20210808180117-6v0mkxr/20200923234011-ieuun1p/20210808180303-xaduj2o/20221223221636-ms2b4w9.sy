@@ -1804,12 +1804,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260614194307-9rgobgr",
-								"updated": "20261128165216"
+								"updated": "20261212110700"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Decks organize cards for review. Choosing Follow deck rules clears manual inclusion or exclusion and uses the deck filters; without filters, the cards leave that deck. Cards, schedules and review history are preserved. If no decks are available when choosing a deck, create and save one, then select it and confirm adding the cards. A card can belong to multiple decks while sharing its review schedule and history. Deleting a deck does not delete its cards or review history"
+									"Data": "Decks organize cards for review. Choosing Follow deck rules clears manual inclusion or exclusion and uses the deck filters; without filters, the cards leave that deck. Cards, schedules and review history are preserved. You can create a deck directly in the deck picker. Saving selects the new deck. Confirm to add the selected cards. A card can belong to multiple decks while sharing its review schedule and history. Deleting a deck does not delete its cards or review history"
 								}
 							]
 						}
@@ -2594,12 +2594,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-vjsb38a",
-				"updated": "20261211131818"
+				"updated": "20261212110700"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Deck counts show the total cards in the deck. Counts beside statuses, flags, and tags cover the results loaded so far. A ≥ sign indicates more results are available. Turn off grouping by source to sort by creation time, priority, or review data. Use the generation-status filter to find deleted cards."
+					"Data": "Use the button beside deck settings to expand or collapse all four filter sections. Deck counts show the total cards in the deck. Counts beside statuses, flags, and tags cover the results loaded so far. A ≥ sign indicates more results are available. Turn off grouping by source to sort by creation time, priority, or review data. Use the generation-status filter to find deleted cards."
 				}
 			]
 		},

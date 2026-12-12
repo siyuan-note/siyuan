@@ -764,11 +764,12 @@ const flashcardManagementFilterCount = (filters: IFlashcardManagementFilters) =>
 
 const openFlashcardV2ReviewSetEditor = (revision: IFlashcardEntityRevision<IReviewSet> | undefined,
     callback: (saved: IFlashcardEntityRevision<IReviewSet>, canContinue: boolean) => void, initialName = "",
-    initialQuery?: IFlashcardQueryAST) => {
-    fetchPost("/api/flashcard/listEntities", {
+    initialQuery?: IFlashcardQueryAST, canOpen = () => true) => {
+    return fetchPost("/api/flashcard/listEntities", {
         entityType: "tag",
         options: {limit: 1000, offset: 0},
     }, (response) => {
+        if (!canOpen()) { return; }
         const tags = (response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardTag)))
             .map((item) => item.payload);
         const current = revision?.payload;
@@ -1348,39 +1349,19 @@ const openFlashcardV2Membership = (cardIDs: string | string[], callback: () => v
         options: {limit: 1000, offset: 0},
     }, (response) => {
         const reviewSets = response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardReviewSet));
-        if (reviewSets.length === 0) {
-            const empty = new Dialog({
-                title: window.siyuan.languages.flashcardReviewSet,
-                width: isMobile() ? "92vw" : "460px",
-                content: `<div class="b3-dialog__content">${window.siyuan.languages.emptyContent}</div>
-<div class="b3-dialog__action"><button class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div><button class="b3-button b3-button--text">${window.siyuan.languages.new}</button></div>`,
-            });
-            const buttons = empty.element.querySelectorAll<HTMLButtonElement>(".b3-dialog__action .b3-button");
-            buttons[0].addEventListener("click", () => empty.destroy());
-            let creating = false;
-            buttons[1].addEventListener("click", () => {
-                if (creating) {
-                    return;
-                }
-                creating = true;
-                buttons[1].disabled = true;
-                empty.destroy();
-                openFlashcardV2ReviewSetEditor(undefined, (_saved, canContinue) => {
-                    if (canContinue) {
-                        openFlashcardV2Membership(cardIDs, callback);
-                    }
-                });
-            });
-            return;
-        }
         const dialog = new Dialog({
             title: window.siyuan.languages.flashcardReviewSet,
             width: isMobile() ? "92vw" : "460px",
             content: `<div class="b3-dialog__content card__v2-form">
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardReviewSet}</div><select data-type="reviewSet" class="b3-select fn__block">${reviewSets.map((revision) => `<option value="${escapeAttr(revision.entityID)}">${escapeHtml(getFlashcardDeckDisplayName(revision.payload))}</option>`).join("")}</select></label>
+<div class="b3-label">
+<div class="fn__flex"><span class="b3-label__text fn__flex-1 fn__flex-center">${window.siyuan.languages.flashcardReviewSet}</span>
+<button type="button" data-type="createDeck" class="b3-button b3-button--outline">${window.siyuan.languages.createDeck}</button></div>
+<select data-type="reviewSet" class="b3-select fn__block" aria-label="${escapeAttr(window.siyuan.languages.flashcardReviewSet)}">${reviewSets.map((revision) => `<option value="${escapeAttr(revision.entityID)}">${escapeHtml(getFlashcardDeckDisplayName(revision.payload))}</option>`).join("")}</select>
+</div>
 <label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.manage}</div><select data-type="mode" class="b3-select fn__block"><option value="include">${window.siyuan.languages.addDeck}</option><option value="exclude">${window.siyuan.languages.removeDeck}</option><option value="automatic">${window.siyuan.languages.flashcardMembershipAutomatic}</option></select><div data-type="automaticTip" class="b3-label__text ft__on-surface fn__none">${window.siyuan.languages.flashcardMembershipAutomaticTip}</div></label>
 </div><div class="b3-dialog__action"><button class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div><button class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button></div>`,
         });
+        const deckSelect = dialog.element.querySelector<HTMLSelectElement>('[data-type="reviewSet"]');
         const modeSelect = dialog.element.querySelector<HTMLSelectElement>('[data-type="mode"]');
         const automaticTip = dialog.element.querySelector<HTMLElement>('[data-type="automaticTip"]');
         const updateAutomaticTip = () => automaticTip.classList.toggle("fn__none", modeSelect.value !== "automatic");
@@ -1388,17 +1369,38 @@ const openFlashcardV2Membership = (cardIDs: string | string[], callback: () => v
         updateAutomaticTip();
         const submission = createFlashcardV2MembershipSubmission();
         const buttons = dialog.element.querySelectorAll<HTMLButtonElement>(".b3-dialog__action .b3-button");
+        const createDeck = dialog.element.querySelector<HTMLButtonElement>('[data-type="createDeck"]');
+        const isOpen = () => dialog.element.isConnected && dialog.element.dataset.dialogClosing !== "true";
+        if (!reviewSets.length) {
+            deckSelect.add(new Option(window.siyuan.languages.emptyContent, ""));
+            deckSelect.disabled = modeSelect.disabled = buttons[1].disabled = true;
+        }
+        createDeck.addEventListener("click", async () => {
+            if (createDeck.disabled || !isOpen()) { return; }
+            createDeck.disabled = true;
+            try {
+                await openFlashcardV2ReviewSetEditor(undefined, (saved, canContinue) => {
+                    if (!canContinue || !isOpen()) { return; }
+                    if (deckSelect.disabled) { deckSelect.replaceChildren(); }
+                    deckSelect.add(new Option(getFlashcardDeckDisplayName(saved.payload), saved.entityID, false, true));
+                    deckSelect.disabled = modeSelect.disabled = buttons[1].disabled = false;
+                    modeSelect.value = "include";
+                    updateAutomaticTip();
+                }, "", undefined, isOpen);
+            } finally {
+                createDeck.disabled = false;
+            }
+        });
         buttons[0].addEventListener("click", () => dialog.destroy());
         buttons[1].addEventListener("click", () => {
-            const reviewSetID = (dialog.element.querySelector('[data-type="reviewSet"]') as HTMLSelectElement).value;
-            const mode = (dialog.element.querySelector('[data-type="mode"]') as HTMLSelectElement).value as
-                "include" | "exclude" | "automatic";
-            if (!dialog.element.isConnected || dialog.element.dataset.dialogClosing === "true") {
+            const reviewSetID = deckSelect.value;
+            const mode = modeSelect.value as "include" | "exclude" | "automatic";
+            if (!reviewSetID || !isOpen() || createDeck.disabled) {
                 return;
             }
             void submitFlashcardV2Form(dialog.element, () => submission.submit(reviewSetID, cardIDs, mode, () => {
                 callback();
-                if (dialog.element.isConnected && dialog.element.dataset.dialogClosing !== "true") {
+                if (isOpen()) {
                     dialog.destroy();
                 }
             }));
@@ -2412,6 +2414,7 @@ interface IFlashcardManagementDialog {
     expandedTags?: Set<string>;
     collapsedSections?: Set<string>;
     compactSection?: string;
+    compactCollapsedSections?: Set<string>;
     loadedPages?: number;
     membershipSubmission?: ReturnType<typeof createFlashcardV2MembershipSubmission>;
     batchPending?: symbol;
@@ -2771,7 +2774,8 @@ const openFlashcardV2ReviewSetCards = (reviewSetID: string, name: string, offset
                 `<div class="card__manage-section-header">
 <button type="button" class="b3-button b3-button--text card__manage-section" data-section-toggle="${key}" aria-controls="${sidebarID}-${key}">
 <svg aria-hidden="true"><use xlink:href="#iconRight"></use></svg><span>${escapeHtml(title)}</span></button>
-${settings && !window.siyuan.config.readonly ? `<button type="button" data-type="${settings.type}" class="block__icon block__icon--show ariaLabel" aria-label="${escapeAttr(settings.label)}"><svg aria-hidden="true"><use xlink:href="#iconSettings"></use></svg></button>` : ""}
+${settings && !window.siyuan.config.readonly ? `<button type="button" data-type="${settings.type}" class="block__icon block__icon--show block__icon--touch ariaLabel" aria-label="${escapeAttr(settings.label)}"><svg aria-hidden="true"><use xlink:href="#iconSettings"></use></svg></button>` : ""}
+${key === "decks" ? "<button type=\"button\" data-section-toggle-all class=\"block__icon block__icon--show block__icon--touch ariaLabel\"><svg aria-hidden=\"true\"><use></use></svg></button>" : ""}
 </div><div id="${sidebarID}-${key}" data-section-panel="${key}">${contents}</div>`;
             const content = `<div class="b3-dialog__content fn__flex-column card__v2-management" data-card-layout="${owner.layout || "table"}" data-answer-visible="${owner.showAnswer}">
 <div class="card__v2-management-toolbar">
@@ -2934,19 +2938,39 @@ ${escapeHtml(lang.more)}</button></li></ul>
             const sidebar = management.querySelector<HTMLElement>(".card__manage-sidebar");
             const sectionButtons = sidebar.querySelectorAll<HTMLButtonElement>("[data-section-toggle]");
             const compactSidebar = () => getComputedStyle(sidebar).getPropertyValue("--card-compact-sidebar").trim() === "1";
+            const toggleAll = sidebar.querySelector<HTMLButtonElement>("[data-section-toggle-all]");
+            let allExpanded = false;
             const updateSections = () => {
                 const compact = compactSidebar();
+                const collapsed = compact ? owner.compactCollapsedSections : owner.collapsedSections;
+                sidebar.toggleAttribute("data-stack-sections", compact && !!collapsed);
+                allExpanded = true;
                 sectionButtons.forEach(button => {
                     const key = button.dataset.sectionToggle;
-                    const expanded = compact ? owner.compactSection === key : !owner.collapsedSections.has(key);
+                    const expanded = collapsed ? !collapsed.has(key) : owner.compactSection === key;
+                    allExpanded &&= expanded;
                     button.setAttribute("aria-expanded", String(expanded));
                     (button.parentElement.nextElementSibling as HTMLElement).hidden = !expanded;
                 });
+                toggleAll.setAttribute("aria-label", allExpanded ? lang.foldAll : lang.expandAll);
+                toggleAll.querySelector("use").setAttribute("href", allExpanded ? "#iconContract" : "#iconExpand");
             };
+            toggleAll.addEventListener("click", () => {
+                if (compactSidebar()) {
+                    // 窄屏默认一次打开一组，全部展开后改为纵向排列，全部折叠时恢复原布局。
+                    owner.compactSection = "";
+                    owner.compactCollapsedSections = allExpanded ? undefined : new Set();
+                } else {
+                    owner.collapsedSections.clear();
+                    if (allExpanded) { sectionButtons.forEach(button => owner.collapsedSections.add(button.dataset.sectionToggle)); }
+                }
+                updateSections();
+            }, listenerOptions);
             sectionButtons.forEach(button => button.addEventListener("click", () => {
                 const key = button.dataset.sectionToggle;
-                if (compactSidebar()) { owner.compactSection = owner.compactSection === key ? "" : key; }
-                else if (!owner.collapsedSections.delete(key)) { owner.collapsedSections.add(key); }
+                const collapsed = compactSidebar() ? owner.compactCollapsedSections : owner.collapsedSections;
+                if (!collapsed) { owner.compactSection = owner.compactSection === key ? "" : key; }
+                else if (!collapsed.delete(key)) { collapsed.add(key); }
                 updateSections();
             }, listenerOptions));
             let listWasHidden = !list.clientHeight;

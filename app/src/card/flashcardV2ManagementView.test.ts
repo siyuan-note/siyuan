@@ -437,6 +437,94 @@ test("management exposes desktop actions and puts flag and tag settings beside t
     assert.match(sidebar, /section\("tags"[^\n]*type: "tagDefinitions"/);
 });
 
+test("deck settings stay visible while toggling and scrolling the four filter sections", {
+    skip: !canRunBrowser, timeout: 45000,
+}, async () => {
+    const source = readFileSync("src/card/flashcardV2.ts", "utf8");
+    const section = source.slice(source.indexOf("const section = (key: string, title:"), source.indexOf("const content = `<div class=\"b3-dialog__content fn__flex-column card__v2-management"));
+    const binding = source.slice(source.indexOf('const sidebar = management.querySelector<HTMLElement>(".card__manage-sidebar")'),
+        source.indexOf("let listWasHidden ="));
+    const styles = (entry: string) => compile("src/assets/scss/" + entry + ".scss", {logger: Logger.silent}).css;
+    const result = await runBrowserCase(async (data, desktopCSS) => {
+        const style = document.head.appendChild(document.createElement("style"));
+        const management = document.body.appendChild(document.createElement("div"));
+        management.className = "card__v2-management fn__flex-column";
+        management.style.height = "260px";
+        const lang = JSON.parse(data.languages);
+        const bind = new Function("management", "lang", "window", "escapeAttr", "escapeHtml", data.script);
+        const identity = (text: string) => text;
+        for (const width of [1080, 375, 320]) {
+            style.textContent = (width > 720 ? desktopCSS : data.mobileCSS) + (width === 375 ? data.dark : data.light);
+            management.style.fontSize = width === 320 ? "20px" : "";
+            management.style.width = width + "px";
+            bind(management, lang, {siyuan: {config: {readonly: false}}}, identity, identity);
+            const sidebar = management.querySelector<HTMLElement>(".card__manage-sidebar");
+            const gear = sidebar.querySelector<HTMLButtonElement>('[data-type="deckSettings"]');
+            const toggle = sidebar.querySelector<HTMLButtonElement>("[data-section-toggle-all]");
+            const sections = [...sidebar.querySelectorAll<HTMLButtonElement>("[data-section-toggle]")];
+            const check = (count: number) => {
+                const panels = [...sidebar.querySelectorAll<HTMLElement>("[data-section-panel]")];
+                const visible = panels.filter(panel => !panel.hidden);
+                if (visible.length !== count || sections.some((button, i) => button.getAttribute("aria-expanded") !== String(!panels[i].hidden)) ||
+                    toggle.querySelector("use").href.baseVal !== (count === 4 ? "#iconContract" : "#iconExpand") ||
+                    toggle.getAttribute("aria-label") !== (count === 4 ? lang.foldAll : lang.expandAll)) {
+                    throw Error("Unexpected section state at " + width);
+                }
+                if (visible.some((panel, i) => i && panel.offsetTop < visible[i - 1].offsetTop + visible[i - 1].offsetHeight)) {
+                    throw Error("Overlapping panels");
+                }
+            };
+            if (width < 720) {
+                check(0);
+                sections[0].click();
+                sections[1].click();
+                check(1);
+                toggle.click();
+            }
+            check(4);
+            sidebar.scrollTop = sidebar.scrollHeight;
+            const bounds = sidebar.getBoundingClientRect();
+            for (const button of [gear, toggle]) {
+                const rect = button.getBoundingClientRect();
+                if (!sidebar.scrollTop || !rect.width || rect.top < bounds.top || rect.bottom > bounds.bottom ||
+                    rect.right > bounds.right || getComputedStyle(button).opacity === "0") {
+                    throw Error("Hidden sidebar action at " + width);
+                }
+            }
+            toggle.click();
+            check(0);
+            toggle.click();
+            check(4);
+            sections[2].click();
+            check(3);
+            toggle.click();
+            check(4);
+            bind(management, lang, {siyuan: {config: {readonly: true}}}, identity, identity);
+            if (management.querySelector('[data-type="deckSettings"]') || !management.querySelector("[data-section-toggle-all]")) {
+                throw Error("Unexpected read-only controls");
+            }
+        }
+        return "ok";
+    }, {
+        script: transpileModule(`
+            const owner = {collapsedSections: new Set()};
+            const listenerOptions = {};
+            const sidebarID = "test";
+            ${section}
+            const html = ["decks", "status", "flags", "tags"].map(key => section(key, key, "<div style='height:150px'></div>",
+                key === "status" ? undefined : {type: key === "decks" ? "deckSettings" : key, label: key})).join("");
+            management.innerHTML = '<div class="card__manage-workspace"><aside class="card__manage-sidebar">' + html + '</aside></div>';
+            ${binding}
+            updateSections();
+        `, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText,
+        languages: readFileSync("appearance/langs/en.json", "utf8"),
+        mobileCSS: styles("mobile"),
+        dark: readFileSync("appearance/themes/midnight/theme.css", "utf8"),
+        light: readFileSync("appearance/themes/daylight/theme.css", "utf8"),
+    }, styles("base"), {show: false, width: 1200});
+    assert.equal(result.trim(), "ok");
+});
+
 test("status and flag filters keep their counts visible across sidebar layouts", {
     skip: !canRunBrowser, timeout: 45000,
 }, async () => {

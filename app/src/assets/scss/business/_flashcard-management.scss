@@ -60,6 +60,8 @@
 }
 
 .card__manage-sidebar {
+  grid-template-columns: minmax(0, 1fr);
+
   .card__manage-decks,
   .card__manage-statuses,
   .card__manage-flags {
@@ -660,6 +662,10 @@
   border-block-start: 1px solid var(--b3-border-color);
 
   &:first-child {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    background-color: var(--b3-theme-surface);
     border-block-start: 0;
   }
 
@@ -716,31 +722,35 @@
 
   .card__manage-sidebar {
     --card-compact-sidebar: 1;
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.35fr) repeat(2, minmax(0, 1.1fr));
     gap: 4px;
     max-block-size: 32dvh;
 
-    > .card__manage-section-header {
-      grid-row: 1;
-      border: 0;
+    &:not([data-stack-sections]) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
 
-      > .card__manage-section {
-        justify-content: center;
-        padding-inline: 2px;
+      > .card__manage-section-header {
+        grid-row: 2;
+        border: 0;
 
-        > svg {
-          display: none;
+        &:first-child {
+          grid-row: 1;
+          grid-column: 1 / -1;
+        }
+
+        > .card__manage-section {
+          justify-content: center;
+          padding-inline: 2px;
+
+          > svg {
+            display: none;
+          }
         }
       }
-    }
 
-    > [data-section-panel] {
-      grid-row: 2;
-    }
-
-    > [data-section-panel],
-    > label {
-      grid-column: 1 / -1;
+      > [data-section-panel],
+      > label {
+        grid-column: 1 / -1;
+      }
     }
   }
 

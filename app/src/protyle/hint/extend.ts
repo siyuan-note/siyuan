@@ -933,6 +933,7 @@ export const hintRenderTemplate = (value: string, protyle: IProtyle, nodeElement
         if (docTreePlan?.id) {
             hideElements(["util"], protyle);
             confirmDialog({
+                titleIcon: "iconFileText",
                 title: window.siyuan.languages.template,
                 text: genTemplateDocTreePlanHTML(docTreePlan, window.siyuan.languages.newSubDoc),
                 confirm: () => {

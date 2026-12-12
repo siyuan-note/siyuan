@@ -60,6 +60,7 @@ export const updateCustomCalloutType = (blockElements: HTMLElement[], protyle: I
     const currentType = blockElements.every(item => item.dataset.subtype === blockElements[0].dataset.subtype) ?
         blockElements[0].dataset.subtype : "";
     openInputDialog({
+        titleIcon: "iconCallout",
         title: `${window.siyuan.languages.callout} - ${window.siyuan.languages.custom}`,
         value: currentType || "",
         label: window.siyuan.languages.type,

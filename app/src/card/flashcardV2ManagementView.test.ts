@@ -364,7 +364,7 @@ test("management reuses its dialog and groups batch commands in the menu", () =>
     assert.doesNotMatch(management, /<select data-type="batchAction"/);
     assert.match(management, /label: lang\.flashcardReviewState, icon: "iconPause", submenu:/);
     assert.match(management, /label: lang\.flashcardPreset, icon: "iconSettings", submenu:/);
-    assert.match(management, /if \(action === "reset"\) \{\s*confirmDialog\(\{\s*title: window\.siyuan\.languages\.reset,/);
+    assert.match(management, /if \(action === "reset"\) \{\s*confirmDialog\(\{\s*titleIcon: "iconRestore",\s*title: window\.siyuan\.languages\.reset,/);
 });
 
 test("batch reset waits for confirmation and only submits selected cards in the loaded list", () => {

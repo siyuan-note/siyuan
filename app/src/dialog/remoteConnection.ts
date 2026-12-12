@@ -18,6 +18,7 @@ export const openRemoteConnection = (initialOrigin = "") => {
     let initialized = false;
     let history: {origin: string, trustRemoteExtensions: boolean}[] = [];
     const dialog = new Dialog({
+        titleIcon: "iconGlobe",
         title: escapeHtml(languages.connectRemoteKernel),
         width: "600px",
         content: `<div class="b3-dialog__content" style="word-break:normal;overflow-wrap:anywhere">

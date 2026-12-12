@@ -91,6 +91,7 @@ const closeOnAccountChange = (dialog: AdaptiveDialog) => {
 
 const makeWalletDialog = (title: string, cleanup?: () => void) => {
     const dialog = new AdaptiveDialog({
+        titleIcon: "iconSparkles",
         title: escape(title),
         content: walletBody,
         width: "min(760px, calc(100vw - 24px))",

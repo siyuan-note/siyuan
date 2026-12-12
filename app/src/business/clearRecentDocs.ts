@@ -33,6 +33,7 @@ export const bindClearRecentDocs = (button: HTMLButtonElement, getSortBy: () => 
             update();
         };
         confirmDialog({
+            titleIcon: "iconClear",
             title: window.siyuan.languages.clearRecentDocs,
             text: window.siyuan.languages.confirmClearRecentDocs,
             confirm: async () => {

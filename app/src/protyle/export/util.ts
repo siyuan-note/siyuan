@@ -45,6 +45,7 @@ export const exportImage = (id: string, copyOnly = false) => {
         destroyCallback() {
             stopObservingLayout?.();
         },
+        titleIcon: "iconImage",
         title: copyOnly ? window.siyuan.languages.copyAsPNG : window.siyuan.languages.exportAsImage,
         content: `<div class="b3-dialog__content" style="${isMobile() ? "padding:8px;" : ""};background-color: var(--b3-theme-background)">
     <div style="${isMobile() ? "margin: 8px 0" : "padding: 48px;margin: 8px 0"}" class="export-img">

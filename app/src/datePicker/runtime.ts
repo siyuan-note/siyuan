@@ -5,6 +5,7 @@ interface IDateDialog {
 }
 interface IDateDialogOptions {
     title?: string;
+    titleIcon?: string;
     content: string;
     width?: string;
     transparent?: boolean;

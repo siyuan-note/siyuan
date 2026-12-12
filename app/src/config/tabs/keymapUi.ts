@@ -76,7 +76,8 @@ const bindKeymapToolbar = (root: HTMLElement) => {
     });
     root.querySelector("#keymapResetBtn")?.addEventListener("click", () => {
         confirmDialog({
-            title: "⚠️ " + window.siyuan.languages.reset,
+            titleIcon: "iconTriangleAlert",
+            title: window.siyuan.languages.reset,
             text: window.siyuan.languages.confirmReset,
             confirm: () => {
                 keymapSaveQueue = trackSettingSave(keymapSaveQueue.then(async () => {

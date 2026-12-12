@@ -26,6 +26,7 @@ export const openFlashcardV2Cleanup = (onChanged: () => void) => {
         }
     };
     const dialog = new Dialog({
+        titleIcon: "iconClear",
         title: lang.flashcardCleanup,
         width: "min(900px, 96vw)",
         height: "min(700px, 90vh)",
@@ -108,6 +109,7 @@ export const openFlashcardV2Cleanup = (onChanged: () => void) => {
     remove.addEventListener("click", () => {
         const selection = selected();
         confirmDialog({
+            titleIcon: "iconTrashcan",
             title: lang.deleteOpConfirm,
             text: `${lang.flashcardCleanupTip}<br>${escapeHtml(dialog.element.querySelector("[data-summary]").textContent)}`,
             confirm: async () => {

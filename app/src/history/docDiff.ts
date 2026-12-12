@@ -487,6 +487,7 @@ export const mountDocVersionDiff = (app: App, host: HTMLElement, embedded = fals
 
 export const showDocVersionDiff = (app: App, firstRef: IDocVersionRef, secondRef: IDocVersionRef) => {
     const dialog = new AdaptiveDialog({
+        titleIcon: "iconSplitLR",
         title: window.siyuan.languages.compare,
         content: '<div class="history__doc-compare"></div>',
         width: isMobile() ? "100vw" : "90vw",

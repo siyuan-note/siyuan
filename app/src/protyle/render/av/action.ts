@@ -404,6 +404,7 @@ const openReadonlyAVText = (protyle: IProtyle, blockElement: HTMLElement, cellEl
     const previewAttributes = source.kind === "rich" ?
         ' class="av__celltext--rich" data-protyle-lite-render="safe"' : ' class="av__cell-plain-preview"';
     const dialog = new AdaptiveDialog({
+        titleIcon: "iconEdit",
         title: window.siyuan.languages.text,
         width: "640px",
         height: "min(560px, 75dvh)",

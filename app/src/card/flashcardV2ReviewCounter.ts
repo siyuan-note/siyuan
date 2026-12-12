@@ -105,6 +105,7 @@ export const bindFlashcardV2ReviewCounter = (root: HTMLElement, mobile: boolean,
             }
             const lang = window.siyuan.languages;
             details = new AdaptiveDialog({
+                titleIcon: "iconChartColumnIncreasing",
                 title: lang.flashcardSessionProgress,
                 content: `<div class="b3-dialog__content card__v2-queue-details" data-flashcard-queue-details></div>
 <div class="b3-dialog__action"><button type="button" class="b3-button b3-button--text">${escapeHtml(lang.close)}</button></div>`,

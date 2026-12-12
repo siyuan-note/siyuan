@@ -70,6 +70,7 @@ export const importConfiguration = (file: File, prepareMaintenance = false) => {
         }
     };
     confirmDialog({
+        titleIcon: "iconDownload",
         title: window.siyuan.languages.importConf,
         text: window.siyuan.languages.importConfTip,
         confirmLabel: window.siyuan.languages.import,

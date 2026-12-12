@@ -223,7 +223,7 @@ export const runFlashcardSlashCommand = (protyle: IProtyle, block: HTMLElement, 
         prepare();
     } else {
         const label = FLASHCARD_SLASH_TYPES.find(type => type.mode === mode).label;
-        confirmDialog({title: window.siyuan.languages[label],
+        confirmDialog({titleIcon: "iconSplitLR", title: window.siyuan.languages[label],
             text: window.siyuan.languages.flashcardSplitParagraphTip, confirm: prepare,
             cancel: captureFlashcardSlashCancellation(protyle, block, range)});
     }

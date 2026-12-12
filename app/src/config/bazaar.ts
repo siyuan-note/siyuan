@@ -1708,7 +1708,8 @@ ${primaryAction ? '<div class="fn__hr"></div>' : ""}
             if (response.code !== 0) {
                 if (data && "reason" in data && data.reason === "package-exists" && data.packageName) {
                     confirmDialog({
-                        title: "⚠️ " + window.siyuan.languages.update,
+                        titleIcon: "iconTriangleAlert",
+                        title: window.siyuan.languages.update,
                         text: window.siyuan.languages.confirmOverwriteLocalBazaarPackage.replace("${name}", escapeHtml(data.packageName)),
                         confirm: () => {
                             bazaar._installLocalPackage(file, app, mount, true);
@@ -1737,10 +1738,11 @@ ${primaryAction ? '<div class="fn__hr"></div>' : ""}
             }
             if (data.packageType === "plugins" && !data.updated) {
                 if (window.siyuan.config.bazaar.petalDisabled) {
-                    confirmDialog({title: window.siyuan.languages.confirm, text: window.siyuan.languages.enablePluginTip2});
+                    confirmDialog({titleIcon: "iconPlugin", title: window.siyuan.languages.confirm, text: window.siyuan.languages.enablePluginTip2});
                 } else {
                     confirmDialog({
-                        title: "💡 " + window.siyuan.languages.enablePlugin,
+                        titleIcon: "iconPlugin",
+                        title: window.siyuan.languages.enablePlugin,
                         text: window.siyuan.languages.enablePluginTip,
                         confirm: () => {
                             bazaar._setPluginEnabled(app, {name: data.packageName, enabled: false}, true, () => {

@@ -277,6 +277,7 @@ export const openDocHistory = (options: {
     </div>
 </div>`;
     const dialog = new AdaptiveDialog({
+        titleIcon: "iconHistory",
         title: escapeHtml(options.pathString),
         content: contentHTML,
         mobileSheet: {initiallyExpanded: true},
@@ -676,7 +677,8 @@ export const openDocHistory = (options: {
                     const confirmTip = window.siyuan.languages.rollbackConfirm.replace("${name}", escapeHtml(item.title))
                         .replace("${time}", historyItemElement.querySelector(".b3-list-item__text").textContent.trim());
                     confirmDialog({
-                        title: "⚠️ " + window.siyuan.languages.rollback,
+                        titleIcon: "iconTriangleAlert",
+                        title: window.siyuan.languages.rollback,
                         text: confirmTip,
                         confirm: async () => {
                             const response = await fetchSyncPost("/api/history/rollbackDocHistory", {
@@ -718,6 +720,7 @@ export const openDocHistory = (options: {
             } else if (type === "jumpRepoPage") {
                 const totalPage = parseInt(target.getAttribute("data-totalpage") || "1");
                 openInputDialog({
+                    titleIcon: "iconJumpTo",
                     title: window.siyuan.languages.jumpToPage.replace("${x}", String(totalPage)),
                     value: String(pageNumElement.textContent),
                     type: "number",
@@ -742,6 +745,7 @@ export const openDocHistory = (options: {
             } else if (type === "jumpSnapshotPage") {
                 const totalPage = parseInt(target.getAttribute("data-totalpage") || "1");
                 openInputDialog({
+                    titleIcon: "iconJumpTo",
                     title: window.siyuan.languages.jumpToPage.replace("${x}", String(totalPage)),
                     value: String(target.textContent),
                     type: "number",

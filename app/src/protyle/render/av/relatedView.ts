@@ -454,6 +454,7 @@ ${this.host.readonly() ? "" : `<button type="button" class="b3-button b3-button-
         const sourceIsCurrent = () => navigation === this.sharedNavigation && this.host.viewID === viewID &&
             canEditAVHost(this.hostElement, this.protyle);
         confirmDialog({
+            titleIcon: "iconSettings",
             title: window.siyuan.languages.config,
             text: window.siyuan.languages._attrView.relatedDatabaseViewSharedTip,
             confirm: async () => {
@@ -611,7 +612,7 @@ ${this.host.readonly() ? "" : `<button type="button" class="b3-button b3-button-
         let preview: AVRelationItemPreview;
         let page = 1;
         let keyword = "";
-        const dialog = new AdaptiveDialog({title: window.siyuan.languages._attrView.relatedDatabaseViewAdd,
+        const dialog = new AdaptiveDialog({titleIcon: "iconDatabase", title: window.siyuan.languages._attrView.relatedDatabaseViewAdd,
             width: "520px",
             content: `<div class="b3-dialog__content av-related-view__picker">
     <input class="b3-text-field fn__block" type="search" placeholder="${window.siyuan.languages.searchPlaceholder}" aria-label="${window.siyuan.languages.search}">

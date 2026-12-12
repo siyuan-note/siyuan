@@ -26,6 +26,7 @@ export const getTaskStatusItems = (marker: string, setMarker: (marker: string) =
 
 export const openTaskStatusDialog = (marker: string, setMarker: (marker: string) => void) => {
     openInputDialog({
+        titleIcon: "iconTaskInProgress",
         title: window.siyuan.languages.customTaskStatus,
         value: marker || " ",
         maxLength: 1,

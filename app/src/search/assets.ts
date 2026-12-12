@@ -346,6 +346,7 @@ const filterTypesHTML = (types: IObject) => {
 export const assetFilterMenu = (assetsElement: Element) => {
     const localData = window.siyuan.storage[Constants.LOCAL_SEARCHASSET].types;
     const filterDialog = new AdaptiveDialog({
+        titleIcon: "iconSearch",
         title: window.siyuan.languages.type,
         content: `<div class="b3-dialog__content">${filterTypesHTML(localData)}</div>
 <div class="b3-dialog__action">

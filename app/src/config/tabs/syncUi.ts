@@ -482,6 +482,7 @@ const openSyncProviderConfigDialog = (root: Element) => {
     let rulesVersion = 0;
     let rulesTimer: ReturnType<typeof setTimeout>;
     const dialog = new AdaptiveDialog({
+        titleIcon: "iconCloud",
         title: `${L.syncConfig} - ${def.configKey === "s3" ? "S3" : def.configKey === "webdav" ? "WebDAV" : L.localFileSystem}`,
         width: isMobile() ? "92vw" : "680px",
         containerClassName: "config-sync-dialog",
@@ -575,7 +576,7 @@ const openSyncProviderConfigDialog = (root: Element) => {
             destroy();
         } else {
             confirming = true;
-            confirmDialog({title: L.confirm, text: L.discardUnsavedChanges, confirm: () => destroy(), cancel: () => { confirming = false; }});
+            confirmDialog({titleIcon: "iconTriangleAlert", title: L.confirm, text: L.discardUnsavedChanges, confirm: () => destroy(), cancel: () => { confirming = false; }});
         }
     };
     const refresh = () => {

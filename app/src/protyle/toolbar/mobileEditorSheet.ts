@@ -40,6 +40,7 @@ export const openMobileEditorSheet = (protyle: IProtyle, title: string, content:
     let reason: DialogCloseReason;
     let selectionAction: (range: Range) => void;
     const dialog = new AdaptiveDialog({
+        titleIcon: "iconEdit",
         title,
         content,
         mobileSheet: {beforeClose: closeReason => {

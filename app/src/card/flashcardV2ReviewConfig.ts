@@ -10,6 +10,7 @@ export const openFlashcardV2ReviewConfig = (name: string, defaultMode: IFlashcar
     const lang = window.siyuan.languages;
     let submitted: IFlashcardV2ReviewSessionOptions | undefined;
     const dialog = new Dialog({
+        titleIcon: "iconSettings",
         title: name,
         width: isMobile() ? "92vw" : "480px",
         destroyCallback: () => {

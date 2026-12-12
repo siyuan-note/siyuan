@@ -76,7 +76,7 @@ export const saveExport = (option: IExportOptions) => {
         };
         fetchPost("/api/block/getBlockInfo", {id: option.id}, (response) => {
             if (response.code === 0 && isEncryptedBox(response.data.box)) {
-                confirmDialog({title: "⚠️ " + window.siyuan.languages.export, text: window.siyuan.languages.encryptedExportRiskTip, confirm: startExport});
+                confirmDialog({titleIcon: "iconTriangleAlert", title: window.siyuan.languages.export, text: window.siyuan.languages.encryptedExportRiskTip, confirm: startExport});
                 return;
             }
             startExport();
@@ -90,6 +90,7 @@ export const saveExport = (option: IExportOptions) => {
     if (option.type === "pdf") {
         if (window.siyuan.config.appearance.mode === 1) {
             confirmDialog({
+                titleIcon: "iconTriangleAlert",
                 title: window.siyuan.languages.pdfTip,
                 text: window.siyuan.languages.pdfConfirm,
                 confirm: () => {
@@ -102,6 +103,7 @@ export const saveExport = (option: IExportOptions) => {
     } else if (option.type === "word") {
         const localData = window.siyuan.storage[Constants.LOCAL_EXPORTWORD];
         const wordDialog = new Dialog({
+            titleIcon: "iconDocx",
             title: "Word " + window.siyuan.languages.config,
             content: `<div class="b3-dialog__content">
     <label class="fn__flex b3-label">
@@ -1165,7 +1167,8 @@ const getExportPath = (
         }
         if (!confirmed && isEncryptedBox(response.data.box)) {
             confirmDialog({
-                title: "⚠️ " + window.siyuan.languages.export,
+                titleIcon: "iconTriangleAlert",
+                title: window.siyuan.languages.export,
                 text: window.siyuan.languages.encryptedExportRiskTip,
                 confirm: () => {
                     getExportPath(option, removeAssets, mergeSubdocs, mergeDocHeadingMode, mergeContentHeadingMode, true);

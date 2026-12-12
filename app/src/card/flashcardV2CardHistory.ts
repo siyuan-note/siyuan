@@ -8,6 +8,7 @@ export const openFlashcardV2CardHistory = (cardID: string) => {
     let offset = 0;
     let hasNext = false;
     const dialog = new Dialog({
+        titleIcon: "iconHistory",
         title: window.siyuan.languages.flashcardReviewHistory,
         width: isMobile() ? "92vw" : "640px",
         height: "70vh",

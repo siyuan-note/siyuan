@@ -70,6 +70,7 @@ export class Setting {
         }
         const windowRoot = isSettingsWindow() && window.siyuan.dialogs.length === 0;
         const dialog = new AdaptiveDialog({
+            titleIcon: "iconSettings",
             title: name,
             content: `<div class="b3-dialog__content">
 </div>

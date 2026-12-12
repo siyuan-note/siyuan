@@ -75,6 +75,7 @@ export const openFlashcardImageExplanationSearch = (sourceBlockID: string | unde
     let inputTimer: number;
     let revision = 0;
     const dialog = new Dialog({
+        titleIcon: "iconInfo",
         title: lang.flashcardImageSearchExplanation,
         width: "min(88vw, 680px)",
         containerClassName: "card__v2-image-search-dialog",

@@ -828,6 +828,7 @@ const openProviderDetail = (root: HTMLElement, providerId?: string, preset?: IPr
     const closeDetail = () => {
         if (JSON.stringify(draft) !== initialJSON || headersInput.value !== initialHeadersText) {
             confirmDialog({
+                titleIcon: "iconTriangleAlert",
                 title: window.siyuan.languages.confirm,
                 text: window.siyuan.languages.discardUnsavedChanges,
                 confirm: leaveDetail,

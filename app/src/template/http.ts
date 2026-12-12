@@ -256,6 +256,7 @@ export const processTemplateHTTPEvent = (cmd: string, data: HTTPEvent) => {
         ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[character]);
     const {confirmDialog}: typeof import("../dialog/confirmDialog") = require("../dialog/confirmDialog");
     execution.dialog = confirmDialog({
+        titleIcon: "iconTriangleAlert",
         title: lang.templateHTTPConfirm,
         text: `${escape(lang.templateHTTPTemplateWarning)}<br>${escape(data.sourceLabel || "")}<br><br><code>${escape(data.method || "GET")} ${escape(data.url || "")}</code>` +
         (data.headerNames?.length ? `<br><code>${escape(data.headerNames.join(", "))}</code>` : ""),

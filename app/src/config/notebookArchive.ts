@@ -17,6 +17,7 @@ export const openNotebookArchiveDialog = async (refresh: () => void) => {
     const lang = window.siyuan.languages;
     const dialog = new AdaptiveDialog({
         mobileSheet: {beforeClose: () => !busy},
+        titleIcon: "iconLock",
         title: lang.archiveEncryptedNotebooks,
         width: isMobile() ? "92vw" : "560px",
         content: `<div class="b3-dialog__content">
@@ -107,6 +108,7 @@ export const openNotebookArchiveImportDialog = (refresh: () => void) => {
     const lang = window.siyuan.languages;
     const dialog = new AdaptiveDialog({
         mobileSheet: {beforeClose: (): boolean => !button.disabled},
+        titleIcon: "iconRestore",
         title: lang.restoreEncryptedNotebooks,
         width: isMobile() ? "92vw" : "560px",
         content: `<div class="b3-dialog__content">

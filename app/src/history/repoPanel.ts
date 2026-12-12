@@ -346,6 +346,7 @@ export const initRepoPanel = (root: HTMLElement, render: (pane: Element, page: n
             }
             const local = source === "local";
             confirmDialog({
+                titleIcon: "iconClear",
                 title: local ? lang.dataRepoPurge : lang.cloudStoragePurge,
                 text: local ? lang.dataRepoPurgeConfirm : lang.cloudStoragePurgeConfirm,
                 confirm: async () => {

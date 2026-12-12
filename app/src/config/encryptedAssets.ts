@@ -24,6 +24,7 @@ export const openEncryptedAssetsCleanup = (notebook: string) => {
     let disposed = false;
     let items: AssetUnusedItem[] = [];
     const dialog = new AdaptiveDialog({
+        titleIcon: "iconClear",
         title: `${escapeHtml(getNotebookName(notebook))} - ${lang.cleanUnusedAssets}`,
         width: "720px",
         height: "72vh",

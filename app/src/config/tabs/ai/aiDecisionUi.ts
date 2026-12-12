@@ -193,7 +193,7 @@ const openDecisionProfile = (root: HTMLElement, provider: DecisionProvider) => {
     const close = () => {
         if (saving || closed || !canEdit()) { return; }
         if (JSON.stringify(draft) !== initial) {
-            confirmDialog({title: window.siyuan.languages.confirm, text: window.siyuan.languages.discardUnsavedChanges, confirm: leave});
+            confirmDialog({titleIcon: "iconTriangleAlert", title: window.siyuan.languages.confirm, text: window.siyuan.languages.discardUnsavedChanges, confirm: leave});
         } else { leave(); }
     };
     const back = view.querySelector<HTMLElement>("[data-action='back']");

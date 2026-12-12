@@ -1,3 +1,4 @@
+import {renderDialogTitle} from "../dialog";
 import {AdaptiveDialog} from "../dialog/adaptiveDialog";
 import {confirmDialog} from "../dialog/confirmDialog";
 import {openInputDialog} from "../dialog/inputDialog";
@@ -57,6 +58,7 @@ export const addCloudName = (cloudListElement: Element, cb?: (ready: boolean) =>
     const dialog = openInputDialog({
         awaitConfirm: true,
         showConfirmSpinner: true,
+        titleIcon: "iconFolder",
         title: window.siyuan.languages.cloudSyncDir,
         value: "main",
         description: window.siyuan.languages.reposTip,
@@ -303,6 +305,7 @@ const chooseSyncDirection = (state: import("../types/api").SyncSourceState, refr
     };
     let previewReady = true;
     const manualDialog = new AdaptiveDialog({
+        titleIcon: "iconCloud",
         title: window.siyuan.languages.chooseSyncDirection,
         content: `<div class="b3-dialog__content">
     <div class="b3-label${hasPreview() ? "" : " fn__none"}" data-type="sync-source-preview">${renderPreview()}</div>
@@ -420,11 +423,12 @@ const setSync = (key?: string, dialog?: AdaptiveDialog) => {
     <button class="b3-button" disabled>${window.siyuan.languages.openSyncTip1}</button>
 </div>`;
         if (dialog) {
-            dialog.element.querySelector(".b3-dialog__header").innerHTML = "🗂️ " + window.siyuan.languages.cloudSyncDir;
+            dialog.element.querySelector(".b3-dialog__header").innerHTML = renderDialogTitle(window.siyuan.languages.cloudSyncDir, "iconFolder");
             dialog.element.querySelector(".b3-dialog__body").innerHTML = listHTML;
         } else {
             dialog = new AdaptiveDialog({
-                title: "🗂️ " + window.siyuan.languages.cloudSyncDir,
+                titleIcon: "iconFolder",
+                title: window.siyuan.languages.cloudSyncDir,
                 content: listHTML,
                 width: isMobile() ? "92vw" : "520px",
             });
@@ -448,7 +452,8 @@ const setSync = (key?: string, dialog?: AdaptiveDialog) => {
                 if (!success) return;
                 dialog.destroy();
                 confirmDialog({
-                    title: "🔄 " + window.siyuan.languages.syncConfGuide4,
+                    titleIcon: "iconCloud",
+                    title: window.siyuan.languages.syncConfGuide4,
                     text: window.siyuan.languages.syncConfGuide5,
                     confirm: () => {
                         syncNow();
@@ -461,7 +466,8 @@ const setSync = (key?: string, dialog?: AdaptiveDialog) => {
             dialog.destroy();
         }
         confirmDialog({
-            title: "🔄 " + window.siyuan.languages.syncConfGuide4,
+            titleIcon: "iconCloud",
+            title: window.siyuan.languages.syncConfGuide4,
             text: window.siyuan.languages.syncConfGuide5,
             confirm: () => {
                 syncNow();
@@ -472,7 +478,8 @@ const setSync = (key?: string, dialog?: AdaptiveDialog) => {
 
 export const setKey = (isSync: boolean, cb?: () => void) => {
     const dialog = new AdaptiveDialog({
-        title: "🔑 " + window.siyuan.languages.syncConfGuide1,
+        titleIcon: "iconKey",
+        title: window.siyuan.languages.syncConfGuide1,
         content: `<div class="b3-dialog__content ft__center">
     <img style="width: 260px" src="/stage/images/sync-guide.svg"/>
     <div class="fn__hr--b"></div>
@@ -520,7 +527,8 @@ export const setKey = (isSync: boolean, cb?: () => void) => {
             return;
         }
         confirmDialog({
-            title: "🔑 " + window.siyuan.languages.genKeyByPW,
+            titleIcon: "iconKey",
+            title: window.siyuan.languages.genKeyByPW,
             text: window.siyuan.languages.initRepoKeyTip,
             confirm: () => {
                 if (isMobile()) {

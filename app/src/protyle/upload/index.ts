@@ -415,6 +415,7 @@ const uploadPreparedLocalFiles = (input: Extract<IAssetUploadInput, { kind: "loc
         return;
     }
     confirmDialog({
+        titleIcon: "iconUpload",
         title: window.siyuan.languages.upload,
         text: msg,
         confirm: upload,
@@ -598,6 +599,7 @@ const uploadPreparedFiles = (input: Extract<IAssetUploadInput, { kind: "files" }
         return;
     }
     confirmDialog({
+        titleIcon: "iconUpload",
         title: window.siyuan.languages.upload,
         text: msg,
         confirm: upload,

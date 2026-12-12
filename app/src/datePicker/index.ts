@@ -79,7 +79,7 @@ export const openInternalDatePicker = (options: Omit<IDatePickerOptions, "ownerP
     owner?.sessions.add(ownerDestroyed);
     try {
         const anchored = !options.title && !doc.getElementById("sidebar");
-        const dialog = resources.dialog = runtime.createDialog({title: options.title ? " " : "", content: "", width: "380px",
+        const dialog = resources.dialog = runtime.createDialog({titleIcon: "iconCalendar", title: options.title ? " " : "", content: "", width: "380px",
             transparent: anchored, disableAnimation: anchored,
             beforeClose: () => { closing = true; cancel("dismiss"); return true; },
             destroyCallback: () => cancel("dismiss"),
@@ -91,7 +91,8 @@ export const openInternalDatePicker = (options: Omit<IDatePickerOptions, "ownerP
             resources.releaseMenu = registerMenuOverlay(options.ownerElement, dialog.element, ownerDestroyed);
         } else if (options.ownerElement.closest('[data-menu="true"]')) { dialog.element.dataset.menu = "true"; }
         if (options.title) {
-            dialog.element.querySelector<HTMLElement>(".b3-dialog__header").textContent = options.title;
+            const header = dialog.element.querySelector<HTMLElement>(".b3-dialog__header");
+            (header.querySelector(".b3-dialog__title-text") || header).textContent = options.title;
         } else {
             dialog.element.querySelector<HTMLElement>('[role="dialog"]').setAttribute("aria-label",
                 options.type === "time" ? lang.datePickerTime : lang.date);

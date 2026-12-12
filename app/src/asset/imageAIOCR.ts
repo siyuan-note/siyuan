@@ -65,6 +65,7 @@ export const selectImageAIOCRModel = async (path: string) => {
     const scope = getBuiltinAISelectionScope();
     const lang = window.siyuan.languages;
     const dialog = new AdaptiveDialog({
+        titleIcon: "iconOCR",
         title: escape(lang.ocrAIModel),
         content: `<div class="b3-dialog__content config-ai-wallet__list">
 <button class="b3-button b3-button--outline b3-button--touch" type="button" data-ocr-ordinary>${escape(lang.defaultModel)}</button>

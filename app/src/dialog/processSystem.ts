@@ -248,6 +248,7 @@ export const exitSiYuan = async (setCurrentWorkspace = true) => {
     await requestSystemExit({force: false, setCurrentWorkspace}, (response) => {
         if (response.code === 1) { // 同步执行失败
             confirmDialog({
+                titleIcon: "iconCloud",
                 title: window.siyuan.languages.sync,
                 text: escapeHtml(window.siyuan.languages._kernel[96]),
                 confirm: () => {
@@ -286,6 +287,7 @@ export const exitSiYuan = async (setCurrentWorkspace = true) => {
                     message + paragraphBreak + announcement;
             }
             confirmDialog({
+                titleIcon: "iconDownload",
                 title: window.siyuan.languages.updateVersion,
                 text: message,
                 confirm: () => {
@@ -315,6 +317,7 @@ export const transactionError = (msg?: string) => {
     const canExportLog = getHostCapabilities().importExport;
     const dialog = new Dialog({
         disableClose: true,
+        titleIcon: "iconTriangleAlert",
         title: `${window.siyuan.languages.stateExcepted} v${Constants.SIYUAN_VERSION}`,
         content: `<div class="b3-dialog__content" style="max-height: calc(100vh - 182px)" id="transactionError">
     ${window.siyuan.languages.rebuildIndexTip}
@@ -420,7 +423,8 @@ export const bootSync = () => {
         if (response.code === 1) {
             const dialog = new Dialog({
                 width: isMobile() ? "92vw" : "50vw",
-                title: "🌩️ " + window.siyuan.languages.bootSyncFailed,
+                titleIcon: "iconCloudError",
+                title: window.siyuan.languages.bootSyncFailed,
                 content: `<div class="b3-dialog__content">${sanitizeKernelHTML(response.msg)}</div>
 <div class="b3-dialog__action">
     <button class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div>

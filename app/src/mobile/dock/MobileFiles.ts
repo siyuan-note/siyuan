@@ -204,6 +204,7 @@ export class MobileFiles extends Model {
                     if (!target.getAttribute("disabled")) {
                         target.setAttribute("disabled", "disabled");
                         confirmDialog({
+                            titleIcon: "iconDatabaseBackup",
                             title: window.siyuan.languages.rebuildDataIndex,
                             text: window.siyuan.languages.rebuildDataIndexTip,
                             confirm: () => {

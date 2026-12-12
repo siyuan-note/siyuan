@@ -11,6 +11,7 @@ export const transferBlockRef = (id: string) => {
         icon: "iconScrollHoriz",
         click() {
             const renameDialog = openInputDialog({
+                titleIcon: "iconRef",
                 title: window.siyuan.languages.transferBlockRef,
                 value: "",
                 placeholder: window.siyuan.languages.targetBlockID,

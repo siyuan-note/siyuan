@@ -87,6 +87,7 @@ export const openWechatNotify = (nodeElement: Element) => {
     const dialog = new AdaptiveDialog({
         width: isMobile() ? "92vw" : "min(300px, 92vw)",
         containerClassName: isMobile() ? undefined : "date-picker-reminder-dialog",
+        titleIcon: "iconBell",
         title: window.siyuan.languages.wechatReminder,
         content: `<div class="b3-dialog__content custom-attr">
     <div class="date-picker__reminder">
@@ -183,6 +184,7 @@ export const openFileWechatNotify = (id: string, notebookId: string) => {
         const dialog = new AdaptiveDialog({
             width: isMobile() ? "92vw" : "min(300px, 92vw)",
             containerClassName: isMobile() ? undefined : "date-picker-reminder-dialog",
+            titleIcon: "iconBell",
             title: window.siyuan.languages.wechatReminder,
             content: `<div class="b3-dialog__content custom-attr">
     <div class="date-picker__reminder">
@@ -495,6 +497,7 @@ export const openFileAttr = (attrs: Record<string, string>, focusName = "bookmar
                 break;
             } else if (type === "addCustom") {
                 const addDialog = openInputDialog({
+                    titleIcon: "iconAttr",
                     title: window.siyuan.languages.attrName,
                     value: "",
                     onConfirm: (inputValue, addDialog) => {
@@ -719,6 +722,7 @@ export const exportMd = (id: string) => {
                 const name = replaceFileName(info.name).substring(0, maxNameLen);
                 let directoriesReady = false;
                 const dialog = openInputDialog({
+                    titleIcon: "iconFile",
                     title: window.siyuan.languages.fileName,
                     value: name,
                     awaitConfirm: true,
@@ -758,6 +762,7 @@ ${databaseOptions}`,
                             }
                             if (response.code === 1) {
                                 confirmDialog({
+                                    titleIcon: "iconOpen",
                                     title: window.siyuan.languages.export,
                                     text: window.siyuan.languages.exportTplTip,
                                     confirm: async () => {
@@ -777,6 +782,7 @@ ${databaseOptions}`,
                             if (response.code === 1) {
                                 // 重名
                                 confirmDialog({
+                                    titleIcon: "iconOpen",
                                     title: window.siyuan.languages.export,
                                     text: window.siyuan.languages.exportTplTip,
                                     confirm: () => {

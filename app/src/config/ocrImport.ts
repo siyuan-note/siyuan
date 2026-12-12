@@ -46,6 +46,7 @@ export const openOCRImportModelsDialog = (options: {
     let busy = false;
     let closed = false;
     const dialog = new AdaptiveDialog({
+        titleIcon: "iconOCR",
         title: languages.ocrImportModelsTitle,
         width: isMobile() ? "92vw" : "520px",
         destroyCallback: () => {

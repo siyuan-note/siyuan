@@ -490,6 +490,7 @@ export const openCalcMenu = async (protyle: IProtyle, calcElement: HTMLElement, 
         click() {
             menu.close();
             const dialog = new AdaptiveDialog({
+                titleIcon: "iconMath",
                 title: window.siyuan.languages.calcOperatorTemplate,
                 content: `<div class="b3-dialog__content">
     <textarea spellcheck="false" class="fn__block b3-text-field" placeholder="${escapeAttr(window.siyuan.languages.rollupTemplateTip)}" rows="8" style="resize: vertical;font-family: var(--b3-font-family-code);">${escapeHtml(currentTemplate)}</textarea>

@@ -59,6 +59,7 @@ export const openFlashcardImageReplacement = (blockID: string, onImage: (asset: 
     const controller = new AbortController();
     let pending = false;
     const dialog = new Dialog({
+        titleIcon: "iconImage",
         title: lang.flashcardReplaceImage,
         width: "min(92vw, 420px)",
         content: `<div class="b3-dialog__content">

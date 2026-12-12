@@ -24,7 +24,7 @@ test("Markdown controls replace platform outlines with theme focus and use the c
         assert.equal(values(selector).get("outline"), "1px solid " + focusColor);
     }
     const select = values(".b3-select:where(:not(.b3-select--noborder)):focus");
-    const field = values(".b3-text-field:not(.b3-text-field--text):focus");
+    const field = values(".b3-text-field:not(.b3-text-field--text):focus-within");
     assert.equal(select.get("outline"), "1px solid " + focusColor);
     assert.equal(select.get("outline-offset"), "-1px");
     assert.equal(field.get("outline-color"), focusColor);

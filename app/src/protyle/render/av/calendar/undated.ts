@@ -27,7 +27,7 @@ const toUndatedRow = (source: AVTableRow, dateKeyID: string): IAVRow | undefined
 };
 
 export const getCalendarUndatedHTML = (state: ICalendarState) => `<div class="b3-menu av__calendar-undated-panel${state.undatedOpen ? "" : " fn__none"}" data-calendar-undated-panel role="dialog" aria-label="${escapeAttr(window.siyuan.languages.calendarUndated)}">
-    <div class="av__calendar-undated-head"><span class="b3-menu__label">${escapeHtml(window.siyuan.languages.calendarUndated)}</span><span class="counter ${isMobile() ? "counter--compact" : "counter--bg"} fn__none" data-calendar-undated-count></span></div>
+    <div class="av__calendar-undated-head"><svg class="b3-menu__icon" aria-hidden="true"><use xlink:href="#iconInbox"></use></svg><span class="b3-menu__label">${escapeHtml(window.siyuan.languages.calendarUndated)}</span><span class="counter ${isMobile() ? "counter--compact" : "counter--bg"} fn__none" data-calendar-undated-count></span></div>
     <div class="av__calendar-undated-search"><input type="search" class="b3-text-field" data-calendar-undated-search aria-label="${escapeAttr(window.siyuan.languages.search)}" placeholder="${escapeAttr(window.siyuan.languages.searchPlaceholder)}" value="${escapeAttr(state.undatedSearch)}"></div>
     <div class="av__calendar-undated-hint ft__on-surface">${escapeHtml(window.siyuan.languages.calendarUndatedHint)}</div>
     <div class="b3-menu__items av__calendar-undated-list" data-calendar-undated-list></div>

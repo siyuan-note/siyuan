@@ -19,6 +19,7 @@ export const confirmMobileWorkspaceSwitch = (path: string) => {
     const {languages} = window.siyuan;
     const name = escapeHtmlTextAndAttr(pathPosix().basename(path));
     confirmDialog({
+        titleIcon: "iconWorkspace",
         title: languages.mobileWorkspaceSwitchTitle.replace("${x}", () => name),
         text: languages.mobileWorkspaceSwitchTip,
         confirmLabel: languages.mobileWorkspaceSwitch,
@@ -74,6 +75,7 @@ export const mountMobileWorkspaceManager = (root: HTMLElement) => {
                         selectHTML += `<option value="${escapeHtmlTextAndAttr(item)}"${index === 0 ? " selected" : ""}>${escapeHtmlTextAndAttr(pathPosix().basename(item))}</option>`;
                     });
                     const openWorkspaceDialog = new AdaptiveDialog({
+                        titleIcon: "iconOpen",
                         title: window.siyuan.languages.openBy,
                         content: `<div class="b3-dialog__content">
     <select class="b3-text-field fn__block">${selectHTML}</select>
@@ -104,6 +106,7 @@ export const mountMobileWorkspaceManager = (root: HTMLElement) => {
             } else if (type === "create-workspace") {
                 const createWorkspaceDialog = openInputDialog({
                     awaitConfirm: true,
+                    titleIcon: "iconWorkspace",
                     title: window.siyuan.languages.new,
                     value: "",
                     onConfirm: async (value) => {
@@ -167,6 +170,7 @@ export const openMobileWorkspaceManager = (onClose?: () => void) => {
         return;
     }
     const dialog = new AdaptiveDialog({
+        titleIcon: "iconWorkspace",
         title: window.siyuan.languages.workspaceList,
         content: `<div class="b3-dialog__content">${renderMobileWorkspaceManager()}</div>`,
         width: "92vw",

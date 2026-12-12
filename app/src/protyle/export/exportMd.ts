@@ -52,6 +52,7 @@ export const openExportOptionsDialog = (onConfirm: (options: IExportMdOptionsPay
         <input id="${rightId}" class="b3-text-field fn__flex-center fn__size96" value="${conf[rightId] ?? ""}">`;
 
     const dialog = new AdaptiveDialog({
+        titleIcon: "iconMarkdown",
         title: window.siyuan.languages.export + " Markdown",
         content: `<div class="b3-dialog__content export-md__content">
     <!-- 常用 -->
@@ -179,7 +180,7 @@ export const exportMarkdownZip = async(options: IExportMdOptions) => {
             }
         };
         if (encrypted) {
-            confirmDialog({title: "⚠️ " + window.siyuan.languages.export, text: window.siyuan.languages.encryptedExportRiskTip, confirm: exportMarkdown});
+            confirmDialog({titleIcon: "iconTriangleAlert", title: window.siyuan.languages.export, text: window.siyuan.languages.encryptedExportRiskTip, confirm: exportMarkdown});
             return;
         }
         exportMarkdown();

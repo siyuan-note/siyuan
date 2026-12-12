@@ -55,6 +55,7 @@ export const openMemoryManager = () => {
         });
     };
     const dialog = new AdaptiveDialog({
+        titleIcon: "iconBrain",
         title: `<span class="fn__flex"><span class="fn__flex-1">${escapeHtml(lang.aiMemorySummary)}</span><button type="button" class="block__icon block__icon--show" data-memory-more aria-label="${escapeHtml(lang.more)}" aria-haspopup="menu"><svg><use xlink:href="#iconMore"></use></svg></button></span>`,
         width: isMobile() ? "94vw" : "860px",
         content: `<div class="b3-dialog__content memory-manager">
@@ -69,7 +70,7 @@ export const openMemoryManager = () => {
         beforeClose: () => {
             if (submitting || clearing) { return false; }
             if (!taskDirty) { return true; }
-            confirmDialog({title: lang.aiMemory, text: lang.discardUnsavedChanges, confirm: () => { taskDirty = false; dialog.destroy(); }});
+            confirmDialog({titleIcon: "iconTriangleAlert", title: lang.aiMemory, text: lang.discardUnsavedChanges, confirm: () => { taskDirty = false; dialog.destroy(); }});
             return false;
         },
         destroyCallback: () => {

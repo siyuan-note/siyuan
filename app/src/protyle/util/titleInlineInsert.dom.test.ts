@@ -12,6 +12,7 @@ const compile = (source: string) => transpileModule(source.replace(/^import [\s\
 
 const browserCases = async (source: string) => {
     const check: typeof assert = require("node:assert/strict");
+    Object.assign(window, {siyuan: {config: {editor: {uploadImgMaxWidthPercent: 0}}}});
     const root = document.createElement("div");
     root.className = "protyle-wysiwyg";
     document.body.append(root);
@@ -133,12 +134,12 @@ test("real Lute titles keep uploaded images, emoji and rich text inside their ed
         node.declarationList.declarations.some(declaration => declaration.name.getText(uploadAst) === "genUploadedLabel"));
     assert.ok(upload);
     const assetAst = createSourceFile("renderAssets.ts", readFileSync("src/asset/renderAssets.ts", "utf8"), ScriptTarget.Latest, true);
-    const asset = assetAst.statements.find(node => isVariableStatement(node) &&
-        node.declarationList.declarations.some(declaration => declaration.name.getText(assetAst) === "genAssetHTML"));
-    assert.ok(asset);
+    const asset = assetAst.statements.filter(node => isVariableStatement(node) &&
+        node.declarationList.declarations.some(declaration => ["getUploadImgMaxWidth", "genAssetHTML"].includes(declaration.name.getText(assetAst))));
+    assert.equal(asset.length, 2);
     const source = ["src/util/escape.ts", "src/protyle/util/hasClosest.ts", "src/protyle/wysiwyg/getBlock.ts"]
         .map(file => compile(readFileSync(file, "utf8"))).join("\n") + compile(insert.getText(ast)) +
-        compile(asset.getText(assetAst)) + compile(upload.getText(uploadAst));
+        compile(asset.map(statement => statement.getText(assetAst)).join("\n")) + compile(upload.getText(uploadAst));
     const directory = mkdtempSync(path.join(tmpdir(), "siyuan-title-inline-"));
     const script = path.join(directory, "main.cjs");
     writeFileSync(script, `const {app, BrowserWindow} = require("electron");

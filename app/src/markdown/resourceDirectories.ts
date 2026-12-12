@@ -24,8 +24,12 @@ export const showMarkdownResourceDirectories = (element: HTMLDialogElement, dire
     form.className = "b3-dialog__container markdown-appearance-dialog__container";
     const heading = document.createElement("strong");
     heading.id = "markdownResourcesTitle";
-    heading.className = "b3-dialog__header";
-    heading.textContent = text("markdownResources");
+    heading.className = "b3-dialog__header b3-dialog__title";
+    heading.innerHTML = '<svg class="b3-dialog__icon" aria-hidden="true"><use href="#iconFolder"></use></svg>';
+    const titleText = document.createElement("span");
+    titleText.className = "b3-dialog__title-text";
+    titleText.textContent = text("markdownResources");
+    heading.append(titleText);
     const content = document.createElement("div");
     content.className = "b3-dialog__content markdown-resource-directories";
     const description = document.createElement("p");

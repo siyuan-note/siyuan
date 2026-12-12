@@ -24,8 +24,12 @@ export const createMarkdownAppearanceForm = (element: HTMLDialogElement, group: 
     const content = document.createElement("div");
     content.className = "b3-dialog__content markdown-appearance-form";
     const title = document.createElement("strong");
-    title.id = "markdownAppearanceTitle"; title.className = "b3-dialog__header";
-    title.textContent = text({theme: "markdownAppearanceSettings", fontSize: "markdownFontSizeSettings", fonts: "markdownFontSettings"}[group]);
+    title.id = "markdownAppearanceTitle"; title.className = "b3-dialog__header b3-dialog__title";
+    title.innerHTML = `<svg class="b3-dialog__icon" aria-hidden="true"><use href="#${group === "theme" ? "iconTheme" : "iconFont"}"></use></svg>`;
+    const titleText = document.createElement("span");
+    titleText.className = "b3-dialog__title-text";
+    titleText.textContent = text({theme: "markdownAppearanceSettings", fontSize: "markdownFontSizeSettings", fonts: "markdownFontSettings"}[group]);
+    title.append(titleText);
     form.append(title, content);
     const field = (label: string, input: HTMLElement) => {
         const wrapper = document.createElement("label");

@@ -126,6 +126,7 @@ const openSnippetDialog = (oldSnippets: ISnippet[], revision: string, draft = ol
             return new Promise<boolean>(resolve => {
                 let discardConfirmed = false;
                 confirmDialog({
+                    titleIcon: "iconSave",
                     title: window.siyuan.languages.save,
                     text: window.siyuan.languages.snippetsTip,
                     confirm: () => {
@@ -392,6 +393,7 @@ const setSnippet = (dialog: AdaptiveDialog, oldSnippets: ISnippet[], removeIds: 
     } else {
         if (confirm) {
             confirmDialog({
+                titleIcon: "iconSave",
                 title: window.siyuan.languages.save,
                 text: window.siyuan.languages.snippetsTip,
                 confirm: () => {

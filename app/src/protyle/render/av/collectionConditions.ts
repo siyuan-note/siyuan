@@ -121,7 +121,7 @@ export const mountCollectionConditions = (host: HTMLElement, source: AVAutomatio
                         renderChips();
                     } else if ((event.target as Element).closest("[data-custom-callout]")) {
                         menu.close();
-                        openInputDialog({title: lang.callout, label: lang.type, value: "", maxLength: 256,
+                        openInputDialog({titleIcon: "iconCallout", title: lang.callout, label: lang.type, value: "", maxLength: 256,
                             onConfirm: (value, dialog) => {
                                 const type = value.trim();
                                 if (!type || /[\r\n\t]/.test(type)) { return; }

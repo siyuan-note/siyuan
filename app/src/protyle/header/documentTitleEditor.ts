@@ -408,6 +408,7 @@ export class DocumentTitleEditor {
             return;
         }
         const dialog = new AdaptiveDialog({
+            titleIcon: "iconTriangleAlert",
             title: window.siyuan.languages.rename,
             content: `<div class="b3-dialog__content">${escapeHtml(window.siyuan.languages.documentTitleConflict)}
 <div class="fn__hr"></div><div class="ft__secondary">${escapeHtml(window.siyuan.languages.documentTitleLatest)}</div>
@@ -524,6 +525,13 @@ export class DocumentTitleEditor {
 
     private keydown(event: KeyboardEvent) {
         if (event.isComposing || this.composing || this.owner.disabled) {
+            return;
+        }
+        if (event.key === "Tab" && !event.ctrlKey && !event.metaKey && !event.altKey &&
+            this.owner.element.classList.contains("document-title-dialog") && this.fragment.wysiwyg.contains(event.target as Node) &&
+            this.fragment.hintElement.classList.contains("fn__none")) {
+            // 重命名时保留浏览器的焦点顺序，避免正文编辑器将 Tab 处理为缩进。
+            event.stopPropagation();
             return;
         }
         if (copyDocumentTitleTarget(event, this.owner.block.rootID)) {

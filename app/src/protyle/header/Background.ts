@@ -699,6 +699,7 @@ export class Background {
 
     private openLinkDialog(protyle: IProtyle) {
         const dialog = openInputDialog({
+            titleIcon: "iconLink",
             title: window.siyuan.languages.link,
             value: this.imgElement.src.startsWith("data:") ? "" : this.imgElement.getAttribute("src"),
             onConfirm: (value, dialog) => {

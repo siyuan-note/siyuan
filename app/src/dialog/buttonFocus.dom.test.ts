@@ -91,6 +91,41 @@ test("delete confirmation follows the input used to open and navigate the dialog
     assert.match(result, /Confirm focus passed/);
 });
 
+test("dialog titles keep a single decorative icon and wrap long text on a narrow screen", {
+    timeout: 45000, skip: !canRunBrowser,
+}, async () => {
+    const sources = browserSources({dialog: "src/dialog/index.ts"});
+    sources.icons = readFileSync("appearance/icons/litheness/icon.js", "utf8");
+    const result = await runBrowserCase(async ({dialog, icons}, css) => {
+        document.head.innerHTML = "<style>" + css + "</style>";
+        new Function(icons)();
+        const api = {} as typeof import("./index");
+        new Function("exports", "require", dialog)(api, () => ({}));
+        const header = document.createElement("div");
+        header.className = "b3-dialog__header";
+        header.style.fontSize = "24px";
+        document.body.append(header);
+        const title = "LongNotebookTitle".repeat(5);
+        for (const [icon, color] of [["iconTrashcan", "--b3-theme-error"], ["iconTriangleAlert", "--b3-theme-secondary"],
+            ["iconBell", ""], ["iconPrinter", ""]]) {
+            header.innerHTML = api.renderDialogTitle(title, icon);
+            const svg = header.querySelector("svg");
+            const reference = document.createElement("span");
+            reference.style.color = color ? "var(" + color + ")" : "inherit";
+            header.append(reference);
+            if (header.textContent !== title || header.scrollWidth > header.clientWidth || svg.getBoundingClientRect().width !== 18 ||
+                !svg.getBBox().width || svg.getAttribute("aria-hidden") !== "true" || getComputedStyle(svg).color !== getComputedStyle(reference).color) {
+                throw Error("Incorrect title for " + icon);
+            }
+        }
+        for (const custom of ["", "🔒 Locked", "<svg></svg> Custom", '<img src="icon.png"> Custom']) {
+            if (api.renderDialogTitle(custom, "iconHelp") !== custom) throw Error("Unexpected extra title icon");
+        }
+        return "Titles passed";
+    }, sources, themeCSS("daylight", "mobile"), {width: 320, height: 600, show: false});
+    assert.match(result, /Titles passed/);
+});
+
 for (const scheme of ["light", "dark"]) {
     test("startup and Electron window buttons distinguish pointer and keyboard focus in " + scheme, {
         timeout: 45000, skip: !canRunBrowser,

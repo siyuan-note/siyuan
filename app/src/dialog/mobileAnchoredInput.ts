@@ -20,6 +20,7 @@ export const openMobileAnchoredInput = (options: Parameters<typeof openAnchoredI
         unregister();
     };
     const dialog = new AdaptiveDialog({
+        titleIcon: "iconEdit",
         title: options.label,
         content: `<div class="b3-dialog__content"><textarea class="b3-text-field fn__block" rows="1" aria-label="${escapeAttr(options.label)}"></textarea></div>
 <div class="b3-dialog__action"><button class="b3-button b3-button--cancel" data-action="cancel">${window.siyuan.languages.cancel}</button>

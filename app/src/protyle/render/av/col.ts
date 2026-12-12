@@ -1529,6 +1529,7 @@ export const showColMenu = (protyle: IProtyle, blockElement: Element, cellElemen
                             return;
                         }
                         const dialog = new AdaptiveDialog({
+                            titleIcon: "iconTrashcan",
                             title: window.siyuan.languages.removeColConfirm,
                             content: `<div class="b3-dialog__content">
     ${window.siyuan.languages.confirmRemoveRelationField

@@ -8,6 +8,7 @@ class Element {
     hidden = false;
     disabled = false;
     textContent = "";
+    innerHTML = "";
     type = "";
     className = "";
     value = "";
@@ -94,7 +95,9 @@ test("appearance dialogs use concise complete translated titles for each setting
         const dialog = new Element("dialog");
         const destroy = module.createMarkdownAppearanceForm(dialog as unknown as HTMLDialogElement, group, {}, name => labels[name as keyof typeof labels] || name,
             async () => {}, () => {});
-        assert.equal(dialog.all().find(item => item.className === "b3-dialog__header").textContent, labels[key]);
+        const header = dialog.all().find(item => item.className.includes("b3-dialog__header"));
+        assert.ok(header.innerHTML.includes(group === "theme" ? "#iconTheme" : "#iconFont"));
+        assert.equal(header.children[0].textContent, labels[key]);
         destroy();
     }
 });

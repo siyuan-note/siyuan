@@ -255,6 +255,7 @@ const confirmAVPasteHeader = () => {
             }
         };
         const dialog = new AdaptiveDialog({
+            titleIcon: "iconPaste",
             title: window.siyuan.languages.avPasteHeaderTitle,
             content: `<div class="b3-dialog__content">
     <div class="ft__breakword">${window.siyuan.languages.avPasteHeaderTip}</div>

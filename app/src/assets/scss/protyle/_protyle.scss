@@ -1134,7 +1134,7 @@
   min-height: 0;
   max-height: min(60vh, 640px);
   overflow: auto;
-  padding: 16px 24px;
+  padding: var(--b3-ui-dialog-content-padding, 16px);
   background-color: transparent;
 
   > .protyle-content,

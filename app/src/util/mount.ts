@@ -87,6 +87,7 @@ export const selectDailyNoteNotebook = (notebooks: readonly {id: string, name: s
     const optionsHTML = genNotebookOptionsHTML(notebooks);
     const dialog = new Dialog({
         positionId: Constants.DIALOG_DIALYNOTE,
+        titleIcon: "iconNotebook",
         title: window.siyuan.languages.plsChoose,
         content: `<div class="b3-dialog__content">
     <select class="b3-select fn__block">${optionsHTML}</select>
@@ -171,6 +172,7 @@ export const newNotebook = () => {
         ${nativeImportHTML}
     </div>` : "";
     const dialog = new Dialog({
+        titleIcon: "iconNewNoteBook",
         title: window.siyuan.languages.newNotebook,
         content: `<div class="b3-dialog__content">
     <input placeholder="${window.siyuan.languages.notebookName}" class="b3-text-field fn__block" data-type="notebook-name">
@@ -374,6 +376,7 @@ export const newEncryptedNotebook = () => {
             return;
         }
         const dialog = new Dialog({
+            titleIcon: "iconLock",
             title: window.siyuan.languages.newEncryptedNotebook,
             content: `<div class="b3-dialog__content">
     <input placeholder="${window.siyuan.languages.notebookName}" class="b3-text-field fn__block">
@@ -438,6 +441,7 @@ export const openEncryptedNotebook = (app: App, notebookId: string, name: string
         return;
     }
     const dialog = openInputDialog({
+        titleIcon: "iconUnlock",
         title: window.siyuan.languages.unlockEncryptedNotebook.replace("${x}", escapeHtml(name)),
         value: "",
         type: "password",

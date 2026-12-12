@@ -1117,7 +1117,8 @@ const registerAppearanceControlsGroup = (tab: SettingTabBuilder) => {
         afterMount: (root) => {
             root.querySelector("#resetLayout")?.addEventListener("click", () => {
                 confirmDialog({
-                    title: "⚠️ " + window.siyuan.languages.reset,
+                    titleIcon: "iconTriangleAlert",
+                    title: window.siyuan.languages.reset,
                     text: window.siyuan.languages.appearance6,
                     confirm: resetLayout,
                 });
@@ -1194,7 +1195,8 @@ const mountAppearanceSetStatusBar = (root: HTMLElement) => {
             mobileSheet: {beforeClose: save},
             height: "80vh",
             width: isMobile() ? "92vw" : "360px",
-            title: "🔇 " + window.siyuan.languages.appearance18,
+            titleIcon: "iconSettings",
+            title: window.siyuan.languages.appearance18,
             content: genStatusBarMsgDialogHtml(),
             destroyCallback() {
                 if (!isMobile()) void save();
@@ -1256,7 +1258,8 @@ const mountAppearanceSetNotifications = (root: HTMLElement) => {
             mobileSheet: {beforeClose: save},
             height: "80vh",
             width: isMobile() ? "92vw" : "360px",
-            title: "🔔 " + window.siyuan.languages.notifications,
+            titleIcon: "iconBell",
+            title: window.siyuan.languages.notifications,
             content: genNotificationsDialogHtml(),
             destroyCallback() {
                 if (!isMobile()) void save();

@@ -134,6 +134,7 @@ export const openMobileReferencedBlock = async (origin: ReferenceOrigin, blockId
         let notifyClose = false;
         const MobileEditorDialog = getMobileEditorDialog();
         const dialog = new MobileEditorDialog({
+            titleIcon: origin.title ? "iconEdit" : "iconRef",
             title: origin.title ?? window.siyuan.languages.viewRefContent,
             content: '<div class="mobile-reference-editor fn__flex-1"></div>',
             width: "100vw",

@@ -55,6 +55,7 @@ export const openAVCustomColorDialog = (options: {
     let editingBuiltinKey: string | undefined;
     let saving = false;
     const dialog = new AdaptiveDialog({
+        titleIcon: "iconPaintBucket",
         title: window.siyuan.languages.manageColors,
         width: isMobile() ? "92vw" : "600px",
         content: `<div class="b3-dialog__content" style="max-height:70vh">

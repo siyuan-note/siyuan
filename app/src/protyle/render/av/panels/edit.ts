@@ -238,6 +238,7 @@ export const editPanel: IAVPanelDescriptor = {
             const isTwoWay = colData.type === "relation" && colData.relation?.isTwoWay;
             if (context.isCustomAttr || isTwoWay) {
                 const dialog = new AdaptiveDialog({
+                    titleIcon: "iconTrashcan",
                     title: isTwoWay ? window.siyuan.languages.removeColConfirm : window.siyuan.languages.deleteOpConfirm,
                     content: `<div class="b3-dialog__content">
     ${isTwoWay ? window.siyuan.languages.confirmRemoveRelationField

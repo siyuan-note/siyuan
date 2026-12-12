@@ -18,7 +18,7 @@ export const kernelError = async (isObsolete = () => false) => {
     let title: string;
     let content: string;
     if (isInIOS()) {
-        title = `🍵 ${window.siyuan.languages.pleaseWait} <small>v${Constants.SIYUAN_VERSION}</small>`;
+        title = `${window.siyuan.languages.pleaseWait} <small>v${Constants.SIYUAN_VERSION}</small>`;
         content = `<div class="b3-dialog__content">
     <div>${window.siyuan.languages.reconnectPrompt}</div>
 </div>
@@ -26,7 +26,7 @@ export const kernelError = async (isObsolete = () => false) => {
     <button class="b3-button">${window.siyuan.languages.retry}</button>
 </div>`;
     } else if (isInMobileApp()) {
-        title = `🍵 ${window.siyuan.languages.mobileKernelReconnecting} <small>v${Constants.SIYUAN_VERSION}</small>`;
+        title = `${window.siyuan.languages.mobileKernelReconnecting} <small>v${Constants.SIYUAN_VERSION}</small>`;
         content = `<div class="b3-dialog__content">
     <div>${window.siyuan.languages.mobileKernelReconnectPrompt}</div>
 </div>
@@ -34,7 +34,7 @@ export const kernelError = async (isObsolete = () => false) => {
     <button class="b3-button">${window.siyuan.languages.safeQuit}</button>
 </div>`;
     } else {
-        title = `💔 ${window.siyuan.languages.kernelFault0} <small>v${Constants.SIYUAN_VERSION}</small>`;
+        title = `${window.siyuan.languages.kernelFault0} <small>v${Constants.SIYUAN_VERSION}</small>`;
         content = `<div class="b3-dialog__content">
     <div>${window.siyuan.languages.kernelFault1}</div>
     <div class="fn__hr"></div>
@@ -60,6 +60,7 @@ ${isBrowser() && !isInMobileApp() ? "" : `<div class="b3-dialog__action">
     }
     const dialog = new Dialog({
         disableClose: true,
+        titleIcon: isInMobileApp() ? "iconRefresh" : "iconTriangleAlert",
         title: title,
         width: isMobile() ? "92vw" : "560px",
         content,

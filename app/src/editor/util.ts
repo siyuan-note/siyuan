@@ -969,7 +969,7 @@ export const openBy = (url: string, type: "folder" | "app") => {
             });
         };
         if (isEncryptedBox(new URL(url, window.location.origin).searchParams.get("box"))) {
-            confirmDialog({title: "⚠️ " + window.siyuan.languages.openBy, text: window.siyuan.languages.encryptedAssetExternalOpenTip, confirm: open});
+            confirmDialog({titleIcon: "iconTriangleAlert", title: window.siyuan.languages.openBy, text: window.siyuan.languages.encryptedAssetExternalOpenTip, confirm: open});
         } else {
             open();
         }

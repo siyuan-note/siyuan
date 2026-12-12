@@ -52,6 +52,7 @@ export const openFlashcardV2ImageUpload = (protyle: IProtyle, block: HTMLElement
     let inserting = false;
     let committed = false;
     const dialog = new Dialog({
+        titleIcon: "iconImage",
         title: lang.flashcardImageOcclusion,
         width: isMobile() ? "92vw" : "420px",
         content: `<div class="b3-dialog__content">

@@ -27,6 +27,7 @@ export const openFlashcardV2EditLater = (cardID: string, callback: (pending?: IF
         const operation = createFlashcardV2Operation();
         let saved = false;
         const dialog = new Dialog({
+            titleIcon: "iconEdit",
             title: lang.flashcardEditLater,
             width: isMobile() ? "92vw" : "460px",
             beforeClose: () => saved || dialog.element.getAttribute("aria-busy") !== "true",

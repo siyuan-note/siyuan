@@ -4,6 +4,7 @@ interface IColorDialog {
 }
 interface IColorDialogOptions {
     title?: string;
+    titleIcon?: string;
     content: string;
     width?: string;
     beforeClose?: () => boolean;

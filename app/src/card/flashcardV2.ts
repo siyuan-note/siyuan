@@ -25,7 +25,7 @@ import {createFlashcardV2AnkiImportState} from "./flashcardV2AnkiImport";
 import {loadFlashcardV2GroupNumbers} from "./flashcardV2GroupNumber";
 import {openFlashcardV2Template} from "./flashcardV2Template";
 import {openFlashcardV2Ordered} from "./flashcardV2Ordered";
-import {Dialog} from "../dialog";
+import {Dialog, renderDialogTitle} from "../dialog";
 import {AdaptiveDialog} from "../dialog/adaptiveDialog";
 import {FlashcardV2DraftPreview} from "./flashcardV2DraftPreview";
 import {flashcardImageBlockWritable, loadFlashcardImageGroupCards, openFlashcardImageReplacement, saveFlashcardImageGroupSuspensions, saveFlashcardImageSource} from "./flashcardV2ImageEdit";
@@ -444,6 +444,7 @@ const activateFlashcardV2 = (callback: () => void, readiness?: IFlashcardV2Readi
         }
         const details = `${window.siyuan.languages.flashcardMigrationConfirm}<br><br>${summary}`;
         confirmDialog({
+            titleIcon: "iconDatabaseBackup",
             title: window.siyuan.languages.dataMigration,
             text: details,
             confirm: () => {
@@ -780,6 +781,7 @@ const openFlashcardV2ReviewSetEditor = (revision: IFlashcardEntityRevision<IRevi
         const priorityOptions = ["exam", "learning", "retaining", "paused"]
             .map((priority) => `<option value="${priority}">${escapeHtml(priorityLabel(priority))}</option>`).join("");
         const dialog = new Dialog({
+            titleIcon: "iconRiffCard",
             title: window.siyuan.languages.flashcardReviewSet,
             width: isMobile() ? "92vw" : "560px",
             height: "82vh",
@@ -909,6 +911,7 @@ const openFlashcardV2PresetEditor = (revision: IFlashcardEntityRevision<IFlashca
     const interval = current?.maximumInterval ?? 36500;
     const lang = window.siyuan.languages;
     const dialog = new Dialog({
+        titleIcon: "iconSettings",
         title: window.siyuan.languages.flashcardPreset,
         width: isMobile() ? "92vw" : "560px",
         height: "82vh",
@@ -1026,6 +1029,7 @@ export const openFlashcardV2Presets = (source?: HTMLElement) => {
             const renderPreset = (entry: IFlashcardEntityRevision<IFlashcardPreset>) => renderFlashcardV2Preset(entry, defaultPresetID);
             const dialog = new Dialog({
                 destroyCallback: release,
+                titleIcon: "iconSettings",
                 title: window.siyuan.languages.flashcardPreset,
                 width: isMobile() ? "92vw" : "640px",
                 height: "70vh",
@@ -1350,6 +1354,7 @@ const openFlashcardV2Membership = (cardIDs: string | string[], callback: () => v
     }, (response) => {
         const reviewSets = response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardReviewSet));
         const dialog = new Dialog({
+            titleIcon: "iconRiffCard",
             title: window.siyuan.languages.flashcardReviewSet,
             width: isMobile() ? "92vw" : "460px",
             content: `<div class="b3-dialog__content card__v2-form">
@@ -1425,6 +1430,7 @@ const basicSourceDirection = (cards: IFlashcardSearchResult[]) => {
 
 const openFlashcardV2Direction = (sourceID: string, cards: IFlashcardSearchResult[], callback: () => void) => {
     const dialog = new Dialog({
+        titleIcon: "iconSettings",
         title: window.siyuan.languages.flashcardDirectionSettings,
         width: isMobile() ? "92vw" : "420px",
         content: `<div class="b3-dialog__content card__v2-form"><div class="ft__on-surface">${window.siyuan.languages.flashcardSourceActionTip}</div><select class="b3-select fn__block">
@@ -1482,6 +1488,7 @@ const openFlashcardV2CardSetting = (card: IFlashcardSearchResult, type: "preset"
         const defaultLabel = type === "preset" ? window.siyuan.languages.flashcardInheritedPreset
             .replace("${name}", inheritedPreset?.name || window.siyuan.languages.default) : window.siyuan.languages.default;
         const dialog = new Dialog({
+            titleIcon: "iconSettings",
             title: type === "preset" ? window.siyuan.languages.flashcardPreset : window.siyuan.languages.flashcardPriority,
             width: isMobile() ? "92vw" : "420px",
             content: `<div class="b3-dialog__content card__v2-form"><select class="b3-select fn__block">
@@ -1540,6 +1547,7 @@ const openFlashcardV2StudyPolicy = (scopeType: "document" | "notebook", scopeID:
         const options = ["exam", "learning", "retaining", "paused", "unset"]
             .map((priority) => `<option value="${priority}">${escapeHtml(priorityLabel(priority))}</option>`).join("");
         const dialog = new Dialog({
+            titleIcon: "iconSettings",
             title: scopeType === "document" ? window.siyuan.languages.flashcardDocumentSettings :
                 window.siyuan.languages.flashcardNotebookSettings,
             width: isMobile() ? "92vw" : "440px",
@@ -1603,6 +1611,7 @@ const openFlashcardV2SourcePreset = (sourceID: string, effectiveSourcePresetID: 
             `${window.siyuan.languages.flashcardFollowDocumentPreset} · ${currentPreset.name}` :
             window.siyuan.languages.flashcardFollowDocumentPreset;
         const dialog = new Dialog({
+            titleIcon: "iconSettings",
             title: window.siyuan.languages.flashcardSourcePreset,
             width: isMobile() ? "92vw" : "440px",
             content: `<div class="b3-dialog__content card__v2-form"><select class="b3-select fn__block">${followsDocument ? `<option value="">${escapeHtml(followLabel)}</option>` : ""}${presets.map((preset) => `<option value="${escapeAttr(preset.id)}">${escapeHtml(preset.name)}</option>`).join("")}</select><div class="b3-label__text">${window.siyuan.languages.flashcardSourcePresetTip}</div></div><div class="b3-dialog__action"><button class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div><button class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button></div>`,
@@ -1705,6 +1714,7 @@ const openFlashcardV2TagEditor = (revision: IFlashcardEntityRevision<IFlashcardT
     onAttempt?: () => void) => {
     const operationFor = createFlashcardV2Operation();
     const dialog = new Dialog({
+        titleIcon: "iconEdit",
         title: window.siyuan.languages.rename,
         beforeClose: () => dialog.element.getAttribute("aria-busy") !== "true",
         destroyCallback: onClose,
@@ -1796,6 +1806,7 @@ const openFlashcardV2TagDeletion = (tagID: string, path: string, isCurrent: () =
         ].join("");
         if (blockers) {
             const dialog = new AdaptiveDialog({
+                titleIcon: "iconTags",
                 title: escapeHtml(path),
                 width: "520px",
                 content: `<div class="b3-dialog__content ft__breakword">${blockers}</div>
@@ -1867,6 +1878,7 @@ export const openFlashcardV2Tags = (targetType: "source" | "card" | "definitions
         let createOperationFor = createFlashcardV2Operation();
         const lang = window.siyuan.languages;
         const dialog = new Dialog({
+            titleIcon: "iconTags",
             title: definitionsOnly ? window.siyuan.languages.flashcardTagSettings :
                 targetType === "source" ? window.siyuan.languages.flashcardSourceTags : window.siyuan.languages.flashcardCurrentCardTags,
             beforeClose: () => {
@@ -2024,6 +2036,7 @@ ${definitionsOnly ? "" : `<div data-selected-tags class="b3-chips card__v2-selec
                 return;
             }
             const tip = new AdaptiveDialog({
+                titleIcon: "iconTags",
                 title: escapeHtml(lang.flashcardInheritedTags),
                 content: `<div class="b3-dialog__content">${escapeHtml(lang.flashcardDirectTagsTip)}</div>
 <div class="b3-dialog__action"><button type="button" class="b3-button b3-button--text">${escapeHtml(lang.close)}</button></div>`,
@@ -2183,6 +2196,7 @@ const openFlashcardV2FlagDefinitions = (
     revisions: Array<IFlashcardEntityRevision<IFlashcardFlagDefinition>>, callback: () => void) => {
     const byFlag = new Map(revisions.map((revision) => [revision.payload.flag, revision]));
     const dialog = new Dialog({
+        titleIcon: "iconFlag",
         title: window.siyuan.languages.flashcardFlagSettings,
         width: isMobile() ? "92vw" : "480px",
         content: `<div class="b3-dialog__content card__v2-form card__v2-form--grid">${Array.from({length: 7}, (_, index) => {
@@ -2280,6 +2294,7 @@ const openFlashcardV2ManagementFilter = (filters: IFlashcardManagementFilters,
     const generationOptions = `<option value="">${window.siyuan.languages.flashcardExcludeDeletedCards}</option><option value="all">${window.siyuan.languages.all}</option><option value="active">${window.siyuan.languages.enable}</option><option value="disabledByTemplate">${window.siyuan.languages.flashcardDirectionClosed}</option><option value="orphaned">${window.siyuan.languages.invalid}</option><option value="deleted">${window.siyuan.languages.flashcardDeletedCards}</option>`;
     const reviewStateOptions = `<option value="">${window.siyuan.languages.all}</option><option value="new">${window.siyuan.languages.flashcardNewCard}</option><option value="learning">${window.siyuan.languages.flashcardPriorityLearning}</option><option value="review">${window.siyuan.languages.flashcardReviewCard}</option><option value="relearning">${window.siyuan.languages.flashcardPriorityLearning} - ${window.siyuan.languages.flashcardReviewCard}</option>`;
     const dialog = new Dialog({
+        titleIcon: "iconFilter",
         title: window.siyuan.languages.filter,
         width: isMobile() ? "92vw" : "620px",
         height: "70vh",
@@ -2395,6 +2410,7 @@ const openFlashcardV2Conflicts = (callback: () => void, reviewSetID?: string) =>
             flagDefinition: window.siyuan.languages.flashcardFlag,
         };
         const dialog = new Dialog({
+            titleIcon: "iconTriangleAlert",
             title: window.siyuan.languages.conflict,
             width: isMobile() ? "96vw" : "760px",
             height: "70vh",
@@ -2912,7 +2928,7 @@ ${escapeHtml(lang.more)}</button></li></ul>
                 owner.mount.element.innerHTML = content;
                 owner.dialog = {element: owner.mount.element, destroy: owner.mount.close};
             } else {
-                owner.dialog = new AdaptiveDialog({title: escapeHtml(name), width: "min(1320px, 96vw)", height: "min(960px, 94vh)",
+                owner.dialog = new AdaptiveDialog({titleIcon: "iconRiffCard", title: escapeHtml(name), width: "min(1320px, 96vw)", height: "min(960px, 94vh)",
                     containerClassName: "card__dashboard-dialog", mobileSheet: {initiallyExpanded: true},
                     content, beforeClose: () => { owner.view.close(); return true; },
                     destroyCallback: () => owner.view.close()});
@@ -2927,7 +2943,7 @@ ${escapeHtml(lang.more)}</button></li></ul>
             if (owner.mount) {
                 owner.mount.setTitle?.(name);
             } else {
-                dialog.element.querySelector(".b3-dialog__header").textContent = name;
+                dialog.element.querySelector(".b3-dialog__header").innerHTML = renderDialogTitle(escapeHtml(name), "iconRiffCard");
             }
             const listenerOptions = owner.view.bind();
             const list = dialog.element.querySelector<HTMLElement>(".card__v2-management-list");
@@ -3453,6 +3469,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                 };
                 if (action === "reset") {
                     confirmDialog({
+                        titleIcon: "iconRestore",
                         title: window.siyuan.languages.reset,
                         text: window.siyuan.languages.resetCardTip.replace("${x}", selected.length.toString()),
                         confirm: () => { void execute(); },
@@ -3965,7 +3982,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                             dialog.destroy();
                         });
                     if (owner.reviewContext) {
-                        confirmDialog({title: lang.flashcardStudy, text: escapeHtml(lang.flashcardReviewAnotherSession), confirm: study});
+                        confirmDialog({titleIcon: "iconRiffCard", title: lang.flashcardStudy, text: escapeHtml(lang.flashcardReviewAnotherSession), confirm: study});
                     } else {
                         study();
                     }
@@ -4283,6 +4300,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                 });
                 if (action === "reset") {
                     confirmDialog({
+                        titleIcon: "iconRestore",
                         title: window.siyuan.languages.reset,
                         text: window.siyuan.languages.resetCardTip.replace("${x}", "1"),
                         confirm: execute,
@@ -4694,6 +4712,7 @@ export const openFlashcardV2ReviewPicker = (app: App, mode: "choose" | "preferre
                 let multiple = false;
                 let next: (() => void) | undefined;
                 const dialog = flashcardReviewPicker = new Dialog({
+                    titleIcon: "iconRiffCard",
                     title: window.siyuan.languages.spaceRepetition,
                     width: isMobile() ? "92vw" : "520px",
                     containerClassName: "card__v2-picker-dialog",
@@ -4815,6 +4834,7 @@ const showFlashcardV2ReviewSets = (app: App, owner?: {
             let changed = false;
             let selectedID: string;
             const dialog = new Dialog({
+                titleIcon: "iconRiffCard",
                 title: window.siyuan.languages.flashcardManageDecks,
                 destroyCallback: () => {
                     if (changed || selectedID) { owner?.onClose(revisions, selectedID); }
@@ -4981,6 +5001,7 @@ export const openFlashcardV2BasicSource = (blockIDs: string[]) => {
             const revisions = response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardReviewSet));
             let committed = false;
             const dialog = new Dialog({
+                titleIcon: "iconRiffCard",
                 title: window.siyuan.languages.flashcardQA,
                 width: isMobile() ? "92vw" : "520px",
                 beforeClose: () => committed || dialog.element.getAttribute("aria-busy") !== "true",
@@ -5231,6 +5252,7 @@ const confirmMarkReview = async (sourceID: string, blockID: string, mode: "toget
         return;
     }
     confirmDialog({
+        titleIcon: "iconRiffCard",
         title: label, confirmLabel: lang.confirm,
         text: escapeHtml(lang.flashcardMarkReviewImpact.replace("${kept}", String(preview.kept))
             .replace("${created}", String(preview.created)).replace("${retired}", String(preview.retired))),
@@ -5331,6 +5353,7 @@ const openFlashcardV2QuickSourceEditor = async (edit: IFlashcardV2AdvancedEdit, 
         currentMode === "individual" ? lang.flashcardMarksIndividually : automatic;
     const fieldID = genUUID();
     const dialog = new Dialog({
+        titleIcon: "iconSettings",
         title: `${lang.configGroupAdvanced} - ${lang.flashcardBlockCard}`,
         width: isMobile() ? "92vw" : "520px",
         content: `<div class="b3-dialog__content card__v2-form">
@@ -6851,6 +6874,7 @@ ${typedFuzzyEnabled ? `<div class="b3-label__text ft__on-surface">${window.siyua
                 let clozePending = !!clozeDraft;
                 const draftPreview = new FlashcardV2DraftPreview();
                 const dialog = new Dialog({
+                    titleIcon: "iconSettings",
                     title: window.siyuan.languages.configGroupAdvanced,
                     width: imageSource ? `var(--card-image-dialog-width, ${isMobile() ? "96vw" : "720px"})` :
                         isMobile() ? "96vw" : "720px",
@@ -6862,6 +6886,7 @@ ${typedFuzzyEnabled ? `<div class="b3-label__text ft__on-surface">${window.siyua
                             if (!discardPrompt) {
                                 discardPrompt = true;
                                 confirmDialog({
+                                    titleIcon: "iconTriangleAlert",
                                     title: window.siyuan.languages.confirm,
                                     text: window.siyuan.languages.discardUnsavedChanges,
                                     confirm: () => { allowClose = true; dialog.destroy(); },
@@ -7306,6 +7331,7 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
 const openFlashcardV2AdvancedSourcePicker = (blockIDs: string[], candidates: IFlashcardV2AdvancedCandidate[],
     callback?: () => void, clozeDraft?: IFlashcardV2ClozeDraft, imageAsset?: string) => {
     const dialog = new Dialog({
+        titleIcon: "iconSettings",
         title: window.siyuan.languages.configGroupAdvanced,
         width: isMobile() ? "92vw" : "520px",
         content: `<div class="b3-dialog__content card__v2-review-picker"><ul class="b3-list b3-list--background">
@@ -7829,6 +7855,7 @@ export const openFlashcardV2AnkiPreview = () => {
             const importState = createFlashcardV2AnkiImportState();
             const dialog = new Dialog({
                 beforeClose: () => { importState.close(); return true; },
+                titleIcon: "iconDatabaseBackup",
                 title: `Anki - ${window.siyuan.languages.dataMigration}`,
                 width: isMobile() ? "92vw" : "720px",
                 height: "70vh",
@@ -7899,6 +7926,7 @@ ${notebooks.map((notebook) => `<option value="${escapeAttr(notebook.id)}">${esca
                         const report = importResponse.data as IAnkiImportReport;
                         dialog.destroy();
                         new Dialog({
+                            titleIcon: "iconCheck",
                             title: window.siyuan.languages.imported,
                             width: isMobile() ? "92vw" : "520px",
                             content: `<div class="b3-dialog__content">

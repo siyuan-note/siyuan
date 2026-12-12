@@ -802,7 +802,8 @@ const bindEvent = (app: App, element: Element, dialog?: Dialog) => {
                     time = dayjs(parseInt(liElement.getAttribute("data-created")) * 1000).format("YYYY-MM-DD HH:mm:ss");
                 }
                 confirmDialog({
-                    title: "⚠️ " + window.siyuan.languages.rollback,
+                    titleIcon: "iconTriangleAlert",
+                    title: window.siyuan.languages.rollback,
                     text: window.siyuan.languages.rollbackConfirm.replace("${name}", () => escapeHtml(name)).replace("${time}", time),
                     confirm: async () => {
                         if (isMobile()) {
@@ -1055,7 +1056,8 @@ const bindEvent = (app: App, element: Element, dialog?: Dialog) => {
                 break;
             } else if (type === "downloadRollback" && !window.siyuan.config.readonly) {
                 confirmDialog({
-                    title: "⚠️ " + window.siyuan.languages.downloadRollback,
+                    titleIcon: "iconTriangleAlert",
+                    title: window.siyuan.languages.downloadRollback,
                     text: window.siyuan.languages.rollbackConfirm.replace("${name}", window.siyuan.languages.workspaceData)
                     .replace("${time}", (isMobile() ? target.parentElement.parentElement : target.parentElement).querySelector("span[data-type='hCreated']").textContent.trim()),
                     confirm: async () => {
@@ -1093,6 +1095,7 @@ const bindEvent = (app: App, element: Element, dialog?: Dialog) => {
                     return true;
                 };
                 const genTagDialog = openInputDialog({
+                    titleIcon: "iconTags",
                     title: window.siyuan.languages.tagSnapshot,
                     value: dayjs().format("YYYYMMDDHHmmss"),
                     placeholder: window.siyuan.languages.tagSnapshotTip,
@@ -1150,6 +1153,7 @@ const bindEvent = (app: App, element: Element, dialog?: Dialog) => {
 
                 if (totalPage > 1) {
                     openInputDialog({
+                        titleIcon: "iconJumpTo",
                         title: window.siyuan.languages.jumpToPage.replace("${x}", String(totalPage)),
                         value: String(currentPage),
                         type: "number",
@@ -1173,6 +1177,7 @@ const bindEvent = (app: App, element: Element, dialog?: Dialog) => {
 
                 if (totalPage > 1) {
                     openInputDialog({
+                        titleIcon: "iconJumpTo",
                         title: window.siyuan.languages.jumpToPage.replace("${x}", String(totalPage)),
                         value: String(currentPage),
                         type: "number",

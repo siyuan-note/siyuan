@@ -129,6 +129,7 @@ export const commandPanel = (app: App, options: {
         const desktopDialog = new Dialog({
             width: "80vw",
             height: "70vh",
+            titleIcon: "iconTerminal",
             title: window.siyuan.languages.commandPanel,
             content,
             disableAnimation: true,

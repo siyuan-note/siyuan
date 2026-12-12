@@ -9,8 +9,10 @@ import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
 
 const {parse} = require("ifdef-loader/preprocessor");
 
-const browserCases = async (sources: string[], styles: string[], inputSource: string) => {
+const browserCases = async (sources: string[], styles: string[], inputSource: string, dialogSource: string) => {
     const check: typeof assert = require("node:assert/strict");
+    const dialog = {} as typeof import("../dialog");
+    new Function("exports", "require", dialogSource)(dialog, () => ({}));
     for (const [mobile, code] of sources.entries()) {
         const style = document.createElement("style");
         style.textContent = styles[mobile];
@@ -25,8 +27,9 @@ const browserCases = async (sources: string[], styles: string[], inputSource: st
             class Dialog {
                 element = document.createElement("div");
                 pending = false;
-                constructor(options: {content: string}) {
-                    this.element.innerHTML = '<div class="b3-dialog__header"></div><div class="b3-dialog__body">' +
+                constructor(options: {title: string, titleIcon?: string, content: string}) {
+                    this.element.innerHTML = '<div class="b3-dialog__header">' + dialog.renderDialogTitle(options.title, options.titleIcon) +
+                        '</div><div class="b3-dialog__body">' +
                         options.content + "</div>";
                     document.body.append(this.element);
                 }
@@ -46,6 +49,7 @@ const browserCases = async (sources: string[], styles: string[], inputSource: st
                 }
             }
             const dependencies: Record<string, unknown> = {
+                "../dialog": dialog,
                 "../dialog/adaptiveDialog": {AdaptiveDialog: Dialog},
                 "../dialog/message": {showMessage: (message: string) => messages.push(message)},
                 "../util/escape": {escapeHtml: (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")},
@@ -104,6 +108,7 @@ const browserCases = async (sources: string[], styles: string[], inputSource: st
                 initialize.reply({code: 0, data: {key: "fixture-key"}});
                 await new Promise(resolve => setTimeout(resolve, 0));
             }
+            check.equal(document.querySelector(".b3-dialog__header use").getAttribute("xlink:href"), "#iconFolder");
             const list = document.querySelector(".b3-dialog__content").lastElementChild;
             const enable = document.querySelector<HTMLButtonElement>(".b3-dialog__action button");
             check.ok(list.querySelector(".b3-loading"));
@@ -344,6 +349,9 @@ test("sync setup, manual and changed-source previews, and error notifications wo
         parse(source, {MOBILE: mobile, BROWSER: true}, false, true), {
             compilerOptions: {target: ScriptTarget.ES2021, module: ModuleKind.CommonJS},
         }).outputText);
+    const dialogSource = transpileModule(readFileSync("src/dialog/index.ts", "utf8"), {
+        compilerOptions: {target: ScriptTarget.ES2021, module: ModuleKind.CommonJS},
+    }).outputText;
     const inputSource = transpileModule(readFileSync("src/dialog/inputDialog.ts", "utf8"), {
         compilerOptions: {target: ScriptTarget.ES2021, module: ModuleKind.CommonJS},
     }).outputText;
@@ -354,7 +362,7 @@ test("sync setup, manual and changed-source previews, and error notifications wo
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-sync-guide-test-"));
     const script = path.join(temporary, "run.cjs");
     const browserSource = `(async () => { const __name = value => value;
-try { return {result: await (${browserCases.toString()})(${JSON.stringify(sources)}, ${JSON.stringify(styles)}, ${JSON.stringify(inputSource)})}; }
+try { return {result: await (${browserCases.toString()})(${JSON.stringify(sources)}, ${JSON.stringify(styles)}, ${JSON.stringify(inputSource)}, ${JSON.stringify(dialogSource)})}; }
 catch (error) { return {error: error.stack}; } })()`;
     writeFileSync(script, `const {app, BrowserWindow} = require("electron");
 app.setPath("userData", ${JSON.stringify(path.join(temporary, "profile"))});

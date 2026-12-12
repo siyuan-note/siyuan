@@ -60,7 +60,7 @@ const confirmWeakPassword = (password: string, confirm: () => void) => {
         confirm();
         return;
     }
-    confirmDialog({title: "⚠️ " + window.siyuan.languages.weakPasswordConfirmTitle, text: window.siyuan.languages.weakPasswordConfirmTip, confirm: confirm});
+    confirmDialog({titleIcon: "iconTriangleAlert", title: window.siyuan.languages.weakPasswordConfirmTitle, text: window.siyuan.languages.weakPasswordConfirmTip, confirm: confirm});
 };
 
 const registerAccessAuthGroup = (tab: SettingTabBuilder) => {
@@ -126,6 +126,7 @@ const mountOIDCButton = (root: HTMLElement) => {
         let destroyOIDCDialog: () => void = (): undefined => undefined;
         const dialog = new AdaptiveDialog({
             mobileSheet: {beforeClose: () => !validationActivating},
+            titleIcon: "iconAccount",
             title: window.siyuan.languages.oidcLogin,
             content: `<div class="b3-dialog__content" id="oidcConfigForm">
     <label class="b3-label b3-label--inner fn__flex">
@@ -466,6 +467,7 @@ const mountOIDCButton = (root: HTMLElement) => {
 const mountAuthCodeButton = (root: HTMLElement) => {
     root.querySelector("#authCode")?.addEventListener("click", () => {
         const dialog = openInputDialog({
+            titleIcon: "iconKey",
             title: window.siyuan.languages.about5,
             value: window.siyuan.config.accessAuthCode,
             placeholder: window.siyuan.languages.about5,
@@ -924,6 +926,7 @@ const mountEncryptedNotebook = (root: HTMLElement) => {
             // 导入前需输入主密码校验（备份文件不含密码，校验用导入备份对应的主密码）
             openInputDialog({
                 awaitConfirm: true,
+                titleIcon: "iconKey",
                 title: window.siyuan.languages.masterPassword,
                 value: "",
                 type: "password",
@@ -997,7 +1000,8 @@ const mountEncryptedNotebook = (root: HTMLElement) => {
 
 const openEnableEncryptedDialog = (onSuccess: () => void, onCancel: () => void) => {
     const dialog = new AdaptiveDialog({
-        title: "🔐 " + window.siyuan.languages.setMasterPassword,
+        titleIcon: "iconLock",
+        title: window.siyuan.languages.setMasterPassword,
         content: `<div class="b3-dialog__content">
     <input type="password" placeholder="${window.siyuan.languages.masterPassword}" class="b3-text-field fn__block">
     <div class="password-strength fn__none"></div>
@@ -1054,7 +1058,8 @@ const openEnableEncryptedDialog = (onSuccess: () => void, onCancel: () => void) 
 
 const openChangeMasterPasswordDialog = (onChanged?: () => void) => {
     const dialog = new AdaptiveDialog({
-        title: "🔐 " + window.siyuan.languages.changeMasterPassword,
+        titleIcon: "iconLock",
+        title: window.siyuan.languages.changeMasterPassword,
         content: `<div class="b3-dialog__content">
     <input type="password" placeholder="${window.siyuan.languages.oldMasterPassword}" class="b3-text-field fn__block">
     <div class="fn__hr"></div>

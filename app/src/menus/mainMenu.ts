@@ -124,7 +124,8 @@ export const mainMenu = async (app: App, rect: DOMRect, openOnly = false, target
                                     openWorkspace(localPath.filePaths[0]);
                                 } else {
                                     confirmDialog({
-                                        title: "🏗️ " + window.siyuan.languages.createWorkspace,
+                                        titleIcon: "iconWorkspace",
+                                        title: window.siyuan.languages.createWorkspace,
                                         text: window.siyuan.languages.createWorkspaceTip + `<br><br><code class="fn__code">${escapeHtml(localPath.filePaths[0])}</code>`,
                                         confirm: () => {
                                             openWorkspace(localPath.filePaths[0]);
@@ -158,6 +159,7 @@ export const mainMenu = async (app: App, rect: DOMRect, openOnly = false, target
                         icon: "iconFolder",
                         click() {
                             const createWorkspaceDialog = openInputDialog({
+                                titleIcon: "iconWorkspace",
                                 title: window.siyuan.languages.new,
                                 value: "",
                                 onConfirm: (value, dialog) => {
@@ -181,6 +183,7 @@ export const mainMenu = async (app: App, rect: DOMRect, openOnly = false, target
                                     selectHTML += `<option value="${escapeAttr(escapeHtml(item))}"${index === 0 ? ' selected="selected"' : ""}>${escapeHtml(pathPosix().basename(item))}</option>`;
                                 });
                                 const openWorkspaceDialog = new Dialog({
+                                    titleIcon: "iconOpen",
                                     title: window.siyuan.languages.openBy,
                                     content: `<div class="b3-dialog__content">
             <select class="b3-text-field fn__block">${selectHTML}</select>
@@ -203,6 +206,7 @@ export const mainMenu = async (app: App, rect: DOMRect, openOnly = false, target
                                         return;
                                     }
                                     confirmDialog({
+                                        titleIcon: "iconWorkspace",
                                         title: window.siyuan.languages.confirm,
                                         text: `${escapeHtml(pathPosix().basename(window.siyuan.config.system.workspaceDir))} -> ${escapeHtml(pathPosix().basename(openPath))}?`,
                                         confirm: () => {
@@ -243,6 +247,7 @@ export const mainMenu = async (app: App, rect: DOMRect, openOnly = false, target
                                         return;
                                     }
                                     confirmDialog({
+                                        titleIcon: "iconWorkspace",
                                         title: window.siyuan.languages.confirm,
                                         text: `${escapeHtml(pathPosix().basename(window.siyuan.config.system.workspaceDir))} -> ${escapeHtml(pathPosix().basename(item.path))}?`,
                                         confirm: () => {

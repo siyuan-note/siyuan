@@ -107,6 +107,7 @@ export const openOrderedListStartDialog = (protyle: IProtyle, listElement: HTMLE
     }
     const initialStart = Number.parseInt(listItemElements[0].getAttribute("data-marker"), 10);
     openInputDialog({
+        titleIcon: "iconOrderedList",
         title: window.siyuan.languages.orderedListStart,
         value: Number.isFinite(initialStart) ? Math.trunc(initialStart).toString() : "1",
         type: "number",

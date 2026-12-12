@@ -14,6 +14,7 @@ export const headingPageBreakControls = (levels: unknown) => {
 export const openHeadingPageBreakDialog = (onConfirm: (blockRefMode: number) => void) => {
     const localData = window.siyuan.storage[Constants.LOCAL_EXPORTPDF];
     const dialog = new AdaptiveDialog({
+        titleIcon: "iconPrinter",
         title: window.siyuan.languages.print,
         content: `<div class="b3-dialog__content">
     <label class="fn__flex b3-label b3-label--inner">

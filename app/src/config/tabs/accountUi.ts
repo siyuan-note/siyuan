@@ -277,12 +277,13 @@ const bindAccountMainEvent = (accountSettingsRoot: Element) => {
 };
 
 const showDeactivateConfirm = (callback: () => void) => {
-    confirmDialog({title: "⚠️ " + window.siyuan.languages.deactivateUser, text: window.siyuan.languages.deactivateUserTip, confirm: callback});
+    confirmDialog({titleIcon: "iconTriangleAlert", title: window.siyuan.languages.deactivateUser, text: window.siyuan.languages.deactivateUserTip, confirm: callback});
 };
 
 const openAccountDeactivateAuthDialog = () => {
     const dialog = new AdaptiveDialog({
-        title: "⚠️ " + window.siyuan.languages.deactivateUser,
+        titleIcon: "iconTriangleAlert",
+        title: window.siyuan.languages.deactivateUser,
         width: isMobile() ? "92vw" : "520px",
         content: `<div class="config-account--auth">${genAccountAuthHTML("deactivate")}</div>`,
     });
@@ -323,6 +324,7 @@ const bindAccountPaymentEvent = (accountSettingsRoot: Element) => {
                 activationCodeInput.value = "";
             }
             confirmDialog({
+                titleIcon: "iconKey",
                 title: window.siyuan.languages.activationCode,
                 text: response.msg,
                 confirm: () => {

@@ -435,6 +435,22 @@
     }
   }
 
+  &__toggle {
+    display: inline-flex;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    -webkit-tap-highlight-color: transparent;
+
+    &:enabled:active > .protyle-breadcrumb__icon {
+      background-color: var(--b3-list-icon-hover);
+    }
+
+    &:focus-visible > .protyle-breadcrumb__icon {
+      @include mixin.focus-ring(2px, 2px);
+    }
+  }
+
   &__icon {
     opacity: 1;
     border: 0;

@@ -429,11 +429,16 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
                     counterButton.getAttribute("aria-haspopup") !== "dialog" || counterButton.hasAttribute("aria-pressed")) {
                     throw Error("Progress is visible and tappable beside the collapsed breadcrumb");
                 }
+                const hitArea = toggle.getBoundingClientRect();
+                for (const y of [hitArea.top + 2, hitArea.bottom - 2]) {
+                    if (document.elementFromPoint(hitArea.left + 5, y) !== toggle) { throw Error("Breadcrumb hit area"); }
+                }
                 toggle.focus();
-                const focus = getComputedStyle(toggle);
-                if (!toggle.matches(":focus-visible") || focus.outlineStyle === "none" ||
-                    focus.backgroundColor !== getComputedStyle(pill).backgroundColor) {
-                    throw Error("The breadcrumb must keep a focus outline and use its neutral background");
+                const transparent = "rgba(0, 0, 0, 0)";
+                if (!toggle.matches(":focus-visible") || getComputedStyle(pill).outlineStyle === "none" ||
+                    getComputedStyle(pill).backgroundColor === transparent || getComputedStyle(toggle).backgroundColor !== transparent ||
+                    getComputedStyle(toggle).getPropertyValue("-webkit-tap-highlight-color") !== transparent) {
+                    throw Error("Only the breadcrumb label should show feedback inside the transparent touch target");
                 }
                 toggle.blur();
                 toggle.click();
@@ -537,7 +542,30 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
     }, {desktop: render(false), mobile: render(true), mobileStyles: css("mobile"), counterSource,
         longIntervals: JSON.stringify(["3 个月 30 天", "1年 2个月 23天 18小时", "12 Jahre 11 Monate 24 Tage", "12 месяцев 24 дня 22 часа"]),
         dark: readFileSync("appearance/themes/midnight/theme.css", "utf8"),
-        light: readFileSync("appearance/themes/daylight/theme.css", "utf8")}, css("base"), {height: 640});
+        light: readFileSync("appearance/themes/daylight/theme.css", "utf8")}, css("base"), {height: 640, interact: async win => {
+        const debug = win.webContents.debugger;
+        await debug.sendCommand("DOM.enable");
+        await debug.sendCommand("CSS.enable");
+        const {root} = await debug.sendCommand("DOM.getDocument");
+        const selector = '[data-type="review-info"]';
+        const {nodeId} = await debug.sendCommand("DOM.querySelector", {nodeId: root.nodeId, selector});
+        const feedback = async (forcedPseudoClasses: string[]) => {
+            await debug.sendCommand("CSS.forcePseudoState", {nodeId, forcedPseudoClasses});
+            return win.webContents.executeJavaScript(`(() => {
+                const toggle = document.querySelector('${selector}');
+                const outer = getComputedStyle(toggle);
+                if (outer.backgroundColor !== "rgba(0, 0, 0, 0)" || outer.boxShadow !== "none") {
+                    throw Error("Breadcrumb feedback filled the touch target");
+                }
+                return getComputedStyle(toggle.firstElementChild).backgroundColor;
+            })()`);
+        };
+        const idle = await feedback([]);
+        if (await feedback(["hover", "active"]) === idle || await feedback(["hover"]) !== idle) {
+            throw Error("The breadcrumb label must respond to a press and reset on release");
+        }
+        return "Layout verified";
+    }});
     assert.match(result, /Layout verified/);
 });
 

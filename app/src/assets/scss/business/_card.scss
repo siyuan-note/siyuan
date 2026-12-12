@@ -116,14 +116,9 @@
   .card__v2-session-meta {
     align-items: center;
 
-    > .b3-button {
+    > button {
       min-inline-size: 44px;
       min-block-size: 44px;
-    }
-
-    > [data-type="review-info"] {
-      justify-content: flex-start;
-      padding-inline: 0;
     }
   }
 

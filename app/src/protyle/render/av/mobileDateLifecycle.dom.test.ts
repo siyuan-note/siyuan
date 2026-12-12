@@ -137,7 +137,9 @@ test("mobile date panels settle after opening, preserve editing and release obse
         }
         const panel = mount(true);
         await settle("Before editing");
-        const inputs = panel.menu.querySelectorAll<HTMLInputElement>("input");
+        const inputs = panel.menu.querySelectorAll<HTMLInputElement>("[data-date-endpoint]");
+        const hasEnd = panel.menu.querySelector<HTMLInputElement>("[data-date-end]");
+        const includeTime = panel.menu.querySelector<HTMLInputElement>("[data-date-include-time]");
         panel.menu.querySelector<HTMLButtonElement>(".date-picker__month-toggle").click();
         const year = panel.menu.querySelector<HTMLInputElement>(".date-picker__year");
         year.focus();
@@ -155,7 +157,7 @@ test("mobile date panels settle after opening, preserve editing and release obse
         equal(year.selectionEnd, 3, "Decorative changes preserve the year selection end");
         equal(year.classList.contains("fn__none"), false, "Decorative changes keep month editing open");
         year.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape", bubbles: true, cancelable: true}));
-        inputs[2].click();
+        hasEnd.click();
         await settle("Enable end date");
         equal(inputs[1].closest(".date-picker__endpoint").classList.contains("fn__none"), false, "End date becomes visible");
         inputs[1].focus();
@@ -179,7 +181,7 @@ test("mobile date panels settle after opening, preserve editing and release obse
         inputs[1].dispatchEvent(new InputEvent("input", {bubbles: true, inputType: "insertFromPaste"}));
         equal(panel.menu.querySelector<HTMLButtonElement>('[aria-selected="true"] button[data-date]')?.dataset.date, expectedDate,
             "A pasted compact date immediately selects the end day in the mobile calendar");
-        inputs[3].click();
+        includeTime.click();
         await settle("Enable time");
         equal(inputs[0].dataset.datePickerType, "datetime-local", "Include time preserves datetime semantics");
         equal(panel.menu.querySelectorAll(".date-picker__split").length, 2, "Time mode adds exactly one split per endpoint");
@@ -207,11 +209,11 @@ test("mobile date panels settle after opening, preserve editing and release obse
         time.dispatchEvent(new Event("change", {bubbles: true}));
         await settle("Edit time");
         equal(modules.inline.getInlineDateValue(inputs[0]).endsWith("T12:34"), true, "Time draft remains connected to the original input");
-        inputs[3].click();
+        includeTime.click();
         await settle("Disable time");
         equal(panel.menu.querySelectorAll(".date-picker__split").length, 0, "Date-only mode removes split controls");
         equal(inputs[1].value, expectedDate, "Time toggling preserves the selected end date");
-        inputs[2].click();
+        hasEnd.click();
         await settle("Disable end date");
         equal(inputs[1].closest(".date-picker__endpoint").classList.contains("fn__none"), true, "End date can be hidden again");
         await close(panel);
@@ -219,7 +221,7 @@ test("mobile date panels settle after opening, preserve editing and release obse
 
         const constrained = mount(true);
         await settle("Open constrained input");
-        const date = constrained.menu.querySelector<HTMLInputElement>("input");
+        const date = constrained.menu.querySelector<HTMLInputElement>("[data-date-endpoint]");
         const originalDate = date.value;
         const previousDay = modules.model.formatDate(modules.model.addDays(modules.model.parseDate(originalDate), -1));
         const nextDay = modules.model.formatDate(modules.model.addDays(modules.model.parseDate(originalDate), 1));
@@ -324,17 +326,18 @@ for (const viewport of [
             const height = (input: HTMLInputElement) => input.getBoundingClientRect().height;
             const measurements: Record<string, unknown> = {frontend: source.frontend, width: innerWidth};
             const current = mount();
-            const inputs = current.menu.querySelectorAll<HTMLInputElement>("input");
+            const inputs = current.menu.querySelectorAll<HTMLInputElement>("[data-date-endpoint]");
+            const includeTime = current.menu.querySelector<HTMLInputElement>("[data-date-include-time]");
             await settle();
             const dateOnly = [height(inputs[0]), height(inputs[1])];
             measurements.dateOnly = dateOnly;
-            inputs[3].click();
+            includeTime.click();
             await settle();
             const withTime = [height(inputs[0]), height(inputs[1])];
             const times = Array.from(current.menu.querySelectorAll<HTMLInputElement>('[data-date-picker-part="time"]')).map(height);
             measurements.withTime = withTime;
             measurements.times = times;
-            inputs[3].click();
+            includeTime.click();
             await settle();
             const restored = [height(inputs[0]), height(inputs[1])];
             measurements.restored = restored;

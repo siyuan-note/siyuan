@@ -239,7 +239,8 @@ export const openMenuPanel = (options: IOpenAVPanelOptions) => {
 
             panelDescriptor.bind?.(context);
             if (["select", "date", "relation", "rollup"].includes(options.type)) {
-                const inputElement = menuElement.querySelector("input");
+                const inputElement = menuElement.querySelector<HTMLInputElement>(options.type === "date" ?
+                    "[data-date-endpoint], [data-lunar-time]" : "input");
                 if (inputElement && (options.type !== "select" || !isMobile())) {
                     inputElement.select();
                     inputElement.focus();

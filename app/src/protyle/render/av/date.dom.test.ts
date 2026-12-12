@@ -51,12 +51,17 @@ test("date panels embed a shared calendar without changing range, batch, clear o
             panel.innerHTML = '<div class="b3-menu">' + modules["./date"].getDateHTML([cell]) + "</div>";
             close = modules["./date"].bindDateEvent({menuElement: panel.querySelector(".b3-menu"), cellElements: [cell],
                 data: {}, requireExplicitChange: explicit});
-            return panel.querySelectorAll<HTMLInputElement>("input:not([data-date-picker-part])");
+            return [...panel.querySelectorAll<HTMLInputElement>("[data-date-endpoint]"),
+                panel.querySelector<HTMLInputElement>("[data-date-end]"), panel.querySelector<HTMLInputElement>("[data-date-include-time]")];
         };
+        const status = () => panel.querySelector<HTMLElement>('[data-date-inline] [role="status"]:not(.ft__error)');
         let inputs = mount(true);
+        equal(status().textContent, window.siyuan.languages.startDate, "Range identifies the active start date");
+        equal(status().classList.contains("ft__primary"), false, "Range status does not look like a link");
         equal(panel.querySelectorAll(".date-picker__calendar").length, 1, "Range shares one calendar");
         equal(panel.querySelectorAll(".b3-dialog__container, .date-picker__fields, .date-picker__shortcuts").length, 0, "No extra surface, fields or clear");
         inputs[1].focus();
+        equal(status().textContent, window.siyuan.languages.endDate, "Status follows the active end date");
         equal(updates.length, 0, "Focusing endpoint does not save batch prefill");
         close();
         equal(updates.length, 0, "Batch close without edits does not save");
@@ -82,6 +87,8 @@ test("date panels embed a shared calendar without changing range, batch, clear o
         equal(inputs[0].value, "2026-02-10", "All-day toggle restores date only");
         inputs[2].click();
         equal(inputs[1].classList.contains("fn__none"), true, "End switch hides only its endpoint");
+        equal(status(), null, "Single dates do not repeat the start label");
+        equal(panel.querySelectorAll('[data-date-inline] .ft__error[role="status"]').length, 1, "Validation feedback remains available");
         inputs[2].click();
         equal(inputs[1].value, "2026-02-20", "Hidden endpoint value is preserved");
         inputs[0].value = "2026-02-31";
@@ -278,9 +285,11 @@ test("date panels embed a shared calendar without changing range, batch, clear o
         for (const isNotTime of [true, false]) {
             Object.assign(initial, {isNotTime, hasEndDate: false, isNotEmpty2: true, content2: 0});
             inputs = mount(true);
+            equal(status(), null, "Single dates open without a duplicate label with or without time");
             equal(inputs[1].value, "", "An incorrectly marked empty endpoint stays empty");
             fillDate(inputs[0], "2025.8.6");
             inputs[2].click();
+            equal(status().textContent, window.siyuan.languages.startDate, "Enabling the range restores the active date hint");
             equal(inputs[1].value, "2025-08-06", "A new end follows the live start draft");
             close();
             const range = updates.at(-1);

@@ -274,8 +274,10 @@ const fixture = (type, {count = 1, batch = "", groups = false, cached = true, re
         inputs[2].checked = false;
         inputs[3].checked = false;
         const host = element();
-        const menuElement = {querySelectorAll: () => inputs,
-            querySelector: selector => selector === "[data-date-inline]" ? host : null};
+        const menuElement = {
+            querySelectorAll: selector => selector === "[data-date-endpoint]" ? inputs.slice(0, 2) : [],
+            querySelector: selector => ({"[data-date-end]": inputs[2], "[data-date-include-time]": inputs[3], "[data-date-inline]": host})[selector],
+        };
         const panelContext = {options: {protyle, blockElement: block, cellElements: cells, requireExplicitChange: true},
             data: state.data, fields: columns, menuElement, cellRect: cells.at(-1).getBoundingClientRect()};
         api.datePanel.bind(panelContext);

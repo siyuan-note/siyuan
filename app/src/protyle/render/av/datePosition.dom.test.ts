@@ -67,7 +67,19 @@ for (const [width, height, mobile] of [[1536, 825, false], [400, 600, false], [3
                 modules.datePanel.datePanel.bind(context);
             };
             mount(); await tick();
-            const inputs = menu.querySelectorAll<HTMLInputElement>("input:not([data-date-picker-part])");
+            const [start, end] = menu.querySelectorAll<HTMLInputElement>("[data-date-endpoint]");
+            const hasEnd = menu.querySelector<HTMLInputElement>("[data-date-end]");
+            const includeTime = menu.querySelector<HTMLInputElement>("[data-date-include-time]");
+            const divider = menu.querySelector(".b3-menu__separator");
+            ok(menu.querySelectorAll(".b3-menu__separator").length === 1, "One divider separates options from dates");
+            ok(hasEnd.parentElement.nextElementSibling === includeTime.parentElement &&
+                includeTime.parentElement.nextElementSibling === divider && divider.nextElementSibling === start.closest(".date-picker__endpoint"),
+                "Both switches precede the date fields in tab order");
+            ok(end.closest(".date-picker__endpoint").nextElementSibling === menu.querySelector("[data-date-inline]"),
+                "Calendar immediately follows the date fields");
+            ok(includeTime.getBoundingClientRect().bottom <= start.getBoundingClientRect().top &&
+                start.getBoundingClientRect().bottom <= menu.querySelector(".date-picker__navigation").getBoundingClientRect().top,
+                "Options, date and calendar are vertically ordered");
             let items = menu.querySelector<HTMLElement>(".b3-menu__items");
             const check = (step: string) => {
                 const rect = menu.getBoundingClientRect();
@@ -97,8 +109,8 @@ for (const [width, height, mobile] of [[1536, 825, false], [400, 600, false], [3
                 ok(svg.width > 0 && svg.height > 0, "real navigation icon remains visible");
             }
             for (let cycle = 0; cycle < 2; cycle++) {
-                inputs[2].click(); await tick(); check("range");
-                inputs[3].click(); await tick(); check("time");
+                hasEnd.click(); await tick(); check("range");
+                includeTime.click(); await tick(); check("time");
                 for (const split of menu.querySelectorAll<HTMLElement>(".date-picker__split")) {
                     const pair = Array.from(split.querySelectorAll<HTMLInputElement>("input"));
                     const [dateRect, timeRect] = pair.map(input => input.getBoundingClientRect());
@@ -117,9 +129,9 @@ for (const [width, height, mobile] of [[1536, 825, false], [400, 600, false], [3
                         ok(Math.abs(dateRect.left - timeRect.left) <= 1, "wrapped inputs remain aligned");
                     }
                 }
-                inputs[1].focus(); await tick(); check("end focus");
+                end.focus(); await tick(); check("end focus");
                 const endpoint = menu.querySelector(".date-picker__endpoint > span").getBoundingClientRect();
-                const toggle = inputs[2].parentElement.firstElementChild.getBoundingClientRect();
+                const toggle = hasEnd.parentElement.firstElementChild.getBoundingClientRect();
                 ok(Math.abs(endpoint.left - toggle.left) <= 1, "endpoint and menu row labels align");
                 menu.querySelector<HTMLButtonElement>(".date-picker__month-toggle").click(); await tick(); check("year editor");
                 const year = menu.querySelector<HTMLInputElement>(".date-picker__year");
@@ -133,7 +145,7 @@ for (const [width, height, mobile] of [[1536, 825, false], [400, 600, false], [3
                 const fourDigits = measure.measureText("0000").width;
                 ok(Math.abs(yearTextWidth - fourDigits) <= 2, `year field fits four figures (${yearTextWidth} vs ${fourDigits})`);
                 year.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape", bubbles: true}));
-                inputs[3].click(); inputs[2].click(); await tick(); check("collapsed");
+                includeTime.click(); hasEnd.click(); await tick(); check("collapsed");
             }
             for (const top of [40, innerHeight / 2, innerHeight - 24]) {
                 cell.style.top = top + "px";
@@ -156,7 +168,7 @@ for (const [width, height, mobile] of [[1536, 825, false], [400, 600, false], [3
             const baselineWrites = writes;
             Object.assign(window, {datePanelQA: {menu, panel, check,
                 inspect: () => ({top: menu.getBoundingClientRect().top, writes: writes - baselineWrites,
-                    date: menu.querySelector<HTMLInputElement>("input").value}),
+                    date: menu.querySelector<HTMLInputElement>("[data-date-endpoint]").value}),
                 close: () => { context.closeCB(); panel.remove(); },
                 disposed: () => observers.size === 0}});
             return "date positioning passed";
@@ -165,8 +177,8 @@ for (const [width, height, mobile] of [[1536, 825, false], [400, 600, false], [3
             const assert = require("node:assert/strict");
             const tick = () => new Promise(resolve => setTimeout(resolve, 100));
             const before = await run("datePanelQA.inspect()");
-            for (const index of [2, 3]) {
-                const p = await run(`(() => {const input = datePanelQA.menu.querySelectorAll('input:not([data-date-picker-part])')[${index}];
+            for (const selector of ["[data-date-end]", "[data-date-include-time]"]) {
+                const p = await run(`(() => {const input = datePanelQA.menu.querySelector('${selector}');
                     input.scrollIntoView({block:'nearest'}); const r = input.getBoundingClientRect();
                     return {x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)};})()`);
                 const top = (await run("datePanelQA.inspect()")).top;
@@ -179,7 +191,7 @@ for (const [width, height, mobile] of [[1536, 825, false], [400, 600, false], [3
                 const after = await run("datePanelQA.inspect()");
                 assert.equal(after.writes, 0, "Toggle release does not click clear or submit");
                 assert.equal(after.date.substring(0, 10), before.date.substring(0, 10), "Toggle release does not select a shifted calendar day");
-                assert.equal(await run(`datePanelQA.menu.querySelectorAll('input:not([data-date-picker-part])')[${index}].checked`), true);
+                assert.equal(await run(`datePanelQA.menu.querySelector('${selector}').checked`), true);
                 await run("datePanelQA.check('pointer expansion')");
             }
             win.setContentSize(320, 400); await tick();

@@ -38,22 +38,21 @@ export const getDateHTML = (cellElements: HTMLElement[], format?: TAVDateFormat)
         cellValue.hasEndDate ? dayjs(cellValue.content || currentDate).format("YYYY-MM-DD HH:mm") : "";
     return `<div class="b3-menu__items">
 <div>
-    <label class="date-picker__endpoint"><span class="ft__smaller">${window.siyuan.languages.startDate}</span>
-    <input type="${isNotTime ? "date" : "datetime-local"}" max="${isNotTime ? "9999-12-31" : "9999-12-31 23:59"}" value="${value}" data-original-timestamp="${cellValue.isNotEmpty ? cellValue.content : ""}" data-value="${dayjs(cellValue.content || currentDate).format("YYYY-MM-DD HH:mm")}" class="b3-text-field"></label>
-    <label class="date-picker__endpoint${cellValue.hasEndDate ? "" : " fn__none"}"><span class="ft__smaller">${window.siyuan.languages.endDate}</span>
-    <input type="${isNotTime ? "date" : "datetime-local"}" max="${isNotTime ? "9999-12-31" : "9999-12-31 23:59"}" value="${value2}" data-original-timestamp="${originalEnd}" data-value="${endWithTime}" class="b3-text-field${cellValue.hasEndDate ? "" : " fn__none"}"></label>
-    <button class="b3-menu__separator"></button>
     <label class="b3-menu__item">
         <span class="fn__flex-center">${window.siyuan.languages.endDate}</span>
         <span class="fn__space fn__flex-1"></span>
-        <input type="checkbox" class="b3-switch b3-switch--menu"${cellValue.hasEndDate ? " checked" : ""}>
+        <input data-date-end type="checkbox" class="b3-switch b3-switch--menu"${cellValue.hasEndDate ? " checked" : ""}>
     </label>
     <label class="b3-menu__item">
         <span class="fn__flex-center">${window.siyuan.languages.includeTime}</span>
         <span class="fn__space fn__flex-1"></span>
-        <input type="checkbox" class="b3-switch b3-switch--menu"${isNotTime ? "" : " checked"}>
+        <input data-date-include-time type="checkbox" class="b3-switch b3-switch--menu"${isNotTime ? "" : " checked"}>
     </label>
     <button class="b3-menu__separator"></button>
+    <label class="date-picker__endpoint"><span class="ft__smaller">${window.siyuan.languages.startDate}</span>
+    <input data-date-endpoint type="${isNotTime ? "date" : "datetime-local"}" max="${isNotTime ? "9999-12-31" : "9999-12-31 23:59"}" value="${value}" data-original-timestamp="${cellValue.isNotEmpty ? cellValue.content : ""}" data-value="${dayjs(cellValue.content || currentDate).format("YYYY-MM-DD HH:mm")}" class="b3-text-field"></label>
+    <label class="date-picker__endpoint${cellValue.hasEndDate ? "" : " fn__none"}"><span class="ft__smaller">${window.siyuan.languages.endDate}</span>
+    <input data-date-endpoint type="${isNotTime ? "date" : "datetime-local"}" max="${isNotTime ? "9999-12-31" : "9999-12-31 23:59"}" value="${value2}" data-original-timestamp="${originalEnd}" data-value="${endWithTime}" class="b3-text-field${cellValue.hasEndDate ? "" : " fn__none"}"></label>
     <div data-date-inline></div>
     <button class="b3-menu__item" data-type="clearDate">
         <svg class="b3-menu__icon"><use xlink:href="#iconTrashcan"></use></svg>
@@ -86,27 +85,29 @@ export const bindDateEvent = (options: {
     if ((options.format ?? options.cellElements?.[0]?.dataset.dateFormat) === "lunar") {
         return bindLunarDateEvent(options);
     }
-    const inputElements: NodeListOf<HTMLInputElement> = options.menuElement.querySelectorAll("input");
+    const endpoints = Array.from(options.menuElement.querySelectorAll<HTMLInputElement>("[data-date-endpoint]"));
+    const [start, end] = endpoints;
+    const hasEnd = options.menuElement.querySelector<HTMLInputElement>("[data-date-end]");
+    const includeTime = options.menuElement.querySelector<HTMLInputElement>("[data-date-include-time]");
     let dirty = false;
     let submitted = false;
     const timeEdited = [false, false];
 
-    [inputElements[0], inputElements[1]].forEach(input => input.addEventListener("input", () => { dirty = true; }));
-    const picker = bindInlineDatePicker(options.menuElement.querySelector("[data-date-inline]"),
-        [inputElements[0], inputElements[1]], {
-            normalizeDateDraft,
-            onChange: (input, state) => {
-                if (state.part === "time") { timeEdited[input === inputElements[0] ? 0 : 1] = true; }
-                if (!state.valid || state.kind === "input") { return; }
-                dirty = true;
-            },
-        });
-    picker.activate(inputElements[0]);
+    endpoints.forEach(input => input.addEventListener("input", () => { dirty = true; }));
+    const picker = bindInlineDatePicker(options.menuElement.querySelector("[data-date-inline]"), endpoints, {
+        normalizeDateDraft,
+        onChange: (input, state) => {
+            if (state.part === "time") { timeEdited[input === start ? 0 : 1] = true; }
+            if (!state.valid || state.kind === "input") { return; }
+            dirty = true;
+        },
+    });
+    picker.activate(start);
     const validate = () => picker.validate() &&
-        [inputElements[0], inputElements[1]].every(input => validateInlineDateInput(input));
+        endpoints.every(input => validateInlineDateInput(input));
 
     const buildDateStr = (index: number): string => {
-        const inputVal = getInlineDateValue(inputElements[index]);
+        const inputVal = getInlineDateValue(endpoints[index]);
         if (inputVal) {
             return inputVal.length > 10 ? inputVal : inputVal + " 00:00";
         }
@@ -116,8 +117,8 @@ export const bindDateEvent = (options: {
     const timestamp = (index: number) => {
         const value = buildDateStr(index);
         const parsed = getFullYearTime(value) || 0;
-        const original = Number(inputElements[index].dataset.originalTimestamp);
-        if (!parsed || !original || timeEdited[index] || !inputElements[3].checked ||
+        const original = Number(endpoints[index].dataset.originalTimestamp);
+        if (!parsed || !original || timeEdited[index] || !includeTime.checked ||
             value.substring(11) !== dayjs(original).format("HH:mm")) { return parsed; }
         // 分钟界面未编辑时间时，保留存量值中不可见的秒和毫秒。
         if (value.substring(0, 10) === dayjs(original).format("YYYY-MM-DD")) { return original; }
@@ -135,12 +136,12 @@ export const bindDateEvent = (options: {
             isNotEmpty: content1 !== 0,
             content2: content2,
             isNotEmpty2: content2 !== 0,
-            hasEndDate: inputElements[2].checked,
-            isNotTime: !inputElements[3].checked,
+            hasEndDate: hasEnd.checked,
+            isNotTime: !includeTime.checked,
         }, options.cellElements, getFieldsByData(options.data));
     };
 
-    inputElements.forEach(item => {
+    [start, end, hasEnd, includeTime].forEach(item => {
         item.addEventListener("keydown", (event) => {
             if (event.key !== "Escape") {
                 event.stopPropagation();
@@ -156,61 +157,53 @@ export const bindDateEvent = (options: {
             }
         });
     });
-    inputElements[0].addEventListener("change", () => {
+    start.addEventListener("change", () => {
         dirty = true;
-        inputElements[0].dataset.value = buildDateStr(0);
+        start.dataset.value = buildDateStr(0);
     });
-    inputElements[1].addEventListener("change", () => {
+    end.addEventListener("change", () => {
         dirty = true;
-        inputElements[1].dataset.value = buildDateStr(1);
+        end.dataset.value = buildDateStr(1);
     });
-    inputElements[2].addEventListener("change", () => {
+    hasEnd.addEventListener("change", () => {
         dirty = true;
-        if (inputElements[2].checked) {
-            const start = inputElements[0];
-            const end = inputElements[1];
+        if (hasEnd.checked) {
             if (!getInlineDateValue(end) && validateInlineDateInput(start)) {
                 const startValue = getInlineDateValue(start);
                 setInlineDateValue(end, startValue);
-                const useCachedTime = !inputElements[3].checked && startValue && start.dataset.value.slice(0, 10) === startValue;
+                const useCachedTime = !includeTime.checked && startValue && start.dataset.value.slice(0, 10) === startValue;
                 end.dataset.value = useCachedTime ? start.dataset.value : buildDateStr(1);
                 end.dataset.originalTimestamp = useCachedTime ? start.dataset.originalTimestamp : String(timestamp(0));
                 timeEdited[1] = !!useCachedTime && timeEdited[0];
             }
-            inputElements[1].classList.remove("fn__none");
+            end.classList.remove("fn__none");
         } else {
-            inputElements[1].classList.add("fn__none");
+            end.classList.add("fn__none");
         }
-        inputElements[1].closest(".date-picker__endpoint")?.classList.toggle("fn__none", !inputElements[2].checked);
+        end.closest(".date-picker__endpoint")?.classList.toggle("fn__none", !hasEnd.checked);
         picker.update();
     });
-    inputElements[3].addEventListener("change", () => {
+    includeTime.addEventListener("change", () => {
         if (!validate()) {
-            inputElements[3].checked = !inputElements[3].checked;
+            includeTime.checked = !includeTime.checked;
             return;
         }
         dirty = true;
-        [inputElements[0], inputElements[1]].forEach(input => {
+        endpoints.forEach(input => {
             const value = getInlineDateValue(input);
             if (getInlineDateType(input) === "datetime-local" || value !== input.dataset.value.substring(0, 10)) {
                 input.dataset.value = value ? value.length > 10 ? value : value + " 00:00" : "";
             }
         });
-        if (inputElements[3].checked) {
-            inputElements[0].dataset.datePickerType = "datetime-local";
-            inputElements[1].dataset.datePickerType = "datetime-local";
-            inputElements[0].setAttribute("max", "9999-12-31 23:59");
-            inputElements[1].setAttribute("max", "9999-12-31 23:59");
-            setInlineDateValue(inputElements[0], inputElements[0].dataset.value);
-            setInlineDateValue(inputElements[1], inputElements[1].dataset.value);
-        } else {
-            inputElements[0].dataset.datePickerType = "date";
-            inputElements[1].dataset.datePickerType = "date";
-            inputElements[0].setAttribute("max", "9999-12-31");
-            inputElements[1].setAttribute("max", "9999-12-31");
-            inputElements[0].value = inputElements[0].dataset.value.substring(0, 10);
-            inputElements[1].value = inputElements[1].dataset.value.substring(0, 10);
-        }
+        endpoints.forEach(input => {
+            input.dataset.datePickerType = includeTime.checked ? "datetime-local" : "date";
+            input.setAttribute("max", includeTime.checked ? "9999-12-31 23:59" : "9999-12-31");
+            if (includeTime.checked) {
+                setInlineDateValue(input, input.dataset.value);
+            } else {
+                input.value = input.dataset.value.substring(0, 10);
+            }
+        });
         picker.update();
     });
     return () => {

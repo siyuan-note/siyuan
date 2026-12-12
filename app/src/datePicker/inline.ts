@@ -156,9 +156,9 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
         field = createDateField(host, {...getConstraints(active), value: renderedValue,
             languages, hideFields: true, hideClear: true, onChange: emit});
         field.element.classList.add("date-picker--inline");
-        if (inputs.length > 1) {
+        if (inputs.some(input => input !== active && available(input))) {
             const status = doc.createElement("div");
-            status.className = "ft__smaller ft__primary";
+            status.className = "ft__smaller ft__on-surface";
             status.setAttribute("role", "status");
             status.textContent = active.getAttribute("aria-label") ||
                 (inputs.indexOf(active) === 0 ? languages.startDate : languages.endDate);

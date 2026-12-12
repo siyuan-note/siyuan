@@ -17,6 +17,9 @@ function prepareArguments(context) {
 
 module.exports = async function beforePack(context) {
     const args = prepareArguments(context);
+    if (context.electronPlatformName === "linux") {
+        await require("./appImage").prepareAppImage(context);
+    }
     await new Promise((resolve, reject) => {
         const child = spawn(process.platform === "win32" ? "python" : "python3", args, {stdio: "inherit"});
         child.on("error", reject);

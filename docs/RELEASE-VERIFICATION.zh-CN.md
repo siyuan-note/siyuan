@@ -36,32 +36,32 @@ git push origin v3.9.0-beta.1
 
 ### 3. 等待自动构建与发布
 
-在 GitHub Actions 中查看本次标签对应的 `CD For SiYuan` 运行记录。工作流生成发布说明、运行检查并构建以下八个安装包：
+在 GitHub Actions 中查看本次标签对应的 `CD For SiYuan` 运行记录。工作流生成发布说明、运行检查并生成八个安装包和一个 AppImage 更新文件：
 
 | 平台 | 自动发布产物 |
 | --- | --- |
 | Windows | AMD64 NSIS 安装包 |
-| Linux | AMD64 AppImage、tar.gz、deb、rpm，共四个包 |
+| Linux | AMD64 AppImage、tar.gz、deb、rpm 和对应的 `.AppImage.zsync` |
 | macOS | Intel、Apple Silicon 两个 DMG |
 | Android | 官方版 ARM64 APK |
 
 开发版当前不自动发布 Windows ARM64、Linux ARM64、Appx、鸿蒙、iOS 或其他 Android 渠道包，不使用正式版的全平台齐全清单。
 
-工作流会自动生成并校验 `SHA256SUMS.txt`，创建预发布草稿，上传安装包与摘要文件，再核对远端资产摘要，全部匹配后自动公开为预发布版本。这里的摘要由 GitHub Actions 生成；正式版本地构建脚本仍不生成摘要，由发布者最后手动执行自己的工具。
+工作流会自动生成并校验 `SHA256SUMS.txt`，创建预发布草稿，上传安装包、更新文件与摘要文件，再核对远端资产摘要，全部匹配后自动公开为预发布版本。这里的摘要由 GitHub Actions 生成；正式版本地构建脚本仍不生成摘要，由发布者最后手动执行自己的工具。
 
 ### 4. 检查结果与处理失败
 
 - 确认本次工作流完成，检查测试日志；部分测试允许失败后继续，发布成功不代表所有测试都通过
-- 确认对应标签的 GitHub Release 已公开且标记为预发布，版本正确，八个安装包及 `SHA256SUMS.txt` 均已上传
+- 确认对应标签的 GitHub Release 已公开且标记为预发布，版本正确，八个安装包、`.AppImage.zsync` 及 `SHA256SUMS.txt` 均已上传
 - 若构建或上传失败，先检查失败步骤和已有 Release 状态；修复环境问题后可重跑失败任务，涉及源代码或版本调整时使用新的预发布版本和标签
 - Android 依赖请求遇到 HTTP 429 或临时 5xx，以及 GitHub 发布接口遇到临时 5xx 时，失败步骤最多退避重试两次；编译、签名、权限及校验错误不会因此重试
 - 重试发布前重新读取草稿和远端资产，跳过摘要匹配的文件，只补缺失文件或 GitHub 留下的空上传占位；不会覆盖已上传但摘要不符的文件，也不会修改已公开的版本。不要同时手动上传或提前公开草稿
 
 ### 预发布产物验证
 
-`CD For SiYuan` 发布前要求 Windows AMD64 的 `win.exe`、macOS ARM64 的 DMG 和 Linux AMD64 的 deb 实际安装并启动到主界面。八个发布资产（含 Android APK）均需通过静态校验。三个桌面启动报告的 SHA-256 必须与待发布文件一致，发布任务还会按校验报告中的摘要复核全部待上传的安装包。
+`CD For SiYuan` 发布前要求 Windows AMD64 的 `win.exe`、macOS ARM64 的 DMG 和 Linux AMD64 的 deb 实际安装并启动到主界面。九个发布资产（含 Android APK 和 AppImage 更新文件）均需通过静态校验。三个桌面启动报告的 SHA-256 必须与待发布文件一致，发布任务还会按校验报告中的摘要复核全部待上传的安装包和更新文件。
 
-在 `CD For SiYuan` 的手动启动表单中选择 `windows`、`macos`、`linux` 或 `static`，填写构建的 Actions 运行 ID 和安装包版本号。桌面任务分别静默安装 Windows AMD64 安装包、挂载并部署 Apple Silicon DMG、通过包管理器安装 Linux AMD64 deb。应用启动后，验收等待可见主界面的前端就绪信号，并上传日志及安装包的 SHA-256。选择 `static` 可对同一次构建的八个发布资产运行包内静态校验。
+在 `CD For SiYuan` 的手动启动表单中选择 `windows`、`macos`、`linux` 或 `static`，填写构建的 Actions 运行 ID 和安装包版本号。桌面任务分别静默安装 Windows AMD64 安装包、挂载并部署 Apple Silicon DMG、通过包管理器安装 Linux AMD64 deb。应用启动后，验收等待可见主界面的前端就绪信号，并上传日志及安装包的 SHA-256。选择 `static` 可对同一次构建的九个发布资产运行静态校验。
 
 选择 `windows-candidate` 可从所选分支单独构建 Windows AMD64 安装包，再运行同一项安装启动验收。选择 `release-check` 并填写现有构建的 Actions 运行 ID 和版本号，可运行同样的三项安装启动和八项静态校验。该模式只生成验收报告和校验和。
 
@@ -118,6 +118,7 @@ WSL 同步安排在环境检查和签名证书检查之前。如果 SSH 需要�
 
 ### 3. 准备构建环境
 
+- 在 WSL 中安装 `binutils` 和 `zsync`，Linux 打包需要 `readelf` 和 `zsyncmake`
 - 准备 Go、Node、pnpm、Windows 双架构编译器、gomobile、Android SDK/NDK、DevEco Studio 和 7-Zip；Appx 还需 `electron-windows-store`
 - OCR 运行库归档缓存位于项目的 `.cache/ocr/`；手动下载时保留原文件名，不解压，脚本校验摘要后复用
 - 停止正在运行的前端开发构建
@@ -196,7 +197,7 @@ macOS、iOS 在对应构建机器上完成构建和签名。macOS 完成公证�
 | 平台 | 必需产物 |
 | --- | --- |
 | Windows | AMD64、ARM64 两个 NSIS 安装包 |
-| Linux | AMD64、ARM64 各包含 AppImage、tar.gz、deb、rpm，共八个包 |
+| Linux | AMD64、ARM64 各包含 AppImage、tar.gz、deb、rpm 和对应的 `.AppImage.zsync`，共八个包和两个更新文件 |
 | macOS | Intel、Apple Silicon 两个 DMG |
 | Microsoft Store | 两个架构的 Appx |
 | Android | 官方版、国内渠道 APK，以及 Google Play、华为渠道 AAB，共四个包 |
@@ -210,9 +211,11 @@ python -X utf8 scripts/verify-release.py check --version 3.9.0
 
 校验器已检查必需前端入口，整套前端漏打包会报错。当前架构检查并不完整，也不检查此次应发布的平台是否齐全，因此不能代替上面的人工核对；校验器不验证 `SHA256SUMS.txt`。
 
+AppImage 内嵌的更新信息按架构匹配文件，正式版使用 `latest`，开发版使用 `latest-pre`。每个 `.AppImage.zsync` 都要和同名 AppImage 一起发布。校验器会检查下载地址、文件名、大小、SHA-1 和分块校验表长度。重新打包后需要使用同次构建生成的更新文件。
+
 ### 8. 手动生成校验和
 
-全部产物收齐并校验通过后，在桌面 `siyuan` 目录中手动执行自己的 `checksum.exe`，生成 `SHA256SUMS.txt`。后续添加或替换安装包后，需重新检查并再次手动生成。上传时使用这份最终清单。
+全部产物收齐并校验通过后，在桌面 `siyuan` 目录中手动执行自己的 `checksum.exe`，生成 `SHA256SUMS.txt`。确认清单包含两个 `.AppImage.zsync` 文件。后续添加或替换安装包或更新文件后，需重新检查并再次手动生成。上传时使用这份最终清单。
 
 ### 9. 手动发布与上架
 
@@ -230,7 +233,7 @@ git diff --exit-code $releaseCommit origin/master
 
 在 GitHub 创建 Release 时输入新标签 `v3.9.0`，选择创建新标签，目标分支选择 `master`，核对目标提交。发布 Release 时由 GitHub 创建标签，无需在本地手动打标签或推送标签。已有同名标签时先核对其指向，不覆盖或重复创建。
 
-- 将公开分发的安装包和最终的 `SHA256SUMS.txt` 上传至 `siyuan-note/siyuan` 的 GitHub Release，核对版本、目标提交和文件名后公开正式版
+- 将公开分发的安装包、两个 `.AppImage.zsync` 和最终的 `SHA256SUMS.txt` 上传至 `siyuan-note/siyuan` 的 GitHub Release，核对版本、目标提交和文件名后公开正式版
 - 确认正式版标签已创建，并检查 [Release Docker Image](../.github/workflows/dockerimage.yml) 的运行状态；该工作流监听 `v*` 标签推送，正式版同时更新 `latest`，预发行版只发布版本标签，仅合并分支不会触发
 - 通过下载域名下载安装包并核对摘要
 - 上传百度网盘
@@ -367,7 +370,7 @@ python -X utf8 scripts/verify-release.py check D:/releases/siyuan --version 3.9.
 - 本地前端生产构建一次，Linux 前端在 WSL 中构建
 - Windows 在全新目录构建两个架构内核，生成临时 Electron Builder 配置启用证书签名，不修改仓库 YAML，不复用开发内核目录；默认生成两个 NSIS 包并检查 Authenticode 签名
 - Windows 资源工具固定为 `goversioninfo v1.7.0`：先检查 `GOBIN`（未设置时为 `GOPATH/bin`）下的工具及其 Go 模块版本，匹配时直接复用，仅缺失或版本不符时安装该固定版本，安装后再次验证；不在每次构建时查询 `latest`
-- Linux 调用现有 `scripts/linux-build.sh --target=all`，收集双架构 TAR、AppImage、DEB、RPM 共八个包
+- Linux 调用现有 `scripts/linux-build.sh --target=all`，收集双架构 TAR、AppImage、DEB、RPM 共八个包和两个 `.AppImage.zsync` 文件
 - Android 在本次临时目录生成新 AAR，确认内核版本和架构后复制到工程；生成并复制新 `app.zip`，再运行 `gradlew clean buildReleaseTask` 生成四个渠道包；官方版收集为 `siyuan-版本号.apk`（例如 `siyuan-3.9.0.apk`），不带 `official` 或 `release` 后缀，其他渠道保持原文件名
 - 鸿蒙仅构建并复制 ARM64 真机内核，不构建 x86_64 模拟器内核；release 工程须保持 ARM64 ABI 筛选及排除 x86_64 库的配置。使用同一份新 `app.zip`，通过 Hvigor release 模式执行 `assembleApp`，对应 DevEco Studio 的“构建 - 编译 Hap(s)/APP(s) - 编译 APP(s)”，只收集 `build/outputs/default/siyuan-harmony-default-signed.app`，缺少签名产物时失败，不收集 `unsigned.app` 或单独的 HAP
 - 鸿蒙内核通过 `scripts/harmony-kernel-build.sh` 构建，复用开发部署流程的独立 Go 工具链适配；Linux 打包期间的后台编译和单独鸿蒙构建均使用该入口。工具链副本及三处源码适配见[贡献指南](../.github/CONTRIBUTING.zh-CN.md#harmony)，不修改系统 Go 或共享模块缓存

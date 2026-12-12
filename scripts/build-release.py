@@ -715,7 +715,7 @@ class Builder:
             self.harmony_prebuilt_started = started
         folder = self.wsl_root / "app/build"
         expected = [folder / f"siyuan-{self.version}-linux{arch}.{extension}"
-                    for arch in ("", "-arm64") for extension in ("tar.gz", "AppImage", "deb", "rpm")]
+                    for arch in ("", "-arm64") for extension in ("tar.gz", "AppImage", "AppImage.zsync", "deb", "rpm")]
         self.collect(expected, "Linux", started)
 
     def parallel_platforms(self, assets):
@@ -944,7 +944,7 @@ def main():
     print(f"发布记录根目录：{args.records_dir.resolve()}；实际执行时按版本和时间创建独立目录")
     descriptions = {
         "windows": "构建 AMD64/ARM64 内核 - YubiKey 签名 - 生成两个 NSIS 安装包 - 检查签名",
-        "linux": f"WSL 用户 {args.wsl_user}、目录 {args.wsl_repo} - 检查源代码一致 - 双架构构建 TAR/AppImage/DEB/RPM",
+        "linux": f"WSL 用户 {args.wsl_user}、目录 {args.wsl_repo} - 检查源代码一致 - 双架构构建 TAR/AppImage/DEB/RPM 和 AppImage.zsync",
         "android": "生成新 kernel.aar - 核对版本和架构 - 自动复制内核及 app.zip - Gradle 四渠道 release 构建",
         "harmony": "WSL 构建 ARM64 真机内核 - 更新 app.zip - Hvigor release 构建 APP",
     }

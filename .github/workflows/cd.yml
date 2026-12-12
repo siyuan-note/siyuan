@@ -122,7 +122,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y 7zip
-      - name: Verify the eight release assets
+      - name: Verify the release assets
         shell: bash
         env:
           VERSION: ${{ needs.prepare.outputs.version || inputs.artifact_version }}
@@ -1252,6 +1252,7 @@ jobs:
           VERSION="${{ needs.prepare.outputs.version }}"
           mkdir -p release-assets
           cp "siyuan-linux/siyuan-${VERSION}-linux.AppImage" release-assets/
+          cp "siyuan-linux/siyuan-${VERSION}-linux.AppImage.zsync" release-assets/
           cp "siyuan-linux/siyuan-${VERSION}-linux.tar.gz" release-assets/
           cp "siyuan-linux/siyuan-${VERSION}-linux.deb" release-assets/
           cp "siyuan-linux/siyuan-${VERSION}-linux.rpm" release-assets/

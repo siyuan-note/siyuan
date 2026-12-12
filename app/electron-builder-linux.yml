@@ -17,6 +17,7 @@ files:
   - "electron-dist"
 afterPack: "./scripts/afterPack.js"
 beforePack: "./scripts/beforePack.js"
+artifactBuildCompleted: "./scripts/appImage.js"
 extraFiles:
   - from: "../LICENSE"
     to: "LICENSE"

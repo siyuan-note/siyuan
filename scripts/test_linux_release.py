@@ -50,6 +50,8 @@ if [[ "$2" == dist-linux* ]]; then
  echo "package-end" >> "$EVENTS"
 fi
 ''')
+        for tool in ('readelf', 'zsyncmake'):
+            executable(root / 'bin' / tool, 'exit 0')
         for arch in ('x86_64', 'aarch64'):
             executable(root / ('bin/' + arch + '-linux-musl-gcc'), 'exit 0\n')
         executable(root / 'scripts/harmony-kernel-build.sh', '''

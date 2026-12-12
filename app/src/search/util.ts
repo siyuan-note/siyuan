@@ -4,6 +4,7 @@ import type {FileTreeGetDocRequestInput, FullTextSearchBlockData} from "../types
 import {updateSearchMethodControls} from "./methodCapabilities";
 import {bindSearchInput} from "./input";
 import {getAttr} from "./attrs";
+import {genSearchTip} from "./tip";
 import type {APICallbackResponse, APIPOSTRoutes, BlockQueryRequestInput} from "../types/api";
 import {getAllModels} from "../layout/getAll";
 /// #if !BROWSER
@@ -152,6 +153,12 @@ export const genSearch = (app: App, config: Config.IUILayoutTabSearchConfig, ele
     });
     const data = window.siyuan.storage[Constants.LOCAL_SEARCHKEYS];
     const unRefLocal = window.siyuan.storage[Constants.LOCAL_SEARCHUNREF];
+    const navigateTip = genSearchTip("↑/↓/PageUp/PageDown", window.siyuan.languages.searchTip1);
+    const openTip = genSearchTip(window.siyuan.languages.enterKey + "/" + window.siyuan.languages.doubleClick, window.siyuan.languages.searchTip2);
+    const openRight = [updateHotkeyTip(window.siyuan.config.keymap.editor.general.insertRight.custom),
+        updateHotkeyTip("⌥" + window.siyuan.languages.click)].filter(Boolean).join("/");
+    const openRightTip = genSearchTip(openRight, window.siyuan.languages.searchTip4);
+    const dismissTip = genSearchTip("Esc", window.siyuan.languages.searchTip5);
     element.innerHTML = `<div class="fn__flex-column" style="height: 100%;${closeCB ? "border-radius: var(--b3-border-radius-b);overflow: hidden;" : ""}">
     <div class="block__icons" style="overflow: auto">
         <span data-position="9south" data-type="previous" class="block__icon block__icon--show ariaLabel" disabled="disabled" aria-label="${window.siyuan.languages.previousLabel}"><svg><use xlink:href='#iconLeft'></use></svg></span>
@@ -250,12 +257,12 @@ export const genSearch = (app: App, config: Config.IUILayoutTabSearchConfig, ele
         <div id="searchPreview" class="fn__flex-1 search__preview"></div>
     </div>
     <div class="search__tip${closeCB ? "" : " fn__none"}">
-        <kbd>↑/↓/PageUp/PageDown</kbd> ${window.siyuan.languages.searchTip1}
-        <kbd>${updateHotkeyTip(window.siyuan.config.keymap.general.newFile.custom)}</kbd> ${window.siyuan.languages.new}
-        <kbd>${window.siyuan.languages.enterKey}/${window.siyuan.languages.doubleClick}</kbd> ${window.siyuan.languages.searchTip2}
-        <kbd>${window.siyuan.languages.click}</kbd> ${window.siyuan.languages.searchTip3}
-        <kbd>${updateHotkeyTip(window.siyuan.config.keymap.editor.general.insertRight.custom)}${window.siyuan.config.keymap.editor.general.insertRight.custom ? "/" : ""}${updateHotkeyTip("⌥" + window.siyuan.languages.click)}</kbd> ${window.siyuan.languages.searchTip4}
-        <kbd>Esc</kbd> ${window.siyuan.languages.searchTip5}
+        ${navigateTip}
+        ${genSearchTip(updateHotkeyTip(window.siyuan.config.keymap.general.newFile.custom), window.siyuan.languages.new)}
+        ${openTip}
+        ${genSearchTip(window.siyuan.languages.click, window.siyuan.languages.searchTip3)}
+        ${openRightTip}
+        ${dismissTip}
     </div>
 </div>
 <div class="fn__flex-column fn__none" id="searchAssets" style="height: 100%;${closeCB ? "border-radius: var(--b3-border-radius-b);overflow: hidden;" : ""}"></div>
@@ -282,10 +289,10 @@ export const genSearch = (app: App, config: Config.IUILayoutTabSearchConfig, ele
         <div id="searchUnRefPreview" class="fn__flex-1 search__preview"></div>
     </div>
     <div class="search__tip${closeCB ? "" : " fn__none"}">
-        <kbd>↑/↓/PageUp/PageDown</kbd> ${window.siyuan.languages.searchTip1}
-        <kbd>${window.siyuan.languages.enterKey}/${window.siyuan.languages.doubleClick}</kbd> ${window.siyuan.languages.searchTip2}
-        <kbd>${updateHotkeyTip(window.siyuan.config.keymap.editor.general.insertRight.custom)}${window.siyuan.config.keymap.editor.general.insertRight.custom ? "/" : ""}${updateHotkeyTip("⌥" + window.siyuan.languages.click)}</kbd> ${window.siyuan.languages.searchTip4}
-        <kbd>Esc</kbd> ${window.siyuan.languages.searchTip5}
+        ${navigateTip}
+        ${openTip}
+        ${openRightTip}
+        ${dismissTip}
     </div>
 </div>
 <div class="fn__loading"><span class="b3-loading b3-loading--large" aria-hidden="true"></span></div>`;

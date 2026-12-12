@@ -5,6 +5,7 @@ import {fetchPost} from "../util/fetch";
 import {setStorageVal, updateHotkeyTip} from "../protyle/util/compatibility";
 /// #if !MOBILE
 import {genQueryHTML} from "./util";
+import {genSearchTip} from "./tip";
 /// #endif
 import {MenuItem} from "../menus/Menu";
 import {addClearButton} from "../util/addClearButton";
@@ -28,7 +29,7 @@ export const openSearchAsset = (element: HTMLElement, isStick: boolean) => {
     let enterTip = "";
     /// #if !BROWSER
     if (getHostCapabilities().localFileSystem) {
-        enterTip = `<kbd>${window.siyuan.languages.enterKey}/${window.siyuan.languages.doubleClick}</kbd> ${window.siyuan.languages.showInFolder}`;
+        enterTip = genSearchTip(window.siyuan.languages.enterKey + "/" + window.siyuan.languages.doubleClick, window.siyuan.languages.showInFolder);
     }
     /// #endif
     element.innerHTML = `<div class="block__icons">
@@ -73,10 +74,10 @@ export const openSearchAsset = (element: HTMLElement, isStick: boolean) => {
     <div id="searchAssetPreview" class="fn__flex-1 search__preview b3-typography" style="padding: 8px;box-sizing: border-box;"></div>
 </div>
 <div class="search__tip${isStick ? " fn__none" : ""}">
-    <kbd>↑/↓/PageUp/PageDown</kbd> ${window.siyuan.languages.searchTip1}
+    ${genSearchTip("↑/↓/PageUp/PageDown", window.siyuan.languages.searchTip1)}
     ${enterTip}
-    <kbd>${window.siyuan.languages.click}</kbd> ${window.siyuan.languages.searchTip3}
-    <kbd>Esc</kbd> ${window.siyuan.languages.searchTip5}
+    ${genSearchTip(window.siyuan.languages.click, window.siyuan.languages.searchTip3)}
+    ${genSearchTip("Esc", window.siyuan.languages.searchTip5)}
 </div>`;
     if (element.querySelector("#searchAssetList").innerHTML !== "") {
         return;

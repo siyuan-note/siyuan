@@ -114,6 +114,7 @@ function fixture(delay, mobile = false) {
     const command = { id: "core.insert.assets", label: () => "Assets" };
     const context = {};
     const { commandPanel } = load("boot/globalEvent/command/panel.ts", {
+        "../../../search/tip": load("search/tip.ts", {"../util/escape": load("util/escape.ts")}),
         "../../../dialog": { Dialog }, "../../../util/functions": { isMobile: () => mobile },
         "../../../constants": { Constants }, "../../../util/upDownHint": { upDownHint() { } },
         "../../../util/keymapBindings": {},

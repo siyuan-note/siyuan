@@ -335,8 +335,8 @@
   &-title {
     display: block;
     margin: var(--b3-ui-config-title-margin, 24px 16px 16px 16px);
-    font-size: 15px;
-    font-weight: bold;
+    font-size: 16px;
+    font-weight: 600;
 
     &--action {
       display: flex;
@@ -348,11 +348,16 @@
     background-color: var(--b3-theme-surface);
     border-radius: var(--b3-border-radius-b);
 
+    > .config-item {
+      border-bottom-color: var(--b3-config-divider, var(--b3-border-color));
+    }
+
     .config-item.config-item--last-visible {
       border-bottom: 0;
     }
 
     .b3-label__text {
+      color: var(--b3-config-description, var(--b3-theme-on-surface));
       font-size: 13px !important;
     }
   }
@@ -426,6 +431,7 @@
 
   &-name {
     font-size: 15px;
+    font-weight: 500;
   }
 
   &-side-panel {

@@ -49,8 +49,13 @@
 
     /* 顶部工具栏 */
     --b3-toolbar-color: #606a78;
+    --b3-toolbar-emphasis: #374151;
     --b3-toolbar-hover: rgba(255, 255, 255, .68);
     --b3-toolbar-left-mac: 74px;
+
+    /* 设置 */
+    --b3-config-divider: rgba(40, 55, 80, .08);
+    --b3-config-description: #626b78;
 
     /* 线条 */
     --b3-border-color: var(--b3-theme-surface-lighter);

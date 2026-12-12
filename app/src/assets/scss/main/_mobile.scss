@@ -308,14 +308,20 @@ body.mobile-keyboard--open {
       opacity: .38;
     }
 
-    &--active,
-    &:not(.toolbar__icon-deactivate):active {
-      background-color: var(--b3-list-hover);
+    &--active {
+      color: var(--b3-theme-primary-text, var(--b3-theme-on-surface));
+      background-color: var(--b3-list-focus, var(--b3-list-hover));
     }
 
-    @media (hover: hover) {
-      &:not(.toolbar__icon-deactivate):hover {
+    &:not(.toolbar__icon-deactivate, .toolbar__icon--active, [disabled]) {
+      &:active {
         background-color: var(--b3-list-hover);
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--b3-list-hover);
+        }
       }
     }
 
@@ -1401,8 +1407,8 @@ body.mobile-topbar--merged {
 
   .config-title {
     color: var(--b3-theme-on-surface);
-    font-size: 13px;
-    font-weight: normal;
+    font-size: 14px;
+    font-weight: 600;
     line-height: 20px;
     margin: 0;
     padding: 8px 16px;

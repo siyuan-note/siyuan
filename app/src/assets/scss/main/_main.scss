@@ -372,9 +372,22 @@ body.body--harmony {
     line-height: 16px;
     height: 23.5px;
 
-    &:not(.toolbar__item--disabled):not(.toolbar__item--close):hover,
-    &--active {
+    &--primary {
+      color: var(--b3-toolbar-emphasis, var(--b3-toolbar-color));
+    }
+
+    &:not(.toolbar__item--disabled, .toolbar__item--close, .toolbar__item--active):hover {
       background-color: var(--b3-toolbar-hover);
+    }
+
+    &--active {
+      color: var(--b3-theme-primary-text, var(--b3-toolbar-color));
+      background-color: var(--b3-list-focus, var(--b3-toolbar-hover));
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--b3-theme-primary, Highlight);
+      outline-offset: -2px;
     }
 
     svg {

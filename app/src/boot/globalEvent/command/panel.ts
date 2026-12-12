@@ -4,6 +4,7 @@ import type {App} from "../../../index";
 import {upDownHint} from "../../../util/upDownHint";
 import {setStorageVal, updateHotkeyTip} from "../../../protyle/util/compatibility";
 import {isMobile} from "../../../util/functions";
+import {genSearchTip} from "../../../search/tip";
 import {Constants} from "../../../constants";
 import {hasClosestByClassName} from "../../../protyle/util/hasClosest";
 import {focusByRange} from "../../../protyle/util/selectionOffsets";
@@ -96,9 +97,9 @@ export const commandPanel = (app: App, options: {
     </div>
     <ul class="b3-list b3-list--background search__list" id="commands"></ul>
     <div class="search__tip${isMobile() ? " fn__none" : ""}">
-        <kbd>↑/↓</kbd> ${window.siyuan.languages.searchTip1}
-        <kbd>${window.siyuan.languages.enterKey}/${window.siyuan.languages.click}</kbd> ${window.siyuan.languages.confirm}
-        <kbd>Esc</kbd> ${window.siyuan.languages.close}
+        ${genSearchTip("↑/↓", window.siyuan.languages.searchTip1)}
+        ${genSearchTip(window.siyuan.languages.enterKey + "/" + window.siyuan.languages.click, window.siyuan.languages.confirm)}
+        ${genSearchTip("Esc", window.siyuan.languages.close)}
     </div>
 </div>`;
     const onClose = () => {

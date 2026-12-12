@@ -73,7 +73,7 @@ export const initBar = (app: App) => {
     const flashcardLabel = `${window.siyuan.languages.riffCard} ${flashcardHotkey}`.trim();
     const flashcardTip = window.siyuan.languages.flashcardToolbarTip.replace("${hotkey}", flashcardHotkey ? " " + flashcardHotkey : "");
     toolbarElement.innerHTML = `
-<div id="${Constants.MENU_BAR_MAIN_MENU}" class="ariaLabel toolbar__item" aria-label="${window.siyuan.languages.mainMenu} ${updateHotkeyTip(window.siyuan.config.keymap.general.mainMenu.custom)}">
+<div id="${Constants.MENU_BAR_MAIN_MENU}" class="ariaLabel toolbar__item toolbar__item--primary" aria-label="${window.siyuan.languages.mainMenu} ${updateHotkeyTip(window.siyuan.config.keymap.general.mainMenu.custom)}">
     <span class="toolbar__text">${getWorkspaceName()}</span>
     <svg class="toolbar__svg"><use xlink:href="#iconDown"></use></svg>
 </div>
@@ -101,7 +101,7 @@ export const initBar = (app: App) => {
 <div id="barCommand" data-topbar-entry="barCommand" class="toolbar__item ariaLabel" aria-label="${window.siyuan.languages.commandPanel} ${updateHotkeyTip(window.siyuan.config.keymap.general.commandPanel.custom)}">
     <svg><use xlink:href="#iconTerminal"></use></svg>
 </div>
-<div id="barSearch" data-topbar-entry="barSearch" class="toolbar__item ariaLabel" aria-label="${window.siyuan.languages.globalSearch} ${updateHotkeyTip(window.siyuan.config.keymap.general.globalSearch.custom)}">
+<div id="barSearch" data-topbar-entry="barSearch" class="toolbar__item toolbar__item--primary ariaLabel" aria-label="${window.siyuan.languages.globalSearch} ${updateHotkeyTip(window.siyuan.config.keymap.general.globalSearch.custom)}">
     <svg><use xlink:href="#iconSearch"></use></svg>
 </div>
 <div id="barZoom" data-topbar-entry="barZoom" class="toolbar__item ariaLabel${(window.siyuan.storage[Constants.LOCAL_ZOOM] === 1 || isBrowser()) ? " fn__none" : ""}" aria-label="${window.siyuan.languages.zoom}">

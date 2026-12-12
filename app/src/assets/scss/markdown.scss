@@ -1,3 +1,4 @@
+@use "util/mixin";
 @use "component/button";
 @use "component/loading";
 @use "component/dialog";
@@ -208,8 +209,7 @@ button:focus-visible,
 .markdown-outline-toggle:focus-visible,
 .markdown-menu button:focus-visible,
 .markdown-choice:focus-visible {
-  outline: 1px solid var(--b3-theme-primary);
-  outline-offset: -1px;
+  @include mixin.focus-ring(1px, -1px);
 }
 
 .markdown-menu {
@@ -390,8 +390,7 @@ button:focus-visible,
 }
 
 .markdown-tree__row--focused {
-  outline: 1px solid var(--b3-theme-primary);
-  outline-offset: -1px;
+  @include mixin.focus-ring(1px, -1px);
 }
 
 .markdown-tree__resize {

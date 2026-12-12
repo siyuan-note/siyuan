@@ -168,7 +168,7 @@
     flex-shrink: 0;
 
     &:focus-within {
-      outline: 1px solid var(--b3-theme-primary);
+      @include focus-ring;
       border-radius: var(--b3-border-radius);
     }
   }
@@ -414,8 +414,7 @@
     cursor: default;
 
     &:focus-visible {
-      outline: 1px solid var(--b3-theme-primary);
-      outline-offset: 2px;
+      @include focus-ring(1px, 2px);
     }
 
     &:hover:not(.mindmap-view__node--dragging):not(.mindmap-view__node--editing):not(.mindmap-view__node--selected) {
@@ -704,7 +703,7 @@
     }
 
     &:focus-visible {
-      outline: 1px solid var(--b3-theme-primary);
+      @include focus-ring;
     }
 
     svg {

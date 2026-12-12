@@ -1,3 +1,4 @@
+@use "../util/mixin";
 @use "content" as *;
 @use "toolbar" as *;
 @use "wysiwyg" as *;
@@ -690,8 +691,7 @@
     }
 
     &:focus-visible {
-      outline: 1px solid var(--b3-theme-primary);
-      outline-offset: -1px;
+      @include mixin.focus-ring(1px, -1px);
     }
   }
 

@@ -1,3 +1,5 @@
+@use "../util/mixin";
+
 // 不增加状态选择器的优先级，保留主题和组合控件的覆盖能力。
 @mixin feedback($hover, $active, $shadow: none, $active-shadow: $shadow) {
   &:where(:not(:disabled, [aria-disabled="true"])) {
@@ -53,8 +55,7 @@ $active: var(--b3-button-active, var(--b3-theme-primary-lighter));
   }
 
   &:focus-visible {
-    outline: 2px solid var(--b3-theme-primary, Highlight);
-    outline-offset: 2px;
+    @include mixin.focus-ring(2px, 2px);
   }
 
   &--progress {

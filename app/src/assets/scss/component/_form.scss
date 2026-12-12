@@ -1,3 +1,5 @@
+@use "../util/mixin";
+
 .b3-form {
   &__space {
     margin: 16px 24px;
@@ -106,7 +108,7 @@
     }
 
     &:focus-within {
-      box-shadow: inset 0 0 0 1px var(--b3-theme-primary-light), 0 0 0 .6px var(--b3-theme-primary-lighter);
+      box-shadow: inset 0 0 0 1px mixin.$focus-color, mixin.$field-focus-shadow;
     }
 
     &-captcha {

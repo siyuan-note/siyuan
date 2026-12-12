@@ -4,6 +4,8 @@
     --b3-theme-primary-light: rgba(53, 117, 240, .54);
     --b3-theme-primary-lighter: rgba(53, 117, 240, .38);
     --b3-theme-primary-lightest: rgba(53, 117, 240, .12);
+    --b3-focus-color: var(--b3-theme-primary-light);
+    --b3-focus-shadow-color: var(--b3-theme-primary-lighter);
     --b3-theme-secondary: #ff9200;
     --b3-theme-background: #fff;
     --b3-theme-background-light: #dfe0e1;
@@ -168,13 +170,14 @@
     --b3-select-background: url("data:image/svg+xml;utf8,<svg fill='rgba(95, 99, 104, .68)' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>") no-repeat right 2px center var(--b3-menu-background);
 
     /* switch */
-    --b3-switch-background: #e1e3e1;
-    --b3-switch-border: var(--b3-theme-on-surface-light);
-    --b3-switch-hover: rgba(31, 31, 31, 0.06);
-    --b3-switch-checked: #fff;
-    --b3-switch-checked-background: var(--b3-theme-primary);
-    --b3-switch-checked-hover: #d3e3fd;
-    --b3-switch-checked-hover2: rgba(31, 31, 31, .06);
+    --b3-switch-background: #e4e8ee;
+    --b3-switch-border: #838e9c;
+    --b3-switch-thumb: var(--b3-theme-on-surface-light);
+    --b3-switch-hover: var(--b3-list-hover);
+    --b3-switch-checked: var(--b3-theme-on-primary);
+    --b3-switch-checked-background: var(--b3-button-background);
+    --b3-switch-checked-hover: #f2f6ff;
+    --b3-switch-checked-hover2: var(--b3-button-hover);
 
     /* 操作与浮层 */
     --b3-button-background: #306bdd;

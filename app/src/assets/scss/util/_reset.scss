@@ -1,3 +1,10 @@
+@use "mixin";
+
+// 也覆盖浏览器允许 Tab 聚焦的滚动区。零优先级保留编辑器、弹窗和表单控件已有的焦点约定。
+:where(:focus-visible) {
+  @include mixin.focus-ring;
+}
+
 :root::selection {
   background-color: var(--b3-theme-primary-lighter);
 }

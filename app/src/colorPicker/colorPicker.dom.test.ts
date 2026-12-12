@@ -25,7 +25,7 @@ const browserCases = async (sources: Record<string, string>, css: string, theme:
         check.equal(focus.outlineStyle, "solid");
         check.equal(focus.outlineWidth, "2px");
         const probe = document.createElement("span");
-        probe.style.color = "var(--b3-theme-primary)";
+        probe.style.color = "var(--b3-focus-color)";
         document.body.append(probe);
         check.equal(focus.outlineColor, getComputedStyle(probe).color);
         select.remove(); probe.remove();

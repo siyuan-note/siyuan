@@ -86,7 +86,7 @@ test("review-set actions remain visible and use native keyboard-activatable butt
     assert.match(source, /type === "cards" \|\|/);
     const css = readFileSync("src/assets/scss/business/_card.scss", "utf8");
     assert.match(css, /\.card__v2-review-set\s*\{\s*flex-wrap: wrap;/);
-    assert.match(css, /> button:focus-visible\s*\{\s*outline: 2px solid var\(--b3-theme-primary\)/);
+    assert.match(css, /> button:focus-visible\s*\{\s*@include mixin\.focus-ring\(2px, -2px\)/);
 });
 
 test("summary refresh restores the focused action without stealing focus outside the row", () => {

@@ -24,8 +24,7 @@
   container: file-tree / inline-size;
 
   &:focus-visible {
-    outline: 1px solid var(--b3-theme-primary, Highlight);
-    outline-offset: -1px;
+    @include mixin.focus-ring(1px, -1px);
   }
 }
 
@@ -194,6 +193,10 @@
     border: 0;
     color: var(--b3-theme-on-background);
     margin: 1px 8px;
+
+    &:focus-visible {
+      @include mixin.focus-ring(1px, -1px);
+    }
 
     &[data-treetype="outline"] > .b3-list-item__text {
       span[data-type~="inline-math"] {

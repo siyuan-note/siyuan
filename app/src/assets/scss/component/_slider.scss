@@ -1,3 +1,5 @@
+@use "../util/mixin";
+
 .b3-slider {
   -webkit-appearance: none;
   border-radius: var(--b3-border-radius);
@@ -56,7 +58,6 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--b3-theme-primary, Highlight);
-    outline-offset: 2px;
+    @include mixin.focus-ring(1px, 2px);
   }
 }

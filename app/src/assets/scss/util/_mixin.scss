@@ -1,3 +1,12 @@
+$focus-color: var(--b3-focus-color, var(--b3-theme-primary-light, var(--b3-theme-primary, Highlight)));
+$field-focus-shadow: 0 0 0 .6px var(--b3-focus-shadow-color, var(--b3-theme-primary-lighter, transparent));
+
+// 默认只替换浏览器的轮廓，避免全局偏移影响组件自行绘制的焦点框。
+@mixin focus-ring($width: 1px, $offset: null) {
+  outline: $width solid $focus-color;
+  outline-offset: $offset;
+}
+
 @mixin protyle-list-action-background($radius: 50%) {
   content: "";
   position: absolute;

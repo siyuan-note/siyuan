@@ -1,3 +1,4 @@
+@use "../util/mixin";
 @use "block";
 
 .av__chart {
@@ -28,8 +29,7 @@
   }
 
   button:focus-visible {
-    outline: 2px solid var(--b3-theme-primary);
-    outline-offset: -2px;
+    @include mixin.focus-ring(2px, -2px);
   }
 
   table {

@@ -1,3 +1,5 @@
+@use "../util/mixin";
+
 .config-chatgpt__actions,
 .config-chatgpt__account {
   gap: 8px;
@@ -825,8 +827,7 @@
 
   &-bazaar {
     &__skip-update:focus-visible {
-      outline: 2px solid var(--b3-theme-primary);
-      outline-offset: 2px;
+      @include mixin.focus-ring(2px, 2px);
     }
 
     &__main {

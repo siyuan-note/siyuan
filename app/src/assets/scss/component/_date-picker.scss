@@ -1,3 +1,5 @@
+@use "../util/mixin";
+
 .date-picker-reminder-dialog {
   max-height: calc(100vh - 32px);
   max-height: calc(100dvh - 32px);
@@ -172,8 +174,7 @@
 
   &__months > button:focus-visible,
   &__calendar button:focus-visible {
-    outline: 2px solid var(--b3-theme-primary);
-    outline-offset: -2px;
+    @include mixin.focus-ring(2px, -2px);
   }
 
   &__calendar {
@@ -282,7 +283,7 @@
 }
 
 .date-picker-input[data-date-picker-active="true"] {
-  outline-color: var(--b3-theme-primary);
+  outline-color: mixin.$focus-color;
 }
 
 .mobile-bottom-sheet-dialog .date-picker-actions .mobile-sheet-action-group {

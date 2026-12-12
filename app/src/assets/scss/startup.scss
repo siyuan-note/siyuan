@@ -1,3 +1,5 @@
+@use "util/mixin";
+
 :root {
   color-scheme: light dark;
 }
@@ -118,8 +120,7 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--b3-theme-primary, Highlight);
-      outline-offset: 2px;
+      @include mixin.focus-ring(2px, 2px);
     }
 
     &:disabled {

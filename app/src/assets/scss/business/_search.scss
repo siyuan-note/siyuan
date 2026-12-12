@@ -1,3 +1,4 @@
+@use "../util/mixin";
 @use "../util/function";
 @use "../component/form";
 
@@ -191,6 +192,17 @@
     background-color: var(--b3-theme-background);
     min-width: 88px;
     min-height: 32px;
+
+    // 焦点跟随当前结果。滚动到当前行之外时，顶部细线仍能提示键盘所在的区域。
+    &:focus-visible {
+      outline: none;
+      box-shadow: inset 0 1px mixin.$focus-color;
+
+      .b3-list-item--focus:not(.b3-list-item--split),
+      .b3-list-item--split.b3-list-item--focus > .b3-list-item__summary {
+        @include mixin.focus-ring(1px, -1px);
+      }
+    }
 
     .b3-list-item__text {
       user-select: none;

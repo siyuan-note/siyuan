@@ -80,16 +80,33 @@ for (const [entry, theme] of [["base", "daylight"], ["base", "midnight"], ["mobi
                 '<button id="otherOutline" class="b3-button b3-button--outline">Outside settings</button>' +
                 '<div class="av__new"><button id="newRow" class="b3-button">New row</button></div>' +
                 '<button id="loadMore" class="b3-button av__button">Load more</button>' +
-                '<input type="checkbox" class="b3-switch"><select class="b3-select"><option>Default</option></select>' +
+                '<input type="number" class="b3-text-field" value="0"><input type="checkbox" class="b3-switch">' +
+                '<select class="b3-select"><option>Default</option></select>' +
                 '<input type="range" class="b3-slider">' +
-                '<ul class="b3-list b3-list--background"><li class="b3-list-item b3-list-item--focus"><mark>About</mark></li>' +
-                '<li class="b3-list-item" id="hoverRow">Appearance</li></ul>');
+                '<ul class="b3-list b3-list--background"><li class="b3-list-item b3-list-item--focus" role="button" tabindex="0"><mark>About</mark></li>' +
+                '<li class="b3-list-item" id="hoverRow" role="button" tabindex="0">Appearance</li></ul>' +
+                '<div class="b3-menu__item" role="button" tabindex="0">Action</div>' +
+                '<div class="b3-card" role="button" tabindex="0">Provider</div>' +
+                '<span id="focusColor" style="color:var(--b3-focus-color)"></span>' +
+                '<div id="searchList" class="search__list b3-list b3-list--background" style="height:88px">' +
+                '<div class="b3-list-item b3-list-item--focus">Result</div>' +
+                '<div class="b3-list-item">More</div>'.repeat(10) + "</div>");
             appearance.style.backgroundColor = "var(--b3-theme-surface)";
             const luminance = (color: string) => {
                 const [r, g, b] = color.match(/[\d.]+/g).slice(0, 3).map(channel => Number(channel) / 255)
                     .map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4);
                 return .2126 * r + .7152 * g + .0722 * b;
             };
+            const toggle = document.querySelector<HTMLInputElement>(".b3-switch");
+            const edge = luminance(getComputedStyle(toggle).borderTopColor);
+            const thumb = luminance(getComputedStyle(toggle, "::after").backgroundColor);
+            const surface = luminance(getComputedStyle(appearance).backgroundColor);
+            if (Math.abs(edge - surface) >= Math.abs(thumb - surface)) throw Error("The switch border should be softer than the thumb");
+            toggle.checked = true;
+            if (getComputedStyle(toggle).backgroundColor !== getComputedStyle(document.querySelector(".b3-button--primary")).backgroundColor) {
+                throw Error("Enabled switches should use the primary button fill");
+            }
+            toggle.checked = false;
             for (const selector of [".b3-list mark", ".b3-button--primary", ".b3-button--text", ".b3-button--remove", "#importFont"]) {
                 const style = getComputedStyle(document.querySelector(selector));
                 const foreground = luminance(style.color);
@@ -152,14 +169,38 @@ for (const [entry, theme] of [["base", "daylight"], ["base", "midnight"], ["mobi
                     await contents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyDown", ...tab});
                     await contents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyUp", ...tab});
                 };
-                const controls = ["b3-switch", "b3-select", "b3-slider"];
+                const controls = ["b3-text-field", "b3-switch", "b3-select", "b3-slider", "b3-list-item--focus", "b3-list-item", "b3-menu__item", "b3-card"];
+                let numberFieldShadow = "";
                 for (const control of controls) {
                     await pressTab();
-                    const visible = await contents.executeJavaScript(`
-                        document.activeElement.matches(".${control}:focus-visible") &&
-                        getComputedStyle(document.activeElement).outlineStyle === "solid"`);
-                    if (!visible) throw Error("Keyboard focus must be visible on " + control);
+                    const focus = await contents.executeJavaScript(`(() => {
+                        const element = document.activeElement;
+                        const style = getComputedStyle(element);
+                        return {visible: element.matches(".${control}:focus-visible"), outline: style.outlineStyle,
+                            width: style.outlineWidth, offset: style.outlineOffset, shadow: style.boxShadow,
+                            color: style.outlineColor, expected: getComputedStyle(document.getElementById("focusColor")).color};
+                    })()`);
+                    if (control === "b3-text-field") numberFieldShadow = focus.shadow;
+                    if (control === "b3-select" && (focus.shadow !== numberFieldShadow || focus.offset !== "-1px")) {
+                        throw Error("Number and select fields should share a single focus border");
+                    }
+                    if (!focus.visible || focus.outline !== "solid" || focus.width !== "1px" || focus.color !== focus.expected) {
+                        throw Error("Expected theme focus on " + control + ": " + JSON.stringify(focus));
+                    }
                 }
+                await pressTab();
+                const resultFocus = await contents.executeJavaScript(`(() => {
+                    const list = document.getElementById("searchList");
+                    const current = list.querySelector(".b3-list-item--focus");
+                    return list.matches(":focus-visible") && getComputedStyle(list).outlineStyle === "none" &&
+                        getComputedStyle(current).outlineStyle === "solid" &&
+                        getComputedStyle(current).outlineColor === getComputedStyle(document.getElementById("focusColor")).color;
+                })()`);
+                if (!resultFocus) throw Error("Tab must highlight the current result without framing the scroll area");
+                await pressTab(true);
+                const released = await contents.executeJavaScript(
+                    'getComputedStyle(document.querySelector("#searchList .b3-list-item--focus")).outlineStyle === "none"');
+                if (!released) throw Error("Search focus remains after Shift+Tab");
                 for (let i = 0; i < controls.length; i++) await pressTab(true);
                 for (const action of initial.slice(0, -1).filter(button => !button.disabled).reverse()) {
                     await pressTab(true);
@@ -168,6 +209,7 @@ for (const [entry, theme] of [["base", "daylight"], ["base", "midnight"], ["mobi
                         throw Error("Keyboard focus must be visible on " + action.id + ": " + JSON.stringify(keyboard));
                     }
                 }
+                await contents.debugger.sendCommand("Input.dispatchMouseEvent", {type: "mouseMoved", x: 0, y: 0});
                 const {point, idle, selected} = await contents.executeJavaScript(`(() => {
                     const row = document.getElementById("hoverRow");
                     const rect = row.getBoundingClientRect();

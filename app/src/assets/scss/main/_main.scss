@@ -1,3 +1,4 @@
+@use "../util/mixin";
 @use "../component/counter";
 
 /*
@@ -380,14 +381,14 @@ body.body--harmony {
       background-color: var(--b3-toolbar-hover);
     }
 
-    &--active {
+    // 同步时保留激活标记以防重复触发，圆环沿用普通工具栏图标的颜色。
+    &--active:where(:not([data-topbar-entry="barSync"])) {
       color: var(--b3-theme-primary-text, var(--b3-toolbar-color));
       background-color: var(--b3-list-focus, var(--b3-toolbar-hover));
     }
 
     &:focus-visible {
-      outline: 2px solid var(--b3-theme-primary, Highlight);
-      outline-offset: -2px;
+      @include mixin.focus-ring(2px, -2px);
     }
 
     svg {

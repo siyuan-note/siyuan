@@ -1,3 +1,5 @@
+@use "../util/mixin";
+
 .b3-switch {
   flex-shrink: 0;
   -webkit-appearance: none;
@@ -15,8 +17,7 @@
   user-select: none;
 
   &:focus-visible {
-    outline: 2px solid var(--b3-theme-primary, Highlight);
-    outline-offset: 2px;
+    @include mixin.focus-ring(1px, 2px);
   }
 
   &--side {
@@ -36,7 +37,7 @@
     pointer-events: none;
     z-index: 1;
     content: "";
-    background-color: var(--b3-switch-border);
+    background-color: var(--b3-switch-thumb, var(--b3-switch-border));
     display: block;
     left: 7px;
     position: absolute;

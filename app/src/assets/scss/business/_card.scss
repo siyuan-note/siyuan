@@ -1,3 +1,4 @@
+@use "../util/mixin";
 @use "../util/function";
 
 .workspace-review-outline--active {
@@ -42,8 +43,7 @@
 }
 
 .card__v2-session .block__icon:focus-visible {
-  outline: 2px solid var(--b3-theme-primary);
-  outline-offset: -2px;
+  @include mixin.focus-ring(2px, -2px);
 }
 
 [data-flashcard-v2-review] > .b3-dialog > .b3-dialog__scrim {
@@ -2098,8 +2098,7 @@
 
 .card__v2-managed-leading > button:focus-visible,
 .card__manage-row-actions > button:focus-visible {
-  outline: 2px solid var(--b3-theme-primary);
-  outline-offset: -2px;
+  @include mixin.focus-ring(2px, -2px);
 }
 
 .card__v2-queue-counter {
@@ -2141,8 +2140,7 @@
   }
 
   > button:focus-visible {
-    outline: 2px solid var(--b3-theme-primary);
-    outline-offset: -2px;
+    @include mixin.focus-ring(2px, -2px);
   }
 }
 

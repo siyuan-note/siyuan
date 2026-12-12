@@ -446,6 +446,10 @@
     box-sizing: border-box;
     margin: 1px 0;
 
+    &:focus-visible {
+      @include mixin.focus-ring(1px, -1px);
+    }
+
     &[disabled="disabled"] {
       cursor: not-allowed;
 
@@ -564,8 +568,7 @@
 
     &:focus-visible {
       opacity: 1;
-      outline: 1px solid var(--b3-theme-primary);
-      outline-offset: -1px;
+      @include mixin.focus-ring(1px, -1px);
     }
 
     &--close:hover {

@@ -1,3 +1,4 @@
+@use "../util/mixin";
 @use "../util/tokens";
 @use "../component/record-inbox";
 
@@ -41,8 +42,7 @@
     cursor: pointer;
 
     &:focus-visible {
-      outline: 2px solid var(--b3-theme-primary);
-      outline-offset: -2px;
+      @include mixin.focus-ring(2px, -2px);
     }
   }
 
@@ -245,7 +245,7 @@
 
     &:hover,
     &:focus-visible {
-      border-color: var(--b3-theme-primary);
+      border-color: mixin.$focus-color;
     }
 
     .av__row-actions,

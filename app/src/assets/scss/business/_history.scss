@@ -1,3 +1,5 @@
+@use "../util/mixin";
+
 .history {
   &__plugin-panel,
   &__plugin-results,
@@ -559,8 +561,7 @@
     user-select: none;
 
     button:is([data-type="selectCurrentVersion"], [data-type="selectVersion"]):focus-visible {
-      outline: 2px solid var(--b3-theme-primary, Highlight);
-      outline-offset: -2px;
+      @include mixin.focus-ring(2px, -2px);
     }
 
     .b3-list-item--hide-action > [data-type="selectVersion"][aria-pressed="true"] {

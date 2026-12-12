@@ -5,6 +5,8 @@ const sass = require("sass");
 const postcss = require("postcss");
 const {readFileSync} = require("node:fs");
 
+const focusColor = "var(--b3-focus-color, var(--b3-theme-primary-light, var(--b3-theme-primary, Highlight)))";
+
 test("Markdown controls replace platform outlines with theme focus and use the compact shared spinner", () => {
     const css = postcss.parse(sass.compile(path.join(__dirname, "../src/assets/scss/markdown.scss"), {
         logger: sass.Logger.silent,
@@ -18,12 +20,16 @@ test("Markdown controls replace platform outlines with theme focus and use the c
     };
     assert.equal(values("button").get("outline"), "none");
     assert.equal(values(".b3-select").get("outline"), "none");
-    for (const selector of ["button:focus-visible", ".b3-chip:focus-visible"]) {
-        assert.equal(values(selector).get("outline"), "1px solid var(--b3-theme-primary)");
+    for (const selector of ["button:focus-visible", ".b3-chip:focus-visible", ".markdown-tree__row--focused"]) {
+        assert.equal(values(selector).get("outline"), "1px solid " + focusColor);
     }
-    assert.equal(values(".b3-select:focus").get("box-shadow"),
-        "inset 0 0 0 1px var(--b3-theme-primary-light), 0 0 0 0.6px var(--b3-theme-primary-lighter)");
-    assert.equal(values(".b3-text-field:not(.b3-text-field--text):focus").get("outline-color"), "var(--b3-theme-primary-light)");
+    const select = values(".b3-select:where(:not(.b3-select--noborder)):focus");
+    const field = values(".b3-text-field:not(.b3-text-field--text):focus");
+    assert.equal(select.get("outline"), "1px solid " + focusColor);
+    assert.equal(select.get("outline-offset"), "-1px");
+    assert.equal(field.get("outline-color"), focusColor);
+    assert.equal(select.get("box-shadow"), field.get("box-shadow"));
+    assert.match(field.get("box-shadow"), /^0 0 0 0\.6px var\(--b3-focus-shadow-color,/);
     assert.equal(values(".b3-loading--small").get("width"), "var(--b3-loading-size, 16px)");
     assert.equal(values(".b3-loading--small").get("height"), "var(--b3-loading-size, 16px)");
 });
@@ -106,7 +112,7 @@ test("Markdown touch feedback follows the theme and preserves keyboard focus ind
             rule.walkDecls("outline", declaration => focus.push(declaration.value));
         }
     });
-    assert.ok(focus.includes("1px solid var(--b3-theme-primary)"), "keyboard focus remains visible");
+    assert.ok(focus.includes("1px solid " + focusColor), "keyboard focus remains visible");
 });
 
 test("Markdown editor popovers stay below the drawer and menus without clipping their contents", () => {

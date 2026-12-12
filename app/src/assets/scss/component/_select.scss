@@ -1,3 +1,5 @@
+@use "../util/mixin";
+
 .b3-select {
   border: 0;
   border-radius: var(--b3-border-radius);
@@ -19,8 +21,9 @@
     background-color: var(--b3-theme-surface);
   }
 
-  &:focus {
-    box-shadow: inset 0 0 0 1px var(--b3-theme-primary-light), 0 0 0 .6px var(--b3-theme-primary-lighter);
+  &:where(:not(.b3-select--noborder)):focus {
+    @include mixin.focus-ring(1px, -1px);
+    box-shadow: mixin.$field-focus-shadow;
   }
 
   &--noborder {
@@ -30,11 +33,10 @@
     &:focus {
       box-shadow: none;
     }
-  }
 
-  &:focus-visible {
-    outline: 2px solid var(--b3-theme-primary, Highlight);
-    outline-offset: 2px;
+    &:focus-visible {
+      @include mixin.focus-ring(1px, -1px);
+    }
   }
 
   // Windows 与 Linux 启用 base-select 统一样式，具体能力由 @supports 判定
@@ -88,8 +90,7 @@
         }
 
         &:focus-visible {
-          outline: 2px solid var(--b3-theme-primary);
-          outline-offset: -2px;
+          @include mixin.focus-ring(2px, -2px);
         }
       }
     }

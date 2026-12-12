@@ -113,6 +113,11 @@ Start `kernel/**/*.go` and `app/electron/main.ts` with these exact lines and a b
 ### Bundled guides
 
 - Update bundled guides when a change makes existing instructions inaccurate or introduces a workflow that needs documentation. When editing guides, keep the English, Simplified Chinese, Traditional Chinese, Japanese and Russian versions aligned. Enumerate `app/guide/` and find each counterpart via [`Constants.HELP_PATH`](app/src/constants.ts).
+- Use plain, natural language to explain what users can do, where to start and how to complete the task. Avoid developer jargon, implementation details and changelog-style descriptions.
+- Assume familiarity with common software interactions. Skip routine steps and confirmations that are clear from the interface. Avoid describing every button or menu item.
+- Keep non-obvious steps, prerequisites, limitations and platform differences that affect the task. Preserve warnings about irreversible actions and risks to user data.
+- Match the tone and level of detail of related sections. Integrate changes into existing explanations, remove repetition and avoid separate notes for minor changes.
+- During review, omit a sentence if users can still complete the task without it and are no more likely to misunderstand a step, make a mistake or lose data.
 - Follow the [`.sy` format](docs/SY-FORMAT.md). Translate text, preserve document and block IDs, give new blocks fresh IDs and validate edited JSON.
 - End guide prose with appropriate locale punctuation, using a colon to introduce following content where needed. Omit final periods and their locale equivalents in list items. Preserve natural punctuation in headings, navigation or reference directories, short labels, standalone links and technical syntax.
 - Use one `NodeTextMark` with `TextMarkType: "kbd"` per UI path level and plain `NodeText` for separators. Use one ASCII space between the path and adjacent prose, except at block boundaries, after full-width punctuation or before punctuation.

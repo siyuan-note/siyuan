@@ -82,7 +82,8 @@ export const bindDateEvent = (options: {
     requireExplicitChange?: boolean,
     format?: TAVDateFormat,
 }) => {
-    if ((options.format ?? options.cellElements?.[0]?.dataset.dateFormat) === "lunar") {
+    const format = options.format ?? options.cellElements?.[0]?.dataset.dateFormat;
+    if (format === "lunar") {
         return bindLunarDateEvent(options);
     }
     const endpoints = Array.from(options.menuElement.querySelectorAll<HTMLInputElement>("[data-date-endpoint]"));
@@ -95,6 +96,7 @@ export const bindDateEvent = (options: {
 
     endpoints.forEach(input => input.addEventListener("input", () => { dirty = true; }));
     const picker = bindInlineDatePicker(options.menuElement.querySelector("[data-date-inline]"), endpoints, {
+        dateFormat: format === "day-month-year" || format === "month-day-year" || format === "year-month-day" ? format : undefined,
         normalizeDateDraft,
         onChange: (input, state) => {
             if (state.part === "time") { timeEdited[input === start ? 0 : 1] = true; }

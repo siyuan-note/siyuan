@@ -1,3 +1,29 @@
+export type TDateInputFormat = "day-month-year" | "month-day-year" | "year-month-day";
+
+// 格式只决定输入框的显示和分段顺序，日历、校验和宿主仍使用标准日期。
+export const getDateInputLayout = (format?: TDateInputFormat) => {
+    const pattern = format === "day-month-year" ? "DD/MM/YYYY" : format === "month-day-year" ? "MM/DD/YYYY" :
+        format === "year-month-day" ? "YYYY/MM/DD" : "YYYY-MM-DD";
+    const separator = pattern.includes("/") ? "/" : "-";
+    const labels = pattern.split(separator);
+    const year = labels.indexOf("YYYY");
+    const month = labels.indexOf("MM");
+    const day = labels.indexOf("DD");
+    const display = (value: string) => {
+        if (!format || !/^\d{4,}-\d{2}-\d{2}$/.test(value)) { return value; }
+        const parts = value.split("-");
+        return labels.map(label => parts[label === "YYYY" ? 0 : label === "MM" ? 1 : 2]).join(separator);
+    };
+    const toISO = (value: string) => {
+        if (!format) { return value; }
+        const parts = value.split(separator);
+        if (parts.length !== 3 || !/^\d{4,}$/.test(parts[year]) ||
+            !/^\d{1,2}$/.test(parts[month]) || !/^\d{1,2}$/.test(parts[day])) { return value; }
+        return `${parts[year]}-${parts[month].padStart(2, "0")}-${parts[day].padStart(2, "0")}`;
+    };
+    return {pattern, labels, separator, year, month, day, display, toISO};
+};
+
 export type TDatePickerType = "date" | "datetime-local" | "time";
 export interface ICivilDate {year: number; month: number; day: number}
 export interface IDateConstraints {

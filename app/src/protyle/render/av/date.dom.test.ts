@@ -47,10 +47,10 @@ test("date panels embed a shared calendar without changing range, batch, clear o
         document.body.append(panel);
         const cell = document.createElement("div");
         let close: () => void;
-        const mount = (explicit = false) => {
-            panel.innerHTML = '<div class="b3-menu">' + modules["./date"].getDateHTML([cell]) + "</div>";
+        const mount = (explicit = false, format: TAVDateFormat = "") => {
+            panel.innerHTML = '<div class="b3-menu">' + modules["./date"].getDateHTML([cell], format) + "</div>";
             close = modules["./date"].bindDateEvent({menuElement: panel.querySelector(".b3-menu"), cellElements: [cell],
-                data: {}, requireExplicitChange: explicit});
+                data: {}, format, requireExplicitChange: explicit});
             return [...panel.querySelectorAll<HTMLInputElement>("[data-date-endpoint]"),
                 panel.querySelector<HTMLInputElement>("[data-date-end]"), panel.querySelector<HTMLInputElement>("[data-date-include-time]")];
         };
@@ -302,6 +302,63 @@ test("date panels embed a shared calendar without changing range, batch, clear o
         Object.assign(initial, {isNotTime: false, hasEndDate: true, isNotEmpty2: true, content2: new Date(2026, 1, 20, 14, 45).getTime()});
         document.documentElement.dataset.frontend = "browser-mobile";
 
+        const savedInitial = {...initial};
+        Object.assign(initial, {isNotTime: true, content: new Date(2028, 3, 3, 12, 30, 12, 345).getTime(),
+            content2: new Date(2028, 4, 21, 14, 45, 27, 678).getTime()});
+        for (const [format, pattern, start, end, selected, pasted] of [
+            ["day-month-year", "DD/MM/YYYY", "03/04/2028", "21/05/2028", "03", "29/02/2028"],
+            ["month-day-year", "MM/DD/YYYY", "04/03/2028", "05/21/2028", "04", "02/29/2028"],
+            ["year-month-day", "YYYY/MM/DD", "2028/04/03", "2028/05/21", "2028", "2028/02/29"],
+            ["full", "YYYY-MM-DD", "2028-04-03", "2028-05-21", "2028", "2028-02-29"],
+        ] as const) {
+            inputs = mount(true, format);
+            const [from, to, , includeTime] = inputs;
+            from.select(); from.focus();
+            equal(from.placeholder, pattern, "Placeholder matches the editable format");
+            equal(from.value, start, "Start uses column format");
+            equal(to.value, end, "End uses column format");
+            equal(from.value.slice(from.selectionStart, from.selectionEnd), selected, "Opening selects the first displayed segment");
+            equal(selectedDate(), "2028-04-03", "Ambiguous month and day retain their meaning");
+            includeTime.click();
+            equal(from.value, start, "Time toggle preserves the date display");
+            equal(modules["./inline"].getInlineDateValue(from), "2028-04-03T12:30", "Date and time have a standard value");
+            to.focus();
+            fillDate(to, pasted, "insertFromPaste");
+            equal(selectedDate(), "2028-02-29", "Pasting the configured order moves the shared calendar");
+            panel.querySelector<HTMLButtonElement>('button[data-date="2028-02-28"]').click();
+            equal(to.value, pasted.replace("29", "28"), "Picking a day updates the formatted end only");
+            includeTime.click();
+            equal(from.value, start, "Returning to all-day preserves the start");
+            equal(to.value, pasted.replace("29", "28"), "Returning to all-day preserves the end");
+            includeTime.click();
+            close();
+            equal(updates.at(-1).content, initial.content, "The unchanged start preserves milliseconds");
+            equal(updates.at(-1).content2, new Date(2028, 1, 28, 14, 45, 27, 678).getTime(), "Only the end day changes");
+        }
+        inputs = mount(true, "day-month-year");
+        inputs[0].focus();
+        fillDate(inputs[0], "31/12/2028");
+        const step = (key: string) => inputs[0].dispatchEvent(new KeyboardEvent("keydown", {key, bubbles: true, cancelable: true}));
+        inputs[0].setSelectionRange(0, 2);
+        step("ArrowUp");
+        equal(inputs[0].value, "01/01/2029", "Day step crosses the year");
+        step("ArrowRight"); step("ArrowUp");
+        equal(inputs[0].value, "01/02/2029", "Second segment steps months");
+        step("Tab"); step("ArrowDown");
+        equal(inputs[0].value, "01/02/2028", "Last segment steps years");
+        fillDate(inputs[0], "2028-02-29", "insertFromPaste");
+        equal(inputs[0].value, "29/02/2028", "ISO paste adopts the column format");
+        fillDate(inputs[0], "20271122", "insertFromPaste");
+        equal(inputs[0].value, "22/11/2027", "Compact ISO paste stays year first");
+        const beforeInvalid = updates.length;
+        fillDate(inputs[0], "02/29/2028", "insertFromPaste");
+        equal(inputs[0].getAttribute("aria-invalid"), "true", "A wrong-order date is not guessed");
+        fillDate(inputs[0], "29/02/2027");
+        close();
+        equal(updates.length, beforeInvalid, "An invalid leap day cannot overwrite a range");
+        equal(inputs[0].value, "29/02/2027", "Invalid display text survives close");
+        Object.assign(initial, savedInitial);
+
         Object.assign(window, {nativeDatePanel: {panel, updates, mount, close: () => close()}});
         return "date panel inline cases passed";
     }, sources, readFileSync("appearance/themes/daylight/theme.css", "utf8") + compile("src/assets/scss/base.scss").css, {width: 320, height: 740,
@@ -330,6 +387,22 @@ test("date panels embed a shared calendar without changing range, batch, clear o
                 await check('nativeDatePanel.panel.querySelector(\'[aria-selected="true"] button[data-date="2027-01-02"]\')',
                     "Typing a supported date positions the calendar: " + date);
                 await run("nativeDatePanel.close()");
+            }
+            for (const [format, text] of [["day-month-year", "29/02/2028"], ["month-day-year", "02/29/2028"], ["year-month-day", "2028/02/29"]]) {
+                await run(`window.nativeDate = nativeDatePanel.mount(true, "${format}")[0]; nativeDate.select(); nativeDate.focus()`);
+                const original = await win.webContents.executeJavaScript("Number(nativeDate.dataset.originalTimestamp)");
+                const assert = require("node:assert/strict");
+                assert.equal(original, new Date(2026, 1, 10, 12, 34, 56, 123).getTime(), "The native test starts with the stored time");
+                const expected = new Date(original);
+                expected.setFullYear(2028, 1, 29);
+                for (const digit of text) {
+                    await win.webContents.debugger.sendCommand("Input.insertText", {text: digit});
+                }
+                await check(`nativeDate.value === "${text}" && document.activeElement.dataset.datePickerPart === "time"`,
+                    "Typing " + text + " advances through the displayed segments into time");
+                await run("nativeDatePanel.close()");
+                const saved = await win.webContents.executeJavaScript("nativeDatePanel.updates.at(-1).content");
+                assert.equal(saved, expected.getTime(), "Native input saves the leap day and preserves the original time down to milliseconds");
             }
             const typeDigit = async (key: string, includeKeyEvents: boolean) => {
                 // 在发送按键前开始监听，等待当前输入框处理相应的数字。

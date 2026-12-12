@@ -21,6 +21,16 @@ test("date field year previews preserve drafts and confirm browsing without sele
         }
         const languages = {date: "Date", datePickerTime: "Time", month: "Month", year: "Year", previous: "Previous", next: "Next",
             calendarToday: "Today", clear: "Clear", invalid: "Invalid"};
+        const formattedHost = document.createElement("div");
+        document.body.append(formattedHost);
+        const formatted = modules.field.createDateField(formattedHost, {type: "date", value: "2028-02-29", dateFormat: "day-month-year", languages});
+        const input = formattedHost.querySelector<HTMLInputElement>(".date-picker__fields input");
+        equal(input.value, "29/02/2028", "A standalone field uses the requested day-first format");
+        equal(formatted.commit(), "2028-02-29", "Formatted fields return ISO dates");
+        formattedHost.querySelector<HTMLButtonElement>('[data-date="2028-02-28"]').click();
+        equal(input.value, "28/02/2028", "Calendar selection keeps the display format");
+        equal(formatted.commit(), "2028-02-28", "Calendar selection commits the standard value");
+        formatted.destroy(); formattedHost.remove();
         for (const type of ["date", "datetime-local"]) {
             const host = document.createElement("div");
             document.body.append(host);

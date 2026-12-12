@@ -1,5 +1,5 @@
-import {addDays, addMonths, candidateForDay, dateToDays, daysInMonth, daysToDate, formatDate, ICivilDate,
-    IDateConstraints, localToday, normalizeTimeDraft, parseDate, validateDateValue, weekday} from "./model";
+import {addDays, addMonths, candidateForDay, dateToDays, daysInMonth, daysToDate, formatDate, getDateInputLayout, ICivilDate,
+    IDateConstraints, localToday, normalizeTimeDraft, parseDate, TDateInputFormat, validateDateValue, weekday} from "./model";
 import {createYearInputController} from "./yearInput";
 
 const compactTimeDrafts = new WeakMap<HTMLInputElement, {draft: string; value: string}>();
@@ -30,7 +30,8 @@ export const commitTimeInput = (input: HTMLInputElement) => {
     if (value !== getDateInputDraft(input)) { setDateInputDraft(input, value); }
 };
 
-export const bindDateSegments = (input: HTMLInputElement, time: boolean, adjacentInput?: () => HTMLInputElement) => {
+export const bindDateSegments = (input: HTMLInputElement, time: boolean, adjacentInput?: () => HTMLInputElement,
+                                 layout = getDateInputLayout()) => {
     const originalInputMode = input.getAttribute("inputmode");
     input.inputMode = "numeric";
     let editing: {value: string; index: number; start: number; end: number; mode: "selected" | "replace" | "append" | "finished"; digits?: string};
@@ -38,19 +39,28 @@ export const bindDateSegments = (input: HTMLInputElement, time: boolean, adjacen
     let compositionDateParts: string[];
     let pointerFocus = false;
 
-    const labels = time ? ["HH", "mm"] : ["YYYY", "MM", "DD"];
+    const labels = time ? ["HH", "mm"] : layout.labels;
+    const max = time ? [23, 59] : labels.map(label => label === "YYYY" ? 9999 : label === "MM" ? 12 : 31);
+    const separator = time ? ":" : layout.separator;
     const format = (parts: string[]) => parts.map((part, i) => part ? part.padStart(labels[i].length, "0") : labels[i]);
     const read = () => {
         const state = currentSegmentDraft(input);
-        const match = (time ? /^(\d{0,2})(?::(\d{0,2})(:.*)?)?$/ : /^(\d{0,6})(?:-(\d{0,2})(?:-(\d{0,2}))?)?$/).exec(state?.draft ?? input.value);
-        if (!match) { return; }
-        const [first = "", second = "", third = ""] = match.slice(1);
-        const parts = time ? [first, second] : [first, second, third];
+        const value = state?.draft ?? input.value;
+        let parts: string[];
+        let suffix = "";
+        if (time) {
+            const match = /^(\d{0,2})(?::(\d{0,2})(:.*)?)?$/.exec(value);
+            if (!match) { return; }
+            parts = [match[1], match[2] || ""];
+            suffix = match[3] || "";
+        } else {
+            const values = value.split(separator);
+            if (values.length > labels.length || values.some((part, i) =>
+                !/^\d*$/.test(part) || part.length > (i === layout.year ? 6 : 2))) { return; }
+            parts = labels.map((_, i) => values[i] || "");
+        }
         const shown = state ? format(parts) : parts;
         const starts = shown.map((_, i) => shown.slice(0, i).join("").length + i);
-        const max = time ? [23, 59] : [9999, 12, 31];
-        const separator = time ? ":" : "-";
-        const suffix = time ? third : "";
         return {parts, shown, starts, max, separator, suffix};
     };
     const hasSelection = () => editing?.value === input.value && editing.start === input.selectionStart && editing.end === input.selectionEnd;
@@ -106,17 +116,17 @@ export const bindDateSegments = (input: HTMLInputElement, time: boolean, adjacen
         else if (input.selectionStart > starts[index] + shown[index].length) { return false; }
 
         compactTimeDrafts.delete(input);
-        const width = index === 0 && !time ? Math.max(4, parts[0].length) : 2;
+        const width = Math.max(labels[index].length, parts[index].length);
         const last = index === parts.length - 1;
         const adjacent = adjacentInput?.();
         const terminal = last && (time || !adjacent?.isConnected || adjacent.readOnly || adjacent.matches(":disabled"));
         const selected = stable ? editing.mode === "selected" || editing.mode === "finished" :
             !replaceAll && input.selectionStart === starts[index] && input.selectionEnd === starts[index] + shown[index].length;
-        if (terminal && selected && parts[index].length === width) {
+        if (terminal && selected && width === 2 && parts[index].length === width) {
             const shifted = (parts[index] + digit).slice(-width);
             if (Number(shifted) > max[index]) { return true; }
             parts[index] = shifted;
-            if (!time && !parseDate(parts.join(separator))) { return true; }
+            if (!time && !parseDate(layout.toISO(parts.join(separator)))) { return true; }
             write(parts, index, separator, suffix);
             select(parts, index, "finished");
             emit(digit);
@@ -138,7 +148,7 @@ export const bindDateSegments = (input: HTMLInputElement, time: boolean, adjacen
             if (compact !== digits) { compactTimeDrafts.set(input, {draft: getDateInputDraft(input), value: compact}); }
         }
         emit(digit);
-        if (complete && last && !time && parseDate(getDateInputDraft(input))) { focusAdjacent(true); }
+        if (complete && last && !time && parseDate(layout.toISO(getDateInputDraft(input)))) { focusAdjacent(true); }
         return true;
     };
     const clearPart = (inputType: string) => {
@@ -156,7 +166,7 @@ export const bindDateSegments = (input: HTMLInputElement, time: boolean, adjacen
         if (changed) { emit(undefined, inputType); }
         return true;
     };
-    const afterYear = () => !time && hasSelection() && editing.index === 1 && editing.mode === "replace";
+    const afterYear = () => !time && layout.year === 0 && hasSelection() && editing.index === 1 && editing.mode === "replace";
     const enterDateSeparator = ([year, month, day]: string[], separator: string) => {
         // 显式分隔符切回文本输入，交给宿主校验完整日期；已有的月日可继续替换。
         const prefix = year + separator;
@@ -181,19 +191,21 @@ export const bindDateSegments = (input: HTMLInputElement, time: boolean, adjacen
         if (event.inputType !== "insertText") { return; }
         if (/^[0-9]$/.test(event.data || "") && editDigit(event.data)) {
             event.preventDefault();
-        } else if (afterYear() && /^[/.年]$/.test(event.data)) {
+        } else if (afterYear() && event.data !== separator && /^[/.年]$/.test(event.data)) {
             event.preventDefault();
             enterDateSeparator(read().parts, event.data);
-        } else if (hasSelection() && editing.mode === "replace" && event.data === (time ? ":" : "-")) {
+        } else if (hasSelection() && editing.mode === "replace" && event.data === separator) {
             editing.digits = undefined;
             event.preventDefault();
-        } else if (!time && event.data === "-" && hasSelection() && editing.index === 1 && editing.mode === "append") {
-            const {parts, separator, suffix} = read();
-            parts[1] = parts[1].padStart(2, "0");
-            write(parts, 2, separator, suffix);
-            select(parts, 2, "replace");
+        } else if (!time && event.data === separator && hasSelection() && editing.mode === "append" &&
+            editing.index < labels.length - 1 && labels[editing.index].length === 2) {
+            const {parts, suffix} = read();
+            const index = editing.index;
+            parts[index] = parts[index].padStart(2, "0");
+            write(parts, index + 1, separator, suffix);
+            select(parts, index + 1, "replace");
             event.preventDefault();
-            emit("-");
+            emit(separator);
         } else if (time && event.data === ":" && hasSelection() && editing.index === 1 && editing.mode === "finished") {
             // 分钟输完后仍处于选中状态，显式输入冒号从秒开始编辑。
             input.setRangeText(":", editing.end, input.value.length, "end");
@@ -230,20 +242,21 @@ export const bindDateSegments = (input: HTMLInputElement, time: boolean, adjacen
             parts[index] = String((Number(parts[index]) + step + max[index] + 1) % (max[index] + 1)).padStart(2, "0");
             write(parts, index, separator, suffix);
         } else {
-            const date = parseDate(parts.map((part, i) => part.padStart(i === 0 ? 4 : 2, "0")).join(separator));
+            const date = parseDate(layout.toISO(format(parts).join(separator)));
             if (date) {
-                const next = index === 2 ? addDays(date, step) : addMonths(date, step * (index === 0 ? 12 : 1));
+                const next = index === layout.day ? addDays(date, step) : addMonths(date, step * (index === layout.year ? 12 : 1));
                 const bound = parseDate((step > 0 ? input.max : input.min).split(/[T ]/, 1)[0]);
                 if (bound && step * (dateToDays(next) - dateToDays(bound)) > 0) {
                     event.preventDefault();
                     return;
                 }
-                setDateInputDraft(input, formatDate(next));
+                setDateInputDraft(input, layout.display(formatDate(next)));
             } else {
-                const [year, month] = parts.map(Number);
-                const limit = index === 2 && year > 0 && month > 0 && month <= 12 ? daysInMonth(year, month) : max[index];
+                const year = Number(parts[layout.year]);
+                const month = Number(parts[layout.month]);
+                const limit = index === layout.day && year > 0 && month > 0 && month <= 12 ? daysInMonth(year, month) : max[index];
                 const value = parts[index] ? Number(parts[index]) : step > 0 ? 0 : 1;
-                parts[index] = String((value - 1 + step + limit) % limit + 1).padStart(index === 0 ? 4 : 2, "0");
+                parts[index] = String((value - 1 + step + limit) % limit + 1).padStart(labels[index].length, "0");
                 write(parts, index, separator, suffix);
             }
         }
@@ -309,6 +322,7 @@ export const bindDateSegments = (input: HTMLInputElement, time: boolean, adjacen
 export const createDateField = (host: HTMLElement, options: IDateConstraints & {
     value: string;
     locale?: string;
+    dateFormat?: TDateInputFormat;
     initialBadInput?: boolean;
     languages: Record<string, string>;
     onStateChange?: () => void;
@@ -370,7 +384,9 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
         fields.append(wrapper);
         return input;
     };
-    const dateInput = options.type === "time" ? undefined : createInput(lang.date, "YYYY-MM-DD");
+    const layout = getDateInputLayout(options.dateFormat);
+    const dateInput = options.type === "time" ? undefined : createInput(lang.date, layout.pattern);
+    const readDate = () => layout.toISO(getDateInputDraft(dateInput));
     if (dateInput) {
         dateInput.min = options.min || "";
         dateInput.max = options.max || "";
@@ -378,7 +394,7 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
     const timeInput = options.type === "date" ? undefined : createInput(lang.datePickerTime, "HH:mm[:ss[.SSS]]");
     const inputs = [dateInput, timeInput].filter((input): input is HTMLInputElement => !!input);
     const releaseSegments = options.hideFields || options.type === "time" ? [] : inputs.map(input =>
-        bindDateSegments(input, input === timeInput, () => input === dateInput ? timeInput : dateInput));
+        bindDateSegments(input, input === timeInput, () => input === dateInput ? timeInput : dateInput, layout));
     const probe = doc.createElement("input");
     probe.type = options.type;
     probe.min = options.min || "";
@@ -388,13 +404,13 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
     probe.setAttribute("value", options.stepBase || "");
     const readValue = () => {
         if (options.type === "time") { return getTimeInputValue(timeInput); }
-        const date = getDateInputDraft(dateInput);
+        const date = readDate();
         if (options.type === "date") { return date; }
         const time = getTimeInputValue(timeInput);
         return date || time ? `${date}T${time}` : "";
     };
     const setValue = (value: string) => {
-        if (dateInput) { setDateInputDraft(dateInput, value.split("T")[0]); }
+        if (dateInput) { setDateInputDraft(dateInput, layout.display(value.split("T")[0])); }
         if (timeInput) { setDateInputDraft(timeInput, options.type === "time" ? value : value.split("T")[1] || ""); }
     };
     setValue(options.value);
@@ -421,7 +437,7 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
     let settledMonth = {...month};
     let settledFocusDate = focusDate;
     const focusInMonth = (target: ICivilDate) => {
-        const reference = parseDate(getDateInputDraft(dateInput)) || localToday();
+        const reference = parseDate(readDate()) || localToday();
         return addMonths({...target, day: reference.day}, 0);
     };
     const toolbar = doc.createElement("div");
@@ -581,7 +597,7 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
         previous.disabled = month.year === 1 && month.month === 1;
         next.disabled = month.year === 275760 && month.month >= 9;
         const start = dateToDays(month) - ((weekday(month) - weekStart + 7) % 7);
-        const selectedDate = parseDate(getDateInputDraft(dateInput));
+        const selectedDate = parseDate(readDate());
         const selectedValue = selectedDate && formatDate(selectedDate);
         body.replaceChildren();
         let tabStop: HTMLButtonElement;
@@ -738,7 +754,7 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
         input.addEventListener("input", () => {
             if (composing.has(input)) { return; }
             badInput = false;
-            const date = dateInput && parseDate(getDateInputDraft(dateInput));
+            const date = dateInput && parseDate(readDate());
             if (date) { focusDate = date; month = {...date, day: 1}; }
             render();
             notify(true);

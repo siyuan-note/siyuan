@@ -1,5 +1,5 @@
 import {bindDateSegments, commitTimeInput, createDateField, getDateInputDraft, getTimeInputValue, setDateInputDraft} from "./field";
-import {IDateConstraints, isDatePickerType, validateDateValue} from "./model";
+import {getDateInputLayout, IDateConstraints, isDatePickerType, TDateInputFormat, validateDateValue} from "./model";
 
 interface IInlineDateState {
     value: string;
@@ -14,7 +14,7 @@ export const getInlineDateType = (input: HTMLInputElement) =>
 
 const validationErrors = new WeakMap<HTMLInputElement, string>();
 const composingInputs = new WeakSet<HTMLInputElement>();
-const dateDraftNormalizers = new WeakMap<HTMLInputElement, (value: string) => string>();
+const dateEditors = new WeakMap<HTMLInputElement, {normalize: (value: string) => string; display: (value: string) => string}>();
 const splitInputs = new WeakMap<HTMLInputElement, {time: HTMLInputElement; element: HTMLElement}>();
 const getConstraints = (input: HTMLInputElement): IDateConstraints => {
     const type = getInlineDateType(input);
@@ -40,16 +40,17 @@ const readInlineDateValue = (input: HTMLInputElement, normalizeDate?: (value: st
     return value || time ? `${value}T${time}` : "";
 };
 export const getInlineDateValue = (input: HTMLInputElement) =>
-    readInlineDateValue(input, dateDraftNormalizers.get(input));
+    readInlineDateValue(input, dateEditors.get(input)?.normalize);
 export const setInlineDateValue = (input: HTMLInputElement, value: string) => {
     const type = getInlineDateType(input);
     const normalized = type === "datetime-local" ? value.replace(" ", "T") : value;
+    const editor = dateEditors.get(input);
     const split = splitInputs.get(input);
     if (split && type === "datetime-local") {
         const separator = normalized.indexOf("T");
         const date = separator < 0 ? normalized : normalized.substring(0, separator);
         const time = separator < 0 ? "" : normalized.substring(separator + 1);
-        for (const [target, draft] of [[input, date], [split.time, time]] as const) {
+        for (const [target, draft] of [[input, editor ? editor.display(date) : date], [split.time, time]] as const) {
             if (getDateInputDraft(target) === draft) { continue; }
             const selection = target.ownerDocument.activeElement === target ?
                 [target.selectionStart, target.selectionEnd, target.selectionDirection] as const : undefined;
@@ -59,7 +60,7 @@ export const setInlineDateValue = (input: HTMLInputElement, value: string) => {
         return;
     }
     const display = type === "datetime-local" && validateDateValue(normalized, {type, step: "any"}) === "valid" ?
-        normalized.replace("T", " ") : value;
+        normalized.replace("T", " ") : type === "date" && editor ? editor.display(value) : value;
     if (getDateInputDraft(input) === display) { return; }
     const selection = input.type === "text" && input.ownerDocument.activeElement === input ?
         [input.selectionStart, input.selectionEnd, input.selectionDirection] as const : undefined;
@@ -92,10 +93,16 @@ export const validateInlineDateInput = (input: HTMLInputElement, message = input
 
 export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement | HTMLInputElement[], options: {
     languages?: Record<string, string>;
+    dateFormat?: TDateInputFormat;
     normalizeDateDraft?: (value: string) => string;
     onChange?: (input: HTMLInputElement, state: IInlineDateState) => void;
 } = {}) => {
     const inputs = Array.isArray(source) ? source : [source];
+    const layout = getDateInputLayout(options.dateFormat);
+    const normalizeDate = (value: string) => {
+        const date = layout.toISO(value);
+        return options.normalizeDateDraft?.(date) ?? date;
+    };
     const doc = host.ownerDocument;
     const view = doc.defaultView;
     const languages = options.languages || view.siyuan.languages;
@@ -190,7 +197,7 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
             input.type = "text";
             input.value = value;
         }
-        input.placeholder = getInlineDateType(input) === "date" ? "YYYY-MM-DD" :
+        input.placeholder = getInlineDateType(input) === "date" ? layout.pattern :
             getInlineDateType(input) === "time" ? "HH:mm[:ss[.SSS]]" : "YYYY-MM-DD HH:mm";
         if (getInlineDateType(input) !== "datetime-local") {
             splitReleases.get(input)?.();
@@ -232,7 +239,7 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
             const reportDescriptor = Object.getOwnPropertyDescriptor(input, "reportValidity");
             const reportValidity = input.reportValidity.bind(input);
             Object.defineProperty(input, "reportValidity", {configurable: true, value: () =>
-                validateDateValue(options.normalizeDateDraft?.(getDateInputDraft(input)) ?? getDateInputDraft(input), {type: "date"}) === "valid" &&
+                validateDateValue(normalizeDate(getDateInputDraft(input)), {type: "date"}) === "valid" &&
                     getDateInputDraft(input) && !time.validity.valid ?
                     time.reportValidity() : reportValidity()});
             let forwarding = false;
@@ -248,7 +255,7 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
                 const target = event.target as HTMLInputElement;
                 editingParts.set(input, target === time || /[T ]/.test(target.value) ? "time" : "date");
                 if (!composing.has(input) && /[T ]/.test(target.value)) {
-                    const full = getDateTimeDraft(target.value, options.normalizeDateDraft);
+                    const full = getDateTimeDraft(target.value, normalizeDate);
                     if (validateDateValue(full, {type: "datetime-local", step: "any"}) === "valid") {
                         setInlineDateValue(input, full);
                     }
@@ -306,7 +313,7 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
                 else { delete input.reportValidity; }
             });
         }
-        input.placeholder = "YYYY-MM-DD";
+        input.placeholder = layout.pattern;
         const split = splitInputs.get(input);
         split.time.disabled = input.disabled;
         split.time.readOnly = input.readOnly;
@@ -334,7 +341,9 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
         view.removeEventListener("pagehide", destroy);
     };
     inputs.forEach(input => {
-        if (options.normalizeDateDraft) { dateDraftNormalizers.set(input, options.normalizeDateDraft); }
+        if (options.normalizeDateDraft || options.dateFormat) {
+            dateEditors.set(input, {normalize: normalizeDate, display: layout.display});
+        }
         restoreTypes.set(input, input.type);
         const hadClass = input.classList.contains("date-picker-input");
         const descriptor = Object.getOwnPropertyDescriptor(input, "showPicker");
@@ -368,6 +377,10 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
         const change = (event: Event) => {
             if (writing || disposed) { return; }
             const valid = validateInput(input);
+            if (valid && options.dateFormat && !composing.has(input) &&
+                (event.type === "change" || (event as InputEvent).inputType === "insertFromPaste")) {
+                setInlineDateValue(input, getInlineDateValue(input));
+            }
             if (active === input && !composing.has(input) &&
                 (!field || event.type !== "change" || getInlineDateValue(input) !== renderedValue)) { render(); }
             const part = editingParts.get(input);
@@ -388,7 +401,7 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
         input.addEventListener("compositionstart", startComposition);
         input.addEventListener("compositionend", endComposition);
         const releaseSegments = getInlineDateType(input) === "time" ? undefined :
-            bindDateSegments(input, false, () => splitInputs.get(input)?.time);
+            bindDateSegments(input, false, () => splitInputs.get(input)?.time, layout);
         releases.push(() => {
             releaseSegments?.();
             input.removeEventListener("focus", focus);
@@ -400,8 +413,9 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
             splitReleases.get(input)?.();
             if (!hadClass) { input.classList.remove("date-picker-input"); }
             const type = getInlineDateType(input);
-            const draft = input.value;
             const valid = validateInput(input);
+            if (valid && options.dateFormat && type !== "time") { input.value = getInlineDateValue(input); }
+            const draft = input.value;
             if (valid) { input.type = restoreTypes.get(input); }
             // 原生类型会清空不完整文本或规范化精度，销毁时必须保留宿主尚未提交的草稿。
             const preserveDraft = !valid || input.value !== draft;
@@ -413,7 +427,7 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
                 input.setAttribute("aria-invalid", String(!valid));
             }
             composingInputs.delete(input);
-            dateDraftNormalizers.delete(input);
+            dateEditors.delete(input);
             if (input.showPicker === open) {
                 if (descriptor) { Object.defineProperty(input, "showPicker", descriptor); }
                 else { delete input.showPicker; }

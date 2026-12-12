@@ -1850,6 +1850,7 @@ export const openFlashcardV2Tags = (targetType: "source" | "card" | "definitions
         const tags = revisions.map((revision) => revision.payload);
         const definitionsOnly = targetType === "definitions";
         const targetIDs = [...new Set(Array.isArray(targetID) ? targetID : [targetID])];
+        const autoSave = !definitionsOnly && targetIDs.length === 1;
         const assignments = Object.fromEntries(targetIDs.map((id) =>
             [id, [...(initialAssignments ? initialAssignments[id] || [] : selectedTagIDs)]]));
         const initialSelection = getFlashcardV2TagSelection(targetIDs, assignments);
@@ -1858,6 +1859,9 @@ export const openFlashcardV2Tags = (targetType: "source" | "card" | "definitions
         const changes = new Map<string, boolean>();
         const deletedTagIDs = new Set<string>();
         const tagSave = new FlashcardV2TagSave();
+        let autoSaving = false;
+        let queued = false;
+        let closeAfterSave = false;
         let refreshOnClose = false;
         let closed = false;
         let createOperationFor = createFlashcardV2Operation();
@@ -1865,7 +1869,17 @@ export const openFlashcardV2Tags = (targetType: "source" | "card" | "definitions
         const dialog = new Dialog({
             title: definitionsOnly ? window.siyuan.languages.flashcardTagSettings :
                 targetType === "source" ? window.siyuan.languages.flashcardSourceTags : window.siyuan.languages.flashcardCurrentCardTags,
-            beforeClose: () => dialog.element.getAttribute("aria-busy") !== "true",
+            beforeClose: () => {
+                if (dialog.element.getAttribute("aria-busy") === "true") {
+                    return false;
+                }
+                if (autoSaving) {
+                    closeAfterSave = true;
+                    return false;
+                }
+                closed = true;
+                return true;
+            },
             destroyCallback: () => {
                 closed = true;
                 tagSave.close();
@@ -1886,8 +1900,8 @@ ${definitionsOnly ? "" : `<div data-selected-tags class="b3-chips card__v2-selec
 <label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardParentTag}</div><select data-type="createTagParent" class="b3-select fn__block">${flashcardTagParentOptions(tags)}</select></label>
 </details></div>
 <div class="b3-dialog__action">
-    <button class="b3-button b3-button--cancel">${definitionsOnly ? window.siyuan.languages.close : window.siyuan.languages.cancel}</button>
-    ${definitionsOnly ? "" : `<div class="fn__space"></div><button class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button>`}
+    <button class="b3-button b3-button--cancel">${definitionsOnly || autoSave ? lang.close : lang.cancel}</button>
+    ${definitionsOnly ? "" : `<div class="fn__space"></div><button class="b3-button b3-button--text${autoSave ? " fn__none" : ""}">${autoSave ? lang.retry : lang.confirm}</button>`}
 </div>`,
         });
         const unavailable = () => closed || !dialog.element.isConnected ||
@@ -1897,7 +1911,7 @@ ${definitionsOnly ? "" : `<div data-selected-tags class="b3-chips card__v2-selec
         const selectedTags = dialog.element.querySelector<HTMLElement>("[data-selected-tags]");
         const inheritedTags = dialog.element.querySelector<HTMLElement>("[data-inherited-tags]");
         const beginAuxiliary = () => {
-            if (unavailable()) {
+            if (unavailable() || autoSaving) {
                 return;
             }
             const controls = [...dialog.element.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLButtonElement>(
@@ -1927,6 +1941,52 @@ ${definitionsOnly ? "" : `<div data-selected-tags class="b3-chips card__v2-selec
                 selectedTags.innerHTML = renderFlashcardSelectedTags(tags, selected);
             }
         };
+        const buttons = dialog.element.querySelectorAll<HTMLButtonElement>(".b3-dialog__action .b3-button");
+        const saveAssignments = () => {
+            const groups = buildFlashcardV2TagAssignmentGroups(targetIDs, assignments, Object.fromEntries(changes)).flatMap(group =>
+                Array.from({length: Math.ceil(group.targetIDs.length / flashcardV2ManagementBatchSize)}, (_, index) => ({
+                    targetIDs: group.targetIDs.slice(index * flashcardV2ManagementBatchSize, (index + 1) * flashcardV2ManagementBatchSize),
+                    tagIDs: group.tagIDs,
+                })));
+            return tagSave.run(groups, async (group, operation) => {
+                let completed = false;
+                refreshOnClose = true;
+                await fetchPost("/api/flashcard/setTagAssignments", {
+                    ...operation, targetType, ...group,
+                }, () => { completed = true; }, undefined, undefined, undefined, 30000);
+                return completed;
+            });
+        };
+        const saveSelection = async () => {
+            if (autoSaving) {
+                queued = true;
+                return;
+            }
+            autoSaving = true;
+            buttons[1].classList.add("fn__none");
+            // 接口按完整标签集合替换，连续选择时只在上一次请求结束后提交最新集合。
+            let saved = false;
+            do {
+                queued = false;
+                try {
+                    saved = await saveAssignments();
+                } catch (error) {
+                    console.error(error);
+                    saved = false;
+                }
+            } while (queued && !closed);
+            autoSaving = false;
+            if (closed || !dialog.element.isConnected) {
+                return;
+            }
+            if (!saved) {
+                closeAfterSave = false;
+                buttons[1].classList.remove("fn__none");
+                showMessage(lang.flashcardSaveFailed, 6000, "error");
+            } else if (closeAfterSave) {
+                dialog.destroy();
+            }
+        };
         const setTagSelection = (id: string, checked: boolean) => {
             if (checked) {
                 selected.add(id);
@@ -1935,6 +1995,9 @@ ${definitionsOnly ? "" : `<div data-selected-tags class="b3-chips card__v2-selec
             }
             mixed.delete(id);
             changes.set(id, checked);
+            if (autoSave) {
+                void saveSelection();
+            }
         };
         const refreshTags = () => {
             if (closed || !dialog.element.isConnected) {
@@ -2086,7 +2149,6 @@ ${definitionsOnly ? "" : `<div data-selected-tags class="b3-chips card__v2-selec
                 }
             });
         });
-        const buttons = dialog.element.querySelectorAll<HTMLButtonElement>(".b3-dialog__action .b3-button");
         buttons[0].addEventListener("click", () => dialog.destroy());
         if (definitionsOnly) {
             return;
@@ -2095,24 +2157,16 @@ ${definitionsOnly ? "" : `<div data-selected-tags class="b3-chips card__v2-selec
             if (unavailable()) {
                 return;
             }
+            if (autoSave) {
+                void saveSelection();
+                return;
+            }
             if (changes.size === 0) {
                 dialog.destroy();
                 return;
             }
-            const groups = buildFlashcardV2TagAssignmentGroups(targetIDs, assignments, Object.fromEntries(changes)).flatMap(group =>
-                Array.from({length: Math.ceil(group.targetIDs.length / flashcardV2ManagementBatchSize)}, (_, index) => ({
-                    targetIDs: group.targetIDs.slice(index * flashcardV2ManagementBatchSize, (index + 1) * flashcardV2ManagementBatchSize),
-                    tagIDs: group.tagIDs,
-                })));
             void submitFlashcardV2Form(dialog.element, async () => {
-                const saved = await tagSave.run(groups, async (group, operation) => {
-                    let completed = false;
-                    refreshOnClose = true;
-                    await fetchPost("/api/flashcard/setTagAssignments", {
-                        ...operation, targetType, ...group,
-                    }, () => { completed = true; refreshOnClose = true; }, undefined, undefined, undefined, 30000);
-                    return completed;
-                });
+                const saved = await saveAssignments();
                 if (saved) {
                     refreshOnClose = false;
                     callback();

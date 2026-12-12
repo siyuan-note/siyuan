@@ -52,7 +52,7 @@ test("current card tag search fits the dialog without a horizontal scrollbar", {
     const languages = JSON.parse(readFileSync("appearance/langs/en.json", "utf8"));
     const tags = [{id: "tag-a", name: "First"}, {id: "tag-b", name: "Second"}];
     const html = runInNewContext(template, {
-        ...context, window: {siyuan: {languages}}, lang: languages, definitionsOnly: false,
+        ...context, window: {siyuan: {languages}}, lang: languages, definitionsOnly: false, autoSave: true,
         tags, inheritedTagIDs: ["tag-a"], selected: new Set(), mixed: new Set(), flashcardV2DisclosureIcon: "",
         renderFlashcardInheritedTags: context.render, renderFlashcardSelectedTags: () => "",
         renderFlashcardTagChoices: () => tags.map(tag => '<label class="b3-list-item"><input type="checkbox">' + tag.name + "</label>").join(""),

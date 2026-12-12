@@ -1,4 +1,5 @@
 {
+	"flashcardClozeContextHint": "그룹이 없는 블록은 계속 표시됩니다. 하나 이상의 블록에 그룹을 지정하세요",
 	"uploadImgMaxWidthPercent": "새로 업로드한 이미지의 기본 최대 너비",
 	"uploadImgMaxWidthPercentTip": "새로 업로드한 이미지의 기본 최대 표시 너비를 편집기 너비의 백분율로 제한합니다. 작은 이미지는 원래 크기를 유지하며 0은 제한 없음을 의미합니다",
 	"backlinkFontSize": "백링크 본문 글꼴 크기",

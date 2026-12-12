@@ -9,6 +9,7 @@ type FlashcardV2AdvancedPreviewRequest struct {
 	SourceID             string                               `json:"sourceID"`
 	Mode                 string                               `json:"mode"`
 	BlockIDs             []string                             `json:"blockIDs"`
+	ContextBlockIDs      []string                             `json:"contextBlockIDs,omitempty" api:"optional"`
 	ClozeGroups          []FlashcardV2AdvancedClozeGroup      `json:"clozeGroups,omitempty" api:"optional"`
 	InlineOcclusions     []FlashcardV2AdvancedInlineOcclusion `json:"inlineOcclusions,omitempty" api:"optional"`
 	ImageConfig          *FlashcardV2ImageOcclusionConfig     `json:"imageConfig,omitempty" api:"optional,nullable"`

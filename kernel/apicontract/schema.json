@@ -32905,6 +32905,12 @@
             "$ref": "#/$defs/FlashcardV2AdvancedClozeGroupInput"
           }
         },
+        "contextBlockIDs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
         "correctOptionIndexes": {
           "type": "array",
           "items": {
@@ -32989,6 +32995,19 @@
               "type": "array",
               "items": {
                 "$ref": "#/$defs/FlashcardV2AdvancedClozeGroupInput"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "contextBlockIDs": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
               }
             },
             {
@@ -33190,6 +33209,19 @@
               "type": "array",
               "items": {
                 "$ref": "#/$defs/FlashcardV2AdvancedClozeGroupInput"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "contextBlockIDs": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
               }
             },
             {

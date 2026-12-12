@@ -1,4 +1,5 @@
 {
+	"flashcardClozeContextHint": "Grubu olmayan bloklar görünür kalır. En az bir bloğu bir gruba atayın",
 	"uploadImgMaxWidthPercent": "Yeni yüklenen görseller için varsayılan maksimum genişlik",
 	"uploadImgMaxWidthPercentTip": "Yeni yüklenen görsellerin varsayılan maksimum görüntüleme genişliğini düzenleyici genişliğinin yüzdesiyle sınırla; daha küçük görseller özgün boyutlarını korur ve 0 sınırsız anlamına gelir",
 	"backlinkFontSize": "Geri bağlantı içeriğinin yazı boyutu",

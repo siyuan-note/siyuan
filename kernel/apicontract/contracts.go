@@ -2210,6 +2210,8 @@ var AnkiConnect = define[AnkiConnectRequest, AnkiConnectResponse]("ankiConnect",
 var ActivateFlashcardMigration = define[FlashcardV2ActivateFlashcardMigrationRequest, FlashcardV2LegacyActivationResult]("activateFlashcardMigration", "/api/flashcard/activateMigration", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // CreateAdvancedFlashcardSource 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+// 整块分组挖空可用 contextBlockIDs 指定 blockIDs 中只显示的块，不能重复或加入分组。其余块至少一个，须全部显式分组。
+// 省略或留空时沿用原规则，未指定 clozeGroups 时每块一组，指定后须覆盖所有挖空目标。
 // 图片遮挡组可用 visibleRegion 指定复习区域，归一化矩形须位于原图内并覆盖本组的每个遮挡，省略时显示整张图。
 // 图片遮挡组可用 stepOrder 按顺序揭晓，须包含本组的所有遮挡且至少有两步；生成同一张卡，最后统一评分。
 var CreateAdvancedFlashcardSource = define[FlashcardV2AdvancedSourceRequest, FlashcardV2AdvancedSourceResult]("createAdvancedFlashcardSource", "/api/flashcard/createAdvancedSource", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
@@ -2344,6 +2346,7 @@ var SummarizeFlashcardReviewSets = define[FlashcardV2SummarizeFlashcardReviewSet
 var UndoFlashcardReview = define[FlashcardV2ReviewUndoRequest, FlashcardV2ReviewUndoResult]("undoFlashcardReview", "/api/flashcard/undoReview", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // UpdateAdvancedFlashcardSource 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+// 整块分组挖空的 contextBlockIDs 与创建接口规则相同，省略或留空时没有只显示的块。保留分组 ID 可沿用原卡的复习进度。
 var UpdateAdvancedFlashcardSource = define[FlashcardV2AdvancedSourceUpdateRequest, FlashcardV2AdvancedSourceResult]("updateAdvancedFlashcardSource", "/api/flashcard/updateAdvancedSource", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // UpdateBasicFlashcardDirection 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
@@ -2386,6 +2389,7 @@ var AIMemoryCancel = define[AIMemoryTaskRequest, EmptyRequest]("cancelAIMemory",
 var AIMemoryCapabilities = define[EmptyRequest, AIMemoryCapabilitiesData]("capabilitiesAIMemory", "/api/ai/memory/capabilities", AuthenticatedAccess|AdminAccess, NoBody, ResponseOptions{}, "POST")
 
 // PreviewAdvancedFlashcardSource 只读构造内置静态题型模型及普通块快照，不打开闪卡存储或迁移旧数据。
+// 整块分组挖空的 contextBlockIDs 与创建接口规则相同，省略或留空时没有只显示的块，显式指定的块只展示、不生成卡片。
 // 来源必须存在于开放的非加密笔记本；不支持动态干扰项和插件，最多 1000 个块和变体。
 // 图片遮挡组的 visibleRegion 与创建接口使用相同的复习区域校验。
 // 模型 ID 仅供草稿渲染，未保存卡片、排期、历史或会话；失败返回 code=-1 和空 data。

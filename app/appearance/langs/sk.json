@@ -1,4 +1,5 @@
 {
+	"flashcardClozeContextHint": "Bloky bez skupiny zostanú viditeľné. Priraďte aspoň jeden blok do skupiny",
 	"uploadImgMaxWidthPercent": "Predvolená maximálna šírka novo nahraných obrázkov",
 	"uploadImgMaxWidthPercentTip": "Obmedziť predvolenú maximálnu šírku zobrazenia novo nahraných obrázkov na percento šírky editora; menšie obrázky si zachovajú pôvodnú veľkosť a 0 znamená bez obmedzenia",
 	"backlinkFontSize": "Veľkosť písma obsahu spätných odkazov",

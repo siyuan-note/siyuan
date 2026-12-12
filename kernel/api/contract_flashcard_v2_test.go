@@ -65,9 +65,16 @@ func TestAPIContractFlashcardMigratedRequestCompatibility(t *testing.T) {
 		apicontract.CreateBasicFlashcardSource, []string{`{"OperationID":"op","BlockIDs":["block"],"createdAt":1,"bidirectional":null}`, `{"createdAt":1.5}`})
 	compareFlashcardRequest[apicontract.FlashcardV2AdvancedSourceRequest, apicontract.FlashcardV2AdvancedSourceResult, flashcardv2.AdvancedSourceRequest](t,
 		apicontract.CreateAdvancedFlashcardSource, []string{
+			`{"mode":"cloze","blockIDs":["title","answer"],"contextBlockIDs":["title"],"clozeGroups":[{"id":"g","blockIDs":["answer"]}]}`,
+			`{"contextBlockIDs":null}`, `{"contextBlockIDs":[false]}`,
 			`{"mode":"choice","distractorQuery":{"version":1,"root":{"operator":"predicate","value":9007199254740993}}}`,
 			`{"mode":"imageOcclusion","imageConfig":{"groups":[{"id":"a","shapeIDs":["shape","other"],"stepOrder":["other","shape"],"visibleRegion":{"x":0.1,"y":0.2,"width":0.5,"height":0.4}}]}}`,
 			`{"mode":"imageOcclusion","imageConfig":{"shapes":[{"id":"shape","answer":"Cerebellum","explanationBlockID":"20261128123000-abcdefg"}]}}`,
+		})
+	compareFlashcardRequest[apicontract.FlashcardV2AdvancedSourceUpdateRequest, apicontract.FlashcardV2AdvancedSourceResult, flashcardv2.AdvancedSourceUpdateRequest](t,
+		apicontract.UpdateAdvancedFlashcardSource, []string{
+			`{"mode":"cloze","blockIDs":["title","answer"],"contextBlockIDs":["title"],"clozeGroups":[{"id":"g","blockIDs":["answer"]}]}`,
+			`{"contextBlockIDs":null}`, `{"contextBlockIDs":"title"}`,
 		})
 	compareFlashcardRequest[apicontract.FlashcardV2MutateFlashcardEntitiesRequest, apicontract.FlashcardV2EntityMutationResult, mutateFlashcardEntitiesRequest](t,
 		apicontract.MutateFlashcardEntities, []string{`{"operationID":"op","mutations":[{"entityType":"source","payload":{"n":9007199254740993}},{"payload":null},{}]}`})

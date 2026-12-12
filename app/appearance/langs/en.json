@@ -1,4 +1,5 @@
 {
+	"flashcardClozeContextHint": "Blocks without a group stay visible. Assign at least one block to a group",
 	"uploadImgMaxWidthPercent": "Default maximum width for newly uploaded images",
 	"uploadImgMaxWidthPercentTip": "Limit the default maximum display width of newly uploaded images to a percentage of the editor width; smaller images keep their original size, and 0 means no limit",
 	"backlinkFontSize": "Backlink content font size",

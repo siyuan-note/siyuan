@@ -42,6 +42,7 @@ type FlashcardV2AdvancedSourceRequest struct {
 	DefaultPresetID      string                               `json:"defaultPresetID,omitempty" api:"optional,nullable"`
 	Mode                 string                               `json:"mode" api:"optional,nullable"`
 	BlockIDs             []string                             `json:"blockIDs" api:"optional,nullable"`
+	ContextBlockIDs      []string                             `json:"contextBlockIDs,omitempty" api:"optional,nullable"`
 	ClozeGroups          []FlashcardV2AdvancedClozeGroup      `json:"clozeGroups,omitempty" api:"optional,nullable"`
 	InlineOcclusions     []FlashcardV2AdvancedInlineOcclusion `json:"inlineOcclusions,omitempty" api:"optional,nullable"`
 	ReviewSetIDs         []string                             `json:"reviewSetIDs,omitempty" api:"optional,nullable"`
@@ -66,6 +67,7 @@ type FlashcardV2AdvancedSourceUpdateRequest struct {
 	ExpectedRevision     string                               `json:"expectedRevisionID" api:"optional,nullable"`
 	Mode                 string                               `json:"mode" api:"optional,nullable"`
 	BlockIDs             []string                             `json:"blockIDs" api:"optional,nullable"`
+	ContextBlockIDs      []string                             `json:"contextBlockIDs,omitempty" api:"optional,nullable"`
 	ClozeGroups          []FlashcardV2AdvancedClozeGroup      `json:"clozeGroups,omitempty" api:"optional,nullable"`
 	InlineOcclusions     []FlashcardV2AdvancedInlineOcclusion `json:"inlineOcclusions,omitempty" api:"optional,nullable"`
 	UpdatedAt            int64                                `json:"updatedAt" api:"optional,nullable"`

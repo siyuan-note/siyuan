@@ -33,7 +33,8 @@ const browserCase = async (source: string, luteSource: string, reviewCSS: string
         new Function("exports", "require", script)(exports, (id: string) => modules[id]);
         return exports;
     };
-    const {makeFlashcardV2ContentReadOnly: protect, prepareFlashcardV2Reveal} = load(source) as typeof import("./flashcardV2Render");
+    const {makeFlashcardV2ContentReadOnly: protect, prepareFlashcardV2Reveal, flashcardV2ReferenceHTML, selectFlashcardV2References} =
+        load(source, {"../util/escape": {escapeAttr: String}}) as typeof import("./flashcardV2Render");
     for (const label of ["front", "back", "context", "explanation"]) {
         const surface = mount();
         const paragraph = surface.querySelector<HTMLElement>('[contenteditable="true"]');
@@ -238,6 +239,20 @@ const browserCase = async (source: string, luteSource: string, reviewCSS: string
     check.deepEqual(spans.map(span => span.inert), [false, false, true, false, false]);
     check.equal(ordered.revealNext(), true);
     check.ok(spans.every(span => !span.inert && !span.className));
+
+    const context = document.createElement("div");
+    layout.append(context);
+    const contextDOMs = {heading: "<h2>Area</h2>", formula: '<div data-type="NodeMathBlock">A=xy</div>', note: "<p>Side lengths</p>"};
+    const references = Object.keys(contextDOMs).map((entityID, sort) => ({entityID, entityType: "block", sort,
+        fieldID: "content", role: entityID === "formula" ? "occlusion:a" : "content"}));
+    context.innerHTML = selectFlashcardV2References(references, {fieldID: "content"})
+        .map(ref => flashcardV2ReferenceHTML(ref, contextDOMs)).join("");
+    const formula = prepareFlashcardV2Reveal(context, {...model, references,
+        source: {sourceType: "cloze", generationConfig: {occlusions: [{id: "a", displayOrder: 1, groupIDs: ["group"]}]}}});
+    const visibility = () => [...context.children].map(child => getComputedStyle(child.firstElementChild).visibility);
+    check.deepEqual(visibility(), ["visible", "hidden", "visible"]);
+    check.equal(formula.revealNext(), true);
+    check.deepEqual(visibility(), ["visible", "visible", "visible"]);
 
     const previews: Array<{src: string, video?: string}> = [];
     const preview = new Function("previewImages", "removeCompressURL", "Constants",

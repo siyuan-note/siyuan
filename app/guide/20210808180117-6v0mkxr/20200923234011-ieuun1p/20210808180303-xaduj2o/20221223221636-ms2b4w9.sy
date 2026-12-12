@@ -2141,7 +2141,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Select text and choose Grouped cloze to make a group immediately when the paragraph has at most one cloze source with active cards. If several such sources exist, choose one to edit. If a mark used by the source is missing, review the remaining marks and the new group in the card editor before saving. You can use existing highlighting. The notification offers Undo and Adjust."
+					"Data": "Select text and choose Grouped cloze to make a group immediately when the paragraph has at most one cloze source with active cards. If several such sources exist, choose one to edit. If a mark used by the source is missing, review the remaining marks and the new group in the card editor before saving. You can use existing highlighting. The notification offers Undo and Adjust. When hiding whole blocks, clear all group checkboxes for a block to keep it visible. Keep at least one block in a group."
 				}
 			]
 		},

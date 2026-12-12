@@ -1,4 +1,5 @@
 {
+	"flashcardClozeContextHint": "Блокови без групе остају видљиви. Доделите бар један блок групи",
 	"uploadImgMaxWidthPercent": "Podrazumevana maksimalna širina novo otpremljenih slika",
 	"uploadImgMaxWidthPercentTip": "Ograniči podrazumevanu maksimalnu širinu prikaza novo otpremljenih slika kao procenat širine uređivača; manje slike zadržavaju originalnu veličinu, a 0 znači bez ograničenja",
 	"backlinkFontSize": "Величина фонта садржаја повратних веза",

@@ -1,4 +1,5 @@
 {
+	"flashcardClozeContextHint": "Bloki bez grupy pozostają widoczne. Przypisz co najmniej jeden blok do grupy",
 	"uploadImgMaxWidthPercent": "Domyślna maksymalna szerokość nowo przesłanych obrazów",
 	"uploadImgMaxWidthPercentTip": "Ogranicz domyślną maksymalną szerokość wyświetlania nowo przesłanych obrazów do procentu szerokości edytora; mniejsze obrazy zachowują oryginalny rozmiar, a 0 oznacza brak limitu",
 	"backlinkFontSize": "Rozmiar czcionki treści linków zwrotnych",

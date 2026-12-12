@@ -1,4 +1,5 @@
 {
+	"flashcardClozeContextHint": "Les blocs sans groupe restent visibles. Affectez au moins un bloc à un groupe",
 	"uploadImgMaxWidthPercent": "Largeur maximale par défaut des images nouvellement téléversées",
 	"uploadImgMaxWidthPercentTip": "Limiter la largeur d’affichage maximale par défaut des images nouvellement téléversées en pourcentage de la largeur de l’éditeur ; les images plus petites conservent leur taille d’origine, 0 signifie aucune limite",
 	"backlinkFontSize": "Taille du texte des liens retour",

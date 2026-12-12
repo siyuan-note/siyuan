@@ -1,4 +1,5 @@
 {
+	"flashcardClozeContextHint": "未選擇分組的區塊會一直顯示。請至少為一個區塊選擇分組",
 	"uploadImgMaxWidthPercent": "新上傳圖片預設最大寬度",
 	"uploadImgMaxWidthPercentTip": "按編輯器寬度百分比限制新上傳圖片的預設最大顯示寬度，小於該寬度的圖片保持原尺寸，0 表示不限制",
 	"backlinkFontSize": "反向連結正文字級",

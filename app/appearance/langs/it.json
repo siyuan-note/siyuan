@@ -1,4 +1,5 @@
 {
+	"flashcardClozeContextHint": "I blocchi senza gruppo restano visibili. Assegna almeno un blocco a un gruppo",
 	"uploadImgMaxWidthPercent": "Larghezza massima predefinita delle immagini appena caricate",
 	"uploadImgMaxWidthPercentTip": "Limita la larghezza di visualizzazione massima predefinita delle immagini appena caricate come percentuale della larghezza dell’editor; le immagini più piccole mantengono le dimensioni originali e 0 significa nessun limite",
 	"backlinkFontSize": "Dimensione del testo dei backlink",

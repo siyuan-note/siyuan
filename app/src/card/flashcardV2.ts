@@ -5457,7 +5457,9 @@ const flashcardV2BlockText = (blockID: string, dom: string) => {
     template.innerHTML = window.DOMPurify.sanitize(dom, {
         FORBID_TAGS: ["script", "style", "iframe", "frame", "frameset", "object", "embed"],
     });
-    const text = template.content.textContent?.replace(/\s+/g, " ").trim();
+    const formula = template.content.firstElementChild?.matches('[data-type="NodeMathBlock"]') ?
+        template.content.firstElementChild.getAttribute("data-content") : "";
+    const text = (formula || template.content.textContent)?.replace(/\s+/g, " ").trim();
     return text || blockID;
 };
 
@@ -6758,8 +6760,8 @@ const openFlashcardV2AdvancedSourceEditor = (blockIDs: string[], edit?: IFlashca
                         return new Set([clozeGroupOrder[clozeGroupOrder.length - 1]]);
                     }
                     if (target === selectedTarget && selectedGroup) { return new Set([selectedGroup]); }
-                    const occlusionID = initialOcclusionIDs.has(target.id) ? target.id :
-                        referenceOcclusionByBlock.get(target.blockID);
+                    const occlusionID = usesInlineTargets ? target.id : referenceOcclusionByBlock.get(target.blockID);
+                    if (!occlusionID) { return new Set<string>(); }
                     const groups = edit.generationConfig.occlusions?.find((occlusion) => occlusion.id === occlusionID)?.groupIDs;
                     return new Set(groups?.length ? groups : [clozeGroupOrder[index]]);
                 });
@@ -6767,6 +6769,7 @@ const openFlashcardV2AdvancedSourceEditor = (blockIDs: string[], edit?: IFlashca
                     selected: ReadonlySet<string>) =>
                     `<label class="b3-label b3-label--inner card__v2-advanced-field"><div class="b3-label__text">${escapeHtml(target.label)}</div><select data-type="clozeGroups" data-target-index="${targetIndex}" class="b3-select fn__block" multiple size="${Math.min(6, Math.max(2, clozeTargets.length))}">${clozeGroupOrder.map((groupID, groupIndex) => `<option value="${escapeAttr(groupID)}"${selected.has(groupID) ? " selected" : ""}>${groupIndex + 1}</option>`).join("")}</select></label>`;
                 const clozeEditorHTML = `<div data-type="clozeEditor" class="card__v2-advanced-section">
+${!usesInlineTargets && clozeTargets.length > 1 ? `<div class="b3-label__text">${window.siyuan.languages.flashcardClozeContextHint}</div>` : ""}
 <div data-type="clozeTargets" class="card__v2-advanced-targets">
 ${clozeTargets.map((target, index) => clozeTargetHTML(target, index, initialGroupIDs[index])).join("")}
 </div>
@@ -6975,6 +6978,9 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                 dialog.element.querySelector('[data-type="sourceMembership"]')?.addEventListener("click",
                     () => openFlashcardV2Membership(membershipCardIDs, () => undefined));
                 const hasUnwrittenMarks = () => clozePending || clozeTargets.some(target => preparedInline.pending.has(target.id));
+                const hasValidClozeGroups = () => usesInlineTargets ?
+                    clozeSelects.length > 0 && clozeSelects.every((select) => select.selectedOptions.length > 0) :
+                    clozeSelects.some((select) => select.selectedOptions.length > 0);
                 const updateConfirm = () => {
                     draftPreview.invalidate();
                     const clozeMode = modeElement.value === "cloze";
@@ -6982,7 +6988,7 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                     const imageMode = modeElement.value === "imageOcclusion";
                     const choiceMode = modeElement.value === "choiceSingle" || modeElement.value === "choiceMultiple";
                     buttons[1].disabled = dialog.element.getAttribute("aria-busy") === "true" || (clozeMode || orderedMode) && clozeTargets.length === 0 ||
-                        clozeMode && clozeSelects.some((select) => select.selectedOptions.length === 0) ||
+                        clozeMode && !hasValidClozeGroups() ||
                         imageMode && !imageEditor?.hasShapes() ||
                         choiceMode && !choiceInputs.some((input) => input.checked);
                     const unavailable = modeElement.value.startsWith("plugin:") || choiceMode && dynamicChoice?.checked ||
@@ -7144,11 +7150,15 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                 const submit = (preview = false) => {
                     const mode = modeElement.value;
                     if (!validateFlashcardV2Fields(dialog.element) ||
+                        mode === "cloze" && !hasValidClozeGroups() ||
                         mode === "imageOcclusion" && !imageEditor?.hasShapes()) {
                         return;
                     }
                     const reviewSets = dialog.element.querySelector('[data-type="reviewSets"]') as HTMLSelectElement;
                     const reviewSetIDs = reviewSets ? [...reviewSets.selectedOptions].map((option) => option.value) : [];
+                    const contextBlockIDs = mode === "cloze" && !usesInlineTargets ?
+                        clozeSelects.filter((select) => select.selectedOptions.length === 0)
+                            .map((select) => clozeTargets[Number(select.dataset.targetIndex)].blockID) : [];
                     const clozeGroups = mode === "cloze" ? clozeGroupOrder.map((groupID, displayOrder) => ({
                         id: groupID,
                         displayOrder,
@@ -7187,6 +7197,7 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                         expectedRevisionID: imageSavedRevision || edit?.expectedRevisionID,
                         mode,
                         blockIDs: mode === "imageOcclusion" ? [imageSource.blockID] : blockIDs,
+                        contextBlockIDs: contextBlockIDs.length ? contextBlockIDs : undefined,
                         clozeGroups,
                         inlineOcclusions: (mode === "cloze" || mode === "orderedSingle" ||
                         mode === "orderedCards") && usesInlineTargets && clozeTargets.length > 0 ?

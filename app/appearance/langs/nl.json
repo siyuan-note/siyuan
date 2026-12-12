@@ -1,4 +1,5 @@
 {
+	"flashcardClozeContextHint": "Blokken zonder groep blijven zichtbaar. Wijs minstens één blok toe aan een groep",
 	"uploadImgMaxWidthPercent": "Standaard maximale breedte van nieuw geüploade afbeeldingen",
 	"uploadImgMaxWidthPercentTip": "Beperk de standaard maximale weergavebreedte van nieuw geüploade afbeeldingen tot een percentage van de editorbreedte; kleinere afbeeldingen behouden hun oorspronkelijke grootte en 0 betekent geen limiet",
 	"backlinkFontSize": "Lettergrootte van terugverwijzingsinhoud",

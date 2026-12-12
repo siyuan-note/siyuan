@@ -408,7 +408,7 @@ test("desktop review details stay open over counter descendants and close with t
     assert.deepEqual(result, {remainsVisible: true, iconVisible: true, left: true, ownsTooltip: true, destroyed: true});
 });
 
-const adjacentClozeCase = async (program: string, occlusion: string, form: string) => {
+const clozeAuthoringCase = async (program: string, occlusion: string, form: string) => {
     let sequence = 0;
     const genUUID = () => "id-" + ++sequence;
     const load = (script: string) => {
@@ -419,23 +419,36 @@ const adjacentClozeCase = async (program: string, occlusion: string, form: strin
     const phrase = '<span data-type="mark text" style="color:red">长期执政</span><span data-type="mark">的马克思主义</span>' +
         '<span data-type="mark strong">政党</span>';
     let dom = "<div>" + phrase + "、怎么建设" + phrase + "</div>";
-    let saved: {inlineOcclusions: {id: string}[], clozeGroups: {id: string, occlusionIDs: string[]}[]};
+    const blocks = {heading: "<h2>Area</h2>", formula: '<div data-type="NodeMathBlock" data-content="A=xy"></div>',
+        note: "<p>Use the side lengths</p>"};
+    let saved: {blockIDs: string[], contextBlockIDs?: string[], inlineOcclusions: {id: string}[],
+        clozeGroups: {id: string, occlusionIDs: string[], blockIDs: string[]}[]};
+    let previewed: typeof saved;
     const deps = {
         ...load(occlusion), ...load(form), genUUID, Lute: {NewNodeID: genUUID},
         ensureFlashcardV2: (ready: () => void) => ready(), listFlashcardV2PluginTypes: (): never[] => [],
         flashcardV2ImageSource: (): undefined => undefined, escapeAttr: String, escapeHtml: String, isMobile: () => false,
         markFlashcardV2SourceBlock: (): void => undefined,
-        FlashcardV2DraftPreview: class { invalidate() {} },
+        FlashcardV2DraftPreview: class {
+            invalidate() {}
+            run(request: () => Promise<unknown>) { return request(); }
+        },
+        readFlashcardV2RenderModel: (model: unknown) => model,
         Dialog: class {
-            element = document.body;
-            constructor({content}: {content: string}) { this.element.innerHTML = content; }
-            destroy() { this.element.replaceChildren(); }
+            element = document.createElement("div");
+            constructor({content}: {content: string}) {
+                this.element.innerHTML = content;
+                document.body.replaceChildren(this.element);
+            }
+            destroy() { this.element.remove(); }
         },
         fetchPost: (url: string, request: typeof saved & {blocks: {data: string}[]}, reply: (response?: unknown) => void) => {
             switch (url) {
                 case "/api/flashcard/listEntities": return reply({data: {entities: []}});
-                case "/api/block/getBlockDOMs": return reply({data: {block: dom}});
+                case "/api/block/getBlockDOMs": return reply({data: {block: dom, ...blocks}});
                 case "/api/block/batchUpdateBlock": dom = request.blocks[0].data; return reply();
+                case "/api/flashcard/previewAdvancedSource": previewed = request; return reply({data: {models: [], doms: blocks}});
+                case "/api/flashcard/updateAdvancedSource":
                 case "/api/flashcard/createAdvancedSource": saved = request; return reply();
                 default: throw new Error(url);
             }
@@ -444,13 +457,17 @@ const adjacentClozeCase = async (program: string, occlusion: string, form: strin
     const open = new Function(...Object.keys(deps), program + "\nreturn openFlashcardV2AdvancedSourceEditor;")(...Object.values(deps));
     const choices = () => [...document.querySelectorAll<HTMLSelectElement>('select[data-type="clozeGroups"]')];
     const groups = () => choices().map(select => select.selectedIndex);
+    const confirm = () => document.querySelector<HTMLButtonElement>(".b3-dialog__action .b3-button--text");
+    const preview = () => document.querySelector<HTMLButtonElement>('[data-type="draftPreview"]');
+    const toggle = (target: number, group: number) => choices()[target].nextElementSibling.querySelectorAll("input")[group].click();
     open(["block"]);
     const defaults = groups();
     const groupCount = choices()[0].length;
     document.querySelector<HTMLButtonElement>('[data-type="addClozeGroup"]').click();
     const options = choices()[1].nextElementSibling.querySelectorAll("input");
-    options[2].click();
     options[0].click();
+    const inlineBlocked = confirm().disabled && preview().disabled;
+    options[2].click();
     const split = groups();
     document.querySelector<HTMLButtonElement>(".b3-dialog__action .b3-button--text").click();
     await new Promise(resolve => setTimeout(resolve, 0));
@@ -466,17 +483,49 @@ const adjacentClozeCase = async (program: string, occlusion: string, form: strin
     dom = '<div><span data-type="mark" data-occlusion-id="old">old</span>' + phrase + " " + phrase +
         "<br>" + phrase + "</div>";
     open(["block"]);
-    return {defaults, groupCount, split, ids, written, reopened, separated: groups()};
+    const separated = groups();
+    const blockIDs = Object.keys(blocks);
+    open(blockIDs);
+    const blockDefaults = groups();
+    const formulaLabel = choices()[1].parentElement.querySelector(".b3-label__text").textContent;
+    toggle(0, 0);
+    toggle(2, 2);
+    toggle(1, 1);
+    const emptyBlocked = confirm().disabled && preview().disabled;
+    toggle(1, 1);
+    preview().click();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    confirm().click();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    const created = saved;
+    saved = undefined;
+    const groupID = created.clozeGroups[1].id;
+    open(blockIDs, {sourceType: "cloze", references: blockIDs.map(entityID => ({
+        entityID, role: entityID === "formula" ? "occlusion:mask" : "content",
+    })), generationConfig: {groups: created.clozeGroups, occlusions: [{id: "mask", groupIDs: [groupID]}]}});
+    const reopenedBlocks = groups();
+    const mode = document.querySelector<HTMLSelectElement>('[data-type="mode"]');
+    mode.value = "orderedCards";
+    mode.dispatchEvent(new Event("change"));
+    const clozePreview = previewed;
+    preview().click();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    mode.value = "cloze";
+    mode.dispatchEvent(new Event("change"));
+    confirm().click();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    return {defaults, groupCount, split, ids, written, reopened, separated, inlineBlocked,
+        blockDefaults, formulaLabel, emptyBlocked, clozePreview, orderedPreview: previewed, created, reopenedBlocks, updated: saved};
 };
 
-test("new cloze groups follow continuous highlights and retain separate IDs and manual assignments", async () => {
+test("cloze groups keep adjacent marks together and allow whole blocks to stay visible across edits", async () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
-    const snippet = source.slice(source.indexOf("const prepareFlashcardV2InlineOcclusions ="), source.indexOf("const bindFlashcardV2ImageEditor =")) +
+    const snippet = source.slice(source.indexOf("const flashcardV2BlockText ="), source.indexOf("const bindFlashcardV2ImageEditor =")) +
         source.slice(source.indexOf("const flashcardV2AdvancedEditMode ="), source.indexOf("const flashcardV2AdvancedModeLabel =")) +
         source.slice(source.indexOf("const openFlashcardV2AdvancedSourceEditor ="), source.indexOf("const openFlashcardV2AdvancedSourcePicker ="));
     const program = transpileModule(snippet, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
     const scripts = [program, authoringSource("flashcardV2Occlusion.ts"), authoringSource("flashcardV2Form.ts")];
-    const result = await runInAuthoringBrowser("window.siyuan={languages:{}};(" + adjacentClozeCase.toString() +
+    const result = await runInAuthoringBrowser("window.siyuan={languages:{}};window.DOMPurify={sanitize:value=>value};(" + clozeAuthoringCase.toString() +
         ")(..." + JSON.stringify(scripts) + ");");
     assert.deepEqual(result.defaults, [0, 0, 0, 1, 1, 1]);
     assert.equal(result.groupCount, 2);
@@ -485,6 +534,19 @@ test("new cloze groups follow continuous highlights and retain separate IDs and 
     assert.deepEqual(result.written, result.ids);
     assert.deepEqual(result.reopened, result.split);
     assert.deepEqual(result.separated, [0, 1, 1, 1, 2, 2, 2, 3, 3, 3]);
+    assert.equal(result.inlineBlocked, true);
+    assert.deepEqual(result.blockDefaults, [0, 1, 2]);
+    assert.equal(result.formulaLabel, "A=xy");
+    assert.equal(result.emptyBlocked, true);
+    assert.deepEqual(result.reopenedBlocks, [-1, 1, -1]);
+    assert.equal(result.orderedPreview.mode, "orderedCards");
+    assert.equal(result.orderedPreview.contextBlockIDs, undefined);
+    for (const payload of [result.clozePreview, result.created, result.updated]) {
+        assert.deepEqual(payload.blockIDs, ["heading", "formula", "note"]);
+        assert.deepEqual(payload.contextBlockIDs, ["heading", "note"]);
+        assert.deepEqual(payload.clozeGroups, result.created.clozeGroups);
+        assert.deepEqual(payload.clozeGroups.map((group: {blockIDs: string[]}) => group.blockIDs), [[], ["formula"], []]);
+    }
 });
 
 interface IQuickClozeTestRequest {

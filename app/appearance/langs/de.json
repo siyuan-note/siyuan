@@ -1,4 +1,5 @@
 {
+	"flashcardClozeContextHint": "Blöcke ohne Gruppe bleiben sichtbar. Weise mindestens einem Block eine Gruppe zu",
 	"uploadImgMaxWidthPercent": "Standardmäßige maximale Breite neu hochgeladener Bilder",
 	"uploadImgMaxWidthPercentTip": "Die standardmäßige maximale Anzeigebreite neu hochgeladener Bilder als Prozentsatz der Editorbreite begrenzen; kleinere Bilder behalten ihre Originalgröße, 0 bedeutet keine Begrenzung",
 	"backlinkFontSize": "Schriftgröße für Rückverweis-Inhalte",

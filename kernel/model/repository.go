@@ -517,19 +517,16 @@ func OpenRepoSnapshotFile(fileID string) (title, content string, displayInText b
 						return
 					}
 				}
-				// 保留 boxID 前缀，确保 LockBox 清理和 serveRepoDiff 加密校验能命中
-				file.Path = path.Join(repoBoxID, file.Path[strings.Index(file.Path, "assets/"):])
-				if util.IsDisplayableAsset(file.Path) {
-					dir, f := filepath.Split(file.Path)
-					tempRepoDiffDir := filepath.Join(util.TempDir, "repo", "diff", dir)
-					if mkErr := os.MkdirAll(tempRepoDiffDir, 0755); nil != mkErr {
-						logging.LogErrorf("mkdir [%s] failed: %v", tempRepoDiffDir, mkErr)
-					} else {
-						if wrErr := os.WriteFile(filepath.Join(tempRepoDiffDir, f), data, 0644); nil != wrErr {
-							logging.LogErrorf("write file [%s] failed: %v", filepath.Join(tempRepoDiffDir, file.Path), wrErr)
-						}
+				// 预览路径保留 boxID 供锁定清理和加密校验使用，不能改写仓库缓存中的原始路径。
+				previewPath := path.Join(repoBoxID, file.Path[strings.Index(file.Path, "assets/"):])
+				if util.IsDisplayableAsset(previewPath) {
+					content = path.Join("repo", "diff", previewPath)
+					previewFile := filepath.Join(util.TempDir, content)
+					if mkErr := os.MkdirAll(filepath.Dir(previewFile), 0755); nil != mkErr {
+						logging.LogErrorf("mkdir [%s] failed: %v", filepath.Dir(previewFile), mkErr)
+					} else if wrErr := os.WriteFile(previewFile, data, 0644); nil != wrErr {
+						logging.LogErrorf("write file [%s] failed: %v", previewFile, wrErr)
 					}
-					content = path.Join("repo", "diff", file.Path)
 				}
 			} else {
 				content = file.Path

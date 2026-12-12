@@ -5,10 +5,10 @@ const VERSION_QUERY_ATTEMPTS = 14;
 const PROGRESS_FAILURE_LIMIT = 15;
 const BOOT_PROGRESS_TIMEOUT_MS = 300000;
 const LOCK_RETRY_DEADLINE_MS = 90000;
-const VERSION_RETRY_INTERVAL_MS = 500;
+// 本机端口通常很快开始监听，前四次尽早探测，后十次保留原有累计 7 秒的等待预算。
+const versionRetryDelay = (failures: number): number => failures <= 4 ? failures * 100 : 600;
 const PROGRESS_POLL_INTERVAL_MS = 100;
 const PROGRESS_RETRY_INTERVAL_MS = 500;
-const BOOT_ANIMATION_SETTLE_MS = 200;
 
 // 证书与网络配置变化属于可恢复的瞬时错误，与本机请求超时一并有限重试。
 const RETRYABLE_PROGRESS_ERRORS = new Set([
@@ -44,10 +44,9 @@ export {
     PROGRESS_FAILURE_LIMIT,
     BOOT_PROGRESS_TIMEOUT_MS,
     LOCK_RETRY_DEADLINE_MS,
-    VERSION_RETRY_INTERVAL_MS,
+    versionRetryDelay,
     PROGRESS_POLL_INTERVAL_MS,
     PROGRESS_RETRY_INTERVAL_MS,
-    BOOT_ANIMATION_SETTLE_MS,
     LOCAL_KERNEL_TIMEOUT_ERROR,
     isLocalKernelRequestTimeout,
     exhaustedVersionAttempts,

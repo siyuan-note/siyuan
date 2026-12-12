@@ -2109,7 +2109,7 @@ func syncRepoDownloadWithDecision(decisions []SyncSourceDecision) (err error) {
 	if len(decisions) > 0 {
 		err = indexRepoForSourceDecision(repo, false)
 	} else {
-		_, _, err = indexRepoBeforeCloudSync0(checkoutTask.indexContext(context.Background()), repo)
+		_, err = indexRepoBeforeCloudSync0(checkoutTask.indexContext(context.Background()), repo, nil)
 	}
 	indexElapsed := time.Since(indexStart)
 	if err != nil {
@@ -2211,7 +2211,7 @@ func syncRepoUploadWithDecision(decisions []SyncSourceDecision) (err error) {
 	if len(decisions) > 0 {
 		err = indexRepoForSourceDecision(repo, true)
 	} else {
-		_, _, err = indexRepoBeforeCloudSync(checkoutTask.indexContext(context.Background()), repo)
+		_, err = indexRepoBeforeCloudSync(checkoutTask.indexContext(context.Background()), repo, nil)
 	}
 	indexElapsed := time.Since(indexStart)
 	if err != nil {
@@ -2307,7 +2307,7 @@ func bootSyncRepo(complete func(error)) (scheduled bool, err error) {
 		defer logging.Recover()
 
 		start := time.Now()
-		_, _, indexErr = indexRepoBeforeCloudSync(context.Background(), repo)
+		_, indexErr = indexRepoBeforeCloudSync(context.Background(), repo, nil)
 		logging.LogInfof("boot index repo elapsed [%.2fs]", time.Since(start).Seconds())
 	})
 	var cloudLatest *entity.Index
@@ -2390,7 +2390,7 @@ func bootSyncRepo(complete func(error)) (scheduled bool, err error) {
 			logging.LogInfof("syncing prepared boot data repo [device=%s, kernel=%s, provider=%d]", Conf.System.Load().ID, KernelID, confSyncSnapshot.Provider)
 			syncStart := time.Now()
 			indexStart := time.Now()
-			_, _, syncErr = indexRepoBeforeCloudSync(context.Background(), repo)
+			_, syncErr = indexRepoBeforeCloudSync(context.Background(), repo, nil)
 			indexElapsed := time.Since(indexStart)
 			if nil == syncErr {
 				syncErr = syncIndexedRepoAfterBootWithDNSRetry(repo, syncStart, indexElapsed, prefetchTraffic)
@@ -2450,9 +2450,8 @@ func syncRepoWithContext(ctx context.Context, exit, byHand bool) (cloudPublished
 		defer finish(&err)
 	}
 	start := time.Now()
-	indexStart := time.Now()
-	_, _, err = indexRepoBeforeCloudSync(ctx, repo)
-	indexElapsed := time.Since(indexStart)
+	syncContext := newSyncContext()
+	indexElapsed, err := indexRepoBeforeCloudSync(ctx, repo, syncContext)
 	if err != nil {
 		recordAutoSyncFailure(err)
 		planSyncAfter(fixSyncInterval)
@@ -2467,11 +2466,11 @@ func syncRepoWithContext(ctx context.Context, exit, byHand bool) (cloudPublished
 		return
 	}
 
-	cloudPublished, err = syncIndexedRepo(repo, exit, byHand, start, indexElapsed, false, nil)
+	cloudPublished, err = syncIndexedRepo(repo, exit, byHand, start, indexElapsed, syncContext, nil)
 	return
 }
 
-func syncIndexedRepo(repo *dejavu.Repo, exit, byHand bool, start time.Time, indexElapsed time.Duration, skipCloudPreflight bool, prefetchTraffic *dejavu.DownloadTrafficStat) (cloudPublished bool, err error) {
+func syncIndexedRepo(repo *dejavu.Repo, exit, byHand bool, start time.Time, indexElapsed time.Duration, syncContext map[string]any, prefetchTraffic *dejavu.DownloadTrafficStat) (cloudPublished bool, err error) {
 	defer reportSyncCompletion(start, &err)
 	handleCloudError := cloudRepoErrorHandler()
 	defer func() { handleCloudError(err) }()
@@ -2482,11 +2481,8 @@ func syncIndexedRepo(repo *dejavu.Repo, exit, byHand bool, start time.Time, inde
 	}
 	beforeSyncPetals := getPetals()
 
-	syncContext := repoProgressContext(repo, newSyncContext())
-	if skipCloudPreflight {
-		// 启动同步已经读取过云端索引并预取了文件，锁内同步会再次校验最新版本。
-		syncContext["skipCloudPreflight"] = true
-	}
+	syncContext = repoProgressContext(repo, syncContext)
+	preflightElapsed := time.Since(start) - indexElapsed
 	cloudStart := time.Now()
 	mergeResult, trafficStat, cloudPublished, err := syncRepoWithPublication(repo, syncContext)
 	cloudElapsed := time.Since(cloudStart)
@@ -2524,8 +2520,8 @@ func syncIndexedRepo(repo *dejavu.Repo, exit, byHand bool, start time.Time, inde
 		notifyLANSyncCommit(repo)
 	}
 	postProcessElapsed := time.Since(postProcessStart)
-	logging.LogInfof("sync data repo phases [index=%.2fs, cloud=%.2fs, post-process=%.2fs, total=%.2fs]",
-		indexElapsed.Seconds(), cloudElapsed.Seconds(), postProcessElapsed.Seconds(), time.Since(start).Seconds())
+	logging.LogInfof("sync data repo phases [index=%.2fs, cloud=%.2fs, post-process=%.2fs, total=%.2fs, prepare=%.2fs]",
+		indexElapsed.Seconds(), cloudElapsed.Seconds(), postProcessElapsed.Seconds(), time.Since(start).Seconds(), preflightElapsed.Seconds())
 
 	if !exit {
 		go func() {
@@ -2539,7 +2535,10 @@ func syncIndexedRepo(repo *dejavu.Repo, exit, byHand bool, start time.Time, inde
 }
 
 func syncIndexedRepoAfterBootWithDNSRetry(repo *dejavu.Repo, start time.Time, indexElapsed time.Duration, prefetchTraffic *dejavu.DownloadTrafficStat) (err error) {
-	_, err = syncIndexedRepo(repo, false, false, start, indexElapsed, true, prefetchTraffic)
+	// 启动同步已经读取过云端索引并预取了文件，锁内同步会再次校验最新版本。
+	syncContext := newSyncContext()
+	syncContext["skipCloudPreflight"] = true
+	_, err = syncIndexedRepo(repo, false, false, start, indexElapsed, syncContext, prefetchTraffic)
 	if nil != err && flushAndRetryOnDNSError(err) {
 		_, err = syncRepo(false, false)
 	}
@@ -3178,22 +3177,36 @@ func needFullReindex(upsertTrees int) bool {
 
 var promotedPurgeDataRepo bool
 
-func indexRepoBeforeCloudSync(ctx context.Context, repo *dejavu.Repo) (beforeIndex, afterIndex *entity.Index, err error) {
-	if err = checkRepositoryPasswordMigration(); err != nil {
-		return
+func indexRepoBeforeCloudSync(ctx context.Context, repo *dejavu.Repo, syncContext map[string]any) (time.Duration, error) {
+	if err := checkRepositoryPasswordMigration(); err != nil {
+		return 0, err
 	}
-	return indexRepoBeforeCloudSync0(ctx, repo)
+	return indexRepoBeforeCloudSync0(ctx, repo, syncContext)
 }
 
-// Download-only recovery keeps the existing local safety index, without publishing it.
-func indexRepoBeforeCloudSync0(ctx context.Context, repo *dejavu.Repo) (beforeIndex, afterIndex *entity.Index, err error) {
+// 小快照的扫描时间很短，远端已更新时预检旧索引反而会多发一次请求。
+const minSyncIndexCheckFiles = 1000
+
+func startSyncIndexCheck(repo *dejavu.Repo, syncContext map[string]any, previous *entity.Index) func() {
+	if syncContext == nil || previous == nil || len(previous.Files) < minSyncIndexCheckFiles {
+		return func() {}
+	}
+	return repo.StartSyncIndexCheck(syncContext)
+}
+
+// 单向同步和独立内核启动已单独处理云端读取，只有常规双向同步传入 syncContext。
+func indexRepoBeforeCloudSync0(ctx context.Context, repo *dejavu.Repo, syncContext map[string]any) (elapsed time.Duration, err error) {
 	start := time.Now()
 
-	beforeIndex, _ = repo.Latest()
+	beforeIndex, _ := repo.Latest()
 	FlushTxQueue()
 	if err = processAssetDownloadRecovery(repo, true); err != nil {
 		return
 	}
+
+	// 只预检已同步的索引对象，扫描结束后再读取云端最新引用。等待时间单独计入同步准备阶段。
+	wait := startSyncIndexCheck(repo, syncContext, beforeIndex)
+	defer wait()
 
 	checkChunks := true
 	if util.IsMobileContainer() {
@@ -3201,7 +3214,7 @@ func indexRepoBeforeCloudSync0(ctx context.Context, repo *dejavu.Repo) (beforeIn
 		checkChunks = false
 	}
 
-	afterIndex, err = repo.Index("[Sync] Cloud sync", checkChunks, repoProgressContext(repo, newSyncContext()))
+	afterIndex, err := repo.Index("[Sync] Cloud sync", checkChunks, repoProgressContext(repo, newSyncContext()))
 	if errors.Is(err, dejavu.ErrIndexFileChanged) {
 		logging.LogWarnf("index data repo before cloud sync aborted because files changed, retry once: %s", err)
 		afterIndex, err = retrySyncIndex(ctx, repo, checkChunks)
@@ -3210,7 +3223,7 @@ func indexRepoBeforeCloudSync0(ctx context.Context, repo *dejavu.Repo) (beforeIn
 		logging.LogErrorf("index data repo before cloud sync failed: %s", err)
 		return
 	}
-	elapsed := time.Since(start)
+	elapsed = time.Since(start)
 
 	if nil == beforeIndex || beforeIndex.ID != afterIndex.ID {
 		// 对新创建的快照需要更新备注，加入耗时统计

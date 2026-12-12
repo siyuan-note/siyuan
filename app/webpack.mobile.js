@@ -48,6 +48,7 @@ module.exports = (env, argv) => {
                     loader: "html-loader",
                     options: {
                         sources: false,
+                        preprocessor: (html) => html.replace("?v=SIYUAN_VERSION", "?v=" + pkg.version),
                     },
                 },
                 {

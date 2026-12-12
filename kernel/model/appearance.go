@@ -12,7 +12,6 @@ import (
 	"time"
 
 	"github.com/88250/gulu"
-	"github.com/siyuan-note/filelock"
 	"github.com/siyuan-note/logging"
 	"github.com/siyuan-note/siyuan/kernel/bazaar"
 	"github.com/siyuan-note/siyuan/kernel/conf"
@@ -33,11 +32,15 @@ func InitAppearance() {
 	}
 
 	from := filepath.Join(util.WorkingDir, "appearance")
-	if err := filelock.CopyWritable(from, util.AppearancePath); err != nil {
+	start := time.Now()
+	copied, err := installAppearanceResources(from, util.AppearancePath)
+	if err != nil {
 		logging.LogErrorf("copy appearance resources from [%s] to [%s] failed: %s", from, util.AppearancePath, err)
 		util.ReportFileSysFatalError(err)
 		return
 	}
+
+	logging.LogInfof("installed appearance resources [copied=%d, elapsed=%s]", copied, time.Since(start))
 
 	if err := util.CleanupLegacyFonts(util.AppearancePath); err != nil {
 		logging.LogWarnf("clean up legacy fonts failed: %s", err)

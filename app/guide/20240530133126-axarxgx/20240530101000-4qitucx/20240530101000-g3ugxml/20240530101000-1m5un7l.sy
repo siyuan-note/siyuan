@@ -101,7 +101,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "画像や添付ファイルをノートと一緒に保存するには、挿入時にアセットとしてコピーする方法を選びます。"
+					"Data": "ほかの端末からも添付ファイルを開きたい場合は、ワークスペースにコピーします。この端末で元のファイルを開くだけなら、リンクを挿入できます。"
 				}
 			]
 		},
@@ -116,7 +116,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "画像やファイルは、コピーしてエディタに直接貼り付けるか (Linux ではサポートされていません)、エディタにドラッグ＆ドロップすることで挿入できます。挿入時には 2 つのオプションがあります:"
+					"Data": "デスクトップでは画像やファイルをエディターにドラッグできます。ファイルをコピーして貼り付け方を選ぶこともできます。"
 				}
 			]
 		},
@@ -152,17 +152,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "アセットとして挿入: 画像やファイルをリソースファイルとして挿入します。ショートカットキーは "
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "Ctrl"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​+"
+									"Data": "+"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -171,7 +167,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ です"
+									"Data": "（macOS では "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘V"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "）でアセットとしてコピーを挿入します"
 								}
 							]
 						}
@@ -199,44 +204,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "絶対パス ("
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "file://"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​) によるリンク: 画像やファイルをローカルの絶対パスとしてハイパーリンクに挿入します。ショートカットキーは "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "V"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ です。または、"
+									"Data": " リンクにするには "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -245,7 +219,43 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ キーを押しながらドラッグ＆ドロップします"
+									"Data": " を押しながらドラッグします。Windows では "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Shift"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "V"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "、macOS では "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⇧⌘V"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " でもパスを貼り付けられます。Linux ではドラッグしてください"
 								}
 							]
 						}
@@ -328,7 +338,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "画像のタイトルが指定されていると、タイトルがキャプションとして画像の下に表示されます。"
+					"Data": "画像のタイトルは初期設定では画像の下にキャプションとして表示されます。"
 				}
 			]
 		},
@@ -389,17 +399,13 @@
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "tag",
 					"TextMarkTextContent": "注意事項"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​: 挿入された画像やファイルの圧縮処理は行われず、すべて元のデータのまま保存されます。"
+					"Data": "　画像やファイルは圧縮せずに元のまま保存されます。"
 				}
 			]
 		},
@@ -724,7 +730,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "クリーンアップの前に利用可能なバックアップを用意し、一覧のファイルが本当に不要か確認してください。「未参照」でも、プラグインや他のツールが使用している場合があります。そのようなファイルは先に下記のルールで除外します。誤削除からの復元先もこの節にありますが、復元機能があることを理由に確認を省略しないでください。"
+					"Data": "削除の前にバックアップを取り、一覧を確認してください。文書から参照されていないファイルでも、プラグインや外部ツールが使っている場合があります。下記のルールで除外してください。"
 				}
 			]
 		},
@@ -739,16 +745,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "「参照」とは、ハイパーリンク、挿入された画像、または HTML タグの "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "src"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ 属性 ("
+					"Data": "リンク、挿入した画像、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -757,7 +754,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": " や "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -766,7 +763,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ など) を介したアセットファイルへのリンクを指します。ここで考慮すべきケースが 2 つあります:"
+					"Data": " などの HTML タグの "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "src"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 属性がアセットの参照として扱われます。"
 				}
 			]
 		},
@@ -817,7 +823,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "画像やファイルなどの特定のリソース ファイルを参照する"
+									"Data": "ファイルへのリンクがあると、そのファイルは削除の対象外です"
 								}
 							]
 						}
@@ -851,17 +857,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "アセットフォルダ ("
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "assets"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ フォルダ内のサブフォルダ) への参照は末尾に "
+									"Data": " 内のフォルダを参照するときは、パスの末尾に "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -870,16 +872,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ を付ける必要があります (例: "
+									"Data": " を付けます。たとえば "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": "foo: assets/bar/"
+									"TextMarkTextContent": "[foo](assets/bar/)"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​)。参照されているアセットフォルダ内のすべてのアセットファイルは、個別に参照されているかどうかに関わらず参照済みとみなされます"
+									"Data": " は、そのフォルダ内の全ファイルを削除対象から外します"
 								}
 							]
 						}
@@ -896,10 +898,6 @@
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": ""
-				},
-				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
 					"TextMarkTextContent": "設定"
@@ -915,7 +913,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " から未参照のアセットファイルを一括削除できます。誤って削除したファイルを復元するには"
+					"Data": " から未参照のアセットを削除できます。誤って削除した場合はファイル履歴からの"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -926,7 +924,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "機能を利用してください。"
+					"Data": "を試してください。"
 				}
 			]
 		},
@@ -1097,17 +1095,13 @@
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "tag",
 					"TextMarkTextContent": "注意事項"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​: アセットファイルのパスを検索するには、"
+					"Data": " ファイルのパスで参照元のノートを探すには、先に "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1143,7 +1137,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " が有効である必要があります。"
+					"Data": " をオンにします。"
 				}
 			]
 		},
@@ -1174,7 +1168,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "挿入したアセットをドキュメントと同じ階層に配置したい場合は事前に "
+					"Data": "文書と同じ場所に "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1183,7 +1177,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ という名前のフォルダを手動で作成しておくと、そのフォルダが優先的にアセットファイルの保存先として使用されます。"
+					"Data": " フォルダを作成すると、新しいアセットはそこに優先して保存されます。"
 				}
 			]
 		},
@@ -1198,7 +1192,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "以下のような副作用が伴うため、可能な限りノートブックレベルのアセットファイルを使用しないことをお勧めします:"
+					"Data": "通常はワークスペース共通のアセットフォルダをおすすめします。ノートブック内に保存すると、次の制約があります。"
 				}
 			]
 		},
@@ -1383,7 +1377,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で Tesseract、PaddleOCR、AI のいずれかを選択し、自動認識を設定します。ローカルプロバイダーはカーネルでオフライン実行され、画面を開く必要はありません。Tesseract はデスクトップに別途インストールしてください。"
+					"Data": " で認識方法と自動認識の有無を選びます。PaddleOCR と Tesseract はオフラインで使えます。Tesseract はパソコンに別途インストールしてください。AI を選ぶと画像がプロバイダーに送信されます。"
 				}
 			]
 		},
@@ -1397,7 +1391,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "PaddleOCR には PP-OCRv6 Tiny のみが内蔵され、ダウンロードせずにオフラインで使用できます。デスクトップとモバイルの両方で Tiny がデフォルトです。Small、Medium などの互換 PP-OCRv6 モデルは、検出と認識の ONNX ファイルと各 inference.yml を選択してインポートできます。"
+					"Data": "PaddleOCR には PP-OCRv6 Tiny が付属しています。Small、Medium などの互換モデルを使うには、検出用と認識用の ONNX ファイルと、それぞれの "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "inference.yml"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選んでインポートします。"
 				}
 			]
 		},
@@ -1411,7 +1414,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "インポートしたモデルはワークスペースと同期され、プロバイダーと使用モデルの選択は端末ごとに保存されます。新規ユーザーはデフォルトで PaddleOCR を使用し、自動 OCR は無効です。既存のプロバイダー、自動 OCR、しきい値の設定は保持されます。"
+					"Data": "初期設定では PaddleOCR を使用し、自動認識はオフです。インポートしたモデルはワークスペースと同期されます。認識方法と使用するモデルは端末ごとに選べます。"
 				}
 			]
 		},
@@ -1425,7 +1428,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "旧内蔵モデル Small の選択は Tiny に移行し、インポートしたモデルには影響しません。OCR プロバイダー設定のないバージョンからの更新では Tesseract を引き続き使用します。"
+					"Data": "更新しても自動認識としきい値の設定は引き継がれます。従来の内蔵 Small は Tiny に置き換わりますが、インポートしたモデルは変わりません。プロバイダーを選べなかったバージョンから更新した場合は引き続き Tesseract が使われます。"
 				}
 			]
 		},
@@ -1439,7 +1442,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "PaddleOCR を選択すると、認識のしきい値グループで検出、テキスト領域の信頼度、認識の信頼度のしきい値を直接編集できます。入力の編集を終えると自動保存されます。検出とテキスト領域のしきい値は 0 より大きく 1 未満、認識しきい値は 0 以上 1 以下です。空欄では現在のモデルの検出パラメーター、またはデフォルトの認識しきい値 0.5 を使用します。"
+					"Data": "PaddleOCR でアイコンが文字と誤認される場合は、しきい値を上げてみてください。高くしすぎると、かすれた文字や薄い文字を見落とすことがあります。"
 				}
 			]
 		},
@@ -1453,7 +1456,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "無効な入力は編集できる状態で残り、保存されません。値を上げるとアイコンの誤認識を減らせますが、ぼやけた文字や薄い文字を見落とす場合があります。しきい値は端末ごとに保存され、手動認識と自動認識に適用されます。既存の結果は変更されません。必要に応じて画像メニューから再認識してください。"
+					"Data": "検出とテキストボックスの信頼度のしきい値には、0 より大きく 1 未満の値を指定します。空欄ならモデルの設定が使われます。認識の信頼度は 0 から 1 で、既定値は 0.5 です。変更はこの端末で次回から反映されます。以前の結果を更新するには画像メニューから再度認識します。"
 				}
 			]
 		},
@@ -1467,7 +1470,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "手動認識と自動認識は選択したプロバイダーを使用します。切り替えても既存の結果は保持され、画像メニューから明示的に再認識できます。失敗した場合は前回の結果を保持し、プロバイダーを自動切り替えしません。テキストは画像の文字検索と結果の編集に引き続き使用されます。暗号化ノートブックは OCR の対象外です。 AI 自動 OCR でアカウントまたはモデル設定のエラー（HTTP 401、402、403、404）が発生すると、一度通知し、そのプロバイダーへの自動 OCR リクエストをすべて 10 分間停止します。その後自動で再試行するため、残高の追加後も自動で復旧できます。プロバイダー設定の変更や自動 OCR の切り替えで停止を解除できます。画像メニューからの手動認識は引き続き利用できます。"
+					"Data": "手動でも自動でも選択したプロバイダーを使います。切り替えた場合や認識に失敗した場合も、以前の結果は残ります。暗号化ノートブックでは OCR を使えません。AI のアカウントやモデルの設定に問題があると、そのプロバイダーへの自動送信を 10 分間停止します。設定を変更するか、自動認識をオフにしてからオンにすればすぐに再開できます。停止中も手動で認識できます。"
 				}
 			]
 		},
@@ -1529,16 +1532,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Tesseract OCR をインストールする際は、インストールした Tesseract-OCR のパスを環境変数 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "PATH"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ に追加してください。これにより、"
+									"Data": "必要な言語パックをインストールし、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1547,7 +1541,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ コマンドを呼び出して画像から OCR でテキストを抽出できるようになります。正常にインストールされた場合は、カーネルの起動ログで "
+									"Data": " を実行できるようにインストール先を "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "PATH"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " に追加します。起動ログに "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1556,7 +1559,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ と表示されます。Tesseract を無効にしたい場合は、環境変数に "
+									"Data": " があれば有効です。無効にするには環境変数 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1565,7 +1568,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ を設定してください"
+									"Data": " を設定します"
 								}
 							]
 						}
@@ -1595,7 +1598,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "SiYuan はインストールされたすべての言語パックを有効にするわけではありません。言語パックが多すぎると、OCR が遅くなったり、タイムアウトしたり、システムリソースを過剰に消費する可能性があるためです。そのため、デフォルトでは、最大で "
+									"Data": "言語パックが多いと認識に時間がかかります。標準ではインストール済みの "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1604,7 +1607,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​、"
+									"Data": "、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1613,7 +1616,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​、"
+									"Data": "、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1622,7 +1625,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​、"
+									"Data": "、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1631,7 +1634,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​、"
+									"Data": "、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1640,7 +1643,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​、"
+									"Data": "、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1649,7 +1652,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​、"
+									"Data": "、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1658,7 +1661,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ のみが有効になります。より正確な言語サポートが必要な場合は、環境変数 "
+									"Data": " のみを使います。言語は環境変数 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1667,7 +1670,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ で言語パックを指定します (例: "
+									"Data": " で指定できます（例："
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1676,7 +1679,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​)"
+									"Data": "）"
 								}
 							]
 						}
@@ -1736,7 +1739,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Tesseract は、デフォルトでは 2MB 以下の画像のみが処理されます。変更する場合は環境変数 "
+									"Data": "Tesseract の初期設定は 2 MB 以下です。上限は "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1745,7 +1748,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ で設定します。値の単位はバイトです (例: "
+									"Data": " でバイト単位で指定し、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1754,7 +1757,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ は上限を 4MB に変更します)。PaddleOCR は 32 MiB 以下、2400 万画素以下の画像をサポートします"
+									"Data": " なら 4 MB になります。PaddleOCR の上限は 32 MiB、2,400 万画素です"
 								}
 							]
 						}
@@ -1773,7 +1776,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "自動 OCR を有効にすると、カーネルは OCR 結果のない画像を処理します。抽出したテキストは検索に使用され、文字のキーワードで画像を見つけられます。ファイルサイズや画素数の上限超過、非対応形式などによる恒久的な失敗は記録され、カーネルを再起動しても同じ画像の認識を繰り返しません。画像の差し替え、認識設定の変更、または自動 OCR を無効にしてから再度有効にすると、再試行できます。手動認識では常に再試行できます。一時的な失敗は 10 分後に再試行します。"
+					"Data": "自動認識をオンにすると、未認識の画像が処理され、画像内の文字で検索できます。一時的なエラーは 10 分後に再試行します。サイズ超過や未対応の形式でスキップされた場合は、画像の差し替え、設定変更、自動認識の再有効化で再試行できます。手動ならいつでも再試行できます。"
 				}
 			]
 		},
@@ -1801,8 +1804,22 @@
 			},
 			"Children": [
 				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
 					"Type": "NodeText",
-					"Data": "画像メニューで "
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "OCR"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で AI と画像入力に対応したモデルを選びます。AI が表示されない場合は、AI 機能、プロバイダー、モデルがすべて有効か確認してください。画像メニューで "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1820,25 +1837,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を選択すると、ローカル画像を独立して選択した OCR AI モデルに送信して文字を認識します。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "OCR"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で AI とモデルを選択してください。AI 機能が有効で、有効なプロバイダーとモデルがある場合に AI が表示されます。モデルは画像入力に対応している必要がありますが、この能力は自動検証されません。手動認識と自動認識はこのモデルを使用します。"
+					"Data": " を選ぶと、その端末の画像が選択したモデルに送信されます。"
 				}
 			]
 		},
@@ -1852,7 +1851,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ローカルプロバイダーから AI に切り替えると自動認識は無効になります。明示的に有効にすると、未認識の非暗号化ノートブック画像をバックグラウンドでプロバイダーに送信し、料金が発生する場合があります。選択したモデルを無効化または削除しても、別のモデルやプロバイダーに自動切り替えしません。"
+					"Data": "ローカル認識から AI に切り替えると、自動認識はオフになります。再度オンにすると、通常のノートブックの未認識画像がプロバイダーに送信され、料金が発生することがあります。モデルを無効にしたり削除したりしても、別のモデルには自動で切り替わりません。"
 				}
 			]
 		},
@@ -1866,7 +1865,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ローカルプロバイダーを選択し、独立した AI モデルを設定していない場合、個別の手動 AI 項目は互換性のためエージェントモデルを使用します。結果は既存の OCR テキスト、編集、コピー、検索インデックスを利用し、失敗時は元の結果を保持します。暗号化ノートブックの画像には対応していません。"
+					"Data": "通常はローカルで認識し、OCR 専用の AI モデルを設定していない場合、手動の AI 認識にはエージェントのモデルが使われます。"
 				}
 			]
 		},
@@ -1894,7 +1893,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ネットワーク画像では認識項目を、暗号化ノートブックの画像では OCR メニューを非表示にします。AVIF、SVG、ICO などの未対応形式では AI OCR 項目を表示しません。"
+					"Data": "ウェブ上の画像や、AVIF、SVG、ICO などの未対応形式では AI OCR を選べません。"
 				}
 			]
 		},
@@ -1948,7 +1947,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "OCR 結果は "
+					"Data": "認識結果は "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1957,7 +1956,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ に保存されており、以下のような方法で OCR 結果を調整できます:"
+					"Data": " に保存されます。次の 2 つの方法で編集できます。"
 				}
 			]
 		},
@@ -1995,7 +1994,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "SiYuan を終了してファイルシステム上のファイル直接修正する"
+									"Data": "SiYuan を終了し、JSON の形式を保ったままファイルを直接編集します"
 								}
 							]
 						}
@@ -2025,7 +2024,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "エディタの画像要素メニューから "
+									"Data": "エディターの画像メニューから "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2034,7 +2033,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ を選択する"
+									"Data": " を選びます"
 								}
 							]
 						}
@@ -2172,7 +2171,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "エディター"
+					"TextMarkTextContent": "エディタ"
 				},
 				{
 					"Type": "NodeText",

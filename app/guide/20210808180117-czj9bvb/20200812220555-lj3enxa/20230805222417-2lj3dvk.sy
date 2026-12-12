@@ -11,20 +11,6 @@
 	},
 	"Children": [
 		{
-			"ID": "20230805222417-rqoy1zq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230805222417-rqoy1zq",
-				"updated": "20230805225040"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "会员特权分为两个部分："
-				}
-			]
-		},
-		{
 			"ID": "20230805225040-mq394af",
 			"Type": "NodeList",
 			"ListData": {},
@@ -55,7 +41,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "年付订阅"
+									"Data": "按年订阅"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -63,6 +49,10 @@
 									"TextMarkBlockRefID": "20230808120348-orm8sjf",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "云端服务"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "，订阅期间也能使用付费功能"
 								}
 							]
 						}
@@ -90,32 +80,22 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "一次性付费"
+									"Data": "一次性购买"
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20230805225107-qm1m2f5",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "功能特性"
+									"TextMarkTextContent": "付费功能"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "，不含云端服务"
 								}
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20230805225346-ncsvr78",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230805225346-ncsvr78",
-				"updated": "20261024161440"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "可按需选择上述服务。年付云端服务在订阅期内包含付费功能特性；一次性付费功能特性不包含云端服务。"
 				}
 			]
 		}

@@ -206,7 +206,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After specifying with "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -215,7 +215,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", the kernel will run in read-only mode and all write operations will be prohibited."
+					"Data": " to run the kernel in read-only mode."
 				}
 			]
 		},
@@ -324,7 +324,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After using "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -333,7 +333,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", https and wss protocols will be used for serving."
+					"Data": " to serve requests over HTTPS and WSS."
 				}
 			]
 		},
@@ -618,7 +618,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to run in development mode, use "
+					"Data": " for development or "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -627,7 +627,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to run in production mode, default "
+					"Data": " for production. The default is "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -650,7 +650,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The main difference between development mode and production mode is that development mode uses "
+					"Data": "SiYuan loads built-in appearance resources from "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -659,7 +659,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " as the appearance folder, while production mode uses "
+					"Data": " in development and "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -668,7 +668,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". This appearance folder contains built-in resources. Third-party themes and icon packages always use workspace/data/themes/ and workspace/data/icons/, regardless of the runtime mode."
+					"Data": " in production. In both modes, third-party themes and icon packs live in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data/themes/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data/icons/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the workspace."
 				}
 			]
 		},

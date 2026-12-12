@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Encrypted notebooks are designed for sensitive content. Their documents, assets and original filenames, database definitions, and dedicated indexes are encrypted on disk; normal notebooks keep their existing storage format. A locked encrypted notebook requires the master password to open."
+					"Data": "Use an encrypted notebook for private journals, client records, or other sensitive notes. SiYuan encrypts documents, assets and their original filenames, database definitions, and search indexes on disk. You need the master password to open a locked notebook."
 				}
 			]
 		},
@@ -168,7 +168,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Encryption mainly protects persistent content on disk and blocks access through supported entry points after locking; metadata such as the notebook name, directory structure, file count and sizes, modification times, and asset extensions may remain visible"
+									"Data": "Even when the notebook is locked, its name, folder structure, file counts and sizes, modification times, and asset extensions may still be visible"
 								}
 							]
 						}
@@ -439,7 +439,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Create a nonsensitive test note, then close the new notebook. Opening it again should ask for the master password. Unlock it and check that the test content is still there before adding your real material. Also confirm that you can locate your independently stored key backup."
+					"Data": "Before adding sensitive material, try saving a test note. Close the notebook and reopen it with the master password to check that you can read the note."
 				}
 			]
 		},
@@ -489,7 +489,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Click a closed encrypted notebook in the document panel and enter the master password to unlock and open it. Each encrypted notebook is unlocked separately. Locked notebooks appear under Closed notebooks by default. To unlock a notebook from the document tree, enable “Show locked notebooks in the document tree” under "
+									"Data": "Select the notebook under “Closed notebooks” and enter the master password. To open it directly from the document tree, turn on “Show locked notebooks in the document tree” under "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -516,7 +516,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ". The notebook's position can change when it locks"
+									"Data": ". Its position in the tree may change when it locks"
 								}
 							]
 						}
@@ -544,7 +544,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Closing an encrypted notebook locks it. SiYuan saves unwritten edits and file history, waits for or cancels ongoing work, stops new content access, and makes a best-effort cleanup of application-managed plaintext caches and temporary files"
+									"Data": "Closing the notebook locks it. SiYuan first saves your edits and file history and waits for running tasks to finish or cancels them"
 								}
 							]
 						}
@@ -631,7 +631,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose a recovery path"
+					"Data": "Recovering your notes"
 				}
 			],
 			"HeadingLevel": 2
@@ -646,7 +646,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Accidental edits or deletion: preserve the current data first, then use file history or snapshots after checking their scope. Unlock encrypted content first; restoring a deleted notebook also requires its matching key and master password. "
+					"Data": "If you changed or deleted something by mistake, keep a copy of the current data. Unlock the notebook and check which files a revision or snapshot would restore in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -657,7 +657,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": ". To recover a deleted notebook, you also need the matching key backup and master password."
 				}
 			]
 		},
@@ -671,7 +671,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Local key configuration is lost, but you have the matching master password and key backup: import the key backup, then unlock the notebook. Importing a key cannot recover a forgotten password. "
+					"Data": "If this device has lost its key settings, follow the steps in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -682,7 +682,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": " to import the key backup. Then unlock the notebook with the matching master password."
 				}
 			]
 		},
@@ -696,18 +696,18 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "You cannot unlock it now: archive the ciphertext and recovery material for safekeeping. Archiving does not decrypt it, and removal affects synced devices. Only after finding the matching old password and key should you restore into a separate workspace as described below. "
+					"Data": "If you cannot unlock the notebook yet, "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20260925180231-tsba9iv",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Archive and recover locked notebooks"
+					"TextMarkTextContent": "save an encrypted archive"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": ". Removing the notebook also affects synced devices. Once you have the original master password and key, restore it in a separate workspace."
 				}
 			]
 		},
@@ -841,7 +841,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "If local configuration is lost, a new device needs recovery, or the interface reports that recovery is required, import the key backup and enter its matching master password. The key backup does not contain the master password"
+									"Data": "If SiYuan asks you to restore your key settings, import the key backup and enter the matching master password. The backup does not contain the password"
 								}
 							]
 						}
@@ -897,7 +897,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "SiYuan refuses to disable encrypted notebooks while an encrypted notebook or recoverable history still depends on the current keys. It also blocks disabling in workspaces linked to sync, even when sync is paused, to protect the key backup that other devices may need"
+									"Data": "You cannot turn off encryption while any notebook or recoverable history still needs the keys. A workspace that has ever been linked to sync must keep encryption enabled, even if you pause sync or clear its settings"
 								}
 							]
 						}
@@ -1114,7 +1114,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Data sync stores and transfers encrypted persistent data and syncs the key backup; a new device restores the enabled state automatically, but the unlocked state is never synced and the master password is still required"
+									"Data": "Sync the new device first, then unlock the notebook with the master password. The encrypted data and key backup sync together, so you do not need to enable encryption separately. If SiYuan reports a key conflict, keep the workspace and key backup on each device"
 								}
 							]
 						}
@@ -1254,7 +1254,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Export is available only while the notebook is unlocked, and exported .sy.zip, HTML, Word, PDF, Markdown, and other files are plaintext; protect, move, or delete them as ordinary sensitive files after export"
+									"Data": "Unlock the notebook before exporting. Exported files, including .sy.zip, HTML, Word, PDF, and Markdown, are unencrypted. Store them securely or delete them when you are done"
 								}
 							]
 						}
@@ -1287,7 +1287,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open "
+					"Data": "In "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1310,7 +1310,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Encrypted notebooks"
+					"TextMarkTextContent": "Encrypted Notebook"
 				},
 				{
 					"Type": "NodeText",
@@ -1323,7 +1323,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and select the locked notebooks to archive. No master password is required. The archive includes the original ciphertext, related history, local repository snapshots, and available key recovery material."
+					"Data": ", select the locked notebooks to archive. No master password is required. The archive includes the encrypted data, related history, local repository snapshots, and available key recovery files."
 				}
 			]
 		},
@@ -1337,7 +1337,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Save the archive outside the workspace, then explicitly confirm that it has been saved before removing the selected notebooks. Canceling the save does not remove data. Removal propagates through normal synchronization; repository snapshots are not automatically deleted."
+					"Data": "Save the archive outside the workspace. Check that you have the file before confirming removal. Canceling the save leaves the data in place. The next sync removes the selected notebooks from other devices too. Repository snapshots are kept."
 				}
 			]
 		},
@@ -1351,7 +1351,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Removing three of five locked notebooks leaves the other two and the old key configuration in place. In a workspace that has not been linked to sync, once all old notebooks and their recovery dependencies have been archived and removed, turn encrypted notebooks off and on again to set a new master password. The application also retains recovery copies; keep your independently saved archive."
+					"Data": "Removing only some notebooks leaves the others and the key settings in place. In a workspace that has never been linked to sync, you can set a new master password after archiving and removing all old notebooks and their recovery data. Turn encryption off, then on again. Keep a separate archive even though SiYuan also keeps a local recovery copy."
 				}
 			]
 		},
@@ -1365,7 +1365,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After recovering the matching key and password, create a separate workspace without encryption keys, turn off synchronization, and open "
+					"Data": "Once you have the original key and password, create a separate workspace. Leave sync off and encryption keys unset. Open "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1388,7 +1388,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Encrypted notebooks"
+					"TextMarkTextContent": "Encrypted Notebook"
 				},
 				{
 					"Type": "NodeText",
@@ -1443,7 +1443,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Restoration checks the master password against the recovery key before extracting the archive. The workspace drive needs enough free space for two copies of the extracted data and a disk reserve."
+					"Data": "Before restoring, make sure the workspace drive has room for two copies of the extracted data in addition to the required free space reserve."
 				}
 			]
 		},
@@ -1646,7 +1646,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "The publish service cannot list or read encrypted content whether the notebook is locked or unlocked, and publish passwords or visibility settings cannot enable it; flashcards, bookmarks, tags, asset renaming, raw file APIs, WebDAV, and kernel CLI operations are also unsupported"
+									"Data": "You cannot publish content from an encrypted notebook, even when it is unlocked. Flashcards, bookmarks, tags, pinned documents, asset renaming, raw file APIs, WebDAV, and kernel CLI operations are also unavailable"
 								}
 							]
 						}
@@ -1756,7 +1756,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Choose a suitable auto-lock period and close encrypted notebooks when they are not in use"
+									"Data": "Close the notebook when you finish. In the Windows and macOS desktop apps, you can also enable “Follow system screen lock” for local workspaces. Locking the screen then locks the notebooks even if auto-lock is set to 0. You still need the master password after unlocking the screen"
 								}
 							]
 						}
@@ -1817,62 +1817,6 @@
 							]
 						}
 					]
-				},
-				{
-					"ID": "20260907120000-en00073",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260907120000-en00073",
-						"updated": "20260908100000"
-					},
-					"Children": [
-						{
-							"ID": "20260907120000-en00074",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260907120000-en00074",
-								"updated": "20260908100000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Do not store the master password and the only key backup in the same place"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260908150000-enrev17",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260908150000-enrev17",
-						"updated": "20260908150000"
-					},
-					"Children": [
-						{
-							"ID": "20260908150000-enrev18",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260908150000-enrev18",
-								"updated": "20260908150000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Store non-sensitive content in normal notebooks to avoid unnecessary encryption, decryption, index rebuilding, and asset-processing overhead"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
@@ -1887,7 +1831,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use cases"
+					"Data": "Before using cloud AI"
 				}
 			]
 		},
@@ -1900,62 +1844,6 @@
 				"updated": "20261128145920"
 			},
 			"Children": [
-				{
-					"ID": "20260908120000-enuse03",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260908120000-enuse03",
-						"updated": "20260908120000"
-					},
-					"Children": [
-						{
-							"ID": "20260908120000-enuse04",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260908120000-enuse04",
-								"updated": "20260908120000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Personal information: Store journals, medical records, financial information, identity documents, and other content that should not remain as plaintext on disk"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260908120000-enuse05",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260908120000-enuse05",
-						"updated": "20260908120000"
-					},
-					"Children": [
-						{
-							"ID": "20260908120000-enuse06",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260908120000-enuse06",
-								"updated": "20260908120000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Confidential work: Store project plans, meeting notes, client information, research materials, and other content that requires restricted local access"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20260908120000-enuse07",
 					"Type": "NodeListItem",
@@ -1978,63 +1866,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Sensitive knowledge bases with AI assistance: After unlocking, use AI for summaries, question answering, rewriting, and organization; when using a cloud AI service, relevant content may be sent to the configured provider, so choose a model and deployment method that meet your privacy requirements"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260908150000-enrev01",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260908150000-enrev01",
-						"updated": "20260908150000"
-					},
-					"Children": [
-						{
-							"ID": "20260908150000-enrev02",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260908150000-enrev02",
-								"updated": "20260908150000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Device and backup protection: Reduce the risk of someone directly reading locked notebook content if a device is lost or stolen or backup media is exposed"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260908120000-enuse09",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260908120000-enuse09",
-						"updated": "20260908120000"
-					},
-					"Children": [
-						{
-							"ID": "20260908120000-enuse10",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260908120000-enuse10",
-								"updated": "20260908120000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Multi-device and long-term storage: Sync encrypted persistent data and use the master password together with a key backup to restore access on another device"
+									"Data": "When you use AI to summarize or organize unlocked notes, the model provider may receive their content. Check whether you can share that material with the service you chose"
 								}
 							]
 						}
@@ -2052,7 +1884,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Reference: unlocking and asset-processing overhead"
+					"Data": "Why can unlocking take time?"
 				}
 			],
 			"HeadingLevel": 2

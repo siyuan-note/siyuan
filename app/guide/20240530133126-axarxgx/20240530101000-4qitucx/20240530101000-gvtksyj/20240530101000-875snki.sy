@@ -37,7 +37,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "属性を使うと、ブロックに名前や別名を付けたり、進捗を記録したりできます。属性には名前と値があります。たとえば「進捗」の値を 30 にできます。以下の組み込み属性のほか、自分で追加した属性も使えます。"
+					"Data": "ブロックに名前や別名を付けたり、独自の属性で進捗を記録したりできます。属性には名前と値があり、たとえば「進捗」の値を 30 にできます。"
 				}
 			]
 		},
@@ -67,7 +67,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "ブロックメニュー"
+					"TextMarkTextContent": "ブロックアイコンメニュー"
 				},
 				{
 					"Type": "NodeText",
@@ -111,7 +111,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "ブロックメニュー"
+					"TextMarkTextContent": "ブロックアイコンメニュー"
 				},
 				{
 					"Type": "NodeText",
@@ -405,7 +405,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "エイリアスをドラッグして順序を変更でき、離すと保存されます。タッチスクリーンでもドラッグできます。ドラッグ中に "
+					"Data": "パソコンでもスマートフォンでも、別名をドラッグして並べ替えられます。放すと保存され、ドラッグ中に "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -414,7 +414,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " キーを押すと並べ替えを取り消せます。"
+					"Data": " を押すと取り消せます。"
 				}
 			]
 		},
@@ -445,7 +445,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "たとえば、コンテンツブロックに "
+					"Data": "次の SQL は "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -454,7 +454,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ と "
+					"Data": " と "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -463,7 +463,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ という属性が設定されている場合、SQL クエリで進捗度が 30 で優先度が 2 のコンテンツブロックをすべて抽出できます:"
+					"Data": " の両方を満たすブロックを探します。"
 				}
 			]
 		},

@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Long-term memory organizes lasting facts, preferences, background and decisions into shared workspace records for future agent conversations. It is neither a backup of chat history nor a copy of every note."
+					"Data": "Long-term memory lets the agent remember preferences and decisions across chats in the same workspace. For example, tell it once how you like your weekly reports structured. Memory keeps selected details, so it cannot serve as a backup of your chats or notes."
 				}
 			]
 		},
@@ -63,7 +63,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Local storage does not mean offline processing. Automatic maintenance, manual model organization, overview generation and display processing may send relevant text, source evidence and existing memories to the selected model provider and incur API charges. Using memory in a conversation may also send relevant memories to the conversation model. Review the provider’s data policy before enabling this feature and avoid submitting sensitive content you do not want sent out. Encrypted notebooks are excluded from automatic collection, but text you paste manually is still processed as part of your model organization request."
+					"Data": "Memories are stored locally. Organizing them manually or automatically, generating the overview or translating it may send text, source material and existing memories to the selected provider. Your chat model may also receive relevant memories. These requests may incur charges. Check the provider’s data policy first. Encrypted notebooks are excluded from automatic collection, but anything you paste for the model to organize can still be sent. Leave out sensitive details."
 				}
 			]
 		},
@@ -160,7 +160,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose a dedicated processing model and a reasoning effort it supports. Changing the conversation model does not change this choice. Processing sends permitted content to the selected provider and may incur charges."
+					"Data": "Choose a model for organizing memories and, if supported, its reasoning effort. Changing your chat model leaves these settings in place."
 				}
 			]
 		},
@@ -174,7 +174,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Collection scope"
+					"Data": "What can the agent remember?"
 				}
 			],
 			"HeadingLevel": 2
@@ -189,7 +189,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Only future successfully committed user messages are collected automatically; AI replies, past conversations and notes are excluded. Note organization requires an explicit request and permitted non-encrypted sources. Existing memories remain available subject to source validation; note changes only invalidate affected records and do not extract new facts."
+					"Data": "Automatic collection covers only messages you send successfully after you enable it. It skips AI replies, earlier chats and notes. To use a note as a source, ask explicitly and choose an unencrypted note you can access. Editing the note later can invalidate related memories without adding new ones."
 				}
 			]
 		},
@@ -274,7 +274,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "For example, enter “When writing project status reports, start with conclusions, then risks and next steps” and use Organize with model. Preserve project restrictions in the input instead of turning a project-specific agreement into a preference for every task. Review the updated overview after processing."
+					"Data": "For example, enter “Start project reports with conclusions, followed by risks and next steps.” If that order is specific to the spring redesign, start with “For the spring redesign’s weekly report” so the preference applies only to that project."
 				}
 			]
 		},
@@ -331,7 +331,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If the intent or target cannot be established, no opposite fact is saved in place of forgetting; an error message appears in the upper-right area so you can clarify and retry. Forgetting a fact preserves other existing, distinct records from the same source."
+					"Data": "If the request is unclear, an error appears in the upper-right corner. Specify which preference to forget and try again. Forgetting “start with conclusions” won’t create a “put conclusions last” rule or erase other preferences from the same source."
 				}
 			]
 		},
@@ -417,7 +417,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The manager checks the result automatically; avoid repeated submissions. Temporary query failures do not automatically resend a paid organization request. Retry explicitly if the task cannot be recovered. Closing the manager does not cancel the background task. Resolve missing or unavailable model configuration first; an existing overview remains readable but is not evidence that this request was saved. Background tasks remain subject to their timeout."
+					"Data": "Closing the manager leaves the task running until it finishes or times out. The manager checks for the result automatically. A failed status check won’t repeat a paid request. Resubmit only if the task can’t be recovered. If the model is unavailable, check its settings. The overview may still show the previous result."
 				}
 			]
 		},
@@ -475,7 +475,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The corresponding APIs retain the ability to disable and forget canonical records. Disabling preserves a record but stops using it; forgetting creates a withdrawal marker before removing its content."
+					"Data": "Disabling a memory through the API keeps the record and stops the agent from using it. When you ask the agent to forget a memory, SiYuan saves a withdrawal marker before removing the text."
 				}
 			]
 		},
@@ -517,8 +517,31 @@
 			},
 			"Children": [
 				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "MEMORY.md"
+				},
+				{
 					"Type": "NodeText",
-					"Data": "MEMORY.md is the single active, read-only derived overview combining user background, preferences and common context, not a separate editable record source. Migration preserves the original legacy USER.md and MEMORY.md text before combining only content that still matches current eligible records. Invalid legacy text is retained only as a recovery backup and is not reused in conversations. Overview generation failure does not roll back saved canonical records."
+					"Data": " is a read-only overview of your background, preferences and other frequently used information. Before migrating older "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "USER.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "MEMORY.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " files, SiYuan backs them up. Only details that match current active memories carry over. Outdated text stays in the backup and is excluded from chats. Your saved memories remain available even if the overview fails to generate."
 				}
 			]
 		},

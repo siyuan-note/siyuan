@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Turn on the publish service to let people on the same local network read your notes in a browser. Readers can view the content you choose to publish. Published notes are read-only."
+					"Data": "Turn on the publish service to let others on your local network read your notes in a browser. Published notes are read-only."
 				}
 			]
 		},
@@ -156,46 +156,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Entry"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": In the doc tree, click the \"More\" menu and select \"Publish Access Control\" to open the publish access control interface"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613195415-05gwvxu",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613195415-05gwvxu",
-						"updated": "20260613195415"
-					},
-					"Children": [
-						{
-							"ID": "20260613195415-qi80y8c",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613195415-qi80y8c",
-								"updated": "20260613195415"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Scope"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": Supports setting access levels per notebook or per document"
+									"Data": "Choose Publish Access Control from the document tree’s More menu"
 								}
 							]
 						}
@@ -263,7 +225,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "🌐 Public: Published openly, accessible without a password"
+													"Data": "🌐 Public items appear in the directory and need no separate password"
 												}
 											]
 										}
@@ -291,7 +253,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "🔒 Protected: Published openly, but requires a password to access"
+													"Data": "🔒 Protected items appear in the directory and require a password"
 												}
 											]
 										}
@@ -319,7 +281,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "👻 Hidden: Not shown in the directory listing, but accessible with the link"
+													"Data": "👻 Hidden items stay out of the directory but are accessible by link"
 												}
 											]
 										}
@@ -347,7 +309,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "🤫 Private: Hidden and requires a password, accessible only to users with both the link and password"
+													"Data": "🤫 Private items stay out of the directory and require both a link and a password"
 												}
 											]
 										}
@@ -375,7 +337,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "🚫 Forbidden: Completely blocked from access; the notebook or document will not be published"
+													"Data": "🚫 Forbidden items stay unpublished, even if someone has the link"
 												}
 											]
 										}
@@ -439,13 +401,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Default"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": Ordinary notebooks are public by default only when no access restrictions apply. Documents also inherit applicable password, hidden, and disabled-publishing rules from parent documents and the notebook. Encrypted notebooks cannot be published, even when unlocked"
+									"Data": "Documents also inherit applicable password, visibility and publishing restrictions from parent documents and notebooks. Check those settings too"
 								}
 							]
 						}
@@ -513,11 +470,16 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Publish"
+									"TextMarkTextContent": "Authentication"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " to access the publishing service configuration panel"
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Publish"
 								}
 							]
 						}
@@ -545,16 +507,12 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Set the "
+									"Data": "Check the "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Service Port"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
+									"TextMarkTextContent": "Service port"
 								}
 							]
 						}
@@ -582,7 +540,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "The default port number is "
+									"Data": "The default port is "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -591,11 +549,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ". When deploying with Docker and enabling the publish service, add "
+									"Data": ". With Docker, map a fixed publishing port in addition to the main server port. For example, add "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -604,7 +558,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " to the container creation command in addition to the hosting port mapping. Docker uses host-port:container-port mappings; if you change the publish service port, update the container port accordingly and use the host port to access the service. Use a fixed publish service port rather than 0"
+									"Data": " when creating the container. Visitors use the host port on the left. The port on the right must match the publishing port inside the container"
 								}
 							]
 						}
@@ -632,7 +586,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "If the port number is set to "
+									"Data": "A value of "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -641,7 +595,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​, a random port will be used"
+									"Data": " selects a random port. Avoid it when Docker needs a fixed port mapping"
 								}
 							]
 						}
@@ -669,44 +623,31 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Toggle on the "
+									"Data": "To require a site password, enable "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Service Basic Authentication"
+									"TextMarkTextContent": "Service basic authentication"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ switch and add "
+									"Data": " and add accounts under "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Authentication Accounts"
+									"TextMarkTextContent": "Authenticated accounts"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: This utilizes the "
+									"Data": ". Visitors sign in with a username and password using "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "a",
 									"TextMarkAHref": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication#basic_authentication_scheme",
 									"TextMarkTextContent": "Basic authentication scheme"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to authenticate visitors. Visitors must correctly enter the username and password configured in the "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Authentication Accounts"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ section before they can view the published content"
 								}
 							]
 						}
@@ -734,16 +675,12 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Toggle on the "
+									"Data": "Turn on "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Publish Service"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ switch"
+									"TextMarkTextContent": "Publish service"
 								}
 							]
 						}

@@ -49,7 +49,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On this computer, open "
+					"Data": "In SiYuan, choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -94,7 +94,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in the running app. Keep the kernel running and use the address it opens, including its port."
+					"Data": ". Use the full address that opens in your browser, including the port."
 				}
 			]
 		},
@@ -108,7 +108,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After signing in, you should see the notebooks and documents in that kernel’s workspace. The browser uses the same server data. Closing the web page does not stop the kernel; keep it running for continued access."
+					"Data": "The browser and the app share a workspace. Keep the kernel running while using the browser. Closing the page leaves the kernel running."
 				}
 			]
 		},
@@ -359,7 +359,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Publish local kernel services on the public network through the \"intranet penetration\" technology (more troublesome and unstable, not recommended)"
+									"Data": "A network tunnel can expose your local instance. The connection may be unreliable for long-term use"
 								}
 							]
 						}
@@ -409,7 +409,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Before embarking on these two solutions, please start with understanding SiYuan Technical Architecture (GitHub repo: siyuan-note/siyuan)."
+					"Data": "Before deploying, review SiYuan’s architecture in the siyuan-note/siyuan repository on GitHub."
 				}
 			]
 		},

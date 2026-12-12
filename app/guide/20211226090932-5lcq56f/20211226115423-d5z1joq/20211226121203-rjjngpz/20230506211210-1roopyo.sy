@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "插件用於擴展思源的選單、面板、編輯器互動等功能，也可以提供自訂內容區塊渲染。"
+					"Data": "插件可以為思源新增選單、面板和編輯器操作，還能改變內容區塊的顯示方式。"
 				}
 			]
 		},
@@ -48,7 +48,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "需要在文檔中插入獨立的小工具時，可使用 "
+					"Data": "如果只想在文件裡插入獨立的小工具，可以參閱《"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -59,7 +59,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "；需要與思源的介面和操作流程整合時，可選擇相應插件。"
+					"Data": "》。"
 				}
 			]
 		},
@@ -88,25 +88,12 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "插件通過插件集市安裝，安裝後插件將被放置到 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "工作空間/data/plugins/"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ 文件夾下，你可以在 "
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
 					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
 				},
 				{
 					"Type": "NodeText",
@@ -119,7 +106,30 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "插件"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中安裝插件，再到 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "集市"
 				},
 				{
 					"Type": "NodeText",
@@ -132,10 +142,6 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeText",
 					"Data": " - "
 				},
 				{
@@ -145,7 +151,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中啟用或停用插件。如果插件需要較新版本的思源，集市會提示所需版本。目前的裝置會略過載入，保留參與同步的啟用設定。"
+					"Data": " 中啟用或停用。插件儲存在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "工作空間/data/plugins/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。如果目前裝置的思源版本過舊，集市會提示所需版本。這台裝置會暫時略過載入，並保留已同步的啟用設定。"
 				}
 			]
 		},
@@ -188,7 +203,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面端停用插件後會保留其自訂頁籤，重新啟動後也會保留。如果頁籤提示插件暫時無法使用，請啟用插件，等待載入完成後點擊「重試」。解除安裝插件會關閉能夠明確確認歸屬的頁籤，並移除其關閉記錄；無法確定歸屬的頁籤會保留。"
+					"Data": "桌面版停用插件後，它的分頁仍會保留，重新啟動也不會關閉。要繼續使用這些分頁，請重新啟用插件，等載入完成後選擇「重試」。解除安裝插件時，思源會關閉屬於它的分頁並清除相應的關閉記錄。無法確定歸屬的分頁會保留。"
 				}
 			]
 		},
@@ -202,7 +217,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在更新清單中，可以開啟「略過全部更新」，讓指定套件不參與全部更新。插件、主題、圖示、範本和掛件均支援此設定，仍可手動單獨更新，也可隨時關閉開關。此偏好儲存在目前工作空間設定中，不會跨裝置同步。"
+					"Data": "如果不想讓某個插件隨「全部更新」一起升級，可以在更新清單中為它開啟「略過全部更新」。你仍可單獨更新它。主題、圖示、範本和掛件也能這樣設定。這項偏好只儲存在目前裝置的工作空間中。"
 				}
 			]
 		},

@@ -81,7 +81,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "查询由多个短语构成，可通过操作符 "
+					"Data": "用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -108,7 +108,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 组合为新的查询。"
+					"Data": " 组合条件，可以指定哪些词必须出现、哪些词只要出现一个、哪些词要排除。"
 				}
 			]
 		},
@@ -250,7 +250,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用英文圆括号 "
+					"Data": "用英文圆括号 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -259,7 +259,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 可以组合查询的优先级，例如："
+					"Data": " 把需要先判断的条件括起来。比较下面两种写法，就能看出括号对结果的影响。"
 				}
 			]
 		},
@@ -677,7 +677,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "所有非 ASCII 字符，或者"
+													"Data": "所有非 ASCII 字符，如汉字"
 												}
 											]
 										}
@@ -704,7 +704,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "属于 52 个大小写英文字符（"
+													"Data": "大小写英文字母（"
 												},
 												{
 													"Type": "NodeTextMark",
@@ -713,7 +713,7 @@
 												},
 												{
 													"Type": "NodeText",
-													"Data": "），或者"
+													"Data": "）"
 												}
 											]
 										}
@@ -740,7 +740,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "属于 10 个 ASCII 数字字符（"
+													"Data": "数字（"
 												},
 												{
 													"Type": "NodeTextMark",
@@ -749,7 +749,7 @@
 												},
 												{
 													"Type": "NodeText",
-													"Data": "），或者"
+													"Data": "）"
 												}
 											]
 										}
@@ -776,16 +776,12 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "是下划线 "
+													"Data": "下划线 "
 												},
 												{
 													"Type": "NodeTextMark",
 													"TextMarkType": "code",
 													"TextMarkTextContent": "_"
-												},
-												{
-													"Type": "NodeText",
-													"Data": "，或者"
 												}
 											]
 										}
@@ -882,7 +878,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "短语由字符串组成，可用 "
+					"Data": "要让几个词按顺序紧挨着出现，用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -891,7 +887,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 连接。分词器会将输入转为词元，短语要求这些词元按顺序相邻匹配。如果只需要多个关键词同时出现，而不要求相邻，请使用 "
+					"Data": " 把它们连成一个短语。只要求这些词出现在同一个块里，用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -900,7 +896,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 组合查询。"
+					"Data": " 即可。"
 				}
 			]
 		},
@@ -1012,7 +1008,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "了解到这些以后，我们就可以通过查询语法来实现查询嵌入块，这样查询性能会更好："
+					"Data": "下面的例子用全文索引查找符合条件的块，并把结果嵌入当前文档。"
 				}
 			]
 		},

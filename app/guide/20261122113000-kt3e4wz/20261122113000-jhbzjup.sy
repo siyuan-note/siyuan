@@ -20,7 +20,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Появление SiYuan стало возможным благодаря множеству проектов с открытым исходным кодом и участников; см. `kernel/go.mod`, `app/package.json` и главную страницу проекта."
+					"Data": "Спасибо участникам проекта SiYuan и авторам открытых проектов, которые мы используем. Подробнее о них можно узнать на странице проекта и в файлах "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "kernel/go.mod"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "app/package.json"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -34,7 +52,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Развитие SiYuan невозможно без отзывов и поддержки пользователей — спасибо всем, кто помогает SiYuan! ❤"
+					"Data": "Спасибо всем, кто предлагает улучшения, сообщает о проблемах и рекомендует SiYuan друзьям. ❤️"
 				}
 			]
 		}

@@ -291,7 +291,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "キーマップ"
+									"TextMarkTextContent": "ショートカット"
 								},
 								{
 									"Type": "NodeText",
@@ -376,13 +376,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "新規ウィンドウに移動"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：タブを右クリックして「新規ウィンドウに移動」を選択、またはタブを現在のウィンドウ外にドラッグして放す"
+									"Data": "タブをウィンドウの外にドラッグするか、タブを右クリックして「新規ウィンドウに移動」を選びます"
 								}
 							]
 						}
@@ -409,13 +404,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "ウィンドウ間ドラッグ"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：タブは異なるウィンドウ間でドラッグして移動できます"
+									"Data": "すでに開いている別のウィンドウに移すには、そこにタブをドラッグします"
 								}
 							]
 						}
@@ -671,7 +661,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "通常、ドキュメントを再度開くと前回の閲覧位置に戻ります。"
+					"Data": "文書を開き直すと、前回読んでいた位置に戻ります。先頭から開きたい場合は "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -694,15 +684,20 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
+					"TextMarkTextContent": "動作"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "前回の閲覧位置を復元"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を無効にすると先頭から開きます。ブロックリンク、検索結果、タブの復元、戻る・進む操作では指定された位置を維持します。"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "このドキュメントのみ全体設定を上書きするには、"
+					"Data": " をオフにします。文書ごとに変えるには "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -720,7 +715,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で「デフォルト」（全体設定に従う）、「前回の閲覧位置を復元」、「先頭から開く」を選択します。この設定はドキュメントと同期されますが、閲覧位置は各クライアントで個別に記録されます。"
+					"Data": " で選びます。この設定は文書と同期され、閲覧位置は端末別に記録されます。ブロックリンク、検索結果、タブの復元、戻る・進む操作では指定の位置に移動します。"
 				}
 			]
 		},

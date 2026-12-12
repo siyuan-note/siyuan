@@ -368,7 +368,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "暗号化された内容には、元のノートブックと対応するキーが必要です。削除済みの暗号化ノートブックと一つのドキュメントでは復元方法が異なるため、下記の要件を先に確認してください。復元後は対象のドキュメントと添付ファイルを開いて確かめます。履歴一覧に記録が見えるだけでは復元完了とはいえません。"
+					"Data": "暗号化文書を復元するには、元のノートブックのロックを解除します。ノートブックを削除した場合は、後述のマスターパスワードとキーバックアップを先に確認してください。復元後は文書と添付ファイルを開いて内容を確認します。"
 				}
 			]
 		},
@@ -384,7 +384,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "概要"
+					"Data": "ファイル履歴とデータスナップショットの違い"
 				}
 			]
 		},
@@ -399,7 +399,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "データ履歴は主にデータの安全性を確保するために使用され、誤操作があった場合でも履歴から元のデータをロールバックできます。データ履歴は以下の 2 つの機能に分かれています:"
+					"Data": "ファイルを一つだけ以前の状態に戻すには、ファイル履歴を確認します。複数のファイルを同じ時点の状態に戻すには、データスナップショットを復元します。"
 				}
 			]
 		},
@@ -442,7 +442,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "：元のファイルのバイト列を "
+									"Data": "は "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -451,7 +451,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ フォルダーに保存します。通常のノートブックの履歴は平文で、暗号化ノートブックの履歴は暗号文のまま保持されます。SiYuan 内での復元を優先し、以下のノートブックとキーの要件を確認してください"
+									"Data": " に保存されます。通常のノートブックの履歴は平文で、暗号化ノートブックの履歴は暗号化されたままです"
 								}
 							]
 						}
@@ -486,7 +486,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "：ファイルをチャンクに分割し、暗号化・圧縮して "
+									"Data": "は暗号化、圧縮されて "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -495,7 +495,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ フォルダーに保存します。リポジトリの個別ファイルを data にコピーするのではなく、SiYuan から復元してください"
+									"Data": " に保存されます。復元には SiYuan を使ってください。リポジトリ内のファイルを個別に data フォルダにコピーしても復元できません"
 								}
 							]
 						}
@@ -557,7 +557,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ファイル履歴の生成ルール"
+					"Data": "ファイル履歴が作成されるタイミング"
 				}
 			]
 		},
@@ -627,7 +627,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "履歴の生成間隔"
+									"TextMarkTextContent": "履歴生成間隔"
 								},
 								{
 									"Type": "NodeText",
@@ -661,7 +661,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "クラウドで同期する際は、クラウドデータによって上書きされるローカルデータの履歴が生成されます。履歴フォルダのサフィックスは "
+									"Data": "同期で競合を検出した端末に、採用されなかったファイルの版が保存されたとき（"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -670,7 +670,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ です"
+									"Data": "）"
 								}
 							]
 						}
@@ -700,7 +700,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "ノートブック、ドキュメント、アセットファイルを手動で削除すると履歴が生成されます。履歴フォルダのサフィックスは "
+									"Data": "ノートブック、文書、アセットを削除したとき（"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -709,7 +709,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ です"
+									"Data": "）"
 								}
 							]
 						}
@@ -746,7 +746,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "すると履歴が生成されます。履歴フォルダのサフィックスは "
+									"Data": "を実行したとき（"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -755,7 +755,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ です"
+									"Data": "）"
 								}
 							]
 						}
@@ -792,7 +792,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "すると履歴が生成されます。履歴フォルダのサフィックスは "
+									"Data": "を実行したとき（"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -801,7 +801,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ です"
+									"Data": "）"
 								}
 							]
 						}
@@ -831,7 +831,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "置換を行うと履歴が生成されます。履歴フォルダのサフィックスは "
+									"Data": "置換を実行したとき（"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -840,7 +840,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ です"
+									"Data": "）"
 								}
 							]
 						}
@@ -870,7 +870,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "アウトラインパネルで項目をドラッグすると履歴が生成されます。履歴フォルダのサフィックスは "
+									"Data": "アウトラインパネルで項目をドラッグしたとき（"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -879,7 +879,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ です"
+									"Data": "）"
 								}
 							]
 						}
@@ -935,17 +935,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "メインメニューから "
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "履歴"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ を選択するか、"
+									"Data": " を開くか "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -957,17 +953,13 @@
 									"Data": "+"
 								},
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "H"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ を押してデータ履歴画面を開き、"
+									"Data": " を押し、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -976,7 +968,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ タブに切り替えます。履歴データが表示されない場合は、"
+									"Data": " に切り替えます。履歴が表示されない場合は "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -985,7 +977,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ ボタンをクリックしてください"
+									"Data": " を試してください"
 								}
 							]
 						}
@@ -1116,7 +1108,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SiYuan 内での復元を優先してください。手動コピーで一括復元する場合は、コピー元とコピー先を確認し、暗号化ノートブックの元の ID、ディレクトリ構造、対応するキー情報を保持してください。暗号文を通常のノートブックへコピーしないでください。履歴ディレクトリは対応する data のパス構造を保持しており、例えば次のようになります："
+					"Data": "通常は SiYuan から復元してください。複数のファイルを手動で復元する場合は、以下の例を参考に履歴と "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 内の保存先を照合します。暗号化ノートブックのファイルを通常のノートブックにコピーしないでください。"
 				}
 			]
 		},
@@ -1302,7 +1303,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "手動ロールバックの手順:"
+					"Data": "手動で復元すると、復元先のファイルが上書きされます。次の順で操作してください。"
 				}
 			]
 		},
@@ -1344,7 +1345,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "必要時にダウンロードするモードの場合、先に"
+									"Data": "必要時にダウンロードする設定なら、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1364,7 +1365,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " を選んでダウンロードを完了します。その後 SiYuan を通常の方法で終了し、設定、履歴、リポジトリ、暗号化ノートブックのキーバックアップを含むワークスペース全体をバックアップしてから上書きします"
+									"Data": " を選び、完了を待ちます。SiYuan を通常の手順で終了し、設定、履歴、リポジトリ、暗号化ノートブックの鍵のバックアップを含むワークスペース全体をバックアップします"
 								}
 							]
 						}
@@ -1401,7 +1402,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 内の "
+									"Data": " を開き、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1410,11 +1411,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ から必要なファイルだけを data の対応するパスへコピーします。ノートブック ID、ファイル名、ディレクトリ構造を維持し、暗号化履歴には対応するノートブックとキー情報を保持してください"
+									"Data": " から必要なファイルだけを "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "data"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": " 内の元の場所にコピーします。ノートブック ID、ファイル名、フォルダー構成を変えないでください。暗号化ノートブックの場合は対応する鍵も必要です"
 								}
 							]
 						}
@@ -1956,17 +1962,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "データスナップショット"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ タブに切り替えます"
+									"Data": " に切り替えます"
 								}
 							]
 						}
@@ -2058,7 +2060,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "データ履歴"
+					"TextMarkTextContent": "履歴"
 				},
 				{
 					"Type": "NodeText",
@@ -2424,7 +2426,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ローカルのスナップショットを選び、ファイル一覧で日時と内容を確認します。"
+					"Data": "残したい変更を別の場所に保存し、ローカルのスナップショットを開いて日時と内容を確認します。"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2433,7 +2435,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を選んで確定する前に、残したい新しい内容を別の場所に保存してください。対象範囲の現在のデータが選んだ時点の状態に置き換わります。復元には思源の画面を使います。リポジトリ内の個々のファイルを "
+					"Data": " を実行すると、対象範囲の現在のデータが上書きされます。リポジトリのファイルを直接 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2442,7 +2444,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " にコピーしても復元できません。"
+					"Data": " にコピーしないでください。"
 				}
 			]
 		},
@@ -2733,7 +2735,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "同期ストレージに S3、WebDAV、またはローカルファイルシステムを使用する場合、クラウド欄の "
+									"Data": "S3、WebDAV、ローカルファイルシステムで同期する場合、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2742,7 +2744,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " は、クラウドの参照されていないスナップショットと関連するデータオブジェクトだけを削除します。実行前にほかのデバイスの同期を一時停止し、安定したネットワーク接続を確保してください。SiYuan 公式クラウドはこの手動クリーンアップに対応していないため、ボタンは表示されません"
+									"Data": " で参照されていないスナップショットと関連データを同期先から削除できます。先にほかの端末の同期を一時停止し、通信が安定していることを確認します。SiYuan 公式クラウドにはこの項目はありません"
 								}
 							]
 						}
@@ -2772,7 +2774,27 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "リポジトリをリセットする場合は、リソースのダウンロード完了を確認する "
+									"Data": "リセット前に"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkTextContent": "リソースファイルのダウンロード",
+									"TextMarkBlockRefID": "20260905184908-ntlbfyd",
+									"TextMarkBlockRefSubtype": "s"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "で "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "すべてダウンロード"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " を選んで完了を待ち、リポジトリキーを保管し、ワークスペース全体をバックアップします。"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2799,27 +2821,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " を優先してください。先に"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkTextContent": "リソースファイルのダウンロード",
-									"TextMarkBlockRefID": "20260905184908-ntlbfyd",
-									"TextMarkBlockRefSubtype": "s"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "で "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "すべてダウンロード"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " を選んで完了させ、リポジトリキーを保存し、ワークスペース全体をバックアップします。​"
+									"Data": " から実行すると、全リソースのダウンロードが確認されます。"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2828,7 +2830,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ の手動削除は確認処理を迂回し、タグ付きも含めローカルの全スナップショットを削除します。これらの準備を済ませ、SiYuan を通常の方法で終了した後に限って検討してください"
+									"Data": " を直接削除すると、この確認が行われず、タグ付きも含めローカルのスナップショットがすべて失われます"
 								}
 							]
 						}
@@ -3112,7 +3114,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "データ履歴"
+					"TextMarkTextContent": "履歴"
 				},
 				{
 					"Type": "NodeText",

@@ -220,17 +220,13 @@
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
 					"TextMarkTextContent": "--readonly=true"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ を指定するとカーネルは読み取り専用モードで実行され、すべての書き込み操作が禁止されます。"
+					"Data": " を指定すると、カーネルは読み取り専用モードで動作します。"
 				}
 			]
 		},
@@ -344,17 +340,13 @@
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
 					"TextMarkTextContent": "--ssl=true"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ を指定すると https と wss プロトコルを使用してサーバーが起動します。"
+					"Data": " を指定すると、カーネルは HTTPS と WSS を使います。"
 				}
 			]
 		},
@@ -614,17 +606,13 @@
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
 					"TextMarkTextContent": "--mode=dev"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ を指定すると開発モードで起動し、"
+					"Data": " で開発モード、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -633,7 +621,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ を指定すると本番モードで起動します。デフォルトは "
+					"Data": " で本番モードになります。初期値は "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -642,7 +630,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ です。"
+					"Data": " です。"
 				}
 			]
 		},

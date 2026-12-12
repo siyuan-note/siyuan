@@ -20,7 +20,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源的诞生离不开众多的开源项目和贡献者，请参考项目源代码 kernel/go.mod、app/package.json 和项目首页。"
+					"Data": "感谢为思源贡献代码的开发者，也感谢思源用到的开源项目。项目主页和源码中的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "kernel/go.mod"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "app/package.json"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 列出了相关项目和贡献者。"
 				}
 			]
 		},
@@ -34,7 +52,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源的成长离不开用户的反馈和宣传推广，感谢所有人对思源的帮助。 ❤"
+					"Data": "也谢谢每一位提出建议、反馈问题、把思源推荐给朋友的用户。❤️"
 				}
 			]
 		}

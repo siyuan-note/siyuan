@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "想讓同一區域網路內的人在瀏覽器查看筆記，可以開啟發布服務。讀者可以查看你開放的內容。 發布內容僅供瀏覽。"
+					"Data": "開啟發布服務後，同一區域網路內的人可以在瀏覽器裡閱讀你發布的筆記，不能編輯。"
 				}
 			]
 		},
@@ -89,7 +89,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "啟用前先檢查下方的存取控制。沒有限制的一般筆記本預設公開；「隱藏」只是不列入目錄，持有連結仍可存取。加密筆記本即使已解鎖也不會發布"
+									"Data": "開啟前請先檢查存取範圍。沒有設定限制的一般筆記本預設公開。「隱藏」只會把內容從目錄中移除，知道連結的人仍可存取。加密筆記本即使已解鎖也不會發布"
 								}
 							]
 						}
@@ -122,7 +122,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "若要讓整個發布站台共用一個入口密碼，請設定 Basic 驗證。若要決定訪客能查看哪些內容，請為筆記本或文件設定下列存取層級。兩者可以同時使用：訪客先通過站台驗證，再依筆記本與文件的規則存取。"
+					"Data": "如果整個站點都需要密碼，可以設定 Basic 認證。如果只想保護部分內容，可以單獨設定筆記本或文件的存取級別。兩種方式可以同時使用，訪客先登入站點，再按各自的存取規則檢視內容。"
 				}
 			]
 		},
@@ -156,46 +156,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "入口"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：在文件面板中點擊「更多」選單，選擇「發佈訪問控制」，進入發佈訪問控制界面"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613195451-d48oybd",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613195451-d48oybd",
-						"updated": "20260613195451"
-					},
-					"Children": [
-						{
-							"ID": "20260613195451-nt641n8",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613195451-nt641n8",
-								"updated": "20260613195451"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "設定範圍"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：支援對筆記本或單個文件分別設定訪問級別"
+									"Data": "在文件樹的「更多」選單中選擇「發布存取控制」"
 								}
 							]
 						}
@@ -222,13 +184,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "訪問級別"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "："
+									"Data": "按需要選擇存取級別"
 								}
 							]
 						},
@@ -263,7 +220,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "🌐 公開：公開發佈，無需密碼即可訪問"
+													"Data": "🌐「公開」會列在目錄裡，無需單獨輸入密碼"
 												}
 											]
 										}
@@ -291,7 +248,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "🔒 受保護：公開發佈，但訪問前需輸入密碼"
+													"Data": "🔒「保護」會列在目錄裡，開啟時需要密碼"
 												}
 											]
 										}
@@ -319,7 +276,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "👻 隱藏：不在目錄列表中顯示，但擁有連結仍可訪問"
+													"Data": "👻「隱藏」不列在目錄裡，有連結就能開啟"
 												}
 											]
 										}
@@ -347,7 +304,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "🤫 私有：隱藏且需密碼，僅持有連結和密碼的用戶可訪問"
+													"Data": "🤫「私密」不列在目錄裡，開啟時需要連結和密碼"
 												}
 											]
 										}
@@ -375,7 +332,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "🚫 禁止：完全禁止訪問，該筆記本或文件不會被發佈"
+													"Data": "🚫「禁止」的內容不會發布，即使有連結也打不開"
 												}
 											]
 										}
@@ -406,13 +363,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "密碼設定"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：選擇需要密碼的訪問級別後，在彈出的對話框中設定密碼"
+									"Data": "選擇「保護」或「私密」後，請設定密碼"
 								}
 							]
 						}
@@ -439,13 +391,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "預設行爲"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：一般筆記本未設定任何存取限制時預設公開；文件也受父文件和筆記本的存取控制影響，會繼承適用的密碼、隱藏和禁止發佈規則。加密筆記本不能發佈，無論是否已解鎖"
+									"Data": "文件還會繼承上級文件和筆記本適用的密碼、隱藏和禁止發布規則。設定時請一併檢查上級的限制"
 								}
 							]
 						}
@@ -513,11 +460,16 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "發布"
+									"TextMarkTextContent": "鑑權"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 進入發布服務的設定面板"
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "發布"
 								}
 							]
 						}
@@ -545,16 +497,12 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "設定 "
+									"Data": "確認 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "服務連接埠號碼"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
+									"TextMarkTextContent": "服務端口號"
 								}
 							]
 						}
@@ -582,7 +530,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "預設的連接埠號碼為 "
+									"Data": "預設連接埠為 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -591,11 +539,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "。透過 Docker 部署並啟用發布服務時，除了伺服連接埠映射外，還需在建立容器的指令中加入 "
+									"Data": "。使用 Docker 時，除了對應思源的伺服連接埠，還要為發布服務指定固定的連接埠。例如，在建立容器的命令中加上 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -604,7 +548,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "。Docker 連接埠映射格式為主機連接埠:容器連接埠；若修改發布服務連接埠，應同步調整容器連接埠，存取時使用主機連接埠。請使用固定的發布服務連接埠，不要設定為 0"
+									"Data": "。冒號左側是存取時使用的主機連接埠，右側要與容器內的發布服務連接埠一致"
 								}
 							]
 						}
@@ -632,7 +576,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "若連接埠號碼設定為 "
+									"Data": "填 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -641,7 +585,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 將使用隨機連接埠"
+									"Data": " 會隨機分配埠，不適合需要固定埠對映的 Docker 部署"
 								}
 							]
 						}
@@ -669,7 +613,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "開啟 "
+									"Data": "如果需要網站密碼，開啟 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -678,7 +622,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 開關並新增 "
+									"Data": " 並新增 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -687,7 +631,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​：將使用 "
+									"Data": "。使用 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -697,16 +641,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "對訪客進行認證。訪客在瀏覽發佈內容前必須正確輸入 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "認證帳戶"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 中設定的使用者名稱與密碼"
+									"Data": " 時，訪客需要輸入使用者名稱和密碼"
 								}
 							]
 						}
@@ -740,10 +675,6 @@
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "發布服務"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 開關"
 								}
 							]
 						}
@@ -761,7 +692,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "啟用後，用另一瀏覽器工作階段以訪客身分開啟發布位址，確認預期文件可讀、受保護內容需要認證、禁止的內容無法存取，再分享位址。不要用已通過認證的工作階段代替這一步檢查。"
+					"Data": "分享前，請用未登入的瀏覽器視窗開啟發布地址，檢查公開內容能否閱讀、受保護的內容是否要求密碼，並確認禁止發布的連結打不開。"
 				}
 			]
 		},
@@ -790,7 +721,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在發布頁面中，文件的字數和字元數只統計文件本身，查詢嵌入區塊中的內容不計入統計。"
+					"Data": "發布頁面只統計文件自身的字數和字元數，不計入查詢嵌入區塊裡的內容。"
 				}
 			]
 		},

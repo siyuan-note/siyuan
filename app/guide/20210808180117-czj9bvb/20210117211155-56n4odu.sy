@@ -39,7 +39,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用思源时，需要分别考虑数据恢复和访问保护："
+					"Data": "想保护好笔记，先考虑两个问题。"
 				}
 			]
 		},
@@ -73,15 +73,19 @@
 							},
 							"Children": [
 								{
+									"Type": "NodeText",
+									"Data": "如果误删笔记或设备损坏，能从哪里"
+								},
+								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20230422103807-d46wjhs",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "可用性"
+									"TextMarkTextContent": "找回数据"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "：数据不丢失，保持数据的完整和一致"
+									"Data": "？"
 								}
 							]
 						}
@@ -109,25 +113,11 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "机密性与完整性：限制未授权访问，并通过相应的加密和认证机制保护数据"
+									"Data": "谁能看到或修改笔记？"
 								}
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20210117213032-48sgu29",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210117213032-48sgu29",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在这里可以查看笔记保存在哪里、谁能访问，以及怎样为误删或设备损坏做好备份。"
 				}
 			]
 		},
@@ -160,87 +150,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "普通笔记本的文档和资源文件以明文保存在本地文件系统中，这意味着："
-				}
-			]
-		},
-		{
-			"ID": "20210117213258-m2gevi3",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 42,
-				"Padding": 2,
-				"Marker": "Kg==",
-				"Num": -1
-			},
-			"Properties": {
-				"id": "20210117213258-m2gevi3",
-				"updated": "20261016111431"
-			},
-			"Children": [
-				{
-					"ID": "20210117213526-cy3oj8v",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20210117213526-cy3oj8v",
-						"updated": "20261016111431"
-					},
-					"Children": [
-						{
-							"ID": "20210302223430-44dbhvt",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210302223430-44dbhvt",
-								"updated": "20261016111431"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "拥有这些本地文件读取权限的人或软件可以读取其内容"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20210117213528-fp23mvh",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20210117213528-fp23mvh"
-					},
-					"Children": [
-						{
-							"ID": "20210302223430-1hpa148",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210302223430-1hpa148",
-								"updated": "20210501163203"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "数据的可用性依赖于硬件磁盘和操作系统的可用性"
-								}
-							]
-						}
-					]
+					"Data": "普通笔记本的文档和资源文件以明文保存在本机。有权读取这些文件的人和软件都能看到内容。磁盘损坏时，保存在同一磁盘上的笔记和备份可能一起丢失。"
 				}
 			]
 		},
@@ -261,7 +171,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "会加密持久化的文档、资源文件、数据库定义和索引。这不等于加密整个工作空间或设备：解锁后的内存内容、临时文件、剪贴板、明文导出文件及部分元数据不在这一保证内。仍须使用受信任的操作系统，完整安全边界请参阅加密笔记本专章。"
+					"Data": "会加密保存文档、资源文件、数据库定义和索引，保护范围仅限于这个笔记本。解锁后，内存和临时文件中可能留有明文。剪贴板、导出的文件和部分元数据也需要另行保护。"
 				}
 			]
 		},
@@ -290,7 +200,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源云端同步对数据快照使用"
+					"Data": "云端同步的快照采用"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -301,7 +211,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。数据仓库密钥以 Base64 编码形式保存在本地配置文件 "
+					"Data": "。数据仓库密钥以 Base64 编码保存在本机的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -310,7 +220,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中；Base64 编码不等于加密，请保护好工作空间配置和设备。数据仓库密钥与加密笔记本的主密码、密钥备份相互独立，不能替代后两者。"
+					"Data": " 中。任何能读取这个文件的人都可以还原密钥，请保护好设备和配置文件。仓库密钥与加密笔记本的主密码和密钥备份各有用途，不能互相替代。"
 				}
 			]
 		},
@@ -328,7 +238,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "建议"
+					"Data": "怎样保管备份和密钥？"
 				}
 			]
 		},
@@ -373,7 +283,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "定期备份数据，参考 321 备份原则（至少 3 个副本、2 种介质和 1 个异地存储）"
+									"Data": "定期备份，至少保留 3 份数据，分放在 2 种介质上，其中 1 份保存在异地"
 								}
 							]
 						}
@@ -404,7 +314,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "重要密码、密钥或者核心机密等建议使用专用软件、设备或者离线保存"
+									"Data": "重要的密码和密钥可以存入密码管理器，也可以离线保管"
 								}
 							]
 						}
@@ -423,7 +333,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "威胁模型"
+					"Data": "同步时怎样保护数据？"
 				}
 			]
 		},
@@ -437,21 +347,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "第三方 WebDAV 同步依赖可信的 WebDAV 服务端和安全的连接。明文 HTTP 无法验证服务端身份或保护传输内容的完整性。同步清单被篡改后，可能导致本地笔记被误删。"
-				}
-			]
-		},
-		{
-			"ID": "20220626210804-d1iir4r",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220626210804-d1iir4r",
-				"updated": "20220626213925"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "主要针对本地数据安全和思源云端存储安全进行评估。"
+					"Data": "请选择可信的 WebDAV 服务，并用 HTTPS 连接。明文 HTTP 无法验证服务器身份，也无法保证传输内容未被改动。如果同步清单遭到篡改，本机笔记可能被误删。"
 				}
 			]
 		},
@@ -466,7 +362,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "前提假设"
+					"Data": "加密保护有哪些前提？"
 				}
 			]
 		},
@@ -501,98 +397,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "本地操作系统是完全受信任的环境。这是数据安全最基础的前提，基于该前提才能保证"
-								}
-							]
-						},
-						{
-							"ID": "20220626210254-707f04m",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20220626210254-707f04m"
-							},
-							"Children": [
-								{
-									"ID": "20220626210254-fr4kbsa",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20220626210254-fr4kbsa"
-									},
-									"Children": [
-										{
-											"ID": "20220626210254-ldlvsgr",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20220626210254-ldlvsgr",
-												"updated": "20220626210532"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "原始数据的可用性"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20220626210411-15gniy2",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20220626210411-15gniy2"
-									},
-									"Children": [
-										{
-											"ID": "20220626210411-abr4ep7",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20220626210411-abr4ep7",
-												"updated": "20220626210723"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "原始数据不被泄漏"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20220626210401-9o0os4g",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20220626210401-9o0os4g"
-									},
-									"Children": [
-										{
-											"ID": "20220626210401-64ngms3",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20220626210401-64ngms3",
-												"updated": "20220626210417"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "密钥的安全性"
-												}
-											]
-										}
-									]
+									"Data": "保存原文和密钥的设备及操作系统可信"
 								}
 							]
 						}
@@ -619,7 +424,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "用户不泄漏密钥给攻击者"
+									"Data": "只有你或你授权的人能拿到密钥"
 								}
 							]
 						}
@@ -646,7 +451,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "云端存储中的数据不被删除"
+									"Data": "要从云端恢复数据，云端副本还必须完整可用"
 								}
 							]
 						}
@@ -674,35 +479,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "AES-GCM 加密算法未被攻破"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220626211022-6h7y6bs",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220626211022-6h7y6bs",
-						"updated": "20220626211139"
-					},
-					"Children": [
-						{
-							"ID": "20220626211022-3n1z0hp",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220626211022-3n1z0hp",
-								"updated": "20220626211139"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "攻击者无法提供暴力破解所需算力"
+									"Data": "AES-GCM 算法仍然安全，密钥也没有被猜中或破解"
 								}
 							]
 						}
@@ -721,7 +498,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "云端存储能够保证"
+					"Data": "云端的加密数据能被读取或改动吗？"
 				}
 			]
 		},
@@ -756,7 +533,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "只有通过正确的密钥才能解密数据"
+									"Data": "还原笔记正文需要正确的数据仓库密钥"
 								}
 							]
 						}
@@ -783,7 +560,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "数据被篡改后无法解密"
+									"Data": "加密数据一旦被篡改，就无法正常解密"
 								}
 							]
 						}
@@ -802,7 +579,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "云端文件或网络流量被他人读取时"
+					"Data": "别人还能看到哪些信息？"
 				}
 			]
 		},
@@ -816,88 +593,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "即使密钥保存在自己手里，云端存储和网络仍可能暴露一些信息。例如，别人可能看出传输了多少数据，却无法由此读出笔记正文。"
-				}
-			]
-		},
-		{
-			"ID": "20220626211754-ftwoqz4",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220626211754-ftwoqz4",
-				"updated": "20220626212025"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "如果攻击者对云端存储具有只读权限，那么他能够："
-				}
-			]
-		},
-		{
-			"ID": "20220626212000-iri4fhz",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20220626212000-iri4fhz",
-				"updated": "20220626212909"
-			},
-			"Children": [
-				{
-					"ID": "20220626212007-152nmb6",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220626212007-152nmb6",
-						"updated": "20220626212007"
-					},
-					"Children": [
-						{
-							"ID": "20220626212007-sj2d1y0",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220626212007-sj2d1y0",
-								"updated": "20220626212245"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "获取到已经加密的数据，尝试暴力破解"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220626212247-3ldjbn9",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220626212247-3ldjbn9",
-						"updated": "20220626212909"
-					},
-					"Children": [
-						{
-							"ID": "20220626212247-bdfgh5c",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220626212247-bdfgh5c",
-								"updated": "20220626212909"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "通过索引信息推断出数据大小"
-								}
-							]
-						}
-					]
+					"Data": "有读取权限的人可以复制云端的加密文件，也可能通过索引和网络流量推测出数据量。没有密钥，仍然无法直接读出笔记正文。"
 				}
 			]
 		},
@@ -911,101 +607,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果攻击者能够劫持网络，那么他能够："
-				}
-			]
-		},
-		{
-			"ID": "20220626212651-jmsl9e0",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20220626212651-jmsl9e0",
-				"updated": "20220626212914"
-			},
-			"Children": [
-				{
-					"ID": "20220626212658-td3mom4",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220626212658-td3mom4",
-						"updated": "20220626212658"
-					},
-					"Children": [
-						{
-							"ID": "20220626212658-cil0rtv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220626212658-cil0rtv",
-								"updated": "20220626212759"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "篡改数据造成数据不可用"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220626212804-op12pak",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220626212804-op12pak"
-					},
-					"Children": [
-						{
-							"ID": "20220626212804-2kb2439",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220626212804-2kb2439",
-								"updated": "20220626212836"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "获得用户 ID 信息"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220626212854-jn95j1j",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220626212854-jn95j1j",
-						"updated": "20220626212914"
-					},
-					"Children": [
-						{
-							"ID": "20220626212854-4vfflua",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220626212854-4vfflua",
-								"updated": "20220626212914"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "通过流量推断出数据大小"
-								}
-							]
-						}
-					]
+					"Data": "网络连接被劫持时，用户 ID 等信息可能泄露，传输的数据也可能遭到破坏，导致同步失败。"
 				}
 			]
 		},
@@ -1034,116 +636,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "还要保护存放原文和密钥的设备，并保留独立备份。如果设备落入他人控制，或云端副本被删除，单靠加密无法找回数据。"
-				}
-			]
-		},
-		{
-			"ID": "20220626213144-2t86jkw",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220626213144-2t86jkw",
-				"updated": "20220626213227"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "如果攻击者能够入侵本地操作系统，那么他能够："
-				}
-			]
-		},
-		{
-			"ID": "20220626213227-y3lsr2u",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20220626213227-y3lsr2u",
-				"updated": "20220626213836"
-			},
-			"Children": [
-				{
-					"ID": "20220626213228-5y4ooc5",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220626213228-5y4ooc5",
-						"updated": "20220626213653"
-					},
-					"Children": [
-						{
-							"ID": "20220626213228-mcfm0xy",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220626213228-mcfm0xy",
-								"updated": "20220626213653"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "修改或删除原始数据，造成原始数据不可用"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220626213330-4qecgfd",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220626213330-4qecgfd",
-						"updated": "20220626213831"
-					},
-					"Children": [
-						{
-							"ID": "20220626213330-ycd3hae",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220626213330-ycd3hae",
-								"updated": "20220626213831"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "获得原始数据"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220626213347-bm66fsj",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220626213347-bm66fsj",
-						"updated": "20220626213836"
-					},
-					"Children": [
-						{
-							"ID": "20220626213347-6a376wm",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220626213347-6a376wm",
-								"updated": "20220626213836"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "获得密钥"
-								}
-							]
-						}
-					]
+					"Data": "一旦他人控制了存放笔记的设备，就可能读到原文、拿到密钥，也可能修改或删除本机数据。"
 				}
 			]
 		},
@@ -1157,46 +650,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果攻击者对云端存储具有写入权限，那么他能够："
-				}
-			]
-		},
-		{
-			"ID": "20220626213507-6er6cfn",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20220626213507-6er6cfn",
-				"updated": "20220626213935"
-			},
-			"Children": [
-				{
-					"ID": "20220626213541-93non0e",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220626213541-93non0e",
-						"updated": "20220626213935"
-					},
-					"Children": [
-						{
-							"ID": "20220626213541-t09iiuw",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220626213541-t09iiuw",
-								"updated": "20220626213935"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "修改或删除云端存储，造成云端存储数据不可用"
-								}
-							]
-						}
-					]
+					"Data": "有云端写入权限的人也可能改动或删除云端副本。请在其他设备或存储介质上另留一份备份。"
 				}
 			]
 		}

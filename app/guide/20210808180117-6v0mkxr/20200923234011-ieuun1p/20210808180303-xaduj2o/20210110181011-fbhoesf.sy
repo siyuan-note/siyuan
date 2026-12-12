@@ -161,13 +161,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Shortcut Behavior"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": When using the shortcut to open a diary, it uses the last selected notebook"
+									"Data": "The shortcut opens your daily note in the last notebook you chose"
 								}
 							]
 						}
@@ -229,7 +224,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Right-click a notebook and open "
+					"Data": "Right-click the notebook, open "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -238,7 +233,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, then configure under the new diary settings:"
+					"Data": " and find the options for new daily notes."
 				}
 			]
 		},
@@ -278,7 +273,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": Set the save path for diary documents within the notebook. Supports "
+									"Data": " determines where the note goes and what it’s called. Use "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -289,7 +284,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ""
+									"Data": " to insert the date automatically"
 								}
 							]
 						},
@@ -432,17 +427,13 @@
 															},
 															"Children": [
 																{
-																	"Type": "NodeText",
-																	"Data": "​"
-																},
-																{
 																	"Type": "NodeTextMark",
 																	"TextMarkType": "code",
 																	"TextMarkTextContent": "/{{now | date \"2006/01/02\"}}"
 																},
 																{
 																	"Type": "NodeText",
-																	"Data": "​ — Group by day directly under root"
+																	"Data": " — Group notes by year and month under the notebook root and use the day as the note title"
 																}
 															]
 														}
@@ -477,13 +468,17 @@
 							},
 							"Children": [
 								{
+									"Type": "NodeText",
+									"Data": "For "
+								},
+								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "strong",
 									"TextMarkTextContent": "Template Path"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " (optional): Select an existing document as a diary template. When a new diary is created, the template content is used as the initial content. Commonly used for preset daily to-do structures, daily report templates, etc"
+									"Data": " (optional), choose an existing document. Each new daily note starts with its contents, such as a daily checklist"
 								}
 							]
 						}

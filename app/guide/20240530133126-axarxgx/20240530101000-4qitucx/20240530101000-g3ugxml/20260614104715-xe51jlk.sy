@@ -398,7 +398,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "リファレンス：システムプロキシの対応環境と再読み込み"
+					"Data": "対応するシステムプロキシ設定"
 				}
 			],
 			"HeadingLevel": 2

@@ -126,13 +126,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "移動文件"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：從文件面板拖拽文件時按住 "
+									"Data": "按住 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -141,7 +136,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "，將其放到文件分頁臨時顯示的「同級文件」或「子文件」區域"
+									"Data": "，把文件從文件面板拖到目標分頁上，再放到「同級文件」或「子文件」區域"
 								}
 							]
 						}
@@ -379,13 +374,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "移動到新視窗"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：右鍵分頁選擇「移動到新視窗」，或將分頁拖拽到當前視窗之外釋放"
+									"Data": "把分頁拖出目前視窗，或在分頁的右鍵選單中選擇「移動到新窗口」"
 								}
 							]
 						}
@@ -412,13 +402,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "視窗間拖拽"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：分頁可以在不同視窗之間拖拽轉移"
+									"Data": "要移到已有的視窗，直接把分頁拖過去"
 								}
 							]
 						}
@@ -660,7 +645,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "一般重新開啟文件預設會恢復上次瀏覽位置。關閉 "
+					"Data": "重新開啟文件時，預設會回到上次閱讀的位置。如要從頭開啟，可關閉 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -683,15 +668,20 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
+					"TextMarkTextContent": "行為"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "恢復上次瀏覽位置"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 後從文件開頭開啟。區塊連結、搜尋結果、恢復頁籤和上一頁、下一頁仍定位到指定位置。"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "如需為目前文件單獨設定，請在 "
+					"Data": "。也可以在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -709,7 +699,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中選擇「預設」（跟隨全域設定）、「恢復上次瀏覽位置」或「從文件開頭開啟」。此偏好隨文件同步，實際閱讀位置仍由各用戶端分別記錄。"
+					"Data": " 中單獨設定這份文件的開啟位置。這項選擇會隨文件同步，閱讀位置則由各裝置分別記錄。從區塊連結、搜尋結果、還原的分頁或瀏覽紀錄開啟時，仍會跳到指定位置。"
 				}
 			]
 		},

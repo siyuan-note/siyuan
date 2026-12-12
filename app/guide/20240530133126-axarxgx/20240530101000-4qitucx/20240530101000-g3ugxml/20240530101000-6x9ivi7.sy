@@ -84,7 +84,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "初めてのテンプレートには、普通のドキュメントに「議題」「議論」「タスク」の3つの節を書いてみましょう。以下の手順でこの議事録のひな型をテンプレートとして保存します。この例では関数を書く必要はありません。"
+					"Data": "まずは会議録のテンプレートを作ってみましょう。通常の文書に「議題」「議論」「次の作業」の見出しを作り、それぞれに記入欄を用意します。"
 				}
 			]
 		},
@@ -270,7 +270,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ドキュメントをテンプレートとして保存するとき、「テンプレート内のデータベース」で、そのドキュメントにあるすべてのデータベースブロックへ同じモードを適用します。「完全なコピーを作成」がデフォルトです。テンプレートを使用するたびに独立したデータベースが作成され、元のデータベースとは同期せず、ブロック単位のコンテキストフィルターは削除されます。「ミラーのコピーを作成」は既存のデータベース参照とコンテキストフィルターを保持し、挿入されたデータベースブロックは元のデータベースとデータおよびビュー設定を共有します。参照モードでは、対象ドキュメントが同じ暗号化境界内で元のデータベースにアクセスできる必要があります。アクセスできない場合、テンプレートの挿入は失敗します。参照した共有タスクデータベースと、データベースブロックの「コンテキストフィルター」で「プロジェクト」関連フィールドを組み合わせると（いずれかを含む - 現在の文書）、同じプロジェクトテンプレートを使いながら、各プロジェクト文書に関連するタスクだけを表示できます。"
+					"Data": "会議ごとに別のタスク表が必要なら、初期設定の「完全なコピーを作成」を使います。ブロックのコンテキストフィルターは外れ、元の表とは独立します。複数のプロジェクトで同じ表を使うには「ミラーのコピーを作成」を選びます。データとビュー設定を共有し、コンテキストフィルターも引き継ぎます。たとえば「プロジェクト」のリレーションに「いずれかを含む - 現在の文書」を指定すると、各文書にそのプロジェクトのタスクだけが表示されます。設定はテンプレート内の全データベースに適用されます。ミラーの挿入には、同じ暗号化範囲内で元のデータベースにアクセスできる必要があります。"
 				}
 			]
 		},
@@ -427,7 +427,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " は作成計画内の静的な子ドキュメント記述の一覧を返します。"
+					"Data": " は作成予定の子文書の一覧を返します。その中の文書を参照するには、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -436,7 +436,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " はドキュメント ID を使って計画内のドキュメントへの静的なブロック参照を返すため、タイトルや可読パスに依存しません。"
+					"Data": " に ID を渡して静的なブロック参照を作ります。パスで探す場合は "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -445,7 +445,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " は可読パスで検索する互換用の入口です。"
+					"Data": " も使えます。"
 				}
 			],
 			"ID": "20261012014537-eegumh4",
@@ -490,13 +490,17 @@
 			"Type": "NodeParagraph",
 			"Children": [
 				{
+					"Type": "NodeText",
+					"Data": "文書、デイリーノート、データベース項目の作成時に自動で適用されるテンプレートでは "
+				},
+				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
 					"TextMarkTextContent": "createDocTree"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " は、ドキュメント、デイリーノート、データベース項目の新規作成時などに自動適用されるコンテンツテンプレートでは実行されません。このリリースでは、データベースやアセットのパッケージ化、およびドキュメントのサブツリー全体をテンプレートとしてエクスポートする機能には対応していません。"
+					"Data": " は実行されません。データベースやアセットの一括保存、文書ツリー全体のテンプレートへの書き出しにも対応していません。"
 				}
 			],
 			"ID": "20261012014537-w9qbm3j",
@@ -578,7 +582,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "テンプレートは "
+					"Data": "SiYuan は "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -588,7 +592,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で実装されているため、このテンプレートの仕組みについての理解があれば、比較ロジックや反復ロジックなどのプログラムロジックを実装できます。また、構文の競合を避けるため、テンプレート構文では "
+					"Data": " の条件分岐や繰り返しに対応しています。構文の衝突を避けるため、Go の例にある "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -597,7 +601,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ の代わりに "
+					"Data": " は "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -606,7 +610,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ を使用してください。"
+					"Data": " と書きます。"
 				}
 			]
 		},
@@ -620,10 +624,6 @@
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "オープンソースプロジェクトの "
-				},
-				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
 					"TextMarkAHref": "https://github.com/Masterminds/sprig",
@@ -631,7 +631,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を通じて、いくつかの変数と関数を組み込んでテンプレートを充実させています。たとえば、"
+					"Data": " の関数を使えます。たとえば "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -640,7 +640,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ を使用すると現在時刻を表示できます。より詳しい使用方法は "
+					"Data": " は現在の日時を挿入します。ほかの関数は "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -664,17 +664,13 @@
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "tag",
 					"TextMarkTextContent": "注意事項"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​: Go 言語の日時フォーマットは、通常よくある "
+					"Data": "　Go では日時の例を使って書式を指定します。"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -683,7 +679,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ ではなく、"
+					"Data": " の形式にするには、テンプレートに "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -693,7 +689,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ という固定されたフォーマットを使用する点に注意が必要です。"
+					"Data": " と書きます。"
 				}
 			]
 		},
@@ -708,7 +704,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Sprig に組み込まれている変数と関数に加えて、以下の変数と関数もサポートされています:"
+					"Data": "SiYuan では次の変数や関数も使えます。"
 				}
 			]
 		},
@@ -742,17 +738,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "title"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: この変数は現在のドキュメント名を挿入します。たとえば、テンプレートの内容が "
+									"Data": " は現在の文書のタイトルを挿入します。たとえば "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -761,7 +753,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ の場合、呼び出し後にレベル 1 の見出しとしてドキュメント名が挿入されます"
+									"Data": " でレベル 1 の見出しになります"
 								}
 							]
 						}
@@ -788,17 +780,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "id"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: この変数は現在のドキュメント ID を挿入します"
+									"Data": " は現在の文書の ID を挿入します"
 								}
 							]
 						}
@@ -867,17 +855,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "alias"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: この変数は現在のドキュメントのエイリアスを挿入します"
+									"Data": " は現在の文書の別名を挿入します"
 								}
 							]
 						}
@@ -904,17 +888,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "getHPathByID"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: この関数は、ブロック ID に対応するブロックの可読パスを返すために使用されます"
+									"Data": " はブロック ID から可読パスを取得します"
 								}
 							]
 						}
@@ -941,17 +921,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "queryBlocks"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: この関数はデータベースをクエリしてブロックのリストを返します"
+									"Data": " は条件に合うブロックのリストを返します。次の例では今日更新された foo を含む段落を新しい順に 3 件まで表示します"
 								}
 							]
 						},
@@ -975,7 +951,7 @@
 								},
 								{
 									"Type": "NodeCodeBlockCode",
-									"Data": ".action{ $today := now | date \"20060102150405\" }\n.action{ $blocks := queryBlocks \"SELECT * FROM blocks WHERE content LIKE '?' AND updated > '?' LIMIT ?\" \"%foo%\" $today \"3\" }\n"
+									"Data": ".action{ $today := now | date \"20060102\" }\n.action{ $blocks := queryBlocks \"SELECT * FROM blocks WHERE type = 'p' AND content LIKE '?' AND substr(updated, 1, 8) = '?' ORDER BY updated DESC LIMIT ?\" \"%foo%\" $today \"3\" }\n.action{range $blocks}\n- .action{.Content}\n.action{end}\n"
 								},
 								{
 									"Type": "NodeCodeBlockFenceCloseMarker",
@@ -1006,17 +982,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "getBlock"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: この関数はブロックIDに基づいてデータベースを照会するために使用され、戻り値はブロックです"
+									"Data": " は ID からブロックを取得します"
 								}
 							]
 						},
@@ -1070,17 +1042,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "querySpans"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: この関数はデータベースをクエリしてスパンのリストを返します"
+									"Data": " は条件に合うインライン要素のリストを返します"
 								}
 							]
 						},
@@ -1135,17 +1103,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "querySQL"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: この関数はデータベースへのクエリに使用され、戻り値は結果セットです"
+									"Data": " は読み取り専用の SQL クエリを実行し、結果を返します"
 								}
 							]
 						},
@@ -1200,17 +1164,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "statBlock"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​：この関数はブロックの内容を数えるために使用されます"
+									"Data": " でブロックの統計を取得し、次のフィールドで各項目を参照できます"
 								}
 							]
 						},
@@ -1272,8 +1232,13 @@
 											},
 											"Children": [
 												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "RuneCount"
+												},
+												{
 													"Type": "NodeText",
-													"Data": "RuneCount"
+													"Data": " 文字数"
 												}
 											]
 										}
@@ -1300,8 +1265,13 @@
 											},
 											"Children": [
 												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "WordCount"
+												},
+												{
 													"Type": "NodeText",
-													"Data": "WordCount"
+													"Data": " 単語数"
 												}
 											]
 										}
@@ -1328,8 +1298,13 @@
 											},
 											"Children": [
 												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "LinkCount"
+												},
+												{
 													"Type": "NodeText",
-													"Data": "LinkCount"
+													"Data": " リンク数"
 												}
 											]
 										}
@@ -1356,8 +1331,13 @@
 											},
 											"Children": [
 												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "ImageCount"
+												},
+												{
 													"Type": "NodeText",
-													"Data": "ImageCount"
+													"Data": " 画像数"
 												}
 											]
 										}
@@ -1384,8 +1364,13 @@
 											},
 											"Children": [
 												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "RefCount"
+												},
+												{
 													"Type": "NodeText",
-													"Data": "RefCount"
+													"Data": " ブロック参照数"
 												}
 											]
 										}
@@ -1412,8 +1397,13 @@
 											},
 											"Children": [
 												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "BlockCount"
+												},
+												{
 													"Type": "NodeText",
-													"Data": "BlockCount"
+													"Data": " ブロック数"
 												}
 											]
 										}
@@ -1444,17 +1434,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "runeCount"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: この関数は文字列内の文字数を返すために使用されます"
+									"Data": " は文字列の文字数を返します"
 								}
 							]
 						}
@@ -1481,17 +1467,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "wordCount"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​：この関数は文字列内の単語数を返すために使用されます"
+									"Data": " は文字列の単語数を返します"
 								}
 							]
 						}
@@ -1518,17 +1500,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "parseTime"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: この関数は時間のフォーマット文字列を "
+									"Data": " で日時の文字列を "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1537,7 +1515,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 型にパースします。これにより、より多くの書式によって時刻を表すことができます"
+									"Data": " に変換し、表示形式を指定できます"
 								}
 							]
 						}
@@ -1564,17 +1542,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "Weekday"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: この関数は曜日を数値で返します ("
+									"Data": " は曜日を数値で返します（"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1583,7 +1557,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​)"
+									"Data": "）"
 								}
 							]
 						}
@@ -1610,17 +1584,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "WeekdayCN"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: この関数は曜日を中国語の文字列で返します ("
+									"Data": " は曜日を中国語で返し、日曜日を「日」と表します（"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1629,7 +1599,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​)"
+									"Data": "）"
 								}
 							]
 						}
@@ -1656,17 +1626,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "WeekdayCN2"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: この関数は曜日を中国語の別の文字列で返します ("
+									"Data": " は曜日を中国語で返し、日曜日を「天」と表します（"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1675,7 +1641,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​)"
+									"Data": "）"
 								}
 							]
 						}
@@ -2228,7 +2194,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用例"
+					"Data": "日数を計算する"
 				}
 			]
 		},
@@ -2251,7 +2217,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": ".action{ $before := (div (now.Sub (toDate \"2006-01-02\" \"2020-02-19\")).Hours 24) }\n.action{ $after := (div ((toDate \"2006-01-02\" \"2048-02-19\").Sub now).Hours 24) }\n今日は `.action{ now | date \"2006-01-02\" }` 日です。\n\n* `2020-02-19` 日から `.action{ $before }` 日経過しました\n* `2048-02-19` 日まであと `.action{ $after }` 日です\n"
+					"Data": ".action{ $before := (div (now.Sub (toDate \"2006-01-02\" \"2020-02-19\")).Hours 24) }\n.action{ $after := (div ((toDate \"2006-01-02\" \"2048-02-19\").Sub now).Hours 24) }\n今日は `.action{ now | date \"2006-01-02\" }` です。\n\n* `2020-02-19` から `.action{ $before }` 日経過しました\n* `2048-02-19` まであと `.action{ $after }` 日です\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -2269,17 +2235,13 @@
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
 					"TextMarkTextContent": "$before"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ と "
+					"Data": " は 2020 年 2 月 19 日からの経過日数、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2288,7 +2250,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ は、現在の日付から 2020 年と 2048 年までの日数を記録する 2 つの変数を定義しています。"
+					"Data": " は 2048 年 2 月 19 日までの残り日数です。いずれも 1 日未満は切り捨てます。"
 				}
 			]
 		},

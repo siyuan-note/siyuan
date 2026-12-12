@@ -34,116 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "除了思源官方提供的云端同步外，还可以对接第三方云端存储服务来实现数据同步。这种方式适合以下场景："
-				}
-			]
-		},
-		{
-			"ID": "20260614133043-5i5q9kv",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260614133043-5i5q9kv",
-				"updated": "20260614133043"
-			},
-			"Children": [
-				{
-					"ID": "20260614133043-f6xr9xs",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614133043-f6xr9xs",
-						"updated": "20260614133043"
-					},
-					"Children": [
-						{
-							"ID": "20260614133043-ibidxud",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614133043-ibidxud",
-								"updated": "20260614133043"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "希望使用自己已有的云存储服务"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614133043-nr42wzl",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614133043-nr42wzl",
-						"updated": "20260614133043"
-					},
-					"Children": [
-						{
-							"ID": "20260614133043-qy98ynk",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614133043-qy98ynk",
-								"updated": "20260614133043"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "对数据存储位置有特定要求"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614133043-wu4v6nq",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614133043-wu4v6nq",
-						"updated": "20260614133043"
-					},
-					"Children": [
-						{
-							"ID": "20260614133043-735mgtp",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614133043-735mgtp",
-								"updated": "20260614133043"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "官方云端存储空间不足以满足需求"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260614133043-az6i1az",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614133043-az6i1az",
-				"updated": "20260614133043"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "目前支持三种第三方存储方式："
+					"Data": "想用已有的云存储、NAS 或移动硬盘同步笔记，可以选择下列方式。连接第三方存储需要付费。"
 				}
 			]
 		},
@@ -326,7 +217,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "由于 WebDAV 协议本身的限制，数据量较大后会出现启动慢、同步慢、资源占用高等问题，建议优先选择 S3 对象存储。"
+					"Data": "数据量大时，WebDAV 可能会拖慢启动和同步，建议优先使用 S3。"
 				}
 			]
 		},
@@ -360,7 +251,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "为了保障数据同步的可用性，请确保："
+					"Data": "同步前，请检查以下几项。"
 				}
 			]
 		},
@@ -395,7 +286,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "多设备系统时间一致，误差请控制在一分钟以内"
+									"Data": "各设备的系统时间相差不超过一分钟"
 								}
 							]
 						}
@@ -423,7 +314,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "网络稳定（比如中国大陆地区请勿使用非中国大陆地区的服务）"
+									"Data": "选择所有设备都能稳定访问的服务"
 								}
 							]
 						}
@@ -520,7 +411,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中进行选择和配置，目前已经支持："
+					"Data": " 中选择服务，填写连接信息。"
 				}
 			]
 		},
@@ -704,7 +595,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "通过第三方云端存储服务同步数据同样是"
+					"Data": "通过第三方存储同步的笔记同样采用"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -715,21 +606,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "的，第三方云端存储服务提供商无法获得明文数据。"
-				}
-			]
-		},
-		{
-			"ID": "20261128161308-gq7ajxk",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128161308-gq7ajxk",
-				"updated": "20261128161308"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "配置第三方存储属于付费功能。选择服务并填写所需连接信息后，继续按“数据同步”完成启用、密钥和多设备设置；首次同步后到另一台设备核对文档和资源。"
+					"Data": "，服务商无法读取笔记正文。"
 				}
 			]
 		},
@@ -743,7 +620,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "具体步骤： "
+					"Data": "密钥设置和添加设备的步骤见《"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -754,7 +631,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": "》。首次同步后，请在另一台设备上确认文档和附件都能打开。"
 				}
 			]
 		},

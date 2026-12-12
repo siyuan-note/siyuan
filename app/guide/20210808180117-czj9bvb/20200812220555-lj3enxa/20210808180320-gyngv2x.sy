@@ -114,7 +114,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "概述"
+					"Data": "怎样选择搜索方式"
 				}
 			]
 		},
@@ -128,7 +128,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "全局搜索用于查找工作空间中的内容块，支持关键字、查询语法、正则表达式和 SQL；配置语义索引后，还可使用语义搜索。打开搜索后，先选择搜索方式，再输入关键字或查询条件。本章介绍各方式的可用选项，以及索引和搜索范围的设置。"
+					"Data": "记得原文里的几个词，直接用关键字搜索。要组合多个条件，可以用查询语法。要找符合某种格式的文字，用正则表达式。熟悉数据库查询的读者也可以用 SQL。只记得大意时，建好语义索引后就能用语义搜索。"
 				}
 			]
 		},
@@ -142,7 +142,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用单个关键字搜索内容块且选择不分组时，同一个数据库的镜像命中会合并为一条结果。点击「其他镜像」可展开本次命中的其他文档，再点击文档可打开其中的数据库块。"
+					"Data": "同一个数据库可能出现在多篇文档里。用单个关键字搜索且不分组时，同一数据库只列一次。点「其他镜像」可查看它还出现在哪些文档中。"
 				}
 			]
 		},
@@ -171,7 +171,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
+					"Data": "想通过节点里的文字找到整张导图，在全局搜索的「搜索类型」中勾选「思维导图块」。插入引用或嵌入块时，这个选项在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -189,7 +189,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中启用「思维导图块」，即可在块引用和嵌入块候选搜索中通过节点文本找到整张思维导图。全局搜索需在「搜索类型」中勾选「思维导图块」。也可以单独开启「思维导图项块」以搜索各个分支。思维导图块默认开启，思维导图项块默认关闭。旧搜索配置缺少这些选项时继承全局搜索设置，已明确选择的开关状态会保留。"
+					"Data": " 里。要单独查找分支，勾选「思维导图项块」。默认只搜索整张导图。"
 				}
 			]
 		},
@@ -204,7 +204,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "大小写敏感"
+					"Data": "区分大小写"
 				}
 			]
 		},
@@ -218,7 +218,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可在 "
+					"Data": "默认情况下，搜索 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Hello"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "hello"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 的结果相同。如需区分大小写，开启 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -245,25 +263,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中配置。默认关闭，用关键字搜索 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "Hello"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ 和 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "hello"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ 结果相同。启用后，关键字搜索会区分大小写。切换该选项后，需等待索引重建完成才会生效。正则搜索由表达式控制大小写，例如 "
+					"Data": "，等索引重建后再搜索。正则表达式可以单独控制大小写，例如 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -272,7 +272,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 可以匹配 "
+					"Data": " 能匹配 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -296,7 +296,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "繁简体敏感"
+					"Data": "区分简繁体"
 				}
 			]
 		},
@@ -310,7 +310,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可在 "
+					"Data": "思源默认区分简体和繁体，搜索「经济」不会找到「經濟」。如果两种写法都要找，关闭 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -333,11 +333,11 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "区分繁简"
+					"TextMarkTextContent": "区分中文简繁体"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中配置。默认开启，即搜索\"经济\"不会匹配\"經濟\"。关闭后搜索\"经济\"将同时匹配\"经济\"和\"經濟\"。切换该选项后需等待索引重建完成方可生效。"
+					"Data": "，等索引重建完成后再搜索。"
 				}
 			]
 		},
@@ -366,7 +366,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "搜索对话框集成了文本替换功能，可对搜索结果进行批量替换。"
+					"Data": "比如项目改名后，可以一次找出笔记里的旧名称，再逐条或批量替换。"
 				}
 			]
 		},
@@ -400,13 +400,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "入口"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：在搜索对话框（"
+									"Data": "按 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -424,7 +419,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​）中点击替换图标按钮，展开替换输入行"
+									"Data": " 搜索旧名称，再点替换图标，输入新名称"
 								}
 							]
 						}
@@ -451,13 +446,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "替换操作"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "："
+									"Data": "核对搜索结果，选择要替换的内容"
 								}
 							]
 						},
@@ -492,7 +482,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "在搜索结果列表中选中一条记录，点击「↵ 替换」替换该条"
+													"Data": "只改一处，选中这条结果，点「↵ 替换」"
 												}
 											]
 										}
@@ -520,7 +510,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "点击「全部替换」一次性替换当前搜索结果中的所有匹配项"
+													"Data": "「全部替换」会修改当前搜索结果中的所有匹配项"
 												}
 											]
 										}
@@ -551,13 +541,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "替换类型"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：点击替换过滤器可选择替换范围（内容块文本、命名、别名、备注等）"
+									"Data": "如果只想改正文，或者还要改块的命名、别名或备注，先在替换过滤器里选好范围"
 								}
 							]
 						}
@@ -586,11 +571,11 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "strong",
-									"TextMarkTextContent": "注意事项"
+									"TextMarkTextContent": "全局替换"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "：替换后不支持 "
+									"Data": "不能用 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -608,11 +593,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 撤销，执行前系统会自动生成数据历史，如需恢复请通过数据历史回滚"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "。普通和加密文档都会保留替换期间的编辑。保存前文档发生修改或被删除时，替换会停止并报错，保留该文档的当前内容；此前已保存的文档仍保留替换结果。完成编辑后可重新执行替换"
+									"Data": " 撤销。要恢复替换前的内容，请从「数据历史」找回自动保存的版本。若有文档在保存前被修改或删除，替换会停止。该文档保留最新状态，之前保存的替换仍然有效。请核对结果后再试"
 								}
 							]
 						}
@@ -715,7 +696,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "搜索方式与控件参考"
+					"Data": "筛选、排序与分组"
 				}
 			],
 			"HeadingLevel": 2
@@ -730,7 +711,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "各搜索方式的控件范围"
+					"Data": "各种搜索方式支持哪些操作"
 				}
 			],
 			"HeadingLevel": 3
@@ -745,7 +726,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "关键字与查询语法搜索支持块类型、笔记本和文档路径筛选、包含子文档，以及排序、分组和替换。按内容顺序排序仅在按文档分组时可用。直接输入块 ID 时，同样遵循笔记本、文档路径、块类型、子类型和忽略条件。关键字模式的多词搜索会按字面量匹配 %、_ 和反斜杠。按文档分组只整理当前页的结果，不改变当前搜索方式的分页单位；按块分页时，同一文档的命中块可能分布在多页。"
+					"Data": "用关键字或查询语法搜索时，可以按块类型、笔记本和文档路径筛选，选择是否包含子文档，也能排序、分组或替换。直接搜块 ID 时，筛选和忽略规则仍然生效。用多个关键字搜索时，百分号、下划线和反斜杠都按原字符匹配。按文档分组只整理当前页的结果，同一篇文档的内容可能分布在多页。分组后才能按正文顺序排列。"
 				}
 			]
 		},
@@ -837,7 +818,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SQL 搜索使用语句中指定的筛选条件和结果顺序。面板中的块类型、路径筛选，包括当前文档范围与包含子文档选项，不会生效，也不支持替换。仍可按文档分组；分组后可按类型、创建时间、更新时间与内容顺序整理结果，但不支持按相关度排序。"
+					"Data": "SQL 查询的范围和顺序由语句决定。面板里的块类型、路径、当前文档和子文档筛选都不起作用，也不能替换。按文档分组后，可以按类型、创建时间、更新时间或正文顺序排列，不能按相关度排序。"
 				}
 			]
 		},
@@ -851,7 +832,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面端和移动端的 SQL 搜索支持粘贴多行语句并保留注释。SQL 模式下按 "
+					"Data": "搜索窗口需要完整的块数据，例如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SELECT b.* FROM blocks b"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。如果只想查几列或做统计，可用智能体的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "sql.query"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。SQL 模式下可以粘贴多行语句，按 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -860,7 +859,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 换行；请保留 -- 行注释后的换行，避免后续语句被视为注释。其他搜索方式使用单行输入，粘贴的换行以及从 SQL 切换后留在输入框中的换行会转为空格。搜索窗口需要完整块字段，例如 SELECT b.* FROM blocks b；仅选择部分字段或统计结果应交给智能体的 sql.query。"
+					"Data": " 换行。请保留 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 注释后的换行，否则下一行也会被当作注释。切换到其他搜索方式后，换行会变成空格。"
 				}
 			]
 		},

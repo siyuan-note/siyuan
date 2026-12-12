@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在桌面端打开文档后，可以在编辑器底部状态栏和文档详情菜单中查看当前文档的统计信息。"
+					"Data": "桌面端可以查看整篇文档的字数，也可以只统计选中的文字或块。"
 				}
 			]
 		},
@@ -63,7 +63,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "状态栏位于编辑器底部，默认显示当前文档的"
+					"Data": "编辑器底部的状态栏默认显示文档的"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -72,7 +72,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "数和"
+					"Data": "数、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -81,117 +81,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "数。当文档中包含其他元素时，链接数、图片数、引用数和块数也会一并显示。"
-				}
-			]
-		},
-		{
-			"ID": "20260613211910-x4y4udp",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613211910-x4y4udp",
-				"updated": "20260613211910"
-			},
-			"Children": [
-				{
-					"ID": "20260613211910-5op03ka",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613211910-5op03ka",
-						"updated": "20260613211910"
-					},
-					"Children": [
-						{
-							"ID": "20260613211910-v2vp3pm",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613211910-v2vp3pm",
-								"updated": "20260613211910"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "选中文本"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：在编辑器中选中一段文本后，状态栏自动切换为显示所选文本的统计"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613211910-surszi0",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613211910-surszi0",
-						"updated": "20260613211910"
-					},
-					"Children": [
-						{
-							"ID": "20260613211910-aytd5aq",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613211910-aytd5aq",
-								"updated": "20260613211910"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "多选块"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：多选块后，状态栏显示所选块的汇总统计"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613211910-ez0tofa",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613211910-ez0tofa",
-						"updated": "20260613211910"
-					},
-					"Children": [
-						{
-							"ID": "20260613211910-ecc8yz9",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613211910-ecc8yz9",
-								"updated": "20260613211910"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "恢复全局"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：取消选中后，状态栏恢复显示当前文档的整体统计"
-								}
-							]
-						}
-					]
+					"Data": "数以及链接、图片、引用和块的数量。选中文字或多个块时，只统计选中的内容。"
 				}
 			]
 		},
@@ -220,7 +110,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "点击文档标题右侧的 "
+					"Data": "要查看完整统计，打开文档标题右侧的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -229,7 +119,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 按钮，弹出菜单中可查看文档的完整统计信息。"
+					"Data": " 菜单。"
 				}
 			]
 		},
@@ -336,7 +226,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "文档可统计文本中的 Unicode 字符数，汉字、字母、数字和标点计入，空格、换行等空白字符不计入"
+									"Data": "汉字、字母、数字和标点等各按一个 Unicode 字符计算，不计空格和换行等空白字符"
 								}
 							]
 						}
@@ -362,7 +252,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "词数：连续的 ASCII 字符片段按 1 词计算，非 ASCII 字符按每个字符 1 词计算；空白用于分隔"
+									"Data": "连续的非空白 ASCII 字符算一个词，其他非空白字符各算一个词"
 								}
 							]
 						}

@@ -52,7 +52,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Clicking a reference to a folded heading, a folded list item, or its visible first paragraph takes you to that position in the document. If a folded parent hides the target, SiYuan opens the target in a focused view."
+					"Data": "If the target block is hidden inside a folded section, SiYuan opens it in focus. If the heading, list item or first paragraph of a list item is still visible, the link takes you to it in context."
 				}
 			]
 		},
@@ -175,7 +175,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to create and reference a document in a notebook or under a parent document. This choice applies only once. When linking a database entry, the link changes only if creation succeeds."
+					"Data": " to select a notebook or parent document. SiYuan creates the document there and inserts a reference. This choice applies only once."
 				}
 			]
 		},
@@ -189,7 +189,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Canceling creates no document. This is available on desktop and mobile. This action is also available when binding or rebinding a database entry. The entry is bound to the new document only after the document has been created successfully; canceling or a creation failure leaves the original binding unchanged."
+					"Data": "You can also create a document this way when linking a database entry. The existing link stays in place until the new document is created."
 				}
 			]
 		},
@@ -218,7 +218,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "This check is off by default. To be warned before deleting or cutting blocks that are referenced or bound to a database, enable “Check block references before deleting or cutting” in the editor settings. If the check for block references and database bindings takes a while, select “Cancel” in the progress dialog to stop the pending delete or cut."
+					"Data": "Turn on “Check block references before deleting or cutting” in editor settings to get a warning if a block is referenced or linked to a database. Canceling the check also cancels the deletion or cut. This check is off by default."
 				}
 			]
 		},
@@ -279,7 +279,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Forwardlink, that is, which other content blocks are used in the current content block"
+									"Data": "In the project plan, the reference to the meeting notes is a forward link"
 								}
 							]
 						}
@@ -309,7 +309,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Backlink, that is, the current content block is used by those other content blocks"
+									"Data": "In the meeting notes, the same reference appears as a backlink from the project plan"
 								}
 							]
 						}
@@ -327,7 +327,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Forward links appear in the current content. Backlinks let you see which other content refers to the current block. You can explore these connections in two ways:"
+					"Data": "To see which notes are connected to a passage, use either of these views."
 				}
 			]
 		},
@@ -368,6 +368,10 @@
 							},
 							"Children": [
 								{
+									"Type": "NodeText",
+									"Data": "Use the "
+								},
+								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20200924101210-zwf8ags",
@@ -376,7 +380,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": browse forward and backward link relationships between content blocks"
+									"Data": " to see the connections between blocks and their direction"
 								}
 							]
 						}
@@ -406,6 +410,10 @@
 							},
 							"Children": [
 								{
+									"Type": "NodeText",
+									"Data": "Open "
+								},
+								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20200924101210-3qfiiat",
@@ -414,7 +422,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": Display the backlinks of the current content block as a text list"
+									"Data": " to see a list of passages that refer to the current block"
 								}
 							]
 						}
@@ -447,7 +455,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Anchor text is the text you see when rendering a reference. It is divided into static anchor text and dynamic anchor text:"
+					"Data": "Whether the text of a reference changes when you edit the source depends on its anchor text type."
 				}
 			]
 		},
@@ -482,7 +490,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Static anchor text: It will not change with the content of the definition block, that is, the specified content will be displayed fixedly"
+									"Data": "Static anchor text keeps the wording you choose"
 								}
 							]
 						}
@@ -510,7 +518,16 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Dynamic anchor text: follow the content of the defined block, the maximum length can be set in "
+									"Data": "Dynamic anchor text follows the source. Set a limit of up to "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "5120"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " characters in "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -534,19 +551,6 @@
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "The maximum length of block ref dynamic anchor text"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ", supports up to "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "5120"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " characters"
 								}
 							]
 						}
@@ -564,7 +568,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Here's how to modify anchor text:"
+					"Data": "You can change the text of an existing reference."
 				}
 			]
 		},
@@ -599,7 +603,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Move the cursor caret into the reference element and modify the content directly, which will set the reference's anchor text to static anchor text"
+									"Data": "Edit the reference text in place to make it static"
 								}
 							]
 						}
@@ -627,7 +631,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Right-click the reference element and modify the anchor text in the pop-up menu, so that the anchor text obtained is also static anchor text"
+									"Data": "You can also right-click the reference and set fixed text in the menu"
 								}
 							]
 						}
@@ -655,7 +659,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Clear the anchor text in the pop-up menu after right-clicking the reference element, this will use dynamic anchor text"
+									"Data": "To follow the source again, clear the anchor text in the same menu"
 								}
 							]
 						}
@@ -847,7 +851,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Enable automatic closing in "
+					"Data": "Turn on "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -883,7 +887,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " enables automatic closing, which is off by default. When enabled, typing [[ or 【【 inserts the matching ]] or 】】 after the caret."
+					"Data": " to insert the matching closing brackets when you type [[ or 【【. This option is off by default."
 				}
 			]
 		},
@@ -911,7 +915,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Completing a reference with ]] or 】】 first looks for a document with an exactly matching title, then a title matching without regard to case, then a matching daily note. If none match, a document is created at the configured location for reference creation."
+					"Data": "When you type ]] or 】】 to finish a reference, SiYuan looks for an exact title match, then ignores case, then checks daily notes. If nothing matches, it creates a document in the default location for new references."
 				}
 			]
 		},
@@ -925,7 +929,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "This does not apply in inline code, code blocks or inline math. Input method text is handled after it is committed, and closing brackets already supplied by the input method are preserved."
+					"Data": "This shortcut is unavailable in inline code, code blocks and inline math."
 				}
 			]
 		},
@@ -954,7 +958,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the backlink panel or bottom backlinks, open "
+					"Data": "In the sidebar or at the bottom of a document, open "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -972,7 +976,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to select a database containing the source blocks and configure combined field conditions. Only sources bound to that database and matching the conditions are shown."
+					"Data": " in the backlinks panel. Choose a database to see only sources linked to it."
 				}
 			]
 		},
@@ -986,7 +990,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "With no field conditions, all backlink sources bound to the selected database are shown. The database view filters and mentions remain unchanged. This is available on desktop and mobile."
+					"Data": "Use field conditions to narrow the list. These filters leave database views and mentions unchanged."
 				}
 			]
 		},
@@ -1246,16 +1250,12 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Use "
+									"Data": "Enclose static anchor text in double quotes "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "\""
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to wrap anchor text as static anchor text"
 								}
 							]
 						}
@@ -1283,7 +1283,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Use "
+									"Data": "Enclose dynamic anchor text in single quotes "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1292,7 +1292,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " to wrap anchor text as dynamic anchor text, it will be automatically rewritten when the index is rebuilt"
+									"Data": ". SiYuan updates it when rebuilding the index"
 								}
 							]
 						}
@@ -1310,7 +1310,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The main scenario of using the syntax directly is to create a reference through an external tool or API. In most cases, we mainly use "
+					"Data": "This syntax is useful for external tools and API calls. In the editor, type "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1319,7 +1319,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to trigger a reference search to create a reference."
+					"Data": " to search."
 				}
 			]
 		}

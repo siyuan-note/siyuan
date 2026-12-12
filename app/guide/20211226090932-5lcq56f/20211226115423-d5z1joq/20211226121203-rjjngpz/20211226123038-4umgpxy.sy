@@ -97,7 +97,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "想讓圖片或附件隨筆記一起儲存，插入時請選擇「複製為資源檔案並插入」。"
+					"Data": "如果想在其他裝置上也能開啟附件，請把檔案複製到工作空間。只需要在這台電腦上開啟原檔案時，可以插入連結。"
 				}
 			]
 		},
@@ -111,7 +111,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在編輯器中可以直接貼上系統剪切板中復制好的圖片或文件（Linux 端不支持），或者通過拖拽圖片或文件到編輯器中也可以實現插入。插入時有兩個選擇："
+					"Data": "桌面版可以直接把圖片或檔案拖進編輯器。也可以先複製檔案，再選擇貼上方式。"
 				}
 			]
 		},
@@ -146,7 +146,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "複製為資源文件並插入：將圖片或文件複製為資源文件並插入，快捷鍵 "
+									"Data": "複製為資源檔案並插入，用 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -155,7 +155,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​+"
+									"Data": "+"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -164,7 +164,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "（macOS 為 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘V"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "）"
 								}
 							]
 						}
@@ -192,7 +201,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "​​使用 "
+									"Data": "要插入 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -201,34 +210,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 絕對路徑並連結：將圖片或文件以本地絕對路徑方式插入超連結，快捷鍵 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "V"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​，或者按住 "
+									"Data": " 連結，按住 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -237,7 +219,43 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 後拖入"
+									"Data": " 拖入檔案。也可在 Windows 上按 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Shift"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "V"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "，在 macOS 上按 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⇧⌘V"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "。Linux 上請用拖曳的方式"
 								}
 							]
 						}
@@ -254,8 +272,13 @@
 			},
 			"Children": [
 				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "file://"
+				},
+				{
 					"Type": "NodeText",
-					"Data": "如果選擇 file:// 本機絕對路徑，只會插入指向原檔案的連結，不會將檔案複製到工作空間。移動、刪除原檔案或換到沒有該路徑的裝置後，連結可能無法開啟；需要隨筆記儲存的檔案應複製為資源文件。"
+					"Data": " 連結只記錄原檔案的位置。移動或刪除原檔案，或換到沒有相同路徑的裝置，連結就可能打不開。"
 				}
 			]
 		},
@@ -319,7 +342,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "對於圖片，如果排版時指定了圖片標題，則標題會被渲染在圖片下方作為圖注。"
+					"Data": "圖片標題預設顯示在圖片下方，作為圖說。"
 				}
 			]
 		},
@@ -379,7 +402,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": "請"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -388,7 +411,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​：插入圖片不會進行壓縮處理，所有圖片和文件都以原始資料進行保存。"
+					"Data": "，思源會保留原檔案，插入圖片時不會壓縮。"
 				}
 			]
 		},
@@ -445,7 +468,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "作為資源檔案插入的 TIFF 圖片（.tif/.tiff）顯示第一幀，下載時仍保留原始檔案，暫不支援切換幀。16 位元灰階圖片的預覽亮度優先採用有效的 ImageJ 顯示範圍，未提供顯示範圍時依第一幀的實際灰階範圍調整。"
+					"Data": "TIFF 圖片（"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".tif"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".tiff"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）只預覽第一幀，下載的仍是原檔。16 位元灰階圖優先使用 ImageJ 指定的亮度範圍。若未指定，則使用第一幀的實際灰階範圍。"
 				}
 			]
 		},
@@ -698,7 +739,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "清理前先儲存可用備份，並確認清單中的檔案確實不再需要。「未引用」不等於「無用」：外掛或其他工具仍可能使用這些檔案，請先按下方規則排除。誤刪後的復原入口見本節，不應因為有復原功能就省略檢查。"
+					"Data": "清理前請先備份，逐一核對清單中的檔案。即使沒有文件引用，外掛或其他工具也可能還在使用這些檔案。請按下文的方法把它們排除在清理範圍外。"
 				}
 			]
 		},
@@ -712,7 +753,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "“引用”指的是通過超連結、插入圖片或者 HTML 標簽（例如 "
+					"Data": "文件裡的超連結、插入的圖片，以及 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -721,7 +762,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -730,7 +771,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）的屬性 "
+					"Data": " 等 HTML 標籤的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -739,7 +780,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 對資料文件進行連接。這裡分為兩種情況："
+					"Data": " 屬性都可以引用資源。"
 				}
 			]
 		},
@@ -778,7 +819,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "引用具體的資料文件，比如圖片或者文件"
+									"Data": "引用單一檔案時，清理會跳過這個檔案"
 								}
 							]
 						}
@@ -808,7 +849,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "引用資料文件夾（在 assets 文件夾下的子文件夾），必須以 "
+									"Data": "引用 assets 下的資料夾時，路徑要以 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -817,7 +858,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 結尾，比如 "
+									"Data": " 結尾。例如，"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -826,7 +867,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "。一個資料文件夾如果被引用，則下面所有資料文件無論是否被單獨引用，都會被算作已經引用"
+									"Data": " 會讓清理跳過該資料夾裡的所有檔案"
 								}
 							]
 						}
@@ -862,15 +903,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中可以一鍵"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "清理未引用資料"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，如果需要找回被誤刪的文件，請通過"
+					"Data": " 中清理未引用資源。如果誤刪了檔案，可以嘗試從檔案歷史中"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -895,7 +928,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "對於外掛或其他工具使用、但沒有文件引用的資源，可以在工作空間中建立或編輯 data/.siyuan/assets-cleanup-ignore，使用 UTF-8 純文字儲存。每行一條規則，採用與 syncignore 相同的 go-gitignore 比對語法。空行和以 # 開頭的註解行會被忽略。比對路徑是相對於 data 目錄的實際檔案路徑，而不是文件中的連結或 URL。例如："
+					"Data": "要保留外掛等工具使用的資源，請在工作空間中建立或編輯 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data/.siyuan/assets-cleanup-ignore"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，以 UTF-8 純文字儲存。每行寫一條相對於 data 目錄的檔案路徑規則，使用和 syncignore 相同的 go-gitignore 語法。請用實際路徑，別填文件連結或網址。空行和以 # 開頭的註釋會被忽略。"
 				}
 			]
 		},
@@ -937,7 +979,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "上述規則保護 assets/example.png 和 assets/plugin/ 下的檔案，但不保護 assets/plugin/tmp/ 下的檔案。後面的相符規則覆蓋前面的規則。開頭的 ! 僅取消規則提供的保護，不會讓仍被文件引用的檔案變成未引用資源。"
+					"Data": "這個例子會保留 assets/example.png 和 assets/plugin/ 下的檔案，但排除 assets/plugin/tmp/。多條規則匹配時，最後一條生效。開頭的 ! 只取消規則提供的保護，文件仍在引用的檔案依然會保留。"
 				}
 			]
 		},
@@ -951,7 +993,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "受保護檔案不會出現在未引用資源清單中，也不會被批次或單個未引用資源清理刪除；包含受保護檔案的父目錄同樣會保留。解除安裝外掛不會刪除工作空間中的這些規則，不再需要的規則須自行移除。這種保護不阻止手動刪除檔案。"
+					"Data": "清理時，受保護的檔案和它們所在的目錄都會保留。規則不會阻止手動刪除。移除外掛後，如果不再需要這些規則，請自行移除。"
 				}
 			]
 		},
@@ -965,7 +1007,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "規則檔案預設參與資料同步，但仍受 syncignore 排除規則影響。在其他裝置清理前，請同步規則並確認該用戶端支援此保護：舊核心不識別這些規則。如果規則檔案讀取失敗或規則解析失敗，清理會報錯停止，請修正規則檔案後重試。"
+					"Data": "在其他裝置上清理前，先確認規則已同步，且該裝置上的思源支援這些規則。規則檔案預設會同步，除非被 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "syncignore"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 排除。舊版思源可能會忽略保護規則。思源讀不到規則檔案或無法解析時會停止清理，請修正後再試。"
 				}
 			]
 		},
@@ -1048,17 +1099,13 @@
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "tag",
 					"TextMarkTextContent": "注意"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​：搜索資源文件路徑需要先啟用 "
+					"Data": " 要依路徑找出引用某個檔案的筆記，請先啟用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1090,7 +1137,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "資源文件路徑"
+					"TextMarkTextContent": "資源檔案路徑"
 				},
 				{
 					"Type": "NodeText",
@@ -1123,7 +1170,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果需要預設將插入的資料文件放置在文檔同級 assets 文件夾下，則需要先手動建立名為 assets 的文件夾，這樣思源會優先選擇該 assets 文件夾來存放資料文件。"
+					"Data": "在文件所在的目錄中手動建立 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "assets"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 資料夾，思源就會優先把新插入的資源儲存到這裡。"
 				}
 			]
 		},
@@ -1137,7 +1193,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "建議盡量不要使用筆記本級資料文件，因為這會帶來一些副作用："
+					"Data": "通常建議使用工作空間的公共資源資料夾。把資源放在筆記本裡有以下限制。"
 				}
 			]
 		},
@@ -1324,7 +1380,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中選擇 Tesseract、PaddleOCR 或 AI，並設定是否自動辨識。本機提供商由核心離線執行，無須開啟介面。使用 Tesseract 時，須在桌面端自行安裝該程式。"
+					"Data": " 中選擇辨識方式，並決定是否自動辨識。PaddleOCR 和 Tesseract 都在本機離線執行。使用 Tesseract 前，請先在電腦上安裝。選擇 AI 會把圖片傳送給提供者，詳見下文。"
 				}
 			]
 		},
@@ -1338,7 +1394,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "PaddleOCR 僅內建 PP-OCRv6 Tiny 模型，無需下載即可離線使用，桌面端和行動端均預設選擇 Tiny。Small、Medium 等其他相容的 PP-OCRv6 模型可自行匯入：分別選取偵測、辨識 ONNX 檔案及對應的 inference.yml。"
+					"Data": "PaddleOCR 內建 PP-OCRv6 Tiny 模型，可直接使用。要匯入 Small、Medium 等相容模型，請分別選取偵測與辨識用的 ONNX 檔案及各自的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "inference.yml"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -1352,7 +1417,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "匯入模型隨工作空間同步，提供者和目前模型的選擇依裝置儲存。新使用者預設使用 PaddleOCR，自動 OCR 預設關閉。既有使用者保留原提供者、自動 OCR 和閾值設定；舊的內建 Small 選擇移轉為 Tiny，自行匯入的模型不受影響。從尚無 OCR 提供者設定的版本升級時，繼續使用 Tesseract。"
+					"Data": "新使用者預設使用 PaddleOCR，自動辨識預設關閉。匯入的模型會隨工作空間同步，每台裝置可個別選擇辨識方式和模型。升級後會保留原有的自動辨識和閾值設定。原本內建的 Small 模型會換成 Tiny，自行匯入的模型不受影響。舊版沒有提供者選項時，升級後仍使用 Tesseract。"
 				}
 			]
 		},
@@ -1366,7 +1431,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "選擇 PaddleOCR 後，可以在辨識閾值群組中直接調整偵測閾值、文字框信心閾值和辨識信心閾值，編輯完成後自動儲存。偵測與文字框閾值須大於 0 且小於 1，辨識閾值為 0 到 1。留空時，偵測使用目前模型參數，辨識使用預設值 0.5。"
+					"Data": "如果圖示常被當成文字，可以試著調高 PaddleOCR 的辨識閾值。調得太高，可能會漏掉模糊或顏色較淡的字。"
 				}
 			]
 		},
@@ -1380,7 +1445,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "無效輸入會保留在原處供修改，不會儲存。提高閾值可以減少圖示誤判，但也可能遺漏模糊或較淡的文字。閾值按裝置儲存，適用於手動與自動辨識；不會重新處理已有結果，可透過圖片選單重新辨識。"
+					"Data": "偵測閾值和文字框信心閾值需大於 0 且小於 1，留空時使用模型的設定。辨識信心閾值可設為 0 到 1，預設為 0.5。閾值只影響這台裝置之後的辨識。要更新既有結果，請從圖片選單重新辨識。"
 				}
 			]
 		},
@@ -1394,7 +1459,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "手動辨識和自動辨識均使用所選提供者。切換後保留已有結果，可透過圖片選單主動重新辨識。辨識失敗時保留上次結果，也不會自動切換提供者。文字繼續用於圖片文字搜尋和結果編輯。加密筆記本不參與 OCR。AI 自動 OCR 遇到帳戶或模型設定錯誤（HTTP 401、402、403、404）時，會提示一次並暫停該供應商的全部自動 OCR 請求 10 分鐘，隨後自動重試，儲值後也可自動恢復。修改供應商設定或切換自動 OCR 開關可清除暫停；仍可從圖片選單手動辨識。"
+					"Data": "手動和自動辨識都使用選定的提供者。切換提供者或辨識失敗時，既有結果會保留。加密筆記本不支援 OCR。如果 AI 帳號或模型設定有誤，思源會暫停向該提供者傳送自動辨識請求，10 分鐘後重試。變更設定或重新開關自動辨識可以提前恢復，期間仍可手動辨識。"
 				}
 			]
 		},
@@ -1452,7 +1517,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在安裝 Tesseract OCR 時需要勾選你需要的語言包，並將安裝後的 Tesseract-OCR 目錄路徑添加到環境變量 "
+									"Data": "安裝 Tesseract 時選好語言包，把安裝目錄加入 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1461,7 +1526,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 中，這樣思源才能直接調用 "
+									"Data": "，讓思源能呼叫 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1470,7 +1535,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 命令進行圖片 OCR 提取文字。如果安裝正常的話，在Kernel啟動日誌中可以搜索到 "
+									"Data": "。啟動日誌中出現 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1479,16 +1544,12 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​；如果要停用 Tesseract，請設定環境變量 "
+									"Data": " 表示已啟用。要停用它，設定環境變數 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "SIYUAN_TESSERACT_ENABLED=false"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
 								}
 							]
 						}
@@ -1516,7 +1577,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "思源並不會啟用所有已安裝的語言包，因為語言包太多的話會導致 OCR 緩慢甚至逾時，並且佔用過多的系統資源，所以預設最多只會啟用 "
+									"Data": "同時啟用太多語言包會拖慢辨識。思源預設只從已安裝的 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1525,7 +1586,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​、"
+									"Data": "、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1534,7 +1595,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​、"
+									"Data": "、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1543,7 +1604,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​、"
+									"Data": "、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1552,7 +1613,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​、"
+									"Data": "、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1561,7 +1622,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​、"
+									"Data": "、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1570,7 +1631,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 和 "
+									"Data": " 和 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1579,7 +1640,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​，如果你需要更準確的語言支持，可以通過配置環境變量 "
+									"Data": " 中選擇。可以用環境變數 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1588,16 +1649,12 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 來指定語言包，比如 "
+									"Data": " 指定語言包，例如 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "SIYUAN_TESSERACT_LANGS=chi_sim+eng"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
 								}
 							]
 						}
@@ -1653,7 +1710,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Tesseract 預設只對 2MB 以下的圖片進行處理，如果需要調整，可以通過環境變量 "
+									"Data": "Tesseract 預設處理不超過 2 MB 的圖片。環境變數 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1662,7 +1719,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 設置，值的單位是位元組，比如："
+									"Data": " 以位元組為單位，例如 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1671,7 +1728,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 將上限調整為 4MB；PaddleOCR 支援不超過 32 MiB、2400 萬像素的圖片"
+									"Data": " 把上限改為 4 MB。PaddleOCR 的上限是 32 MiB 和 2400 萬畫素"
 								}
 							]
 						}
@@ -1689,7 +1746,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "啟用自動 OCR 後，核心會處理尚無 OCR 結果的圖片，提取的文字用於搜尋，可透過文字關鍵字定位圖片。超過檔案大小或像素上限、格式不受支援等永久失敗的圖片會被略過，重新啟動核心後也不會重複嘗試。替換圖片、調整辨識設定或關閉後重新啟用自動 OCR，可以重新嘗試；手動辨識一律允許重試。暫時失敗會在十分鐘後重試。"
+					"Data": "開啟自動辨識後，思源會處理還沒有辨識結果的圖片。之後搜尋圖片中的文字就能找到圖片。遇到暫時性錯誤，思源會在 10 分鐘後重試。圖片過大或格式不支援時會略過。更換圖片、調整設定或重新開啟自動辨識後，思源會再試一次。也可以隨時手動重試。"
 				}
 			]
 		},
@@ -1718,25 +1775,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在圖片選單中選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "OCR"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "使用 AI 進行 OCR"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，將本機圖片傳送給獨立選擇的 OCR AI 模型進行文字辨識。在 "
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1754,7 +1793,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中選擇 AI 和模型；啟用 AI 功能且有已啟用的提供商和模型時，才顯示 AI 選項。模型須支援圖片輸入，系統不會自動驗證此能力。手動與自動 OCR 均使用該模型。"
+					"Data": " 中選擇 AI 和支援圖片輸入的模型。看不到 AI 選項時，請確認是否已啟用 AI、提供者和模型。要辨識單張圖片，可以從圖片選單選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "OCR"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "使用 AI 進行 OCR"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。本機圖片會傳送給所選模型。"
 				}
 			]
 		},
@@ -1768,7 +1825,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "從本機提供商切換到 AI 時關閉自動辨識；明確開啟後，背景會將尚未辨識的非加密筆記本圖片傳送給提供商，可能產生費用。所選模型被停用或刪除後，不會自動換模型或提供商。使用本機提供商且未設定獨立 AI 模型時，單獨的 AI 手動入口相容沿用智能體模型。結果沿用現有 OCR 文字、編輯、複製與搜尋索引，失敗時保留原結果。加密筆記本圖片不支援此功能。"
+					"Data": "從本機辨識切換到 AI 時，自動辨識會關閉。重新開啟後，思源會把一般筆記本中尚未辨識的圖片傳送給提供者，可能產生費用。所選模型被停用或刪除後，思源不會自行改用其他模型。如果平時使用本機辨識，也沒有另外設定 AI OCR 模型，手動選用 AI 辨識時會沿用智能體模型。"
 				}
 			]
 		},
@@ -1782,7 +1839,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "支援 PNG、JPEG、GIF 和 WebP；BMP、TIFF 轉為 PNG，HEIC/HEIF 轉為 JPEG，保留原圖解析度。原始圖片和轉換後的圖片均不得超過 20 MiB，轉換後的圖片不得超過四千萬像素。網路圖片隱藏辨識入口，加密筆記本圖片隱藏 OCR 選單；AVIF、SVG、ICO 等不支援的格式隱藏 AI OCR 入口。"
+					"Data": "AI 可辨識本機的 PNG、JPEG、GIF 和 WebP 圖片。傳送前，思源會將 BMP、TIFF 轉成 PNG，將 HEIC、HEIF 轉成 JPEG，保留原始解析度。原圖和轉換後的圖片各不能超過 20 MiB，轉換後的圖片還不能超過 4,000 萬像素。網路圖片和 AVIF、SVG、ICO 等不支援的格式沒有 AI 辨識選項。"
 				}
 			]
 		},
@@ -1796,7 +1853,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可透過 "
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1805,7 +1862,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 獨立設定手動與自動 AI OCR 的推理等級。預設沿用模型行為，無表示關閉或盡量減少思考，是否支援取決於提供商和模型。不支援時回傳錯誤並保留原 OCR 結果。"
+					"Data": " 中可以分別設定手動和自動辨識的推理強度。預設由模型決定。選擇「無」會關閉或儘量減少推理。如果提供商或模型不支援所選強度，思源會提示錯誤並保留原結果。"
 				}
 			]
 		},
@@ -1834,7 +1891,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "OCR 的結果保存在 "
+					"Data": "辨識結果儲存在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1843,7 +1900,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 中，可通過下面的方式調整 OCR 結果："
+					"Data": "。可以用以下兩種方式修改。"
 				}
 			]
 		},
@@ -1878,7 +1935,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "退出思源後在文件系統上修改該文件（請注意 JSON 格式的正確性）"
+									"Data": "結束思源後直接編輯該檔案，注意保持 JSON 格式正確"
 								}
 							]
 						}
@@ -1906,16 +1963,12 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "或者在編輯器中的圖片元素菜單中選擇 "
+									"Data": "在編輯器的圖片選單中選擇 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "OCR"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
 								}
 							]
 						}
@@ -1947,7 +2000,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可透過 "
+					"Data": "用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1974,7 +2027,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 一鍵清空該資源的 OCR 文字，同時影響引用同一資源的所有圖片並更新搜尋索引。清空後保留空結果，自動 OCR 會跳過該資源；如需恢復，可從圖片選單手動重新辨識。"
+					"Data": " 清空文字後，所有引用這張圖片的地方都會同步更新。自動辨識會略過這張圖片。若要重新擷取文字，請從圖片選單手動辨識。"
 				}
 			]
 		},
@@ -2264,7 +2317,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 後，本機圖片上方會顯示檔名，隱藏資源路徑和隨機碼，保留副檔名。按一下檔名開啟重新命名對話框，確認後會更新所有引用此資源檔案的連結，取消則保留原名稱。唯讀檢視和加密筆記本不支援透過圖片檔名重新命名。"
+					"Data": " 後，本機圖片上方會顯示檔名和副檔名，省略路徑和隨機碼。點選檔案名即可改名，所有引用這張圖片的連結都會更新。唯讀檢視和加密筆記本不支援這樣改名。"
 				}
 			]
 		},
@@ -2337,7 +2390,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 後，圖片描述會顯示在標題下方。即使關閉此選項，滑鼠懸停圖片時也會同時顯示標題和提示文字。描述仍使用圖片原有的提示文字，插入資源時可以搜尋。"
+					"Data": " 後，圖片的提示文字會顯示在標題下方。關閉後，仍可將滑鼠移到圖片上查看，插入現有資源時也能用這段文字搜尋。"
 				}
 			]
 		},
@@ -2351,7 +2404,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "滑鼠懸停圖片可查看檔名、格式、已載入圖片的原始尺寸、標題和提示文字，無標題的圖片也會顯示這些資訊。本機工作空間圖片還會顯示可取得的檔案大小。網路圖片和加密筆記本圖片不顯示檔案大小。"
+					"Data": "將滑鼠移到圖片上還能看到檔名、格式和原始尺寸。只有一般筆記本中的本機圖片會顯示可讀取的檔案大小。"
 				}
 			]
 		},

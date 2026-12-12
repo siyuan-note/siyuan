@@ -63,7 +63,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Ignoring global search and ignoring reference search need to be configured separately:"
+					"Data": "Open or create the file for the search results you want to filter."
 				}
 			]
 		},
@@ -98,16 +98,12 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Ignore global search: manually create or edit the "
+									"Data": "For global search, use "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "workspace/data/.siyuan/searchignore"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ text file on the file system"
 								}
 							]
 						}
@@ -135,16 +131,12 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Ignore reference search: manually create or edit the "
+									"Data": "For reference search, use "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "workspace/data/.siyuan/refsearchignore"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ text file on the file system"
 								}
 							]
 						}

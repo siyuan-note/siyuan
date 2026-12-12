@@ -48,7 +48,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "需要將不同用途的資料、歷史和設定分開時，使用不同工作空間；若只是在同一批資料中分類，可先使用筆記本和文檔。切換工作空間不會將原空間的內容搬到目標空間。"
+					"Data": "只想給筆記分類，用筆記本和文件就夠了。如果希望工作筆記和個人筆記各有一套設定和歷史，可以建兩個工作空間。"
 				}
 			]
 		},
@@ -83,7 +83,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "不同工作空間通過文件系統文件夾相互隔離"
+									"Data": "每個工作空間都有獨立的資料夾，切換時不會搬動筆記"
 								}
 							]
 						}
@@ -111,7 +111,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "一個工作空間只能被一個Kernel程序伺服"
+									"Data": "同一個工作空間同一時間只能由一個核心使用"
 								}
 							]
 						}
@@ -263,7 +263,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面端的工作空間名稱與資料夾名稱相同，需要退出思源後在檔案管理員中修改。只需重新命名整個工作空間資料夾，無需清空其中的內容或遷移資料。"
+					"Data": "桌面版用資料夾名稱作為工作空間名稱。要改名，請先找到對應的資料夾，結束思源後再修改。"
 				}
 			]
 		},
@@ -508,7 +508,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面端結束應用程式時，如果視窗長時間未回應，系統會詢問繼續等待或確認結束。確認結束可能遺失尚未傳送到核心的編輯；本機核心正常結束成功後才關閉視窗，失敗時保留視窗，可重試。關閉遠端連線不會停止遠端核心。仍有回應的視窗依正常流程儲存、確認和同步。"
+					"Data": "桌面版結束時，如果視窗長時間沒有回應，可以繼續等待或確認結束。確認結束可能遺失尚未傳送到核心的修改。只有本機核心正常結束，視窗才會關閉。如果結束失敗，可以重試。斷開遠端連線不會停止遠端核心。"
 				}
 			]
 		},
@@ -537,7 +537,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果你的多個工作空間需要經常啟動，可以考慮為每個工作空間建立不同的啟動入口並指定啟動參數 "
+					"Data": "常切換工作空間時，可以為每個工作空間建立捷徑，分別加上 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -555,16 +555,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​（請使用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "&quot;"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ 將路徑包起來）。比如 Windows 系統上可以復制多個快捷方式，並在每個快捷方式 - 屬性 - 目標後跟隨工作空間路徑參數，例如 "
+					"Data": "。在 Windows 上，開啟捷徑的內容，在「目標」末尾加一個空格，再填入參數，例如 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -573,7 +564,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​。除此以外，還可以通過 "
+					"Data": "。還可以用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -582,7 +573,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 來指定Kernel偵聽的埠"
+					"Data": " 指定核心連接埠。"
 				}
 			]
 		},
@@ -611,7 +602,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "文件系統上工作空間下的結構："
+					"Data": "工作空間裡主要有以下檔案和資料夾。"
 				}
 			]
 		},
@@ -719,24 +710,20 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "data"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 用於保存資料，具體結構請參考"
+									"Data": " 儲存筆記和附件，詳見"
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20211226115356-i1v42hf",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "這裡"
+									"TextMarkTextContent": "資料目錄結構"
 								}
 							]
 						}
@@ -902,7 +889,34 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "第三方主題儲存在 data/themes/，圖示套件儲存在 data/icons/，參與資料同步和快照。各裝置的外觀選擇仍儲存在本機 conf/conf.json 中；內建外觀資源不參與同步。升級遷移將原目錄移入資料目錄，遷移後移除來源副本。"
+					"Data": "第三方主題和圖示套件分別儲存在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data/themes/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data/icons/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，會納入同步和快照。每台裝置選用的外觀只記錄在本機的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "conf/conf.json"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中。內建主題和圖示不參與同步。"
 				}
 			]
 		},
@@ -916,7 +930,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "未完成交易的復原記錄與後來修改、移動或刪除的檔案衝突時，啟動會自動保留目前檔案並重建相關索引，不會重新建立已刪除的文件。原始復原記錄保留在 "
+					"Data": "如果上次操作意外中斷，而你後來又改動、移動或刪除了檔案，思源啟動時會保留檔案的最新狀態，已刪除的文件也不會重新出現。恢復記錄儲存在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -925,7 +939,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中供排查，無須手動清理或確認。檔案存取錯誤、不支援的格式及驗證失敗仍會回報錯誤並保留原始資料。"
+					"Data": "，無需手動清理。遇到檔案無法存取、格式不受支援或認證失敗時，思源會提示錯誤並保留原始資料。"
 				}
 			]
 		}

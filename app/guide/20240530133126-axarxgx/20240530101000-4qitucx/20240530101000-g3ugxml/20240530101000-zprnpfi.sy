@@ -113,7 +113,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "ブロックメニュー"
+									"TextMarkTextContent": "ブロックアイコンメニュー"
 								},
 								{
 									"Type": "NodeText",
@@ -131,7 +131,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "ブロックのハイパーリンクをコピー"
+									"TextMarkTextContent": "ハイパーリンクとしてコピー"
 								},
 								{
 									"Type": "NodeText",
@@ -193,7 +193,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Windows と macOS では、起動後にシステムに対して自動的に "
+									"Data": "Windows と macOS では、SiYuan の起動時に "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -202,7 +202,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ プロトコルの登録を行います"
+									"Data": " プロトコルの登録をシステムに要求します"
 								}
 							]
 						}
@@ -318,7 +318,29 @@
 																{
 																	"Type": "NodeTextMark",
 																	"TextMarkType": "code",
+																	"TextMarkTextContent": "[Desktop Entry]"
+																},
+																{
+																	"Type": "NodeText",
+																	"Data": " に "
+																},
+																{
+																	"Type": "NodeTextMark",
+																	"TextMarkType": "code",
 																	"TextMarkTextContent": "MimeType=x-scheme-handler/siyuan;"
+																},
+																{
+																	"Type": "NodeText",
+																	"Data": " を追加します。MimeType 行がすでにある場合は、末尾に "
+																},
+																{
+																	"Type": "NodeTextMark",
+																	"TextMarkType": "code",
+																	"TextMarkTextContent": "x-scheme-handler/siyuan;"
+																},
+																{
+																	"Type": "NodeText",
+																	"Data": " を追加します"
 																}
 															]
 														}

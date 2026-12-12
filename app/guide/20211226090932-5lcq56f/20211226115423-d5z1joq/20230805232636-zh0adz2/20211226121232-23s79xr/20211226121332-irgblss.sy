@@ -19,7 +19,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源提供了雲端圖庫服務，主要用於將文檔帶資源文件複製到微信公眾號、知乎和語雀等平台，這些平台的編輯器在貼上時會自動拉取資源文件到它們的平台上。"
+					"Data": "想把帶圖片的筆記發布到微信公眾號、知乎或語雀，可以先把資源檔案上傳到圖床。貼上文件時，平臺的編輯器會從圖床獲取這些檔案。"
 				}
 			]
 		},
@@ -33,7 +33,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "上傳前請確認資源適合向外分發：圖庫用於讓目標平台取得檔案，不是加密備份。刪除雲端檔案也不會立即撤回已分發的副本或 CDN 快取。"
+					"Data": "只上傳可以對外分享的檔案。圖床不提供加密備份，刪除圖床上的檔案也無法撤回其他平臺已儲存的副本。"
 				}
 			]
 		},
@@ -84,7 +84,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "請勿直接在其他平台使用雲端圖庫提供的外連位址，這個位址不穩定，可能會因為換域名而影響可用性"
+									"Data": "圖床域名可能變更，請勿把圖床地址直接用作長期外鏈"
 								}
 							]
 						}
@@ -112,7 +112,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "請勿上傳違法違規或敏感資料文件，上傳的資料文件會通過第三方提供的服務進行審核（色情、暴恐、敏感人物等）。如果發現使用者上傳違規資料文件，使用者賬號會被永久封禁，並承擔相應的法律責任"
+									"Data": "請勿上傳違法違規或敏感檔案。上傳的檔案會由第三方服務稽核。違規上傳會導致帳號被永久封禁，上傳者還需承擔相應的法律責任"
 								}
 							]
 						}
@@ -170,7 +170,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "文檔右上角 "
+									"Data": "在文件右上角的 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -179,16 +179,12 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 更多菜單中選擇 "
+									"Data": " 選單中選擇 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "上傳資料檔到雲端"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
+									"TextMarkTextContent": "上傳資料檔到圖床"
 								}
 							]
 						}
@@ -215,18 +211,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "模式切換"
-								},
-								{
 									"Type": "NodeText",
-									"Data": " 中選擇 "
+									"Data": "在同一個選單中選擇 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "導出預覽"
+									"TextMarkTextContent": "切換為匯出預覽模式"
 								}
 							]
 						}
@@ -254,7 +245,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "點擊 "
+									"Data": "選擇 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -278,36 +269,10 @@
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "複製到語雀"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20211226121407-z8sg3s7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NC4=",
-						"Num": 4
-					},
-					"Properties": {
-						"id": "20211226121407-z8sg3s7",
-						"updated": "20230630142403"
-					},
-					"Children": [
-						{
-							"ID": "20211226121407-z2zq7g9",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226121407-z2zq7g9",
-								"updated": "20230630142403"
-							},
-							"Children": [
+								},
 								{
 									"Type": "NodeText",
-									"Data": "到目標平台編輯器上貼上"
+									"Data": "，再貼上到對應平臺的編輯器裡"
 								}
 							]
 						}
@@ -325,7 +290,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果需要刪除雲端圖庫中的資源文件，請到 "
+					"Data": "可以在"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -335,7 +300,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 操作。刪除後該文件佔用的雲端存儲空間會立即釋放，但是 CDN 快取清理可能無法及時生效，這會導致該文件 URL 依然可以訪問，直到 CDN 快取 30 天以後自動過期。"
+					"Data": "刪除檔案。空間會立即釋放，但原連結可能仍能存取，直到 CDN 快取在 30 天後過期。"
 				}
 			]
 		}

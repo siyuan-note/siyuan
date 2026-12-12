@@ -19,7 +19,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Block selection mode lets you select and operate content blocks with the keyboard without returning to text editing after every action. A light outline indicates the current block; only marked blocks are included in a multi-block selection."
+					"Data": "In block selection mode, the keyboard lets you select, move or delete whole blocks in succession. A faint outline shows the current block. Mark the blocks you want to act on together."
 				}
 			]
 		},
@@ -48,7 +48,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Place the caret in a content block and press "
+					"Data": "Press "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -57,7 +57,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to enter block selection mode. After selecting text across blocks, press "
+					"Data": " with the cursor in a block to enter block selection mode. If your selection spans several blocks, press "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -66,7 +66,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to convert the range to a block selection; this also works in read-only mode. Press "
+					"Data": " to select them all, even in read-only mode. Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -75,7 +75,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " or "
+					"Data": " and "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -84,7 +84,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to make the previous or next block current. Press "
+					"Data": " to change the current block. Press "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -93,7 +93,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " again to exit and clear all marks. Clicking the document title also exits block selection and clears any marked body blocks."
+					"Data": " again or click the document title to exit and clear the marks."
 				}
 			]
 		},

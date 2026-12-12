@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源內建 MCP 服務端，外部 MCP 用戶端可以透過它探索並呼叫思源提供的工具，以搜尋、讀取和操作目前工作空間。該服務與 AI 智能體中設定的外部 MCP 服務方向相反：前者由外部用戶端連線思源，後者由思源智能體連線外部服務。"
+					"Data": "要在其他應用程式中搜尋、閱讀或修改思源筆記，可以讓應用程式作為 MCP 用戶端連線至思源內建的 MCP 服務。要讓思源智能體呼叫其他應用程式的工具，請在智能體中新增外部 MCP 服務。"
 				}
 			]
 		},
@@ -48,7 +48,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "閃卡工具可以列出和查看複習集、查詢閃卡、查看統計，以及新增、管理和軟刪除閃卡。新增時選擇已有複習集，問題和答案會作為純文字區塊儲存在 AI Flashcards 筆記本。每張卡分別傳回結果，同一複習集內由工具新增的完全相同問答只產生一張正向卡。重試時請重複使用相同的操作 ID 和參數。修改卡片內容請編輯來源區塊，軟刪除不會刪除來源區塊或複習記錄。"
+					"Data": "例如，你可以讓用戶端尋找閃卡、查看複習集和統計，或在現有的複習集中新增閃卡。問答會以純文字區塊儲存在 AI Flashcards 筆記本中，修改時請編輯來源區塊。工具會逐張傳回結果，在同一複習集中重複新增完全相同的問答只會產生一張正向卡。重試時請沿用原操作 ID 和參數。刪除卡片會保留來源區塊和複習記錄。"
 				}
 			]
 		},
@@ -77,7 +77,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "MCP 端點只允許通過鑑權的管理員存取。API token 代表工作空間的管理員權限，連線的用戶端可以讀取資料，也可能修改或刪除資料、存取工作空間檔案、執行 SQL 或觸發同步等操作，因此只應連線可信任的用戶端。"
+					"Data": "只有通過管理員身分驗證的用戶端才能連線。API token 會授予用戶端工作空間的管理員權限。它可以讀寫和刪除資料、存取工作空間檔案、執行 SQL 或觸發同步。請只連線至可信的用戶端。"
 				}
 			]
 		},
@@ -105,7 +105,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "依用戶端支援的方式選擇 API token 或 OAuth，下文分別說明。兩種方式都提供管理能力，請先閱讀權限範圍，不要將憑證交給不可信任的用戶端。"
+					"Data": "依用戶端支援的方式，選擇 API token 或 OAuth。兩種方式都能呼叫管理工具。"
 				}
 			]
 		},
@@ -134,16 +134,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "請先確保思源正在執行，並且 MCP 用戶端能夠存取思源的網路位址。服務使用 Streamable HTTP 傳輸，端點固定為 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "/mcp"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，本機預設位址通常為 "
+					"Data": "讓思源保持執行，在用戶端選擇 Streamable HTTP。連線至本機時，預設位址為 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -152,7 +143,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。遠端連線時請將主機和連接埠替換為實際可存取的思源位址。"
+					"Data": "。遠端連線時，換成用戶端能存取的主機和連接埠，保留末尾的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/mcp"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -259,7 +259,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "以上是通用設定範例，不同 MCP 用戶端使用的設定檔位置和欄位名稱可能不同，請以用戶端文件為準。核心設定是 Streamable HTTP 位址和鑑權請求標頭。"
+					"Data": "不同用戶端的欄位名稱和設定檔位置可能不同。請參閱用戶端說明，填寫 Streamable HTTP 位址和驗證請求標頭。"
 				}
 			]
 		},
@@ -273,7 +273,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "連線後先確認用戶端能列出思源工具，再請求讀取一篇已知筆記並核對內容與工作空間。不要用刪除或批次寫入作為首次連線測試。"
+					"Data": "首次連線時，先查看工具清單，再請用戶端讀取一篇熟悉的筆記，確認連到正確的工作空間。請避免用刪除或批次寫入來測試。"
 				}
 			]
 		},
@@ -302,7 +302,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "連線成功後，用戶端會動態探索目前可用工具。內建工具涵蓋搜尋、文件、內容區塊、筆記本、資料庫、資源檔案、歷史、匯入匯出和同步等能力。工具集合可能隨思源版本和執行環境變化，應以用戶端實際探索的結果為準。file 工具要求傳入工作空間相對路徑，例如 temp/siyuan.log。絕對路徑、含磁碟機代號的路徑以及超出工作空間的父層路徑均會被拒絕；重新命名和複製的來源路徑、目標路徑也遵循此規則。"
+					"Data": "在用戶端查看可用的工具。它們可以搜尋筆記，處理文件、區塊、筆記本、資料庫和資源檔案，查看歷史記錄，匯入、匯出或同步資料。可用的工具取決於思源版本和執行環境。使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "file"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 時，請以工作空間為基準填寫相對路徑，例如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "temp/siyuan.log"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。不能使用絕對路徑、帶磁碟機代號的路徑或指向工作空間外的路徑。複製和重新命名時，來源路徑和目標路徑都要遵守這項限制。"
 				}
 			]
 		},
@@ -359,7 +377,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "授權允許使用目前工作空間對外開放的全部 MCP 工具，包括讀取、寫入、刪除和管理能力。OAuth 權杖僅能用於 /mcp。唯讀模式和加密筆記本鎖定仍然生效，授權不會解鎖筆記本。原有 API Token 連線方式仍可使用。"
+					"Data": "授權後，用戶端可以使用目前工作空間開放的全部 MCP 工具，包括寫入、刪除和管理工具。OAuth 權杖只對 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/mcp"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 有效。唯讀模式和加密筆記本的鎖定狀態仍然有效，原有的 API token 連線可以繼續使用。"
 				}
 			]
 		},
@@ -373,7 +400,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
+					"Data": "OAuth 預設關閉。先設定鎖定畫面密碼或 OIDC 登入，再開啟 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -387,7 +414,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "AI"
+					"TextMarkTextContent": "人工智能"
 				},
 				{
 					"Type": "NodeText",
@@ -396,11 +423,11 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "MCP"
+					"TextMarkTextContent": "MCP 伺服器 OAuth"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中設定 MCP 伺服器 OAuth。預設停用，需要設定鎖定畫面密碼或 OIDC 登入。填寫公開的 HTTPS 網址，例如 https://note.example.com，不包含路徑。"
+					"Data": "。填寫對外提供服務的 HTTPS 位址，例如 https://note.example.com，位址中請勿包含路徑。"
 				}
 			]
 		},
@@ -428,7 +455,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用用戶端名稱和 MCP 用戶端（例如 ChatGPT）顯示的完整回呼網址註冊用戶端。立即儲存用戶端 ID 和密鑰，密鑰僅顯示一次。在用戶端的 OAuth 連線設定中填寫兩者，連線至 MCP 網址，登入思源並確認授權。不支援動態用戶端註冊。"
+					"Data": "註冊時填寫用戶端名稱，並完整複製 MCP 用戶端顯示的回呼網址。請立即儲存用戶端 ID 和密鑰，密鑰只顯示一次。在用戶端的 OAuth 設定中填入這兩項，連上 MCP 網址，登入思源並授權。思源不支援動態註冊用戶端。"
 				}
 			]
 		},
@@ -442,7 +469,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "存取權杖有效期為一小時。申請 offline_access 的用戶端會取得輪換的更新權杖，其有效期最長為授權後的三十天。移除用戶端會撤銷其權杖；撤銷全部授權會保留用戶端註冊。停用 OAuth、修改公開網址或修改管理員認證設定都會撤銷既有授權。設定與憑證摘要儲存在本機 conf/mcp-oauth.json，請妥善保管此檔案，不要在工作空間之間共用。"
+					"Data": "存取權杖一小時後到期。申請 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "offline_access"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 的用戶端還會取得每次使用後更換的更新權杖，最長可用到授權後 30 天。移除用戶端會撤銷其權杖。撤銷全部授權仍會保留用戶端註冊。停用 OAuth、變更公開網址或管理員驗證設定都會撤銷既有授權。請妥善保管本機的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "conf/mcp-oauth.json"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，不要在工作空間之間共用。"
 				}
 			]
 		},
@@ -456,7 +501,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "若要直接透過 HTTP 介面操作思源，請參閱 "
+					"Data": "要直接傳送 HTTP 請求，請參閱《"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -467,7 +512,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "；若要為思源 AI 智能體設定外部 MCP 服務，請參閱 "
+					"Data": "》。要讓思源連線外部 MCP 服務，請參閱《"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -478,7 +523,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": "》。"
 				}
 			]
 		}

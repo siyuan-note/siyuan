@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "想直接更換外觀，先安裝並選擇主題包；只調整少量樣式時，再使用 CSS 片段。JS 片段會改變應用行為，其停用與復原方式見下文。"
+					"Data": "想換個配色或整體風格，可以安裝主題包。只想改幾處樣式，可以用 CSS 片段。JS 片段還能改變思源的行為。"
 				}
 			]
 		},
@@ -207,7 +207,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中在線瀏覽社區開發者貢獻的主題"
+									"Data": " 中瀏覽社群分享的主題"
 								}
 							]
 						}
@@ -235,7 +235,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "選擇所需主題線上安裝或者更新"
+									"Data": "選擇要安裝或更新的主題"
 								}
 							]
 						}
@@ -332,7 +332,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "從某處獲取主題並解壓"
+									"Data": "解壓縮下載的主題套件"
 								}
 							]
 						}
@@ -388,7 +388,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "打開主題文件夾"
+									"TextMarkTextContent": "打開主題資料夾"
 								}
 							]
 						}
@@ -416,7 +416,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "將主題拷貝到該文件夾中"
+									"Data": "把解壓縮後的主題資料夾複製到這裡"
 								}
 							]
 						}
@@ -504,7 +504,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "線上瀏覽插件、主題、圖示、範本和小工具時，點擊搜尋框左側的篩選圖示，在選單中分別或同時勾選 "
+					"Data": "瀏覽線上清單時，點搜尋框左側的篩選圖示，在選單中分別或同時勾選 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -522,7 +522,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。兩項預設不勾選，選擇會按套件類型儲存，僅影響線上清單，不影響已下載和更新清單。"
+					"Data": "。這兩項預設不勾選。篩選條件按套件類型儲存，不影響已下載和更新清單。"
 				}
 			]
 		},
@@ -623,7 +623,12 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "：用於覆寫主題樣式，如修改顏色變數、調整佈局間距等。編寫時參照主題和 theme.css 中的 CSS 變數"
+									"Data": " 可以調整顏色、間距等樣式。可用的變數見主題的 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "theme.css"
 								}
 							]
 						}
@@ -656,7 +661,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "：用於擴充或修改應用行為，程式碼會在應用啟動時執行。例如自訂快捷操作、修改介面元素、新增功能等"
+									"Data": " 會在思源啟動時執行，可以新增快捷操作或修改介面"
 								}
 							]
 						}
@@ -674,11 +679,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "停用 CSS 片段會移除其樣式。JS 片段已執行的操作不會因關閉開關而自動復原；需要清除執行效果時，請停用後重新載入介面。"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 片段已經寫入的資料需要另行復原。"
+					"Data": "停用 CSS 片段後，樣式會立即移除。若要停止已執行的 JS 片段，請先停用它，再重新整理介面。片段已寫入的資料需要另行還原。"
 				}
 			]
 		},
@@ -798,7 +799,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "填入標題"
+									"Data": "新增一個片段，為它命名"
 								}
 							]
 						}
@@ -828,7 +829,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "根據主題和 theme.css 中的變量參照如下寫法進行編碼後填入代碼片段中"
+									"Data": "輸入 CSS 程式碼。下面的範例把 daylight 主題的主色改為紅色，把 midnight 主題的主色改為藍色"
 								}
 							]
 						},
@@ -885,7 +886,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "開啟該代碼片段"
+									"Data": "啟用該片段"
 								}
 							]
 						}
@@ -915,7 +916,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "點擊確定按鈕"
+									"Data": "確認儲存"
 								}
 							]
 						}
@@ -948,7 +949,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "行動端關閉已修改的程式碼片段時會詢問是否儲存。點擊確定儲存變更，點擊取消放棄變更並關閉編輯器。在詢問對話框中返回、下拉或點擊遮罩，只會收起詢問並保留草稿，方便繼續編輯；儲存失敗時也會保留草稿供重試。"
+					"Data": "在行動版關閉編輯器時，如果片段有變更，思源會詢問是否儲存。選「取消」會捨棄變更並關閉編輯器。若要繼續編輯，可以按返回鍵、下拉或點一下對話方塊外的區域。儲存失敗時，草稿也會保留。"
 				}
 			]
 		},
@@ -1205,7 +1206,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "為你的主題取一個好聽的名字，如 "
+									"Data": "給主題命名，例如 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1266,7 +1267,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "打開主題文件夾"
+									"TextMarkTextContent": "打開主題資料夾"
 								}
 							]
 						}
@@ -1296,7 +1297,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在打開的文件夾中新建文件夾 "
+									"Data": "新增資料夾 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1305,16 +1306,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​，在 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "alice"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 中新建 "
+									"Data": "，在其中建立 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1323,7 +1315,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 和 "
+									"Data": " 和 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1332,7 +1324,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 文件，具體示例請參考 GitHub repo: siyuan-note/theme-sample"
+									"Data": "。範例見 siyuan-note/theme-sample"
 								}
 							]
 						}
@@ -1360,7 +1352,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "打開 "
+									"Data": "在 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1369,7 +1361,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 文件，開啟你的編碼旅程"
+									"Data": " 中編寫主題樣式"
 								}
 							]
 						}
@@ -1544,7 +1536,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "使用開發者工具定位並調整樣式：開啟開發者工具，啟用元素選取器並點擊需要修改的介面元素，在 "
+									"Data": "用開發者工具的元素選擇器選取介面元素，在 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1553,7 +1545,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 面板中查看對應的 "
+									"Data": " 面板檢視對應的 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1562,7 +1554,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "，然後在 "
+									"Data": "，再到 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1571,7 +1563,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 面板中調整樣式"
+									"Data": " 面板試調樣式"
 								}
 							]
 						}

@@ -48,7 +48,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "This operation changes document content. Use it when the spacing rules below suit your text; skip it when you need to preserve compact layouts or special spacing."
+					"Data": "This changes the document text. Check the result if you have spaced text by hand."
 				}
 			]
 		},
@@ -77,16 +77,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Select "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Optimized Typesetting"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ in the "
+					"Data": "In the "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -95,7 +86,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ menu in the upper right corner of the editor. After processing, a space will be automatically inserted before and after the following elements in the document:"
+					"Data": " menu at the top right of the editor, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Optimized Typesetting"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". SiYuan adds a space before and after the following elements."
 				}
 			]
 		},
@@ -422,7 +422,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Before the actual execution of optimized typesetting, SiYuan will automatically back up the original document once, so that if the optimization result is not satisfied, it can be rolled back through "
+					"Data": "SiYuan backs up the document before adjusting the spacing. To restore the original, open "
 				},
 				{
 					"Type": "NodeTextMark",

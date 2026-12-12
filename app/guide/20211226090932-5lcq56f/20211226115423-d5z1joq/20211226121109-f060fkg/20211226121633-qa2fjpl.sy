@@ -122,7 +122,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中在線瀏覽社區開發者貢獻的圖示"
+									"Data": " 中瀏覽社群分享的圖示套件"
 								}
 							]
 						}
@@ -150,7 +150,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "選擇所需圖示在線安裝或者更新"
+									"Data": "選擇要安裝或更新的圖示套件"
 								}
 							]
 						}
@@ -249,7 +249,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "獲取圖示並解壓"
+									"Data": "解壓縮下載的圖示套件"
 								}
 							]
 						}
@@ -307,7 +307,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "打開圖示文件夾"
+									"TextMarkTextContent": "打開圖示資料夾"
 								}
 							]
 						}
@@ -337,7 +337,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "將圖示拷貝到該文件夾中"
+									"Data": "把解壓縮後的圖示套件資料夾複製到這裡"
 								}
 							]
 						}
@@ -467,7 +467,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "為你的圖示取一個好聽的名字，如 "
+									"Data": "為圖示套件命名，例如 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -530,7 +530,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "打開圖示文件夾"
+									"TextMarkTextContent": "打開圖示資料夾"
 								}
 							]
 						}

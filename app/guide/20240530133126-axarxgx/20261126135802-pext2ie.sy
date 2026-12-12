@@ -64,7 +64,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "コネクタは WorkBuddy のコネクタマーケットで公開されています。「SiYuan」を検索して「SiYuan Official Connector」を追加し、SiYuan インスタンスのアドレスと API トークンを入力してください。"
+					"Data": "WorkBuddy のコネクタマーケットで「SiYuan」を検索し、「SiYuan Official Connector」を追加します。SiYuan の接続先アドレスと API トークンを入力してください。"
 				}
 			]
 		},
@@ -163,7 +163,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "プラグインは豆包のデスクトップアプリで公開されています。プラグインマーケットで「思源笔记」を検索して追加してください。"
+					"Data": "豆包のデスクトップ版のプラグインマーケットで「思源笔记」を検索して追加します。"
 				}
 			]
 		},
@@ -212,7 +212,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "プラグインは OpenAI のマーケットプレイスでは未公開です。ChatGPT デスクトップアプリの Codex で利用するには、GitHub からローカルインストール用のパッケージをダウンロードし、リポジトリの手順に従って手動でインストールしてください。"
+					"Data": "ChatGPT デスクトップアプリの Codex で SiYuan を使うには、下の GitHub リポジトリからローカルインストール用のパッケージをダウンロードし、記載の手順に従ってください。"
 				}
 			]
 		},

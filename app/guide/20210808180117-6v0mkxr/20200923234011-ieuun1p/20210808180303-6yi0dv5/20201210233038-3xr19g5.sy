@@ -20,7 +20,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose a conversion for your organizing task"
+					"Data": "Merge or split documents"
 				}
 			]
 		},
@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Convert a document, heading or list item to merge a note into a longer document or make a section into a separate document. The drag workflows below are for desktop. The drop position affects heading levels, so check the destination first."
+					"Data": "On desktop, you can drag a document into another one or turn part of a note into a separate document."
 				}
 			]
 		},
@@ -128,7 +128,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "So we can convert between the document block and the heading block. In addition, because the content block is referenced based on id, the conversion process will not break the existing reference relationship."
+					"Data": "Existing references still work after conversion."
 				}
 			]
 		},
@@ -161,7 +161,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the document panel, select the document you want to convert to a heading block, then hold down the Alt key and drag it to the position in the editor tab where you want to insert it. There are two situations here:"
+					"Data": "Hold "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and drag a document from the document panel into another document. Where you drop it determines its heading level."
 				}
 			]
 		},
@@ -207,7 +216,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Place the document block on the existing heading block, and the document block will be inserted below as the level node of the heading block"
+									"Data": "Drop on a heading to insert a heading of the same level just below it"
 								}
 							]
 						}
@@ -239,7 +248,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Place the document block on a non-heading block, and the document block will be inserted as a child node of the heading block to which the block belongs"
+									"Data": "Drop on the text under a heading to create a subheading one level below it"
 								}
 							]
 						}
@@ -329,7 +338,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Logically, the document block is a first-level heading, and the relative level will be changed according to the insertion position"
+									"Data": "SiYuan treats the original document title as level 1 when adjusting levels"
 								}
 							]
 						}
@@ -535,7 +544,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "If there are subheadings under the original heading block, the largest level among these subheadings will be used as the second-level heading in the new document. The remaining subheadings will be adjusted according to the relative levels. For example, the original heading block contains three, four, and five level subheadings, these subheadings will be converted into second, third, and fourth level headings after conversion to document blocks"
+									"Data": "The outermost subheadings become level 2. Other levels shift with them, so levels 3, 4 and 5 would become 2, 3 and 4"
 								}
 							]
 						}
@@ -631,7 +640,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "The new document preserves the complete list item and its nested content, including the unordered, ordered, or task list type, bullet or number, task completion state, list item attributes, and folded state"
+									"Data": "The document keeps the item and its children, including list type, markers, numbering, task status, attributes and folds"
 								}
 							]
 						}
@@ -659,7 +668,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "The original list item ID becomes the new document ID, so existing references point to the new document; the list item in the document and its enclosing list receive new IDs, while existing blocks inside the item keep their IDs"
+									"Data": "References to the list item now open the new document. References to paragraphs and other blocks inside it still work"
 								}
 							]
 						}

@@ -96,7 +96,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "インポート時に "
+					"Data": "たとえば "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -105,7 +105,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ のような画像構文 (ローカルの相対パス) が検出されると、SiYuan は "
+					"Data": " の場合、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -114,7 +114,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ を"
+					"Data": " は"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -125,7 +125,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "に変換します。ただし、パスが "
+					"Data": "として取り込まれます。"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -134,7 +134,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ の場合は変換されません。"
+					"Data": " はフォルダ名が "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -143,7 +143,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ で始まるパスは隠しファイルと判断され、SiYuan では処理されないためです。"
+					"Data": " で始まる隠しフォルダ内にあるため、取り込まれません。"
 				}
 			]
 		},
@@ -158,7 +158,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "上付き文字 ("
+					"Data": "上付き文字 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -167,7 +167,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​)、下付き文字 ("
+					"Data": "、下付き文字 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -176,7 +176,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​)、タグ ("
+					"Data": "、タグ "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -185,7 +185,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​)、数式 ("
+					"Data": "、インライン数式 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -194,7 +194,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​) の拡張構文を認識する場合は、"
+					"Data": " を取り込むには、インポート前に "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -212,7 +212,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " の関連する Markdown 構文の項目を有効にしてください。"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Markdown インライン構文"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で該当する項目を有効にします。"
 				}
 			]
 		},
@@ -242,7 +251,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "実行前に現在のデータをバックアップし、元のアーカイブを保管してください。Data のインポートは現在のワークスペースに書き込み、上書きを選ぶと同じパスの既存ファイルを置き換えます。Data のエクスポート対象は data フォルダであり、設定や履歴リポジトリを含むワークスペース全体のコピーではありません。"
+					"Data": "現在のワークスペースをバックアップし、元の圧縮ファイルも残してください。Data に含まれるのは data フォルダだけです。設定、ファイル履歴、データリポジトリは含まれません。インポート先は現在のワークスペースです。"
 				}
 			]
 		},
@@ -308,7 +317,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "同じ設定画面の "
+					"Data": "同じ画面の "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -317,7 +326,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で、現在のワークスペースの "
+					"Data": " で "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -326,7 +335,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " フォルダー全体を ZIP にまとめられます。すでに Data アーカイブがある場合は、確定前に次の範囲を確認してください："
+					"Data": " フォルダ全体を圧縮できます。インポート前に、置き換わるファイルを確認してください。"
 				}
 			]
 		},
@@ -364,7 +373,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "重複するファイルは上書きされる"
+									"Data": "上書きを選ぶと、同じパスのファイルは圧縮ファイル内のものに置き換わります"
 								}
 							]
 						}
@@ -394,7 +403,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "存在しないファイルは追加される"
+									"Data": "圧縮ファイルにだけあるファイルはワークスペースに追加されます"
 								}
 							]
 						}
@@ -424,7 +433,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "アーカイブには含まれず、取り込み先のワークスペースだけにあるファイルは保持される"
+									"Data": "ワークスペースにだけあるファイルはそのまま残ります"
 								}
 							]
 						}
@@ -611,7 +620,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "編集内容のコピー"
+					"Data": "文書の一部をコピーする"
 				}
 			]
 		},
@@ -625,7 +634,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "本文を選んで Ctrl+C（macOS は Cmd+C）を押します。プレーンテキストのエディターに貼り付けると、通常は Markdown になります。書式付きテキストに対応するアプリでは書式も貼り付けられます。"
+					"Data": "本文をコピーしてプレーンテキストのエディターに貼り付けると、通常は Markdown になります。リッチテキスト対応のアプリでは書式も貼り付けられます。"
 				}
 			]
 		},
@@ -654,20 +663,11 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "編集モードの切り替え"
+					"TextMarkTextContent": "プレビューモードに切り替える"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "プレビュー"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を開き、プレビュー内で必要な範囲を選んでコピーします。"
+					"Data": " を選び、プレビューから必要な部分をコピーします。"
 				}
 			]
 		},
@@ -698,7 +698,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ドキュメントツリーでドキュメントを右クリックして "
+					"Data": "文書ツリーで文書を右クリックして "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -707,7 +707,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ を選択するか、ファイル名の右にある "
+					"Data": " を選ぶか、エディター右上の "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -716,7 +716,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ メニューの "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -725,7 +725,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ から出力フォーマットを選びます:"
+					"Data": " を開き、形式を選びます。"
 				}
 			]
 		},
@@ -1068,7 +1068,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": ""
+					"Data": "その他のレイアウト設定は "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1086,7 +1086,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " には、エクスポート処理を行うためのオプションがいくつか用意されています。詳細は画面上の案内をご覧ください。"
+					"Data": " にあります。出力したファイルを開き、本文、画像、リンクを確認してください。"
 				}
 			]
 		},

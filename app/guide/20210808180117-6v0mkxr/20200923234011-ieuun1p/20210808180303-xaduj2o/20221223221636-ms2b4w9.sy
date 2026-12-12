@@ -168,7 +168,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In an editable document in an ordinary notebook, create a heading with a question, such as “What is the capital of China?”, and a paragraph below it containing “Beijing”. The default card rules use the heading as the question and the content below it as the answer. If you changed those rules, check the card rules below first."
+					"Data": "Open an editable document in a regular notebook. Add the heading “What is the capital of China?” and type “Beijing” in the paragraph below. By default, the heading becomes the question and the text below it becomes the answer."
 				}
 			]
 		},
@@ -293,7 +293,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Before making flashcards, let's first go over some basic rules:"
+					"Data": "By default, the block you choose determines what appears as the question and answer."
 				}
 			]
 		},
@@ -361,7 +361,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "If a super block is set as a flashcard, the first child block is treated as the question, and the remaining child blocks as answers"
+									"Data": "In a super block, the first child is the question and the rest form the answer"
 								}
 							]
 						}
@@ -389,7 +389,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "If a list or list item is set as a flashcard, the parent list is treated as the question, and child lists as answers"
+									"Data": "For a list or list item, nested lists form the answer. The remaining content is the question"
 								}
 							]
 						}
@@ -417,7 +417,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "If a blockquote is set as a flashcard, the first child block is treated as the question, and the remaining child blocks as answers"
+									"Data": "In a quote block, the first child is the question and the rest form the answer"
 								}
 							]
 						}
@@ -445,7 +445,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "If a callout is set as a flashcard, the title is treated as the question, and its content as the answer"
+									"Data": "In a callout, the title is the question and the body is the answer"
 								}
 							]
 						}
@@ -473,7 +473,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "If a heading block is set as a flashcard, the heading block is treated as the question, and the blocks below it as answers"
+									"Data": "For a heading, the heading text is the question and the section below it is the answer"
 								}
 							]
 						}
@@ -616,7 +616,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Blocks hold your note content. A card source refers to those blocks and stores the settings for making cards without copying the note text. A source can refer to one or more blocks, and different sources can refer to the same block. For example, make a bidirectional Q&A from two blocks: “Capital of China” and “Beijing.” One source generates a forward and a reverse card. Choose types such as cloze or image occlusion for the source when creating cards, rather than setting a type on each card. Editing the note updates the card content, while each card keeps its own ratings and review progress."
+					"Data": "Suppose you use two blocks, “Capital of China” and “Beijing”, for a two-way quiz. A card source records which blocks to use and what kind of question to ask. This source creates two cards, one for each direction. Editing your notes updates both cards. Each keeps its own ratings and progress. You can reuse the same blocks in other sources."
 				}
 			]
 		},
@@ -687,7 +687,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "You can start a review session from the following entry points, each covering a different scope:"
+					"Data": "Where you start a review determines which cards it includes."
 				}
 			]
 		},
@@ -737,10 +737,6 @@
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "Review cards in this document"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to review that document's cards"
 								}
 							]
 						}
@@ -773,7 +769,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Flashcards"
+									"TextMarkTextContent": "Flashcard"
 								},
 								{
 									"Type": "NodeText",
@@ -838,10 +834,6 @@
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "Review cards in this notebook"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to review cards in that notebook"
 								}
 							]
 						}
@@ -874,7 +866,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Flashcards"
+									"TextMarkTextContent": "Flashcard"
 								},
 								{
 									"Type": "NodeText",
@@ -1591,25 +1583,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Flashcard"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", you can adjust global flashcard settings. The "
+					"Data": "Set the "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1627,7 +1601,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " can be overridden per document using custom document block attributes:"
+					"Data": " in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Flashcard"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". To override them for a document, add the following custom attributes to its document block."
 				}
 			]
 		},
@@ -1661,17 +1653,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "riff-new-card-limit"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": " limits new cards per session"
 								}
 							]
 						}
@@ -1698,17 +1686,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "riff-review-card-limit"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": " limits review cards per session"
 								}
 							]
 						}
@@ -1897,7 +1881,34 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Requests require the SiYuan API Token in key, the Authorization header, or the token URL parameter. Allow local access without a key is an independent opt-in for trusted local native clients, even with an access authorization code configured. Browser cross-origin requests and remote clients still require authentication."
+					"Data": "Supply your SiYuan API token via "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "key"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", the "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Authorization"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " header or the "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "token"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " URL parameter. Only allow access without a key for native clients you trust on this computer. Remote clients and cross-origin browser requests always require authentication."
 				}
 			]
 		},
@@ -1911,7 +1922,43 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Supported operations include model and deck queries, deck creation, duplicate checks, individual and batch note creation, note queries, field updates, and media storage. Updates preserve existing card identities and review history. When APKG import or AnkiConnect creates a note, its fields appear from top to bottom in model order. Preview and review use the front and back card templates. HTML is converted to SiYuan blocks with scripts and custom styles removed. Media accepts Base64 data or HTTP URLs; local file paths, AnkiWeb synchronization, and Anki review control are not supported. Note searches support text, fields, deck, note, tag, nid, and boolean combinations."
+					"Data": "You can look up models and decks, create decks, check for duplicates, add notes in batches, save media and update fields. Field updates preserve cards and review history. Combine text, fields, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "deck"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "note"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "tag"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "nid"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to find notes. Fields follow the model’s order and reviews use its front and back templates. HTML becomes SiYuan blocks without scripts or custom styles. Supply media as Base64 or an HTTP URL. Local paths, AnkiWeb sync and control of Anki reviews are unsupported."
 				}
 			]
 		},
@@ -2243,7 +2290,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "During review, open the workspace Outline to see the source document’s headings. On desktop, use the Outline shortcut (Alt+2 on Windows or Control+2 on macOS by default). In the review dialog and on mobile, you can also open it from More. Visible headings scroll within the card; other headings open the source. Headings that are not shown or are still masked appear as numbered placeholders. After review, the Outline returns to its normal view. This entry is unavailable in windows without a workspace Outline panel."
+					"Data": "To see a card in context, open the workspace outline using its shortcut or choose More in the review dialog or on mobile. Select a visible heading to jump within the card. Other headings open the source document. Hidden headings appear as numbers to avoid giving away answers. This requires a window with an outline panel."
 				}
 			]
 		},
@@ -2544,7 +2591,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Flashcards"
+					"TextMarkTextContent": "Flashcard"
 				},
 				{
 					"Type": "NodeText",
@@ -2984,7 +3031,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To resume the card, filter by "
+					"Data": "To resume, filter by "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2993,7 +3040,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in card management, select just that card, and choose "
+					"Data": ", select the cards and choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3020,7 +3067,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". It will disappear from the suspended list."
+					"Data": "."
 				}
 			]
 		},

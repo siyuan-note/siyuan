@@ -20,7 +20,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要從另一篇筆記跳回某段原文，請參閱"
+					"Data": "想從一篇筆記跳到另一篇的某個段落，請看《"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -31,7 +31,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。要集中查看不同文件中的任務或摘錄，請參閱"
+					"Data": "》。想把不同文件裡的任務或摘錄放在一起看，請看《"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -42,7 +42,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。也可以從下方依主題查閱。"
+					"Data": "》。"
 				}
 			]
 		},

@@ -21,7 +21,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "初めて使うときや、目的別に操作を探すときは、こちらから始めてください： "
+					"Data": "初めてのノートの書き方や、目的別の使い方は「"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -29,6 +29,10 @@
 					"TextMarkBlockRefID": "20240530101000-4qitucx",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "スタートガイド"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "」で確認できます。"
 				}
 			]
 		}

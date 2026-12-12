@@ -371,7 +371,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "加密內容需要原筆記本及相符的金鑰條件。復原已刪除的加密筆記本與復原一篇文件不同，請先閱讀下方的金鑰和筆記本要求。復原後開啟目標文件與附件核對結果；不要僅憑列表出現記錄就判定已完成。"
+					"Data": "恢復加密文件前，請先解鎖原筆記本。如果筆記本已被刪除，請先核對下文列出的主密碼和金鑰備份。恢復後，開啟文件和附件檢查內容。"
 				}
 			]
 		},
@@ -386,7 +386,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "概述"
+					"Data": "文件歷史和資料快照有什麼差別？"
 				}
 			]
 		},
@@ -400,7 +400,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "資料歷史主要用於保證資料安全，即使發生誤操作也能通過歷史進行資料回復。資料歷史分為兩個功能："
+					"Data": "要找回一個檔案的舊版本，先查文件歷史。要把多個檔案一起還原到同一個時間點，可以回滾資料快照。"
 				}
 			]
 		},
@@ -435,7 +435,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "文件歷史：按原始檔案位元組儲存在 "
+									"Data": "文件歷史儲存在 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -444,7 +444,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 資料夾下。普通筆記本歷史是明文，加密筆記本歷史保留密文；優先透過思源復原，並核對下文的筆記本和金鑰要求"
+									"Data": "。一般筆記本的歷史是明文，加密筆記本的歷史仍然加密"
 								}
 							]
 						}
@@ -472,7 +472,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "資料快照：按檔案分塊、加密並壓縮儲存在 "
+									"Data": "資料快照經加密和壓縮後儲存在 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -481,7 +481,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 資料夾下，應透過思源復原，不能把單個倉庫檔案直接複製到 data 中復原"
+									"Data": "。請在思源中還原快照，不能直接把倉庫裡的單一檔案複製到 data 目錄"
 								}
 							]
 						}
@@ -540,7 +540,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "文件歷史生成規則"
+					"Data": "什麼時候會產生文件歷史？"
 				}
 			]
 		},
@@ -575,7 +575,16 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "每隔 10 分鐘會為該時段內更新過的文檔和文件生成文件歷史。可在 "
+									"Data": "預設每 10 分鐘儲存一次這段時間內變更過的檔案，歷史資料夾名稱以 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "-update"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 結尾。可在 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -611,7 +620,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中調整間隔，歷史資料夾後綴為 -update"
+									"Data": " 中調整間隔"
 								}
 							]
 						}
@@ -639,7 +648,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "雲端同步時，本地被雲端覆蓋的資料會生成歷史，歷史文件夾後綴為 "
+									"Data": "同步發生衝突時，思源會把未採用的檔案版本儲存在偵測到衝突的裝置上（"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -648,7 +657,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "）"
 								}
 							]
 						}
@@ -676,7 +685,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "手動刪除筆記本、文檔和資源文件時會生成歷史，歷史文件夾後綴為 "
+									"Data": "刪除筆記本、文件或資源檔案時（"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -685,7 +694,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "）"
 								}
 							]
 						}
@@ -712,10 +721,6 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "使用"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20211226123051-5250xg7",
@@ -724,7 +729,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "時會生成歷史，歷史文件夾後綴為 "
+									"Data": "時（"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -733,7 +738,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "）"
 								}
 							]
 						}
@@ -760,10 +765,6 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "使用"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20220628204420-ui79vkt",
@@ -772,7 +773,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "時會生成歷史，歷史文件夾後綴為 "
+									"Data": "時（"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -781,7 +782,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "）"
 								}
 							]
 						}
@@ -818,7 +819,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 時會生成歷史，歷史文件夾後綴為 "
+									"Data": " 時（"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -827,7 +828,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "）"
 								}
 							]
 						}
@@ -855,7 +856,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在大綱面板拖曳大綱專案時會產生歷史，歷史資料夾後綴為 "
+									"Data": "在大綱面板中拖曳項目時（"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -864,7 +865,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "）"
 								}
 							]
 						}
@@ -918,7 +919,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "點擊頂部工具欄 "
+									"Data": "從工具列開啟 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -927,7 +928,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 按鈕或者 "
+									"Data": "，或按 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -936,7 +937,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​+"
+									"Data": "+"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -945,7 +946,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 可打開資料歷史界面，切換到 "
+									"Data": "，再切換到 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -954,16 +955,12 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 分頁，如果沒有歷史資料顯示，可以試下該界面的 "
+									"Data": "。如果看不到記錄，可以試試 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "重建歷史索引"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
 								}
 							]
 						}
@@ -1017,7 +1014,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "每個時間分組右側顯示符合目前搜尋和篩選條件的文件歷史筆數，並非文字變更量。展開分組後，捲動到底部會自動載入後續記錄。"
+					"Data": "每個時間分組右側的數字表示符合目前條件的歷史記錄條數。展開分組，滾動到底部可載入更多記錄。"
 				}
 			]
 		},
@@ -1046,11 +1043,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "確認前先核對檔名和版本時間，並另存要保留的新內容。"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "點擊歷史記錄右側的回復按鈕並確認後，會使用文件歷史覆蓋現有檔案。請先預覽可預覽的記錄。查看或回復加密文件時，原加密筆記本必須存在並已解鎖。復原已刪除的加密筆記本是另一條復原路徑，還需要相符的筆記本及全域金鑰備份和主密碼，詳見"
+					"Data": "回復會覆蓋目前檔案。請先另存要保留的新內容，再核對檔名和時間。能預覽的檔案請先預覽，確認無誤後點記錄右側的回復按鈕。檢視或回復加密文件時，原筆記本必須存在且已解鎖。如果原筆記本已刪除，還需要主密碼，以及相符的筆記本金鑰備份和全域金鑰備份，詳見《"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1061,7 +1054,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": "》。"
 				}
 			]
 		},
@@ -1075,7 +1068,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "優先透過思源復原。如需手動複製進行批次復原，請先核對來源和目標；加密筆記本必須保留原筆記本 ID、目錄結構和相符的金鑰資料，不要將其密文複製到普通筆記本中。歷史目錄與對應的 data 路徑結構一致，例如："
+					"Data": "建議直接在思源裡回復。要手動復原多個檔案，先對照下面的例子，找出歷史檔案在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 下對應的位置。不要把加密筆記本的檔案複製到一般筆記本裡。"
 				}
 			]
 		},
@@ -1226,7 +1228,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "手動回復操作步驟："
+					"Data": "手動回復會覆蓋目前位置的檔案。請按以下順序操作。"
 				}
 			]
 		},
@@ -1265,7 +1267,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "使用按需下載時，先在"
+									"Data": "如果開啟了按需下載，先在"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1285,7 +1287,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 並完成下載，再正常退出思源，完整備份整個工作空間，包括設定、歷史、倉庫和加密筆記本金鑰備份，然後再進行覆蓋操作"
+									"Data": "，等待下載完成。正常結束思源，備份整個工作空間，包括設定、歷史、資料倉庫和加密筆記本的金鑰備份"
 								}
 							]
 						}
@@ -1315,7 +1317,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "進入 "
+									"Data": "開啟 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1324,7 +1326,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 資料夾，僅將 "
+									"Data": "，從 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1333,7 +1335,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中需要復原的檔案複製到 data 下對應路徑，保持筆記本 ID、檔名和目錄結構不變；加密歷史須保留相符的筆記本與金鑰資料"
+									"Data": " 中只複製需要復原的檔案，放回 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 下的原位置。保留原筆記本 ID、檔名和目錄結構。加密筆記本還需保留相符的金鑰"
 								}
 							]
 						}
@@ -1628,13 +1639,17 @@
 							},
 							"Children": [
 								{
+									"Type": "NodeText",
+									"Data": "其他裝置上已有金鑰時，複製金鑰字串，在這裡選擇 "
+								},
+								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "導入密鑰"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "：將其他設備上的密鑰字符串複製到此貼上導入"
+									"Data": " 並貼上"
 								}
 							]
 						}
@@ -1661,13 +1676,17 @@
 							},
 							"Children": [
 								{
+									"Type": "NodeText",
+									"Data": "第一次使用時，可在一台裝置上選擇 "
+								},
+								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "自動生成密鑰"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "：使用隨機數生成密鑰，該方式只需在一台設備上執行一次，其他設備使用 "
+									"Data": "，其他裝置選擇 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1699,13 +1718,17 @@
 							},
 							"Children": [
 								{
+									"Type": "NodeText",
+									"Data": "選擇 "
+								},
+								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "通過密碼生成密鑰"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "：使用自定義的密碼短語生成密鑰，該方式需要在所有設備上都使用相同的密碼短語"
+									"Data": " 時，所有裝置都要輸入相同的密碼短語"
 								}
 							]
 						}
@@ -1777,7 +1800,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "點擊頂部工具欄 "
+									"Data": "從工具列開啟 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1786,7 +1809,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 按鈕或者 "
+									"Data": "，或按 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1795,16 +1818,12 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​+"
+									"Data": "+"
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "H"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 可打開資料歷史界面"
 								}
 							]
 						}
@@ -1834,7 +1853,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "切換到最後一個分頁 "
+									"Data": "切換到 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1905,7 +1924,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "填寫詳細備註方便日後辨識快照，但備註不會阻止清理。需要長期保留的快照應加上標記，並另行獨立備份。"
+					"Data": "寫備註方便日後查詢，但不能防止快照被清理。要長期保留某個快照，請給它新增標記，並另做一份獨立備份。"
 				}
 			]
 		},
@@ -1919,7 +1938,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果外部程式修改內容卻保留檔案大小和修改時間，可在 "
+					"Data": "如果用外部程式改過檔案，但大小和修改時間都沒變，可以在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1946,7 +1965,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中填寫備註並確認。此操作讀取快照範圍內所有已儲存於本機的檔案，發現變更時建立快照；未下載的資源保留原版本，不會為校驗主動下載。大型工作空間可能耗時較長。"
+					"Data": " 中填寫備註並確認。思源會逐一讀取快照範圍內的本機檔案，發現變化就建立快照。尚未下載的資源會沿用原版本。工作空間較大時，校驗可能需要一些時間。"
 				}
 			]
 		},
@@ -2132,7 +2151,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "勾選需要刪除的本地和雲端標記；各欄的 "
+									"Data": "分別勾選本機和雲端的標記。"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2141,7 +2160,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 只選取該欄目前清單中的標記，底部顯示兩端分別選取的數量"
+									"Data": " 只選取所在欄目前列出的標記"
 								}
 							]
 						}
@@ -2171,7 +2190,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "點擊 "
+									"Data": "點 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2180,7 +2199,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "，核對本地和雲端的標記名稱及數量後確認；只刪除明確勾選的標記，不會自動刪除另一端的同名標記"
+									"Data": "，核對兩端的名稱和數量後確認。未勾選的同名標記會保留"
 								}
 							]
 						}
@@ -2210,7 +2229,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "操作後查看結果，失敗或未能確認的項目仍保留選取，可再次點擊 "
+									"Data": "未能確認刪除的標記會保持選取，可再點 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2219,7 +2238,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 重試；"
+									"Data": " 重試。點 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2228,7 +2247,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 清空選取，"
+									"Data": " 清空選擇，點 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2237,7 +2256,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 退出批次管理"
+									"Data": " 離開批次管理"
 								}
 							]
 						}
@@ -2284,7 +2303,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在本機快照清單中找到目標快照，開啟檔案清單，核對時間與內容。點按 "
+					"Data": "先另存要保留的新內容，再從本機快照清單開啟目標快照，核對時間和檔案內容。點 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2293,7 +2312,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 並確認前，請另存要保留的新內容。復原會以快照中的版本取代範圍內的現有資料。請透過思源復原，不能直接將倉庫裡的個別檔案複製到 "
+					"Data": " 並確認後，快照範圍內的目前資料會被覆蓋。不要直接把倉庫中的檔案複製到 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2302,7 +2321,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 目錄使用。"
+					"Data": " 目錄。"
 				}
 			]
 		},
@@ -2345,7 +2364,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "本地快照會根據 "
+					"Data": "可以在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2372,7 +2391,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中的設定自動清理，預設保留天數為 180 天、每天保留 2 個。保留期限內的過去日期快照會按每日數量稀疏保留，當天快照和標記等引用指向的快照不受自動淘汰影響。這是本地保留規則，並不保證每個快照都保留滿 180 天，也不同於雲端備份策略。下述手動清理會刪除所有未引用的快照，不受此保留期限保護。"
+					"Data": " 調整本機快照的保留規則。預設保留最近 180 天的快照，過去的每一天最多保留 2 個。當天的快照以及有標記等引用的快照不會被自動清理。雲端備份另有規則。手動清理會刪除所有未被引用的快照，不受保留天數限制。"
 				}
 			]
 		},
@@ -2407,7 +2426,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在 "
+									"Data": "要手動清理，在 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2425,7 +2444,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 的本地欄點擊 "
+									"Data": " 的本機欄點選 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2434,7 +2453,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "，或從 "
+									"Data": "，也可開啟 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2461,7 +2480,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 執行本地清理，確認後會刪除所有未引用的快照和相關資料物件。「引用的快照」指的是 repo/refs/ 下指向的快照："
+									"Data": "。確認後，所有未被引用的快照和相關資料都會刪除。思源會保留以下有引用的快照"
 								}
 							]
 						},
@@ -2556,7 +2575,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "使用 S3、WebDAV 或本地檔案系統作為同步儲存時，雲端欄的 "
+									"Data": "使用 S3、WebDAV 或本機檔案系統同步時，雲端欄的 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2565,7 +2584,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 僅清理雲端未引用的快照和相關資料物件；執行前請確保其他裝置已經暫停同步，並保持網路穩定；思源官方雲端不支援此手動清理操作，因此不顯示該入口"
+									"Data": " 會刪除雲端未被引用的快照和相關資料。請先暫停其他裝置的同步，保持網路穩定。思源官方雲端沒有這個選項"
 								}
 							]
 						}
@@ -2593,7 +2612,27 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "重設倉庫時優先使用 "
+									"Data": "重設前，先在"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkTextContent": "資源檔案下載",
+									"TextMarkBlockRefID": "20260905184908-43b5is5",
+									"TextMarkBlockRefSubtype": "s"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "中選擇 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "全部下載"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "，等下載完成，儲存倉庫金鑰並備份整個工作空間。請用 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2620,27 +2659,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "，該入口會檢查資源下載完整性。操作前先在"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkTextContent": "資源檔案下載",
-									"TextMarkBlockRefID": "20260905184908-43b5is5",
-									"TextMarkBlockRefSubtype": "s"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "中選擇 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "全部下載"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 並完成下載，保存倉庫密鑰並備份完整工作空間。手動刪除 "
+									"Data": " 重設，思源會檢查資源是否已全部下載。不要直接刪除 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2649,7 +2668,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 會繞過檢查並刪除包括標記快照在內的全部本地快照；只有完成這些前提並正常退出思源後才考慮此操作"
+									"Data": "，這樣會跳過檢查並遺失所有本機快照，包括已標記的快照"
 								}
 							]
 						}
@@ -2682,7 +2701,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "本機快照會略過 data 資料夾內的目錄連結，包括 Windows 目錄聯接。同步不會修改連結內的檔案，其他裝置仍可存取該路徑下已同步的檔案。如果需要在同步時忽略一些文件，請在文件系統上建立或編輯文字文件 "
+					"Data": "本機快照會跳過 data 下的目錄連結，包括 Windows 目錄聯接。同步不會修改連結指向的檔案，其他裝置仍能存取此前同步的檔案。要排除其他檔案或資料夾，請編輯或新增 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2691,7 +2710,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​， 其中每一行使用 data 文件夾的相對路徑進行配置，表示忽略文件或文件夾的路徑，支援通配符。例如："
+					"Data": "，每行寫一條相對於 data 目錄的路徑。路徑支援萬用字元。"
 				}
 			]
 		},
@@ -2757,7 +2776,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "： 忽略 data/20210808180117-6v0mkxr 筆記本"
+									"Data": " 會忽略 data/20210808180117-6v0mkxr 筆記本"
 								}
 							]
 						}
@@ -2843,7 +2862,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "符號連結和隱藏文件不會被快照"
+									"Data": "快照會跳過符號連結和隱藏檔案"
 								}
 							]
 						}
@@ -2917,7 +2936,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "還原前請先關閉其他用戶端。思源會停用外掛、備份目前狀態，再用選取的快照取代外掛程式和標準資料目錄，移除這兩個目錄中不在快照內的檔案。其他目錄及共用設定不參與還原。檢查結果後，再手動啟用外掛。"
+					"Data": "請先關閉其他用戶端。恢復時，思源會停用外掛並備份目前狀態，再替換外掛程式和標準資料目錄。這兩個目錄中未包含在快照裡的檔案會被刪除。其他目錄和共享設定保持不變。核對結果後，請手動啟用外掛。"
 				}
 			]
 		}

@@ -5929,16 +5929,39 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Follow the "
+									"Data": "Uses "
 								},
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "Ref create doc save location"
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Settings"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Documents"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "New Document"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Default save path for block reference documents"
 								}
 							]
 						}
@@ -12714,7 +12737,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Block menu"
+					"TextMarkTextContent": "Block icon menu"
 				},
 				{
 					"Type": "NodeText",
@@ -12755,7 +12778,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Block menu"
+					"TextMarkTextContent": "Block icon menu"
 				},
 				{
 					"Type": "NodeText",
@@ -12782,7 +12805,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Block menu"
+					"TextMarkTextContent": "Block icon menu"
 				},
 				{
 					"Type": "NodeText",
@@ -14196,7 +14219,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "While editing a node, Enter in its first paragraph creates a sibling and continues editing there; text after the caret and subsequent content blocks move to the new node. At the start of a nonempty first paragraph, it inserts an empty node before the current node. Tab and Shift+Tab move the whole branch while preserving its child nodes. Merge adjacent nodes with Backspace at the start or Delete at the end to keep multiple paragraphs in one node. Other content blocks retain their normal Enter behavior, and code blocks, tables, input methods and suggestion menus retain their editing controls. Existing customized editor shortcuts take precedence."
+					"Data": "Press Enter in the first paragraph to move everything after the cursor to a new sibling. At the start of a nonempty first paragraph, Enter inserts a node before the current one. Indenting a node moves its children with it. Code blocks and tables keep their usual controls. Custom shortcuts take priority."
 				}
 			]
 		},
@@ -14210,7 +14233,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Drag with the left mouse button on blank canvas to select several nodes. Hold "
+					"Data": "Drag on the blank canvas to select several nodes, or hold "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -14228,7 +14251,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " on macOS) and click a node to toggle its selection. On touch screens, select a node and enable "
+					"Data": " on macOS) and click nodes to add or remove them. On touchscreens, select a node and tap "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -14237,16 +14260,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " at the bottom, then tap nodes individually. Tap the button again or press "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Esc"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to leave this mode. Copy and cut include complete subtrees; selecting both a parent and its descendants copies the branch once. Copies retain node styles, internal connections and complete summaries. The root cannot be cut. Failed clipboard writes and systems that support only plain text leave the original nodes intact. With a mouse, drag any selected node to move the whole selection. Drop it in the middle of another node to make the selection its children, or above or below to make the selection its siblings. If a parent and its child are both selected, the branch moves only once. Undo restores the entire move in one step."
+					"Data": " at the bottom. Drag any selected node to move the group. Drop on the center of a node to make them its children, or above or below it to make them siblings. Undo restores the whole group."
 				}
 			]
 		},
@@ -14260,43 +14274,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "With one node selected, "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl+V"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " / "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "⌘V"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " pastes as child nodes, and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl+Shift+V"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " / "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "⇧⌘V"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " pastes as sibling nodes. The bottom "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -14305,7 +14283,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " menu also provides copy, cut and both paste actions. Copied mind map nodes retain their hierarchy; ordinary text, images and content blocks are inserted through a new node's editor. While editing node text, paste uses the normal content editor behavior. Wait for an image upload to finish before leaving node editing."
+					"Data": " at the bottom or the shortcuts above to copy, cut and paste branches. Copies keep the hierarchy, styles, internal connections and complete summaries. You can’t cut the root. If the clipboard accepts only plain text or copying fails, the original nodes stay in place. While editing a node, paste inserts content at the cursor. Wait for images to finish uploading before you leave the editor."
 				}
 			]
 		},
@@ -18504,7 +18482,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "With "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -18522,7 +18500,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " set, the document tree and pinned documents decide the click action: the expand-only choice does not wait for double-click detection, while the double-click choice opens the parent on a double-click or double-tap without changing its expansion state and makes a single click or tap wait about 300 ms; the parent can still be opened from its document menu. Child documents are loaded before the tree expands. A loading ring appears in place of the arrow during a longer wait, and clicking it again cancels the pending expansion. A title without child documents still opens directly; clicking a document icon opens an openable document or otherwise changes the icon; a notebook icon always only changes the icon."
+					"Data": " to choose what a click does in the document tree and pinned documents. Expanding or collapsing is immediate unless you also enable double-click to open the parent. In that case, a single click takes a moment. You can also open the parent from its menu. Click the arrow again during loading to cancel expansion. A title with no children opens directly."
 				}
 			]
 		},
@@ -18743,7 +18721,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Select visible rows from the most recently clicked document; clicking a parent document name or icon to expand it also sets the anchor. Repeated Shift clicks extend or shrink the range while keeping the anchor. If the anchor is unavailable, use a visible selected document; without one, select only the clicked document"
+									"Data": "Select a range starting at the last document you clicked. Expanding a parent by its title or icon also sets the starting point. Shift-click again to adjust the range from that same point"
 								}
 							]
 						}
@@ -18942,7 +18920,39 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "It needs to be set to open in the current tab"
+									"Data": "Requires "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Settings"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Documents"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Tabs"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Open in the current tab"
 								}
 							]
 						}

@@ -88,25 +88,12 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The plugin is installed through the plugin marketplace. After installation, the plugin will be placed in the folder "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "workspace/data/plugins/"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​. You can enable or disable plugins in "
+					"Data": "Install plugins from "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
 				},
 				{
 					"Type": "NodeText",
@@ -119,7 +106,30 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Plugin"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Enable or disable them under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Marketplace"
 				},
 				{
 					"Type": "NodeText",
@@ -132,10 +142,6 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeText",
 					"Data": " - "
 				},
 				{
@@ -145,7 +151,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". If a plugin requires a newer version of SiYuan, the marketplace shows the required version. SiYuan skips loading the plugin on that device and keeps its synced enable setting."
+					"Data": ". SiYuan stores them in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "workspace/data/plugins/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". If this device needs a newer version of SiYuan, the marketplace shows the required version. SiYuan skips loading the plugin on this device and keeps its synced setting."
 				}
 			]
 		},

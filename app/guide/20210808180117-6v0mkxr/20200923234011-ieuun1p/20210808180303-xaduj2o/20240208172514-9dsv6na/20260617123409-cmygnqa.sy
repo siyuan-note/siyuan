@@ -265,7 +265,7 @@
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "When the row-level result of a rollup field is numeric (e.g. the row-level calculation is a count), the numeric statistics methods also become available."
+							"Data": "If a rollup returns numbers, you can calculate statistics on that column too. For example, add up the task counts for each project to get a total across projects."
 						}
 					]
 				}
@@ -296,7 +296,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When the built-in calculations cannot meet your needs, choose \"Template\" to write a formula that performs custom statistics on the entire column."
+					"Data": "For a custom calculation, such as counting values above 100, choose “Template” in the calculation bar and enter a formula."
 				}
 			]
 		},
@@ -310,7 +310,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Click the calculation bar and select \"Template\", then enter a formula in the dialog that appears. If the result can be parsed as a number, it is displayed according to the column's number format; otherwise, it is displayed as plain text."
+					"Data": "Numeric results use the column’s number format. Other results appear as text."
 				}
 			]
 		},
@@ -712,17 +712,13 @@
 					},
 					"Children": [
 						{
-							"Type": "NodeText",
-							"Data": "The number of elements in "
-						},
-						{
 							"Type": "NodeTextMark",
 							"TextMarkType": "code",
 							"TextMarkTextContent": ".values"
 						},
 						{
 							"Type": "NodeText",
-							"Data": "​ depends on the column type: empty cells are skipped, and single-value columns such as number and text count one value per nonempty cell; multi-value columns such as multi-select and asset count each option separately (consistent with the native \"Count values\" semantics)."
+							"Data": " skips empty cells. A nonempty number or text cell counts as one value. In multi-select and asset columns each option or file counts separately, so three tags in a single cell count as three values."
 						}
 					]
 				},

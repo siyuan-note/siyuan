@@ -63,7 +63,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "內容進入雲端後，在思源開啟 "
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -72,16 +72,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 面板，必要時 "
+					"Data": " 面板（"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "重新整理"
+					"TextMarkTextContent": "Alt"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。選擇條目，在條目選單中使用 "
+					"Data": "+"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "6"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）裡開啟項目選單，選擇 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -90,7 +99,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 並選擇目標筆記本或文件；完成後到目標位置核對新文件。"
+					"Data": "，再選擇筆記本或上層文件。每個項目都會存成一篇新文件。看不到剛傳來的內容時，點 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "重新整理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -104,7 +122,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "若已開啟可編輯文件，也可選 "
+					"Data": "要把內容加到已開啟的文件末尾，請選 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -113,7 +131,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，內容會附加到文末。成功轉入的條目會從雲端收件箱移除；操作後請核對目標內容，收件箱不應作為唯一存檔。"
+					"Data": "。文件必須可編輯。無論用哪種方式，轉入成功後，雲端收件箱裡的原項目都會移除。"
 				}
 			]
 		},
@@ -128,7 +146,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用方式"
+					"Data": "把內容傳送到收件箱"
 				}
 			]
 		},
@@ -142,7 +160,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "目前提供以下兩種方式進行數據接入。"
+					"Data": "訂閱後，可以透過微信或 API 傳送內容。"
 				}
 			]
 		},
@@ -236,7 +254,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "關註 "
+									"Data": "關注 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -245,7 +263,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 公眾號"
+									"Data": " 公眾號"
 								}
 							]
 						},
@@ -322,7 +340,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "關註後點擊右下角綁定賬號"
+									"Data": "在公眾號右下角綁定帳號"
 								}
 							]
 						}
@@ -352,55 +370,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "對該公眾號發送消息（可從收藏中選擇待發送消息），僅支持文本、圖片和超鏈接"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240508010825-o51n5ay",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NS4=",
-						"Num": 5
-					},
-					"Properties": {
-						"id": "20240508010825-o51n5ay",
-						"updated": "20260809232000"
-					},
-					"Children": [
-						{
-							"ID": "20240508010825-eqcdlnq",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240508010825-eqcdlnq",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在思源中打開收集箱面板（"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Alt"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "6"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "）"
+									"Data": "給公眾號傳送文字、圖片或連結，也可以從微信收藏中轉發"
 								}
 							]
 						}
@@ -418,7 +388,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "關註公眾號並綁定賬號後除了可以通過公眾號輸入，也可以通過添加 "
+					"Data": "綁定後，還可以新增 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -427,7 +397,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 為聯系人後輸入，這樣可以直接轉發聊天記錄。"
+					"Data": " 為聯絡人，直接轉發聊天記錄。"
 				}
 			]
 		},
@@ -488,7 +458,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "支持的消息類型為文本、圖片、語音、視頻和文件，單個圖片、語音、視頻和文件的大小不超過 20MB。"
+					"Data": "小助手能接收文字、圖片、語音、影片和檔案。單一附件不能超過 20 MB。"
 				}
 			]
 		},
@@ -546,7 +516,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "僅限訂閱會員使用，未訂閱或者訂閱過期後聯系人關系會被刪除"
+									"Data": "訂閱到期後，小助手會從聯絡人中移除"
 								}
 							]
 						}
@@ -574,7 +544,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "網頁剪藏限制：每位使用者每分鐘最多接收 7 個剪藏請求，每 24 小時最多接收 128 個；每位使用者最多保留 7 個未完成請求，其中 1 個正在處理，其餘依序排隊。超過限制的請求不會進入雲端收集箱，請稍後重試"
+									"Data": "網頁剪藏每分鐘最多 7 條，每 24 小時最多 128 條。最多保留 7 條未完成的請求，按順序逐條處理。超出限制的內容不會進入收集箱，請稍後重試"
 								}
 							]
 						}
@@ -593,7 +563,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "參考：透過 API 接入"
+					"Data": "透過 API 傳送"
 				}
 			]
 		},
@@ -665,7 +635,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Body"
+									"Data": "請求本文範例"
 								}
 							]
 						},
@@ -720,7 +690,17 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "鑒權方式為 HTTP 請求標頭 "
+									"Data": "從"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://ld246.com/settings/account",
+									"TextMarkTextContent": "鏈滴 - 設定 - 帳號"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "取得 API Token，將 HTTP 請求標頭 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -729,7 +709,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​，值為 "
+									"Data": " 設為 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -738,17 +718,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​（註意大小寫和空格），API Token 可以 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "a",
-									"TextMarkAHref": "https://ld246.com/settings/account",
-									"TextMarkTextContent": "鏈滴 - 設定 - 賬號"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 中找到"
+									"Data": "。請保留大小寫和空格"
 								}
 							]
 						}
@@ -810,7 +780,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "頻率限製：每 24 小時最多插入 128 條"
+									"Data": "每 24 小時最多傳送 128 條"
 								}
 							]
 						}

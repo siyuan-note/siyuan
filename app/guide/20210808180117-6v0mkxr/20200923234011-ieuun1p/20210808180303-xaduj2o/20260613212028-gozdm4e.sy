@@ -63,7 +63,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The status bar, located at the bottom of the editor, displays the current document's "
+					"Data": "The status bar at the bottom of the editor shows "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -72,7 +72,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " count and "
+					"Data": " and "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -81,117 +81,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " count by default. When the document contains other elements, the link count, image count, reference count, and block count are also displayed."
-				}
-			]
-		},
-		{
-			"ID": "20260613212037-4v8vhxq",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613212037-4v8vhxq",
-				"updated": "20260613212037"
-			},
-			"Children": [
-				{
-					"ID": "20260613212037-esr4puw",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613212037-esr4puw",
-						"updated": "20260613212037"
-					},
-					"Children": [
-						{
-							"ID": "20260613212037-qutdi95",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613212037-qutdi95",
-								"updated": "20260613212037"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Text Selection"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": After selecting text in the editor, the status bar automatically switches to showing statistics for the selected text"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613212037-b4u2v5n",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613212037-b4u2v5n",
-						"updated": "20260613212037"
-					},
-					"Children": [
-						{
-							"ID": "20260613212037-87sbjke",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613212037-87sbjke",
-								"updated": "20260613212037"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Block Multi-Selection"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": After selecting multiple blocks, the status bar shows aggregated statistics for the selected blocks"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613212037-fvdzgab",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613212037-fvdzgab",
-						"updated": "20260613212037"
-					},
-					"Children": [
-						{
-							"ID": "20260613212037-k0cb23o",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613212037-k0cb23o",
-								"updated": "20260613212037"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Restore Global"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": When the selection is cleared, the status bar returns to showing overall statistics for the current document"
-								}
-							]
-						}
-					]
+					"Data": " counts, along with links, images, references and blocks. Select text or several blocks to see totals for just the selection."
 				}
 			]
 		},

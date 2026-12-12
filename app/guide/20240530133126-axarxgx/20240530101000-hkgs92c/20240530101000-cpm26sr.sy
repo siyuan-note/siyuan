@@ -20,7 +20,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "保護・復元したい内容を選ぶ"
+					"Data": "どこからノートを復元できますか？"
 				}
 			],
 			"HeadingLevel": 2
@@ -35,7 +35,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "一つのドキュメントを誤って変更した場合は、まずファイル履歴を確認します。より広い範囲のデータ状態を戻す場合は、スナップショットの対象範囲を確認してください。自動保存、履歴、スナップショットにはそれぞれ役割があり、端末外に保管する独立したバックアップの代わりにはなりません。"
+					"Data": "1 件のドキュメントを誤って編集したら、まずファイル履歴を確認します。複数のファイルを同じ時点に戻すにはスナップショットを使います。現在のデータを別途保存し、置き換わる範囲を確認してから復元してください。"
 				}
 			]
 		},
@@ -49,11 +49,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "復元の手順と対象範囲："
-				},
-				{
-					"Type": "NodeText",
-					"Data": " "
+					"Data": "端末での復元は「"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -64,7 +60,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " / "
+					"Data": "」、クラウドからの取り出しは「"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -75,7 +71,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " / "
+					"Data": "」をご覧ください。「"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -83,6 +79,10 @@
 					"TextMarkBlockRefID": "20260907120000-cryja01",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "暗号化ノートブック"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "」の復元には対応するマスターパスワードとキーバックアップも必要です。"
 				}
 			]
 		},
@@ -99,21 +99,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "ローカルデバイス"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-grikgfu",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-migun97",
-				"id": "20240530101000-grikgfu",
-				"updated": "20261024161440"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "自動保存、ファイル履歴、データスナップショットにより、異なる範囲のローカル復元に対応します。"
 				}
 			]
 		},
@@ -151,7 +136,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "エディタで変更された内容は自動的に保存されます。保存にかかる時間はドキュメントのサイズによって異なりますが、通常は 1 秒以内に完了します"
+									"Data": "編集内容は通常 1 秒以内に自動保存されます。大きなドキュメントではもう少し時間がかかることがあります"
 								}
 							]
 						}
@@ -180,6 +165,10 @@
 							},
 							"Children": [
 								{
+									"Type": "NodeText",
+									"Data": "「"
+								},
+								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20240530101000-ueeidu9",
@@ -188,7 +177,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "のサポート"
+									"Data": "」からドキュメントや添付ファイルの以前の版を復元できます"
 								}
 							]
 						}
@@ -217,6 +206,10 @@
 							},
 							"Children": [
 								{
+									"Type": "NodeText",
+									"Data": "「"
+								},
+								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20240530101000-sy5cmkg",
@@ -225,7 +218,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "のサポート"
+									"Data": "」ではロールバックする前にその時点の内容を確認できます"
 								}
 							]
 						}
@@ -255,7 +248,16 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "data ディレクトリを含む Data アーカイブのエクスポートとインポートに対応していますが、設定、ファイル履歴、ローカルリポジトリを含むワークスペース全体のバックアップではありません"
+									"Data": "Data のエクスポートには "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " フォルダーだけが含まれます。ワークスペースの設定、ファイル履歴、ローカルリポジトリは対象外です"
 								}
 							]
 						}
@@ -285,7 +287,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "ファイルの破損を避けるため、サードパーティ製の同期ソフトウェアによるデータ同期は禁止されています"
+									"Data": "ファイルの破損を避けるため、外部の同期アプリでワークスペースを直接同期しないでください"
 								}
 							]
 						}
@@ -342,7 +344,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " の後に予期しない変更があった場合は、次の方法で以前の状態を確認し、復元できます。"
+					"Data": "後にノートが想定と違う場合は、次の場所で以前の版を探せます。"
 				}
 			]
 		},
@@ -380,7 +382,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "同期前にデータスナップショットを生成しておくことで、予期しない同期結果が発生した場合にスナップショットを通じてロールバックできます"
+									"Data": "同期前に作成されたスナップショットに戻せます"
 								}
 							]
 						}
@@ -410,7 +412,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "同期中にファイルの競合が発生した場合:"
+									"Data": "同じファイルへの変更が競合したら、競合を検出した端末のファイル履歴でもう一方の版を確認します"
 								}
 							]
 						},
@@ -424,36 +426,6 @@
 								"updated": "20261024163013"
 							},
 							"Children": [
-								{
-									"ID": "20240530101000-dmi0gly",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"ID": "20240530101000-gc57pzk",
-										"id": "20240530101000-dmi0gly",
-										"updated": "20240530101000"
-									},
-									"Children": [
-										{
-											"ID": "20240530101000-yb162az",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"ID": "20240530101000-445uf9t",
-												"id": "20240530101000-yb162az",
-												"updated": "20240530101000"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "自動的にファイル履歴が生成され、ファイル履歴を通じてロールバックできます"
-												}
-											]
-										}
-									]
-								},
 								{
 									"ID": "20240530101000-o3dtpkx",
 									"Type": "NodeListItem",
@@ -477,6 +449,10 @@
 											},
 											"Children": [
 												{
+													"Type": "NodeText",
+													"Data": "次回の競合時に別のドキュメントを作成するには、あらかじめ "
+												},
+												{
 													"Type": "NodeTextMark",
 													"TextMarkType": "kbd",
 													"TextMarkTextContent": "設定"
@@ -497,15 +473,20 @@
 												{
 													"Type": "NodeTextMark",
 													"TextMarkType": "kbd",
+													"TextMarkTextContent": "同期"
+												},
+												{
+													"Type": "NodeText",
+													"Data": " - "
+												},
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "kbd",
 													"TextMarkTextContent": "同期の競合時に競合ドキュメントを生成する"
 												},
 												{
 													"Type": "NodeText",
-													"Data": " も有効にできます"
-												},
-												{
-													"Type": "NodeText",
-													"Data": "​"
+													"Data": " をオンにします"
 												}
 											]
 										}
@@ -586,7 +567,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "まとめ"
+					"Data": "バックアップが使えるか確認するには？"
 				}
 			]
 		},
@@ -601,7 +582,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "必要な時点のバックアップが存在し、復元に必要なキーが使えることを定期的に確認してください。異常に気付いたら現在のデータを保全し、該当する復元手順に進みます。"
+					"Data": "定期的にバックアップの日付を確認し、復元に必要なキーが手元にあるか確かめてください。"
 				}
 			]
 		},
@@ -616,7 +597,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "万が一の事態に備え、バックアップの 3-2-1 ルール (3 つのコピー、2 種類のメディア、1 つのオフサイトストレージ) に基づいたデータバックアップをおすすめします。"
+					"Data": "3-2-1 ルールを目安に、2 種類の記録媒体に合計 3 部以上保存し、うち 1 部は別の場所で保管します。"
 				}
 			]
 		},

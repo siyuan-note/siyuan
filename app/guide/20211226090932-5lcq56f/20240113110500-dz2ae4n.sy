@@ -35,7 +35,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源筆記提供了 Android 端、iOS 端和鴻蒙端 App，已經上架部分手機應用程式商店，請在應用程式商店中搜尋 "
+					"Data": "思源支援 Android、iOS 和鴻蒙。可以在應用商店搜尋 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -44,7 +44,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 或 "
+					"Data": " 或 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -53,7 +53,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​。"
+					"Data": "。"
 				}
 			]
 		},
@@ -82,7 +82,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "目前已經上架應用程式商店："
+					"Data": "可以從以下商店安裝和更新。"
 				}
 			]
 		},
@@ -492,7 +492,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "受限版本仍可使用集市，請啟用 "
+					"Data": "這時可以用同一區域網路內的電腦瀏覽器存取手機上的思源。先在手機上設定鎖定密碼或 OIDC 登入，再開啟 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -506,11 +515,20 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
+					"TextMarkTextContent": "伺服"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "網路伺服"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，然後使用桌面端瀏覽器存取思源。"
+					"Data": "。應用程式結束後，重新開啟思源。"
 				}
 			]
 		},
@@ -565,7 +583,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "解除安裝 App 會刪除本機資料。解除安裝前請完成同步，並在應用程式之外儲存可復原的備份；沒有備份的資料可能無法復原"
+									"Data": "移除應用程式會刪除本機資料。移除前請完成同步，並在應用之外另存一份可恢復的備份"
 								}
 							]
 						}
@@ -593,7 +611,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "退出應用程式請使用 "
+									"Data": "請用 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -611,7 +629,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 進行正常退出，直接劃走會強制結束應用，導致資料同步未執行"
+									"Data": " 退出。直接滑掉應用程式可能跳過結束時的同步"
 								}
 							]
 						}
@@ -639,7 +657,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "iOS 端切換應用程式後會導致連線中斷，請點選提示框中的按鈕手動重連"
+									"Data": "在 iOS 上切換應用後，如果連線中斷，請按提示重新連線"
 								}
 							]
 						}
@@ -667,7 +685,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "資料同步過程中請勿切換應用程式並保持亮屏，否則會導致資料同步失敗"
+									"Data": "同步期間請讓思源留在前景並保持螢幕亮起，以免同步中斷"
 								}
 							]
 						}
@@ -700,7 +718,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "速記是行動端的快速記錄功能。當靈感閃現或有臨時資訊需要記錄時，無需打開思源進入文件編輯，即可透過系統分享或快捷入口將文字快速保存。速記內容先暫存在本機，之後自動轉入文件面板進行整理。"
+					"Data": "速記可以先記下文字或連結，稍後再整理。內容暫存在手機上，不需要訂閱。"
 				}
 			]
 		},
@@ -749,13 +767,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "創建速記"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：在行動端透過系統分享選單將文字/連結發送到思源，或在桌面添加思源的快捷入口一鍵記錄"
+									"Data": "在系統分享選單中把文字或連結傳送給思源，也可以從手機主畫面上的思源捷徑開始記錄"
 								}
 							]
 						}
@@ -783,7 +796,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "思源執行時會自動把速記轉入指定的筆記本。找不到速記時，請檢查下方的存放設定"
+									"Data": "執行思源後，速記會自動轉入指定的筆記本。如果找不到，先檢查這個筆記本是否已開啟"
 								}
 							]
 						}
@@ -801,7 +814,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "新匯入的速記遵循 "
+					"Data": "轉入時，思源會按 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -819,7 +832,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中的 Markdown 語法開關。啟用的行級語法、中點程式碼圍欄（"
+					"Data": " 中啟用的 Markdown 語法處理行內格式、程式碼圍欄（"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -828,7 +841,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）和全形任務快捷語法（"
+					"Data": "）和任務標記（"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -846,21 +859,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）會在匯入時直接轉換，無需再次編輯觸發轉換。"
-				}
-			]
-		},
-		{
-			"ID": "20261004052629-5f4fen7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261004052629-5f4fen7",
-				"updated": "20261004052629"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "每條速記單獨解析，未閉合的程式碼區塊不會影響下一條速記。已匯入的文件不會重新解析。"
+					"Data": "）。更改設定不會影響已轉入的速記。"
 				}
 			]
 		},
@@ -875,7 +874,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "存放設定"
+					"Data": "速記儲存在哪裡？"
 				}
 			]
 		},
@@ -903,7 +902,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "文檔"
+					"TextMarkTextContent": "文件"
 				},
 				{
 					"Type": "NodeText",
@@ -912,7 +911,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "新建文檔"
+					"TextMarkTextContent": "新建文件"
 				},
 				{
 					"Type": "NodeText",
@@ -925,7 +924,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中設定速記的存放位置："
+					"Data": " 中選擇筆記本並設定路徑。"
 				}
 			]
 		},
@@ -959,13 +958,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "存放筆記本"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：選擇速記轉入的目標筆記本"
+									"Data": "速記只能轉入已開啟的非加密筆記本"
 								}
 							]
 						}
@@ -992,13 +986,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "存放路徑"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：設定速記內容的保存路徑範本："
+									"Data": "存放路徑決定了速記是分別儲存，還是合併到一篇文件中"
 								}
 							]
 						},
@@ -1033,7 +1022,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "不設定路徑範本：每條速記單獨創建一個文件，標題為時間戳"
+													"Data": "路徑留空時，每條速記儲存為一篇文件，以記錄時間為標題"
 												}
 											]
 										}
@@ -1061,7 +1050,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "設定路徑範本：所有速記追加到指定文件的末尾。路徑範本支援 Go template 語法，例如 "
+													"Data": "填寫固定路徑時，新內容會追加到同一篇文件末尾。也可以用 "
 												},
 												{
 													"Type": "NodeTextMark",
@@ -1070,7 +1059,7 @@
 												},
 												{
 													"Type": "NodeText",
-													"Data": "​ 會按時間生成獨立文件"
+													"Data": " 這樣的範本按轉入時間生成路徑。同一批轉入的速記會寫進同一篇文件"
 												}
 											]
 										}
@@ -1094,20 +1083,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "與收集箱的區別"
-				}
-			]
-		},
-		{
-			"ID": "20260613174315-0tyz93k",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613174315-0tyz93k",
-				"updated": "20260613174315"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "速記與雲端收集箱是兩種獨立的快速記錄方式："
 				}
 			]
 		},
@@ -1361,7 +1336,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "背景執行與自動轉入參考"
+					"Data": "背景執行和自動轉入"
 				}
 			],
 			"HeadingLevel": 2
@@ -1376,7 +1351,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "自動轉入的時間"
+					"Data": "速記為什麼沒有馬上出現？"
 				}
 			],
 			"HeadingLevel": 3
@@ -1391,7 +1366,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "自動轉入：思源執行時每 7 秒檢查本機速記目錄，將新速記轉入文檔面板中設定的目標位置"
+					"Data": "思源執行時每隔幾秒檢查一次新速記。正在同步時，速記要等到同步結束後才會轉入。"
 				}
 			]
 		},
@@ -1406,7 +1381,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Android 端自訂保活通知"
+					"Data": "自訂 Android 背景通知"
 				}
 			]
 		},
@@ -1420,7 +1395,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果你需要思源盡量保活後台運行，請依照下列步驟操作："
+					"Data": "在 Android 上可以讓思源定時傳送通知，減少系統在背景停止應用的情況。"
 				}
 			]
 		},
@@ -1528,7 +1503,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在桌面端 "
+									"Data": "在電腦的 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1537,7 +1512,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 資料夾下建立一個名為 "
+									"Data": " 目錄中建立 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1546,7 +1521,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 的文字文件，其中每一行會作為通知的文本"
+									"Data": "，每行寫一則通知內容"
 								}
 							]
 						}
@@ -1605,7 +1580,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果 Android 端的資源檔案下載模式為 "
+					"Data": "如果 Android 端選了 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1614,7 +1589,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，請切換為 "
+					"Data": "，請先切換到 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1623,7 +1598,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 並等待檔案下載完成。檔案下載到本機後，完全結束並重新開啟思源。完成以上步驟後思源每隔 45 秒會發送通知來盡量保活後台運作。"
+					"Data": "。等檔案下載完成，完全結束再開啟思源，之後每 45 秒會收到一條通知。"
 				}
 			]
 		}

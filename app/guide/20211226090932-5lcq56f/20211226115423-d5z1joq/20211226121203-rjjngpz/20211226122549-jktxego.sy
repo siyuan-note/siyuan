@@ -35,7 +35,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "下表列出預設快捷鍵；設定過自訂快捷鍵後，請以設定介面為準。斜線兩側分別表示 Windows/Linux 和 macOS 按鍵，行動端使用外接鍵盤時以支援的操作為準。在 macOS 上，使用 "
+					"Data": "表中列出預設快速鍵。斜線左側是 Windows 和 Linux 的按鍵，右側是 macOS 的按鍵。如果修改過快速鍵，以目前設定為準。行動版連接外接鍵盤後也能使用部分快速鍵。在 macOS 上，"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -53,7 +53,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 或 "
+					"Data": " 和 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -71,7 +71,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 可撤銷或重做正文編輯器或目前輸入框中的編輯。"
+					"Data": " 對正文和目前輸入框都有效。"
 				}
 			]
 		},
@@ -85,7 +85,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可在 "
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -103,7 +103,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中為同一個操作設定多個快捷鍵，右擊非第一個快捷鍵可將其設為主要快捷鍵。快捷鍵相同時，目前局部範圍優先，通用範圍其次。為避免影響正常文字輸入，不能將單一字元或與 "
+					"Data": " 中，同一操作可以綁定多個快速鍵。右鍵點選其中一個可將它設為主快速鍵。遇到衝突時，目前區域的快速鍵優先。為免影響打字，不能單獨用一個字元，也不能只用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -112,7 +112,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 組合的單一字元設為快捷鍵。編輯快捷鍵時保留目前的查詢結果；修改搜尋或篩選條件後才更新清單。"
+					"Data": " 加一個字元。編輯時清單保持不變，改動搜尋詞或篩選條件後才會更新。"
 				}
 			]
 		},
@@ -141,7 +141,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "命令面板、最近開啟的文件、資料歷史、閃卡複習、行內外觀、主選單和頁籤列表的快捷鍵只負責開啟面板，再次按下會保持開啟。按 "
+					"Data": "命令面板、最近開啟的文件、資料歷史、閃卡複習、行內外觀、主選單和分頁清單的快速鍵只能開啟面板。要關閉面板，按 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -150,7 +150,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 關閉；編輯器中已有浮層時，先關閉浮層。在閃卡正文中，按 "
+					"Data": "。若編輯器裡有浮層，會先關閉浮層。複習閃卡時，按 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -168,7 +168,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 將焦點移回複習按鈕，再按 "
+					"Data": " 回到複習按鈕，再按 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -177,7 +177,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 關閉彈窗。"
+					"Data": " 關閉複習視窗。"
 				}
 			]
 		},
@@ -3357,7 +3357,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面端可在 "
+					"Data": "桌面版可從命令面板開啟分頁切換選單，也可在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3393,7 +3393,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中設定開啟頁籤切換選單的快捷鍵，預設未綁定按鍵。選單按頁籤列順序列出目前作用中分割視窗的頁籤，可使用上下方向鍵選擇、Enter 鍵切換、Esc 關閉。也可從命令面板執行此命令。"
+					"Data": " 中自行設定快速鍵。選單按分頁欄的順序列出目前分割視窗的分頁。用上下方向鍵選擇，按 Enter 切換，按 Esc 關閉。"
 				}
 			]
 		},
@@ -3422,7 +3422,43 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可在 "
+					"Data": "在編輯器、資料庫資料列、搜尋結果或導覽項目上，按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "+"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（macOS 為 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Command"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "+"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）可以開啟快顯功能表。要更改或取消快速鍵，開啟 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3458,7 +3494,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中修改或解除快捷鍵綁定，預設在 Windows/Linux 上為 Ctrl+/，在 macOS 上為 Cmd+/。它會依目前焦點開啟編輯器內容、資料庫列、搜尋結果或導覽項目的快顯功能表。輸入 / 仍用於觸發斜線選單。"
+					"Data": "。單獨輸入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 仍然開啟斜線選單。"
 				}
 			]
 		},
@@ -3588,7 +3633,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中設定「上一筆資料庫項目」和「下一筆資料庫項目」，可在目前預覽中依來源檢視的篩選和排序切換項目。預設未綁定快速鍵，行動裝置連接外接鍵盤後也可使用。從資料庫檢視開啟預覽時可切換項目，到達首尾後不再繼續切換。"
+					"Data": " 中給「上一筆資料庫項目」和「下一筆資料庫項目」設定快速鍵。從資料庫檢視開啟項目預覽後，就能按該檢視的篩選和排序逐筆查看。到達首尾時不會迴圈。行動版連接外接鍵盤後也可使用。"
 				}
 			]
 		},
@@ -3617,7 +3662,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "文件樹按需載入，繼續捲動可瀏覽全部可存取文件。可在 "
+					"Data": "文件樹會隨滾動繼續載入。"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3653,7 +3698,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 調整每次載入量，它不限制可瀏覽的文件總數。最大列出數量繼續限制標籤清單和包含子文件的合併匯出。"
+					"Data": " 只決定每次載入多少篇文件。「最大列出數量」仍會限制標籤清單和合併匯出時列出的子文件數量。"
 				}
 			]
 		},
@@ -5898,16 +5943,39 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "遵循 "
+									"Data": "儲存位置取決於 "
 								},
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "區塊引用新建文檔存放位置"
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "設定"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "文件"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "新建文件"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "新建區塊引用文件的默認存放路徑"
 								}
 							]
 						}
@@ -10421,7 +10489,34 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "複製編輯器內容或使用複製 Markdown 時，會保留任務列表的 [/]（進行中）、[-]（放棄）與自訂狀態標記。匯出 Markdown 時仍保持標準格式相容，將非標準任務標記統一為 [X]。"
+					"Data": "複製內文或 Markdown 時，任務清單中的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[/]"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（進行中）、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[-]"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（放棄）和自訂標記都會保留。匯出 Markdown 時，為了與其他編輯器相容，這些標記會統一寫成 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[X]"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -12760,7 +12855,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "區塊選單"
+					"TextMarkTextContent": "區塊標菜單"
 				},
 				{
 					"Type": "NodeText",
@@ -12801,7 +12896,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "區塊選單"
+					"TextMarkTextContent": "區塊標菜單"
 				},
 				{
 					"Type": "NodeText",
@@ -12828,7 +12923,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "區塊選單"
+					"TextMarkTextContent": "區塊標菜單"
 				},
 				{
 					"Type": "NodeText",
@@ -12864,7 +12959,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "選取整份清單時，轉為標題或段落只處理直屬項目，第一個區塊既非段落也非標題的項目會略過。若只將游標放在文字中使用快捷鍵，則只轉換目前區塊，外層清單仍會保留。"
+					"Data": "選取整個清單時，只有最外層且以段落或標題開頭的清單項目會轉換。只把游標放在文字中按快速鍵，則只轉換目前區塊，外層清單仍會保留。"
 				}
 			]
 		},
@@ -13337,7 +13432,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在畫布上按 Esc 可恢復閱讀，讓滾輪捲動文件。如果正在編輯節點或拖曳關係線，Esc 會先結束或取消目前操作；Esc 也可結束多選模式；全螢幕時按 Esc 離開全螢幕。"
+					"Data": "在畫布上按 Esc 可回到閱讀狀態，繼續用滾輪滾動文件。如果正在編輯節點、拖曳關係線、多選或全螢幕檢視，Esc 會先取消目前操作。"
 				}
 			]
 		},
@@ -14238,7 +14333,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "編輯節點時，在首段按 Enter 會建立同層級節點並繼續編輯，游標後的文字和後續內容區塊移入新節點；在非空首段開頭按 Enter 會在目前節點之前插入空節點。Tab 和 Shift+Tab 調整整個分支的縮排，保留子節點。可在節點開頭按 Backspace，或在節點結尾按 Delete 合併相鄰節點的內文，在一個節點中保留多個段落。其他內容區塊的 Enter 沿用一般編輯行為，程式碼區塊、表格、輸入法和候選選單保留各自的編輯操作；既有的自訂編輯器快捷鍵優先。"
+					"Data": "在節點的第一段按 Enter，游標後的內容會移到新的同級節點。若游標在非空首段的開頭，新節點會插在前面。調整縮排時，子節點會跟著移動。程式碼區塊、表格等仍沿用原來的按鍵，自訂快速鍵優先。"
 				}
 			]
 		},
@@ -14252,7 +14347,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在畫布空白處按住滑鼠左鍵拖曳可框選多個節點；按住 "
+					"Data": "在畫布空白處拖曳可框選多個節點。按住 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -14270,7 +14365,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）點選節點可切換其選取狀態。觸控螢幕上先選取節點，再啟用底部的 "
+					"Data": "）逐個點選，可增減選取的節點。觸控螢幕上先選取一個節點，再點底部的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -14279,16 +14374,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，即可逐一點選；再次點選該按鈕或按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Esc"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 離開多選模式。複製和剪下包含選取節點的完整子樹，父子同時選取時只複製一次；副本保留節點樣式、分支內部的連接和完整概要。根節點不能剪下；剪貼簿寫入失敗或僅支援純文字時，原節點會保留。用滑鼠從任一已選節點開始拖曳，即可移動整組。拖到目標節點中央可成為其子節點，拖到上方或下方可成為同層節點。父子同時選取時只移動整個父分支一次，整批移動可一次復原。"
+					"Data": "。拖曳任一選取的節點就能移動整組，放到目標節點中間成為子節點，放到上方或下方成為同級節點。一次撤銷可還原整組。"
 				}
 			]
 		},
@@ -14302,43 +14388,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "選取一個節點後，"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl+V"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " / "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "⌘V"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 將剪貼簿內容貼上為子節點，"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl+Shift+V"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " / "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "⇧⌘V"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 貼上為同層級節點。也可使用底部的 "
+					"Data": "從底部的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -14347,7 +14397,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 選單執行複製、剪下和這兩種貼上。心智圖節點保留原有層級，普通文字、圖片和內容區塊則透過新節點的編輯器插入。編輯節點文字時，貼上沿用內文編輯行為；上傳圖片期間需等待上傳完成再離開節點編輯。"
+					"Data": " 選單或用上表的快速鍵複製、剪下和貼上分支。複製時會保留層級、樣式、分支內部的連線和完整的概要。根節點不能剪下。剪貼簿寫入失敗或只支援純文字時，原節點會保留。編輯節點時，內容會貼上到游標處。插入圖片後，請等上傳完成再結束編輯。"
 				}
 			]
 		},
@@ -14361,7 +14411,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "選取一個或多個節點後，啟動底部節點選單中的 "
+					"Data": "選取節點，在底部選單中點 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -14370,11 +14420,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 可一次建立所有有效分組，並可一次復原，隨後編輯第一個新概要。在畫布上按 Esc 結束多選模式。編輯概要文字時，Enter 儲存，Esc 取消文字編輯。選取概要後，Delete 或 Backspace 刪除概要。"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "顏色或寬度面板開啟時，按 Esc 關閉面板，並取消尚未儲存的寬度預覽。"
+					"Data": "。如果選取了多組節點，可以一次建立多個概要，也可一次撤銷。編輯概要時，按 Enter 儲存，按 Esc 取消。選取概要後，按 Delete 或 Backspace 刪除。顏色或寬度面板開啟時，Esc 會先關閉面板並取消尚未儲存的寬度預覽。"
 				}
 			]
 		},
@@ -14388,7 +14434,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "心智圖尺寸控制點取得鍵盤焦點後，使用方向鍵按 10 px 調整對應的寬度或高度；按住 "
+					"Data": "用鍵盤選取心智圖的尺寸手柄後，按方向鍵每次調整 10 px，按住 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -14397,7 +14443,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 再按方向鍵則每次調整 1 px。這些按鍵僅作用於目前取得焦點的尺寸控制點。拖曳過程中按 "
+					"Data": " 微調時每次調整 1 px。拖曳手柄時按 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -14406,7 +14452,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 可取消尺寸調整。"
+					"Data": " 可取消。"
 				}
 			]
 		},
@@ -15418,7 +15464,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "程式碼區塊尚未單獨設定 "
+					"Data": "縮排時優先使用目前程式碼區塊的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -15427,7 +15473,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 時，執行縮排或反縮排會從至少兩行非空程式碼中辨識一致的縮排，並儲存為該區塊的設定。支援辨識定位字元，或以 2、4、6、8 個空格為最小寬度且其他縮排為其整數倍的空格縮排。混合縮排或依據不足時沿用 "
+					"Data": "。若未個別設定，思源會嘗試從至少兩行非空程式碼中辨識縮排並記住結果。支援定位字元，或以 2、4、6、8 個空格為一級的縮排。混用空格和定位字元或無法判斷時，沿用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -15463,7 +15509,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。明確指定的區塊設定優先。辨識不會重新格式化既有程式碼。"
+					"Data": "。辨識縮排不會重新排版既有程式碼。"
 				}
 			]
 		},
@@ -15492,7 +15538,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可在 "
+					"Data": "五種提示區塊預設都沒有快速鍵。可在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -15528,7 +15574,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中為 Note、Tip、Important、Warning、Caution 五種提示區塊分別設定快捷鍵，預設均未綁定，行動端連接外接鍵盤後也可使用。行為參考引述區塊快捷鍵：轉換目前區塊或選取的區塊，無法轉換時插入空提示區塊。在提示區塊內，使用不同類型的快捷鍵會切換類型；使用相同類型的快捷鍵時，若僅有一個未摺疊子區塊則取消提示區塊，若有多個子區塊或子區塊已摺疊則在目前子區塊後插入空提示區塊。"
+					"Data": " 中分別設定，行動版接上外接鍵盤後也能用。按快速鍵可轉換目前區塊或選取的區塊，無法轉換時會插入空提示區塊。在提示區塊裡按另一種提示區塊的快速鍵可切換類型。再按同一快速鍵，只有一個未摺疊子區塊時會取消提示區塊，其他情況下會在目前子區塊後插入空提示區塊。"
 				}
 			]
 		},
@@ -15657,11 +15703,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "頁籤列取得焦點時，左右方向鍵移動頂部頁籤的焦點，上下方向鍵移動左側頁籤的焦點；內文中的方向鍵維持文字編輯行為。"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "編輯頁籤標題時，按 "
+					"Data": "焦點在分頁欄時，用左右方向鍵選擇頂部分頁，用上下方向鍵選擇左側分頁。編輯標題時，按 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -15679,15 +15721,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 結束編輯並進入內文；點擊內文也可結束編輯。"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "上下方向鍵在相鄰區塊、目前頁籤標題和內文之間移動焦點；在頁籤標題的開頭或末尾按左右方向鍵，游標維持在標題內。"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "編輯頁籤標題時，按 Esc 結束編輯並保留目前文字。"
+					"Data": " 進入正文，按 Esc 則結束編輯並保留文字。上下方向鍵還可以在相鄰區塊、標題和正文之間移動。"
 				}
 			]
 		},
@@ -18538,7 +18572,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "設定 "
+					"Data": "在文件樹和置頂文件區，"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -18556,7 +18590,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 後，在文件樹或置頂文件區可決定點擊或點按執行的操作：選擇「展開或折疊子文件」無需等待按兩下的判定；選擇「點擊展開或折疊子文件、按兩下開啟父文件」則按兩下或連續點按兩次開啟父文件並保持展開或折疊狀態，點擊需等待約 300 毫秒以判斷是否按兩下，仍可透過文件選單開啟父文件。展開時先載入子文件，資料就緒後再顯示；等待較久時箭頭位置顯示載入圓環，載入期間再次點擊箭頭可取消展開。沒有子文件時點擊或點按標題仍直接開啟；點擊有可開啟文件的文件圖示則開啟文件，否則修改圖示；筆記本圖示一律用於修改圖示。"
+					"Data": " 可以分別設定。如果只用點一下來展開或摺疊子文件，操作會立即生效。如果還要用按兩下開啟父文件，點一下後需要稍等片刻。也可以從文件選單開啟父文件。子文件載入時，再點一次箭頭可取消展開。沒有子文件時，點標題直接開啟文件。"
 				}
 			]
 		},
@@ -18777,7 +18811,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "以最近點擊的文檔為起點選取可見範圍，點擊父文檔名稱或圖示展開時也會更新起點；連續按住 Shift 點擊可擴展或縮小選取範圍，起點保持不變；起點失效時使用可見的已選文檔，沒有可用起點時僅選取本次點擊的文檔"
+									"Data": "從上次點選的文件開始連續選擇。點父文件名稱或圖示展開時也會設定起點。按住 Shift 再點另一篇文件，可調整選區而不改變起點"
 								}
 							]
 						}
@@ -18984,7 +19018,39 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "需設置為在當前分頁中打開"
+									"Data": "需開啟 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "設定"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "文件"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "頁籤"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "在當前分頁中打開"
 								}
 							]
 						}

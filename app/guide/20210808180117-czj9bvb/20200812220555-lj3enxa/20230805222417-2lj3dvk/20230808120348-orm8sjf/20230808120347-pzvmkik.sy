@@ -34,111 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "云端存储空间大小为 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "8G"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，分为以下部分："
-				}
-			]
-		},
-		{
-			"ID": "20230808120347-n76h4xw",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20230808120347-n76h4xw",
-				"updated": "20210721103222"
-			},
-			"Children": [
-				{
-					"ID": "20230808120347-qcr76ze",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230808120347-qcr76ze",
-						"updated": "20210721103035"
-					},
-					"Children": [
-						{
-							"ID": "20230808120347-ua8mc86",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230808120347-ua8mc86",
-								"updated": "20210721103035"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "同步数据：提供给同步功能使用，数据是加密的"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230808120347-g5rowgk",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230808120347-g5rowgk",
-						"updated": "20220708095532"
-					},
-					"Children": [
-						{
-							"ID": "20230808120347-arcek0i",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230808120347-arcek0i",
-								"updated": "20220708095532"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "备份数据：提供给备份功能使用，数据是加密的"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230808120347-gkgii76",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230808120347-gkgii76",
-						"updated": "20210721103222"
-					},
-					"Children": [
-						{
-							"ID": "20230808120347-tdcxyiu",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230808120347-tdcxyiu",
-								"updated": "20210721103222"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "资源文件：提供给复制到公众号、知乎和语雀等使用，HTTPS CDN"
-								}
-							]
-						}
-					]
+					"Data": "同步数据、云端备份和图床上的资源文件共用 8 GB 初始云端空间。"
 				}
 			]
 		},
@@ -152,7 +48,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用量可以在 "
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -170,7 +66,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中查看。"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "同步"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中可以查看各项用量。"
 				}
 			]
 		},
@@ -199,102 +104,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "同步数据和备份数据在本地加密后传到云端，云端不保存这两类数据的明文。此说明不适用于用于公开分发的资源文件图床；不要将图床当作加密备份。"
-				}
-			]
-		},
-		{
-			"ID": "20230808120347-y98y0ta",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20230808120347-y98y0ta",
-				"updated": "20210525220426"
-			},
-			"Children": [
-				{
-					"ID": "20230808120347-oqle51w",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230808120347-oqle51w",
-						"updated": "20220703222217"
-					},
-					"Children": [
-						{
-							"ID": "20230808120347-4yl157x",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230808120347-4yl157x",
-								"updated": "20220703222217"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "密钥仅存储在本地，不会上传到云端"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230808120347-zfcvqhd",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230808120347-zfcvqhd",
-						"updated": "20210721111300"
-					},
-					"Children": [
-						{
-							"ID": "20230808120347-w7bsuof",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230808120347-w7bsuof",
-								"updated": "20210721111300"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "加密和解密过程完全在本地设备上进行"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230808120347-1zl88rg",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230808120347-1zl88rg",
-						"updated": "20210525220426"
-					},
-					"Children": [
-						{
-							"ID": "20230808120347-boqoxyc",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230808120347-boqoxyc",
-								"updated": "20210525220426"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "加密算法为业界公认安全的 AES GCM"
-								}
-							]
-						}
-					]
+					"Data": "同步和备份时，思源在你的设备上用 AES-GCM 加密数据，解密也在本机完成。数据仓库密钥只保存在本机，不会上传到云端。图床用于分发资源文件，不提供这种加密保护。"
 				}
 			]
 		},
@@ -324,7 +134,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "开发者是否能够解密我的云端数据？"
+					"Data": "开发者能解密我同步或备份的数据吗？"
 				}
 			]
 		},
@@ -338,7 +148,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "无法解密。如果遗失密钥，任何人（包括开发者）都无法帮你从云端恢复数据。"
+					"Data": "不能。如果丢失了数据仓库密钥，开发者也无法帮你恢复云端数据。"
 				}
 			]
 		},
@@ -353,7 +163,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "是否能够付费扩容云端存储空间大小？"
+					"Data": "怎样增加云端空间？"
 				}
 			]
 		},
@@ -367,13 +177,13 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可以通过链滴积分兑换扩容，具体规则请看"
+					"Data": "可以用链滴积分"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
 					"TextMarkAHref": "https://ld246.com/article/1673936193811",
-					"TextMarkTextContent": "这里"
+					"TextMarkTextContent": "兑换更多存储空间"
 				},
 				{
 					"Type": "NodeText",

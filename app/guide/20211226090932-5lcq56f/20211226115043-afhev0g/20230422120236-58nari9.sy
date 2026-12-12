@@ -19,7 +19,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "先選擇要保護或找回的內容"
+					"Data": "從哪裡找回筆記？"
 				}
 			],
 			"HeadingLevel": 2
@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "誤改一篇文件時，先查文件歷史；要復原較大範圍的資料狀態時，再檢查快照範圍。自動儲存、歷史和快照各有用途，都不能取代裝置之外的獨立備份。"
+					"Data": "誤改了一篇文件，先看檔案歷史。要把一批檔案恢復到同一時間點，可以檢視資料快照。復原前請先保留現有資料，並確認哪些檔案會被替換。"
 				}
 			]
 		},
@@ -48,11 +48,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "復原步驟與範圍請參閱："
-				},
-				{
-					"Type": "NodeText",
-					"Data": " "
+					"Data": "本機恢復的步驟見《"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -63,7 +59,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " / "
+					"Data": "》。從雲端取回備份請看《"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -74,7 +70,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " / "
+					"Data": "》。恢復《"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -82,6 +78,10 @@
 					"TextMarkBlockRefID": "20260907120000-crytw01",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "加密筆記本"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "》前還要準備好主密碼和對應的金鑰備份。"
 				}
 			]
 		},
@@ -97,20 +97,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "本地設備"
-				}
-			]
-		},
-		{
-			"ID": "20230422120301-acei6ig",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230422120301-acei6ig",
-				"updated": "20261024161440"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "思源透過自動儲存、檔案歷史和資料快照提供不同層次的本機復原能力："
 				}
 			]
 		},
@@ -145,7 +131,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "編輯器中的內容變更會自動保存到磁碟上，實際寫入磁碟時間會根據文檔大小有所不同，通常情況下 1 秒以內會完成最終保存"
+									"Data": "思源會自動儲存修改，通常在 1 秒內寫入磁碟。較大的文件可能需要更長時間"
 								}
 							]
 						}
@@ -173,7 +159,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "支持"
+									"Data": "從《"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -181,6 +167,10 @@
 									"TextMarkBlockRefID": "20220615120005-e50u8z7",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "文件歷史"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "》可以找回文件或附件的舊版本"
 								}
 							]
 						}
@@ -208,7 +198,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "支持"
+									"Data": "《"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -216,6 +206,10 @@
 									"TextMarkBlockRefID": "20220615120134-cdqs2gt",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "資料快照"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "》記錄了某個時間點的資料，可以在回復前檢視內容"
 								}
 							]
 						}
@@ -243,7 +237,16 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "支援匯出和匯入包含 data 目錄的 Data 壓縮檔；它不是包含設定、檔案歷史和本地倉庫的完整工作空間備份"
+									"Data": "匯出的 Data 壓縮檔只包含 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 目錄，不含工作空間設定、檔案歷史和本機資料倉庫"
 								}
 							]
 						}
@@ -271,7 +274,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "禁止通過第三方同步硬碟軟體同步資料以避免造成文件損壞"
+									"Data": "請勿用第三方同步硬碟直接同步工作空間，以免損壞檔案"
 								}
 							]
 						}
@@ -329,7 +332,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "後的內容與預期不同，可以用以下方式檢查並找回先前的版本："
+					"Data": "後發現筆記和預期不同，可以先檢查下面幾處。"
 				}
 			]
 		},
@@ -364,7 +367,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "同步前生成資料快照，如果出現非預期的同步結果則可以通過該快照回復"
+									"Data": "思源會在同步前建立快照，需要時可回復到這份快照"
 								}
 							]
 						}
@@ -392,7 +395,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "同步時如果發生文件衝突"
+									"Data": "同一檔案的兩版內容發生衝突時，可在偵測到衝突的裝置上透過檔案歷史找回另一版"
 								}
 							]
 						},
@@ -405,34 +408,6 @@
 								"updated": "20261024163013"
 							},
 							"Children": [
-								{
-									"ID": "20230422120301-v1ugz3c",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20230422120301-v1ugz3c",
-										"updated": "20230422120301"
-									},
-									"Children": [
-										{
-											"ID": "20230422120301-gan2m26",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20230422120301-gan2m26",
-												"updated": "20230422120301"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "自動生成文件歷史，可以通過文件歷史回復"
-												}
-											]
-										}
-									]
-								},
 								{
 									"ID": "20230422120301-z8l8tpp",
 									"Type": "NodeListItem",
@@ -455,7 +430,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "也可以開啟 "
+													"Data": "如果希望下次衝突時另存一篇文件，可以提前開啟 "
 												},
 												{
 													"Type": "NodeTextMark",
@@ -478,11 +453,16 @@
 												{
 													"Type": "NodeTextMark",
 													"TextMarkType": "kbd",
-													"TextMarkTextContent": "同步衝突時生成衝突文件"
+													"TextMarkTextContent": "同步"
 												},
 												{
 													"Type": "NodeText",
-													"Data": ""
+													"Data": " - "
+												},
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "kbd",
+													"TextMarkTextContent": "同步衝突時生成衝突文件"
 												}
 											]
 										}
@@ -560,7 +540,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "總結"
+					"Data": "怎樣確認備份可用？"
 				}
 			]
 		},
@@ -574,7 +554,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "定期確認備份是否存在、時間是否合適，以及復原所需金鑰是否可用。發現異常時，先保留現有資料，再依相應復原流程操作。"
+					"Data": "定期檢查備份日期，確認找得到復原所需的金鑰。"
 				}
 			]
 		},
@@ -588,7 +568,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "儘管如此，我們依然建議你參考 321 備份原則（至少 3 個副本、2 種介質和 1 個異地存儲）進行定期資料備份。"
+					"Data": "可以按 3-2-1 原則安排備份。至少保留 3 份資料，分放在 2 種儲存媒體上，其中 1 份儲存在異地。"
 				}
 			]
 		},

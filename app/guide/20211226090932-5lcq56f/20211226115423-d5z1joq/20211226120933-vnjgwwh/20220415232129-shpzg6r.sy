@@ -81,7 +81,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "查詢由多個短語構成，可通過操作符 "
+					"Data": "用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -108,7 +108,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 組合為新的查詢。"
+					"Data": " 組合條件，可以指定哪些詞必須出現、哪些詞只要出現一個、哪些詞要排除。"
 				}
 			]
 		},
@@ -250,7 +250,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用英文圓括號 "
+					"Data": "用英文圓括號 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -259,7 +259,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 可以組合查詢的優先級，例如："
+					"Data": " 把需要先判斷的條件括起來。比較下面兩種寫法，就能看出括號對結果的影響。"
 				}
 			]
 		},
@@ -678,7 +678,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "所有非 ASCII 字符，或者"
+													"Data": "非 ASCII 字元，例如漢字"
 												}
 											]
 										}
@@ -706,7 +706,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "屬於 52 個大小寫英文字符（"
+													"Data": "大小寫英文字母（"
 												},
 												{
 													"Type": "NodeTextMark",
@@ -715,7 +715,7 @@
 												},
 												{
 													"Type": "NodeText",
-													"Data": "），或者"
+													"Data": "）"
 												}
 											]
 										}
@@ -743,7 +743,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "屬於 10 個 ASCII 數字字符（"
+													"Data": "數字（"
 												},
 												{
 													"Type": "NodeTextMark",
@@ -752,7 +752,7 @@
 												},
 												{
 													"Type": "NodeText",
-													"Data": "），或者"
+													"Data": "）"
 												}
 											]
 										}
@@ -780,16 +780,12 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "是下劃線 "
+													"Data": "下劃線 "
 												},
 												{
 													"Type": "NodeTextMark",
 													"TextMarkType": "code",
 													"TextMarkTextContent": "_"
-												},
-												{
-													"Type": "NodeText",
-													"Data": "，或者"
 												}
 											]
 										}
@@ -886,7 +882,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "短語由字串組成，可用 "
+					"Data": "要讓幾個詞按順序緊挨著出現，用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -895,7 +891,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 連接。分詞器會將輸入轉為詞元，短語要求這些詞元依序相鄰匹配。如果只需要多個關鍵字同時出現，而不要求相鄰，請使用 "
+					"Data": " 把它們連成一個短語。只要求這些詞出現在同一個區塊裡，用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -904,7 +900,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 組合查詢。"
+					"Data": " 即可。"
 				}
 			]
 		},
@@ -971,7 +967,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "搜尋"
+					"TextMarkTextContent": "搜索"
 				},
 				{
 					"Type": "NodeText",
@@ -1016,7 +1012,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "了解到這些以後，我們就可以通過查詢語法來實現查詢嵌入區塊，這樣查詢性能會更好："
+					"Data": "下面的例子用全文索引查詢符合條件的區塊，並把結果嵌入目前文件。"
 				}
 			]
 		},

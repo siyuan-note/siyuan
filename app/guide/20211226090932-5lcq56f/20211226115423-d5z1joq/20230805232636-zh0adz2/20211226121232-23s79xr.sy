@@ -20,7 +20,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "會員雲端服務包括："
+					"Data": "訂閱後可以使用以下雲端服務。"
 				}
 			]
 		},
@@ -197,17 +197,13 @@
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "tag",
 					"TextMarkTextContent": "注意"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​：雲端服務相關"
+					"Data": "，訂閱前請先瞭解各項服務的"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -232,7 +228,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "會員雲端服務需要付費訂閱後才能使用："
+					"Data": "選擇所在地區，檢視價格和訂閱方式。"
 				}
 			]
 		},

@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SiYuan оснащён встроенным CLI (интерфейсом командной строки), позволяющим напрямую обращаться к данным рабочего пространства без запуска службы ядра. Он удобен для автоматизации с помощью скриптов, массового управления и чтения/записи заметок совместно с ИИ-агентами."
+					"Data": "В командной строке SiYuan (CLI) можно искать заметки, вносить массовые правки и создавать снимки. Скрипты и ИИ-агенты могут вызывать команды без предварительного запуска сервера ядра."
 				}
 			]
 		},
@@ -376,13 +376,26 @@
 							},
 							"Children": [
 								{
+									"Type": "NodeText",
+									"Data": "В "
+								},
+								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "strong",
 									"TextMarkTextContent": "Linux"
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": после установки создайте символическую ссылку"
+									"Data": " замените "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/path/to/SiYuan"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " на каталог установки и создайте символическую ссылку"
 								}
 							]
 						},
@@ -405,7 +418,7 @@
 								},
 								{
 									"Type": "NodeCodeBlockCode",
-									"Data": "ln -s <каталог_установки>/resources/kernel/SiYuan-Kernel /usr/local/bin/siyuan\n"
+									"Data": "ln -s \"/path/to/SiYuan/resources/kernel/SiYuan-Kernel\" /usr/local/bin/siyuan\n"
 								},
 								{
 									"Type": "NodeCodeBlockFenceCloseMarker",
@@ -1347,17 +1360,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "--id"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: точное указание по ID блока, применяется в большинстве команд, таких как "
+									"Data": " задаёт ID блока, например в командах "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1366,16 +1375,12 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​, "
+									"Data": " и "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "document"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ и др."
 								}
 							]
 						}
@@ -1650,25 +1655,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "С помощью "
+					"Data": "Команда "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "dailynote create"
+					"TextMarkTextContent": "dailynote append"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ и "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "block append"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ можно массово добавлять записи в дневник; с помощью "
+					"Data": " добавляет текст в сегодняшнюю заметку и при необходимости создаёт её. Для значков и тегов документов используйте "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1677,7 +1673,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ — массово задавать значки и теги документов."
+					"Data": "."
 				}
 			]
 		},
@@ -2620,7 +2616,34 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Управление созданием, поиском, перемещением и удалением документов."
+					"Data": "Чтобы создать дочерний документ, укажите в "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "document create --path"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " путь из идентификаторов документов. В примере "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/parent-doc-id"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " замените "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "parent-doc-id"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " на ID родительского документа. Без пути документ появится в корне блокнота."
 				}
 			]
 		},
@@ -3383,7 +3406,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan document list --notebook notebook-id\nsiyuan document list --notebook notebook-id --hpath \"/Папка\"\n\nsiyuan document create --notebook notebook-id --title \"Новый документ\"\nsiyuan document create --notebook notebook-id --title \"Новый документ\" --path \"/Папка\"\nsiyuan document create --notebook notebook-id --title \"Новый документ\" --markdown \"# Заголовок\"\n\nsiyuan document get --id doc-id\nsiyuan document remove --id doc-id\nsiyuan document rename --id doc-id --title \"Новый заголовок\"\nsiyuan document duplicate --id doc-id\nsiyuan document info --id doc-id\nsiyuan document search \"ключевое слово\"\n\nsiyuan document move --id doc-id --notebook target-nb\nsiyuan document move --id doc-id --notebook target-nb --hpath \"/Целевая папка\"\n"
+					"Data": "siyuan document list --notebook notebook-id\nsiyuan document list --notebook notebook-id --hpath \"/Папка\"\n\nsiyuan document create --notebook notebook-id --title \"Новый документ\"\nsiyuan document create --notebook notebook-id --title \"Новый документ\" --path \"/parent-doc-id\"\nsiyuan document create --notebook notebook-id --title \"Новый документ\" --markdown \"# Заголовок\"\n\nsiyuan document get --id doc-id\nsiyuan document remove --id doc-id\nsiyuan document rename --id doc-id --title \"Новый заголовок\"\nsiyuan document duplicate --id doc-id\nsiyuan document info --id doc-id\nsiyuan document search \"ключевое слово\"\n\nsiyuan document move --id doc-id --notebook target-nb\nsiyuan document move --id doc-id --notebook target-nb --hpath \"/Целевая папка\"\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -3416,7 +3439,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Запрос, вставка, обновление, удаление и перемещение блоков в документах. Содержимое можно передать напрямую через "
+					"Data": "Передайте Markdown через "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3425,7 +3448,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ или прочитать из файла с помощью "
+					"Data": " или прочитайте его из файла с помощью "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3434,7 +3457,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​."
+					"Data": ". При обновлении укажите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--lock-type"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", чтобы отклонить правку, меняющую тип блока."
 				}
 			]
 		},
@@ -4149,6 +4181,19 @@
 								{
 									"Type": "NodeText",
 									"Data": "​]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " ["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--lock-type"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
 								}
 							]
 						},
@@ -5474,7 +5519,34 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Выгрузка данных в облако или загрузка из облака."
+					"Data": "Для синхронизации используйте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan sync"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". В полностью ручном режиме укажите направление. Сначала проверьте, какую копию нужно сохранить. Команда "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "sync push"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " отправляет данные в облако, а "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "sync pull"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " скачивает их."
 				}
 			]
 		},
@@ -6289,7 +6361,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Импорт внешних файлов в указанный блокнот."
+					"Data": "При импорте Markdown или "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".sy.zip"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " укажите блокнот. Команда "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "import data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " записывает данные в текущее рабочее пространство и может перезаписать файлы по тем же путям. Сначала сделайте резервную копию."
 				}
 			]
 		},
@@ -6707,7 +6797,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Просмотр и чтение заметок из облачного ящика «Входящие» (веб-страницы, сообщения, вложения и т. д.), а также их преобразование в локальные документы. Требуется платная подписка."
+					"Data": "Подписчики могут читать заметки в облачных «Входящих» и преобразовывать их в локальные документы. По умолчанию "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "inbox convert"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " удаляет из облака оригиналы успешно преобразованных заметок. Чтобы сохранить их, добавьте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--remove-after=false"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -7037,7 +7145,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan inbox list\nsiyuan inbox list --page 2\n\nsiyuan inbox get --id shorthand-id\n\nsiyuan inbox convert --ids \"id1,id2\" --notebook notebook-id\nsiyuan inbox convert --ids \"id1,id2\" --notebook notebook-id --path \"/Папка\"\nsiyuan inbox convert --ids \"id1\" --notebook notebook-id --remove-after=false\n"
+					"Data": "siyuan inbox list\nsiyuan inbox list --page 2\n\nsiyuan inbox get --id shorthand-id\n\nsiyuan inbox convert --ids \"id1,id2\" --notebook notebook-id --remove-after=false\nsiyuan inbox convert --ids \"id1,id2\" --notebook notebook-id --path \"/Папка/\" --remove-after=false\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -7587,7 +7695,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan history list\nsiyuan history list --notebook notebook-id --op delete --type 0 --page 1\nsiyuan history search \"ключевое слово\" --notebook notebook-id --op update\nsiyuan history get --path \"history/...\"\nsiyuan history rollback --path \"history/...\"\nsiyuan history clear\n"
+					"Data": "siyuan history list\nsiyuan history list --notebook notebook-id --op delete --type 0 --page 1\nsiyuan history search \"ключевое слово\" --notebook notebook-id --op update\nsiyuan history get --path \"history/...\"\nsiyuan history rollback --path \"history/...\"\nsiyuan history clear --dry-run\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -8381,7 +8489,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan repo list\nsiyuan repo list --tag --page 1\nsiyuan repo create --memo \"Резервная копия перед обновлением\"\nsiyuan repo tag --id snapshot-id --name \"v1.0\"\nsiyuan repo untag --name \"v1.0\"\nsiyuan repo checkout --id snapshot-id\nsiyuan repo diff --left id1 --right id2\nsiyuan repo search \"ключевое слово\"\nsiyuan repo purge\nsiyuan repo file get --id file-id\nsiyuan repo file rollback --id file-id\nsiyuan repo file open --id file-id\nsiyuan repo file export --id file-id\n"
+					"Data": "siyuan repo list\nsiyuan repo list --tag --page 1\nsiyuan repo create --memo \"Резервная копия перед обновлением\"\nsiyuan repo tag --id snapshot-id --name \"v1.0\"\nsiyuan repo untag --name \"v1.0\"\nsiyuan repo checkout --id snapshot-id\nsiyuan repo diff --left id1 --right id2\nsiyuan repo search \"ключевое слово\"\nsiyuan repo purge --dry-run\nsiyuan repo file get --id file-id\nsiyuan repo file rollback --id file-id\nsiyuan repo file open --id file-id\nsiyuan repo file export --id file-id\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -9382,7 +9490,34 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Управление файлами ресурсов в документах."
+					"Data": "Сначала проверьте список "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "asset unused"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Команда "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "asset clean"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " без "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--path"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " удалит все неиспользуемые ресурсы."
 				}
 			]
 		},
@@ -9673,7 +9808,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan asset upload --id doc-id --file ./image.png --file ./doc.pdf\nsiyuan asset unused\nsiyuan asset clean\nsiyuan asset clean --path \"assets/xxx.png\"\nsiyuan asset stat --path \"assets/image/xxx.png\"\n"
+					"Data": "siyuan asset upload --id doc-id --file ./image.png --file ./doc.pdf\nsiyuan asset unused\nsiyuan asset clean --dry-run\nsiyuan asset clean --path \"assets/xxx.png\" --dry-run\nsiyuan asset stat --path \"assets/image/xxx.png\"\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -10006,7 +10141,43 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Управление полями, строками и представлениями баз данных."
+					"Data": "Укажите базу данных через "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--av"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Перед очисткой проверьте список "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "database unused"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Команда "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "database clean"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " без "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--av"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " удаляет все неиспользуемые базы."
 				}
 			]
 		},
@@ -11355,7 +11526,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan database search \"ключевое слово\"\nsiyuan database get --av db-id\nsiyuan database render --av db-id --view view-id --query \"фильтр\" --page 1 --size 50\nsiyuan database keys --av db-id\n\nsiyuan database key add --av db-id --name \"Статус\" --type select\nsiyuan database key add --av db-id --name \"Сумма\" --type number --icon 1f4b0\nsiyuan database key add --av db-id --name \"Примечание\" --type text --prev previous-key-id\nsiyuan database key remove --av db-id --key key-id --remove-relation-dest\n\nsiyuan database unused\nsiyuan database clean\nsiyuan database clean --av db-id\n\nsiyuan database item add --av db-id\nsiyuan database item add --av db-id --block block-id --content \"Текст\"\nsiyuan database item add --av db-id --view view-id --previous prev-id\nsiyuan database item remove --av db-id --ids \"item1,item2\"\nsiyuan database item update --av db-id --key key-id --item item-id --value '{\"content\": \"Новое значение\"}'\n"
+					"Data": "siyuan database search \"ключевое слово\"\nsiyuan database get --av db-id\nsiyuan database render --av db-id --view view-id --query \"фильтр\" --page 1 --size 50\nsiyuan database keys --av db-id\n\nsiyuan database key add --av db-id --name \"Статус\" --type select\nsiyuan database key add --av db-id --name \"Сумма\" --type number --icon 1f4b0\nsiyuan database key add --av db-id --name \"Примечание\" --type text --prev previous-key-id\nsiyuan database key remove --av db-id --key key-id --remove-relation-dest\n\nsiyuan database unused\nsiyuan database clean --dry-run\nsiyuan database clean --av db-id --dry-run\n\nsiyuan database item add --av db-id\nsiyuan database item add --av db-id --block block-id --content \"Текст\"\nsiyuan database item add --av db-id --view view-id --previous prev-id\nsiyuan database item remove --av db-id --ids \"item1,item2\"\nsiyuan database item update --av db-id --key key-id --item item-id --value '{\"content\": \"Новое значение\"}'\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",

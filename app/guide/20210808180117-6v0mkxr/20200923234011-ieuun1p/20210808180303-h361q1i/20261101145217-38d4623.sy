@@ -71,7 +71,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "For ordinary Markdown resource links in a local workspace, choose "
+					"Data": "In a local workspace, open the menu for a Markdown asset link and choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -89,7 +89,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to edit the original resource file. This entry is unavailable for remote workspaces, encrypted notebook resources, and external file links, so remote paths and decrypted temporary copies are not mistaken for the original file."
+					"Data": " to edit the original file. This option is unavailable for remote workspaces, encrypted notebook assets and external file links."
 				}
 			]
 		},
@@ -707,7 +707,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Complex documents with dense tables or code can still pause while rendering, switching modes, or saving; the size limit does not guarantee smooth interaction."
+					"Data": "Even a small file can be slow to preview, save or switch between modes if it contains many tables or dense code."
 				}
 			]
 		},

@@ -31,7 +31,7 @@
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "关闭思源笔记时会自动删除用户指南，可以点击 "
+							"Data": "退出思源时，系统会自动删除这份指南。下次可以从 "
 						},
 						{
 							"Type": "NodeTextMark",
@@ -49,7 +49,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": " 再次查看。"
+							"Data": " 重新打开。"
 						}
 					]
 				}
@@ -65,7 +65,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "第一次使用思源？先试试下面几个步骤。"
+					"Data": "第一次用思源？试着写一条笔记，再从另一篇文档引用它。"
 				}
 			]
 		},
@@ -115,7 +115,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "桌面端在文档面板的 "
+									"Data": "先建一个笔记本。电脑上用文档面板的 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -124,7 +124,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 菜单中新建笔记本，移动端在 "
+									"Data": " 菜单，手机上用 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -139,10 +139,6 @@
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "创建"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 中新建笔记本，然后在笔记本下新建文档"
 								}
 							]
 						}
@@ -170,16 +166,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "桌面端输入 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "/"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 打开功能菜单，移动端可用编辑工具栏，也可在设置中启用斜杠菜单"
+									"Data": "在笔记本里新建一篇文档，给它起个标题，写下想记住的事"
 								}
 							]
 						}
@@ -203,7 +190,16 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "给文档起个标题，写下第一条笔记"
+									"Data": "想把几件事列出来，可以在电脑上输入 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 选择列表，或在手机上用编辑工具栏"
 								}
 							]
 						}
@@ -231,7 +227,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在另一篇文档中输入 "
+									"Data": "再建一篇文档，输入 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -240,7 +236,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "，搜索刚才的标题并选中它"
+									"Data": " 和刚才的标题，在搜索结果中选中第一篇文档"
 								}
 							]
 						}
@@ -417,19 +413,11 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "阅读 "
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20260830213256-ye4cos4",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "内容块选择、移动与编辑"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "，了解基本编辑操作"
 								}
 							]
 						}
@@ -455,10 +443,6 @@
 								"updated": "20261128144607"
 							},
 							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "熟悉"
-								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
@@ -490,10 +474,6 @@
 								"updated": "20261128144607"
 							},
 							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "查看"
-								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
@@ -3241,7 +3221,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "我们希望在接下来的时间里，思源能够成为你生活和学习的效率工具，帮助你实现更多的目标和计划。🙏"
+					"Data": "愿思源帮你记下想法，也帮你在需要时找到它们。"
 				}
 			]
 		}

@@ -154,7 +154,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "リセット前に思源を正常に終了し、ワークスペース全体をバックアップしてください。暗号化ノートブックがある場合は、対応する暗号化キーのバックアップを別途保存し、マスターパスワードが使えることを確認してください。古い同期ディレクトリとクラウドスナップショットは、新しい同期の完了、データの完全性、復元に必要な情報の保管を確認してから、必要に応じて削除してください。"
+					"Data": "リポジトリをリセットすると、この端末のリポジトリキーとローカルスナップショットがすべて削除され、クラウド同期がオフになります。ワークスペースのドキュメントは残ります。"
 				}
 			]
 		},
@@ -200,7 +200,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "複数のデバイスでデータリポジトリキーが正しく初期化されている場合、すべてのデバイスでキーは同じになり、"
+									"Data": "同じワークスペースを同期した別の端末を確認します。キーが残っていれば、そちらで "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -245,7 +245,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " から取得できます"
+									"Data": " を選び、この端末にインポートします"
 								}
 							]
 						}
@@ -279,7 +279,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "複数のデバイスでデータリポジトリキーが正しく設定されていない場合、またはすべてのデバイスのキー文字列を取得できない場合は、以下の手順でキーをリセットします:"
+									"Data": "どの端末にも使えるキーがない場合に限り、以下の手順でリセットしてください"
 								}
 							]
 						},
@@ -331,7 +331,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "思源を正常に終了してワークスペース全体をバックアップし、暗号化ノートブックがある場合は対応する暗号化キーのバックアップとマスターパスワードも保管する"
+													"Data": "「必要時にダウンロード」を利用している場合は「すべてダウンロード」に切り替え、完了を待ちます。SiYuan を通常の手順で終了し、ワークスペース全体をバックアップします。暗号化ノートブックがある場合はキーを別途バックアップし、マスターパスワードが使えることも確認します"
 												}
 											]
 										}
@@ -367,7 +367,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": ""
+													"Data": "SiYuan を再起動し、"
 												},
 												{
 													"Type": "NodeTextMark",
@@ -412,7 +412,7 @@
 												},
 												{
 													"Type": "NodeText",
-													"Data": " からデータリポジトリのリセットを実行します"
+													"Data": " を選びます"
 												}
 											]
 										}
@@ -448,7 +448,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "データリポジトリキーを再初期化します。一台のデバイスでキーを初期化した後、他のデバイスでキーをインポートします"
+													"Data": "1 台で新しいリポジトリキーを生成し、ほかの端末にそのキーをインポートします"
 												}
 											]
 										}
@@ -484,7 +484,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "クラウドで新しい同期ディレクトリを使用し、新しい同期の完了、データの完全性、復元に必要な情報の保管を確認してから、必要に応じて古いディレクトリを削除する"
+													"Data": "新しいクラウドディレクトリで同期し、ノートとリソースファイルが揃っていることを確認します"
 												}
 											]
 										}
@@ -520,7 +520,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "新しい同期の完了、データの完全性、復元に必要な情報の保管を確認してから、必要に応じて古いクラウドスナップショットを削除する"
+													"Data": "データが揃い、復元に必要なキーとバックアップを保管できたことを確認してから、不要になった古い同期ディレクトリやクラウドスナップショットを削除します"
 												}
 											]
 										}
@@ -640,7 +640,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ノートに挿入された画像やファイルは、アセットへの参照です。ノート内のコンテンツを削除しても、その場所の参照だけが削除され、対応するアセットは削除されません。同じアセットがほかのドキュメント、データベース、ドキュメントのタイトル画像、HTML などから参照されている可能性があるためです。"
+					"Data": "画像や添付ファイルを挿入すると、ノートにそのファイルへの参照が作られます。ノートから画像や添付ファイルを削除しても、消えるのはその参照だけです。"
 				}
 			]
 		},
@@ -654,7 +654,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "たとえば同じ画像を 2 つのノートに載せた場合、片方から画像を消しても、もう片方は元ファイルを使っています。添付ファイルを残すことで、取り消しや同期も行えます。空き容量を増やしたいときは、ワークスペース全体で未参照のアセットを確認してください。"
+					"Data": "例えば 2 つのノートに同じ画像があれば、片方から消してももう片方では表示されます。データベース、タイトル画像、HTML でも同じファイルを使うことがあります。"
 				}
 			]
 		},
@@ -668,7 +668,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "これらのファイルが不要であることを確認したら、"
+					"Data": "空き容量を増やすには、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -695,7 +695,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で確認してクリーンアップできます。クリーンアップ操作は"
+					"Data": " で一覧を確認し、不要なファイルだけを削除してください。誤って削除したファイルは保存期間内なら「"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -706,7 +706,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "に記録されます。誤って削除した場合は、データ履歴でアセットを選択してロールバックできます。"
+					"Data": "」から復元できます。"
 				}
 			]
 		},
@@ -844,7 +844,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "アプリストアからインストールした場合はアプリストアからアップデートしてください"
+									"Data": "アプリストアからインストールした場合は、同じストアで更新します"
 								}
 							]
 						}
@@ -874,7 +874,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "デスクトップ版をインストーラーからインストールした場合は、"
+									"Data": "Windows または macOS のインストーラーを使った場合は、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -901,7 +901,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " を有効にすると、最新バージョンのインストールパッケージが自動的にダウンロードされ、インストールを促す案内が表示されます。終了時はリリースのお知らせを確認してから、「今すぐインストール」または「今はインストールしない」を選べます"
+									"Data": " をオンにできます。ダウンロードが終われば、終了時にインストールするかどうかを選べます"
 								}
 							]
 						}
@@ -931,7 +931,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "モバイル版をインストールパッケージからインストールした場合は、新しいパッケージをダウンロードしてインストールしてください"
+									"Data": "手動で更新するには、お使いの OS 用の最新版をダウンロードしてください"
 								}
 							]
 						}
@@ -949,8 +949,40 @@
 			},
 			"Children": [
 				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
 					"Type": "NodeText",
-					"Data": "[設定] - [情報] - [現在のバージョン] で更新を確認するか、"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "情報"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "現在のバージョン"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "アップデートを確認"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選ぶか、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -960,7 +992,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "をフォローして新しいバージョンを入手できます。"
+					"Data": "からダウンロードできます。"
 				}
 			]
 		},
@@ -990,7 +1022,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "サードパーティの同期ソフトでデータを同期できる？"
+					"Data": "外部の同期フォルダーにワークスペースを置けますか？"
 				}
 			]
 		},
@@ -1005,7 +1037,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "サードパーティの同期ソフトによるデータ同期はサポートされておらず、データが破損する可能性がありますが、サードパーティの"
+					"Data": "ワークスペースのフォルダーを直接同期すると、データが破損するおそれがあります。ご自身のストレージを利用するには「"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1016,7 +1048,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "はサポートされています。"
+					"Data": "」をご覧ください。"
 				}
 			]
 		},
@@ -1031,7 +1063,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Data のエクスポートとインポートで手動転送することもできますが、継続的な同期ではありません。インポート前に転送先ワークスペースをバックアップしてください。対象範囲と手順はインポートとエクスポートの章を参照してください。"
+					"Data": "一度だけ移す場合は、元の端末で Data をエクスポートし、移行先でインポートします。先に移行先のワークスペースをバックアップしてください。詳しくはインポートとエクスポートの章をご覧ください。"
 				}
 			]
 		},
@@ -1066,7 +1098,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "デスクトップ："
+									"Data": "デスクトップ版でもモバイル版でも、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1093,7 +1125,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " - "
+									"Data": " から "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1102,135 +1134,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "設定"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "アプリ"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "データ"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
+									"Data": " または "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "インポート Data"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-fgvjudu",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240530101000-fgvjudu",
-						"updated": "20261016191102"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-jjauibs",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240530101000-jjauibs",
-								"updated": "20261016191102"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "モバイル："
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "設定"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "アプリ"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "データ"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "エクスポート Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "設定"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "アプリ"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "データ"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "インポート Data"
+									"Data": " を選びます"
 								}
 							]
 						}
@@ -1248,7 +1161,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "macOS では、SiYuan はデスクトップ、ドキュメント、iCloud ドライブ フォルダーにアクセスして、ワークスペースが iCloud 同期パスの下に配置されているかどうかを検出します。 SiYuan がお客様の個人情報を盗み見ることは決してありませんのでご安心ください。"
+					"Data": "macOS では、ワークスペースが iCloud の同期対象になっているかどうかを調べるため、SiYuan はデスクトップ、書類、iCloud Drive の各フォルダーにアクセスします。"
 				}
 			]
 		},
@@ -1271,10 +1184,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "一部のブロックでブロックアイコンが見つからないんだけど？",
-					"Properties": {
-						"id": ""
-					}
+					"Data": "ブロックアイコンが見当たらないときは？"
 				}
 			]
 		},
@@ -1288,7 +1198,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "既定では簡略表示です。項目が1つだけのリストでも、リストとリスト項目のアイコンは表示されます。現在のブロックから先頭の子ブロックへと続く階層で、簡略表示により非表示になっているアイコンも表示するには "
+					"Data": "既定では一部のブロックアイコンが省略されます。例えばリスト項目内の最初の段落です。"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1324,7 +1234,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を有効にします。各アイコンから対応するブロックのメニューを開いたり、そのブロックをドラッグしたりできます。"
+					"Data": " をオンにすると、その段落のアイコンからメニューを開いたり、段落をドラッグしたりできます。"
 				}
 			]
 		},
@@ -1424,7 +1334,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "データは、"
+					"Data": "ノートや関連ファイルは"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1435,7 +1345,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "の workspace/data/ フォルダの中に保存されます。それぞれのフォルダの内容は:"
+					"Data": "の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " フォルダーに保存されます。主なフォルダーの内容は次のとおりです。"
 				}
 			]
 		},
@@ -1772,17 +1691,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "plugins"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: "
+									"Data": " には"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1790,6 +1705,28 @@
 									"TextMarkBlockRefID": "20240530101000-8m2dowc",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "プラグイン"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "、"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "themes"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " と "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "icons"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " にはそれぞれ外部のテーマとアイコンパックが保存されます"
 								}
 							]
 						}
@@ -1866,7 +1803,16 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "残りのフォルダはユーザーが作成したノートブックフォルダで、拡張子 .sy のファイルにドキュメントデータが保存されます。通常のノートブックではドキュメントデータを JSON 形式で保存します。暗号化ノートブックのドキュメントファイルは暗号文で保存されるため、JSON として直接読み書きしないでください。詳しくは"
+									"Data": "ノートブックごとに専用のフォルダーがあり、"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".sy"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " ファイルにドキュメントを保存します。通常のノートブックでは JSON 形式ですが、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1874,6 +1820,10 @@
 									"TextMarkBlockRefID": "20260907120000-cryja01",
 									"TextMarkBlockRefSubtype": "d",
 									"TextMarkTextContent": "暗号化ノートブック"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "ではファイルが暗号化されるため、JSON として直接読み書きできません"
 								}
 							]
 						}
@@ -1932,6 +1882,10 @@
 			},
 			"Children": [
 				{
+					"Type": "NodeText",
+					"Data": "有料機能とサブスクリプションについては「"
+				},
+				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20240530101000-cb37szr",
@@ -1940,7 +1894,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "を利用するには有料会員登録が必要です。詳しくは"
+					"Data": "」と"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2060,10 +2014,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SiYuan は、この「飲水思源」の精神を体現するツールとして、知識管理を行う人々が知識の源泉や繋がりを忘れず、さらに重要なこととして、学んだことを社会や人類全体に貢献することを忘れてほしくないという願いが込められています。",
-					"Properties": {
-						"id": ""
-					}
+					"Data": "知識の出どころを大切にし、知識同士のつながりを見つけ、学んだことを社会に還元してほしい。そんな願いを込めています。"
 				}
 			]
 		},

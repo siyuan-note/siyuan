@@ -20,7 +20,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "よく見るブロックを手元に置くにはブックマークを、複数の内容をテーマ別に分類するにはタグを使います。以下で追加、探し方、解除を説明します。ブックマークを解除してもブロックは削除されません。"
+					"Data": "よく読み返すブロックにはブックマークを付けます。複数のノートの内容をテーマごとにまとめるには、タグが便利です。"
 				}
 			]
 		},
@@ -51,7 +51,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "コンテンツブロックをブックマークに追加するには、ブロックメニューから属性を開いてブックマークの名前を設定します。"
+					"Data": "ブロックアイコンのメニューから属性パネルを開き、ブックマーク名を入力します。"
 				}
 			]
 		},
@@ -131,7 +131,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "#タグ名# 構文を使う前に、エディタ設定でインラインタグ構文を有効にしてください。名前の前後に # を一つずつ置きます。この区切り記号はタグ名には含まれません。"
+					"Data": "タグを直接入力するには、エディターの設定でインラインタグ構文を有効にします。"
 				}
 			]
 		},
@@ -146,34 +146,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "タグはコンテンツブロックにマークを付けるためのもので、タグとなる文字列を選択してフローティングツールバーからタグ付けするか、文字列の前後を "
+					"Data": "タグ名の前後に # を付けます。たとえば "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "#タグ名#"
+					"TextMarkTextContent": "#読書#"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ のように囲みます (これは、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "エディタ"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " の Markdown インラインタグ構文が有効である必要があります)。"
+					"Data": " と入力すると、そのブロックに「読書」タグが付きます。"
 				}
 			]
 		},
@@ -188,7 +170,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "タグは階層構造をサポートしているため、コンテンツブロックを簡単に分類・整理できます。異なる階層を区切るには "
+					"Data": "タグの階層は "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -197,16 +179,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ を使用します (例: "
+					"Data": " で区切ります。たとえば "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "#A/B/C#"
+					"TextMarkTextContent": "#読書/文学#"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​)。"
+					"Data": " と入力すると、「読書」の下に「文学」が表示されます。"
 				}
 			]
 		},

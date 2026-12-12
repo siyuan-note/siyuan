@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To change the appearance directly, install and select a theme pack first. Use a CSS snippet for small style adjustments. JS snippets change application behavior; see the disabling and recovery notes below."
+					"Data": "Install a theme to change the overall look of SiYuan. Use a CSS snippet for small adjustments, or a JS snippet to change how SiYuan behaves."
 				}
 			]
 		},
@@ -354,7 +354,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Get the theme from somewhere and unzip it"
+									"Data": "Extract the downloaded theme"
 								}
 							]
 						}
@@ -415,7 +415,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Open the theme folder"
+									"TextMarkTextContent": "Open Theme Folder"
 								}
 							]
 						}
@@ -447,7 +447,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Copy the theme to this folder"
+									"Data": "Copy the extracted theme folder here"
 								}
 							]
 						}
@@ -650,13 +650,26 @@
 							},
 							"Children": [
 								{
+									"Type": "NodeText",
+									"Data": "Use "
+								},
+								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "strong",
-									"TextMarkTextContent": "CSS Snippets"
+									"TextMarkTextContent": "CSS snippets"
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": Used to override theme styles, such as modifying color variables, adjusting layout spacing, etc. Refer to the CSS variables in the theme and theme.css when writing"
+									"Data": " to adjust colors, spacing and other styles. The theme’s "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "theme.css"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " file lists the available variables"
 								}
 							]
 						}
@@ -707,11 +720,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Disabling a CSS snippet removes its styles. Disabling a JS snippet does not undo actions it has already performed; disable it and reload the interface to clear its runtime effects."
-				},
-				{
-					"Type": "NodeText",
-					"Data": " Data already written by a snippet must be restored separately."
+					"Data": "Disabling a CSS snippet removes its styles. To stop a JS snippet that has already run, disable it and reload the interface. Any data it changed must be restored separately."
 				}
 			]
 		},
@@ -831,7 +840,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Input title"
+									"Data": "Add a snippet and give it a name"
 								}
 							]
 						}
@@ -861,7 +870,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "According to the theme and the variables in theme.css, refer to the following writing method to encode and fill in the code snippet"
+									"Data": "Enter the CSS. This example sets the primary color to red in the daylight theme and blue in the midnight theme"
 								}
 							]
 						},
@@ -948,7 +957,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Click the Confirm button"
+									"Data": "Confirm to save the snippet"
 								}
 							]
 						}
@@ -1250,7 +1259,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Give your subject a nice name, such as "
+									"Data": "Choose a name for the theme, such as "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1316,7 +1325,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Open theme folder"
+									"TextMarkTextContent": "Open Theme Folder"
 								}
 							]
 						}
@@ -1350,7 +1359,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Create a new folder "
+									"Data": "Create a folder named "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1359,7 +1368,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ in the opened folder, and create new "
+									"Data": " and add "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1368,7 +1377,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ and "
+									"Data": " and "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1377,16 +1386,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ files in "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "alice"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​, for specific examples, please refer to GitHub repo: siyuan-note/theme-sample\n"
+									"Data": " to it. See siyuan-note/theme-sample for an example"
 								}
 							]
 						}
@@ -1418,16 +1418,12 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Open the "
+									"Data": "Define the theme’s styles in "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "theme.css"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " file to start your coding journey"
 								}
 							]
 						}
@@ -1606,7 +1602,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Use the developer tools to locate and adjust styles: open the developer tools, enable the element picker, click the UI element to modify, inspect the corresponding "
+									"Data": "Use the element picker in the developer tools to select part of the interface. Inspect its "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1615,7 +1611,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " in the "
+									"Data": " in "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1624,16 +1620,12 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " panel, and adjust its styles in the "
+									"Data": " and try changes in "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "Styles"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " panel"
 								}
 							]
 						}

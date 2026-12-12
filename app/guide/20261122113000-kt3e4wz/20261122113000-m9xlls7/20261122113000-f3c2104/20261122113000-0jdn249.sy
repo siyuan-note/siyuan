@@ -63,7 +63,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Игнорирование глобального поиска и игнорирование поиска ссылок настраиваются отдельно:"
+					"Data": "Откройте или создайте файл для нужного вида поиска."
 				}
 			]
 		},
@@ -98,16 +98,12 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Игнорирование глобального поиска: вручную создайте или отредактируйте в файловой системе "
+									"Data": "Для глобального поиска — "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "рабочее пространство/data/.siyuan/searchignore"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ — текстовый файл"
 								}
 							]
 						}
@@ -135,16 +131,12 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Игнорирование поиска ссылок: вручную создайте или отредактируйте в файловой системе "
+									"Data": "Для поиска при вставке ссылки — "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "рабочее пространство/data/.siyuan/refsearchignore"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ — текстовый файл"
 								}
 							]
 						}

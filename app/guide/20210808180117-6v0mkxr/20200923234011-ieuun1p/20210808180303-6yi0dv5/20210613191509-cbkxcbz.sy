@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use attributes to name a block, give it an alias, or track progress. Each attribute has a name and a value. For example, a progress attribute might have the value 30. You can use the built-in attributes below or add your own."
+					"Data": "Give a block a name or aliases, or add a custom attribute to track progress. Each attribute has a name and a value. For example, the value of “progress” could be 30."
 				}
 			]
 		},
@@ -77,7 +77,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Attributes"
+					"TextMarkTextContent": "Attribute"
 				},
 				{
 					"Type": "NodeText",
@@ -124,7 +124,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Attributes"
+					"TextMarkTextContent": "Attribute"
 				},
 				{
 					"Type": "NodeText",
@@ -406,7 +406,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Drag aliases to reorder them; the order is saved when you release. Touchscreens also support dragging. Press "
+					"Data": "Drag aliases to reorder them on desktop or mobile. Release to save, or press "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -415,7 +415,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " while dragging to cancel the reorder."
+					"Data": " while dragging to cancel."
 				}
 			]
 		},
@@ -444,7 +444,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "For example, when we set the properties of "
+					"Data": "This SQL query finds blocks with both "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -462,7 +462,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " for the content block, we can query all content blocks with a progress of 30 and a priority of 2 through SQL:"
+					"Data": "."
 				}
 			]
 		},

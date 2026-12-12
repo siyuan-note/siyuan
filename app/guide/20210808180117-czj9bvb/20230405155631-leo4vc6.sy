@@ -35,7 +35,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "性能取决于硬件、系统负载、数据规模和内容结构。遇到卡顿时，先确定是启动、搜索、编辑还是网络访问较慢，再按下面对应的项目调整。"
+					"Data": "遇到卡顿时，先看看是整个应用都慢，还是只有搜索、编辑某篇文档或远程访问时才慢。"
 				}
 			]
 		},
@@ -49,7 +49,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "先选一个能重复出现卡顿的操作。每次只调整一项，再用同一文档和操作比较；没有改善就恢复原设置，避免同时改动多个参数而无法判断原因。"
+					"Data": "每次只改一项设置，在同一篇文档里重复刚才的操作。没有改善就恢复原设置。"
 				}
 			]
 		},
@@ -64,21 +64,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "整体性能"
-				}
-			]
-		},
-		{
-			"ID": "20230405171454-ymftblp",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230405171454-ymftblp",
-				"updated": "20230405171510"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "优化建议："
+					"Data": "启动或搜索慢"
 				}
 			]
 		},
@@ -113,25 +99,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "将不常用的文档或者剪藏的文档单独放置到 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "存档笔记本"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 或 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "剪藏笔记本"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 中，关闭它后将减少数据库索引数量以提升性能"
+									"Data": "把很少用的文档和剪藏放在单独的笔记本里。不用时关闭这个笔记本，可以减少需要索引的内容"
 								}
 							]
 						}
@@ -159,16 +127,30 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "调小 "
+									"Data": "搜索慢时，可以调小 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "设置"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "搜索"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "搜索结果显示数"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​，我们会对搜索请求响应时间进行性能监控，如果响应时间超过阈值，则会弹出提示用户调小该配置项"
 								}
 							]
 						},
@@ -182,7 +164,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "性能监控阈值可以通过环境变量 "
+									"Data": "搜索超过 15 秒时，思源会提示减少显示的结果。用环境变量 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -191,35 +173,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 设置，单位毫秒，默认为 15000，即 15 秒"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230405171957-iig6haf",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405171957-iig6haf",
-						"updated": "20230405171957"
-					},
-					"Children": [
-						{
-							"ID": "20230405171957-h8eamky",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405171957-h8eamky",
-								"updated": "20230405171957"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "保持足够的系统资源"
+									"Data": " 可以调整提示时间，单位为毫秒，默认值为 15000"
 								}
 							]
 						}
@@ -246,35 +200,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "使用固态硬盘，将工作空间放置在固态硬盘上能够有效提升整体性能"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230405170559-t1q23kt",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405170559-t1q23kt",
-						"updated": "20261024163429"
-					},
-					"Children": [
-						{
-							"ID": "20230405170559-azo1ee4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405170559-azo1ee4",
-								"updated": "20261024163429"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "硬件资源不足时，再根据瓶颈考虑升级内存、处理器或存储设备"
+									"Data": "如果打开和保存文档也很慢，可以把工作空间放在固态硬盘上"
 								}
 							]
 						}
@@ -293,21 +219,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "编辑器性能"
-				}
-			]
-		},
-		{
-			"ID": "20230405161457-3yp9do2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230405161457-3yp9do2",
-				"updated": "20230405171525"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "优化建议："
+					"Data": "编辑或粘贴时卡顿"
 				}
 			]
 		},
@@ -370,16 +282,39 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "调小 "
+									"Data": "文档中有大量公式、代码或图表时，试着调小 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "设置"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "编辑器"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "行为"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "动态加载块数"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​，特别是对于公式块、代码块或图表块较多的使用场景。这个参数没有具体的最佳数值，请以调整后感受为准"
 								}
 							]
 						}
@@ -407,7 +342,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "通过聚焦内容块，减少编辑器中同时显示的内容"
+									"Data": "只需要编辑其中一部分时，可以聚焦到相应的块"
 								}
 							]
 						}
@@ -435,7 +370,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "桌面端默认关闭辅助功能支持，以减少部分环境下长文本编辑或粘贴时的卡顿；如需使用读屏等辅助工具，可在 "
+									"Data": "桌面端的 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -471,7 +406,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中开启。该设置适用于本机所有工作空间，修改后需完全退出并重新启动思源；若开启后出现卡顿，可尝试关闭后重启进行对照"
+									"Data": " 默认关闭。使用读屏软件时请开启。这个设置对本机所有工作空间生效，修改后需要完全退出并重新启动思源。部分设备开启后，编辑或粘贴长文本会变慢"
 								}
 							]
 						}
@@ -504,7 +439,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "建议定期执行优化索引，入口为 "
+					"Data": "可以定期在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -540,7 +475,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": " 中优化索引。"
 				}
 			]
 		},
@@ -554,7 +489,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "参考：哪些因素影响性能"
+					"Data": "怎样判断卡顿的原因？"
 				}
 			],
 			"HeadingLevel": 2
@@ -569,7 +504,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "整体性能的影响因素"
+					"Data": "多篇文档都慢"
 				}
 			],
 			"HeadingLevel": 3
@@ -605,34 +540,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "内容块数量与大小：会影响文档展开、搜索和数据写入等操作，实际影响还取决于硬件和内容结构，不宜仅凭块数量判断"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230405165845-6y2mv74",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405165845-6y2mv74"
-					},
-					"Children": [
-						{
-							"ID": "20230405165845-53u31cu",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405165845-53u31cu",
-								"updated": "20230405170104"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "系统环境：操作系统当前负载会影响整体性能"
+									"Data": "留意设备的内存和处理器占用情况。打开、搜索和保存文档的速度还受块大小和内容结构影响，不能只看块的总数"
 								}
 							]
 						}
@@ -659,7 +567,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "网络环境：通过 "
+									"Data": "通过 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -668,7 +576,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 使用时网络质量会影响请求响应时间"
+									"Data": " 访问时，可以在本机打开同一篇文档对比。如果只有远程访问慢，先检查网络连接"
 								}
 							]
 						}
@@ -686,7 +594,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "编辑器性能的影响因素"
+					"Data": "只有某篇文档慢"
 				}
 			],
 			"HeadingLevel": 3
@@ -700,62 +608,6 @@
 				"updated": "20261128160511"
 			},
 			"Children": [
-				{
-					"ID": "20230405165213-7f2mie7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405165213-7f2mie7",
-						"updated": "20231014100152"
-					},
-					"Children": [
-						{
-							"ID": "20230405165213-tb7ozhd",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405165213-tb7ozhd",
-								"updated": "20231014100152"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "叶子块大小：单个叶子块大小会影响编辑器性能，如果一个叶子块包含了大量字符，那么编辑器可能会卡顿"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230405170653-z2vsmgf",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405170653-z2vsmgf",
-						"updated": "20231014100157"
-					},
-					"Children": [
-						{
-							"ID": "20230405170653-xsogb1v",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405170653-xsogb1v",
-								"updated": "20231014100157"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "动态加载块数：加载块数会影响编辑器性能，特别是对于公式块、代码块和图表块较多的情况，如果加载较多块，那么编辑器可能会卡顿"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20230405165219-ssntm64",
 					"Type": "NodeListItem",
@@ -778,7 +630,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "代码块行号：代码块行号会影响编辑器性能，如果一个代码块内容较多且开启了行号显示，那么编辑器可能会卡顿"
+									"Data": "如果有很长的代码块，试着关闭行号显示"
 								}
 							]
 						}
@@ -806,7 +658,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "公式、图片和图表：公式、图片和图表会影响编辑器性能，如果文档中包含了大量公式、图片和图表，那么编辑器可能会卡顿"
+									"Data": "公式、图片和图表很多时，试着折叠暂时不看的章节，比较编辑是否更流畅"
 								}
 							]
 						}

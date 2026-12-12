@@ -31,7 +31,7 @@
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "關閉思源筆記時會自動刪除用戶指南，可以點擊 "
+							"Data": "結束思源時，系統會自動刪除這份指南。下次可以從 "
 						},
 						{
 							"Type": "NodeTextMark",
@@ -49,7 +49,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": " 再次查看。"
+							"Data": " 重新開啟。"
 						}
 					]
 				}
@@ -65,7 +65,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "第一次使用思源？先試試下面幾個步驟。"
+					"Data": "第一次用思源？試著寫一則筆記，再從另一篇文件引用它。"
 				}
 			]
 		},
@@ -115,7 +115,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "桌面端在文檔面板的 "
+									"Data": "先建立一本筆記本。電腦上用文件面板的 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -124,7 +124,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 選單中新建筆記本，移動端在 "
+									"Data": " 選單，手機上用 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -139,10 +139,6 @@
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "建立"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 中新建筆記本，然後在筆記本下新建文檔"
 								}
 							]
 						}
@@ -170,16 +166,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "桌面版輸入 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "/"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 開啟功能選單，行動版可用編輯工具列，也可在設定中啟用斜線選單"
+									"Data": "在筆記本裡新增一份文件，取個標題，寫下想記住的事"
 								}
 							]
 						}
@@ -203,7 +190,16 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "為文件取個標題，寫下第一則筆記"
+									"Data": "想把幾件事列出來，可以在電腦上輸入 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 選擇清單，或在手機上用編輯工具列"
 								}
 							]
 						}
@@ -231,7 +227,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在另一篇文件中輸入 "
+									"Data": "再建一篇文件，輸入 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -240,7 +236,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "，搜尋剛才的標題並選取它"
+									"Data": " 和剛才的標題，在搜尋結果中選取第一篇文件"
 								}
 							]
 						}
@@ -417,19 +413,11 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "閱讀 "
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20260830213256-jbsiw4b",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "內容區塊的選取、移動與編輯"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "，了解基本編輯操作"
 								}
 							]
 						}
@@ -455,10 +443,6 @@
 								"updated": "20261128144607"
 							},
 							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "熟悉"
-								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
@@ -490,10 +474,6 @@
 								"updated": "20261128144607"
 							},
 							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "查看"
-								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
@@ -3068,7 +3048,7 @@
 									"Type": "NodeTextMark",
 									"TextMarkType": "a",
 									"TextMarkAHref": "https://b3log.org/siyuan/pricing.html",
-									"TextMarkTextContent": "付费支持开发"
+									"TextMarkTextContent": "付費支持開發"
 								}
 							]
 						}
@@ -3148,7 +3128,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "我們希望在接下來的時間裡，思源能夠成為你生活和學習的效率工具，幫助你實現更多的目標和計劃。🙏"
+					"Data": "願思源幫你記下想法，也幫你在需要時找到它們。"
 				}
 			]
 		}

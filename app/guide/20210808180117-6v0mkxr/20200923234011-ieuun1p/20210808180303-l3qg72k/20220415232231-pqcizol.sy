@@ -259,7 +259,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to combine query priorities, for example:"
+					"Data": " to group conditions. Compare the two examples below to see how the grouping changes the results."
 				}
 			]
 		},
@@ -674,7 +674,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "All non-ASCII characters, or"
+													"Data": "Any non-ASCII character, including Chinese characters"
 												}
 											]
 										}
@@ -702,7 +702,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "Belongs to 52 uppercase and lowercase English characters ("
+													"Data": "Uppercase and lowercase English letters ("
 												},
 												{
 													"Type": "NodeTextMark",
@@ -711,7 +711,7 @@
 												},
 												{
 													"Type": "NodeText",
-													"Data": "), or"
+													"Data": ")"
 												}
 											]
 										}
@@ -739,7 +739,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "Belongs to 10 ASCII numeric characters ("
+													"Data": "Digits ("
 												},
 												{
 													"Type": "NodeTextMark",
@@ -748,7 +748,7 @@
 												},
 												{
 													"Type": "NodeText",
-													"Data": "), or"
+													"Data": ")"
 												}
 											]
 										}
@@ -776,16 +776,12 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "Is an underscore "
+													"Data": "An underscore "
 												},
 												{
 													"Type": "NodeTextMark",
 													"TextMarkType": "code",
 													"TextMarkTextContent": "_"
-												},
-												{
-													"Type": "NodeText",
-													"Data": ", or"
 												}
 											]
 										}
@@ -882,7 +878,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "A phrase consists of strings joined with "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -891,7 +887,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". The tokenizer turns the input into tokens, and a phrase requires those tokens to match next to each other in order. Use "
+					"Data": " to join terms into a phrase that must appear together in that order. Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -900,7 +896,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " when several keywords must appear but do not need to be adjacent."
+					"Data": " if they can appear anywhere in the same block."
 				}
 			]
 		},
@@ -1012,7 +1008,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After knowing these, we can implement the query embedding block through the query syntax, so that the query performance will be better:"
+					"Data": "This example searches the full-text index and embeds the matching block in the document."
 				}
 			]
 		},

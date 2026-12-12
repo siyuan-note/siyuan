@@ -63,7 +63,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After enabling SiYuan DeepSeek for your account, go to "
+					"Data": "After enabling SiYuan DeepSeek, open "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -77,7 +77,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "AI"
+					"TextMarkTextContent": "Artificial Intelligence"
 				},
 				{
 					"Type": "NodeText",
@@ -86,11 +86,11 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Model providers"
+					"TextMarkTextContent": "API Provider"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to see your balance, prices, usage, and bills. Top up via LD246, or through in-app purchases in the native iOS app."
+					"Data": " to check your balance, rates, usage and bills. Top up on LD246 or use in-app purchases in the native iOS app."
 				}
 			]
 		},
@@ -517,7 +517,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The AI agent combines the current editor context with tools to search, organize, create, and modify knowledge base content. See "
+					"Data": "Ask the "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -528,7 +528,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " for instructions."
+					"Data": " to find notes related to the open document and add decisions from several meetings to your project plan."
 				}
 			]
 		},
@@ -557,7 +557,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Semantic search finds related content by meaning and is useful when notes use different wording for similar topics. See "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -568,7 +568,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " for configuration and usage."
+					"Data": " when you remember the idea but not the wording. Searching for “the project was delayed” can find a note saying “delivery was pushed back”."
 				}
 			]
 		},
@@ -597,7 +597,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The agent can use TypeSafe System One (Jev) or OpenAI Decisions API for classification, filtering and scoring. See "
+					"Data": "Ask the agent to classify, filter or score several notes using the same criteria. See "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -608,7 +608,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": " to configure TypeSafe System One (Jev) or the OpenAI Decisions API."
 				}
 			]
 		},
@@ -637,7 +637,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The MCP service allows MCP-compatible clients to call tools provided by SiYuan through the standard protocol. For configuration and usage, see "
+					"Data": "Other apps can use the "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -648,7 +648,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": " to find, read and edit SiYuan notes. Review the permissions before connecting."
 				}
 			]
 		},
@@ -677,7 +677,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Long-term memory retains facts and preferences across conversations. For setup, management and privacy, see "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -688,7 +688,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": " to carry preferences such as your writing style into new chats. Check what the model may receive before enabling it."
 				}
 			]
 		},
@@ -717,7 +717,34 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "AI editing processes selected text for tasks such as continuation, summarization, translation, and polishing. Enter a one-time instruction in the top field and select Use to run it without saving it as a custom action. On desktop, Enter runs the instruction and Shift+Enter inserts a new line; on mobile, use the Use button. The separate search field filters common and saved actions. To save an instruction for reuse, choose Custom action... and save it there. On mobile, the result panel displays the AI-generated label in its header."
+					"Data": "Instructions in the top field run once. Save ones you reuse under “Custom action...” and find them later in the search field. On desktop, press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to run or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " + "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " for a new line. On mobile, tap Use. The result panel is labeled “AI-generated”."
 				}
 			]
 		},

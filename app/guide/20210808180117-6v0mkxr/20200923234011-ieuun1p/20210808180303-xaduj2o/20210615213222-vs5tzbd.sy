@@ -371,7 +371,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Encrypted content requires the original notebook and matching key material. Recovering a deleted encrypted notebook differs from recovering one document; read the notebook and key requirements below first. After recovery, open the intended document and its assets to check the result. A history record appearing in the list is not proof that recovery is complete."
+					"Data": "Unlock the original notebook before restoring an encrypted document. If the notebook was deleted, check the master password and key backups described below. After recovery, open the documents and attachments to check their contents."
 				}
 			]
 		},
@@ -386,7 +386,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Overview"
+					"Data": "File history or data snapshots?"
 				}
 			]
 		},
@@ -400,7 +400,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Data history is mainly used to ensure data security, and even if a misoperation occurs, data can be rolled back through history. The data history is divided into two functions:"
+					"Data": "Use file history to find an earlier version of a single file. To restore several files to the same point in time, roll back a data snapshot."
 				}
 			]
 		},
@@ -435,7 +435,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "File history: original file bytes are saved in "
+									"Data": "File history is stored in "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -444,7 +444,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ". Ordinary-notebook history is plaintext; encrypted-notebook history retains ciphertext. Prefer recovery through SiYuan and check the notebook and key requirements below"
+									"Data": ". Regular notebooks have unencrypted histories. Encrypted notebooks keep their histories encrypted"
 								}
 							]
 						}
@@ -472,7 +472,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Data snapshot: files are split into chunks, encrypted, compressed, and stored in "
+									"Data": "Snapshots are encrypted and compressed in "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -481,7 +481,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "; restore snapshots through SiYuan rather than copying individual repository files into data"
+									"Data": ". Restore them through SiYuan. Copying individual repository files into the data folder won’t restore your notes"
 								}
 							]
 						}
@@ -540,7 +540,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "File history generation rules"
+					"Data": "When does SiYuan save file history?"
 				}
 			]
 		},
@@ -607,7 +607,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "History generation interval"
+									"TextMarkTextContent": "History Generation Interval"
 								},
 								{
 									"Type": "NodeText",
@@ -639,15 +639,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "When synchronizing in the cloud, the local data covered by the cloud will generate "
-								},
-								{
-									"Type": "NodeText",
-									"Data": "a"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " history, and the suffix of the history folder is "
+									"Data": "When a sync conflict occurs, the device that detected it saves the other version of the file ("
 								},
 								{
 									"Type": "NodeTextMark",
@@ -656,7 +648,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": ")"
 								}
 							]
 						}
@@ -684,7 +676,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "History will be generated when manually deleting notebooks, documents and assets, and the suffix of the history folder is "
+									"Data": "Deleting a notebook, document or asset ("
 								},
 								{
 									"Type": "NodeTextMark",
@@ -693,7 +685,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": ")"
 								}
 							]
 						}
@@ -721,26 +713,18 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "When using "
+									"Data": "Cleaning up "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20210115224203-q8bj2gd",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "Cleanup unreferenced assets"
+									"TextMarkTextContent": "unreferenced assets"
 								},
 								{
 									"Type": "NodeText",
-									"Data": ", "
-								},
-								{
-									"Type": "NodeText",
-									"Data": "a"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " history will be generated, and the suffix of the history folder is "
+									"Data": " ("
 								},
 								{
 									"Type": "NodeTextMark",
@@ -749,7 +733,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": ")"
 								}
 							]
 						}
@@ -777,7 +761,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "When using the "
+									"Data": "Using "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -788,15 +772,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ", "
-								},
-								{
-									"Type": "NodeText",
-									"Data": "a"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " history will be generated, and the suffix of the history folder is "
+									"Data": " ("
 								},
 								{
 									"Type": "NodeTextMark",
@@ -805,7 +781,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": ")"
 								}
 							]
 						}
@@ -833,7 +809,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "When using "
+									"Data": "Using "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -842,7 +818,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​, a history will be generated, and the suffix of the history folder is "
+									"Data": " ("
 								},
 								{
 									"Type": "NodeTextMark",
@@ -851,7 +827,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": ")"
 								}
 							]
 						}
@@ -879,7 +855,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "When dragging an outline item in the outline panel, a history will be generated, and the suffix of the history folder is "
+									"Data": "Dragging an item in the outline panel ("
 								},
 								{
 									"Type": "NodeTextMark",
@@ -888,7 +864,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": ")"
 								}
 							]
 						}
@@ -942,7 +918,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Click the "
+									"Data": "Open "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -951,7 +927,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ button on the top toolbar or "
+									"Data": " from the toolbar or press "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -960,7 +936,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​+"
+									"Data": "+"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -969,7 +945,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ to open the data history interface, switch to the "
+									"Data": ", then select "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -978,16 +954,12 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ tab, if no historical data is displayed , you can try "
+									"Data": ". If the list is empty, try "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "Rebuild history index"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ of this interface"
 								}
 							]
 						}
@@ -1103,7 +1075,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Prefer recovery through SiYuan. For bulk recovery by manual copying, first verify the source and destination, and retain the original notebook ID, directory structure, and matching key material for encrypted notebooks. Do not copy their ciphertext into an ordinary notebook. The history directory mirrors the corresponding data paths, for example:"
+					"Data": "Restore files in SiYuan when possible. To recover several files manually, use the examples below to match their history paths to their locations under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Never copy files from an encrypted notebook into an unencrypted one."
 				}
 			]
 		},
@@ -1254,7 +1235,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Manual rollback steps:"
+					"Data": "A manual restore overwrites files at the destination. Follow these steps in order."
 				}
 			]
 		},
@@ -1293,7 +1274,16 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "If using on-demand downloads, first complete "
+									"Data": "If you use on-demand downloads, choose "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Download all"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " in "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1304,16 +1294,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " with "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Download all"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ". Then exit SiYuan normally and back up the entire workspace, including configuration, history, the repository, and encrypted-notebook key backups, before overwriting anything"
+									"Data": " and wait for it to finish. Quit SiYuan normally and back up the entire workspace, including settings, history, the data repository and encrypted notebook key backups"
 								}
 							]
 						}
@@ -1343,7 +1324,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "In "
+									"Data": "Open "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1352,7 +1333,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ", copy only the required files from "
+									"Data": ". Copy only the files you need from "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1361,7 +1342,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " to their matching paths under data. Preserve notebook IDs, filenames, and directory structure; encrypted history must retain its matching notebook and key material"
+									"Data": " to their original locations under "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ". Keep notebook IDs, filenames and folder structure intact. Keep the matching keys for encrypted notebooks"
 								}
 							]
 						}
@@ -1862,7 +1852,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Switch to the last tab "
+									"Data": "Select "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2326,7 +2316,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Find the local snapshot, open its file list, and check the date and contents. Before choosing "
+					"Data": "Save any recent changes you want to keep elsewhere. Open the local snapshot and check its time and files. Confirming "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2335,7 +2325,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and confirming, save a separate copy of newer work you want to keep. Restoring replaces the current data in scope with the snapshot version. Restore through SiYuan. Individual repository files cannot be copied into "
+					"Data": " overwrites the current data covered by the snapshot. Don’t copy repository files directly into "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2344,7 +2334,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " for use."
+					"Data": "."
 				}
 			]
 		},
@@ -2630,7 +2620,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "When using S3, WebDAV, or a local filesystem as sync storage, use "
+									"Data": "For S3, WebDAV and local file system sync, "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2639,7 +2629,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " in the cloud pane to remove only unreferenced cloud snapshots and related data objects; pause synchronization on other devices beforehand and keep the network connection stable; this action is unavailable for SiYuan’s official cloud, so its cleanup button is hidden"
+									"Data": " removes unreferenced snapshots and related data from the remote store. Pause sync on other devices first and keep the connection stable. This option is unavailable on SiYuan Cloud"
 								}
 							]
 						}
@@ -2667,7 +2657,27 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "To reset the repository, prefer "
+									"Data": "Before resetting, choose "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Download all"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " in "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkTextContent": "Asset downloads",
+									"TextMarkBlockRefID": "20260905184908-022q2es",
+									"TextMarkBlockRefSubtype": "s"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " and wait for the download to finish. Save your repository key and back up the entire workspace. Use "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2694,27 +2704,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ", which checks asset-download completeness. First finish "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkTextContent": "Asset downloads",
-									"TextMarkBlockRefID": "20260905184908-022q2es",
-									"TextMarkBlockRefSubtype": "s"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " with "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Download all"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ", save the repository key, and back up the entire workspace. Manually deleting "
+									"Data": " so SiYuan checks that all assets are present. Deleting "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2723,7 +2713,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ bypasses these checks and removes all local snapshots, including tagged ones; only consider it after these prerequisites and after exiting SiYuan normally"
+									"Data": " directly skips that check and removes every local snapshot, including tagged ones"
 								}
 							]
 						}
@@ -2957,7 +2947,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Data history"
+					"TextMarkTextContent": "Data History"
 				},
 				{
 					"Type": "NodeText",

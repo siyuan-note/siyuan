@@ -85,7 +85,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Для первого шаблона создайте в обычном документе три раздела: «Повестка», «Обсуждение» и «Задачи». Сохраните эту заготовку протокола встречи как шаблон по инструкции ниже. Для этого примера не нужны функции."
+					"Data": "Попробуйте сделать шаблон протокола встречи. В обычном документе добавьте заголовки «Повестка», «Обсуждение» и «Задачи». Под каждым оставьте место для записей."
 				}
 			]
 		},
@@ -273,7 +273,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "При сохранении документа как шаблона параметр «Базы данных в шаблоне» применяет единый режим ко всем блокам баз данных в документе. Вариант «Создать полную копию» выбран по умолчанию: при каждом применении шаблона создаётся независимая база данных, которая больше не синхронизируется с исходной, а контекстные фильтры уровня блока удаляются. Вариант «Создать зеркальную копию» сохраняет существующие ссылки на базу данных и контекстные фильтры: вставленный блок базы данных разделяет данные и настройки представлений с исходной базой. В режиме ссылки целевой документ должен иметь доступ к исходной базе данных в пределах одной границы шифрования, иначе вставка шаблона завершится ошибкой. Сочетание общей базы задач по ссылке с полем связи «Проект» в «Контекстном фильтре» блока базы данных («Содержит любой — Текущий документ») позволяет одному шаблону проекта показывать в каждом документе проекта только связанные с ним задачи."
+					"Data": "Если для каждой встречи нужен отдельный список задач, оставьте вариант «Создать полную копию». Копии независимы, контекстные фильтры блока снимаются. Чтобы вести общий список для разных проектов, выберите «Создать зеркальную копию». Она сохраняет контекстные фильтры и использует общие данные и настройки видов. Например, условие «Содержит любой — Текущий документ» для связи «Проект» покажет в каждом документе задачи его проекта. Режим применяется ко всем базам в шаблоне. Для вставки зеркала нужен доступ к исходной базе в той же области шифрования."
 				}
 			]
 		},
@@ -437,13 +437,17 @@
 			},
 			"Children": [
 				{
+					"Type": "NodeText",
+					"Data": "Вызов "
+				},
+				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
 					"TextMarkTextContent": "renderDocRef \"children\" <id>"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " для получения списка статических описаний поддокументов в плане создания; "
+					"Data": " возвращает список запланированных дочерних документов. Чтобы сослаться на один из них, передайте его ID в "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -452,7 +456,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " возвращает текст статической ссылки на блок запланированного документа по его ID независимо от заголовка или читаемого пути; "
+					"Data": ". Получится статическая ссылка на блок. Для поиска по пути можно использовать "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -461,7 +465,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " служит точкой входа для совместимости при поиске по читаемому пути."
+					"Data": "."
 				}
 			]
 		},
@@ -506,13 +510,17 @@
 			},
 			"Children": [
 				{
+					"Type": "NodeText",
+					"Data": "При автоматическом применении шаблонов к новым документам, дневникам и элементам базы данных "
+				},
+				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
 					"TextMarkTextContent": "createDocTree"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " не выполняется в автоматически применяемых шаблонах содержимого — например, при создании новых документов, ежедневных заметок и записей баз данных. В текущей версии не поддерживается упаковка баз данных или ресурсов, а также экспорт целого поддерева документов в шаблон."
+					"Data": " не выполняется. Функция не упаковывает базы и ресурсы и не экспортирует дерево документов как шаблон."
 				}
 			]
 		},
@@ -580,26 +588,17 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "В шаблонах используются "
+					"Data": "С помощью "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
 					"TextMarkAHref": "https://golang.org/pkg/text/template/",
-					"TextMarkTextContent": "текстовые шаблоны языка программирования Go"
+					"TextMarkTextContent": "текстовых шаблонов Go"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", поэтому при наличии опыта вы можете использовать программную логику, например сравнения, циклы и т. д. Кроме того, во избежание конфликтов синтаксиса в шаблонах применяются разделители "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".action{action}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " (вместо "
+					"Data": " можно задавать условия и циклы. Чтобы избежать конфликтов синтаксиса, запись "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -608,7 +607,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ")."
+					"Data": " из примеров Go заменяйте на "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".action{action}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -622,7 +630,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Для расширения возможностей шаблонов мы встроили переменные и функции из проекта с открытым исходным кодом Sprig (репозиторий GitHub: Masterminds/sprig). Например, с помощью "
+					"Data": "Например, "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -631,7 +639,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ можно вывести текущее время; подробнее см. в "
+					"Data": " вставляет текущие дату и время. Другие функции описаны в "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -660,7 +668,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " Чтобы задать формат даты и времени в Go, запишите опорную дату (2 января 2006 года, 15:04:05) в нужном виде. Например, для "
+					"Data": ". В Go формат даты задаётся на примере конкретного времени. Для формата "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -669,7 +677,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " используйте "
+					"Data": " укажите "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -678,7 +686,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " ("
+					"Data": ". Подробнее см. "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -688,7 +696,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ")."
+					"Data": "."
 				}
 			]
 		},
@@ -702,7 +710,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Помимо встроенных переменных и функций Sprig, поддерживаются следующие переменные и функции:"
+					"Data": "В SiYuan также доступны следующие переменные и функции."
 				}
 			]
 		},
@@ -736,17 +744,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "title"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: переменная для вставки имени текущего документа. Например, если содержимое шаблона — "
+									"Data": " вставляет название текущего документа. Например, "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -755,7 +759,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​, то после вызова в текущий документ вставится заголовок первого уровня"
+									"Data": " оформит его как заголовок первого уровня"
 								}
 							]
 						}
@@ -782,17 +786,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "id"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: переменная для вставки ID текущего документа"
+									"Data": " вставляет ID текущего документа"
 								}
 							]
 						}
@@ -861,17 +861,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "alias"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: переменная для вставки псевдонима (alias) текущего документа"
+									"Data": " вставляет псевдоним текущего документа"
 								}
 							]
 						}
@@ -898,17 +894,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "getHPathByID"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: функция, возвращающая человекочитаемый путь к блоку по его ID"
+									"Data": " возвращает читаемый путь по ID блока"
 								}
 							]
 						}
@@ -935,17 +927,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "queryBlocks"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: функция для запроса к базе данных, возвращающая список блоков (blocks)"
+									"Data": " возвращает список подходящих блоков. В примере выводятся до трёх абзацев с текстом foo, изменённых сегодня, начиная с последнего"
 								}
 							]
 						},
@@ -969,7 +957,7 @@
 								},
 								{
 									"Type": "NodeCodeBlockCode",
-									"Data": ".action{ $today := now | date \"20060102150405\" }\n.action{ $blocks := queryBlocks \"SELECT * FROM blocks WHERE content LIKE '?' AND updated > '?' LIMIT ?\" \"%foo%\" $today \"3\" }\n"
+									"Data": ".action{ $today := now | date \"20060102\" }\n.action{ $blocks := queryBlocks \"SELECT * FROM blocks WHERE type = 'p' AND content LIKE '?' AND substr(updated, 1, 8) = '?' ORDER BY updated DESC LIMIT ?\" \"%foo%\" $today \"3\" }\n.action{range $blocks}\n- .action{.Content}\n.action{end}\n"
 								},
 								{
 									"Type": "NodeCodeBlockFenceCloseMarker",
@@ -1000,17 +988,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "getBlock"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: функция для запроса к базе данных по ID блока, возвращающая объект block"
+									"Data": " находит блок по ID"
 								}
 							]
 						},
@@ -1064,17 +1048,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "querySpans"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: функция для запроса к базе данных, возвращающая список строковых элементов (spans)"
+									"Data": " возвращает список подходящих строчных элементов"
 								}
 							]
 						},
@@ -1129,17 +1109,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "querySQL"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: функция для запроса к базе данных, возвращающая набор результатов"
+									"Data": " выполняет SQL-запрос на чтение и возвращает результат"
 								}
 							]
 						},
@@ -1194,17 +1170,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "statBlock"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: функция для подсчёта статистики содержимого блока"
+									"Data": " возвращает статистику блока. Нужное значение можно получить по имени поля"
 								}
 							]
 						},
@@ -1266,8 +1238,13 @@
 											},
 											"Children": [
 												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "RuneCount"
+												},
+												{
 													"Type": "NodeText",
-													"Data": "RuneCount"
+													"Data": " — число символов"
 												}
 											]
 										}
@@ -1294,8 +1271,13 @@
 											},
 											"Children": [
 												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "WordCount"
+												},
+												{
 													"Type": "NodeText",
-													"Data": "WordCount"
+													"Data": " — число слов"
 												}
 											]
 										}
@@ -1322,8 +1304,13 @@
 											},
 											"Children": [
 												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "LinkCount"
+												},
+												{
 													"Type": "NodeText",
-													"Data": "LinkCount"
+													"Data": " — число гиперссылок"
 												}
 											]
 										}
@@ -1350,8 +1337,13 @@
 											},
 											"Children": [
 												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "ImageCount"
+												},
+												{
 													"Type": "NodeText",
-													"Data": "ImageCount"
+													"Data": " — число изображений"
 												}
 											]
 										}
@@ -1378,8 +1370,13 @@
 											},
 											"Children": [
 												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "RefCount"
+												},
+												{
 													"Type": "NodeText",
-													"Data": "RefCount"
+													"Data": " — число ссылок на блоки"
 												}
 											]
 										}
@@ -1406,8 +1403,13 @@
 											},
 											"Children": [
 												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "BlockCount"
+												},
+												{
 													"Type": "NodeText",
-													"Data": "BlockCount"
+													"Data": " — число блоков"
 												}
 											]
 										}
@@ -1438,17 +1440,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "runeCount"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: функция, возвращающая количество символов в строке"
+									"Data": " возвращает число символов в строке"
 								}
 							]
 						}
@@ -1475,17 +1473,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "wordCount"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: функция, возвращающая количество слов в строке"
+									"Data": " возвращает число слов в строке"
 								}
 							]
 						}
@@ -1512,17 +1506,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "parseTime"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: функция для разбора строки времени в тип "
+									"Data": " преобразует строку с датой или временем в "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1531,7 +1521,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​, чтобы использовать дополнительные методы форматирования даты и времени"
+									"Data": " для последующего форматирования"
 								}
 							]
 						}
@@ -1558,17 +1548,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "Weekday"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: функция, возвращающая день недели "
+									"Data": " возвращает день недели числом ("
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1577,7 +1563,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": ")"
 								}
 							]
 						}
@@ -1604,17 +1590,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "WeekdayCN"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: функция, возвращающая день недели "
+									"Data": " возвращает день недели по-китайски, обозначая воскресенье как 日 ("
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1623,7 +1605,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": ")"
 								}
 							]
 						}
@@ -1650,17 +1632,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "WeekdayCN2"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: функция, возвращающая день недели "
+									"Data": " возвращает день недели по-китайски, обозначая воскресенье как 天 ("
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1669,7 +1647,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": ")"
 								}
 							]
 						}
@@ -2221,7 +2199,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "Пример"
+					"Data": "Расчёт количества дней"
 				}
 			]
 		},
@@ -2267,7 +2245,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " и "
+					"Data": " показывает число полных дней с 19 февраля 2020 года, а "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2276,7 +2254,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " задаёт две переменные, в которых вычисляется количество дней от текущей даты до 2020 и 2048 годов соответственно."
+					"Data": " — сколько полных дней осталось до 19 февраля 2048 года."
 				}
 			]
 		},

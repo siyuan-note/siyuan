@@ -83,7 +83,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Different workspaces are isolated from each other by file system folders"
+									"Data": "Each workspace has its own folder. Switching workspaces leaves your notes where they are"
 								}
 							]
 						}
@@ -111,7 +111,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "A workspace can only be served by one kernel process"
+									"Data": "Only one kernel can use a workspace at a time"
 								}
 							]
 						}
@@ -541,7 +541,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If your multiple workspaces need to be started frequently, you can consider creating a different startup entry for each workspace and specify the startup parameter "
+					"Data": "For quick access, create a shortcut for each workspace and add "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -559,16 +559,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​(Please use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "&quot;"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ to enclose the path). For example, multiple shortcuts can be copied on a Windows system, and each Shortcut - Property - Target is followed by a workspace path parameter, such as "
+					"Data": ". On Windows, open the shortcut’s properties. At the end of the Target field, add a space followed by the argument, for example "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -577,7 +568,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​. In addition, you can also pass "
+					"Data": ". You can also set the kernel port with "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -586,7 +577,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ to specify the port that the kernel listens to"
+					"Data": "."
 				}
 			]
 		},
@@ -615,7 +606,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The structure under the workspace on the file system:"
+					"Data": "A workspace contains the following files and folders."
 				}
 			]
 		},
@@ -723,28 +714,20 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "data"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ is used to save data, please refer to "
+									"Data": " stores your notes and attachments. See the "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20210428222603-moih9fe",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "here"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " for the specific structure"
+									"TextMarkTextContent": "data folder structure"
 								}
 							]
 						}

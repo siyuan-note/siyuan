@@ -19,7 +19,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The public query tables are "
+					"Data": "You can query blocks ("
 				},
 				{
 					"Type": "NodeTextMark",
@@ -28,11 +28,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " (content blocks)"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
+					"Data": "), inline elements ("
 				},
 				{
 					"Type": "NodeTextMark",
@@ -41,11 +37,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " (inline elements)"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
+					"Data": "), asset references ("
 				},
 				{
 					"Type": "NodeTextMark",
@@ -54,11 +46,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " (asset references)"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
+					"Data": "), block attributes ("
 				},
 				{
 					"Type": "NodeTextMark",
@@ -67,11 +55,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " (block attributes)"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
+					"Data": "), block references ("
 				},
 				{
 					"Type": "NodeTextMark",
@@ -80,11 +64,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " (block references)"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", and "
+					"Data": ") and file annotation references ("
 				},
 				{
 					"Type": "NodeTextMark",
@@ -93,11 +73,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " (asset annotation references)"
+					"Data": "). The table below explains the columns in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "blocks"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". The blocks schema is listed below; the other tables can be queried through the same SQL interface."
+					"Data": "."
 				}
 			]
 		},
@@ -619,15 +604,11 @@
 							"Data": "td",
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "Content block type, please refer to "
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20210210104024-efd1ar6",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "here"
+									"TextMarkTextContent": "Block types and their values"
 								}
 							]
 						}
@@ -653,15 +634,11 @@
 							"Data": "td",
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "Content block subtype, please refer to "
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20210210104037-xex9wds",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "here"
+									"TextMarkTextContent": "Block subtypes and their values"
 								}
 							]
 						}

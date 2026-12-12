@@ -314,12 +314,39 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "外掛程式或外部擴充如果有直接讀取或寫入data 下檔案的需求，請透過呼叫核心API 來實現，"
+									"Data": "外掛和外部擴充功能讀寫 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 目錄時，請用核心的 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/api/file/*"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " API，例如 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/api/file/getFile"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "。"
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "strong",
-									"TextMarkTextContent": "不要自行呼叫"
+									"TextMarkTextContent": "不要直接使用"
 								},
 								{
 									"Type": "NodeText",
@@ -332,38 +359,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ *"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "em",
-									"TextMarkTextContent": "或其他electron、nodejs API"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " *，否則可能會導致資料同步時分塊遺失，造成雲端資料損壞。 相關 API 請參閱 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "/api/file/*"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​（例如 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "/api/file/getFile"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 等）"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "。加密筆記本的持久化檔案不能透過這些原始檔案 API 讀取或改寫。請在解鎖後使用對應的文件、區塊或資源 API，詳見"
+									"Data": " 或其他 Electron、Node.js 檔案 API，以免同步時遺失資料、損毀雲端副本。核心的原始檔案 API 也無法讀寫"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -371,6 +367,10 @@
 									"TextMarkBlockRefID": "20260907120000-crytw01",
 									"TextMarkBlockRefSubtype": "d",
 									"TextMarkTextContent": "加密筆記本"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "中的檔案。請先解鎖筆記本，再使用文件、區塊或資源 API"
 								}
 							]
 						}
@@ -398,7 +398,16 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "思源在建立日記的時候會自動為文件新增 custom-dailynote-yyyymmdd 屬性，以方便將日記文件同普通文件區分"
+									"Data": "思源根據文件屬性 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "custom-dailynote-yyyymmdd"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 辨識日記"
 								}
 							]
 						},
@@ -413,20 +422,6 @@
 								{
 									"Type": "NodeBlockquoteMarker",
 									"Data": ">"
-								},
-								{
-									"ID": "20240317202310-tfo5fiq",
-									"Type": "NodeParagraph",
-									"Properties": {
-										"id": "20240317202310-tfo5fiq",
-										"updated": "20261016202635"
-									},
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "詳情請見 GitHub Issue #9807"
-										}
-									]
 								}
 							]
 						},
@@ -440,7 +435,21 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "開發者在開發手動建立 Daily Note 的功能時請注意："
+									"Data": "例如，2026 年 5 月 4 日的日記使用屬性 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "custom-dailynote-20260504"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "，值為 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "20260504"
 								}
 							]
 						},
@@ -475,7 +484,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "如果呼叫了 "
+													"Data": "用 "
 												},
 												{
 													"Type": "NodeTextMark",
@@ -484,7 +493,7 @@
 												},
 												{
 													"Type": "NodeText",
-													"Data": "​ 建立日記，那麼文件會自動新增這個屬性，無需開發者特別處理"
+													"Data": " 建立日記時，思源自動新增這個屬性"
 												}
 											]
 										}
@@ -512,7 +521,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "如果是開發者程式碼手動建立文件（例如使用 "
+													"Data": "用 "
 												},
 												{
 													"Type": "NodeTextMark",
@@ -521,7 +530,7 @@
 												},
 												{
 													"Type": "NodeText",
-													"Data": "​ API 建立日記），請手動為文件新增該屬性"
+													"Data": " 等通用介面建立日記時，請自行新增這個屬性"
 												}
 											]
 										}
@@ -558,7 +567,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "從 "
+					"Data": "要在行動版用底部抽屜顯示自訂內容，從 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -576,7 +585,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，即可在行動端開啟含有自訂內容的底部抽屜。確認對話框和輸入對話框可在 "
+					"Data": "。確認框和輸入框可以在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -603,7 +612,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。桌面端顯示一般對話框。"
+					"Data": "。桌面版仍顯示普通對話方塊。直接呼叫 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -612,7 +621,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 與未明確啟用抽屜的呼叫維持原有顯示方式。"
+					"Data": " 不會啟用抽屜。"
 				}
 			]
 		},
@@ -641,7 +650,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "行動端主題可以透過 #keyboardToolbar.keyboard--sheet-open 為應用程式同時顯示鍵盤工具列與底部選單或對話框抽屜的狀態設定樣式。此狀態以應用程式顯隱為準，不受此類別衍生的主題樣式影響。工具列隱藏或所有抽屜關閉後會移除該類別。"
+					"Data": "當鍵盤工具列與底部選單或對話方塊抽屜同時顯示時，可以用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "#keyboardToolbar.keyboard--sheet-open"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 設定工具列樣式。應用隱藏工具列或關閉所有抽屜後會移除這個類別。主題用這個類別改變樣式不會影響應用對顯示狀態的判斷。"
 				}
 			]
 		}

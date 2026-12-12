@@ -60,7 +60,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "How to use"
+					"Data": "Back up to the cloud"
 				}
 			]
 		},
@@ -99,18 +99,14 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Start by "
+									"Data": "Before your first backup, "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20220615120602-iya2886",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "initializing the data repo key"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ". This is a prerequisite, not confirmation that a snapshot has been uploaded. Continue with tagging, uploading, and checking the cloud list below."
+									"TextMarkTextContent": "initialize the data repository key"
 								}
 							]
 						}
@@ -293,20 +289,6 @@
 			]
 		},
 		{
-			"ID": "20220708103921-6chdef2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220708103921-6chdef2",
-				"updated": "20220708104458"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In addition:"
-				}
-			]
-		},
-		{
 			"ID": "20220708103921-1h033iu",
 			"Type": "NodeList",
 			"ListData": {},
@@ -336,8 +318,11 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "Ignore files"
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20210928101257-l27t5uo",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Ignore files"
 								}
 							]
 						}
@@ -448,7 +433,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Save any current content you still need separately before recovery. Downloading only brings the snapshot to this device; rolling it back replaces current data with the snapshot data. Follow "
+					"Data": "Downloading leaves your notes intact. Rolling back replaces current data with the snapshot, so save a separate copy of anything you need before following "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -459,7 +444,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". After recovery, open the documents and assets you need to check the result. To recover a deleted encrypted notebook, first check the matching master password, notebook key backup, and global key backup described in the encrypted-notebook chapter. This differs from recovering a document in an existing notebook."
+					"Data": ". To recover a deleted encrypted notebook, have the matching master password and backups of both the notebook and global keys ready."
 				}
 			]
 		}

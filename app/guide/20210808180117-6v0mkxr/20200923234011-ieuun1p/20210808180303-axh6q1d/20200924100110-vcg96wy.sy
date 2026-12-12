@@ -257,7 +257,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Get the icon and unzip"
+									"Data": "Extract the downloaded icon pack"
 								}
 							]
 						}
@@ -349,7 +349,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Copy the icon to this directory"
+									"Data": "Copy the extracted icon pack folder here"
 								}
 							]
 						}
@@ -489,7 +489,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Give your icon a nice name, such as "
+									"Data": "Choose a name for the icon pack, such as "
 								},
 								{
 									"Type": "NodeTextMark",

@@ -45,21 +45,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在指南里遇到不熟悉的词，可以在这里查它在思源里的含义。"
-				}
-			]
-		},
-		{
-			"ID": "20230429114837-z07wqvi",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230429114837-z07wqvi",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "操作示例以桌面端为主。"
+					"Data": "这里解释指南里的常用词。操作示例以桌面端为主。"
 				}
 			]
 		},
@@ -104,20 +90,6 @@
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				},
-				{
-					"ID": "20230429114837-g45yk2o",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20230429114837-g45yk2o",
-						"updated": "20261024161440"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "面包屑是显示当前位置及其上级结构的导航路径，可以用于返回上级内容。"
-						}
-					]
 				}
 			]
 		},
@@ -131,7 +103,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在思源中，面包屑指的是编辑器顶部由右箭头相连的块路径，用于在块结构中导航。其中每一层都由块标开头，鼠标悬浮可以打开预览浮窗。"
+					"Data": "编辑器顶部用箭头连接的路径，显示当前块和它的上级。点击其中一层可以回到对应位置，把鼠标移到块标上可以预览内容。"
 				}
 			]
 		},
@@ -171,20 +143,6 @@
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				},
-				{
-					"ID": "20230429114837-rygun1z",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20230429114837-rygun1z",
-						"updated": "20261024161440"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "锚文本是链接中显示给读者的文字，用于说明链接所指向的内容。"
-						}
-					]
 				}
 			]
 		},
@@ -198,7 +156,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在思源中，我们将通常意义上的锚文本从超链接元素扩展到了块引用、PDF 标注引用元素上。特殊地，对于块引用元素锚文本还分为静态锚文本和动态锚文本，具体细节请参考"
+					"Data": "锚文本是链接上能看到的文字。超链接、块引用和 PDF 标注引用都有锚文本。块引用的文字可以固定，也可以随原文更新。详见《"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -209,7 +167,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "章节。"
+					"Data": "》。"
 				}
 			]
 		},
@@ -259,71 +217,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "所见即所得：常规情况下的编辑器界面"
-								}
-							]
-						},
-						{
-							"ID": "20230429114837-99w6aiu",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20230429114837-99w6aiu"
-							},
-							"Children": [
-								{
-									"ID": "20230429114837-b2h5mcd",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20230429114837-b2h5mcd"
-									},
-									"Children": [
-										{
-											"ID": "20230429114837-h6cj9dt",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20230429114837-h6cj9dt",
-												"updated": "20230429093421"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "可编辑：支持修改内容"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20230429114837-gru4sga",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20230429114837-gru4sga"
-									},
-									"Children": [
-										{
-											"ID": "20230429114837-epcys13",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20230429114837-epcys13",
-												"updated": "20230429093433"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "仅只读：仅支持查看内容，不支持修改"
-												}
-											]
-										}
-									]
+									"Data": "所见即所得是平时写笔记的模式，也可以切换为只读，避免误改"
 								}
 							]
 						}
@@ -350,7 +244,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "导出预览：转换为标准 Markdown 后进行预览"
+									"Data": "导出预览显示文档转成标准 Markdown 后的排版"
 								}
 							]
 						}
@@ -368,7 +262,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "所见即所得和导出预览模式切换位于编辑器右上角 "
+					"Data": "从编辑器右上角的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -377,7 +271,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 菜单中；所见即所得编辑和只读模式切换位于顶栏右上角。"
+					"Data": " 菜单可以切换到导出预览，也可以从同一处切回所见即所得。编辑和只读的开关在顶栏右侧。"
 				}
 			]
 		},
@@ -407,20 +301,6 @@
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				},
-				{
-					"ID": "20260614111005-bzt75h3",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20260614111005-bzt75h3",
-						"updated": "20260614111005"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "引用是指向另一处内容的链接，使读者可以跳转到被引用的位置。"
-						}
-					]
 				}
 			]
 		},
@@ -434,7 +314,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在思源中，块引用是通过 "
+					"Data": "块引用是指向某个内容块的链接。输入 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -443,7 +323,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 触发的指向另一个内容块的链接，支持静态锚文本和动态锚文本两种方式。点击块引用可跳转到被引用的块，悬浮可预览。"
+					"Data": " 就能查找要引用的块。点击引用可以跳到原文，把鼠标移到引用上可以预览。"
 				}
 			]
 		},
@@ -473,20 +353,6 @@
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				},
-				{
-					"ID": "20260614111005-9a9zmoe",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20260614111005-9a9zmoe",
-						"updated": "20260614111005"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "反向链接（Backlink）是指其他页面中指向当前页面的链接，是双向链接体系的重要组成部分。"
-						}
-					]
 				}
 			]
 		},
@@ -500,7 +366,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在思源中，反链面板展示了所有引用了当前块的块。反链分为两部分：链接（通过块引用直接关联）和提及（通过文本匹配的潜在关联）。"
+					"Data": "如果项目计划引用了会议记录里的决定，打开这条决定的反链面板，就能看到项目计划里引用它的那段话。面板还会列出可能相关的「提及」。"
 				}
 			]
 		},
@@ -530,20 +396,6 @@
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				},
-				{
-					"ID": "20260614111005-zjs8gpx",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20260614111005-zjs8gpx",
-						"updated": "20260614111005"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "提及（Mention）是指在文本中发现的关键词匹配，用于发现潜在的关联关系。"
-						}
-					]
 				}
 			]
 		},
@@ -557,7 +409,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在思源中，提及类似反链中的链接部分，但不是通过块引用建立的，而是通过搜索内容块名称、别名和引用锚文本来自动匹配的文本内容。提及可一键转换为块引用。"
+					"Data": "其他笔记里的文字如果和当前块的命名、别名或锚文本相符，就可能出现在「提及」中。确认指的是同一件事后，可以把提及转成块引用。"
 				}
 			]
 		},
@@ -679,22 +531,18 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "密钥用于加密数据快照，"
+					"Data": "数据仓库密钥用于加密快照。多台设备同步时要用同一把密钥，可以从另一台设备导入，也可以用相同的密码短语生成。详见《"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20220722001555-3wcanjb",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "有三种生成方式"
+					"TextMarkTextContent": "初始化密钥"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。建议普通用户使用密码短语生成，相同的密码短语可在其他设备上生成相同的密钥，以方便初始化数据同步。"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 这是数据仓库的密钥，不是加密笔记本的主密码；两类恢复材料应分别保管。"
+					"Data": "》。请把它和加密笔记本的主密码分开保管。"
 				}
 			]
 		},
@@ -752,7 +600,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "本地快照中手动打过标记的快照。打标记的目的是为了方便查找，一个有意义的标记名称可以在回滚快照时起到足够的提示作用。"
+					"Data": "给本地快照加一个便于辨认的标记，比如「整理笔记前」，以后就容易找到它。"
 				}
 			]
 		},
@@ -818,7 +666,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "本地标记的快照上传到云端后的数据快照。"
+					"Data": "把本地标记的快照上传到云端，就有了一份云端备份。"
 				}
 			]
 		},
@@ -862,7 +710,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "主界面左侧、右侧和下侧的边栏，用于存放面板入口按钮。"
+					"Data": "停靠栏位于主界面的左侧、右侧和底部，里面的图标用来打开或收起面板。"
 				}
 			]
 		},
@@ -891,7 +739,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "面板指的是从停靠栏上打开的功能区域，比如文档、大纲和反链等。"
+					"Data": "从停靠栏打开的区域，比如文档树、大纲和反链。"
 				}
 			]
 		},
@@ -920,7 +768,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "页签类似浏览器上的标签页，不同类型的页签包含了不同的功能。"
+					"Data": "在同一个窗口里，可以用页签切换文档、PDF、搜索结果等。"
 				}
 			]
 		},
@@ -949,7 +797,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "用于加载文档编辑器。"
+					"Data": "在这里阅读和编辑文档。"
 				}
 			]
 		},
@@ -1065,21 +913,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "页签可以转换为独立于主界面的窗口，窗口可以拖到主界面之外，避免主界面中过于拥挤。"
-				}
-			]
-		},
-		{
-			"ID": "20230429114837-idbctyn",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230429114837-idbctyn",
-				"updated": "20260930224728"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "通过置顶窗口还可以实现该窗口位于所有应用程序之上，以便用户更好的利用有限的屏幕空间。"
+					"Data": "把页签移到独立窗口，可以对照两篇文档。置顶后，这个窗口会一直显示在其他窗口上方。"
 				}
 			]
 		},
@@ -1108,7 +942,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "当前主界面的停靠栏、页签和面板的状态组成了布局，布局可以在左上角工作空间菜单中进行保存和切换。"
+					"Data": "停靠栏、页签和面板的排列方式组成了布局。可以在左上角的工作空间菜单中保存和切换布局。"
 				}
 			]
 		},
@@ -1137,7 +971,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "出现在块前面的图标，面板中出现的块标在大部分情况下都支持通过鼠标悬浮打开预览浮窗，比如大纲面板、反链面板中的块标。"
+					"Data": "块标是内容块前面的图标。在大纲、反链等面板里，把鼠标移到块标上，可以预览对应的内容。"
 				}
 			]
 		},
@@ -1151,7 +985,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "块标除了悬浮预览，还支持 "
+					"Data": "想看上下文，按住 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1160,16 +994,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​+"
+					"Data": " 点击块标，在页签里打开原文。macOS 上按住 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "点击"
+					"TextMarkTextContent": "⌘"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 在页签中打开，这在反链面板等需要跳转上下文的场景中尤其有用。"
+					"Data": " 点击。"
 				}
 			]
 		},
@@ -1199,20 +1033,6 @@
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				},
-				{
-					"ID": "20260614111026-cwuwynl",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20260614111026-cwuwynl",
-						"updated": "20261024161440"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "集市是集中浏览和管理社区扩展的地方。"
-						}
-					]
 				}
 			]
 		},
@@ -1226,7 +1046,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在思源中，集市是浏览和安装社区扩展的入口，包括插件、主题、图标、模板和挂件。用户可直接在应用内搜索、安装和更新。"
+					"Data": "在集市可以查找、安装和更新社区提供的插件、主题、图标、模板和挂件。"
 				}
 			]
 		},
@@ -1256,20 +1076,6 @@
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				},
-				{
-					"ID": "20260614111026-xdcaei3",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20260614111026-xdcaei3",
-						"updated": "20260614111026"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "收集箱（Inbox）是临时存放待处理信息的容器。"
-						}
-					]
 				}
 			]
 		},
@@ -1283,7 +1089,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在思源中，收集箱是云端快速记录功能，通过微信发送或 API 调用将文本暂存到云端，之后可在收集箱面板中将其移动到文档中进行整理。该功能需要订阅会员。"
+					"Data": "订阅用户可以通过微信或 API 把资料暂存到云端收集箱，再从收集箱面板转入笔记。"
 				}
 			]
 		},
@@ -1313,20 +1119,6 @@
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				},
-				{
-					"ID": "20260614111026-82gt37c",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20260614111026-82gt37c",
-						"updated": "20260614111026"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "闪卡（Flashcard）是一种用于记忆训练的卡片，正面写问题，背面写答案，通过间隔重复算法安排复习时间。"
-						}
-					]
 				}
 			]
 		},
@@ -1340,7 +1132,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在思源中，可以从内容块制作闪卡，也可使用卡源和模板生成不同题型。系统按每张卡的评分安排下次复习；概念和首次制卡步骤见闪卡章节。"
+					"Data": "闪卡是用来复习的卡片。你可以直接用内容块制卡，也可以用卡源和模板生成不同题型。每次复习时的评分会影响下次复习时间。"
 				}
 			]
 		},
@@ -1370,20 +1162,6 @@
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				},
-				{
-					"ID": "20260614111026-cstr53w",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20260614111026-cstr53w",
-						"updated": "20260614111026"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "命令面板（Command Palette）是一种通过键盘快速访问应用功能的入口，用户输入关键词即可搜索和执行命令。"
-						}
-					]
 				}
 			]
 		},
@@ -1397,11 +1175,11 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "默认通过 "
+					"Data": "在命令面板中输入关键词，可以查找并执行当前可用的命令。默认按 "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Alt"
 				},
 				{
@@ -1410,7 +1188,7 @@
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Shift"
 				},
 				{
@@ -1419,16 +1197,16 @@
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "P"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "（macOS 为 "
+					"Data": " 打开，macOS 用 "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Option"
 				},
 				{
@@ -1437,7 +1215,7 @@
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Shift"
 				},
 				{
@@ -1446,12 +1224,12 @@
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "P"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）打开命令面板，输入关键词查找并执行命令。可用命令取决于当前界面和焦点位置。"
+					"Data": "。"
 				}
 			]
 		},
@@ -1505,14 +1283,14 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "通过思源内核提供的服务能力以便"
+					"Data": "伺服是指思源内核提供的访问服务。开启后，可以"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20201004184819-nj8ibyg",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "在浏览器上使用"
+					"TextMarkTextContent": "在浏览器中打开思源"
 				},
 				{
 					"Type": "NodeText",
@@ -1546,20 +1324,6 @@
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				},
-				{
-					"ID": "20260614111112-m8sb27o",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20260614111112-m8sb27o",
-						"updated": "20261024161440"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "本指南中的「内核」指思源负责处理数据的后端程序。"
-						}
-					]
 				}
 			]
 		},
@@ -1573,7 +1337,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在思源中，内核指的是启动后运行的后端服务进程，负责数据读写、索引搜索、同步备份等核心功能。前端界面通过 HTTP/WebSocket 与内核通信。桌面端和移动端内置内核，Docker 部署时单独运行内核。"
+					"Data": "内核负责读写笔记、建立搜索索引、同步和备份。桌面端和移动端都内置了内核。用 Docker 部署时，内核在容器里运行。"
 				}
 			]
 		},
@@ -1603,20 +1367,6 @@
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				},
-				{
-					"ID": "20260614111112-qj6hwvm",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20260614111112-qj6hwvm",
-						"updated": "20260614111112"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "工作空间是用户进行工作时的数据环境，类似于操作系统中的用户目录。"
-						}
-					]
 				}
 			]
 		},
@@ -1630,7 +1380,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在思源中，工作空间是一个文件夹，用于保存所有数据，包括笔记本、文档、资源文件、配置和历史记录等。不同工作空间通过文件系统文件夹相互隔离，一个工作空间只能被一个内核进程伺服。"
+					"Data": "工作空间是一个文件夹，里面保存着笔记本、文档、资源文件、设置和历史记录。不同工作空间各有自己的文件夹。同一个工作空间一次只能由一个内核打开。"
 				}
 			]
 		},

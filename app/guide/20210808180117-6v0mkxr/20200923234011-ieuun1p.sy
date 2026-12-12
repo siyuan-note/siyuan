@@ -31,7 +31,7 @@
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "When you close SiYuan, the User Guide will be automatically deleted. You can click "
+							"Data": "SiYuan removes this copy of the guide when you quit. To open it again, choose "
 						},
 						{
 							"Type": "NodeTextMark",
@@ -49,7 +49,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": " to view it again."
+							"Data": "."
 						}
 					]
 				}
@@ -65,7 +65,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "New to SiYuan? Try the steps below."
+					"Data": "New to SiYuan? Write a short note, then link to it from another document."
 				}
 			]
 		},
@@ -115,7 +115,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "On desktop, create a new notebook from the "
+									"Data": "Create a notebook from the "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -124,7 +124,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ menu in the document panel. On mobile, create a new notebook from "
+									"Data": " menu in the document panel on desktop or from "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -142,7 +142,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ". Then create a new document under the notebook"
+									"Data": " on mobile"
 								}
 							]
 						}
@@ -170,16 +170,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "On desktop, type "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "/"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to open the command menu. On mobile, use the editing toolbar or enable the slash menu in settings"
+									"Data": "Create a document in the notebook, give it a title and write down something you want to remember"
 								}
 							]
 						}
@@ -203,7 +194,16 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Give the document a title and write your first note"
+									"Data": "To make a list, type "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " on desktop and choose a list type, or use the editing toolbar on mobile"
 								}
 							]
 						}
@@ -231,7 +231,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "In another document, type "
+									"Data": "In a second document, type "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -240,7 +240,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ", search for that title and select it"
+									"Data": " followed by the first document’s title. Select it in the results"
 								}
 							]
 						}
@@ -417,19 +417,11 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "Read "
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20260830213256-fgl32qu",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "Block selection, movement, and editing"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to learn the basic editing operations"
 								}
 							]
 						}
@@ -455,10 +447,6 @@
 								"updated": "20261128144607"
 							},
 							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Learn about "
-								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
@@ -490,10 +478,6 @@
 								"updated": "20261128144607"
 							},
 							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Review "
-								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
@@ -3152,7 +3136,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "We hope that in the coming time, SiYuan can become an efficient tool for your life and study, helping you achieve more goals and plans.🙏"
+					"Data": "We hope SiYuan helps you capture ideas and find them when you need them."
 				}
 			]
 		}

@@ -35,21 +35,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Look up unfamiliar terms here to see what they mean in SiYuan."
-				}
-			]
-		},
-		{
-			"ID": "20230429115740-1d51yn2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230429115740-1d51yn2",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Most examples use the desktop app."
+					"Data": "This glossary explains terms used in the guide. Most examples use the desktop app."
 				}
 			]
 		},
@@ -94,20 +80,6 @@
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				},
-				{
-					"ID": "20230429115740-21j01p3",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20230429115740-21j01p3",
-						"updated": "20261024161440"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "Breadcrumbs show your current position and its parent structure, letting you navigate back to a parent."
-						}
-					]
 				}
 			]
 		},
@@ -121,7 +93,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In SiYuan, breadcrumbs refer to the block paths connected by right arrows at the top of the editor, which are used to navigate in the block structure. Each layer starts with a block icon, and the preview floating window can be opened by hovering the mouse."
+					"Data": "The path at the top of the editor shows the current block and its parents. Choose a level to go there, or hover over a block icon to preview it."
 				}
 			]
 		},
@@ -151,20 +123,6 @@
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				},
-				{
-					"ID": "20230429115740-id1s5ff",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20230429115740-id1s5ff",
-						"updated": "20261024161440"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "Anchor text is the visible text of a link, describing the content it points to."
-						}
-					]
 				}
 			]
 		},
@@ -178,18 +136,18 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In SiYuan, we have extended anchor text in the usual sense from hyperlink elements to block references and PDF annotation reference elements. In particular, the anchor text of the block reference element is divided into static anchor text and dynamic anchor text. For details, please refer to the "
+					"Data": "Anchor text is the text you see in a link, a block reference, or a reference to a PDF annotation. For a block reference, this text can stay fixed or follow the source. See "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20220623201008-is3nn7u",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Reference Content Block Anchor Text"
+					"TextMarkTextContent": "Anchor text for block references"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " section."
+					"Data": "."
 				}
 			]
 		},
@@ -239,74 +197,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "What you see is what you get: the editor interface under normal circumstances"
-								}
-							]
-						},
-						{
-							"ID": "20230429115912-qa1d2gj",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20230429115912-qa1d2gj",
-								"updated": "20230429115912"
-							},
-							"Children": [
-								{
-									"ID": "20230429115912-wls4t5m",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20230429115912-wls4t5m",
-										"updated": "20230429115912"
-									},
-									"Children": [
-										{
-											"ID": "20230429115912-wsv8fch",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20230429115912-wsv8fch",
-												"updated": "20230429115912"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Editable: support modifying content"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20230429115912-3ge90ax",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20230429115912-3ge90ax",
-										"updated": "20230429115912"
-									},
-									"Children": [
-										{
-											"ID": "20230429115912-ilnm57r",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20230429115912-ilnm57r",
-												"updated": "20230429115912"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Only read-only: only supports viewing content, does not support modification"
-												}
-											]
-										}
-									]
+									"Data": "In WYSIWYG mode, you see the formatting as you write. Switch to read-only to prevent accidental edits"
 								}
 							]
 						}
@@ -334,7 +225,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Export preview: preview after conversion to standard Markdown"
+									"Data": "Export Preview shows how the document looks after conversion to standard Markdown"
 								}
 							]
 						}
@@ -352,7 +243,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "WYSIWYG and export preview mode switches are located in the "
+					"Data": "Use the "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -361,7 +252,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ menu in the upper right corner of the editor; WYSIWYG editing and read-only mode switches are located in the upper right corner of the top bar."
+					"Data": " menu at the top right of the editor to switch between WYSIWYG and Export Preview. The read-only toggle is on the right of the top bar."
 				}
 			]
 		},
@@ -391,20 +282,6 @@
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				},
-				{
-					"ID": "20260614111229-vob22z9",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20260614111229-vob22z9",
-						"updated": "20260614111229"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "A reference is a link pointing to another piece of content, allowing the reader to jump to the referenced location."
-						}
-					]
 				}
 			]
 		},
@@ -418,7 +295,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In SiYuan, a block reference is a link triggered by "
+					"Data": "A block reference links to a specific block. Type "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -427,7 +304,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ that points to another content block. It supports both static anchor text and dynamic anchor text. Clicking a block reference navigates to the referenced block; hovering shows a preview."
+					"Data": " to find a block, then select it to insert the reference. Click the reference to jump to the source or hover to preview it."
 				}
 			]
 		},
@@ -457,20 +334,6 @@
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				},
-				{
-					"ID": "20260614111229-98p3e3u",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20260614111229-98p3e3u",
-						"updated": "20260614111229"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "A backlink is a link from another page pointing to the current page, an essential component of a bidirectional linking system."
-						}
-					]
 				}
 			]
 		},
@@ -484,7 +347,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In SiYuan, the backlink panel displays all blocks that reference the current block. Backlinks are divided into two parts: links (directly connected via block references) and mentions (potential connections matched by text)."
+					"Data": "If a project plan refers to a decision in your meeting notes, the decision’s Backlinks panel shows the passage in the plan that refers to it. The panel also lists possible mentions."
 				}
 			]
 		},
@@ -514,20 +377,6 @@
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				},
-				{
-					"ID": "20260614111229-qsw7m2s",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20260614111229-qsw7m2s",
-						"updated": "20260614111229"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "A mention is a keyword match found in text, used to discover potential connections."
-						}
-					]
 				}
 			]
 		},
@@ -541,7 +390,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In SiYuan, mentions are similar to the links part of backlinks, but instead of being established through block references, they are automatically matched text content found by searching content block names, aliases, and reference anchor text. Mentions can be converted to block references with one click."
+					"Data": "A mention is text that matches a block’s name, alias, or anchor text. If it refers to the same thing, you can turn it into a block reference."
 				}
 			]
 		},
@@ -653,22 +502,18 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The key is used to encrypt data snapshots, "
+					"Data": "The repository key encrypts snapshots. Use the same key on every synced device. Import it from another device or generate it from the same passphrase. See "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20220722002536-oh6do47",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "there are three ways to generate"
+					"TextMarkTextContent": "Initialize the key"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". It is recommended that ordinary users use passphrase generation. The same passphrase can generate the same key on other devices to facilitate initial data synchronization."
-				},
-				{
-					"Type": "NodeText",
-					"Data": " This is the data repo key, not the encrypted-notebook master password. Keep the two sets of recovery materials separately."
+					"Data": ". Keep this key separate from the master password for encrypted notebooks."
 				}
 			]
 		},
@@ -726,7 +571,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Manually tagged snapshots in local snapshots. The purpose of tagging is to facilitate searching, and a meaningful tag name can serve as a sufficient reminder when rolling back a snapshot."
+					"Data": "A local snapshot with a label you give it, such as “Before reorganizing my notes”, so you can find it later."
 				}
 			]
 		},
@@ -784,7 +629,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The data snapshot after the locally tagged snapshot is uploaded to the cloud."
+					"Data": "A copy of a tagged local snapshot that you uploaded to the cloud for backup."
 				}
 			]
 		},
@@ -828,7 +673,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The sidebars on the left, right and bottom of the main interface are used to store the panel entry buttons."
+					"Data": "Docks run along the left, right, and bottom edges of the main window. Use their icons to show or hide panels."
 				}
 			]
 		},
@@ -857,7 +702,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Panels refer to functional areas opened from the dock, such as the document panel, outline, and backlinks."
+					"Data": "A panel opens from a dock. The document tree, outline, and backlinks are examples."
 				}
 			]
 		},
@@ -886,7 +731,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Tabs are similar to tabs on a browser, and different types of tabs have different functions."
+					"Data": "Use tabs to switch between documents, PDFs, search results, and other views in one window."
 				}
 			]
 		},
@@ -915,7 +760,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Used to load the docs editor."
+					"Data": "Read and edit a document here."
 				}
 			]
 		},
@@ -1031,21 +876,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Tabs can be converted into windows independent of the main interface, and windows can be dragged outside the main interface to avoid overcrowding in the main interface."
-				}
-			]
-		},
-		{
-			"ID": "20230429120050-zo5u4jx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230429120050-zo5u4jx",
-				"updated": "20260930224728"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "By keeping the window on top, the window can also be placed on top of all applications so that the user can make better use of the limited screen space."
+					"Data": "Move a tab into its own window to read two documents side by side. Pin that window to keep it above other windows."
 				}
 			]
 		},
@@ -1074,7 +905,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The status of the dock bar, tabs, and panels of the current main interface constitutes the layout, and the layout can be saved and switched in the workspace menu in the upper left corner."
+					"Data": "A layout records how docks, tabs, and panels are arranged. Save or switch layouts in the workspace menu at the top left."
 				}
 			]
 		},
@@ -1103,7 +934,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Icons appearing in front of blocks, and block labels appearing in the panel support opening the floating preview window by hovering the mouse in most cases, such as the block labels in the outline panel and backlink panel."
+					"Data": "A block icon appears next to a block. In panels such as Outline and Backlinks, hover over the icon to preview the block."
 				}
 			]
 		},
@@ -1117,7 +948,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In addition to the floating preview, the block label also supports "
+					"Data": "To see the block in context, hold "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1126,16 +957,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​+"
+					"Data": " and click the icon to open it in a tab. Use "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Click"
+					"TextMarkTextContent": "⌘"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ to open in the tab, which is especially useful in scenarios such as backlink panels that require context jumping."
+					"Data": " on macOS."
 				}
 			]
 		},
@@ -1165,20 +996,6 @@
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				},
-				{
-					"ID": "20260614111245-4exrwcd",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20260614111245-4exrwcd",
-						"updated": "20261024161440"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "The marketplace is a central place to browse and manage community extensions."
-						}
-					]
 				}
 			]
 		},
@@ -1192,7 +1009,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In SiYuan, the Bazaar is the entry point for browsing and installing community extensions, including plugins, themes, icons, templates, and widgets. You can search, install, and update them directly in the application."
+					"Data": "Find, install, and update community plugins, themes, icons, templates, and widgets in the Bazaar."
 				}
 			]
 		},
@@ -1222,20 +1039,6 @@
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				},
-				{
-					"ID": "20260614111245-c72qm7a",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20260614111245-c72qm7a",
-						"updated": "20260614111245"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "An inbox is a container for temporarily storing information to be processed."
-						}
-					]
 				}
 			]
 		},
@@ -1249,7 +1052,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In SiYuan, the Inbox is a cloud-based quick capture feature. Text is temporarily stored in the cloud via WeChat or API calls, and can later be moved into documents from the Inbox panel. This feature requires a subscription."
+					"Data": "Subscribers can send material to the cloud inbox through the API or, where supported, WeChat. Move it into notes later from the Inbox panel."
 				}
 			]
 		},
@@ -1279,20 +1082,6 @@
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				},
-				{
-					"ID": "20260614111245-rq2epc7",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20260614111245-rq2epc7",
-						"updated": "20260614111245"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "A flashcard is a card used for memory training, with a question on the front and an answer on the back, scheduled for review using spaced repetition algorithms."
-						}
-					]
 				}
 			]
 		},
@@ -1306,7 +1095,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In SiYuan, you can make flashcards from content blocks or generate different question types using card sources and templates. Each card's rating determines its next review. See Flashcards for the concepts and your first card."
+					"Data": "A flashcard helps you review what you have learned. Make one from a block or use card sources and templates to create different question types. Your rating after each review helps schedule the next one."
 				}
 			]
 		},
@@ -1336,20 +1125,6 @@
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				},
-				{
-					"ID": "20260614111245-8z5dsoc",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20260614111245-8z5dsoc",
-						"updated": "20260614111245"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "A command palette is a keyboard-driven entry point for quickly accessing application features, where users type keywords to search and execute commands."
-						}
-					]
 				}
 			]
 		},
@@ -1363,11 +1138,11 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open the command palette with "
+					"Data": "Search for and run commands by name. The available commands depend on where you are working. Press "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Alt"
 				},
 				{
@@ -1376,7 +1151,7 @@
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Shift"
 				},
 				{
@@ -1385,16 +1160,16 @@
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "P"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " ("
+					"Data": " to open the palette, or "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Option"
 				},
 				{
@@ -1403,7 +1178,7 @@
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Shift"
 				},
 				{
@@ -1412,12 +1187,12 @@
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "P"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " on macOS), then search for and run a command. Available commands depend on the current interface and focus."
+					"Data": " on macOS."
 				}
 			]
 		},
@@ -1461,14 +1236,14 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Through the service capabilities provided by the SiYuan kernel "
+					"Data": "The kernel can serve your workspace over the network so you can "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20201004194026-s8h2cog",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Use on browser"
+					"TextMarkTextContent": "open SiYuan in a browser"
 				},
 				{
 					"Type": "NodeText",
@@ -1502,20 +1277,6 @@
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				},
-				{
-					"ID": "20260614111257-uo9f96w",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20260614111257-uo9f96w",
-						"updated": "20261024161440"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "In this guide, “kernel” means SiYuan’s backend program that processes data."
-						}
-					]
 				}
 			]
 		},
@@ -1529,7 +1290,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In SiYuan, the kernel refers to the backend service process that runs after startup, responsible for core functions such as data read/write, index search, and sync backup. The frontend communicates with the kernel via HTTP/WebSocket. The desktop and mobile apps have built-in kernels; Docker deployments run the kernel separately."
+					"Data": "The kernel is the part of SiYuan that reads and writes notes, indexes them for search, and handles sync and backups. The desktop and mobile apps include it. In a Docker installation it runs in the container."
 				}
 			]
 		},
@@ -1559,20 +1320,6 @@
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				},
-				{
-					"ID": "20260614111257-rt41e11",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20260614111257-rt41e11",
-						"updated": "20260614111257"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "A workspace is the data environment for users to work in, similar to a user directory in an operating system."
-						}
-					]
 				}
 			]
 		},
@@ -1586,7 +1333,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In SiYuan, a workspace is a folder that stores all data, including notebooks, documents, asset files, configurations, and history. Different workspaces are isolated through file system folders, and one workspace can only be served by one kernel process."
+					"Data": "A workspace is a folder containing your notebooks, documents, assets, settings, and history. Each workspace has its own folder. Only one kernel can open it at a time."
 				}
 			]
 		}

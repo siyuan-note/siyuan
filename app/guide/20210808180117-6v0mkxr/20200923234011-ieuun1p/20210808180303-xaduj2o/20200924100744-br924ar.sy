@@ -101,7 +101,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To keep an image or file with your notes, choose the option to copy it as an asset when inserting it."
+					"Data": "Copy the file into your workspace if you need it on other devices. A local link is enough if you only need the original on this computer."
 				}
 			]
 		},
@@ -115,7 +115,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the editor, you can directly paste the copied picture or file in the system clipboard (not supported on Linux), or insert it by dragging and dropping the picture or file into the editor. There are two options when inserting:"
+					"Data": "On desktop, drag a file or image into the editor. You can also copy a file and choose how to paste it."
 				}
 			]
 		},
@@ -150,7 +150,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Copy as an asset and insert: Copy a picture or file as a resource file and insert, shortcut key "
+									"Data": "Use "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -159,7 +159,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​+"
+									"Data": "+"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -168,7 +168,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": " ("
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘V"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " on macOS) to insert a copy as an asset"
 								}
 							]
 						}
@@ -196,7 +205,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Use "
+									"Data": "To insert a "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -205,34 +214,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ absolute path and link: Insert a picture or file into a hyperlink as a local absolute path, shortcut key "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "V"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​, or hold down "
+									"Data": " link, hold "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -241,7 +223,43 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ and drag in"
+									"Data": " while dragging the file. You can also paste the path with "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Shift"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "V"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " on Windows or "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⇧⌘V"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " on macOS. On Linux, use drag and drop"
 								}
 							]
 						}
@@ -323,7 +341,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "For pictures, if a picture title is specified during layout, the title will be rendered below the picture as a legend."
+					"Data": "By default, an image title appears below the image as a caption."
 				}
 			]
 		},
@@ -382,17 +400,13 @@
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "tag",
 					"TextMarkTextContent": "Note"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​: Inserting pictures will not be compressed, and all pictures and files will be saved as original data.\n"
+					"Data": " that SiYuan keeps the original files and doesn’t compress images on insertion."
 				}
 			]
 		},
@@ -720,7 +734,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Before cleaning up, keep a usable backup and check that the listed files are no longer needed. “Unreferenced” does not mean “unused”: plugins or other tools may still use these files. Exclude them using the rules below first. This section links to recovery after accidental deletion; recovery is not a reason to skip these checks."
+					"Data": "Back up your files and review the list before deleting anything. Plugins and other tools may still use files that no document references. Use the rules below to exclude those files."
 				}
 			]
 		},
@@ -734,7 +748,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "A \"Reference\" refers to a link to a asset file via a hyperlink, an inserted image, or the "
+					"Data": "Hyperlinks, inserted images and the "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -743,7 +757,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " attribute of an HTML tag (such as "
+					"Data": " attribute of HTML tags such as "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -752,7 +766,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", "
+					"Data": " and "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -761,7 +775,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "). There are two cases here:"
+					"Data": " can all reference assets."
 				}
 			]
 		},
@@ -810,7 +824,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Reference to a specific asset file, such as a picture or a file"
+									"Data": "A link to a file protects that file from cleanup"
 								}
 							]
 						}
@@ -844,7 +858,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Reference to a asset folder (a subfolder under the assets folder) must end with "
+									"Data": "For a folder under assets, end the path with "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -853,7 +867,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​, such as "
+									"Data": ". For example, "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -862,7 +876,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​. If a asset folder is referenced, all the following asset files will be counted as already referenced regardless of whether they are individually referenced"
+									"Data": " protects every file in that folder"
 								}
 							]
 						}
@@ -880,7 +894,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In "
+					"Data": "Run cleanup in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -898,14 +912,14 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", you can clean up unreferenced assets by one-click. If you need to retrieve files that have been deleted by mistake, please via "
+					"Data": ". If you deleted a file by mistake, try "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20210104091559-kgrtuyh",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Rollback"
+					"TextMarkTextContent": "restoring it from file history"
 				},
 				{
 					"Type": "NodeText",
@@ -1076,17 +1090,13 @@
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "tag",
 					"TextMarkTextContent": "Note"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​: To search asset paths, you need to enable "
+					"Data": " To find notes that use a file, turn on "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1118,11 +1128,11 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Asset Path"
+					"TextMarkTextContent": "Asset path"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": " before searching for its path."
 				}
 			]
 		},
@@ -1151,7 +1161,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If you need to place the inserted assets in the assets folder at the same level as the document by default, you need to manually create a folder named assets first, so that SiYuan will preferentially select the assets folder to store the assets."
+					"Data": "Create an "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "assets"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " folder next to the document file to store new assets there by default."
 				}
 			]
 		},
@@ -1165,7 +1184,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "It is recommended not to use notebook-level assets as much as possible, as this has some side effects:"
+					"Data": "The workspace’s shared assets folder is usually the better choice. Storing assets in a notebook has the following limitations."
 				}
 			]
 		},
@@ -1340,7 +1359,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " select Tesseract, PaddleOCR, or AI and configure automatic recognition. Local providers run offline in the kernel without an open interface. Tesseract requires a separate desktop installation."
+					"Data": ", choose how to recognize text in images and whether to run OCR automatically. PaddleOCR and Tesseract work offline. Install Tesseract on your computer before using it. AI sends images to your provider."
 				}
 			]
 		},
@@ -1354,7 +1373,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "PaddleOCR bundles only PP-OCRv6 Tiny, available offline without downloading and selected by default on desktop and mobile. Other compatible PP-OCRv6 models, such as Small and Medium, can be imported by selecting their detection and recognition ONNX files and corresponding inference.yml files. Imported models sync with the workspace; the provider and selected model are saved per device."
+					"Data": "PaddleOCR includes PP-OCRv6 Tiny. To import another compatible model such as Small or Medium, select the detection and recognition ONNX files and the corresponding "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "inference.yml"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " files."
 				}
 			]
 		},
@@ -1368,7 +1396,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "New users default to PaddleOCR with automatic OCR disabled. Existing provider, automatic OCR, and threshold settings are preserved. The former built-in Small selection migrates to Tiny; imported models are unaffected. Upgrading from a version without OCR provider settings keeps Tesseract."
+					"Data": "New installations use PaddleOCR with automatic recognition off. Imported models sync with your workspace. Each device remembers your choice of provider and model. Upgrades keep your automatic recognition and threshold settings. The built-in Tiny model replaces the former built-in Small model. Imported models are unaffected. Versions that predate provider selection continue to use Tesseract after upgrading."
 				}
 			]
 		},
@@ -1382,7 +1410,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "With PaddleOCR selected, edit the detection, text box confidence, and recognition confidence thresholds directly in the Recognition thresholds group. Changes are saved automatically when you finish editing a field. Detection and box thresholds must be greater than 0 and less than 1; recognition accepts 0 through 1."
+					"Data": "If PaddleOCR mistakes icons for text, try raising the recognition thresholds. Higher thresholds can miss faint or blurry text."
 				}
 			]
 		},
@@ -1396,7 +1424,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Leave a field blank to use the current model’s detection parameters or the default recognition threshold of 0.5. Invalid input stays editable and is not saved. Higher thresholds can reduce icons mistaken for text, but may miss blurry or faint text. Thresholds are saved per device and apply to manual and automatic recognition. Existing results remain unchanged; rerun recognition from the image menu when needed."
+					"Data": "Detection and text box confidence thresholds must be greater than 0 and less than 1. Leave them blank to use the model’s settings. Recognition confidence ranges from 0 to 1 and defaults to 0.5. Changes apply to future runs on this device. To update an existing result, run OCR again from the image menu."
 				}
 			]
 		},
@@ -1410,7 +1438,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The selected provider handles both automatic and manual recognition. Switching preserves existing results; use the image menu to rerun OCR explicitly. Failures preserve the previous result and do not switch providers. Text remains available for image text search and editing. Encrypted notebooks do not participate in OCR. If automatic AI OCR encounters an account or model configuration error (HTTP 401, 402, 403, or 404), it shows one notification and pauses all automatic OCR requests for that provider for 10 minutes. It then retries automatically, including after topping up the balance. Updating the provider configuration or toggling automatic OCR clears the pause; manual recognition remains available from the image menu."
+					"Data": "Manual and automatic recognition use the selected provider. Switching providers or a failed attempt leaves earlier results intact. OCR is unavailable in encrypted notebooks. If the AI account or model is misconfigured, SiYuan pauses automatic requests to that provider for 10 minutes. To resume sooner, update the settings or turn automatic recognition off and back on. You can still run OCR manually."
 				}
 			]
 		},
@@ -1468,7 +1496,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "When installing Tesseract OCR, you need to check the language pack you need, and add the installed Tesseract-OCR directory path to the environment variable "
+									"Data": "Install the language packs you need and add the Tesseract folder to "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1477,7 +1505,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​, so that SiYuan can directly call the "
+									"Data": " so SiYuan can run "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1486,7 +1514,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ command to extract text from image OCR. If the installation is normal, you can search for "
+									"Data": ". Look for "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1495,16 +1523,12 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ in the kernel boot log; If you want to disable Tesseract, set the environment variable "
+									"Data": " in the startup log. To disable Tesseract, set "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "SIYUAN_TESSERACT_ENABLED=false"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
 								}
 							]
 						}
@@ -1532,11 +1556,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "SiYuan"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " does not enable all installed language packs, because too many language packs will cause OCR to be slow or time out, and take up too many system resources, so by default only "
+									"Data": "Too many language packs can slow recognition. By default, SiYuan uses installed packs matching "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1545,7 +1565,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​​, "
+									"Data": ", "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1554,7 +1574,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​​, "
+									"Data": ", "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1563,7 +1583,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​​, "
+									"Data": ", "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1572,7 +1592,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​​, "
+									"Data": ", "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1581,7 +1601,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​​, "
+									"Data": ", "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1590,7 +1610,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​​ and "
+									"Data": " and "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1599,7 +1619,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​​ will be enabled at most, if you need more accurate language support, you can specify the language pack by configuring the environment variable "
+									"Data": ". To specify languages, set "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1608,16 +1628,12 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​​, such as "
+									"Data": ", for example "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "SIYUAN_TESSERACT_LANGS=chi_sim+eng"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​​"
 								}
 							]
 						}
@@ -1673,7 +1689,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "For Tesseract, By default, only images below 2MB are processed. If you need to adjust, you can set the environment variable "
+									"Data": "Tesseract accepts images up to 2 MB by default. Set "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1682,7 +1698,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​​, the unit of value is bytes, for example: "
+									"Data": " in bytes to change the limit. For example, "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1691,7 +1707,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​​ adjust the upper limit to 4MB; PaddleOCR supports images up to 32 MiB and 24 million pixels"
+									"Data": " raises it to 4 MB. PaddleOCR accepts up to 32 MiB and 24 million pixels"
 								}
 							]
 						}
@@ -1709,7 +1725,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When automatic OCR is enabled, the kernel processes images that have no existing OCR result. Extracted text is used by search to locate images by their text. Images that exceed size or pixel limits, or have an unsupported format, are skipped after a permanent failure, including after restarting the kernel. Replacing the image, changing recognition settings, or turning automatic OCR off and on allows another attempt. Manual recognition can always retry. Temporary failures are retried after ten minutes."
+					"Data": "Automatic OCR processes images that have no results yet, so you can find them by searching for the text they contain. SiYuan retries temporary failures after 10 minutes. If it skips a large or unsupported image, replace it, change the settings or re-enable automatic OCR to try again. You can also retry manually at any time."
 				}
 			]
 		},
@@ -1738,25 +1754,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the image menu, choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "OCR"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Run OCR with AI"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", which sends the local image to the independently selected OCR AI model for text recognition. Choose AI and a model in "
+					"Data": "In "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1774,7 +1772,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "; AI appears only when the AI feature, a provider, and at least one model are enabled. The model must support image input; this is not verified automatically. Manual and automatic OCR use this model. "
+					"Data": ", select AI and a model that accepts images. If AI is missing, check that AI, a provider and a model are enabled. To send a single local image to the model, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "OCR"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Run OCR with AI"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " from the image menu."
 				}
 			]
 		},
@@ -1788,7 +1804,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Switching from a local provider to AI disables automatic recognition; enable it explicitly to send unprocessed, unencrypted notebook images to the provider in the background, which may incur charges. Disabling or deleting the selected model does not choose another model or provider."
+					"Data": "Switching from local OCR to AI turns automatic recognition off. If you turn it back on, SiYuan sends unprocessed images from unencrypted notebooks to the provider. This may incur charges. If you disable or delete the model, SiYuan won’t switch to another one automatically."
 				}
 			]
 		},
@@ -1802,7 +1818,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When a local provider is selected and no independent AI model is configured, the separate manual AI action retains the agent model for compatibility. Results share the existing OCR text, editing, copying, and search index; failures preserve the previous result. Encrypted notebook images are not supported. "
+					"Data": "If you normally use local OCR and have no separate AI model for OCR, running AI OCR manually uses the agent’s model."
 				}
 			]
 		},
@@ -1816,7 +1832,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "PNG, JPEG, GIF, and WebP are supported directly; BMP and TIFF are converted to PNG, and HEIC/HEIF to JPEG without reducing resolution. The original and converted images must each be within 20 MiB, and the converted image within 40 million pixels."
+					"Data": "AI OCR accepts PNG, JPEG, GIF and WebP. SiYuan converts BMP and TIFF to PNG and HEIC and HEIF to JPEG at the original resolution. Both the original and converted images must be at most 20 MiB. Converted images must also be within 40 million pixels."
 				}
 			]
 		},
@@ -1830,11 +1846,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Recognition actions are hidden for network images, and the OCR menu is hidden for encrypted notebook images. Unsupported formats such as AVIF, SVG, and ICO do not show the AI OCR action."
-				},
-				{
-					"Type": "NodeText",
-					"Data": " "
+					"Data": "The AI OCR option is unavailable for online images and unsupported formats such as AVIF, SVG and ICO."
 				}
 			]
 		},
@@ -1886,7 +1898,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The OCR results are saved in "
+					"Data": "SiYuan stores recognized text in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1895,7 +1907,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, and the OCR results can be adjusted in the following ways:"
+					"Data": ". You can edit it in two ways."
 				}
 			]
 		},
@@ -1930,7 +1942,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "After exiting SiYuan, modify the file on the file system (please pay attention to the correctness of the JSON format)"
+									"Data": "Exit SiYuan before editing the file directly. Keep the JSON valid"
 								}
 							]
 						}
@@ -1958,7 +1970,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Or select "
+									"Data": "In the editor, select "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1967,7 +1979,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ from the image element menu in the editor"
+									"Data": " from the image menu"
 								}
 							]
 						}

@@ -114,7 +114,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Overview"
+					"Data": "Choosing a search method"
 				}
 			]
 		},
@@ -128,7 +128,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Global search finds content blocks in your workspace using keywords, query syntax, regular expressions, or SQL. Semantic search is also available after configuring a semantic index. Open search, choose a method, then enter your keywords or query. This chapter explains the available controls and how to configure indexing and search scope."
+					"Data": "If you remember the words, use keyword search. Use query syntax to combine conditions, a regular expression to match a pattern or SQL to query the index directly. If you remember the idea but not the wording, build a semantic index and use semantic search."
 				}
 			]
 		},
@@ -171,7 +171,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In "
+					"Data": "To find a whole map by the text of a node, select Mind map block under Search type in global search. For reference and embed suggestions, use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -189,7 +189,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", enable Mind map block to find a whole mind map by its node text in block reference and embed suggestions. In global search, select Mind map block in Search type. Mind map item block can be enabled separately to find individual branches."
+					"Data": "."
 				}
 			]
 		},
@@ -203,7 +203,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Mind map block is enabled by default; Mind map item block is disabled by default. Older search configurations inherit these options from the global search settings, while explicit choices are preserved."
+					"Data": "To find individual branches, enable Mind map item block. By default only whole maps are included."
 				}
 			]
 		},
@@ -218,7 +218,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Case Sensitivity"
+					"Data": "Case sensitivity"
 				}
 			]
 		},
@@ -232,7 +232,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Configurable in "
+					"Data": "By default, searching for "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Hello"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "hello"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " gives the same results. To distinguish them, enable "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -259,25 +277,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". This setting is off by default, so keyword searches for "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "Hello"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "hello"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ return the same results. Enable it to make keyword searches case sensitive. When you change this setting, wait for the index to rebuild. Regex searches follow the pattern’s own case rules. For example, "
+					"Data": " and wait for the index to rebuild. Regular expressions control their own case sensitivity. For example, "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -286,7 +286,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " also matches "
+					"Data": " matches "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -310,7 +310,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Simplified/Traditional Sensitivity"
+					"Data": "Simplified and traditional Chinese"
 				}
 			]
 		},
@@ -324,7 +324,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Configurable in "
+					"Data": "By default, searching for 经济 does not find 經濟. To match both forms, turn off "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -347,11 +347,11 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Distinguish Simplified/Traditional"
+					"TextMarkTextContent": "Distinguish Simplified/Traditional Chinese"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Enabled by default, meaning searching \"经济\" will not match \"經濟\". When disabled, searching \"经济\" matches both \"经济\" and \"經濟\". After toggling this option, you must wait for index rebuilding to complete before it takes effect."
+					"Data": " and wait for the index to rebuild."
 				}
 			]
 		},
@@ -380,7 +380,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The search dialog integrates a text replacement feature, allowing batch replacement of search results."
+					"Data": "If a project changes its name, you can find the old name in your notes and replace some or all occurrences."
 				}
 			]
 		},
@@ -414,13 +414,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Entry"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": Click the replace icon button in the search dialog ("
+									"Data": "Press "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -438,7 +433,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​) to expand the replace input row"
+									"Data": ", search for the old name, then click the replace icon and enter the new name"
 								}
 							]
 						}
@@ -465,13 +460,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Replace Operations"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ":"
+									"Data": "Check which matches you want to replace"
 								}
 							]
 						},
@@ -506,7 +496,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "Select a record in the search result list and click \"↵ Replace\" to replace that individual entry"
+													"Data": "To change one match, select it and choose “↵ Replace”"
 												}
 											]
 										}
@@ -534,7 +524,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "Click \"Replace All\" to replace all matches in the current search results at once"
+													"Data": "“Replace All” changes every match in the current results"
 												}
 											]
 										}
@@ -565,13 +555,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Replace Types"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": Click the replace filter to select the replacement scope (content block text, name, alias, memo, etc.)"
+									"Data": "Use the replacement filter to choose whether to change the text, block names, aliases or memos"
 								}
 							]
 						}
@@ -604,7 +589,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": "
+									"Data": " — You cannot undo a global replacement with "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -622,11 +607,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ undo is not supported after replacement. The system automatically generates file history before execution; use data history rollback to restore if needed"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ". Ordinary and encrypted documents preserve edits made during replacement. If a document changes or is deleted before saving, replacement stops with an error and preserves the current document; documents already saved keep their replacement results. Finish editing before retrying"
+									"Data": ". SiYuan saves a version first, so you can restore it from Data history. If a document changes or is deleted before it can be saved, replacement stops and leaves that document as it is. Earlier replacements already saved remain in effect. Check the results before trying again"
 								}
 							]
 						}
@@ -729,7 +710,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Search methods and controls reference"
+					"Data": "Filters, sorting and grouping"
 				}
 			],
 			"HeadingLevel": 2
@@ -744,7 +725,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Controls by search method"
+					"Data": "Available options by search method"
 				}
 			],
 			"HeadingLevel": 3
@@ -865,7 +846,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Desktop and mobile SQL search support pasted multiline statements and preserve comments. In SQL mode, press "
+					"Data": "Search needs all block columns, for example "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SELECT b.* FROM blocks b"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". For a few columns or a summary, use the agent’s "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "sql.query"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". You can paste multiline SQL or press "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -874,7 +873,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to insert a newline. Keep the newline after a -- line comment so that the following statement is not treated as a comment. Other search methods use a single line: pasted line breaks and line breaks remaining after leaving SQL mode become spaces. The search window requires complete block columns, such as SELECT b.* FROM blocks b; use the agent's sql.query for projections or aggregates."
+					"Data": " for a new line. Keep the line break after a "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " comment so the next line runs. Other search modes turn line breaks into spaces."
 				}
 			]
 		},

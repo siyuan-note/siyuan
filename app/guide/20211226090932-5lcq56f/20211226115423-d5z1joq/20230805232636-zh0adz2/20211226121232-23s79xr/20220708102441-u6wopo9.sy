@@ -60,7 +60,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用方式"
+					"Data": "備份到雲端"
 				}
 			]
 		},
@@ -98,15 +98,15 @@
 							},
 							"Children": [
 								{
+									"Type": "NodeText",
+									"Data": "首次備份前，先"
+								},
+								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20220615120134-y8wnvbq",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "初始化資料倉庫密鑰"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "。這只是使用備份的前提，不表示已有快照上傳成功；請繼續完成下方的標記、上傳及雲端檢查。"
+									"TextMarkTextContent": "初始化資料倉庫金鑰"
 								}
 							]
 						}
@@ -136,7 +136,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "打開 "
+									"Data": "在 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -154,7 +154,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "，在本地欄找到需要備份的快照，點擊該項目的 "
+									"Data": " 的本機清單裡找到要備份的快照，選擇 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -163,7 +163,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 並填寫標記"
+									"Data": "，填入便於辨認的名稱"
 								}
 							]
 						}
@@ -202,7 +202,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "，在本地欄找到需要上傳的標記快照，點擊 "
+									"Data": "，在本機清單中找到剛標記的快照，選擇 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -237,7 +237,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "上傳完成後，在雲端欄查看備份的標記快照；窄視窗和行動端透過 "
+									"Data": "上傳完成後，在雲端清單中確認快照已出現。手機和較窄的視窗中，可用 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -246,7 +246,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "、"
+									"Data": " 和 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -255,7 +255,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 切換兩端清單"
+									"Data": " 切換清單"
 								}
 							]
 						}
@@ -273,7 +273,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "需要刪除部分備份標記時，請參閱 "
+					"Data": "如需一次刪除多個備份標記，請參閱《"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -284,21 +284,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
-				}
-			]
-		},
-		{
-			"ID": "20220708102537-xfuewrf",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220708102537-xfuewrf",
-				"updated": "20220708102537"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "另外："
+					"Data": "》。"
 				}
 			]
 		},
@@ -415,7 +401,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中切換到 "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -424,7 +410,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。在雲端清單裡找到對應標記，點按該項目的 "
+					"Data": " 的雲端清單中找到要恢復的快照，選擇 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -433,7 +419,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。下載完成後，從本機清單開啟快照並核對內容。"
+					"Data": "。下載後，先在本機清單中開啟快照，核對內容。"
 				}
 			]
 		},
@@ -447,7 +433,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "復原前先另行保存仍需保留的目前內容。下載只將快照取回本機，執行回滾才會用快照資料替換現有資料。 操作步驟請參閱"
+					"Data": "下載不會改動目前的筆記。執行《"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -458,7 +444,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。復原後開啟所需文件及資源核對結果。若要復原已刪除的加密筆記本，先依加密筆記本專章核對相符的主密碼、筆記本及全域金鑰備份；它與復原既有筆記本中的一篇文件不同。"
+					"Data": "》才會用快照取代現有資料，請先另存要保留的內容。要復原已刪除的加密筆記本，還需備妥對應的主密碼、筆記本金鑰備份和全域金鑰備份。"
 				}
 			]
 		}

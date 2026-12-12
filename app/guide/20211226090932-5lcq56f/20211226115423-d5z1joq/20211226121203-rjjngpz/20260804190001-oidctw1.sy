@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "OIDC（OpenID Connect）登入可以讓思源透過既有的身分提供者完成單一登入，並與瀏覽器鎖屏密碼配合使用。支援的提供者包括 Custom、Google、Microsoft 和 GitHub。"
+					"Data": "要用已有帳號登入思源，可以設定 OIDC（OpenID Connect）單點登入。可選 Google、Microsoft、GitHub，也可用 Custom 連線其他身份提供商。配置後仍可使用瀏覽器鎖定螢幕密碼。"
 				}
 			]
 		},
@@ -48,7 +48,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "通過 OIDC 准入規則的身分都會取得目前工作空間的管理員權限。OIDC 不提供多使用者權限隔離或角色對應，啟用前應嚴格限制允許登入的身分。"
+					"Data": "透過准入規則的帳號都會成為目前工作空間的管理員，可以存取同一份資料。OIDC 不區分使用者角色，也不隔離資料。啟用前請先限制哪些帳號可以登入。"
 				}
 			]
 		},
@@ -220,7 +220,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中填寫設定並啟用 OIDC 登入。"
+					"Data": " 中開啟 OIDC 登入，按下方說明填寫提供商資訊和准入規則。"
 				}
 			]
 		},
@@ -302,7 +302,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Google：填寫 Google OAuth 用戶端 ID 和用戶端密鑰，簽發者位址由思源自動使用 Google 的固定位址"
+									"Data": "Google 使用固定的簽發者地址，只需填寫 Google OAuth 用戶端 ID 和金鑰"
 								}
 							]
 						}
@@ -362,7 +362,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "GitHub：填寫 OAuth App 的用戶端 ID 和用戶端密鑰；思源會自動調整預設授權範圍"
+									"Data": "GitHub 使用 OAuth App 的用戶端 ID 和金鑰。思源會自動調整預設授權範圍"
 								}
 							]
 						}
@@ -380,7 +380,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "建立應用程式和註冊回呼位址時，可參閱 "
+					"Data": "註冊應用和回撥地址的步驟見 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -410,7 +410,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。提供者主控台的具體介面可能變更，請以其目前文件為準。"
+					"Data": "。"
 				}
 			]
 		},
@@ -600,7 +600,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。一般不需要修改；自訂範圍前應確認提供者回傳的身分宣告仍能滿足准入規則。GitHub 會將預設範圍轉換為讀取使用者和已驗證電子郵件所需的權限。"
+					"Data": "。GitHub 會自動改用讀取使用者資訊和已驗證郵箱所需的權限。更改範圍前，請確認提供商仍會返回准入規則所需的身份資訊。"
 				}
 			]
 		},
@@ -629,7 +629,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "關閉「授予所有已驗證使用者管理員權限」後，必須至少設定一條准入規則。規則使用 JSON 陣列：同一規則的多個 "
+					"Data": "關閉「授予所有已驗證使用者管理員權限」後，請至少新增一條准入規則。用 JSON 陣列列出規則。每條規則都要滿足，同一條規則的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -638,7 +638,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 是「或」關係，不同規則之間是「與」關係；"
+					"Data": " 只需匹配一個值。"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -647,7 +647,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 支援 "
+					"Data": " 可選 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -656,7 +656,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 和 "
+					"Data": " 或 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -713,7 +713,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "以上範例只允許兩個指定電子郵件登入，並要求提供者確認電子郵件已經驗證。若提供者使用 "
+					"Data": "這個例子只允許列出的兩個郵箱登入，且郵箱必須已透過驗證。如果提供商返回 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -722,7 +722,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 等陣列宣告，可以使用 "
+					"Data": " 這樣的陣列，可以用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -731,7 +731,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 比對其中的群組名稱。規則名稱和值必須與提供者實際回傳的宣告完全對應。"
+					"Data": " 檢查使用者是否屬於指定的組。請按提供商實際返回的宣告填寫名稱和值。"
 				}
 			]
 		},
@@ -745,7 +745,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用 GitHub 時，可將下方範例填入宣告規則，並將 YOUR_GITHUB_USERNAME 替換為允許登入的 GitHub 使用者名稱（不是顯示名稱）。保持「授予所有已驗證使用者管理員權限」關閉，再點擊「驗證並儲存」，使用該 GitHub 帳號完成登入。空陣列 [] 不符合必填要求；驗證成功後設定才會生效。"
+					"Data": "使用 GitHub 時，請保持「授予所有已驗證使用者管理員權限」關閉。把下面的規則填入宣告規則，將 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "YOUR_GITHUB_USERNAME"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 換成允許登入的 GitHub 使用者名。顯示名稱不能用於匹配，空陣列 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[]"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 也不滿足要求。"
 				}
 			]
 		},
@@ -808,7 +826,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "啟用 OIDC 後點選 "
+					"Data": "選擇 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -817,7 +835,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。思源會開啟系統瀏覽器，只有完成一次真實登入並通過准入規則後才會啟用新設定；驗證失敗時原設定繼續生效。修改 OIDC 設定會使既有 OIDC 會話失效，使用者需要重新登入。"
+					"Data": "，在系統瀏覽器中用允許的帳號登入。只有登入成功並透過准入規則，新設定才會生效。驗證失敗時仍用原設定。修改 OIDC 設定後，已有 OIDC 會話會失效，需要重新登入。"
 				}
 			]
 		},
@@ -869,7 +887,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "瀏覽器：在登入頁選擇使用 OIDC 登入，驗證完成後返回原存取位址"
+									"Data": "在瀏覽器登入頁選擇 OIDC 登入，認證後回到原頁面"
 								}
 							]
 						}
@@ -899,7 +917,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "桌面端：在系統瀏覽器完成驗證後，點選「開啟思源」以返回發起登入的視窗"
+									"Data": "在桌面版發起登入時，先在系統瀏覽器中完成認證，再選擇「開啟思源」回到原視窗"
 								}
 							]
 						}
@@ -929,7 +947,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "行動端：透過系統瀏覽器驗證後使用 "
+									"Data": "原生行動版透過 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -938,7 +956,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 返回思源；身分提供者必須支援此自訂回呼"
+									"Data": " 返回思源，身份提供商需支援這個回撥地址"
 								}
 							]
 						}

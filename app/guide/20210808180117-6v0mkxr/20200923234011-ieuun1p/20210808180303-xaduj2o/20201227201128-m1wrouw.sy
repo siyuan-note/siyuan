@@ -122,7 +122,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Start with a deployment that lets you sign in and keeps your data: prepare a dedicated workspace folder on the host, configure authentication, then mount it and start the container with the concrete example below. Back up any existing workspace first. The entrypoint changes ownership of the mounted directory, so do not mount unrelated directories as the workspace."
+					"Data": "Use a dedicated directory on the host. The startup script changes ownership of the directory and its contents, so avoid mounting unrelated folders. Back up an existing workspace before you mount it."
 				}
 			]
 		},
@@ -443,7 +443,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After signing in, create a test note and reopen the page to check that it is readable. Also check on the host that data has appeared in the mounted workspace directory. Do not delete the container before verifying the mount. Reaching the sign-in page alone does not prove that data is persisted correctly."
+					"Data": "Sign in, create a test note and reopen the page to check you can read it. Check that the files also appear in the mounted directory on the host. Keep the container until you have verified the mount."
 				}
 			]
 		},
@@ -919,18 +919,18 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "More parameters can refer to "
+					"Data": "For other options, see "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20200924100717-yzwzn64",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "here"
+					"TextMarkTextContent": "kernel parameters"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". The following is an example of a startup command: "
+					"Data": ". For different host and container paths, use a command like "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -939,11 +939,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". When deploying with Docker and enabling the publish service, add "
+					"Data": ". To enable publishing, also map the publish port with a flag such as "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -952,7 +948,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to the container creation command in addition to the hosting port mapping. Docker uses host-port:container-port mappings; if you change the publish service port, update the container port accordingly and use the host port to access the service. Use a fixed publish service port rather than 0."
+					"Data": ". Connect to the host port on the left. The port on the right must match the fixed publish port in the container. Do not use 0."
 				}
 			]
 		},
@@ -1078,7 +1074,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The overall program is located under "
+					"Data": "The application files are in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1087,7 +1083,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", which is basically the structure under the resources folder of the Electron installation package:"
+					"Data": ". Each folder has a specific purpose."
 				}
 			]
 		},

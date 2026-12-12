@@ -34,116 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "除了思源官方提供的雲端同步外，還可以對接第三方雲端儲存服務來實現資料同步。這種方式適合以下場景："
-				}
-			]
-		},
-		{
-			"ID": "20260614133445-2dqshrt",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260614133445-2dqshrt",
-				"updated": "20260614133445"
-			},
-			"Children": [
-				{
-					"ID": "20260614133445-soffl6l",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614133445-soffl6l",
-						"updated": "20260614133445"
-					},
-					"Children": [
-						{
-							"ID": "20260614133445-8uhqg2q",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614133445-8uhqg2q",
-								"updated": "20260614133445"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "希望使用自己已有的雲端儲存服務"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614133445-7eevb8f",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614133445-7eevb8f",
-						"updated": "20260614133445"
-					},
-					"Children": [
-						{
-							"ID": "20260614133445-3rfmmb3",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614133445-3rfmmb3",
-								"updated": "20260614133445"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "對資料儲存位置有特定要求"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614133445-p6k2jh5",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614133445-p6k2jh5",
-						"updated": "20260614133445"
-					},
-					"Children": [
-						{
-							"ID": "20260614133445-hq91x2z",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614133445-hq91x2z",
-								"updated": "20260614133445"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "官方雲端儲存空間不足以滿足需求"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260614133445-iqunwk5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614133445-iqunwk5",
-				"updated": "20260614133445"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "目前支援三種第三方儲存方式："
+					"Data": "想用已有的雲端儲存、NAS 或行動硬碟同步筆記，可以選擇下列方式。連線第三方儲存需要付費。"
 				}
 			]
 		},
@@ -326,7 +217,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "由於 WebDAV 協定本身的限制，資料量較大後會出現啟動慢、同步慢、資源佔用高等問題，建議優先選擇 S3 物件儲存。"
+					"Data": "資料量大時，WebDAV 可能會拖慢啟動和同步，建議優先使用 S3。"
 				}
 			]
 		},
@@ -360,7 +251,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "為了保障資料同步的可用性，請確保："
+					"Data": "同步前，請檢查以下幾項。"
 				}
 			]
 		},
@@ -395,7 +286,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "多裝置系統時間一致，誤差請控制在一分鐘以內"
+									"Data": "各裝置的系統時間相差不超過一分鐘"
 								}
 							]
 						}
@@ -423,7 +314,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "網路穩定（比如中國大陸地區請勿使用非中國大陸地區的服務）"
+									"Data": "選擇所有裝置都能穩定存取的服務"
 								}
 							]
 						}
@@ -520,7 +411,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中進行選擇和設定，目前已經支援："
+					"Data": " 中選擇服務，填寫連線資訊。"
 				}
 			]
 		},
@@ -704,7 +595,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "通過第三方雲端儲存服務同步資料同樣是"
+					"Data": "透過第三方儲存同步的筆記同樣採用"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -715,21 +606,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "的，第三方雲端儲存服務供應商無法獲得明文資料。"
-				}
-			]
-		},
-		{
-			"ID": "20261128161308-61eoq75",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128161308-61eoq75",
-				"updated": "20261128161308"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "連接第三方儲存屬於付費功能。選擇服務並填寫所需連線資訊後，繼續依「資料同步」完成啟用、金鑰和多裝置設定；首次同步後到另一台裝置核對文件和資源。"
+					"Data": "，服務商無法讀取筆記正文。"
 				}
 			]
 		},
@@ -743,7 +620,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "具體步驟： "
+					"Data": "金鑰設定和新增裝置的步驟見《"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -754,7 +631,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": "》。首次同步後，請在另一台裝置上確認文件和附件都能開啟。"
 				}
 			]
 		}

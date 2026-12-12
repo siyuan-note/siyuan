@@ -11,20 +11,6 @@
 	},
 	"Children": [
 		{
-			"ID": "20230805232747-clx5a75",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230805232747-clx5a75",
-				"updated": "20230805232747"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "會員特權分為兩個部分："
-				}
-			]
-		},
-		{
 			"ID": "20230805232747-qg8pf8q",
 			"Type": "NodeList",
 			"ListData": {},
@@ -55,7 +41,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "年付訂閱"
+									"Data": "按年訂閱"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -63,6 +49,10 @@
 									"TextMarkBlockRefID": "20211226121232-23s79xr",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "雲端服務"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "，訂閱期間也能使用付費功能"
 								}
 							]
 						}
@@ -90,32 +80,22 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "一次性付費"
+									"Data": "一次購買"
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20230805232719-04mqbcx",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "功能特性"
+									"TextMarkTextContent": "付費功能"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "，不含雲端服務"
 								}
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20230805232747-m6ck3ps",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230805232747-m6ck3ps",
-				"updated": "20261024161440"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "可依需要選擇上述服務。年付雲端服務在訂閱期間包含付費功能特性；一次性付費功能特性不包含雲端服務。"
 				}
 			]
 		}

@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "想求一欄數字的合計，可以點按資料庫表格底部的計算欄，再選擇加總。各欄可用的計算方式取決於欄位類型，列號欄沒有計算欄。"
+					"Data": "要計算一列數字的合計，在資料庫表格底部點這一列的計算欄，選擇「求和」。行號列沒有計算欄。"
 				}
 			]
 		},
@@ -63,7 +63,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "根據欄位型別自動顯示對應的計算方式："
+					"Data": "欄位類型決定了可以選哪些計算方式。"
 				}
 			]
 		},
@@ -265,7 +265,7 @@
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "匯總欄位的行級結果若為數字（例如行級用了計數），數值統計類計算方式也會自動可用。"
+							"Data": "如果匯總欄位的結果是數字，例如每個專案的任務數，還能在欄底求和，算出所有專案的任務總數。"
 						}
 					]
 				}
@@ -296,7 +296,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "當內建的計算方式無法滿足需求時，可選擇「範本」，透過編寫公式對整欄資料進行自訂統計。"
+					"Data": "要統計一欄中有多少個數字大於 100，可以在計算欄選擇「範本」，輸入自己的公式。"
 				}
 			]
 		},
@@ -310,7 +310,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "點擊計算欄選擇「範本」，在彈出的對話框中輸入公式。結果能解析為數字時按欄的數字格式顯示，否則原樣顯示為文字。"
+					"Data": "如果結果是數字，思源會按這一列的數字格式顯示。其他結果按文字顯示。"
 				}
 			]
 		},
@@ -712,17 +712,13 @@
 					},
 					"Children": [
 						{
-							"Type": "NodeText",
-							"Data": "​"
-						},
-						{
 							"Type": "NodeTextMark",
 							"TextMarkType": "code",
 							"TextMarkTextContent": ".values"
 						},
 						{
 							"Type": "NodeText",
-							"Data": "​ 的元素個數取決於欄位型別：空白儲存格會被略過，數字、文字等單值欄每個非空白儲存格算一個值；多選、資源等多值欄每個選項單獨算一個值（與原生「計算值數量」口徑一致）。"
+							"Data": " 跳過空儲存格。數字、文字等單值列中，每個非空儲存格算一個值。多選、資源等多值列中，每個選項或檔案單獨計數。例如，一個儲存格選了三個標籤，就算三個值。"
 						}
 					]
 				},
@@ -741,7 +737,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": " 中的數值來自欄位的數字轉換；無法轉成數字的非空文字等值可能以 0 參與計算。因此，數值比較範例應用於數字欄。需要比較原文或判斷選項時，使用 "
+							"Data": " 會把內容轉換為數字。無法轉換的非空文字可能按 0 計算，請在數字列中使用下面比較大小的公式。比較原文或判斷選項時，請用 "
 						},
 						{
 							"Type": "NodeTextMark",
@@ -759,7 +755,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": "。占比結果為 0 到 1，可搭配百分比格式顯示。"
+							"Data": "。佔比結果在 0 到 1 之間，可按百分比顯示。"
 						}
 					]
 				}
@@ -790,35 +786,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "範本計算採用與「範本片段」一致的 Go 範本語法，分隔符為 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".action{"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​，函式遵循 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "a",
-					"TextMarkAHref": "http://masterminds.github.io/sprig/",
-					"TextMarkTextContent": "sprig"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 規範，詳見 "
+					"Data": "計算公式沿用《"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -829,7 +797,35 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 章節。"
+					"Data": "》的 Go 範本語法，寫在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".action{"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 之間，可使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "http://masterminds.github.io/sprig/",
+					"TextMarkTextContent": "Sprig"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 函式。"
 				}
 			]
 		},
@@ -858,7 +854,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "以下均為內建計算方式無法直接實作的場景："
+					"Data": "把對應的公式填入計算欄的範本中即可。"
 				}
 			]
 		},

@@ -38,7 +38,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Выберите тип поля в зависимости от того, что будете вводить в столбец. В таблице ниже также указано, какие расчёты доступны под каждым столбцом."
+					"Data": "Выберите тип поля в зависимости от того, что хотите записывать. В таблице приведены примеры и указано, для каких типов доступны сортировка, фильтрация и вычисления внизу столбца."
 				}
 			]
 		},
@@ -1348,7 +1348,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "Рекомендации"
+					"Data": "Как выбрать между похожими полями"
 				}
 			]
 		},
@@ -1393,7 +1393,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Нужно привязать блок контента как основу записи → система автоматически создаёт поле "
+									"Data": "Чтобы переходить из базы данных к заметке, свяжите блок с полем «"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1402,48 +1402,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ", привязать блок можно перетаскиванием в базу данных или через меню значка блока"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-vtbs6qb",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-vtbs6qb",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-tmrc6yd",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-tmrc6yd",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Учёт сумм, остатков или оценок со статистикой → "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Число"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " в сочетании с полем сводки для вычисления суммы или среднего"
+									"Data": "». Если достаточно названия, введите текст"
 								}
 							]
 						}
@@ -1475,49 +1434,16 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Отслеживание статусов (К выполнению / В работе / Готово) → "
+									"Data": "Если у задачи может быть только один статус, выберите «"
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "strong",
 									"TextMarkTextContent": "Одиночный выбор"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-yt26fll",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-yt26fll",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-uu8yd4o",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-uu8yd4o",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Классификация несколькими тегами (одна статья относится к нескольким категориям) → "
 								},
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Множественный выбор"
+									"Type": "NodeText",
+									"Data": "». Для нескольких тегов статьи используйте множественный выбор"
 								}
 							]
 						}
@@ -1549,7 +1475,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Связь с данными из другой базы данных → "
+									"Data": "Поле «"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1558,7 +1484,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " в сочетании с полем "
+									"Data": "» связывает проект с его задачами. Добавьте поле «"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1567,127 +1493,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " для сводной статистики между таблицами"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-56k3djf",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-56k3djf",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-y33jjlw",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-y33jjlw",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Автоматическая фиксация времени создания и изменения записей → "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Время создания"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " + "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Время обновления"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-xjrl0rq",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-xjrl0rq",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-qyf8beo",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-qyf8beo",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Отображение текущей позиции строки → "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Номер строки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-jhwtbbg",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-jhwtbbg",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-50qnsfm",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-50qnsfm",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Загрузка скриншотов и вложений → "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Ресурсы"
+									"Data": "», чтобы подсчитать общее время работы над ними"
 								}
 							]
 						}
@@ -1719,7 +1525,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Динамическое вычисление значения на основе других полей той же записи → "
+									"Data": "Чтобы умножить количество на цену в той же строке, используйте «"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1728,62 +1534,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "; предзаполнение значений по умолчанию при создании новой записи → Шаблон записи"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-skgsaj5",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-skgsaj5",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-v2j6vgi",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-v2j6vgi",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Нужно переходить на веб-страницу, отправлять email или звонить по клику → "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "URL"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "/"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Эл. почта"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "/"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Телефон"
+									"Data": "». Задать начальную цену для новых записей можно в шаблоне записи"
 								}
 							]
 						}
@@ -1897,25 +1648,25 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Редактирование: текстовую ячейку можно открыть для редактирования одним кликом независимо от того, заполнена она или пуста. Новый ввод подчиняется глобальной настройке встроенного синтаксиса Markdown; отключение синтаксиса не изменяет уже имеющееся форматирование. При вводе текста в ячейку нажмите "
+									"Data": "Для переноса строки нажмите "
 								},
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "code",
+									"TextMarkType": "kbd",
 									"TextMarkTextContent": "Shift"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "+"
+									"Data": " + "
 								},
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "code",
+									"TextMarkType": "kbd",
 									"TextMarkTextContent": "Enter"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " для переноса строки"
+									"Data": ". Настройки строчного синтаксиса Markdown действуют на новый текст. Если их отключить, имеющееся форматирование сохранится"
 								}
 							]
 						}
@@ -1978,50 +1729,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Поведение фильтрации"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": поддерживает нечёткий поиск"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-goixi88",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-goixi88",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-s0o9kz0",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-s0o9kz0",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Поведение сортировки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": сортировка по пиньиню или кодовым точкам Unicode"
+									"Data": "Доступны нечёткий поиск и сортировка по пиньиню или кодовым точкам Unicode"
 								}
 							]
 						}
@@ -2058,7 +1767,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Предназначено для хранения числовых данных: сумм, количества, оценок и т. д."
+					"Data": "Подходит для сумм, количества и оценок. В настройках поля выберите числовой, процентный или денежный формат."
 				}
 			]
 		},
@@ -2077,75 +1786,6 @@
 				"updated": "20261122113000"
 			},
 			"Children": [
-				{
-					"ID": "20261122113000-2bviwnc",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-2bviwnc",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-pllgoc4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-pllgoc4",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Настройки: в параметрах поля можно выбрать формат отображения числа, например обычное число, проценты или валюта"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-p3hbdq3",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-p3hbdq3",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-ftayca9",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-ftayca9",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Способ редактирования"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": введите число прямо в ячейку; формат отображения меняется в панели настроек"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20261122113000-xnti06p",
 					"Type": "NodeListItem",
@@ -2171,50 +1811,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Поведение фильтрации"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": поддерживает условия «больше», «меньше», «равно», «в диапазоне» и др."
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-kp1p7oz",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-kp1p7oz",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-szes6i4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-szes6i4",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Поведение сортировки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": сортировка по числовому значению"
+									"Data": "Сортируйте по величине или отбирайте числа больше, меньше или равные заданному значению либо попадающие в диапазон"
 								}
 							]
 						}
@@ -2251,7 +1849,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": поле сводки может вычислять по этому столбцу сумму, среднее, максимум, минимум, количество и т. д."
+									"Data": " позволяет вычислить сумму, среднее, максимум, минимум или количество значений в этом столбце"
 								}
 							]
 						}
@@ -2288,7 +1886,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Предназначено для хранения даты или даты и времени с поддержкой григорианского и лунного календарей."
+					"Data": "Можно выбрать григорианский или китайский лунный календарь. Включите отображение времени, чтобы указать часы и минуты."
 				}
 			]
 		},
@@ -2321,43 +1919,6 @@
 				"updated": "20261211131818"
 			},
 			"Children": [
-				{
-					"ID": "20261122113000-zigw82j",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-zigw82j",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-v81a6m1",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-v81a6m1",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": при создании можно отметить «Включать время» и настроить диапазон дат (дата начала и окончания)"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20261122113000-2rqtjyh",
 					"Type": "NodeListItem",
@@ -2420,50 +1981,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Поведение фильтрации"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": поддерживает условия «в указанный день», «до/после указанного дня», «между двумя датами», «заполнено/пусто» и др."
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-d8gehuh",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-d8gehuh",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-c4lxye7",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-c4lxye7",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Поведение сортировки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": сортировка в хронологическом порядке"
+									"Data": "Сортируйте по дате. Фильтр позволяет выбрать день, даты до или после него, период или записи с датой и без неё"
 								}
 							]
 						}
@@ -2500,7 +2019,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Выбор одного значения из предустановленного списка вариантов."
+					"Data": "Выберите один вариант из списка. Варианты можно добавлять, изменять, удалять и выделять цветом."
 				}
 			]
 		},
@@ -2519,80 +2038,6 @@
 				"updated": "20261122113000"
 			},
 			"Children": [
-				{
-					"ID": "20261122113000-6uu935a",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-6uu935a",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-v5g8t7v",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-v5g8t7v",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": после создания можно добавлять, редактировать и удалять варианты, а также назначать каждому цветную метку"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-u6cfqc9",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-u6cfqc9",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-gax7h3n",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-gax7h3n",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Способ редактирования"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": нажмите на ячейку, чтобы открыть список вариантов и выбрать один"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20261122113000-2p99e7a",
 					"Type": "NodeListItem",
@@ -2698,7 +2143,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Выбор нуля, одного или нескольких значений из предустановленного списка вариантов."
+					"Data": "Можно выбрать несколько вариантов или оставить ячейку пустой. Варианты можно добавлять, удалять, переименовывать и выделять цветом. Перетащите их, чтобы изменить порядок сортировки."
 				}
 			]
 		},
@@ -2717,80 +2162,6 @@
 				"updated": "20261126150544"
 			},
 			"Children": [
-				{
-					"ID": "20261122113000-v8go8qm",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-v8go8qm",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-pf0yxq1",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-pf0yxq1",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": после создания можно добавлять, редактировать и удалять варианты, перетаскивать их для изменения порядка и назначать цветные метки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-81lgzjf",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-81lgzjf",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-bbrvf1n",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-bbrvf1n",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Способ редактирования"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": нажмите на ячейку, чтобы открыть список и отметить несколько вариантов"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20261122113000-90uccmz",
 					"Type": "NodeListItem",
@@ -2816,50 +2187,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Поведение фильтрации"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": поддерживает условия «содержит/не содержит вариант». При выборе «содержит» запись подходит, если содержит хотя бы один из указанных вариантов"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-rey66ke",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-rey66ke",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-9opn3a8",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-9opn3a8",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Поведение сортировки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": сортировка в порядке расположения вариантов в списке"
+									"Data": "При условии «Содержит» достаточно совпадения хотя бы с одним выбранным вариантом. Чтобы исключить варианты, используйте «Не содержит»"
 								}
 							]
 						}
@@ -2919,43 +2248,6 @@
 							]
 						}
 					]
-				},
-				{
-					"ID": "20261122113000-ji19cnw",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-ji19cnw",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-v5bywhw",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-v5bywhw",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Отличие от одиночного выбора"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": полю можно назначить сразу несколько тегов, что удобно для многомерной классификации"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
@@ -2988,135 +2280,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Предназначено для хранения URL-ссылок."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-mw9td9c",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 45,
-				"Padding": 2,
-				"Marker": "LQ==",
-				"Num": -1
-			},
-			"Properties": {
-				"id": "20261122113000-mw9td9c",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-wxkhbnp",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-wxkhbnp",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-3hq7l8x",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-3hq7l8x",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Способ редактирования"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": введите или вставьте URL в ячейку"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-cxifv44",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-cxifv44",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-2y72bqf",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-2y72bqf",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Формат отображения"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": клик открывает ссылку в браузере"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-chldmo3",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-chldmo3",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-beat1zt",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-beat1zt",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Поведение фильтрации"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": поддерживает нечёткий поиск"
-								}
-							]
-						}
-					]
+					"Data": "Ссылки открываются в браузере. Для поиска достаточно части адреса."
 				}
 			]
 		},
@@ -3149,135 +2313,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Предназначено для хранения адресов электронной почты."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-rub0bee",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 45,
-				"Padding": 2,
-				"Marker": "LQ==",
-				"Num": -1
-			},
-			"Properties": {
-				"id": "20261122113000-rub0bee",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-cohuv0z",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-cohuv0z",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-b5vvy27",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-b5vvy27",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Способ редактирования"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": введите адрес электронной почты прямо в ячейку"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-i76umst",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-i76umst",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-0detrgp",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-0detrgp",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Формат отображения"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": клик открывает почтовый клиент по умолчанию"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-ilqtsth",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-ilqtsth",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-iov4wfk",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-iov4wfk",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Поведение фильтрации"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": поддерживает нечёткий поиск"
-								}
-							]
-						}
-					]
+					"Data": "При выборе адреса откроется почтовое приложение по умолчанию. Контакт можно найти по части адреса."
 				}
 			]
 		},
@@ -3310,135 +2346,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Предназначено для хранения номеров телефонов."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-n4h71r9",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 45,
-				"Padding": 2,
-				"Marker": "LQ==",
-				"Num": -1
-			},
-			"Properties": {
-				"id": "20261122113000-n4h71r9",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-zd9emjh",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-zd9emjh",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-95719kt",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-95719kt",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Способ редактирования"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": введите номер телефона прямо в ячейку"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-rmufmov",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-rmufmov",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-zl2xo6a",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-zl2xo6a",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Формат отображения"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": на мобильных устройствах клик открывает экран набора номера"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-qfk787k",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-qfk787k",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-9euzeht",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-9euzeht",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Поведение фильтрации"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": поддерживает нечёткий поиск"
-								}
-							]
-						}
-					]
+					"Data": "Найти контакт можно по части номера. На телефоне коснитесь номера, чтобы открыть экран набора."
 				}
 			]
 		},
@@ -3471,135 +2379,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Предназначено для хранения логических состояний (да/нет, вкл/выкл)."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-qnekyl9",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 45,
-				"Padding": 2,
-				"Marker": "LQ==",
-				"Num": -1
-			},
-			"Properties": {
-				"id": "20261122113000-qnekyl9",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-jkp02ml",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-jkp02ml",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-rm0p45l",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-rm0p45l",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Способ редактирования"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": нажмите на ячейку, чтобы установить или снять флажок"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-rvt1kow",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-rvt1kow",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-00xz2s5",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-00xz2s5",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Поведение фильтрации"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": поддерживает два условия — «отмечено» и «не отмечено»"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-lluxjdg",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-lluxjdg",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-fgzgj38",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-fgzgj38",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Поведение сортировки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": отмеченные записи располагаются в начале или в конце"
-								}
-							]
-						}
-					]
+					"Data": "Отмечайте выполненные задачи флажком. С помощью фильтра или сортировки по отметке можно оставить только незавершённые задачи или показать их первыми."
 				}
 			]
 		},
@@ -3632,7 +2412,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Поле первичного ключа отображает основное содержимое записи и может быть привязано к блоку контента, связывая структурированные поля с текстом заметок. В каждой базе данных есть только одно поле первичного ключа, однако его отображаемый текст может повторяться — его нельзя использовать как уникальный ID."
+					"Data": "В каждой базе автоматически создаётся одно поле первичного ключа. Оно показывает название записи или краткое содержание привязанного блока. Текст может повторяться, поэтому для точной идентификации используйте ID записи."
 				}
 			]
 		},
@@ -3651,43 +2431,6 @@
 				"updated": "20261126150544"
 			},
 			"Children": [
-				{
-					"ID": "20261122113000-7cz386f",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-7cz386f",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-nx0yble",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-nx0yble",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Способ создания"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": создаётся автоматически при создании базы данных, вручную добавлять не нужно"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20261122113000-m23mqju",
 					"Type": "NodeListItem",
@@ -3869,7 +2612,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Управление привязкой: связанный блок контента можно изменить с помощью кнопки привязки или перепривязки в панели свойств записи; при удалении привязанного блока соответствующая запись базы данных также удаляется"
+									"Data": "Привязать блок можно в свойствах записи. Для смены блока выберите «Перепривязать» в меню записи в представлении базы данных. При удалении привязанного блока удаляется и запись"
 								}
 							]
 						}
@@ -3906,7 +2649,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Предназначено для хранения вложений, изображений, документов и других файлов ресурсов."
+					"Data": "В одной ячейке можно хранить несколько файлов, в том числе изображения, PDF, документы Office и архивы."
 				}
 			]
 		},
@@ -4076,43 +2819,6 @@
 					]
 				},
 				{
-					"ID": "20261122113000-p5r5ap2",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-p5r5ap2",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-cyzslxu",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-cyzslxu",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Поддерживаемые типы файлов"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": любые файлы — изображения, PDF, документы Office, архивы и т. д."
-								}
-							]
-						}
-					]
-				},
-				{
 					"ID": "20261122113000-bcka24r",
 					"Type": "NodeListItem",
 					"Data": "-",
@@ -4217,7 +2923,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Устанавливает связи между записями разных баз данных и является ключевым механизмом их совместной работы."
+					"Data": "Связь объединяет записи из разных баз. Например, у каждого проекта можно показать его задачи из отдельной базы задач."
 				}
 			]
 		},
@@ -4261,13 +2967,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": при создании необходимо выбрать «Целевую базу данных для связи»"
+									"Data": "При создании связи выберите базу задач в качестве целевой"
 								}
 							]
 						}
@@ -4386,7 +3087,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "При создании поля связи можно выбрать, нужно ли автоматически создать обратное поле связи в целевой базе данных (двусторонняя связь)"
+													"Data": "При двусторонней связи в базе задач появится обратное поле. Из задачи можно будет перейти к проекту"
 												}
 											]
 										}
@@ -4418,7 +3119,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "При односторонней связи она видна только в текущей базе данных"
+													"Data": "Односторонняя связь видна только в базе проектов"
 												}
 											]
 										}
@@ -4528,7 +3229,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Выполняет статистические вычисления по выбранному полю целевой базы данных на основе поля связи."
+					"Data": "Сводное поле вычисляет результат по связанным записям. Например, можно сложить время работы над всеми задачами проекта."
 				}
 			]
 		},
@@ -4572,13 +3273,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Предварительное условие"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": должно уже существовать поле связи"
+									"Data": "Сначала свяжите проект с его задачами"
 								}
 							]
 						}
@@ -4609,13 +3305,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": при создании нужно указать «Поле связи», «Целевое поле» и «Функцию сводки»"
+									"Data": "Создайте сводное поле, выберите эту связь, укажите целевое поле «Часы» и функцию «Сумма»"
 								}
 							]
 						}
@@ -4828,50 +3519,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Способ редактирования"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": значение сводки вычисляется автоматически и не редактируется вручную"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-6i45fbo",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-6i45fbo",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-kvox6n3",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-kvox6n3",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Поведение сортировки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": доступна сортировка по вычисленному результату"
+									"Data": "По результату можно сортировать записи. Изменить его вручную нельзя"
 								}
 							]
 						}
@@ -4903,7 +3552,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Примечание: удаление поля связи не удаляет автоматически зависимые поля сводки. Проверьте их перед удалением и затем настройте действительную связь; не считайте прежнее отображение корректным результатом вычисления."
+									"Data": "Перед удалением связи проверьте зависящие от неё сводные поля. Они сохранятся, но прежним результатам нельзя доверять, пока не будет выбрана действующая связь"
 								}
 							]
 						}
@@ -5195,167 +3844,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Отображает время создания записи; если запись привязана к блоку контента, используется время создания этого блока."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-a72asf0",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 45,
-				"Padding": 2,
-				"Marker": "LQ==",
-				"Num": -1
-			},
-			"Properties": {
-				"id": "20261122113000-a72asf0",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-wnlxdg8",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-wnlxdg8",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-oavrto7",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-oavrto7",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Способ редактирования"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": заполняется автоматически, вручную не изменяется"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-srj77od",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-srj77od",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-pfgwdsv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-pfgwdsv",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Поведение фильтрации"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": аналогично полю даты, поддерживает фильтрацию по диапазону времени"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-4gk5tt4",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-4gk5tt4",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-hkxkelo",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-hkxkelo",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Поведение сортировки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": сортировка в хронологическом порядке"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-bmy8kvt",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-bmy8kvt",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-j4n02k4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-j4n02k4",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Примечание: после привязки или перепривязки блока контента отображаемое время обновляется в соответствии с привязанным блоком"
-								}
-							]
-						}
-					]
+					"Data": "Время создания записывается автоматически и недоступно для правки. После привязки или смены блока отображается время создания этого блока. Можно отбирать записи за период и сортировать их по времени."
 				}
 			]
 		},
@@ -5388,135 +3877,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Отображает время обновления записи; если запись привязана к блоку контента, используется время обновления этого блока."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-frh42mf",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 45,
-				"Padding": 2,
-				"Marker": "LQ==",
-				"Num": -1
-			},
-			"Properties": {
-				"id": "20261122113000-frh42mf",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-0ewvpvi",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-0ewvpvi",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-88ct20y",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-88ct20y",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Способ редактирования"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": заполняется автоматически и обновляется при изменении любого поля записи"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-53ka8sv",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-53ka8sv",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-21xc2kp",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-21xc2kp",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Поведение фильтрации"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": аналогично полю даты"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-irr203f",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-irr203f",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-wp6p3v3",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-wp6p3v3",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Поведение сортировки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": сортировка в хронологическом порядке"
-								}
-							]
-						}
-					]
+					"Data": "При изменении поля время обновления записи меняется автоматически. У связанных с блоком записей показано время обновления блока. Фильтрация и сортировка работают так же, как для дат."
 				}
 			]
 		},
@@ -5549,209 +3910,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Генерирует порядковый номер записи в соответствии с её положением в текущем представлении."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-sta3mxm",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 45,
-				"Padding": 2,
-				"Marker": "LQ==",
-				"Num": -1
-			},
-			"Properties": {
-				"id": "20261122113000-sta3mxm",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-l863np2",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-l863np2",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-affvstp",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-affvstp",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Способ редактирования"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": генерируется автоматически, вручную не изменяется"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-wunmck2",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-wunmck2",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-u3vyhr5",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-u3vyhr5",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Формат отображения"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": нумерация начинается с 1 согласно текущему порядку отображения"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-gpxd0m2",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-gpxd0m2",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-k3b3t0o",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-k3b3t0o",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Поведение сортировки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": сортировка по полю номера строки не поддерживается"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-8f4w71q",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-8f4w71q",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-zkhdq5g",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-zkhdq5g",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Поведение фильтрации"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": фильтрация по полю номера строки не поддерживается"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-htaxpq6",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-htaxpq6",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-4d7xm7y",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-4d7xm7y",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Примечания"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": после сортировки, фильтрации или удаления записей номера строк пересчитываются в соответствии с новым порядком отображения, поэтому их нельзя использовать как постоянные номера или стабильные идентификаторы"
-								}
-							]
-						}
-					]
+					"Data": "Строки нумеруются с 1 в порядке показа в текущем представлении. Это поле нельзя редактировать, использовать для сортировки или фильтрации. Номера могут измениться после сортировки, фильтрации или удаления записей. Для постоянного идентификатора используйте другое поле."
 				}
 			]
 		},

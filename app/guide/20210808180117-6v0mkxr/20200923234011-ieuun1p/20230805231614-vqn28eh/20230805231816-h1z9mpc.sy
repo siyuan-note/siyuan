@@ -20,7 +20,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Membership function features include:"
+					"Data": "A one-time purchase gives you access to the following features."
 				}
 			]
 		},
@@ -76,7 +76,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Membership functions need to be paid before they can be used:"
+					"Data": "Select your region for pricing and purchase options."
 				}
 			]
 		},

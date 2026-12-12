@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源内置 MCP 服务端，外部 MCP 客户端可以通过它发现并调用思源提供的工具，以搜索、读取和操作当前工作空间。该服务与 AI 智能体中配置的外部 MCP 服务方向相反：前者由外部客户端连接思源，后者由思源智能体连接外部服务。"
+					"Data": "要在其他应用中查找、阅读或修改思源笔记，可以让应用作为 MCP 客户端连接思源内置的 MCP 服务。要让思源智能体调用其他应用的工具，请在智能体中添加外部 MCP 服务。"
 				}
 			]
 		},
@@ -48,7 +48,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "闪卡工具可以列出和查看复习集、查询闪卡、查看统计，以及新增、管理和软删除闪卡。新增时选择已有复习集，问题和答案将作为纯文本块保存在 AI Flashcards 笔记本。每张卡分别返回结果，同一复习集内由工具新增的完全相同问答只生成一张正向卡。重试时请复用相同的操作 ID 和参数。修改卡片内容请编辑源块，软删除不会删除源块或复习记录。"
+					"Data": "例如，你可以让客户端查找闪卡、查看复习集和统计，或向已有复习集添加闪卡。问答以纯文本块保存在 AI Flashcards 笔记本中，修改时请编辑源块。工具会逐张返回结果，向同一复习集重复添加完全相同的问答只会生成一张正向卡。重试请沿用原操作 ID 和参数。删除卡片会保留源块和复习记录。"
 				}
 			]
 		},
@@ -77,7 +77,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "MCP 端点仅允许通过鉴权的管理员访问。API token 代表工作空间的管理员权限，连接的客户端可以读取数据，也可能修改或删除数据、访问工作空间文件、执行 SQL 或触发同步等操作，因此只应连接可信客户端。"
+					"Data": "只有通过管理员身份验证的客户端才能连接。API token 赋予客户端工作空间的管理员权限。它可以读写和删除数据、访问工作空间文件、执行 SQL 或触发同步。请只连接可信的客户端。"
 				}
 			]
 		},
@@ -105,7 +105,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "按客户端支持的方式选择 API token 或 OAuth，下文分别说明。两种方式都提供管理能力，请先阅读权限范围，不要将凭据交给不可信客户端。"
+					"Data": "根据客户端支持的方式，选择 API token 或 OAuth。两种方式都能调用管理工具。"
 				}
 			]
 		},
@@ -134,16 +134,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "请先确保思源正在运行，并且 MCP 客户端能够访问思源的网络地址。服务使用 Streamable HTTP 传输，端点固定为 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "/mcp"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，本机默认地址通常为 "
+					"Data": "保持思源运行，在客户端选择 Streamable HTTP。连接本机时，默认地址是 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -152,7 +143,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。远程连接时请将主机和端口替换为实际可访问的思源地址。"
+					"Data": "。远程连接时，换成客户端能访问的主机和端口，保留末尾的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/mcp"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -259,7 +259,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "以上是通用配置示例，不同 MCP 客户端使用的配置文件位置和字段名称可能不同，请以客户端文档为准。核心配置是 Streamable HTTP 地址和鉴权请求头。"
+					"Data": "不同客户端的字段名和配置文件位置可能不同。对照客户端说明，填好 Streamable HTTP 地址和鉴权请求头。"
 				}
 			]
 		},
@@ -273,7 +273,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "连接后先确认客户端能列出思源工具，再请求读取一篇已知笔记并核对内容与工作空间。不要用删除或批量写入作为首次连接测试。"
+					"Data": "首次连接时，先查看工具列表，再请客户端读取一篇熟悉的笔记，确认连到了正确的工作空间。避免用删除或批量写入来测试。"
 				}
 			]
 		},
@@ -302,7 +302,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "连接成功后，客户端会动态发现当前可用工具。内置工具覆盖搜索、文档、内容块、笔记本、数据库、资源文件、历史、导入导出和同步等能力。工具集合可能随思源版本和运行环境变化，应以客户端实际发现的结果为准。file 工具要求传入工作区相对路径，例如 temp/siyuan.log。绝对路径、带盘符的路径以及越出工作区的父级路径均会被拒绝；重命名和复制的源路径、目标路径也遵循此规则。"
+					"Data": "在客户端查看可用的工具。它们可以搜索笔记，处理文档、块、笔记本、数据库和资源文件，查看历史，导入、导出或同步数据。具体有哪些工具取决于思源版本和运行环境。使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "file"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 时，路径要相对于工作空间，例如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "temp/siyuan.log"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。不能使用绝对路径、带盘符的路径或指向工作空间外的路径。复制和重命名时，源路径和目标路径都要遵守这一限制。"
 				}
 			]
 		},
@@ -359,7 +377,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "授权允许使用当前工作空间对外开放的全部 MCP 工具，包括读取、写入、删除和管理能力。OAuth 令牌仅能用于 /mcp。只读模式和加密笔记本锁定仍然生效，授权不会解锁笔记本。原有 API Token 连接方式继续可用。"
+					"Data": "授权后，客户端可以使用当前工作空间开放的全部 MCP 工具，包括写入、删除和管理工具。OAuth 令牌只对 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/mcp"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 有效。只读模式和加密笔记本的锁定状态仍然有效，已有的 API token 连接可以继续使用。"
 				}
 			]
 		},
@@ -373,7 +400,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
+					"Data": "OAuth 默认关闭。先设置锁屏密码或 OIDC 登录，再打开 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -396,11 +423,11 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "MCP"
+					"TextMarkTextContent": "MCP 服务端 OAuth"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中配置 MCP 服务端 OAuth。默认关闭，需要设置锁屏密码或 OIDC 登录。填写公开的 HTTPS 地址，例如 https://note.example.com，不包含路径。"
+					"Data": "。填写对外提供服务的 HTTPS 地址，例如 https://note.example.com，地址中不要带路径。"
 				}
 			]
 		},
@@ -428,7 +455,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用客户端名称和 MCP 客户端（例如 ChatGPT）显示的完整回调地址注册客户端。立即保存客户端 ID 和密钥，密钥仅显示一次。在客户端的 OAuth 连接设置中填写二者，连接 MCP 地址，登录思源并确认授权。不支持动态客户端注册。"
+					"Data": "注册时，填写客户端名称，原样复制 MCP 客户端显示的完整回调地址。请立即保存客户端 ID 和密钥，密钥只显示一次。在客户端的 OAuth 设置中填入这两项，连接 MCP 地址，登录思源并授权。思源不支持动态注册客户端。"
 				}
 			]
 		},
@@ -442,7 +469,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "访问令牌有效期为一小时。申请 offline_access 的客户端会获得轮换的刷新令牌，其有效期最长为授权后的三十天。移除客户端会撤销其令牌；撤销全部授权会保留客户端注册。关闭 OAuth、修改公开地址或修改管理员认证配置都会撤销已有授权。配置与凭证摘要保存在本地 conf/mcp-oauth.json，请妥善保管此文件，不要在工作空间之间共享。"
+					"Data": "访问令牌一小时后过期。申请 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "offline_access"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 的客户端还会获得每次使用后更换的刷新令牌，最长可用到授权后 30 天。移除客户端会撤销它的令牌。撤销全部授权会保留客户端注册。关闭 OAuth、更改公开地址或管理员认证设置，都会撤销现有授权。请妥善保管本机的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "conf/mcp-oauth.json"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，不要在工作空间之间共用。"
 				}
 			]
 		},
@@ -456,7 +501,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "若要直接通过 HTTP 接口操作思源，请参阅 "
+					"Data": "要直接发送 HTTP 请求，请参阅《"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -467,7 +512,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "；若要为思源 AI 智能体配置外部 MCP 服务，请参阅 "
+					"Data": "》。要让思源连接外部 MCP 服务，请参阅《"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -478,7 +523,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": "》。"
 				}
 			]
 		}

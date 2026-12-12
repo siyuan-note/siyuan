@@ -35,7 +35,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "效能取決於硬體、系統負載、資料規模和內容結構。遇到延遲時，先確定是啟動、搜尋、編輯還是網路存取較慢，再依下方對應的項目調整。"
+					"Data": "遇到卡頓時，先看看是整個應用都慢，還是只有搜尋、編輯某篇文件或遠端存取時才慢。"
 				}
 			]
 		},
@@ -49,7 +49,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "先選一個能重現延遲的操作。每次只調整一項，再用同一文件和操作比較；沒有改善就恢復原設定，避免同時改動多個參數而無法判斷原因。"
+					"Data": "每次只改一項設定，在同一篇文件裡重複剛才的操作。沒有改善就恢復原設定。"
 				}
 			]
 		},
@@ -64,21 +64,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "整體性能"
-				}
-			]
-		},
-		{
-			"ID": "20230405172204-vg3yj04",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230405172204-vg3yj04",
-				"updated": "20230405172204"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "最佳化建議："
+					"Data": "啟動或搜尋慢"
 				}
 			]
 		},
@@ -113,25 +99,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "將不常用的文檔或者剪藏的文檔單獨放置到 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "存檔筆記本"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 或 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "剪藏筆記本"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 中，關閉它後將減少資料庫索引數量以提升性能"
+									"Data": "把很少用的文件和剪藏放在單獨的筆記本裡。不用時關閉這個筆記本，可以減少需要索引的內容"
 								}
 							]
 						}
@@ -159,16 +127,30 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "調小 "
+									"Data": "搜尋較慢時，可以調低 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "設定"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "搜索"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "搜索結果顯示數"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​，我們會對搜索請求響應時間進行性能監控，如果響應時間超過閾值，則會彈出提示用戶調小該配置項"
 								}
 							]
 						},
@@ -182,7 +164,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "性能監控閾值可以通過環境變量 "
+									"Data": "搜尋超過 15 秒時，思源會提示減少顯示的結果。用環境變數 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -191,35 +173,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 設置，單位毫秒，預設為 15000，即 15 秒"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230405172204-pku1j25",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405172204-pku1j25",
-						"updated": "20230405172204"
-					},
-					"Children": [
-						{
-							"ID": "20230405172204-orpzg2i",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405172204-orpzg2i",
-								"updated": "20230405172204"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "保持足夠的系統資源"
+									"Data": " 可以調整提示時間，單位為毫秒，預設值為 15000"
 								}
 							]
 						}
@@ -247,35 +201,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "使用固態硬碟，將工作空間放置在固態硬碟上能夠有效提升整體性能"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230405172204-b952apc",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405172204-b952apc",
-						"updated": "20261024163429"
-					},
-					"Children": [
-						{
-							"ID": "20230405172204-5h99cb5",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405172204-5h99cb5",
-								"updated": "20261024163429"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "硬體資源不足時，再依瓶頸考慮升級記憶體、處理器或儲存裝置"
+									"Data": "如果開啟和儲存文件也很慢，可以把工作空間放在固態硬碟上"
 								}
 							]
 						}
@@ -294,21 +220,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "編輯器性能"
-				}
-			]
-		},
-		{
-			"ID": "20230405172204-mtqmu5i",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230405172204-mtqmu5i",
-				"updated": "20230405172204"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "最佳化建議："
+					"Data": "編輯或貼上時卡頓"
 				}
 			]
 		},
@@ -371,16 +283,39 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "調小 "
+									"Data": "文件中有大量公式、程式碼或圖表時，試著調低 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "動態加載區塊數"
+									"TextMarkTextContent": "設定"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​，特別是對於公式區塊、代碼區塊或圖表區塊較多的使用場景。這個參數沒有具體的最佳數值，請以調整後感受為準"
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "編輯器"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "行為"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "動態載入區塊數"
 								}
 							]
 						}
@@ -408,7 +343,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "透過聚焦內容區塊，減少編輯器中同時顯示的內容"
+									"Data": "只需要編輯其中一部分時，可以聚焦到相應的區塊"
 								}
 							]
 						}
@@ -436,7 +371,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "桌面端預設關閉輔助功能支援，以減少部分環境下長文字編輯或貼上時的卡頓；如需使用螢幕閱讀器等輔助工具，可在 "
+									"Data": "桌面版的 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -472,7 +407,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中開啟。此設定適用於本機所有工作空間，修改後需完全結束並重新啟動思源；若開啟後出現卡頓，可嘗試關閉後重新啟動進行對照"
+									"Data": " 預設關閉。使用讀屏軟體時請開啟。這個設定對本機所有工作空間生效，修改後需要完全結束並重新啟動思源。部分裝置開啟後，編輯或貼上長文字會變慢"
 								}
 							]
 						}
@@ -505,7 +440,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "建議定期執行最佳化索引，入口為 "
+					"Data": "可以定期在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -541,7 +476,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": " 中最佳化索引。"
 				}
 			]
 		},
@@ -555,7 +490,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "參考：哪些因素影響效能"
+					"Data": "怎樣判斷卡頓的原因？"
 				}
 			],
 			"HeadingLevel": 2
@@ -570,7 +505,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "整體效能的影響因素"
+					"Data": "多篇文件都慢"
 				}
 			],
 			"HeadingLevel": 3
@@ -606,35 +541,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "內容區塊數量與大小：會影響文檔展開、搜尋和資料寫入等操作，實際影響還取決於硬體和內容結構，不宜僅憑區塊數量判斷"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230405172204-9g3qlr0",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405172204-9g3qlr0",
-						"updated": "20230405172204"
-					},
-					"Children": [
-						{
-							"ID": "20230405172204-ud4rakr",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405172204-ud4rakr",
-								"updated": "20230405172204"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "系統環境：操作系統當前負載會影響整體性能"
+									"Data": "留意裝置的記憶體和處理器佔用情況。開啟、搜尋和儲存文件的速度還受區塊大小和內容結構影響，不能只看區塊的總數"
 								}
 							]
 						}
@@ -662,16 +569,16 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "網絡環境：通過 "
+									"Data": "透過 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "網絡伺服"
+									"TextMarkTextContent": "網路伺服"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 使用時網絡品質會影響請求響應時間"
+									"Data": " 存取時，可以在本機開啟同一篇文件比較。如果只有遠端存取較慢，先檢查網路連線"
 								}
 							]
 						}
@@ -689,7 +596,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "編輯器效能的影響因素"
+					"Data": "只有某篇文件慢"
 				}
 			],
 			"HeadingLevel": 3
@@ -703,62 +610,6 @@
 				"updated": "20261128160511"
 			},
 			"Children": [
-				{
-					"ID": "20230405172204-73vvmgi",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405172204-73vvmgi",
-						"updated": "20231014100314"
-					},
-					"Children": [
-						{
-							"ID": "20230405172204-cawwvgz",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405172204-cawwvgz",
-								"updated": "20260730184353"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "葉子區塊大小：單個葉子區塊大小會影響編輯器性能，如果一個葉子區塊包含了大量字符，那麼編輯器可能會卡頓"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230405172204-yl6jz5a",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405172204-yl6jz5a",
-						"updated": "20231014100316"
-					},
-					"Children": [
-						{
-							"ID": "20230405172204-3q6o7u5",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405172204-3q6o7u5",
-								"updated": "20260730184353"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "動態加載區塊數：加載區塊數會影響編輯器性能，特別是對於公式區塊、代碼區塊和圖表區塊較多的情況，如果加載較多區塊，那麼編輯器可能會卡頓"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20230405172204-y2kynd5",
 					"Type": "NodeListItem",
@@ -781,7 +632,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "代碼區塊行號：代碼區塊行號會影響編輯器性能，如果一個代碼區塊內容較多且開啟了行號顯示，那麼編輯器可能會卡頓"
+									"Data": "如果有很長的程式碼區塊，試著關閉行號顯示"
 								}
 							]
 						}
@@ -809,7 +660,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "公式、圖片和圖表：公式、圖片和圖表會影響編輯器性能，如果文檔中包含了大量公式、圖片和圖表，那麼編輯器可能會卡頓"
+									"Data": "公式、圖片和圖表很多時，試著摺疊暫時不看的章節，比較編輯是否更流暢"
 								}
 							]
 						}

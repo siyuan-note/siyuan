@@ -92,26 +92,9 @@
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "プラグインはプラグインマーケットプレイスからインストールされ、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "workspace/data/plugins/"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ フォルダに配置されます。有効と無効の切り替えは、"
-				},
-				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
 					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
 				},
 				{
 					"Type": "NodeText",
@@ -124,7 +107,30 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "プラグイン"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " でプラグインをインストールし、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "マーケットプレイス"
 				},
 				{
 					"Type": "NodeText",
@@ -137,10 +143,6 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeText",
 					"Data": " - "
 				},
 				{
@@ -150,7 +152,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " から行います。プラグインがより新しいバージョンの SiYuan を必要とする場合は、マーケットプレイスに必要なバージョンが表示されます。その端末では読み込みをスキップし、同期される有効化設定は保持されます。"
+					"Data": " で有効と無効を切り替えます。保存先は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "workspace/data/plugins/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " です。より新しい SiYuan が必要な場合、マーケットプレイスに必要なバージョンが表示されます。その端末では読み込みを見送りますが、同期された有効化設定は保持されます。"
 				}
 			]
 		},

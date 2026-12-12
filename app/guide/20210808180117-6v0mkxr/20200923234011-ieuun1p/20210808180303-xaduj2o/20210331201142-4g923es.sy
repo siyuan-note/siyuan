@@ -191,7 +191,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "After startup on Windows and macOS, it will automatically apply to the system for registration of the "
+									"Data": "On Windows and macOS, SiYuan asks the system to register the "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -200,7 +200,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " protocol"
+									"Data": " protocol at startup"
 								}
 							]
 						}
@@ -305,9 +305,35 @@
 															},
 															"Children": [
 																{
+																	"Type": "NodeText",
+																	"Data": "Under "
+																},
+																{
+																	"Type": "NodeTextMark",
+																	"TextMarkType": "code",
+																	"TextMarkTextContent": "[Desktop Entry]"
+																},
+																{
+																	"Type": "NodeText",
+																	"Data": ", add "
+																},
+																{
 																	"Type": "NodeTextMark",
 																	"TextMarkType": "code",
 																	"TextMarkTextContent": "MimeType=x-scheme-handler/siyuan;"
+																},
+																{
+																	"Type": "NodeText",
+																	"Data": ". If a MimeType line already exists, append "
+																},
+																{
+																	"Type": "NodeTextMark",
+																	"TextMarkType": "code",
+																	"TextMarkTextContent": "x-scheme-handler/siyuan;"
+																},
+																{
+																	"Type": "NodeText",
+																	"Data": " to it"
 																}
 															]
 														}

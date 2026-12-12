@@ -48,7 +48,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "需要把不同用途的数据、历史和配置分开时，使用不同工作空间；只是在同一批数据中分类，可以先使用笔记本和文档。切换工作空间不会把原空间的内容搬到目标空间。"
+					"Data": "只想给笔记分类，用笔记本和文档就够了。如果希望工作笔记和个人笔记各有一套设置和历史，可以建两个工作空间。"
 				}
 			]
 		},
@@ -83,7 +83,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "不同工作空间通过文件系统文件夹相互隔离"
+									"Data": "每个工作空间都有独立的文件夹，切换时不会搬动笔记"
 								}
 							]
 						}
@@ -110,7 +110,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "一个工作空间只能被一个内核进程伺服"
+									"Data": "同一个工作空间同一时间只能由一个内核使用"
 								}
 							]
 						}
@@ -262,7 +262,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面端的工作空间名称与文件夹名称相同，需要退出思源后在文件管理器中修改。只需重命名整个工作空间文件夹，无需清空其中的内容或迁移数据。"
+					"Data": "桌面端用文件夹名称作为工作空间名称。要改名，请先找到对应的文件夹，退出思源后再修改。"
 				}
 			]
 		},
@@ -507,7 +507,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面端退出时，如果窗口长时间无响应，系统会询问继续等待或确认退出。确认退出可能丢失尚未发送到内核的编辑；本机内核正常退出成功后才关闭窗口，失败时窗口保留，可重试。关闭远程连接不会停止远程内核。仍有响应的窗口按正常流程保存、确认和同步。"
+					"Data": "桌面端退出时，如果窗口长时间无响应，可以继续等待或确认退出。确认退出可能丢失尚未发送到内核的修改。只有本机内核正常退出，窗口才会关闭。如果退出失败，可以重试。断开远程连接不会停止远程内核。"
 				}
 			]
 		},
@@ -536,7 +536,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果你的多个工作空间需要经常启动，可以考虑为每个工作空间创建不同的启动入口并指定启动参数 "
+					"Data": "经常切换工作空间时，可以给每个工作空间建一个快捷方式，分别加上 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -554,16 +554,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​（请使用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "&quot;"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ 将路径包裹起来）。比如 Windows 系统上可以复制多个快捷方式，并在每个快捷方式 - 属性 - 目标后跟随工作空间路径参数，例如 "
+					"Data": "。在 Windows 上，打开快捷方式的属性，在「目标」末尾加一个空格，再填入参数，例如 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -572,7 +563,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​。除此以外，还可以通过 "
+					"Data": "。还可以用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -581,7 +572,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 来指定内核监听的端口"
+					"Data": " 指定内核端口。"
 				}
 			]
 		},
@@ -610,7 +601,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "文件系统上工作空间下的结构："
+					"Data": "工作空间里主要有以下文件和文件夹。"
 				}
 			]
 		},
@@ -716,24 +707,20 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "data"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 用于保存数据，具体结构请参考"
+									"Data": " 保存笔记和附件，详见"
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20210428213927-rbcfx2y",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "这里"
+									"TextMarkTextContent": "数据目录结构"
 								}
 							]
 						}
@@ -896,7 +883,34 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "第三方主题保存在 data/themes/，图标包保存在 data/icons/，参与数据同步和快照。各设备的外观选择仍保存在本机 conf/conf.json 中；内置外观资源不参与同步。升级迁移将原目录移入数据目录，迁移后移除源副本。"
+					"Data": "第三方主题和图标包分别保存在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data/themes/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data/icons/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，会参与同步和快照。每台设备选用的外观只记录在本机的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "conf/conf.json"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中。内置主题和图标不参与同步。"
 				}
 			]
 		},
@@ -910,7 +924,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "未完成事务的恢复记录与后来修改、移动或删除的文件冲突时，启动会自动保留当前文件并重建相关索引，不会重新创建已删除的文档。原始恢复记录保留在 "
+					"Data": "如果上次操作意外中断，而你后来又改动、移动或删除了文件，思源启动时会保留文件的最新状态，已删除的文档也不会重新出现。恢复记录保存在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -919,7 +933,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中供排查，无需手动清理或确认。文件访问错误、不支持的格式和认证失败仍会报错并保留原始数据。"
+					"Data": "，无需手动清理。遇到文件无法访问、格式不受支持或认证失败时，思源会提示错误并保留原始数据。"
 				}
 			]
 		}

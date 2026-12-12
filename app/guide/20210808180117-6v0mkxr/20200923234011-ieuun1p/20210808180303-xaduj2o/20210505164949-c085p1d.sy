@@ -91,7 +91,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "If you do not need to pull the pictures contained in the clipped content to the local, you can directly select copy in the browser, and then paste it in SiYuan"
+									"Data": "If you don’t need a local copy of the images, copy the selection in your browser and paste it into SiYuan"
 								}
 							]
 						}
@@ -119,7 +119,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "If you need to pull the pictures contained in the clipped content to the local, you can use "
+									"Data": "To save the images locally too, use the "
 								},
 								{
 									"Type": "NodeTextMark",

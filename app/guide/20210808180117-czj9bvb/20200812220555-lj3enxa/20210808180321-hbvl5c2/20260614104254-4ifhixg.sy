@@ -63,7 +63,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
+					"Data": "到 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -99,7 +99,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中配置："
+					"Data": " 选择连接方式。"
 				}
 			]
 		},
@@ -134,7 +134,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "协议：可选直接连接（不使用代理）、使用系统代理、HTTP、HTTPS 或 SOCKS5；直接连接和使用系统代理无需填写主机与端口"
+									"Data": "如果选「直接连接」或「使用系统代理」，无需填写主机和端口。手动设置时可选 HTTP、HTTPS 或 SOCKS5"
 								}
 							]
 						}
@@ -167,7 +167,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "：填写代理服务器地址，格式为 "
+									"Data": " 填代理服务器的 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -176,7 +176,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 或 "
+									"Data": "。需要认证时，按 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -185,7 +185,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​（需要认证时）"
+									"Data": " 的格式填写"
 								}
 							]
 						}
@@ -218,7 +218,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "：填写代理服务器端口"
+									"Data": " 填代理服务器提供的端口号"
 								}
 							]
 						}
@@ -236,7 +236,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在思源中修改代理配置后，点击确认即可应用，无需重启。若修改的是 macOS 系统代理设置，请按下面的系统代理说明刷新。"
+					"Data": "在思源里更改设置后，确认即可生效。如果改的是 macOS 的系统代理，需要重启内核，或在思源里切换到其他代理模式，再切回系统代理。"
 				}
 			]
 		},
@@ -265,7 +265,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "网络代理设置对以下功能生效："
+					"Data": "以下功能会使用思源的代理设置。"
 				}
 			]
 		},
@@ -384,7 +384,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "通过思源受管理代理客户端发起的其他网络请求；外部浏览器、插件和 stdio 子进程可能有各自的代理设置"
+									"Data": "其他由思源代发的网络请求。外部浏览器、插件和通过 stdio 启动的程序可能会使用各自的代理设置"
 								}
 							]
 						}
@@ -402,7 +402,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "参考：系统代理的平台支持与刷新"
+					"Data": "系统代理支持哪些设置？"
 				}
 			],
 			"HeadingLevel": 2
@@ -438,7 +438,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "系统模式使用受支持的系统设置，或内核启动时继承的代理环境变量。内核支持读取 Windows、Linux GNOME、Linux KDE 和 macOS 的手动代理，Linux 和 macOS 上显式代理环境变量优先。这些读取器不支持自动 PAC 配置，Windows 和 macOS 自动检测也不受支持；其他平台的内核保留启动时的代理环境，不读取操作系统代理设置"
+									"Data": "系统代理模式可读取 Windows、macOS 和 Linux（GNOME、KDE）的手动代理设置。Linux 和 macOS 优先使用内核启动时的代理环境变量。其他平台只使用启动时的环境变量。不支持 PAC 自动配置，也不支持 Windows 和 macOS 的自动检测"
 								}
 							]
 						}
@@ -466,7 +466,43 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "macOS 支持手动 HTTP、HTTPS 和 SOCKS5 代理。例外列表转换为 NO_PROXY 规则，支持 IP 地址、CIDR 网段（包括 169.254/16）、域名、以 *. 开头的域名模式，以及 10.* 等 IPv4 尾部通配符。不支持“排除简单主机名”和其他通配模式，请改用明确的例外条目。读取或转换失败时，内核记录警告并保留启动时的代理环境。修改 macOS 系统代理后，需重启内核，或先切换到其他代理模式再切回系统模式"
+									"Data": "macOS 支持手动设置 HTTP、HTTPS 和 SOCKS5。例外列表可填 IP 地址、CIDR 网段（如 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "169.254/16"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "）、域名、以 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "*."
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 开头的域名或 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "10.*"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 这样的 IPv4 前缀。不支持「排除简单主机名」和其他通配方式，请逐项填写。思源会把列表转换为 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "NO_PROXY"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 规则。读取或转换失败时仍使用内核启动时的代理环境"
 								}
 							]
 						}

@@ -38,7 +38,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SiYuan のデータ保護では、復元できることとアクセスを保護することを分けて考えます。"
+					"Data": "ノートを守るために、まず次の 2 点を考えてみてください。"
 				}
 			]
 		},
@@ -75,15 +75,19 @@
 							},
 							"Children": [
 								{
+									"Type": "NodeText",
+									"Data": "誤って削除したり端末が壊れたりしたとき、どこから"
+								},
+								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref strong",
 									"TextMarkBlockRefID": "20240530101000-cpm26sr",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "可用性"
+									"TextMarkTextContent": "データを復元"
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": データが失われることなく完全性と一貫性が保たれること"
+									"Data": "できますか？"
 								}
 							]
 						}
@@ -113,26 +117,11 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "機密性と完全性：権限のないアクセスを制限し、対応する暗号化と認証の仕組みでデータを保護すること"
+									"Data": "誰がノートを読んだり変更したりできますか？"
 								}
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-3fefby0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-uemfdk6",
-				"id": "20240530101000-3fefby0",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ノートがどこに保存され、誰がアクセスできるかを確認できます。誤って消したり端末が故障したりした場合に備える方法も説明します。"
 				}
 			]
 		},
@@ -163,79 +152,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "通常のノートブックのドキュメントとリソースファイルは、ローカルファイルシステムに平文で保存されます。これは以下のことを意味します："
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-kee288g",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"ID": "20240530101000-c6aylcg",
-				"id": "20240530101000-kee288g",
-				"updated": "20261016111431"
-			},
-			"Children": [
-				{
-					"ID": "20240530101000-33g54am",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-rzk3n5n",
-						"id": "20240530101000-33g54am",
-						"updated": "20261016111431"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-vgoyokm",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-lrz8q0l",
-								"id": "20240530101000-vgoyokm",
-								"updated": "20261016111431"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "これらのローカルファイルの読み取り権限を持つ人やソフトウェアは、その内容を読むことができます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-b5tntj3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-k34lw7l",
-						"id": "20240530101000-b5tntj3",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-i29ghrp",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-9e8187z",
-								"id": "20240530101000-i29ghrp",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "データの可用性は記憶装置とオペレーティングシステムの可用性に依存します"
-								}
-							]
-						}
-					]
+					"Data": "通常のノートブックのドキュメントやリソースファイルは、端末に平文で保存されます。読み取り権限のある人やソフトウェアは内容を読めます。ディスクが故障すると、同じディスクに置いたノートとバックアップを同時に失うおそれがあります。"
 				}
 			]
 		},
@@ -256,7 +173,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "では、保存されるドキュメント、リソースファイル、データベース定義、インデックスが暗号化されます。ただし、ワークスペースや端末全体の暗号化ではありません。ロック解除中のメモリ、一時ファイル、クリップボード、平文でのエクスポート、一部のメタデータはこの保証の対象外です。信頼できるオペレーティングシステムが引き続き必要です。詳しい保護範囲は暗号化ノートブックの章を参照してください。"
+					"Data": "はドキュメント、リソースファイル、データベース定義、インデックスを暗号化して保存します。対象はそのノートブック内に限られます。ロック解除後はメモリや一時ファイルに平文が残ることがあります。クリップボードの内容、エクスポートしたファイル、一部のメタデータも別途保護してください。"
 				}
 			]
 		},
@@ -323,7 +240,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "推奨事項"
+					"Data": "バックアップとキーの保管方法"
 				}
 			]
 		},
@@ -391,7 +308,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "重要なパスワード、キー、重要機密を保存するには、専用のソフトウェア、機器、オフラインストレージの利用をお勧めします"
+									"Data": "大切なパスワードやキーはパスワードマネージャーに保存するか、オフラインで保管してください"
 								}
 							]
 						}
@@ -411,7 +328,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "脅威モデル"
+					"Data": "同期中のデータを守るには"
 				}
 			]
 		},
@@ -425,22 +342,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "サードパーティーの WebDAV 同期には、信頼できる WebDAV サーバーと安全な接続が必要です。平文の HTTP では、サーバーの身元確認や通信内容の完全性の保護ができません。同期対象の一覧が改ざんされると、ローカルのノートが意図せず削除される可能性があります。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-3zbzgy2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-bvf0tvv",
-				"id": "20240530101000-3zbzgy2",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "主にローカルデータのセキュリティと SiYuan クラウドストレージのセキュリティを評価します。"
+					"Data": "信頼できる WebDAV サービスに HTTPS で接続してください。平文の HTTP ではサーバーの身元を確認できず、通信内容の改ざんも防げません。同期対象の一覧が改ざんされると、端末のノートが意図せず削除されるおそれがあります。"
 				}
 			]
 		},
@@ -456,7 +358,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "前提条件"
+					"Data": "暗号化による保護の前提"
 				}
 			]
 		},
@@ -494,109 +396,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "ローカルのオペレーティングシステムが完全に信頼できる環境であること。これがデータセキュリティの最も基本的な前提であり、この前提に基づいて以下の項目が保証されます:"
-								}
-							]
-						},
-						{
-							"ID": "20240530101000-4m8iq28",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"ID": "20240530101000-lisw61l",
-								"id": "20240530101000-4m8iq28",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"ID": "20240530101000-5z5vovc",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"ID": "20240530101000-ivhdh88",
-										"id": "20240530101000-5z5vovc",
-										"updated": "20240530101000"
-									},
-									"Children": [
-										{
-											"ID": "20240530101000-fcez2gd",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"ID": "20240530101000-tcbaczi",
-												"id": "20240530101000-fcez2gd",
-												"updated": "20240530101000"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "元のデータの可用性"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20240530101000-n730ft0",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"ID": "20240530101000-j0fsdrm",
-										"id": "20240530101000-n730ft0",
-										"updated": "20240530101000"
-									},
-									"Children": [
-										{
-											"ID": "20240530101000-jt3o2cd",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"ID": "20240530101000-xzsmnoo",
-												"id": "20240530101000-jt3o2cd",
-												"updated": "20240530101000"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "元のデータが漏洩しない"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20240530101000-k8myq0s",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"ID": "20240530101000-rogdi4a",
-										"id": "20240530101000-k8myq0s",
-										"updated": "20240530101000"
-									},
-									"Children": [
-										{
-											"ID": "20240530101000-y66pka4",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"ID": "20240530101000-kbdfp70",
-												"id": "20240530101000-y66pka4",
-												"updated": "20240530101000"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "キーの安全性"
-												}
-											]
-										}
-									]
+									"Data": "ノートの原文とキーを置く端末と OS が信頼できること"
 								}
 							]
 						}
@@ -626,7 +426,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "ユーザーが攻撃者にキーを漏らさないこと"
+									"Data": "キーにアクセスできるのは本人と許可を得た人だけであること"
 								}
 							]
 						}
@@ -656,7 +456,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "クラウドストレージ内のデータが削除されないこと"
+									"Data": "クラウドから復元するには、保存したコピーが破損や削除を受けずに利用できること"
 								}
 							]
 						}
@@ -686,37 +486,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "AES-GCM 暗号化アルゴリズムが解読されないこと"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-yxlchid",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-nthawdv",
-						"id": "20240530101000-yxlchid",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-8qreezr",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-3u89clu",
-								"id": "20240530101000-8qreezr",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "攻撃者が総当たり攻撃に必要な計算能力を持っていないこと"
+									"Data": "AES-GCM の安全性が保たれ、キーが推測されたり解読されたりしていないこと"
 								}
 							]
 						}
@@ -736,7 +506,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "クラウドストレージで保証できること"
+					"Data": "暗号化されたクラウドデータは読まれたり改ざんされたりしますか？"
 				}
 			]
 		},
@@ -774,7 +544,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "データは正しいキーでしか復号できません"
+									"Data": "ノートの本文を読むには正しいリポジトリキーが必要です"
 								}
 							]
 						}
@@ -804,7 +574,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "改ざんされたデータは復号できません"
+									"Data": "暗号化された内容が改ざんされると、正常に復号できません"
 								}
 							]
 						}
@@ -824,7 +594,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "クラウドのファイルや通信を第三者に見られた場合"
+					"Data": "外部から分かる情報"
 				}
 			]
 		},
@@ -839,94 +609,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "鍵を自分だけで管理していても、クラウドストレージやネットワークから分かる情報はあります。たとえば、ノートの本文を読めなくても、転送量は推測できる場合があります。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-odp6q7c",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-vj49kez",
-				"id": "20240530101000-odp6q7c",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "攻撃者がクラウドストレージの読み取り専用アクセス権を持つ場合:"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-j1nnux7",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"ID": "20240530101000-o8pz3ek",
-				"id": "20240530101000-j1nnux7",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"ID": "20240530101000-g3ul8di",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-fhc3vhg",
-						"id": "20240530101000-g3ul8di",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-91kwkt3",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-rl9j8t9",
-								"id": "20240530101000-91kwkt3",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "暗号化されたデータを取得して総当たり攻撃を試みることができます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-bdsg68m",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-dcprm5a",
-						"id": "20240530101000-bdsg68m",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-abjob5o",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-2nsbn5n",
-								"id": "20240530101000-abjob5o",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "インデックス情報からデータサイズを推測できます"
-								}
-							]
-						}
-					]
+					"Data": "クラウドの読み取り権限があると、暗号化されたファイルをコピーできます。インデックスや通信量からデータの大きさも推測できます。ノートの本文を読むにはキーが必要です。"
 				}
 			]
 		},
@@ -941,109 +624,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "攻撃者がネットワークを乗っ取ることができた場合:"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-7oiygrw",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"ID": "20240530101000-k4g67vy",
-				"id": "20240530101000-7oiygrw",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"ID": "20240530101000-gsaihka",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-8jncc07",
-						"id": "20240530101000-gsaihka",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-obucbdm",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-bn7sf8r",
-								"id": "20240530101000-obucbdm",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "データを改ざんして可用性を損なうことができます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-3224p09",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-uaaka2v",
-						"id": "20240530101000-3224p09",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-khwojz4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-01h4k3v",
-								"id": "20240530101000-khwojz4",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ユーザー ID の情報を取得できます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-yvu30tn",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-im4ec4u",
-						"id": "20240530101000-yvu30tn",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-xmraw6y",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-elswiaj",
-								"id": "20240530101000-xmraw6y",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "トラフィック情報からデータサイズを推測できます"
-								}
-							]
-						}
-					]
+					"Data": "通信が乗っ取られると、ユーザー ID などが漏れたり、転送データが破損して同期に失敗したりするおそれがあります。"
 				}
 			]
 		},
@@ -1074,124 +655,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "原文と鍵がある端末を保護し、別にバックアップを保管してください。端末を他人に操作されたり、クラウド上のコピーを削除されたりした場合、暗号化だけでデータを取り戻すことはできません。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-ddn57ja",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-mnmrgyc",
-				"id": "20240530101000-ddn57ja",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "攻撃者がローカルのオペレーティングシステムを侵害できた場合:"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-ln3zwsj",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"ID": "20240530101000-3um5oqe",
-				"id": "20240530101000-ln3zwsj",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"ID": "20240530101000-tm2u647",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-nohwadk",
-						"id": "20240530101000-tm2u647",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-ua9akjs",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-pmiqutw",
-								"id": "20240530101000-ua9akjs",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "元のデータを変更または削除して可用性を損なうことができます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-gzlsy2l",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-sha3jiy",
-						"id": "20240530101000-gzlsy2l",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-m663m5p",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-xp2f5xt",
-								"id": "20240530101000-m663m5p",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "元のデータを取得できます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-171fxuw",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-8sjic73",
-						"id": "20240530101000-171fxuw",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-zjs38qb",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-e6fqva0",
-								"id": "20240530101000-zjs38qb",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "キーを取得できます"
-								}
-							]
-						}
-					]
+					"Data": "端末を他人に操作されると、ノートの原文やキーを読み取られたり、端末のデータを変更、削除されたりするおそれがあります。"
 				}
 			]
 		},
@@ -1206,49 +670,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "攻撃者がクラウドストレージの書き込みアクセス権を持つ場合:"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-p57pt64",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"ID": "20240530101000-iaamqyk",
-				"id": "20240530101000-p57pt64",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"ID": "20240530101000-jbc8pan",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-2eek3n6",
-						"id": "20240530101000-jbc8pan",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-b7zjie2",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-98i8uxh",
-								"id": "20240530101000-b7zjie2",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "クラウドストレージを変更または削除して保存されているデータの可用性を損なうことができます"
-								}
-							]
-						}
-					]
+					"Data": "クラウドへの書き込み権限がある人は、保存したコピーを変更、削除できます。別の端末や記録媒体にもバックアップを残してください。"
 				}
 			]
 		},

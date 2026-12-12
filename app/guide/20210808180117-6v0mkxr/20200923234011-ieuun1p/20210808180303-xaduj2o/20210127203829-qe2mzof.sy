@@ -180,7 +180,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Click the pasted reference and check that the PDF opens at the highlighted sentence"
+									"Data": "Click the reference in your note to return to the highlighted sentence in the PDF"
 								}
 							]
 						}
@@ -213,7 +213,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After uploading and inserting a PDF file through the editor, the PDF is placed in the assets folder and a link in the format "
+					"Data": "When you upload a PDF in the editor, SiYuan saves it in the assets folder and inserts a link such as "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -222,7 +222,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ is generated in the document. Click the link to preview the PDF in SiYuan."
+					"Data": ". Click the link to preview the PDF."
 				}
 			]
 		},
@@ -251,7 +251,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When opening a PDF preview in a new tab, you can specify a page number by adding the "
+					"Data": "To open a specific page in a new tab, add the "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -260,7 +260,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ parameter to the link. For example, to jump to page 7, edit the link to "
+					"Data": " parameter to the link. For example, "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -269,7 +269,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​."
+					"Data": " opens page 7."
 				}
 			]
 		},
@@ -347,13 +347,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Text Selection Highlight"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": Select text in the PDF, choose a color from the popup toolbar, and a semi-transparent highlight is added. The annotation reference text is automatically copied to the clipboard and can be pasted directly into a document as a reference link"
+									"Data": "Select the text and choose a highlight color. SiYuan copies the annotation reference automatically"
 								}
 							]
 						}
@@ -380,13 +375,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Rectangular Area Annotation"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": Click the area annotation button in the PDF toolbar, then drag to draw a rectangle on the PDF page. Two styles are supported: filled rectangle (with background color) and border rectangle (border only), switchable via the style toggle button in the annotation menu"
+									"Data": "To mark an area, select the area annotation tool in the PDF toolbar and drag to draw a rectangle"
 								}
 							]
 						}
@@ -442,7 +432,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Click an existing annotation on the PDF page to open the operation menu:"
+					"Data": "Click an annotation in the PDF to open a menu with these options."
 				}
 			]
 		},
@@ -476,13 +466,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Change Color"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": Click a new color to change the annotation color"
+									"Data": "Change the annotation color"
 								}
 							]
 						}
@@ -509,13 +494,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Toggle Style"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": Click the style toggle button to switch between filled and border rectangles (area annotation only)"
+									"Data": "For an area annotation, switch between a solid fill and an outline"
 								}
 							]
 						}
@@ -542,13 +522,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Delete Annotation"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": Click the delete button to remove the annotation"
+									"Data": "Delete the annotation"
 								}
 							]
 						}
@@ -575,13 +550,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Re-copy"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": Click the copy button to copy the annotation reference text to the clipboard again"
+									"Data": "Copy the annotation reference again"
 								}
 							]
 						}
@@ -608,13 +578,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Relate Block"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": Click the relate button, enter an existing block ID to manually link the annotation with a document block"
+									"Data": "Link the annotation to an existing block by entering its ID"
 								}
 							]
 						}
@@ -647,7 +612,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Annotations support two-way linking with documents:"
+					"Data": "Once you reference an annotation, you can move between the note and the PDF."
 				}
 			]
 		},
@@ -681,13 +646,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Copy to Document"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": After creating an annotation, the reference text is in the format "
+									"Data": "Paste the copied reference, such as "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -696,7 +656,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ and can be pasted directly into a document as a reference link. Area annotations also include a screenshot of the annotated region when copied"
+									"Data": ", into your note. An area annotation also includes a screenshot of the selected region"
 								}
 							]
 						}
@@ -723,13 +683,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Jump from Document"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": Clicking an annotation reference link in a document automatically opens the PDF and jumps to the annotated page, with the annotation rectangle highlighted briefly to aid location"
+									"Data": "Click the reference in your note to open the PDF at the right page. The annotation flashes briefly"
 								}
 							]
 						}
@@ -756,13 +711,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Backlink Preview"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": Hover or click an annotation on the PDF page to view the list of document blocks that reference that annotation"
+									"Data": "Hover over or click the annotation to see which blocks reference it"
 								}
 							]
 						}
@@ -809,7 +759,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When the same PDF is open in multiple viewers, saves merge changes to different annotations. If another viewer has already changed or deleted the same annotation, an outdated save is rejected and a message asks you to reopen the PDF. Check and copy any unsaved changes you need, then reopen the PDF to load the latest annotations before editing again."
+					"Data": "Copy any unsaved changes you want to keep, then reopen the PDF and continue editing. If the PDF is open in several viewers, SiYuan merges changes to different annotations. It stops the save if another viewer has already edited or deleted the same annotation."
 				}
 			]
 		},

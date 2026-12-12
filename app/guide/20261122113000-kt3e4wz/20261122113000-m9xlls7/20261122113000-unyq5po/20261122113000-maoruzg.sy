@@ -88,25 +88,12 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Плагины устанавливаются через магазин, после чего они сохраняются в папку "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "Рабочее_пространство/data/plugins/"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​; вы можете включать или отключать плагины в разделе "
+					"Data": "Установите плагин в разделе "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Настройки"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
 				},
 				{
 					"Type": "NodeText",
@@ -119,7 +106,30 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Плагин"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Включить или отключить его можно в разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Магазин"
 				},
 				{
 					"Type": "NodeText",
@@ -132,10 +142,6 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeText",
 					"Data": " - "
 				},
 				{
@@ -145,7 +151,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Если плагин требует более новой версии SiYuan, магазин укажет на это. Текущее устройство пропустит загрузку, сохранив участвующую в синхронизации настройку включения."
+					"Data": ". Плагины хранятся в "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Рабочее_пространство/data/plugins/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Если нужна более новая версия SiYuan, магазин укажет её. Плагин не загрузится на этом устройстве, но синхронизированная настройка включения сохранится."
 				}
 			]
 		},

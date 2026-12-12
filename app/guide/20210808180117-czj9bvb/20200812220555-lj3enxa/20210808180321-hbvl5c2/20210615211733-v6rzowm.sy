@@ -371,7 +371,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "加密内容需要原笔记本和匹配的密钥条件。恢复已删除的加密笔记本与恢复一篇文档不同，请先阅读下方的密钥与笔记本要求。恢复后打开目标文档和附件核对结果；不要仅凭列表出现记录就判断恢复完成。"
+					"Data": "恢复加密文档前，请先解锁原笔记本。如果笔记本已被删除，请先核对下文列出的主密码和密钥备份。恢复后，打开文档和附件检查内容。"
 				}
 			]
 		},
@@ -386,7 +386,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "概述"
+					"Data": "文件历史和数据快照有什么区别？"
 				}
 			]
 		},
@@ -400,7 +400,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "数据历史主要用于保证数据安全，即使发生误操作也能通过历史进行数据回滚。数据历史分为两个功能："
+					"Data": "要找回一个文件的旧版本，先查文件历史。要把多份文件一起恢复到同一个时间点，可以回滚数据快照。"
 				}
 			]
 		},
@@ -435,7 +435,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "文件历史：按原始文件字节保存在 "
+									"Data": "文件历史保存在 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -444,7 +444,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 文件夹下。普通笔记本历史是明文，加密笔记本历史保留密文；优先通过思源恢复，并核对下文的笔记本和密钥要求"
+									"Data": "。普通笔记本的历史是明文，加密笔记本的历史仍然加密"
 								}
 							]
 						}
@@ -472,7 +472,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "数据快照：按文件分块、加密并压缩保存在 "
+									"Data": "数据快照经加密和压缩后保存在 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -481,7 +481,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 文件夹下，应通过思源恢复，不能把单个仓库文件直接复制到 data 中恢复"
+									"Data": "。请在思源中恢复快照，不能直接把仓库里的单个文件复制到 data 目录"
 								}
 							]
 						}
@@ -540,7 +540,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "文件历史生成规则"
+					"Data": "什么时候会生成文件历史？"
 				}
 			]
 		},
@@ -575,7 +575,16 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "每隔 10 分钟会为该时段内更新过的文档和文件生成文件历史。可在 "
+									"Data": "默认每 10 分钟保存一次这段时间内改动过的文件，历史文件夹名以 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "-update"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 结尾。可在 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -611,7 +620,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中调整间隔，历史文件夹后缀为 -update"
+									"Data": " 中调整间隔"
 								}
 							]
 						}
@@ -639,7 +648,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "云端同步时，本地被云端覆盖的数据会生成历史，历史文件夹后缀为 "
+									"Data": "同步发生冲突时，思源会把未采用的文件版本保存在检测到冲突的设备上（"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -648,7 +657,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "）"
 								}
 							]
 						}
@@ -676,15 +685,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "手动删除笔记本、文档和"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "资源文件"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "时会生成历史，历史文件夹后缀为 "
+									"Data": "删除笔记本、文档或资源文件时（"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -693,7 +694,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "）"
 								}
 							]
 						}
@@ -720,10 +721,6 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "使用"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20210115222011-bzsftun",
@@ -732,7 +729,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "时会生成历史，历史文件夹后缀为 "
+									"Data": "时（"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -741,7 +738,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "）"
 								}
 							]
 						}
@@ -768,10 +765,6 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "使用"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20220628204444-9n0y9h2",
@@ -780,7 +773,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "时会生成历史，历史文件夹后缀为 "
+									"Data": "时（"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -789,7 +782,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "）"
 								}
 							]
 						}
@@ -826,7 +819,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 时会生成历史，历史文件夹后缀为 "
+									"Data": " 时（"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -835,7 +828,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "）"
 								}
 							]
 						}
@@ -863,7 +856,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在大纲面板拖拽大纲项目时会生成历史，历史文件夹后缀为 "
+									"Data": "在大纲面板中拖动条目时（"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -872,7 +865,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "）"
 								}
 							]
 						}
@@ -926,7 +919,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "点击顶部工具栏 "
+									"Data": "从工具栏打开 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -935,7 +928,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 按钮或者 "
+									"Data": "，或按 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -944,7 +937,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​+"
+									"Data": "+"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -953,7 +946,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 可打开数据历史界面，切换到 "
+									"Data": "，再切换到 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -962,16 +955,12 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 页签，如果没有历史数据显示，可以试下该界面的 "
+									"Data": "。如果看不到记录，可以试试 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "重建历史索引"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
 								}
 							]
 						}
@@ -1025,7 +1014,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "每个时间分组右侧显示符合当前搜索和筛选条件的文件历史条数，并非文字改动量。展开分组后，滚动到底部会自动加载后续记录。"
+					"Data": "每个时间分组右侧的数字表示符合当前条件的历史记录条数。展开分组，滚动到底部可加载更多记录。"
 				}
 			]
 		},
@@ -1054,11 +1043,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "确认前先核对文件名和版本时间，并另存要保留的新内容。"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "点击历史记录右侧的回滚按钮并确认后，会使用文件历史覆盖现有文件。请先预览可预览的记录。查看或回滚加密文档时，原加密笔记本必须存在并已解锁。恢复已删除的加密笔记本是另一条恢复路径，还需要匹配的笔记本及全局密钥备份和主密码，详见"
+					"Data": "回滚会覆盖当前文件。请先另存要保留的新内容，再核对文件名和时间。能预览的文件请先预览，确认无误后点记录右侧的回滚按钮。查看或回滚加密文档时，原笔记本必须存在且已解锁。如果原笔记本已删除，还需要主密码，以及匹配的笔记本密钥备份和全局密钥备份，详见《"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1069,7 +1054,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": "》。"
 				}
 			]
 		},
@@ -1083,7 +1068,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "优先通过思源恢复。如需手动复制进行批量恢复，请先核对来源和目标；加密笔记本必须保留原笔记本 ID、目录结构和匹配的密钥材料，不要将其密文复制到普通笔记本中。历史目录与对应的 data 路径结构一致，例如："
+					"Data": "建议直接在思源里回滚。要手动恢复多个文件，先对照下面的例子，找出历史文件在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 下对应的位置。不要把加密笔记本的文件复制到普通笔记本里。"
 				}
 			]
 		},
@@ -1234,7 +1228,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "手动回滚操作步骤："
+					"Data": "手动回滚会覆盖当前位置的文件。请按以下顺序操作。"
 				}
 			]
 		},
@@ -1273,7 +1267,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "使用按需下载时，先在"
+									"Data": "如果开启了按需下载，先在"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1293,7 +1287,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 并完成下载，再正常退出思源，全量备份整个工作空间，包括配置、历史、仓库和加密笔记本密钥备份，然后再进行覆盖操作"
+									"Data": "，等待下载完成。正常退出思源，备份整个工作空间，包括配置、历史、数据仓库和加密笔记本的密钥备份"
 								}
 							]
 						}
@@ -1323,7 +1317,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "进入 "
+									"Data": "打开 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1332,7 +1326,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 文件夹，仅将 "
+									"Data": "，从 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1341,7 +1335,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中需要恢复的文件复制到 data 下对应路径，保持笔记本 ID、文件名和目录结构不变；加密历史须保留匹配的笔记本与密钥材料"
+									"Data": " 中只复制需要恢复的文件，放回 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 下的原位置。保留原笔记本 ID、文件名和目录结构。加密笔记本还需保留匹配的密钥"
 								}
 							]
 						}
@@ -1636,13 +1639,17 @@
 							},
 							"Children": [
 								{
+									"Type": "NodeText",
+									"Data": "其他设备上已有密钥时，复制密钥字符串，在这里选择 "
+								},
+								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "导入密钥"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "：将其他设备上的密钥字符串复制到此粘贴导入"
+									"Data": " 并粘贴"
 								}
 							]
 						}
@@ -1668,13 +1675,17 @@
 							},
 							"Children": [
 								{
+									"Type": "NodeText",
+									"Data": "第一次使用时，可在一台设备上选择 "
+								},
+								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "自动生成密钥"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "：使用随机数生成密钥，该方式只需在一台设备上执行一次，其他设备使用 "
+									"Data": "，其他设备选择 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1706,13 +1717,17 @@
 							},
 							"Children": [
 								{
+									"Type": "NodeText",
+									"Data": "选择 "
+								},
+								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "通过密码生成密钥"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "：使用自定义的密码短语生成密钥，该方式需要在所有设备上都使用相同的密码短语"
+									"Data": " 时，所有设备都要输入相同的密码短语"
 								}
 							]
 						}
@@ -1784,7 +1799,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "点击顶部工具栏 "
+									"Data": "从工具栏打开 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1793,7 +1808,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 按钮或者 "
+									"Data": "，或按 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1802,16 +1817,12 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​+"
+									"Data": "+"
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "H"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 可打开数据历史界面"
 								}
 							]
 						}
@@ -1840,7 +1851,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "切换到最后一个页签 "
+									"Data": "切换到 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1911,7 +1922,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "填写详细备注便于以后识别快照，但备注不会阻止清理。需要长期保留的快照应添加标记，并另行独立备份。"
+					"Data": "写备注方便日后查找，但不能防止快照被清理。要长期保留某个快照，请给它添加标记，并另做一份独立备份。"
 				}
 			]
 		},
@@ -1925,7 +1936,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果外部程序修改内容却保留文件大小和修改时间，可在 "
+					"Data": "如果用外部程序改过文件，但大小和修改时间都没变，可以在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1952,7 +1963,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中填写备注并确认。该操作读取快照范围内所有本地已落盘文件，发现变化时创建快照；未下载的资源保留原版本，不会为校验主动下载。大型工作空间可能耗时较长。"
+					"Data": " 中填写备注并确认。思源会逐一读取快照范围内的本地文件，发现变化就创建快照。尚未下载的资源会沿用原版本。工作空间较大时，校验可能需要一些时间。"
 				}
 			]
 		},
@@ -2138,7 +2149,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "勾选需要删除的本地和云端标记；各栏的 "
+									"Data": "分别勾选本地和云端的标记。"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2147,7 +2158,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 只选择该栏当前列表中的标记，底部显示两端分别选中的数量"
+									"Data": " 只选中所在栏当前列出的标记"
 								}
 							]
 						}
@@ -2177,7 +2188,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "点击 "
+									"Data": "点 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2186,7 +2197,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "，核对本地和云端的标记名称及数量后确认；只删除明确勾选的标记，不会自动删除另一端的同名标记"
+									"Data": "，核对两端的名称和数量后确认。未勾选的同名标记会保留"
 								}
 							]
 						}
@@ -2216,7 +2227,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "操作后查看结果，失败或未能确认的项目仍保留选中，可再次点击 "
+									"Data": "未能确认删除的标记会保持选中，可再点 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2225,7 +2236,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 重试；"
+									"Data": " 重试。点 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2234,7 +2245,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 清空选择，"
+									"Data": " 清空选择，点 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2290,7 +2301,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在本地快照列表中找到目标快照，打开文件列表，核对时间和内容。在点击 "
+					"Data": "先另存要保留的新内容，再从本地快照列表打开目标快照，核对时间和文件内容。点 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2299,7 +2310,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 并确认前，另存要保留的新内容。恢复会用快照中的版本替换其范围内的当前数据。请通过思源恢复，仓库里的单个文件不能直接复制到 "
+					"Data": " 并确认后，快照范围内的当前数据会被覆盖。不要直接把仓库中的文件复制到 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2308,7 +2319,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 目录使用。"
+					"Data": " 目录。"
 				}
 			]
 		},
@@ -2351,7 +2362,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "本地快照会根据 "
+					"Data": "可以在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2378,7 +2389,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中的配置自动清理，默认保留天数为 180 天、每天保留 2 个。保留期限内的过去日期快照会按每日数量稀疏保留，当天快照和标记等引用指向的快照不受自动淘汰影响。这是本地保留规则，并不保证每个快照都保留满 180 天，也不同于云端备份策略。下述手动清理会删除所有未引用的快照，不受此保留期限保护。"
+					"Data": " 调整本地快照的保留规则。默认保留最近 180 天的快照，过去的每一天最多保留 2 个。当天的快照以及有标记等引用的快照不会被自动清理。云端备份另有规则。手动清理会删除所有未被引用的快照，不受保留天数限制。"
 				}
 			]
 		},
@@ -2413,7 +2424,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在 "
+									"Data": "要手动清理，在 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2440,7 +2451,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "，或从 "
+									"Data": "，也可打开 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2467,7 +2478,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 执行本地清理，确认后会删除所有未引用的快照和相关数据对象。“引用的快照”指的是 repo/refs/ 下指向的快照："
+									"Data": "。确认后，所有未被引用的快照和相关数据都会删除。思源会保留以下有引用的快照"
 								}
 							]
 						},
@@ -2580,7 +2591,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "使用 S3、WebDAV 或本地文件系统作为同步存储时，云端栏的 "
+									"Data": "使用 S3、WebDAV 或本地文件系统同步时，云端栏的 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2589,7 +2600,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 仅清理云端未引用的快照和相关数据对象；执行前请确保其他设备已经暂停同步，并保持网络稳定；思源官方云端不支持此手动清理操作，因此不显示该入口"
+									"Data": " 会删除云端未被引用的快照和相关数据。请先暂停其他设备的同步，保持网络稳定。思源官方云端没有这个选项"
 								}
 							]
 						}
@@ -2617,7 +2628,27 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "重置仓库时优先使用 "
+									"Data": "重置前，先在"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkTextContent": "资源文件下载",
+									"TextMarkBlockRefID": "20260905184908-5o1vhpi",
+									"TextMarkBlockRefSubtype": "s"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "中选择 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "全部下载"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "，等下载完成，保存仓库密钥并备份整个工作空间。请用 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2644,27 +2675,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "，该入口会检查资源下载完整性。操作前先在"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkTextContent": "资源文件下载",
-									"TextMarkBlockRefID": "20260905184908-5o1vhpi",
-									"TextMarkBlockRefSubtype": "s"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "中选择 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "全部下载"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 并完成下载，保存仓库密钥并备份完整工作空间。手动删除 "
+									"Data": " 重置，思源会检查资源是否已全部下载。不要直接删除 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2673,7 +2684,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​​ 会绕过检查并删除包括标记快照在内的全部本地快照；只有完成这些前提并正常退出思源后才考虑此操作"
+									"Data": "，这样会跳过检查并丢失所有本地快照，包括已标记的快照"
 								}
 							]
 						}
@@ -2706,7 +2717,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "本地快照会跳过 data 文件夹内的目录链接，包括 Windows 目录联接。同步不会修改链接中的文件，其他设备仍可访问该路径下已同步的文件。如果需要在创建快照时忽略一些文件，请在文件系统上创建或编辑文本文件 "
+					"Data": "本地快照会跳过 data 下的目录链接，包括 Windows 目录联接。同步不会修改链接指向的文件，其他设备仍能访问此前同步的文件。要排除其他文件或文件夹，请编辑或新建 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2715,7 +2726,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​， 其中每一行使用 data 文件夹的相对路径进行配置，表示忽略文件或文件夹的路径，支持通配符。例如："
+					"Data": "，每行写一条相对于 data 目录的路径。路径支持通配符。"
 				}
 			]
 		},
@@ -2783,7 +2794,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "： 忽略 data/20210808180117-6v0mkxr 笔记本"
+									"Data": " 会忽略 data/20210808180117-6v0mkxr 笔记本"
 								}
 							]
 						}
@@ -2871,7 +2882,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "符号链接和隐藏文件不会被快照"
+									"Data": "快照会跳过符号链接和隐藏文件"
 								}
 							]
 						}
@@ -2945,7 +2956,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "恢复前先关闭其他客户端。思源会停用插件、备份当前状态，再用所选快照替换插件程序和标准数据目录，移除这两个目录中不在快照里的文件。其他目录和共享设置不参与恢复。检查结果后，再手动启用插件。"
+					"Data": "请先关闭其他客户端。恢复时，思源会停用插件并备份当前状态，再替换插件程序和标准数据目录。这两个目录中未包含在快照里的文件会被删除。其他目录和共享设置保持不变。核对结果后，请手动启用插件。"
 				}
 			]
 		}

@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在搜尋對話方塊中開啟 "
+					"Data": "若只想找有序清單裡的項目，請開啟 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -43,7 +43,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，展開標題、列表區塊或列表項區塊，可分別選擇標題層級或有序、無序、任務子類型。列表區塊與列表項區塊的選擇互不影響，例如僅勾選列表項區塊下的有序即可篩選有序列表項區塊。"
+					"Data": "，展開「清單項目區塊」，只勾選「有序」。清單區塊和清單項目區塊可分別設定，前者搜尋整份清單，後者搜尋個別項目。標題也能依層級篩選。"
 				}
 			]
 		},
@@ -111,33 +111,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "d"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 文檔區塊（僅在文檔名上"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "搜索"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "，不會"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "搜索"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "文檔包含內容區塊）"
+									"Data": " 文件區塊（只搜尋文件標題，不搜尋正文）"
 								}
 							]
 						}
@@ -164,33 +144,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "h"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 標題區塊（僅在標題名上"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "搜索"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "，不會"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "搜索"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "標題區塊下方內容區塊）"
+									"Data": " 標題區塊（只搜尋標題本身，不搜尋下方內容）"
 								}
 							]
 						}

@@ -114,7 +114,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "概述"
+					"Data": "怎樣選擇搜尋方式"
 				}
 			]
 		},
@@ -128,7 +128,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "全域搜尋用於尋找工作空間中的內容區塊，支援關鍵字、查詢語法、正規表示式和 SQL；設定語意索引後，還可使用語意搜尋。開啟搜尋後，先選擇搜尋方式，再輸入關鍵字或查詢條件。本章介紹各方式的可用選項，以及索引和搜尋範圍的設定。"
+					"Data": "記得原文裡的幾個詞，直接用關鍵字搜尋。要組合多個條件，可以用查詢語法。要找符合某種格式的文字，用正規表示式。熟悉資料庫查詢的讀者也可以用 SQL。只記得大意時，建好語義索引後就能用語意搜尋。"
 				}
 			]
 		},
@@ -142,7 +142,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用單一關鍵字搜尋內容區塊且選擇不分組時，同一個資料庫的鏡像命中會合併為一筆結果。點選「其他鏡像」可展開本次命中的其他文件，再點選文件可開啟其中的資料庫區塊。"
+					"Data": "同一個資料庫可能出現在多份文件裡。用單一關鍵字搜尋且不分組時，同一個資料庫只列一次。點選「其他鏡像」可查看它還出現在哪些文件裡。"
 				}
 			]
 		},
@@ -171,7 +171,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
+					"Data": "想透過節點裡的文字找到整張心智圖，在全域搜尋的「搜尋類型」中勾選「心智圖區塊」。插入引用或嵌入區塊時，這個選項在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -185,11 +185,11 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "搜尋"
+					"TextMarkTextContent": "搜索"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中啟用「心智圖區塊」，即可在區塊引用和嵌入區塊候選搜尋中透過節點文字找到整張心智圖。全域搜尋需在「搜尋類型」中勾選「心智圖區塊」。也可以單獨開啟「心智圖項目區塊」以搜尋各個分支。心智圖區塊預設開啟，心智圖項目區塊預設關閉。舊搜尋設定缺少這些選項時繼承全域搜尋設定，已明確選擇的開關狀態會保留。"
+					"Data": " 裡。要單獨查詢分支，勾選「心智圖項目區塊」。預設只搜尋整張心智圖。"
 				}
 			]
 		},
@@ -204,7 +204,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "大小寫敏感"
+					"Data": "大小寫"
 				}
 			]
 		},
@@ -218,7 +218,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可在 "
+					"Data": "預設情況下，搜尋 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Hello"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "hello"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 的結果相同。如需區分大小寫，開啟 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -232,7 +250,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "搜尋"
+					"TextMarkTextContent": "搜索"
 				},
 				{
 					"Type": "NodeText",
@@ -245,25 +263,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中設定。預設關閉，以關鍵字搜尋 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "Hello"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ 和 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "hello"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ 的結果相同。啟用後，關鍵字搜尋會區分大小寫。切換此選項後，須等索引重建完成才會生效。正則搜尋是否區分大小寫由表達式決定，例如 "
+					"Data": "，等索引重建後再搜尋。正規表示式可以單獨控制大小寫，例如 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -272,7 +272,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 可以匹配 "
+					"Data": " 能匹配 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -296,7 +296,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "繁簡體敏感"
+					"Data": "區分繁簡體"
 				}
 			]
 		},
@@ -310,7 +310,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可在 "
+					"Data": "思源預設會區分繁體和簡體，搜尋「經濟」不會找到「经济」。若兩種寫法都要搜尋，請關閉 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -324,7 +324,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "搜尋"
+					"TextMarkTextContent": "搜索"
 				},
 				{
 					"Type": "NodeText",
@@ -333,11 +333,11 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "區分繁簡"
+					"TextMarkTextContent": "區分中文簡繁體"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中設定。預設開啟，搜尋「经济」不會匹配「經濟」。關閉後，搜尋「经济」會同時匹配「经济」與「經濟」。切換後需等待索引重建完成才會生效。"
+					"Data": "，等索引重建完成後再搜尋。"
 				}
 			]
 		},
@@ -366,7 +366,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "搜尋對話框整合了文字替換功能，可對搜尋結果進行批量替換。"
+					"Data": "比如專案改名後，可以一次找出筆記裡的舊名稱，再逐條或批次替換。"
 				}
 			]
 		},
@@ -400,13 +400,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "入口"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：在搜尋對話框（"
+									"Data": "按 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -424,7 +419,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​）中點擊替換圖示按鈕，展開替換輸入行"
+									"Data": " 搜尋舊名稱，再點替換圖示，輸入新名稱"
 								}
 							]
 						}
@@ -451,13 +446,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "替換操作"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "："
+									"Data": "核對搜尋結果，選擇要替換的內容"
 								}
 							]
 						},
@@ -492,7 +482,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "在搜尋結果列表中選中一條記錄，點擊「↵ 替換」替換該條"
+													"Data": "只改一處，選取這條結果，點「↵ 替換」"
 												}
 											]
 										}
@@ -520,7 +510,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "點擊「全部替換」一次性替換當前搜尋結果中的所有匹配項"
+													"Data": "「全部替換」會修改目前搜尋結果中的所有匹配項"
 												}
 											]
 										}
@@ -551,13 +541,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "替換類型"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：點擊替換過濾器可選擇替換範圍（內容區塊文字、命名、別名、備註等）"
+									"Data": "如果只想改正文，或者還要改區塊的命名、別名或備註，先在替換過濾器裡選好範圍"
 								}
 							]
 						}
@@ -586,11 +571,11 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "strong",
-									"TextMarkTextContent": "注意事項"
+									"TextMarkTextContent": "全域替換"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "：替換後不支援 "
+									"Data": "不能用 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -608,11 +593,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 撤銷，執行前系統會自動生成資料歷史，如需恢復請通過資料歷史回滾"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "。一般和加密文件都會保留替換期間的編輯。儲存前文件發生修改或被刪除時，替換會停止並報錯，保留該文件的目前內容；先前已儲存的文件仍保留替換結果。完成編輯後可重新執行替換"
+									"Data": " 撤銷。要恢復替換前的內容，請從「資料歷史」找回自動儲存的版本。若有文件在儲存前被修改或刪除，替換會停止。該文件保留最新狀態，之前儲存的替換仍然有效。請核對結果後再試"
 								}
 							]
 						}
@@ -715,7 +696,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "搜尋方式與控制項參考"
+					"Data": "篩選、排序與分組"
 				}
 			],
 			"HeadingLevel": 2
@@ -730,7 +711,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "各搜尋方式的控制項範圍"
+					"Data": "各種搜尋方式支援哪些操作"
 				}
 			],
 			"HeadingLevel": 3
@@ -745,7 +726,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "關鍵字與查詢語法搜尋支援區塊類型、筆記本和文件路徑篩選、包含子文件，以及排序、分組和取代。依內容順序排序僅在依文件分組時可用。直接輸入區塊 ID 時，同樣遵循筆記本、文件路徑、區塊類型、子類型和忽略條件。關鍵字模式的多詞搜尋會依字面量比對 %、_ 和反斜線。依文件分組只整理目前頁面的結果，不改變目前搜尋方式的分頁單位；依區塊分頁時，同一文件的命中區塊可能分布在多頁。"
+					"Data": "使用關鍵字或查詢語法搜尋時，可依區塊類型、筆記本和文件路徑篩選，選擇是否包含子文件，也能排序、分組或取代。直接搜尋區塊 ID 時，篩選和忽略規則仍然生效。使用多個關鍵字搜尋時，百分號、底線和反斜線都按原字元比對。依文件分組只會整理目前這一頁，同一份文件的內容可能分布在多頁。分組後才能依正文順序排列。"
 				}
 			]
 		},
@@ -837,7 +818,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SQL 搜尋使用語句中指定的篩選條件和結果順序。面板中的區塊類型、路徑篩選，包括目前文件範圍與包含子文件選項，不會生效，也不支援取代。仍可依文件分組；分組後可依類型、建立時間、更新時間與內容順序整理結果，但不支援依相關度排序。"
+					"Data": "SQL 查詢的範圍和順序由語句決定。面板裡的區塊類型、路徑、目前文件和子文件篩選都不起作用，也不能替換。按文件分組後，可以按類型、建立時間、更新時間或正文順序排列，不能按相關度排序。"
 				}
 			]
 		},
@@ -851,7 +832,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面端與行動端的 SQL 搜尋支援貼上多行語句並保留註解。SQL 模式下按 "
+					"Data": "搜尋視窗需要完整的區塊資料，例如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SELECT b.* FROM blocks b"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。如果只想查幾列或做統計，可用智能體的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "sql.query"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。SQL 模式下可以貼上多行語句，按 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -860,7 +859,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 換行；請保留 -- 行註解後的換行，避免後續語句被視為註解。其他搜尋方式使用單行輸入，貼上的換行以及從 SQL 切換後留在輸入框中的換行會轉為空格。搜尋視窗需要完整區塊欄位，例如 SELECT b.* FROM blocks b；僅選取部分欄位或統計結果應交給智能體的 sql.query。"
+					"Data": " 換行。請保留 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 註釋後的換行，否則下一行也會被當作註釋。切換到其他搜尋方式後，換行會變成空格。"
 				}
 			]
 		},

@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The AI agent can do more than answer questions. It can use SiYuan's built-in tools, skills, MCP services, and plugin capabilities to search, read, and operate on the knowledge base. It works through tasks step by step and requests confirmation before changing data. On mobile, the chat header displays the AI-generated label."
+					"Data": "You can ask the agent to find action items in meeting notes and add them to a project plan. It can use built-in tools, skills, MCP services and plugins. The action and your permission settings determine when it asks for confirmation."
 				}
 			]
 		},
@@ -342,7 +342,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On desktop, select "
+					"Data": "On desktop, choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -360,7 +360,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " from the main menu. You can start a new session or search for and continue a previous session from session management."
+					"Data": " from the main menu. The mobile chat header reads “AI-generated”. You can start a new session or find a previous one in session management and pick up where you left off."
 				}
 			]
 		},
@@ -469,7 +469,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Drag blocks from a document into the agent input to insert block references."
+									"Data": "Drag a block from the document into the message box"
 								}
 							]
 						}
@@ -586,7 +586,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "By default, press "
+					"Data": "Press "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -595,7 +595,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " + "
+					"Data": "+"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -613,11 +613,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to send. You can also customize the shortcut. "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "While the agent is running, select the stop button to interrupt the current task. Automatic retries keep and continue the same thinking card. Stopping keeps already-visible output while the server finishes saving and recovery, but does not undo completed actions. A slow connection may interrupt generation; reopen the session to recover saved content. Results are generally more reliable when the goal, scope, and destination are explicit."
+					"Data": " to send. You can customize this shortcut. Stopping a task keeps the text already shown and leaves completed actions in place. If the connection drops, reopen the conversation to recover saved content."
 				}
 			]
 		},
@@ -646,7 +642,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Agent can usually read and search locally right away. Capability settings determine when it asks before changing data, sending a request, or taking an action that could incur a charge. The confirmation card shows the action, its target, and possible effects. Check these before allowing, refusing, or allowing for the session. Capabilities that always require confirmation and snippet changes still prompt. If the scope grows after approval, SiYuan pauses and asks again."
+					"Data": "The agent can usually search and read local notes right away. Your capability settings determine when it asks before changing data, sending a request or incurring a charge. Check the action, its target and the possible effects on the confirmation card. If the scope expands after approval, SiYuan asks again."
 				}
 			]
 		},
@@ -660,7 +656,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "You can approve, reject, or select "
+					"Data": "Choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -669,7 +665,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to skip individual confirmations for ordinary operations in this session. Capabilities set to require confirmation and code snippet changes still require approval."
+					"Data": " only if you trust the tools and understand the scope of the task. This skips individual prompts for ordinary writes in the current conversation."
 				}
 			]
 		},
@@ -683,7 +679,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Before using "
+					"Data": "Code snippet changes and actions set to require confirmation still prompt. Choosing "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -692,7 +688,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", confirm that the task scope and tools are trusted: ordinary writes will no longer be confirmed individually, while the forced confirmations above remain in effect. New sessions begin with the last mode selected in the approval menu next to the input. Permission granted from an approval card applies only to the current session."
+					"Data": " on a confirmation card applies only to this conversation. New conversations use the last mode selected in the approval menu next to the message box."
 				}
 			]
 		},
@@ -721,7 +717,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Before the first write to workspace data in a task turn, the agent automatically creates a data snapshot, with at most one snapshot per turn. Initialize a local data repository key before requesting workspace writes; no cloud account is required. Without a key, the agent reports this prerequisite before requesting write confirmation, and read operations remain available. If the automatic snapshot fails, the write is blocked. Select Restore draft on the error card to bring the original message, references, and attachments back to the input for review before sending. If the result is not acceptable, use the rollback action on the snapshot notice in the session."
+					"Data": "Before asking the agent to change notes, initialize your local data repository key. You don’t need a cloud account. Without a key, you can still read and search. SiYuan creates a snapshot before the first write in each turn. If that fails, it blocks the write. Fix the problem, select Restore draft on the error card and check the message, references and attachments before resending. To roll back, use the snapshot notice in the conversation."
 				}
 			]
 		},
@@ -749,7 +745,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "For document or database changes, identify the target, location, and content to preserve, and ask the agent to read the existing content first. Open the target afterward to check the result. If an addition has an unknown outcome, check whether it was saved before retrying to avoid duplicates. The key and snapshot prerequisites above apply to the first write; external-system changes are outside that snapshot."
+					"Data": "Name the document or database, where to make the change and what to keep. Ask the agent to read the original first. Check the result before retrying an addition so you don’t create duplicates."
 				}
 			]
 		},
@@ -1170,13 +1166,17 @@
 			},
 			"Children": [
 				{
+					"Type": "NodeText",
+					"Data": "With the slash menu enabled, type "
+				},
+				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "SKILL.md"
+					"TextMarkTextContent": "/"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " can define "
+					"Data": " to find installed skills. On mobile you can always use the plus panel on the keyboard toolbar. When writing a skill, put "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1194,16 +1194,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in YAML Front Matter, followed by the instructions the agent should follow. Type "
+					"Data": " in the YAML front matter of "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "/"
+					"TextMarkTextContent": "SKILL.md"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to search for and select installed skills when the slash menu is enabled. On mobile, the slash menu is disabled by default. You can select skills from the keyboard toolbar's plus panel regardless of the slash menu setting."
+					"Data": " and the instructions in the body."
 				}
 			]
 		},
@@ -1930,7 +1930,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Repeated reads, failures, or empty results can trigger protection that stops tool use. This reduces some unproductive repetition but does not guarantee completion. After an interruption, check what has already been done before changing the request."
+					"Data": "The agent may stop using tools if it keeps reading the same material, gets repeated errors or receives empty results."
 				}
 			]
 		},
@@ -1944,7 +1944,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After the tool call round limit is reached or repeated calls cause a stop, if the model provides no valid text reply, the system displays and saves an explicit interruption notice stating that the task may still be incomplete. Stopping tool use does not mean the task is complete and does not undo completed actions."
+					"Data": "If you see an interruption notice or reach the tool limit, check what the agent has already changed before continuing. Completed actions stay in effect."
 				}
 			]
 		},
@@ -2165,7 +2165,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Repository archives and release ZIP URLs such as "
+					"Data": "Repository archives and release ZIPs such as "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2174,7 +2174,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " are extracted and searched recursively for skill directories containing "
+					"Data": " can install several skills. SiYuan looks for directories containing "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2183,7 +2183,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". A collection can install multiple skills at once. Once a skill directory is found, its contents are not searched for additional skills; the directory and its supporting resources are copied together. Downloads are limited to 10 MB; subdirectory tree installation still downloads the repository archive."
+					"Data": " and includes their supporting files. The download limit is 10 MiB. A subdirectory URL still requires downloading the entire archive."
 				}
 			]
 		},

@@ -402,7 +402,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Reference: system proxy support and refresh"
+					"Data": "Which system proxy settings are supported?"
 				}
 			],
 			"HeadingLevel": 2

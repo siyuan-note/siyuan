@@ -101,7 +101,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "想让图片或附件随笔记一起保存，插入时请选择「复制为资源文件并插入」。"
+					"Data": "如果想在其他设备上也能打开附件，请把文件复制到工作空间。只需要在这台电脑上打开原文件时，可以插入链接。"
 				}
 			]
 		},
@@ -115,7 +115,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在编辑器中可以直接粘贴系统剪贴板中复制好的图片或文件（Linux 端不支持），或者通过拖拽图片或文件到编辑器中也可以实现插入。插入时有两个选择："
+					"Data": "桌面端可以直接把图片或文件拖进编辑器。也可以先复制文件，再选择粘贴方式。"
 				}
 			]
 		},
@@ -150,7 +150,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "复制为资源文件并插入：将图片或文件复制为资源文件并插入，快捷键 "
+									"Data": "复制为资源文件并插入，用 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -159,7 +159,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​+"
+									"Data": "+"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -168,7 +168,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "（macOS 为 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘V"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "）"
 								}
 							]
 						}
@@ -196,7 +205,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "使用 "
+									"Data": "要插入 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -205,34 +214,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 绝对路径并链接：将图片或文件以本地绝对路径方式插入超链接，快捷键 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "V"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​，或者按住 "
+									"Data": " 链接，按住 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -241,7 +223,43 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 后拖入"
+									"Data": " 拖入文件。也可在 Windows 上按 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Shift"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "V"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "，在 macOS 上按 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⇧⌘V"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "。Linux 上请用拖动的方式"
 								}
 							]
 						}
@@ -258,8 +276,13 @@
 			},
 			"Children": [
 				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "file://"
+				},
+				{
 					"Type": "NodeText",
-					"Data": "如果选择 file:// 本机绝对路径，只会插入指向原文件的链接，不会把文件复制进工作空间。移动、删除原文件或换到没有该路径的设备后，链接可能无法打开；需要随笔记保存的文件应复制为资源文件。"
+					"Data": " 链接只记录原文件的位置。移动或删除原文件，或换到没有相同路径的设备，链接就可能打不开。"
 				}
 			]
 		},
@@ -323,7 +346,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "对于图片，如果排版时指定了图片标题，则标题会被渲染在图片下方作为图注。"
+					"Data": "图片标题默认显示在图片下方，作为图注。"
 				}
 			]
 		},
@@ -383,7 +406,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": "请"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -392,7 +415,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​：插入图片不会进行压缩处理，所有图片和文件都以原始数据进行保存。"
+					"Data": "，思源会保留原文件，插入图片时不会压缩。"
 				}
 			]
 		},
@@ -449,7 +472,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "作为资源文件插入的 TIFF 图片（.tif/.tiff）显示第一帧，下载时仍保留原文件，暂不支持切换帧。16 位灰度图片的预览亮度优先采用有效的 ImageJ 显示范围，未提供显示范围时按第一帧的实际灰度范围调整。"
+					"Data": "TIFF 图片（"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".tif"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".tiff"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）只预览第一帧，下载的仍是原文件。对于 16 位灰度图，思源按 ImageJ 指定的范围显示亮度。没有可用的设置时，按第一帧的实际灰度范围显示。"
 				}
 			]
 		},
@@ -706,7 +747,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "清理前先保存可用备份，并确认列表中的文件确实不再需要。“未引用”不等于“无用”：插件或其他工具仍可能使用这些文件，请先按下方规则排除。误删后的恢复入口见本节，不能把可恢复当作无需检查的保证。"
+					"Data": "清理前请先备份，逐一核对列表中的文件。即使没有文档引用，插件或其他工具也可能还在使用这些文件。请按下文的方法把它们排除在清理范围外。"
 				}
 			]
 		},
@@ -720,7 +761,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "“引用”指的是通过超链接、插入图片或者 HTML 标签（例如 "
+					"Data": "文档里的超链接、插入的图片，以及 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -729,7 +770,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -738,7 +779,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）的属性 "
+					"Data": " 等 HTML 标签的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -747,7 +788,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 对资源文件进行链接。这里分为两种情况："
+					"Data": " 属性都可以引用资源。"
 				}
 			]
 		},
@@ -796,7 +837,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "引用具体的资源文件，比如图片或者文件"
+									"Data": "引用单个文件时，清理会跳过这个文件"
 								}
 							]
 						}
@@ -830,7 +871,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "引用资源文件夹（在 assets 文件夹下的子文件夹），必须以 "
+									"Data": "引用 assets 下的文件夹时，路径要以 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -839,7 +880,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 结尾，比如 "
+									"Data": " 结尾。例如，"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -848,7 +889,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "。一个资源文件夹如果被引用，则下面所有资源文件无论是否被单独引用，都会被算作已经引用"
+									"Data": " 会让清理跳过该文件夹里的所有文件"
 								}
 							]
 						}
@@ -884,7 +925,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中可以一键清理未引用资源，如果需要找回被误删的文件，请通过"
+					"Data": " 中清理未引用资源。如果误删了文件，可以尝试从文件历史中"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -909,7 +950,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "对于插件或其他工具使用、但没有文档引用的资源，可以在工作空间中创建或编辑 data/.siyuan/assets-cleanup-ignore，使用 UTF-8 纯文本保存。每行一条规则，采用与 syncignore 相同的 go-gitignore 匹配语法。空行和以 # 开头的注释行会被忽略。匹配路径是相对于 data 目录的实际文件路径，而不是文档中的链接或 URL。例如："
+					"Data": "要保留插件等工具使用的资源，请在工作空间中创建或编辑 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data/.siyuan/assets-cleanup-ignore"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，以 UTF-8 纯文本保存。每行写一条相对于 data 目录的文件路径规则，使用和 syncignore 相同的 go-gitignore 语法。请用实际路径，别填文档链接或网址。空行和以 # 开头的注释会被忽略。"
 				}
 			]
 		},
@@ -951,7 +1001,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "上述规则保护 assets/example.png 和 assets/plugin/ 下的文件，但不保护 assets/plugin/tmp/ 下的文件。后面的匹配规则覆盖前面的规则。开头的 ! 仅取消规则提供的保护，不会让仍被文档引用的文件变成未引用资源。"
+					"Data": "这个例子会保留 assets/example.png 和 assets/plugin/ 下的文件，但排除 assets/plugin/tmp/。多条规则匹配时，最后一条生效。开头的 ! 只取消规则提供的保护，文档仍在引用的文件依然会保留。"
 				}
 			]
 		},
@@ -965,7 +1015,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "受保护文件不会出现在未引用资源列表中，也不会被批量或单个未引用资源清理删除；包含受保护文件的父目录同样会保留。卸载插件不会删除工作空间中的这些规则，不再需要的规则须自行移除。这种保护不阻止手动删除文件。"
+					"Data": "清理时，受保护的文件和它们所在的目录都会保留。规则不会阻止手动删除。卸载插件后，如果不再需要这些规则，请自行移除。"
 				}
 			]
 		},
@@ -979,7 +1029,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "规则文件默认参与数据同步，但仍受 syncignore 排除规则影响。在其他设备清理前，请同步规则并确认该客户端支持此保护：旧内核不识别这些规则。如果规则文件读取失败或规则解析失败，清理会报错停止，请修正规则文件后重试。"
+					"Data": "在其他设备上清理前，先确认规则已同步，且该设备上的思源支持这些规则。规则文件默认会同步，除非被 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "syncignore"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 排除。旧版思源可能会忽略保护规则。思源读不到规则文件或无法解析时会停止清理，请修正后再试。"
 				}
 			]
 		},
@@ -1062,17 +1121,13 @@
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "tag",
 					"TextMarkTextContent": "注意"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​：搜索资源文件路径需要先启用 "
+					"Data": " 要按路径查找引用了某个文件的笔记，先启用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1137,7 +1192,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果需要默认将插入的资源文件放置在文档同级 assets 文件夹下，则需要先手动创建名为 assets 的文件夹，这样思源会优先选择该 assets 文件夹来存放资源文件。"
+					"Data": "在文档所在的目录中手动创建 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "assets"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 文件夹，思源就会优先把新插入的资源保存到这里。"
 				}
 			]
 		},
@@ -1151,7 +1215,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "建议尽量不要使用笔记本级资源文件，因为这会带来一些副作用："
+					"Data": "通常建议使用工作空间的公共资源文件夹。把资源放在笔记本里有以下限制。"
 				}
 			]
 		},
@@ -1338,7 +1402,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中选择 Tesseract、PaddleOCR 或 AI，并设置是否自动识别。本地提供商由内核离线执行，无需打开界面。使用 Tesseract 时，需在桌面端自行安装该程序。"
+					"Data": " 中选择识别方式，并决定是否自动识别。PaddleOCR 和 Tesseract 在本地离线运行。使用 Tesseract 前，要先在电脑上安装它。选择 AI 会把图片发给提供商，详见下文。"
 				}
 			]
 		},
@@ -1352,7 +1416,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "PaddleOCR 仅内置 PP-OCRv6 Tiny 模型，无需下载即可离线使用，桌面端和移动端均默认选择 Tiny。Small、Medium 等其他兼容的 PP-OCRv6 模型可自行导入：分别选择检测、识别 ONNX 文件及对应的 inference.yml。"
+					"Data": "PaddleOCR 自带 PP-OCRv6 Tiny 模型，可以直接使用。要导入 Small、Medium 等兼容模型，请分别选择检测和识别用的 ONNX 文件及各自的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "inference.yml"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -1366,7 +1439,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "导入模型随工作空间同步，提供商和当前模型的选择按设备保存。新用户默认使用 PaddleOCR，自动 OCR 默认关闭。已有用户保留原提供商、自动 OCR 和阈值配置；旧的内置 Small 选择迁移为 Tiny，自行导入的模型不受影响。从尚无 OCR 提供商设置的版本升级时，继续使用 Tesseract。"
+					"Data": "新用户默认使用 PaddleOCR，自动识别默认关闭。导入的模型随工作空间同步，每台设备可单独选择识别方式和模型。升级后会保留原有的自动识别和阈值设置。原先内置的 Small 模型会换成 Tiny，自行导入的模型不受影响。旧版没有提供商选项时，升级后仍使用 Tesseract。"
 				}
 			]
 		},
@@ -1380,7 +1453,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "选择 PaddleOCR 后，可以在识别阈值分组中直接调整检测阈值、文本框置信度阈值和识别置信度阈值，编辑完成后自动保存。检测与文本框阈值须大于 0 且小于 1，识别阈值为 0 到 1。留空时，检测使用当前模型参数，识别使用默认值 0.5。"
+					"Data": "如果图标常被识别成文字，可以试着调高 PaddleOCR 的识别阈值。调得太高，可能会漏掉模糊或颜色较浅的字。"
 				}
 			]
 		},
@@ -1394,7 +1467,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "无效输入会保留在原处供修改，不会保存。提高阈值可以减少图标误识别，但也可能漏掉模糊或较淡的文字。阈值按设备保存，适用于手动和自动识别；不会重新处理已有结果，可通过图片菜单重新识别。"
+					"Data": "检测阈值和文本框置信度阈值要大于 0、小于 1，留空时使用模型的设置。识别置信度阈值可设为 0 到 1，默认是 0.5。阈值只对本机今后的识别生效。要更新已有结果，请从图片菜单重新识别。"
 				}
 			]
 		},
@@ -1408,7 +1481,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "手动识别和自动识别均使用所选提供商。切换后保留已有结果，可通过图片菜单主动重新识别。识别失败时保留上次结果，也不会自动切换提供商。文本继续用于图片文字搜索和结果编辑。加密笔记本不参与 OCR。AI 自动 OCR 遇到账户或模型配置错误（HTTP 401、402、403、404）时，会提示一次并暂停该提供商的全部自动 OCR 请求 10 分钟，随后自动重试，充值后也可自动恢复。修改提供商配置或切换自动 OCR 开关可清除暂停；仍可从图片菜单手动识别。"
+					"Data": "手动和自动识别都使用选定的提供商。切换提供商或识别失败时，已有结果会保留。加密笔记本不支持 OCR。如果 AI 账号或模型配置有误，思源会暂停向该提供商发送自动识别请求，10 分钟后重试。修改配置或重新开关自动识别可以提前恢复，其间仍可手动识别。"
 				}
 			]
 		},
@@ -1466,7 +1539,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在安装 Tesseract OCR 时需要勾选你需要的语言包，并将安装后的 Tesseract-OCR 目录路径添加到环境变量 "
+									"Data": "安装 Tesseract 时选好语言包，把安装目录加入 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1475,7 +1548,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 中，这样思源才能直接调用 "
+									"Data": "，让思源能调用 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1484,7 +1557,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 命令进行图片 OCR 提取文本。如果安装正常的话，在内核启动日志中可以搜索到 "
+									"Data": "。启动日志中出现 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1493,16 +1566,12 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​；如果要禁用 Tesseract，请设置环境变量 "
+									"Data": " 表示已启用。要禁用它，设置环境变量 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "SIYUAN_TESSERACT_ENABLED=false"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
 								}
 							]
 						}
@@ -1530,7 +1599,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "思源并不会启用所有已安装的语言包，因为语言包太多的话会导致 OCR 缓慢甚至超时，并且占用过多的系统资源，所以默认最多只会启用 "
+									"Data": "同时启用太多语言包会拖慢识别。思源默认只从已安装的 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1539,7 +1608,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​、"
+									"Data": "、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1548,7 +1617,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​、"
+									"Data": "、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1557,7 +1626,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​、"
+									"Data": "、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1566,7 +1635,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​、"
+									"Data": "、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1575,7 +1644,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​、"
+									"Data": "、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1584,7 +1653,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 和 "
+									"Data": " 和 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1593,7 +1662,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​，如果你需要更准确的语言支持，可以通过配置环境变量 "
+									"Data": " 中选择。可以用环境变量 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1602,16 +1671,12 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 来指定语言包，比如 "
+									"Data": " 指定语言包，例如 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "SIYUAN_TESSERACT_LANGS=chi_sim+eng"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
 								}
 							]
 						}
@@ -1667,7 +1732,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Tesseract 默认只对 2MB 以下的图片进行处理，如果需要调整，可以通过环境变量 "
+									"Data": "Tesseract 默认处理不超过 2 MB 的图片。环境变量 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1676,7 +1741,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 设置，值的单位是字节，比如："
+									"Data": " 以字节为单位，例如 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1685,7 +1750,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 将上限调整为 4MB；PaddleOCR 支持不超过 32 MiB、2400 万像素的图片"
+									"Data": " 把上限改为 4 MB。PaddleOCR 的上限是 32 MiB 和 2400 万像素"
 								}
 							]
 						}
@@ -1703,7 +1768,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "启用自动 OCR 后，内核会处理尚无 OCR 结果的图片，提取的文本用于搜索，可通过文字关键词定位图片。超过体积或像素上限、格式不受支持等永久失败的图片会被跳过，重启内核后也不会重复尝试。替换图片、调整识别设置或关闭后重新开启自动 OCR，可以重新尝试；手动识别始终允许重试。临时失败会在十分钟后重试。"
+					"Data": "开启自动识别后，思源会处理还没有识别结果的图片。之后搜图片里的文字就能找到图片。遇到临时错误，思源会在 10 分钟后重试。图片过大或格式不受支持时会跳过。更换图片、调整设置或重新开启自动识别后，思源会再试一次。也可以随时手动重试。"
 				}
 			]
 		},
@@ -1732,25 +1797,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在图片菜单中选择 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "OCR"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "使用 AI 进行 OCR"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，将本地图片发送给独立选择的 OCR AI 模型进行文字识别。在 "
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1768,7 +1815,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中选择 AI 和模型；启用 AI 功能且存在已启用的提供商和模型时，才显示 AI 选项。模型须支持图片输入，系统不会自动验证这一能力。手动和自动 OCR 均使用该模型。"
+					"Data": " 中选择 AI 和支持图片输入的模型。看不到 AI 选项时，检查是否已启用 AI、提供商和模型。要识别一张图片，可以从图片菜单选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "OCR"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "使用 AI 进行 OCR"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。这会把本地图片发送给所选模型。"
 				}
 			]
 		},
@@ -1782,7 +1847,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "从本地提供商切换到 AI 时关闭自动识别；明确开启后，后台会将未识别的非加密笔记本图片发送给提供商，可能产生费用。所选模型被禁用或删除后，不会自动换模型或提供商。使用本地提供商且未配置独立 AI 模型时，单独的 AI 手动入口兼容沿用智能体模型。结果沿用现有 OCR 文本、编辑、复制和搜索索引，失败时保留原结果。加密笔记本图片不支持此功能。"
+					"Data": "从本地识别切换到 AI 时，自动识别会关闭。重新开启后，思源会把普通笔记本中尚未识别的图片发给提供商，可能产生费用。所选模型被停用或删除后，思源不会自行换用其他模型。如果平时使用本地识别，也没单独设置 AI OCR 模型，手动选择 AI 识别时会沿用智能体模型。"
 				}
 			]
 		},
@@ -1796,7 +1861,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "支持 PNG、JPEG、GIF 和 WebP；BMP、TIFF 转为 PNG，HEIC/HEIF 转为 JPEG，保留原图分辨率。原始图片和转换后的图片均不得超过 20 MiB，转换后的图片不得超过四千万像素。网络图片隐藏识别入口，加密笔记本图片隐藏 OCR 菜单；AVIF、SVG、ICO 等不支持的格式隐藏 AI OCR 入口。"
+					"Data": "AI 可识别本地的 PNG、JPEG、GIF 和 WebP 图片。发送前，思源会把 BMP、TIFF 转为 PNG，把 HEIC、HEIF 转为 JPEG，保留原分辨率。原图和转换后的图片各不能超过 20 MiB，转换后的图片还不能超过 4000 万像素。网络图片和 AVIF、SVG、ICO 等不支持的格式没有 AI 识别选项。"
 				}
 			]
 		},
@@ -1810,7 +1875,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可通过 "
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1819,7 +1884,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 独立设置手动和自动 AI OCR 的推理等级。默认沿用模型行为，无表示关闭或尽量减少思考，是否支持取决于提供商和模型。不支持时返回错误并保留原 OCR 结果。"
+					"Data": " 中可以分别设置手动和自动识别的推理强度。默认由模型决定。选择「无」会关闭或尽量减少推理。如果提供商或模型不支持所选强度，思源会提示错误并保留原结果。"
 				}
 			]
 		},
@@ -1848,7 +1913,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "OCR 的结果保存在 "
+					"Data": "识别结果保存在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1857,7 +1922,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 中，可通过下面的方式调整 OCR 结果："
+					"Data": "。有两种修改方式。"
 				}
 			]
 		},
@@ -1892,7 +1957,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "退出思源后在文件系统上修改该文件（请注意 JSON 格式的正确性）"
+									"Data": "退出思源后直接编辑该文件，注意保持 JSON 格式正确"
 								}
 							]
 						}
@@ -1920,16 +1985,12 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "或者在编辑器中的图片元素菜单中选择 "
+									"Data": "在编辑器的图片菜单中选择 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "OCR"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
 								}
 							]
 						}
@@ -1961,7 +2022,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可通过 "
+					"Data": "用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1988,7 +2049,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 一键清空该资源的 OCR 文本，同时影响引用同一资源的所有图片并更新搜索索引。清空后保留空结果，自动 OCR 会跳过该资源；如需恢复，可从图片菜单手动重新识别。"
+					"Data": " 清空文字后，所有引用这张图片的地方都会同步更新。自动识别会跳过这张图片。要重新提取文字，请从图片菜单手动识别。"
 				}
 			]
 		},
@@ -2278,7 +2339,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 后，本地图片上方会显示文件名，隐藏资源路径和随机码，保留扩展名。单击文件名打开重命名弹窗，确认改名会更新所有引用该资源文件的链接，取消则保留原名称。只读视图和加密笔记本不支持通过图片文件名改名。"
+					"Data": " 后，本地图片上方会显示文件名和扩展名，省略路径和随机码。点击文件名即可改名，所有引用这张图片的链接都会更新。只读视图和加密笔记本不支持这样改名。"
 				}
 			]
 		},
@@ -2351,7 +2412,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 后，图片描述会显示在标题下方。即使关闭此选项，鼠标悬浮图片时也会同时显示标题和提示文本。描述仍使用图片原有的提示文本，插入资源时可以搜索。"
+					"Data": " 后，图片的提示文本会显示在标题下方。关闭后，仍可把鼠标移到图片上查看，插入已有资源时也能用这段文字搜索。"
 				}
 			]
 		},
@@ -2365,7 +2426,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "鼠标悬浮图片可查看文件名、格式、已加载图片的原始尺寸、标题和提示文本，无标题的图片也会显示这些信息。本地工作空间图片还会显示可获取的文件大小。网络图片和加密笔记本图片不显示文件大小。"
+					"Data": "鼠标移到图片上还能看到文件名、格式和原始尺寸。只有普通笔记本里的本地图片会显示能读取到的文件大小。"
 				}
 			]
 		},

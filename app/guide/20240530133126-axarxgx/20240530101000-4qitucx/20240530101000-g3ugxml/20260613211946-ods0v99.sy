@@ -63,7 +63,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "エディタ下部のステータスバーには、デフォルトで現在のドキュメントの"
+					"Data": "エディタ下部のステータスバーには、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -81,117 +81,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "数が表示されます。ドキュメントに他の要素が含まれる場合、リンク数、画像数、参照数、ブロック数も表示されます。"
-				}
-			]
-		},
-		{
-			"ID": "20260613212017-u7i9luj",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613212017-u7i9luj",
-				"updated": "20260613212017"
-			},
-			"Children": [
-				{
-					"ID": "20260613212017-c4rnfrg",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613212017-c4rnfrg",
-						"updated": "20260613212017"
-					},
-					"Children": [
-						{
-							"ID": "20260613212017-pd9r289",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613212017-pd9r289",
-								"updated": "20260613212017"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "テキスト選択"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：エディタでテキストを選択すると、ステータスバーが自動的に選択テキストの統計表示に切り替わります"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613212017-4bqq49j",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613212017-4bqq49j",
-						"updated": "20260613212017"
-					},
-					"Children": [
-						{
-							"ID": "20260613212017-o7mk7y8",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613212017-o7mk7y8",
-								"updated": "20260613212017"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "ブロック複数選択"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：複数ブロックを選択すると、選択ブロックの集計統計が表示されます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613212017-2s6s4fk",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613212017-2s6s4fk",
-						"updated": "20260613212017"
-					},
-					"Children": [
-						{
-							"ID": "20260613212017-9hm350a",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613212017-9hm350a",
-								"updated": "20260613212017"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "全体に戻す"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：選択を解除すると、ステータスバーは現在のドキュメント全体の統計表示に戻ります"
-								}
-							]
-						}
-					]
+					"Data": "数のほか、リンク、画像、参照、ブロックの数が表示されます。テキストや複数のブロックを選ぶと、その範囲だけが集計されます。"
 				}
 			]
 		},

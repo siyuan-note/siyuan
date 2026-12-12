@@ -77,7 +77,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "AI"
+					"TextMarkTextContent": "AI を呼び出す"
 				},
 				{
 					"Type": "NodeText",
@@ -86,7 +86,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "モデルプロバイダー"
+					"TextMarkTextContent": "API プロバイダー"
 				},
 				{
 					"Type": "NodeText",
@@ -516,10 +516,6 @@
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "AI エージェントは、現在のエディターコンテキストとツールを組み合わせ、ナレッジベースの検索、整理、作成、変更を行います。使用方法については "
-				},
-				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkTextContent": "AI エージェント",
@@ -528,7 +524,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を参照してください。"
+					"Data": " に、開いている文書に関連するノートを探し、複数の会議で決まったことをプロジェクト計画にまとめるよう依頼できます。"
 				}
 			]
 		},
@@ -557,7 +553,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "意味検索はテキストの意味に基づいて関連コンテンツを検索し、表現が異なっていても同じ話題を扱うノートを見つけられます。設定と使用方法については "
+					"Data": "大意だけ覚えているときは "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -568,7 +564,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を参照してください。"
+					"Data": " を使います。「プロジェクトが遅れた」で「納期を延期した」と書いたノートも探せます。"
 				}
 			]
 		},
@@ -597,7 +593,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "エージェントは TypeSafe System One（Jev）または OpenAI Decisions API を使って分類、絞り込み、評価を行えます。設定と使い方は "
+					"Data": "複数のノートを同じ基準で分類、絞り込み、採点するには、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -608,7 +604,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を参照してください。"
+					"Data": " に TypeSafe System One（Jev）または OpenAI Decisions API を設定します。"
 				}
 			]
 		},
@@ -637,7 +633,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "MCP サービスを使用すると、MCP 対応クライアントから標準プロトコル経由で SiYuan が提供するツールを呼び出せます。設定方法と使用方法については、"
+					"Data": "ほかのアプリから "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -648,7 +644,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を参照してください。"
+					"Data": " を通じて SiYuan のノートを検索、閲覧、編集できます。接続前に権限の範囲を確認してください。"
 				}
 			]
 		},
@@ -677,7 +673,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "長期記憶は、会話をまたいで事実や好みを保持します。設定、管理、プライバシーについては "
+					"Data": "新しい会話でも文章の好みなどを引き継ぐには、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -688,7 +684,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を参照してください。"
+					"Data": " を有効にします。事前にモデルに送られる内容を確認してください。"
 				}
 			]
 		},
@@ -717,7 +713,34 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "AI 編集は、文章の続きを書く、要約する、翻訳する、推敲するなど、指定したテキストを処理します。上部の入力欄に一度だけ使う指示を入力し、「使用する」を選ぶと、カスタムアクションとして保存せずに実行できます。デスクトップでは Enter で実行し、Shift+Enter で改行します。モバイルでは「使用する」ボタンで実行します。別の検索欄で、よく使うアクションや保存済みのアクションを絞り込めます。指示を繰り返し使う場合は、「カスタムアクション...」から保存してください。モバイル版では、結果パネルのタイトルバーに「AI 生成」と表示されます。"
+					"Data": "上部の入力欄の指示は一度だけ実行されます。よく使う指示は「カスタムアクション...」で保存し、検索欄から呼び出せます。デスクトップ版では "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で実行し、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " + "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で改行します。モバイル版では「使用する」をタップします。結果パネルには「AI 生成」と表示されます。"
 				}
 			]
 		},
@@ -829,7 +852,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "これらの変数はカーネルプロセスの環境に設定します。起動時に、AI 設定がまだ保存されていないワークスペースの初期化に使われます。既存のワークスペースでは "
+					"Data": "これらの変数はカーネルプロセスの環境に設定します。起動時に、AI の設定をまだ保存していないワークスペースの初期設定に使われます。既存のワークスペースでは "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -843,7 +866,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "人工知能"
+					"TextMarkTextContent": "AI を呼び出す"
 				},
 				{
 					"Type": "NodeText",

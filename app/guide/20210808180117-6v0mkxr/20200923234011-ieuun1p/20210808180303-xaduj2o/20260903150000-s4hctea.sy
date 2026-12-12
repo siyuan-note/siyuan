@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The desktop app can connect to a SiYuan kernel running on another device and use the local desktop interface for editing. Remote mode only connects to an existing kernel and does not start a kernel on the local device."
+					"Data": "Connect the desktop app to a SiYuan kernel already running on another device to edit its notes directly. No local kernel starts in remote mode."
 				}
 			]
 		},
@@ -610,7 +610,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Lifecycle"
+					"Data": "Does closing the desktop app stop the server?"
 				}
 			]
 		},
@@ -624,7 +624,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Start, stop, restart, upgrade, and switch the workspace of the remote kernel on the server. Closing the desktop client does not stop the remote kernel."
+					"Data": "No. Start, stop, restart or upgrade the remote kernel on the server. Switch its workspace there too."
 				}
 			]
 		},
@@ -638,7 +638,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Reference: connecting from the command line"
+					"Data": "Connect from the command line"
 				}
 			],
 			"HeadingLevel": 2
@@ -654,7 +654,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Command line"
+					"Data": "Specify the server address"
 				}
 			]
 		},
@@ -668,7 +668,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After completely exiting the SiYuan desktop client, start the desktop app from a command line and append "
+					"Data": "Quit the desktop app completely, then start it with "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -677,7 +677,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". If an instance is already running, the single-instance mechanism does not switch its current connection."
+					"Data": ". Starting a second instance won’t change the current connection."
 				}
 			]
 		}

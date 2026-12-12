@@ -38,7 +38,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "A paragraph is a content block: you can move it, set its attributes, or reference it from another note. A document contains multiple blocks and can itself be referenced. Start with paragraphs, headings, and lists; you do not need to memorize the block ID format."
+					"Data": "In SiYuan, each paragraph, heading or list is a block. You can move it, give it attributes or refer to it from another note."
 				}
 			]
 		},
@@ -157,7 +157,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "A document is itself a block. You can use "
+					"Data": "A whole document is a block too. With "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -168,7 +168,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to link to either a whole document or an individual paragraph, without turning that paragraph into a separate document."
+					"Data": ", you can link to the document or just one paragraph without moving it to a separate file."
 				}
 			]
 		},
@@ -415,7 +415,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "A content block is a unit of content that you can edit, reference, and organize independently in SiYuan. Each block has an automatically generated, globally unique ID, such as "
+					"Data": "SiYuan gives each block a unique ID, such as "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -433,7 +433,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "), a hyphen, and seven random lowercase letters or digits."
+					"Data": "), a hyphen and seven random lowercase letters or digits."
 				}
 			]
 		},

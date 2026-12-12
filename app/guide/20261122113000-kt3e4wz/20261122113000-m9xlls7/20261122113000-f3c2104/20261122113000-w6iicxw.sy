@@ -19,7 +19,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Открытые таблицы для запросов включают "
+					"Data": "Через SQL можно искать блоки ("
 				},
 				{
 					"Type": "NodeTextMark",
@@ -28,11 +28,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " (блоки контента)"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
+					"Data": "), строчные элементы ("
 				},
 				{
 					"Type": "NodeTextMark",
@@ -41,11 +37,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " (строчные элементы)"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
+					"Data": "), ссылки на ресурсы ("
 				},
 				{
 					"Type": "NodeTextMark",
@@ -54,11 +46,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " (ссылки на файлы ресурсов)"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
+					"Data": "), атрибуты ("
 				},
 				{
 					"Type": "NodeTextMark",
@@ -67,11 +55,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " (атрибуты блоков)"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
+					"Data": "), ссылки на блоки ("
 				},
 				{
 					"Type": "NodeTextMark",
@@ -80,11 +64,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " (ссылки на блоки)"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " и "
+					"Data": ") и аннотации к файлам ("
 				},
 				{
 					"Type": "NodeTextMark",
@@ -93,11 +73,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " (ссылки на аннотации файлов)"
+					"Data": "). Ниже описаны столбцы таблицы "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "blocks"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Ниже приведена структура таблицы blocks."
+					"Data": "."
 				}
 			]
 		},
@@ -623,15 +608,11 @@
 							"Data": "td",
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "Тип блока контента, см. "
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20261122113000-7olpox5",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "здесь"
+									"TextMarkTextContent": "Типы блоков и их значения"
 								}
 							]
 						}
@@ -657,15 +638,11 @@
 							"Data": "td",
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "Подтип блока контента, см. "
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20261122113000-fqvgt5m",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "здесь"
+									"TextMarkTextContent": "Подтипы блоков и их значения"
 								}
 							]
 						}

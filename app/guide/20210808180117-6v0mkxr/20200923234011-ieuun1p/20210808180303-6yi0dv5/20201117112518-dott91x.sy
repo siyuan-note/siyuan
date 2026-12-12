@@ -175,7 +175,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To query the unfinished task list items, you need to use the "
+					"Data": "The "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -184,7 +184,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " field instead of the "
+					"Data": " field contains the unchecked task marker. The "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -193,7 +193,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " field:"
+					"Data": " field contains only the text."
 				}
 			]
 		},
@@ -248,7 +248,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open the embed block menu and choose "
+					"Data": "To keep a copy of the current results, choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -266,7 +266,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to replace the embed with independent copies of its current results, in display order. Formatting and child blocks, including folded content, are retained. Heading content follows the embed display mode and keeps the source heading levels. Nested references, embeds, and databases retain their own behavior; this operation does not freeze all linked data. Inserted headings follow normal document folding rules, so later blocks may become part of their folded sections."
+					"Data": " in the block menu. SiYuan copies the blocks in order, including formatting, children and folded content. Headings keep their levels. The embed’s display mode determines which sections are copied. Folding a copied heading may also hide the text that follows it. References, embeds and databases in the copy remain linked to their sources."
 				}
 			]
 		},
@@ -280,7 +280,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose "
+					"Data": "For links that follow the source, choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -298,7 +298,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to create one dynamic block reference for each current result, in display order. These references still depend on the source blocks. Both conversions can be undone. Empty results and custom JavaScript output without block results cannot be converted."
+					"Data": ". Each result becomes a dynamic reference. You can undo either conversion. Both require the query to return blocks, so a script that only displays custom content cannot be converted."
 				}
 			]
 		},
@@ -465,7 +465,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "The query content contains both "
+									"Data": "Find paragraphs containing both "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -480,10 +480,6 @@
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "reference"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " paragraph blocks:"
 								}
 							]
 						},
@@ -552,7 +548,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "The query content contains heading blocks of both "
+									"Data": "Show the two most recently updated headings containing both "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -567,10 +563,6 @@
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "embed"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ", and the first 2 items are selected in descending order of update time:"
 								}
 							]
 						},
@@ -768,7 +760,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Sometimes we may need to randomly roam and display content blocks to facilitate review."
+					"Data": "Use this query to revisit three blocks at random."
 				}
 			]
 		},
@@ -1311,7 +1303,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The order of IDs in the returned array determines the final display order."
+					"Data": "SiYuan shows blocks in array order. It skips duplicate and malformed IDs and takes up to 1,024 distinct valid IDs."
 				}
 			]
 		},
@@ -1544,11 +1536,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "No automatic indexing"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": JS-mode embed blocks require a browser runtime environment, so the backend does not auto-index their content. The frontend handles rendering proactively"
+									"Data": "Scripts run in the browser. SiYuan does not automatically index their output"
 								}
 							]
 						}
@@ -1578,11 +1566,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Maximum 4 levels of nesting"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": Embed blocks nested inside embed blocks are recursively rendered up to 4 levels deep; deeper levels are not expanded"
+									"Data": "Nested content expands up to four levels deep"
 								}
 							]
 						}
@@ -1612,11 +1596,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "No self-type nesting"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": Embed blocks will not embed other "
+									"Data": "SiYuan skips embed blocks ("
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1625,7 +1605,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ blocks inside them"
+									"Data": ") returned directly by the query"
 								}
 							]
 						}
@@ -1655,7 +1635,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Rendering and errors: Returning a block ID array renders those blocks automatically; an empty result displays \"Reference expired\". A non-array return preserves the script’s custom DOM and ends loading. An execution error displays the actual error message"
+									"Data": "If the array has no blocks to display, you’ll see a message that no blocks were found. If the script returns something other than an array, SiYuan keeps the content the script created. Script errors appear in the embed block"
 								}
 							]
 						}
@@ -1685,11 +1665,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Security"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": The backend removes "
+									"Data": "When rendering or exporting content, the kernel filters out items such as "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1698,16 +1674,12 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ tags and "
+									"Data": " tags and links that start with "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "javascript:"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ protocols and other dangerous content during rendering/export"
 								}
 							]
 						}

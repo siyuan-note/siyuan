@@ -19,7 +19,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SiYuan provides cloud assets hosting, which is mainly used to copy documents and asset files to platforms such as WeChat MP, Zhihu and Yuque. The editors of these platforms will automatically pull resource files to their platforms when pasting."
+					"Data": "To publish a note with images on WeChat, Zhihu, or Yuque, upload the assets to SiYuan first. When you paste the note, the platform’s editor fetches the files from SiYuan."
 				}
 			]
 		},
@@ -33,7 +33,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Before uploading, confirm that the assets are suitable for distribution. Assets hosting lets target platforms retrieve files; it is not an encrypted backup. Deleting a cloud file does not immediately recall distributed copies or CDN caches."
+					"Data": "Upload only files you can share. Asset hosting does not provide encrypted backups. Deleting a hosted file leaves copies already saved by other platforms intact."
 				}
 			]
 		},
@@ -112,7 +112,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Please do not upload illegal or sensitive files. The uploaded files will be reviewed through services provided by third parties (pornography, violent terrorism, sensitive people, etc.). If a user is found to upload illegal files, the user account will be permanently banned, and the corresponding legal responsibility will be assumed"
+									"Data": "Do not upload illegal, prohibited, or sensitive files. A third-party service reviews uploads. Violations result in a permanent account ban and may carry legal consequences"
 								}
 							]
 						}
@@ -170,7 +170,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "In the upper right corner of the document, select "
+									"Data": "Open the "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -179,16 +179,12 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ in the More menu and select "
+									"Data": " menu at the top right of the document and choose "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "Upload asset files to cloud"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
 								}
 							]
 						}
@@ -218,21 +214,12 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Select "
+									"Data": "In the same menu, choose "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Export Preview"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " in "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Toogle Mode"
+									"TextMarkTextContent": "Switch to Export Preview mode"
 								}
 							]
 						}
@@ -262,7 +249,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Click "
+									"Data": "Choose "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -280,40 +267,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " or "
+									"Data": ", or "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "Copy to Yuque"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20210721160254-uf874va",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NC4=",
-						"Num": 4
-					},
-					"Properties": {
-						"id": "20210721160254-uf874va"
-					},
-					"Children": [
-						{
-							"ID": "20210721160254-w1cr40w",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210721160254-w1cr40w"
-							},
-							"Children": [
+								},
 								{
 									"Type": "NodeText",
-									"Data": "Paste into the target platform editor"
+									"Data": ", then paste into that platform’s editor"
 								}
 							]
 						}
@@ -331,23 +294,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If you need to delete the files in the "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "cloud"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "assets"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " hosting, please go to "
+					"Data": "Delete hosted files under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -357,23 +304,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to operate. After deletion, the "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "cloud"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "storage"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " space occupied by the file will be released immediately, but the CDN cache cleaning may not take effect in time, which will cause the file URL to remain accessible until the CDN cache expires automatically after 30 days."
+					"Data": ". This frees storage immediately, but the link may still work until the CDN cache expires after 30 days."
 				}
 			]
 		}

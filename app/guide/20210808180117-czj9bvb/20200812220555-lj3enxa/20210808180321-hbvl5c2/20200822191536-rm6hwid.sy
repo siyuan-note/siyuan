@@ -126,13 +126,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "移动文档"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：从文档面板拖拽文档时按住 "
+									"Data": "按住 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -141,7 +136,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "，将其放到文档页签临时显示的“同级文档”或“子文档”区域"
+									"Data": "，把文档从文档面板拖到目标页签上，再放到「同级文档」或「子文档」区域"
 								}
 							]
 						}
@@ -379,13 +374,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "移动到新窗口"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：右键页签选择「移动到新窗口」，或将页签拖拽到当前窗口之外释放"
+									"Data": "把页签拖出当前窗口，或在页签的右键菜单中选择「移动到新窗口」"
 								}
 							]
 						}
@@ -412,13 +402,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "窗口间拖拽"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：页签可以在不同窗口之间拖拽转移"
+									"Data": "要移到已有的窗口，直接把页签拖过去"
 								}
 							]
 						}

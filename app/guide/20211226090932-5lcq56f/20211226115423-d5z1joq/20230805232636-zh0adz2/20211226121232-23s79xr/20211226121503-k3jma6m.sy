@@ -19,111 +19,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "雲端存儲空間大小為 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "8G"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，分為以下部分："
-				}
-			]
-		},
-		{
-			"ID": "20211226121514-hmpy0lc",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20211226121514-hmpy0lc",
-				"updated": "20220708103705"
-			},
-			"Children": [
-				{
-					"ID": "20211226121514-pn19r60",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20211226121514-pn19r60",
-						"updated": "20211228141328"
-					},
-					"Children": [
-						{
-							"ID": "20211226121514-t2bmmoj",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226121514-t2bmmoj",
-								"updated": "20211228141328"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "同步資料：提供給同步功能使用，資料是加密的"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220708103641-gmrskka",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220708103641-gmrskka",
-						"updated": "20220708103705"
-					},
-					"Children": [
-						{
-							"ID": "20220708103641-7wgcstg",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220708103641-7wgcstg",
-								"updated": "20220708103705"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "備份資料：提供給備份功能使用，資料是加密的"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20211226121514-tq33ai6",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20211226121514-tq33ai6",
-						"updated": "20211228104804"
-					},
-					"Children": [
-						{
-							"ID": "20211226121514-0a8n57l",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226121514-0a8n57l",
-								"updated": "20211228104804"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "資料文件：提供給複製到公眾號、知乎和語雀等使用，HTTPS CDN"
-								}
-							]
-						}
-					]
+					"Data": "同步資料、雲端備份和圖床上的資源檔案共用 8 GB 初始雲端空間。"
 				}
 			]
 		},
@@ -137,7 +33,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用量可以在 "
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -155,7 +51,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中查看。"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "同步"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中可以檢視各項用量。"
 				}
 			]
 		},
@@ -185,102 +90,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "同步資料和備份資料在本機加密後傳到雲端，雲端不儲存這兩類資料的明文。此說明不適用於向外分發的資料文件圖庫；不要將圖庫當作加密備份。"
-				}
-			]
-		},
-		{
-			"ID": "20220703223050-mrhujtt",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20220703223050-mrhujtt",
-				"updated": "20220703223050"
-			},
-			"Children": [
-				{
-					"ID": "20220703223050-bc8yax3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220703223050-bc8yax3",
-						"updated": "20220703223050"
-					},
-					"Children": [
-						{
-							"ID": "20220703223050-hb3id1r",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220703223050-hb3id1r",
-								"updated": "20220703223050"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "密鑰僅存儲在本地，不會上傳到雲端"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220703223050-r6ah4qz",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220703223050-r6ah4qz",
-						"updated": "20220703223050"
-					},
-					"Children": [
-						{
-							"ID": "20220703223050-z2k2sr1",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220703223050-z2k2sr1",
-								"updated": "20220703223050"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "加密和解密過程完全在本地設備上進行"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220703223050-cwpobbf",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220703223050-cwpobbf",
-						"updated": "20220703223050"
-					},
-					"Children": [
-						{
-							"ID": "20220703223050-3ot9kpq",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220703223050-3ot9kpq",
-								"updated": "20220703223050"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "加密算法為業界公認安全的 AES GCM"
-								}
-							]
-						}
-					]
+					"Data": "同步和備份時，思源在你的裝置上用 AES-GCM 加密資料，解密也在本機完成。資料倉庫金鑰只儲存在本機，不會上傳到雲端。圖床用於分發資源檔案，不提供這種加密保護。"
 				}
 			]
 		},
@@ -310,7 +120,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "開發者是否能夠解密我的雲端數據？"
+					"Data": "開發者能解密我同步或備份的資料嗎？"
 				}
 			]
 		},
@@ -324,7 +134,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "無法解密。如果遺失密鑰，任何人（包括開發者）都無法幫你從雲端恢復數據。"
+					"Data": "不能。如果遺失了資料倉庫金鑰，開發者也無法幫你恢復雲端資料。"
 				}
 			]
 		}

@@ -12,21 +12,6 @@
 	},
 	"Children": [
 		{
-			"ID": "20240530101000-yel0kb9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-thjpv6c",
-				"id": "20240530101000-yel0kb9",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "メンバーシップサービスは以下の 2 つに分かれています:"
-				}
-			]
-		},
-		{
 			"ID": "20240530101000-3uq7zk3",
 			"Type": "NodeList",
 			"ListData": {},
@@ -59,15 +44,15 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "年間サブスクリプションの"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20240530101000-vhq5afs",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "クラウドサービス"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "を年単位で契約すると、契約期間中は有料機能も利用できます"
 								}
 							]
 						}
@@ -96,34 +81,19 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "買い切り型の"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20240530101000-qf0xtkd",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "有料機能"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "の買い切りにはクラウドサービスは含まれません"
 								}
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-nn3qstj",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-pljib69",
-				"id": "20240530101000-nn3qstj",
-				"updated": "20261024161440"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "必要なサービスを選んでください。年額クラウドサービスには、契約期間中の有料機能の利用が含まれます。有料機能の買い切りにはクラウドサービスは含まれません。"
 				}
 			]
 		},

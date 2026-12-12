@@ -63,7 +63,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "忽略全域搜尋和忽略引用搜尋需要分開配置："
+					"Data": "根據要隱藏的搜尋結果，開啟或新增對應的文字檔案。"
 				}
 			]
 		},
@@ -98,16 +98,12 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "忽略全域搜尋：在檔案系統上手動建立或編輯 "
+									"Data": "全域搜尋用 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "工作空間/data/.siyuan/searchignore"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 文字文件"
 								}
 							]
 						}
@@ -135,16 +131,12 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "忽略引用搜尋：在檔案系統上手動建立或編輯 "
+									"Data": "插入引用時的搜尋用 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "工作空間/data/.siyuan/refsearchignore"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 文字文件"
 								}
 							]
 						}

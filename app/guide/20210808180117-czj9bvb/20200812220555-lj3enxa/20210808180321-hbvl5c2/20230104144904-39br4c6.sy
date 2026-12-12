@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "将单篇文档以 Markdown 格式分享到社区作为帖子发布。"
+					"Data": "可以把自己的一篇文档作为 Markdown 帖子发布到社区。内置用户指南中的文档不能直接分享。"
 				}
 			]
 		},
@@ -121,7 +121,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "分享上传到云端图床的资源文件无法删除"
+									"Data": "上传到云端图床的资源文件无法删除。分享前请检查文档和附件中有没有私人信息"
 								}
 							]
 						}
@@ -139,7 +139,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "文档中的资源文件会被自动上传到云端图床："
+					"Data": "分享时，思源会自动上传文档里的资源文件，跳过超过大小限制的文件。"
 				}
 			]
 		},
@@ -174,7 +174,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "免费用户单个文件小于 3MB"
+									"Data": "免费用户每个文件最大 3 MiB"
 								}
 							]
 						}
@@ -202,7 +202,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "订阅用户单个文件小于 10MB"
+									"Data": "订阅用户每个文件最大 10 MiB"
 								}
 							]
 						}
@@ -256,7 +256,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "需要注册并登录思源账号"
+									"Data": "登录思源账号"
 								}
 							]
 						}
@@ -284,7 +284,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "点击编辑器 "
+									"Data": "在编辑器中选择 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -293,16 +293,12 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 菜单 "
+									"Data": " - "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "分享到社区"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
 								}
 							]
 						}
@@ -320,7 +316,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "发布后打开社区帖子，核对标题、标签、正文和图片，确认分享结果符合预期。"
+					"Data": "发布后，打开帖子核对标题、标签、正文和图片。"
 				}
 			]
 		},
@@ -454,25 +450,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "分享完毕后对文档写入属性 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "custom-liandi-articleid"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​（原为 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "custom-liandi-articleId"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ ）用于关联社区帖子 ID"
+									"Data": "思源会在文档中记录帖子 ID。再次分享这篇文档时，如果原帖仍在，思源会更新原帖"
 								}
 							]
 						}

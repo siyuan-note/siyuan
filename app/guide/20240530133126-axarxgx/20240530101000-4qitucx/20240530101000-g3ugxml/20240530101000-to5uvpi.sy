@@ -181,7 +181,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "貼り付けた参照を押し、PDF が元の文に戻って該当箇所が強調表示されることを確認します"
+									"Data": "ノートの参照をクリックすると、PDF のハイライトした文に戻れます"
 								}
 							]
 						}
@@ -214,7 +214,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "PDFファイルをエディタからアップロードして挿入すると、PDFはassetsフォルダに配置され、ドキュメント内に "
+					"Data": "エディターで PDF をアップロードすると、assets フォルダに保存され、文書に "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -223,7 +223,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 形式のリンクが生成されます。リンクをクリックすると思源でプレビューできます。"
+					"Data": " のようなリンクが挿入されます。リンクをクリックすると PDF をプレビューできます。"
 				}
 			]
 		},
@@ -252,7 +252,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "新しいタブでPDFプレビューを開く際、リンクに "
+					"Data": "新しいタブで特定のページを開くには、リンクに "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -261,7 +261,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ パラメータを追加することでページを指定できます。例えば7ページ目にジャンプするには、リンクを "
+					"Data": " パラメーターを追加します。たとえば "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -270,7 +270,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ に編集します。"
+					"Data": " は 7 ページ目を開きます。"
 				}
 			]
 		},
@@ -348,13 +348,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "テキスト選択ハイライト"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：PDF内でテキストを選択し、ポップアップのカラーツールバーから色をクリックすると、半透明のハイライトが追加されます。同時に注釈参照テキストが自動的にクリップボードにコピーされ、ドキュメントに直接貼り付けて参照リンクとして利用できます"
+									"Data": "テキストを選択し、ハイライトの色を選びます。注釈への参照が自動的にコピーされます"
 								}
 							]
 						}
@@ -381,13 +376,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "矩形領域注釈"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：PDFツールバーの領域注釈ボタンをクリックし、PDFページ上でドラッグして矩形を描画します。二つのスタイル（背景色付きの塗りつぶし矩形と境界線のみの矩形）をサポートし、注釈メニューのスタイル切替ボタンで切り替えられます"
+									"Data": "範囲を指定するには、PDF ツールバーで領域注釈を選び、ドラッグして囲みます"
 								}
 							]
 						}
@@ -443,7 +433,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "PDFページ上の既存の注釈をクリックすると操作メニューが表示されます："
+					"Data": "PDF の注釈をクリックすると、次の操作ができます。"
 				}
 			]
 		},
@@ -477,13 +467,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "色の変更"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：新しい色をクリックして注釈の色を変更"
+									"Data": "注釈の色を変更する"
 								}
 							]
 						}
@@ -510,13 +495,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "スタイル切替"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：スタイル切替ボタンで塗りつぶし矩形と境界線矩形を切り替え（領域注釈のみ）"
+									"Data": "領域注釈を塗りつぶしと枠線のみの表示で切り替える"
 								}
 							]
 						}
@@ -543,13 +523,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "注釈の削除"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：削除ボタンで注釈を削除"
+									"Data": "注釈を削除する"
 								}
 							]
 						}
@@ -576,13 +551,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "再コピー"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：コピーボタンで注釈参照テキストを再度クリップボードにコピー"
+									"Data": "注釈への参照をもう一度コピーする"
 								}
 							]
 						}
@@ -609,13 +579,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "ブロック関連付け"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：関連付けボタンをクリックし、既存のブロックIDを入力して注釈とドキュメントブロックを手動で関連付け"
+									"Data": "既存のブロックの ID を入力して注釈と関連付ける"
 								}
 							]
 						}
@@ -648,7 +613,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "注釈はドキュメントとの双方向連携をサポートします："
+					"Data": "ノートに注釈への参照を挿入すると、ノートと PDF を行き来できます。"
 				}
 			]
 		},
@@ -682,13 +647,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "ドキュメントにコピー"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：注釈作成後、参照テキストは "
+									"Data": "コピーした参照（例："
 								},
 								{
 									"Type": "NodeTextMark",
@@ -697,7 +657,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 形式となり、ドキュメントに直接貼り付けて参照リンクとして利用できます。領域注釈をコピーすると、注釈領域のスクリーンショット画像も一緒にコピーされます"
+									"Data": "）をノートに貼り付けます。領域注釈では選択範囲のスクリーンショットも付きます"
 								}
 							]
 						}
@@ -724,13 +684,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "ドキュメントからジャンプ"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：ドキュメント内の注釈参照リンクをクリックすると、自動的にPDFが開き注釈のあるページにジャンプし、注釈矩形が位置特定のために点滅ハイライトされます"
+									"Data": "ノートの参照をクリックすると、PDF の該当ページが開き、注釈が点滅します"
 								}
 							]
 						}
@@ -757,13 +712,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "バックリンクプレビュー"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：PDFページ上で注釈にホバーまたはクリックすると、その注釈を参照しているドキュメントブロックのリストを表示できます"
+									"Data": "注釈にポインターを合わせるかクリックすると、その注釈を参照しているブロックが表示されます"
 								}
 							]
 						}
@@ -810,7 +760,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "同じ PDF を複数のビューアーで開いている場合、異なる注釈への変更は保存時に統合されます。同じ注釈が別のビューアーですでに変更または削除されていると、古い状態に基づく保存は拒否され、PDF を開き直すよう表示されます。必要な未保存の変更を確認してコピーしてから、PDF を開き直して最新の注釈を読み込み、編集を続けてください。"
+					"Data": "残したい未保存の内容をコピーしてから、PDF を開き直して編集を続けます。同じ PDF を複数のビューアーで開いている場合、別々の注釈への変更は保存時に統合されます。同じ注釈が別のビューアーで変更または削除されていると、上書きを防ぐために保存が中止されます。"
 				}
 			]
 		},

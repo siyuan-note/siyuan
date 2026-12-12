@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "想求一列数字的合计，可以点击数据库表格底部的计算栏，再选择求和。每列可用的计算方式取决于字段类型，行号列没有计算栏。"
+					"Data": "要计算一列数字的合计，在数据库表格底部点这一列的计算栏，选择「求和」。行号列没有计算栏。"
 				}
 			]
 		},
@@ -63,7 +63,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "根据字段类型自动显示对应的计算方式："
+					"Data": "字段类型决定了可以选哪些计算方式。"
 				}
 			]
 		},
@@ -265,7 +265,7 @@
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "汇总字段的行级结果若为数字（例如行级用了计数），数值统计类计算方式也会自动可用。"
+							"Data": "如果汇总字段的结果是数字，例如每个项目的任务数，还能在列底部求和，算出所有项目的任务总数。"
 						}
 					]
 				}
@@ -296,7 +296,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "当预置的计算方式无法满足需求时，可选择「模板」，通过编写公式对整列数据进行自定义统计。"
+					"Data": "要统计一列中有多少个数大于 100，可以在计算栏中选择「模板」，输入自己的公式。"
 				}
 			]
 		},
@@ -310,7 +310,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "点击计算栏选择「模板」，在弹出的对话框中输入公式。结果能解析为数字时按列的数字格式显示，否则原样显示为文本。"
+					"Data": "如果结果是数字，思源会按这一列的数字格式显示。其他结果按文本显示。"
 				}
 			]
 		},
@@ -712,17 +712,13 @@
 					},
 					"Children": [
 						{
-							"Type": "NodeText",
-							"Data": "​"
-						},
-						{
 							"Type": "NodeTextMark",
 							"TextMarkType": "code",
 							"TextMarkTextContent": ".values"
 						},
 						{
 							"Type": "NodeText",
-							"Data": "​ 的元素个数取决于列类型：空单元格会被跳过，数字、文本等单值列每个非空单元格算一个值；多选、资源等多值列每个选项单独算一个值（与原生「计算值数量」口径一致）。"
+							"Data": " 跳过空单元格。数字、文本等单值列中，每个非空单元格算一个值。多选、资源等多值列中，每个选项或文件单独计数。例如，一个单元格选了三个标签，就算三个值。"
 						}
 					]
 				},
@@ -741,7 +737,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": " 中的数值来自字段的数字转换；无法转成数字的非空文本等值可能以 0 参与计算。因此，数值比较示例应当用于数字列。需要比较原文或判断选项时，使用 "
+							"Data": " 会把内容转换为数字。无法转换的非空文字可能按 0 计算，请在数字列中使用下面比较大小的公式。比较原文或判断选项时，请用 "
 						},
 						{
 							"Type": "NodeTextMark",
@@ -759,7 +755,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": "。占比结果为 0 到 1，可配合百分比格式显示。"
+							"Data": "。占比结果在 0 到 1 之间，可按百分比显示。"
 						}
 					]
 				}
@@ -790,35 +786,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "模板计算采用与「模板片段」一致的 Go 模板语法，分隔符为 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".action{"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​，函数遵循 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "a",
-					"TextMarkAHref": "http://masterminds.github.io/sprig/",
-					"TextMarkTextContent": "sprig"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 规范，详见 "
+					"Data": "计算公式沿用《"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -829,7 +797,35 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 章节。"
+					"Data": "》的 Go 模板语法，写在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".action{"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 之间，可使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "http://masterminds.github.io/sprig/",
+					"TextMarkTextContent": "Sprig"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 函数。"
 				}
 			]
 		},
@@ -858,7 +854,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "以下均为预置计算方式无法直接实现的场景："
+					"Data": "把对应的公式填入计算栏的模板中即可。"
 				}
 			]
 		},

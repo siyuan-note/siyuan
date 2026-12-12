@@ -21,7 +21,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "For your first note or a topic-based route to an operation, start here: "
+					"Data": "Open "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -29,6 +29,10 @@
 					"TextMarkBlockRefID": "20200923234011-ieuun1p",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "Please Start Here"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to write your first note or browse the guide by topic."
 				}
 			]
 		}

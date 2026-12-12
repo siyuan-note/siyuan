@@ -184,16 +184,12 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "В Windows и macOS после запуска автоматически запрашивается регистрация протокола "
+									"Data": "В Windows и macOS при запуске SiYuan запрашивает у системы регистрацию протокола "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "siyuan://"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " в системе"
 								}
 							]
 						}
@@ -299,9 +295,31 @@
 															},
 															"Children": [
 																{
+																	"Type": "NodeText",
+																	"Data": "В раздел "
+																},
+																{
+																	"Type": "NodeTextMark",
+																	"TextMarkType": "code",
+																	"TextMarkTextContent": "[Desktop Entry]"
+																},
+																{
+																	"Type": "NodeText",
+																	"Data": " добавьте "
+																},
+																{
 																	"Type": "NodeTextMark",
 																	"TextMarkType": "code",
 																	"TextMarkTextContent": "MimeType=x-scheme-handler/siyuan;"
+																},
+																{
+																	"Type": "NodeText",
+																	"Data": ". Если строка MimeType уже есть, допишите в её конце "
+																},
+																{
+																	"Type": "NodeTextMark",
+																	"TextMarkType": "code",
+																	"TextMarkTextContent": "x-scheme-handler/siyuan;"
 																}
 															]
 														}

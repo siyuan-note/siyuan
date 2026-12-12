@@ -222,10 +222,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用 ",
-					"Properties": {
-						"id": ""
-					}
+					"Data": "指定 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -237,10 +234,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 指定後 Kernel 將以唯讀模式運行，所有寫入作業將被禁止。",
-					"Properties": {
-						"id": ""
-					}
+					"Data": " 後，核心以唯讀模式執行。"
 				}
 			]
 		},
@@ -370,10 +364,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用 ",
-					"Properties": {
-						"id": ""
-					}
+					"Data": "指定 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -385,10 +376,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 後將使用 https 和 wss 協議進行伺服。",
-					"Properties": {
-						"id": ""
-					}
+					"Data": " 後，核心透過 HTTPS 和 WSS 提供服務。"
 				}
 			]
 		},
@@ -673,17 +661,13 @@
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "使用 "
-				},
-				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
 					"TextMarkTextContent": "--mode=dev"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 後將使用開發模式運行，使用 "
+					"Data": " 啟用開發模式，"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -692,7 +676,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 將使用生產模式運行，預設 "
+					"Data": " 啟用生產模式。預設值為 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -715,7 +699,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "開發模式和生產模式的主要區別開發模式會使用 "
+					"Data": "內建外觀資源的位置取決於執行模式。開發模式使用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -724,7 +708,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 作為外觀文件夾，而生產模式使用的是 "
+					"Data": "，生產模式使用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -733,7 +717,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。這裡的外觀資料夾儲存內建資源；第三方主題和圖示套件統一使用工作空間/data/themes/ 和工作空間/data/icons/，不隨執行模式改變。"
+					"Data": "。兩種模式下，第三方主題和圖示套件都儲存在工作空間的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data/themes/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data/icons/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中。"
 				}
 			]
 		},

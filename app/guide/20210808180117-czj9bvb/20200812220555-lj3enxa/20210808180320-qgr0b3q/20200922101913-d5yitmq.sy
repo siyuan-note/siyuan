@@ -122,7 +122,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中在线浏览社区开发者贡献的图标"
+									"Data": " 中浏览社区分享的图标包"
 								}
 							]
 						}
@@ -150,7 +150,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "选择所需图标在线安装或者更新"
+									"Data": "选择要安装或更新的图标包"
 								}
 							]
 						}
@@ -258,7 +258,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "获取图标并解压"
+									"Data": "解压下载的图标包"
 								}
 							]
 						}
@@ -350,7 +350,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "将图标拷贝到该文件夹中"
+									"Data": "把解压后的图标包文件夹复制到这里"
 								}
 							]
 						}
@@ -494,7 +494,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "为你的图标取一个好听的名字，如 "
+									"Data": "给图标包命名，例如 "
 								},
 								{
 									"Type": "NodeTextMark",

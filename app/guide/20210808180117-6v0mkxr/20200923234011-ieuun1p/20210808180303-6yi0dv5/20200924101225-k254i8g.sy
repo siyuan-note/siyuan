@@ -24,7 +24,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "Content Block type cheatsheet"
+					"Data": "Identify a block by its icon"
 				}
 			]
 		},
@@ -1501,7 +1501,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Below we introduce the details of these content block types. "
+					"Data": "The examples below show how to use each type of block. "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1557,7 +1557,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ directly after a paragraph to form a new paragraph."
+					"Data": " at the end of a paragraph to start another."
 				}
 			]
 		},
@@ -1586,7 +1586,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The above is the heading block, which supports level one to six."
+					"Data": "Headings have six levels. The heading above is an example."
 				}
 			]
 		},
@@ -1623,7 +1623,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "It is not recommended to use first-level headings in the text. It is recommended to use second-level heading as top-level headings. In this way, "
+					"Data": "When "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1650,7 +1650,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", the overall heading hierarchy will comply with normal logic when exported."
+					"Data": " is on, the document title becomes a level 1 heading on export. Start the body with level 2 headings so the sections sit under the title."
 				}
 			]
 		},
@@ -1841,7 +1841,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If you need to use "
+					"Data": "To show a vertical bar "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1850,7 +1850,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ in a table block, please use "
+					"Data": " in a Markdown table, escape it with a backslash "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1859,7 +1859,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ to escape it, that is, you need to enter "
+					"Data": " and type "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1868,7 +1868,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​."
+					"Data": "."
 				}
 			]
 		},
@@ -1958,7 +1958,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Table cells support paragraphs, headings, lists, blockquotes, code, and math without manual conversion. Existing Markdown-looking text stays literal, and existing bold text, links, and other inline formatting are preserved. Standalone divider markers such as --- stay as text. Use the slash or plus menu to insert images, create a document and reference it, or apply inline styles."
+					"Data": "You can write paragraphs, headings, lists, quotes, code and formulas in a cell. Use the slash or plus menu to insert images, create and link to a document, or format text. Existing formatting stays intact. Existing Markdown markers and a standalone "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "---"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " appear as plain text."
 				}
 			]
 		},
@@ -2065,7 +2074,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use the handle above a column or beside a row to select the whole column or row. Enable Multi-select in the top toolbar to change nonadjacent selections. Use More to merge cells, set style or alignment, or operate on rows and columns; Close ends selection."
+					"Data": "Use the handles above columns or to the left of rows to select them. Turn on multi-select in the top toolbar to select nonadjacent rows or columns. Open More to merge cells or change their style and alignment."
 				}
 			]
 		},
@@ -2122,7 +2131,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Internal paragraphs and list items have no independent block IDs. References to existing blocks, images, and existing inline formatting are supported. Nested tables, databases, super blocks, tabs, callouts, query embeds, thematic breaks, executable diagrams, audio, video, widgets, HTML, and custom blocks are not supported."
+					"Data": "Paragraphs and list items in cells have no block IDs of their own, but they can reference other blocks. You can paste images and formatted text."
 				}
 			]
 		},
@@ -2136,7 +2145,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If pasted content contains an unsupported block, the entire paste is rejected with a message listing the unsupported types; existing content stays unchanged. Standard Markdown exports readable inline content, while HTML, PDF, and Word preserve rich text layout."
+					"Data": "If the content includes an unsupported block, such as another table, a database, audio or video, SiYuan names the type and cancels the entire paste. Export to HTML, PDF or Word to keep the layout. Standard Markdown keeps only inline content."
 				}
 			]
 		},
@@ -2258,7 +2267,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "When using HTML blocks, the code in them will be security filtered by default. If filtering is not required, please enable "
+									"Data": "SiYuan filters scripts in HTML blocks by default. To avoid cross-site scripting (XSS), turn on "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2285,7 +2294,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ", but please confirm that the code is safe before opening it to avoid cross-site scripting attacks (XSS)"
+									"Data": " only if you have verified that the code is safe"
 								}
 							]
 						}
@@ -2891,7 +2900,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The basic usage of outline notes can be realized through the list item block. The list item block is a type "
+					"Data": "Each list item is a "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2902,7 +2911,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": ". Nest items under it to build an outline."
 				}
 			]
 		},
@@ -3191,7 +3200,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Click the second tab to view this content."
+									"Data": "This is the second tab."
 								}
 							]
 						}
@@ -3225,12 +3234,12 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Each tab item has a title and body and supports nested content and block references. The title's slash menu and mobile plus menu support inline elements, including images, attachments, and creating a document with a reference. The title input stays visible while the menu is open. To toggle task mode for the group, open the block icon menu and select "
+					"Data": "Each tab has a title and a body. Use the slash menu in the title, or the plus menu on mobile, to add an image, attach a file or create and link a document. To switch task mode for the whole group, choose "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Tabbed container"
+					"TextMarkTextContent": "Tabbed block"
 				},
 				{
 					"Type": "NodeText",
@@ -3243,7 +3252,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": " from the block icon menu."
 				}
 			]
 		},
@@ -3272,7 +3281,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The super block is a type "
+					"Data": "A super block is a "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3283,7 +3292,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". It can be used to combine continuous content blocks in a document, and also to support horizontal typesetting."
+					"Data": " that groups adjacent blocks. For example, you can place an image and its description side by side."
 				}
 			]
 		},
@@ -3327,7 +3336,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " and select "
+									"Data": " and choose "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -3345,7 +3354,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " to create two empty paragraphs arranged side by side or vertically, with the cursor in the first paragraph. Search for “columns” to find these options. On mobile, they are also available in the keyboard toolbar's insert panel"
+									"Data": " to start with two empty paragraphs side by side or one above the other. On mobile you can also use the insert panel on the keyboard toolbar"
 								}
 							]
 						}
@@ -3373,7 +3382,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "In the super block's block icon menu, select "
+									"Data": "To add a column on the far left or right, choose "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -3409,7 +3418,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " to add an empty paragraph at either end of a horizontal layout. For a vertical layout, the corresponding actions add a block. The new block does not copy the type or content of existing children"
+									"Data": " from the block icon menu. In a vertical layout, the corresponding commands add a blank block at the top or bottom"
 								}
 							]
 						}
@@ -3437,7 +3446,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "In the menu of a direct child of a vertical super block, select "
+									"Data": "To split just one row of a vertical super block into two columns, open that row’s block icon menu and choose "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -3455,7 +3464,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " to group that block and a new empty paragraph into a nested horizontal super block. Other blocks keep their layout. These actions do not change the scope of existing left/right column insertion shortcuts"
+									"Data": ". A blank paragraph appears beside it. Other rows keep their layout"
 								}
 							]
 						}
@@ -3512,7 +3521,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Document titles support inline styles, images, links, tags, block references, formulas, memos, and file annotation references. Edit the title above the document or in the mobile top bar, or use Rename in the document tree. F2 also works with a document selected, and renaming remains available when body editing is locked. Changes in the rename dialog are saved only after confirmation; closing it cancels the draft. While editing a long title in the mobile top bar, swipe left or right to reach the rest of the title."
+					"Data": "You can format the title and include images, links, tags, block references, inline math, memos and file annotation references. Edit it above the document or in the mobile top bar. On desktop you can also select a document in the tree and press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "F2"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". You can rename a document even when editing is locked."
 				}
 			]
 		},
@@ -3526,7 +3544,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the title above a document, Enter moves into the body; in the rename dialog, it confirms the change. Shift+Enter does not insert a title line break. Inline formatting shortcuts work, but block conversion shortcuts do not apply."
+					"Data": "Press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the title to move to the body, or in the rename dialog to save the new title. You can use text formatting shortcuts in titles. Line breaks and block conversion shortcuts are unavailable."
 				}
 			]
 		},
@@ -3582,7 +3609,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": " "
+					"Data": "For more on copying titles and where they appear, see "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3985,7 +4012,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To keep the first column visible while scrolling horizontally, open the block menu and choose "
+					"Data": "Choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -4003,7 +4030,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". You can also enable "
+					"Data": " from the block icon menu to keep the first column in view as you scroll. Turn on "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -4012,7 +4039,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to keep the header visible while scrolling vertically. Cells merged across the first and later columns scroll as a whole. When the viewport is too narrow, the column temporarily scrolls with the table. Use "
+					"Data": " to keep the header visible too. The first column scrolls with the table in narrow windows, as do cells merged across its boundary. Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -4021,7 +4048,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " or "
+					"Data": " and "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -4030,7 +4057,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to toggle the corresponding background and bold text."
+					"Data": " to toggle the background and bold text."
 				}
 			]
 		},
@@ -4044,7 +4071,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose "
+					"Data": "To limit the space a table takes up, choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -4053,7 +4080,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " from the block menu to set the visible table height in pixels or as a percentage of the window. The setting is saved with the table and survives changes to header-row pinning. Choose "
+					"Data": " from the block icon menu and enter pixels or a percentage of the window height. With "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -4062,7 +4089,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to restore the default layout: ordinary tables expand with content, while pinned-header tables use the default scroll height. Undo and redo are supported."
+					"Data": ", the table expands to fit its contents unless the header row is pinned, in which case the default scrolling height applies."
 				}
 			]
 		},
@@ -4076,7 +4103,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Drag a row's lower edge to set its minimum height; additional content can make it taller. On mobile, tap a horizontal cell boundary before dragging the handle. Select the row and use "
+					"Data": "Drag a row’s bottom edge to set its minimum height. On mobile, tap the edge first, then drag the handle. Rows expand as needed. To remove the minimum height, select the row and choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -4085,7 +4112,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to restore automatic height. Height is saved with the document but is not guaranteed in standard Markdown export. Resizing rows or columns clears the cell selection."
+					"Data": ". Standard Markdown exports may lose row heights."
 				}
 			]
 		},
@@ -4114,7 +4141,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Document titles allow ASCII / by default, without a setting to enable it. For example, A/B can be one document title and is different from a document B inside A. Existing titles and document links stay unchanged; ／ and %2F remain literal text. Duplicating a document preserves rich title formatting and adds the copy suffix to its title. Empty titles remain empty without a suffix, regardless of the interface language. When duplicating a document with its children, only the copied root receives the suffix."
+					"Data": "A slash in a title does not create a subdocument. A document named "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "A/B"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " is distinct from a document B under A. Duplicating a document keeps the title formatting and adds a suffix. Empty titles and the titles of any subdocuments copied along with it stay unchanged."
 				}
 			]
 		},
@@ -4142,7 +4178,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "A displayed path is for reading. Use document links or block references to navigate to the intended document. Plugins that locate documents by splitting title paths need to support structured addressing."
+					"Data": "Use a document link or a block reference to point to a specific document. In a displayed path, a slash can be part of a title or a separator between levels."
 				}
 			]
 		},
@@ -4170,7 +4206,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Pasting SiYuan blocks into a title preserves inline content and formatting, removes block attributes such as heading levels, and separates blocks with spaces. Web pastes keep links and basic inline formatting, following paragraph paste rules for appearance. Line breaks become spaces, and pasting can be undone. Titles contain only inline elements; task-list markers remain ordinary text. Database rich-text primary fields still support soft line breaks, including fields bound to documents. Editing a primary field does not edit the document title."
+					"Data": "When you paste blocks into a title, SiYuan separates them with spaces. Links and text formatting carry over, heading levels are dropped and task markers become plain text. Line breaks from web pages become spaces too. A database’s primary field still allows line breaks when linked to a document. Editing that field is separate from editing the document title."
 				}
 			]
 		}

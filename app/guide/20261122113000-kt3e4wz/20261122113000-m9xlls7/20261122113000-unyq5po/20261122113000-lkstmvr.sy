@@ -63,7 +63,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Строка состояния расположена внизу редактора и по умолчанию отображает количество "
+					"Data": "В строке состояния внизу редактора отображается количество "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -72,7 +72,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " и "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -81,117 +81,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " в текущем документе. Если в документе есть другие элементы, также отображается количество ссылок, изображений, ссылок на блоки и блоков."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-4x82ckk",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-4x82ckk",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-j3snkg5",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-j3snkg5",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-xkxxtif",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-xkxxtif",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Выделенный текст"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": при выделении фрагмента текста в редакторе строка состояния автоматически переключается на отображение статистики для выделенного фрагмента"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-i3vs91c",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-i3vs91c",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-4j1ndjy",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-4j1ndjy",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Множественный выбор блоков"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": при выборе нескольких блоков строка состояния показывает их сводную статистику"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-pu315y9",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-pu315y9",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-vfyhyoh",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-vfyhyoh",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Возврат к общей статистике"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": после снятия выделения строка состояния снова отображает общую статистику документа"
-								}
-							]
-						}
-					]
+					"Data": ", ссылок, изображений, ссылок на блоки и блоков. Если выделить текст или несколько блоков, статистика будет показана только для выделенного фрагмента."
 				}
 			]
 		},

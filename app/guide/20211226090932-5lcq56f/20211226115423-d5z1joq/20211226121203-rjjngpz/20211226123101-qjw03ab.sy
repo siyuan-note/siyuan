@@ -142,7 +142,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "小工具檔案安裝在 工作空間/data/widgets/ 中，由思源內核提供，並透過 iframe 顯示。"
+					"Data": "小工具安裝在工作空間的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data/widgets/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 目錄下。思源核心提供小工具檔案，編輯器透過 iframe 顯示小工具。"
 				}
 			]
 		},
@@ -156,7 +165,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "小工具會隨所在文件顯示，適合在筆記裡放一個互動工具。若要替思源新增選單指令或側欄面板，請參閱"
+					"Data": "若要為思源新增選單指令或側欄面板，請參閱《"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -167,7 +176,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": "》。"
 				}
 			]
 		},

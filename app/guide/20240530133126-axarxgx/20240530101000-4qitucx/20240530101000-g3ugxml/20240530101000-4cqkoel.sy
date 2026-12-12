@@ -37,7 +37,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Markdown 形式の単一のドキュメントをコミュニティに投稿して公開します。"
+					"Data": "自分の文書を 1 件ずつ Markdown 形式でコミュニティに投稿できます。付属のユーザーガイドはこの方法では投稿できません。"
 				}
 			]
 		},
@@ -130,7 +130,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "クラウドにアップロードされた公開アセットは削除できません"
+									"Data": "クラウドにアップロードしたアセットは削除できません。公開前に文書と添付ファイルに個人情報が含まれていないか確認してください"
 								}
 							]
 						}
@@ -149,7 +149,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ドキュメント内のアセットは自動的にクラウドにアップロードされます:"
+					"Data": "共有時に文書のアセットが自動的にアップロードされます。容量の上限を超えるファイルはスキップされます。"
 				}
 			]
 		},
@@ -187,7 +187,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "無料ユーザーは 1 ファイルあたり 3MB まで"
+									"Data": "無料ユーザーは 1 ファイルあたり 3 MiB まで"
 								}
 							]
 						}
@@ -217,7 +217,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "有料ユーザーは 1 ファイルあたり 10MB まで"
+									"Data": "有料ユーザーは 1 ファイルあたり 10 MiB まで"
 								}
 							]
 						}
@@ -304,7 +304,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "エディタの "
+									"Data": "エディターで "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -313,7 +313,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ メニューから "
+									"Data": " - "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -322,7 +322,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ をクリックします"
+									"Data": " を選びます"
 								}
 							]
 						}
@@ -483,25 +483,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "公開されると、ドキュメントに "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "custom-liandi-articleid"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​（以前は "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "custom-liandi-articleId"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ ）属性が書き込まれ、コミュニティの投稿 ID を関連付けます"
+									"Data": "投稿 ID は文書に保存されます。同じ文書をもう一度共有したときに元の投稿が残っていれば、その投稿が更新されます"
 								}
 							]
 						}

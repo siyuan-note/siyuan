@@ -32,7 +32,7 @@
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "SiYuan が終了されると、ユーザーガイドは自動的に削除されます。"
+							"Data": "SiYuan を終了すると、このガイドは自動的に削除されます。次回は "
 						},
 						{
 							"Type": "NodeTextMark",
@@ -50,7 +50,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": " をクリックすると、再度表示できます。"
+							"Data": " から開けます。"
 						}
 					]
 				}
@@ -66,7 +66,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SiYuan を初めて使う方は、まず以下の手順を試してみてください。"
+					"Data": "初めての方は、短いメモを書いて別の文書から参照してみましょう。"
 				}
 			]
 		},
@@ -117,7 +117,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "デスクトップ版では、ドキュメントパネルの "
+									"Data": "デスクトップでは文書パネルの "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -126,7 +126,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ メニューから新規ノートブックを作成します。モバイル版では、"
+									"Data": " メニュー、モバイルでは "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -144,7 +144,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " から新規ノートブックを作成します。その後、ノートブック内に新しいドキュメントを作成します"
+									"Data": " からノートブックを作る"
 								}
 							]
 						}
@@ -173,16 +173,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "デスクトップでは "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "/"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " でメニューを開く。モバイルでは編集ツールバーを使うか、設定でスラッシュメニューを有効にする"
+									"Data": "ノートブックに文書を作り、タイトルを付けて覚えておきたいことを書く"
 								}
 							]
 						}
@@ -206,7 +197,16 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "タイトルを付けて最初のメモを書く"
+									"Data": "箇条書きにするには、デスクトップでは "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " を入力してリストを選び、モバイルでは編集ツールバーを使う"
 								}
 							]
 						}
@@ -234,7 +234,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "別のドキュメントで "
+									"Data": "別の文書を作り、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -243,7 +243,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " を入力し、先ほどのタイトルを検索して選ぶ"
+									"Data": " に続けて先ほどのタイトルを入力し、検索結果から最初の文書を選ぶ"
 								}
 							]
 						}
@@ -426,10 +426,6 @@
 									"TextMarkBlockRefID": "20260830213256-014vk79",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "ブロックの選択・移動・編集"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "で基本的な編集操作を確認する"
 								}
 							]
 						}
@@ -456,19 +452,11 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "「"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20240530101000-7yv4y5z",
 									"TextMarkBlockRefSubtype": "d",
 									"TextMarkTextContent": "ウィンドウとタブ"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "」を確認します"
 								}
 							]
 						}
@@ -495,19 +483,11 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "「"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20240530101000-xsbxokr",
 									"TextMarkBlockRefSubtype": "d",
 									"TextMarkTextContent": "ショートカット"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "」を確認します"
 								}
 							]
 						}
@@ -3181,7 +3161,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SiYuan があなたの人生と学習を効率化して目標達成の助けとなることを願っています。🙏"
+					"Data": "思いついたことを書き留め、必要なときに見つける。そんな日々の助けになれば幸いです。"
 				}
 			]
 		}

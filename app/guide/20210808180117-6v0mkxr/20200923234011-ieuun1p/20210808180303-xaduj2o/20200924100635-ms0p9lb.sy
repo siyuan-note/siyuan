@@ -19,7 +19,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use a bookmark to keep a particular block close at hand, or tags to group content by topic. The sections below cover adding, finding, and removing them. Removing a bookmark leaves the block intact."
+					"Data": "Bookmark a block you often return to. Use tags to group related blocks across notes."
 				}
 			]
 		},
@@ -52,7 +52,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If you need to \"favorite\" content blocks, please open the attribute panel through the block icon menu, and then you can set bookmarks in the attribute panel."
+					"Data": "Open the properties panel from the block icon menu and enter a bookmark name."
 				}
 			]
 		},
@@ -135,7 +135,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Before using #Tag# syntax, enable inline tag syntax in the editor settings. Put one # on each side of the name; these delimiters are not part of the tag name."
+					"Data": "To type tags directly, enable inline tag syntax in the editor settings."
 				}
 			]
 		},
@@ -148,7 +148,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The tag is used to mark the block in the content block. The syntax is to wrap the tag identifier with two "
+					"Data": "Put a "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -157,16 +157,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in the first and one after the other, like this "
+					"Data": " on each side of the tag name. For example, type "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "#Tag#"
+					"TextMarkTextContent": "#Reading#"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": " to add the Reading tag to a block."
 				}
 			]
 		},
@@ -179,7 +179,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Tag support hierarchical levels, so that content blocks can be sorted more easily. Use "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -188,16 +188,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to separate different levels, like this "
+					"Data": " to nest tags. For example, "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "#A/B/C#"
+					"TextMarkTextContent": "#Reading/Literature#"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": " places Literature under Reading."
 				}
 			]
 		},
@@ -327,7 +327,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Please do not use special symbols in bookmarks or tags, otherwise you will not be able to search globally, and you will not be able to rename and delete them in the bookmarks/tags panel. The \"special symbols\" here include: "
+					"Data": "Some characters can prevent global search from finding bookmarks and tags or stop you from renaming or deleting them in their panels. Avoid "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -336,7 +336,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -345,7 +345,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -354,7 +354,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -363,7 +363,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -372,7 +372,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -381,7 +381,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -390,7 +390,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ , "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -399,7 +399,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -408,7 +408,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -417,16 +417,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "~ "
+					"TextMarkTextContent": "~"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -435,7 +435,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -444,7 +444,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -453,7 +453,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -462,7 +462,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -471,7 +471,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -480,7 +480,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ and "
+					"Data": " and "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -489,7 +489,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​."
+					"Data": " in names."
 				}
 			]
 		},

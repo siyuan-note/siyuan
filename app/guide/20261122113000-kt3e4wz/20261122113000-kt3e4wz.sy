@@ -21,7 +21,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Чтобы создать первую заметку или найти действие по теме, начните здесь: "
+					"Data": "В разделе «"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -29,6 +29,10 @@
 					"TextMarkBlockRefID": "20261122113000-m9xlls7",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "Начните здесь"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "» можно узнать, как создать первую заметку, или найти нужную тему."
 				}
 			]
 		}

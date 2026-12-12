@@ -375,13 +375,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Move to New Window"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": Right-click a tab and select \"Move to New Window\", or drag a tab outside the current window and release"
+									"Data": "Drag a tab out of the window, or right-click it and choose “Move to New Window”"
 								}
 							]
 						}
@@ -408,13 +403,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Drag Between Windows"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": Tabs can be dragged and transferred between different windows"
+									"Data": "To move a tab to another open window, drag it there"
 								}
 							]
 						}
@@ -684,7 +674,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Ordinary document reopening restores the last reading position by default. Disable "
+					"Data": "By default, reopening a document takes you back to where you left off. To start at the top, turn off "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -698,7 +688,16 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Document"
+					"TextMarkTextContent": "Documents"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Behavior"
 				},
 				{
 					"Type": "NodeText",
@@ -711,11 +710,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to reopen at the beginning. Block links, search results, restored tabs and navigation history keep their target positions."
-				},
-				{
-					"Type": "NodeText",
-					"Data": " To override the global preference for this document, choose "
+					"Data": ". To choose a different setting for one document, use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -733,7 +728,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Select Default (follow the global setting), Restore last reading position, or Open at the beginning. This preference travels with the document; saved reading positions remain local to each client."
+					"Data": ". Your choice syncs with the document. Each device remembers its own reading position. Block links, search results, restored tabs and navigation history still take you to their specific locations."
 				}
 			]
 		},

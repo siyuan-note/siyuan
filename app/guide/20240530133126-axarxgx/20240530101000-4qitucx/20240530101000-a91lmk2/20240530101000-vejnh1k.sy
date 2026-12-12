@@ -284,7 +284,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "カッコ "
+					"Data": "先に評価する条件を半角の丸括弧 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -293,7 +293,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ を使用してクエリの優先順位を指定します:"
+					"Data": " で囲みます。次の二つの例で結果を比べてみましょう。"
 				}
 			]
 		},
@@ -753,7 +753,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "すべての非 ASCII 文字"
+													"Data": "漢字などの非 ASCII 文字"
 												}
 											]
 										}
@@ -783,7 +783,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "アルファベット ("
+													"Data": "英字の大文字と小文字（"
 												},
 												{
 													"Type": "NodeTextMark",
@@ -792,7 +792,7 @@
 												},
 												{
 													"Type": "NodeText",
-													"Data": "​)"
+													"Data": "）"
 												}
 											]
 										}
@@ -822,7 +822,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "数字 ("
+													"Data": "数字（"
 												},
 												{
 													"Type": "NodeTextMark",
@@ -831,7 +831,7 @@
 												},
 												{
 													"Type": "NodeText",
-													"Data": "​)"
+													"Data": "）"
 												}
 											]
 										}
@@ -861,16 +861,12 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "アンダースコア ("
+													"Data": "アンダースコア "
 												},
 												{
 													"Type": "NodeTextMark",
 													"TextMarkType": "code",
 													"TextMarkTextContent": "_"
-												},
-												{
-													"Type": "NodeText",
-													"Data": "​)"
 												}
 											]
 										}
@@ -972,7 +968,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "フレーズは、"
+					"Data": "指定した順に隣り合う語を探すには "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -981,7 +977,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で連結した文字列から構成されます。入力はトークナイザーによってトークンへ変換され、フレーズはそれらが順序どおり隣接することを要求します。複数のキーワードを含むだけでよく、隣接が不要な場合は、"
+					"Data": " でつなぎます。同じブロック内にそろっていればよい場合は "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -990,7 +986,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " でクエリを組み合わせてください。"
+					"Data": " を使います。"
 				}
 			]
 		},
@@ -1102,7 +1098,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "以下はクエリ構文を活用した埋め込みコンテンツブロックの例です:"
+					"Data": "次の例は全文索引を検索し、一致したブロックを文書に埋め込みます。"
 				}
 			]
 		},

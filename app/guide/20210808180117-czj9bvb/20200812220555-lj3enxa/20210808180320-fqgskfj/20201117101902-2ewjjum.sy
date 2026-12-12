@@ -171,23 +171,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "查询未完成的任务"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "列表项"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "这里"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "需要使用 "
+					"Data": "未完成任务的标记保存在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -196,7 +180,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 字段而不是 "
+					"Data": " 字段里。只查 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -205,7 +189,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 字段："
+					"Data": " 会漏掉这个标记。"
 				}
 			]
 		},
@@ -260,7 +244,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "打开嵌入块的块菜单，选择 "
+					"Data": "想保留眼前的查询结果，可以在块菜单中选择 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -278,7 +262,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，即可按显示顺序将当前结果转为独立副本，保留格式及子块，包括折叠内容。标题内容遵循嵌入显示模式，并保留源标题层级。内容中已有的引用、嵌套嵌入和数据库保留各自原有行为，此操作不会冻结所有关联数据。插入的标题遵循普通文档的折叠规则，后续内容可能被纳入其折叠范围。"
+					"Data": "。思源会按显示顺序复制这些块，保留格式、子块和折叠内容。标题保留原来的级别，复制哪些正文取决于嵌入的显示方式。折叠新标题时，后面的内容也可能一起收起。副本中的引用、嵌入和数据库仍与原来的数据关联。"
 				}
 			]
 		},
@@ -292,7 +276,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "选择 "
+					"Data": "想让结果随原文更新，选择 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -310,7 +294,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，即可按显示顺序为每个当前结果生成一个动态块引用，仍然依赖源块。两种转换均可撤销。没有结果，或 JavaScript 仅输出自定义内容而没有返回块结果时，无法转换。"
+					"Data": "。每个结果都会变成一条动态引用。两种转换都可以撤销。查询没有返回块时无法转换，例如脚本只显示了自定义内容。"
 				}
 			]
 		},
@@ -462,7 +446,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "查询内容中同时包含 "
+									"Data": "查找同时包含 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -471,7 +455,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 和 "
+									"Data": " 和 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -480,15 +464,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ "
-								},
-								{
-									"Type": "NodeText",
-									"Data": "段落块"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "："
+									"Data": " 的段落"
 								}
 							]
 						},
@@ -543,7 +519,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "查询内容中同时包含 "
+									"Data": "找出同时包含 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -552,7 +528,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 和 "
+									"Data": " 和 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -561,15 +537,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 的标题块并按更新时间降序结果取前 "
-								},
-								{
-									"Type": "NodeText",
-									"Data": "2"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 条："
+									"Data": " 的标题，只显示最近更新的两个"
 								}
 							]
 						},
@@ -765,15 +733,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "有时候我们可能需要随机漫游显示"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "内容块"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，以方便回顾。"
+					"Data": "想随手回顾几条笔记，可以用下面的查询随机选出三个块。"
 				}
 			]
 		},
@@ -1316,7 +1276,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "返回数组中 ID 的顺序即为最终显示顺序。"
+					"Data": "思源按数组里的顺序显示内容块，忽略重复和格式不正确的 ID。一次最多取前 1024 个有效且不重复的 ID。"
 				}
 			]
 		},
@@ -1549,11 +1509,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "不做自动索引"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：JS 模式嵌入块需要浏览器运行时环境，后端不会自动索引更新内容，由前端主动渲染"
+									"Data": "脚本在浏览器中运行，思源不会自动为运行结果建立索引"
 								}
 							]
 						}
@@ -1583,11 +1539,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "最大嵌套 4 层"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：嵌入块内的嵌入块最多递归渲染 4 层，超出部分不再展开"
+									"Data": "嵌入内容最多展开 4 层"
 								}
 							]
 						}
@@ -1617,11 +1569,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "不嵌套自身类型"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：嵌入块内部不会再次嵌入其他 "
+									"Data": "如果查询结果里有嵌入块（"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1630,7 +1578,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 块"
+									"Data": "），思源会跳过这些块"
 								}
 							]
 						}
@@ -1660,7 +1608,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "渲染与错误提示：返回块 ID 数组时自动渲染对应内容块，无结果时显示“引用已过期”；返回非数组时保留脚本自定义的 DOM 并结束加载；执行异常时显示实际错误信息"
+									"Data": "如果数组中没有可显示的块，会提示「不存在符合条件的内容块」。返回的不是数组时，思源会保留脚本生成的页面内容。脚本出错时会显示错误信息"
 								}
 							]
 						}
@@ -1690,11 +1638,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "安全性"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：后端渲染/导出时会移除 "
+									"Data": "内核在渲染或导出时会移除 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1703,7 +1647,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 标签和 "
+									"Data": " 标签、以 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1712,7 +1656,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 协议等危险内容"
+									"Data": " 开头的链接等内容"
 								}
 							]
 						}

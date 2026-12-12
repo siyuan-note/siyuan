@@ -142,7 +142,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "挂件文件安装在 工作空间/data/widgets/ 中，由思源内核提供，并通过 iframe 显示。"
+					"Data": "挂件安装在工作空间的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data/widgets/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 目录下。思源内核提供挂件文件，编辑器通过 iframe 显示挂件。"
 				}
 			]
 		},
@@ -156,7 +165,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "挂件随所在文档显示，适合在笔记里放一个交互工具。要给思源添加菜单命令或侧栏面板，请参阅"
+					"Data": "如果想给思源添加菜单命令或侧栏面板，请参阅《"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -167,7 +176,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": "》。"
 				}
 			]
 		},

@@ -35,116 +35,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源公式のクラウド同期に加えて、サードパーティのクラウドストレージサービスを接続してデータ同期を行うこともできます。この方法は以下のケースに適しています："
-				}
-			]
-		},
-		{
-			"ID": "20260614133407-p1wpznb",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260614133407-p1wpznb",
-				"updated": "20260614133407"
-			},
-			"Children": [
-				{
-					"ID": "20260614133407-yhhmzhp",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614133407-yhhmzhp",
-						"updated": "20260614133407"
-					},
-					"Children": [
-						{
-							"ID": "20260614133407-oe1s8s8",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614133407-oe1s8s8",
-								"updated": "20260614133407"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "既存のクラウドストレージサービスを利用したい場合"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614133407-cdehih1",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614133407-cdehih1",
-						"updated": "20260614133407"
-					},
-					"Children": [
-						{
-							"ID": "20260614133407-0rx8pn2",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614133407-0rx8pn2",
-								"updated": "20260614133407"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "データの保存場所に特定の要件がある場合"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614133407-957myu9",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614133407-957myu9",
-						"updated": "20260614133407"
-					},
-					"Children": [
-						{
-							"ID": "20260614133407-omksd3t",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614133407-omksd3t",
-								"updated": "20260614133407"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "公式クラウドのストレージ容量では不足する場合"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260614133407-13nplb6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614133407-13nplb6",
-				"updated": "20260614133407"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "現在3種類のサードパーティストレージ方式をサポートしています："
+					"Data": "すでにお使いのクラウドストレージや NAS、外付けドライブでノートを同期できます。外部ストレージへの接続は有料機能です。"
 				}
 			]
 		},
@@ -327,7 +218,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "WebDAVプロトコル自体の制限により、データ量が多くなると起動が遅い、同期が遅い、リソース消費が高いなどの問題が発生するため、S3オブジェクトストレージを優先することをお勧めします。"
+					"Data": "データ量が多いと、WebDAV では起動や同期に時間がかかることがあります。その場合は S3 がおすすめです。"
 				}
 			]
 		},
@@ -361,7 +252,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "データ同期の可用性を確保するため、以下を確認してください："
+					"Data": "同期を始める前に、次の点を確認してください。"
 				}
 			]
 		},
@@ -424,7 +315,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "ネットワークが安定している（例：中国本土では中国本土以外のサービスを使用しない）"
+									"Data": "すべての端末から安定して接続できるサービスを選ぶ"
 								}
 							]
 						}
@@ -517,7 +408,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で選択と設定を行います。現在サポートしているもの："
+					"Data": " でサービスを選び、接続情報を入力します。"
 				}
 			]
 		},
@@ -717,20 +608,6 @@
 			]
 		},
 		{
-			"ID": "20261128161308-sb9q23q",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128161308-sb9q23q",
-				"updated": "20261128161308"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "サードパーティストレージへの接続は有料機能です。サービスを選んで接続情報を入力したら、「データ同期」に従って同期の有効化、暗号鍵、複数端末を設定してください。初回の同期後、別の端末で文書とアセットを確認します。"
-				}
-			]
-		},
-		{
 			"ID": "20261128161308-v2bt0lz",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -740,7 +617,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "続きの手順： "
+					"Data": "キーの設定や端末の追加については「"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -751,7 +628,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": "」をご覧ください。初回の同期後、別の端末でドキュメントと添付ファイルを開けることを確認してください。"
 				}
 			]
 		},

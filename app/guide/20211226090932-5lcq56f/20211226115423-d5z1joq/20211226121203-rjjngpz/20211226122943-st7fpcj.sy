@@ -180,7 +180,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "點按剛貼上的引用，確認 PDF 跳回原句並標示該處"
+									"Data": "點選筆記裡的引用，就能回到 PDF 中醒目提示的原句"
 								}
 							]
 						}
@@ -213,7 +213,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "將 PDF 檔案通過編輯器上傳插入後，PDF 將放到 assets 檔案夾下，並在文件內生成形如 "
+					"Data": "在編輯器中上傳 PDF 後，思源會把它儲存在 assets 資料夾中，並在文件裡插入連結，例如 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -222,7 +222,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 的連結。點擊該連結可使用思源進行預覽。"
+					"Data": "。點選連結即可預覽。"
 				}
 			]
 		},
@@ -251,7 +251,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "新頁籤打開預覽 PDF 支援指定頁碼，需要將連結帶上參數 "
+					"Data": "要在新分頁中直接開啟某一頁，可以給連結加上 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -260,7 +260,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​，例如需要跳轉到第七頁，則將連結編輯為 "
+					"Data": " 引數。例如，"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -269,7 +269,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​。"
+					"Data": " 會開啟第 7 頁。"
 				}
 			]
 		},
@@ -347,13 +347,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "文字選取高亮"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：在 PDF 中選取文字，彈出顏色工具列，點擊顏色即可添加半透明底色標註。同時標註引用文字自動複製到剪貼簿，可直接貼上到文件中形成引用連結"
+									"Data": "選取文字並挑一種醒目提示色，思源會自動複製標註引用"
 								}
 							]
 						}
@@ -380,13 +375,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "矩形區域標註"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：點擊 PDF 工具列中的區域標註按鈕，在 PDF 頁面上拖拽繪製矩形區域。支援兩種樣式：填充矩形（帶背景色）和邊框矩形（僅邊框），可通過標註選單中的樣式切換按鈕切換"
+									"Data": "若要標出一個區域，點選 PDF 工具列上的區域標註按鈕，再拖曳滑鼠框選"
 								}
 							]
 						}
@@ -442,7 +432,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 PDF 頁面上點擊已有標註可彈出操作選單："
+					"Data": "點選 PDF 中的標註，可以進行以下操作。"
 				}
 			]
 		},
@@ -476,13 +466,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "改變顏色"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：點擊新顏色即可更換標註顏色"
+									"Data": "更換標註顏色"
 								}
 							]
 						}
@@ -509,13 +494,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "切換樣式"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：點擊樣式切換按鈕可在填充矩形和邊框矩形之間切換（僅區域標註）"
+									"Data": "為區域標註填充顏色或只顯示邊框"
 								}
 							]
 						}
@@ -542,13 +522,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "刪除標註"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：點擊刪除按鈕移除標註"
+									"Data": "刪除標註"
 								}
 							]
 						}
@@ -575,13 +550,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "重新複製"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：點擊複製按鈕將標註引用文字重新複製到剪貼簿"
+									"Data": "再次複製標註引用"
 								}
 							]
 						}
@@ -608,13 +578,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "關聯區塊"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：點擊關聯按鈕，輸入已有區塊 ID，可手動建立標註與文件區塊的關聯關係"
+									"Data": "輸入已有區塊的 ID，把標註與該區塊關聯起來"
 								}
 							]
 						}
@@ -647,7 +612,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "標註可與文件雙向聯動："
+					"Data": "在筆記裡引用標註後，可以在筆記和 PDF 之間來回跳轉。"
 				}
 			]
 		},
@@ -681,13 +646,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "複製到文件"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：創建標註後，標註引用文字格式為 "
+									"Data": "把複製的標註引用（如 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -696,7 +656,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​，可直接貼上到文件中形成標註引用連結。矩形標註複製時還會附帶標註區域的截圖圖片"
+									"Data": "）貼上到筆記中。複製區域標註時，還會附上所選區域的截圖"
 								}
 							]
 						}
@@ -723,13 +683,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "從文件跳轉"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：在文件中點擊標註引用連結，會自動打開 PDF 並跳轉到標註所在頁面，同時標註矩形高亮閃爍以便定位"
+									"Data": "點選筆記中的引用，PDF 會開啟到對應頁，標註會閃爍，方便你找到原文"
 								}
 							]
 						}
@@ -756,13 +711,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "反鏈預覽"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：在 PDF 頁面上滑鼠懸浮或點擊標註，可查看文件中引用了該標註的區塊列表"
+									"Data": "要檢視哪些區塊引用了這條標註，把滑鼠移到標註上，或直接點選標註"
 								}
 							]
 						}
@@ -780,7 +730,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "文件中的標註引用錨文字支援編輯，可右鍵修改顯示文字或轉換為純文字。"
+					"Data": "右鍵點選筆記中的標註引用，可以修改顯示的文字，也可以把它轉成純文字。"
 				}
 			]
 		},
@@ -809,7 +759,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在多個檢視器中開啟同一 PDF 時，對不同標註的修改會在儲存時合併。如果同一條標註已被其他檢視器修改或刪除，過期儲存會被拒絕，並提示重新開啟 PDF。請先檢查並複製需要保留的未儲存修改，再重新開啟 PDF 載入最新標註後繼續編輯。"
+					"Data": "先複製需要保留的未儲存內容，再重新開啟 PDF，接著編輯。同一份 PDF 在多處開啟時，對不同標註的修改會自動合併。如果另一處已修改或刪除了同一條標註，思源會停止這次儲存，以免覆蓋對方的修改。"
 				}
 			]
 		},

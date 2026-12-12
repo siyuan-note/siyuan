@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源提供 AI 编辑、AI 智能体和语义搜索功能。使用这些功能前，需要根据实际用途配置相应的 API 提供商和模型。官方服务商的预设 API 基础地址为只读。模型聚合平台、本地服务和自定义提供商可以编辑 API 基础地址。"
+					"Data": "想润色一段文字，可以用智能编辑。需要查找、整理多篇笔记时，可以让智能体帮忙。使用前请按用途配置提供商和模型。官方服务商的 API 基础地址不能修改，使用模型聚合平台、本地服务或自定义提供商时可以自行填写。"
 				}
 			]
 		},
@@ -77,7 +77,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "AI"
+					"TextMarkTextContent": "人工智能"
 				},
 				{
 					"Type": "NodeText",
@@ -86,11 +86,11 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "模型提供商"
+					"TextMarkTextContent": "API 提供商"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 查看余额、价格、用量和账单。通常在链滴充值，原生 iOS 版通过 App 内购买充值。"
+					"Data": " 中查看余额、价格、用量和账单。通常在链滴充值，原生 iOS 版请通过 App 内购买充值。"
 				}
 			]
 		},
@@ -118,7 +118,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用思源 DeepSeek 自动识别图片时，在 "
+					"Data": "如需自动识图，在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -136,7 +136,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中选择 AI 提供商和思源按量计费模型，再打开自动识别并同意发送范围。后台发送需要这项授权。"
+					"Data": " 中选择 AI 提供商和思源按量计费模型，开启自动识别并确认允许在后台发送哪些内容。"
 				}
 			]
 		},
@@ -353,7 +353,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中配置并启用 API 提供商和模型"
+									"Data": " 中选择并启用提供商和模型"
 								}
 							]
 						}
@@ -413,7 +413,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中选择本次编辑使用的默认模型"
+									"Data": " 中选择默认模型"
 								}
 							]
 						}
@@ -446,7 +446,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "先选中一小段可发送给服务商的文本，从划选工具栏或块标菜单选择 "
+									"Data": "选中一段可以发给服务商的文字，从划选工具栏或块标菜单打开 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -455,7 +455,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "，输入“用一句话概括这段内容”，点击 "
+									"Data": "。输入「用一句话概括这段内容」，选择 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -464,7 +464,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "。看到结果后核对原意，再复制或插入到原块后方；需要时重试或停止。模型会收到来源块 ID，编辑选区时还会收到前后文"
+									"Data": "。核对结果后，可以复制或插入原块下方。模型会收到来源块 ID，处理选中文字时还会收到上下文"
 								}
 							]
 						}
@@ -482,7 +482,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "从空白处开始写作时，可使用 /AI 编写打开编写对话框。"
+					"Data": "要从空白处开始写，输入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/AI 编写"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 打开编写对话框。"
 				}
 			]
 		},
@@ -525,7 +534,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "AI 智能体可以结合当前编辑器上下文和工具完成搜索、整理、创建与修改知识库内容等任务。具体使用方式请参阅 "
+					"Data": "你可以让 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -536,7 +545,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": " 结合当前文档查找相关笔记，把几次会议的决定整理到项目计划里。"
 				}
 			]
 		},
@@ -565,7 +574,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "语义搜索根据文本含义查找相关内容，适合检索措辞不同但主题相近的笔记。配置和使用方式请参阅 "
+					"Data": "只记得大意时，可以用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -576,7 +585,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": "。比如，搜「项目推迟了」，也能找到写着「交付日期后移」的笔记。"
 				}
 			]
 		},
@@ -605,7 +614,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "智能体可以使用 TypeSafe System One（Jev）或 OpenAI Decisions API 完成分类、筛选和评分。配置和使用方式请参阅 "
+					"Data": "让智能体用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -616,7 +625,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": " 按同一标准给一批笔记分类、筛选或评分。可选 TypeSafe System One（Jev）或 OpenAI Decisions API。"
 				}
 			]
 		},
@@ -645,7 +654,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "MCP 服务允许支持 MCP 的客户端通过标准协议调用思源提供的工具。配置和使用方式请参阅 "
+					"Data": "其他应用可以通过 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -656,7 +665,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": " 搜索、读取或修改思源里的笔记。连接前请先了解授权范围。"
 				}
 			]
 		},
@@ -685,7 +694,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "长期记忆可保留跨对话使用的事实和偏好。启用、管理及隐私说明请参阅 "
+					"Data": "希望智能体在新对话里也记得你的写作偏好，可以开启 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -696,7 +705,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": "。启用前请了解哪些内容会发给模型。"
 				}
 			]
 		},
@@ -725,7 +734,34 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "AI 编辑用于处理指定文本，例如续写、总结、翻译和润色。在顶部输入框填写一次性指令，点击「使用」即可执行，不会自动保存为自定义操作。桌面端按 Enter 执行，Shift+Enter 换行；移动端点击「使用」执行。独立的搜索框用于筛选常用操作和已保存的操作。如需重复使用某条指令，请通过「自定义操作...」保存。移动端结果面板的标题栏会显示「AI 生成」标识。"
+					"Data": "顶部输入框里的指令只执行一次。常用的指令可以在「自定义操作...」中保存，以后用搜索框查找。桌面端按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 执行，按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " + "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 换行。移动端点「使用」执行，结果面板的标题栏会标出「AI 生成」。"
 				}
 			]
 		},
@@ -766,7 +802,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中选择智能编辑的默认模型和思考强度。选择「默认」时，由模型决定思考强度。在结果面板中切换模型或思考强度，会按新选择重新生成当前任务。"
+					"Data": " 中可以调整思考强度。选「默认」时由模型决定。直接在结果面板中切换模型或思考强度，当前结果会重新生成。"
 				}
 			]
 		},
@@ -780,7 +816,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用 ChatGPT 账号时，在 "
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -798,7 +834,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中打开 ChatGPT 服务商配置，为当前设备的工作空间选择账号并保存。登录凭证和账号绑定保存在本机，不随 conf.json 或设置导出文件保存。每台设备需分别登录并选择一次账号；之后复制配置时，已有服务商仍使用目标设备自己的账号绑定。新增服务商或移动工作空间目录后，需要重新选择账号。升级后也需要重新选择一次，已有登录凭证会保留。"
+					"Data": " 的 ChatGPT 服务商设置中，为当前工作空间选择账号。每台设备都要单独登录并选择账号。凭证和账号绑定只保存在本机，不会写入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "conf.json"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或设置导出文件。复制配置不会更改目标设备已有的账号绑定。新增服务商、移动工作空间目录或升级后，请重新选择账号。已有登录凭证会保留。"
 				}
 			]
 		},

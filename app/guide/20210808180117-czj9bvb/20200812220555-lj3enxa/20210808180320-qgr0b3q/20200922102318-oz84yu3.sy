@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "想直接更换外观，先安装并选择主题包；只调整少量样式时，再使用 CSS 片段。JS 片段会改变应用行为，其停用与恢复方式见下文。"
+					"Data": "想换个配色或整体风格，可以安装主题包。只想改几处样式，可以用 CSS 片段。JS 片段还能改变思源的行为。"
 				}
 			]
 		},
@@ -217,7 +217,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中在线浏览社区开发者贡献的主题"
+									"Data": " 中浏览社区分享的主题"
 								}
 							]
 						}
@@ -247,7 +247,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "选择所需主题在线安装或者更新"
+									"Data": "选择要安装或更新的主题"
 								}
 							]
 						}
@@ -354,7 +354,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "从某处获取主题并解压"
+									"Data": "解压下载的主题包"
 								}
 							]
 						}
@@ -448,7 +448,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "将主题拷贝到该文件夹中"
+									"Data": "把解压后的主题文件夹复制到这里"
 								}
 							]
 						}
@@ -541,7 +541,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在线浏览插件、主题、图标、模板和挂件时，点击搜索框左侧的筛选图标，在菜单中分别或同时勾选 "
+					"Data": "浏览在线列表时，点搜索框左侧的筛选图标，在菜单中分别或同时勾选 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -559,7 +559,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。两项默认不勾选，选择会按包类型保存，仅影响在线列表，不影响已下载和更新列表。"
+					"Data": "。这两项默认不勾选。筛选条件按包类型保存，不影响已下载和更新列表。"
 				}
 			]
 		},
@@ -660,7 +660,12 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "：用于覆盖主题样式，如修改颜色变量、调整布局间距等。编写时参照主题和 theme.css 中的 CSS 变量"
+									"Data": " 可以调整颜色、间距等样式。可用的变量见主题的 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "theme.css"
 								}
 							]
 						}
@@ -693,7 +698,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "：用于扩展或修改应用行为，代码会在应用启动时执行。例如自定义快捷操作、修改界面元素、添加功能等"
+									"Data": " 会在思源启动时运行，可以添加快捷操作或修改界面"
 								}
 							]
 						}
@@ -711,11 +716,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "禁用 CSS 片段会移除其样式。JS 片段已执行的操作不会因关闭开关而自动撤销；需要清除运行效果时，请禁用后重新加载界面。"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 片段已经写入的数据需要另行恢复。"
+					"Data": "禁用 CSS 片段后，样式会立即移除。要停止已运行的 JS 片段，请先禁用它，再刷新界面。片段已写入的数据需要另行恢复。"
 				}
 			]
 		},
@@ -835,7 +836,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "填入标题"
+									"Data": "添加一个片段，给它起个名字"
 								}
 							]
 						}
@@ -865,7 +866,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "根据主题和 theme.css 中的变量参照如下写法进行编码后填入代码片段中"
+									"Data": "输入 CSS 代码。下面的示例把 daylight 主题的主色改为红色，把 midnight 主题的主色改为蓝色"
 								}
 							]
 						},
@@ -922,7 +923,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "开启该代码片段"
+									"Data": "启用该片段"
 								}
 							]
 						}
@@ -952,7 +953,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "点击确定按钮"
+									"Data": "确认保存"
 								}
 							]
 						}
@@ -985,7 +986,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "移动端关闭已修改的代码片段时会询问是否保存。点击确定保存修改，点击取消放弃修改并关闭编辑器。在询问框中返回、下拉或点击遮罩，只会收起询问并保留草稿，方便继续编辑；保存失败时也会保留草稿供重试。"
+					"Data": "在移动端关闭编辑器时，如果片段有改动，思源会询问是否保存。选「取消」会放弃改动并关闭编辑器。想继续编辑，可以按返回键、下拉或点弹窗外的区域。保存失败时，草稿也会保留。"
 				}
 			]
 		},
@@ -1280,7 +1281,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "为你的主题取一个好听的名字，如 "
+									"Data": "给主题命名，例如 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1380,7 +1381,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在打开的文件夹中新建文件夹 "
+									"Data": "新建文件夹 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1389,16 +1390,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​，在 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "alice"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 中新建 "
+									"Data": "，在其中创建 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1407,7 +1399,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 和 "
+									"Data": " 和 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1416,7 +1408,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 文件，具体示例请参考 GitHub repo: siyuan-note/theme-sample"
+									"Data": "。示例见 siyuan-note/theme-sample"
 								}
 							]
 						}
@@ -1448,7 +1440,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "打开 "
+									"Data": "在 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1457,7 +1449,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 文件，开启你的编码旅程"
+									"Data": " 中编写主题样式"
 								}
 							]
 						}
@@ -1657,7 +1649,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "使用开发者工具定位并调整样式：打开开发者工具，启用元素选择器并点击需要修改的界面元素，在 "
+									"Data": "用开发者工具的元素选择器选取界面元素，在 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1666,7 +1658,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 面板中查看对应的 "
+									"Data": " 面板查看对应的 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1675,7 +1667,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "，然后在 "
+									"Data": "，再到 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1684,7 +1676,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 面板中调整样式"
+									"Data": " 面板试调样式"
 								}
 							]
 						}

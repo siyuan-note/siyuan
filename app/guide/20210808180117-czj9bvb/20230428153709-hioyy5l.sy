@@ -35,17 +35,17 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "我们整理了一些来自社区的优秀资源。如果你发现了其他精彩内容，欢迎"
+					"Data": "这里收录了社区成员制作的教程和分享的使用心得。发现其他好内容，欢迎"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
 					"TextMarkAHref": "https://ld246.com/article/1649901726096",
-					"TextMarkTextContent": "反馈"
+					"TextMarkTextContent": "推荐给我们"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "给我们。"
+					"Data": "。"
 				}
 			]
 		},
@@ -206,7 +206,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "从入门到精通使用视频教程"
+					"Data": "从入门到精通"
 				}
 			]
 		},

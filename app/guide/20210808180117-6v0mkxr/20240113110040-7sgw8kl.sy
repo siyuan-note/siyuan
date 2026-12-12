@@ -35,16 +35,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SiYuan provides Android, iOS and HarmonyOS apps, and has been listed on some mobile app stores. Please search for "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "思源笔记"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ or "
+					"Data": "SiYuan is available for Android, iOS, and HarmonyOS. Search your app store for "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -53,7 +44,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ in the app store."
+					"Data": " or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "思源笔记"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -82,7 +82,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Currently available on the app store:"
+					"Data": "You can install and update SiYuan through these stores."
 				}
 			]
 		},
@@ -506,7 +506,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If your version is restricted, you can still use the marketplace: enable "
+					"Data": "You can still open the Bazaar from a computer on the same network. On the phone, set a lock screen password or configure OIDC, then turn on "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -520,11 +529,20 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Server"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Network serving"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", then access SiYuan from a desktop browser."
+					"Data": ". Reopen SiYuan after it closes, then connect to it from the computer’s browser."
 				}
 			]
 		},
@@ -579,7 +597,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Uninstalling the app removes local data. Finish syncing and save a recoverable backup outside the app before uninstalling; data without a backup may be unrecoverable"
+									"Data": "Uninstalling the app deletes local data. Finish syncing and save a backup outside the app before uninstalling"
 								}
 							]
 						}
@@ -607,7 +625,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "To exit the application normally, use "
+									"Data": "Use "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -625,7 +643,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ". Swiping away directly will force the application to end, resulting in data synchronization not being executed"
+									"Data": " to quit. Swiping the app away can skip the sync that runs on exit"
 								}
 							]
 						}
@@ -653,7 +671,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Switching apps on iOS will cause the connection to be interrupted. Please click the button in the prompt box to manually reconnect"
+									"Data": "If switching apps on iOS interrupts the connection, follow the prompt to reconnect"
 								}
 							]
 						}
@@ -681,7 +699,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Please do not switch applications and keep the screen on during data synchronization, otherwise data synchronization will fail"
+									"Data": "Keep SiYuan in the foreground and the screen on until sync finishes"
 								}
 							]
 						}
@@ -714,7 +732,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Shorthand is a quick capture feature on mobile. When inspiration strikes or you need to jot down temporary information, you can quickly save text via system share or a shortcut entry without opening SiYuan and entering a document editor. Shorthand content is temporarily stored locally and then automatically moved into the doc tree for organization."
+					"Data": "Use Shorthand to save text or links on your phone and organize them later. It works without a subscription."
 				}
 			]
 		},
@@ -763,13 +781,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Creating a Shorthand"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": On mobile, share text/links to SiYuan via the system share menu, or add a SiYuan shortcut entry on your home screen for one-tap recording"
+									"Data": "Share text or a link to SiYuan from the system share menu, or start a note from a SiYuan shortcut on your home screen"
 								}
 							]
 						}
@@ -797,7 +810,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "While SiYuan is running, it imports quick notes into the selected notebook. If a note is missing, check the destination settings below"
+									"Data": "When SiYuan runs, it imports your notes into the selected notebook. If a note is missing, check that this notebook is open"
 								}
 							]
 						}
@@ -815,7 +828,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "New shorthands use the Markdown syntax switches in "
+					"Data": "On import, SiYuan applies the Markdown options under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -833,7 +846,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " when imported. Enabled inline syntax, middle-dot code fences ("
+					"Data": " for inline formatting, code fences ("
 				},
 				{
 					"Type": "NodeTextMark",
@@ -842,7 +855,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "), and full-width task shortcuts ("
+					"Data": "), and task markers ("
 				},
 				{
 					"Type": "NodeTextMark",
@@ -860,21 +873,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ") are converted immediately, without editing the imported text again."
-				}
-			]
-		},
-		{
-			"ID": "20261004052629-inj9eiy",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261004052629-inj9eiy",
-				"updated": "20261004052629"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Each shorthand is parsed separately, so an unclosed code block cannot affect the next one. Previously imported documents are not re-parsed."
+					"Data": "). Changing these settings later leaves existing notes unchanged."
 				}
 			]
 		},
@@ -889,7 +888,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Storage Configuration"
+					"Data": "Where do my notes go?"
 				}
 			]
 		},
@@ -903,7 +902,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Configure the shorthand save location in "
+					"Data": "Choose a notebook and path under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -939,7 +938,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ":"
+					"Data": "."
 				}
 			]
 		},
@@ -973,13 +972,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Target Notebook"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": Select the notebook to which shorthands will be imported"
+									"Data": "Quick notes can only go into an open, unencrypted notebook"
 								}
 							]
 						}
@@ -1006,13 +1000,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Save Path"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": Set the path template for shorthand content:"
+									"Data": "The save path determines whether notes stay separate or go into one document"
 								}
 							]
 						},
@@ -1047,7 +1036,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "No path template: Each shorthand creates a separate document with a timestamp as the title"
+													"Data": "Leave the path blank to create a document for each note, titled with the time you captured it"
 												}
 											]
 										}
@@ -1075,7 +1064,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "With a path template: All shorthands are appended to the end of the specified document. The path template supports Go template syntax, e.g. "
+													"Data": "A fixed path appends notes to the same document. A template such as "
 												},
 												{
 													"Type": "NodeTextMark",
@@ -1084,7 +1073,7 @@
 												},
 												{
 													"Type": "NodeText",
-													"Data": "​ generates independent documents by time"
+													"Data": " generates a path from the import time. Notes imported together share that path"
 												}
 											]
 										}
@@ -1108,20 +1097,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "Difference from Inbox"
-				}
-			]
-		},
-		{
-			"ID": "20260613174243-bgncfkl",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613174243-bgncfkl",
-				"updated": "20260613174243"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Shorthand and cloud inbox are two separate quick capture methods:"
 				}
 			]
 		},
@@ -1375,7 +1350,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Background operation and automatic import"
+					"Data": "Background activity and automatic import"
 				}
 			],
 			"HeadingLevel": 2
@@ -1390,7 +1365,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Import timing"
+					"Data": "Why hasn’t my note appeared yet?"
 				}
 			],
 			"HeadingLevel": 3
@@ -1405,7 +1380,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Automatic import: While SiYuan is running, it checks the local shorthand folder every 7 seconds and imports new notes to the configured destination"
+					"Data": "SiYuan checks for new notes every few seconds while the app is running. During sync, import waits until sync finishes."
 				}
 			]
 		},
@@ -1420,7 +1395,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Custom Keep-Alive Notifications on Android"
+					"Data": "Customize Android background notifications"
 				}
 			]
 		},
@@ -1434,7 +1409,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If you wish to maximize SiYuan's ability to remain active in the background, please follow these steps:"
+					"Data": "On Android, periodic notifications can help keep SiYuan running in the background."
 				}
 			]
 		},
@@ -1615,7 +1590,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If asset downloads on Android are set to "
+					"Data": "If Android is set to "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1633,7 +1608,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and wait for the file to download. Once the file is on the device, fully close and reopen SiYuan. Once the above steps are completed, SiYuan will send a notification every 45 seconds to help ensure it remains active in the background."
+					"Data": ". Wait for the file to download, then quit and reopen SiYuan. Notifications will appear every 45 seconds."
 				}
 			]
 		}

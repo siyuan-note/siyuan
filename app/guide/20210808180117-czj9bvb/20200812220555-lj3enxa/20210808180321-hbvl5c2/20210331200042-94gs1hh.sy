@@ -191,7 +191,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在 Windows 和 macOS 上启动后会自动向系统申请注册 "
+									"Data": "在 Windows 和 macOS 上，思源启动时会自动向系统申请注册 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -306,9 +306,35 @@
 															},
 															"Children": [
 																{
+																	"Type": "NodeText",
+																	"Data": "在 "
+																},
+																{
+																	"Type": "NodeTextMark",
+																	"TextMarkType": "code",
+																	"TextMarkTextContent": "[Desktop Entry]"
+																},
+																{
+																	"Type": "NodeText",
+																	"Data": " 下添加 "
+																},
+																{
 																	"Type": "NodeTextMark",
 																	"TextMarkType": "code",
 																	"TextMarkTextContent": "MimeType=x-scheme-handler/siyuan;"
+																},
+																{
+																	"Type": "NodeText",
+																	"Data": "。如果已有 MimeType 一行，就把 "
+																},
+																{
+																	"Type": "NodeTextMark",
+																	"TextMarkType": "code",
+																	"TextMarkTextContent": "x-scheme-handler/siyuan;"
+																},
+																{
+																	"Type": "NodeText",
+																	"Data": " 追加到末尾"
 																}
 															]
 														}

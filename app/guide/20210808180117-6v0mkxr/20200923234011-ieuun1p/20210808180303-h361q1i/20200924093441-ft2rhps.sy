@@ -21,7 +21,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "This page shows how different formats look in a note. Use the links below to jump to text styles, tables, or mind maps. Examples of diagrams drawn from code are at the end."
+					"Data": "This note shows how formatting looks in SiYuan. Use the links below to jump to an example."
 				}
 			]
 		},
@@ -214,7 +214,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Paste or drag images to upload them. Hover over an image to reveal the small handles along its edges, then drag the right, bottom, or bottom-right handle to resize it proportionally. On touchscreens, tap an image to reveal its handles, then drag a handle"
+									"Data": "Paste or drag an image into your note to upload it. Hover over it or tap it on a touchscreen, then drag a handle on the right, bottom or lower-right corner to resize it proportionally"
 								}
 							]
 						},
@@ -475,7 +475,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "At either boundary of superscript or subscript, use the left and right arrow keys to move the caret inside or outside. Text typed or pasted outside the boundary uses normal formatting"
+									"Data": "Use the left and right arrow keys to move in and out of superscript or subscript. Once outside, you can type or paste normal text"
 								}
 							]
 						}
@@ -941,7 +941,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Under "
+					"Data": "To change the available color combinations, text colors and backgrounds, open "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -977,7 +977,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", click the corresponding button to manage combined colors, font colors, or background colors."
+					"Data": "."
 				}
 			]
 		},
@@ -1208,7 +1208,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The block menu entries "
+					"Data": "To change one embed, use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1244,7 +1244,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " each offer Enable, Disable and Default. Default removes the block override and follows the global setting."
+					"Data": " in its block icon menu. Choose Default to follow the global settings."
 				}
 			]
 		},
@@ -1273,7 +1273,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Click the triangle to the left of a heading to fold or expand the current heading; "
+					"Data": "Click the triangle to the left of a heading to fold or expand that section. Hold "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1282,7 +1282,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "-click ("
+					"Data": " ("
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1291,25 +1291,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "-click on macOS) the triangle to fold or expand its direct subheadings; "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Alt"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "-click ("
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "⌥"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "-click on macOS) the block icon to fold or expand sibling headings. You can also use “Fold/expand direct subheadings” and “Fold/expand sibling headings” in the block icon menu."
+					"Data": " on macOS) and click the triangle to toggle its immediate subheadings, or click the block icon with the same key held to toggle headings at the same level. Both commands are also in the block menu."
 				}
 			]
 		},
@@ -2222,7 +2204,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Press "
+					"Data": "This sample meeting notice uses five kinds of callouts. Press "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2231,7 +2213,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in the empty paragraph at the end of a callout to continue writing below it."
+					"Data": " in an empty paragraph at the end of a callout to continue writing below it."
 				}
 			]
 		},
@@ -2256,7 +2238,7 @@
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "Highlights information that users should take into account, even when skimming."
+							"Data": "We’ll meet on Wednesday at 3 p.m. in the second-floor meeting room to discuss the project."
 						}
 					]
 				}
@@ -2283,7 +2265,7 @@
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "Optional information to help a user be more successful."
+							"Data": "Add questions to the agenda so everyone can prepare."
 						}
 					]
 				}
@@ -2310,7 +2292,7 @@
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "Crucial information necessary for users to succeed."
+							"Data": "Each team needs to update its project plan by the end of the day on Tuesday."
 						}
 					]
 				}
@@ -2337,7 +2319,7 @@
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "Critical content demanding immediate user attention due to potential risks."
+							"Data": "The old meeting link has expired. Use the link in this invitation to join remotely."
 						}
 					]
 				}
@@ -2364,7 +2346,7 @@
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "Negative potential consequences of an action."
+							"Data": "Close any windows showing client information before sharing your screen to avoid disclosing private data."
 						}
 					]
 				}
@@ -2437,7 +2419,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use a tab item's menu to choose "
+					"Data": "Choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2446,7 +2428,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Only that item and its title are displayed, and backlinks follow that item. Whether backlinks include its child blocks follows the existing setting. Choose "
+					"Data": " from a tab’s menu to see just that tab and its backlinks. Choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2455,7 +2437,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to restore the full tab group. Nested tab groups inside the focused item can still be switched normally."
+					"Data": " to return to the whole group."
 				}
 			]
 		},
@@ -2583,7 +2565,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Write the language name immediately after the opening ``` fence to enable syntax highlighting, for example:"
+					"Data": "For syntax highlighting, type the language name (for example, go or java) after the three backticks."
 				}
 			]
 		},
@@ -2713,7 +2695,7 @@
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "Tip: Language names support the following: "
+							"Data": "Other common language identifiers include "
 						},
 						{
 							"Type": "NodeTextMark",
@@ -2722,7 +2704,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": "​, "
+							"Data": ", "
 						},
 						{
 							"Type": "NodeTextMark",
@@ -2731,7 +2713,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": "​, "
+							"Data": ", "
 						},
 						{
 							"Type": "NodeTextMark",
@@ -2740,7 +2722,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": "​, "
+							"Data": ", "
 						},
 						{
 							"Type": "NodeTextMark",
@@ -2749,7 +2731,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": "​, "
+							"Data": ", "
 						},
 						{
 							"Type": "NodeTextMark",
@@ -2758,7 +2740,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": "​, "
+							"Data": ", "
 						},
 						{
 							"Type": "NodeTextMark",
@@ -2767,7 +2749,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": "​, "
+							"Data": ", "
 						},
 						{
 							"Type": "NodeTextMark",
@@ -2776,7 +2758,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": "​, "
+							"Data": ", "
 						},
 						{
 							"Type": "NodeTextMark",
@@ -2785,7 +2767,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": "​, "
+							"Data": ", "
 						},
 						{
 							"Type": "NodeTextMark",
@@ -2794,7 +2776,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": "​, "
+							"Data": ", "
 						},
 						{
 							"Type": "NodeTextMark",
@@ -2803,7 +2785,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": "​, "
+							"Data": " and "
 						},
 						{
 							"Type": "NodeTextMark",
@@ -2812,7 +2794,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": "​ ..."
+							"Data": "."
 						}
 					]
 				}
@@ -2828,7 +2810,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Additionally, code block language supports "
+					"Data": "Set the language to "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2837,7 +2819,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ and "
+					"Data": " or "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2846,7 +2828,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, both equivalent. Using them enables syntax highlighting for "
+					"Data": " to highlight "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2857,7 +2839,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " syntax. When exporting as a template, the code block is not exported as a code block, but converted to plain paragraph text instead."
+					"Data": " syntax. When you export a template, this code becomes a plain paragraph."
 				}
 			]
 		},
@@ -3408,7 +3390,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On desktop and mobile, enable "
+					"Data": "Enable "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3435,7 +3417,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " below Right to Left (RTL). This option is off by default. Paragraphs and headings use their first strong directional character to choose RTL or LTR; numbers, punctuation, and emoji at the beginning do not decide the direction."
+					"Data": " to set the direction of each paragraph and heading from its first character with a clear writing direction. Leading numbers, punctuation and emoji are ignored."
 				}
 			]
 		},
@@ -4722,7 +4704,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Mind maps initially leave the mouse wheel and one-finger swipes to document scrolling. Click the map on desktop or tap it once on mobile to activate canvas interaction. On mobile, use the Hand Tool for one-finger panning, or double-tap a node to edit it. Turn off the Hand Tool to select or drag nodes."
+					"Data": "While reading, the wheel or a one-finger swipe scrolls the document. Click or tap the map to work on its canvas. On mobile, turn the Hand Tool on to pan with one finger and off to select or drag nodes. Double-tap a node to edit it."
 				}
 			]
 		},

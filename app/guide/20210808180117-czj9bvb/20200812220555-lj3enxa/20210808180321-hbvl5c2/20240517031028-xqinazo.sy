@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "想让同一局域网内的人在浏览器里查看笔记，可以开启发布服务。读者可以查看你开放的内容。 发布内容只供浏览。"
+					"Data": "开启发布服务后，同一局域网内的人可以在浏览器里阅读你发布的笔记，不能编辑。"
 				}
 			]
 		},
@@ -89,7 +89,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "启用前先检查下面的访问控制。没有限制的普通笔记本默认公开；“隐藏”只是不列入目录，持有链接仍可访问。加密笔记本即使已解锁也不会发布"
+									"Data": "开启前请先检查访问范围。没有设置限制的普通笔记本默认公开。「隐藏」只会把内容从目录中移除，知道链接的人仍可访问。加密笔记本即使已解锁也不会发布"
 								}
 							]
 						}
@@ -122,7 +122,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要让整个发布站点共用一个入口密码，请设置 Basic 认证。要决定访客能看到哪些内容，请为笔记本或文档设置下方的访问级别。这两项设置可以同时使用：访客先通过站点认证，再按笔记本和文档的规则访问。"
+					"Data": "如果整个站点都需要密码，可以设置 Basic 认证。如果只想保护部分内容，可以单独设置笔记本或文档的访问级别。两种方式可以同时使用，访客先登录站点，再按各自的访问规则查看内容。"
 				}
 			]
 		},
@@ -156,46 +156,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "入口"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：在文档面板中点击「更多」菜单，选择「发布访问控制」，进入发布访问控制界面"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613195219-mx2oy8p",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613195219-mx2oy8p",
-						"updated": "20260613195219"
-					},
-					"Children": [
-						{
-							"ID": "20260613195219-hwyj9kq",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613195219-hwyj9kq",
-								"updated": "20260613195219"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "设置范围"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：支持对笔记本或单个文档分别设置访问级别"
+									"Data": "在文档树的「更多」菜单中选择「发布访问控制」"
 								}
 							]
 						}
@@ -222,13 +184,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "访问级别"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "："
+									"Data": "按需要选择访问级别"
 								}
 							]
 						},
@@ -263,7 +220,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "🌐 公开：公开发布，无需密码即可访问"
+													"Data": "🌐「公开」会列在目录里，无需单独输入密码"
 												}
 											]
 										}
@@ -291,7 +248,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "🔒 受保护：公开发布，但访问前需输入密码"
+													"Data": "🔒「保护」会列在目录里，打开时需要密码"
 												}
 											]
 										}
@@ -319,7 +276,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "👻 隐藏：不在目录列表中显示，但拥有链接仍可访问"
+													"Data": "👻「隐藏」不列在目录里，有链接就能打开"
 												}
 											]
 										}
@@ -347,7 +304,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "🤫 私有：隐藏且需密码，仅持有链接和密码的用户可访问"
+													"Data": "🤫「私密」不列在目录里，打开时需要链接和密码"
 												}
 											]
 										}
@@ -375,7 +332,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "🚫 禁止：完全禁止访问，该笔记本或文档不会被发布"
+													"Data": "🚫「禁止」的内容不会发布，即使有链接也打不开"
 												}
 											]
 										}
@@ -406,13 +363,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "密码设置"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：选择需要密码的访问级别后，在弹出的对话框中设置密码"
+									"Data": "选择「保护」或「私密」后，请设置密码"
 								}
 							]
 						}
@@ -439,13 +391,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "默认行为"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：普通笔记本未设置任何访问限制时默认公开；文档还受父文档和笔记本的访问控制影响，会继承适用的密码、隐藏和禁止发布规则。加密笔记本不能发布，无论是否已解锁"
+									"Data": "文档还会继承上级文档和笔记本适用的密码、隐藏和禁止发布规则。设置时请一并检查上级的限制"
 								}
 							]
 						}
@@ -513,11 +460,16 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "发布"
+									"TextMarkTextContent": "鉴权"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 进入发布服务的设置面板"
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "发布"
 								}
 							]
 						}
@@ -545,16 +497,12 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "设置 "
+									"Data": "确认 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "服务端口号"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
 								}
 							]
 						},
@@ -589,7 +537,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "默认的端口号为 "
+													"Data": "默认端口是 "
 												},
 												{
 													"Type": "NodeTextMark",
@@ -598,11 +546,7 @@
 												},
 												{
 													"Type": "NodeText",
-													"Data": "​"
-												},
-												{
-													"Type": "NodeText",
-													"Data": "。通过 Docker 部署并启用发布服务时，除伺服端口映射外，还需在创建容器的命令中添加 "
+													"Data": "。使用 Docker 时，除了映射思源的伺服端口，还要为发布服务映射一个固定端口。例如，在创建容器的命令中加上 "
 												},
 												{
 													"Type": "NodeTextMark",
@@ -611,7 +555,7 @@
 												},
 												{
 													"Type": "NodeText",
-													"Data": "。Docker 端口映射格式为宿主机端口:容器端口；若修改发布服务端口，应同步调整容器端口，访问时使用宿主机端口。请使用固定的发布服务端口，不要设置为 0"
+													"Data": "。冒号左边是访问时用的宿主机端口，右边要与容器内的发布服务端口一致"
 												}
 											]
 										}
@@ -639,7 +583,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "若端口号设置为 "
+													"Data": "填 "
 												},
 												{
 													"Type": "NodeTextMark",
@@ -648,7 +592,7 @@
 												},
 												{
 													"Type": "NodeText",
-													"Data": "​ 将使用随机端口"
+													"Data": " 会随机分配端口，不适合需要固定端口映射的 Docker 部署"
 												}
 											]
 										}
@@ -680,7 +624,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "开启 "
+									"Data": "如果需要站点密码，开启 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -689,7 +633,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 开关并添加 "
+									"Data": " 并添加 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -698,7 +642,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​：将使用 "
+									"Data": "。使用 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -708,16 +652,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "对访问者进行认证。访问者在浏览发布内容前必须正确输入 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "认证账户"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 中设置的用户名与密码"
+									"Data": " 时，访客需要输入用户名和密码"
 								}
 							]
 						}
@@ -751,10 +686,6 @@
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "发布服务"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 开关"
 								}
 							]
 						}
@@ -772,7 +703,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "启用后，用另一浏览器会话以访问者身份打开发布地址，确认预期文档可读、受保护内容需要认证、禁止的内容无法访问，再分享地址。不要用已通过认证的会话代替这一步检查。"
+					"Data": "分享前，请用未登录的浏览器窗口打开发布地址，检查公开内容能否阅读、受保护的内容是否要求密码，并确认禁止发布的链接打不开。"
 				}
 			]
 		},
@@ -801,7 +732,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在发布页面中，文档的字数和字符数只统计文档本身，查询嵌入块中的内容不计入统计。"
+					"Data": "发布页面只统计文档自身的字数和字符数，不计入查询嵌入块里的内容。"
 				}
 			]
 		},

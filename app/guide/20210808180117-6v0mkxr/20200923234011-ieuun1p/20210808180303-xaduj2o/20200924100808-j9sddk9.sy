@@ -91,7 +91,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If the image syntax (local relative path) like "
+					"Data": "For example, given "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -100,7 +100,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ is encountered during import, SiYuan will convert "
+					"Data": ", SiYuan adds "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -109,7 +109,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ into "
+					"Data": " to the document’s "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -120,7 +120,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". But if it is "
+					"Data": ". It skips "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -129,7 +129,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, it will not be converted, because the path files starting with "
+					"Data": " because the folder name starts with "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -138,7 +138,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ are hidden files, SiYuan will not process them."
+					"Data": ", which marks it as hidden."
 				}
 			]
 		},
@@ -152,7 +152,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If you need to recognize some extended syntax (such as superscript "
+					"Data": "To import superscripts "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -161,7 +161,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, subscript "
+					"Data": ", subscripts "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -170,7 +170,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, tag "
+					"Data": ", tags "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -179,7 +179,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ and formula "
+					"Data": " or inline math "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -188,7 +188,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, etc.), please open "
+					"Data": ", first enable the corresponding options under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -211,11 +211,11 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Markdown syntax"
+					"TextMarkTextContent": "Markdown Inline Syntax"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " related switches."
+					"Data": "."
 				}
 			]
 		},
@@ -244,7 +244,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Back up the current data and keep the original archive before importing. Data import writes into the current workspace; choosing overwrite replaces existing files at matching paths. Data export contains the data folder, not a copy of the entire workspace including configuration and the history repository."
+					"Data": "Back up the current workspace and keep the original archive. A Data archive contains only the data folder. Workspace settings, file history and the data repository are stored separately. Importing writes to the current workspace."
 				}
 			]
 		},
@@ -308,7 +308,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On the same settings page, "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -317,7 +317,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " packages the entire "
+					"Data": " on the same page to package the entire "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -326,7 +326,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " folder of the current workspace. If you already have a Data archive, check which files an import will change before confirming:"
+					"Data": " folder. Before importing, check which files will be replaced."
 				}
 			]
 		},
@@ -361,7 +361,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Duplicate files are overwritten"
+									"Data": "If you choose to overwrite, the version in the archive replaces the file at the same path"
 								}
 							]
 						}
@@ -389,7 +389,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Add files that do not exist"
+									"Data": "Files found only in the archive are added to the workspace"
 								}
 							]
 						}
@@ -417,7 +417,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Files that exist only in the destination workspace and are absent from the archive are kept"
+									"Data": "Files found only in the workspace are kept"
 								}
 							]
 						}
@@ -620,7 +620,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Edit content copy"
+					"Data": "Copy part of a document"
 				}
 			]
 		},
@@ -634,7 +634,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Select the passage and press Ctrl+C (Cmd+C on macOS). Pasting into a plain-text editor usually gives you Markdown. A rich-text destination can keep the formatting."
+					"Data": "After copying text from a note, pasting it into a plain-text editor usually gives you Markdown. Rich-text apps can keep the formatting."
 				}
 			]
 		},
@@ -648,7 +648,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To copy the exported layout, open "
+					"Data": "To copy the exported layout, choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -662,20 +662,11 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Toggle Mode"
+					"TextMarkTextContent": "Switch to Export Preview mode"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Export Preview"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " at the top right of the editor. Select and copy the passage in the preview."
+					"Data": " at the top right of the editor. Copy the passage from the preview."
 				}
 			]
 		},
@@ -704,7 +695,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After selecting the document on the document panel, right-click and select "
+					"Data": "Right-click a document in the document tree and choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -713,16 +704,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ or select "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Export"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ from the "
+					"Data": ", or open "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -731,7 +713,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ menu in the upper right corner of the editor tab:"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Export"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " at the top right of the editor. Then choose a format."
 				}
 			]
 		},
@@ -1077,7 +1068,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "There are some options in "
+					"Data": "For more layout options, see "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1095,7 +1086,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to configure export processing, please refer to the prompt information on this interface for details."
+					"Data": ". Open the exported file to check the text, images and links."
 				}
 			]
 		},

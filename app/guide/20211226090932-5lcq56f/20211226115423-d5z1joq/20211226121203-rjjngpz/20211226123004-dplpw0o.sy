@@ -81,7 +81,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "第一次使用可以先做一個會議記錄範本：在普通文檔中寫好「議題」「討論」「待辦」三段，再按下面的方法匯出為範本。這一步不需要撰寫函數。"
+					"Data": "可以先做一個會議紀錄範本。在普通文件裡寫下「議題」「討論」「待辦」三個小標題，下面留出記錄的位置。"
 				}
 			]
 		},
@@ -95,7 +95,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "先在文檔中撰寫要重複使用的內容，再透過文檔選單的 "
+					"Data": "從文件選單選擇 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -113,7 +113,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 儲存，選擇名稱和儲存位置。需要修改範本時，可從範本管理中編輯原始碼並預覽；也可以返回來源文檔，修改後重新匯出。"
+					"Data": "，為範本命名並選擇儲存位置。以後可以在範本管理中修改和預覽，也可以修改原文件後重新匯出。"
 				}
 			]
 		},
@@ -128,7 +128,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "調用範本"
+					"Data": "插入範本"
 				}
 			]
 		},
@@ -208,7 +208,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "預覽上下文決定範本執行時使用哪篇文檔的資訊；預覽不會修改該文檔。檢查預覽後再將範本插入正文。"
+					"Data": "預覽時可以指定一篇文件，看看範本會怎樣使用它的標題、日期等資訊。預覽不會改動文件。"
 				}
 			]
 		},
@@ -222,7 +222,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "範本保留了匯出來源文件 ID 時，可以點擊預覽按鈕旁或項目選單中的開啟匯出範本的文件，返回仍可在目前工作空間存取的來源文件。開啟後會關閉範本管理；編輯並重新匯出後，再次開啟範本管理即可載入更新後的範本。"
+					"Data": "要回到原文件，點預覽按鈕旁或項目選單中的「開啟匯出範本的文件」。範本需保留原文件 ID，且目前工作空間仍能存取這篇文件。修改並重新匯出後，再開啟範本管理即可看到新版本。"
 				}
 			]
 		},
@@ -265,7 +265,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "將文檔儲存為範本時，「範本中的資料庫」會對文檔內所有資料庫區塊統一套用一種模式。「建立完整副本」為預設選項：每次使用範本都會建立獨立資料庫，之後不再與來源資料庫同步，並會移除區塊級情境篩選。「建立鏡像副本」會保留現有資料庫引用與情境篩選：插入的資料庫區塊與來源資料庫共用資料和檢視設定。引用模式要求目標文檔能在同一加密邊界內存取來源資料庫，否則範本插入會失敗。將引用的共用任務資料庫與資料庫區塊「情境篩選」中的「專案」關聯欄位搭配使用（包含任一項 - 目前文件），可讓同一個專案範本在每個專案文件中只顯示關聯至該專案的任務。"
+					"Data": "如果每次開會都要一份獨立的任務表，保留預設的「建立完整副本」即可。新表會移除區塊級情境篩選，之後和原表互不影響。要讓多個專案共用一張任務表，選「建立鏡像副本」，新舊表會共享資料和檢視設定，並保留情境篩選。比如，把「專案」關聯欄位的篩選條件設為「包含任一項 - 目前文件」，每篇專案文件就只顯示自己的任務。這個選擇適用於範本裡的所有資料庫。使用鏡像副本時，目標文件必須能存取來源資料庫，不能跨加密範圍插入。"
 				}
 			]
 		},
@@ -294,7 +294,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "僅在編輯器中手動插入範本時，"
+					"Data": "手動插入含 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -303,7 +303,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 才會生效。範本演算完成後，思源會先顯示計劃建立的完整子文檔樹，確認後才建立；取消不會插入範本或建立文檔。同一父文檔下即使已有同名文檔也會始終新建，不會重複使用或覆蓋。一次撤銷會同時移除本次插入的範本內容和本次建立的所有子文檔。單次計劃最多建立 128 個文檔，宣告的子文檔樹最多 16 層；實際文件樹深度仍受「允許建立深度大於 7 層的子文件」設定限制。"
+					"Data": " 的範本時，思源會先列出要建立的子文件。確認後才會插入內容並新增文件。同名文件也會單獨建立，原文件不會被覆蓋。撤銷一次就能同時移除本次插入的內容和新增的子文件。一次最多建立 128 篇，範本中最多巢狀 16 層。實際深度還受「允許建立深度大於 7 層的子文件」限制。"
 				}
 			]
 		},
@@ -344,7 +344,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "執行此範例前，請在目前範本套件中建立 "
+					"Data": "範例會新增「資料」和「複盤」，並在「資料」下建立「摘錄」。試用前，請先在目前範本套件中建立 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -353,7 +353,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。它是範例引用的子文檔內容範本；也可以將該路徑改為既有的範本路徑。"
+					"Data": "，或將程式碼中的路徑改為現有的範本路徑。"
 				}
 			]
 		},
@@ -425,13 +425,17 @@
 			},
 			"Children": [
 				{
+					"Type": "NodeText",
+					"Data": "用 "
+				},
+				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
 					"TextMarkTextContent": "renderDocRef \"children\" <id>"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 傳回建立計畫中的靜態子文件描述清單；"
+					"Data": " 列出預計建立的子文件。要引用其中一篇文件，用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -440,7 +444,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 根據文件 ID 傳回指向計畫文件的靜態區塊引用文字，不依賴標題或可讀路徑；"
+					"Data": " 依 ID 產生靜態區塊引用。按路徑查詢時，仍可使用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -449,7 +453,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 為依可讀路徑查詢的相容入口。"
+					"Data": "。"
 				}
 			]
 		},
@@ -494,13 +498,17 @@
 			},
 			"Children": [
 				{
+					"Type": "NodeText",
+					"Data": "新增文件、日記或資料庫項目時自動套用的範本不會執行 "
+				},
+				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
 					"TextMarkTextContent": "createDocTree"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 不會在自動套用的內容範本中執行，例如新建文檔、日記和資料庫條目使用的內容範本。本期不包含資料庫或資源封裝，也不支援將整個文檔子樹匯出為範本。"
+					"Data": "。這個函式也不能打包資料庫和資源檔案，或把整棵文件樹匯出為範本。"
 				}
 			]
 		},
@@ -576,7 +584,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "範本使用的是 "
+					"Data": "思源使用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -586,16 +594,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "進行實作，如果你對此有了解的話，可以實作一些程式邏輯在裡面，比如比較邏輯、叠代邏輯等。另外，為了避免語法沖突，範本語法使用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".action{action}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "（而不是 "
+					"Data": "，可以在範本中寫條件判斷和迴圈。為避免語法衝突，請把 Go 範例中的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -604,7 +603,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）。"
+					"Data": " 改寫成 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".action{action}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -618,7 +626,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "我們通過開原專案 Sprig (GitHub repo: Masterminds/sprig) 內置了一些變量和函數來豐富範本。比如可通過 "
+					"Data": "例如，插入 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -627,7 +635,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 來渲染當前時間，更多用法請參考 "
+					"Data": " 可以顯示目前時間。更多函式見 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -651,7 +659,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "關於日期時間格式化有個細節需要"
+					"Data": "請"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -660,7 +668,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "：Go 程式語言的格式化比較特殊：不是使用 "
+					"Data": "，Go 用固定的範例時間來表示日期格式。要得到 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -669,7 +677,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，而是使用 "
+					"Data": " 這樣的年月日和時間，範本中應寫 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -678,7 +686,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 這個固定時間格式（"
+					"Data": "。原理見"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -688,7 +696,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）。"
+					"Data": "。"
 				}
 			]
 		},
@@ -702,7 +710,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "除了 Sprig 內置的變量和函數，還支援如下變量和函數："
+					"Data": "思源還提供以下變數和函式。"
 				}
 			]
 		},
@@ -736,17 +744,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "title"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​：該變量用於插入當前文檔名。比如範本內容為 "
+									"Data": " 插入目前文件的標題。例如，"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -755,7 +759,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​，則調用後會以一級標題語法插入到當前文檔內容中"
+									"Data": " 會把文件標題插入為一級標題"
 								}
 							]
 						}
@@ -782,17 +786,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "id"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​：該變量用於插入當前文檔 ID"
+									"Data": " 插入目前文件的 ID"
 								}
 							]
 						}
@@ -861,17 +861,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "alias"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​：該變量用於插入當前文檔別名"
+									"Data": " 插入目前文件的別名"
 								}
 							]
 						}
@@ -898,17 +894,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "getHPathByID"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​：該函數用於傳回區塊 ID 對應區塊的可讀路徑"
+									"Data": " 根據區塊 ID 返回可讀路徑"
 								}
 							]
 						}
@@ -935,17 +927,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "queryBlocks"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​：該函數用於查詢資料庫，返回值為 blocks 列表"
+									"Data": " 傳回符合條件的區塊清單。下面的例子列出今天更新過、含有 foo 的段落，按更新時間從新到舊取前 3 條"
 								}
 							]
 						},
@@ -969,7 +957,7 @@
 								},
 								{
 									"Type": "NodeCodeBlockCode",
-									"Data": ".action{ $today := now | date \"20060102150405\" }\n.action{ $blocks := queryBlocks \"SELECT * FROM blocks WHERE content LIKE '?' AND updated > '?' LIMIT ?\" \"%foo%\" $today \"3\" }\n"
+									"Data": ".action{ $today := now | date \"20060102\" }\n.action{ $blocks := queryBlocks \"SELECT * FROM blocks WHERE type = 'p' AND content LIKE '?' AND substr(updated, 1, 8) = '?' ORDER BY updated DESC LIMIT ?\" \"%foo%\" $today \"3\" }\n.action{range $blocks}\n- .action{.Content}\n.action{end}\n"
 								},
 								{
 									"Type": "NodeCodeBlockFenceCloseMarker",
@@ -1000,17 +988,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "getBlock"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​：函數用於根據區塊 ID 查詢資料庫，傳回值為 block"
+									"Data": " 根據 ID 查詢一個區塊"
 								}
 							]
 						},
@@ -1064,17 +1048,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "querySpans"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​：該函數用於查詢資料庫，返回值為 spans 列表"
+									"Data": " 傳回符合條件的行內元素清單"
 								}
 							]
 						},
@@ -1129,17 +1109,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "querySQL"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​：函數用於查詢資料庫，傳回值為結果集"
+									"Data": " 執行唯讀 SQL 查詢並傳回結果"
 								}
 							]
 						},
@@ -1194,17 +1170,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "statBlock"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​：此函數用於統計區塊內容"
+									"Data": " 傳回區塊的統計資訊，可按欄位取值"
 								}
 							]
 						},
@@ -1266,8 +1238,13 @@
 											},
 											"Children": [
 												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "RuneCount"
+												},
+												{
 													"Type": "NodeText",
-													"Data": "RuneCount"
+													"Data": " 字元數"
 												}
 											]
 										}
@@ -1294,8 +1271,13 @@
 											},
 											"Children": [
 												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "WordCount"
+												},
+												{
 													"Type": "NodeText",
-													"Data": "WordCount"
+													"Data": " 字數"
 												}
 											]
 										}
@@ -1322,8 +1304,13 @@
 											},
 											"Children": [
 												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "LinkCount"
+												},
+												{
 													"Type": "NodeText",
-													"Data": "LinkCount"
+													"Data": " 超連結數"
 												}
 											]
 										}
@@ -1350,8 +1337,13 @@
 											},
 											"Children": [
 												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "ImageCount"
+												},
+												{
 													"Type": "NodeText",
-													"Data": "ImageCount"
+													"Data": " 圖片數"
 												}
 											]
 										}
@@ -1378,8 +1370,13 @@
 											},
 											"Children": [
 												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "RefCount"
+												},
+												{
 													"Type": "NodeText",
-													"Data": "RefCount"
+													"Data": " 區塊引用數"
 												}
 											]
 										}
@@ -1406,8 +1403,13 @@
 											},
 											"Children": [
 												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "BlockCount"
+												},
+												{
 													"Type": "NodeText",
-													"Data": "BlockCount"
+													"Data": " 區塊數"
 												}
 											]
 										}
@@ -1438,17 +1440,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "runeCount"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​：該函數用於傳回字符串中的字符數"
+									"Data": " 返回字串中的字元數"
 								}
 							]
 						}
@@ -1475,17 +1473,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "wordCount"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​：該函數用於傳回字符串中的字數"
+									"Data": " 返回字串中的字數"
 								}
 							]
 						}
@@ -1512,17 +1506,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "parseTime"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​：該函數用於將時間格式的字符串解析為 "
+									"Data": " 將日期或時間字串轉為 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1531,7 +1521,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 類型，以便使用更多格式化方法渲染該時間"
+									"Data": "，方便按需要調整顯示格式"
 								}
 							]
 						}
@@ -1558,17 +1548,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "Weekday"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​：函數用來傳回週幾 "
+									"Data": " 用數字表示星期幾（"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1577,7 +1563,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "）"
 								}
 							]
 						}
@@ -1604,17 +1590,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "WeekdayCN"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​：函數用來傳回週幾 "
+									"Data": " 用中文表示星期幾，星期日寫作「日」（"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1623,7 +1605,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "）"
 								}
 							]
 						}
@@ -1650,17 +1632,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "WeekdayCN2"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​：函數用來傳回週幾 "
+									"Data": " 用中文表示星期幾，星期日寫作「天」（"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1669,7 +1647,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "）"
 								}
 							]
 						}
@@ -1817,17 +1795,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "ISOWeekDate"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​：此函數用於傳回指定週幾的日期 "
+									"Data": " 返回指定星期幾的日期，類型為 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1836,7 +1810,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​，例如傳回本週四的日期 "
+									"Data": "。例如，"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1845,7 +1819,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": " 返回本週四的日期"
 								}
 							]
 						}
@@ -2094,17 +2068,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "countif"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 統計數字列表中滿足指定比較條件的元素個數，第一個參數為數字列表，第二個參數為比較運算子（"
+									"Data": " 統計符合條件的數字有多少個。依次傳入數字清單、比較符（"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2113,7 +2083,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​/"
+									"Data": "、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2122,7 +2092,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​/"
+									"Data": "、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2131,7 +2101,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​/"
+									"Data": "、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2140,7 +2110,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​/"
+									"Data": " 或 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2149,7 +2119,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​），第三個參數為比較閾值。例如："
+									"Data": "）和比較值。例如，"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2158,7 +2128,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": " 統計大於 0 的數字有多少個"
 								}
 							]
 						}
@@ -2217,7 +2187,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "一個示例"
+					"Data": "計算相隔的天數"
 				}
 			]
 		},
@@ -2263,7 +2233,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 和 "
+					"Data": " 是從 2020 年 2 月 19 日到現在已過去的整天數，"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2272,7 +2242,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 定義了兩個變量，分別記錄當前日期距離 2020 年和 2048 年的天數。"
+					"Data": " 是到 2048 年 2 月 19 日還剩的整天數。"
 				}
 			]
 		},
@@ -2305,7 +2275,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在文件插入、預覽、日記內文範本或資料庫範本欄位中，使用 httpGet 讀取公網 HTTP/HTTPS 介面，再用 fromJson 解析 JSON 內文。傳回值包含 ok、status、body、error；傳回的內文不會作為範本執行。請將範例網址替換為自己的介面："
+					"Data": "插入或預覽範本時，可以用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "httpGet"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 讀取公網 HTTP 或 HTTPS 介面，再用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "fromJson"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 解析 JSON。日記內文範本和資料庫範本欄位也能使用。傳回結果包含 ok、status、body 和 error。思源不會把傳回的內文當作範本執行。試用時，請把下方網址換成自己的介面。"
 				}
 			]
 		},
@@ -2346,7 +2334,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "選用參數為 dict \"headers\" (dict \"Authorization\" \"Bearer ...\") \"timeout\" 5，timeout 單位為秒，上限 10 秒。僅支援 GET，不支援內網或代理。請勿在可分享的範本中填寫真實金鑰；金鑰可能隨範本同步、分享。跨來源重新導向會清空自訂請求標頭，不會自動攜帶思源登入憑證。網域解析為非公網位址（包括代理 Fake-IP 位址）時會阻止存取；請將介面網域排除於 Fake-IP 之外或使用真實 IP 解析。"
+					"Data": "選用參數範例為 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "dict \"headers\" (dict \"Authorization\" \"Bearer ...\") \"timeout\" 5"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。逾時時間以秒為單位，最長 10 秒。只支援存取公網的 GET 請求，不支援內網和代理。如果使用 Fake-IP，請讓介面域名解析到真實的公網地址。跨來源重新導向會清空自訂請求標頭，請求也不會自動攜帶思源的登入憑據。範本可能被同步或分享，請勿在其中寫入真實金鑰。"
 				}
 			]
 		},
@@ -2360,7 +2357,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "需要確認時，會顯示範本來源和實際目標，查詢參數值與請求標頭值會隱藏。選擇「本次允許」後，目前執行中的同一範本版本可存取多個公網目標，包括後續請求和重新導向；此範本可將其有權讀取的筆記內容傳送到外部服務，但許可不會擴大讀取權限，請先核對範本內容。拒絕不會傳送請求。右上角顯示執行狀態。關閉視窗、切換預覽或鎖定筆記本會終止等待並捨棄結果；無可互動視窗、背景執行、發佈頁面或筆記本鎖定時都不會自動放行。"
+					"Data": "允許連網前，請檢查範本。它能把自己有權讀取的筆記內容發給外部服務。確認視窗會顯示範本來源和請求目標，隱藏查詢參數值和請求標頭的值。「本次允許」對本次執行中同一版本的範本有效，包括後續請求、其他目標和重新導向。拒絕後不會傳送請求。切換預覽、關閉視窗或鎖定筆記本會停止等待並丟棄結果。背景執行、發布頁面、筆記本已鎖定或沒有可確認的視窗時，都不會自動放行。"
 				}
 			]
 		},
@@ -2374,7 +2371,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "核心可驗證來源的已儲存檔案範本，以及資料庫欄位範本，可選擇「一律允許此範本聯網」。許可依目前工作空間內的範本來源和內容版本儲存在本機，不限目前目標文件或已解鎖筆記本，也不隨內建匯出或同步傳遞；修改、複製或匯入後需重新確認。引用的子範本檔案獨立確認，不繼承父範本許可。在範本管理中可查看狀態，透過範本的更多選單撤銷單一許可，或使用頂部的「撤銷所有範本聯網許可」按鈕撤銷全部許可（包含資料庫）；資料庫欄位的範本設定中，原始碼包含 httpGet 時顯示聯網許可狀態和撤銷操作。"
+					"Data": "已儲存且來源可驗證的檔案範本和資料庫欄位範本，可以選擇「一律允許此範本聯網」。授權只儲存在本機目前工作空間，適用於該版本的範本能存取的所有文件，不隨同步或匯出傳遞。範本被修改、複製或匯入後要重新確認，子範本也要單獨授權。在範本管理的更多選單中可撤銷單一授權。頂部的「撤銷所有範本聯網許可」也會撤銷資料庫範本的授權。使用 httpGet 的資料庫範本還可以在欄位設定中檢視和撤銷授權。"
 				}
 			]
 		},
@@ -2388,7 +2385,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "不選擇一律允許時，同一視窗內成功預覽後 30 秒內的一次插入仍可重用確認，要求範本及其引用內容、目標文件和筆記本、實際請求均未變更。插入會重新取數，不重用預覽結果。修改或關閉、切換預覽，鎖定筆記本、中斷連線或超過時限會使這次交接失效。此便利僅用於預覽後的插入，不適用於資料庫、日記或其他執行。"
+					"Data": "只選「本次允許」時，預覽成功後 30 秒內在同一視窗插入一次，通常無需再次確認，但會重新取得資料。範本及其引用內容、文件、筆記本或請求發生變化，或者關閉或切換預覽、鎖定筆記本、斷開連線後，都需要重新確認。此規則只適用於預覽後手動插入範本。"
 				}
 			]
 		},
@@ -2402,7 +2399,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "相同請求在本次執行、相同資料範圍及憑證內重用。資料庫請求每 32 次為一批，批次間等待 100 毫秒，單次執行最多 1024 個目標請求，含重新導向；其他範本仍最多 32 個目標請求。所有執行均最多呼叫函式 1024 次，單一回應最多 1 MiB，回應內文合計最多 8 MiB，範本輸出合計最多 8 MiB。網路耗時合計最多 30 秒，總執行時限 2 分鐘，確認最多等待 1 分鐘。時限會在聯網或輸出時檢查，請避免長時間不聯網也不輸出內容的迴圈。"
+					"Data": "同一次執行中，資料範圍和憑據都相同的重複請求會複用結果。普通範本最多發出 32 個請求，資料庫範本最多 1024 個，重新導向也計入次數。每次執行最多呼叫函式 1024 次。單一回應最多 1 MiB，所有回應合計最多 8 MiB，範本輸出也不能超過 8 MiB。連網總時長上限為 30 秒，執行上限為 2 分鐘，等待確認最多 1 分鐘。請避免長時間沒有連網或輸出的迴圈。"
 				}
 			]
 		},
@@ -2458,7 +2455,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "網路失敗、拒絕存取和 HTTP 非成功狀態透過 error 傳回，可用 ok 分支顯示備用內容。超過總額度或執行中斷時，不會插入結果。新增日記中斷後，已建立的文件仍保留，不會自動重試內文範本。資料庫屬性面板使用相同的連網確認和範本許可。開啟欄位編輯器不會取得資料，儲存修改後重新計算。一般 HTTP 範本解析或求值錯誤顯示於出錯欄位，不影響其他欄位顯示；取消執行或鎖定筆記本後仍捨棄結果。"
+					"Data": "網路故障、拒絕存取或 HTTP 請求失敗時，範本可以根據 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "ok"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 顯示備用內容，用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "error"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 檢視原因。超出限額或執行中斷時，不會插入結果。新增的日記仍會保留，但不會自動重試正文範本。資料庫屬性面板沿用同樣的連網許可，開啟欄位編輯器時不會取數，儲存後才會重新計算。單一欄位出錯時，其他欄位仍能正常顯示。取消執行或鎖定筆記本後，結果會被丟棄。"
 				}
 			]
 		}

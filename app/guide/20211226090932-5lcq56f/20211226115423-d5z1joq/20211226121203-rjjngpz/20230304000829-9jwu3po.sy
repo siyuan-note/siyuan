@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源提供 AI 編輯、AI 智能體和語意搜尋功能。使用這些功能前，需要依照實際用途設定相應的 API 提供商和模型。官方服務商的預設 API 基礎網址為唯讀。模型聚合平台、本機服務和自訂提供商可以編輯 API 基礎網址。"
+					"Data": "想潤飾一段文字，可以用智慧編輯。需要搜尋、整理多篇筆記時，可以請智能體幫忙。使用前請依用途設定提供商和模型。官方服務商的 API 基礎位址無法修改，使用模型聚合平台、本機服務或自訂提供商時可以自行填寫。"
 				}
 			]
 		},
@@ -77,7 +77,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "AI"
+					"TextMarkTextContent": "人工智能"
 				},
 				{
 					"Type": "NodeText",
@@ -86,11 +86,11 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "模型提供商"
+					"TextMarkTextContent": "API 提供商"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 查看餘額、價格、用量和帳單。通常在鏈滴儲值，原生 iOS 版透過 App 內購買儲值。"
+					"Data": " 中查看餘額、價格、用量和帳單。通常在鏈滴儲值，原生 iOS 版請透過 App 內購買儲值。"
 				}
 			]
 		},
@@ -118,7 +118,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用思源 DeepSeek 自動辨識圖片時，在 "
+					"Data": "如需自動識圖，在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -136,7 +136,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中選擇 AI 提供商和思源按量計費模型，再開啟自動辨識並同意傳送範圍。背景傳送需要這項授權。"
+					"Data": " 中選擇 AI 提供商和思源按量計費模型，開啟自動辨識並確認允許在背景傳送哪些內容。"
 				}
 			]
 		},
@@ -353,7 +353,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中設定並啟用 API 提供商和模型"
+									"Data": " 中選擇並啟用提供商和模型"
 								}
 							]
 						}
@@ -413,7 +413,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中選擇本次編輯使用的預設模型"
+									"Data": " 中選擇預設模型"
 								}
 							]
 						}
@@ -446,7 +446,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "先選取一小段可傳送給服務商的文字，從選取工具列或區塊標選單選擇 "
+									"Data": "選取一段可以傳送給服務商的文字，從選取工具列或區塊圖示選單開啟 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -455,7 +455,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "，輸入「用一句話概括這段內容」，點擊 "
+									"Data": "。輸入「用一句話概括這段內容」，選擇 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -464,7 +464,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "。看到結果後核對原意，再複製或插入至原區塊後方；需要時重試或停止。模型會收到來源區塊 ID，編輯選取範圍時還會收到前後文"
+									"Data": "。核對結果後，可以複製或插入原區塊下方。模型會收到來源區塊 ID，處理選取文字時還會收到上下文"
 								}
 							]
 						}
@@ -482,7 +482,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "從空白處開始撰寫時，可使用 /AI 編寫開啟撰寫對話框。"
+					"Data": "要從空白處開始寫，輸入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/AI 編寫"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 開啟撰寫對話框。"
 				}
 			]
 		},
@@ -525,7 +534,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "AI 智能體可以結合目前編輯器上下文和工具，完成搜尋、整理、建立與修改知識庫內容等任務。具體使用方式請參閱 "
+					"Data": "你可以讓 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -536,7 +545,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": " 結合目前文件查詢相關筆記，把幾次會議的決定整理到專案計畫裡。"
 				}
 			]
 		},
@@ -565,7 +574,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "語意搜尋根據文字含義尋找相關內容，適合檢索措辭不同但主題相近的筆記。設定和使用方式請參閱 "
+					"Data": "只記得大意時，可以用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -576,7 +585,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": "。比如，搜「專案推遲了」，也能找到寫著「交付日期後移」的筆記。"
 				}
 			]
 		},
@@ -605,7 +614,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "智能體可以使用 TypeSafe System One（Jev）或 OpenAI Decisions API 完成分類、篩選和評分。設定和使用方式請參閱 "
+					"Data": "讓智能體用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -616,7 +625,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": " 按同一標準給一批筆記分類、篩選或評分。可選 TypeSafe System One（Jev）或 OpenAI Decisions API。"
 				}
 			]
 		},
@@ -645,7 +654,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "MCP 服務可讓支援 MCP 的用戶端透過標準協定呼叫思源提供的工具。設定與使用方式請參閱 "
+					"Data": "其他應用程式可透過 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -656,7 +665,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": " 搜尋、讀取或修改思源裡的筆記。連線前請先了解授權範圍。"
 				}
 			]
 		},
@@ -685,7 +694,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "長期記憶可保留跨對話使用的事實和偏好。啟用、管理及隱私說明請參閱 "
+					"Data": "希望智能體在新對話裡也記得你的寫作偏好，可以開啟 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -696,7 +705,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": "。啟用前請了解哪些內容會傳送給模型。"
 				}
 			]
 		},
@@ -725,7 +734,34 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "AI 編輯用於處理指定文字，例如續寫、摘要、翻譯和潤飾。在頂部輸入框填寫一次性指令，點擊「使用」即可執行，不會自動儲存為自定義操作。桌面端按 Enter 執行，Shift+Enter 換行；行動端點擊「使用」執行。獨立的搜尋框用於篩選常用操作和已儲存的操作。如需重複使用某條指令，請透過「自定義操作...」儲存。行動端結果面板的標題列會顯示「AI 產生」標示。"
+					"Data": "頂部輸入框裡的指令只執行一次。常用的指令可以在「自定義操作...」中儲存，以後用搜尋框查詢。桌面版按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 執行，按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " + "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 換行。行動版點「使用」執行，結果面板的標題欄會標出「AI 產生」。"
 				}
 			]
 		},
@@ -766,7 +802,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中選擇智慧編輯的預設模型和思考強度。選擇「預設」時，由模型決定思考強度。在結果面板切換模型或思考強度，會依新選項重新產生目前的任務結果。"
+					"Data": " 中可以調整思考強度。選「預設」時由模型決定。直接在結果面板中切換模型或思考強度，目前結果會重新生成。"
 				}
 			]
 		},
@@ -780,7 +816,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用 ChatGPT 帳號時，在 "
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -794,11 +830,20 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "AI"
+					"TextMarkTextContent": "人工智能"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中開啟 ChatGPT 服務商設定，為目前裝置的工作空間選擇帳號並儲存。登入憑證與帳號綁定儲存在本機，不隨 conf.json 或設定匯出檔案儲存。每台裝置需分別登入並選擇一次帳號；之後複製設定時，既有服務商仍使用目標裝置自己的帳號綁定。新增服務商或移動工作空間目錄後，需要重新選擇帳號。升級後也需要重新選擇一次，既有登入憑證會保留。"
+					"Data": " 的 ChatGPT 服務商設定中，為目前工作空間選擇帳號。每台裝置都要分別登入並選擇帳號。憑證與帳號綁定只儲存在本機，不會寫入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "conf.json"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或設定匯出檔案。複製設定不會變更目標裝置既有的帳號綁定。新增服務商、移動工作空間目錄或升級後，請重新選擇帳號。原有的登入憑證會保留。"
 				}
 			]
 		},

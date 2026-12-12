@@ -252,16 +252,21 @@
     --b3-callout-warning: var(--b3-highlight-current-background);
 
     /* 表格 */
-    --b3-table-even-background: rgba(255, 255, 255, .06);
+    --b3-table-even-background: rgba(225, 231, 242, .075);
 
     /* 数据库 */
-    --b3-av-gallery-shadow: rgba(0, 0, 0, 0.04) 0px 2px 4px 0px, var(--b3-border-color) 0px 0px 0px 1px;
+    --b3-av-grid-line: rgba(225, 231, 242, .085);
+    --b3-av-gallery-shadow: 0 1px 3px rgba(0, 0, 0, .18), 0 0 0 1px var(--b3-border-color);
+    --b3-av-calendar-weekend-background: #25272a;
+    --b3-av-chart-colors: #79a6f8 #5abca9 #eab06b #ac92e6 #e48691 #63b4da #a5b875 #d889ba;
 
     /* 嵌入块 */
     --b3-embed-background: transparent;
+    --b3-embed-border-color: #626872;
 
     /* 引述块 */
     --b3-bq-background: transparent;
+    --b3-bq-border-color: #505660;
 
     /* 父块颜色 */
     --b3-parent-background: var(--b3-theme-background);

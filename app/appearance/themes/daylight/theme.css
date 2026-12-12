@@ -252,16 +252,21 @@
     --b3-callout-warning: var(--b3-highlight-current-background);
 
     /* 表格 */
-    --b3-table-even-background: rgba(0, 0, 0, .04);
+    --b3-table-even-background: rgba(40, 55, 80, .055);
 
     /* 数据库 */
-    --b3-av-gallery-shadow: rgba(0, 0, 0, 0.04) 0px 2px 4px 0px, var(--b3-border-color) 0px 0px 0px 1px;
+    --b3-av-grid-line: #e9ecf0;
+    --b3-av-gallery-shadow: 0 1px 3px rgba(32, 44, 64, .055), 0 0 0 1px var(--b3-border-color);
+    --b3-av-calendar-weekend-background: #f7f8fa;
+    --b3-av-chart-colors: #4278d9 #329688 #dd9144 #9075cb #d66770 #469bc1 #819654 #ba699f;
 
     /* 嵌入块 */
     --b3-embed-background: transparent;
+    --b3-embed-border-color: #b8c0cb;
 
     /* 引述块 */
     --b3-bq-background: transparent;
+    --b3-bq-border-color: #cdd5e0;
 
     /* 父块颜色 */
     --b3-parent-background: var(--b3-theme-background);
@@ -281,5 +286,5 @@
 }
 
 .b3-typography .code-block, .protyle-wysiwyg .code-block, .mindmap-view__content .code-block {
-    background-color: rgba(27, 31, 35, .05);
+    background-color: var(--b3-theme-surface);
 }

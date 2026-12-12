@@ -564,9 +564,21 @@ export const renderCalendar = async (blockElement: HTMLElement, protyle: IProtyl
     root.querySelectorAll<HTMLElement>("[data-calendar-item]").forEach(item => {
         item.classList.toggle("av__gallery-item--select", selectedItemIDs.has(item.dataset.calendarItem));
     });
-    const refresh = () => {
+    const refresh = (targetDate?: number) => {
         blockElement.removeAttribute("data-render");
-        void avRender(blockElement, protyle);
+        void avRender(blockElement, protyle, targetDate === undefined ? undefined : () => {
+            // 跳转时只移动日历内部的横向滚动条，避免改变文档阅读位置。
+            const scroll = blockElement.querySelector<HTMLElement>(".av__calendar-scroll");
+            const day = scroll?.querySelector<HTMLElement>(`[data-calendar-day="${targetDate}"]`);
+            if (!day || scroll.scrollWidth <= scroll.clientWidth) {
+                return;
+            }
+            const bounds = scroll.getBoundingClientRect();
+            const rect = day.getBoundingClientRect();
+            if (rect.left < bounds.left || rect.right > bounds.right) {
+                scroll.scrollLeft += (rect.left + rect.right - bounds.left - bounds.right) / 2;
+            }
+        });
     };
     const create = (date: number) => {
         if (!dateEditable || !canEditCalendar(protyle)) {
@@ -624,7 +636,7 @@ export const renderCalendar = async (blockElement: HTMLElement, protyle: IProtyl
                 openCalendarJump(state.anchor, state.weekStart, date => {
                     state.anchor = date;
                     state.expandedWeeks.clear();
-                    refresh();
+                    refresh(date);
                 });
                 return;
             }
@@ -641,7 +653,7 @@ export const renderCalendar = async (blockElement: HTMLElement, protyle: IProtyl
             state.anchor = Math.max(new Date("0001-01-01T00:00:00").getTime(),
                 Math.min(new Date("9999-12-31T00:00:00").getTime(), state.anchor));
             state.expandedWeeks.clear();
-            refresh();
+            refresh(action === "today" ? state.anchor : undefined);
         }
         const add = target.closest<HTMLElement>("[data-calendar-add]");
         if (add && editable) {

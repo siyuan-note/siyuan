@@ -30,6 +30,7 @@ const browserCases = async (source: string, css: string) => {
         isCalendarDateColumn: () => true,
         getCalendarUndatedHTML: () => "", bindCalendarUndated() {},
         genTabHeaderHTML: () => "", deferAvSearchRender: () => false, captureAvSearchSelection() {}, bindAvSearch() {},
+        avRender: (_block: HTMLElement, _protyle: IProtyle, callback?: () => void) => callback?.(),
         getAVSelectedItemIDs: (): string[] => [], setAVData() {}, finishAVLocate() {}, renderAVRichTextElements() {},
         getConditionalBackground: () => "", hasAVRenderTemplateResult: () => false,
         getAVBlockRefSubtype: () => "s", getFileTreeIconHTML: () => "",
@@ -138,6 +139,20 @@ const browserCases = async (source: string, css: string) => {
         check.deepEqual(dateWrites(resize.doOperations), [["deadline", start + 2 * 86400000]]);
         check.deepEqual(dateWrites(resize.undoOperations), [["deadline", start + 86400000]]);
 
+        block.style.width = "320px";
+        await api.renderCalendar(block, {app: {}, options: {}}, data);
+        const scroll = block.querySelector<HTMLElement>(".av__calendar-scroll");
+        const lastDay = block.querySelector<HTMLElement>(`[data-calendar-day="${end - 86400000}"]`);
+        check.ok(lastDay.getBoundingClientRect().left > scroll.getBoundingClientRect().right);
+        const now = Date.now;
+        try {
+            Date.now = () => end - 3600000;
+            block.querySelector<HTMLButtonElement>('[data-calendar-action="today"]').click();
+        } finally {
+            Date.now = now;
+        }
+        check.ok(lastDay.getBoundingClientRect().right <= scroll.getBoundingClientRect().right + 1,
+            "today reveals the whole target column in a narrow calendar");
         editor.remove();
     }
     check.deepEqual(pageErrors, [], "native interactions do not throw in event handlers");

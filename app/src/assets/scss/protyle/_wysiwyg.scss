@@ -558,7 +558,7 @@ $block-rtl-selector: ".protyle-block--rtl" !default;
 
       &[data-type="NodeBlockQueryEmbed"] {
         background-color: var(--b3-embed-background);
-        border: 1px dashed var(--b3-theme-on-surface-light);
+        border: 1px dashed var(--b3-embed-border-color, var(--b3-theme-on-surface-light));
         max-width: 100%;
         padding: 2px 4px;
 
@@ -581,7 +581,7 @@ $block-rtl-selector: ".protyle-block--rtl" !default;
         //.protyle-attr--refcount {right: 0;}
 
         & > .protyle-wysiwyg__embed {
-          border-top: 1px dashed var(--b3-theme-on-surface-light);
+          border-top: 1px dashed var(--b3-embed-border-color, var(--b3-theme-on-surface-light));
           position: relative;
 
           &:hover .protyle-icons {

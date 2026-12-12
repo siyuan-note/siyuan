@@ -2,6 +2,7 @@ import {Constants} from "../../../constants";
 import {isMobile} from "../../../util/functions";
 import {Menu} from "../../../plugin/Menu";
 import {toggleMenu} from "../../../menus/menuToggle";
+import {parseCanvasColor} from "../../../util/color";
 import {escapeHtml, escapeHtmlTextAndAttr} from "../../../util/escape";
 import {loadECharts} from "../../util/echarts";
 import {transaction} from "../../wysiwyg/transaction";
@@ -40,15 +41,57 @@ const getChartControls = (view: IAVTable): ChartControl[] => {
     return controls;
 };
 
-export const databaseChartOption = (type: IAVChartSettings["type"], points: IAVTable["chartPoints"], aggregate: IAVChartSettings["aggregate"] = "count") => {
+const chartColors = (element: Element, group?: IAVColumn) => {
+    const style = getComputedStyle(element);
+    const token = (name: string) => style.getPropertyValue(name).trim();
+    const palette = token("--b3-av-chart-colors").split(/\s+/).filter(Boolean);
+    const options = new Map(group?.options?.map(option => [option.name, option]));
+    const mode = window.siyuan.config.appearance.mode === 1 ? "dark" : "light";
+    const channels = new Map<string, ReturnType<typeof parseCanvasColor>>();
+    const rgb = (color: string) => {
+        if (!channels.has(color)) {
+            channels.set(color, parseCanvasColor(color));
+        }
+        return channels.get(color);
+    };
+    const category = (name: string) => {
+        const option = options.get(name);
+        if (!option) {
+            return;
+        }
+        const custom = option.resolvedColor?.[mode];
+        const text = custom?.color || token("--b3-font-color" + option.color);
+        const background = custom?.backgroundColor || token("--b3-font-background" + option.color);
+        // 标签的前景色和底色分别用于文字和小面积衬底，图表取两者之间的色调。
+        const fg = rgb(text);
+        const bg = rgb(background);
+        if (!fg || !bg) {
+            return text || background || undefined;
+        }
+        const mixed = [0, 1, 2].map(i => Math.round(fg[i] * .6 + bg[i] * .4));
+        return `rgb(${mixed.join(",")})`;
+    };
+    return {category, palette, ink: token("--b3-theme-on-surface"), line: token("--b3-border-color"),
+        background: token("--b3-theme-background")};
+};
+
+export const databaseChartOption = (type: IAVChartSettings["type"], points: IAVTable["chartPoints"],
+                                    aggregate: IAVChartSettings["aggregate"] = "count", group?: IAVColumn,
+                                    element: Element = document.documentElement) => {
     const lang = window.siyuan.languages;
-    const base = {backgroundColor: "transparent", animation: false, tooltip: {renderMode: "richText", confine: true}};
+    const colors = chartColors(element, group);
+    const base = {backgroundColor: "transparent", animation: false,
+        ...(colors.palette.length ? {color: colors.palette} : {}),
+        tooltip: {renderMode: "richText", confine: true, borderWidth: 0, borderRadius: 6, padding: [7, 10]}};
     if (type === "pie") {
         const fold = points.length > 24 && (aggregate !== "average" || points.every(point => point.samples > 0));
         const data = fold ? [...points].sort((a, b) => b.value - a.value) : points;
         // 饼图只需各组的相对大小，先缩放可避免多个有限数值相加后溢出。
         const scale = data.reduce((max, point) => Math.max(max, point.value), 0) || 1;
-        const slices = (fold ? data.slice(0, 23) : data).map(point => ({name: point.name || lang.empty, value: point.value / scale}));
+        const slices = (fold ? data.slice(0, 23) : data).map(point => ({
+            name: point.name || lang.empty, value: point.value / scale, original: point.value,
+            itemStyle: {color: colors.category(point.name)},
+        }));
         if (fold) {
             let total = 0;
             let samples = 0;
@@ -57,26 +100,49 @@ export const databaseChartOption = (type: IAVChartSettings["type"], points: IAVT
                 total += data[i].value / scale * count;
                 samples += count;
             }
-            slices.push({name: lang.configGroupOthers, value: aggregate === "average" ? total / samples : total});
+            const value = aggregate === "average" ? total / samples : total;
+            slices.push({name: lang.configGroupOthers, value, original: value * scale, itemStyle: {color: colors.ink}});
         }
         const compact = slices.length > 12;
-        const legend = {show: true, type: "scroll", bottom: 4, left: "center", width: "90%"};
+        const wrapLegend = slices.length <= 8 && slices.every(slice => slice.name.length <= 6);
+        const legend = {show: true, type: wrapLegend ? "plain" : "scroll", bottom: 4, left: "center", width: "96%",
+            itemWidth: 12, itemHeight: 10, itemGap: 8, pageIconSize: 12, textStyle: {color: colors.ink}};
         const compactSeries = {center: ["50%", "45%"], radius: "66%", percentPrecision: 1, minShowLabelAngle: 20,
             label: {position: "inside", formatter: "{d}%"}, labelLine: {show: false}};
-        const series = {type, labelLayout: {hideOverlap: true}, data: slices};
-        return {...base, tooltip: {...base.tooltip, formatter: "{b}: {d}%"},
+        const series = {type, labelLayout: {hideOverlap: true}, data: slices,
+            itemStyle: {borderColor: colors.background, borderWidth: 1}};
+        const format = new Intl.NumberFormat(window.siyuan.config.lang, {maximumSignificantDigits: 15});
+        const formatter = ({dataIndex, percent}: {dataIndex: number, percent: number}) => {
+            const slice = slices[dataIndex];
+            const value = Number.isFinite(slice.original) ? format.format(slice.original) + "  " : "";
+            return `${slice.name}  ${value}${percent}%`;
+        };
+        return {...base, tooltip: {...base.tooltip, formatter},
             legend: compact ? legend : {show: false},
             series: [compact ? {...series, ...compactSeries} : {...series, radius: "65%", label: {formatter: "{b}: {d}%"}}],
             media: compact ? [] : [{query: {maxWidth: 480}, option: {legend, series: [compactSeries]}}]};
     }
     const zoom = points.length > 40;
-    return {...base, grid: {left: 12, right: 16, top: 24, bottom: zoom ? 50 : 16, containLabel: true},
+    const sameYear = isAVDateType(group?.type) && points.every(point =>
+        /^\d{4}-\d{2}-\d{2}$/.test(point.name) && point.name.slice(0, 4) === points[0].name.slice(0, 4));
+    const series = type === "bar" ? {type, barMaxWidth: 56, barWidth: "58%", itemStyle: {borderRadius: [3, 3, 0, 0]},
+        data: points.map(point => {
+            const color = colors.category(point.name);
+            return color ? {value: point.value, itemStyle: {color}} : point.value;
+        })} : {type, symbol: "circle", symbolSize: 6, lineStyle: {width: 2}, data: points.map(point => point.value)};
+    const edge = sameYear ? 18 : 40;
+    return {...base, grid: {left: Math.max(8, edge - 20), right: edge, top: 20, bottom: zoom ? 50 : 16, containLabel: true},
         dataZoom: zoom ? [{type: "slider", startValue: 0, endValue: 39, bottom: 8, height: 24, showDataShadow: false}] : [],
-        xAxis: {type: "category", data: points.map(point => point.name || lang.empty), axisLabel: {hideOverlap: true}},
-        yAxis: {type: "value"}, series: [{type, data: points.map(point => point.value)}]};
+        xAxis: {type: "category", data: points.map(point => point.name || lang.empty),
+            axisLine: {lineStyle: {color: colors.line}}, axisTick: {show: false},
+            axisLabel: {hideOverlap: true, color: colors.ink, margin: 10, width: 80, overflow: "truncate",
+                showMinLabel: true, showMaxLabel: true,
+                formatter: (name: string) => sameYear ? name.slice(5) : name}},
+        yAxis: {type: "value", axisLabel: {color: colors.ink}, splitLine: {lineStyle: {color: colors.line, opacity: .65}}},
+        series: [series]};
 };
 
-type Plot = HTMLElement & {option: ReturnType<typeof databaseChartOption>};
+type Plot = HTMLElement & {option: (element: Element) => ReturnType<typeof databaseChartOption>};
 
 const createPlot = (option: Plot["option"]) => {
     const tag = "siyuan-av-chart";
@@ -105,7 +171,7 @@ const createPlot = (option: Plot["option"]) => {
                                 this.chart.resize();
                             } else {
                                 this.chart = window.echarts.init(this, window.siyuan.config.appearance.mode === 1 ? "dark" : undefined);
-                                this.chart.setOption(this.option);
+                                this.chart.setOption(this.option(this));
                             }
                         } catch {
                             this.showData();
@@ -114,6 +180,20 @@ const createPlot = (option: Plot["option"]) => {
                     this.observer.observe(this);
                 } catch {
                     this.showData();
+                }
+            }
+
+            refreshColors() {
+                if (!this.chart) {
+                    return;
+                }
+                const option = this.option(this);
+                // 保留用户已经调整的缩放范围。
+                if ("dataZoom" in option) {
+                    const {color, series, xAxis, yAxis} = option;
+                    this.chart.setOption({color, series, xAxis, yAxis});
+                } else {
+                    this.chart.setOption(option);
                 }
             }
 
@@ -222,7 +302,8 @@ export const renderDatabaseChart = (block: HTMLElement, protyle: IProtyle, data:
         fillTable();
     }
     if (!message) {
-        details.before(createPlot(databaseChartOption(view.chart.type, points, view.chart.aggregate)));
+        const group = view.columns.find(column => column.id === view.chart.groupKeyID);
+        details.before(createPlot(element => databaseChartOption(view.chart.type, points, view.chart.aggregate, group, element)));
     }
     // 原生控件使用浏览器的遍历和激活行为，外层编辑器不应挪动正文光标。
     const keepControlKey = (event: KeyboardEvent) => {

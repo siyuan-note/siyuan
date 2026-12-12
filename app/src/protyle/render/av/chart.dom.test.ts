@@ -28,7 +28,10 @@ const chartCases = async (sources: Record<string, string>, css: string) => {
     let mobile = false;
     const escape = {} as typeof import("../../../util/escape");
     new Function("exports", sources.escape)(escape);
+    const color = {} as typeof import("../../../util/color");
+    new Function("exports", sources.color)(color);
     const deps: Record<string, unknown> = {
+        "../../../util/color": color,
         "../../../constants": {Constants: {ATTRIBUTE_V_SCROLL: "vscroll", ZWSP: ""}},
         "../../../util/functions": {isMobile: () => mobile},
         "../../../plugin/Menu": {Menu: class {
@@ -71,6 +74,10 @@ const chartCases = async (sources: Record<string, string>, css: string) => {
     check(group.getAttribute("aria-haspopup") === "menu" && group.getAttribute("aria-expanded") === "false" &&
         group.querySelector("svg")?.getAttribute("aria-hidden") === "true", "selector exposes its closed menu and hides its decorative arrow");
     const value = group.querySelector<HTMLElement>(".ft__on-background");
+    element.style.fontSize = "24px";
+    check(getComputedStyle(value).fontSize === "14px" &&
+        getComputedStyle(group.querySelector(".av__chart-caption")).fontSize === "12px", "chart controls follow the UI size, independent of editor text");
+    element.style.fontSize = "";
     check(value.scrollWidth > value.clientWidth && getComputedStyle(value).whiteSpace === "nowrap", "long field stays on one line beside its arrow");
     for (const type of ["keydown", "keyup"]) {
         const editorKey = (event: Event) => event.preventDefault();
@@ -99,11 +106,16 @@ const chartCases = async (sources: Record<string, string>, css: string) => {
     for (const type of ["bar", "line", "pie"] as const) {
         view.chart.type = type;
         draw();
-        const plot = element.querySelector<HTMLElement>("siyuan-av-chart");
+        const plot = element.querySelector<HTMLElement & {refreshColors: () => void}>("siyuan-av-chart");
         for (let i = 0; i < 25 && !plot.querySelector("canvas"); i++) { await tick(); }
         const chartID = plot.getAttribute("_echarts_instance_");
         const instance = window.echarts.getInstanceById(chartID);
         check(instance && instance.getOption().series[0].type === type, type + " canvas");
+        plot.style.setProperty("--b3-av-chart-colors", "#426699 #559988");
+        plot.refreshColors();
+        const refreshed = instance.getOption();
+        check("color" in refreshed && Array.isArray(refreshed.color) && refreshed.color[0] === "#426699",
+            type + " reads the new palette after the stylesheet loads");
         if (type === "pie") {
             const option = instance.getOption() as {legend: Array<{show: boolean}>; series: Array<{type: string; label: {position: string}}>};
             check(option.legend[0].show && option.series[0].label.position === "inside", "narrow pie keeps category labels in its legend");
@@ -125,6 +137,26 @@ const chartCases = async (sources: Record<string, string>, css: string) => {
         check(!window.echarts.getInstanceById(chartID), "detached canvas disposed");
     }
     view.chartPoints = Array.from({length: 5000}, (_, i) => ({name: String(i), value: i + 1}));
+    const category = {type: "select", options: [{name: "<category>", color: "4", resolvedColor: {
+        light: {color: "#006600", backgroundColor: "#00cc00"}, dark: {color: "rgb(102, 204, 102)", backgroundColor: "#003300"},
+    }}]} as IAVColumn;
+    const colored = api.databaseChartOption("pie", points, "sum", category);
+    if (!("legend" in colored)) {
+        throw Error("missing pie");
+    }
+    const slice = colored.series[0].data[0];
+    check(slice.itemStyle.color === "rgb(0,143,0)" && slice.value === 1, "category colors use the custom light pair");
+    check(colored.tooltip.formatter({dataIndex: 0, percent: 100}).includes("2  100%"), "pie tips show original, unscaled values");
+    window.siyuan.config.appearance.mode = 1;
+    const dark = api.databaseChartOption("pie", points, "sum", category);
+    check("legend" in dark && dark.series[0].data[0].itemStyle.color === "rgb(61,143,61)", "custom dark category colors");
+    window.siyuan.config.appearance.mode = 0;
+    const dates = [{name: "2026-12-02", value: 1}, {name: "2026-12-31", value: 7}];
+    const line = api.databaseChartOption("line", dates, "sum", {type: "date"});
+    check("xAxis" in line && line.xAxis.axisLabel.formatter(dates[1].name) === "12-31" &&
+        line.xAxis.data[1] === dates[1].name, "short date ticks retain full dates for tips");
+    const years = api.databaseChartOption("line", [...dates, {name: "2027-01-01", value: 2}], "sum", {type: "date"});
+    check("xAxis" in years && years.xAxis.axisLabel.formatter(dates[1].name) === "2026-12-31", "cross-year dates keep years");
     const manyGroups = api.databaseChartOption("pie", view.chartPoints);
     check("legend" in manyGroups && manyGroups.legend.show && !manyGroups.media.length, "many groups use a scrolling legend at desktop widths");
     const pie = manyGroups.series[0].data as Array<{name: string; value: number}>;
@@ -162,7 +194,7 @@ const chartCases = async (sources: Record<string, string>, css: string) => {
 };
 
 test("database charts render three series, retain undo and dispose canvases", {skip: !canRunBrowser}, async () => {
-    const sources = browserSources({chart: "src/protyle/render/av/chart.ts", escape: "src/util/escape.ts"});
+    const sources = browserSources({chart: "src/protyle/render/av/chart.ts", escape: "src/util/escape.ts", color: "src/util/color.ts"});
     sources.library = readFileSync("stage/protyle/js/echarts/echarts.min.js", "utf8");
     sources.languages = readFileSync("appearance/langs/en.json", "utf8");
     const css = compile("src/assets/scss/mobile.scss", {logger: Logger.silent}).css;

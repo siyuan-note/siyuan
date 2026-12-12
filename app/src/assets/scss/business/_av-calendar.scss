@@ -196,8 +196,9 @@
     }
 
     &--today > span {
-      background: var(--b3-theme-primary);
+      background: var(--b3-button-background, var(--b3-theme-primary));
       color: var(--b3-theme-on-primary);
+      font-weight: 600;
     }
 
     .block__icon {
@@ -213,7 +214,7 @@
   .av__calendar-events {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 3px 0;
+    gap: 4px 0;
     min-height: 24px;
     align-items: stretch;
   }
@@ -227,7 +228,7 @@
     font-size: 12px;
     line-height: 20px;
     background: var(--b3-av-calendar-background, var(--b3-theme-primary-lightest));
-    background: color-mix(in srgb, var(--b3-av-calendar-background, var(--b3-theme-primary-lightest)) 50%, var(--b3-theme-background));
+    background: color-mix(in srgb, var(--b3-av-calendar-background, var(--b3-theme-primary-lightest)) 60%, var(--b3-theme-background));
     color: var(--b3-theme-on-background);
     border: 1px solid transparent;
     outline-offset: -1px;

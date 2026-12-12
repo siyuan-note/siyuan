@@ -36,6 +36,11 @@
     border-collapse: collapse;
     margin-top: 8px;
     max-width: 100%;
+    font-size: 87.5%;
+  }
+
+  th {
+    background-color: var(--b3-table-even-background);
   }
 
   td, th {
@@ -54,7 +59,7 @@
 .av__chart-settings {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px clamp(4px, 1.75%, 12px);
+  gap: 6px clamp(4px, 2%, 16px);
   margin-block: 8px;
 }
 
@@ -62,7 +67,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-content: center;
-  gap: 2px 5px;
+  gap: 1px 4px;
+  font-size: var(--b3-font-size, 14px);
   max-inline-size: min(100%, 16em);
   text-align: start;
   white-space: nowrap;
@@ -75,6 +81,7 @@
 
 .av__chart-caption {
   grid-column: 1 / -1;
+  color: var(--b3-theme-on-surface-light);
 }
 
 .av__chart-pages {
@@ -574,15 +581,6 @@
       &.av__row--hl {
         background-color: var(--b3-theme-primary-lightest);
 
-        &::before {
-          content: "";
-          position: absolute;
-          inset: 0;
-          border-radius: var(--b3-border-radius);
-          box-shadow: 0 1px 2px var(--b3-border-color);
-          pointer-events: none;
-        }
-
         > .av__cell {
           background-color: transparent;
         }
@@ -610,6 +608,13 @@
           flex: 1 1 12em;
           min-width: 8em;
           max-width: none;
+        }
+
+        &[data-dtype="date"],
+        &[data-dtype="created"],
+        &[data-dtype="updated"],
+        &[data-dtype="number"] {
+          color: var(--b3-theme-on-surface);
         }
       }
     }
@@ -1217,7 +1222,7 @@
 
   &__row {
     display: flex;
-    border-bottom: 1px solid var(--b3-theme-surface-lighter);
+    border-bottom: 1px solid var(--b3-av-grid-line, var(--b3-theme-surface-lighter));
     position: relative;
     font-size: 87.5%;
 
@@ -1268,6 +1273,9 @@
 
     &--header {
       z-index: 3;
+      border-bottom-color: var(--b3-border-color);
+      color: var(--b3-theme-on-surface);
+      font-weight: 500;
     }
 
     &--footer {
@@ -1387,11 +1395,12 @@
         position: absolute;
         border-radius: inherit;
         background-color: var(--b3-av-item-background, var(--b3-theme-background));
+        opacity: var(--b3-av-item-opacity, 1);
       }
 
       &:hover {
         &:not(.av__gallery-item--select)::before {
-          background-color: var(--b3-theme-surface-light);
+          background-color: var(--b3-av-item-background, var(--b3-theme-surface-light));
         }
 
         .av__gallery-actions {
@@ -1515,7 +1524,7 @@
       white-space: nowrap;
       font-size: 85%;
       min-height: calc(1.625em + 4px);
-      padding: 5px 4px;
+      padding: 6px;
 
       &--compact {
         display: flex;
@@ -1563,6 +1572,10 @@
         border-right: 0;
         min-height: calc(1.625em + 4px);
 
+        &[data-dtype="block"] .av__cellprimary {
+          font-weight: 600;
+        }
+
         &:hover {
           background-color: var(--b3-list-hover);
           border-radius: var(--b3-border-radius);
@@ -1604,7 +1617,7 @@
     }
 
     &-name {
-      opacity: 0.38;
+      color: var(--b3-theme-on-surface);
       padding: 2px 4px;
       width: 100%;
       white-space: normal;
@@ -1614,7 +1627,7 @@
     &-tip {
       box-sizing: border-box;
       display: none;
-      opacity: 0.38;
+      color: var(--b3-theme-on-surface-light);
       padding: 2px 4px;
       width: 100%;
       position: absolute;
@@ -1774,7 +1787,7 @@
     position: relative;
     padding: 5px 8px;
     flex-shrink: 0;
-    border-right: 1px solid var(--b3-theme-surface-lighter);
+    border-right: 1px solid var(--b3-av-grid-line, var(--b3-theme-surface-lighter));
     overflow: hidden;
     cursor: pointer;
     //  display: flex; 不需要使用，否则 av__celltext 会占满单元格，导致链接列点击空白无法进行编辑
@@ -1852,6 +1865,18 @@
 
     &[data-wrap="false"] {
       white-space: nowrap;
+
+      &[data-dtype="date"] .av__celltext,
+      &[data-dtype="created"] .av__celltext,
+      &[data-dtype="updated"] .av__celltext {
+        display: block;
+        text-overflow: ellipsis;
+      }
+    }
+
+    &[data-dtype="number"],
+    &[data-dtype="date"] {
+      font-variant-numeric: tabular-nums;
     }
 
     &.dragover__left::after,
@@ -1891,6 +1916,10 @@
 
     &--active {
       background-color: var(--b3-theme-primary-lightest);
+
+      &.av__cell--select::after {
+        box-shadow: 0 0 0 2px var(--b3-theme-primary);
+      }
     }
 
     &--header {
@@ -2702,31 +2731,12 @@
         position: absolute;
         inset: 0;
         background-color: var(--b3-av-kanban-background);
-        opacity: 0.16;
+        opacity: .14;
         border-radius: inherit;
       }
 
-      .av__gallery-item {
-        position: relative;
-        box-shadow: rgba(0, 0, 0, 0.04) 0 2px 4px 0, var(--b3-av-kanban-background) 0 0 0 1px;
-
-        &::before {
-          background-color: var(--b3-av-item-background, var(--b3-av-kanban-background));
-          opacity: var(--b3-av-item-opacity, 0.26);
-        }
-
-        &:hover:not(.av__gallery-item--select)::before {
-          background-color: var(--b3-av-item-background, var(--b3-av-kanban-background));
-          opacity: var(--b3-av-item-opacity, 0.38);
-        }
-      }
-
-      .av__gallery-cover {
-        border-bottom-color: var(--b3-av-kanban-background);
-      }
-
       .av__gallery-add {
-        box-shadow: rgba(0, 0, 0, 0.04) 0 2px 4px 0, var(--b3-av-kanban-background) 0 0 0 1px;
+        box-shadow: inset 0 0 0 1px var(--b3-border-color);
 
         &::before {
           content: "";
@@ -2734,15 +2744,14 @@
           inset: 0;
           background-color: var(--b3-av-kanban-background);
           border-radius: inherit;
-          opacity: 0.26;
+          opacity: .1;
         }
 
         &:hover {
           background-color: transparent;
 
           &::before {
-            background-color: var(--b3-av-kanban-background);
-            opacity: 0.38;
+            opacity: .24;
           }
         }
       }

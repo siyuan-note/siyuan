@@ -25,6 +25,7 @@ Read the relevant [code and product conventions](#code-and-product-conventions) 
 
 ### Frontend verification
 
+- Never share `app/node_modules` across checkouts or temporary copies, even via symlinks or junctions. After cleanup, verify webpack still resolves in any affected checkout.
 - After frontend code changes run `pnpm run lint` in `app/` and review its auto-fixes. Isolate lint if unrelated edits are at risk.
 - Use `pnpm run test:focused <files>` for direct coverage. Before `pnpm run test:affected`, review counts and dependency chains with `pnpm run test:changed --explain`. Both default to `HEAD`. Use the same `--base <revision>` for committed changes.
 - Cover source-reading and dynamic dependencies. Verify type-only dependencies with `pnpm run typecheck`, included in lint and triggered by `test:affected` when detected. For widespread or shared setup changes use `pnpm test`, which always runs the full suite.

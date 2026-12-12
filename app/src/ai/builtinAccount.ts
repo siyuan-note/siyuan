@@ -91,7 +91,7 @@ const requestAccountRefresh = createCloudUserRefresh(async (session) => {
             notify();
         }
     }
-});
+}, Date.now, 5 * 60_000);
 
 export const refreshBuiltinAIAccount = async (force = true) => {
     const session = getBuiltinAISession();

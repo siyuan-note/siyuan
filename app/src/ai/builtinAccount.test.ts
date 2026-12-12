@@ -18,7 +18,8 @@ const setup = () => {
                 case "../config/tabs/cloudUser": return {
                     CLOUD_USER_CHANGED_EVENT,
                     getCloudUserSession: () => session,
-                    createCloudUserRefresh: <T>(request: (key: string) => Promise<T>) => createCloudUserRefresh(request, () => now),
+                    createCloudUserRefresh: <T>(request: (key: string) => Promise<T>, _now: () => number, cooldownMs: number) =>
+                        createCloudUserRefresh(request, () => now, cooldownMs),
                 };
                 case "../util/fetchTimeout": return {withFetchTimeout: (fetch: (signal: AbortSignal) => unknown) =>
                     fetch(new AbortController().signal)};
@@ -47,7 +48,7 @@ const setup = () => {
     };
 };
 
-test("foreground events and model discovery share a one-minute account refresh cooldown", async () => {
+test("foreground events and model discovery share a five-minute account refresh cooldown", async () => {
     const {api, document, window, requests, setTime} = setup();
     const stop = api.subscribeBuiltinAIAccount(() => {});
     const first = api.refreshBuiltinAIAccount(false);
@@ -57,14 +58,14 @@ test("foreground events and model discovery share a one-minute account refresh c
     requests[0].respond("100");
     await first;
 
-    setTime(59_999);
+    setTime(299_999);
     window.dispatchEvent(new Event("focus"));
     document.dispatchEvent(new Event("visibilitychange"));
     await api.refreshBuiltinAIAccount(false);
     assert.equal(requests.length, 1);
     assert.equal(api.getBuiltinAIAccount()?.account?.availableUnits, "100");
 
-    setTime(60_000);
+    setTime(300_000);
     document.dispatchEvent(new Event("visibilitychange"));
     const automatic = api.refreshBuiltinAIAccount(false);
     await Promise.resolve();

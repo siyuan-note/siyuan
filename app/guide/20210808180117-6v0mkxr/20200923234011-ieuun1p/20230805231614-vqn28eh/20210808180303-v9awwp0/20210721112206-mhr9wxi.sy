@@ -513,7 +513,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On macOS, use a dedicated sync folder on a locally mounted exFAT volume and keep other apps from writing to it."
+					"Data": "On macOS or Linux, use a dedicated sync folder on a locally mounted exFAT volume and keep other apps from writing to it."
 				}
 			]
 		},

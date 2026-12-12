@@ -617,7 +617,7 @@ export const renderFlashcardV2AnkiTemplate = (model: IFlashcardV2RenderModel, si
     if (model.source.sourceType !== "anki" || spec?.type !== "anki" || typeof spec.markup !== "string") {
         return;
     }
-    const safeMarkup = window.DOMPurify.sanitize(spec.markup, {
+    const sanitize = (html: string) => window.DOMPurify.sanitize(html, {
         FORBID_TAGS: ["script", "style", "iframe", "frame", "frameset", "object", "embed"],
         FORBID_ATTR: ["style"],
         ALLOWED_URI_REGEXP: flashcardV2TemplateURI,
@@ -652,7 +652,8 @@ export const renderFlashcardV2AnkiTemplate = (model: IFlashcardV2RenderModel, si
         }
         return flashcardV2ReferenceHTML(reference, doms);
     }).join("");
-    return renderNodes(parseAnkiTemplate(safeMarkup));
+    // 字段替换和条件分支会改变 HTML 结构，插入页面前需重新净化完整卡面。
+    return sanitize(renderNodes(parseAnkiTemplate(sanitize(spec.markup))));
 };
 
 const flashcardV2ReferenceText = (dom: string) => {

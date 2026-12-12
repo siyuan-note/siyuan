@@ -892,7 +892,7 @@ func TestDeriveKEKSynchronizedRecovery(t *testing.T) {
 	const password = "same-master-password"
 	const syncedID, localID = "20261212110000-syncbox", "20261212110001-homebox"
 	previousLangs := util.Langs
-	util.Langs = map[string]map[int]string{"en": {311: "password", 315: "missing", 317: "invalid", 406: "archive", 483: "conflict"}}
+	util.Langs = map[string]map[int]string{"en": {311: "password", 315: "missing", 317: "invalid", 318: "metadata", 406: "archive", 483: "conflict"}}
 	t.Cleanup(func() { util.Langs = previousLangs })
 
 	// 两个工作空间各自启用相同密码，接收端只同步另一端的备份和笔记本。
@@ -917,6 +917,8 @@ func TestDeriveKEKSynchronizedRecovery(t *testing.T) {
 		{"recover", 0},
 		{"mixed", 483},
 		{"history", 483},
+		{"conflicting history backup", 483},
+		{"damaged history", 318},
 		{"missing", 315},
 		{"damaged", 317},
 		{"tampered", 317},
@@ -937,9 +939,30 @@ func TestDeriveKEKSynchronizedRecovery(t *testing.T) {
 			}
 			input := password
 			switch tc.name {
-			case "mixed", "history":
+			case "mixed", "history", "conflicting history backup", "damaged history":
 				notebookArchiveTestBox(t, localID, localKey)
-				if tc.name == "history" {
+				if tc.name == "conflicting history backup" {
+					crypt, dek, err := WrapNewDEK(localID, syncedKey)
+					if err != nil {
+						t.Fatal(err)
+					}
+					defer zeroAndClear(dek)
+					if err = encryptBoxMetadata(localID, &conf.BoxConf{Encrypted: true, BoxCrypt: crypt}, dek); err != nil {
+						t.Fatal(err)
+					}
+					if err = writeNotebookCryptBackup(localID, crypt); err != nil {
+						t.Fatal(err)
+					}
+				}
+				if tc.name == "damaged history" {
+					if err := os.Remove(notebookCryptoBackupPath(localID)); err != nil {
+						t.Fatal(err)
+					}
+					if err := os.WriteFile(filepath.Join(util.DataDir, localID, ".siyuan", "conf.json"), []byte("{"), 0600); err != nil {
+						t.Fatal(err)
+					}
+				}
+				if tc.name != "mixed" {
 					dir := filepath.Join(util.HistoryDir, "2026-12-12-110001-delete")
 					if err := os.MkdirAll(dir, 0700); err != nil {
 						t.Fatal(err)

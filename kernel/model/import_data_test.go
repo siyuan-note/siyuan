@@ -256,7 +256,7 @@ func TestLegacyDataImportPreservesLocalCryptoRecovery(t *testing.T) {
 	if err != nil || !bytes.Equal(backupBefore, backupAfter) || Conf.NotebookCrypto.Enabled {
 		t.Fatalf("legacy import changed the local recovery state: %v", err)
 	}
-	_, recovered, err := deriveNotebookCryptoBackupCandidate("import-password", false)
+	_, recovered, err := deriveNotebookCryptoBackupCandidate("import-password", nil)
 	defer zeroAndClear(recovered)
 	if err != nil || !bytes.Equal(recovered, kek) {
 		t.Fatalf("existing encrypted notebook recovery failed: %v", err)

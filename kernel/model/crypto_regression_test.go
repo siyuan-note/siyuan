@@ -211,7 +211,7 @@ func TestPasswordChangePreservesDeletedHistoryRecovery(t *testing.T) {
 		t.Fatal(err)
 	}
 	Conf.NotebookCrypto = conf.NewNotebookCrypto()
-	_, recoveredKEK, err := deriveNotebookCryptoBackupCandidate("latest-password", false)
+	_, recoveredKEK, err := deriveNotebookCryptoBackupCandidate("latest-password", nil)
 	if recoveredKEK != nil {
 		zeroAndClear(recoveredKEK)
 	}

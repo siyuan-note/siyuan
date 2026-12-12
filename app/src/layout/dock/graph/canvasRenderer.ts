@@ -44,7 +44,7 @@ export class GraphCanvasRenderer implements IGraphRenderer {
         const context = this.context;
         context.beginPath();
         let drawn = false;
-        state.data.links.forEach((link) => {
+        state.data.renderLinks.forEach((link) => {
             const isHighlighted = link.source === state.selected || link.target === state.selected ||
                 link.source === state.hovered || link.target === state.hovered;
             if (isHighlighted !== highlighted || (!highlighted && link.ref !== reference)) {
@@ -85,7 +85,7 @@ export class GraphCanvasRenderer implements IGraphRenderer {
     private drawArrows(state: IGraphRenderState) {
         const context = this.context;
         const arrowLength = getGraphArrowLength(state.options.linkWidth, state.camera.scale);
-        state.data.links.forEach((link) => {
+        state.data.renderLinks.forEach((link) => {
             if (!link.ref) {
                 return;
             }

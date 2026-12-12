@@ -1,0 +1,46 @@
+@use "component/dialog";
+@use "component/button";
+@use "util/density";
+
+:root[data-theme-mode="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  font-family: var(--b3-font-family);
+  color: var(--b3-theme-on-background);
+}
+
+button {
+  font: inherit;
+}
+
+.b3-dialog {
+  &__container {
+    width: 520px;
+    max-height: 90vh;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    svg {
+      flex-shrink: 0;
+      color: var(--b3-theme-secondary);
+    }
+  }
+
+  &__content {
+    line-height: 1.6;
+    word-break: normal;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  &__action {
+    gap: 8px;
+  }
+}

@@ -14,6 +14,30 @@ const names = loadModule<typeof import("./pathName")>("src/util/pathName.ts", {
             id === "../protyle/util/compatibility" ? {isWindows: () => false} : {},
 }, ScriptTarget.ES2021);
 
+test("only local file opening sends the requesting window's current appearance", () => {
+    const sent: unknown[] = [];
+    const dataset = {themeMode: "dark", uiDensity: "compact"};
+    const {useShell} = loadModule<typeof import("./pathName")>("src/util/pathName.ts", {
+        document: {documentElement: {dataset}},
+        require: (id: string) => ({
+            "./hostCapabilities": {getHostCapabilities: () => ({localFileSystem: true})},
+            "../constants": {Constants: {SIYUAN_CMD: "siyuan-cmd"}},
+            electron: {ipcRenderer: {send: (_: string, data: object) => sent.push({...data})}},
+        })[id] || {},
+    }, ScriptTarget.ES2021);
+    const filePath = "attachment.docx";
+    useShell("openPath", filePath);
+    dataset.themeMode = "light";
+    dataset.uiDensity = "comfortable";
+    useShell("openPath", filePath);
+    useShell("showItemInFolder", filePath);
+    assert.deepEqual(sent, [
+        {cmd: "openPath", filePath, themeMode: "dark", compact: true},
+        {cmd: "openPath", filePath, themeMode: "light", compact: false},
+        {cmd: "showItemInFolder", filePath},
+    ]);
+});
+
 test("document display names preserve complete literal titles", () => {
     for (const title of ["Plain", "A/B", "/A//B/", "A／B", "A%2FB", ".", "..", "/", "A/../B",
         "note.sy", "folder/note.sy", ".sy", "中文/😀/标题.sy", "**bold**/[link](url)", ""]) {

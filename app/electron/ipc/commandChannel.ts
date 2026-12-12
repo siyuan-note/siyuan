@@ -18,6 +18,7 @@ import {Channel} from "../shared/channels";
 import {handleAgentNotification} from "./agentNotifications";
 import {loadAppMenuLanguages} from "../shared/language";
 import {getLocalDocumentToOpen} from "./localDocument";
+import {confirmLocalFile} from "../window/localFileDialog";
 
 /** 一条命令执行时可见的上下文。载荷形状随命令变化，由各命令自行解释。 */
 type CommandContext = {
@@ -169,16 +170,8 @@ const commands: Record<string, CommandHandler> = {
             if (!message || !cancel || !open) {
                 return;
             }
-            const {response} = await electron.dialog.showMessageBox(window, {
-                type: "warning",
-                message,
-                detail: filePath,
-                buttons: [cancel, open],
-                defaultId: 0,
-                cancelId: 0,
-                noLink: true,
-            });
-            if (response === 1 && !window.isDestroyed() &&
+            const confirmed = await confirmLocalFile(window, {message, filePath, cancel, open}, data.themeMode, data.compact === true);
+            if (confirmed && !window.isDestroyed() &&
                 sender.mainFrame === senderFrame && getWindowKernelTarget(sender.id) === target) {
                 await electron.shell.openPath(filePath);
             }

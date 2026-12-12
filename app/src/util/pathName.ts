@@ -31,10 +31,11 @@ export const useShell = (cmd: "showItemInFolder" | "openPath", filePath: string)
         return;
     }
     /// #if !BROWSER
-    ipcRenderer.send(Constants.SIYUAN_CMD, {
-        cmd,
-        filePath: filePath
-    });
+    const appearance = cmd === "openPath" ? {
+        themeMode: document.documentElement.dataset.themeMode,
+        compact: document.documentElement.dataset.uiDensity === "compact",
+    } : {};
+    ipcRenderer.send(Constants.SIYUAN_CMD, {cmd, filePath, ...appearance});
     /// #endif
 };
 

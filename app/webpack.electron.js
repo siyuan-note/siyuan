@@ -31,6 +31,13 @@ module.exports = {
             test: /\.ts$/,
             exclude: /node_modules/,
             use: [{loader: "esbuild-loader", options: {target: "node20"}}],
+        }, {
+            test: /\.scss$/,
+            type: "asset/source",
+            use: ["sass-loader"],
+        }, {
+            test: /\.css$/,
+            type: "asset/source",
         }],
     },
     optimization: {

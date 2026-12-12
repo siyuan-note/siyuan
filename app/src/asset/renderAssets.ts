@@ -64,7 +64,8 @@ export const pdfResize = () => {
     /// #endif
 };
 
-export const genAssetHTML = (type: string, pathString: string, imgName: string, linkName: string, htmlAsIframe = false) => {
+export const genAssetHTML = (type: string, pathString: string, imgName: string, linkName: string, htmlAsIframe = false,
+                             uploadImgMaxWidthPercent = 0) => {
     let html = "";
     if (htmlAsIframe && isHTMLFilePath(linkName)) {
         const iframeSrc = escapeAttr(getHTMLAssetIFrameSrc(pathString));
@@ -76,7 +77,9 @@ export const genAssetHTML = (type: string, pathString: string, imgName: string, 
         if (!pathString.startsWith("assets/")) {
             netHTML = '<span class="img__net"><svg><use xlink:href="#iconGlobe"></use></svg></span>';
         }
-        html = `<span contenteditable="false" data-type="img" class="img"><span> </span><span><span class="protyle-action protyle-icons"><span class="protyle-icon protyle-icon--only"><svg><use xlink:href="#iconMore"></use></svg></span></span><img src="${escapeHtmlTextAndAttr(pathString)}" data-src="${escapeHtmlTextAndAttr(pathString)}" alt="${escapeHtmlTextAndAttr(imgName)}" /><span class="protyle-action__drag"></span>${netHTML}<span class="protyle-action__title"></span></span><span> </span></span>`;
+        const maxWidth = uploadImgMaxWidthPercent > 0 && uploadImgMaxWidthPercent <= 100 ?
+            ` style="max-width: calc(${uploadImgMaxWidthPercent}% - 8px)"` : "";
+        html = `<span contenteditable="false" data-type="img" class="img"><span> </span><span${maxWidth}><span class="protyle-action protyle-icons"><span class="protyle-icon protyle-icon--only"><svg><use xlink:href="#iconMore"></use></svg></span></span><img src="${escapeHtmlTextAndAttr(pathString)}" data-src="${escapeHtmlTextAndAttr(pathString)}" alt="${escapeHtmlTextAndAttr(imgName)}" /><span class="protyle-action__drag"></span>${netHTML}<span class="protyle-action__title"></span></span><span> </span></span>`;
     } else if (Constants.SIYUAN_ASSETS_VIDEO.includes(type)) {
         html = `<div data-node-id="${Lute.NewNodeID()}" data-type="NodeVideo" class="iframe" updated="${dayjs().format("YYYYMMDDHHmmss")}"><div class="iframe-content">${Constants.ZWSP}<video controls="controls" src="${escapeHtmlTextAndAttr(pathString)}"></video><span class="protyle-action__drag" contenteditable="false"></span></div><div class="protyle-attr" contenteditable="false">${Constants.ZWSP}</div></div>`;
     } else {

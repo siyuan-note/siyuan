@@ -106,7 +106,8 @@ const createHarness = (failLocalUpload = false) => {
         FormData: FormDataStub, XMLHttpRequest: XHRStub, DataTransferItem: class {},
         location: {origin: "https://siyuan.test"},
         document: {baseURI: "https://siyuan.test/stage/build/app/", body: {contains: () => protyle.element.isConnected}},
-        window: {siyuan: {languages: {uploading: "uploading", upload: "upload", uploadFileTooLarge: "${x} ${y}"}}}, console, setTimeout: () => 0,
+        window: {siyuan: {languages: {uploading: "uploading", upload: "upload", uploadFileTooLarge: "${x} ${y}"},
+            config: {editor: {uploadImgMaxWidthPercent: 50}}}}, console, setTimeout: () => 0,
     });
     const api = module.exports as typeof import("./index") & {
         renderUploadedLabel(responseText: string, protyle: IProtyle,

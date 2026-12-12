@@ -2395,6 +2395,70 @@
 			]
 		},
 		{
+			"ID": "20261212182008-8aom8pb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261212182008-8aom8pb",
+				"updated": "20261212182008"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編輯器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "圖片"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "新上傳圖片預設最大寬度"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中可以設定新上傳圖片的預設最大顯示寬度，取值為編輯器寬度的百分比，預設 50%，設定為 0 表示不限制。"
+				}
+			]
+		},
+		{
+			"ID": "20261212182008-hbzlwxp",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261212182008-hbzlwxp",
+				"updated": "20261212182008"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "此設定只影響之後新上傳的圖片，不會批次修改已有文件中的圖片。小於該寬度的圖片保持原始尺寸，超出的圖片等比縮小。手動調整圖片寬度或高度會解除此預設上限，在圖片選單的寬度中選擇「預設」後恢復。"
+				}
+			]
+		},
+		{
 			"ID": "20260930093600-c7ee53e",
 			"Type": "NodeParagraph",
 			"Properties": {

@@ -285,6 +285,13 @@ const registerEditorImagesGroup = (tab: SettingTabBuilder) => {
         title: window.siyuan.languages.md7,
         desc: window.siyuan.languages.md8,
     });
+    group.number("editor.uploadImgMaxWidthPercent", {
+        title: window.siyuan.languages.uploadImgMaxWidthPercent,
+        desc: window.siyuan.languages.uploadImgMaxWidthPercentTip,
+        min: 0,
+        max: 100,
+        unit: "%",
+    });
 };
 
 const registerEditorDatabaseGroup = (tab: SettingTabBuilder) => {

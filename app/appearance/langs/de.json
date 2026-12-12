@@ -1,4 +1,6 @@
 {
+	"uploadImgMaxWidthPercent": "Standardmäßige maximale Breite neu hochgeladener Bilder",
+	"uploadImgMaxWidthPercentTip": "Die standardmäßige maximale Anzeigebreite neu hochgeladener Bilder als Prozentsatz der Editorbreite begrenzen; kleinere Bilder behalten ihre Originalgröße, 0 bedeutet keine Begrenzung",
 	"backlinkFontSize": "Schriftgröße für Rückverweis-Inhalte",
 	"backlinkFontSizeTip": "Gilt für aufgeklappte Inhalte von Rückverweisen und Erwähnungen. 0 verwendet die Standardgröße, andere Werte werden auf 9 bis 72 Pixel begrenzt",
 	"calendarEndDateField": "Enddatumsfeld",

@@ -122,6 +122,9 @@ func NormalizeEditor(editor *Editor) *Editor {
 	if editor.LocalFileOpenConfirmation != "risky-or-unknown" {
 		editor.LocalFileOpenConfirmation = defaults.LocalFileOpenConfirmation
 	}
+	if editor.UploadImgMaxWidthPercent == nil || *editor.UploadImgMaxWidthPercent < 0 || *editor.UploadImgMaxWidthPercent > 100 {
+		editor.UploadImgMaxWidthPercent = defaults.UploadImgMaxWidthPercent
+	}
 	editor.AssetOpen = NormalizeAssetOpen(editor.AssetOpen)
 	editor.NormalizeFontFamilies()
 	editor.Emoji = util.FilterRecentIconValues(editor.Emoji)

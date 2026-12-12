@@ -1,4 +1,6 @@
 {
+	"uploadImgMaxWidthPercent": "Largeur maximale par défaut des images nouvellement téléversées",
+	"uploadImgMaxWidthPercentTip": "Limiter la largeur d’affichage maximale par défaut des images nouvellement téléversées en pourcentage de la largeur de l’éditeur ; les images plus petites conservent leur taille d’origine, 0 signifie aucune limite",
 	"backlinkFontSize": "Taille du texte des liens retour",
 	"backlinkFontSizeTip": "S’applique au contenu développé des liens retour et des mentions. Choisissez 0 pour conserver la taille par défaut. Les autres valeurs sont limitées à 9–72 px",
 	"calendarEndDateField": "Champ de date de fin",

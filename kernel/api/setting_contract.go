@@ -415,6 +415,10 @@ func settingEditorPayload(value *conf.Editor) *apicontract.SettingEditor {
 	result.DisplayImgName = value.DisplayImgName
 	result.DisplayImgTitleAbove = value.DisplayImgTitleAbove
 	result.DisplayImgAlt = value.DisplayImgAlt
+	if value.UploadImgMaxWidthPercent != nil {
+		uploadImgMaxWidthPercent := *value.UploadImgMaxWidthPercent
+		result.UploadImgMaxWidthPercent = &uploadImgMaxWidthPercent
+	}
 	result.DatabaseShowIcon = value.DatabaseShowIcon
 	result.DatabaseShowRelationIcon = value.DatabaseShowRelationIcon
 	result.DatabaseAttrShow = value.DatabaseAttrShow

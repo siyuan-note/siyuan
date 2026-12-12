@@ -76,6 +76,36 @@ func TestNewEditorDisablesBlockRefCheck(t *testing.T) {
 	}
 }
 
+func TestEditorUploadImgMaxWidthPercentDefaults(t *testing.T) {
+	if value := NewEditor().UploadImgMaxWidthPercent; value == nil || *value != 50 {
+		t.Fatalf("new editors must limit uploads to 50%%, got %v", value)
+	}
+	for _, entry := range []struct {
+		body string
+		want int
+	}{
+		{`{}`, 50},
+		{`{"uploadImgMaxWidthPercent":null}`, 50},
+		{`{"uploadImgMaxWidthPercent":0}`, 0},
+		{`{"uploadImgMaxWidthPercent":37}`, 37},
+		{`{"uploadImgMaxWidthPercent":100}`, 100},
+		{`{"uploadImgMaxWidthPercent":-1}`, 50},
+		{`{"uploadImgMaxWidthPercent":101}`, 50},
+	} {
+		var editor Editor
+		if err := json.Unmarshal([]byte(entry.body), &editor); err != nil {
+			t.Fatal(err)
+		}
+		value := NormalizeEditor(&editor).UploadImgMaxWidthPercent
+		if value == nil || *value != entry.want {
+			t.Fatalf("unexpected upload image maximum width for %s: %v", entry.body, value)
+		}
+	}
+	if value := NormalizeEditor(nil).UploadImgMaxWidthPercent; value == nil || *value != 50 {
+		t.Fatalf("normalizing a missing editor must use 50%%, got %v", value)
+	}
+}
+
 func TestNormalizeBacklinkExpandCount(t *testing.T) {
 	tests := []struct {
 		name     string

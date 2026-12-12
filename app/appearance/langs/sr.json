@@ -1,4 +1,6 @@
 {
+	"uploadImgMaxWidthPercent": "Podrazumevana maksimalna širina novo otpremljenih slika",
+	"uploadImgMaxWidthPercentTip": "Ograniči podrazumevanu maksimalnu širinu prikaza novo otpremljenih slika kao procenat širine uređivača; manje slike zadržavaju originalnu veličinu, a 0 znači bez ograničenja",
 	"backlinkFontSize": "Величина фонта садржаја повратних веза",
 	"backlinkFontSizeTip": "Примењује се на проширени садржај повратних веза и помињања. Вредност 0 задржава подразумевану величину. Остале вредности су ограничене на 9 до 72 пиксела",
 	"calendarEndDateField": "Поље датума завршетка",

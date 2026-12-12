@@ -1472,6 +1472,10 @@ export const imgMenu = (protyle: IProtyle, range: Range, assetElement: HTMLEleme
                         rangeElement.parentElement.setAttribute("aria-label", inputElement.value ? (inputElement.value + "px") : window.siyuan.languages.default);
 
                         img3115(assetElement);
+                        imgElement.parentElement.style.removeProperty("max-width");
+                        if (!inputElement.value) {
+                            restoreUploadImgMaxWidth(imgElement);
+                        }
                         imgElement.parentElement.style.width = inputElement.value ? (inputElement.value + "px") : "";
                         imgElement.style.height = "";
                     });
@@ -1503,6 +1507,7 @@ export const imgMenu = (protyle: IProtyle, range: Range, assetElement: HTMLEleme
                         rangeElement = element.querySelector("input");
                         rangeElement.addEventListener("input", () => {
                             img3115(assetElement);
+                            imgElement.parentElement.style.removeProperty("max-width");
                             imgElement.parentElement.style.width = `calc(${rangeElement.value}% - 8px)`;
                             imgElement.style.height = "";
                             rangeElement.parentElement.setAttribute("aria-label", `${rangeElement.value}%`);
@@ -1539,6 +1544,10 @@ export const imgMenu = (protyle: IProtyle, range: Range, assetElement: HTMLEleme
 
                         imgElement.style.height = inputElement.value ? (inputElement.value + "px") : "";
                         img3115(assetElement);
+                        imgElement.parentElement.style.removeProperty("max-width");
+                        if (!inputElement.value) {
+                            restoreUploadImgMaxWidth(imgElement);
+                        }
                         imgElement.parentElement.style.width = "";
                     });
                     inputElement.addEventListener("blur", () => {
@@ -1566,6 +1575,7 @@ export const imgMenu = (protyle: IProtyle, range: Range, assetElement: HTMLEleme
                         rangeHeightElement = element.querySelector("input");
                         rangeHeightElement.addEventListener("input", () => {
                             img3115(assetElement);
+                            imgElement.parentElement.style.removeProperty("max-width");
                             imgElement.parentElement.style.width = "";
                             imgElement.style.height = rangeHeightElement.value + "vh";
                             rangeHeightElement.parentElement.setAttribute("aria-label", `${rangeHeightElement.value}%`);
@@ -2225,6 +2235,11 @@ export const inlineMathMenu = (protyle: IProtyle, element: Element) => {
     });
 };
 
+const restoreUploadImgMaxWidth = (imgElement: HTMLElement) => {
+    const percent = window.siyuan.config.editor.uploadImgMaxWidthPercent;
+    imgElement.parentElement.style.maxWidth = percent > 0 && percent <= 100 ? `calc(${percent}% - 8px)` : "";
+};
+
 const genImageWidthMenu = (label: string, imgElement: HTMLElement, protyle: IProtyle, id: string, nodeElement: HTMLElement, html: string) => {
     return {
         id: label === window.siyuan.languages.default ? "default" : "width_" + label,
@@ -2233,6 +2248,10 @@ const genImageWidthMenu = (label: string, imgElement: HTMLElement, protyle: IPro
         click() {
             nodeElement.setAttribute("updated", dayjs().format("YYYYMMDDHHmmss"));
             img3115(imgElement.parentElement.parentElement);
+            imgElement.parentElement.style.removeProperty("max-width");
+            if (label === window.siyuan.languages.default) {
+                restoreUploadImgMaxWidth(imgElement);
+            }
             imgElement.parentElement.style.width = label === window.siyuan.languages.default ? "" : `calc(${label} - 8px)`;
             imgElement.style.height = "";
             updateTransaction(protyle, nodeElement, html);
@@ -2250,6 +2269,10 @@ const genImageHeightMenu = (label: string, imgElement: HTMLElement, protyle: IPr
             nodeElement.setAttribute("updated", dayjs().format("YYYYMMDDHHmmss"));
             imgElement.style.height = label === window.siyuan.languages.default ? "" : parseInt(label) + "vh";
             img3115(imgElement.parentElement.parentElement);
+            imgElement.parentElement.style.removeProperty("max-width");
+            if (label === window.siyuan.languages.default) {
+                restoreUploadImgMaxWidth(imgElement);
+            }
             imgElement.parentElement.style.width = "";
             updateTransaction(protyle, nodeElement, html);
             focusBlock(nodeElement);

@@ -415,11 +415,16 @@ const splitParagraphFigures = (paragraph: HTMLParagraphElement) => {
     paragraph.replaceWith(fragment);
 };
 
-const applyImageLayout = (imageWrapper: HTMLElement, sourceImage: HTMLImageElement, targetImage: HTMLImageElement,
-                          figure?: HTMLElement) => {
-    const width = sourceImage.parentElement?.style.width;
+export const applyImageLayout = (imageWrapper: HTMLElement, sourceImage: HTMLImageElement, targetImage: HTMLImageElement,
+                                 figure?: HTMLElement) => {
+    const imageContainerStyle = sourceImage.parentElement?.style;
+    const width = imageContainerStyle?.width;
     if (width) {
         targetImage.style.width = width;
+    }
+    const maxWidth = imageContainerStyle?.maxWidth;
+    if (maxWidth) {
+        targetImage.style.maxWidth = maxWidth;
     }
     const alignment = imageWrapper.style.textAlign;
     if (figure) {

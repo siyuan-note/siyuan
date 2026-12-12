@@ -2420,6 +2420,70 @@
 			]
 		},
 		{
+			"ID": "20261212182008-ghfozj2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261212182008-ghfozj2",
+				"updated": "20261212182008"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Editor"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Images"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Default maximum width for newly uploaded images"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", set the default maximum display width of newly uploaded images as a percentage of the editor width. The default is 50%, and 0 means no limit."
+				}
+			]
+		},
+		{
+			"ID": "20261212182008-leh9p1s",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261212182008-leh9p1s",
+				"updated": "20261212182008"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "This setting affects only images uploaded afterward and does not modify images in existing documents. Images narrower than the limit keep their original size, and wider images are scaled down while keeping their aspect ratio. Adjusting the width or height manually removes the default limit; choosing Default in the width menu restores it."
+				}
+			]
+		},
+		{
 			"ID": "20260930093600-gqubib2",
 			"Type": "NodeParagraph",
 			"Properties": {

@@ -34,7 +34,8 @@ const genAssetHTMLCode = transpileModule(
     `${genAssetHTMLDeclaration.getText(renderAssetsSource).replace(/^export\s+/, "")}\ngenAssetHTML;`, {
         compilerOptions: {target: ScriptTarget.ES2020},
     }).outputText;
-const genAssetHTML = (type: string, pathString: string, imgName: string, linkName: string, htmlAsIframe = false) =>
+const genAssetHTML = (type: string, pathString: string, imgName: string, linkName: string, htmlAsIframe = false,
+                       uploadImgMaxWidthPercent = 0) =>
     runInNewContext(genAssetHTMLCode, {
         escapeAttr,
         escapeHtmlTextAndAttr,
@@ -49,7 +50,9 @@ const genAssetHTML = (type: string, pathString: string, imgName: string, linkNam
             SIYUAN_ASSETS_IMAGE: [".png"],
             SIYUAN_ASSETS_VIDEO: [".mp4"],
         },
-    })(type, pathString, imgName, linkName, htmlAsIframe);
+    })(type, pathString, imgName, linkName, htmlAsIframe, uploadImgMaxWidthPercent);
+
+const countOccurrences = (value: string, search: string) => value.split(search).length - 1;
 
 test("genAssetHTML escapes untrusted paths and image names", () => {
     const html = genAssetHTML(".png", "assets/cover\" onerror=\"window.__a=1.png",
@@ -64,4 +67,25 @@ test("genAssetHTML escapes untrusted href and label", () => {
     assert.ok(html.includes("data-href=\"assets/x&quot; onclick=&quot;window.__c=1\""));
     assert.ok(html.includes("&lt;img src=z&gt;"));
     assert.ok(!html.includes("<img src=z"));
+});
+
+test("limits uploaded images to the configured width percentage", () => {
+    const html = genAssetHTML(".png", "assets/image.png", "image", "image.png", false, 50);
+    assert.match(html, /<img src="assets\/image\.png" data-src="assets\/image\.png" alt="image"/);
+    assert.equal(countOccurrences(html, "max-width"), 1);
+    assert.ok(html.includes('<span style="max-width: calc(50% - 8px)">' +
+        '<span class="protyle-action protyle-icons">'), html);
+});
+
+test("omits the image width limit when the configured percentage is zero", () => {
+    for (const percent of [0, undefined]) {
+        const html = genAssetHTML(".png", "assets/image.png", "image", "image.png", false, percent);
+        assert.equal(countOccurrences(html, "max-width"), 0);
+        assert.ok(html.includes('<span><span class="protyle-action protyle-icons">'), html);
+    }
+});
+
+test("does not apply the image width limit to other assets", () => {
+    assert.equal(genAssetHTML(".pdf", "assets/doc.pdf", "", "doc.pdf", false, 50),
+        '<span data-type="a" data-href="assets/doc.pdf">doc.pdf</span>');
 });

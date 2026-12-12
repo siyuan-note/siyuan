@@ -27,11 +27,10 @@ test("preserves existing asset query parameters", () => {
 
 const renderAssetsSource = createSourceFile("renderAssets.ts", readFileSync(join(__dirname, "renderAssets.ts"), "utf8"),
     ScriptTarget.Latest);
-const genAssetHTMLDeclaration = renderAssetsSource.statements.find(node => isVariableStatement(node) &&
-    node.declarationList.declarations.some(item => item.name.getText(renderAssetsSource) === "genAssetHTML"));
-assert.ok(genAssetHTMLDeclaration);
+const declarations = renderAssetsSource.statements.filter(node => isVariableStatement(node) &&
+    node.declarationList.declarations.some(item => ["getUploadImgMaxWidth", "genAssetHTML"].includes(item.name.getText(renderAssetsSource))));
 const genAssetHTMLCode = transpileModule(
-    `${genAssetHTMLDeclaration.getText(renderAssetsSource).replace(/^export\s+/, "")}\ngenAssetHTML;`, {
+    declarations.map(node => node.getText(renderAssetsSource).replace(/^export\s+/, "")).join("\n") + "\ngenAssetHTML;", {
         compilerOptions: {target: ScriptTarget.ES2020},
     }).outputText;
 const genAssetHTML = (type: string, pathString: string, imgName: string, linkName: string, htmlAsIframe = false,
@@ -73,8 +72,22 @@ test("limits uploaded images to the configured width percentage", () => {
     const html = genAssetHTML(".png", "assets/image.png", "image", "image.png", false, 50);
     assert.match(html, /<img src="assets\/image\.png" data-src="assets\/image\.png" alt="image"/);
     assert.equal(countOccurrences(html, "max-width"), 1);
-    assert.ok(html.includes('<span style="max-width: calc(50% - 8px)">' +
+    assert.ok(html.includes('<span style="max-width: calc(50% - 8px);">' +
         '<span class="protyle-action protyle-icons">'), html);
+});
+
+test("keeps the upload limit on the container alone when the editor reparses or reopens the image", () => {
+    if (typeof Lute === "undefined") require("../../stage/protyle/js/lute/lute.min.js");
+    const lute = Lute.New();
+    lute.SetKramdownIAL(true);
+    lute.SetProtyleWYSIWYG(true);
+    lute.SetSpin(true);
+    const image = genAssetHTML(".png", "assets/image.png", "image", "image.png", false, 50);
+    const html = lute.Md2BlockDOM("placeholder").replace("placeholder", image);
+    for (const result of [lute.SpinBlockDOM(html), lute.Md2BlockDOM(lute.BlockDOM2Md(html))]) {
+        assert.equal(countOccurrences(result, "max-width"), 1, result);
+        assert.ok(result.includes('<span style="max-width: calc(50% - 8px);">'), result);
+    }
 });
 
 test("omits the image width limit when the configured percentage is zero", () => {

@@ -193,7 +193,7 @@ const genUploadedLabel = async (responseText: string, protyle: IProtyle, options
         hasImage = Constants.SIYUAN_ASSETS_IMAGE.includes(type);
         let label = genAssetHTML(type, success.path, name, filename,
             getHostCapabilities().localFileSystem && options?.htmlAsIframe,
-            window.siyuan.config.editor.uploadImgMaxWidthPercent);
+            success.path.startsWith("assets/") ? window.siyuan.config.editor.uploadImgMaxWidthPercent : 0);
         if (hasImage && livePhotos?.videos.has(success.index)) {
             label = attachLivePhotoVideo(label, livePhotos.videos.get(success.index));
         }

@@ -9106,6 +9106,7 @@ export interface APIPOSTRoutes {
      * mindmapDefaultNodeShape 只用于手动添加的思维导图节点，默认 theme 表示跟随主题，null 恢复默认。
      * localFileOpenConfirmation 默认 all。risky-or-unknown 仅对桌面主进程识别的普通本地文件免确认，null 恢复默认。
      * backlinkFontSize 设置反链和提及展开正文的像素字号，非零值限制在 9 至 72，默认 0 沿用原有字号，null 恢复默认。
+     * uploadImgMaxWidthPercent 按可用宽度的百分比限制新上传图片，取值 0–100，0 不限制，省略保留当前值，null 或越界恢复默认 50。
      */
     "/api/setting/setEditor": {
         request: SetEditorRequestInput;

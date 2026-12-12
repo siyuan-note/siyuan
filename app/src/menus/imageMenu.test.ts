@@ -58,3 +58,50 @@ test("closing an edited image menu renders and saves its changes", async () => {
         }
     }
 });
+
+test("image size inputs commit manual changes on blur and both defaults restore the current upload limit", () => {
+    const body = menu.getText(source);
+    const controls = body.slice(body.indexOf("let rangeElement:"), body.indexOf("const imgSrc ="));
+    const sizes = source.statements.filter(isVariableStatement).flatMap(statement => [...statement.declarationList.declarations])
+        .filter(declaration => ["setImageSize", "genImageWidthMenu", "genImageHeightMenu"].includes(declaration.name.getText(source)))
+        .map(declaration => `const ${declaration.getText(source)};`).join("\n");
+    const mount = new Function("window", "MenuItem", "imgElement", "dayjs", "updateTransaction", "getUploadImgMaxWidth",
+        transpileModule(`
+            const protyle = {}, id = "id", html = "before", nodeElement = {setAttribute() {}};
+            const img3115 = () => {}, focusBlock = () => {};
+            ${sizes}
+            ${controls}
+        `, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText);
+    const editor = {uploadImgMaxWidthPercent: 37};
+    const style = {width: "", maxWidth: "calc(50% - 8px)"};
+    const image = {style: {height: ""}, parentElement: {style}};
+    const inputs = new Map<string, EventTarget & {value: string}>();
+    const defaults = new Map<string, () => void>();
+    const saved: string[][] = [];
+    class MenuItem {
+        constructor(options: {id: string, submenu: Array<{id: string, bind(element: unknown): void, click(): void}>}) {
+            options.submenu.forEach(item => {
+                if (item.id === "default") {
+                    defaults.set(options.id, item.click);
+                } else if (item.bind) {
+                    const input = Object.assign(new EventTarget(), {value: "", parentElement: {setAttribute() {}}});
+                    inputs.set(item.id, input);
+                    item.bind({querySelector: () => input});
+                }
+            });
+        }
+    }
+    mount({siyuan: {config: {editor}, languages: {default: "Default"}, menus: {menu: {append() {}, remove() {}}}}},
+        MenuItem, image, () => ({format: () => "now"}), () => saved.push([style.width, image.style.height, style.maxWidth]),
+        (percent: number) => percent ? `calc(${percent}% - 8px)` : "");
+    for (const axis of ["width", "height"]) {
+        const input = inputs.get(axis + "Input");
+        input.dispatchEvent(new Event("blur"));
+        input.value = "320";
+        input.dispatchEvent(new Event("input"));
+        input.dispatchEvent(new Event("blur"));
+        defaults.get(axis)();
+        editor.uploadImgMaxWidthPercent = 0;
+    }
+    assert.deepEqual(saved, [["320px", "", ""], ["", "", "calc(37% - 8px)"], ["", "320px", ""], ["", "", ""]]);
+});

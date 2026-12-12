@@ -4316,6 +4316,7 @@
 		"479": "Upłynął czas oczekiwania na potwierdzenie zapisu przed synchronizacją. Przenieś okno na pierwszy plan i spróbuj ponownie",
 		"480": "Dostawca uciął podsumowanie kontekstu po osiągnięciu limitu wyjścia. Twoja rozmowa została zachowana",
 		"481": "Otwórz SiYuan",
-		"482": "Oczekiwanie na potwierdzenie nowej migawki przez chmurę"
+		"482": "Oczekiwanie na potwierdzenie nowej migawki przez chmurę",
+		"483": "Konflikt kluczy zaszyfrowanych notatników. Zachowaj obszar roboczy i kopie zapasowe kluczy na każdym urządzeniu"
 	}
 }

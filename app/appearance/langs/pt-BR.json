@@ -4316,6 +4316,7 @@
 		"479": "O tempo de espera pela confirmação de salvamento antes da sincronização terminou. Traga a janela para o primeiro plano e tente novamente",
 		"480": "O provedor truncou o resumo do contexto ao atingir o limite de saída. Sua conversa foi preservada",
 		"481": "Abrir SiYuan",
-		"482": "Aguardando a confirmação do novo instantâneo pela nuvem"
+		"482": "Aguardando a confirmação do novo instantâneo pela nuvem",
+		"483": "Conflito de chaves de cadernos criptografados. Mantenha o espaço de trabalho e os backups das chaves em cada dispositivo"
 	}
 }

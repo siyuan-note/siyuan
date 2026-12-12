@@ -280,11 +280,14 @@ Recovery triggers (covering scenarios such as conf.json loss, sync to a new devi
 
 | Trigger scenario | Function | Password required? | Notes |
 |---|---|---|---|
-| After sync completes (backup file pulled down) | `restoreNotebookCryptoConfigFromBackup` | No | Loads the config back into the local conf.json and sets `Enabled=true`; UI shows "enabled, locked" |
+| After sync completes | `restoreNotebookCryptoConfigFromBackup` | No | When encryption is disabled locally, load the synchronized configuration and keep all notebooks locked |
 | After a legacy Data.zip import | `restoreNotebookCryptoConfigFromBackup` | No | Same; covers "backup arrived with Data.zip but the local machine is not enabled" |
 | Interactive Data.zip import | `CommitDataImport` | Yes, when encrypted content is selected | Authenticate compatible keys and the selected ciphertext before commit; preserve current password and history recovery keys |
-| User enters master password to unlock (fallback) | `tryRestoreNotebookCryptoFromBackup` | Yes | `deriveKEK` attempts recovery when the local `Enabled=false`; returns the KEK after verifying the password |
-| User manually enables (recovery guard) | `tryRestoreNotebookCryptoFromBackup` | Yes | When encrypted notebooks already exist, refuses to regenerate salt and instead recovers from backup, verifying the password |
+| Unlock on a device with encryption disabled | `tryRestoreNotebookCryptoFromBackupLocked` | Yes | Authenticate the backup and recover the configuration |
+| Unlock after enabling encryption independently | `deriveKEK` | Yes | Prefer the authenticated local configuration if it can unwrap all live notebook keys. Otherwise check the synchronized backup |
+| Enable encryption with existing notebooks, history or a backup | `tryRestoreNotebookCryptoFromBackupLocked` | Yes | Authenticate the existing backup and reuse its salt |
+
+Devices that enable encryption independently generate different salts even with the same master password. When switching from an enabled configuration, the kernel authenticates the synchronized backup and verifies that its keys cover every live encrypted notebook and all discoverable deleted-notebook history. A pending or unreadable password migration blocks the switch. Before switching, the kernel saves the previous configuration and recovery files under `conf/notebook-archives/<ID>/keys/`. It keeps the local auto-lock interval and leaves the synchronized backup unchanged. If the keys conflict, keep each device's workspace and key backups. The kernel does not merge independent keys.
 
 Config recovery vs key recovery, separated: Config recovery only needs to read the backup file and load back the salt/verifier (no password required, since salt is not secret and data remains undecryptable without the password); key recovery requires the password to derive the KEK and verify against the verifier. This allows the "enabled" state to be reached automatically after sync/import, so the user can unlock by entering the master password.
 

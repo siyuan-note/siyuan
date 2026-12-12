@@ -4316,6 +4316,7 @@
 		"479": "Tempo scaduto in attesa della conferma di salvataggio prima della sincronizzazione. Riporta la finestra in primo piano e riprova",
 		"480": "Il provider ha troncato il riepilogo del contesto al limite di output. La conversazione è stata conservata",
 		"481": "Apri SiYuan",
-		"482": "In attesa che il cloud confermi il nuovo snapshot"
+		"482": "In attesa che il cloud confermi il nuovo snapshot",
+		"483": "Conflitto tra le chiavi dei taccuini crittografati. Conserva lo spazio di lavoro e le copie di backup delle chiavi su ogni dispositivo"
 	}
 }

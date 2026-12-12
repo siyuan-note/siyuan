@@ -4316,6 +4316,7 @@
 		"479": "Timed out waiting for a window to save before sync. Bring the window to the foreground and retry",
 		"480": "The provider truncated the context summary at its output limit. Your conversation has been preserved",
 		"481": "Open SiYuan",
-		"482": "Waiting for the cloud to confirm the new snapshot"
+		"482": "Waiting for the cloud to confirm the new snapshot",
+		"483": "Encrypted notebook key conflict. Keep the workspace and key backups on each device"
 	}
 }

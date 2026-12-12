@@ -4316,6 +4316,7 @@
 		"479": "De wachttijd voor de opslagbevestiging vóór de synchronisatie is verstreken. Breng het venster naar de voorgrond en probeer het opnieuw",
 		"480": "De provider heeft de contextsamenvatting afgekapt bij de uitvoerlimiet. Je gesprek is behouden",
 		"481": "SiYuan openen",
-		"482": "Wacht tot de cloud de nieuwe momentopname bevestigt"
+		"482": "Wacht tot de cloud de nieuwe momentopname bevestigt",
+		"483": "Sleutelconflict bij versleutelde notitieboeken. Bewaar de werkruimte en de back-ups van de sleutels op elk apparaat"
 	}
 }

@@ -888,6 +888,144 @@ func TestDeriveKEKAdoptsCompleteSynchronizedCandidate(t *testing.T) {
 	}
 }
 
+func TestDeriveKEKSynchronizedRecovery(t *testing.T) {
+	const password = "same-master-password"
+	const syncedID, localID = "20261212110000-syncbox", "20261212110001-homebox"
+	previousLangs := util.Langs
+	util.Langs = map[string]map[int]string{"en": {311: "password", 315: "missing", 317: "invalid", 406: "archive", 483: "conflict"}}
+	t.Cleanup(func() { util.Langs = previousLangs })
+
+	// 两个工作空间各自启用相同密码，接收端只同步另一端的备份和笔记本。
+	device := func(t *testing.T) (*conf.NotebookCrypto, []byte) {
+		t.Helper()
+		notebookArchiveTestWorkspace(t)
+		if err := EnableEncryptedNotebook(password); err != nil {
+			t.Fatal(err)
+		}
+		nc := currentNotebookCrypto()
+		kek := util.DeriveKey(password, nc.MasterSalt, nc.KDFParams)
+		t.Cleanup(func() { zeroAndClear(kek) })
+		return nc, kek
+	}
+	synced, syncedKey := device(t)
+	local, localKey := device(t)
+	local.AutoLockMinutes = 37
+	for _, tc := range []struct {
+		name string
+		want int
+	}{
+		{"recover", 0},
+		{"mixed", 483},
+		{"history", 483},
+		{"missing", 315},
+		{"damaged", 317},
+		{"tampered", 317},
+		{"wrong password", 311},
+		{"migration", -1},
+		{"archive failure", 406},
+		{"wrong password without backup", 311},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			notebookArchiveTestWorkspace(t)
+			active := *local
+			Conf.NotebookCrypto = &active
+			Conf.Save()
+			notebookArchiveTestBox(t, syncedID, syncedKey)
+			candidate := *synced
+			if err := writeNotebookCryptoBackupData(&candidate, syncedKey); err != nil {
+				t.Fatal(err)
+			}
+			input := password
+			switch tc.name {
+			case "mixed", "history":
+				notebookArchiveTestBox(t, localID, localKey)
+				if tc.name == "history" {
+					dir := filepath.Join(util.HistoryDir, "2026-12-12-110001-delete")
+					if err := os.MkdirAll(dir, 0700); err != nil {
+						t.Fatal(err)
+					}
+					if err := os.Rename(filepath.Join(util.DataDir, localID), filepath.Join(dir, localID)); err != nil {
+						t.Fatal(err)
+					}
+				}
+			case "archive failure":
+				recordPersistedConf([]byte("{"))
+			case "missing", "wrong password without backup":
+				if tc.want == 311 {
+					input = "incorrect"
+				}
+				if err := os.Remove(dataCryptoBackupPath()); err != nil {
+					t.Fatal(err)
+				}
+			case "damaged":
+				if err := os.WriteFile(dataCryptoBackupPath(), []byte("{"), 0600); err != nil {
+					t.Fatal(err)
+				}
+			case "tampered":
+				candidate.KEKMAC[0] ^= 1
+				data, _ := json.Marshal(candidate)
+				if err := os.WriteFile(dataCryptoBackupPath(), data, 0600); err != nil {
+					t.Fatal(err)
+				}
+			case "wrong password":
+				input = "incorrect"
+			case "migration":
+				if err := writeMasterPasswordMigration(&masterPasswordMigration{OldVerifier: local.KEKVerifier, NewVerifier: synced.KEKVerifier}); err != nil {
+					t.Fatal(err)
+				}
+			}
+
+			before, readErr := os.ReadFile(dataCryptoBackupPath())
+			confPath := filepath.Join(util.ConfDir, "conf.json")
+			beforeConf, err := os.ReadFile(confPath)
+			if err != nil {
+				t.Fatal(err)
+			}
+			got, err := deriveKEK(input)
+			defer zeroAndClear(got)
+			after, afterErr := os.ReadFile(dataCryptoBackupPath())
+			if !bytes.Equal(before, after) || os.IsNotExist(readErr) != os.IsNotExist(afterErr) {
+				t.Fatal("recovery changed the synchronized backup")
+			}
+			afterConf, readErr := os.ReadFile(confPath)
+			if readErr != nil {
+				t.Fatal(readErr)
+			}
+			if tc.want != 0 {
+				if got != nil || err == nil || tc.want == -1 && err != errMasterPasswordMigrationPending ||
+					tc.want > 0 && err.Error() != Conf.Language(tc.want) {
+					t.Fatalf("expected rejection %d, got %v", tc.want, err)
+				}
+				if !bytes.Equal(beforeConf, afterConf) || !bytes.Equal(Conf.NotebookCrypto.MasterSalt, local.MasterSalt) {
+					t.Fatal("rejected recovery changed local keys")
+				}
+				return
+			}
+			if err != nil || !bytes.Equal(got, syncedKey) {
+				t.Fatalf("failed to adopt synchronized key: %v", err)
+			}
+			var saved struct {
+				NotebookCrypto *conf.NotebookCrypto `json:"notebookCrypto"`
+			}
+			if json.Unmarshal(afterConf, &saved) != nil || !notebookCryptoConfigurationComplete(saved.NotebookCrypto) ||
+				!verifyKEKMAC(saved.NotebookCrypto, syncedKey) || saved.NotebookCrypto.AutoLockMinutes != local.AutoLockMinutes {
+				t.Fatal("did not persist authenticated configuration with local auto-lock settings")
+			}
+			entries, err := os.ReadDir(notebookArchiveBase())
+			if err != nil || len(entries) != 1 {
+				t.Fatalf("missing original keys: %v", err)
+			}
+			for _, name := range []string{"conf.json", "persisted-conf.json"} {
+				data, err := os.ReadFile(filepath.Join(notebookArchiveBase(), entries[0].Name(), "keys", name))
+				var original conf.NotebookCrypto
+				if err != nil || json.Unmarshal(data, &original) != nil || !verifyKEKMAC(&original, localKey) {
+					t.Fatalf("lost original recovery material in %s", name)
+				}
+			}
+		})
+	}
+}
+
 // TestDeepCopyBoxEncryptionPreservesSpec 验证保存笔记本配置前的深拷贝不会丢失包络版本。
 func TestDeepCopyBoxEncryptionPreservesSpec(t *testing.T) {
 	src := &conf.BoxEncryption{

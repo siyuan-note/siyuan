@@ -1025,15 +1025,12 @@ func EnableEncryptedNotebook(password string) error {
 	hasBackup := filelock.IsExist(dataCryptoBackupPath())
 	if hasEncrypted || hasHistory || hasBackup {
 		// 现存笔记本、已删除笔记本历史或全局备份均表示已有密钥域，必须恢复并认证，不能生成新 MasterSalt。
-		kek, restoreErr := tryRestoreNotebookCryptoFromBackupLocked(password)
+		kek, restoreErr := tryRestoreNotebookCryptoFromBackupLocked(password, false)
 		if kek != nil {
 			zeroAndClear(kek)
 		}
 		if restoreErr != nil {
-			if strings.Contains(restoreErr.Error(), Conf.Language(311)) {
-				return errors.New(Conf.Language(311))
-			}
-			return errors.New(Conf.Language(315))
+			return restoreErr
 		}
 		logging.LogInfof("encrypted notebook re-enabled with authenticated recovery key material")
 		return nil
@@ -1176,42 +1173,18 @@ func restoreNotebookCryptoConfigFromBackupLocked() {
 	logging.LogInfof("notebook crypto config restored from backup (auto-enable after sync/import)")
 }
 
-// tryRestoreNotebookCryptoFromBackupLocked 在本机 NotebookCrypto 未启用时，尝试从 DataDir 备份恢复。
-// 数据同步到新设备后，本机 conf.json 的 NotebookCrypto 是空的（Enabled=false），但备份文件已随
-// DataDir 同步过来。此时用户点加密笔记本输主密码，deriveKEK 会调本函数用主密码校验备份里的
-// verifier，校验通过则装回 salt/verifier 并置 Enabled=true，让旧 WrappedDEK 可正常解开。
-// 校验通过时同时返回已派生的 KEK（恢复用的 salt 与装回的 salt 相同，避免 deriveKEK 重复跑 Argon2id）。
-// 返回错误表示恢复失败（备份缺失/主密码错），此时 KEK 为 nil。
-func tryRestoreNotebookCryptoFromBackupLocked(password string) (kek []byte, err error) {
-	backup, kek, err := deriveNotebookCryptoBackupCandidate(password)
-	if err != nil {
-		return nil, err
-	}
-	params, _ := util.ValidateArgon2Params(backup.KDFParams)
-
-	backup.KDFParams = params // 确保写回 Conf 的参数已经通过完整校验。
-	backup.Enabled = true
-	Conf.m.Lock()
-	backup.AutoLockMinutes = Conf.NotebookCrypto.AutoLockMinutes
-	*Conf.NotebookCrypto = *backup
-	Conf.m.Unlock()
-	Conf.Save()
-	// 恢复成功后同步重写备份，确保配置和备份内容一致。
-	// 调用方已持有 notebookCryptoMu，且 writeNotebookCryptoBackupData 不再申请该锁，故无死锁；
-	// 同步写避免与 ChangeMasterPassword 的并发备份写竞争同一文件（lost update 导致 verifier 被回退）。
-	nc := *backup
-	if err := writeNotebookCryptoBackupData(&nc, kek); err != nil {
-		logging.LogWarnf("rewrite notebook crypto backup after restore failed: %s", err)
-	}
-	logging.LogInfof("notebook crypto restored from backup (e.g. after sync to a new device)")
-	return kek, nil
-}
-
 // deriveNotebookCryptoBackupCandidate 对同步备份做无副作用验证，并确认它覆盖全部现有加密笔记本。
-func deriveNotebookCryptoBackupCandidate(password string) (backup *conf.NotebookCrypto, kek []byte, err error) {
+func deriveNotebookCryptoBackupCandidate(password string, localPasswordValid bool) (backup *conf.NotebookCrypto, kek []byte, err error) {
 	backup, err = loadNotebookCryptoBackup()
-	if err != nil || backup == nil || len(backup.MasterSalt) == 0 || len(backup.KEKVerifier) == 0 {
-		return nil, nil, errors.New(Conf.Language(310))
+	// 本机配置完整但密码不对且没有可用候选时，保留主密码错误提示。
+	if backup == nil && !localPasswordValid && NotebookCryptoEnabled() {
+		return nil, nil, errors.New(Conf.Language(311))
+	}
+	if err != nil {
+		return nil, nil, errors.New(Conf.Language(317))
+	}
+	if backup == nil {
+		return nil, nil, errors.New(Conf.Language(315))
 	}
 	params, validErr := util.ValidateArgon2Params(backup.KDFParams)
 	if validErr != nil {
@@ -1219,21 +1192,54 @@ func deriveNotebookCryptoBackupCandidate(password string) (backup *conf.Notebook
 	}
 	kek = util.DeriveKey(password, backup.MasterSalt, params)
 	decrypted, decryptErr := util.DecryptWithAAD(kek, backup.KEKVerifier, []byte("siyuan:kek-verifier"))
-	if decryptErr != nil || string(decrypted) != string(kekVerifierMagic) {
+	if decryptErr != nil || !bytes.Equal(decrypted, kekVerifierMagic) {
 		zeroAndClear(kek)
+		if localPasswordValid {
+			return nil, nil, errors.New(Conf.Language(483))
+		}
 		return nil, nil, errors.New(Conf.Language(311))
 	}
-	if backup.Spec != conf.CurrentNotebookCryptoSpec || backup.Checksum == "" ||
-		len(backup.KEKMAC) == 0 || !verifyKEKMAC(backup, kek) {
+	if !backup.Enabled || !verifyKEKMAC(backup, kek) {
 		zeroAndClear(kek)
-		return nil, nil, errors.New(Conf.Language(316))
+		return nil, nil, errors.New(Conf.Language(317))
 	}
 	if !verifyKEKAgainstExistingBoxes(kek, backup) || !verifyKEKAgainstEncryptedHistory(kek, backup) {
 		zeroAndClear(kek)
-		return nil, nil, errors.New(Conf.Language(316))
+		return nil, nil, errors.New(Conf.Language(483))
 	}
 	backup.KDFParams = params
 	return backup, kek, nil
+}
+
+// 两端独立启用时，相同的主密码能通过本机验证，但不同的盐会派生出不同的密钥。
+// 切换前另存原有恢复材料，避免丢失离线快照依赖的密钥；同步备份保持原样。
+func tryRestoreNotebookCryptoFromBackupLocked(password string, localPasswordValid bool) ([]byte, error) {
+	if mig, err := readMasterPasswordMigration(); err != nil || mig != nil {
+		return nil, errMasterPasswordMigrationPending
+	}
+	backup, kek, err := deriveNotebookCryptoBackupCandidate(password, localPasswordValid)
+	if err != nil {
+		return nil, err
+	}
+	current := currentNotebookCrypto()
+	if current.Enabled || len(current.MasterSalt) != 0 || len(current.KEKVerifier) != 0 || len(current.HistoryKEKs) != 0 {
+		keys, archiveErr := notebookArchiveKeys()
+		if archiveErr == nil {
+			archiveErr = preserveNotebookArchiveKeys(keys)
+		}
+		if archiveErr != nil {
+			zeroAndClear(kek)
+			logging.LogErrorf("preserve notebook crypto before sync recovery failed: %s", archiveErr)
+			return nil, errors.New(Conf.Language(406))
+		}
+	}
+	Conf.m.Lock()
+	backup.AutoLockMinutes = Conf.NotebookCrypto.AutoLockMinutes
+	*Conf.NotebookCrypto = *backup
+	Conf.m.Unlock()
+	Conf.Save()
+	logging.LogInfof("adopted synchronized notebook crypto configuration")
+	return kek, nil
 }
 
 // deriveKEK 从主密码派生 KEK 并校验。校验失败返回错误。KEK 仅在函数作用域内有效，调用方负责使用。
@@ -1249,13 +1255,7 @@ func deriveKEK(password string) ([]byte, error) {
 	Conf.m.RUnlock()
 
 	if !nc.Enabled {
-		// 本机未启用：可能是数据同步到新设备后本机 conf.json 还没有加密配置。
-		// 尝试从 DataDir 备份恢复（备份会随 DataDir 同步过来）；恢复成功时直接复用其派生的 KEK。
-		kek, restoreErr := tryRestoreNotebookCryptoFromBackupLocked(password)
-		if restoreErr != nil {
-			return nil, restoreErr
-		}
-		return kek, nil // 恢复函数已校验过 verifier，KEK 直接可用
+		return tryRestoreNotebookCryptoFromBackupLocked(password, false)
 	}
 	params, validErr := util.ValidateArgon2Params(nc.KDFParams)
 	if validErr != nil {
@@ -1264,66 +1264,10 @@ func deriveKEK(password string) ([]byte, error) {
 	kek := util.DeriveKey(password, nc.MasterSalt, params)
 
 	decrypted, err := util.DecryptWithAAD(kek, nc.KEKVerifier, []byte("siyuan:kek-verifier"))
-	localPasswordValid := err == nil && string(decrypted) == string(kekVerifierMagic)
+	localPasswordValid := err == nil && bytes.Equal(decrypted, kekVerifierMagic)
 	mig, migErr := readMasterPasswordMigration()
-	if !localPasswordValid {
-		zeroAndClear(kek)
-		// 本机没有进行中的改密事务时，允许采用随同步到达且能覆盖全部 WrappedDEK 的候选配置。
-		if migErr == nil && mig == nil {
-			backup, candidateKEK, candidateErr := deriveNotebookCryptoBackupCandidate(password)
-			if candidateErr == nil {
-				backup.Enabled = true
-				backup.AutoLockMinutes = nc.AutoLockMinutes
-				Conf.m.Lock()
-				*Conf.NotebookCrypto = *backup
-				Conf.m.Unlock()
-				Conf.Save()
-				logging.LogInfof("adopted synchronized notebook crypto configuration")
-				return candidateKEK, nil
-			}
-		}
-		return nil, errors.New(Conf.Language(311))
-	}
-
-	// 正常配置必须通过 KEKMAC 认证，不能把“MAC 缺失”当作兼容路径。
 	migrationPending := migErr == nil && mig != nil && bytes.Equal(nc.KEKVerifier, mig.NewVerifier)
-	if !migrationPending {
-		backup, backupErr := loadNotebookCryptoBackup()
-		backupMatchesConf := backupErr == nil && backup != nil &&
-			bytes.Equal(backup.MasterSalt, nc.MasterSalt) &&
-			bytes.Equal(backup.KEKVerifier, nc.KEKVerifier) &&
-			backup.KDFParams == nc.KDFParams
-		localAuthenticated := notebookCryptoConfigurationComplete(&nc) && verifyKEKMAC(&nc, kek)
-		backupAuthenticated := backupMatchesConf && backup.Spec == conf.CurrentNotebookCryptoSpec &&
-			backup.Checksum != "" && len(backup.KEKMAC) > 0 && verifyKEKMAC(backup, kek)
-		if !localAuthenticated && !backupAuthenticated {
-			zeroAndClear(kek)
-			return nil, errors.New(Conf.Language(315))
-		}
-		trusted := &nc
-		if !localAuthenticated {
-			trusted = backup
-		}
-		if !verifyKEKAgainstExistingBoxes(kek, trusted) {
-			zeroAndClear(kek)
-			return nil, errors.New(Conf.Language(315))
-		}
-		if !localAuthenticated {
-			backup.Enabled = true
-			backup.AutoLockMinutes = nc.AutoLockMinutes
-			Conf.m.Lock()
-			*Conf.NotebookCrypto = *backup
-			Conf.m.Unlock()
-			Conf.Save()
-			logging.LogInfof("repaired notebook crypto configuration from authenticated backup")
-		} else if !backupAuthenticated {
-			// 同步备份可能属于另一轮完整改密；只要本地配置仍与全部笔记本一致，就继续使用本地配置，
-			// 不覆盖候选备份，等待其余 WrappedDEK 同步完成后由新密码采用。
-			logging.LogWarnf("notebook crypto backup differs from usable local configuration; keeping both candidates")
-		}
-	}
-
-	if migrationPending {
+	if localPasswordValid && migrationPending {
 		// 崩溃恢复后的首次新密码验证：确认所有笔记本都已切换到新 KEK，再生成带认证的全局备份并结束迁移。
 		keys, keyErr := decryptHistoryKEKs(kek, nc.HistoryKEKs)
 		clearHistoryKEKs(keys)
@@ -1335,8 +1279,21 @@ func deriveKEK(password string) ([]byte, error) {
 			zeroAndClear(kek)
 			return nil, fmt.Errorf("%w: %v", errMasterPasswordMigrationPending, err)
 		}
+		return kek, nil
 	}
-	return kek, nil
+
+	if localPasswordValid && notebookCryptoConfigurationComplete(&nc) && verifyKEKMAC(&nc, kek) &&
+		verifyKEKAgainstExistingBoxes(kek, &nc) {
+		return kek, nil
+	}
+	zeroAndClear(kek)
+	if migErr != nil || mig != nil {
+		if !localPasswordValid {
+			return nil, errors.New(Conf.Language(311))
+		}
+		return nil, errMasterPasswordMigrationPending
+	}
+	return tryRestoreNotebookCryptoFromBackupLocked(password, localPasswordValid)
 }
 
 // decryptBoxCrypt 用 KEK 解密 box 的 WrappedDEK。优先使用 GetBoxEncryption 的结果（conf → backup fallback），

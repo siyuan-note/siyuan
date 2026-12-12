@@ -517,12 +517,8 @@ func InitConf() {
 		logging.LogInfof("repo key [%x]", sha1.Sum(Conf.Repo.Load().Key))
 	}
 
-	// 注意：此处不在启动时为已启用但备份缺失的情形回填密钥备份。无 KEK 生成的备份 KEKMAC 必为空，
-	// 而 deriveKEK/恢复路径强制要求 KEKMAC 有效，回填会导致该机永远无法解锁（自相矛盾）。
-	// 当前格式备份必须由主密码验证后生成（见 EnableEncryptedNotebook / tryRestoreNotebookCryptoFromBackupLocked）。
-	// Enabled=true 但备份缺失/无效属配置不完整，解锁时由 deriveKEK 返回恢复提示（Language 315），
-	// 引导用户导入匹配的备份文件后重新验证主密码。
-
+	// 启动时没有经过主密码验证的密钥，不能生成带有效认证码的备份。
+	// 解锁时由 deriveKEK 验证本机配置，必要时再认证同步备份，避免覆盖其他设备的恢复材料。
 	applyConfRuntime()
 
 	for _, p := range Conf.AI.Load().Providers {

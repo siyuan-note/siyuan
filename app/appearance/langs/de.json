@@ -4316,6 +4316,7 @@
 		"479": "Zeitüberschreitung beim Warten auf die Speicherbestätigung vor der Synchronisierung. Hole das Fenster in den Vordergrund und versuche es erneut",
 		"480": "Der Anbieter hat die Kontextzusammenfassung am Ausgabelimit abgeschnitten. Deine Unterhaltung wurde beibehalten",
 		"481": "SiYuan öffnen",
-		"482": "Wartet auf die Cloud-Bestätigung des neuen Schnappschusses"
+		"482": "Wartet auf die Cloud-Bestätigung des neuen Schnappschusses",
+		"483": "Schlüsselkonflikt bei verschlüsselten Notizbüchern. Bewahren Sie den Arbeitsbereich und die Schlüsselsicherungen auf jedem Gerät auf"
 	}
 }

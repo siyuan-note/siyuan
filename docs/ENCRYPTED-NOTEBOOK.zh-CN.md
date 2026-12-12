@@ -280,11 +280,14 @@ MasterSalt 是 KEK 派生的全局根基——主密码 + MasterSalt 经 Argon2i
 
 | 触发场景 | 函数 | 需要主密码？ | 说明 |
 |---|---|---|---|
-| 同步完成后（拉取到备份文件） | `restoreNotebookCryptoConfigFromBackup` | 否 | 把配置写回本机 conf.json 并置 `Enabled=true`，UI 显示"已启用、锁定" |
+| 同步完成后 | `restoreNotebookCryptoConfigFromBackup` | 否 | 本机未启用加密时载入同步配置，笔记本保持锁定 |
 | 旧流程导入 Data.zip 后 | `restoreNotebookCryptoConfigFromBackup` | 否 | 同上，覆盖"备份随 Data.zip 到达本机但本机未启用"的情况 |
 | 交互式导入 Data.zip | `CommitDataImport` | 选中加密内容时需要 | 提交前认证兼容密钥和选中密文，保留当前密码及历史恢复密钥 |
-| 用户输主密码解锁（最终保障） | `tryRestoreNotebookCryptoFromBackup` | 是 | `deriveKEK` 在本机 `Enabled=false` 时尝试恢复，校验主密码后返回 KEK |
-| 用户手动启用（恢复保护） | `tryRestoreNotebookCryptoFromBackup` | 是 | 已存在加密笔记本时拒绝生成新 salt，改为从备份恢复并校验主密码 |
+| 本机未启用加密时解锁 | `tryRestoreNotebookCryptoFromBackupLocked` | 是 | 认证备份并恢复配置 |
+| 两端分别启用加密后解锁 | `deriveKEK` | 是 | 优先使用通过认证且能解开全部现存笔记本密钥的本机配置，否则尝试验证同步备份 |
+| 已有笔记本、历史或备份时启用加密 | `tryRestoreNotebookCryptoFromBackupLocked` | 是 | 认证已有备份并沿用其中的盐 |
+
+两端分别启用加密时，即使主密码相同，生成的盐也不同。本机已启用加密时，内核只有在同步备份通过认证、能解开全部现存加密笔记本和可枚举的已删除笔记本历史后，才允许切换配置。改密尚未完成或迁移记录无法读取时禁止切换。切换前先将原配置和恢复材料另存至 `conf/notebook-archives/<ID>/keys/`，保留本机自动锁定时间，同步备份保持不变。出现密钥冲突时，请保留各设备上的工作空间和密钥备份。内核不会合并独立生成的密钥。
 
 配置恢复 vs 密钥恢复分离：配置恢复只需读备份文件、写回 salt/verifier（不需主密码，因 salt 不保密、没主密码仍解不开数据）；密钥恢复才需主密码派生 KEK 并校验 verifier。这让同步/导入后能自动进入"已启用"状态，用户输主密码即可解锁。
 

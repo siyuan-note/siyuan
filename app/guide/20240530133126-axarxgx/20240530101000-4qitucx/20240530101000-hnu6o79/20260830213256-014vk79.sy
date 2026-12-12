@@ -246,17 +246,13 @@
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "マークがない場合、"
-				},
-				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Delete"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " と "
+					"Data": " または "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -265,7 +261,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " はどちらも現在のブロックを削除します。マークがある場合は、どちらのキーでもマークしたすべてのブロックを削除します。現在のブロックが削除された場合、前者は次の残りのブロックを、後者は可能な場合に前の残りのブロックを現在のブロックにします。マークされていない現在のブロックはそのまま維持されます。"
+					"Data": " でマークしたブロックを削除します。マークがなければ現在のブロックを削除します。現在のブロックを削除した後は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Delete"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " では次のブロック、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Backspace"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " では前のブロックが優先されます。"
 				}
 			]
 		},

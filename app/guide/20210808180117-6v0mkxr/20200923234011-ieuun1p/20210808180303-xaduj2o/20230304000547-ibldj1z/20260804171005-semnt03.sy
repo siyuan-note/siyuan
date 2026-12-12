@@ -393,7 +393,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "For your first search, check indexing progress and wait for the content you need to be indexed. Describe the topic of a known note in one sentence, then check whether related content appears. If there are no results, check filters, indexing progress, and failed blocks before rebuilding the index repeatedly."
+					"Data": "If a note is missing, check the filters, indexing progress and failed block count."
 				}
 			]
 		},

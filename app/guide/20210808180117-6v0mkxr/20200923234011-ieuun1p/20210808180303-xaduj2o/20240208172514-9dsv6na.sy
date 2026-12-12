@@ -88,7 +88,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Filter the current view to show entries whose Reading status is Unread. Check that only the unread book appears; remove the filter to see both entries again. Filtering changes what is displayed, not which entries exist. Read the block-binding instructions below when you want to organize existing chapter notes."
+					"Data": "Filter Reading status to show unread books. Clear the filter to see the books you’ve already read as well."
 				}
 			]
 		},
@@ -489,7 +489,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When you hide the current view’s tab, the database switches to the nearest visible tab to its left, or to the nearest one on its right if none are visible on the left. Undo restores both the tab and the current view."
+					"Data": "Hiding the current view’s tab switches to a nearby visible view. Undo returns you to the original view."
 				}
 			]
 		},
@@ -603,7 +603,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the current view’s "
+					"Data": "In "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -612,7 +612,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " menu, drag a field within a section to reorder it, or between Show field and Hide field to change its visibility and position together. When a section is empty, drop on the lower half of its heading. Headings of nonempty sections do not accept drops. These changes support undo and redo. The primary key cannot be hidden in table, list, or calendar views."
+					"Data": ", drag fields to reorder them or move them between the visible and hidden groups. The primary field stays visible in tables, lists and calendars."
 				}
 			]
 		},
@@ -1025,7 +1025,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Displays dated entries by month or week. The week view has seven date columns; entries spanning multiple days continue across those days. Each editor keeps its current mode and browsing date independently. The month/week choice is saved for each calendar view in this workspace and restored when opening it in a new editor or restarting SiYuan. A new editor starts browsing from today."
+					"Data": "The calendar shows dated entries by month or week. A new editor opens on today’s date in the last mode you used."
 				}
 			]
 		},
@@ -1106,7 +1106,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Date field: Choose one date, created time, or updated time field in the layout settings. If no suitable field exists, the calendar prompts you to choose or create one. It does not fill ordinary dates for existing entries; entries without a date stay out of the grid. With an ordinary date field, they remain available in the undated list. If you track start and end dates in separate columns, choose the second column under End date field. The calendar uses the primary date from each column. If only one date is filled in, the entry appears on that day. By default, the calendar uses the end date from the same field. When both columns are editable, dragging the entry moves both dates, and dragging a handle changes only that date"
+									"Data": "Choose a date field, creation time or update time. By default, both ends of a range use the same field. To store them separately, choose another column for the end date. If only one date is set, the entry appears on that day"
 								}
 							]
 						}
@@ -1162,7 +1162,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Browsing: Use the previous/next buttons, Today, or the date picker. Month view collapses crowded dates; use the more button to expand that week. Dates follow your local time zone. Month view shows four, five, or six weeks as needed. Both views show ISO week numbers at the start of each row. Use the calendar button to jump by date or by ISO week year and number. When a week starts on a day other than Monday, its row number is determined by that row's Thursday"
+									"Data": "Jump to a date or ISO week. In month view, use More to expand a crowded week. The Thursday in each row determines its week number"
 								}
 							]
 						}
@@ -1190,7 +1190,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Editing: Click an entry to open its existing database entry editor. With an ordinary date field, use the plus button on a day to create an entry, drag an entry to move its dates, or drag its end handles to adjust its range. Use No date beside the view filter to search undated entries, then drag one onto a day or select it and choose a day, including on touch screens. This assigns an all-day date; clearing it returns the entry to the undated list. Date changes support undo. On touch screens, use the move handle on an existing calendar entry to drag it. Opening or creating an entry automatically focuses the primary field. Dragging previews the resulting dates and highlights their cells; changes are saved on release. The context menu also offers copying, creating and binding documents, adding to another database, editing fields, and creating an entry on the selected date"
+									"Data": "With a regular date field, drag an entry to move the whole range or drag one end to change only that date. Select an undated entry and tap a day to schedule it for the full day. Clear the date to return it to the undated list"
 								}
 							]
 						}
@@ -1274,7 +1274,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "View settings: Filtering, sorting, field visibility, and new-entry templates use the existing database settings. Conditional colors can set entry backgrounds. Grouping is suspended in calendar layout, and its settings are retained when switching back. Visible item rows can be set to 3, 5, 10, or all in the layout settings, with 3 as the default. This setting is saved per calendar view and only controls folding in month view; week view displays all entries, and the complete date range is still loaded"
+									"Data": "The row limit applies only to month view. Week view shows all entries. Calendars ignore grouping but keep the settings for other layouts"
 								}
 							]
 						}
@@ -1298,7 +1298,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Field names: Open the view settings and enable "
+									"Data": "Enable "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1316,7 +1316,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ". Field names appear beside non-primary field values; the primary key remains the entry title. This option is off by default and saved per calendar view. Turn it off to show only values"
+									"Data": " to label values while keeping the primary field as the title"
 								}
 							]
 						}
@@ -1448,17 +1448,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Card Content"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": Each card displays a summary of the content block bound to the primary key, along with the values of fields selected in that view"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ". Open the view settings and enable "
+									"Data": "Enable "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1476,11 +1467,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " to show field names beside their values. This option is saved per view; turn it off to hide the names"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ". In the view settings, open "
+									"Data": " to label the values on each card. If the cover repeats the primary field, hide that field in "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1489,16 +1476,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " and hide the primary key to keep the preview without repeating its text. Use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Open"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " on the card to open the entry"
+									"Data": " to keep just the cover"
 								}
 							]
 						}
@@ -1725,17 +1703,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Display"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": Each entry is rendered as a card showing a summary of the primary key block's content and the selected field values, making it ideal for quick browsing and content-first viewing"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ". Open the view settings and enable "
+									"Data": "Each card shows a preview of the block linked to the primary field and the fields you selected. Enable "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1753,7 +1722,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " to show field names beside their values. This option is saved per view; turn it off to hide the names"
+									"Data": " to label the values"
 								}
 							]
 						}
@@ -3490,7 +3459,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The row layout reads from left to right, then top to bottom. Drag a field by its left handle to another field’s grid position to preview the resulting order, then drop to save it. The column layout reads down the left column, then down the right column; visible fields are split by count, with one extra field on the left when the count is odd. Editing field content does not move fields between columns. Column and single-column layouts use horizontal indicators for insertion above or below a field. Canceling a drag restores the original order; sorting supports undo and redo."
+					"Data": "Row order runs left to right. Column order fills the left column first. Drag the handle beside a field to reorder it."
 				}
 			]
 		},
@@ -4719,7 +4688,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Notify on success is enabled by default and can be set independently for each rule. It reports actual additions, updates, or collections after the entire transaction commits; several rules share one summary, counting only rules with notifications enabled."
+					"Data": "Notify on success reports only additions, updates and collections that actually changed data. Updating several fields in one entry counts once."
 				}
 			]
 		},
@@ -4733,7 +4702,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Updating several fields of one entry counts as one updated entry. Turning notifications off does not stop execution or hide errors. Unmatched conditions, missing targets, unchanged values, repeated matches, manual collection or cleanup, undo, redo, and failed transactions do not produce success messages."
+					"Data": "Turning off notifications keeps the rule running and errors visible."
 				}
 			]
 		},
@@ -5721,7 +5690,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose the Block matches conditions trigger, then use the add button under Watch scope to select notebooks or documents. In the picker, check multiple notebooks or documents and confirm to add them together. Selections are retained while searching or expanding the tree. Duplicate selections are ignored; each rule can contain up to 32 notebooks or documents in total. Click a document title to preview it in a floating window while keeping automation settings open; its icon also supports hover preview. Notebook and document scopes are combined."
+					"Data": "Choose Block matches conditions and set the watch scope to up to 32 notebooks or documents. Blocks in any of these locations are eligible."
 				}
 			]
 		},
@@ -5735,7 +5704,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Block types, tags, and custom attributes use separate Chip groups; add conditions with each group's add button, and remove them with the Chip's close button. The block type picker supports search and repeated selections. Click a tag or attribute Chip to edit it; Enter confirms tags, while attribute changes remain drafts until confirmed, and Escape or Cancel discards them."
+					"Data": "Filter by block type, tag and custom attributes. For example, collect only paragraphs tagged “To read”."
 				}
 			]
 		},
@@ -6328,7 +6297,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Table and list views offer "
+					"Data": "Tables and lists support "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -6346,7 +6315,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". In nested table display, use the control before the first visible field to expand or collapse children; its position follows field order and visibility. In lists, the control appears before the primary field. Items without children show a non-interactive gray dot in place of the expansion button, keeping items at the same level aligned. Item icons stay in the primary field. Gallery, kanban, and calendar views remain flat; item properties expose and edit the relations."
+					"Data": ". Cards, boards and calendars always show a flat list. You can still change parent relationships in entry properties."
 				}
 			]
 		},
@@ -6509,7 +6478,52 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When editing a single cell in a table or list view, Enter saves a number, URL, email, phone or Select field and selects the same field in the next row of the same group. Press Enter or Space to edit the selected cell. In a Multi-select field, Enter keeps the option picker open for the current cell. The last row does not create another entry. In text and primary-key fields, Enter edits paragraphs and list items, and Shift+Enter inserts a line break. Select multiple cells and press Enter or Space to start entering values within the selection. Entry proceeds from left to right, then to the next selected row, and stops at the end of the selection. A single-column selection proceeds downward. Range entry supports text, number, URL, email, phone, unbound primary keys and Select fields, skipping other fields. For text and primary keys within a range, use Ctrl+Enter (Cmd+Enter on macOS) or the mobile Confirm button to save and continue. On desktop, starting IME composition in a selected text or primary-key cell shows the composing text in an input box. Confirming a candidate opens the cell editor with the confirmed text. A failed save keeps the current input draft open."
+					"Data": "Select a range in a table or list and press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Space"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to fill it row by row, skipping unsupported fields. For text and unbound primary fields, press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl+Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Cmd+Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on macOS) or confirm on mobile to save and continue. In a single number, URL, email, phone or single-select cell, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " moves down within the group without adding a row at the end."
 				}
 			]
 		},

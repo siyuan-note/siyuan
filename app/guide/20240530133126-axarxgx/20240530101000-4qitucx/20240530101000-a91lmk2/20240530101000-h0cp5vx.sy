@@ -397,25 +397,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "保存後、反映まで約30秒待ちます。たとえば "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "searchignore"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " だけで保管用ノートブックを隠したら、その中の段落に固有の語句をグローバル検索します。次に "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "(("
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を入力し、同じ語句で参照を探します。グローバル検索では段落が表示されず、参照候補には表示されます。ルールを削除して保存すると元に戻ります。"
+					"Data": "保存してから約 30 秒で反映されます。再表示するには該当するルールを削除して保存します。"
 				}
 			]
 		},

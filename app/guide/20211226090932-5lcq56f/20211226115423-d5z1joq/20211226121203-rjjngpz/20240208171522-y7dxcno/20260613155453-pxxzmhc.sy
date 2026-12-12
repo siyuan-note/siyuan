@@ -2302,7 +2302,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "點擊日期儲存格，選擇或輸入日期；需要時啟用時間或結束日期。日期和時間分開填寫，範圍的起止兩端分別設定。依目前介面的確認方式儲存後，檢查儲存格顯示的日期或範圍。未填完整或超出範圍的時間不能儲存；僅翻動日曆月份不會儲存日期。輸入格式和鍵盤操作見本章末尾參考。"
+					"Data": "要記錄一段時間，可設定結束日期。只翻看日曆月份不會改變已選日期。"
 				}
 			]
 		},
@@ -5808,34 +5808,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "點擊 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "保存"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 套用修改，點擊 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "取消"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 放棄修改，"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "清空"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 會移除位置值。文字過濾和排序使用名稱、座標及固定 WGS84 標記組合後的文字。應用程式內依經度、緯度順序顯示；純文字複製和匯出使用 "
+					"Data": "文字過濾和排序使用名稱、座標及固定 WGS84 標記組合後的文字。應用程式內依經度、緯度順序顯示；純文字複製和匯出使用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -6277,7 +6250,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "點選年月可跳到其他月份，按 Esc 可取消正在編輯的年月。只瀏覽月份不會更改選取的日期。依所在面板的確認方式儲存，時間不完整時請先補齊。要移除日期，請使用清除按鈕；農曆日期則使用同一面板中的農曆選項。"
+					"Data": "時間需填寫完整才能儲存。農曆日期可在同一面板中選擇。"
 				}
 			]
 		},

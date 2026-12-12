@@ -78,7 +78,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で今日のノートを開き、やることを1つ書きます。同じメニューからもう一度開き、書いた項目があることを確認します。保存場所や最初に入る内容を変えるには、下の説明に沿ってノートブックの保存パスとテンプレートを設定します。"
+					"Data": " で今日のノートを開きます。まだない場合は自動で作成されます。"
 				}
 			]
 		},
@@ -112,49 +112,26 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "入り口"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：上部メインメニューの「日記」ボタンをクリック、またはショートカット "
+									"Data": "ショートカットは "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Alt"
+									"TextMarkTextContent": "Alt+5"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "+"
+									"Data": "（macOS は "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "5"
+									"TextMarkTextContent": "⌃+5"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​（macOSでは "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌃"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "5"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​）"
+									"Data": "）"
 								}
 							]
 						}
@@ -767,7 +744,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "入力や候補の表示だけではドキュメントを作成しません。未作成の日記には新規デイリーノートの表示とカレンダーのプラスアイコンを使用します。作成要求後にカーソルを移動しても参照は元の入力位置に挿入されます。元の入力が変更または削除された場合は新しい内容を上書きしません。候補を選択すると、対象ノートブック内で日記の日付属性による検索を優先します。"
+					"Data": "日付から参照するときは、まず日付属性で検索するため、移動や改名をしたノートも見つかります。該当するノートがなければ、パステンプレートの場所で開くか新規作成します。"
 				}
 			]
 		},
@@ -781,7 +758,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "日記の日付属性が残っていれば、移動や名前変更後のドキュメントも再利用します。複数が一致する場合はテンプレートの名前と場所に対応するドキュメントを優先し、それ以外は ID の昇順で選択します。通常のボタンでテンプレートの場所に別の日記を作成すると、日付候補もその日記を優先します。日付属性が一致する日記がなければ、テンプレートの場所のドキュメントを再利用または作成して参照を挿入します。どちらの入り口でも、既存のドキュメントを再利用する際に本文テンプレートを再適用しません。パステンプレート、本文テンプレート内の now、日記の日付属性には対象日付を使用し、実際の作成・更新時刻は操作時刻を保持します。"
+					"Data": "既存のノートには本文テンプレートを再適用しません。テンプレートの "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "now"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は選択した日付を使いますが、作成・更新日時には実際の操作時刻が記録されます。"
 				}
 			]
 		}

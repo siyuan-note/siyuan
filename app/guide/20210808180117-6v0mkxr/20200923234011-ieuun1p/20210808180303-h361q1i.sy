@@ -20,7 +20,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Write first, then organize"
+					"Data": "Insert and edit blocks"
 				}
 			],
 			"HeadingLevel": 2
@@ -35,7 +35,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Write a sentence in the document and add a second paragraph. On desktop, type / to choose a heading or list. On mobile, use the editing toolbar, or enable the slash menu as described below. Check that the heading, paragraphs, or list look as intended, then continue writing."
+					"Data": "On desktop, type "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to insert a heading, list or other block. On mobile, use the editing toolbar or enable the slash menu."
 				}
 			]
 		},
@@ -49,7 +58,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To move a paragraph or change a block's type, open “Select and operate content blocks”. For formatting words, see “Formatting elements”. Detailed menu-profile rules are in the reference at the end."
+					"Data": "To move a paragraph or change its block type, see “Select and operate content blocks”. For text formatting, see “Formatting elements”."
 				}
 			]
 		},
@@ -204,16 +213,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Desktop app: right-click an underlined word and choose a spelling suggestion from SiYuan's menu. You can also add a correctly spelled word to the dictionary. Use a normal right-click without holding "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
+					"Data": "On desktop, right-click an underlined word to choose a correction or add the word to your dictionary."
 				}
 			]
 		},
@@ -250,7 +250,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When spell checking starts depends on the environment. After opening a document, even if the caret has been restored, you may need to click the document body and wait briefly for underlines to appear."
+					"Data": "If underlines don’t appear, click in the text and wait a moment."
 				}
 			]
 		},
@@ -306,7 +306,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and select the slash menu category while editing a custom profile. Mobile and desktop use the same profile settings for the total switch, candidate visibility, and order."
+					"Data": ", turn on the slash menu in a custom profile and activate the profile."
 				}
 			]
 		},
@@ -320,7 +320,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The default is on for desktop and off for mobile. Enable the switch, confirm to save, and activate the profile; then type / to search for content blocks and select a result to insert at the original cursor position."
+					"Data": "By default the slash menu is on for desktop and off for mobile."
 				}
 			]
 		},
@@ -349,7 +349,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On desktop and mobile, enable "
+					"Data": "Enable "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -385,34 +385,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to view backlinks and mentions at the end of the document. The panel loads as you approach it. It appears after the end of the document is loaded and is hidden when there are no results. Adjust the text size of expanded backlinks and mentions under "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Editor"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Bidirectional Links"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
+					"Data": " to see backlinks and mentions at the end of a document. The panel stays hidden when there are no results. Set "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -421,7 +394,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Use 0 for the default size."
+					"Data": " on the same page to change the size of expanded text. Use 0 for the default."
 				}
 			]
 		},
@@ -435,7 +408,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Menu profiles and editor capabilities"
+					"Data": "Organize a document"
 				}
 			],
 			"HeadingLevel": 2
@@ -479,7 +452,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Editing and typesetting based on content blocks"
+									"Data": "Move paragraphs, images and lists as individual blocks"
 								}
 							]
 						}
@@ -509,7 +482,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "List outline, support with or without sub-level indentation"
+									"Data": "Indent nested list items or align them with their parent"
 								}
 							]
 						}
@@ -541,7 +514,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Content block focusing, which lets you focus the editor on an individual content block"
+									"Data": "Focus on a heading to see just that section"
 								}
 							]
 						}
@@ -571,7 +544,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Dynamic loading, solving large document jams"
+									"Data": "Long documents load in sections as you scroll"
 								}
 							]
 						}
@@ -602,7 +575,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Horizontal layout by dragging block icon"
+									"Data": "For a side-by-side layout, drag a block by its icon to the left or right of another block"
 								}
 							]
 						}
@@ -620,7 +593,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Edit and save a profile"
+					"Data": "Customize menu profiles"
 				}
 			],
 			"HeadingLevel": 3
@@ -635,7 +608,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In custom profiles, use the category selector to switch between the toolbar and slash menu. Drag the six-dot handle on the left of an item to change its order, or use its switch to change visibility. Drag near the list edge to scroll. Clear the search before sorting, and confirm to save the profile."
+					"Data": "If you skip profile selection in a new empty workspace, SiYuan uses Full. Clear the search box before reordering items."
 				}
 			]
 		},
@@ -649,7 +622,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When you first open a new, blank workspace, the welcome guide lets you choose Simple or Full, or skip and start writing with Full. Full appears before Simple in the profile list. Existing workspaces keep their selected profile and saved visibility and order settings. Built-in profiles are read-only; duplicate one to customize it, then activate the saved profile. Profiles are stored on this device and are not synced across devices. New custom profiles based on Simple or Full follow future visibility defaults for entries you have not changed. An entry you toggle remains an explicit choice."
+					"Data": "To customize the menus, copy a built-in profile, edit the copy and activate it. Profiles are local to this device."
 				}
 			]
 		},
@@ -663,7 +636,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Existing profiles retain their original visibility behavior; copying a profile or creating one based on Current preserves its inheritance and explicit choices. New profiles based on Simple or Full follow the default order as versions change until you customize a level. Based on Current and duplicate preserve existing custom orders."
+					"Data": "Profiles based on Simple or Full inherit new defaults unless you’ve changed the order or visibility yourself."
 				}
 			]
 		},
@@ -677,7 +650,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Clear the search and use the reset icon in a column or dock group title to reset that level. To reset every level, use the refresh icon labeled Reset all orders on the right of the Position column title on desktop, or the Reset all orders button at the bottom on mobile."
+					"Data": "Clear the search box to reset the order at one level or across all menus."
 				}
 			]
 		},
@@ -691,7 +664,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Confirm to save; Cancel discards the changes. Resetting order preserves visibility and dock placement, and reset levels continue to follow future default order changes."
+					"Data": "Resetting the order keeps visibility and dock positions intact."
 				}
 			]
 		},
@@ -705,52 +678,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On desktop and mobile, open "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Appearance"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Menu and button visibility and order"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", edit a custom profile, and select "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Editor"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ref"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". You can hide "
+					"Data": "To simplify reference search results, hide any of the options "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -777,7 +705,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " independently in reference search candidates; all three are shown by default. Save and activate the profile to apply the settings."
+					"Data": " under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Editor"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ref"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in your custom profile."
 				}
 			]
 		}

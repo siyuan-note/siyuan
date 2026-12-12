@@ -78,7 +78,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Click a document in the document tree to open a tab, then click an open tab to switch documents. To close a tab, choose Close in its menu. To compare two documents, use the split-view steps below to show them side by side."
+					"Data": "Open the same document in multiple tabs to compare different passages."
 				}
 			]
 		},
@@ -160,7 +160,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After dropping, check the document tree to confirm that the document is at the intended level or under the intended parent. This changes the document’s location. To rearrange only the tabs on screen, drag the tab itself."
+					"Data": "Dragging the tab itself changes the tab order and leaves the document in place."
 				}
 			]
 		},
@@ -189,7 +189,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Tabs support vertical and horizontal split screen for simultaneous multi-document viewing."
+					"Data": "Arrange panes side by side or one above the other."
 				}
 			]
 		},
@@ -223,13 +223,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "How to Split"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": Drag a tab to the top/bottom/left/right edge of the editing area, or choose a split direction from the tab right-click menu"
+									"Data": "Drag a tab to an edge of the editor or choose a split direction from the tab’s context menu"
 								}
 							]
 						}
@@ -256,13 +251,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Resize"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": Drag the split boundary to adjust the size of each area"
+									"Data": "Choose Unsplit from the tab’s context menu to merge the current pane"
 								}
 							]
 						}
@@ -289,13 +279,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Unsplit"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": Right-click a tab and select \"Unsplit\", or configure a shortcut for unsplit in "
+									"Data": "To assign a shortcut for Unsplit, open "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -336,13 +321,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Real-time Sync"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": All open tabs are synced in real time. When the same document is edited and saved across multiple tabs, other tabs automatically sync to the latest content, preventing dirty data overwrites. In addition to content sync, linked rendering also refreshes simultaneously—content block previews and the graph view are updated in real time"
+									"Data": "Edits in one pane also update the same document, block previews and graphs in other panes"
 								}
 							]
 						}
@@ -487,13 +467,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Forward/Back"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": Use the forward and back buttons in the toolbar to quickly jump between browsing history"
+									"Data": "Back and Forward follow browsing history, regardless of tab order"
 								}
 							]
 						}
@@ -584,13 +559,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Locate Document"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": Click the locate button at the top of the doc tree to quickly navigate to the currently open document in the doc tree"
+									"Data": "Use the locate button at the top of the document panel to find the current document in the tree"
 								}
 							]
 						}
@@ -672,7 +642,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the desktop recent documents list, select recently viewed, opened, or closed documents and click Clear at the bottom to clear all three types of records after confirmation; on mobile, use the trash button at the top of the list."
+					"Data": "Clear removes the recently viewed, opened and closed lists together. On mobile, tap the trash icon above the list."
 				}
 			]
 		},
@@ -686,7 +656,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "This clears only the local records in the current workspace; documents, recent creation and modification lists, and tab navigation history are kept, and the clear action is unavailable in those two lists."
+					"Data": "This affects only the current workspace on this device. Documents and tab navigation history are preserved."
 				}
 			]
 		},
@@ -792,7 +762,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Mobile also supports multiple tabs. Tap the tabs button at the top of the screen to open the tab overview."
+					"Data": "Tap the tabs button at the top of the screen to open the overview."
 				}
 			]
 		},
@@ -827,7 +797,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Switch: Tap a tab in the overview to switch to it"
+									"Data": "Find the navigation and new document buttons at the bottom"
 								}
 							]
 						}
@@ -855,7 +825,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Navigate: Use the back and forward buttons in the overview to move through browsing history"
+									"Data": "Long-press a tab to pin it to the top"
 								}
 							]
 						}
@@ -883,7 +853,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Create: Use the new-document button in the overview to create and open a document"
+									"Data": "Pinned tabs stay open when you close all tabs or all other tabs"
 								}
 							]
 						}
@@ -911,7 +881,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Close: Close an individual tab from its card, or use the menu to close all tabs"
+									"Data": "To close a pinned tab, long-press it and choose Close"
 								}
 							]
 						}
@@ -952,7 +922,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "A new window layout saves the tabs, splits, and reading positions of a named window. Main window layouts and new window layouts are grouped in the same layout menu and saved separately. Saving or updating a main window layout also records its size, position, and maximized or fullscreen state. Named new windows save this information automatically."
+					"Data": "Layouts remember tabs, split panes, reading positions and window state. Main and new windows have separate layouts."
 				}
 			]
 		},
@@ -966,7 +936,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Opening a layout restores these window settings; if the display configuration has changed, the window is adjusted to an available display. Older layouts without window settings remain usable. Window positioning and resizing depend on the operating system and may be restricted on Wayland. Select up to one main window layout and multiple new window layouts, then click Open above the list to open them together."
+					"Data": "You can open one main window layout and several new window layouts together. Wayland may prevent restoring window positions and sizes."
 				}
 			]
 		},
@@ -980,11 +950,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "This selection is not saved. This feature is available in the desktop client; tabs from encrypted notebooks are excluded."
-				},
-				{
-					"Type": "NodeText",
-					"Data": " Click the layout button again to close the naming dialog. The visibility and order of the layout and \"Keep window on top\" buttons can be configured in "
+					"Data": "Layout presets exclude tabs from encrypted notebooks. If the layout button is missing, enable it in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1034,7 +1000,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Create: Arrange the tabs in a new window, click "
+					"Data": "In a new window, choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1043,7 +1009,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " beside the \"Keep window on top\" button, enter a name, and save. Changes to tabs, splits, document reading positions, and PDF pages are then saved automatically."
+					"Data": " next to the pin button and name the layout. Changes, including the current PDF page, are then saved automatically."
 				}
 			]
 		},
@@ -1057,7 +1023,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Reopen: In the main window, open "
+					"Data": "Choose a layout under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1075,7 +1041,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and select a layout to restore it in a new window. If its window is already open, SiYuan switches to that window. You can search the list by name."
+					"Data": " in the main window. If that window is already open, SiYuan switches to it."
 				}
 			]
 		},
@@ -1089,7 +1055,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Manage: Click "
+					"Data": "To save the main window layout, choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1098,7 +1064,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to the right of "
+					"Data": " next to "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1107,61 +1073,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to save the current main window layout. Move the pointer over an entry or its right arrow to open a submenu while keeping the layout list visible. New window layouts provide "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Open"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "( "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Switch"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " when the window is already open), "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Rename"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Delete"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Main window layouts provide "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Use"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to load the selected layout and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Update"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to save the current main window into that entry."
+					"Data": "."
 				}
 			]
 		},
@@ -1175,7 +1087,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "New window layouts save automatically. Both types show the latest save time at the bottom of the submenu. You can also rename a new window layout using the layout icon beside the \"Keep window on top\" button."
+					"Data": "For an existing main window layout, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Use"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to restore it or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Update"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to overwrite it with the current layout."
 				}
 			]
 		},
@@ -1222,7 +1152,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The desktop client opens settings in the main window by default. In "
+					"Data": "On desktop, enable "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1249,7 +1179,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", turn this switch on to open settings in an independent window that can be moved, resized, and minimized; switching immediately reopens app settings in the selected mode. You can also open settings with the configured shortcut from a detached document window."
+					"Data": " to keep editing a document while adjusting settings."
 				}
 			]
 		},
@@ -1263,7 +1193,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "You can keep it open while scrolling, switching, and editing documents. Opening settings again focuses the existing window. Setting changes synchronize with other windows in the same workspace. Bulk cleanup of unreferenced assets or databases and settings import temporarily block interaction while they run."
+					"Data": "Changes apply to other windows in this workspace. Editing pauses during bulk cleanup of assets or databases and while importing settings."
 				}
 			]
 		},
@@ -1277,25 +1207,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The browser uses a settings dialog, and mobile uses a settings page. Legacy plugin settings open in their owning window and bring it to the foreground; plugins that opt in open in an independent window. In an independent settings window, press "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl+Shift+I"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " (Windows/Linux) or "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Cmd+Option+I"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " (macOS) to toggle developer tools."
+					"Data": "Some plugins still open settings in their own window."
 				}
 			]
 		},
@@ -1345,12 +1257,111 @@
 							"Children": [
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "New Tab"
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": Click a document in the doc tree to open it in a new tab"
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Shift"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "["
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⇧"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "["
+								},
+								{
+									"Type": "NodeText",
+									"Data": " switches to the previous tab and "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Shift"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⇧"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " to the next"
 								}
 							]
 						}
@@ -1377,10 +1388,6 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "Close: Right-click a tab and select \"Close\", or use "
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "Ctrl"
@@ -1411,6 +1418,10 @@
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "W"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " closes the current tab"
 								}
 							]
 						}
@@ -1437,10 +1448,6 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "Reopen: Use "
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "Ctrl"
@@ -1492,7 +1499,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " to reopen the most recently closed tab. If the history exceeds its size limit, the newest entries take priority"
+									"Data": " reopens the last closed tab"
 								}
 							]
 						}
@@ -1519,118 +1526,6 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "Switch: Use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "["
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "["
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to switch to the previous tab, and use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "]"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "]"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to switch to the next tab; use "
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "Ctrl"
@@ -1664,43 +1559,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " to jump to tabs 1 through 8; use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "9"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "9"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to jump to the last tab"
+									"Data": " selects a tab by position, from 1 to 8"
 								}
 							]
 						}
@@ -1728,12 +1587,39 @@
 							"Children": [
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Drag"
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": Tabs can be dragged to reorder, allowing flexible arrangement of tab positions"
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "9"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "9"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " selects the last tab"
 								}
 							]
 						}
@@ -1751,7 +1637,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On Windows, macOS, and Linux, when tabs are merged into the top bar, drag the space to the right of the new tab button to move the window. If that space is too narrow, a drag area appears beside the window controls. The extra drag area is hidden in full screen. On HarmonyOS devices that support freeform windows, the desktop layout shares its top bar with the native window buttons. In a restored window, drag the gap to the left of the native buttons to move the window."
+					"Data": "When tabs share the title bar, drag the space beside the new tab button or window controls to move the window. In a floating HarmonyOS window, drag to the left of the system buttons."
 				}
 			]
 		}

@@ -1972,7 +1972,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Click a cell to edit it. After creating a table, type directly without clicking again. "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1981,7 +1981,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " creates a new paragraph, continues a list item, or inserts a line break in code according to the normal editor rules. "
+					"Data": " for a new paragraph, list item or line of code. Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1990,7 +1990,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " inserts a soft line break within a paragraph. "
+					"Data": " for a line break within a paragraph. Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2008,7 +2008,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " switch cells; lists and code blocks retain their indentation and outdent behavior."
+					"Data": " to move between cells or change indentation in lists and code blocks."
 				}
 			]
 		},
@@ -2022,16 +2022,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Close suggestions, then press "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Escape"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " or click outside the cell to finish editing and save automatically. Copying a table as plain text preserves blank lines between paragraphs within a cell."
+					"Data": "Copying as plain text preserves blank lines between paragraphs."
 				}
 			]
 		},
@@ -2060,7 +2051,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On mobile, tap a cell to edit its text. Long-press a cell that is not being edited, or use the keyboard toolbar's block menu, to select a range. Drag the corner handles to resize the selection; dragging to the viewport edge scrolls. While editing text, a long press still selects text."
+					"Data": "On mobile, long-press a cell and drag the corner handles to select a range. While editing, a long press selects text. Use the block menu on the keyboard toolbar to select cells instead."
 				}
 			]
 		},
@@ -2088,7 +2079,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Tap a column divider and drag horizontally to resize it; vertical swipes still scroll. Tap outside the line to finish. With columns selected, use More to fit widths to content or distribute them evenly. In the table menu, select Fit to page width to make the table follow the editor width and wrap long text. Tables with many columns can still scroll horizontally. Turn off the option to restore the previous column widths and adjust them manually."
+					"Data": "Drag a column divider to resize it. For selected columns, use More to fit the contents or distribute widths evenly. Fit to page width follows the editor width. Turning it off restores the original column widths."
 				}
 			]
 		},
@@ -2102,7 +2093,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use the plus below the table to add a row, or the plus on the right to add a column. Drag an edge control to add or remove several rows or columns at once. Existing content and merged cells are preserved. Choose a starting cell before pasting copied cells. The table adds any rows needed, and Undo restores both the contents and the row count. If the table is wider than the window, use the plus at the visible right edge to add a column at the end."
+					"Data": "Drag the edge controls to add or remove several rows or columns at once. Pasting beyond the last row adds rows automatically. Undoing the paste also removes those rows."
 				}
 			]
 		},

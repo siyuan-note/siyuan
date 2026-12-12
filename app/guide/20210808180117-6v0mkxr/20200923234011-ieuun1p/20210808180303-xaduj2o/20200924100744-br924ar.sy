@@ -101,7 +101,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Start by adding one image to a note: insert or drag the image into editable content and choose to copy it as an asset. Open its preview to check the content. This keeps a copy inside the workspace; the paste methods and platform limits are listed below."
+					"Data": "To keep an image or file with your notes, choose the option to copy it as an asset when inserting it."
 				}
 			]
 		},
@@ -558,25 +558,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Click or tap the title below an image to edit it in a floating input. A full-screen mask appears while editing, and the document layout stays unchanged. When the title is focused, press "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " or "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Space"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to start editing."
+					"Data": "Click the caption to edit it. Only this occurrence changes. The image file keeps its name."
 				}
 			]
 		},
@@ -590,25 +572,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "While editing, press "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " or "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Tab"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to save or "
+					"Data": "Moving focus away or going back on mobile saves the change. Press "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -617,7 +581,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to cancel. Clicking outside the input or leaving the field also saves. On mobile, Back saves and closes the input first. The change applies to this image reference and does not rename the asset file. Read-only documents do not allow title editing."
+					"Data": " to cancel."
 				}
 			]
 		},
@@ -2076,11 +2040,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The image OCR icon copies recognized text with one click; double-click it to open a draggable editor with the original image beside the text. You can also copy OCR text or open the result editor from the image menu. Click Save to keep edits or Cancel to discard them; clicking outside the editor does not close it."
-				},
-				{
-					"Type": "NodeText",
-					"Data": " The button appears only when OCR text is available and the appearance profile allows it."
+					"Data": "Click the OCR icon to copy text or double-click it to edit the result alongside the original image. Both actions are also available in the image menu."
 				}
 			]
 		},
@@ -2094,7 +2054,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "It is hidden in the Simple profile; in a custom appearance profile, use "
+					"Data": "The Simple profile hides the OCR icon. Enable it in a custom profile under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2121,11 +2081,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to show or hide it. The image menu remains available for copying and editing OCR text."
-				},
-				{
-					"Type": "NodeText",
-					"Data": " Hover over a local image to view OCR text and recognition hints according to your settings. The text recognition icon identifies the OCR action, while the image icon copies the image as PNG, even when no OCR text is available."
+					"Data": "."
 				}
 			]
 		},
@@ -2139,7 +2095,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In a custom appearance profile, use "
+					"Data": "To copy the image itself, enable "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2166,11 +2122,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to show or hide the image copy button; it is hidden in the Simple profile."
-				},
-				{
-					"Type": "NodeText",
-					"Data": " Long OCR text is shortened to at most 200 characters and six lines, followed by three dots. Double-click the OCR icon to view the full text."
+					"Data": " in a custom profile."
 				}
 			]
 		},
@@ -2184,7 +2136,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2211,7 +2163,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " independently choose whether image tooltips show saved OCR text, a hint when no OCR text is available, and a recognition failure hint. Text previews are enabled by default; the other two hints are disabled. These choices are saved per device and work independently of automatic OCR."
+					"Data": " to choose which hover tips to show for recognized text, missing text and recognition failures."
 				}
 			]
 		},
@@ -2225,7 +2177,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Hiding hints does not delete text or change search results. No OCR text does not necessarily mean recognition has failed. Failure hints reflect recognition failures during the current session; successful recognition or saving text clears them, and they are not retained after restarting the kernel. Mobile devices do not show these hover tooltips."
+					"Data": "Hiding a tooltip leaves the text and search results intact."
 				}
 			]
 		},
@@ -2254,7 +2206,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Above the document title, click "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2263,7 +2215,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to choose Upload, Link, Assets, Built-in, or Random. The cover is saved only after you select an image, confirm a link, or choose Random. Closing the menu or canceling a picker leaves the document unchanged and does not import an image. To reuse an existing image without uploading it again, choose Assets. On desktop, you can also drag an image from the workspace’s global assets folder or one of its subfolders onto the cover area of a document in an unencrypted notebook. Random imports a randomly selected built-in image; you can also use Random in the cover toolbar to replace an existing cover. Images may repeat. If the built-in image list is unavailable, Random uses a CSS pattern."
+					"Data": " above the document title. Choose an existing asset to reuse an image without uploading it again. On desktop, you can also drag an image from the global assets folder onto the cover area in an unencrypted notebook."
 				}
 			]
 		},
@@ -2479,7 +2431,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On mobile, pinch with two fingers to zoom. Double-tap the image to zoom to twice its initial size. Double-tap again to restore the initial view. Use the bottom toolbar to rotate the image or reset the view. When there are multiple images, use the previous and next buttons in the toolbar to switch between them."
+					"Data": "On mobile, double-tap the preview to zoom to twice its original size. Double-tap again to reset."
 				}
 			]
 		},
@@ -2493,7 +2445,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the image preview for a document or database, select Copy image URL in the bottom toolbar to copy the current image address. Copied appears after a successful copy. If copying fails, a clipboard error message appears instead. Local assets keep their assets/... path so you can search for them in documents and databases."
+					"Data": "When previewing a local image in a document or database, use Copy image address to get its "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "assets/..."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " path. Search for that path to find where the image is used."
 				}
 			]
 		}

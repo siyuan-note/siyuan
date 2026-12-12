@@ -500,10 +500,6 @@
 				{
 					"Type": "NodeText",
 					"Data": ", select S3, WebDAV, or the local file system, then click the configuration button in the sync service configuration row. The local file system is available with standard desktop and Docker kernels, not mobile kernels; its path is on the kernel’s machine or inside its container, not on the device running the browser."
-				},
-				{
-					"Type": "NodeText",
-					"Data": " On macOS, use a dedicated sync folder on a locally mounted exFAT volume and keep other apps from writing to it."
 				}
 			]
 		},
@@ -517,16 +513,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Complete the form and click "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Save"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Typing does not save changes; closing an edited form asks whether to discard the draft."
+					"Data": "On macOS, use a dedicated sync folder on a locally mounted exFAT volume and keep other apps from writing to it."
 				}
 			]
 		},
@@ -1188,7 +1175,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When downloading from the cloud, if a path with backslashes maps to an existing forward-slash path in the same snapshot, SiYuan keeps the forward-slash version and saves the other copies in the workspace history directory. For supported legacy widget paths, SiYuan also converts backslashes when there is only one version. This includes the widget subdirectory of a plugin. If several legacy widget paths map to the same path and none uses forward slashes, sync reports the conflict and stops. Two-way sync uses its usual conflict rules for local and cloud files at the same path. In download-only mode, when a cloud file affected by path repair replaces a local file, the previous copy goes to the workspace history directory."
+					"Data": "SiYuan fixes backslashes in legacy widget paths during download. If the corrected path matches a file that already uses forward slashes, that file takes precedence and the other versions go to history. If several old paths collide without a forward-slash version, sync stops and reports a conflict. Download-only sync also keeps local files overwritten by a path correction in history."
 				}
 			]
 		},
@@ -1202,7 +1189,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "While waiting to exit, the exit dialog displays incoming status bar messages so you can follow the current sync status. If exiting takes more than 12 seconds, you can choose \"Skip sync and exit\" and confirm to cancel synchronization and finish exiting. Unsynced changes remain saved on this device. Cancel the confirmation to continue waiting for synchronization."
+					"Data": "If sync holds up exit for more than 12 seconds, you can skip sync and quit. Unsynced changes stay on this device only."
 				}
 			]
 		},

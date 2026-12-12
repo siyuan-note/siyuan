@@ -63,7 +63,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "打开目标块的 "
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -81,7 +81,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。先试着为一个段落填写命名或别名，再重新打开面板检查结果；属性描述的是这个块，不会替换正文。需要按进度筛选时，在自定义属性中添加 progress，值填 30，再添加 priority，值填 2。保存后按下方查询示例使用 custom-progress 和 custom-priority。"
+					"Data": " 中填写命名、别名或备注，正文保持不变。"
 				}
 			]
 		},
@@ -363,7 +363,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在属性面板中，多个别名分别显示为标签。点击「新增别名」添加，点击已有别名编辑，点击其关闭图标删除。输入时可用英文逗号分隔，批量添加多个别名。"
+					"Data": "一次添加多个别名时，用英文逗号分隔。"
 				}
 			]
 		},
@@ -377,25 +377,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 或移开输入焦点保存，按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Esc"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 取消本次输入。新输入会去除首尾空白、过滤空项和完全相同的重复项。"
+					"Data": "首尾空格和重复的别名会自动去掉。"
 				}
 			]
 		},

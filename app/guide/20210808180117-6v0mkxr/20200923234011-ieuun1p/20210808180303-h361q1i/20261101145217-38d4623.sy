@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On the Windows, macOS, and Linux desktop apps, launch SiYuan with "
+					"Data": "On desktop, start SiYuan with "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -43,7 +43,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to open an independent window. It works without opening a workspace or starting a local kernel. While this window is open, you can also start SiYuan normally to open the workspace interface. On desktop, follow a SiYuan block link in the standalone Markdown editor to navigate to an open workspace. Open the workspace that contains the target block first."
+					"Data": " to edit Markdown without opening a workspace. To follow a SiYuan block link, open the workspace containing the block first."
 				}
 			]
 		},
@@ -117,25 +117,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On Windows, both the official installer and the Microsoft Store version support file associations for .md and .markdown. After installing a desktop package with file association support, choose SiYuan from the system Open With menu. Installation adds a candidate without taking over your existing default application. You can also pass --markdown to the desktop executable for a blank document, or --markdown=\"path/to/file.md\" to open a file. In the editor, choose "
+					"Data": "On Windows, choose SiYuan under Open with. Installing SiYuan leaves your default app unchanged. On desktop, drag a file into the editor or open it with "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "More"
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--markdown=\"path.md\""
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Open"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " or drop a Markdown file. Opening a file already used by another editor window focuses that window."
+					"Data": "."
 				}
 			]
 		},
@@ -250,16 +241,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " on macOS) to find text. Select "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Replace"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to expand the replacement field."
+					"Data": " on macOS) to find text."
 				}
 			]
 		},
@@ -273,7 +255,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Instant Rendering and WYSIWYG search document text and code blocks. Source mode searches the complete Markdown source, including markers and link destinations. Search supports literal text, case sensitivity, and previous and next matches. Rich-text matches may span inline formatting within one paragraph or table cell."
+					"Data": "Instant rendering and WYSIWYG search text and code within a single paragraph or table cell. Switch to source mode to find Markdown syntax or link destinations."
 				}
 			]
 		},
@@ -287,7 +269,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Replacements use the automatic save workflow. You can replace the current match or all matches. Replace all can be undone or redone in one step."
+					"Data": "Replacements save automatically. You can undo Replace all in one step."
 				}
 			]
 		},
@@ -316,7 +298,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Opening a Markdown file uses its containing folder as the file-tree root. The tree shows real folders and .md or .markdown files, with folders first and filenames in natural order."
+					"Data": "Opening a Markdown file uses its containing folder as the file-tree root."
 				}
 			]
 		},
@@ -330,7 +312,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use the file panel button at the top left to show or hide the sidebar on desktop or the file drawer on mobile. The default shortcut is "
+					"Data": "Toggle the file tree with "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -339,7 +321,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " on Windows/Linux and "
+					"Data": " ("
 				},
 				{
 					"Type": "NodeTextMark",
@@ -348,7 +330,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " on macOS. When opened from a workspace, both panel shortcuts follow that workspace’s bindings; check the button tooltips for the current keys. Without a source workspace, the defaults apply. Both panels open and close with smooth transitions that respect the system’s reduced-motion setting. The filename is a display label on every platform; use the file panel button to toggle the tree. Drag the desktop sidebar divider to adjust its width. If a mobile provider grants access to only one file, select its containing folder when asked to enable the tree. Cancelling folder authorization leaves the current document editable. Tree access does not authorize local images."
+					"Data": " on macOS) or your workspace shortcut. On mobile, if you granted access to just one file, grant folder access to browse the tree. Image previews need separate permission."
 				}
 			]
 		},
@@ -362,7 +344,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Click a file once to switch within the same editor container. The editor first checks the new file and protects the current document by saving or keeping a recovery draft; cancelling leaves the current document open. Switching inside the root keeps that root. Use "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -380,7 +362,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to choose another navigation root without changing the document. Your chosen root stays selected even when the current document is outside it. Save As keeps the root when the new file is inside it and follows the new parent folder when it is outside. On desktop, a relative link such as docs/next.md opens a Markdown file in the same editor. Links resolve from the current document’s folder, and the destination must be inside the file-tree root. If the file is missing or outside the root, the status bar shows that the link could not be opened."
+					"Data": " to change the root of the file tree without closing the document. On desktop, relative links such as "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "docs/next.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " resolve from the current file’s folder and must stay within the tree."
 				}
 			]
 		},
@@ -394,7 +385,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Expanded folders and the desktop panel width are remembered. Directory changes and returning focus refresh the tree. If a directory contains too many entries, choose a smaller folder. This panel is for navigation; it does not rename, delete, or reorganize files by dragging. On desktop, the menu also lets you reveal the current saved file in the system file manager."
+					"Data": "Use your system file manager to rename, move or delete files."
 				}
 			]
 		},
@@ -423,7 +414,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Changes to a writable file are saved automatically after you pause typing. Choose "
+					"Data": "The editor saves writable files when you pause typing. For a new document, set a location with "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -441,7 +432,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to request an immediate save; a new document must first be saved to a chosen location. The bottom status bar stays hidden during ordinary editing and saving; automatic saving continues normally. It appears only when conflicts, failures, recovery errors, or other problems need attention or action."
+					"Data": " first."
 				}
 			]
 		},
@@ -455,7 +446,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On Android, Save As uses the system file picker to choose a location and filename. On iOS and HarmonyOS, choose a destination folder first, then enter the filename. The status bar remains hidden after a successful save. Cloud synchronization is managed by the corresponding cloud drive. When the app enters the background, it attempts to persist the latest committed input and save pending changes. If the system terminates the process, only content already persisted can be recovered. On iOS, Markdown scenes and the workspace share one app process; a process crash or termination affects both."
+					"Data": "On mobile, save important changes before switching apps. If the system stops SiYuan, only data already written to the device can be recovered. Your storage provider handles cloud sync."
 				}
 			]
 		},
@@ -469,7 +460,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When another application changes the file, a clean document can reload. If you have edited it or a save is pending, automatic writeback stops. Review the changes, then reload, explicitly confirm an overwrite, or use Save As. Permission loss, deletion, or an uncertain write result also stops writeback; use Retry or Save As when offered. Reload results never replace newer input."
+					"Data": "If another app changes the file while you edit, autosave pauses. Compare the versions before reloading, overwriting or saving a copy. You can also save a copy if the file was deleted or you lost write access."
 				}
 			]
 		},
@@ -483,7 +474,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Save As reserves the chosen destination before writing and switches the session only after a confirmed save. A destination already used by another editor window cannot be overwritten directly. Saving in a different folder keeps relative resource links unchanged and does not copy resources; review the warning and move resources or adjust links as needed."
+					"Data": "Saving to a different folder leaves relative links unchanged and does not copy assets. Move the assets or update the links. You cannot overwrite a file open in another editor window."
 				}
 			]
 		},
@@ -497,7 +488,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Existing UTF-8 BOM and the selected newline convention are retained when saving. A file with mixed newlines may be normalized on the first actual edit. Opening, viewing, and switching modes do not rewrite the original file. Unsupported encodings and files larger than 8 MiB are rejected without modifying them."
+					"Data": "Existing UTF-8 BOM and the selected newline convention are retained when saving. A file with mixed newlines may be normalized on the first actual edit. Opening, viewing, and switching modes do not rewrite the original file."
 				}
 			]
 		},
@@ -526,7 +517,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To insert an image, save the Markdown document first, then choose "
+					"Data": "Save the document first. Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -544,7 +535,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to choose the source image and a new destination file. The editor copies the image and inserts a relative reference only after the copy is confirmed. It does not overwrite an existing image or support a destination on another drive. This action authorizes the selected image only, not its entire folder. On Android, select the source image, authorize the Markdown document’s parent folder if needed, and enter an unused filename in that folder. The inserted image receives its own preview authorization."
+					"Data": " to choose an image and a location for its copy. Use the same drive as the document and a new filename. Android may ask for access to the document’s folder."
 				}
 			]
 		},
@@ -642,7 +633,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "A new blank document that has never been edited closes without confirmation and does not create a recovery draft. Unsaved changes remain protected, including documents edited and then cleared, non-empty copies, and restored drafts. If these documents cannot be saved when you close the window or have no filename, you can keep a recoverable draft, choose Save As, or cancel. Open "
+					"Data": "If you cannot save when closing a document, keep a draft. Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -660,7 +651,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to inspect and restore records; restoration does not silently overwrite the original file."
+					"Data": " to recover it without overwriting the original file."
 				}
 			]
 		},
@@ -674,7 +665,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On mobile devices, drafts use home/.config/siyuan/markdown/recovery/, where home is the app’s existing home directory. Editing preferences and file tree state are stored in its parent directory. Recovery drafts are stored unencrypted on this device in the Markdown editor’s private directory, outside the workspace. They are not protected by encrypted notebooks and are not included in SiYuan sync. Desktop OS backups or other backup software may include this directory. Mobile apps exclude their private Markdown directory from system backup; the original files you select remain subject to their file provider’s own backup and synchronization behavior."
+					"Data": "Drafts are stored unencrypted on this device outside the workspace. Notebook encryption and SiYuan sync do not cover them. Desktop backups may include drafts. Mobile system backups exclude them. Your file provider controls backup and sync for the originals."
 				}
 			]
 		},
@@ -745,7 +736,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On macOS, the installed SiYuan Markdown Quick Look extension provides a read-only preview of .md and .markdown files selected in Finder with the Space key. It does not launch the main interface or kernel, edit the source, or change the default application. Availability depends on the system enabling and selecting this extension; other Markdown preview extensions may take precedence."
+					"Data": "Select a Markdown file in Finder and press Space to preview it. If you have several Quick Look extensions, macOS may choose another one."
 				}
 			]
 		},
@@ -759,7 +750,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The preview uses bundled resources and the system light/dark appearance. Remote images and links do not open. Relative local PNG, JPEG, GIF and WebP images are displayed only when the system grants actual access; missing, unauthorized or unsupported images show a placeholder. Preview supports UTF-8 and BOM-marked UTF-16, limits content to 256 KiB and 20000 elements, and stops rendering after 15 seconds. Complex code or formulas may remain as text. These limits apply to Quick Look rather than the independent editor."
+					"Data": "Quick Look supports UTF-8 and UTF-16 with a BOM, up to 256 KiB of text. It shows only accessible local images and never opens external links. Complex code or formulas may appear as plain text."
 				}
 			]
 		},
@@ -773,7 +764,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Quick Look follows the independent Markdown editor’s font source selection and its global, editor and code font families and weights. Installed fonts are used by family name; selected workspace TTF/OTF fonts use a local snapshot. The preview uses the last synchronized selection and does not access the workspace while SiYuan is closed. After changing the source settings or font files, open SiYuan and the Markdown editor to refresh the snapshot. Unavailable or corrupt fonts fall back to the default fonts; remote fonts are never loaded."
+					"Data": "Quick Look uses the standalone editor’s fonts. After changing workspace fonts, open SiYuan and the standalone editor to refresh them."
 				}
 			]
 		},
@@ -817,7 +808,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In versions that support appearance sources, use "
+					"Data": "The theme, font size and fonts are independent by default. If "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -835,7 +826,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to choose an independent configuration or a workspace separately for appearance mode, font size, and fonts. Independent configuration is the default. Its settings take effect when saved; cancelling keeps the previous source. Choosing a workspace immediately inherits its settings."
+					"Data": " offers a source selector, each can follow the workspace."
 				}
 			]
 		},
@@ -893,7 +884,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Independent configuration provides ordered lists for global default, editor, and monospace fonts. On desktop, search, preview, and select system fonts, then adjust their order and available weights. This picker does not import font files separately. Android, iOS, and HarmonyOS versions with source selection follow the same inheritance and fallback rules and can use registered, accessible workspaces on the device. Mobile font availability, weights, and rendering depend on the system and WebView."
+					"Data": "Set a font priority order for the interface, editor and monospaced text separately. On mobile, available fonts and weights depend on the system and WebView."
 				}
 			]
 		},
@@ -922,7 +913,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The window title shows the current filename, or Untitled for a new document that has not been saved. Its header shows a file panel button, an outline button, the filename, Undo, Redo, and the "
+					"Data": "The "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -931,25 +922,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " menu. There is no separate formatting toolbar. Desktop windows use an integrated title bar. File actions, editing modes, image insertion, resource authorization, recovery, appearance mode, font size, and fonts are grouped there. The status bar shows additional actions only when needed. On desktop, toggle developer tools with "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl+Shift+I"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " (Windows/Linux) or "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Cmd+Alt+I"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " (macOS)."
+					"Data": " menu contains file commands and display settings."
 				}
 			]
 		},
@@ -963,7 +936,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Undo and Redo apply to individual completed edits. Rapidly typed characters can be undone separately, while text committed by an input method is undone as one edit."
+					"Data": "Text committed in one step by an input method can be undone in one step."
 				}
 			]
 		},
@@ -977,7 +950,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Code blocks retain syntax highlighting while editing in instant rendering and WYSIWYG modes. Language suggestions close when you click or tap elsewhere."
+					"Data": "Code blocks retain syntax highlighting while editing in instant rendering and WYSIWYG modes."
 				}
 			]
 		},
@@ -991,7 +964,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use the outline button next to the file panel button at the top left to show or hide the heading outline. The default shortcut is "
+					"Data": "The outline is available in instant rendering and WYSIWYG modes. The default shortcut is "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1000,7 +973,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " on Windows/Linux and "
+					"Data": " ("
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1009,7 +982,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " on macOS; check the button tooltip for any custom binding. It updates as you edit; expand or collapse nested headings and click a heading to jump to it. The outline is available in instant rendering and WYSIWYG modes, including on mobile devices and in narrow windows. In source/split view, it is hidden and the button is disabled with an explanatory tooltip. Whether the outline is enabled is retained across documents only in the current window."
+					"Data": " on macOS)."
 				}
 			]
 		}

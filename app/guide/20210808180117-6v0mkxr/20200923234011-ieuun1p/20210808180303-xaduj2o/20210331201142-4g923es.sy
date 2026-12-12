@@ -76,7 +76,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open the notebook containing the target block in SiYuan first. Copy the link using the entry below, paste it into an application that supports hyperlinks, and open it. Check that the desktop app locates the original block. The link locates existing content; it does not copy the note to its recipient, who still needs access to that block."
+					"Data": "Open the notebook containing the block before following the link. Sharing the link does not grant access to the note."
 				}
 			]
 		},

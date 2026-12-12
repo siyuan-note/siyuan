@@ -63,7 +63,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open today’s note from "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -81,7 +81,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and write one task. Use the same menu again and check that your task is still there. To change where new daily notes go or what they start with, see the notebook path and template settings below."
+					"Data": " to open today’s note. SiYuan creates it if it doesn’t exist."
 				}
 			]
 		},
@@ -115,49 +115,26 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Entry"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": Click the \"Diary\" button in the top main menu, or use the shortcut "
+									"Data": "Keyboard shortcut "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Alt"
+									"TextMarkTextContent": "Alt+5"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "+"
+									"Data": " ("
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "5"
+									"TextMarkTextContent": "⌃+5"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ ("
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌃"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "5"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ on macOS)"
+									"Data": " on macOS)"
 								}
 							]
 						}
@@ -775,7 +752,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Typing and viewing candidates create no document. Missing daily notes display New daily note and a calendar-plus icon. Moving the caret after a creation request does not cancel insertion at the original input position; modified or deleted input is not overwritten."
+					"Data": "Browsing date suggestions does not create a note."
 				}
 			]
 		},
@@ -789,7 +766,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Selecting a candidate first searches the target notebook by the daily note date attribute, including moved or renamed documents that retain it. If several match, the document at the template name and location is preferred; otherwise, the one with the smallest ID is used. If the ordinary button creates another daily note at that location, date candidates will prefer it. Neither entry point reapplies the content template when reusing a document."
+					"Data": "When you select a date, SiYuan looks for a matching date attribute first, so it can find notes you moved or renamed. If there is no match, it opens or creates the note at the template path."
 				}
 			]
 		},
@@ -803,7 +780,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If no date attribute matches, the document at the template name and location is reused or created, and a reference is inserted. The path template, now in the content template, and the daily note date attribute use the target date; actual creation and update timestamps retain the real operation time."
+					"Data": "Existing notes keep their contents. The template variable "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "now"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " uses the chosen date. Creation and modification times reflect when you actually made the changes."
 				}
 			]
 		}

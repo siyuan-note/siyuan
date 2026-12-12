@@ -389,7 +389,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open an ordinary note, use [[ in the input to reference a passage, and send: “Summarize this in three points. Reply in the conversation without changing the note.” Compare the reply with the source and click the reference to check its origin. To write the result back, specify the target document and location, then review the confirmation card and the saved content."
+					"Data": "Reference a passage with "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[["
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the message box and try asking “Summarize this in three points. Reply in the chat and leave the note unchanged.”"
 				}
 			]
 		},
@@ -1851,7 +1860,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Select text in a note and choose Quote in Agent Chat. On desktop, the first quote from an editor opens the floating Agent Chat panel. If the panel is hidden when you add another quote, a brief notification shows the total number of quotes in the draft. A note excerpt includes the starting and ending block IDs and selection offsets. To quote a chat message, use its quote button. To quote a passage, release the mouse button or lift your finger after selecting it, then choose Quote text next to the selection. Quotes appear inline with your instructions. You can add several, remove them individually, and click a sent quote to return to its source. Supported formatting, including strikethrough and highlighting, is sent to the agent with the quote."
+					"Data": "Select a passage in a note and choose Quote in Agent Chat. In a conversation, quote a selection or an entire message. You can include several quotes in one message and follow each back to its source after sending."
 				}
 			]
 		},
@@ -1907,7 +1916,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On Windows desktop, while SiYuan is running, clicking a pending-confirmation notification restores its original workspace window, opens the corresponding agent session, and highlights the approval or question card. Clicking only navigates; it never sends a draft or approves an operation. Drafts and unfinished message edits are kept when switching away and restored when you return. If an image is still uploading, navigation waits for it to finish. Handled, expired, or missing targets display a notice and do not regain approval controls. This does not support starting an exited app or notification navigation in mobile clients or browsers."
+					"Data": "While SiYuan is running on Windows, click a pending approval notification to return to the conversation. Opening it neither approves the action nor sends your draft."
 				}
 			]
 		},
@@ -1949,7 +1958,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The input grows with its content. Drag the top handle to set a fixed height, or double-click it to restore automatic sizing. The handle appears on hover on desktop and stays visible on touch screens."
+					"Data": "Drag the top edge of the input to fix its height. Double-click to return to automatic sizing."
 				}
 			]
 		},
@@ -1963,7 +1972,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The next message returns to automatic sizing after sending. Available panel space limits the height."
+					"Data": "The next message returns to automatic sizing after sending."
 				}
 			]
 		},

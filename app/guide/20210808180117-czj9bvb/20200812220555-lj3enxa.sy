@@ -170,7 +170,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "桌面端在编辑器中输入 "
+									"Data": "桌面端输入 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -179,7 +179,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 打开功能菜单；移动端可使用编辑工具栏，或先在设置中启用斜杆菜单"
+									"Data": " 打开功能菜单，移动端可用编辑工具栏，也可在设置中启用斜杠菜单"
 								}
 							]
 						}
@@ -203,7 +203,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "给新文档起名“我的第一篇笔记”，写下一件想记住的事，再另起一段补充说明"
+									"Data": "给文档起个标题，写下第一条笔记"
 								}
 							]
 						}
@@ -231,7 +231,16 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在另一篇文档中输入 ((，搜索第一篇文档的标题并选择结果，插入引用"
+									"Data": "在另一篇文档中输入 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "(("
+								},
+								{
+									"Type": "NodeText",
+									"Data": "，搜索刚才的标题并选中它"
 								}
 							]
 						}
@@ -259,7 +268,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "打开刚插入的引用，确认能回到第一篇笔记；接下来按需要学习块操作、窗口布局或快捷键"
+									"Data": "点击这条引用就能回到第一篇笔记"
 								}
 							]
 						}

@@ -92,7 +92,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "First configure and enable a provider and model in "
+					"Data": "Enable a model in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -119,7 +119,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Then open "
+					"Data": ", then turn on "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -146,7 +146,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " at the bottom of the AI settings, after the Rerank group. The master switch starts off; turn it on to use long-term memory. The Manage button is shown only while long-term memory is enabled; click it to open the memory manager. Turning off the master switch stops memory use, automatic maintenance and new user-message capture without deleting existing records."
+					"Data": ". Turning memory off stops collection, processing and use of memories while keeping existing records."
 				}
 			]
 		},
@@ -246,7 +246,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open Memory summary from Manage, enter facts or preferences to organize or correct with their applicable conditions, and select Organize with model. Wait for processing and review the updated overview; submission alone does not mean the content was remembered. Failure, partial failure, or edits made after submission keep the input. Successful completion clears only the submitted text that has not been edited again."
+					"Data": "Under Memory summary, enter what to add or correct and ask the model to organize it. Check the overview when processing finishes."
 				}
 			]
 		},
@@ -489,7 +489,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Automatic candidates are managed in the background while memory is enabled in a writable workspace. Exact duplicates with identical evidence are merged. A later model review can activate an unchanged fact only when its current sources and verbatim evidence pass validation. Automatic candidates without a meaningful update for 30 days are cleaned up even if their sources are no longer accessible. Repeating the same proposal does not restart that period. The SiYuan log reports how many automatic candidates were retired, without recording their contents or sources. Manual submissions, confirmed records and usable memories are not removed by this cleanup. Cleanup itself does not call a model."
+					"Data": "Automatically suggested memories need a valid source and direct support in the original text before they can take effect. Suggestions without substantive updates expire after 30 days. This does not affect manual submissions, confirmed memories or active memories."
 				}
 			]
 		},
@@ -532,7 +532,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The manager displays the unified overview above the input, without its file name or technical record references. It contains a bounded selection of verified records rather than a complete inventory. When memory is enabled, the workspace is writable and a processing model is configured, the overview is displayed in the interface language; model processing shows a loading indicator and keeps the original text if it fails. Display processing sends only the overview to the configured memory model and does not change the stored original. Cached results reduce repeated calls, but an existing overview may need another model request after restart. To organize or correct content, use the input below rather than editing the overview file directly."
+					"Data": "The overview shows a selection of verified memories. Use the input below it to add or correct details. The model may translate the overview into your interface language without changing the records. Restarting can trigger another model request."
 				}
 			]
 		}

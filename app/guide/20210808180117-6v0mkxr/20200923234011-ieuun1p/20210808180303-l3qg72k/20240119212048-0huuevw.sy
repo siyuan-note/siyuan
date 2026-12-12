@@ -376,25 +376,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Allow about 30 seconds after saving. For example, if you hid an archive notebook only in "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "searchignore"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", search globally for a distinctive phrase from one of its paragraphs. Then type "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "(("
-				},
-				{
-					"Type": "NodeText",
-					"Data": " and search for the same phrase. The paragraph should be absent from global search but still appear as a reference candidate. Remove the rule and save to show it again."
+					"Data": "Changes take effect about 30 seconds after saving. To show the results again, remove the rule and save."
 				}
 			]
 		}

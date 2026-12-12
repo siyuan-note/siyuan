@@ -980,7 +980,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the Export as image dialog, turn off Export title image to exclude the title image while preserving body images. This option is enabled by default, is independent of Add document title, remembers your choice, and applies to the preview, exported file, and Copy as PNG in the dialog. The original document is unchanged."
+					"Data": "When exporting an image, turn off the cover option to omit the cover but keep images in the body. This also applies to Copy as PNG."
 				}
 			]
 		},
@@ -994,7 +994,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "PDF export also has an independent Export title image switch. It is enabled by default and remembers your choice separately from image exports, without affecting the document title or body images. Set it in the PDF preview window on desktop or in the print settings dialog on mobile. Desktop saves the choice when exporting; mobile saves it when confirming the print settings. Desktop PDF export also remembers the last Add document title selection."
+					"Data": "PDF export remembers its cover setting separately. Change it in the PDF preview on desktop or in print settings on mobile."
 				}
 			]
 		},
@@ -1063,7 +1063,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When exporting PDF on desktop, the save dialog uses the document title as the default filename and PDF as the file type. You can change the filename and save location. If you select an existing PDF with the same name, the system asks you to confirm overwriting it."
+					"Data": "Desktop PDF export remembers whether you included the document title last time."
 				}
 			]
 		},

@@ -270,16 +270,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in the document header to open the tag picker. A checkmark shows which tags are applied to the document. Tap "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Close"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " after adding tags."
+					"Data": " at the top of a document to tag the whole document."
 				}
 			]
 		},

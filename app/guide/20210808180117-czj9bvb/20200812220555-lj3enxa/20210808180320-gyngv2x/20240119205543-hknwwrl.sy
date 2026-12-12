@@ -376,25 +376,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "保存后等待约 30 秒。比如，只在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "searchignore"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中隐藏了归档笔记本，可以选其中一段独有的文字，先在全局搜索中查一次，再输入 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "(("
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 用同样的文字查找引用。全局搜索应隐藏该段落，引用候选中仍能找到它。移除这条规则并保存即可恢复显示。"
+					"Data": "保存后约 30 秒生效。要恢复显示，删除对应规则并保存。"
 				}
 			]
 		}

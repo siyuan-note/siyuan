@@ -35,7 +35,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面端默认用 Ctrl+P（macOS 为 Cmd+P）打开全局搜索；移动端点搜索图标。先选关键字方式，输入笔记里记得的一段文字，再打开一条命中结果，确认是否是要找的内容。"
+					"Data": "桌面端按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl+P"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（macOS 为 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Cmd+P"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）打开全局搜索，移动端点搜索图标。"
 				}
 			]
 		},
@@ -49,7 +67,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "只查当前文档时，使用当前文档查找（桌面默认 Ctrl+F，macOS 为 Cmd+F），并检查面板中的路径范围。需要查附件内部文字时，使用资源文件内容搜索。SQL 等进阶方式的范围限制不同，使用前阅读下面的说明。"
+					"Data": "只查当前文档，按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl+F"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（macOS 为 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Cmd+F"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）。要查附件里的文字，选择「搜索资源文件内容」。"
 				}
 			]
 		},
@@ -63,7 +99,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要替换文字时，先限定范围并检查命中结果，再展开替换。执行前阅读替换的影响与恢复说明；不要把全部替换当成只处理当前显示的一页。"
+					"Data": "「全部替换」会处理所有匹配项，包括其他页的结果。请先核对搜索范围。"
 				}
 			]
 		},
@@ -723,7 +759,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在搜索面板中通过 "
+					"Data": "按文档分组时，可在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -741,7 +777,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 选择 "
+					"Data": " 中选择 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -759,7 +795,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。默认展开，仅在按文档分组时生效。新搜索与刷新结果时会应用此偏好，仍可手动展开或折叠分组。桌面端仍会预览第一条结果，使用键盘导航时会展开选中结果所在的分组。"
+					"Data": "。"
 				}
 			]
 		},
@@ -852,7 +888,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "当前搜索方式不支持的控件会禁用并显示说明提示。SQL 与语义搜索会隐藏替换输入行，但保留已输入文本和展开状态，切回支持替换的方式时恢复显示。桌面端通过搜索界面中的按钮保存和重置查询条件，移动端通过更多菜单操作。排序和分组选项会在重新打开搜索时记忆，也包含在保存的查询条件中；桌面端结果布局单独记忆。取消按文档分组时，按原文内容排序会切换为按类型排序，其他排序方式保持不变。"
+					"Data": "保存查询条件时会一并保存排序和分组方式。移动端的保存和重置入口在「更多」菜单里。"
 				}
 			]
 		}

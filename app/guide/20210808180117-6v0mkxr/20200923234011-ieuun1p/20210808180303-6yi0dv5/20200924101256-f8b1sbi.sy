@@ -81,7 +81,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the project plan, type "
+					"Data": "In your project plan, type "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -90,16 +90,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " where you want the reference, followed by a distinctive phrase from the decision. On a phone, tap the paragraph containing the decision in the results. With a keyboard, use the up and down arrows to select it and press "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to insert it."
+					"Data": " followed by a few words from the decision. Select the matching paragraph."
 				}
 			]
 		},
@@ -113,7 +104,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The inserted reference appears as clickable text. Open it and check that it leads to the original block; it does not create a second copy of the note. Once this works, adjust anchor text or completion rules below if needed."
+					"Data": "The reference still points to the same paragraph after you edit the meeting notes."
 				}
 			]
 		},
@@ -157,7 +148,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After entering "
+					"Data": "Type "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -175,7 +166,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and a document title, choose "
+					"Data": " followed by a title. Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -184,7 +175,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in the reference suggestions to select a notebook root or a parent document. Confirm to create the document there and insert its reference at the original position. This location applies only to this creation and does not change the default save path."
+					"Data": " to create and reference a document in a notebook or under a parent document. This choice applies only once. When linking a database entry, the link changes only if creation succeeds."
 				}
 			]
 		},

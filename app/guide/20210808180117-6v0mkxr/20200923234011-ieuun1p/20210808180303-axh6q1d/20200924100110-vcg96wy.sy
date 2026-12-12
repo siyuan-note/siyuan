@@ -168,7 +168,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After installation, choose the pack in "
+					"Data": "After installation, select the icon pack in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -195,7 +195,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and check that the toolbar icons have changed. Installation and selection are enough to use a pack; the creation steps below are developer reference."
+					"Data": "."
 				}
 			]
 		},
@@ -588,7 +588,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Create a new folder "
+									"Data": "Create the "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -597,7 +597,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ in the opened folder, and create new "
+									"Data": " folder with "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -606,7 +606,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ and "
+									"Data": " and "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -615,16 +615,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ files in "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "alice"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​, for specific examples, please refer to GitHub repo: siyuan-note/icon-sample"
+									"Data": " inside it, following the example in siyuan-note/icon-sample"
 								}
 							]
 						}

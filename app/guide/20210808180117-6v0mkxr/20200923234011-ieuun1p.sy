@@ -179,7 +179,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " in the editor to open the function menu; on mobile, use the editing toolbar or enable the slash menu in settings first"
+									"Data": " to open the command menu. On mobile, use the editing toolbar or enable the slash menu in settings"
 								}
 							]
 						}
@@ -203,7 +203,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Name the new document “My first note”, write one thing you want to remember, and add a second paragraph with more detail"
+									"Data": "Give the document a title and write your first note"
 								}
 							]
 						}
@@ -231,7 +231,16 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "In another document, type ((, search for the first document’s title, and select the result to insert a block reference"
+									"Data": "In another document, type "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "(("
+								},
+								{
+									"Type": "NodeText",
+									"Data": ", search for that title and select it"
 								}
 							]
 						}
@@ -259,7 +268,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Open that reference and check that it takes you back to the first note; then learn about block operations, window layouts, or shortcuts as needed"
+									"Data": "Follow the reference to return to your first note"
 								}
 							]
 						}

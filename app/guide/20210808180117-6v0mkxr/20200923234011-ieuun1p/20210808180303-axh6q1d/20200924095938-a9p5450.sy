@@ -265,7 +265,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After installation, choose the theme in "
+					"Data": "After installation, select the theme in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -292,7 +292,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and check the interface colors and styling. Use the manual installation and development instructions below only when needed."
+					"Data": "."
 				}
 			]
 		},

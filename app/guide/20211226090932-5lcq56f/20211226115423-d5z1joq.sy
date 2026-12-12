@@ -170,7 +170,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "桌面端在編輯器中輸入 "
+									"Data": "桌面版輸入 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -179,7 +179,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 開啟功能選單；行動端可使用編輯工具列，或先在設定中啟用斜線選單"
+									"Data": " 開啟功能選單，行動版可用編輯工具列，也可在設定中啟用斜線選單"
 								}
 							]
 						}
@@ -203,7 +203,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "將新文件命名為「我的第一篇筆記」，寫下一件想記住的事，再另起一段補充說明"
+									"Data": "為文件取個標題，寫下第一則筆記"
 								}
 							]
 						}
@@ -231,7 +231,16 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在另一篇文件中輸入 ((，搜尋第一篇文件的標題並選取結果，插入區塊引用"
+									"Data": "在另一篇文件中輸入 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "(("
+								},
+								{
+									"Type": "NodeText",
+									"Data": "，搜尋剛才的標題並選取它"
 								}
 							]
 						}
@@ -259,7 +268,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "開啟剛插入的引用，確認能回到第一篇筆記；接著按需要學習區塊操作、視窗配置或快捷鍵"
+									"Data": "點選這條引用就能回到第一篇筆記"
 								}
 							]
 						}

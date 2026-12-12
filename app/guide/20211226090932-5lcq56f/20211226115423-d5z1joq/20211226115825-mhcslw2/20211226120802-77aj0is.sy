@@ -63,7 +63,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "開啟目標區塊的 "
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -81,7 +81,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。先試著為一個段落填寫命名或別名，再重新開啟面板檢查結果；屬性描述的是這個區塊，不會取代正文。需要依進度篩選時，在自訂屬性中新增 progress，值填 30，再新增 priority，值填 2。儲存後依下方查詢範例使用 custom-progress 和 custom-priority。"
+					"Data": " 中填寫命名、別名或備註，正文保持不變。"
 				}
 			]
 		},
@@ -364,7 +364,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在屬性面板中，多個別名分別顯示為標籤。點擊「新增別名」新增，點擊既有別名編輯，點擊其關閉圖示刪除。輸入時可用英文逗號分隔，批次新增多個別名。"
+					"Data": "一次新增多個別名時，用英文逗號分隔。"
 				}
 			]
 		},
@@ -378,25 +378,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 或移開輸入焦點儲存，按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Esc"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 取消本次輸入。新輸入會移除前後空白、過濾空項和完全相同的重複項。"
+					"Data": "首尾空格和重複的別名會自動去掉。"
 				}
 			]
 		},

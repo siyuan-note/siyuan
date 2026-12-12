@@ -376,25 +376,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "儲存後請等約 30 秒。例如，只在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "searchignore"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 隱藏了封存筆記本，可以挑一段獨有的文字，先用全域搜尋查一次，再輸入 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "(("
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 以相同文字查找引用。全域搜尋應隱藏該段落，引用候選清單中仍能找到它。移除規則並儲存即可恢復顯示。"
+					"Data": "儲存後約 30 秒生效。要還原顯示，刪除對應規則並儲存。"
 				}
 			]
 		}

@@ -179,7 +179,43 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Delete и Backspace удаляют текущий блок, если отметок нет, либо все отмеченные блоки. Если текущий блок удалён, Delete делает текущим следующий оставшийся блок, а Backspace — предыдущий, когда он есть. Текущий блок, который не удалялся, остаётся текущим."
+					"Data": "Клавиши "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Delete"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Backspace"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " удаляют отмеченные блоки, а если отметок нет — текущий блок. После удаления текущего блока "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Delete"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " по возможности выбирает следующий, а "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Backspace"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " — предыдущий."
 				}
 			]
 		},

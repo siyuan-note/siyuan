@@ -195,7 +195,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 选择图标包，检查工具栏图标是否已更换。只想使用图标包时，完成安装和选择即可；下面的制作步骤供开发者参考。"
+					"Data": " 中选择图标包。"
 				}
 			]
 		},
@@ -593,7 +593,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在打开的文件夹中新建文件夹 "
+									"Data": "新建 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -602,16 +602,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​，在 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "alice"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 中新建 "
+									"Data": " 文件夹，在里面创建 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -620,7 +611,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 和 "
+									"Data": " 和 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -629,16 +620,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 文件"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "icon.json"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​，具体示例请参考 GitHub repo: siyuan-note/icon-sample"
+									"Data": "，示例见 siyuan-note/icon-sample"
 								}
 							]
 						}

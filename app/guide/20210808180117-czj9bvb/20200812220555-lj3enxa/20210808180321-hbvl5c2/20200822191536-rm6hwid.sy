@@ -78,7 +78,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在文档树中点击文档即可打开页签；点击已打开的页签可切换文档。要关闭当前页签，在页签菜单中选择“关闭”。同时对照两篇文档时，按下面的分屏操作将它们并排显示。"
+					"Data": "同一篇文档可以在多个页签中打开，方便对照不同段落。"
 				}
 			]
 		},
@@ -160,7 +160,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "放下后，在文档树中检查文档是否位于目标同级或子级。这里改变的是文档所在位置；只想调整屏幕上的页签顺序时，拖动页签本身即可。"
+					"Data": "拖动页签只改变显示顺序，不会移动文档。"
 				}
 			]
 		},
@@ -189,7 +189,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "页签支持上下和左右分屏，以满足多文档同时查看的需求。"
+					"Data": "可以左右或上下分屏。"
 				}
 			]
 		},
@@ -223,13 +223,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "分屏方式"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：将页签拖拽到编辑区域的上/下/左/右边缘即可分屏，也可在页签右键菜单中选择分屏方向"
+									"Data": "把页签拖到编辑区边缘，或在页签右键菜单中选择分屏方向"
 								}
 							]
 						}
@@ -256,13 +251,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "调整大小"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：拖拽分屏边界可以调整各区域大小"
+									"Data": "在页签右键菜单中选择「取消分屏」可合并当前分屏"
 								}
 							]
 						}
@@ -289,13 +279,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "取消分屏"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：右键页签选择「取消分屏」，或在 "
+									"Data": "也可在 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -313,7 +298,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中为取消分屏配置快捷键"
+									"Data": " 中为「取消分屏」设置快捷键"
 								}
 							]
 						}
@@ -340,13 +325,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "实时同步"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：打开的所有页签是实时同步内容的。同一份文档在多页签中编辑保存后，其他页签会自动同步最新内容，避免脏数据覆盖。除了内容同步，关联渲染也会同步刷新，内容块预览和关系图实时更新"
+									"Data": "在一个分屏里修改文档，其他分屏中的同一篇文档、块预览和关系图也会同步更新"
 								}
 							]
 						}
@@ -491,13 +471,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "前进/后退"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：工具栏中的前进后退按钮可快速在浏览记录间跳转"
+									"Data": "工具栏的前进和后退按浏览顺序跳转，与页签排列顺序无关"
 								}
 							]
 						}
@@ -588,13 +563,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "定位文档"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：点击文档面板顶部的定位按钮，可在文档面板中快速定位到当前打开的文档"
+									"Data": "要查看当前文档所在的目录，点文档面板顶部的定位按钮"
 								}
 							]
 						}
@@ -676,7 +646,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在桌面端的最近文档列表中，选择最近浏览、最近打开或最近关闭后，点击底部的「清空」按钮并确认，即可一次清空这三类记录；移动端使用列表顶部的垃圾桶按钮。清空仅影响当前工作区的本地记录，不删除文档，不影响最近创建、最近修改列表及页签前进后退记录，这两类列表下清空按钮不可用。后续浏览、打开或关闭文档会重新产生记录，包括关闭清空前已经打开的页签。"
+					"Data": "「清空」会同时清除当前工作空间在本机的最近浏览、最近打开和最近关闭记录，文档和页签的前进后退历史仍会保留。手机上可点列表顶部的垃圾桶图标。"
 				}
 			]
 		},
@@ -705,7 +675,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "移动端同样支持多页签。点击屏幕顶部的页签按钮可打开页签概览。"
+					"Data": "点屏幕顶部的页签按钮打开概览。"
 				}
 			]
 		},
@@ -740,7 +710,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "切换：在概览中点击页签即可切换"
+									"Data": "后退、前进和新建文档都在概览底部"
 								}
 							]
 						}
@@ -768,7 +738,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "导航：使用概览中的后退和前进按钮在浏览记录间跳转"
+									"Data": "长按页签可将它钉在列表顶部"
 								}
 							]
 						}
@@ -796,7 +766,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "新建：使用概览中的新建文档按钮创建并打开文档"
+									"Data": "「关闭其他页签」和「关闭全部页签」都会保留钉住的页签"
 								}
 							]
 						}
@@ -824,7 +794,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "关闭：可在页签卡片上关闭单个页签，也可通过菜单关闭全部页签"
+									"Data": "要关闭钉住的页签，长按它并选择「关闭」"
 								}
 							]
 						}
@@ -865,7 +835,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "新窗口布局用于保存一个已命名窗口的页签、分屏和阅读位置。主窗口布局和新窗口布局在同一个布局菜单内分组显示，分别保存。保存或更新主窗口布局时，也会记录窗口大小、位置以及最大化或全屏状态；已命名的新窗口会自动保存这些信息。打开布局时会恢复相应窗口状态，显示器配置变化后会调整到可用显示器内。"
+					"Data": "布局会记录页签、分屏、阅读位置和窗口状态。主窗口和新窗口的布局分开保存。"
 				}
 			]
 		},
@@ -879,7 +849,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "没有窗口信息的旧布局仍可正常使用。窗口位置和大小的恢复受操作系统限制，Wayland 环境可能不支持。最多勾选一个主窗口布局，并可勾选多个新窗口布局，然后点击列表上方的打开按钮即可一起打开；本次勾选不会保存。"
+					"Data": "一次可打开一个主窗口布局和多个新窗口布局。Wayland 下可能无法恢复窗口的位置和大小。"
 				}
 			]
 		},
@@ -893,11 +863,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "此功能适用于桌面客户端；加密笔记本的页签不会写入布局配置。"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "再次点击布局按钮可关闭命名弹窗。可在 "
+					"Data": "加密笔记本的页签不会保存到布局中。找不到布局按钮时，可在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -933,7 +899,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中配置布局按钮和置顶窗口按钮的显隐与排序。"
+					"Data": " 中启用。"
 				}
 			]
 		},
@@ -947,7 +913,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "创建：在新窗口中安排好页签，点击置顶窗口按钮旁的 "
+					"Data": "在新窗口中，点击置顶按钮旁的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -956,7 +922,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，输入名称并保存。之后会自动保存页签、分屏、文档阅读位置和 PDF 页码的变化。"
+					"Data": " 并命名。此后布局会自动保存，包括 PDF 的阅读页码。"
 				}
 			]
 		},
@@ -970,7 +936,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "重新打开：在主窗口中打开 "
+					"Data": "在主窗口的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -988,7 +954,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 并选择布局，即可在新窗口中恢复保存的布局。如果对应窗口已打开，则会切换到已有窗口。列表支持按名称搜索。"
+					"Data": " 中选择要恢复的布局。如果对应窗口已经打开，思源会直接切换过去。"
 				}
 			]
 		},
@@ -1002,7 +968,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "管理：点击 "
+					"Data": "要保存主窗口的布局，点击 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1020,42 +986,6 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 可保存当前主窗口布局。将鼠标移到条目或其右侧箭头上，会展开子菜单并保留布局列表。新窗口布局依次提供 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "打开"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "（对应窗口已打开时显示 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "切换"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "重命名"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 和 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "删除"
-				},
-				{
-					"Type": "NodeText",
 					"Data": "。"
 				}
 			]
@@ -1070,7 +1000,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "主窗口布局提供 "
+					"Data": "选中已有的主窗口布局后，点 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1079,7 +1009,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，可加载选中的布局，以及 "
+					"Data": " 可恢复布局，点 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1088,7 +1018,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，可将当前主窗口保存到该条目；新窗口布局会自动保存。两类布局的子菜单末尾均显示最近保存时间。也可点击置顶窗口按钮旁的布局图标重命名新窗口布局。"
+					"Data": " 则会用当前布局覆盖它。"
 				}
 			]
 		},
@@ -1135,7 +1065,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面客户端默认在主窗口中打开设置。通过 "
+					"Data": "桌面端开启 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1162,7 +1092,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 开关可控制是否在独立窗口中打开设置界面，开启后可以移动、调整大小和最小化；切换后立即以所选方式重新打开应用设置。文档新窗口也支持使用已配置的设置快捷键打开设置。保持设置窗口打开时，仍可滚动、切换和编辑文档。再次打开设置会聚焦已有窗口。"
+					"Data": " 后，可一边调整设置，一边编辑文档。"
 				}
 			]
 		},
@@ -1176,25 +1106,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "配置修改会同步到当前工作空间的其他窗口；批量清理未引用附件、清理未引用数据库和导入配置期间会临时阻塞操作。浏览器端使用设置对话框，移动端使用设置页面。旧插件设置在其所属窗口中打开，并将该窗口切到前台；适配独立窗口的插件则在新窗口中打开。在设置独立窗口中，可按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl+Shift+I"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "（Windows/Linux）或 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Cmd+Option+I"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "（macOS）切换开发者工具。"
+					"Data": "更改会同步到当前工作空间的其他窗口。批量清理附件或数据库、导入设置时，需等操作完成才能继续编辑。"
 				}
 			]
 		},
@@ -1244,12 +1156,111 @@
 							"Children": [
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "新建"
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "：在文档面板中点击文档即可在新页签中打开"
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Shift"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "["
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⇧"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "["
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 切换到上一个页签，"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Shift"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⇧"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 切换到下一个页签"
 								}
 							]
 						}
@@ -1276,10 +1287,6 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "关闭：右键页签选择「关闭」，或使用 "
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "Ctrl"
@@ -1310,6 +1317,10 @@
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "W"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 关闭当前页签"
 								}
 							]
 						}
@@ -1336,10 +1347,6 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "恢复：使用 "
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "Ctrl"
@@ -1391,7 +1398,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 可重新打开最近关闭的页签。历史记录超过大小上限时，优先保留较新的记录"
+									"Data": " 重新打开最近关闭的页签"
 								}
 							]
 						}
@@ -1418,118 +1425,6 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "切换：使用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "["
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "["
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 切换到上一个页签，使用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "]"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "]"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 切换到下一个页签；使用 "
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "Ctrl"
@@ -1563,8 +1458,32 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 跳转到第 1 至第 8 个页签；使用 "
-								},
+									"Data": " 跳转到第 1 至第 8 个页签"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260613204349-pia8dhl",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260613204349-pia8dhl",
+						"updated": "20260613204349"
+					},
+					"Children": [
+						{
+							"ID": "20260613204349-288i0p4",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260613204349-288i0p4",
+								"updated": "20260613204349"
+							},
+							"Children": [
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
@@ -1604,39 +1523,6 @@
 							]
 						}
 					]
-				},
-				{
-					"ID": "20260613204349-pia8dhl",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204349-pia8dhl",
-						"updated": "20260613204349"
-					},
-					"Children": [
-						{
-							"ID": "20260613204349-288i0p4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204349-288i0p4",
-								"updated": "20260613204349"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "拖拽"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：页签支持拖拽排序，可以自由调整页签位置"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
@@ -1650,7 +1536,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 Windows、macOS 或 Linux 桌面端启用页签融合至顶栏后，可以拖动新建页签按钮右侧的空白处来移动窗口。如果这处空间太窄，窗口控制按钮旁会出现一块拖拽区。全屏时会隐藏这块额外的拖拽区。在支持自由窗口的鸿蒙设备上，桌面布局的顶栏与系统窗口按钮共用一行。窗口处于普通大小时，可拖动系统按钮左侧的空白处移动窗口。"
+					"Data": "页签融入顶栏后，可拖动新建页签按钮右侧或窗口控制按钮旁的空白处来移动窗口。鸿蒙自由窗口可拖动系统按钮左侧的空白处。"
 				}
 			]
 		}

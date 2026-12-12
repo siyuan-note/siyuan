@@ -134,7 +134,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Create an unchecked task item in an ordinary note, then enter the query below on its own line in another empty paragraph. Check that the task appears. If nothing appears, first check that the task is unchecked and the query uses markdown. The result displays matching content; it does not move the original task here."
+					"Data": "This query lists open tasks while leaving them in their original notes."
 				}
 			]
 		},

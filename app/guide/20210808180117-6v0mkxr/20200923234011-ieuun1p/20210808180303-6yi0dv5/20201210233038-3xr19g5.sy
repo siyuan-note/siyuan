@@ -405,7 +405,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "For the above situation 1: For example, if the original document contains the first, second, and third level headings, and the insertion position is a second-level heading, the heading block after the document block conversion will be a second-level heading. The original level 1, 2, and 3 headings will become Level 2, 3, and 4 headings"
+													"Data": "Drop on a level 2 heading to make the document title a level 2 heading. Headings 1–3 in the document become levels 2–4"
 												}
 											]
 										}
@@ -435,7 +435,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "For the second case above: For example, the original document contains headings of level 1, 2, and 3, and the insertion position is a paragraph block under a level 2 heading. The heading block after the conversion of the document block will be a level 3 heading. Level 1, 2, and 3 headings will become Level 3, 4, and 5 headings"
+													"Data": "Drop on a paragraph under that heading to make the title a level 3 heading. Headings 1–3 become levels 3–5"
 												}
 											]
 										}
@@ -472,7 +472,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Select the heading block that needs to be converted in the editor tab, press and hold the heading block icon, and then drag it to the document panel for conversion. After the heading block is converted to a document block:"
+					"Data": "Drag the heading’s block icon to the document panel to turn the section into a separate document."
 				}
 			]
 		},
@@ -568,7 +568,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In addition to converting heading blocks to document blocks, you can also convert list item blocks (not list blocks) to document blocks. Press and hold the block icon of the list item block, and then drag it to the document panel for conversion. After the list item block is converted to a document block:"
+					"Data": "Drag an individual list item’s block icon to the document panel to turn it and its children into a document."
 				}
 			]
 		},

@@ -159,7 +159,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After installing and enabling a plugin, follow its instructions to open its menu, panel, or command and check that the feature you need is available. Entry points and supported platforms vary by plugin. If SiYuan shows a required-version notice, resolve that compatibility issue first."
+					"Data": "Check the plugin description for supported platforms and where to find its commands."
 				}
 			]
 		},

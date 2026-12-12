@@ -2911,7 +2911,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To record who will do what after a meeting, put each action in the first column and its owner in the second. In your own meeting note, type "
+					"Data": "To insert a table like this one, type "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2920,7 +2920,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", choose "
+					"Data": " in your meeting notes and choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2929,7 +2929,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", and fill in two columns as shown below. When an owner changes, edit that name."
+					"Data": "."
 				}
 			]
 		},
@@ -3317,7 +3317,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Drag the right, bottom or bottom-right handle to change width, height or both. Touch dragging is supported. Changing one dimension leaves the other unchanged."
+					"Data": "Drag an edge to resize in one direction or the lower right corner to resize in both."
 				}
 			]
 		},
@@ -3355,7 +3355,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Drag the handles just outside the right, bottom, or bottom-right corner of the video to resize it proportionally. Touch dragging is also supported. The handles leave the native playback controls accessible."
+					"Data": "Drag an edge handle to resize the video proportionally."
 				}
 			]
 		},
@@ -3478,7 +3478,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Enter a 3- or 6-digit HEX value (with or without #), or RGB integers from 0 to 255. Direct input remains available if the system picker is unavailable; invalid or incomplete input cannot be applied. Closing the system picker only updates the draft: confirm in SiYuan to apply it. Inline-style and database colors are confirmed with their parent panel; cancelling that panel discards the edits. Background gradients and dynamic icons use their own color editors: confirm to apply, or cancel or close to discard. Quick palettes still apply a selection directly."
+					"Data": "Enter a three- or six-digit hex value (the # is optional) or RGB integers from 0 to 255. After using the system color picker, confirm the color in SiYuan."
 				}
 			]
 		},
@@ -4750,7 +4750,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On mobile, use "
+					"Data": "On mobile, "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -4768,7 +4768,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " or "
+					"Data": " and "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -4786,7 +4786,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to undo or redo when the keyboard is closed or a mind map is full screen. The editing toolbar also provides these actions. They share the document history and can affect changes outside the mind map. Menu items without available history are disabled; read-only documents do not offer these actions."
+					"Data": " also work in full screen. They use the whole document’s history, so you may undo changes outside the map."
 				}
 			]
 		},
@@ -4922,16 +4922,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Hover over or tap the zoom percentage in the toolbar to open the zoom panel. Use the slider to adjust zoom. Click "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Reset"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to restore 100%, or "
+					"Data": "Click the zoom percentage and choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -4940,7 +4931,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to adjust the zoom and center the whole map."
+					"Data": " to see the entire map."
 				}
 			]
 		},
@@ -4954,7 +4945,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Without activating the canvas, hold Ctrl (Command on macOS) while using the mouse wheel to zoom around the pointer, or hold the same key and drag with the right mouse button to pan temporarily. You can also hold the middle mouse button and drag to pan temporarily without switching to the hand tool; release it to stop."
+					"Data": "While reading, hold "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Command"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on macOS) and scroll to zoom. Hold the same key and drag with the right mouse button to pan, or just drag with the middle button."
 				}
 			]
 		},
@@ -4968,7 +4977,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Temporary panning preserves keyboard focus and node selection. On a touch screen, use two fingers to zoom and pan. These gestures preserve the current reading or active state. A saved view lock still disables editing, zooming, and panning; activate the canvas after unlocking when needed."
+					"Data": "On a touchscreen, use two fingers to zoom or pan. Unlock a locked view first."
 				}
 			]
 		},
@@ -4997,52 +5006,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The bottom node menu provides "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Delete"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Copy"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Cut"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Paste"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " directly. "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Paste"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " adds child nodes; "
+					"Data": "Pasting adds a child node. Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -5051,7 +5015,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " retains the sibling paste option. Hover over or tap "
+					"Data": " to paste a sibling instead. Adjust node styles under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -5060,7 +5024,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to open the styles and style management panel above the bar. Unsupported actions are disabled."
+					"Data": "."
 				}
 			]
 		},
@@ -5112,7 +5076,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Select a single node outside text editing, then drag its left or right edge handle to adjust its width with a mouse or touch. Dragging previews the result; releasing saves one undoable change. Press Esc or cancel the pointer operation to restore the original width. Read-only and locked views hide these handles. The bottom width panel still supports precise values and restoring automatic width."
+					"Data": "Select a node and drag either side to resize it. Press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Esc"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " while dragging to cancel."
 				}
 			]
 		},
@@ -5126,7 +5099,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Select one or more nodes and hover over or tap "
+					"Data": "To resize several nodes at once, select them and open "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -5135,7 +5108,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in the bottom node menu. The panel opens above the bar. The slider starts centered on the current width; move left to narrow or right to widen the selected nodes."
+					"Data": " on the bottom toolbar."
 				}
 			]
 		},
@@ -5149,7 +5122,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Dragging previews the result, and releasing saves one undoable change. You can also enter a pixel width. "
+					"Data": "Enter a width in pixels or use the slider. Choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -5158,7 +5131,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " returns each selected node to its width when this panel was opened, including automatic widths. "
+					"Data": " to revert this adjustment or "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -5167,7 +5140,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", or clearing the number field, fits the width to the content."
+					"Data": " to fit each node to its contents."
 				}
 			]
 		},
@@ -5181,7 +5154,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Widening a node can keep a long inline formula on one line. Widths are saved with the document and support undo and redo."
+					"Data": "Widening a node can keep a long inline formula on one line."
 				}
 			]
 		},
@@ -5213,7 +5186,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " on macOS) and click a node's fold button to fold or expand sibling branches under the same parent. If any sibling branch is expanded, all are folded; otherwise, all are expanded. Deeper folding states are preserved. A normal click only toggles the current node. Expansion and folding use a short transition for nodes and lines. The animation follows the system's reduced motion preference."
+					"Data": " on macOS) and click the fold button to fold or unfold sibling branches together. Deeper levels keep their state."
 				}
 			]
 		},
@@ -5242,7 +5215,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the mind map toolbar, use "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -5269,7 +5242,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to select Curved fork, Orthogonal, Curved fan, or Rounded orthogonal. The choice applies to the whole map, is saved with the document, and supports undo and redo."
+					"Data": " on the map toolbar to style all parent–child connectors."
 				}
 			]
 		},
@@ -5283,7 +5256,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "It changes parent-child connectors without moving nodes or changing relationship lines. Shared trunks cannot be selected separately; with a palette enabled, they follow their parent branch color. Horizontal branches can still be selected and colored individually. SiYuan-format HTML and PDF previews use the saved style."
+					"Data": "Relationship lines keep their own style."
 				}
 			]
 		},
@@ -5297,7 +5270,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Select one or more nodes. In the selection toolbar, use "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -5315,7 +5288,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to override the connector from each selected node’s parent. Use "
+					"Data": " on the node toolbar for the line to the parent and "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -5333,7 +5306,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to choose Underline, Rectangle, or Capsule. Choose "
+					"Data": " for the node itself. Choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -5342,7 +5315,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to use the map’s connector style or the theme’s node shape again. These changes are saved with the document and support undo and redo."
+					"Data": " to follow the map’s style."
 				}
 			]
 		},
@@ -5429,7 +5402,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose a palette for the current map in "
+					"Data": "Change the map’s colors in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -5456,7 +5429,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". It coordinates node and branch colors and adjusts text contrast to the canvas background. Manually set font color, size and weight take precedence; node positions, content and folding remain unchanged."
+					"Data": ". Manual colors, font sizes and weights take precedence."
 				}
 			]
 		},
@@ -5470,7 +5443,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Theme text and lines adapt to the canvas brightness. Reordering branches preserves their assigned colors. New nodes follow the map's palette automatically. Manual colors, font sizes, and font weights take precedence. Choosing Default removes the palette while preserving manual colors and the canvas background. New mind maps use the last theme selected in this workspace."
+					"Data": "New maps use the last theme selected in this workspace."
 				}
 			]
 		},
@@ -5484,7 +5457,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Existing maps keep their saved colors; select the theme again to apply the new layered style. The theme does not change node content, structure, or folding states."
+					"Data": "To apply the new level colors to an older map, select the theme again."
 				}
 			]
 		},
@@ -5580,7 +5553,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Select multiple nodes, then use the bottom palette to change their text and background colors together. The branch line palette changes the incoming hierarchy lines of the selected nodes. Each batch change can be undone in one step. Choose Default in a palette to restore the theme or default colors. On touch screens, use the Multi-select button in the top toolbar to select the nodes."
+					"Data": "Select multiple nodes to change their text, background and branch colors together in the bottom palettes. On touchscreens, use the multi-select button on the top toolbar."
 				}
 			]
 		},
@@ -5638,7 +5611,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "New relationships use a free Bézier curve that can cross above other nodes. Existing relationships keep automatic obstacle avoidance until you change their path. Node editing and controls remain accessible."
+					"Data": "New relationships use a free Bézier curve that can cross above other nodes. Existing relationships keep automatic obstacle avoidance until you change their path."
 				}
 			]
 		},
@@ -5684,7 +5657,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Drag either of the two curve handles to adjust curvature in any direction, or drag a rounded line’s segment handle perpendicular to the segment. Straight lines only have endpoint handles. Mouse and touch adjustments are saved once on release and support undo and redo."
+					"Data": "Drag a curve handle to adjust the bend or a segment to reshape a rounded line. Straight lines have only endpoint handles."
 				}
 			]
 		},
@@ -5716,7 +5689,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to choose a solid line, short dashes, long dashes, or dots for each relationship. Dashes and dots reduce visual interference but can still overlap text. The saved appearance also applies to SiYuan-format HTML and PDF previews."
+					"Data": " to choose a solid line, short dashes, long dashes, or dots for each relationship."
 				}
 			]
 		},
@@ -5730,7 +5703,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Select a relation line and use "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -5739,43 +5712,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in the bottom settings to choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Forward arrow"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " (start to end, the default), "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Reverse arrow"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " (end to start), "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Arrows at both ends"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", or "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "No arrows"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Changing direction preserves the connected nodes, label, and manual path, supports undo and redo, and does not affect parent-child lines."
+					"Data": " to reverse the arrow, show arrows at both ends or hide them. The endpoints stay in place."
 				}
 			]
 		},
@@ -5789,7 +5726,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On a selected relation, the hollow circle marks the start and the filled circle marks the end, regardless of arrow direction. Drag either circle along any of its node’s four edges to position the connection point, or onto another valid node to reconnect. Mouse and touch dragging are supported. Releasing saves one undoable change."
+					"Data": "The hollow circle marks the start and the solid circle the end. Drag either along a node’s edge to move the connection point, or onto another node to reconnect the line."
 				}
 			]
 		},
@@ -5803,7 +5740,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Dropping on blank space, an invalid target, the opposite endpoint’s node, or an existing same-direction connection cancels the change. In automatic obstacle avoidance mode, a position that cannot avoid nodes or controls is also rejected. Connection points remain automatic until adjusted; adjusted positions follow the node as its text size or layout changes."
+					"Data": "With automatic routing, a position is saved only if the line can avoid other nodes and controls."
 				}
 			]
 		},
@@ -5840,7 +5777,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "With automatic obstacle avoidance, if a layout change blocks the saved manual path, the line temporarily uses an automatic path while retaining the specified connection points. If those connection points are also unavailable, it temporarily uses automatic connection points."
+					"Data": "If the layout leaves too little room for a custom route or endpoint, SiYuan temporarily routes the line automatically."
 				}
 			]
 		},
@@ -5854,7 +5791,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "A notice identifies which setting cannot be used. Saved settings are retained and restored when the layout permits. Read-only views and exports use the same drawing rules without adjustment handles; read-only views also show fallback notices."
+					"Data": "Your saved route and endpoints return when there is enough space."
 				}
 			]
 		},
@@ -5883,7 +5820,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Hover over the outer frame to reveal the small handles along the edges. Drag the handle at the center of the right edge to change width, the one at the center of the bottom edge to change height, or the rounded bottom-right handle to change both."
+					"Data": "Drag the map’s border to resize it within the document without changing the zoom level."
 				}
 			]
 		},
@@ -5897,7 +5834,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On touch devices, drag the handles directly. This changes the block size in the document, not the canvas zoom. Releasing saves one undoable change; press "
+					"Data": "Press "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -5906,7 +5843,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " or cancel the touch gesture to restore the original size. The block menu’s width and height settings remain available."
+					"Data": " while dragging to cancel."
 				}
 			]
 		},
@@ -5949,7 +5886,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Select one or more nodes, then click "
+					"Data": "Select the nodes and choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -5958,7 +5895,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in the bottom node menu to create summaries immediately, without selecting again or confirming. Selecting nodes alone does not preview or create summaries. On desktop, drag on blank canvas or Ctrl/Command-click nodes; on touch screens, enable "
+					"Data": " from the bottom menu. On touchscreens, use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -5967,7 +5904,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in the top toolbar, then tap nodes."
+					"Data": "."
 				}
 			]
 		},
@@ -5981,7 +5918,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Consecutive selected siblings form one summary; separate ranges and different parents form separate summaries, without including unselected nodes. Selected ancestors take precedence over their descendants. Groups may contain a single node, and nested summaries are supported. Existing identical summaries are skipped; crossing ranges disable creation, with the reason available on the button."
+					"Data": "Consecutive siblings share a summary. Other groups get separate summaries. If you select a parent and its children, the outermost node determines the range."
 				}
 			]
 		},
@@ -5995,7 +5932,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The bracket encloses the visible subtree and inner summaries. All groups are created in one undoable operation, then the first new summary is revealed and its text is focused for editing. Unavailable node actions are disabled. Esc on the canvas leaves multi-select mode."
+					"Data": "Summary ranges can nest, but cannot partially overlap."
 				}
 			]
 		},
@@ -6009,7 +5946,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Double-click the summary text to edit it. Enter saves and Esc cancels. You can change its color or delete it using the bottom toolbar; Delete also removes the selected summary. These changes support undo and redo."
+					"Data": "Double-click a summary to edit its text. Pressing "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Delete"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on a selected summary keeps the nodes."
 				}
 			]
 		},

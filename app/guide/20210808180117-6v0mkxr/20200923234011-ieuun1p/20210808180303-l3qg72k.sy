@@ -35,7 +35,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On desktop, the default shortcut for global search is Ctrl+P (Cmd+P on macOS); on mobile, tap the search icon. Choose keyword search, enter a phrase you remember, and open a result to check that it is the content you need."
+					"Data": "Open global search with "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl+P"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Cmd+P"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on macOS). On mobile, tap the search icon."
 				}
 			]
 		},
@@ -49,7 +67,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To search only the current document, use document search (Ctrl+F by default, or Cmd+F on macOS) and check the path scope in the panel. Use asset content search for text inside attachments. Advanced methods such as SQL have different scope rules; read the explanations below before using them."
+					"Data": "To search the current document, press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl+F"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Cmd+F"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on macOS). For text inside attachments, choose Search asset content."
 				}
 			]
 		},
@@ -63,7 +99,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Before replacing text, narrow the scope and inspect the matches, then expand Replace. Read the effects and recovery instructions before running it. Replace all is not limited to the page currently displayed."
+					"Data": "Check the search scope before using Replace all. It also affects matches on other pages."
 				}
 			]
 		},
@@ -737,7 +773,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the search panel, use "
+					"Data": "When grouping by document, open "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -755,7 +791,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to choose "
+					"Data": " and choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -773,7 +809,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Groups are expanded by default. This preference applies only when grouping by document. New searches and refreshed results follow this preference; you can still expand or collapse groups manually. The first result remains available in the desktop preview, and keyboard navigation expands the group containing the selected result."
+					"Data": "."
 				}
 			]
 		},
@@ -866,7 +902,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Controls that do not apply to the selected method are disabled with an explanatory tooltip. SQL and semantic search hide the replacement row while keeping its text and expanded state, which are restored when returning to a method that supports replacement. Saving and resetting query conditions remain available through the buttons in desktop search and the More menu on mobile. Sorting and grouping are remembered when search is reopened and are included in saved query conditions; the desktop result layout is remembered separately. Turning off document grouping switches content-order sorting to type sorting; other sort orders are retained."
+					"Data": "Saved searches include the sort and grouping options. On mobile, open the More menu to save or reset a search."
 				}
 			]
 		}

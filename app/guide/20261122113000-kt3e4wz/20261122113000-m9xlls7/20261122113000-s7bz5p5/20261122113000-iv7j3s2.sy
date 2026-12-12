@@ -168,7 +168,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "После установки выберите пакет в "
+					"Data": "После установки выберите набор значков в разделе "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -195,7 +195,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " и проверьте, что иконки панели изменились. Для использования достаточно установить и выбрать пакет; инструкции по созданию ниже предназначены для разработчиков."
+					"Data": "."
 				}
 			]
 		},
@@ -602,7 +602,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Создайте в открытой папке новый каталог "
+									"Data": "Создайте папку "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -611,16 +611,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​, а в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "alice"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ создайте файлы "
+									"Data": " с файлами "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -629,7 +620,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ и "
+									"Data": " и "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -638,7 +629,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​; конкретный пример см. в репозитории GitHub: siyuan-note/icon-sample"
+									"Data": " по образцу из siyuan-note/icon-sample"
 								}
 							]
 						}

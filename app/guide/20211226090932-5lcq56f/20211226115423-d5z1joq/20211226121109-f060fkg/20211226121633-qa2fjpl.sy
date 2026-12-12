@@ -195,7 +195,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 選擇圖示包，檢查工具列圖示是否已更換。只想使用圖示包時，完成安裝和選擇即可；下方製作步驟供開發者參考。"
+					"Data": " 中選擇圖示包。"
 				}
 			]
 		},
@@ -560,7 +560,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在打開的文件夾中新建文件夾 "
+									"Data": "新增 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -569,16 +569,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​，在 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "alice"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 中新建 "
+									"Data": " 資料夾，在裡面建立 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -587,7 +578,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 和 "
+									"Data": " 和 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -596,7 +587,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 文件，具體示例請參考 GitHub repo: siyuan-note/icon-sample"
+									"Data": "，範例見 siyuan-note/icon-sample"
 								}
 							]
 						}

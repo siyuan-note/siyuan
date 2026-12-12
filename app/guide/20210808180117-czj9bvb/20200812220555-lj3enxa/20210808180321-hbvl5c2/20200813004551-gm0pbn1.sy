@@ -13354,7 +13354,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "也可直接按住鼠标中键拖动进行临时平移，松开即结束，无需切换手型工具。按住 Ctrl（macOS 为 Command）并用鼠标右键拖动画布可临时平移，不会改变键盘焦点或激活阅读中的画布，之后普通滚轮仍滚动文档。视图锁定时此手势不可用。普通模式下，空白区域的鼠标左键拖动用于框选节点。需要左键平移时，可在 "
+					"Data": "按住鼠标中键拖动可临时平移导图，也可按住 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（macOS 为 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Command"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）用右键拖动。左键拖动默认框选，启用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -13372,7 +13390,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中启用手形，启用后会显示可直接退出该模式的按钮。触屏上先轻点导图激活画布，之后从节点或空白处快速单指拖动会平移画布；要移动节点，请长按节点，待边框提示出现后再拖动。未激活时单指滑动仍滚动文档，双指缩放和平移、双击节点编辑，以及多选、概括和连接模式保持原有操作。"
+					"Data": " 后改为平移。触屏上轻点导图后，单指滑动可平移，长按节点再拖动可移动节点。"
 				}
 			]
 		},

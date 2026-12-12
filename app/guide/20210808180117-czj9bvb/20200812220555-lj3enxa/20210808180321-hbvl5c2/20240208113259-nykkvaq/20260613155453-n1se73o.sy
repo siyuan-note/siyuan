@@ -2302,7 +2302,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "点击日期单元格，选择或输入日期；需要时启用时间或结束日期。日期和时间分开填写，范围的起止两端分别设置。按当前界面的确认方式保存后，检查单元格显示的日期或范围。未填完整或超出范围的时间不能保存；只翻动日历月份不会保存日期。输入格式和键盘操作见本章末尾参考。"
+					"Data": "要记录一段时间，可设置结束日期。只翻看日历月份不会改变已选日期。"
 				}
 			]
 		},
@@ -5808,34 +5808,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "点击 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "保存"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 应用修改，点击 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "取消"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 放弃修改，"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "清空"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 会移除位置值。文本过滤和排序使用名称、坐标及固定 WGS84 标记组合后的文本。应用内按经度、纬度顺序显示；纯文本复制和导出使用 "
+					"Data": "文本过滤和排序使用名称、坐标及固定 WGS84 标记组合后的文本。应用内按经度、纬度顺序显示；纯文本复制和导出使用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -6277,7 +6250,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "点击年月可以跳到其他月份，按 Esc 可取消正在编辑的年月。只翻看月份不会更改已选日期。按所在面板的确认方式保存，时间不完整时请先补齐。需要移除日期时使用清空按钮；农历日期则使用同一面板中的农历选项。"
+					"Data": "时间需填写完整才能保存。农历日期可在同一面板中选择。"
 				}
 			]
 		},

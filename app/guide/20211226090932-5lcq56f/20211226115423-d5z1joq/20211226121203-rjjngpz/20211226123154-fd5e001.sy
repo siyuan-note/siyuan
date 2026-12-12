@@ -81,7 +81,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 開啟今天的日記，寫下一項待辦。再從同一入口開啟一次，看看是否回到剛寫下的那一項。要調整日記的存放位置或初始內容，可在下方設定筆記本的存放路徑和範本。"
+					"Data": " 開啟今天的日記。當天的日記還不存在時，思源會自動建立。"
 				}
 			]
 		},
@@ -115,49 +115,26 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "入口"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：頂部主選單中點擊「日記」按鈕，或使用快捷鍵 "
+									"Data": "快速鍵為 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Alt"
+									"TextMarkTextContent": "Alt+5"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "+"
+									"Data": "（macOS 為 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "5"
+									"TextMarkTextContent": "⌃+5"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​（macOS 上 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌃"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "5"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​）"
+									"Data": "）"
 								}
 							]
 						}
@@ -770,7 +747,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "輸入和查看候選不會建立文件。尚未建立的日記顯示「新建日記」和日曆加號圖示。建立請求送出後移動游標，區塊引用仍插入原輸入位置；原內容被修改或刪除時不覆蓋新的內容。選取後優先依日記日期屬性查找目標筆記本中的日記，包括已移動或重新命名但保留該屬性的文件。多篇符合時優先選擇範本名稱和位置對應的文件，否則依 ID 升序選擇。若一般按鈕另建了範本位置的日記，日期候選會改為優先選擇它。沒有日期屬性符合時，再沿用或建立範本位置的文件並插入區塊引用。兩個入口沿用既有文件時均不會重新套用內容範本。路徑範本、內容範本中的 now 和日記日期屬性使用目標日期，實際建立和更新時間保持真實操作時間。"
+					"Data": "按日期引用時，思源先依日期屬性找日記，所以改名或移動過的日記也能找到。找不到時，再按路徑範本開啟或新增。已有日記不會重新套用正文範本。範本中的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "now"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 使用所選日期，建立和更新時間按實際操作記錄。"
 				}
 			]
 		}

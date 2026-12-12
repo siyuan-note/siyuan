@@ -79,7 +79,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ドキュメントツリーで文書をクリックするとタブが開き、開いているタブをクリックすると文書を切り替えられます。閉じる場合はタブのメニューで「閉じる」を選びます。2つの文書を見比べる場合は、以下の分割操作で並べて表示します。"
+					"Data": "同じ文書を複数のタブで開くと、離れた段落を見比べられます。"
 				}
 			]
 		},
@@ -161,7 +161,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ドロップしたら、ドキュメントツリーで目的の階層や親文書の下に移動したか確認してください。この操作は文書の位置を変更します。画面上のタブの順序だけを変えたい場合は、タブ自体をドラッグします。"
+					"Data": "タブ自体をドラッグしても、表示順だけが変わり、文書の保存先は変わりません。"
 				}
 			]
 		},
@@ -190,7 +190,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "タブは上下左右の分割画面に対応し、複数ドキュメントを同時に表示できます。"
+					"Data": "画面は左右または上下に分割できます。"
 				}
 			]
 		},
@@ -224,13 +224,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "分割方法"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：タブを編集エリアの上下左右の端にドラッグするか、タブ右クリックメニューから分割方向を選択"
+									"Data": "タブを編集領域の端にドラッグするか、タブの右クリックメニューで分割方向を選ぶ"
 								}
 							]
 						}
@@ -257,13 +252,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "サイズ調整"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：分割境界をドラッグして各エリアのサイズを調整"
+									"Data": "元に戻すにはタブの右クリックメニューから「分割解除」を選ぶ"
 								}
 							]
 						}
@@ -291,15 +281,6 @@
 							"Children": [
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "分割解除"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：タブを右クリックして「分割解除」を選択、または "
-								},
-								{
-									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "設定"
 								},
@@ -314,7 +295,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " で分割解除のショートカットを設定"
+									"Data": " で分割解除のショートカットも設定できる"
 								}
 							]
 						}
@@ -341,13 +322,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "リアルタイム同期"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：開いているすべてのタブはリアルタイムで内容が同期されます。同じドキュメントを複数タブで編集保存すると、他のタブも自動的に最新内容に同期され、データの競合を防ぎます。内容同期に加え、関連レンダリングも同時に更新され、コンテンツブロックのプレビューや関係図もリアルタイムで反映されます"
+									"Data": "一方の画面で編集すると、他の画面の同じ文書、ブロックのプレビュー、グラフも更新される"
 								}
 							]
 						}
@@ -492,13 +468,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "進む/戻る"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：ツールバーの進む/戻るボタンで閲覧履歴間を素早く移動"
+									"Data": "ツールバーの「戻る」と「進む」はタブの並び順にかかわらず閲覧履歴をたどる"
 								}
 							]
 						}
@@ -589,13 +560,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "ドキュメントの位置特定"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：ドキュメントパネル上部の位置特定ボタンをクリックすると、現在開いているドキュメントをドキュメントパネル内で素早く特定"
+									"Data": "文書ツリー上部の位置特定ボタンで、開いている文書の場所を確認できる"
 								}
 							]
 						}
@@ -677,7 +643,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "デスクトップ版の最近のドキュメント一覧で、最近閲覧した、開いた、または閉じたドキュメントを選び、下部の「消去」ボタンを押して確認すると、この3種類の履歴をまとめて消去できます。モバイル版では一覧上部のごみ箱ボタンを使用します。"
+					"Data": "「消去」で最近閲覧した文書、開いた文書、閉じた文書の履歴をまとめて消去できます。モバイルでは一覧上部のごみ箱をタップします。"
 				}
 			]
 		},
@@ -691,7 +657,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "消去するのは現在のワークスペースのローカル履歴のみで、ドキュメント、最近作成・更新されたドキュメントの一覧、タブの進む・戻る履歴は保持され、これら2つの一覧では消去は使用できません。その後の閲覧、開く、閉じる操作は再び記録され、消去前から開いていたタブを閉じる場合も記録されます。"
+					"Data": "対象はこの端末の現在のワークスペースだけです。文書やタブの移動履歴は残ります。"
 				}
 			]
 		},
@@ -783,7 +749,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "モバイル版でも複数のタブを使用できます。画面上部のタブボタンをタップするとタブ一覧が開きます。"
+					"Data": "画面上部のタブボタンをタップすると一覧が開きます。"
 				}
 			]
 		},
@@ -818,7 +784,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "切り替え：一覧でタブをタップして切り替えます"
+									"Data": "戻る、進む、新規文書のボタンは一覧の下部にある"
 								}
 							]
 						}
@@ -846,7 +812,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "ナビゲーション：一覧の戻るボタンと進むボタンで閲覧履歴を移動します"
+									"Data": "タブを長押しすると先頭にピン留めできる"
 								}
 							]
 						}
@@ -874,7 +840,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "新規作成：一覧の新規ドキュメントボタンでドキュメントを作成して開きます"
+									"Data": "「他のタブを閉じる」「すべてのタブを閉じる」でもピン留めしたタブは残る"
 								}
 							]
 						}
@@ -902,7 +868,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "閉じる：各タブのカードから個別に閉じるか、メニューからすべてのタブを閉じます"
+									"Data": "ピン留めしたタブを閉じるには長押しして「閉じる」を選ぶ"
 								}
 							]
 						}
@@ -943,7 +909,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "新しいウィンドウのレイアウトには、名前を付けたウィンドウのタブ、画面分割、閲覧位置が保存されます。メインウィンドウのレイアウトと新しいウィンドウのレイアウトは同じレイアウトメニュー内でグループ分けされ、別々に保存されます。メインウィンドウのレイアウトを保存または更新すると、ウィンドウのサイズ、位置、最大化や全画面表示の状態も記録されます。"
+					"Data": "レイアウトにはタブ、画面分割、閲覧位置、ウィンドウの状態が記録されます。メインウィンドウと新しいウィンドウのレイアウトは別々に保存されます。"
 				}
 			]
 		},
@@ -957,7 +923,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "名前を付けた新しいウィンドウでは、これらの情報が自動保存されます。レイアウトを開くとウィンドウの状態が復元され、ディスプレイ構成が変わった場合は利用可能な画面内に調整されます。ウィンドウ情報を含まない以前のレイアウトも引き続き使用できます。位置とサイズの復元はOSの制約を受け、Wayland環境では利用できない場合があります。"
+					"Data": "メインウィンドウのレイアウト 1 件と、新しいウィンドウのレイアウト複数件をまとめて開けます。Wayland では位置やサイズが復元されない場合があります。"
 				}
 			]
 		},
@@ -971,11 +937,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "メインウィンドウのレイアウトは最大1件、新しいウィンドウのレイアウトは複数選択でき、一覧の上にある開くボタンでまとめて開けます。この選択内容は保存されません。この機能はデスクトップクライアントで利用できます。暗号化されたノートブックのタブは保存されません。"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "レイアウトボタンをもう一度クリックすると、名前の入力ダイアログが閉じます。"
+					"Data": "暗号化ノートブックのタブはレイアウトに保存されません。レイアウトボタンが見つからない場合は "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1011,7 +973,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " でレイアウトボタンと「ウィンドウを最前面に表示」ボタンの表示・非表示と順序を設定できます。"
+					"Data": " で有効にしてください。"
 				}
 			]
 		},
@@ -1025,7 +987,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "作成：新しいウィンドウでタブを配置し、「ウィンドウを最前面に表示」ボタンの横にある "
+					"Data": "新しいウィンドウで最前面表示ボタンの横の "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1034,7 +996,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " をクリックして、名前を入力して保存します。その後はタブ、画面分割、ドキュメントの閲覧位置、PDF のページ番号の変更が自動的に保存されます。"
+					"Data": " を選び、名前を付けます。以後は PDF の閲覧ページも含めて自動保存されます。"
 				}
 			]
 		},
@@ -1048,7 +1010,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "再度開く：メインウィンドウで "
+					"Data": "メインウィンドウの "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1066,7 +1028,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を開き、レイアウトを選択すると、新しいウィンドウに保存したレイアウトが復元されます。対応するウィンドウが開いている場合は、そのウィンドウに切り替わります。一覧は名前で検索できます。"
+					"Data": " からレイアウトを選びます。すでに開いている場合はそのウィンドウに切り替わります。"
 				}
 			]
 		},
@@ -1080,7 +1042,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "管理："
+					"Data": "メインウィンドウの配置を保存するには "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1089,7 +1051,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " の右側にある "
+					"Data": " の右にある "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1098,43 +1060,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " をクリックすると、現在のメインウィンドウのレイアウトを保存できます。各項目または右側の矢印にマウスポインターを合わせると、一覧を表示したままサブメニューが開きます。新しいウィンドウのレイアウトでは "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "開く"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "（対応するウィンドウが開いている場合は "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "切り替え"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "名前の変更"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "削除"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " の順に表示されます。"
+					"Data": " を選びます。"
 				}
 			]
 		},
@@ -1148,7 +1074,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "メインウィンドウのレイアウトには "
+					"Data": "保存済みのメインウィンドウのレイアウトは "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1157,7 +1083,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " と "
+					"Data": " で復元し、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1166,7 +1092,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " があり、前者は選択したレイアウトを読み込み、後者は現在のメインウィンドウをその項目に保存します。新しいウィンドウのレイアウトは自動的に保存されます。どちらもサブメニューの末尾に最終保存日時が表示されます。「ウィンドウを最前面に表示」ボタンの横にあるレイアウトアイコンからも名前を変更できます。"
+					"Data": " で現在の配置に上書きできます。"
 				}
 			]
 		},
@@ -1213,7 +1139,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "デスクトップクライアントでは、設定は既定でメインウィンドウ内で開きます。"
+					"Data": "デスクトップでは "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1240,7 +1166,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " をオンにすると、設定は独立したウィンドウで開き、移動、サイズ変更、最小化ができます。切り替えると、選択した方法でアプリの設定をすぐに開き直します。独立したドキュメントウィンドウからも、設定済みのショートカットで設定を開けます。"
+					"Data": " を有効にすると、設定を確認しながら文書を編集できます。"
 				}
 			]
 		},
@@ -1254,7 +1180,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "設定を開いたまま、ドキュメントのスクロール、切り替え、編集ができます。設定を再度開くと、既存のウィンドウにフォーカスします。設定の変更は同じワークスペースのほかのウィンドウにも反映されます。未参照の添付ファイルやデータベースの一括削除、設定のインポート中は操作が一時的にブロックされます。"
+					"Data": "変更は同じワークスペースのほかのウィンドウにも反映されます。添付ファイルやデータベースの一括整理中と設定のインポート中は編集が一時停止します。"
 				}
 			]
 		},
@@ -1268,25 +1194,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ブラウザー版では設定ダイアログ、モバイル版では設定ページを使用します。従来のプラグイン設定は元のウィンドウで開き、そのウィンドウを最前面に表示します。独立した設定ウィンドウに対応したプラグインは、新しいウィンドウで開きます。独立した設定ウィンドウでは、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl+Shift+I"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "（Windows/Linux）または "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Cmd+Option+I"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "（macOS）で開発者ツールを切り替えられます。"
+					"Data": "プラグインによっては元のウィンドウで設定が開きます。"
 				}
 			]
 		},
@@ -1336,12 +1244,111 @@
 							"Children": [
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "新規タブ"
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "：ドキュメントパネルでドキュメントをクリックすると新規タブで開きます"
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Shift"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "["
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⇧"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "["
+								},
+								{
+									"Type": "NodeText",
+									"Data": " で前のタブ、"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Shift"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⇧"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " で次のタブに切り替える"
 								}
 							]
 						}
@@ -1368,10 +1375,6 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "閉じる：タブを右クリックして「閉じる」を選択するか、"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "Ctrl"
@@ -1405,7 +1408,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " を使用します"
+									"Data": " で現在のタブを閉じる"
 								}
 							]
 						}
@@ -1432,10 +1435,6 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "再度開く："
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "Ctrl"
@@ -1487,7 +1486,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " を使用して、最後に閉じたタブを再度開きます。履歴が容量の上限を超える場合は、新しい履歴が優先されます"
+									"Data": " で最後に閉じたタブを開き直す"
 								}
 							]
 						}
@@ -1514,118 +1513,6 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "切り替え："
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "["
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "["
-								},
-								{
-									"Type": "NodeText",
-									"Data": " で前のタブに切り替え、"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "]"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "]"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " で次のタブに切り替えます。"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "Ctrl"
@@ -1659,43 +1546,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " で 1 番目から 8 番目のタブに移動し、"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "9"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "9"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " で最後のタブに移動できます"
+									"Data": " で 1～8 番目のタブに移動する"
 								}
 							]
 						}
@@ -1723,12 +1574,39 @@
 							"Children": [
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "ドラッグ"
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ctrl"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "：タブはドラッグによる並べ替えが可能で、自由に位置を調整できます"
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "9"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "+"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "9"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " で最後のタブに移動する"
 								}
 							]
 						}
@@ -1746,7 +1624,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Windows、macOS、Linux でタブをトップバーに統合している場合は、新しいタブを開くボタンの右側にある空白をドラッグしてウィンドウを移動できます。この空白が狭い場合は、ウィンドウ操作ボタンの隣にドラッグ領域が表示されます。全画面表示中はこの追加のドラッグ領域が非表示になります。フリーフォームウィンドウに対応する HarmonyOS デバイスでは、デスクトップレイアウトのトップバーとシステムのウィンドウ操作ボタンが同じ行に表示されます。通常サイズのウィンドウでは、システムボタンの左側にある空白をドラッグするとウィンドウを移動できます。"
+					"Data": "タブとタイトルバーを統合した場合は、新規タブボタンやウィンドウ操作ボタンの横の余白をドラッグして移動できます。HarmonyOS のフリーウィンドウではシステムボタンの左側を使います。"
 				}
 			]
 		}

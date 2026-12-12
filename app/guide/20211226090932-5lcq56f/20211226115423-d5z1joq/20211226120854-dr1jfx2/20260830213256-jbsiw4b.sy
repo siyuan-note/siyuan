@@ -251,7 +251,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "沒有標記區塊時，"
+					"Data": "用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -260,7 +260,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 和 "
+					"Data": " 或 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -269,7 +269,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 都會刪除目前區塊。存在標記區塊時，這兩個按鍵都會刪除所有標記區塊。如果目前區塊被刪除，前者會將下一個剩餘區塊設為目前區塊，後者會在可用時將上一個剩餘區塊設為目前區塊；未被刪除的目前區塊會保持不變。"
+					"Data": " 刪除已標記的區塊。沒有標記時刪除目前區塊。目前區塊被刪除後，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Delete"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 優先選取下一區塊，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Backspace"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 優先選取上一區塊。"
 				}
 			]
 		},

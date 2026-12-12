@@ -13351,7 +13351,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "也可直接按住滑鼠中鍵拖曳進行暫時平移，放開即結束，無須切換手形工具。按住 Ctrl（macOS 為 Command）並用滑鼠右鍵拖曳畫布可暫時平移，不會改變鍵盤焦點或啟用閱讀中的畫布，之後一般滾輪仍捲動文件。檢視鎖定時此手勢無法使用。一般模式下，空白區域的滑鼠左鍵拖曳用於框選節點。需要左鍵平移時，可在 "
+					"Data": "按住滑鼠中鍵拖曳可暫時平移心智圖，也可按住 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（macOS 為 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Command"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）用右鍵拖曳。左鍵拖曳預設為框選，啟用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -13369,7 +13387,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中啟用手形，啟用後會顯示可直接退出該模式的按鈕。觸控螢幕上先輕點導圖啟用畫布，之後從節點或空白處快速單指拖曳會平移畫布；要移動節點，請長按節點，待邊框提示出現後再拖曳。未啟用時單指滑動仍捲動文件，雙指縮放和平移、雙擊節點編輯，以及多選、概括和連接模式維持原有操作。"
+					"Data": " 後改為平移。在觸控螢幕上輕點心智圖後，單指滑動可平移，長按節點再拖曳可移動節點。"
 				}
 			]
 		},

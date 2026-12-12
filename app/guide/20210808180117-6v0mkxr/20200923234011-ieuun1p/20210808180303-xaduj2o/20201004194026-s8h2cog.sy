@@ -553,7 +553,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", upload one JPEG, PNG or WebP image (up to 10 MiB and 16 megapixels) to customize the authentication page shown at startup and after locking. Click Built-in to choose a picture from the categorized document cover gallery. Built-in pictures are wide and are centered and cropped to fill the screen; portrait screens crop more of the picture."
+					"Data": ", upload one JPEG, PNG or WebP image (up to 10 MiB and 16 megapixels) to customize the authentication page shown at startup and after locking. Click Built-in to choose a picture from the categorized document cover gallery."
 				}
 			]
 		},
@@ -567,7 +567,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Selecting or uploading another image replaces it; click Reset to restore the default background. The wallpaper setting is shown when a password is configured or OIDC sign-in is enabled. With a custom wallpaper, the authentication page first shows the wallpaper and local time. Click, tap, or press a key to reveal the login panel; typing your password also keeps the first character."
+					"Data": "The wallpaper setting is shown when a password is configured or OIDC sign-in is enabled."
 				}
 			]
 		},
@@ -581,11 +581,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Without a wallpaper, or if the image fails to load, the usual login page appears directly."
-				},
-				{
-					"Type": "NodeText",
-					"Data": " Press "
+					"Data": "Press "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -594,7 +590,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to return from the login panel to the wallpaper and clock. Your password and captcha input are kept. Both directions use a short transition; the system preference to reduce motion is respected."
+					"Data": " to return from the login panel to the wallpaper and clock. Your password and captcha input are kept."
 				}
 			]
 		}

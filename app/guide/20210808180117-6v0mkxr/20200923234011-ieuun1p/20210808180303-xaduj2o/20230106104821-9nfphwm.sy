@@ -193,7 +193,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "On mobile, select a workspace in "
+									"Data": "On mobile, choose a workspace in "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -211,7 +211,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " and confirm the switch. Reopen the app to enter the selected workspace. To open, create, or remove a workspace, tap "
+									"Data": ". Use "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -220,7 +220,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " in the same group. The buttons above the list open or create a workspace. Use a row’s remove button to remove that workspace"
+									"Data": " to create, open or remove a workspace"
 								}
 							]
 						}
@@ -238,7 +238,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After opening or switching, check the workspace name and document tree before continuing to edit. On mobile, reopen the app after confirming the switch."
+					"Data": "On mobile, reopen SiYuan after confirming the switch to enter the selected workspace."
 				}
 			]
 		},

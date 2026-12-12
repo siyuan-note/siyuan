@@ -421,7 +421,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Enter a notebook name and the master password. Confirm is disabled while the master password field is empty. The notebook opens when creation finishes"
+									"Data": "Enter the notebook name and master password. The new notebook opens automatically"
 								}
 							]
 						}
@@ -1028,7 +1028,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After unlocking the target notebook, open "
+					"Data": "Unlock the notebook and open "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1064,7 +1064,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Select a file to preview it, or select it again to close the preview. Use the copy button next to a file to copy its address for reuse in the same notebook. Use the delete button next to a file or Delete all at the top of the list, then confirm. On desktop, right-clicking the notebook opens the same menu."
+					"Data": ". Preview files before deleting them. To keep using a file, copy its address and reference it again in the same notebook."
 				}
 			]
 		},

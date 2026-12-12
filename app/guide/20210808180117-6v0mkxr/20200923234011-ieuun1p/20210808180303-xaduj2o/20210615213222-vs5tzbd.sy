@@ -325,7 +325,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open "
+					"Data": "Find an older version by document name in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -343,7 +343,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and find a version of the document from yesterday or earlier. Preview it and check that it contains the missing text. Select and copy just that text, paste it into the current document, and check that today’s edits are still there."
+					"Data": ". Copy the missing paragraph from the preview into your current document to keep your newer edits."
 				}
 			]
 		},
@@ -2003,7 +2003,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In "
+					"Data": "Open "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2021,34 +2021,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", wide windows show local and cloud lists side by side, with separate pagination. In narrow windows and on mobile, use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Local snapshot"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Cloud snapshot"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to switch between them. Use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Data snapshot"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " and "
+					"Data": " to browse local and cloud snapshots. Select "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2057,7 +2030,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " at the top to switch snapshot categories. Each entry shows its creation time, memo, and tag for comparison."
+					"Data": " to see the versions you tagged."
 				}
 			]
 		},
@@ -2071,7 +2044,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Local snapshots support searching by file name; searching makes room for the file list and preview. When you select a document file in snapshot details, the preview shows the title saved in that snapshot above the content. Outside batch management, you can still select two local snapshots to compare them and use individual actions such as tagging, uploading, downloading, and rolling back."
+					"Data": "The preview shows the title and text at the time of the snapshot. Outside batch mode, select two local snapshots to compare them."
 				}
 			]
 		},
@@ -2085,7 +2058,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Enter a file name or snapshot ID directly in the search box to search local snapshots. A hexadecimal ID of 7 to 40 characters is matched against snapshot ID prefixes, ignoring case. If multiple snapshots match, all matches are listed from newest to oldest."
+					"Data": "Enter a file name or snapshot ID directly in the search box to search local snapshots. A hexadecimal ID of 7 to 40 characters is matched against snapshot ID prefixes, ignoring case."
 				}
 			]
 		},
@@ -2099,7 +2072,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If no snapshot ID matches, the same text is used to search file names. Results retain the usual snapshot actions, including rollback. Clear the search text to return to the full list."
+					"Data": "If no snapshot ID matches, the same text is used to search file names."
 				}
 			]
 		},

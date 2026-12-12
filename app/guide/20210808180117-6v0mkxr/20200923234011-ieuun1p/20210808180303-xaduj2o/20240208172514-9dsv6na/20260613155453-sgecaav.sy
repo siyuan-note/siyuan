@@ -2302,7 +2302,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Click a date cell and select or enter a date. Enable time or an end date when needed. Date and time use separate inputs, and a range has separate start and end values. Confirm using the current interface, then check the date or range shown in the cell. Incomplete or out-of-range times cannot be saved; browsing calendar months alone does not save a date. Input formats and keyboard controls are in the reference at the end of this chapter."
+					"Data": "For a date range, set an end date. Browsing other months leaves the selected date unchanged."
 				}
 			]
 		},
@@ -5808,34 +5808,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Click "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Save"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to apply edits or "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Cancel"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to discard them. "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Clear"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " removes the location value. Text filters and sorting use the combined name, coordinates, and fixed WGS84 label. The app displays longitude, latitude; plain-text copying and export use "
+					"Data": "Text filters and sorting use the combined name, coordinates, and fixed WGS84 label. The app displays longitude, latitude; plain-text copying and export use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -6277,7 +6250,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Click the month and year to jump to another month. Esc cancels an unfinished month or year edit. Browsing months leaves your selected date unchanged. Complete the time before saving and confirm as usual for the panel. Use the clear control to remove a date. Lunar dates have their own options in the same panel."
+					"Data": "Enter a complete time before saving. The same panel also supports lunar dates."
 				}
 			]
 		},

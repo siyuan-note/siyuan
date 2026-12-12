@@ -150,7 +150,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "At the cursor caret position, select the template via "
+					"Data": "Type "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -159,16 +159,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ to trigger the template search, find the template that needs to be inserted and press "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​."
+					"Data": " where you want to insert the template, choose Template and search by name."
 				}
 			]
 		},
@@ -182,7 +173,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In another editable document, place the cursor where you want the outline, find the saved template and insert it. When the three sections appear at the cursor, fill in this meeting’s notes. If a template contains a database, read the copy modes below first. Permissions for templates that access the network are explained in this chapter’s reference section."
+					"Data": "If a template contains a database, read the copy modes below first. Permissions for templates that access the network are explained in this chapter’s reference section."
 				}
 			]
 		},

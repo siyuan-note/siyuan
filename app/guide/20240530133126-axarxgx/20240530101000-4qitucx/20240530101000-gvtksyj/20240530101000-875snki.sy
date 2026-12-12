@@ -65,10 +65,6 @@
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "対象の "
-				},
-				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
 					"TextMarkTextContent": "ブロックメニュー"
@@ -84,7 +80,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を開きます。段落に名前や別名を付け、パネルを開き直して確認してください。属性は補足情報であり、本文を置き換えません。進捗で絞り込む例では、カスタム属性 progress に 30、priority に 2 を設定します。保存後は、以下のクエリ例で custom-progress と custom-priority を使用します。"
+					"Data": " で本文を変えずに名前、別名、メモを設定できます。"
 				}
 			]
 		},
@@ -366,7 +362,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "属性パネルでは、エイリアスが個別のチップとして表示されます。「エイリアスを追加」で追加し、既存のエイリアスをクリックして編集し、閉じるアイコンで削除できます。半角カンマで区切ると、複数のエイリアスをまとめて追加できます。"
+					"Data": "複数の別名は半角カンマで区切ります。"
 				}
 			]
 		},
@@ -379,22 +375,8 @@
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
 					"Type": "NodeText",
-					"Data": " キーを押すか入力欄からフォーカスを移すと保存され、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Esc"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " キーで今回の入力を取り消せます。新しい入力では、前後の空白、空の項目、完全に一致する重複項目が除去されます。"
+					"Data": "前後の空白と重複する別名は自動的に取り除かれます。"
 				}
 			]
 		},

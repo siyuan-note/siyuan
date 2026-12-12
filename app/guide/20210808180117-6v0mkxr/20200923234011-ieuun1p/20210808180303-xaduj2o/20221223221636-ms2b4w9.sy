@@ -232,7 +232,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to review cards in the current document only. Recall the answer, select Show Answer, and rate your actual recall. Continue to the next card after rating; finish when there are no more cards to review."
+					"Data": ". Try to recall the answer, then reveal it and rate how well you remembered it."
 				}
 			]
 		},
@@ -644,7 +644,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Flashcard tags are separate from note tags. Tag the source “Capital cities” and both cards inherit it. Tag only the reverse card “Easy to miss” and the forward card is unaffected. When filtering flashcards by tag, both inherited and directly added tags count. Open the flashcard badge beside the source block and choose “Card source tags”. You can also edit these tags in the advanced editor for an existing source, or in the source row’s More menu when cards are grouped by source. Search by tag name or path, use the edit button beside a result to change the tag, or press × on a selected tag to remove it from the selection. In a card’s tag dialog, select the info icon next to “Inherited from source” to see how direct and inherited tags are edited."
+					"Data": "Flashcard tags are separate from note tags. Tag the source “Capital cities” and both cards inherit it. Tag only the reverse card “Easy to miss” and the forward card is unaffected. When filtering flashcards by tag, both inherited and directly added tags count. Open the flashcard badge beside the source block and choose “Card source tags”."
 				}
 			]
 		},
@@ -1489,7 +1489,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "For a block card displaying a single original block, or a single-paragraph cloze (including ordered cloze), you can also reveal all answers, click the text, edit it, and choose "
+					"Data": "After revealing all answers on a single-block card or a single-paragraph cloze, edit the text in place and choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1498,7 +1498,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to save. With the pencil editor, edit all source blocks together in card order. After the entire answer is revealed, double-click a source block to edit just that block in the review surface. A single source block opens in a popover on desktop or a drawer on mobile. The breadcrumb opens the source document or its parent blocks. On desktop, click the review area outside the popover to save and close it."
+					"Data": " to save. For multiple source blocks, use the pencil to edit them together or double-click one to edit it separately."
 				}
 			]
 		},
@@ -2001,7 +2001,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Draw over the part you want to hide. The default shape is a rectangle. You can also draw an ellipse or polygon. Drag a mask to move it or drag its handles to resize it. Hold Alt (Option on macOS) to start drawing inside an existing mask."
+					"Data": "Draw over the part you want to hide. The default shape is a rectangle. You can also draw an ellipse or polygon. Hold Alt (Option on macOS) to start drawing inside an existing mask."
 				}
 			]
 		},
@@ -2024,7 +2024,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to choose an explanation from this document or search regular notebooks. Use the arrow keys to highlight a result while the search field stays focused, then press Enter to link it. On desktop, hover over a block icon to preview its content. The button on the right removes the link. Revealing a mask lets you check your answer, see the explanation, and open its source. Rate the card after revealing its last mask."
+					"Data": " to choose an explanation from this document or search regular notebooks. Revealing a mask lets you check your answer, see the explanation, and open its source. Rate the card after revealing its last mask."
 				}
 			]
 		},
@@ -2167,7 +2167,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The slash menu creates question-and-answer, multi-line, typed-answer, single-choice, and multiple-choice cards with the defaults. In a nonempty paragraph, confirm the split with Enter. For choice cards, the first option is marked correct. In an empty paragraph, type over the selected question placeholder; if the question already exists and the answer is empty, type over the selected answer placeholder. Use Adjust in the notification to open this card source. Undo removes the new source and rolls back untouched placeholders or the split. If you have edited the text, Undo keeps your text and only removes the new source."
+					"Data": "Cards created from the slash menu use the defaults. For choice questions the first option is marked correct. Choose Adjust to change it. Undo removes the new source and reverses untouched placeholders or splits while keeping any text you edited."
 				}
 			]
 		},
@@ -2271,7 +2271,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Reinforcement practice can include suspended, buried or paused cards when starting from one deck, several decks or card management. In the review menu, hover over an information icon on desktop or tap it on mobile to see what that action does."
+					"Data": "Reinforcement practice can include suspended, buried or paused cards when starting from one deck, several decks or card management."
 				}
 			]
 		},
@@ -2313,7 +2313,34 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "During image review, choose “Uncover other areas” to uncover other groups. The current group stays covered until you reveal it. Use the zoom controls or hold Ctrl (Command on Mac) while scrolling to zoom in place, then drag to pan. On desktop, click the fitted image to enter full screen and press Esc to exit and reset manual zoom. A thin outline marks the area you just revealed. Use Space to reveal and the number keys to rate. Auto-focus remembers your last choice on this device."
+					"Data": "Reveal other masks shows only the other groups. Press Space to reveal the current group and a number key to rate it. On desktop, hold "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Command"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on macOS) and scroll to zoom. Press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Esc"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to leave full screen and reset the zoom."
 				}
 			]
 		},
@@ -2599,7 +2626,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use the button beside deck settings to expand or collapse all four filter sections. Deck counts show the total cards in the deck. Counts beside statuses, flags, and tags cover the results loaded so far. A ≥ sign indicates more results are available. Turn off grouping by source to sort by creation time, priority, or review data. Use the generation-status filter to find deleted cards."
+					"Data": "Deck counts show the total cards in the deck. Counts beside statuses, flags, and tags cover the results loaded so far. A ≥ sign indicates more results are available. Turn off grouping by source to sort by creation time, priority, or review data. Use the generation-status filter to find deleted cards."
 				}
 			]
 		},
@@ -2668,16 +2695,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to find tags by name or path. Changing the search text preserves your selections. Apply the filters, then choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Start studying"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to study the matching cards."
+					"Data": " to find tags by name or path. Changing the search text preserves your selections."
 				}
 			]
 		},
@@ -3044,7 +3062,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Remove flashcard removes the selected cards from the entire library. Their source, other cards from that source, and review history are kept. Check the number of selected cards before confirming removal or reset. During review, open More to see the current card’s history or remove it and continue reviewing. In the document tree or the document title menu, choose "
+					"Data": "Removing a card removes it from the entire collection. Its source, other cards and review history remain. When using "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3062,7 +3080,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to confirm removal from the selected documents. By default, this action is last in the flashcard submenu and in the flashcard section of the block icon menu. Select child documents separately to include their cards. The confirmation shows how many cards will be removed and how many will be skipped due to unresolved conflicts."
+					"Data": " in the document tree or title menu, select any subdocuments you want to include. Check the removal count and cards skipped due to conflicts before confirming."
 				}
 			]
 		},
@@ -3149,7 +3167,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "For ordered cards, choose Reorder steps from the card menu in management, read the step contents, move them up or down, then save. Expand a step to see its complete text. Cancel discards the unsaved order. Card identities, scheduling and history are preserved. Unidentifiable contents cannot be reordered. If the source or text changes, reload before saving; reload discards unsaved ordering. View template in the card menu shows the template name, answer mode, template and source enablement, declared types and namespace, and complete saved configuration. This is read-only: no template, script or style is executed. Declarations do not verify the author or whether a plugin is available."
+					"Data": "Reordering steps in the card menu preserves the schedule and review history. If the source or note changes, reload before reordering. Reloading discards unsaved ordering changes. View template shows the configuration without running code or verifying the author or plugin."
 				}
 			]
 		}

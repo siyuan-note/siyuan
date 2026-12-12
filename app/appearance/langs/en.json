@@ -1,4 +1,6 @@
 {
+	"uploadImgMaxWidthPercent": "Default maximum width for newly uploaded images",
+	"uploadImgMaxWidthPercentTip": "Limit the default maximum display width of newly uploaded images to a percentage of the editor width; smaller images keep their original size, and 0 means no limit",
 	"backlinkFontSize": "Backlink content font size",
 	"backlinkFontSizeTip": "Applies to expanded backlink and mention content. Set to 0 to use the default size. Other values are limited to 9–72 px",
 	"calendarEndDateField": "End date field",

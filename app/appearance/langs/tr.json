@@ -1,4 +1,6 @@
 {
+	"uploadImgMaxWidthPercent": "Yeni yüklenen görseller için varsayılan maksimum genişlik",
+	"uploadImgMaxWidthPercentTip": "Yeni yüklenen görsellerin varsayılan maksimum görüntüleme genişliğini düzenleyici genişliğinin yüzdesiyle sınırla; daha küçük görseller özgün boyutlarını korur ve 0 sınırsız anlamına gelir",
 	"backlinkFontSize": "Geri bağlantı içeriğinin yazı boyutu",
 	"backlinkFontSizeTip": "Genişletilmiş geri bağlantı ve bahsetme içeriği için geçerlidir. Varsayılan boyutu kullanmak için 0 girin. Diğer değerler 9 ile 72 piksel arasında sınırlandırılır",
 	"calendarEndDateField": "Bitiş tarihi alanı",

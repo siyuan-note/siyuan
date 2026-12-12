@@ -1,4 +1,6 @@
 {
+	"uploadImgMaxWidthPercent": "Domyślna maksymalna szerokość nowo przesłanych obrazów",
+	"uploadImgMaxWidthPercentTip": "Ogranicz domyślną maksymalną szerokość wyświetlania nowo przesłanych obrazów do procentu szerokości edytora; mniejsze obrazy zachowują oryginalny rozmiar, a 0 oznacza brak limitu",
 	"backlinkFontSize": "Rozmiar czcionki treści linków zwrotnych",
 	"backlinkFontSizeTip": "Dotyczy rozwiniętej treści linków zwrotnych i wzmianek. Ustaw 0, aby użyć domyślnego rozmiaru. Pozostałe wartości są ograniczone do zakresu 9–72 pikseli",
 	"calendarEndDateField": "Pole daty zakończenia",

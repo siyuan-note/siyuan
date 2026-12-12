@@ -1,4 +1,6 @@
 {
+	"uploadImgMaxWidthPercent": "Largura máxima padrão das imagens recém-enviadas",
+	"uploadImgMaxWidthPercentTip": "Limite a largura de exibição máxima padrão das imagens recém-enviadas como porcentagem da largura do editor; imagens menores mantêm o tamanho original e 0 significa sem limite",
 	"backlinkFontSize": "Tamanho da fonte do conteúdo dos backlinks",
 	"backlinkFontSizeTip": "Aplica-se ao conteúdo expandido de backlinks e menções. Use 0 para manter o tamanho padrão. Outros valores são limitados a 9–72 px",
 	"calendarEndDateField": "Campo de data de término",

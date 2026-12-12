@@ -1,4 +1,6 @@
 {
+	"uploadImgMaxWidthPercent": "Lebar maksimum default untuk gambar yang baru diunggah",
+	"uploadImgMaxWidthPercentTip": "Batasi lebar tampilan maksimum default gambar yang baru diunggah sebagai persentase lebar editor; gambar yang lebih kecil tetap mempertahankan ukuran aslinya dan 0 berarti tanpa batas",
 	"backlinkFontSize": "Ukuran font isi tautan balik",
 	"backlinkFontSizeTip": "Berlaku untuk isi tautan balik dan sebutan yang dibuka. Atur ke 0 untuk memakai ukuran bawaan. Nilai lainnya dibatasi antara 9 dan 72 piksel",
 	"calendarEndDateField": "Kolom tanggal selesai",

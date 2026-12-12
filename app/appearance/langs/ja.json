@@ -1,4 +1,6 @@
 {
+	"uploadImgMaxWidthPercent": "新規アップロード画像の既定の最大幅",
+	"uploadImgMaxWidthPercentTip": "新しくアップロードした画像の既定の最大表示幅をエディタ幅のパーセントで制限します。小さい画像は元のサイズを保ち、0 は制限なし",
 	"backlinkFontSize": "バックリンク本文の文字サイズ",
 	"backlinkFontSizeTip": "展開したバックリンクとメンションの本文に適用します。0 で既定のサイズを使用し、その他の値は 9～72 px の範囲に収まります",
 	"calendarEndDateField": "終了日フィールド",

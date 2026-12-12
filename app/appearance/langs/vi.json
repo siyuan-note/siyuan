@@ -1,4 +1,6 @@
 {
+	"uploadImgMaxWidthPercent": "Chiều rộng tối đa mặc định của ảnh mới tải lên",
+	"uploadImgMaxWidthPercentTip": "Giới hạn chiều rộng hiển thị tối đa mặc định của ảnh mới tải lên theo phần trăm chiều rộng trình soạn thảo; ảnh nhỏ hơn giữ nguyên kích thước và 0 nghĩa là không giới hạn",
 	"backlinkFontSize": "Cỡ chữ nội dung liên kết ngược",
 	"backlinkFontSizeTip": "Áp dụng cho nội dung mở rộng của liên kết ngược và lượt đề cập. Đặt thành 0 để dùng cỡ mặc định. Các giá trị khác được giới hạn trong khoảng 9–72 px",
 	"calendarEndDateField": "Trường ngày kết thúc",

@@ -52,6 +52,7 @@ type Editor struct {
 	DisplayImgName                  bool           `json:"displayImgName"`                  // 是否显示图片文件名
 	DisplayImgTitleAbove            bool           `json:"displayImgTitleAbove"`            // 是否在图片上方显示标题
 	DisplayImgAlt                   bool           `json:"displayImgAlt"`                   // 是否显示图片提示文本
+	UploadImgMaxWidthPercent        *int           `json:"uploadImgMaxWidthPercent"`        // 新上传图片默认最大宽度，单位：%，0 表示不限制
 	DatabaseShowIcon                *bool          `json:"databaseShowIcon"`                // 新建数据库视图是否显示主键内容图标
 	DatabaseShowRelationIcon        *bool          `json:"databaseShowRelationIcon"`        // 新建数据库视图是否显示关联、汇总内容图标
 	DatabaseAttrShow                *bool          `json:"databaseAttrShow"`                // 是否在文档顶部显示数据库属性
@@ -211,6 +212,7 @@ func NewEditor() *Editor {
 		CodeLigatures:                   false,
 		DisplayBookmarkIcon:             true,
 		DisplayNetImgMark:               true,
+		UploadImgMaxWidthPercent:        new(50),
 		DatabaseShowIcon:                new(true),
 		DatabaseShowRelationIcon:        new(true),
 		DatabaseAttrShow:                new(true),

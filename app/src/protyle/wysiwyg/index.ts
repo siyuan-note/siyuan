@@ -2139,6 +2139,7 @@ export class WYSIWYG {
                         dragElement.style.height = "";
                         dragElement.removeAttribute("width");
                         dragElement.removeAttribute("height");
+                        dragElement.parentElement.style.removeProperty("max-width");
                         dragElement.parentElement.style.width = width + "px";
                         return;
                     }

@@ -1,4 +1,6 @@
 {
+	"uploadImgMaxWidthPercent": "Ancho máximo predeterminado de las imágenes recién subidas",
+	"uploadImgMaxWidthPercentTip": "Limita el ancho de visualización máximo predeterminado de las imágenes recién subidas como porcentaje del ancho del editor; las imágenes más pequeñas conservan su tamaño original y 0 significa sin límite",
 	"backlinkFontSize": "Tamaño de letra del contenido de los enlaces entrantes",
 	"backlinkFontSizeTip": "Se aplica al contenido desplegado de los enlaces entrantes y las menciones. Usa 0 para conservar el tamaño predeterminado. Los demás valores se limitan a entre 9 y 72 px",
 	"calendarEndDateField": "Campo de fecha de fin",

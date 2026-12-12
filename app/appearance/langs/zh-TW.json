@@ -1,4 +1,6 @@
 {
+	"uploadImgMaxWidthPercent": "新上傳圖片預設最大寬度",
+	"uploadImgMaxWidthPercentTip": "按編輯器寬度百分比限制新上傳圖片的預設最大顯示寬度，小於該寬度的圖片保持原尺寸，0 表示不限制",
 	"backlinkFontSize": "反向連結正文字級",
 	"backlinkFontSizeTip": "適用於展開後的反向連結和提及正文。設為 0 時沿用預設字級，其餘數值限制在 9–72 像素",
 	"calendarEndDateField": "結束日期欄位",

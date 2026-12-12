@@ -1,4 +1,6 @@
 {
+	"uploadImgMaxWidthPercent": "Larghezza massima predefinita delle immagini appena caricate",
+	"uploadImgMaxWidthPercentTip": "Limita la larghezza di visualizzazione massima predefinita delle immagini appena caricate come percentuale della larghezza dell’editor; le immagini più piccole mantengono le dimensioni originali e 0 significa nessun limite",
 	"backlinkFontSize": "Dimensione del testo dei backlink",
 	"backlinkFontSizeTip": "Si applica al contenuto espanso dei backlink e delle menzioni. Imposta 0 per usare la dimensione predefinita. Gli altri valori sono limitati a 9–72 px",
 	"calendarEndDateField": "Campo data di fine",

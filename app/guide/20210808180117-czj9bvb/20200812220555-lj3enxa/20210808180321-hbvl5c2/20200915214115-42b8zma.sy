@@ -2417,6 +2417,70 @@
 			]
 		},
 		{
+			"ID": "20261212182008-7hzaqol",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261212182008-7hzaqol",
+				"updated": "20261212182008"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "编辑器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "图片"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "新上传图片默认最大宽度"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中可以设置新上传图片的默认最大显示宽度，取值为编辑器宽度的百分比，默认 50%，设置为 0 表示不限制。"
+				}
+			]
+		},
+		{
+			"ID": "20261212182008-k9tk5us",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261212182008-k9tk5us",
+				"updated": "20261212182008"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "该设置只影响之后新上传的图片，不会批量修改已有文档中的图片。小于该宽度的图片保持原始尺寸，超出的图片等比缩小。手动调整图片宽度或高度会解除该默认上限，在图片菜单的宽度中选择「默认」后恢复。"
+				}
+			]
+		},
+		{
 			"ID": "20260930093600-1i30uia",
 			"Type": "NodeParagraph",
 			"Properties": {

@@ -54739,6 +54739,16 @@
             }
           ]
         },
+        "uploadImgMaxWidthPercent": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "virtualBlockRef": {
           "anyOf": [
             {
@@ -59322,6 +59332,16 @@
             }
           ]
         },
+        "uploadImgMaxWidthPercent": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "virtualBlockRef": {
           "type": "boolean"
         },
@@ -59410,6 +59430,7 @@
         "rtl",
         "spellcheck",
         "spellcheckLanguages",
+        "uploadImgMaxWidthPercent",
         "virtualBlockRef",
         "virtualBlockRefExclude",
         "virtualBlockRefInclude"
@@ -60269,6 +60290,16 @@
               "items": {
                 "type": "string"
               }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "uploadImgMaxWidthPercent": {
+          "anyOf": [
+            {
+              "type": "integer"
             },
             {
               "type": "null"

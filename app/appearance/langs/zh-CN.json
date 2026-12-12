@@ -1,4 +1,6 @@
 {
+	"uploadImgMaxWidthPercent": "新上传图片默认最大宽度",
+	"uploadImgMaxWidthPercentTip": "按编辑器宽度百分比限制新上传图片的默认最大显示宽度，小于该宽度的图片保持原尺寸，0 表示不限制",
 	"backlinkFontSize": "反链正文字号",
 	"backlinkFontSizeTip": "适用于展开后的反链和提及正文。设为 0 时沿用默认字号，其余数值限制在 9–72 像素",
 	"calendarEndDateField": "结束日期字段",

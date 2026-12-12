@@ -1,4 +1,6 @@
 {
+	"uploadImgMaxWidthPercent": "Standaard maximale breedte van nieuw geüploade afbeeldingen",
+	"uploadImgMaxWidthPercentTip": "Beperk de standaard maximale weergavebreedte van nieuw geüploade afbeeldingen tot een percentage van de editorbreedte; kleinere afbeeldingen behouden hun oorspronkelijke grootte en 0 betekent geen limiet",
 	"backlinkFontSize": "Lettergrootte van terugverwijzingsinhoud",
 	"backlinkFontSizeTip": "Geldt voor uitgeklapte inhoud van terugverwijzingen en vermeldingen. Stel in op 0 voor de standaardgrootte. Andere waarden worden begrensd op 9 tot 72 pixels",
 	"calendarEndDateField": "Einddatumveld",

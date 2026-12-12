@@ -357,6 +357,9 @@ type SettingEditor struct {
 	// 文档顶部与独立条目面板的字段布局：0 单栏，1 双栏按行（默认），2 双栏按列；空间不足时使用单栏。
 	// 省略保留当前值，null 或越界整数恢复默认，按列时按可见字段数量均分，奇数时左栏多一个。
 	DatabaseAttrLayout *int `json:"databaseAttrLayout" api:"optional,nullable"`
+	// UploadImgMaxWidthPercent 是新上传图片的默认最大显示宽度，按编辑器宽度的百分比计，默认 50；0 表示不限制，
+	// 省略保留当前值，null 或越界整数恢复默认。
+	UploadImgMaxWidthPercent *int `json:"uploadImgMaxWidthPercent" api:"optional,nullable"`
 
 	// 手动添加思维导图节点的形状支持 theme、underline、rectangle 和 capsule。
 	// theme（默认）沿用导图主题，未知字符串或 null 恢复默认，省略保留当前值。

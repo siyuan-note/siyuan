@@ -1033,7 +1033,8 @@ const imageAndBadgeCase = async (imageSource: string, badgeSource: string, autho
     const cancellations: Array<[string, string, string]> = [];
     const constants = {ZWSP: "\u200b", SIYUAN_ASSETS_IMAGE: [".png"], DATA_FLASHCARD_SOURCE: "data-flashcard-source"};
     const dependencies: Record<string, unknown> = {
-        "../asset/renderAssets": {genAssetHTML: (_extension: string, path: string) => '<img data-src="' + path + '">'},
+        "../asset/renderAssets": {genAssetHTML: (...args: Parameters<typeof import("../asset/renderAssets").genAssetHTML>) =>
+            `<img data-src="${args[1]}" data-limit="${args[5]}">`},
         "../block/util": {genEmptyElement: () => paragraph("image-block", "")},
         "../constants": {Constants: constants},
         "../dialog": {Dialog: class {
@@ -1224,7 +1225,7 @@ const imageAndBadgeCase = async (imageSource: string, badgeSource: string, autho
         transactionSelections, unrelatedSelectionPreserved,
         remainingBadges: editor.querySelectorAll("[data-flashcard-badge]").length,
         original: editor.firstElementChild.textContent, stale: cancel.textContent,
-        image: imageBlock.querySelector("img").dataset.src,
+        image: imageBlock.querySelector("img").dataset.src, limit: imageBlock.querySelector("img").dataset.limit,
         blankImage: editor.querySelector<HTMLElement>('[data-node-id="blank"] img').dataset.src,
         pastedImage: editor.querySelector<HTMLElement>('[data-node-id="pasted"] img').dataset.src,
         pastePrevented: paste.defaultPrevented,
@@ -1234,13 +1235,13 @@ const imageAndBadgeCase = async (imageSource: string, badgeSource: string, autho
 };
 
 test("image slash upload preserves surrounding text and its document, and the source badge addresses that block", async () => {
-    const result = await runInAuthoringBrowser("window.siyuan={config:{},languages:{flashcardImageUploadHint:'image-only'," +
+    const result = await runInAuthoringBrowser("window.siyuan={config:{editor:{uploadImgMaxWidthPercent:37}},languages:{flashcardImageUploadHint:'image-only'," +
         "uploadInsertTargetUnavailable:'stale-target',riffCard:'Cards',loading:'Loading...'}};(" + imageAndBadgeCase.toString() + ")(" +
         JSON.stringify(authoringSource("flashcardV2ImageUpload.ts")) + "," +
         JSON.stringify(authoringSource("flashcardV2Badge.ts")) + "," +
         JSON.stringify(authoringSource("flashcardV2Authoring.ts")) + "," + badgeMenuArgument + ");");
     assert.deepEqual(result, {
-        uploads: 5, uploadSources: ["drop", "drop", "file-picker", "paste", "drop"], messages: ["image-only", "stale-target"],
+        uploads: 5, limit: "37", uploadSources: ["drop", "drop", "file-picker", "paste", "drop"], messages: ["image-only", "stale-target"],
         opened: ["assets/diagram.png", "assets/diagram.png", "assets/diagram.png"],
         undos: [["delete:image-block", "update:original"], ["update:blank"], ["update:pasted"]], menus: [[["image-block"], true], [["image-block"], true]],
         immediate: "Loading...", dismissed: true, afterStaleResult: "Loading...", loaded: "Preview",

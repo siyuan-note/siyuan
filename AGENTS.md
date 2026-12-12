@@ -4,11 +4,11 @@ Read the relevant [code and product conventions](#code-and-product-conventions) 
 
 ## Worktrees and Git
 
-- Verify the repository, branch, worktree, commit and local changes. Fetch relevant refs for latest-branch work and honor pinned revisions. Choose a checkout that avoids conflicts, coordinate shared writes and preserve staged, unstaged and untracked work. Respect reserved resources and leave the checkout intact for read-only tasks.
+- Verify the repository, branch, worktree, commit and local changes. Fetch relevant branch tips or honor pinned revisions. Choose a conflict-free checkout, respect reservations and coordinate writes. Preserve staged, unstaged and untracked work. Keep read-only tasks non-mutating.
 - Base development and ordinary PRs on `dev`. Verify the task branch as the PR head. Fork contributors branch from upstream `dev` and push to their fork. Reserve `master` for [authorized releases](docs/RELEASE-VERIFICATION.zh-CN.md).
 - For maintainers, authorized implementation includes review, validation, signed commit, local `dev` integration, push, remote verification and cleanup within the user's scope. PR or head-push permission covers only that action. Merge commits need separate authorization.
 - Check the branch before committing and the signature and destination before pushing. Preserve identity, signing and published history. Commit only task changes. Use an English gitmoji subject and append the full URL of any related issue or PR.
-- Serialize shared branch updates. Re-fetch and reconcile before integration, prefer fast-forward and verify local `dev` and the pushed remote separately. Reconcile and rerun affected checks if the destination advances.
+- Serialize shared updates. Re-fetch before integration, reconcile advances and prefer fast-forward. Verify local `dev` and the pushed remote separately.
 - Stop only task-owned processes. Remove unused task resources once their work is integrated or preserved. Delete remote branches only if their tips still match the verified commits.
 
 ## Implementation and compatibility
@@ -19,15 +19,15 @@ Read the relevant [code and product conventions](#code-and-product-conventions) 
 
 ## Verification
 
-- Test the actual diff, including in isolation. Select tests by impact. Broaden coverage for shared or uncertain dependencies and use integration or end-to-end tests across components. Maintain tests, fixtures and mocks with the code.
-- Reuse successful checks for the same inputs and scope. Rerun affected checks if integration or subsequent edits change the inputs.
+- Test the actual diff, including in isolated checkouts. Choose tests by impact and broaden coverage for shared or uncertain dependencies. Use integration or end-to-end tests across components. Keep tests, fixtures and mocks current.
+- Reuse passing checks for unchanged inputs and scope. Rerun affected checks after edits, integration or destination advances.
 - Run `gofmt` after Go edits. For documentation-only changes check accuracy, links, relevant language counterparts and the diff.
 
 ### Frontend verification
 
-- After frontend code changes run `pnpm run lint` in `app/` and review its auto-fixes. Isolate lint if unrelated edits are at risk. Use non-mutating checks for read-only work.
-- Use `pnpm run test:focused <files>` for direct coverage. For affected tests, inspect counts and dependency chains with `pnpm run test:changed --explain` before `pnpm run test:affected`. Both default to `HEAD`. Pass the same `--base <revision>` to both for committed changes.
-- Ensure type-only dependencies pass `pnpm run typecheck`. Lint includes it and `test:affected` runs it for detected type dependencies. Consider source-reading and dynamic dependencies when judging coverage. For widespread or shared setup changes use `pnpm test`, which always runs the full suite.
+- After frontend code changes run `pnpm run lint` in `app/` and review its auto-fixes. Isolate lint if unrelated edits are at risk.
+- Use `pnpm run test:focused <files>` for direct coverage. Before `pnpm run test:affected`, review counts and dependency chains with `pnpm run test:changed --explain`. Both default to `HEAD`. Use the same `--base <revision>` for committed changes.
+- Cover source-reading and dynamic dependencies. Verify type-only dependencies with `pnpm run typecheck`, included in lint and triggered by `test:affected` when detected. For widespread or shared setup changes use `pnpm test`, which always runs the full suite.
 - Open `/stage/build/desktop/` in plain browsers. An Electron User-Agent at `/` selects the Electron-only build.
 
 ## Code and product conventions
@@ -115,10 +115,11 @@ Use the user's language in chat. Make published messages stand alone with verifi
 ### GitHub
 
 - Security reviews and vulnerability reports must follow the scope, exclusions, exceptions, and disclosure process in the [security policy](.github/SECURITY.md).
-- Use the `gh` CLI, including `gh api`, for GitHub operations. Exclude GitHub connector tools from these operations. Use the target repository's templates for other projects and verify issue and PR destinations independently. Fork contributors use the [issue forms](.github/ISSUE_TEMPLATE), with Feature Request for documentation or workflow suggestions.
+- Use `gh` or `gh api` for GitHub operations. Exclude GitHub connectors. Verify issue and PR destinations independently. Follow other repositories' own templates. Fork contributors use the [issue forms](.github/ISSUE_TEMPLATE), choosing Feature Request for documentation or workflow suggestions.
 - File issues for SiYuan-maintained dependencies in `siyuan-note/siyuan`. Implement and test changes in the dependency repository and link commits or PRs back. Obtain authorization before moving an issue.
-- Use English issue and PR titles. Give PRs plain titles describing the final change. Describe bug symptoms objectively. Prefer `Improve ...` for improvements and `Support ...` for new capabilities. Start maintainers' SiYuan issue bodies with a Chinese title followed by task-specific Chinese prose covering the problem, evidence, compatibility decisions and acceptance criteria. When renaming an issue, prepend the previous title and a blank line to the body.
-- Reply in Chinese to Chinese discussions. Use the discussion language and Chinese for other discussions. Include relevant conclusions and evidence.
+- Use plain English for issue and PR titles. State bug symptoms objectively and describe the final change in PR titles. Prefer `Improve ...` for improvements and `Support ...` for new capabilities.
+- For maintainer issues in SiYuan, start the body with a Chinese title and explain the problem, evidence, compatibility decisions and acceptance criteria in Chinese. When renaming an issue, prepend its old title and a blank line to the body.
+- Reply in Chinese, adding the discussion language if different. Include relevant conclusions and evidence.
 - Include labels when authorized and supported. Submission completes label-only requests. For title, body, state or base changes, read back the item and verify its identity and requested values. Verify text and whitespace after normalizing line endings. Check remote state before retrying a failed write.
 - For non-ASCII writes on Windows or when encoding is uncertain, use a unique temporary UTF-8 JSON file with `gh api --method <method> "<endpoint>" --input "<path>"`. Remove it after read-back verification. Capture UTF-8 output directly with Node or Python, or handle the PowerShell 5.1 BOM. Use `--jq` for reads of one text field and trim only the final newline.
 

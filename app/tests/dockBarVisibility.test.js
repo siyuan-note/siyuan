@@ -223,6 +223,8 @@ const browserCases = async (sources, css, template, animationOnly, settle) => {
         return "Floating dock bar cases passed";
     }
     const {windowMouseMove} = load("mousemove", dependencies);
+    let touch = false;
+    load("dockPointerLeave", dependencies).bindDockPointerLeave(window, true, () => touch);
     const move = event => windowMouseMove(event);
     document.addEventListener("mousemove", move);
     for (const position of ["Left", "Right"]) {
@@ -380,6 +382,27 @@ const browserCases = async (sources, css, template, animationOnly, settle) => {
         await settle();
         await settle();
         check.ok(hidden(element), "position refreshes do not cancel a pending hover close");
+        // 快速穿过分屏边界时，后续不再有窗口内的鼠标移动来取消展开。
+        const edgeEvent = {bubbles: true, clientX: position === "Left" ? 1 : window.innerWidth - 1, clientY: 200};
+        center.element.dispatchEvent(new MouseEvent("mousemove", edgeEvent));
+        center.element.dispatchEvent(new MouseEvent("mouseout", edgeEvent));
+        await settle();
+        check.ok(hidden(element) && dock.layout.element.style.opacity === "0", "window exit cancels the pending reveal");
+        center.element.dispatchEvent(new MouseEvent("mousemove", edgeEvent));
+        await settle();
+        element.dispatchEvent(new MouseEvent("mousemove", edgeEvent));
+        element.dispatchEvent(new MouseEvent("mouseout", {...edgeEvent, relatedTarget: dock.layout.element}));
+        element.dispatchEvent(new MouseEvent("mouseout", {...edgeEvent, buttons: 1}));
+        element.dispatchEvent(new MouseEvent("mouseout", {...edgeEvent, clientX: -1, clientY: -1}));
+        touch = true;
+        element.dispatchEvent(new MouseEvent("mouseout", edgeEvent));
+        window.dispatchEvent(new Event("blur"));
+        touch = false;
+        await settle();
+        check.equal(dock.layout.element.style.opacity, "1", "internal moves, dragging and touch transitions preserve the panel");
+        element.dispatchEvent(new MouseEvent("mouseout", edgeEvent));
+        await settle();
+        check.ok(hidden(element) && dock.layout.element.style.opacity === "0", "exiting over the bar hides both bar and panel");
         dock.showDock();
         // 从首帧开始检查，避免离屏窗口跳帧时错过整个滑入过程。
         const during = [];
@@ -473,6 +496,13 @@ const browserCases = async (sources, css, template, animationOnly, settle) => {
     open("Left");
     open("Right");
     open("Bottom");
+    await settle();
+    window.dispatchEvent(new Event("blur"));
+    await settle();
+    for (const dock of Object.values(docks)) {
+        check.equal(dock.layout.element.style.opacity, "0", "window blur hides manually opened floating panels");
+        dock.showDock();
+    }
     await settle();
     check.ok(!hidden(leftBar) && !hidden(rightBar));
     checkRightDockSpace("a temporary right bar overlays the editor instead of reserving space");
@@ -586,6 +616,7 @@ if (process.versions.electron && process.type === "browser") {
             const sources = Object.fromEntries([
                 ["barVisibility", "layout/dock/barVisibility"], ["panelVisibility", "layout/dock/panelVisibility"],
                 ["index", "layout/dock/index"], ["mousemove", "boot/globalEvent/mousemove"],
+                ["dockPointerLeave", "boot/globalEvent/dockPointerLeave"],
                 ["statusHover", "layout/statusHover"],
             ].map(([name, file]) => [name, transpileModule(readFileSync(path.join(__dirname, `../src/${file}.ts`), "utf8"), {
                 compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},

@@ -19,8 +19,9 @@ import {initHarmonyTextSelectionMenu} from "../../util/harmonyTextSelectionMenu"
 import {clearDragTipGhost, hideDragTip} from "../../protyle/util/dragTip";
 import {formatPainter} from "../../protyle/toolbar/FormatPainter";
 import {SELECTION_TOOLBAR_SUB_ELEMENT_SOURCE} from "../../protyle/toolbar/subElementLifecycle";
-import {initHoverInput} from "../../util/hoverInput";
+import {initHoverInput, isTouchHoverInput} from "../../util/hoverInput";
 import {bindGutterPointerLeave} from "./gutterPointerLeave";
+import {bindDockPointerLeave} from "./dockPointerLeave";
 import {isInIOS} from "../../protyle/util/compatibility";
 import {scrollDraggedAVColumn} from "./avColumnDragScroll";
 
@@ -45,18 +46,16 @@ export const initWindowEvent = (app: App) => {
     window.addEventListener("keydown", touchEncryptedNotebooks);
     document.addEventListener("touchstart", touchEncryptedNotebooks, {passive: true});
 
+    const ios = !!isInIOS();
+    const leaveDocks = bindDockPointerLeave(window, ios, isTouchHoverInput);
     bindGutterPointerLeave(document.body, () => {
-        if (window.siyuan.layout.leftDock) {
-            window.siyuan.layout.leftDock.hideDockByHover();
-            window.siyuan.layout.rightDock.hideDockByHover();
-            window.siyuan.layout.bottomDock.hideDockByHover();
-        }
+        leaveDocks();
         document.querySelectorAll(".protyle-gutters").forEach(item => {
             item.classList.add("fn__none");
             item.innerHTML = "";
         });
         hideTooltip();
-    }, !!isInIOS());
+    }, ios);
 
     window.addEventListener("mousemove", (event: MouseEvent & { target: HTMLElement }) => {
         windowMouseMove(event);

@@ -6180,6 +6180,29 @@
 			]
 		},
 		{
+			"ID": "20261213152000-f4sv7bf",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261213152000-f4sv7bf",
+				"updated": "20261213152000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "下図のノード a1 からドキュメント、ブロック、データベースの項目を開くには、フローチャートの末尾に新しい行を追加し、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "click a1 \"siyuan://blocks/20261018213321-ho943st\""
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​ と入力します。引用符内のアドレスを思源からコピーしたリンク全体に置き換えてください。クラス図、状態遷移図、ガントチャート、シーケンス図でも、それぞれの Mermaid のリンク構文で思源のリンクを使用できます。"
+				}
+			]
+		},
+		{
 			"ID": "20240530101000-0nu0sip",
 			"Type": "NodeCodeBlock",
 			"IsFencedCodeBlock": true,

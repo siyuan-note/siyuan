@@ -1,5 +1,6 @@
 import {isOnlyMeta, writeText} from "../util/compatibility";
 import {focusByRange} from "../util/selectionOffsets";
+import {handleMermaidLink} from "./mermaidLink";
 import {openLink} from "../../editor/openLink";
 import {showMessage} from "../../dialog/message";
 import {previewDocImage} from "./image";
@@ -136,6 +137,7 @@ export class Preview {
                 event.preventDefault();
             }
         });
+        previewElement.addEventListener("click", event => handleMermaidLink(protyle.app, event));
         this.element.addEventListener("click", (event) => {
             let target = event.target as HTMLElement;
             while (target && !target.isEqualNode(this.element)) {

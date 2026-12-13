@@ -61,6 +61,7 @@ import {getTableCellPlainText, mergeTableCellContents} from "../util/tableCellRi
 import {resolveDocumentBlockElement} from "../util/outlineBlock";
 import {isMobile} from "../../util/functions";
 import {previewDocImage} from "../preview/image";
+import {handleMermaidLink} from "../preview/mermaidLink";
 import {getDiagramBlock, previewDiagram} from "../preview/diagram";
 import {
     contentMenu,
@@ -4953,6 +4954,9 @@ export class WYSIWYG {
             // https://github.com/siyuan-note/siyuan/issues/12691
             const diagramElement = getDiagramBlock(hasClosestBlock(target) as HTMLElement);
             if (diagramElement) {
+                if (handleMermaidLink(protyle.app, event)) {
+                    return;
+                }
                 previewDiagram(diagramElement);
                 event.stopPropagation();
                 event.preventDefault();
@@ -5034,6 +5038,9 @@ export class WYSIWYG {
             const templateInteractiveElement = getAVTemplateInteractiveElement(event.target);
             if (templateInteractiveElement && !isAVTemplateLink(templateInteractiveElement)) {
                 event.stopPropagation();
+                return;
+            }
+            if (handleMermaidLink(protyle.app, event)) {
                 return;
             }
             const ctrlIsPressed = isOnlyMeta(event);

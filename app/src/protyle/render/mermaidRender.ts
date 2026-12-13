@@ -1,3 +1,4 @@
+import {prepareMermaidLinks} from "./mermaidLinks";
 import {addScript} from "../util/addScript";
 import {isFoldedRenderContent} from "./foldedContent";
 import {Constants} from "../../constants";
@@ -160,13 +161,16 @@ const initMermaid = (mermaidElements: Element[]) => {
                 Lute.UnEscapeHTMLStr(item.getAttribute("data-content")),
                 getMermaidLayout(item.getAttribute(MERMAID_LAYOUT_ATTR))
             );
-            const mermaidData = await window.mermaid.render(id, content, container);
+            const links = content.includes("siyuan://blocks/") && item.closest(".protyle-wysiwyg, .protyle-preview") ?
+                prepareMermaidLinks(content, id) : undefined;
+            const mermaidData = await window.mermaid.render(id, links?.source ?? content, container);
             if (renderElement.lastElementChild !== diagramElement) {
                 return;
             }
             let svg = mermaidData.svg.replace(/(href|src|xlink:href)\s*=\s*["']\\\\/gi, (match, p1) => `${p1}="about:blank"`);
             svg = window.DOMPurify.sanitize(svg, MERMAID_SANITIZE_OPTIONS);
             diagramElement.innerHTML = svg;
+            links?.bind(diagramElement);
             if (wysiswgElement && !item.closest(".protyle-wysiwyg__embed, .mindmap-view__preview-block") &&
                 !item.querySelector(":scope > .protyle-action__drag")) {
                 const handle = item.ownerDocument.createElement("span");

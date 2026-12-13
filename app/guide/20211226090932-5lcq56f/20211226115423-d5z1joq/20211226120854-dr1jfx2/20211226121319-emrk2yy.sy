@@ -5845,6 +5845,29 @@
 			]
 		},
 		{
+			"ID": "20261213152000-kynod4q",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261213152000-kynod4q",
+				"updated": "20261213152000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "若要讓下圖中的節點 a1 開啟文件、區塊或資料庫項目，請在流程圖原始碼末尾另起一行加入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "click a1 \"siyuan://blocks/20261018213321-x7k2w2a\""
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​，將引號內的網址換成從思源複製的完整連結。類別圖、狀態圖、甘特圖和循序圖也可依各自的 Mermaid 連結語法使用思源連結。"
+				}
+			]
+		},
+		{
 			"ID": "20211226122008-0thor8h",
 			"Type": "NodeCodeBlock",
 			"IsFencedCodeBlock": true,

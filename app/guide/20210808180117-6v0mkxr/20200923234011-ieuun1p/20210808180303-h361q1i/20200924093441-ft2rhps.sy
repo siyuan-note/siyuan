@@ -6032,6 +6032,29 @@
 			]
 		},
 		{
+			"ID": "20261213152000-thocyai",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261213152000-thocyai",
+				"updated": "20261213152000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To open a document, block or database item from node a1 below, add "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "click a1 \"siyuan://blocks/20261018213321-j5qp01p\""
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​ on a new line at the end of the flowchart. Replace the address in quotes with the full link copied from SiYuan. Class, state, Gantt and sequence diagrams also accept SiYuan links using their respective Mermaid link syntax."
+				}
+			]
+		},
+		{
 			"ID": "20210104091509-viqif92",
 			"Type": "NodeCodeBlock",
 			"IsFencedCodeBlock": true,

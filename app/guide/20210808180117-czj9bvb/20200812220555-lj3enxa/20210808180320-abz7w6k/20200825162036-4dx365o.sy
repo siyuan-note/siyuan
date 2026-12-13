@@ -5839,6 +5839,29 @@
 			]
 		},
 		{
+			"ID": "20261213152000-0sjcbk7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261213152000-0sjcbk7",
+				"updated": "20261213152000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "要让下图中的节点 a1 打开文档、块或数据库条目，在流程图源码末尾另起一行添加 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "click a1 \"siyuan://blocks/20261018213321-q522rrs\""
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​，将引号内的地址替换为从思源复制的完整链接。类图、状态图、甘特图和时序图也可按各自的 Mermaid 链接语法使用思源链接。"
+				}
+			]
+		},
+		{
 			"ID": "20210104091228-ez3uzqu",
 			"Type": "NodeCodeBlock",
 			"IsFencedCodeBlock": true,

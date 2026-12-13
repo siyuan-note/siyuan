@@ -629,6 +629,10 @@
     text-align: center;
   }
 
+  [data-subtype="mermaid"] [data-mermaid-link] {
+    cursor: pointer;
+  }
+
   [data-subtype="mermaid"] {
     width: 100%;
     max-width: 100%;

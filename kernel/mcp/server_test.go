@@ -593,7 +593,8 @@ func TestNonTextToolContentIsPreserved(t *testing.T) {
 		InputSchema: tools.ToolSchema{Type: "object"},
 		Handler: func(map[string]any) (tools.CallToolResult, error) {
 			return tools.CallToolResult{
-				Content: []tools.ContentItem{imageContent},
+				Content:          []tools.ContentItem{imageContent},
+				ModelAttachments: []tools.ModelAttachment{{Type: "image", MIMEType: "image/jpeg", Data: []byte("preview")}},
 			}, nil
 		},
 	})
@@ -611,8 +612,12 @@ func TestNonTextToolContentIsPreserved(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(result.Content) != 1 {
+	if len(result.Content) != 2 {
 		t.Fatalf("unexpected content: %#v", result.Content)
+	}
+	preview, ok := result.Content[1].(*mcpsdk.ImageContent)
+	if !ok || string(preview.Data) != "preview" || preview.MIMEType != "image/jpeg" {
+		t.Fatalf("unexpected preview: %#v", result.Content[1])
 	}
 	image, ok := result.Content[0].(*mcpsdk.ImageContent)
 	if !ok || string(image.Data) != "image-data" || image.MIMEType != "image/png" {

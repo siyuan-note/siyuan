@@ -1295,7 +1295,10 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 							confirmationArgs["currentSnippet"] = preview
 						}
 					}
-					if toolInputErr == nil {
+					// 预演仍需正常授权，但不创建写入前快照。仅信任明确支持预演的内置操作。
+					dryRun := args["dryRun"] == true && registration != nil && !registration.isBrowser() &&
+						registration.Tool != nil && registration.Tool.Source == "native" && mcptools.SupportsDryRun(registration.Tool.Name, action)
+					if toolInputErr == nil && !dryRun {
 						toolInputErr = preflightCapabilitySnapshot(registration, action)
 					}
 					approvedEffects := capabilityEffects(registration, action)
@@ -1429,7 +1432,7 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 						toolInputErr = validateCapabilityEffects(registration, action, approvedEffects)
 					}
 
-					if toolInputErr == nil && !snapshotCreated && needsCapabilitySnapshot(registration, action) {
+					if toolInputErr == nil && !dryRun && !snapshotCreated && needsCapabilitySnapshot(registration, action) {
 						id, err := kernelModel.IndexRepo("AI agent auto snapshot")
 						if err != nil {
 							logging.LogErrorf("agent auto snapshot failed: %s", err)

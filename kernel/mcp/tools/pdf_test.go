@@ -96,7 +96,7 @@ func TestPDFToolWorkflow(t *testing.T) {
 	}
 	args["action"], args["revision"], args["page"], args["object"] = "preview", list.Revision, 1, list.Images[0].Object
 	preview, err := pdfHandler(context.Background(), args)
-	if err != nil || preview.IsError || len(preview.ModelAttachments) != 1 || len(preview.ModelAttachments[0].Data) == 0 || preview.ModelAttachments[0].PDFImage.Revision != list.Revision {
+	if err != nil || preview.IsError || !preview.HasStructuredContent() || len(preview.ModelAttachments) != 1 || len(preview.ModelAttachments[0].Data) == 0 || preview.ModelAttachments[0].PDFImage.Revision != list.Revision {
 		t.Fatalf("preview: %+v %v", preview, err)
 	}
 	args["action"], args["id"], args["images"] = "extract", tree.ID, []any{map[string]any{"page": 1, "object": list.Images[0].Object}, map[string]any{"page": 3, "object": 999}}

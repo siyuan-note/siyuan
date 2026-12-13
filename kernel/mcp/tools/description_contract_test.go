@@ -23,9 +23,9 @@ func TestToolDescriptionsMatchOperationContracts(t *testing.T) {
 		{"decision", DecisionTool.Description, []string{"1-32 independent items for every provider", "1-400 questions for OpenAI", "1-32 questions for TypeSafe"}},
 		{"search", SearchTool.Description, []string{"fulltext(query, page=1, pageSize=32", "semantic(query, page=1, pageSize=32", "asset(query, page=1, pageSize=32"}},
 		{"search.pageSize", SearchTool.InputSchema.Properties["pageSize"].Description, []string{"default 32", "values below 1 also use 32"}},
-		{"image", ImageTool.Description, []string{"only attaches the selected image", "does not return a separate analysis"}},
-		{"asset", AssetTool.Description, []string{"omitting path or passing an empty path removes all unused assets", "only when the user explicitly requests it"}},
-		{"asset.path", AssetTool.InputSchema.Properties["path"].Description, []string{"omitted or empty path removes all unused assets"}},
+		{"image", ImageTool.Description, []string{"returns the selected image as MCP image content", "does not return a separate analysis"}},
+		{"asset", AssetTool.Description, []string{"omitting path removes all unused assets", "An empty path is rejected", "only when the user explicitly requests it"}},
+		{"asset.path", AssetTool.InputSchema.Properties["path"].Description, []string{"omitted path removes all unused assets", "An empty path is rejected"}},
 		{"repo", RepoTool.Description, []string{"file_get reads stored file content", "file_open returns a title and preview content", "file_rollback restores that file", "file_export writes a temporary export", "<title>.sy.zip", "notebook-scoped managed path"}},
 		{"repo.id", RepoTool.InputSchema.Properties["id"].Description, []string{"Snapshot ID from list for tag/checkout", "repository file ID from search or diff", "not interchangeable"}},
 	}

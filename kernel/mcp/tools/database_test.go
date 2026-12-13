@@ -41,7 +41,7 @@ func TestDatabaseToolsRejectIncompleteUnusedScan(t *testing.T) {
 	if err := os.WriteFile(avPath, []byte(`{"id":"`+id+`","spec":2,"name":"Protected"}`), 0644); err != nil {
 		t.Fatal(err)
 	}
-	for _, args := range []map[string]any{{"action": "unused"}, {"action": "clean"}, {"action": "clean", "id": id}} {
+	for _, args := range []map[string]any{{"action": "unused"}, {"action": "clean"}, {"action": "clean", "id": id}, {"action": "clean", "dryRun": true}, {"action": "clean", "id": id, "dryRun": true}} {
 		result, err := DatabaseTool.Handler(args)
 		if err != nil || !result.IsError || len(result.Content) == 0 || !strings.Contains(result.Content[0].Text, filepath.Base(docPath)) {
 			t.Fatalf("database scan failure was hidden: args=%v result=%+v err=%v", args, result, err)

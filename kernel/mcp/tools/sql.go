@@ -17,10 +17,11 @@ const sqlQueryDefaultLimit = 100
 
 var SQLTool = &Tool{
 	Name:        "sql",
-	Description: "Read-only SQL on SiYuan's database. Actions: schema() for table definitions, type codes, hierarchy, search examples and native SQL embed create/read/update guidance; query(stmt) for statistics, arbitrary projections and structural searches. Results include raw structured rows and verified block links. Results default to at most 100 rows; use explicit LIMIT and OFFSET for pagination. For the frontend SQL search interface or dynamic document embeds, use SELECT b.* FROM blocks b to return complete block rows; ordinary search filters do not apply to SQL. Create or update document embeds through block tools, not SQL writes. Use block.get or block.get_kramdown to read specific blocks before answering about their content, rather than substituting SQL projections. Never switch to SQL to bypass block-tool notebook scope, ambiguity or access errors; pass the owning notebook for encrypted queries.",
+	Description: "Read-only SQL on SiYuan's database. Actions: schema() for table definitions, type codes, hierarchy, search examples and native SQL embed create/read/update guidance; query(stmt, limit?) for statistics, arbitrary projections and structural searches. Results include raw structured rows and verified block links. Results default to at most 100 rows; use explicit LIMIT and OFFSET for pagination. For the frontend SQL search interface or dynamic document embeds, use SELECT b.* FROM blocks b to return complete block rows; ordinary search filters do not apply to SQL. Create or update document embeds through block tools, not SQL writes. Use block.get or block.get_kramdown to read specific blocks before answering about their content, rather than substituting SQL projections. Never switch to SQL to bypass block-tool notebook scope, ambiguity or access errors; pass the owning notebook for encrypted queries.",
 	InputSchema: ToolSchema{
 		Type: "object",
 		Properties: map[string]Property{
+			"limit":    {Type: "integer", Description: "Positive row cap for query, applied even with SQL LIMIT. Omit for the default 100 rows or the explicit SQL LIMIT on ordinary notebooks. Check truncated before requesting another page."},
 			"action":   {Type: "string", Description: "Operation", Enum: []string{"query", "schema"}},
 			"stmt":     {Type: "string", Description: "SQL SELECT statement. Results default to at most 100 rows; use LIMIT and OFFSET for pagination"},
 			"notebook": {Type: "string", Description: "Owning notebook ID required for encrypted queries; the notebook must be unlocked. Omit for the normal notebook database. Selects the database, not a SQL row filter"},
@@ -78,27 +79,26 @@ func sqlQuery(args map[string]any) (CallToolResult, error) {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "readonly SQL required: " + err.Error()}}, IsError: true}, nil
 	}
 
+	limit, err := positiveInt(args, "limit", sqlQueryDefaultLimit)
+	if err != nil {
+		return blockToolError(err.Error())
+	}
 	var rows []map[string]any
-	var possiblyTruncated bool
-	var err error
-	if boxID == "" {
-		rows, err = sql.Query(stmt, sqlQueryDefaultLimit)
-		possiblyTruncated = len(rows) == sqlQueryDefaultLimit
+	var info sql.QueryLimitInfo
+	if _, explicit := args["limit"]; !explicit && boxID == "" {
+		// 普通笔记本沿用 SQL 自带的外层 LIMIT。加密笔记本原本就有独立的默认行数上限。
+		rows, info, err = sql.QueryWithLimitInfo(stmt, limit)
 	} else {
-		rows, err = sql.QueryNoLimitInBox(stmt, boxID)
-		if len(rows) > sqlQueryDefaultLimit {
-			possiblyTruncated = true
-			rows = rows[:sqlQueryDefaultLimit]
-		}
+		rows, info, err = sql.QueryWithRowLimitInfoInBox(stmt, limit, boxID)
 	}
 	if err != nil {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "query failed: " + err.Error()}}, IsError: true}, nil
 	}
 
-	return sqlQueryResult(rows, possiblyTruncated, boxID), nil
+	return sqlQueryResult(rows, info, boxID), nil
 }
 
-func sqlQueryResult(rows []map[string]any, possiblyTruncated bool, boxID string) CallToolResult {
+func sqlQueryResult(rows []map[string]any, info sql.QueryLimitInfo, boxID string) CallToolResult {
 	if rows == nil {
 		rows = []map[string]any{}
 	}
@@ -138,7 +138,7 @@ func sqlQueryResult(rows []map[string]any, possiblyTruncated bool, boxID string)
 	}
 	text := "no results"
 	if len(rows) > 0 {
-		text = formatSQLRows(rows, possiblyTruncated)
+		text = formatSQLRows(rows, info.Truncated)
 	}
 	if len(links) > 0 {
 		text += "\nBlocks:\n"
@@ -149,7 +149,7 @@ func sqlQueryResult(rows []map[string]any, possiblyTruncated bool, boxID string)
 	return CallToolResult{
 		Content: []ContentItem{{Type: "text", Text: text}},
 		StructuredContent: map[string]any{"rows": rows, "columns": columnNames,
-			"rowCount": len(rows), "possiblyTruncated": possiblyTruncated, "defaultLimit": sqlQueryDefaultLimit,
+			"rowCount": len(rows), "possiblyTruncated": info.Truncated, "truncated": info.Truncated, "limit": info.Limit, "defaultLimit": sqlQueryDefaultLimit,
 			"blocks": links},
 		StructuredContentSet: true,
 	}
@@ -161,7 +161,7 @@ func formatSQLRows(rows []map[string]any, possiblyTruncated bool) string {
 
 	var sb strings.Builder
 	if possiblyTruncated {
-		fmt.Fprintf(&sb, "Query results (%d rows; the %d-row limit may have truncated the result. Use an explicit LIMIT with OFFSET to paginate):\n\n", len(rows), sqlQueryDefaultLimit)
+		fmt.Fprintf(&sb, "Query results (%d rows; the %d-row limit may have truncated the result. Use an explicit LIMIT with OFFSET to paginate):\n\n", len(rows), len(rows))
 	} else {
 		fmt.Fprintf(&sb, "Query results (%d rows):\n\n", len(rows))
 	}

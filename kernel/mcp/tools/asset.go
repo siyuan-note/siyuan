@@ -20,7 +20,7 @@ const maxHTMLAssetContentSize = 2 * 1024 * 1024
 
 var AssetTool = &Tool{
 	Name:           "asset",
-	Description:    "Document attachment management; use asset rather than file to write workspace assets. Actions: upload(id, files=comma-separated absolute paths), create_html(id, html, name?, parentID?, previousID?, nextID?), unused(), clean(path?), stat(path). create_html writes an HTML asset and inserts a sandboxed IFrame block in one operation. clean with a nonempty path removes that unused asset; omitting path or passing an empty path removes all unused assets. Use unused to inspect candidates and perform all-unused cleanup only when the user explicitly requests it.",
+	Description:    "Document attachment management; use asset rather than file to write workspace assets. Actions: upload(id, files=absolute paths as an array or comma-separated string), create_html(id, html, name?, parentID?, previousID?, nextID?), unused(), clean(path?, dryRun?), stat(path). create_html writes an HTML asset and inserts a sandboxed IFrame block in one operation. clean with a nonempty path removes that unused asset; omitting path removes all unused assets. An empty path is rejected. Use unused to inspect candidates and perform all-unused cleanup only when the user explicitly requests it.",
 	EffectScope:    EffectScopeLocal,
 	ResolveEffects: deferredAssetEffects(map[string]ToolEffects{"clean": {LocalWrite: true}}),
 	ActionEffects: map[string]ToolEffects{
@@ -33,16 +33,17 @@ var AssetTool = &Tool{
 	InputSchema: ToolSchema{
 		Type: "object",
 		Properties: map[string]Property{
+			"dryRun":     {Type: "boolean", Description: "Preview clean without writing. Normal permissions still apply."},
 			"action":     {Type: "string", Description: "Operation", Enum: []string{"upload", "create_html", "unused", "clean", "stat"}},
 			"notebook":   {Type: "string", Description: "Notebook ID that owns the target document; required for encrypted notebooks"},
 			"id":         {Type: "string", Description: "Document block ID (for upload, create_html)"},
-			"files":      {Type: "string", Description: "Comma-separated absolute file paths (for upload)"},
+			"files":      stringListProperty("Absolute file paths for upload. Use an array for names containing commas."),
 			"name":       {Type: "string", Description: "HTML asset filename ending in .html or .htm (for create_html, default component.html)"},
 			"html":       {Type: "string", Description: "HTML document content (for create_html, maximum 2 MiB)"},
 			"parentID":   {Type: "string", Description: "Parent block ID (for create_html, defaults to the document ID)"},
 			"previousID": {Type: "string", Description: "Previous sibling block ID (for create_html)"},
 			"nextID":     {Type: "string", Description: "Next sibling block ID (for create_html)"},
-			"path":       {Type: "string", Description: "Asset path relative to data directory (for stat, or a single unused asset for clean). Use as returned by unused, e.g. assets/image/xxx.png. For clean, an omitted or empty path removes all unused assets; use only for explicitly requested all-unused cleanup"},
+			"path":       {Type: "string", Description: "Asset path relative to data directory (for stat, or a single unused asset for clean). Use as returned by unused, e.g. assets/image/xxx.png. For clean, an omitted path removes all unused assets. An empty path is rejected; use only for explicitly requested all-unused cleanup"},
 		},
 		Required: []string{"action"},
 	},
@@ -55,6 +56,9 @@ func init() {
 
 func assetHandler(args map[string]any) (CallToolResult, error) {
 	action, _ := args["action"].(string)
+	if args["dryRun"] == true && !SupportsDryRun("asset", action) {
+		return blockToolError("dryRun is supported only for clean")
+	}
 	switch action {
 	case "upload":
 		return assetUpload(args)
@@ -193,7 +197,9 @@ func newAssetUploadToolResult(succeeded []model.AssetUploadSuccess, failed []mod
 			fmt.Fprintf(&sb, "- %s: %s\n", result.Name, result.Error)
 		}
 	}
-	return CallToolResult{Content: []ContentItem{{Type: "text", Text: sb.String()}}, IsError: 0 < len(failed)}
+	result := textResult(sb.String(), map[string]any{"succeeded": succeeded, "failed": failed})
+	result.IsError = len(failed) > 0
+	return result
 }
 
 func assetUpload(args map[string]any) (CallToolResult, error) {
@@ -201,11 +207,11 @@ func assetUpload(args map[string]any) (CallToolResult, error) {
 	if id == "" {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "id is required"}}, IsError: true}, nil
 	}
-	filesStr, _ := args["files"].(string)
-	if filesStr == "" {
+	fileList := parseStringSlice(args["files"])
+	if len(fileList) == 0 {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "files is required"}}, IsError: true}, nil
 	}
-	fileList := strings.Split(filesStr, ",")
+
 	fileList, err := validateAssetUploadPaths(fileList)
 	if err != nil {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "invalid asset path: " + err.Error()}}, IsError: true}, nil
@@ -241,14 +247,14 @@ func assetUnused(_ map[string]any) (CallToolResult, error) {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: err.Error()}}, IsError: true}, nil
 	}
 	if len(items) == 0 {
-		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "no unused assets found"}}}, nil
+		return textResult("no unused assets found", map[string]any{"count": len(items), "items": items}), nil
 	}
 	var sb strings.Builder
 	fmt.Fprintf(&sb, "Unused assets (%d):\n\n", len(items))
 	for _, item := range items {
 		fmt.Fprintf(&sb, "- %s (%s)\n", item.Item, item.Name)
 	}
-	return CallToolResult{Content: []ContentItem{{Type: "text", Text: sb.String()}}}, nil
+	return textResult(sb.String(), map[string]any{"count": len(items), "items": items}), nil
 }
 
 func assetClean(args map[string]any) (CallToolResult, error) {
@@ -258,25 +264,43 @@ func assetClean(args map[string]any) (CallToolResult, error) {
 		if singlePath == "" {
 			return CallToolResult{Content: []ContentItem{{Type: "text", Text: "path must not be empty"}}, IsError: true}, nil
 		}
+		if args["dryRun"] == true {
+			path, _, err := model.ResolveUnusedDataAssetPath(singlePath)
+			if err != nil {
+				return blockToolError(err.Error())
+			}
+			return previewResult("clean", map[string]any{"count": 1, "paths": []string{path}})
+		}
 		ret, err := model.RemoveUnusedAsset(singlePath)
 		if err != nil {
 			return CallToolResult{Content: []ContentItem{{Type: "text", Text: "clean failed: " + err.Error()}}, IsError: true}, nil
 		}
-		return CallToolResult{Content: []ContentItem{{Type: "text", Text: fmt.Sprintf("removed: %v", ret)}}}, nil
+		return textResult(fmt.Sprintf("removed: %v", ret), map[string]any{"removed": ret}), nil
+	}
+	if args["dryRun"] == true {
+		items, err := model.UnusedAssets(true)
+		if err != nil {
+			return blockToolError(err.Error())
+		}
+		paths := make([]string, 0, len(items))
+		for _, item := range items {
+			paths = append(paths, item.Item)
+		}
+		return previewResult("clean", map[string]any{"count": len(paths), "paths": paths})
 	}
 	removed, err := model.RemoveUnusedAssets()
 	if err != nil {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "clean failed: " + err.Error()}}, IsError: true}, nil
 	}
 	if len(removed) == 0 {
-		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "no unused assets to clean"}}}, nil
+		return textResult("no unused assets to clean", map[string]any{"removed": removed, "count": len(removed)}), nil
 	}
 	var sb strings.Builder
 	fmt.Fprintf(&sb, "Removed %d asset(s):\n\n", len(removed))
 	for _, p := range removed {
 		fmt.Fprintf(&sb, "- %s\n", p)
 	}
-	return CallToolResult{Content: []ContentItem{{Type: "text", Text: sb.String()}}}, nil
+	return textResult(sb.String(), map[string]any{"removed": removed, "count": len(removed)}), nil
 }
 
 func assetStat(args map[string]any) (CallToolResult, error) {

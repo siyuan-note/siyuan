@@ -71,11 +71,28 @@ func TestBlockReadsDistinguishTitlesPreviewsAndDocumentBody(t *testing.T) {
 		t.Fatal(err)
 	}
 	treenode.UpsertBlockTree(tree)
+	for _, action := range []string{"move", "delete"} {
+		result, err := blockHandler(map[string]any{"action": action, "id": paragraph.ID, "parentID": rootID, "dryRun": true})
+		if err != nil || result.IsError || result.StructuredContent.(map[string]any)["dryRun"] != true {
+			t.Fatalf("block preview %s: %+v %v", action, result, err)
+		}
+	}
+	for _, action := range []string{"get_kramdown", "batch_kramdown"} {
+		result, err := blockHandler(map[string]any{"action": action, "mode": "textmark", "id": paragraph.ID, "ids": paragraph.ID})
+		if err != nil || result.IsError || result.StructuredContent.(map[string]any)["mode"] != "textmark" || !strings.Contains(probeText(result), body) {
+			t.Fatalf("textmark %s: %+v %v", action, result, err)
+		}
+	}
+
 	for _, read := range []func(map[string]any) (CallToolResult, error){blockGet, documentGet} {
 		result, err := read(map[string]any{"id": rootID})
 		if err != nil || result.IsError {
 			t.Fatalf("read document metadata: %+v, %v", result, err)
 		}
+		if result.StructuredContent.(map[string]any)["id"] != rootID {
+			t.Fatal("missing document ID")
+		}
+
 		text := probeText(result)
 		if !strings.Contains(text, "Content: Document title") || strings.Contains(text, "paragraph content") || strings.Contains(text, "complete body tail") {
 			t.Fatalf("document metadata must contain the title, not its body: %s", text)

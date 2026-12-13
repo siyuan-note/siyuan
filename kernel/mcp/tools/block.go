@@ -20,7 +20,7 @@ import (
 var BlockTool = &Tool{
 	Name: "block",
 	Description: `Block operations, including native Tabs (NodeTabs/NodeTabItem) and Mindmap (NodeMindmap/NodeMindmapItem).
-Actions: get(id), get_kramdown(id), get_children(id), tree_stat(id, by document), dom(id), insert(data, dataType, parentID?, nextID?, previousID?), append(data, dataType, parentID) / prepend(...) add a NEW child and return its ID — use after block.update when both modifying and adding, update(id, data, dataType, lockType?) replaces ONE block only (no append), delete(id), move(id, parentID, previousID?), breadcrumb(id), batch_get(ids) / batch_kramdown(ids) where ids is comma-separated.
+Actions: get(id), get_kramdown(id, mode?), get_children(id), tree_stat(id, by document), dom(id), insert(data, dataType, parentID?, nextID?, previousID?), append(data, dataType, parentID) / prepend(...) add a NEW child and return its ID — use after block.update when both modifying and adding, update(id, data, dataType, lockType?) replaces ONE block only (no append), delete(id, dryRun?), move(id, parentID, previousID?, dryRun?), breadcrumb(id), batch_get(ids) / batch_kramdown(ids, mode?) where ids is comma-separated.
 
 Use document for document lifecycle and metadata, sql.query for structured discovery or statistics, and export for export-formatted output. Pass the owning notebook for encrypted content; alternative tools are not a way to bypass scope checks or authorization.
 
@@ -69,6 +69,8 @@ Structural reads and updates:
 	InputSchema: ToolSchema{
 		Type: "object",
 		Properties: map[string]Property{
+			"dryRun":   {Type: "boolean", Description: "Preview delete or move without writing. Normal permissions still apply."},
+			"mode":     {Type: "string", Enum: []string{"md", "textmark"}, Description: "Kramdown mode for get_kramdown and batch_kramdown (default md)"},
 			"action":   {Type: "string", Description: "Operation", Enum: []string{"get", "get_kramdown", "get_children", "tree_stat", "dom", "insert", "append", "prepend", "update", "delete", "move", "breadcrumb", "batch_get", "batch_kramdown"}},
 			"notebook": {Type: "string", Description: "Notebook ID that owns the target blocks; required for encrypted notebooks"},
 			"id":       {Type: "string", Description: "Block ID"},
@@ -117,6 +119,9 @@ func blockHandler(args map[string]any) (CallToolResult, error) {
 
 func blockContextHandler(ctx context.Context, args map[string]any) (CallToolResult, error) {
 	action, _ := args["action"].(string)
+	if args["dryRun"] == true && !SupportsDryRun("block", action) {
+		return blockToolError("dryRun is supported only for delete or move")
+	}
 	switch action {
 	case "get":
 		return blockGet(args)
@@ -153,6 +158,10 @@ func blockContextHandler(ctx context.Context, args map[string]any) (CallToolResu
 	}, nil
 }
 
+func blockReadData(b *model.Block) map[string]any {
+	return map[string]any{"id": b.ID, "rootID": b.RootID, "box": b.Box, "hPath": b.HPath, "name": b.Name, "type": b.Type, "content": b.Content, "markdown": b.Markdown, "tag": b.Tag, "created": b.Created, "updated": b.Updated}
+}
+
 func blockGet(args map[string]any) (CallToolResult, error) {
 	id, _ := args["id"].(string)
 	if id == "" {
@@ -179,10 +188,17 @@ func blockGet(args map[string]any) (CallToolResult, error) {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "block not found: " + id}}, IsError: true}, nil
 	}
 
-	return CallToolResult{Content: []ContentItem{{Type: "text", Text: fmt.Sprintf(
+	return textResult(fmt.Sprintf(
 		"ID: %s\nType: %s\nHPath: %s\nContent: %s\nMarkdown: %s\nTags: %s\nCreated: %s\nUpdated: %s",
 		b.ID, b.Type, b.HPath, b.Content, b.Markdown, b.Tag, b.Created, b.Updated,
-	)}}}, nil
+	), blockReadData(b)), nil
+}
+
+func kramdownMode(args map[string]any) string {
+	if args["mode"] == "textmark" {
+		return "textmark"
+	}
+	return "md"
 }
 
 func blockGetKramdown(args map[string]any) (CallToolResult, error) {
@@ -197,12 +213,12 @@ func blockGetKramdown(args map[string]any) (CallToolResult, error) {
 	}
 	defer release()
 
-	kramdown := model.GetBlockKramdownInBox(id, "md", boxID)
+	kramdown := model.GetBlockKramdownInBox(id, kramdownMode(args), boxID)
 	if kramdown == "" {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "block not found or empty: " + id}}, IsError: true}, nil
 	}
 
-	return CallToolResult{Content: []ContentItem{{Type: "text", Text: kramdown}}}, nil
+	return textResult(kramdown, map[string]any{"id": id, "mode": kramdownMode(args), "kramdown": kramdown}), nil
 }
 
 func blockGetChildren(args map[string]any) (CallToolResult, error) {
@@ -218,8 +234,9 @@ func blockGetChildren(args map[string]any) (CallToolResult, error) {
 	defer release()
 
 	children := model.GetChildBlocksInBox(id, boxID)
+	items := make([]map[string]any, 0, len(children))
 	if len(children) == 0 {
-		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "no child blocks found"}}}, nil
+		return textResult("no child blocks found", map[string]any{"id": id, "children": items}), nil
 	}
 
 	var sb strings.Builder
@@ -229,9 +246,10 @@ func blockGetChildren(args map[string]any) (CallToolResult, error) {
 			content = c.Content
 		}
 		content = truncateText(content, 200)
+		items = append(items, map[string]any{"id": c.ID, "type": c.Type, "content": content})
 		fmt.Fprintf(&sb, "- [%s] %s (%s)\n", c.Type, content, c.ID)
 	}
-	return CallToolResult{Content: []ContentItem{{Type: "text", Text: sb.String()}}}, nil
+	return textResult(sb.String(), map[string]any{"id": id, "children": items}), nil
 }
 
 func blockInsert(ctx context.Context, args map[string]any) (CallToolResult, error) {
@@ -444,7 +462,7 @@ func blockUpdate(ctx context.Context, args map[string]any) (CallToolResult, erro
 	for _, rootID := range rootIDs {
 		util.PushReloadProtyle(rootID)
 	}
-	return CallToolResult{Content: []ContentItem{{Type: "text", Text: "block updated"}}}, nil
+	return textResult("block updated", map[string]any{"action": "update", "id": id, "rootIDs": rootIDs}), nil
 }
 
 func blockDelete(args map[string]any) (CallToolResult, error) {
@@ -461,6 +479,12 @@ func blockDelete(args map[string]any) (CallToolResult, error) {
 
 	bt := treenode.GetBlockTreeInExactBox(id, boxID)
 
+	if args["dryRun"] == true {
+		if bt == nil || bt.RootID == id {
+			return blockToolError("a non-document block is required")
+		}
+		return previewResult("delete", map[string]any{"id": id, "rootID": bt.RootID, "notebook": bt.BoxID})
+	}
 	if _, err := model.PerformBlockOperation(&model.Operation{Action: "delete", ID: id}); err != nil {
 		return blockToolError("delete block failed: " + err.Error())
 	}
@@ -468,7 +492,7 @@ func blockDelete(args map[string]any) (CallToolResult, error) {
 	if bt != nil {
 		util.PushReloadProtyle(bt.RootID)
 	}
-	return CallToolResult{Content: []ContentItem{{Type: "text", Text: "block deleted: " + id}}}, nil
+	return textResult("block deleted: "+id, map[string]any{"action": "delete", "id": id}), nil
 }
 
 func getBlockData(args map[string]any) (data, dataType string) {
@@ -566,6 +590,13 @@ func blockMove(args map[string]any) (CallToolResult, error) {
 		}
 	}
 
+	if args["dryRun"] == true {
+		bt := treenode.GetBlockTreeInExactBox(id, boxID)
+		if bt == nil || bt.RootID == id || id == parentID || id == previousID {
+			return blockToolError("invalid block move target")
+		}
+		return previewResult("move", map[string]any{"id": id, "rootID": bt.RootID, "parentID": parentID, "previousID": previousID})
+	}
 	transaction := &model.Transaction{
 		DoOperations: []*model.Operation{{
 			Action:     "move",
@@ -582,7 +613,7 @@ func blockMove(args map[string]any) (CallToolResult, error) {
 	if bt := treenode.GetBlockTreeInExactBox(id, boxID); bt != nil {
 		util.PushReloadProtyle(bt.RootID)
 	}
-	return CallToolResult{Content: []ContentItem{{Type: "text", Text: "block moved: " + id}}}, nil
+	return textResult("block moved: "+id, map[string]any{"action": "move", "id": id, "parentID": parentID, "previousID": previousID}), nil
 }
 
 func blockBreadcrumb(args map[string]any) (CallToolResult, error) {
@@ -606,7 +637,7 @@ func blockBreadcrumb(args map[string]any) (CallToolResult, error) {
 	for _, p := range paths {
 		fmt.Fprintf(&sb, "%s/%s (%s)\n", p.Type, p.Name, p.ID)
 	}
-	return CallToolResult{Content: []ContentItem{{Type: "text", Text: sb.String()}}}, nil
+	return textResult(sb.String(), map[string]any{"id": id, "breadcrumb": paths}), nil
 }
 
 func blockTreeStat(args map[string]any) (CallToolResult, error) {
@@ -626,7 +657,7 @@ func blockTreeStat(args map[string]any) (CallToolResult, error) {
 	}
 	text := fmt.Sprintf("Document statistics:\n- Characters: %d\n- Words: %d\n- Blocks: %d\n- Links: %d\n- Images: %d\n- Refs: %d",
 		stat.RuneCount, stat.WordCount, stat.BlockCount, stat.LinkCount, stat.ImageCount, stat.RefCount)
-	return CallToolResult{Content: []ContentItem{{Type: "text", Text: text}}}, nil
+	return textResult(text, map[string]any{"id": id, "stat": stat}), nil
 }
 
 func blockDom(args map[string]any) (CallToolResult, error) {
@@ -644,7 +675,7 @@ func blockDom(args map[string]any) (CallToolResult, error) {
 	if dom == "" {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "block not found or empty: " + id}}, IsError: true}, nil
 	}
-	return CallToolResult{Content: []ContentItem{{Type: "text", Text: dom}}}, nil
+	return textResult(dom, map[string]any{"id": id, "dom": dom}), nil
 }
 
 func blockBatchGet(args map[string]any) (CallToolResult, error) {
@@ -681,8 +712,10 @@ func blockBatchGet(args map[string]any) (CallToolResult, error) {
 	}
 
 	var sb strings.Builder
+	items := make([]map[string]any, 0, len(infos))
 	fmt.Fprintf(&sb, "Batch get %d blocks (found %d):\n\n", len(ids), len(infos))
 	for _, info := range infos {
+		items = append(items, map[string]any{"id": info.ID, "rootID": info.RootID, "name": info.Name, "refCount": info.RefCount})
 		fmt.Fprintf(&sb, "- %s: %s (rootID: %s, refCount: %d)\n", info.ID, info.Name, info.RootID, info.RefCount)
 	}
 	for _, id := range ids {
@@ -698,7 +731,7 @@ func blockBatchGet(args map[string]any) (CallToolResult, error) {
 		}
 	}
 
-	return CallToolResult{Content: []ContentItem{{Type: "text", Text: sb.String()}}}, nil
+	return textResult(sb.String(), map[string]any{"ids": ids, "blocks": items}), nil
 }
 
 func blockBatchKramdown(args map[string]any) (CallToolResult, error) {
@@ -722,7 +755,7 @@ func blockBatchKramdown(args map[string]any) (CallToolResult, error) {
 	}
 	defer release()
 
-	kramdowns := model.GetBlockKramdownsInBox(ids, "md", boxID)
+	kramdowns := model.GetBlockKramdownsInBox(ids, kramdownMode(args), boxID)
 
 	var sb strings.Builder
 	fmt.Fprintf(&sb, "Batch kramdown %d blocks (found %d):\n\n", len(ids), len(kramdowns))
@@ -734,7 +767,7 @@ func blockBatchKramdown(args map[string]any) (CallToolResult, error) {
 		}
 	}
 
-	return CallToolResult{Content: []ContentItem{{Type: "text", Text: sb.String()}}}, nil
+	return textResult(sb.String(), map[string]any{"ids": ids, "mode": kramdownMode(args), "kramdowns": kramdowns}), nil
 }
 
 func beginBlockToolScope(args map[string]any, mutation bool, ids ...string) (boxID string, release func(), err error) {

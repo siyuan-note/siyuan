@@ -83,6 +83,46 @@ func TestAgentSnapshotPreflightKeepsReadsAndRejectsWritesBeforeConfirmation(t *t
 	}
 }
 
+func TestAgentSnapshotDryRunKeepsConfirmation(t *testing.T) {
+	setupToolRoundLimitAgentTest(t, 0)
+	kernelModel.Conf.Repo.Store(conf.NewRepo())
+	var requests atomic.Int32
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		flusher := prepareTestStream(t, w)
+		if requests.Add(1) == 1 {
+			// 空路径由实际处理器拒绝，可区分权限确认后的参数校验和快照前置条件。
+			_, _ = fmt.Fprintf(w, "data: {\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"id\":\"preview-call\",\"type\":\"function\",\"function\":{\"name\":\"asset\",\"arguments\":%q}}]},\"finish_reason\":\"tool_calls\"}]}\n\n", `{"action":"clean","path":"","dryRun":true}`)
+			flusher.Flush()
+		} else {
+			writeTestStreamChunk(t, w, flusher, "Empty path rejected")
+		}
+		writeTestStreamDone(t, w, flusher)
+	}))
+	defer server.Close()
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	confirmed, handled := false, false
+	for event := range AgentChat(ctx, util.NewAIClientWithModel("key", server.URL+"/v1", "test-model"), "openai", "test-model", "", 0,
+		testSessionID, "user-1", 1, "preview cleanup", nil, "English", nil, EditorContext{}, nil, false,
+		time.Second, 0, "", time.Second, time.Second) {
+		switch event.Type {
+		case "confirm":
+			accepted, err := ConfirmSession(event.ConfirmID, true, false)
+			if err != nil || !accepted {
+				t.Fatal(accepted, err)
+			}
+			confirmed = true
+		case "snapshot", "error":
+			t.Errorf("unexpected event: %+v", event)
+		case "tool_result":
+			handled = confirmed && strings.Contains(event.Result, "path must not be empty")
+		}
+	}
+	if !handled {
+		t.Fatalf("preview did not reach handler after confirmation (confirmed=%t)", confirmed)
+	}
+}
+
 func TestAgentSnapshotFailureAfterConfirmationStopsWorkspaceWrite(t *testing.T) {
 	setupToolRoundLimitAgentTest(t, 0)
 	const name = "test_snapshot_abort"

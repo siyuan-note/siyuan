@@ -27,6 +27,7 @@ func TestBuiltinToolCoverage(t *testing.T) {
 		"sql query": "sql", "sync perform": "sync", "sync upload": "sync push", "sync download": "sync pull",
 		"web_fetch": "web fetch", "web_search": "web search",
 	}
+	mapped := map[*cobra.Command]bool{}
 	checked := 0
 	for _, tool := range tools.GetAllTools() {
 		if tool.Source != "native" || tool.Runtime != "kernel" || tool.AgentOnly {
@@ -59,6 +60,7 @@ func TestBuiltinToolCoverage(t *testing.T) {
 			if err != nil || len(rest) != 0 || !cmd.Runnable() {
 				t.Errorf("%s has no CLI command at %q", id, path)
 			}
+			mapped[cmd] = true
 			if strings.HasPrefix(tool.Name, "flashcard_") {
 				for key := range tool.InputSchema.Properties {
 					if cmd.Flags().Lookup(toolFlagName(tool, key)) == nil {
@@ -69,7 +71,65 @@ func TestBuiltinToolCoverage(t *testing.T) {
 			checked++
 		}
 	}
+	// 反向检查 CLI 新增的入口。进程管理、宿主机字体和 Cobra 辅助命令只在本地提供。
+	var check func(*cobra.Command)
+	check = func(cmd *cobra.Command) {
+		path := strings.TrimPrefix(cmd.CommandPath(), rootCmd.Name()+" ")
+		switch path {
+		case "help", "completion", "serve", "system fonts", "workspace wait-exit":
+			return
+		}
+		if cmd.Runnable() && !mapped[cmd] {
+			t.Errorf("no MCP operation for CLI command %q", path)
+		}
+		for _, child := range cmd.Commands() {
+			check(child)
+		}
+	}
+	check(rootCmd)
+
 	t.Logf("checked %d built-in operations", checked)
+}
+
+func TestBuiltinToolParameterParity(t *testing.T) {
+	for _, tc := range []struct {
+		path, flag, tool, action, key string
+		value                         any
+	}{
+		{"block kramdown", "mode", "block", "get_kramdown", "mode", "textmark"},
+		{"sql", "limit", "sql", "query", "limit", 2},
+		{"asset upload", "file", "asset", "upload", "files", []string{"a,b.pdf", "c.pdf"}},
+		{"import md", "hpath", "import", "md", "hPath", "/notes"},
+		{"import sy", "path", "import", "sy", "targetPath", "/"},
+		{"document remove", "dry-run", "document", "delete", "dryRun", true},
+		{"block move", "dry-run", "block", "move", "dryRun", true},
+		{"asset clean", "dry-run", "asset", "clean", "dryRun", true},
+		{"database clean", "dry-run", "database", "clean", "dryRun", true},
+	} {
+		cmd, rest, err := rootCmd.Find(strings.Fields(tc.path))
+		if err != nil || len(rest) > 0 || cmd.Flag(tc.flag) == nil {
+			t.Fatalf("%s missing --%s", tc.path, tc.flag)
+		}
+		tool, validator := tools.LookupToolWithValidator(tc.tool)
+		if _, ok := tool.InputSchema.Properties[tc.key]; !ok {
+			t.Fatalf("%s missing %s", tc.tool, tc.key)
+		}
+		if err = validator.ValidateInput(map[string]any{"action": tc.action, tc.key: tc.value}); err != nil {
+			t.Errorf("%s.%s: %v", tc.tool, tc.action, err)
+		}
+	}
+	cmd, _, _ := rootCmd.Find([]string{"search"})
+	tool, validator := tools.LookupToolWithValidator("search")
+	for _, key := range []string{"notebook", "type", "subtype", "path", "ext"} {
+		if cmd.Flag(key) == nil || len(tool.InputSchema.Properties[key].AnyOf) == 0 {
+			t.Errorf("missing repeatable search filter %s", key)
+		}
+		for _, input := range []any{"a,b", []string{"a", "b"}} {
+			if err := validator.ValidateInput(map[string]any{"action": "fulltext", key: input}); err != nil {
+				t.Errorf("%s: %v", key, err)
+			}
+		}
+	}
 }
 
 func TestToolCommandArguments(t *testing.T) {

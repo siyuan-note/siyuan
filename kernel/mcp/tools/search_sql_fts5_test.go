@@ -76,6 +76,17 @@ func TestSearchSQLQueries(t *testing.T) {
 			}
 		})
 	}
+	for _, stmt := range []string{"SELECT id FROM blocks LIMIT 2", "SELECT id FROM blocks LIMIT 3"} {
+		result, err := searchHandler(map[string]any{"action": "fulltext", "method": float64(2), "query": stmt, "limit": float64(2)})
+		if err != nil || result.IsError {
+			t.Fatalf("limited query: %+v %v", result, err)
+		}
+		data := result.StructuredContent.(map[string]any)
+		if data["rowCount"] != 2 || data["limit"] != 2 || data["truncated"] != strings.HasSuffix(stmt, "3") || data["possiblyTruncated"] != data["truncated"] {
+			t.Fatalf("unexpected truncation for %s: %+v", stmt, data)
+		}
+	}
+
 	const blockID = "20261010120000-sqltest"
 	if err := sql.Exec("INSERT INTO blocks VALUES ('" + blockID + "', '', '" + blockID + "', '', '', '', '', '', '', '', '', 'inline|text', '', '', 11, 'p', '', '', 0, '', '')"); err != nil {
 		t.Fatal(err)

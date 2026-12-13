@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const {createRequire} = require("node:module");
 const path = require("node:path");
 const {test} = require("node:test");
-const {configureAppImage, artifactBuildCompleted} = require("./appImage");
+const {configureAppImage, artifactBuildCompleted, useAppImageToolsPath} = require("./appImage");
 
 const project = path.resolve(__dirname, "..");
 const builderRequire = createRequire(require.resolve("electron-builder"));
@@ -35,6 +35,31 @@ for (const [arch, suffix, machine] of [[Arch.x64, "", "x86_64"], [Arch.arm64, "-
             }
             assert.ok(lines.includes("Exec=AppRun --no-sandbox %U"));
             assert.ok(!Object.keys(config.linux.desktop.entry).some(key => key.startsWith("X-AppImage-")));
+        }
+    });
+}
+
+for (const previous of [undefined, "/original/tools"]) {
+    test(`AppImage build cleanup restores ${previous === undefined ? "an unset" : "an existing"} tools path`, async () => {
+        const saved = process.env.APPIMAGE_TOOLS_PATH;
+        const restore = value => {
+            if (value === undefined) {
+                delete process.env.APPIMAGE_TOOLS_PATH;
+            } else {
+                process.env.APPIMAGE_TOOLS_PATH = value;
+            }
+        };
+        try {
+            restore(previous);
+            let dispose;
+            const packagerInfo = {disposeOnBuildFinish: callback => { dispose = callback; }};
+            useAppImageToolsPath(packagerInfo, "/temporary/tools");
+            assert.equal(process.env.APPIMAGE_TOOLS_PATH, "/temporary/tools");
+            // Electron Builder invokes each disposer through its Promise, including on build failure.
+            await dispose().catch(error => { throw error; });
+            assert.equal(process.env.APPIMAGE_TOOLS_PATH, previous);
+        } finally {
+            restore(saved);
         }
     });
 }

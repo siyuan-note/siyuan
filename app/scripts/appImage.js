@@ -67,9 +67,14 @@ async function prepareAppImage({packager, targets, arch}) {
     }
     fs.mkdirSync(path.join(dir, "runtimes"));
     fs.writeFileSync(path.join(dir, "runtimes", path.basename(tools.runtime)), prepareRuntime(tools.runtime, info));
+    useAppImageToolsPath(packager.info, dir);
+}
+
+function useAppImageToolsPath(packagerInfo, dir) {
     const previous = process.env.APPIMAGE_TOOLS_PATH;
     process.env.APPIMAGE_TOOLS_PATH = dir;
-    packager.info.disposeOnBuildFinish(() => {
+    // Electron Builder calls .catch() on the returned Promise.
+    packagerInfo.disposeOnBuildFinish(async () => {
         if (previous === undefined) {
             delete process.env.APPIMAGE_TOOLS_PATH;
         } else {
@@ -94,3 +99,4 @@ function artifactBuildCompleted({file, packager, arch}) {
 exports.prepareAppImage = prepareAppImage;
 exports.configureAppImage = configureAppImage;
 exports.artifactBuildCompleted = artifactBuildCompleted;
+exports.useAppImageToolsPath = useAppImageToolsPath;

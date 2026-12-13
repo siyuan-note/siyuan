@@ -107,10 +107,11 @@ export const openInternalDatePicker = (options: Omit<IDatePickerOptions, "ownerP
         content.dir = view.getComputedStyle(options.ownerElement).direction;
         const actions = doc.createElement("div");
         actions.className = "b3-dialog__action date-picker-actions";
+        const touchClass = doc.getElementById("sidebar") ? " b3-button--touch" : "";
         const createButton = (label: string, cancel = false) => {
             const button = doc.createElement("button");
             button.type = "button";
-            button.className = "b3-button" + (cancel ? " b3-button--cancel" : "") + (doc.getElementById("sidebar") ? " b3-button--touch" : "");
+            button.className = "b3-button " + (cancel ? "b3-button--cancel" : "b3-button--text") + touchClass;
             button.textContent = label;
             return button;
         };

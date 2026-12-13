@@ -55,7 +55,7 @@ export const showMarkdownResourceDirectories = (element: HTMLDialogElement, dire
     cancel.type = "button"; cancel.className = "b3-button b3-button--cancel";
     cancel.textContent = text("cancel"); cancel.onclick = () => {if (!saving) finish();};
     const submit = document.createElement("button");
-    submit.type = "submit"; submit.className = "b3-button"; submit.textContent = text("confirm");
+    submit.type = "submit"; submit.className = "b3-button b3-button--text"; submit.textContent = text("confirm");
     submit.disabled = !directories.length;
     const update = () => {submit.disabled = !choices.some(choice => choice.checkbox.checked);};
     choices.forEach(choice => {choice.checkbox.onchange = update;});

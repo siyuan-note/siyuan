@@ -60,6 +60,7 @@ test("rename keeps Tab inside the dialog and lets Escape dismiss editor overlays
             }
         }});
         const {element} = api.openDocumentTitleDialog({id: "doc"});
+        if (!element.querySelector('[data-type="confirm"].b3-button--text')) throw Error("Expected a desktop rename text button");
         const icon = element.querySelector(".b3-dialog__header .b3-dialog__icon");
         if (icon?.getAttribute("aria-hidden") !== "true" || icon.querySelector("use").getAttribute("xlink:href") !== "#iconEdit") {
             throw Error("Missing rename icon");

@@ -49,6 +49,7 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
 
     const first = open({title: "<img src=x onerror=alert(1)>"});
     const root = current();
+    ok(root.querySelector('[data-action="confirm"].b3-button--text'), "Desktop date confirmation uses a text button");
     equal(root.querySelector(".b3-dialog__header").textContent, "<img src=x onerror=alert(1)>");
     equal(root.querySelector(".b3-dialog__header img"), null);
     ok(getComputedStyle(root.querySelector(".b3-dialog__header")).display !== "none", "Custom titles stay visible");

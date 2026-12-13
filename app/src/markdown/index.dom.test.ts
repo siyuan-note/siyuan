@@ -941,6 +941,7 @@ const browserCases = async (languages: Record<string, string>) => {
     check.ok(resourceCheckboxes().every(input => input.checked), "all directories default to selected");
     const resourceList = resourcePanel.querySelector<HTMLElement>(".markdown-resource-directories__list");
     const resourceActions = resourcePanel.querySelector<HTMLElement>(".b3-dialog__action");
+    check.ok(resourceActions.querySelector('button[type="submit"].b3-button--text'));
     check.ok(resourceList.scrollHeight > resourceList.clientHeight, "long directory lists scroll");
     const actionTop = resourceActions.getBoundingClientRect().top;
     resourceList.scrollTop = resourceList.scrollHeight;
@@ -1469,6 +1470,7 @@ const browserCases = async (languages: Record<string, string>) => {
     check.equal((independentPanel as HTMLDialogElement).open, true);
     check.equal(independentPanel.closest(".markdown-workspace"), null);
     check.equal(getComputedStyle(independentPanel.querySelector(".b3-dialog__action")).justifyContent, "flex-end");
+    check.ok(independentPanel.querySelector('button[type="submit"].b3-button--text'));
     check.equal(appearancePatches.length, 2, "opening independent settings does not change the persisted source");
     check.equal(document.querySelector('#markdownFont [aria-checked="true"]').getAttribute("data-value"), "two");
     const sizeInput = independentPanel.querySelector<HTMLInputElement>('input[type="number"]');

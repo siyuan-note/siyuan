@@ -72,6 +72,8 @@ const browserCases = async (directory: string, css: string, theme: string) => {
     const waitForClose = (root: HTMLElement) => waitFor(() => !root.isConnected, "the mobile color picker closes");
     const {handle, root, sheet} = await open();
     check.ok(root.classList.contains("mobile-bottom-sheet-dialog"));
+    check.ok(sheet.querySelector(".b3-dialog__action .b3-button--cancel.b3-button--secondary"));
+    check.ok(sheet.querySelector(".b3-dialog__action .b3-button--primary.b3-button--touch"));
     check.ok(sheet.querySelector(".b3-menu__title"));
     check.equal(sheet.querySelector(".b3-dialog__close"), null);
     const bounds = sheet.getBoundingClientRect();

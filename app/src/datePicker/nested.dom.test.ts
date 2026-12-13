@@ -49,6 +49,14 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
     const nativeSelect = load("nativeSelect", {"../../plugin/Menu": {Menu}, "../../util/escape": {escapeHtml: (value: string) => value}});
     nativeSelect.initMobileSelect();
     const tick = () => new Promise<void>(resolve => setTimeout(resolve, 80));
+    const waitForSheet = async (element: HTMLElement) => {
+        const panel = element.querySelector<HTMLElement>(".b3-dialog__container");
+        const deadline = performance.now() + 5000;
+        while (panel.style.visibility === "hidden" && performance.now() < deadline) {
+            await tick();
+        }
+        equal(panel.style.visibility, "", "real mobile sheet becomes visible");
+    };
     const trigger = document.createElement("button"); document.body.append(trigger);
     let parentClosed = 0;
     const parent = new Menu(undefined, () => parentClosed++, true);
@@ -59,11 +67,12 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
     const dialog = (window as any).siyuan.dialogs.at(-1);
     const root = dialog.element as HTMLElement;
     equal(root.querySelector<HTMLElement>(".b3-dialog__container").style.visibility, "hidden", "real mobile sheet starts hidden");
-    await tick();
-    equal(root.querySelector<HTMLElement>(".b3-dialog__container").style.visibility, "", "real mobile sheet becomes visible");
+    await waitForSheet(root);
     equal(getComputedStyle(root.querySelector(".b3-dialog__header")).display, "none", "Mobile picker has no default title bar");
     equal(root.querySelector('[role="dialog"]').getAttribute("aria-label"), "Date", "Untitled mobile sheet keeps an accessible name");
     ok(root.querySelector(".b3-menu__title--root"), "Mobile sheet keeps its independent drag handle");
+    ok(root.querySelector('[data-action="cancel"].b3-button--secondary'), "Mobile cancel keeps its secondary style");
+    ok(root.querySelector('[data-action="confirm"].b3-button--primary.b3-button--touch'), "Mobile confirm keeps its primary touch style");
     equal((document.activeElement as HTMLElement).dataset.date, "2024-02-28", "mobile focus waits for the sheet");
     const time = root.querySelectorAll<HTMLInputElement>(".date-picker__fields input")[1];
     time.click(); equal(parentClosed, 0, "window capturing menu dismissal respects the picker");
@@ -118,8 +127,9 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
     await dialog.requestClose("back"); await tick();
     ok(!root.isConnected && !pendingChild.isConnected, "closing picker cleans its nested select menu");
     equal(parentClosed, 0, "back only closes the date picker");
-    binding.open(); await tick();
+    binding.open();
     const closingPicker = (window as any).siyuan.dialogs.at(-1).element as HTMLElement;
+    await waitForSheet(closingPicker);
     appendSelect(closingPicker).click();
     const closingSelect = nativeSelect.getMobileSelectMenuElement() as HTMLElement;
     parent.close(); await tick();

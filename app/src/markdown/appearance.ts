@@ -75,7 +75,7 @@ export const createMarkdownAppearanceForm = (element: HTMLDialogElement, group: 
     const actions = document.createElement("div");
     actions.className = "b3-dialog__action markdown-appearance-dialog__actions";
     const submit = document.createElement("button");
-    submit.type = "submit"; submit.className = "b3-button"; submit.textContent = text("save");
+    submit.type = "submit"; submit.className = "b3-button b3-button--text"; submit.textContent = text("save");
     const cancel = document.createElement("button");
     cancel.type = "button"; cancel.className = "b3-button b3-button--cancel"; cancel.textContent = text("cancel"); cancel.onclick = finish;
         const error = document.createElement("p");

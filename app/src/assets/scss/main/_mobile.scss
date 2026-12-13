@@ -122,11 +122,15 @@ body.mobile-keyboard--open {
   -webkit-user-select: none;
   user-select: none;
 
-  > .protyle-breadcrumb__icon {
+  > [data-type="mobile-menu"] {
+    align-self: center;
     min-width: 0;
     min-height: var(--mobile-breadcrumb-control-size, 36px);
-    overflow: hidden;
-    text-overflow: ellipsis;
+
+    > .protyle-breadcrumb__icon {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
   }
 
   &__actions > .block__icon {
@@ -811,7 +815,7 @@ body.mobile-topbar--merged {
     --mobile-breadcrumb-control-size: 24px;
     --mobile-breadcrumb-control-gap: 8px;
 
-    > .protyle-breadcrumb > .protyle-breadcrumb__icon {
+    > .protyle-breadcrumb > [data-type="mobile-menu"] {
       min-width: var(--mobile-breadcrumb-control-size);
     }
   }

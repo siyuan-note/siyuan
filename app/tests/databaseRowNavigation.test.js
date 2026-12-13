@@ -56,7 +56,7 @@ const runCases = async (sources, css, touch) => {
     for (const merged of [false, true]) {
         document.body.className = merged ? "mobile-topbar--merged" : "";
         document.body.innerHTML = `<div class="toolbar mobile-topbar">Title</div><div id="editor" class="protyle">
-            <div class="protyle-breadcrumb"><button class="protyle-breadcrumb__icon" data-type="mobile-menu">Breadcrumb</button>
+            <div class="protyle-breadcrumb"><button type="button" class="protyle-breadcrumb__toggle" data-type="mobile-menu"><span class="protyle-breadcrumb__icon">Breadcrumb</span></button>
             <span class="protyle-breadcrumb__space${merged ? " protyle-breadcrumb__space--mobile-title" : ""}"></span>
             <div class="protyle-breadcrumb__plugin"></div>
             <button class="protyle-breadcrumb__icon" data-type="exit-focus">Exit focus</button>

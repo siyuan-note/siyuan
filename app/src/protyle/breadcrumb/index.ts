@@ -114,7 +114,7 @@ export class Breadcrumb {
         }
         /// #endif
         element.innerHTML = `${isMobile() ?
-            `<button class="protyle-breadcrumb__icon" data-type="mobile-menu">${window.siyuan.languages.breadcrumb}</button>` :
+            `<button type="button" class="protyle-breadcrumb__toggle" data-type="mobile-menu"><span class="protyle-breadcrumb__icon">${window.siyuan.languages.breadcrumb}</span></button>` :
             '<div class="protyle-breadcrumb__bar"></div>'}
 <span class="protyle-breadcrumb__space"></span>
 <div class="protyle-breadcrumb__plugin protyle-breadcrumb__actions">

@@ -35,7 +35,7 @@ require (
 	github.com/gen2brain/h265 v0.1.1
 	github.com/gin-contrib/gzip v1.2.3
 	github.com/gin-contrib/sessions v1.1.0
-	github.com/gin-contrib/sse v1.1.1
+	github.com/gin-contrib/sse v1.2.1
 	github.com/gin-gonic/gin v1.12.0
 	github.com/go-ole/go-ole v1.3.0
 	github.com/gofrs/flock v0.13.2

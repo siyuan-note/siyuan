@@ -28,6 +28,15 @@ var exportMdCmd = &cobra.Command{
 			return fmt.Errorf("--id is required")
 		}
 
+		refMode, _ := cmd.Flags().GetInt("ref-mode")
+		embedMode, _ := cmd.Flags().GetInt("embed-mode")
+		yfm, _ := cmd.Flags().GetBool("yfm")
+		if refMode < 2 || refMode > 4 {
+			return fmt.Errorf("--ref-mode must be 2, 3 or 4")
+		}
+		if embedMode < 0 || embedMode > 1 {
+			return fmt.Errorf("--embed-mode must be 0 or 1")
+		}
 		output, _ := cmd.Flags().GetString("output")
 		if dryRun {
 			if output == "" {
@@ -38,9 +47,9 @@ var exportMdCmd = &cobra.Command{
 		}
 
 		_, content := model.ExportMarkdownContent(id, &model.ExportOptions{
-			BlockRefMode:   new(4),
-			BlockEmbedMode: new(0),
-			MarkdownYFM:    new(true),
+			BlockRefMode:   &refMode,
+			BlockEmbedMode: &embedMode,
+			MarkdownYFM:    &yfm,
 			AddTitle:       new(false),
 		})
 		return writeExportContent(content, output)
@@ -231,6 +240,9 @@ func materializeExportArtifact(exportPath, output string) (resultPath string, er
 }
 
 func init() {
+	exportMdCmd.Flags().Int("ref-mode", 4, "block references: 2 SiYuan links, 3 anchor text, 4 links and footnotes")
+	exportMdCmd.Flags().Int("embed-mode", 0, "embedded blocks: 0 original, 1 blockquotes")
+	exportMdCmd.Flags().Bool("yfm", true, "include YAML front matter")
 	exportMdCmd.Flags().String("id", "", "block ID")
 	exportMdCmd.Flags().String("output", "", "output file path (default: stdout)")
 

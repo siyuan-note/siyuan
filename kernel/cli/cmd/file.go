@@ -12,8 +12,10 @@ import (
 	"path/filepath"
 	"strings"
 	"text/tabwriter"
+	"unicode/utf8"
 
 	"github.com/88250/gulu"
+	"github.com/siyuan-note/siyuan/kernel/mcp/tools"
 	"github.com/siyuan-note/siyuan/kernel/model"
 	"github.com/siyuan-note/siyuan/kernel/util"
 
@@ -42,6 +44,9 @@ var fileListCmd = &cobra.Command{
 	Short: "List directory contents",
 	Args:  cobra.MinimumNArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
+		if cmd.Flags().Changed("limit") {
+			return fileToolCommand(cmd, args[0], "list", "limit")
+		}
 		dir, err := absPath(args[0])
 		if err != nil {
 			return err
@@ -68,11 +73,29 @@ var fileListCmd = &cobra.Command{
 	},
 }
 
+var fileReadOptions = []string{"offset", "limit", "withMetadata", "byteOffset", "lineLimit", "expectedRevision"}
+
+func fileToolCommand(cmd *cobra.Command, path, action string, keys ...string) error {
+	input := map[string]any{"action": action, "path": path}
+	if err := readToolFlags(cmd, tools.FileTool, input, keys); err != nil {
+		return err
+	}
+	if action == "read" && (input["byteOffset"] != nil || input["lineLimit"] != nil || input["expectedRevision"] != nil) && input["withMetadata"] != true {
+		return fmt.Errorf("--byte-offset, --line-limit and --expected-revision require --with-metadata")
+	}
+	return runToolCommand(cmd, tools.FileTool, input)
+}
+
 var fileReadCmd = &cobra.Command{
 	Use:   "read <path>",
 	Short: "Read file content",
 	Args:  cobra.MinimumNArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
+		for _, key := range fileReadOptions {
+			if cmd.Flags().Changed(toolFlagName(tools.FileTool, key)) {
+				return fileToolCommand(cmd, args[0], "read", fileReadOptions...)
+			}
+		}
 		p, err := absPath(args[0])
 		if err != nil {
 			return err
@@ -106,10 +129,20 @@ var fileWriteCmd = &cobra.Command{
 		if src != "" {
 			data, err = os.ReadFile(src)
 		} else {
-			data, err = io.ReadAll(os.Stdin)
+			data, err = io.ReadAll(cmd.InOrStdin())
 		}
 		if err != nil {
 			return err
+		}
+		if cmd.Flags().Changed("if-absent") || cmd.Flags().Changed("expected-revision") {
+			if !utf8.Valid(data) {
+				return fmt.Errorf("conditional writes require UTF-8 text")
+			}
+			input := map[string]any{"action": "write", "path": args[0], "data": string(data)}
+			if err := readToolFlags(cmd, tools.FileTool, input, []string{"ifAbsent", "expectedRevision"}); err != nil {
+				return err
+			}
+			return runToolCommand(cmd, tools.FileTool, input)
 		}
 		if err := os.MkdirAll(filepath.Dir(p), 0755); err != nil {
 			return err
@@ -356,6 +389,18 @@ var fileStatCmd = &cobra.Command{
 }
 
 func init() {
+	fileListCmd.Flags().Int("limit", 0, "maximum entries (nonpositive for unlimited)")
+	fileReadCmd.Flags().Int("limit", 0, "maximum lines for a plain text read")
+	fileReadCmd.Flags().Int("offset", 0, "first line (1-based, negative from end)")
+	fileReadCmd.Flags().Bool("with-metadata", false, "read UTF-8 text with revision and byte range")
+	fileReadCmd.Flags().Int("byte-offset", 0, "start byte for --with-metadata")
+	fileReadCmd.Flags().Int("line-limit", 200, "maximum lines for --with-metadata")
+	fileReadCmd.Flags().String("expected-revision", "", "revision from a previous --with-metadata read")
+	fileReadCmd.MarkFlagsMutuallyExclusive("with-metadata", "offset")
+	fileReadCmd.MarkFlagsMutuallyExclusive("with-metadata", "limit")
+	fileWriteCmd.Flags().Bool("if-absent", false, "create a UTF-8 text file only if absent")
+	fileWriteCmd.Flags().String("expected-revision", "", "replace text only at this revision")
+	fileWriteCmd.MarkFlagsMutuallyExclusive("if-absent", "expected-revision")
 	fileWriteCmd.Flags().String("file", "", "source file path (default: stdin)")
 
 	fileGrepCmd.Flags().String("pattern", "", "regex pattern")

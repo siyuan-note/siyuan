@@ -501,6 +501,11 @@ func prepareBlockWriteData(data, dataType string) (string, error) {
 	if dataType != "dom" {
 		return "", fmt.Errorf("unsupported block data type [%s]", dataType)
 	}
+	return PrepareBlockDOM(data)
+}
+
+// PrepareBlockDOM 为 MCP 和 CLI 的块 DOM 写入补齐身份并校验显式 ID。
+func PrepareBlockDOM(data string) (string, error) {
 	engine := util.NewLute()
 	tree := engine.BlockDOM2Tree(data)
 	if tree == nil || tree.Root == nil {

@@ -6,7 +6,7 @@
 		"id": "20261122113000-ytl8rub",
 		"title": "Интерфейс командной строки",
 		"type": "doc",
-		"updated": "20261128162543"
+		"updated": "20261213112536"
 	},
 	"Children": [
 		{
@@ -1504,7 +1504,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-5ueo1w1",
-				"updated": "20261126150544"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -1519,7 +1519,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-t3xztti",
-				"updated": "20261126150544"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -1533,7 +1533,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-lv3htpw",
-				"updated": "20261126150544"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -1561,7 +1561,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " для обработки в скриптах. Учитывайте особенности вывода отдельных команд: даже если глобально задан формат JSON, "
+					"Data": " для обработки в скриптах. Даже с "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--format json"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " по умолчанию "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1570,7 +1579,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " всё равно выводит таблицу, а "
+					"Data": " выводит таблицу, а "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1808,7 +1817,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-thj625c",
-				"updated": "20261128162557"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -1823,7 +1832,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-um0z48h",
-				"updated": "20261122113000"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -1838,7 +1847,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20261122113000-sqlwbbd",
-				"updated": "20261122113000"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -1851,11 +1860,70 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan --help           # Вывести список всех доступных команд\nsiyuan block --help     # Показать справку по параметрам подкоманды block\n"
+					"Data": "siyuan --help           # Вывести список всех доступных команд\nsiyuan block --help     # Показать справку по параметрам подкоманды block\nsiyuan skill --help\nsiyuan bazaar --help\nsiyuan web --help\nsiyuan http-request --help\nsiyuan unzip --help\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
 					"Data": "```"
+				}
+			]
+		},
+		{
+			"ID": "20261213112536-o6n72zo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261213112536-o6n72zo",
+				"updated": "20261213112536"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Команды для наборов повторения и карточек перечислены в "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan flashcard --help"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Чтобы найти изображения в заметке, начните с "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "image list"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " или "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "pdf list"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Передайте версию PDF из списка в "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "pdf preview"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " или "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "pdf extract"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Подготовка изображения и предпросмотр картинки из PDF возвращают данные в Base64. Генерация изображений и сетевые запросы могут передавать данные внешним сервисам и требовать оплаты."
 				}
 			]
 		},
@@ -1865,7 +1933,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-zv4jb3o",
-				"updated": "20261122113000"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -2057,7 +2125,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-i5wl382",
-				"updated": "20261122113000"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -2597,7 +2665,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-jvecrgx",
-				"updated": "20261122113000"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -2611,7 +2679,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-nrzkxa7",
-				"updated": "20261122113000"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -2644,6 +2712,47 @@
 				{
 					"Type": "NodeText",
 					"Data": " на ID родительского документа. Без пути документ появится в корне блокнота."
+				}
+			]
+		},
+		{
+			"ID": "20261213112536-phseo56",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261213112536-phseo56",
+				"updated": "20261213112536"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "При просмотре списка, создании или перемещении дочерних документов можно указать ID родительского документа через "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--parent"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". В этом случае опустите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--path"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--hpath"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -3420,7 +3529,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-b7bs6w2",
-				"updated": "20261122113000"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -3434,7 +3543,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-7l8ozuy",
-				"updated": "20261122113000"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -3471,6 +3580,47 @@
 			]
 		},
 		{
+			"ID": "20261213112536-1nyrt5y",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261213112536-1nyrt5y",
+				"updated": "20261213112536"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Для ввода DOM блока укажите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--data-type dom"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Чтобы вставить блок перед другим блоком, передайте его ID через "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--next"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", а для вставки после него используйте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--previous"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". У вкладок, интеллект-карт и их элементов тип блока по умолчанию зафиксирован."
+				}
+			]
+		},
+		{
 			"ID": "20261122113000-iy5qqw9",
 			"Type": "NodeTable",
 			"TableAligns": [
@@ -3481,7 +3631,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20261122113000-iy5qqw9",
-				"updated": "20261122113000"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -3888,7 +4038,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "["
 								},
 								{
 									"Type": "NodeTextMark",
@@ -3897,7 +4047,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ ["
+									"Data": "​] ["
 								},
 								{
 									"Type": "NodeTextMark",
@@ -3934,7 +4084,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​]"
+									"Data": "] ["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--next"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
 								}
 							]
 						},
@@ -4469,7 +4628,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-i224o9o",
-				"updated": "20261122113000"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -4637,7 +4796,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-a64p4yg",
-				"updated": "20261126150544"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -5327,7 +5486,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-zp7k10j",
-				"updated": "20261122113000"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -5500,7 +5659,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-xoduzpq",
-				"updated": "20261122113000"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -5758,7 +5917,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-f9dkdik",
-				"updated": "20261126150544"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -6342,7 +6501,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-izxsnfy",
-				"updated": "20261122113000"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -6778,7 +6937,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-dsqjwms",
-				"updated": "20261126150544"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -7159,7 +7318,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-6j7yg7c",
-				"updated": "20261128162557"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -7709,7 +7868,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-9p0w3bf",
-				"updated": "20261128162557"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -8503,7 +8662,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-j0agz3s",
-				"updated": "20261126150544"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -8910,7 +9069,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-u9yfa46",
-				"updated": "20261122113000"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -9186,7 +9345,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-vh5xr1e",
-				"updated": "20261122113000"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -9471,7 +9630,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-l44j86r",
-				"updated": "20261126150544"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -9822,7 +9981,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-m9hnq32",
-				"updated": "20261122113000"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -10122,7 +10281,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-wi8lggx",
-				"updated": "20261122113000"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -10136,7 +10295,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-21cee7z",
-				"updated": "20261122113000"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -10178,6 +10337,65 @@
 				{
 					"Type": "NodeText",
 					"Data": " удаляет все неиспользуемые базы."
+				}
+			]
+		},
+		{
+			"ID": "20261213112536-p7o57vg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261213112536-p7o57vg",
+				"updated": "20261213112536"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Для создания базы данных передайте ID родительского блока в "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "database create --parent"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Укажите полученные ID базы, блока и представления в "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "database view get"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". При изменении фильтров, сортировки, группировки или макета передайте полученное значение "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "revision"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " через "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--revision"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Для добавления нескольких строк "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "database items add --av db-id --items -"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " читает массив JSON из стандартного ввода."
 				}
 			]
 		},
@@ -11540,7 +11758,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-v18v12r",
-				"updated": "20261122113000"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -11872,7 +12090,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-rcws4ya",
-				"updated": "20261122113000"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -12365,7 +12583,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-25fvm2e",
-				"updated": "20261122113000"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -12379,12 +12597,98 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-e4wkxrg",
-				"updated": "20261122113000"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Работа с файлами внутри рабочего пространства; все пути задаются относительно корня рабочего пространства."
+				}
+			]
+		},
+		{
+			"ID": "20261213112536-xuap4hd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261213112536-xuap4hd",
+				"updated": "20261213112536"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Для редактирования текста в UTF-8 получите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "revision"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " командой "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "file read temp/demo.txt --with-metadata"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Передайте эту версию в "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "file edit"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " через "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--expected-revision"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", а массив JSON с парами "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "oldText"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "newText"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " через "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--edits"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Каждый исходный фрагмент должен встречаться ровно один раз. Просмотреть изменения можно с помощью "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--dry-run"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},

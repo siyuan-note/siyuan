@@ -6,7 +6,7 @@
 		"id": "20260612192417-fb4ueux",
 		"title": "コマンドラインインターフェース",
 		"type": "doc",
-		"updated": "20261128162543"
+		"updated": "20261213112536"
 	},
 	"Children": [
 		{
@@ -1508,7 +1508,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260618123956-4czjzvh",
-				"updated": "20261024162311"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -1523,7 +1523,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123956-2wg604m",
-				"updated": "20261016112115"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -1537,7 +1537,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260618123956-fgx29ux",
-				"updated": "20261016112115"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -1559,8 +1559,13 @@
 					"Data": " は "
 				},
 				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--format json"
+				},
+				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": " による JSON 出力に対応します。"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1569,7 +1574,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " による JSON 出力に対応します。コマンドごとの出力仕様を確認してください。グローバル形式が JSON でも、"
+					"Data": " を指定しても、既定では "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1578,7 +1583,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " は表、"
+					"Data": " は表を、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1587,7 +1592,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " は元の内容を出力します。"
+					"Data": " はファイルの内容をそのまま出力します。"
 				}
 			]
 		},
@@ -1804,7 +1809,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260618123956-poyqeb5",
-				"updated": "20261128162557"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -1819,7 +1824,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123956-36n3vym",
-				"updated": "20260618123956"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -1834,7 +1839,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20260618123956-xqydfky",
-				"updated": "20260618123956"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -1847,11 +1852,70 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan --help           # 利用可能なすべてのコマンドを一覧\nsiyuan block --help     # block サブコマンドのパラメータを確認\n"
+					"Data": "siyuan --help           # 利用可能なすべてのコマンドを一覧\nsiyuan block --help     # block サブコマンドのパラメータを確認\nsiyuan skill --help\nsiyuan bazaar --help\nsiyuan web --help\nsiyuan http-request --help\nsiyuan unzip --help\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
 					"Data": "```"
+				}
+			]
+		},
+		{
+			"ID": "20261213112536-1u5ucwg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261213112536-1u5ucwg",
+				"updated": "20261213112536"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "復習セットとフラッシュカードのコマンドは "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan flashcard --help"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で確認できます。ノートの画像はまず "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "image list"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " または "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "pdf list"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で一覧表示します。PDF 画像のプレビューや抽出には、一覧のリビジョンを "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "pdf preview"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " または "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "pdf extract"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " に渡します。画像の前処理と PDF 画像のプレビューは Base64 データを返します。画像生成やネットワーク通信では外部サービスへのデータ送信や課金が発生する場合があります。"
 				}
 			]
 		},
@@ -1861,7 +1925,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123956-wnmv41o",
-				"updated": "20260618123956"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -2053,7 +2117,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123956-ds7m4ei",
-				"updated": "20260618123956"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -2593,7 +2657,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123956-ky3i2wm",
-				"updated": "20260618123956"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -2607,7 +2671,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260618123956-zrw94q4",
-				"updated": "20260618123956"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -2640,6 +2704,47 @@
 				{
 					"Type": "NodeText",
 					"Data": " を親文書の ID に置き換えます。省略するとノートブックの直下に作成されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261213112536-xk9i543",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261213112536-xk9i543",
+				"updated": "20261213112536"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "子文書の一覧表示、作成、移動では "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--parent"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で親文書の ID を指定できます。この場合、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--path"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " と "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--hpath"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は省略します。"
 				}
 			]
 		},
@@ -3416,7 +3521,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123956-5p7zdwt",
-				"updated": "20260809232000"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -3430,7 +3535,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260618123956-8kqwpje",
-				"updated": "20260618123956"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -3467,6 +3572,47 @@
 			]
 		},
 		{
+			"ID": "20261213112536-c1n8jkc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261213112536-c1n8jkc",
+				"updated": "20261213112536"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ブロック DOM を渡すには "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--data-type dom"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を指定します。対象ブロックの直前に挿入する場合は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--next"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、直後に挿入する場合は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--previous"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " にその ID を指定します。タブ、マインドマップとそれぞれの項目では、既定でブロックの種類が固定されます。"
+				}
+			]
+		},
+		{
 			"ID": "20260618123956-i974wri",
 			"Type": "NodeTable",
 			"TableAligns": [
@@ -3477,7 +3623,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20260618123956-i974wri",
-				"updated": "20260618123956"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -3884,7 +4030,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "["
 								},
 								{
 									"Type": "NodeTextMark",
@@ -3893,7 +4039,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ ["
+									"Data": "​] ["
 								},
 								{
 									"Type": "NodeTextMark",
@@ -3930,7 +4076,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​]"
+									"Data": "] ["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--next"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
 								}
 							]
 						},
@@ -4465,7 +4620,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123956-ksokxgt",
-				"updated": "20260618123956"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -4633,7 +4788,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123956-qya0v4w",
-				"updated": "20261024160716"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -5323,7 +5478,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123956-md7yb9b",
-				"updated": "20260618123956"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -5496,7 +5651,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123956-8pc77b2",
-				"updated": "20260618123956"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -5754,7 +5909,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123956-46i820c",
-				"updated": "20261016112115"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -6338,7 +6493,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123956-z9ut5gs",
-				"updated": "20261016112115"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -6774,7 +6929,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260630162856-8r99cgg",
-				"updated": "20260630162856"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -7155,7 +7310,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123956-j0br2aq",
-				"updated": "20261128162557"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -7705,7 +7860,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123956-hwmoois",
-				"updated": "20261128162557"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -8499,7 +8654,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123956-bwjupbj",
-				"updated": "20260618123956"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -8906,7 +9061,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123956-nz9azuf",
-				"updated": "20260618123956"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -9182,7 +9337,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123956-ypzy86p",
-				"updated": "20261024162311"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -9467,7 +9622,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123956-y28leh9",
-				"updated": "20260618123956"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -9818,7 +9973,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123956-z04nf9l",
-				"updated": "20260618123956"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -10118,7 +10273,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123956-8fytpqd",
-				"updated": "20261024162311"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -10132,7 +10287,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260618123956-uhdnhhw",
-				"updated": "20260618123956"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -10174,6 +10329,61 @@
 				{
 					"Type": "NodeText",
 					"Data": " を省略すると未使用のデータベースをすべて削除します。"
+				}
+			]
+		},
+		{
+			"ID": "20261213112536-6ugi94g",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261213112536-6ugi94g",
+				"updated": "20261213112536"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "database create --parent"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " に親ブロック ID を指定してデータベースを作成します。返されたデータベース、ブロック、ビューの各 ID を "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "database view get"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " に渡します。フィルター、並べ替え、グループ化、レイアウトを変更するときは、取得した "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "revision"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--revision"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " に指定します。行を一括追加するには "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "database items add --av db-id --items -"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で標準入力から JSON 配列を読み込みます。"
 				}
 			]
 		},
@@ -11536,7 +11746,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123956-3dnpn3h",
-				"updated": "20260618123956"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -11868,7 +12078,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123956-aiwr7s6",
-				"updated": "20260809232000"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -12361,7 +12571,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123956-89poc65",
-				"updated": "20260618123956"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -12375,12 +12585,98 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260618123956-bpnt0mp",
-				"updated": "20260618123956"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "ワークスペース内のファイルを操作します。すべてのパスはワークスペースからの相対パスです。"
+				}
+			]
+		},
+		{
+			"ID": "20261213112536-383af4l",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261213112536-383af4l",
+				"updated": "20261213112536"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "UTF-8 のテキストファイルを編集するには、まず "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "file read temp/demo.txt --with-metadata"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "revision"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を取得します。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "file edit"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--expected-revision"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " にその値を指定し、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--edits"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " に "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "oldText"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " と "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "newText"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " のペアを JSON 配列で渡します。置換元の文字列はそれぞれ 1 か所だけに存在する必要があります。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--dry-run"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で差分を確認できます。"
 				}
 			]
 		},

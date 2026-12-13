@@ -54,7 +54,10 @@ var databaseGetCmd = &cobra.Command{
 		}
 		switch outputFormat {
 		case "json":
-			return printJSON(model.NewAttributeViewMetadata(attrView))
+			return printJSON(struct {
+				*model.AttributeViewMetadata
+				SubItems *av.SubItemsConfig `json:"subItems,omitempty"`
+			}{model.NewAttributeViewMetadata(attrView), attrView.SubItems})
 		default:
 			printDatabaseMetadata(attrView)
 		}
@@ -81,7 +84,16 @@ var databaseRenderCmd = &cobra.Command{
 			size = 50
 		}
 
-		viewable, attrView, err := model.RenderAttributeView("", avID, viewID, query, page, size, nil, false, false)
+		options := model.AttributeViewRenderOptions{}
+		if cmd.Flags().Changed("nested") {
+			raw, _ := cmd.Flags().GetString("nested")
+			decoder := json.NewDecoder(strings.NewReader(raw))
+			decoder.DisallowUnknownFields()
+			if err := decoder.Decode(&options.Nested); err != nil || options.Nested == nil || !json.Valid([]byte(raw)) {
+				return fmt.Errorf("--nested requires a JSON object with optional expandedIDs, groupExpandedIDs and childPaging")
+			}
+		}
+		viewable, attrView, _, err := model.RenderAttributeViewWithTargetOptions("", avID, viewID, query, page, size, nil, "", false, false, "", "", options)
 		if err != nil {
 			return err
 		}
@@ -246,6 +258,7 @@ var databaseItemAddCmd = &cobra.Command{
 		viewID, _ := cmd.Flags().GetString("view")
 		groupID, _ := cmd.Flags().GetString("group")
 		previousID, _ := cmd.Flags().GetString("previous")
+		parentItemID, _ := cmd.Flags().GetString("parent-item")
 		isDetached, _ := cmd.Flags().GetBool("detached")
 		ignoreFill, _ := cmd.Flags().GetBool("ignore-default-fill")
 		if avID == "" {
@@ -272,7 +285,7 @@ var databaseItemAddCmd = &cobra.Command{
 		srcs := []map[string]any{src}
 
 		if err := model.PerformAttributeViewOperations([]*model.Operation{{Action: "insertAttrViewBlock", Srcs: srcs,
-			AvID: avID, ViewID: viewID, GroupID: groupID, PreviousID: previousID, IgnoreDefaultFill: ignoreFill}}); err != nil {
+			AvID: avID, ViewID: viewID, GroupID: groupID, PreviousID: previousID, ParentID: parentItemID, IgnoreDefaultFill: ignoreFill}}); err != nil {
 			return err
 		}
 		model.AppendPushReloadAttrViewEntry(avID)
@@ -533,6 +546,7 @@ func init() {
 
 	databaseRenderCmd.Flags().String("av", "", "attribute view ID (required)")
 	databaseRenderCmd.Flags().String("view", "", "view ID (default: current view)")
+	databaseRenderCmd.Flags().String("nested", "", "JSON hierarchy options for nested views, e.g. {} for roots")
 	databaseRenderCmd.Flags().String("query", "", "search query within the view")
 	databaseRenderCmd.Flags().IntP("page", "p", 1, "page number")
 	databaseRenderCmd.Flags().IntP("size", "s", 50, "page size")
@@ -556,6 +570,7 @@ func init() {
 	databaseItemAddCmd.Flags().String("block", "", "block ID to bind (default: auto-generate)")
 	databaseItemAddCmd.Flags().String("view", "", "view ID")
 	databaseItemAddCmd.Flags().String("group", "", "group ID for positioning")
+	databaseItemAddCmd.Flags().String("parent-item", "", "parent item ID for a child row")
 	databaseItemAddCmd.Flags().String("previous", "", "previous item ID for positioning")
 	databaseItemAddCmd.Flags().Bool("detached", false, "create detached row (not bound to a block)")
 	databaseItemAddCmd.Flags().Bool("ignore-default-fill", false, "skip filling default values")

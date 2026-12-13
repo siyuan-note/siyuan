@@ -47,7 +47,7 @@ var dailynoteCreateCmd = &cobra.Command{
 }
 
 var dailynoteAppendCmd = &cobra.Command{
-	Use:   "append --notebook <id> [--data <markdown> | --file <path>]",
+	Use:   "append --notebook <id> [--data <content> | --file <path>]",
 	Short: "Append block to today's daily note",
 	RunE: func(cmd *cobra.Command, args []string) error {
 		notebook, _ := cmd.Flags().GetString("notebook")
@@ -65,13 +65,15 @@ var dailynoteAppendCmd = &cobra.Command{
 			return err
 		}
 
+		dom, err := cliBlockDOM(cmd, data)
+		if err != nil {
+			return err
+		}
 		p, _, err := model.CreateDailyNote(notebook)
 		if err != nil {
 			return err
 		}
-
 		parentID := util.GetTreeID(p)
-		dom := markdownToBlockDOM(data)
 		transactions := []*model.Transaction{{
 			DoOperations: []*model.Operation{{
 				Action:   "appendInsert",
@@ -88,7 +90,7 @@ var dailynoteAppendCmd = &cobra.Command{
 }
 
 var dailynotePrependCmd = &cobra.Command{
-	Use:   "prepend --notebook <id> [--data <markdown> | --file <path>]",
+	Use:   "prepend --notebook <id> [--data <content> | --file <path>]",
 	Short: "Prepend block to today's daily note",
 	RunE: func(cmd *cobra.Command, args []string) error {
 		notebook, _ := cmd.Flags().GetString("notebook")
@@ -106,13 +108,15 @@ var dailynotePrependCmd = &cobra.Command{
 			return err
 		}
 
+		dom, err := cliBlockDOM(cmd, data)
+		if err != nil {
+			return err
+		}
 		p, _, err := model.CreateDailyNote(notebook)
 		if err != nil {
 			return err
 		}
-
 		parentID := util.GetTreeID(p)
-		dom := markdownToBlockDOM(data)
 		transactions := []*model.Transaction{{
 			DoOperations: []*model.Operation{{
 				Action:   "prependInsert",
@@ -132,11 +136,11 @@ func init() {
 	dailynoteCreateCmd.Flags().String("notebook", "", "notebook ID")
 
 	dailynoteAppendCmd.Flags().String("notebook", "", "notebook ID")
-	dailynoteAppendCmd.Flags().String("data", "", "markdown content")
+	dailynoteAppendCmd.Flags().String("data", "", "block content")
 	dailynoteAppendCmd.Flags().String("file", "", "read content from file path (- for stdin)")
 
 	dailynotePrependCmd.Flags().String("notebook", "", "notebook ID")
-	dailynotePrependCmd.Flags().String("data", "", "markdown content")
+	dailynotePrependCmd.Flags().String("data", "", "block content")
 	dailynotePrependCmd.Flags().String("file", "", "read content from file path (- for stdin)")
 
 	rootCmd.AddCommand(dailynoteCmd)

@@ -3,6 +3,7 @@ import {copyDocumentTitlePreview} from "../protyle/header/documentTitlePreview";
 import {getFlashcardV2InlineEditor} from "../card/flashcardV2InlineEditor";
 import {Layout} from "./index";
 import {revealAndroidTabletTab} from "./androidTabletTabStrip";
+import {observeDocumentTabs} from "./documentTabs";
 import {genUUID} from "../util/genID";
 import {
     fixWndFlex1,
@@ -208,6 +209,10 @@ export class Wnd {
         if (!dragElement) {
             return;
         }
+        observeDocumentTabs(this.headersElement, () => this.children.filter(tab => {
+            const init = tab.headElement?.dataset.initdata;
+            return tab.model instanceof Editor || (!tab.model && init && JSON.parse(init).instance === "Editor");
+        }).map(tab => tab.headElement));
         // 页签栏还会因分屏和侧栏伸缩而变窄，手动横向滚动时保留浏览位置。
         let headerWidth = 0;
         new ResizeObserver(([entry]) => {

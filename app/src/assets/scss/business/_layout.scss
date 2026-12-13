@@ -289,6 +289,13 @@
           flex: 1;
         }
 
+        &--wide {
+          min-width: 186px;
+          max-width: 220px;
+          flex-shrink: 1;
+          transition-property: background-color, color, box-shadow;
+        }
+
         &--document-drop {
           cursor: grabbing;
           flex: 0 0 200px;
@@ -414,6 +421,29 @@
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
+
+          &--fade {
+            text-overflow: clip;
+            mask-image: linear-gradient(to left, transparent 6px, #000 18px);
+          }
+
+          &--split {
+            display: flex;
+            text-align: left;
+            text-overflow: clip;
+          }
+
+          &--split > span {
+            overflow: hidden;
+            mask-image: linear-gradient(to left, transparent, #000 10px);
+          }
+
+          &--split > span:last-child {
+            flex-shrink: 0;
+            max-width: 55%;
+            white-space: pre;
+            mask-image: linear-gradient(to right, transparent, #000 8px);
+          }
         }
 
         &__close {

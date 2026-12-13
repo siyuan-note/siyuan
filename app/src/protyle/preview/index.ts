@@ -55,6 +55,7 @@ export class Preview {
         const actionElement = document.createElement("div");
         actionElement.className = "protyle-preview__action";
         const actionHtml: string[] = [];
+        const copyClass = "b3-button b3-button--neutral b3-button--icon b3-tooltips b3-tooltips__w";
         for (let i = 0; i < actions.length; i++) {
             const action = actions[i];
             if (typeof action === "object") {
@@ -63,22 +64,20 @@ export class Preview {
             }
             switch (action) {
                 case "desktop":
-                    actionHtml.push(`<button type="button" class="protyle-preview__action--current" data-type="desktop">${window.siyuan.languages.desktop}</button>`);
-                    break;
                 case "tablet":
-                    actionHtml.push(`<button type="button" data-type="tablet">${window.siyuan.languages.tablet}</button>`);
+                case "mobile": {
+                    const current = action === "desktop";
+                    actionHtml.push(`<button type="button" class="b3-button b3-button--neutral${current ? " protyle-preview__action--current" : ""}" data-type="${action}" aria-pressed="${current}">${window.siyuan.languages[action]}</button>`);
                     break;
-                case "mobile":
-                    actionHtml.push(`<button type="button" data-type="mobile">${window.siyuan.languages.mobile}</button>`);
-                    break;
+                }
                 case "mp-wechat":
-                    actionHtml.push(`<button type="button" data-type="mp-wechat" class="b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.copyToWechatMP}"><svg><use xlink:href="#iconMp"></use></svg></button>`);
+                    actionHtml.push(`<button type="button" data-type="mp-wechat" class="${copyClass}" aria-label="${window.siyuan.languages.copyToWechatMP}"><svg><use xlink:href="#iconMp"></use></svg></button>`);
                     break;
                 case "zhihu":
-                    actionHtml.push(`<button type="button" data-type="zhihu" class="b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.copyToZhihu}"><svg><use xlink:href="#iconZhihu"></use></svg></button>`);
+                    actionHtml.push(`<button type="button" data-type="zhihu" class="${copyClass}" aria-label="${window.siyuan.languages.copyToZhihu}"><svg><use xlink:href="#iconZhihu"></use></svg></button>`);
                     break;
                 case "yuque":
-                    actionHtml.push(`<button type="button" data-type="yuque" class="b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.copyToYuque}"><svg><use xlink:href="#iconYuque"></use></svg></button>`);
+                    actionHtml.push(`<button type="button" data-type="yuque" class="${copyClass}" aria-label="${window.siyuan.languages.copyToYuque}"><svg><use xlink:href="#iconYuque"></use></svg></button>`);
                     break;
             }
         }
@@ -174,6 +173,9 @@ export class Preview {
                     if (type !== "mp-wechat" && type !== "zhihu" && type !== "yuque") {
                         actionElement.querySelectorAll("button").forEach((item) => {
                             item.classList.remove("protyle-preview__action--current");
+                            if (item.hasAttribute("aria-pressed")) {
+                                item.setAttribute("aria-pressed", String(item === target));
+                            }
                         });
                         target.classList.add("protyle-preview__action--current");
                         if (["desktop", "tablet", "mobile"].includes(type)) {

@@ -266,7 +266,8 @@ const installRemoteFrontendProtocol = (target: KernelTarget): void => {
                 responseHeaders.set("Content-Security-Policy",
                     createRemoteDocumentContentSecurityPolicy(fs.readFileSync(localResource as string, "utf8"),
                         target.origin,
-                        requestURL.pathname === "/check-auth" ? undefined : target.extensionScriptNonce));
+                        requestURL.pathname === "/check-auth" ? undefined : target.extensionScriptNonce,
+                        requestURL.pathname !== "/check-auth" && target.trustRemoteJSEmbeds));
                 return new Response(localResponse.body, {
                     status: localResponse.status,
                     statusText: localResponse.statusText,

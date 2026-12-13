@@ -1,4 +1,7 @@
 {
+	"trustRemoteJSEmbeds": "Permitir consultas JavaScript incrustadas",
+	"trustRemoteJSEmbedsTip": "Al activar esta opción los scripts de consulta de documentos remotos se ejecutan en este dispositivo. Actívala solo si confías en el contenido",
+	"remoteJSEmbedsDisabled": "Esta conexión remota no permite consultas //!js incrustadas",
 	"flashcardClozeContextHint": "Los bloques sin grupo permanecen visibles. Asigna al menos un bloque a un grupo",
 	"uploadImgMaxWidthPercent": "Ancho máximo predeterminado de las imágenes recién subidas",
 	"uploadImgMaxWidthPercentTip": "Limita el ancho de visualización máximo predeterminado de las imágenes recién subidas como porcentaje del ancho del editor; las imágenes más pequeñas conservan su tamaño original y 0 significa sin límite",

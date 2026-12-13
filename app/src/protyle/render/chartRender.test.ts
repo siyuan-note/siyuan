@@ -162,7 +162,8 @@ const browserCases = async (sources: Record<string, string>, libraries: Record<s
         "../util/processCode": {processRender: chartAPI.chartRender},
         "../util/compatibility": {isMac: () => false, isIPhone: () => mobile && modern, isIPad: () => false, isSafari: () => modern,
             isInAndroid: () => false, setStorageVal: () => {}, saveExportFile: async () => {}},
-        "../../util/hostCapabilities": {getHostCapabilities: () => ({documentImportExport: true}), sanitizeKernelHTML: (text: string) => text},
+        "../../util/hostCapabilities": {getHostCapabilities: () => ({documentImportExport: true}),
+            getJSEmbedRestriction: (): undefined => undefined, sanitizeKernelHTML: (text: string) => text},
         "../../menus/util": {writePNGBlob: async (blob: Blob) => remember(blob)},
     };
     const exports = {} as typeof import("../export/util");

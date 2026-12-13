@@ -279,6 +279,38 @@
 			]
 		},
 		{
+			"ID": "20261213163000-l2nobxg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261213163000-l2nobxg",
+				"updated": "20261213163000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "僅在信任遠端文件內容時勾選 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "允許執行 JavaScript 查詢嵌入區塊"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，或在命令列中加入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--trust-remote-js-embeds"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。查詢指令碼會在本機執行。此選項預設關閉，獨立於外掛授權。變更後請重新連線。"
+				}
+			]
+		},
+		{
 			"ID": "20260908082237-hz1tyvi",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -511,7 +543,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "HTML 和 SVG 區塊、資料庫範本及 JavaScript 查詢嵌入區塊中的指令碼不會執行，iframe 區塊不可用；圖表、圖解和數學公式等渲染結果會進行安全淨化"
+									"Data": "HTML 和 SVG 區塊和資料庫範本中的指令碼不會執行，iframe 區塊不可用；圖表、圖解和數學公式等渲染結果會進行安全淨化"
 								}
 							]
 						}

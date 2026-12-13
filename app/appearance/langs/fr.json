@@ -1,4 +1,7 @@
 {
+	"trustRemoteJSEmbeds": "Autoriser les requêtes JavaScript intégrées",
+	"trustRemoteJSEmbedsTip": "Après activation les scripts de requête des documents distants s’exécutent sur cet appareil. Activez cette option uniquement si vous faites confiance au contenu",
+	"remoteJSEmbedsDisabled": "Cette connexion distante n’autorise pas les requêtes //!js intégrées",
 	"flashcardClozeContextHint": "Les blocs sans groupe restent visibles. Affectez au moins un bloc à un groupe",
 	"uploadImgMaxWidthPercent": "Largeur maximale par défaut des images nouvellement téléversées",
 	"uploadImgMaxWidthPercentTip": "Limiter la largeur d’affichage maximale par défaut des images nouvellement téléversées en pourcentage de la largeur de l’éditeur ; les images plus petites conservent leur taille d’origine, 0 signifie aucune limite",

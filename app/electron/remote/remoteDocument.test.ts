@@ -75,3 +75,13 @@ test("remote document CSP covers the app templates and authorization page", () =
         assert.equal(policy.includes("'unsafe-eval'"), false);
     });
 });
+
+test("query embed trust only enables dynamic evaluation on the selected host", () => {
+    const origin = "https://example.com";
+    const target = createRemoteKernelTarget(origin, ["--trust-remote-js-embeds"]);
+    assert.equal(target.trustRemoteExtensions, false);
+    assert.equal(createRemoteKernelTarget(origin, ["--trust-remote-js-embeds=false"]).trustRemoteJSEmbeds, false);
+    const policy = createRemoteDocumentContentSecurityPolicy("", origin, target.extensionScriptNonce, target.trustRemoteJSEmbeds);
+    assert.equal(policy, createRemoteDocumentContentSecurityPolicy("", origin)
+        .replace("'wasm-unsafe-eval'", "'wasm-unsafe-eval' 'unsafe-eval'"));
+});

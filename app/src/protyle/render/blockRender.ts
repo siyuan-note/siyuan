@@ -9,7 +9,7 @@ import {isEncryptedBox} from "../../util/pathName";
 import {disabledWYSIWYG} from "../util/disabledWYSIWYG";
 import {normalizeHTMLAssetIFrameBlockDOM} from "../../asset/html";
 import {finishCustomEmbedRender, finishEmptyEmbedRender, IEmbedRenderLoadingState} from "./embedRenderState";
-import {getHostCapabilities} from "../../util/hostCapabilities";
+import {getHostCapabilities, getJSEmbedRestriction} from "../../util/hostCapabilities";
 import {isDirectHeadingEmbed} from "./embedHeading";
 import {isFoldedRenderContent} from "./foldedContent";
 import {getEmbedBreadcrumbPaths, resolveEmbedBreadcrumbPreference} from "./embedBreadcrumb";
@@ -59,9 +59,9 @@ export const blockRender = (protyle: IProtyle, element: Element, top?: number, o
         const breadcrumb = resolveEmbedBreadcrumbPreference(item.getAttribute("breadcrumb"), window.siyuan.config.editor.embedBlockBreadcrumb);
 
         if (content.startsWith("//!js")) {
-            // 安全模式下禁用 JS 查询嵌入块，与代码片段（CSS/JS snippet）的处理保持一致
-            if (window.siyuan.config.system.safeMode || getHostCapabilities().remoteKernel) {
-                renderEmbed([], protyle, item, top, window.siyuan.languages.safeModeJSTip, onEmbedRender);
+            const restriction = getJSEmbedRestriction(window.siyuan.config.system.safeMode, getHostCapabilities());
+            if (restriction) {
+                renderEmbed([], protyle, item, top, window.siyuan.languages[restriction], onEmbedRender);
                 return;
             }
             const renderError = (error: unknown) => {

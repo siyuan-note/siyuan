@@ -1,3 +1,4 @@
+import {getJSEmbedRestriction} from "../../util/hostCapabilities";
 import * as assert from "node:assert/strict";
 import {readFileSync, readdirSync} from "node:fs";
 import * as path from "node:path";
@@ -37,7 +38,7 @@ test("PDF previews preserve localized titles and suggest safe filenames in the r
             ipcRenderer: {invoke: async () => 1},
             getAvailableExportPath: async () => defaultDirectory,
             setInlineStyle: async () => "",
-            getHostCapabilities: () => ({}),
+            getHostCapabilities: () => ({jsEmbeds: true}), getJSEmbedRestriction,
             getPluginStyle: async () => "",
             getSnippetCSS: () => "",
             getSnippetJS: () => "",

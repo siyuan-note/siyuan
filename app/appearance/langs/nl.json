@@ -1,4 +1,7 @@
 {
+	"trustRemoteJSEmbeds": "Ingesloten JavaScript-query’s toestaan",
+	"trustRemoteJSEmbedsTip": "Na inschakeling worden queryscripts uit externe documenten lokaal uitgevoerd. Schakel dit alleen in als u de inhoud vertrouwt",
+	"remoteJSEmbedsDisabled": "Deze externe verbinding staat geen ingesloten //!js-query’s toe",
 	"flashcardClozeContextHint": "Blokken zonder groep blijven zichtbaar. Wijs minstens één blok toe aan een groep",
 	"uploadImgMaxWidthPercent": "Standaard maximale breedte van nieuw geüploade afbeeldingen",
 	"uploadImgMaxWidthPercentTip": "Beperk de standaard maximale weergavebreedte van nieuw geüploade afbeeldingen tot een percentage van de editorbreedte; kleinere afbeeldingen behouden hun oorspronkelijke grootte en 0 betekent geen limiet",

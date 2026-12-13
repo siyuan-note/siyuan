@@ -1,4 +1,7 @@
 {
+	"trustRemoteJSEmbeds": "Eingebettete JavaScript-Abfragen zulassen",
+	"trustRemoteJSEmbedsTip": "Nach der Aktivierung werden Abfrageskripte aus entfernten Dokumenten lokal ausgeführt. Nur aktivieren, wenn Sie den Dokumentinhalten vertrauen",
+	"remoteJSEmbedsDisabled": "Diese Remoteverbindung erlaubt keine eingebetteten //!js-Abfragen",
 	"flashcardClozeContextHint": "Blöcke ohne Gruppe bleiben sichtbar. Weise mindestens einem Block eine Gruppe zu",
 	"uploadImgMaxWidthPercent": "Standardmäßige maximale Breite neu hochgeladener Bilder",
 	"uploadImgMaxWidthPercentTip": "Die standardmäßige maximale Anzeigebreite neu hochgeladener Bilder als Prozentsatz der Editorbreite begrenzen; kleinere Bilder behalten ihre Originalgröße, 0 bedeutet keine Begrenzung",

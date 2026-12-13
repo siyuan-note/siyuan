@@ -128,6 +128,12 @@ if (!process.versions.electron) {
             assert.deepEqual((await invoke({cmd: "init"})).entries, []);
             assert.ok(await evaluate('document.getElementById("restartTip").textContent.length > 10'));
             fs.writeFileSync(path.join(os.tmpdir(), "siyuan-connections-preview.png"), (await window.webContents.capturePage()).toPNG());
+            assert.ok(await evaluate(`["trust", "embeds"].every(id => {
+                const input = document.getElementById(id);
+                const box = input.getBoundingClientRect();
+                const text = input.nextElementSibling.getBoundingClientRect();
+                return Math.abs(box.top + box.height / 2 - text.top - text.height / 2) < 1;
+            })`));
             assert.match((await invoke({cmd: "open", origin})).error, /./);
             serverVersion = "2.0.0";
             assert.ok((await invoke({cmd: "check", origin})).error);
@@ -147,7 +153,10 @@ if (!process.versions.electron) {
             assert.deepEqual(await invoke({cmd: "open", origin}), {});
             assert.equal(restarts[0].origin, origin);
             assert.equal(restarts[0].trustRemoteExtensions, false);
+            assert.equal(restarts[0].trustRemoteJSEmbeds, false);
             assert.ok((await invoke({cmd: "trust", origin, trustRemoteExtensions: "true"})).error);
+            assert.ok((await invoke({cmd: "trust", origin, trustRemoteJSEmbeds: "true"})).error);
+            assert.equal((await invoke({cmd: "trust", origin, trustRemoteJSEmbeds: true})).entries[0].trustRemoteJSEmbeds, true);
             assert.ok((await invoke({cmd: "trust", origin: "https://example.com:8443", trustRemoteExtensions: true})).error);
             assert.equal((await invoke({cmd: "trust", origin, trustRemoteExtensions: true})).entries[0].trustRemoteExtensions, true);
             assert.deepEqual(readConnections(path.join(profile, "connections.json")).trustedOrigins, [origin]);
@@ -166,6 +175,7 @@ if (!process.versions.electron) {
             assert.ok((await invoke({cmd: "remove", origin})).entries);
             assert.deepEqual(readConnections(path.join(profile, "connections.json")).origins, []);
             assert.deepEqual(readConnections(path.join(profile, "connections.json")).trustedOrigins, []);
+            assert.deepEqual(readConnections(path.join(profile, "connections.json")).trustedJSEmbedOrigins, []);
             slow = true;
             const pending = invoke({cmd: "check", origin});
             await new Promise(resolve => setTimeout(resolve, 50));
@@ -253,7 +263,9 @@ if (!process.versions.electron) {
             }
             const windowCount = BrowserWindow.getAllWindows().length;
             assert.equal(await runDialog('document.querySelector("[data-field=trust]").checked'), false);
+            assert.equal(await runDialog('document.querySelector("[data-field=embeds]").checked'), false);
             await runDialog('document.querySelector("[data-field=trust]").checked = true; document.querySelector("[data-field=trust]").dispatchEvent(new Event("change"))');
+            await runDialog('document.querySelector("[data-field=embeds]").click()');
             await runDialog('window.openRemoteConnection(); document.querySelector("[data-field=connect]").click()');
             await waitDialog('!document.querySelector("[data-field=auth]").classList.contains("fn__none")');
             assert.equal(BrowserWindow.getAllWindows().length, windowCount);
@@ -264,6 +276,7 @@ if (!process.versions.electron) {
             assert.equal(restarts.length, 2);
             assert.equal(restarts[1].origin, origin);
             assert.equal(restarts[1].trustRemoteExtensions, true);
+            assert.equal(restarts[1].trustRemoteJSEmbeds, true);
             assert.deepEqual(readConnections(path.join(profile, "connections.json")).trustedOrigins, [origin]);
             assert.ok((await handler({sender: dialogHost.webContents, senderFrame: {}}, {cmd: "init", dialog: true})).error);
             await runDialog('document.querySelector("[data-field=cancel]").click()');
@@ -281,14 +294,20 @@ if (!process.versions.electron) {
             }
             await runDialog('document.querySelector("[data-field=origin]").value = "https://example.com:8443"; document.querySelector("[data-field=origin]").dispatchEvent(new Event("input"))');
             assert.equal(await runDialog('document.querySelector("[data-field=trust]").checked'), false);
+            assert.equal(await runDialog('document.querySelector("[data-field=embeds]").checked'), false);
             await runDialog(`document.querySelector("[data-field=origin]").value = ${JSON.stringify(origin)}; document.querySelector("[data-field=origin]").dispatchEvent(new Event("input"))`);
             assert.equal(await runDialog('document.querySelector("[data-field=trust]").checked'), true);
+            assert.equal(await runDialog('document.querySelector("[data-field=embeds]").checked'), true);
             await runDialog('document.querySelector("[data-field=history] input").click()');
             await waitDialog('!document.querySelector("[data-field=trust]").checked');
             assert.deepEqual(readConnections(path.join(profile, "connections.json")).trustedOrigins, []);
             await runDialog('document.querySelector("[data-field=connect]").click()');
             await waitDialog('!document.querySelector("[data-field=connect]").disabled');
             assert.equal(restarts[2].trustRemoteExtensions, false);
+            assert.equal(restarts[2].trustRemoteJSEmbeds, true);
+            await runDialog('document.querySelectorAll("[data-field=history] input")[1].click()');
+            await waitDialog('!document.querySelector("[data-field=embeds]").checked');
+            assert.deepEqual(readConnections(path.join(profile, "connections.json")).trustedJSEmbedOrigins, []);
             dialogHost.destroy();
             otherWindow.destroy();
             console.log("Connection manager passed");

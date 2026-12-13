@@ -38,6 +38,7 @@ type ConnectionHistory = {
     origins: string[];
     migrated?: string[];
     trustedOrigins: string[];
+    trustedJSEmbedOrigins: string[];
     [key: string]: unknown;
 };
 
@@ -57,6 +58,7 @@ type RestartTarget = {
     origin: string;
     lang: string;
     trustRemoteExtensions: boolean;
+    trustRemoteJSEmbeds: boolean;
     sessionHandoff?: string;
 };
 
@@ -209,12 +211,14 @@ const createConnectionManager = ({confDir, languageDir, assetsDir = runtime.path
     const list = () => {
         const history = readConnections(file);
         return history.origins.map((origin: string) => ({mode: "remote", origin,
-            trustRemoteExtensions: history.trustedOrigins.includes(origin)}));
+            trustRemoteExtensions: history.trustedOrigins.includes(origin),
+            trustRemoteJSEmbeds: history.trustedJSEmbedOrigins.includes(origin)}));
     };
-    const setTrust = (history: ConnectionHistory, origin: string, trusted: boolean): void => {
-        history.trustedOrigins = history.trustedOrigins.filter(item => item !== origin && history.origins.includes(item));
-        if (trusted === true) {
-            history.trustedOrigins.push(origin);
+    const setTrust = (history: ConnectionHistory, origin: string, key: "trustedOrigins" | "trustedJSEmbedOrigins",
+                      trusted: boolean): void => {
+        history[key] = history[key].filter(item => item !== origin && history.origins.includes(item));
+        if (trusted) {
+            history[key].push(origin);
         }
     };
     // 语言标记只接受 en / en-US 这类写法，其余一律退回系统语言。
@@ -311,21 +315,24 @@ const createConnectionManager = ({confDir, languageDir, assetsDir = runtime.path
                 const origin = normalizeRemoteKernelOrigin(data.origin);
                 updateHistory(history => {
                     history.origins = history.origins.filter(item => item !== origin);
-                    setTrust(history, origin, false);
+                    setTrust(history, origin, "trustedOrigins", false);
+                    setTrust(history, origin, "trustedJSEmbedOrigins", false);
                 });
                 return {entries: list()};
             }
 
             case "trust": {
                 const origin = normalizeOrigin(data.origin);
-                if (typeof data.trustRemoteExtensions !== "boolean") {
+                const embeds = data.trustRemoteJSEmbeds !== undefined;
+                const trusted = embeds ? data.trustRemoteJSEmbeds : data.trustRemoteExtensions;
+                if (typeof trusted !== "boolean" || (embeds && data.trustRemoteExtensions !== undefined)) {
                     throw new Error(languages().remoteKernelConnectionFailed);
                 }
                 updateHistory(history => {
                     if (!history.origins.includes(origin)) {
                         throw new Error(languages().remoteKernelConnectionFailed);
                     }
-                    setTrust(history, origin, data.trustRemoteExtensions);
+                    setTrust(history, origin, embeds ? "trustedJSEmbedOrigins" : "trustedOrigins", trusted);
                 });
                 return {entries: list()};
             }
@@ -338,11 +345,13 @@ const createConnectionManager = ({confDir, languageDir, assetsDir = runtime.path
                 }
                 await getRemoteSession({origin}).cookies.flushStore();
                 const trustRemoteExtensions = data.trustRemoteExtensions === true;
+                const trustRemoteJSEmbeds = data.trustRemoteJSEmbeds === true;
                 updateHistory(history => {
                     history.origins = [origin, ...history.origins.filter(item => item !== origin)].slice(0, MAX_HISTORY_ORIGINS);
-                    setTrust(history, origin, trustRemoteExtensions);
+                    setTrust(history, origin, "trustedOrigins", trustRemoteExtensions);
+                    setTrust(history, origin, "trustedJSEmbedOrigins", trustRemoteJSEmbeds);
                 });
-                await restart({mode: "remote", origin, lang: language, trustRemoteExtensions,
+                await restart({mode: "remote", origin, lang: language, trustRemoteExtensions, trustRemoteJSEmbeds,
                     sessionHandoff: await stageSession(origin)});
                 return {};
             }

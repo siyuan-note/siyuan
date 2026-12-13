@@ -279,6 +279,38 @@
 			]
 		},
 		{
+			"ID": "20261213163000-m37dolj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261213163000-m37dolj",
+				"updated": "20261213163000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "仅在信任远程文档内容时勾选 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "允许执行 JavaScript 查询嵌入块"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，或在命令行中添加 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--trust-remote-js-embeds"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。查询脚本会在本机执行。此项默认关闭，独立于插件授权。更改后请重新连接。"
+				}
+			]
+		},
+		{
 			"ID": "20260908082237-cfxcjm5",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -511,7 +543,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "HTML 和 SVG 块、数据库模板及 JavaScript 查询嵌入块中的脚本不会执行，iframe 块不可用；图表、图形和数学公式等渲染结果会进行安全净化"
+									"Data": "HTML 和 SVG 块和数据库模板中的脚本不会执行，iframe 块不可用；图表、图形和数学公式等渲染结果会进行安全净化"
 								}
 							]
 						}

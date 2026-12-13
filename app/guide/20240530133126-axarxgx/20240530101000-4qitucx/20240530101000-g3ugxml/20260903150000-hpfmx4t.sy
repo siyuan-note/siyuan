@@ -307,6 +307,38 @@
 			]
 		},
 		{
+			"ID": "20261213163000-t824hkp",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261213163000-t824hkp",
+				"updated": "20261213163000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "リモート文書の内容を信頼できる場合に限り、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "JavaScript クエリ埋め込みブロックの実行を許可"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選択するか、起動引数に "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--trust-remote-js-embeds"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を追加してください。クエリスクリプトはこの端末で実行されます。この設定は既定で無効で、プラグインの許可とは独立しています。変更後は再接続してください。"
+				}
+			]
+		},
+		{
 			"ID": "20261024164212-qtxtlmz",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -563,7 +595,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "HTML／SVG ブロック、データベーステンプレート、JavaScript クエリ埋め込みブロック内のスクリプトは実行されません。iframe ブロックは利用できません。チャート、ダイアグラム、数式などのレンダリング結果は安全のためサニタイズされます"
+									"Data": "HTML／SVG ブロックとデータベーステンプレート内のスクリプトは実行されません。iframe ブロックは利用できません。チャート、ダイアグラム、数式などのレンダリング結果は安全のためサニタイズされます"
 								}
 							]
 						}

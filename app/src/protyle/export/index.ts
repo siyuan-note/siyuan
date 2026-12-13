@@ -15,7 +15,7 @@ import {replaceLocalPath} from "../../editor/rename";
 import {getScreenWidth, isInMobileApp, saveExportFile, setStorageVal} from "../util/compatibility";
 import {getFrontend, isBrowser} from "../../util/functions";
 import {isEncryptedBox} from "../../util/pathName";
-import {getHostCapabilities} from "../../util/hostCapabilities";
+import {getHostCapabilities, getJSEmbedRestriction} from "../../util/hostCapabilities";
 import {getLastExportPath, setLastExportPath} from "./path";
 import {normalizeHeadingPageBreakLevels} from "./headingPageBreaks";
 import {headingPageBreakControls} from "./headingPageBreaksUI";
@@ -240,6 +240,7 @@ const renderPDF = async (id: string) => {
     const exportResourceVersion = Constants.NODE_ENV === "development" ?
         `${Constants.SIYUAN_VERSION}-${Date.now()}` : Constants.SIYUAN_VERSION;
     // data-theme-mode="light" https://github.com/siyuan-note/siyuan/issues/7379
+    const jsRestriction = getJSEmbedRestriction(window.siyuan.config.system.safeMode, getHostCapabilities());
     const html = `<!DOCTYPE html>
 <html lang="${window.siyuan.config.appearance.lang}" data-theme-mode="light" data-light-theme="${window.siyuan.config.appearance.themeLight}" data-dark-theme="${window.siyuan.config.appearance.themeDark}">
 <head>
@@ -784,8 +785,8 @@ ${getIconScript(servePath)}
         Protyle.setAutoDirection(previewElement, ${!!window.siyuan.config.editor.autoDirection});
         Protyle.observeTableCorners(previewElement);
         await Protyle.renderExportJSEmbeds(wysElement, {
-            disabled: ${window.siyuan.config.system.safeMode || getHostCapabilities().remoteKernel},
-            disabledTip: ${toScriptLiteral(window.siyuan.languages.safeModeJSTip)},
+            disabled: ${!!jsRestriction},
+            disabledTip: ${toScriptLiteral(jsRestriction ? window.siyuan.languages[jsRestriction] : "")},
             rootID: "${id}",
             headingMode: ${window.siyuan.config.editor.headingEmbedMode},
         }, async (url, data) => {

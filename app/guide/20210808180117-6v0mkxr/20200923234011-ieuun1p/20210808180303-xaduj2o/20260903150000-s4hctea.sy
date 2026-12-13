@@ -307,6 +307,38 @@
 			]
 		},
 		{
+			"ID": "20261213163000-ell2yjy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261213163000-ell2yjy",
+				"updated": "20261213163000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Only if you trust the contents of remote documents, select "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Allow JavaScript query embeds"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or add "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--trust-remote-js-embeds"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to the command line. Query scripts run on this device. This option is off by default and independent of plugin trust. Reconnect after changing it."
+				}
+			]
+		},
+		{
 			"ID": "20261024164212-7fj1mfw",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -563,7 +595,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Scripts in HTML and SVG blocks, database templates, and JavaScript query embeds are not executed; iframe blocks are unavailable. Chart, diagram, and math rendering results are sanitized"
+									"Data": "Scripts in HTML and SVG blocks and database templates are not executed; iframe blocks are unavailable. Chart, diagram, and math rendering results are sanitized"
 								}
 							]
 						}

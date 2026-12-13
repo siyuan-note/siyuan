@@ -38,10 +38,13 @@ test("remote extension trust requires the exact startup flag and a valid remote 
     assert.throws(() => createRemoteKernelTarget(undefined, args));
     assert.deepEqual(getKernelConnection(target), {
         kernelMode: "remote", ownsKernel: false, kernelOrigin: target.origin,
-        trustRemoteExtensions: true, extensionScriptNonce: target.extensionScriptNonce,
+        trustRemoteExtensions: true, trustRemoteJSEmbeds: false, extensionScriptNonce: target.extensionScriptNonce,
     });
     assert.equal(getKernelConnection({...target, mode: "local"}).trustRemoteExtensions, false);
     assert.equal(getKernelConnection({...target, mode: "local"}).extensionScriptNonce, undefined);
+    const embeds = createRemoteKernelTarget("https://example.com", ["--trust-remote-js-embeds"]);
+    assert.equal(getKernelConnection(embeds).trustRemoteJSEmbeds, true);
+    assert.equal(getKernelConnection({...embeds, mode: "local"}).trustRemoteJSEmbeds, false);
     assert.equal(getKernelConnection(undefined), undefined);
 });
 

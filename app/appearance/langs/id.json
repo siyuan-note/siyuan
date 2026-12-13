@@ -1,4 +1,7 @@
 {
+	"trustRemoteJSEmbeds": "Izinkan kueri JavaScript tersemat",
+	"trustRemoteJSEmbedsTip": "Saat diaktifkan skrip kueri dari dokumen jarak jauh dijalankan di perangkat ini. Aktifkan hanya jika Anda memercayai isi dokumen",
+	"remoteJSEmbedsDisabled": "Koneksi jarak jauh ini tidak mengizinkan kueri //!js tersemat",
 	"flashcardClozeContextHint": "Blok tanpa grup tetap terlihat. Masukkan setidaknya satu blok ke dalam grup",
 	"uploadImgMaxWidthPercent": "Lebar maksimum default untuk gambar yang baru diunggah",
 	"uploadImgMaxWidthPercentTip": "Batasi lebar tampilan maksimum default gambar yang baru diunggah sebagai persentase lebar editor; gambar yang lebih kecil tetap mempertahankan ukuran aslinya dan 0 berarti tanpa batas",

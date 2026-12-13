@@ -15,7 +15,7 @@ import {processRender} from "../util/processCode";
 import {renderChartsForImage} from "../render/chartRender";
 import {isInAndroid, isIPad, isIPhone, isMac, isSafari, saveExportFile, setStorageVal} from "../util/compatibility";
 import {useShell} from "../../util/pathName";
-import {getHostCapabilities, sanitizeKernelHTML} from "../../util/hostCapabilities";
+import {getHostCapabilities, getJSEmbedRestriction, sanitizeKernelHTML} from "../../util/hostCapabilities";
 import {copyPNGByLink, writePNGBlob} from "../../menus/util";
 import {getExportImageLayoutScale, getExportImageSize, isExportImageSizeSupported, observeExportImageLayout, updateExportImageLayout} from "./imageLayout";
 import {getExportImageFontCSS, getExportImageLocalFontCSS} from "./imageFonts";
@@ -353,9 +353,10 @@ export const exportImage = (id: string, copyOnly = false) => {
             }
             previewElement.setAttribute(key, response.data.attrs[key]);
         });
+        const jsRestriction = getJSEmbedRestriction(window.siyuan.config.system.safeMode, getHostCapabilities());
         await renderExportJSEmbeds(previewElement, {
-            disabled: window.siyuan.config.system.safeMode || getHostCapabilities().remoteKernel,
-            disabledTip: window.siyuan.languages.safeModeJSTip,
+            disabled: !!jsRestriction,
+            disabledTip: jsRestriction ? window.siyuan.languages[jsRestriction] : "",
             rootID: id,
             headingMode: window.siyuan.config.editor.headingEmbedMode,
         }, fetchSyncPost);

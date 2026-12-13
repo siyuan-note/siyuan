@@ -1,4 +1,7 @@
 {
+	"trustRemoteJSEmbeds": "Dozvoli ugrađene JavaScript upite",
+	"trustRemoteJSEmbedsTip": "Nakon uključivanja skripte upita iz udaljenih dokumenata izvršavaju se na ovom uređaju. Uključite samo ako verujete sadržaju dokumenata",
+	"remoteJSEmbedsDisabled": "Ova udaljena veza ne dozvoljava ugrađene //!js upite",
 	"flashcardClozeContextHint": "Блокови без групе остају видљиви. Доделите бар један блок групи",
 	"uploadImgMaxWidthPercent": "Podrazumevana maksimalna širina novo otpremljenih slika",
 	"uploadImgMaxWidthPercentTip": "Ograniči podrazumevanu maksimalnu širinu prikaza novo otpremljenih slika kao procenat širine uređivača; manje slike zadržavaju originalnu veličinu, a 0 znači bez ograničenja",

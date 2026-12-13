@@ -838,7 +838,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "JavaScript embeds are rendered when exporting an image or PDF. Export waits for the script and its block query to finish. Scripts remain disabled in safe mode and when using a remote kernel."
+					"Data": "JavaScript embeds are rendered when exporting an image or PDF. Export waits for the script and its block query to finish. Remote connections require separate permission to run JavaScript query embeds. Safe mode always blocks scripts."
 				}
 			]
 		},

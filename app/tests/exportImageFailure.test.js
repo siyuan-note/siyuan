@@ -22,7 +22,8 @@ const createExport = (copyOnly = false, failRendering = false) => {
     const element = {setAttribute() {}, querySelector: selector => selector === ".fn__loading" ?
         (loading ? {remove: () => { loading = false; }} : null) : control(selector)};
     const deps = new Proxy({
-        getHostCapabilities: () => ({documentImportExport: true}), Constants: {LOCAL_EXPORTIMG: "image"},
+        getHostCapabilities: () => ({documentImportExport: true}), getJSEmbedRestriction: () => undefined,
+        Constants: {LOCAL_EXPORTIMG: "image"},
         AdaptiveDialog: class {element = element; destroy() { connected = false; }},
         fetchPost: (url, data, callback) => {
             let resolve;

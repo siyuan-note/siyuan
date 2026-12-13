@@ -1,4 +1,7 @@
 {
+	"trustRemoteJSEmbeds": "允许执行 JavaScript 查询嵌入块",
+	"trustRemoteJSEmbedsTip": "启用后远程文档中的查询脚本将在本机执行，请仅在信任文档内容时启用",
+	"remoteJSEmbedsDisabled": "当前远程连接未允许执行 //!js 查询嵌入块",
 	"flashcardClozeContextHint": "未选择分组的块会一直显示。请至少为一个块选择分组",
 	"uploadImgMaxWidthPercent": "新上传图片默认最大宽度",
 	"uploadImgMaxWidthPercentTip": "按编辑器宽度百分比限制新上传图片的默认最大显示宽度，小于该宽度的图片保持原尺寸，0 表示不限制",

@@ -22,7 +22,7 @@ const browserCases = async (sources: Record<string, string>, css: string, luteSo
         isEntryVisible: (key: string) => { check.equal(key, "editor.blockEmbed.toolbar"); return visible; },
         Constants: {ZWSP: "\u200b"},
         isInEmbedBlock: (element: Element) => element.parentElement.closest('[data-type="NodeBlockQueryEmbed"]'),
-        getHostCapabilities: () => ({}), isFoldedRenderContent: () => false,
+        getHostCapabilities: () => ({}), getJSEmbedRestriction: (): undefined => undefined, isFoldedRenderContent: () => false,
         isEncryptedBox: () => false, normalizeHTMLAssetIFrameBlockDOM: (html: string) => html,
         resolveEmbedBreadcrumbPreference: () => false, isDirectHeadingEmbed: () => false,
         improveBreadcrumbAppearance: noop, processRender: noop, highlightRender: noop, avRender: noop,

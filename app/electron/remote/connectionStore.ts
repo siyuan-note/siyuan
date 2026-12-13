@@ -11,6 +11,7 @@ type ConnectionHistory = {
     origins: string[];
     migrated: string[];
     trustedOrigins: string[];
+    trustedJSEmbedOrigins: string[];
     [key: string]: unknown;
 };
 
@@ -23,19 +24,21 @@ const readConnections = (file: string): ConnectionHistory => {
         const data = JSON.parse(fs.readFileSync(file, "utf8"));
         if (data.version !== 1 || !Array.isArray(data.origins) ||
             (data.migrated !== undefined && !Array.isArray(data.migrated)) ||
-            (data.trustedOrigins !== undefined && !Array.isArray(data.trustedOrigins))) {
+            (data.trustedOrigins !== undefined && !Array.isArray(data.trustedOrigins)) ||
+            (data.trustedJSEmbedOrigins !== undefined && !Array.isArray(data.trustedJSEmbedOrigins))) {
             throw new Error("Unsupported connection history");
         }
         const origins: string[] = [...new Set<string>(data.origins.map((origin: string) =>
             normalizeRemoteKernelOrigin(origin)))];
+        const trusted = (values: string[] = []) => [...new Set(values.map(normalizeRemoteKernelOrigin))]
+            .filter(origin => origins.includes(origin));
         return {...data, origins,
             migrated: (data.migrated || []).map((origin: string) => normalizeRemoteKernelOrigin(origin)),
-            trustedOrigins: [...new Set<string>((data.trustedOrigins || []).map((origin: string) =>
-                normalizeRemoteKernelOrigin(origin)))]
-                .filter(origin => origins.includes(origin))};
+            trustedOrigins: trusted(data.trustedOrigins),
+            trustedJSEmbedOrigins: trusted(data.trustedJSEmbedOrigins)};
     } catch (error) {
         if ((error as NodeJS.ErrnoException).code === "ENOENT") {
-            return {version: 1, origins: [], migrated: [], trustedOrigins: []};
+            return {version: 1, origins: [], migrated: [], trustedOrigins: [], trustedJSEmbedOrigins: []};
         }
         throw error;
     }
@@ -51,6 +54,7 @@ const connectionArgs = (args: string[], target: {
     path?: string;
     sessionHandoff?: string;
     trustRemoteExtensions?: boolean;
+    trustRemoteJSEmbeds?: boolean;
     lang?: string;
 }, currentOrigin: string): string[] => {
     const result = args.filter(arg => !isDroppedOnConnectionSwitch(arg) &&
@@ -64,6 +68,10 @@ const connectionArgs = (args: string[], target: {
         if (target.trustRemoteExtensions === true || (target.trustRemoteExtensions === undefined &&
             origin === currentOrigin && args.includes("--trust-remote-extensions"))) {
             result.push("--trust-remote-extensions");
+        }
+        if (target.trustRemoteJSEmbeds === true || (target.trustRemoteJSEmbeds === undefined &&
+            origin === currentOrigin && args.includes("--trust-remote-js-embeds"))) {
+            result.push("--trust-remote-js-embeds");
         }
     } else if (target.mode === "local") {
         if (target.path) {

@@ -116,10 +116,10 @@ const browserCases = async (headingSource, uiSource, desktopSource, mobileSource
     window.siyuan = {config, storage: {pdf: {paged: true, scale: 1, mergeSubdocs: false,
         mergeDocHeadingMode: "flat", mergeContentHeadingMode: "preserve", headingPageBreakLevels: [2, 6]}},
     languages: new Proxy({}, {get: (_object, key) => key === "_kernel" ? {16: "Untitled"} : String(key)})};
-    const renderPDF = new Function("Constants", "ipcRenderer", "getAvailableExportPath", "getHostCapabilities",
+    const renderPDF = new Function("Constants", "ipcRenderer", "getAvailableExportPath", "getHostCapabilities", "getJSEmbedRestriction",
         "getIconScript", "getSnippetCSS", "getSnippetJS", "getExportLanguages", "setInlineStyle", "getCustomFontStyle",
         "getPluginStyle", "fetchPost", "headingPageBreakControls", "replaceLocalPath", desktopSource + ";return renderPDF;")(
-        Constants, {invoke: async () => 0}, async () => "", () => ({}), () => "", () => "", () => "", () => "{}",
+        Constants, {invoke: async () => 0}, async () => "", () => ({}), () => undefined, () => "", () => "", () => "", () => "{}",
         async () => "", async () => "", async () => "", (_url, data) => html = data.content, ui.headingPageBreakControls, name => name);
     window.siyuan.storage.pdf.paged = false;
     await renderPDF("root");

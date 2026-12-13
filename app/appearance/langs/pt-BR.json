@@ -1,4 +1,7 @@
 {
+	"trustRemoteJSEmbeds": "Permitir consultas JavaScript incorporadas",
+	"trustRemoteJSEmbedsTip": "Ao ativar esta opção os scripts de consulta de documentos remotos são executados neste dispositivo. Ative apenas se confiar no conteúdo",
+	"remoteJSEmbedsDisabled": "Esta conexão remota não permite consultas //!js incorporadas",
 	"flashcardClozeContextHint": "Blocos sem grupo permanecem visíveis. Atribua pelo menos um bloco a um grupo",
 	"uploadImgMaxWidthPercent": "Largura máxima padrão das imagens recém-enviadas",
 	"uploadImgMaxWidthPercentTip": "Limite a largura de exibição máxima padrão das imagens recém-enviadas como porcentagem da largura do editor; imagens menores mantêm o tamanho original e 0 significa sem limite",

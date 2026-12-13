@@ -95,6 +95,7 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
     languages?: Record<string, string>;
     dateFormat?: TDateInputFormat;
     normalizeDateDraft?: (value: string) => string;
+    onConfirmDay?: () => void;
     onChange?: (input: HTMLInputElement, state: IInlineDateState) => void;
 } = {}) => {
     const inputs = Array.isArray(source) ? source : [source];
@@ -161,7 +162,13 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
         if (!active || disposed || getInlineDateType(active) === "time") { return; }
         renderedValue = getInlineDateValue(active);
         field = createDateField(host, {...getConstraints(active), value: renderedValue,
-            languages, hideFields: true, hideClear: true, onChange: emit});
+            languages, hideFields: true, hideClear: true, onChange: emit,
+            onConfirmDay: options.onConfirmDay && (() => {
+                if (!disposed && !composing.size && available(active) && field.validate()) {
+                    options.onConfirmDay();
+                }
+            }),
+        });
         field.element.classList.add("date-picker--inline");
         if (inputs.some(input => input !== active && available(input))) {
             const status = doc.createElement("div");

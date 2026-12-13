@@ -373,6 +373,52 @@ test("date panels embed a shared calendar without changing range, batch, clear o
         equal(inputs[0].value, "29/02/2027", "Invalid display text survives close");
         Object.assign(initial, savedInitial);
 
+        let confirmations = 0;
+        const onClose = (event: Event) => {
+            if ((event as CustomEvent).detail === "close") {
+                confirmations++;
+                close();
+            }
+        };
+        panel.addEventListener("click", onClose);
+        const dayButton = (date: string) => panel.querySelector<HTMLButtonElement>('button[data-date="' + date + '"]');
+        const clickDay = (date: string, detail: number) => dayButton(date).dispatchEvent(new MouseEvent("click", {bubbles: true, detail}));
+        const beforeConfirm = updates.length;
+        inputs = mount(true, "day-month-year");
+        clickDay("2026-01-31", 1);
+        equal(inputs[0].value, "31/01/2026", "An adjacent day selects the draft in column format");
+        equal(updates.length, beforeConfirm, "One click leaves the editor open");
+        clickDay("2026-01-31", 2);
+        equal(confirmations, 1, "Double-click closes the containing panel");
+        equal(updates.length, beforeConfirm + 1, "Confirmation and the subsequent host close submit once");
+        equal(updates.at(-1).content, new Date(2026, 0, 31, 12, 34, 56, 123).getTime(), "Double-click preserves the start time");
+        equal(updates.at(-1).content2, initial.content2, "Double-click leaves the end unchanged");
+
+        inputs = mount(true);
+        inputs[1].focus();
+        dayButton("2026-02-20").focus();
+        const dayKey = (key: string, options: KeyboardEventInit = {}) =>
+            document.activeElement.dispatchEvent(new KeyboardEvent("keydown", {key, bubbles: true, cancelable: true, ...options}));
+        dayKey("ArrowRight");
+        dayKey("Enter", {repeat: true});
+        dayKey("Enter", {isComposing: true});
+        equal(confirmations, 1, "Repeated and composing Enter do not confirm");
+        dayKey("Enter");
+        equal(confirmations, 2, "Enter on the focused day closes the panel");
+        equal(updates.length, beforeConfirm + 2, "Keyboard confirmation submits once");
+        equal(updates.at(-1).content, initial.content, "Keyboard confirmation leaves the start unchanged");
+        equal(updates.at(-1).content2, new Date(2026, 1, 21, 14, 45).getTime(), "Enter commits the focused end day");
+
+        inputs = mount();
+        fillDate(inputs[1], "2026-02-31");
+        inputs[0].focus();
+        clickDay("2026-02-12", 1);
+        clickDay("2026-02-12", 2);
+        equal(confirmations, 2, "An invalid end prevents closing from the start calendar");
+        equal(updates.length, beforeConfirm + 2, "Confirmation validates both endpoints before saving");
+        close();
+        panel.removeEventListener("click", onClose);
+
         Object.assign(window, {nativeDatePanel: {panel, updates, mount, close: () => close()}});
         return "date panel inline cases passed";
     }, sources, readFileSync("appearance/themes/daylight/theme.css", "utf8") + compile("src/assets/scss/base.scss").css, {width: 320, height: 740,

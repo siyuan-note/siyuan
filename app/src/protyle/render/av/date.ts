@@ -98,6 +98,7 @@ export const bindDateEvent = (options: {
     const picker = bindInlineDatePicker(options.menuElement.querySelector("[data-date-inline]"), endpoints, {
         dateFormat: format === "day-month-year" || format === "month-day-year" || format === "year-month-day" ? format : undefined,
         normalizeDateDraft,
+        onConfirmDay: () => confirmDate(),
         onChange: (input, state) => {
             if (state.part === "time") { timeEdited[input === start ? 0 : 1] = true; }
             if (!state.valid || state.kind === "input") { return; }
@@ -143,6 +144,15 @@ export const bindDateEvent = (options: {
         }, options.cellElements, getFieldsByData(options.data));
     };
 
+    const confirmDate = () => {
+        if (submitted) { return; }
+        dirty = true;
+        submit();
+        if (submitted) {
+            options.menuElement.closest(".av__panel")?.dispatchEvent(new CustomEvent("click", {detail: "close"}));
+        }
+    };
+
     [start, end, hasEnd, includeTime].forEach(item => {
         item.addEventListener("keydown", (event) => {
             if (event.key !== "Escape") {
@@ -152,10 +162,7 @@ export const bindDateEvent = (options: {
                 return;
             }
             if (event.key === "Enter") {
-                dirty = true;
-                if (!validate()) { return; }
-                submit();
-                document.querySelector(".av__panel")?.dispatchEvent(new CustomEvent("click", {detail: "close"}));
+                confirmDate();
             }
         });
     });

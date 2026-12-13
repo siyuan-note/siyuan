@@ -48,18 +48,25 @@ const runElectron = async () => {
         assert.ok(await contents.executeJavaScript("document.getElementById('path').scrollWidth <= document.getElementById('path').clientWidth"));
         contents.debugger.attach("1.3");
         await contents.debugger.sendCommand("Emulation.setFocusEmulationEnabled", {enabled: true});
-        const key = async (key: string, code: number) => {
-            for (const type of ["keyDown", "keyUp"]) {
-                await contents.debugger.sendCommand("Input.dispatchKeyEvent", {type, key, code: key, windowsVirtualKeyCode: code,
-                    text: key === "Enter" && type === "keyDown" ? "\r" : ""});
-            }
-        };
+        const dispatchKey = (type: "keyDown" | "keyUp", key: string, code: number) =>
+            contents.debugger.sendCommand("Input.dispatchKeyEvent", {type, key, code: key, windowsVirtualKeyCode: code,
+                text: key === "Enter" ? "\r" : ""});
         if (mode === "dark") {
-            await key("Tab", 9);
+            await dispatchKey("keyDown", "Tab", 9);
+            await dispatchKey("keyUp", "Tab", 9);
             assert.equal(await contents.executeJavaScript("document.activeElement.id"), "open");
         }
-        await key("Enter", 13);
-        assert.equal(await decision, mode === "dark");
+        const destroyed = new Promise<void>(resolve => contents.once("destroyed", () => resolve()));
+        contents.once("render-process-gone", (_, details) => assert.fail("Confirmation renderer exited: " + details.reason));
+        // Enter can close the view before DevTools acknowledges keydown. Tolerate only that
+        // acknowledgement race, and still require the expected decision and actual destruction.
+        const pressed = dispatchKey("keyDown", "Enter", 13).catch(error => {
+            if (!(error instanceof Error) || error.message !== "target closed while handling command") {
+                throw error;
+            }
+        });
+        const [opened] = await Promise.all([decision, pressed, destroyed]);
+        assert.equal(opened, mode === "dark");
         assert.equal(parent.contentView.children.length, 0);
     }
     const dismissed = await show("light");

@@ -58,6 +58,10 @@
             z-index: 2;
         }
 
+        body.wallpaper-pending main {
+            visibility: hidden;
+        }
+
         #lockScreenWallpaper {
             height: 100%;
             inset: 0;
@@ -318,7 +322,7 @@
         }
     </style>
 </head>
-<body>
+<body class="wallpaper-pending">
 <img id="lockScreenWallpaper" alt="" hidden>
 <button id="lockScreenCover" type="button" aria-labelledby="lockScreenHint" hidden>
     <span id="lockScreenClock">
@@ -398,9 +402,18 @@
             document.body.classList[show ? "add" : "remove"]("wallpaper-cover");
             refreshClock();
         };
+        const finishPending = () => {
+            clearTimeout(fallbackTimer);
+            pending = false;
+            document.body.classList.remove("wallpaper-pending");
+        };
         const reveal = () => {
             interacted = true;
-            if (!covered) return pending ? focusInput() : undefined;
+            if (pending) {
+                finishPending();
+                return focusInput();
+            }
+            if (!covered) return;
             document.body.classList.add("wallpaper-transition");
             setCovered(false);
             return focusInput();
@@ -453,7 +466,7 @@
         window.addEventListener("pagehide", stopClock);
         window.addEventListener("pageshow", refreshClock);
         wallpaper.onload = () => {
-            pending = false;
+            finishPending();
             wallpaper.hidden = false;
             cover.hidden = false;
             document.body.classList.add("has-wallpaper");
@@ -465,7 +478,7 @@
             else if (!interacted) focusInput();
         };
         wallpaper.onerror = () => {
-            pending = false;
+            finishPending();
             const shouldFocus = !interacted || covered;
             wallpaper.hidden = true;
             cover.hidden = true;
@@ -475,6 +488,8 @@
             if (background) background.hidden = false;
             if (shouldFocus) focusInput();
         };
+        // 壁纸请求超时后先开放登录，稍后加载成功也不再遮住表单。
+        const fallbackTimer = setTimeout(reveal, 1500);
         wallpaper.src = "/api/system/getLockScreenWallpaper";
         return {focus: () => {
             if (pending) return;

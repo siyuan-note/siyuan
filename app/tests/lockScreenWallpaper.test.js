@@ -9,7 +9,8 @@ const sources = ["stage/auth.html", "electron/static/remote-auth.html"].map(file
 const loader = source => /const loadLockScreenWallpaper = \(\) => \{[\s\S]*?\n {4}\};/.exec(source)[0];
 
 const fixture = (source, passwordVisible = true) => {
-    const classes = new Set();
+    const classes = new Set(/<body class="([^"]+)">/.exec(source)[1].split(" "));
+    let fallback;
     const listeners = new Map();
     const windowListeners = new Map();
     const timers = new Map();
@@ -53,6 +54,8 @@ const fixture = (source, passwordVisible = true) => {
     }
     const context = {document, Date: Clock, Event: class {},
         window: {innerHeight: 800, addEventListener: (type, callback) => windowListeners.set(type, callback)},
+        setTimeout: callback => { fallback = callback; return 1; },
+        clearTimeout: () => { fallback = undefined; },
         clearInterval: id => timers.delete(id),
         setInterval: callback => { timers.set(++timerID, callback); return timerID; },
     };
@@ -64,7 +67,7 @@ const fixture = (source, passwordVisible = true) => {
         return event;
     };
     return {classes, listeners, windowListeners, timers, document, input, captcha, panel, cover, wallpaper, background, time, date,
-        properties, attributes,
+        properties, attributes, fallback: () => fallback,
         controller: context.controller, key, focused: () => focused, advance: () => { now += 60_000; }};
 };
 
@@ -89,12 +92,24 @@ test("authentication submits through the form without a separate password key ha
 });
 
 for (const {file, source} of sources) {
+    test(`${file} opens login if the wallpaper stalls and keeps it open on late success`, () => {
+        const f = fixture(source);
+        assert.ok(f.classes.has("wallpaper-pending"));
+        f.fallback()();
+        assert.equal(f.classes.has("wallpaper-pending"), false);
+        assert.equal(f.focused(), "password");
+        f.wallpaper.onload();
+        assert.equal(f.panel.inert, false);
+        assert.ok(f.classes.has("has-wallpaper"));
+    });
+
     test(`${file} shows a clock cover and keeps the first typed password character`, () => {
         const f = fixture(source);
         f.controller.focus();
         assert.equal(f.focused(), undefined);
         assert.equal(f.wallpaper.src, "/api/system/getLockScreenWallpaper");
         f.wallpaper.onload();
+        assert.equal(f.fallback(), undefined);
         assert.equal(f.cover.hidden, false);
         assert.equal(f.panel.inert, true);
         assert.ok(f.classes.has("wallpaper-cover"));
@@ -180,6 +195,7 @@ for (const {file, source} of sources) {
             const f = fixture(source);
             if (loaded) f.wallpaper.onload();
             f.wallpaper.onerror();
+            assert.equal(f.fallback(), undefined);
             assert.equal(f.cover.hidden, true);
             assert.equal(f.panel.inert, false);
             assert.equal(f.background.hidden, false);

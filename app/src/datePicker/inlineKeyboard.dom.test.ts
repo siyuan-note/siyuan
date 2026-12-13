@@ -52,17 +52,17 @@ async function mountInlineDate(source: Record<string, string>) {
         const rect = element.getBoundingClientRect();
         return {x: rect.left + rect.width / 2, y: rect.top + rect.height / 2};
     };
-    const monthPoint = () => {
+    const segmentPoint = (offset: number) => {
         const style = getComputedStyle(date);
         const measure = document.createElement("canvas").getContext("2d");
         measure.font = style.font;
         return {
             x: date.getBoundingClientRect().left + parseFloat(style.paddingLeft) + parseFloat(style.borderLeftWidth) +
-                measure.measureText("2026-1").width,
+                measure.measureText(date.value.slice(0, offset)).width,
             y: center(date).y,
         };
     };
-    Object.assign(window, {dateCase: {date, time, binding, inspect, monthPoint,
+    Object.assign(window, {dateCase: {date, time, binding, inspect, segmentPoint,
         calendarDayPoint: (day: string) => center(calendar.querySelector('button[data-date="' + day + '"]')),
         setValue: (value: string) => setInlineDateValue(date, value),
     }});
@@ -174,7 +174,7 @@ test("date segments keep their width when navigated, cleared and edited", browse
             await webContents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyUp", key, windowsVirtualKeyCode, modifiers});
         };
         assert.deepEqual((await read()).dateSelection, [0, 4], "Date focus selects the year");
-        const month = await webContents.executeJavaScript("dateCase.monthPoint()");
+        const month = await webContents.executeJavaScript("dateCase.segmentPoint(6)");
         await webContents.executeJavaScript("dateCase.time.focus()");
         await webContents.debugger.sendCommand("Input.dispatchMouseEvent", {type: "mousePressed", button: "left", clickCount: 1, ...month});
         await webContents.debugger.sendCommand("Input.dispatchMouseEvent", {type: "mouseReleased", button: "left", clickCount: 1, ...month});
@@ -225,17 +225,36 @@ test("date segments keep their width when navigated, cleared and edited", browse
     });
 });
 
-test("a selected day shifts digits within the valid date range", browserOptions, async () => {
-    await runKeyboardCase("2026-02-12", async win => {
+test("clicking the day starts a replacement and only continued typing shifts the completed day", browserOptions, async () => {
+    await runKeyboardCase("2026-02-16", async win => {
         const assert: typeof import("node:assert/strict") = require("node:assert/strict");
         const {webContents} = win;
-        await webContents.executeJavaScript("dateCase.date.setSelectionRange(8, 10)");
+        const read = () => webContents.executeJavaScript("dateCase.inspect()");
+        const clickDay = async () => {
+            const point = await webContents.executeJavaScript("dateCase.segmentPoint(9)");
+            await webContents.debugger.sendCommand("Input.dispatchMouseEvent", {type: "mousePressed", button: "left", clickCount: 1, ...point});
+            await webContents.debugger.sendCommand("Input.dispatchMouseEvent", {type: "mouseReleased", button: "left", clickCount: 1, ...point});
+        };
+        await clickDay();
+        assert.deepEqual((await read()).dateSelection, [8, 10]);
+        await webContents.debugger.sendCommand("Input.insertText", {text: "1"});
+        assert.equal((await read()).value, "2026-02-01");
+        await webContents.debugger.sendCommand("Input.insertText", {text: "2"});
+        assert.equal((await read()).value, "2026-02-12");
         await webContents.debugger.sendCommand("Input.insertText", {text: "3"});
-        const shifted = await webContents.executeJavaScript("dateCase.inspect()");
+        const shifted = await read();
         assert.equal(shifted.value, "2026-02-23");
         assert.equal(shifted.valid, true);
         await webContents.debugger.sendCommand("Input.insertText", {text: "9"});
-        assert.equal((await webContents.executeJavaScript("dateCase.inspect()")).value, "2026-02-23");
+        assert.equal((await read()).value, "2026-02-23");
+        await clickDay();
+        await webContents.debugger.sendCommand("Input.insertText", {text: "0"});
+        await webContents.debugger.sendCommand("Input.insertText", {text: "7"});
+        assert.equal((await read()).value, "2026-02-07");
+        await clickDay();
+        await webContents.debugger.sendCommand("Input.insertText", {text: "2"});
+        assert.equal((await read()).value, "2026-02-02");
+        assert.equal((await read()).valid, true);
         return "";
     }, "date");
 });

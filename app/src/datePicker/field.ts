@@ -122,7 +122,9 @@ export const bindDateSegments = (input: HTMLInputElement, time: boolean, adjacen
         const terminal = last && (time || !adjacent?.isConnected || adjacent.readOnly || adjacent.matches(":disabled"));
         const selected = stable ? editing.mode === "selected" || editing.mode === "finished" :
             !replaceAll && input.selectionStart === starts[index] && input.selectionEnd === starts[index] + shown[index].length;
-        if (terminal && selected && width === 2 && parts[index].length === width) {
+        // 重新选中末尾的日时从首位输入。非零首位即可提交，继续输入时再移位。
+        const replaceDay = terminal && !time && index === layout.day && (!stable || editing.mode === "selected");
+        if (terminal && selected && !replaceDay && width === 2 && parts[index].length === width) {
             const shifted = (parts[index] + digit).slice(-width);
             if (Number(shifted) > max[index]) { return true; }
             parts[index] = shifted;
@@ -138,7 +140,8 @@ export const bindDateSegments = (input: HTMLInputElement, time: boolean, adjacen
         const digits = time && !suffix && previousDigits !== undefined ? previousDigits + digit : undefined;
         const value = (stable && editing.mode === "append" ? parts[index] : "") + digit;
         const padSingleDigit = !time || index === 0 || digits === undefined;
-        const complete = value.length >= width || width === 2 && padSingleDigit && Number(value) * 10 > max[index];
+        const complete = value.length >= width || replaceDay && digit !== "0" ||
+            width === 2 && padSingleDigit && Number(value) * 10 > max[index];
         parts[index] = complete ? value.padStart(width, "0") : value;
         const target = complete && !last ? index + 1 : index;
         write(parts, target, separator, suffix);

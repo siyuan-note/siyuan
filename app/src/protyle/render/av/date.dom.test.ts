@@ -243,6 +243,20 @@ test("date panels embed a shared calendar without changing range, batch, clear o
         close();
         equal(updates.at(-1).content, new Date(1998, 6, 9).getTime(), "Segment edits commit a historic date");
 
+        for (const format of ["full", "year-month-day"] as const) {
+            inputs = mount(true, format);
+            inputs[0].focus();
+            fillDate(inputs[0], format === "full" ? "2026-02-16" : "2026/02/16");
+            inputs[0].setSelectionRange(9, 9);
+            inputs[0].click();
+            press("2");
+            equal(selectedDate(), "2026-02-02", "Clicking the day replaces its old digits on the first keystroke");
+            press("5");
+            equal(selectedDate(), "2026-02-25", "The second digit completes the new day");
+            close();
+            equal(updates.at(-1).content, new Date(2026, 1, 25).getTime(), "The database saves the replacement day");
+        }
+
         inputs = mount(true);
         inputs[0].focus();
         inputs[0].dispatchEvent(new CompositionEvent("compositionstart", {bubbles: true}));

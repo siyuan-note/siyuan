@@ -18,7 +18,6 @@ import (
 	"time"
 
 	"github.com/88250/gulu"
-	"github.com/imroc/req/v3"
 	"github.com/siyuan-note/logging"
 	"github.com/siyuan-note/siyuan/kernel/util"
 	"golang.org/x/mod/semver"
@@ -171,8 +170,8 @@ func downloadInstallPkg(pkgURL string, metadata *installPackageMetadata) (err er
 	return downloadInstallPkgSources([]string{pkgURL}, metadata)
 }
 
-// downloadInstallPkgSources 在下载锁保护下并发探测各源吞吐量，让最快的源在同一个连接上继续下载。
-// 探测即下载：各源都在真实读取，胜出源的探测字节直接落盘后继续读完，其余源立即断开。
+// downloadInstallPkgSources 在下载锁保护下并发探测各源吞吐量，从最快的源继续下载。
+// 探测即下载：各源都在真实读取，胜出源保留探测字节和连接，其余源立即断开。
 // 胜出源失败时按原顺序重新完整下载，保持原有的顺序回退能力。
 func downloadInstallPkgSources(urls []string, metadata *installPackageMetadata) (err error) {
 	if !validInstallPackageMetadata(metadata) {
@@ -237,44 +236,12 @@ func downloadInstallPkgSources(urls []string, metadata *installPackageMetadata) 
 	return nil
 }
 
-// downloadInstallPkgURL 从单个源完整下载并发布安装包，调用方需持有下载锁。
-func downloadInstallPkgURL(pkgURL, installDir string, metadata *installPackageMetadata) (err error) {
-	pkg := metadata.FileName
-	savePath := filepath.Join(installDir, pkg)
-	temporaryFile, err := os.CreateTemp(installDir, pkg+".*.part")
-	if err != nil {
-		logging.LogErrorf("create temporary install package failed: %s", err)
-		return
-	}
-	temporaryPath := temporaryFile.Name()
-	defer func() {
-		if removeErr := os.Remove(temporaryPath); removeErr != nil && !os.IsNotExist(removeErr) {
-			logging.LogErrorf("remove incomplete install package [%s] failed: %s", temporaryPath, removeErr)
-		}
-	}()
-	if err = temporaryFile.Close(); err != nil {
-		return
-	}
-
-	logging.LogInfof("downloading install package [%s]", pkgURL)
-	client := req.C().SetTLSHandshakeTimeout(7 * time.Second).SetTimeout(10 * time.Minute).DisableInsecureSkipVerify().SetUserAgent(util.UserAgent)
-	callback := func(info req.DownloadInfo) {
-		progress := fmt.Sprintf("%.2f%%", float64(info.DownloadedSize)/float64(info.Response.ContentLength)*100.0)
-		// logging.LogDebugf("downloading install package [%s %s]", pkgURL, progress)
-		util.PushStatusBar(fmt.Sprintf(Conf.Language(133), progress))
-	}
-	_, err = client.R().SetOutputFile(temporaryPath).SetDownloadCallbackWithInterval(callback, 1*time.Second).Get(pkgURL)
-	if err != nil {
-		logging.LogErrorf("download install package [%s] failed: %s", pkgURL, err)
-		return
-	}
-
-	if err = verifyAndPublishInstallPkg(installDir, temporaryPath, metadata); err != nil {
-		logging.LogErrorf("publish install package [%s] failed: %s", pkgURL, err)
-		return
-	}
-	logging.LogInfof("downloaded install package [%s] to [%s]", pkgURL, savePath)
-	return
+// downloadInstallPkgURL 单源下载和按顺序回退时跳过选源，仍复用同一套下载和校验逻辑。
+func downloadInstallPkgURL(pkgURL, installDir string, metadata *installPackageMetadata) error {
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
+	defer cancel()
+	source := &installPkgProbe{url: pkgURL, ctx: ctx}
+	return source.download(nil, installDir, metadata)
 }
 
 func sha256Hash(filename string) (ret string, err error) {

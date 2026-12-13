@@ -372,7 +372,7 @@
 
       [aria-pressed="true"] {
         background-color: var(--b3-theme-primary-lightest);
-        color: var(--b3-theme-primary);
+        color: var(--b3-theme-primary-text, var(--b3-theme-primary));
       }
     }
 
@@ -388,7 +388,7 @@
 
       [aria-pressed="true"] {
         background-color: var(--b3-theme-primary-lightest);
-        color: var(--b3-theme-primary);
+        color: var(--b3-theme-primary-text, var(--b3-theme-primary));
       }
     }
 
@@ -667,7 +667,7 @@
 
     [data-type^="historyPreview"][aria-pressed="true"] {
       background-color: var(--b3-theme-primary-lightest);
-      color: var(--b3-theme-primary);
+      color: var(--b3-theme-primary-text, var(--b3-theme-primary));
     }
 
     > .b3-button {

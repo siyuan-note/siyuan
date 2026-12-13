@@ -319,7 +319,6 @@ audio:not([controls]) {
 }
 
 a {
-  outline: 0;
   text-decoration: underline;
   color: var(--b3-theme-primary-text, var(--b3-theme-primary));
 }
@@ -361,6 +360,12 @@ textarea {
   font-size: 100%;
   vertical-align: middle;
   font-family: var(--b3-font-family);
+}
+
+// 输入控件由自身或外层绘制焦点框，按钮和链接保留默认的键盘焦点提示。
+input,
+select,
+textarea {
   outline: none;
 }
 

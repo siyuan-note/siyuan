@@ -1621,7 +1621,7 @@ body.mobile-topbar--merged {
       text-overflow: ellipsis;
 
       &.protyle-toolbar__item--current {
-        color: var(--b3-theme-primary);
+        color: var(--b3-theme-primary-text, var(--b3-theme-primary));
       }
     }
 

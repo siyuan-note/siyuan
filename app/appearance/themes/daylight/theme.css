@@ -1,11 +1,11 @@
 :root {
     /* 主色 */
-    --b3-theme-primary: #3575f0;
-    --b3-theme-primary-light: rgba(53, 117, 240, .54);
-    --b3-theme-primary-lighter: rgba(53, 117, 240, .38);
-    --b3-theme-primary-lightest: rgba(53, 117, 240, .12);
-    --b3-focus-color: var(--b3-theme-primary-light);
-    --b3-focus-shadow-color: var(--b3-theme-primary-lighter);
+    --b3-theme-primary: #426bbc;
+    --b3-theme-primary-light: rgba(66, 107, 188, .54);
+    --b3-theme-primary-lighter: rgba(66, 107, 188, .38);
+    --b3-theme-primary-lightest: rgba(66, 107, 188, .12);
+    --b3-focus-color: rgba(66, 107, 188, .8);
+    --b3-focus-shadow-color: rgba(66, 107, 188, .24);
     --b3-theme-secondary: #ff9200;
     --b3-theme-background: #fff;
     --b3-theme-background-light: #dfe0e1;
@@ -23,7 +23,7 @@
     --b3-theme-on-surface-light: #69717e;
     --b3-theme-on-surface-lighter: #C8CCD6;
     --b3-theme-on-error: #fff;
-    --b3-theme-primary-text: #2156b5;
+    --b3-theme-primary-text: #355b9f;
     --b3-theme-error-text: #af3026;
 
     /* 字体 */
@@ -61,6 +61,7 @@
 
     /* 线条 */
     --b3-border-color: var(--b3-theme-surface-lighter);
+    --b3-field-hover-border-color: #b3bdcc;
     --b3-border-radius: 6px;
     --b3-border-radius-s: 3px;
     --b3-border-radius-b: 12px;
@@ -170,25 +171,29 @@
     --b3-select-background: url("data:image/svg+xml;utf8,<svg fill='rgba(95, 99, 104, .68)' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>") no-repeat right 2px center var(--b3-menu-background);
 
     /* switch */
-    --b3-switch-background: #e4e8ee;
-    --b3-switch-border: #838e9c;
+    --b3-switch-background: #e1e6ed;
+    --b3-switch-border: #a0aaba;
     --b3-switch-thumb: var(--b3-theme-on-surface-light);
+    --b3-switch-thumb-shadow: 0 1px 2px rgba(22, 34, 52, .2);
     --b3-switch-hover: var(--b3-list-hover);
     --b3-switch-checked: var(--b3-theme-on-primary);
     --b3-switch-checked-background: var(--b3-button-background);
-    --b3-switch-checked-hover: #f2f6ff;
+    --b3-switch-checked-hover: var(--b3-switch-checked);
     --b3-switch-checked-hover2: var(--b3-button-hover);
 
     /* 操作与浮层 */
-    --b3-button-background: #306bdd;
-    --b3-button-hover: rgba(53, 117, 240, .07);
-    --b3-button-active: rgba(53, 117, 240, .14);
+    --b3-button-background: var(--b3-theme-primary);
+    --b3-button-white-color: var(--b3-theme-primary-text);
+    --b3-button-outline-shadow: inset 0 0 0 1px rgba(53, 91, 159, .32);
+    --b3-button-outline-hover-shadow: inset 0 0 0 1px rgba(53, 91, 159, .58);
+    --b3-button-hover: rgba(66, 107, 188, .07);
+    --b3-button-active: rgba(66, 107, 188, .14);
     --b3-dock-shadow-color: rgba(22, 34, 52, .13);
     --b3-point-shadow: 0 0 1px 0 rgba(0, 0, 0, .1), 0 0 2px 0 rgba(0, 0, 0, .2);
     --b3-dialog-shadow: 0 12px 36px rgba(22, 34, 52, .14), 0 2px 8px rgba(22, 34, 52, .06);
     --b3-menu-shadow: 0 5px 16px rgba(22, 34, 52, .1), 0 1px 4px rgba(22, 34, 52, .06);
-    --b3-button-shadow: 0 1px 3px rgba(22, 34, 52, .2);
-    --b3-button-active-shadow: inset 0 1px 3px rgba(22, 34, 52, .22);
+    --b3-button-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 2px 4px rgba(22, 34, 52, .16);
+    --b3-button-active-shadow: inset 0 1px 3px rgba(22, 34, 52, .28);
 
     /* 图表颜色 */
     --b3-graph-p-point: #076f7e;

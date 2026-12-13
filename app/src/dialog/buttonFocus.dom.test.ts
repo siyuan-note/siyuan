@@ -13,7 +13,7 @@ test("delete confirmation follows the input used to open and navigate the dialog
 }, async () => {
     const result = await runBrowserCase(async (sources, css) => {
         document.head.innerHTML = "<style>" + css + " * {transition: none !important; animation: none !important}</style>";
-        document.body.innerHTML = '<button id="before">Before</button><button id="open">Open</button>';
+        document.body.innerHTML = '<button id="before">Before</button><a href="#help" id="help">Help</a><button id="open">Open</button>';
         window.addEventListener("error", event => { document.body.dataset.error = event.message; });
         Object.assign(window, {siyuan: {
             dialogs: [], zIndex: 1, menus: {menu: {element: document.createElement("div")}},
@@ -73,15 +73,15 @@ test("delete confirmation follows the input used to open and navigate the dialog
                 await new Promise(resolve => setTimeout(resolve, 0));
                 document.getElementById("before").focus();
             })()`);
-            for (const [key, code] of [["Tab", 9], ["Enter", 13], ["Tab", 9]] as const) {
+            for (const [key, code, id, width] of [
+                ["Tab", 9, "help", "1px"], ["Tab", 9, "open", "1px"],
+                ["Enter", 13, "confirmDialogConfirmBtn", "2px"], ["Tab", 9, "cancelDialogConfirmBtn", "2px"],
+            ] as const) {
                 const input = {key, code: key, windowsVirtualKeyCode: code};
                 await contents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyDown", ...input, text: key === "Enter" ? "\r" : ""});
                 await contents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyUp", ...input});
-                const id = key === "Enter" ? "confirmDialogConfirmBtn" :
-                    (await contents.executeJavaScript("window.siyuan.dialogs.length") ? "cancelDialogConfirmBtn" : "open");
                 const keyboard = await look(id);
-                if (!keyboard.focused || !keyboard.visible ||
-                    (id !== "open" && (keyboard.outlineStyle !== "solid" || keyboard.outlineWidth !== "2px"))) {
+                if (!keyboard.focused || !keyboard.visible || keyboard.outlineStyle !== "solid" || keyboard.outlineWidth !== width) {
                     throw Error(id + " lost keyboard focus indication: " + JSON.stringify(keyboard));
                 }
             }
@@ -131,12 +131,15 @@ for (const scheme of ["light", "dark"]) {
         timeout: 45000, skip: !canRunBrowser,
     }, async () => {
         const css = themeCSS(scheme === "light" ? "daylight" : "midnight", "startup") +
-            readFileSync("electron/static/window.css", "utf8");
+            readFileSync("electron/static/window.css", "utf8") +
+            readFileSync("electron/static/workspace.html", "utf8").match(/<style>([\s\S]*?)<\/style>/)[1];
         const result = await runBrowserCase(async ({scheme}, css) => {
             document.documentElement.dataset.scheme = scheme;
             document.head.innerHTML = "<style>" + css + " * {transition: none !important}</style>";
             document.body.innerHTML = '<button id="startup" class="startup-error__button startup-error__button--outline">Copy diagnostics</button> ' +
-                '<button id="preboot" class="b3-button">Open workspace</button>';
+                '<button id="preboot" class="b3-button">Open workspace</button>' +
+                '<div class="ws-item"><button id="workspace" class="b3-button ws-open">Open</button></div>' +
+                '<a id="help" href="#help">Help</a>';
             return "";
         }, {scheme}, css, {
             interact: async (window) => {
@@ -146,9 +149,9 @@ for (const scheme of ["light", "dark"]) {
                 const read = (id: string) => contents.executeJavaScript(`
                     (() => {
                         const button = document.getElementById(${JSON.stringify(id)});
-                        const {backgroundColor, boxShadow, outlineStyle, outlineWidth} = getComputedStyle(button);
+                        const {backgroundColor, boxShadow, outlineStyle, outlineWidth, opacity, pointerEvents} = getComputedStyle(button);
                         const {x, y, width, height} = button.getBoundingClientRect();
-                        return {backgroundColor, boxShadow, outlineStyle, outlineWidth,
+                        return {backgroundColor, boxShadow, outlineStyle, outlineWidth, opacity, pointerEvents,
                             focused: document.activeElement === button, visible: button.matches(":focus-visible"),
                             x: Math.round(x + width / 2), y: Math.round(y + height / 2)};
                     })()`);
@@ -165,12 +168,13 @@ for (const scheme of ["light", "dark"]) {
                         throw Error(id + " kept its pointer focus style: " + JSON.stringify({before, after}));
                     }
                 }
-                for (const id of ["startup", "preboot"]) {
+                for (const id of ["startup", "preboot", "workspace", "help"]) {
                     const tab = {key: "Tab", code: "Tab", windowsVirtualKeyCode: 9, modifiers: id === "startup" ? 8 : 0};
                     await contents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyDown", ...tab});
                     await contents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyUp", ...tab});
                     const button = await read(id);
-                    if (!button.focused || !button.visible || button.outlineStyle !== "solid" || button.outlineWidth !== "2px") {
+                    if (!button.focused || !button.visible || button.opacity !== "1" || button.pointerEvents === "none" ||
+                        button.outlineStyle !== "solid" || button.outlineWidth !== (id === "help" ? "1px" : "2px")) {
                         throw Error(id + " lost its keyboard focus ring: " + JSON.stringify(button));
                     }
                 }

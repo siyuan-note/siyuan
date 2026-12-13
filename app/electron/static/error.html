@@ -6,6 +6,7 @@
     <meta name="color-scheme" content="light dark">
     <style>
         body {
+            --b3-focus-color: rgba(66, 107, 188, .8);
             margin: 0;
             background-color: #fff;
             color: #222;
@@ -30,11 +31,16 @@
 
         a {
             text-decoration: none;
-            color: #3575f0;
+            color: #355b9f;
         }
 
         a:hover {
             text-decoration: underline;
+        }
+
+        a:focus-visible {
+            outline: 1px solid var(--b3-focus-color);
+            outline-offset: 2px;
         }
 
         .topbar {
@@ -138,6 +144,7 @@
 
         @media (prefers-color-scheme: dark) {
             body {
+                --b3-focus-color: rgba(137, 174, 239, .8);
                 background-color: #1e1e1e;
                 color: #dadada;
             }
@@ -155,7 +162,7 @@
             }
 
             a {
-                color: #3573f0;
+                color: #a0bff2;
             }
 
             .svg {

@@ -57,7 +57,7 @@ for (const [entry, theme] of [["base", "daylight"], ["base", "midnight"], ["mobi
                 "../../constants": {Constants: {SIYUAN_VERSION: "test"}},
                 "../../util/hostCapabilities": {getHostCapabilities: () => ({ownsKernel: true})},
             })[id] || {});
-            document.head.innerHTML = "<style>" + css + " * {transition: none !important}</style>";
+            document.head.innerHTML = "<style>" + css + "</style><style id='freeze'>* {transition: none !important}</style>";
             const mount = sources.mobile ? mountMobile : mountDesktop;
             const about = mount("about");
             exports.registerAboutTab({group: () => ({
@@ -68,6 +68,15 @@ for (const [entry, theme] of [["base", "daylight"], ["base", "midnight"], ["mobi
                 switch() {},
             })});
             const appearance = mount("appearance");
+            const fragments = renderModule(sources.fragments, {}) as typeof import("../render/fragments");
+            appearance.innerHTML = fragments.genSwitchRow("switchSpacing", "Title", "https://example.com/" + "x".repeat(120), false);
+            const description = appearance.querySelector(".b3-label__text");
+            if (description.scrollWidth > description.clientWidth) throw Error("Long setting URLs should wrap");
+            const label = appearance.querySelector(".config-item__main").getBoundingClientRect();
+            const control = appearance.querySelector(".b3-switch").getBoundingClientRect();
+            if (control.left - label.right < 8 || control.top > label.bottom) {
+                throw Error("Switches should stay beside their descriptions with space between them");
+            }
             const render = renderModule(sources.render, {}) as {genButtonHtml: (id: string, label: string, icon: string) => string};
             appearance.innerHTML = render.genButtonHtml("importFont", "Import font", "iconUpload") +
                 ["text", "primary", "cancel", "secondary", "remove", "white", ""].map((variant) => {
@@ -88,17 +97,31 @@ for (const [entry, theme] of [["base", "daylight"], ["base", "midnight"], ["mobi
                 '<div class="b3-menu__item" role="button" tabindex="0">Action</div>' +
                 '<div class="b3-card" role="button" tabindex="0">Provider</div>' +
                 '<span id="focusColor" style="color:var(--b3-focus-color)"></span>' +
+                '<span class="ft__primary">New cards</span>' +
+                '<span id="accentText" style="color:var(--b3-font-color6)">Blue</span>' +
+                '<span id="noteText" style="color:var(--b3-callout-note)">Note</span>' +
                 '<div id="searchList" class="search__list b3-list b3-list--background" style="height:88px">' +
                 '<div class="b3-list-item b3-list-item--focus">Result</div>' +
                 '<div class="b3-list-item">More</div>'.repeat(10) + "</div>");
             appearance.style.backgroundColor = "var(--b3-theme-surface)";
-            const luminance = (color: string) => {
-                const [r, g, b] = color.match(/[\d.]+/g).slice(0, 3).map(channel => Number(channel) / 255)
+            const surfaceColor = getComputedStyle(appearance).backgroundColor;
+            const luminance = (color: string, backdrop = surfaceColor) => {
+                const channels = color.match(/[\d.]+/g).map(Number);
+                const background = backdrop.match(/[\d.]+/g).map(Number);
+                const alpha = channels[3] ?? 1;
+                const [r, g, b] = channels.slice(0, 3)
+                    .map((channel, index) => (channel * alpha + background[index] * (1 - alpha)) / 255)
                     .map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4);
                 return .2126 * r + .7152 * g + .0722 * b;
             };
+            const contrast = (a: number, b: number) => (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
             const select = getComputedStyle(document.querySelector(".b3-select"));
             const input = getComputedStyle(document.querySelector("input.b3-text-field"));
+            const ring = getComputedStyle(document.getElementById("focusColor")).color;
+            for (const backdrop of [surfaceColor, input.backgroundColor]) {
+                const ratio = contrast(luminance(ring, backdrop), luminance(backdrop));
+                if (ratio < 3) throw Error("Focus ring contrast is too low on " + backdrop + ": " + ratio);
+            }
             if (select.backgroundColor !== input.backgroundColor || select.backgroundImage === "none") {
                 throw Error("Selects should match the input fill and keep their dropdown arrow");
             }
@@ -115,24 +138,23 @@ for (const [entry, theme] of [["base", "daylight"], ["base", "midnight"], ["mobi
             const toggle = document.querySelector<HTMLInputElement>(".b3-switch");
             const edge = luminance(getComputedStyle(toggle).borderTopColor);
             const thumb = luminance(getComputedStyle(toggle, "::after").backgroundColor);
-            const surface = luminance(getComputedStyle(appearance).backgroundColor);
+            const surface = luminance(surfaceColor);
             if (Math.abs(edge - surface) >= Math.abs(thumb - surface)) throw Error("The switch border should be softer than the thumb");
             toggle.checked = true;
             if (getComputedStyle(toggle).backgroundColor !== getComputedStyle(document.querySelector(".b3-button--primary")).backgroundColor) {
                 throw Error("Enabled switches should use the primary button fill");
             }
             toggle.checked = false;
-            for (const selector of [".b3-list mark", ".b3-button--primary", ".b3-button--text", ".b3-button--remove", "#importFont", "#otherOutline"]) {
+            for (const selector of [".b3-list mark", ".ft__primary", ".b3-button--primary", ".b3-button--text",
+                ".b3-button--remove", ".b3-button--white", "#importFont", "#otherOutline", "#accentText", "#noteText"]) {
                 const style = getComputedStyle(document.querySelector(selector));
-                const foreground = luminance(style.color);
-                const background = luminance(style.backgroundColor === "rgba(0, 0, 0, 0)" ?
-                    getComputedStyle(appearance).backgroundColor : style.backgroundColor);
-                const contrast = (Math.max(foreground, background) + .05) / (Math.min(foreground, background) + .05);
-                if (contrast < 4.5) throw Error(selector + " text contrast is too low: " + contrast);
+                const ratio = contrast(luminance(style.color), luminance(style.backgroundColor));
+                if (ratio < 4.5) throw Error(selector + " text contrast is too low: " + ratio);
             }
             return "";
         }, browserSources({
             about: "src/config/tabs/aboutTab.ts",
+            fragments: "src/config/render/fragments.ts",
             render: "src/config/render/render.ts",
             ...(entry === "mobile" ? {mobile: "src/mobile/menu/settingPanel.ts"} : {desktop: "src/config/index.ts"}),
         }), css, {
@@ -238,6 +260,22 @@ for (const [entry, theme] of [["base", "daylight"], ["base", "midnight"], ["mobi
                 const hovered = await contents.executeJavaScript('getComputedStyle(document.getElementById("hoverRow")).backgroundColor');
                 if (new Set([idle, selected, hovered]).size !== 3) {
                     throw Error("List states must have distinct backgrounds: " + JSON.stringify({idle, selected, hovered}));
+                }
+                await contents.executeJavaScript('document.getElementById("freeze").remove()');
+                for (const motion of ["no-preference", "reduce"]) {
+                    await contents.debugger.sendCommand("Emulation.setEmulatedMedia", {
+                        features: [{name: "prefers-reduced-motion", value: motion}],
+                    });
+                    const states = await contents.executeJavaScript(`(() => {
+                        const selector = ".b3-button--outline, .b3-text-field, .b3-select, .b3-switch";
+                        const styles = Array.from(document.querySelectorAll(selector), element => getComputedStyle(element));
+                        const thumb = getComputedStyle(document.querySelector(".b3-switch"), "::after");
+                        return {thumb: thumb.transitionProperty, durations: [...styles, thumb].map(style => parseFloat(style.transitionDuration))};
+                    })()`);
+                    if (motion === "reduce" ? states.durations.some((ms: number) => ms > 0) :
+                        !states.thumb.includes("transform") || states.durations.some((ms: number) => ms === 0)) {
+                        throw Error("Unexpected control transitions for " + motion + ": " + JSON.stringify(states));
+                    }
                 }
                 return "Settings focus passed";
             },

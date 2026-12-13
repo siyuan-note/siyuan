@@ -88,34 +88,37 @@
     border: 0;
     border-radius: var(--b3-border-radius, 4px);
     color: var(--b3-theme-on-primary, ButtonText);
-    background-color: var(--b3-theme-primary, ButtonFace);
+    background-color: var(--b3-button-background, var(--b3-theme-primary, ButtonFace));
     font: inherit;
     line-height: 20px;
     overflow-wrap: anywhere;
     cursor: pointer;
 
-    &:hover {
+    @include mixin.control-transition(background-color, box-shadow);
+
+    &:enabled:hover,
+    &:focus-visible {
       box-shadow: var(--b3-button-shadow);
     }
 
-    &:active {
+    &:enabled:active {
       box-shadow: var(--b3-button-active-shadow);
     }
 
     &--outline {
-      color: var(--b3-theme-primary, ButtonText);
+      color: var(--b3-button-outline-color, var(--b3-theme-primary-text, var(--b3-theme-primary, ButtonText)));
       background-color: transparent;
-      box-shadow: inset 0 0 0 .6px var(--b3-theme-primary, currentColor);
+      box-shadow: var(--b3-button-outline-shadow, inset 0 0 0 .6px currentColor);
 
-      &:hover,
+      &:enabled:hover,
       &:focus-visible {
-        background-color: var(--b3-theme-primary-lightest, transparent);
-        box-shadow: inset 0 0 0 1px var(--b3-theme-primary, currentColor);
+        background-color: var(--b3-button-hover, var(--b3-theme-primary-lightest, transparent));
+        box-shadow: var(--b3-button-outline-hover-shadow, inset 0 0 0 1px currentColor);
       }
 
-      &:active {
-        background-color: var(--b3-theme-primary-lighter, transparent);
-        box-shadow: inset 0 0 0 1px var(--b3-theme-primary, currentColor);
+      &:enabled:active {
+        background-color: var(--b3-button-active, var(--b3-theme-primary-lighter, transparent));
+        box-shadow: var(--b3-button-outline-hover-shadow, inset 0 0 0 1px currentColor);
       }
     }
 

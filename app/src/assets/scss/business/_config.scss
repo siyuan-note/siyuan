@@ -379,6 +379,10 @@
     font-size: 14px;
     min-height: auto;
     overflow: visible;
+
+    & + .b3-switch {
+      margin-inline-start: 12px;
+    }
   }
 
   &-font-family {
@@ -763,7 +767,7 @@
       }
 
       &--active {
-        color: var(--b3-theme-primary);
+        color: var(--b3-theme-primary-text, var(--b3-theme-primary));
       }
 
       &:disabled {
@@ -840,7 +844,7 @@
       backdrop-filter: blur(8px);
       background-color: var(--b3-theme-background);
       background-color: color-mix(in srgb, var(--b3-theme-background) 88%, transparent);
-      color: var(--b3-theme-primary);
+      color: var(--b3-theme-primary-text, var(--b3-theme-primary));
       display: flex;
       flex-direction: column;
       font-size: 18px;
@@ -1727,7 +1731,7 @@
 
       &--current {
         background-color: var(--b3-theme-primary-lightest);
-        color: var(--b3-theme-primary);
+        color: var(--b3-theme-primary-text, var(--b3-theme-primary));
         font-weight: 600;
       }
     }
@@ -1746,7 +1750,7 @@
 
       &--current {
         background-color: var(--b3-theme-primary-lightest);
-        color: var(--b3-theme-primary);
+        color: var(--b3-theme-primary-text, var(--b3-theme-primary));
         font-weight: 600;
       }
 

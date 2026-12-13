@@ -107,17 +107,21 @@
             color: rgba(0, 0, 0, .6);
             background-color: transparent;
             box-shadow: inset 0 0 0 0.6px rgba(0, 0, 0, .25);
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 120ms ease;
         }
 
-        .ws-item:hover .ws-open {
-            opacity: 1;
-            pointer-events: auto;
+        @media (hover: hover) {
+            .ws-item:not(:hover) .ws-open:not(:focus-visible) {
+                opacity: 0;
+                pointer-events: none;
+            }
+
+            .ws-open:not(:focus-visible) {
+                transition-property: opacity, box-shadow;
+            }
         }
 
-        .ws-open:hover, .ws-open:focus {
+        .ws-open:hover,
+        .ws-open:focus-visible {
             color: #222;
             background-color: rgba(0, 0, 0, .06);
             box-shadow: inset 0 0 0 0.6px rgba(0, 0, 0, .4);
@@ -185,15 +189,6 @@
             opacity: .5;
         }
 
-        .b3-button--safe {
-            color: #fff;
-            background-color: #3575f0;
-        }
-
-        .b3-button--safe:hover {
-            background-color: #2c66e0;
-        }
-
         /* 次操作按钮：透明背景 + 描边，与主操作（安全模式）形成对比 */
         .b3-button--outline {
             color: rgba(0, 0, 0, .75);
@@ -201,7 +196,8 @@
             box-shadow: inset 0 0 0 0.6px rgba(0, 0, 0, .25);
         }
 
-        .b3-button--outline:hover, .b3-button--outline:focus {
+        .b3-button--outline:where(:enabled):hover,
+        .b3-button--outline:focus-visible {
             color: #222;
             background-color: rgba(0, 0, 0, .06);
             box-shadow: inset 0 0 0 0.6px rgba(0, 0, 0, .4);
@@ -235,7 +231,8 @@
                 box-shadow: inset 0 0 0 0.6px rgba(255, 255, 255, .25);
             }
 
-            .ws-open:hover, .ws-open:focus {
+            .ws-open:hover,
+            .ws-open:focus-visible {
                 color: #dadada;
                 background-color: rgba(255, 255, 255, .075);
                 box-shadow: inset 0 0 0 0.6px rgba(255, 255, 255, .4);
@@ -268,7 +265,8 @@
                 box-shadow: inset 0 0 0 0.6px rgba(255, 255, 255, .25);
             }
 
-            .b3-button--outline:hover, .b3-button--outline:focus {
+            .b3-button--outline:where(:enabled):hover,
+            .b3-button--outline:focus-visible {
                 color: #dadada;
                 background-color: rgba(255, 255, 255, .075);
                 box-shadow: inset 0 0 0 0.6px rgba(255, 255, 255, .4);

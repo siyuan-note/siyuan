@@ -688,6 +688,11 @@
 
     &.fn__block {
       overflow: visible;
+
+      // 卡片、看板等视图没有表格的横向滚动容器，大字号或长翻译下由工具栏自身滚动。
+      > .av__header > .av__views--mobile {
+        overflow-x: auto;
+      }
     }
   }
 
@@ -855,6 +860,14 @@
       @extend .block__icon--inset;
       --b3-icon-background-inset: 4px;
       min-height: 32px;
+
+      // 窄屏收紧图标内部留白，保留相邻按钮的触控间隔。
+      &:not(.av__mobile-view) {
+        --b3-icon-background-inset: 3px;
+        flex: 0 1 calc(1em + 16px);
+        min-width: max(24px, 1em + 8px);
+        padding-inline: 1px;
+      }
     }
 
     > [data-type="av-filter"] {
@@ -862,7 +875,13 @@
     }
 
     > .av__new {
+      --b3-av-new-padding: 4px;
       flex-shrink: 0;
+
+      .b3-button {
+        min-width: 28px;
+        min-height: 28px;
+      }
     }
 
     > .av__search,
@@ -907,16 +926,15 @@
       font-size: inherit;
       line-height: 1.625;
       min-height: 24px;
-      transition: var(--b3-background-transition);
 
-      &:hover,
+      &:where(:not(:disabled, [aria-disabled="true"])):hover,
       &:focus-visible {
         background-color: var(--b3-theme-primary);
         background-color: color-mix(in srgb, var(--b3-theme-primary) 88%, black);
         box-shadow: none;
       }
 
-      &:active {
+      &:where(:not(:disabled, [aria-disabled="true"])):active {
         background-color: var(--b3-theme-primary);
         background-color: color-mix(in srgb, var(--b3-theme-primary) 80%, black);
         box-shadow: none;
@@ -924,7 +942,7 @@
 
       &:first-child {
         border-radius: var(--b3-border-radius) 0 0 var(--b3-border-radius);
-        padding: 0 .5em;
+        padding: 0 var(--b3-av-new-padding, .5em);
       }
 
       &:last-child {
@@ -1033,15 +1051,16 @@
       background-color: var(--b3-menu-background);
       box-shadow: none;
       outline: none;
+      @include mixin.control-transition(border-color, box-shadow);
 
-      &:hover {
-        background-color: var(--b3-menu-background);
+      &:where(:not(:disabled, [aria-disabled="true"])):hover {
+        border-color: mixin.$field-hover-border;
         box-shadow: none;
       }
 
       &:focus {
-        border-color: var(--b3-theme-primary-light);
-        box-shadow: 0 0 0 .6px var(--b3-theme-primary-lighter);
+        border-color: mixin.$focus-color;
+        box-shadow: mixin.$field-focus-shadow;
       }
     }
 
@@ -1776,7 +1795,7 @@
       }
 
       &--select {
-        color: var(--b3-theme-primary);
+        color: var(--b3-theme-primary-text, var(--b3-theme-primary));
         border-color: var(--b3-theme-primary);
       }
     }

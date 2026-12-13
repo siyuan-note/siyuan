@@ -31,7 +31,7 @@ $active: var(--b3-button-active, var(--b3-theme-primary-lighter));
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: box-shadow 120ms ease;
+  @include mixin.control-transition(background-color, box-shadow);
   border: 0;
   box-sizing: border-box;
   text-align: center;
@@ -48,6 +48,12 @@ $active: var(--b3-button-active, var(--b3-theme-primary-lighter));
   }
 
   @include feedback(null, null, var(--b3-button-shadow), var(--b3-button-active-shadow));
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:active {
+      transition-duration: 70ms;
+    }
+  }
 
   &:hover,
   &:focus-visible {
@@ -142,11 +148,11 @@ $active: var(--b3-button-active, var(--b3-theme-primary-lighter));
 
   &--outline {
     color: var(--b3-button-outline-color, var(--b3-theme-primary-text, var(--b3-theme-primary, ButtonText)));
-    box-shadow: inset 0 0 0 .6px currentColor;
+    box-shadow: var(--b3-button-outline-shadow, inset 0 0 0 .6px currentColor);
     background-color: transparent;
     text-decoration: none;
 
-    @include feedback($hover, $active, inset 0 0 0 1px currentColor);
+    @include feedback($hover, $active, var(--b3-button-outline-hover-shadow, inset 0 0 0 1px currentColor));
   }
 
   &--remove {
@@ -177,6 +183,8 @@ $active: var(--b3-button-active, var(--b3-theme-primary-lighter));
   &--outline.b3-button--overlay,
   &--remove.b3-button--overlay {
     --b3-button-overlay-tint: transparent;
+    // 浮动按钮靠上层渐变反馈状态，底色应始终遮住下方内容。
+    transition-property: box-shadow;
     background-color: var(--b3-theme-background, Canvas);
     background-image: linear-gradient(var(--b3-button-overlay-tint), var(--b3-button-overlay-tint)),
       linear-gradient(var(--b3-button-overlay-surface, transparent), var(--b3-button-overlay-surface, transparent));
@@ -197,7 +205,7 @@ $active: var(--b3-button-active, var(--b3-theme-primary-lighter));
     padding: 4px 8px;
     font-size: 12px;
     background-color: #fafbfc;
-    color: var(--b3-theme-primary);
+    color: var(--b3-button-white-color, var(--b3-theme-primary));
 
     @include feedback(#f3f4f6, #f3f4f6, var(--b3-button-shadow), var(--b3-button-active-shadow));
   }

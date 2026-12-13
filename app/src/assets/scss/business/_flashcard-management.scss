@@ -480,7 +480,7 @@
 
         &[aria-pressed="true"] {
           padding-inline: 11px;
-          color: var(--b3-theme-primary);
+          color: var(--b3-theme-primary-text, var(--b3-theme-primary));
           font-weight: 600;
         }
 
@@ -755,7 +755,7 @@
   }
 
   .card__manage-section[aria-expanded="true"] {
-    color: var(--b3-theme-primary);
+    color: var(--b3-theme-primary-text, var(--b3-theme-primary));
     background: var(--b3-list-hover);
   }
 

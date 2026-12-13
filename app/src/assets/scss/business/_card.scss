@@ -850,7 +850,7 @@
   }
 
   &__v2-anki-cloze {
-    color: var(--b3-theme-primary);
+    color: var(--b3-theme-primary-text, var(--b3-theme-primary));
     font-weight: 600;
   }
 
@@ -1722,7 +1722,7 @@
     cursor: pointer;
 
     &:hover {
-      color: var(--b3-theme-primary);
+      color: var(--b3-theme-primary-text, var(--b3-theme-primary));
     }
   }
 
@@ -1896,7 +1896,7 @@
   &__v2-managed-badge {
     padding: 0 5px;
     border-radius: 8px;
-    color: var(--b3-theme-primary);
+    color: var(--b3-theme-primary-text, var(--b3-theme-primary));
     background-color: var(--b3-theme-primary-lightest);
   }
 }
@@ -2259,7 +2259,7 @@
   }
 
   > [aria-pressed="true"] {
-    color: var(--b3-theme-primary);
+    color: var(--b3-theme-primary-text, var(--b3-theme-primary));
     box-shadow: inset 0 -2px var(--b3-theme-primary);
   }
 }
@@ -2276,7 +2276,7 @@
 }
 
 .card__manage-layout-toggle > [aria-pressed="true"] {
-  color: var(--b3-theme-primary);
+  color: var(--b3-theme-primary-text, var(--b3-theme-primary));
   background: var(--b3-theme-primary-lightest);
   border-color: var(--b3-theme-primary);
 }

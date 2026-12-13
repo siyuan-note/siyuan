@@ -221,7 +221,7 @@
   }
 
   &__primary {
-    color: var(--b3-theme-primary);
+    color: var(--b3-theme-primary-text, var(--b3-theme-primary));
   }
 
   &__success {

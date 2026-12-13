@@ -1,5 +1,26 @@
 @use "../util/mixin";
 
+@mixin track {
+  height: 3px;
+  border-radius: var(--b3-border-radius);
+  background-color: var(--b3-theme-primary-lighter);
+}
+
+@mixin thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  background-color: var(--b3-theme-primary);
+  box-shadow: var(--b3-point-shadow);
+  @include mixin.control-transition(box-shadow, transform);
+}
+
+@mixin highlight {
+  transform: scale(1.15);
+  box-shadow: var(--b3-point-shadow), 0 0 0 3px var(--b3-theme-primary-lightest);
+}
+
 .b3-slider {
   -webkit-appearance: none;
   border-radius: var(--b3-border-radius);
@@ -9,51 +30,45 @@
 
   &::-webkit-slider-runnable-track {
     -webkit-appearance: none;
-    height: 2px;
-    background-color: var(--b3-theme-primary-lighter);
+    @include track;
   }
 
   &::-moz-range-track {
-    -webkit-appearance: none;
-    height: 2px;
-    background-color: var(--b3-theme-primary-lighter);
+    @include track;
   }
 
   &::-webkit-slider-thumb {
     -webkit-appearance: none;
-    width: 10px;
-    height: 10px;
-    border-radius: var(--b3-border-radius-b);
-    cursor: pointer;
-    background-color: var(--b3-theme-primary);
-    margin-top: -4px;
-    box-shadow: var(--b3-point-shadow);
-    transition: transform 100ms ease-out;
+    margin-top: -4.5px;
+    @include thumb;
   }
 
   &::-moz-range-thumb {
-    -webkit-appearance: none;
-    width: 10px;
-    height: 10px;
-    border-radius: var(--b3-border-radius-b);
-    cursor: pointer;
-    background-color: var(--b3-theme-primary);
-    margin-top: -4px;
-    box-shadow: var(--b3-point-shadow);
-    transition: transform 100ms ease-out;
     border: 0;
+    @include thumb;
   }
 
-  &:focus,
-  &:hover {
-    outline: none;
-
+  &:enabled:hover,
+  &:enabled:active,
+  &:focus-visible {
     &::-webkit-slider-thumb {
-      transform: scale(1.5);
+      @include highlight;
     }
 
     &::-moz-range-thumb {
-      transform: scale(1.5);
+      @include highlight;
+    }
+  }
+
+  &:disabled {
+    opacity: .38;
+
+    &::-webkit-slider-thumb {
+      cursor: not-allowed;
+    }
+
+    &::-moz-range-thumb {
+      cursor: not-allowed;
     }
   }
 

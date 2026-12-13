@@ -17,6 +17,7 @@
 
         html.dark {
             background-color: #1e1e1e;
+            color-scheme: dark;
         }
 
         body {
@@ -28,10 +29,14 @@
             font-family: "Helvetica Neue", "Luxi Sans", "DejaVu Sans", "Hiragino Sans GB", "Microsoft Yahei", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Segoe UI Symbol", "Android Emoji", "EmojiSymbols";
             --b3-theme-on-surface: rgba(0, 0, 0, .6);
             --b3-protyle-code-background: rgba(27, 31, 35, .05);
-            --b3-protyle-inline-link-color: #4285f4;
-            --b3-theme-primary: #3573f0;
-            --b3-theme-primary-lighter: rgba(53, 115, 240, 0.38);
-            --b3-theme-primary-lightest: rgba(53, 115, 240, 0.12);
+            --b3-protyle-inline-link-color: #355b9f;
+            --b3-theme-primary: #426bbc;
+            --b3-focus-color: rgba(66, 107, 188, .8);
+            --b3-focus-shadow-color: rgba(66, 107, 188, .24);
+            --b3-border-color: #e0e4ea;
+            --b3-field-hover-border-color: #b3bdcc;
+            --b3-button-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 2px 4px rgba(22, 34, 52, .16);
+            --b3-button-active-shadow: inset 0 1px 3px rgba(22, 34, 52, .28);
             --b3-theme-background: #fff;
             --b3-theme-on-background: #202124;
             --b3-theme-on-primary: #fff;
@@ -41,10 +46,14 @@
         .dark body {
             --b3-theme-on-surface: #9aa0a6;
             --b3-protyle-code-background: rgba(240, 246, 252, .15);
-            --b3-protyle-inline-link-color: #8ab4f8;
-            --b3-theme-primary: #3573f0;
-            --b3-theme-primary-lighter: rgba(53, 115, 240, 0.48);
-            --b3-theme-primary-lightest: rgba(53, 115, 240, 0.24);
+            --b3-protyle-inline-link-color: #a0bff2;
+            --b3-theme-primary: #5074c0;
+            --b3-focus-color: rgba(137, 174, 239, .8);
+            --b3-focus-shadow-color: rgba(137, 174, 239, .3);
+            --b3-border-color: #42454a;
+            --b3-field-hover-border-color: #646b76;
+            --b3-button-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 2px 4px rgba(0, 0, 0, .26);
+            --b3-button-active-shadow: inset 0 1px 3px rgba(0, 0, 0, .32);
             --b3-theme-background: #1e1e1e;
             --b3-theme-on-background: #c9d1d9;
             --b3-theme-on-primary: #fff;
@@ -55,14 +64,13 @@
             width: 240px;
             cursor: pointer;
             color: #fff;
-            border-radius: 4px;
+            border-radius: 6px;
             line-height: 20px;
             padding: 4px 8px;
             white-space: nowrap;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            transition: box-shadow 280ms cubic-bezier(0.4, 0, 0.2, 1);
             border: 0;
             box-sizing: border-box;
             text-align: center;
@@ -76,43 +84,69 @@
             margin-right: 4px;
         }
 
-        .b3-button:hover, .b3-button:focus {
-            outline: none;
+        .b3-button:enabled:hover,
+        .b3-button:focus-visible {
             text-decoration: none;
-            box-shadow: 0px 5px 5px -3px rgb(0 0 0 / 0.2), 0px 8px 10px 1px rgb(0 0 0 / 0.14), 0px 3px 14px 2px rgb(0 0 0 / 0.12);
+            box-shadow: var(--b3-button-shadow);
         }
 
-        .b3-button:active {
-            outline: none;
-            box-shadow: 0px 5px 5px -3px rgba(0, 0, 0, 0.2), 0px 8px 10px 1px rgba(0, 0, 0, 0.14), 0px 3px 14px 2px rgba(0, 0, 0, .12);
+        .b3-button:focus-visible {
+            outline: 2px solid var(--b3-focus-color);
+            outline-offset: 2px;
+        }
+
+        .b3-button:enabled:active {
+            box-shadow: var(--b3-button-active-shadow);
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .b3-button,
+            .b3-text-field {
+                transition: box-shadow 140ms cubic-bezier(.2, 0, 0, 1);
+            }
         }
 
         .b3-button--white {
-            color: rgb(13, 60, 97);
-            background-color: #d6eaf9;
+            color: var(--b3-protyle-inline-link-color);
+            background-color: var(--b3-theme-background);
+            outline: 1px solid var(--b3-field-hover-border-color);
+            outline-offset: -1px;
         }
 
         .b3-text-field {
             width: 240px;
             border: 0;
-            border-radius: 4px;
-            box-shadow: inset 0 0 0 1px var(--b3-theme-on-surface);
+            border-radius: 6px;
+            box-shadow: inset 0 0 0 1px var(--b3-border-color);
             padding: 4px 8px;
             line-height: 20px;
             box-sizing: border-box;
             color: var(--b3-theme-on-background);
-            transition: box-shadow 120ms 0ms cubic-bezier(0, 0, 0.2, 1);
             background-color: var(--b3-theme-background);
             -webkit-appearance: none;
         }
 
-        .b3-text-field:hover {
-            border-color: var(--b3-theme-on-background);
+        .b3-text-field::placeholder {
+            color: var(--b3-theme-on-surface);
+        }
+
+        .b3-text-field:where(:enabled):hover {
+            box-shadow: inset 0 0 0 1px var(--b3-field-hover-border-color);
         }
 
         .b3-text-field:focus {
-            outline: none;
-            box-shadow: inset 0 0 0 1px var(--b3-theme-primary), 0 0 0 3px var(--b3-theme-primary-lightest);
+            outline: 1px solid var(--b3-focus-color);
+            outline-offset: -1px;
+            box-shadow: 0 0 0 .6px var(--b3-focus-shadow-color);
+        }
+
+        input[type="checkbox"] {
+            accent-color: var(--b3-theme-primary);
+        }
+
+        input[type="checkbox"]:focus-visible {
+            outline: 1px solid var(--b3-focus-color);
+            outline-offset: 2px;
         }
 
         .b3-snackbar {
@@ -169,6 +203,11 @@
 
         a:hover {
             text-decoration: underline;
+        }
+
+        a:focus-visible {
+            outline: 1px solid var(--b3-focus-color);
+            outline-offset: 2px;
         }
 
         .b3-code {

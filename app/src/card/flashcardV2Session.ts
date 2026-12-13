@@ -2751,7 +2751,8 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                                 icon: "iconCalendar",
                                 label: window.siyuan.languages.setDueTime,
                                 accelerator: "U",
-                                click: setCurrentDue,
+                                // 快捷键用 true 表示已处理，菜单会将它理解为保持打开。
+                                click: () => void setCurrentDue(),
                             });
                             menu.addItem({id: "flashcardV2Reset", icon: "iconRefresh", label: lang.reset,
                                 ...reviewActionTip(lang.reset, lang.flashcardReviewResetTip), click: () => resetCurrentCard(current)});
@@ -2853,7 +2854,7 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                                     id: "flashcardV2WorkspaceOutline",
                                     icon: "iconOutline",
                                     label: lang.outline,
-                                    click: () => outline.toggle(),
+                                    click: () => void outline.toggle(),
                                 });
                             }
                         }

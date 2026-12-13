@@ -918,7 +918,7 @@
     border: 0;
     border-radius: 10px;
     background: var(--b3-theme-background);
-    color: var(--b3-theme-primary);
+    color: var(--b3-theme-primary-text, var(--b3-theme-primary));
     font: inherit;
     font-size: 11px;
     text-overflow: ellipsis;
@@ -930,7 +930,7 @@
     }
 
     &--selected {
-      outline: inset 0 0 0 2px solid var(--b3-theme-primary);
+      box-shadow: inset 0 0 0 2px var(--b3-theme-primary);
     }
   }
 
@@ -1244,9 +1244,13 @@
     }
 
     &__node--selected,
-    &__summary--selected,
-    &__relation--selected {
+    &__summary--selected {
       outline: none;
+    }
+
+    &__relation {
+      outline: none;
+      box-shadow: none;
     }
   }
 }

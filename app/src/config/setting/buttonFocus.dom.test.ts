@@ -97,6 +97,21 @@ for (const [entry, theme] of [["base", "daylight"], ["base", "midnight"], ["mobi
                     .map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4);
                 return .2126 * r + .7152 * g + .0722 * b;
             };
+            const select = getComputedStyle(document.querySelector(".b3-select"));
+            const input = getComputedStyle(document.querySelector("input.b3-text-field"));
+            if (select.backgroundColor !== input.backgroundColor || select.backgroundImage === "none") {
+                throw Error("Selects should match the input fill and keep their dropdown arrow");
+            }
+            const menu = document.createElement("div");
+            menu.className = "b3-menu";
+            const nested = document.querySelector(".b3-select").cloneNode(true) as HTMLElement;
+            menu.append(nested);
+            document.body.append(menu);
+            if (getComputedStyle(nested).backgroundColor !== getComputedStyle(menu).backgroundColor ||
+                getComputedStyle(nested).backgroundImage !== select.backgroundImage) {
+                throw Error("Embedded selects should match the menu fill and keep their dropdown arrow");
+            }
+            menu.remove();
             const toggle = document.querySelector<HTMLInputElement>(".b3-switch");
             const edge = luminance(getComputedStyle(toggle).borderTopColor);
             const thumb = luminance(getComputedStyle(toggle, "::after").backgroundColor);
@@ -107,7 +122,7 @@ for (const [entry, theme] of [["base", "daylight"], ["base", "midnight"], ["mobi
                 throw Error("Enabled switches should use the primary button fill");
             }
             toggle.checked = false;
-            for (const selector of [".b3-list mark", ".b3-button--primary", ".b3-button--text", ".b3-button--remove", "#importFont"]) {
+            for (const selector of [".b3-list mark", ".b3-button--primary", ".b3-button--text", ".b3-button--remove", "#importFont", "#otherOutline"]) {
                 const style = getComputedStyle(document.querySelector(selector));
                 const foreground = luminance(style.color);
                 const background = luminance(style.backgroundColor === "rgba(0, 0, 0, 0)" ?

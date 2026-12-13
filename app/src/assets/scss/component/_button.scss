@@ -141,7 +141,7 @@ $active: var(--b3-button-active, var(--b3-theme-primary-lighter));
   }
 
   &--outline {
-    color: var(--b3-theme-primary-text, var(--b3-theme-primary, ButtonText));
+    color: var(--b3-button-outline-color, var(--b3-theme-primary-text, var(--b3-theme-primary, ButtonText)));
     box-shadow: inset 0 0 0 .6px currentColor;
     background-color: transparent;
     text-decoration: none;

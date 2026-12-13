@@ -42,7 +42,7 @@
 
     /* 背景 */
     --b3-body-background: #2b2e33;
-    --b3-sidebar-background: #232528;
+    --b3-sidebar-background: #242426;
     --b3-body-background-hl-opacity: 0.24;
     --b3-body-background-hl: 219, 86%, 57%;
     --b3-layout-space: 4px;
@@ -166,8 +166,9 @@
     --b3-highlight-background: #ffff00;
     --b3-highlight-current-background: #ff9632;
 
-    /* 下拉菜单：底色与菜单保持一致，避免 select 嵌入菜单时出现色块 */
-    --b3-select-background: url("data:image/svg+xml;utf8,<svg fill='rgba(154, 160, 166, .68)' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>") no-repeat right 2px center var(--b3-menu-background);
+    /* 下拉框 */
+    --b3-select-arrow: url("data:image/svg+xml;utf8,<svg fill='rgba(154, 160, 166, .68)' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>") no-repeat right 2px center;
+    --b3-select-background: var(--b3-select-arrow) var(--b3-theme-background);
 
     /* switch */
     --b3-switch-background: #41464e;
@@ -181,6 +182,7 @@
 
     /* 操作与浮层 */
     --b3-button-background: #306bdd;
+    --b3-button-outline-color: #78aaff;
     --b3-button-hover: rgba(101, 154, 255, .12);
     --b3-button-active: rgba(101, 154, 255, .21);
     --b3-dock-shadow-color: rgba(0, 0, 0, .36);
@@ -289,6 +291,11 @@
 
 :root:lang(ja) {
     --b3-font-family-default: var(--b3-font-family-emoji-reset), BlinkMacSystemFont, Helvetica, "Luxi Sans", "DejaVu Sans", "Yu Gothic UI", arial, sans-serif, emojis;
+}
+
+/* 嵌入菜单的下拉框沿用菜单底色。 */
+.b3-menu {
+    --b3-select-background: var(--b3-select-arrow) var(--b3-menu-background);
 }
 
 .b3-text-field::-webkit-calendar-picker-indicator {

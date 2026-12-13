@@ -381,9 +381,9 @@ const browserCases = async (sources, css, template, animationOnly, settle) => {
         await settle();
         check.ok(hidden(element), "position refreshes do not cancel a pending hover close");
         dock.showDock();
-        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        // 从首帧开始检查，避免离屏窗口跳帧时错过整个滑入过程。
         const during = [];
-        for (let frame = 0; frame < 4; frame++) {
+        for (let frame = 0; frame < 6; frame++) {
             await new Promise(resolve => requestAnimationFrame(resolve));
             const movingPanel = dock.layout.element.getBoundingClientRect();
             const movingBar = element.getBoundingClientRect();

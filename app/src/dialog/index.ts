@@ -27,6 +27,7 @@ export class Dialog {
     public data: any;
     private resizeCallback: (type: string) => void;
     private previousFocus: HTMLElement;
+    private previousMenuTrigger: HTMLElement;
     private previousRange: Range;
     private destroying = false;
     private trapFocus = (event: KeyboardEvent) => {
@@ -91,6 +92,11 @@ export class Dialog {
         const activeElement = document.activeElement;
         if (activeElement instanceof HTMLElement && activeElement !== document.body) {
             this.previousFocus = activeElement;
+            // 菜单项打开对话框后通常会被移除，提前记住触发菜单的控件。
+            const menu = window.siyuan.menus?.menu;
+            if (menu?.data instanceof HTMLElement && menu.data.dataset.menu === "true" && menu.element.contains(activeElement)) {
+                this.previousMenuTrigger = menu.data;
+            }
             const selection = window.getSelection();
             if (activeElement.isContentEditable && selection?.rangeCount &&
                 activeElement.contains(selection.getRangeAt(0).commonAncestorContainer)) {
@@ -195,7 +201,7 @@ left:${left || "auto"};top:${top || "auto"}">
                     }
                 });
                 // 调用方和上层对话框已接管焦点时，不覆盖其焦点；失效或隐藏的触发元素不再恢复。
-                const target = this.previousFocus;
+                const target = this.previousFocus?.isConnected ? this.previousFocus : this.previousMenuTrigger;
                 const topDialog = window.siyuan.dialogs[window.siyuan.dialogs.length - 1];
                 const targetPopover = topDialog && getDialogBlockPanel(topDialog.element, target);
                 if (restoreFocus && document.activeElement === document.body && target?.isConnected &&

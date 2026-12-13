@@ -43,9 +43,35 @@ const runCases = async (source) => {
     child.destroy();
     await tick();
     assert.equal(document.activeElement, parentInput);
+
+    const menu = window.siyuan.menus.menu;
+    const anchor = document.createElement("button");
+    anchor.dataset.menu = "true";
+    parentInput.after(anchor);
+    const item = document.createElement("button");
+    menu.data = anchor;
+    menu.element.append(item);
+    document.body.append(menu.element);
+    item.focus();
+    const fromMenu = open();
+    menu.element.replaceChildren();
+    menu.data = undefined;
+    fromMenu.destroy();
+    await tick();
+    assert.equal(document.activeElement, anchor, "a removed menu item returns focus to its trigger in the parent dialog");
     parent.destroy();
     await tick();
     assert.equal(document.activeElement, trigger);
+
+    menu.data = trigger;
+    menu.element.append(item);
+    item.focus();
+    dialog = open();
+    dialog.destroy();
+    await tick();
+    assert.equal(document.activeElement, item, "a menu that stays open keeps its own focus");
+    menu.element.remove();
+    menu.data = undefined;
 
     const other = document.createElement("button");
     document.body.append(other);
@@ -312,10 +338,13 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         await tick();
         if (mobile) {
             const deadline = performance.now() + 2000;
-            while (modal.getBoundingClientRect().bottom > innerHeight + 1 && performance.now() < deadline) {
+            // 抽屉滑入的最后一帧仍可能有小数位移，等过渡结束后再测量 44px 触控区。
+            const settled = () => modal.getBoundingClientRect().bottom <= innerHeight + 1 &&
+                !modal.getAnimations().some(animation => animation.transitionProperty === "transform");
+            while (!settled() && performance.now() < deadline) {
                 await tick();
             }
-            assert.ok(modal.getBoundingClientRect().bottom <= innerHeight + 1,
+            assert.ok(settled(),
                 JSON.stringify({rect: modal.getBoundingClientRect(), viewport: innerHeight,
                     transform: getComputedStyle(modal).transform, parent: modal.parentElement.getBoundingClientRect()}));
         }

@@ -5,7 +5,7 @@ import {compile, Logger} from "sass";
 import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
 import {browserSources, canRunBrowser, runBrowserCase} from "../../datePicker/test/browser";
 
-test("rename keeps Tab and Shift+Tab inside the dialog without indenting the rich title", {
+test("rename keeps Tab inside the dialog and lets Escape dismiss editor overlays before the draft", {
     timeout: 45000, skip: !canRunBrowser,
 }, async () => {
     const desktop = require("ifdef-loader/preprocessor").parse(
@@ -16,11 +16,16 @@ test("rename keeps Tab and Shift+Tab inside the dialog without indenting the ric
         compile("src/assets/scss/base.scss", {logger: Logger.silent}).css;
     const result = await runBrowserCase(async (sources, css) => {
         document.head.innerHTML = "<style>" + css + " * {transition: none !important; animation: none !important}</style>";
-        Object.assign(window, {siyuan: {ws: {app: {}}, dialogs: [], zIndex: 1, menus: {menu: {element: document.createElement("div")}},
+        const hiddenOverlay = () => Object.assign(document.createElement("div"), {className: "fn__none"});
+        const menu = hiddenOverlay();
+        const hintElement = hiddenOverlay();
+        const toolbar = {element: hiddenOverlay(), subElement: hiddenOverlay()};
+        Object.assign(window, {siyuan: {ws: {app: {}}, dialogs: [], zIndex: 1, menus: {menu: {element: menu}},
             languages: {rename: "Rename", cancel: "Cancel", confirm: "Confirm"}}});
         const noop = () => {};
         const deps = {
             genUUID: () => "rename", isMobile: () => false, moveResize: noop, Constants: {TIMEOUT_OPENDIALOG: 0},
+            isAbove: () => false, destroyDialogBlockPanels: noop,
             getDialogBlockPanel: noop, getAnchoredInputMask: noop, escapeHtml: (value: string) => value,
             registerEditorSave: noop, registerDocumentTitleDialog: noop, matchHotKey: noop,
             copyDocumentTitleTarget: noop, isDocumentTitleBlockHotkey: noop,
@@ -30,15 +35,16 @@ test("rename keeps Tab and Shift+Tab inside the dialog without indenting the ric
             new Function("exports", "require", source)(api, () => api);
         }
         Object.assign(api, {Protyle: class {
+            protyle: {element: HTMLElement};
+            destroy() {}
             constructor(_app: unknown, element: HTMLElement, options: {after: (protyle: unknown) => void}) {
                 const owner = {element, block: {}, title: {
                     mountEditorOnly(field: HTMLElement) {
                         field.innerHTML = '<div class="protyle-title__rich"><div class="protyle-wysiwyg" contenteditable="true">' +
                             '<div data-type="NodeParagraph"><div contenteditable="true" class="protyle-title__input"><em>Draft</em></div></div></div></div>';
                         const wysiwyg = field.querySelector<HTMLElement>(".protyle-wysiwyg");
-                        const hintElement = document.createElement("div");
-                        hintElement.className = "fn__none";
-                        const editor = Object.assign(Object.create(api.DocumentTitleEditor.prototype), {owner, fragment: {wysiwyg, hintElement}});
+                        const editor = Object.assign(Object.create(api.DocumentTitleEditor.prototype),
+                            {owner, fragment: {wysiwyg, hintElement, protyle: {toolbar}}});
                         field.firstElementChild.addEventListener("keydown", event => editor.keydown(event), true);
                         wysiwyg.addEventListener("keydown", event => {
                             if (event.key === "Tab") {
@@ -49,7 +55,8 @@ test("rename keeps Tab and Shift+Tab inside the dialog without indenting the ric
                     },
                     async openEditor() { element.querySelector<HTMLElement>(".protyle-wysiwyg").focus(); },
                 }};
-                options.after({protyle: owner});
+                this.protyle = owner;
+                options.after(this);
             }
         }});
         const {element} = api.openDocumentTitleDialog({id: "doc"});
@@ -57,6 +64,18 @@ test("rename keeps Tab and Shift+Tab inside the dialog without indenting the ric
         if (icon?.getAttribute("aria-hidden") !== "true" || icon.querySelector("use").getAttribute("xlink:href") !== "#iconEdit") {
             throw Error("Missing rename icon");
         }
+        const pressEscape = (options: KeyboardEventInit = {}) => {
+            const field = element.querySelector(".document-title-dialog__editor .protyle-wysiwyg");
+            field.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape", bubbles: true, ...options}));
+            if (element.dataset.dialogClosing) throw Error("Escape discarded a draft while the editor was handling it");
+        };
+        for (const overlay of [hintElement, toolbar.element, toolbar.subElement, menu]) {
+            overlay.classList.remove("fn__none");
+            pressEscape();
+            overlay.classList.add("fn__none");
+        }
+        pressEscape({isComposing: true});
+        pressEscape({repeat: true});
         return "";
     }, sources, css, {
         show: false,
@@ -76,6 +95,12 @@ test("rename keeps Tab and Shift+Tab inside the dialog without indenting the ric
                         {type, key: "Tab", code: "Tab", windowsVirtualKeyCode: 9, modifiers});
                 }
                 sequence.push(await read());
+            }
+            for (const type of ["keyDown", "keyUp"]) {
+                await contents.debugger.sendCommand("Input.dispatchKeyEvent", {type, key: "Escape", code: "Escape", windowsVirtualKeyCode: 27});
+            }
+            if (await contents.executeJavaScript('document.querySelector(".document-title-dialog") !== null && !document.querySelector("[data-dialog-closing]")')) {
+                throw Error("Escape should close the rename dialog");
             }
             return sequence.join(",");
         },

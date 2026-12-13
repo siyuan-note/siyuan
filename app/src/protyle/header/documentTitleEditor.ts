@@ -527,11 +527,24 @@ export class DocumentTitleEditor {
         if (event.isComposing || this.composing || this.owner.disabled) {
             return;
         }
-        if (event.key === "Tab" && !event.ctrlKey && !event.metaKey && !event.altKey &&
+        if ((event.key === "Tab" || event.key === "Escape") && !event.ctrlKey && !event.metaKey && !event.altKey &&
             this.owner.element.classList.contains("document-title-dialog") && this.fragment.wysiwyg.contains(event.target as Node) &&
             this.fragment.hintElement.classList.contains("fn__none")) {
             // 重命名时保留浏览器的焦点顺序，避免正文编辑器将 Tab 处理为缩进。
-            event.stopPropagation();
+            if (event.key === "Tab") {
+                event.stopPropagation();
+                return;
+            }
+            // 先让编辑器关闭浮层，否则 Esc 应取消重命名，不能选中承载标题的临时块。
+            const {toolbar} = this.fragment.protyle;
+            const dialog = window.siyuan.dialogs[window.siyuan.dialogs.length - 1];
+            if (!event.shiftKey && !event.repeat && event.keyCode !== 229 && !event.defaultPrevented &&
+                toolbar.element.classList.contains("fn__none") && toolbar.subElement.classList.contains("fn__none") &&
+                window.siyuan.menus.menu.element.classList.contains("fn__none") && dialog?.element.contains(this.owner.element)) {
+                event.preventDefault();
+                event.stopPropagation();
+                dialog.destroy();
+            }
             return;
         }
         if (copyDocumentTitleTarget(event, this.owner.block.rootID)) {

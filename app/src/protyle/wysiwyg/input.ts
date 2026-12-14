@@ -72,6 +72,37 @@ const normalizeInlineFontFamilyStyles = (element: ParentNode) => {
     });
 };
 
+// 软换行两侧共用格式时，先把列表标记移到格式外，避免分块后留下不配对的 span 标签。
+const splitFormatAtListMarker = (caret: HTMLElement, editable: HTMLElement) => {
+    if (!/[ \u00a0]$/.test(caret.previousSibling?.nodeValue || "")) {
+        return;
+    }
+    const span = caret.parentElement;
+    if (span?.parentElement !== editable || span.tagName !== "SPAN" || !span.dataset.type ||
+        !span.dataset.type.split(" ").every(type => ["strong", "em", "u", "s", "mark", "sup", "sub", "text"].includes(type))) {
+        return;
+    }
+    // 浏览器可能把空格和列表标记放在相邻的文本节点中。
+    span.normalize();
+    const prefix = caret.previousSibling;
+    if (prefix?.nodeType !== 3) {
+        return;
+    }
+    const marker = /\n {0,3}(?:[-+*]|\d{1,9}[.)])[ \u00a0]$/.exec(prefix.textContent);
+    if (!marker) {
+        return;
+    }
+    const before = span.cloneNode(false) as HTMLElement;
+    prefix.textContent = prefix.textContent.slice(0, marker.index);
+    while (span.firstChild !== caret) {
+        before.append(span.firstChild);
+    }
+    if (before.textContent) {
+        span.before(before);
+    }
+    span.before(marker[0]);
+};
+
 export const beforeBlockquoteInput = (protyle: IProtyle, event: InputEvent) => {
     if (event.isComposing || !event.cancelable || (event.data !== ">" && event.data !== "》")) {
         return false;
@@ -390,6 +421,9 @@ const inputBlock = async (protyle: IProtyle, blockElement: HTMLElement, range: R
     normalizeSemanticInlineElements(editElement);
     removeEmptySemanticElementAtCaret();
     normalizeInlineFontFamilyStyles(editElement);
+    if (type === "NodeParagraph") {
+        splitFormatAtListMarker(wbrElement, editElement);
+    }
     let html = blockElement.outerHTML;
     let focusHR = false;
     if (["---", "___", "***"].includes(editElement.textContent) && type !== "NodeCodeBlock" &&

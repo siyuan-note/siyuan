@@ -111,7 +111,7 @@ test("mindmap shortcuts bypass hidden source editing in editable and readonly do
     }
 });
 
-const globalFixture = (disabled: boolean, hasRange = true, foreignRange = false) => {
+const globalFixture = (disabled: boolean, hasRange = true, foreignRange = false, host = "") => {
     const calls: string[] = [];
     const contexts: Array<{protyle: unknown, previousRange?: unknown}> = [];
     const body = {localName: "div", closest: (): null => null};
@@ -122,7 +122,10 @@ const globalFixture = (disabled: boolean, hasRange = true, foreignRange = false)
         block: {id: "doc", rootID: "doc"},
         preview: {element: {classList: {contains: () => true}}},
         getInstance: () => ({isFullscreen: () => false, setFullscreen: () => calls.push("fullscreen")}),
-        element: {contains: (node: unknown) => node === body || (node as any)?.localName === "div"},
+        element: {
+            contains: (node: unknown) => node === body || (node as any)?.localName === "div",
+            closest: (selector: string) => selector.split(", ").includes(host) ? {} : null,
+        },
         wysiwyg: {element: {contains: (node: unknown) => node === body || (node as any)?.localName === "div"}},
         undo: {undo: () => calls.push("undo"), redo: () => calls.push("redo")},
     };
@@ -266,6 +269,21 @@ test("document readonly shortcut works without a body selection", () => {
             assert.equal(fixture.edit(keyboardEvent("switchReadonly")), true);
             assert.deepEqual(fixture.calls, ["switchReadonly"]);
         }
+    }
+});
+
+test("flashcard editors consume the mode shortcut without entering export preview", () => {
+    for (const host of [".card__block", "[data-flashcard-source-editor]"]) {
+        const fixture = globalFixture(false, true, false, host);
+        for (const control of [false, true]) {
+            const event = keyboardEvent("editMode", control);
+            assert.equal(fixture.edit(event), true);
+            assert.equal(event.defaultPrevented, true);
+            assert.deepEqual(fixture.calls, []);
+        }
+        fixture.protyle.preview.element.classList.contains = () => false;
+        assert.equal(fixture.edit(keyboardEvent("editMode")), true);
+        assert.deepEqual(fixture.calls, ["editMode"]);
     }
 });
 

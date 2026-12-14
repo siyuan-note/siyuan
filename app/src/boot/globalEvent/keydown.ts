@@ -358,9 +358,14 @@ const documentKeydown = (app: App, event: KeyboardEvent, protyle: IProtyle, rang
     }
     if (!event.repeat && !protyle.options.backlinkData &&
         matchHotKey(window.siyuan.config.keymap.editor.general.editMode, event)) {
+        event.preventDefault();
+        // 闪卡编辑器切换到导出预览后可能失去焦点，仅允许从已有预览返回编辑。
+        if (protyle.preview.element.classList.contains("fn__none") &&
+            protyle.element.closest(".card__block, [data-flashcard-source-editor]")) {
+            return true;
+        }
         toggleEditMode(protyle);
         saveLayout();
-        event.preventDefault();
         return true;
     }
     return false;

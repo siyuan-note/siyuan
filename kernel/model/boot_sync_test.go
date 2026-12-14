@@ -15,6 +15,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"testing/synctest"
 	"time"
@@ -141,7 +142,9 @@ func TestBootSyncUIWaitHeadlessAndCancellation(t *testing.T) {
 	})
 }
 
-func acknowledgeBootSyncClient(t *testing.T, id string) {
+func acknowledgeBootSyncClient(t *testing.T, id string) *atomic.Int32 {
+	var attempts atomic.Int32
+	var lastTask string
 	t.Helper()
 	connection := connectSyncCheckoutClient(t, id)
 	done := make(chan struct{})
@@ -158,19 +161,33 @@ func acknowledgeBootSyncClient(t *testing.T, id string) {
 			if event.Cmd == "syncProgress" {
 				var state apicontract.SyncCheckoutState
 				if json.Unmarshal(event.Data, &state) == nil && state.Phase == "preparing" {
+					if state.TaskID != lastTask {
+						lastTask = state.TaskID
+						attempts.Add(1)
+					}
 					ConfirmSyncCheckout(state.TaskID, state.Token, true)
 				}
 			}
 		}
 	}()
 	t.Cleanup(func() { connection.Close(); <-done })
+	return &attempts
+}
+
+func TestBootSyncCheckoutBusyCauses(t *testing.T) {
+	busy := fmt.Errorf("apply: %w", errSyncCheckoutBusy)
+	if !isSyncCheckoutBusy(busy) || isSyncCheckoutBusy(errors.Join(busy, context.Canceled)) ||
+		isSyncCheckoutBusy(errSyncCheckoutUnsaved) || isSyncCheckoutBusy(nil) {
+		t.Fatal("only isolated checkout contention should retry")
+	}
 }
 
 func TestBootSyncStartupLifecycle(t *testing.T) {
 	const childEnv = "SIYUAN_TEST_BOOT_SYNC_STARTUP"
 	mode := os.Getenv(childEnv)
 	if mode == "" {
-		for _, mode := range []string{"desktop", "android", "ios", "harmony", "headless", "disabled", "source-changed", "reopen-failed"} {
+		for _, mode := range []string{"desktop", "android", "ios", "harmony", "headless", "disabled", "source-changed", "reopen-failed",
+			"busy", "busy-manual", "busy-disabled", "busy-source", "busy-exhausted"} {
 			t.Run(mode, func(t *testing.T) {
 				cmd := exec.Command(os.Args[0], "-test.run=^TestBootSyncStartupLifecycle$", "-test.timeout=30s")
 				cmd.Env = append(os.Environ(), childEnv+"="+mode)
@@ -200,9 +217,10 @@ func TestBootSyncStartupLifecycle(t *testing.T) {
 	if _, _, err := full.Sync(nil); err != nil {
 		t.Fatal(err)
 	}
-	native := mode == "desktop" || mode == "android" || mode == "ios" || mode == "harmony"
-	util.AttachUI = mode == "desktop"
-	if native && mode != "desktop" {
+	busy := strings.HasPrefix(mode, "busy")
+	util.AttachUI = mode == "desktop" || busy
+	native := util.AttachUI || mode == "android" || mode == "ios" || mode == "harmony"
+	if native && !util.AttachUI {
 		util.Container = mode
 	}
 	var loading *melody.Session
@@ -235,6 +253,7 @@ func TestBootSyncStartupLifecycle(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
+	var attempts *atomic.Int32
 	util.SetBooted()
 	if native {
 		for i := range 3 {
@@ -245,14 +264,58 @@ func TestBootSyncStartupLifecycle(t *testing.T) {
 				t.Fatal("loading-page refresh started sync or blocked storage reads")
 			}
 		}
-		acknowledgeBootSyncClient(t, "ready")
+		if busy {
+			dataImportAccess.RLock()
+		}
+		attempts = acknowledgeBootSyncClient(t, "ready")
 		util.RemovePushChan(loading)
 	}
-	deadline := time.Now().Add(10 * time.Second)
+	if busy {
+		// 等首次同步进入写保护后取得同步锁，确保退避期间允许写请求和手动同步继续执行。
+		deadline := time.Now().Add(5 * time.Second)
+		for attempts.Load() == 0 && time.Now().Before(deadline) {
+			time.Sleep(10 * time.Millisecond)
+		}
+		lockSync()
+		if mode == "busy-exhausted" {
+			defer dataImportAccess.RUnlock()
+		} else {
+			dataImportAccess.RUnlock()
+		}
+		if attempts.Load() != 1 || BootSyncSucc.Load() != -1 || Conf.Sync.Load().LastResult == 2 || !bootSyncScheduled.Load() {
+			unlockSync()
+			t.Fatal("transient write contention ended startup synchronization")
+		}
+		switch mode {
+		case "busy-disabled":
+			UpdateSyncConf(func(s *conf.Sync) { s.Enabled = false })
+		case "busy-source":
+			UpdateSyncConf(func(s *conf.Sync) { s.CloudName = "other" })
+		}
+		unlockSync()
+		if mode == "busy-manual" {
+			if err := SyncData(true); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	deadline := time.Now().Add(25 * time.Second)
 	for (BootSyncSucc.Load() == -1 || bootSyncScheduled.Load()) && time.Now().Before(deadline) {
 		time.Sleep(20 * time.Millisecond)
 	}
 	want := int32(0)
+	if mode == "busy-disabled" || mode == "busy-source" || mode == "busy-exhausted" {
+		if _, err := os.Stat(filepath.Join(util.DataDir, "remote.txt")); !os.IsNotExist(err) {
+			t.Fatalf("unexpected checkout after blocked retry: %v", err)
+		}
+		want = 1
+	}
+	if busy {
+		wantAttempts := map[string]int32{"busy": 2, "busy-manual": 2, "busy-disabled": 1, "busy-source": 1, "busy-exhausted": 4}
+		if attempts.Load() != wantAttempts[mode] || syncResultRevision.Load() != 1 {
+			t.Fatalf("unexpected checkout attempts=%d, results=%d", attempts.Load(), syncResultRevision.Load())
+		}
+	}
 	if mode == "disabled" || mode == "source-changed" || mode == "reopen-failed" {
 		want = 1
 	}

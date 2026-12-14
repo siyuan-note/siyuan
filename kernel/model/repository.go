@@ -2470,6 +2470,17 @@ func syncRepoWithContext(ctx context.Context, exit, byHand bool) (cloudPublished
 	return
 }
 
+func reportSyncRepoFailure(err error, byHand bool) error {
+	logging.LogErrorf("sync data repo failed: %s", err)
+	msg := formatSyncRepoErrorMsg(err)
+	UpdateSyncConf(func(s *conf.Sync) { s.Stat = msg })
+	pushSyncStatusBar(msg)
+	if !errors.Is(err, context.Canceled) && (1 > autoSyncErrCount.Load() || byHand) {
+		return pushSyncError(msg, err)
+	}
+	return err
+}
+
 func syncIndexedRepo(repo *dejavu.Repo, exit, byHand bool, start time.Time, indexElapsed time.Duration, syncContext map[string]any, prefetchTraffic *dejavu.DownloadTrafficStat) (cloudPublished bool, err error) {
 	defer reportSyncCompletion(start, &err)
 	handleCloudError := cloudRepoErrorHandler()
@@ -2491,12 +2502,9 @@ func syncIndexedRepo(repo *dejavu.Repo, exit, byHand bool, start time.Time, inde
 		recordAutoSyncFailure(err)
 		planSyncAfter(fixSyncInterval)
 
-		logging.LogErrorf("sync data repo failed: %s", err)
-		msg := formatSyncRepoErrorMsg(err)
-		UpdateSyncConf(func(s *conf.Sync) { s.Stat = msg })
-		pushSyncStatusBar(msg)
-		if !errors.Is(err, context.Canceled) && (1 > autoSyncErrCount.Load() || byHand) {
-			err = pushSyncError(msg, err)
+		// 启动同步可能重试，由自动同步的调用方决定何时提示写入繁忙。
+		if exit || byHand || !isSyncCheckoutBusy(err) {
+			err = reportSyncRepoFailure(err, byHand)
 		}
 		return
 	}

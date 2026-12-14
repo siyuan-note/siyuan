@@ -1586,6 +1586,8 @@ declare namespace Config {
         graphView?: IKey;
         globalGraph?: IKey;
         riffCard?: IKey;
+        /** 继续上次未完成的闪卡复习，默认未绑定。没有可恢复的进度或复习已打开时不执行。 */
+        flashcardResumePreviousReview?: IKey;
         /** 打开管理闪卡，默认未绑定。 */
         flashcardManageCards?: IKey;
         config?: IKey;

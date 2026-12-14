@@ -37,7 +37,7 @@ import {editorConfigApi} from "../../../config/tabs/editorRuntime";
 import {lockScreen} from "../../../dialog/processSystem";
 import {newFile} from "../../../util/newFile";
 import {openAllFlashcards, openCard} from "../../../card/openCard";
-import {openFlashcardV2Management} from "../../../card/flashcardV2";
+import {openFlashcardV2Management, resumePreviousFlashcardReview} from "../../../card/flashcardV2";
 import {syncGuide} from "../../../sync/syncGuide";
 import {unsplitCurrentWnd, unsplitWnd} from "../../../menus/tab";
 import {openFile} from "../../../editor/util";
@@ -477,6 +477,9 @@ export const globalCommand = (command: string, app: App, range?: Range, openOnly
             return true;
         case "flashcardReviewAll":
             openAllFlashcards(app, openOnly);
+            return true;
+        case "flashcardResumePreviousReview":
+            resumePreviousFlashcardReview(app);
             return true;
         case "flashcardManageCards":
             openFlashcardV2Management();

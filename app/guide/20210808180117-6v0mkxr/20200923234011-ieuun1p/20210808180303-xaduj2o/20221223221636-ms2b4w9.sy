@@ -875,7 +875,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Spaced Repetition"
+									"TextMarkTextContent": "Review preferred deck"
 								},
 								{
 									"Type": "NodeText",

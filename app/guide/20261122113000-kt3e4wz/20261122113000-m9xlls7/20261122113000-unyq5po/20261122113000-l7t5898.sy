@@ -879,7 +879,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Интервальное повторение"
+									"TextMarkTextContent": "Повторить предпочтительную колоду"
 								},
 								{
 									"Type": "NodeText",

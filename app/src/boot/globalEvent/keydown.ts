@@ -54,7 +54,7 @@ import {setZoom} from "../../layout/topBar";
 /// #endif
 import {openHistory} from "../../history/history";
 import {openAllFlashcards, openCard, openCardByScope} from "../../card/openCard";
-import {openFlashcardV2BlockScope, openFlashcardV2DocumentTree, openFlashcardV2Management} from "../../card/flashcardV2";
+import {openFlashcardV2BlockScope, openFlashcardV2DocumentTree, openFlashcardV2Management, resumePreviousFlashcardReview} from "../../card/flashcardV2";
 import {lockScreen} from "../../dialog/processSystem";
 import {isWindow} from "../../util/functions";
 import {reloadProtyle} from "../../protyle/util/reload";
@@ -1499,6 +1499,13 @@ export const windowKeyDown = (app: App, event: KeyboardEvent) => {
     }
     if (matchHotKey(window.siyuan.config.keymap.general.flashcardManageCards, event)) {
         openFlashcardV2Management();
+        event.preventDefault();
+        return;
+    }
+    if (!isTabWindow && matchHotKey(window.siyuan.config.keymap.general.flashcardResumePreviousReview, event)) {
+        if (!event.repeat) {
+            resumePreviousFlashcardReview(app);
+        }
         event.preventDefault();
         return;
     }

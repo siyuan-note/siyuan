@@ -888,7 +888,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "復習"
+									"TextMarkTextContent": "優先デッキを復習"
 								},
 								{
 									"Type": "NodeText",

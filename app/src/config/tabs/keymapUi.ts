@@ -25,7 +25,7 @@ import {CALLOUT_PRESETS} from "../../protyle/wysiwyg/calloutType";
 
 const getKeymapLabel = (key: string) => {
     if (key === "riffCard") {
-        return window.siyuan.languages.spaceRepetition;
+        return window.siyuan.languages.flashcardReviewPreferredDeck;
     }
     if (key === "spaceRepetition") {
         return window.siyuan.languages.keymapFlashcardReviewScope;

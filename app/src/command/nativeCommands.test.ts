@@ -50,6 +50,34 @@ it("hides publish write commands and rejects their shortcut execution", async ()
     }
 });
 
+it("shows the resume command only while a previous review is available", async (t) => {
+    const original = Object.getOwnPropertyDescriptor(globalThis, "window");
+    t.after(() => {
+        if (original) Object.defineProperty(globalThis, "window", original);
+        else Reflect.deleteProperty(globalThis, "window");
+    });
+    const key = "flashcardResumePreviousReview";
+    const id = getNativeCommandId(key);
+    const app = {};
+    const general = {[key]: {custom: "⌥⇧R"}};
+    Object.defineProperty(globalThis, "window", {configurable: true, value: {siyuan: {
+        config: {keymap: {general, editor: {general: {}}}},
+    }}});
+    let available = false;
+    const calls: string[] = [];
+    ensureNativeCommands(app, command => calls.push(command), command => command === key && available);
+    const registry = getCommandRegistry(app);
+    const context: ICommandContextSnapshot = {
+        app, source: "commandPanel", environment: "desktop", focus: "global", selectedBlocks: [],
+    };
+    assert.equal(registry.list(context).length, 0);
+    assert.equal((await registry.execute(id, context)).status, "unavailable");
+    available = true;
+    assert.equal(registry.list(context)[0].id, id);
+    assert.equal((await registry.execute(id, context)).status, "executed");
+    assert.deepEqual(calls, [key]);
+});
+
 it("database entry commands honor navigation boundaries and loading on every frontend", async () => {
     const original = Object.getOwnPropertyDescriptor(globalThis, "window");
     const commands = ["previousDatabaseRow", "nextDatabaseRow"];

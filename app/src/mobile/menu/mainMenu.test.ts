@@ -20,11 +20,13 @@ test("native mobile menus list workspaces before navigation and omit the standal
         const sheetItems: {icon: string, label: string, accelerator?: string, click: () => void}[] = [];
         const sheet = {addItem: (item: typeof sheetItems[number]) => sheetItems.push(item),
             fullscreen: (position: string) => assert.equal(position, "bottom")};
+        let resumable = false;
         const actions = {
             openCard: () => flashcards.push("review"),
             openAllFlashcards: () => flashcards.push("all"),
             openFlashcardV2ReviewPicker: () => flashcards.push("choose"),
-            availableFlashcardV2ReviewResume: (): undefined => undefined,
+            availableFlashcardV2ReviewResume: () => resumable,
+            resumePreviousFlashcardReview: () => flashcards.push("resume"),
             openFlashcardV2Management: () => flashcards.push("manage"),
             openFlashcardV2ReviewSets: () => flashcards.push("decks"),
             openFlashcardV2Presets: () => flashcards.push("presets"),
@@ -39,7 +41,9 @@ test("native mobile menus list workspaces before navigation and omit the standal
             exports,
             window: {...host, siyuan: {
                 languages: new Proxy({}, {get: (_target, key) => key}),
-                config: {readonly: false, lang: "en_US", keymap: {general: {flashcardManageCards: {custom: "⌥⇧F"}}}},
+                config: {readonly: false, lang: "en_US", keymap: {general: {
+                    flashcardManageCards: {custom: "⌥⇧F"}, flashcardResumePreviousReview: {custom: "⌥⇧R"},
+                }}},
             }},
             require: (name: string) => name === "../../card/flashcardMenu" ? flashcardModule : ({
                 toggleMenu: (options: {build: (menu: typeof sheet) => void, show: (menu: typeof sheet) => void}) => {
@@ -74,6 +78,13 @@ test("native mobile menus list workspaces before navigation and omit the standal
         assert.equal(sheetItems.find(item => item.label === "flashcardManageCards")?.accelerator, "⌥⇧F");
         sheetItems.forEach(item => item.click());
         assert.deepEqual(flashcards.splice(0), ["review", "all", "choose", "manage", "decks", "presets", "statistics", "anki"]);
+        resumable = true;
+        sheetItems.length = 0;
+        exports.getMobileMainMenuHandler("menuFlashcards")({});
+        const resume = sheetItems.find(item => item.label === "flashcardResumePreviousReview");
+        assert.equal(resume?.accelerator, "⌥⇧R");
+        resume.click();
+        assert.deepEqual(flashcards.splice(0), ["resume"]);
         assert.match(html, /id="menuCard"[^>]*><svg[^>]*><use xlink:href="#iconPlayOutline"/);
         assert.match(html, /id="menuFlashcards-statistics"[^>]*><svg[^>]*><use xlink:href="#iconChartColumnIncreasing"/);
         for (const id of ["menuCard", "menuFlashcards-flashcardReviewAll", "menuFlashcards-chooseDeck", "menuFlashcards-manage", "menuFlashcards-reviewSets",

@@ -234,8 +234,8 @@ importers:
         specifier: ^6.2.0
         version: 6.2.0(webpack@5.113.0)
       filesize:
-        specifier: ^11.0.36
-        version: 11.0.36
+        specifier: 11.0.35
+        version: 11.0.35
       globals:
         specifier: ^17.15.0
         version: 17.15.0
@@ -1835,8 +1835,8 @@ packages:
   filelist@1.0.6:
     resolution: {integrity: sha512-5giy2PkLYY1cP39p17Ech+2xlpTRL9HLspOfEgm0L6CwBXBTgsK5ou0JtzYuepxkaQ/tvhCFIJ5uXo0OrM2DxA==}
 
-  filesize@11.0.36:
-    resolution: {integrity: sha512-Vz9v7EIcWoGpx2DSSeioLAuoh55BcjJ1LuP/LcfcskVyTUpMew3jRxtqWk55zdCoqvReh3hKWHH6FLjtlzoO0g==}
+  filesize@11.0.35:
+    resolution: {integrity: sha512-nYIrQN/m4a0VYYoUeENvFf8mCDaB9PNbKETinw4DRdBcX5yB2nY3YtFz9iMfg/YDQWyYPOn/THVtsqLN/IH0Ag==}
     engines: {node: '>= 10.8.0'}
 
   find-up@5.0.0:
@@ -4563,7 +4563,7 @@ snapshots:
     dependencies:
       minimatch: 5.1.9
 
-  filesize@11.0.36: {}
+  filesize@11.0.35: {}
 
   find-up@5.0.0:
     dependencies:

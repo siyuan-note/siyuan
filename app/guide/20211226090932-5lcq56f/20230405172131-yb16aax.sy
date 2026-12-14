@@ -5,7 +5,7 @@
 	"Properties": {
 		"icon": "1f680",
 		"id": "20230405172131-yb16aax",
-		"title": "性能最佳化",
+		"title": "效能最佳化",
 		"type": "doc",
 		"updated": "20261201155052"
 	},
@@ -141,7 +141,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "搜索"
+									"TextMarkTextContent": "搜尋"
 								},
 								{
 									"Type": "NodeText",
@@ -150,7 +150,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "搜索結果顯示數"
+									"TextMarkTextContent": "搜尋結果顯示數"
 								}
 							]
 						},

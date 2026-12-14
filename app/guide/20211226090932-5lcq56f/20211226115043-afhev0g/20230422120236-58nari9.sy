@@ -96,7 +96,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "本地設備"
+					"Data": "本地裝置"
 				}
 			]
 		},

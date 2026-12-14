@@ -1016,7 +1016,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "當前嵌入區塊 DOM 元素"
+									"Data": "目前嵌入區塊 DOM 元素"
 								}
 							]
 						}
@@ -1070,7 +1070,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "當前文件的 Protyle 編輯器實例"
+									"Data": "目前文件的 Protyle 編輯器實例"
 								}
 							]
 						}
@@ -1336,7 +1336,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "透過全文搜尋動態獲取："
+					"Data": "透過全文搜尋動態取得："
 				}
 			]
 		},

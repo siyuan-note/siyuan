@@ -4,7 +4,7 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20230805232920-5fdco36",
-		"title": "搜索資源文件內容",
+		"title": "搜尋資源檔案內容",
 		"type": "doc",
 		"updated": "20261201155052"
 	},
@@ -24,7 +24,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "搜索"
+					"TextMarkTextContent": "搜尋"
 				},
 				{
 					"Type": "NodeText",
@@ -33,7 +33,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "搜索資源文件內容"
+					"TextMarkTextContent": "搜尋資源檔案內容"
 				},
 				{
 					"Type": "NodeText",

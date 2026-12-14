@@ -92,7 +92,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "調整文檔所在層級"
+					"Data": "調整文件所在層級"
 				}
 			],
 			"HeadingLevel": 3

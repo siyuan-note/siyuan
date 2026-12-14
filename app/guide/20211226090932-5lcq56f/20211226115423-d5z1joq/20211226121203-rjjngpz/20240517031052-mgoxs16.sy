@@ -108,7 +108,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "訪問控制"
+					"Data": "存取控制"
 				}
 			]
 		},

@@ -523,7 +523,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20211226120933-vnjgwwh",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "搜索進階"
+					"TextMarkTextContent": "搜尋進階"
 				},
 				{
 					"Type": "NodeText",
@@ -739,7 +739,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20211226120422-bkzsd2e",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "文檔區塊和標題區塊的轉換"
+									"TextMarkTextContent": "文件區塊和標題區塊的轉換"
 								}
 							]
 						}
@@ -977,7 +977,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20211226120933-vnjgwwh",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "搜索進階"
+									"TextMarkTextContent": "搜尋進階"
 								}
 							]
 						}
@@ -1266,7 +1266,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20211226123302-akitvb1",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "導入和導出"
+									"TextMarkTextContent": "匯入和匯出"
 								}
 							]
 						}
@@ -1933,7 +1933,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20230506211210-1roopyo",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "插件"
+									"TextMarkTextContent": "外掛"
 								}
 							]
 						}
@@ -2176,7 +2176,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20230104151953-48hwkwf",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "分享文檔到社區"
+									"TextMarkTextContent": "分享文件到社區"
 								}
 							]
 						}
@@ -2417,7 +2417,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20211226121503-k3jma6m",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "存儲空間"
+									"TextMarkTextContent": "儲存空間"
 								}
 							]
 						}
@@ -2632,7 +2632,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20230805232903-erdoerp",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "對接第三方雲端存儲"
+									"TextMarkTextContent": "對接第三方雲端儲存"
 								}
 							]
 						}
@@ -2813,7 +2813,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20230405172131-yb16aax",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "性能最佳化"
+									"TextMarkTextContent": "效能最佳化"
 								}
 							]
 						}

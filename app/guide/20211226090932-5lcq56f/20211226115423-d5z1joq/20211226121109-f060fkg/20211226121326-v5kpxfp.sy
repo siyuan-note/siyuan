@@ -1508,7 +1508,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "自定義主題會繼承內置主題變數，只需覆蓋需要調整的變數；思源升級後應檢查變數是否發生重新命名或移除"
+									"Data": "自定義主題會繼承內建主題變數，只需覆蓋需要調整的變數；思源升級後應檢查變數是否發生重新命名或移除"
 								}
 							]
 						}
@@ -1600,7 +1600,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中並保存"
+									"Data": " 中並儲存"
 								}
 							]
 						}
@@ -1706,7 +1706,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "刷新介面"
+									"TextMarkTextContent": "重新整理介面"
 								}
 							]
 						}

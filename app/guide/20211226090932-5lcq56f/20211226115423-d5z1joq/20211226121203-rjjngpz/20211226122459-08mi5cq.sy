@@ -890,7 +890,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 指定工作空間文件夾路徑，在宿主機上通過 "
+									"Data": " 指定工作空間資料夾路徑，在宿主機上通過 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -984,7 +984,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "：宿主機上的工作空間文件夾路徑"
+									"Data": "：宿主機上的工作空間資料夾路徑"
 								}
 							]
 						}
@@ -1015,7 +1015,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "：容器內工作空間文件夾路徑，和後面 "
+									"Data": "：容器內工作空間資料夾路徑，和後面 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1127,7 +1127,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "guide：幫助文檔"
+									"Data": "guide：幫助文件"
 								}
 							]
 						}
@@ -1155,7 +1155,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "stage：界面和靜態資料"
+									"Data": "stage：介面和靜態資料"
 								}
 							]
 						}

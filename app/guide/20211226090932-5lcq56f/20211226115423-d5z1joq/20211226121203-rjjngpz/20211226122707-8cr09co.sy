@@ -815,7 +815,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "搜索替換"
+									"TextMarkTextContent": "搜尋替換"
 								},
 								{
 									"Type": "NodeText",
@@ -997,7 +997,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 文件夾下瀏覽"
+									"Data": " 資料夾下瀏覽"
 								}
 							]
 						}
@@ -1154,7 +1154,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "文檔刪除："
+									"Data": "文件刪除："
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1196,7 +1196,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "資源文件清理："
+									"Data": "資源檔案清理："
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1550,7 +1550,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "初始化密鑰"
+					"Data": "初始化金鑰"
 				}
 			]
 		},
@@ -1587,11 +1587,11 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "資料倉庫密鑰"
+					"TextMarkTextContent": "資料倉庫金鑰"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。請妥善保存該倉庫密鑰；它與加密筆記本的主密碼、金鑰備份相互獨立。"
+					"Data": "。請妥善保存該倉庫金鑰；它與加密筆記本的主密碼、金鑰備份相互獨立。"
 				}
 			]
 		},
@@ -1605,7 +1605,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "初始化密鑰有三種方式："
+					"Data": "初始化金鑰有三種方式："
 				}
 			]
 		},
@@ -1645,7 +1645,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "導入密鑰"
+									"TextMarkTextContent": "匯入金鑰"
 								},
 								{
 									"Type": "NodeText",
@@ -1682,7 +1682,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "自動生成密鑰"
+									"TextMarkTextContent": "自動生成金鑰"
 								},
 								{
 									"Type": "NodeText",
@@ -1691,7 +1691,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "導入密鑰"
+									"TextMarkTextContent": "匯入金鑰"
 								}
 							]
 						}
@@ -1724,7 +1724,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "通過密碼生成密鑰"
+									"TextMarkTextContent": "通過密碼生成金鑰"
 								},
 								{
 									"Type": "NodeText",

@@ -179,7 +179,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "內置屬性"
+					"Data": "內建屬性"
 				}
 			]
 		},

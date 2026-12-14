@@ -129,7 +129,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "新增文檔並引用"
+					"Data": "新增文件並引用"
 				}
 			],
 			"HeadingLevel": 3
@@ -649,7 +649,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 搜索結果列表中："
+					"Data": "​ 搜尋結果列表中："
 				}
 			]
 		},
@@ -986,7 +986,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "[[ 僅搜索文檔"
+					"TextMarkTextContent": "[[ 僅搜尋文件"
 				},
 				{
 					"Type": "NodeText",
@@ -1045,7 +1045,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "中進行搜索"
+									"Data": "中進行搜尋"
 								}
 							]
 						}
@@ -1082,14 +1082,14 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 僅搜索"
+									"Data": "​ 僅搜尋"
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20211226120227-ub34qwj",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "文檔區塊"
+									"TextMarkTextContent": "文件區塊"
 								}
 							]
 						}
@@ -1131,7 +1131,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 觸發引用搜索外，也可以直接使用語法 "
+					"Data": " 觸發引用搜尋外，也可以直接使用語法 "
 				},
 				{
 					"Type": "NodeTextMark",

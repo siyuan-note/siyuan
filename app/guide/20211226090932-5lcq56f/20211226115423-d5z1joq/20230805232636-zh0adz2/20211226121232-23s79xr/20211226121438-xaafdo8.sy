@@ -228,7 +228,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "啟用同步前，請確保參與同步的所有設備系統時間一致"
+									"Data": "啟用同步前，請確保參與同步的所有裝置系統時間一致"
 								}
 							]
 						}
@@ -297,7 +297,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "導入 Data"
+									"TextMarkTextContent": "匯入 Data"
 								},
 								{
 									"Type": "NodeText",

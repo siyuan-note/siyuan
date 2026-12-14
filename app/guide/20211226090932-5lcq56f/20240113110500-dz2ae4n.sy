@@ -920,7 +920,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "新建閃念速記的默認存放路徑"
+					"TextMarkTextContent": "新增閃念速記的預設存放路徑"
 				},
 				{
 					"Type": "NodeText",
@@ -1146,7 +1146,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "存儲位置"
+									"Data": "儲存位置"
 								}
 							]
 						},

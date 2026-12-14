@@ -100,7 +100,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在身分提供者中註冊應用程式，取得用戶端 ID，並依提供者要求建立用戶端密鑰"
+									"Data": "在身分提供者中註冊應用程式，取得用戶端 ID，並依提供者要求建立用戶端金鑰"
 								}
 							]
 						}
@@ -272,7 +272,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Custom：填寫符合 OpenID Connect Discovery 的簽發者位址和用戶端 ID，並依提供者要求填寫用戶端密鑰"
+									"Data": "Custom：填寫符合 OpenID Connect Discovery 的簽發者位址和用戶端 ID，並依提供者要求填寫用戶端金鑰"
 								}
 							]
 						}
@@ -332,7 +332,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Microsoft：填寫租戶專屬的簽發者位址、用戶端 ID，並依應用程式設定填寫用戶端密鑰"
+									"Data": "Microsoft：填寫租戶專屬的簽發者位址、用戶端 ID，並依應用程式設定填寫用戶端金鑰"
 								}
 							]
 						}
@@ -1154,7 +1154,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "交換授權碼失敗：檢查用戶端 ID、用戶端密鑰和回呼位址"
+									"Data": "交換授權碼失敗：檢查用戶端 ID、用戶端金鑰和回呼位址"
 								}
 							]
 						}
@@ -1314,7 +1314,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "用戶端密鑰屬於敏感資訊，不要寫入公開文件、日誌或可公開讀取的部署檔案"
+									"Data": "用戶端金鑰屬於敏感資訊，不要寫入公開文件、日誌或可公開讀取的部署檔案"
 								}
 							]
 						}

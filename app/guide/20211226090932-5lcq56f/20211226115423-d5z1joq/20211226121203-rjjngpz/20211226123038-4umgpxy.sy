@@ -64,7 +64,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20230805232920-5fdco36",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "搜索資源文件內容"
+					"TextMarkTextContent": "搜尋資源檔案內容"
 				},
 				{
 					"Type": "NodeText",
@@ -1039,7 +1039,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​：使用絕對路徑（本地路徑或者是網絡路徑）不會納入清理計算。"
+					"Data": "​：使用絕對路徑（本地路徑或者是網路路徑）不會納入清理計算。"
 				}
 			]
 		},
@@ -1086,7 +1086,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中可以查看丟失的資源，複製路徑後可以在全域搜索中找到引用處。"
+					"Data": " 中可以查看丟失的資源，複製路徑後可以在全域搜尋中找到引用處。"
 				}
 			]
 		},
@@ -1119,7 +1119,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "搜索"
+					"TextMarkTextContent": "搜尋"
 				},
 				{
 					"Type": "NodeText",
@@ -1256,7 +1256,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "不支持在"
+									"Data": "不支援在"
 								},
 								{
 									"Type": "NodeText",
@@ -1292,7 +1292,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "不支持使用 "
+									"Data": "不支援使用 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1301,7 +1301,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 搜索"
+									"Data": " 搜尋"
 								}
 							]
 						}
@@ -1329,7 +1329,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "不支持重命名"
+									"Data": "不支援重命名"
 								}
 							]
 						}

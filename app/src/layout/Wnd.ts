@@ -721,9 +721,15 @@ export class Wnd {
                             }
                         }
                     }
+                    const wasHidden = item.panelElement.classList.contains("fn__none");
                     item.panelElement.classList.remove("fn__none");
-                    if (isPhablet() && item.model instanceof Editor) {
-                        restoreTabPosition(item.model.editor.protyle);
+                    if (item.model instanceof Editor) {
+                        if (wasHidden) {
+                            item.model.editor.protyle.databaseAttributePanel?.onTabShow();
+                        }
+                        if (isPhablet()) {
+                            restoreTabPosition(item.model.editor.protyle);
+                        }
                     }
                 }
                 currentTab = item;

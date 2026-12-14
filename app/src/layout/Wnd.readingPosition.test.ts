@@ -33,6 +33,11 @@ for (const targetFirst of [true, false]) {
         const old = make("source", false);
         const next = make("target", true);
         const unrelated = make("hidden", true);
+        let shown = 0;
+        Object.assign(next.model.editor.protyle, {databaseAttributePanel: {onTabShow: () => {
+            assert.equal(next.panelElement.classList.contains(), false);
+            shown++;
+        }}});
         const fn = runInNewContext(code, {
             Editor, isPhablet: () => true,
             saveTabPosition: (p: {name: string; top: number}) => saved.push([p.name, p.top]),
@@ -40,6 +45,7 @@ for (const targetFirst of [true, false]) {
             restoreTabPosition() {}, fetchPost() {}, Date,
         });
         fn.call({children: targetFirst ? [next, old, unrelated] : [old, next, unrelated]}, next.headElement);
+        assert.equal(shown, 1);
         assert.deepEqual(saved, [["source", 994]]);
         assert.deepEqual(history, [["source", 994]]);
     });

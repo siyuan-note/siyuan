@@ -310,25 +310,19 @@ window.bootLogo = (() => {
             const y = hit[1];
             const fall = clamp(dt / 0.46);
             const body = color(i);
-            const edge = hot(i);
             if (fall < 1) {
                 const r = 40 * out(portion(0, 0.15, dt));
                 const cy = mix(-172 - 110 * hash(i + 8), y, fall ** 2);
                 const stretch = 1 + 1.9 * fall ** 2;
                 const radius = r / sqrt(stretch);
                 const h = r * sqrt(stretch);
-                const paint = ctx.createLinearGradient(x, cy - 2.3 * h, x, cy + h);
-                paint.addColorStop(0, edge + "1a");
-                paint.addColorStop(0.54, edge);
-                paint.addColorStop(1, body);
                 ctx.beginPath();
                 ctx.moveTo(x, cy - 2.35 * h);
                 ctx.bezierCurveTo(x + 0.23 * radius, cy - h, x + radius, cy - 0.67 * h, x + radius, cy);
                 ctx.ellipse(x, cy, radius, h, 0, 0, PI);
                 ctx.bezierCurveTo(x - radius, cy - 0.67 * h, x - 0.23 * radius, cy - h, x, cy - 2.35 * h);
-                ctx.fillStyle = paint;
+                ctx.fillStyle = body;
                 ctx.fill();
-                dot([x - radius * 0.32, cy - h * 0.14], radius * 0.17, "#ffffff", 0.66, 1.9);
                 return;
             }
             const s = dt - 0.46;
@@ -343,11 +337,10 @@ window.bootLogo = (() => {
             if (splash < 1) {
                 const w = 193 * out(splash);
                 ctx.save();
-                ctx.globalAlpha *= 0.85 * (1 - splash) ** 2;
                 ctx.beginPath();
                 ctx.ellipse(x, y, w, 0.27 * w, 0, 0, tau);
-                ctx.strokeStyle = edge;
-                ctx.lineWidth = 9;
+                ctx.strokeStyle = body;
+                ctx.lineWidth = 9 * (1 - splash) ** 2;
                 ctx.stroke();
                 ctx.restore();
             }
@@ -358,22 +351,18 @@ window.bootLogo = (() => {
                 ctx.arc(x, y, 42 + 228 * out(s / 0.24), 0, tau);
                 ctx.clip();
             }
-            for (const layer of [1, 0]) {
-                const points = [];
-                for (let px = x - 154; px <= x + 154; px += 5.5) {
-                    points.push([px, wave(px, layer)]);
-                }
-                fill([...points, [x + 155, 1000], [x - 155, 1000]], layer === 1 ? edge : body, layer === 1 ? 0.56 : 1);
-                if (layer === 0) {
-                    line(points, edge, 10, 0.84 * (1 - coast));
-                }
+            // 取两层波浪的上沿，整片墨水始终使用折页原色。
+            const points = [];
+            for (let px = x - 154; px <= x + 154; px += 5.5) {
+                points.push([px, Math.min(wave(px, 0), wave(px, 1))]);
             }
+            fill([...points, [x + 155, 1000], [x - 155, 1000]], body);
             ctx.restore();
             for (let j = 0; j < 4; j++) {
                 const q = clamp(s / (0.29 + 0.17 * hash(j + i)));
                 const dx = (j % 2 ? 1 : -1) * (62 + 94 * hash(6 * i + j));
                 const dy = 156 + 162 * hash(7 * i + j);
-                dot([x + q * dx, y - dy * 4 * q * (1 - q)], (9 + 8 * hash(i + 9 * j)) * (1 - q * q), edge, 1, 1.18);
+                dot([x + q * dx, y - dy * 4 * q * (1 - q)], (9 + 8 * hash(i + 9 * j)) * (1 - q * q), body, 1, 1.18);
             }
         });
     }

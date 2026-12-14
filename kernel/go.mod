@@ -51,7 +51,7 @@ require (
 	github.com/kballard/go-shellquote v0.0.0-20180428030007-95032a82bc51
 	github.com/klauspost/compress v1.20.5
 	github.com/klippa-app/go-pdfium v1.19.8
-	github.com/lxzan/gws v1.10.1
+	github.com/lxzan/gws v1.10.3
 	github.com/mattn/go-sqlite3 v2.0.3+incompatible
 	github.com/microcosm-cc/bluemonday v1.0.27
 	github.com/mitchellh/go-ps v1.0.0

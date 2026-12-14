@@ -4323,6 +4323,7 @@
 		"480": "Penyedia memotong ringkasan konteks saat mencapai batas keluaran. Percakapan Anda tetap tersimpan",
 		"481": "Buka SiYuan",
 		"482": "Menunggu konfirmasi snapshot baru dari cloud",
-		"483": "Konflik kunci buku catatan terenkripsi. Simpan ruang kerja dan cadangan kunci di setiap perangkat"
+		"483": "Konflik kunci buku catatan terenkripsi. Simpan ruang kerja dan cadangan kunci di setiap perangkat",
+		"484": "Aset dalam buku catatan terenkripsi tidak dapat disalin sebagai jalur berkas meskipun buku catatan telah dibuka kuncinya"
 	}
 }

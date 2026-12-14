@@ -5,7 +5,7 @@ import * as path from "path";
 import {fetchPost, fetchSyncPost} from "../util/fetch";
 import {ContractFormData} from "../util/contractFormData";
 import {genUUID} from "../util/genID";
-import {getAssetExtension, getAssetName, useShell} from "../util/pathName";
+import {getAssetExtension, getAssetName, isEncryptedBox, useShell} from "../util/pathName";
 import {openFileById} from "../editor/util";
 import {Constants} from "../constants";
 import {openNewWindowById} from "../window/openNewWindow";
@@ -95,6 +95,10 @@ export const writeAssetToClipboard = (src: string) => {
     }
     /// #if !BROWSER
     if (["windows", "darwin"].includes(window.siyuan.config.system.os)) {
+        // 加密资源的磁盘路径始终指向密文，解锁后也不能直接作为文件复制。
+        if (isEncryptedBox(new URL(src, window.location.href).searchParams.get("box")?.trim())) {
+            return {ignore: true};
+        }
         return {
             id: "copyFile",
             label: window.siyuan.languages.copyFile,

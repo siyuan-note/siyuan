@@ -63,6 +63,27 @@ func testResolveEncryptedAssetPath(t *testing.T, boxID string, key []byte) func(
 		return resolved
 	}
 	assetPath := "assets/" + diskName + "?box=" + boxID
+	engine.POST("/api/clipboard/writeFilePath", model.CheckAuth, model.CheckAdminRole, writeFilePath)
+	checkCopyRejected := func() {
+		t.Helper()
+		previous := util.Langs
+		util.Langs = map[string]map[int]string{"en": {314: "unlock", 484: "unsupported"}}
+		defer func() { util.Langs = previous }()
+		body, _ := json.Marshal(map[string]string{"path": assetPath})
+		request := httptest.NewRequest(http.MethodPost, "/api/clipboard/writeFilePath", bytes.NewReader(body))
+		request.Header.Set("Authorization", "Token system-lock-test")
+		recorder := httptest.NewRecorder()
+		engine.ServeHTTP(recorder, request)
+		requireAPIContract(t, http.MethodPost, request.URL.Path, recorder)
+		var response struct {
+			Code int    `json:"code"`
+			Msg  string `json:"msg"`
+		}
+		if err := json.Unmarshal(recorder.Body.Bytes(), &response); err != nil || response.Code != -1 || response.Msg != "unsupported" {
+			t.Fatalf("copy encrypted asset: %s, %v", recorder.Body.String(), err)
+		}
+	}
+	checkCopyRejected()
 	exported := resolve(assetPath, true)
 	wantRoot := filepath.Join(util.TempDir, "export", boxID, "external") + string(filepath.Separator)
 	if !strings.HasPrefix(exported, wantRoot) || filepath.Base(exported) != originalName {
@@ -93,6 +114,7 @@ func testResolveEncryptedAssetPath(t *testing.T, boxID string, key []byte) func(
 	}
 	return func() {
 		t.Helper()
+		checkCopyRejected()
 		resolve(assetPath, false)
 		if _, err := os.Stat(exported); !os.IsNotExist(err) {
 			t.Fatalf("locking did not clean external asset: %v", err)

@@ -4323,6 +4323,7 @@
 		"480": "O provedor truncou o resumo do contexto ao atingir o limite de saída. Sua conversa foi preservada",
 		"481": "Abrir SiYuan",
 		"482": "Aguardando a confirmação do novo instantâneo pela nuvem",
-		"483": "Conflito de chaves de cadernos criptografados. Mantenha o espaço de trabalho e os backups das chaves em cada dispositivo"
+		"483": "Conflito de chaves de cadernos criptografados. Mantenha o espaço de trabalho e os backups das chaves em cada dispositivo",
+		"484": "Os recursos de um caderno criptografado não podem ser copiados como caminhos de arquivo, mesmo com o caderno desbloqueado"
 	}
 }

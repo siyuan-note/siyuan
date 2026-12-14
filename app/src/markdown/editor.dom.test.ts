@@ -67,6 +67,20 @@ const browserCases = async (cdn: string, lutePath: string, imagesOrigin: string)
     check.equal(resource.content.querySelector("link"), null, "the href exception applies only to anchors");
     policy.destroy();
     for (const mode of ["ir", "wysiwyg"] as const) {
+        const element = document.createElement("div");
+        document.body.append(element);
+        const initialValue = "$1.5\\times10^7$ 和 $10^5$，$x^2$\n";
+        const editor = await api.createMarkdownEditor({element, initialValue, mode, cdn, lutePath, onEdit() {}});
+        const surface = element.querySelector(".vditor-" + mode);
+        await waitFor(() => !!surface.querySelector("[data-math]"), "inline math renders in " + mode);
+        check.deepEqual(Array.from(surface.querySelectorAll("[data-math]"), item => item.getAttribute("data-math")),
+            ["1.5\\times10^7", "10^5", "x^2"], mode);
+        check.equal(surface.querySelector(".vditor-reset--error"), null);
+        check.equal(editor.flush().content, initialValue);
+        editor.destroy();
+        element.remove();
+    }
+    for (const mode of ["ir", "wysiwyg"] as const) {
         const blockID = "20201225220955-f8lsff2";
         const initialValue = "[SiYuan help](siyuan://blocks/" + blockID + ")\n";
         const opened: string[] = [];

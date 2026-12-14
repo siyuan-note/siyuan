@@ -575,7 +575,7 @@ export const createMarkdownEditor = async (options: MarkdownEditorOptions,
                 preview: {mode: recoverySourceOnly ? "editor" : "both", actions: [], delay: 150, markdown: {sanitize: true},
                     theme: {current: dark ? "dark" : "light"},
                     hljs: {style: dark ? "github-dark" : "github"},
-                    math: {engine: "KaTeX"}, render: {media: {enable: false}, diagram: {enable: false}}, transform: policy.sanitize,
+                    math: {engine: "KaTeX", inlineDigit: true}, render: {media: {enable: false}, diagram: {enable: false}}, transform: policy.sanitize,
                     parse: () => {
                         policy.hydrate(element);
                         if (finishInitialPreview) {

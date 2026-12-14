@@ -475,7 +475,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "）、域名、以 "
+									"Data": "）、網域、以 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -484,7 +484,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 開頭的域名或 "
+									"Data": " 開頭的網域或 "
 								},
 								{
 									"Type": "NodeTextMark",

@@ -5,7 +5,7 @@
 	"Properties": {
 		"icon": "1f50d",
 		"id": "20211226120933-vnjgwwh",
-		"title": "搜索進階",
+		"title": "搜尋進階",
 		"type": "doc",
 		"updated": "20261203143030"
 	},
@@ -185,7 +185,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "搜索"
+					"TextMarkTextContent": "搜尋"
 				},
 				{
 					"Type": "NodeText",
@@ -250,7 +250,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "搜索"
+					"TextMarkTextContent": "搜尋"
 				},
 				{
 					"Type": "NodeText",
@@ -324,7 +324,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "搜索"
+					"TextMarkTextContent": "搜尋"
 				},
 				{
 					"Type": "NodeText",

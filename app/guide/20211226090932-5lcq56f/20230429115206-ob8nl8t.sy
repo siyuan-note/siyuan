@@ -488,7 +488,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "密鑰"
+					"Data": "金鑰"
 				}
 			]
 		},
@@ -542,7 +542,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "保存在本地設備上的資料快照。"
+					"Data": "儲存在本地裝置上的資料快照。"
 				}
 			]
 		},
@@ -600,7 +600,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "保存在雲端存儲上的資料快照。"
+					"Data": "儲存在雲端儲存空間的資料快照。"
 				}
 			]
 		},
@@ -644,7 +644,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "界面"
+					"Data": "介面"
 				}
 			]
 		},
@@ -804,7 +804,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "搜索分頁"
+					"Data": "搜尋分頁"
 				}
 			]
 		},
@@ -862,7 +862,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "窗口"
+					"Data": "視窗"
 				}
 			]
 		},

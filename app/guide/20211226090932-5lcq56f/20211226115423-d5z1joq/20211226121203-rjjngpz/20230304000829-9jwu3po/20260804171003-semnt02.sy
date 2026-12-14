@@ -366,7 +366,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "搜索方式"
+					"TextMarkTextContent": "搜尋方式"
 				},
 				{
 					"Type": "NodeText",

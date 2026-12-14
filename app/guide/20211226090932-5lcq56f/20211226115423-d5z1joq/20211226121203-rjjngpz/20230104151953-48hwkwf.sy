@@ -4,7 +4,7 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20230104151953-48hwkwf",
-		"title": "分享文檔到社區",
+		"title": "分享文件到社區",
 		"type": "doc",
 		"updated": "20261128160020"
 	},
@@ -362,7 +362,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "文檔標題作為帖子標題"
+									"Data": "文件標題作為帖子標題"
 								}
 							]
 						}
@@ -390,7 +390,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "文檔標籤作為帖子標籤"
+									"Data": "文件標籤作為帖子標籤"
 								}
 							]
 						}
@@ -418,7 +418,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "文檔導出的 Markdown 作為帖子內容，其中引用轉換為腳註"
+									"Data": "文件匯出的 Markdown 作為帖子內容，其中引用轉換為腳註"
 								}
 							]
 						}

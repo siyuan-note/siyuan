@@ -223,7 +223,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "資料倉庫密鑰"
+									"TextMarkTextContent": "資料倉庫金鑰"
 								},
 								{
 									"Type": "NodeText",
@@ -232,7 +232,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "複製密鑰字串"
+									"TextMarkTextContent": "複製金鑰字串"
 								},
 								{
 									"Type": "NodeText",
@@ -365,7 +365,7 @@
 												{
 													"Type": "NodeTextMark",
 													"TextMarkType": "kbd",
-													"TextMarkTextContent": "資料倉庫密鑰"
+													"TextMarkTextContent": "資料倉庫金鑰"
 												},
 												{
 													"Type": "NodeText",
@@ -971,7 +971,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20230805232903-erdoerp",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "對接第三方雲端存儲"
+					"TextMarkTextContent": "對接第三方雲端儲存"
 				},
 				{
 					"Type": "NodeText",
@@ -1065,7 +1065,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "導入 Data"
+									"TextMarkTextContent": "匯入 Data"
 								}
 							]
 						}
@@ -1231,7 +1231,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源是如何存儲資料的？"
+					"Data": "思源是如何儲存資料的？"
 				}
 			]
 		},

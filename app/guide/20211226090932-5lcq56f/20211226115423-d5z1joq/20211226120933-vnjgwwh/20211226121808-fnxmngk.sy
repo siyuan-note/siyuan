@@ -241,7 +241,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "父區塊的 ID，如果內容區塊是文檔區塊則該欄位為空"
+									"Data": "父區塊的 ID，如果內容區塊是文件區塊則該欄位為空"
 								}
 							]
 						}
@@ -268,7 +268,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "根區塊 ID，即文檔區塊 ID"
+									"Data": "根區塊 ID，即文件區塊 ID"
 								}
 							]
 						}
@@ -349,7 +349,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "內容區塊所在文檔路徑"
+									"Data": "內容區塊所在文件路徑"
 								}
 							]
 						}
@@ -376,7 +376,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "人類可讀的內容區塊所在文檔路徑"
+									"Data": "人類可讀的內容區塊所在文件路徑"
 								}
 							]
 						}
@@ -846,7 +846,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "搜索"
+									"TextMarkTextContent": "搜尋"
 								},
 								{
 									"Type": "NodeText",
@@ -855,7 +855,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "搜索結果顯示數"
+									"TextMarkTextContent": "搜尋結果顯示數"
 								}
 							]
 						}
@@ -1001,7 +1001,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "代碼區塊："
+													"Data": "程式碼區塊："
 												},
 												{
 													"Type": "NodeTextMark",
@@ -1383,7 +1383,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "文檔區塊："
+													"Data": "文件區塊："
 												},
 												{
 													"Type": "NodeTextMark",

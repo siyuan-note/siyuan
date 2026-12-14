@@ -939,7 +939,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 實現了全域搜索。"
+					"Data": " 實現了全域搜尋。"
 				}
 			]
 		},
@@ -967,7 +967,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "搜索"
+					"TextMarkTextContent": "搜尋"
 				},
 				{
 					"Type": "NodeText",
@@ -1052,7 +1052,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "除此以外，API 也支持使用 FTS 查詢。"
+					"Data": "除此以外，API 也支援使用 FTS 查詢。"
 				}
 			]
 		},

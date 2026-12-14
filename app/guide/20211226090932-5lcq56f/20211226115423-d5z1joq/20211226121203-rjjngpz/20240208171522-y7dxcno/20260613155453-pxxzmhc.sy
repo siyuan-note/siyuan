@@ -4,7 +4,7 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20260613155453-pxxzmhc",
-		"title": "字段類型",
+		"title": "欄位類型",
 		"type": "doc",
 		"updated": "20261211132203"
 	},
@@ -69,7 +69,7 @@
 									"Children": [
 										{
 											"Type": "NodeText",
-											"Data": "字段類型"
+											"Data": "欄位類型"
 										}
 									]
 								},
@@ -281,7 +281,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "截止日、生日、創建日"
+									"Data": "截止日、生日、建立日"
 								}
 							]
 						},
@@ -551,7 +551,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "聯繫人郵箱"
+									"Data": "聯絡人郵箱"
 								}
 							]
 						},
@@ -618,7 +618,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "聯繫人電話"
+									"Data": "聯絡人電話"
 								}
 							]
 						},
@@ -954,7 +954,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "基於關聯字段的統計計算"
+									"Data": "基於關聯欄位的統計計算"
 								}
 							]
 						},
@@ -1079,7 +1079,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "創建時間"
+									"Data": "建立時間"
 								}
 							]
 						},
@@ -1088,7 +1088,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "記錄創建時間（自動）"
+									"Data": "記錄建立時間（自動）"
 								}
 							]
 						},
@@ -1222,7 +1222,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "目前視圖中的行位置"
+									"Data": "目前檢視中的行位置"
 								}
 							]
 						},
@@ -3393,7 +3393,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "最早（EARLIEST）、最晚（LATEST）（日期字段）"
+													"Data": "最早（EARLIEST）、最晚（LATEST）（日期欄位）"
 												}
 											]
 										}
@@ -3425,7 +3425,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "範圍（RANGE）、中位數（MEDIAN）（數值字段）"
+													"Data": "範圍（RANGE）、中位數（MEDIAN）（數值欄位）"
 												}
 											]
 										}
@@ -3739,7 +3739,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "創建時間"
+					"Data": "建立時間"
 				}
 			]
 		},
@@ -4009,7 +4009,7 @@
 										},
 										{
 											"Type": "NodeText",
-											"Data": " 獲取字段格式化值，適用於所有字段類型"
+											"Data": " 取得欄位格式化值，適用於所有欄位類型"
 										}
 									]
 								}
@@ -4046,7 +4046,7 @@
 										},
 										{
 											"Type": "NodeText",
-											"Data": " 將多選字段的值轉爲逗號分隔的字串，"
+											"Data": " 將多選欄位的值轉爲逗號分隔的字串，"
 										},
 										{
 											"Type": "NodeTextMark",
@@ -4088,7 +4088,7 @@
 										},
 										{
 											"Type": "NodeText",
-											"Data": " 獲取日期字段的結束日期，"
+											"Data": " 取得日期欄位的結束日期，"
 										},
 										{
 											"Type": "NodeTextMark",
@@ -4130,7 +4130,7 @@
 										},
 										{
 											"Type": "NodeText",
-											"Data": " 獲取主鍵字段所繫結區塊的創建時間，"
+											"Data": " 取得主鍵欄位所繫結區塊的建立時間，"
 										},
 										{
 											"Type": "NodeTextMark",
@@ -4172,7 +4172,7 @@
 										},
 										{
 											"Type": "NodeText",
-											"Data": " 獲取字段原始值物件，對所有字段類型有效"
+											"Data": " 取得欄位原始值物件，對所有欄位類型有效"
 										}
 									]
 								}
@@ -4218,7 +4218,7 @@
 										},
 										{
 											"Type": "NodeText",
-											"Data": " 訪問行繫結區塊的創建/更新時間"
+											"Data": " 存取行繫結區塊的建立/更新時間"
 										}
 									]
 								}
@@ -4255,7 +4255,7 @@
 										},
 										{
 											"Type": "NodeText",
-											"Data": " 按字段 ID 訪問格式化值"
+											"Data": " 按欄位 ID 存取格式化值"
 										}
 									]
 								}

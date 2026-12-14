@@ -181,7 +181,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "搜索"
+					"TextMarkTextContent": "搜尋"
 				},
 				{
 					"Type": "NodeText",

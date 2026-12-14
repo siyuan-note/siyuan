@@ -436,7 +436,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "新建文檔"
+									"Data": "新建文件"
 								}
 							]
 						},
@@ -493,7 +493,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "最近打開的文檔"
+									"Data": "最近開啟的文件"
 								}
 							]
 						},
@@ -550,7 +550,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "全域搜索"
+									"Data": "全域搜尋"
 								}
 							]
 						},
@@ -607,7 +607,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "搜索"
+									"Data": "搜尋"
 								}
 							]
 						},
@@ -2113,7 +2113,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "文檔樹面板"
+									"Data": "文件樹面板"
 								}
 							]
 						},
@@ -3178,7 +3178,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "移動文檔"
+									"Data": "移動文件"
 								}
 							]
 						},
@@ -3232,7 +3232,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "定位打開的文檔"
+									"Data": "定位打開的文件"
 								}
 							]
 						},
@@ -3648,7 +3648,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "文檔"
+					"Data": "文件"
 				}
 			]
 		},
@@ -3782,7 +3782,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "右鍵菜單"
+									"Data": "右鍵選單"
 								}
 							]
 						},
@@ -3979,7 +3979,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 選中文檔，再使用快捷鍵；長按快捷鍵可快速擴選"
+									"Data": "​ 選中文件，再使用快捷鍵；長按快捷鍵可快速擴選"
 								}
 							]
 						}
@@ -4069,7 +4069,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 選中文檔，再使用快捷鍵；長按快捷鍵可快速擴選"
+									"Data": "​ 選中文件，再使用快捷鍵；長按快捷鍵可快速擴選"
 								}
 							]
 						}
@@ -4163,7 +4163,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "搜索"
+									"Data": "搜尋"
 								}
 							]
 						},
@@ -4488,7 +4488,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "定位打開的文檔"
+									"Data": "定位打開的文件"
 								}
 							]
 						},
@@ -4794,7 +4794,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "連續按下兩次以選中文檔中所有已加載的內容區塊；代碼區塊中使用時僅選中代碼區塊中的內容"
+									"Data": "連續按下兩次以選中文件中所有已加載的內容區塊；程式碼區塊中使用時僅選中程式碼區塊中的內容"
 								}
 							]
 						}
@@ -4810,7 +4810,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "固定搜索"
+									"Data": "固定搜尋"
 								},
 								{
 									"Type": "NodeBr",
@@ -5446,7 +5446,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "重複當前或選中的區塊"
+									"Data": "重複目前或選中的區塊"
 								}
 							]
 						},
@@ -5857,7 +5857,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "使用選中內容作為新建文檔的名稱並引用"
+									"Data": "使用選中內容作為新建文件的名稱並引用"
 								}
 							]
 						},
@@ -5896,7 +5896,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "使用選中內容作為新建文檔的名稱並引用"
+									"Data": "使用選中內容作為新建文件的名稱並引用"
 								}
 							]
 						},
@@ -5975,7 +5975,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "新建區塊引用文件的默認存放路徑"
+									"TextMarkTextContent": "新增區塊引用文件的預設存放路徑"
 								}
 							]
 						}
@@ -5991,7 +5991,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "使用選中內容/區塊作為新建文檔的內容"
+									"Data": "使用選中內容/區塊作為新建文件的內容"
 								}
 							]
 						},
@@ -6069,7 +6069,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "打開連接中的文件位置"
+									"Data": "開啟連接中的文件位置"
 								}
 							]
 						},
@@ -8479,7 +8479,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "摺疊/展開當前區塊"
+									"Data": "摺疊/展開目前區塊"
 								}
 							]
 						},
@@ -8536,7 +8536,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "展開當前區塊"
+									"Data": "展開目前區塊"
 								}
 							]
 						},
@@ -8640,7 +8640,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在反鏈面板中的作用是打開遊標所在區塊"
+									"Data": "在反鏈面板中的作用是開啟遊標所在區塊"
 								}
 							]
 						}
@@ -9312,7 +9312,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在下側打開區塊引用"
+									"Data": "在下側開啟區塊引用"
 								}
 							]
 						},
@@ -15877,7 +15877,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "搜索"
+					"Data": "搜尋"
 				}
 			]
 		},
@@ -16233,7 +16233,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "退出搜索"
+									"Data": "退出搜尋"
 								}
 							]
 						},
@@ -16503,7 +16503,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "搜索"
+									"Data": "搜尋"
 								}
 							]
 						},
@@ -16556,7 +16556,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "搜索下一項"
+									"Data": "搜尋下一項"
 								}
 							]
 						},
@@ -18089,7 +18089,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "折疊/展開當前層級"
+									"Data": "折疊/展開目前層級"
 								}
 							]
 						},
@@ -18274,7 +18274,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "打開分頁"
+									"Data": "開啟分頁"
 								},
 								{
 									"Type": "NodeBr",
@@ -18374,7 +18374,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在右側打開"
+									"Data": "在右側開啟"
 								},
 								{
 									"Type": "NodeBr",
@@ -18435,7 +18435,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在下側打開"
+									"Data": "在下側開啟"
 								}
 							]
 						},
@@ -18539,7 +18539,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "僅在引用元素上支持"
+									"Data": "僅在引用元素上支援"
 								}
 							]
 						}
@@ -18558,7 +18558,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "文檔面板"
+					"Data": "文件面板"
 				}
 			]
 		},
@@ -18664,7 +18664,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "打開分頁"
+									"Data": "開啟分頁"
 								},
 								{
 									"Type": "NodeBr",
@@ -18827,7 +18827,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在右側打開"
+									"Data": "在右側開啟"
 								},
 								{
 									"Type": "NodeBr",
@@ -18892,7 +18892,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在下側打開"
+									"Data": "在下側開啟"
 								}
 							]
 						},
@@ -19295,7 +19295,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "搜索列表"
+					"Data": "搜尋列表"
 				}
 			]
 		},
@@ -19358,7 +19358,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "打開分頁"
+									"Data": "開啟分頁"
 								},
 								{
 									"Type": "NodeBr",
@@ -19397,7 +19397,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在右側打開"
+									"Data": "在右側開啟"
 								},
 								{
 									"Type": "NodeBr",
@@ -19514,7 +19514,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "本地資源文件 / PDF 標註"
+					"Data": "本地資源檔案 / PDF 標註"
 				}
 			]
 		},
@@ -19577,7 +19577,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "打開分頁"
+									"Data": "開啟分頁"
 								},
 								{
 									"Type": "NodeBr",
@@ -19616,7 +19616,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "使用文件夾打開"
+									"Data": "使用資料夾開啟"
 								}
 							]
 						},
@@ -19788,7 +19788,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在右側打開"
+									"Data": "在右側開啟"
 								},
 								{
 									"Type": "NodeBr",
@@ -19987,7 +19987,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "複製為資源文件並插入"
+									"Data": "複製為資源檔案並插入"
 								},
 								{
 									"Type": "NodeBr",

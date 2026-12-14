@@ -121,7 +121,7 @@ Use the user's language in chat. Make published messages stand alone with verifi
 - File issues for SiYuan-maintained dependencies in `siyuan-note/siyuan`. Implement and test changes in the dependency repository and link commits or PRs back. Obtain authorization before moving an issue.
 - Use plain English for issue and PR titles. State bug symptoms objectively and describe the final change in PR titles. Prefer `Improve ...` for improvements and `Support ...` for new capabilities.
 - For maintainer issues in SiYuan, start the body with a Chinese title and explain the problem, evidence, compatibility decisions and acceptance criteria in Chinese. When renaming an issue, prepend its old title and a blank line to the body.
-- Reply in Chinese, adding the discussion language if different. Include relevant conclusions and evidence.
+- Reply in Chinese and include the discussion language if it differs. When replying in both English and Chinese, put English first and Chinese second. Include relevant conclusions and evidence.
 - Include labels when authorized and supported. Submission completes label-only requests. For title, body, state or base changes, read back the item and verify its identity and requested values. Verify text and whitespace after normalizing line endings. Check remote state before retrying a failed write.
 - For non-ASCII writes on Windows or when encoding is uncertain, use a unique temporary UTF-8 JSON file with `gh api --method <method> "<endpoint>" --input "<path>"`. Remove it after read-back verification. Capture UTF-8 output directly with Node or Python, or handle the PowerShell 5.1 BOM. Use `--jq` for reads of one text field and trim only the final newline.
 

@@ -27,6 +27,8 @@ if (process.versions.electron && process.type === "browser") {
                         const callbacks = new Map();
                         window.requestAnimationFrame = callback => { callbacks.set(++id, callback); return id; };
                         window.cancelAnimationFrame = key => callbacks.delete(key);
+                        // 提高画布采样率，避免细线只有抗锯齿边缘像素。
+                        Object.defineProperty(window, "devicePixelRatio", {value: 3});
                         window.advanceFrame = () => {
                             const pending = [...callbacks.values()];
                             callbacks.clear();
@@ -58,17 +60,24 @@ if (process.versions.electron && process.type === "browser") {
                                 window.advanceFrame();
                                 return canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data;
                             };
-                            if (svg.dataset.bootVariant === "origami") {
-                                // 首帧、折叠中和收拢时都应有与 SVG 一致的不透明红、灰两色。
+                            const variant = svg.dataset.bootVariant;
+                            const paper = ["origami", "orbit", "ridges"].includes(variant);
+                            if (paper || variant === "pen" || variant === "links") {
+                                // 折纸从首帧检查，描边和双链等两色都出现在画布上再检查。
                                 const colors = [...svg.querySelectorAll(".logo path")].map(path =>
                                     parseInt(path.getAttribute("fill").slice(1) + "ff", 16));
-                                for (const time of [0, 750, 1500]) {
+                                // 两种原色的绿色分量接近，混色边缘也不应超出上限，允许一档舍入误差。
+                                const maxGreen = Math.max(...colors.map(color => (color >>> 16) & 255)) + 1;
+                                for (const time of [paper ? 0 : 500, 750, 1500]) {
                                     const missing = new Set(colors);
                                     const rgba = new DataView(drawAt(time).buffer);
-                                    for (let i = 0; i < rgba.byteLength && missing.size; i += 4) {
+                                    for (let i = 0; i < rgba.byteLength; i += 4) {
+                                        if (rgba.getUint8(i + 3) === 255 && rgba.getUint8(i + 1) > maxGreen) {
+                                            throw new Error("Unexpected highlight in " + variant + " at " + time + "ms");
+                                        }
                                         missing.delete(rgba.getUint32(i));
                                     }
-                                    if (missing.size) throw new Error("Missing origami logo colors at " + time + "ms");
+                                    if (missing.size) throw new Error("Missing logo colors in " + variant + " at " + time + "ms");
                                 }
                             }
                             const data = drawAt(1000);

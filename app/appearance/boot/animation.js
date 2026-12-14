@@ -207,17 +207,6 @@ window.bootLogo = (() => {
         draw(points);
         ctx.clip();
     };
-    const gloss = (t, amount) => {
-        if (t <= 0 || t >= 1) {
-            return;
-        }
-        const x = mix(-480, 1440, t);
-        const shine = ctx.createLinearGradient(x - 160, 520, x + 160, 380);
-        shine.addColorStop(0, "#ffffff00");
-        shine.addColorStop(0.56, "#ffffff");
-        shine.addColorStop(1, "#ffffff00");
-        fill(outline, shine, amount * sin(PI * t));
-    };
 
     const lengthsByEdge = outline.slice(1).map(([x, y], i) => Math.hypot(x - outline[i][0], y - outline[i][1]));
     const perimeter = lengthsByEdge.reduce((sum, len) => sum + len, 0);
@@ -229,17 +218,17 @@ window.bootLogo = (() => {
         let tip = outline[0];
         const inkFade = 1 - step(1.30, 1.88, t);
         const pulse = step(0, 0.09, t) * (1 - step(1.13, 1.32, t));
-        let tipColor = hot(0);
+        let tipColor = red;
         lengthsByEdge.forEach((len, i) => {
             const f = clamp((travel - length) / len);
             const shade = i <= 3 ? i : i <= 5 ? 3 : Math.max(0, 8 - i);
             if (f > 0) {
                 tip = lerp(outline[i], outline[i + 1], f);
-                tipColor = hot(shade);
-                line([outline[i], tip], tipColor, 10, inkFade);
+                tipColor = color(shade);
+                line([outline[i], tip], tipColor, 14 * inkFade);
                 const tail = clamp((travel - length - 254) / len);
                 if (tail < f) {
-                    line([lerp(outline[i], outline[i + 1], tail), tip], tipColor, 18, pulse * 0.55);
+                    line([lerp(outline[i], outline[i + 1], tail), tip], tipColor, 20 * pulse);
                 }
             }
             length += len;
@@ -247,18 +236,16 @@ window.bootLogo = (() => {
         for (let i = 1; i <= 3; i++) {
             const p = step(0.48 + i * 0.115, 0.98 + i * 0.115, t);
             const end = lerp(top[i], low[i], p);
-            line([top[i], end], hot(i), 6, 0.83 * inkFade * clamp(p * 12));
-            dot(end, 10 * sin(p * PI), hot(i));
+            line([top[i], end], color(i), 9 * inkFade * clamp(p * 12));
+            dot(end, 10 * sin(p * PI), color(i));
         }
-        glint(tip, 112, tipColor, 0.52 * pulse);
         dot(tip, 23 * pulse, tipColor);
-        dot(tip, 10 * pulse, "#fff8f3");
         faces.forEach((face, i) => {
             const f = out(portion(1.01 + 0.072 * i, 1.74 + 0.072 * i, t));
             if (f > 0) {
                 const sheet = [face[0], face[1], lerp(face[1], face[2], f), lerp(face[0], face[3], f)];
                 fill(sheet, color(i));
-                line([sheet[2], sheet[3]], hot(i), 14, sin(f * PI));
+                line([sheet[2], sheet[3]], color(i), 14 * sin(f * PI));
             }
         });
     }
@@ -273,50 +260,40 @@ window.bootLogo = (() => {
             const from = [512 + (i - 2) * 267 * stretch + cos(angle) * 64, 512 + 225 * sin(angle)];
             const move = step(0.34 + 0.064 * Math.abs(i - 2), 1.21 + 0.06 * Math.abs(i - 2), t);
             const [x, y] = lerp(from, to, move);
-            const opacity = step(i * 0.052, 0.23 + i * 0.052, t);
-            return {p: [x, y], size: 24 + (1 - move) * 9 * cos(angle), opacity};
+            const growth = step(i * 0.052, 0.23 + i * 0.052, t);
+            return {p: [x, y], size: 24 + (1 - move) * 9 * cos(angle), growth};
         }));
-        const thread = (a, b, i, width, alpha) => {
+        const thread = (a, b, i, width) => {
             const reach = step(0.09, 0.56, t);
             const m = lerp(a.p, b.p, 0.5);
-            line([lerp(m, a.p, reach), lerp(m, b.p, reach)], hot(i), width, alpha * strength * Math.min(a.opacity, b.opacity));
+            const weight = width * strength * Math.min(a.growth, b.growth);
+            line([lerp(m, a.p, reach), lerp(m, b.p, reach)], color(i), weight);
         };
         for (let i = 0; i < 5; i++) {
             const a = rows[0][i];
             const b = rows[1][i];
-            thread(a, b, i, 5, 0.38 + 0.28 * ease);
+            thread(a, b, i, 4 + 2 * ease);
             if (i === 4) {
                 continue;
             }
             const c = rows[0][i + 1];
             const d = rows[1][i + 1];
-            thread(a, c, 0, 8, 0.89);
-            thread(b, d, 1, 8, 0.9);
+            thread(a, c, 0, 12);
+            thread(b, d, 1, 12);
             const expand = step(0.58, 1.10, t);
-            thread(i % 2 ? a : b, i % 2 ? d : c, i, 4, 0.43 * expand);
-            const panel = [a.p, c.p, d.p, b.p];
-            const p = step(1.04 + 0.074 * i, 1.62 + 0.074 * i, t);
-            const start = i % 2 ? 0 : 3;
-            const diagonal = i % 2 ? 2 : 1;
-            const v = panel[start];
-            const u = panel[diagonal];
-            const m = lerp(v, u, 0.5);
-            fill(panel, color(i), 0.16 * expand);
-            for (const k of i % 2 ? [1, 3] : [0, 2]) {
-                const tip = lerp(m, panel[k], out(p));
-                fill([v, u, tip], color(i), clamp(p * 3));
-                fill([v, u, tip], hot(i), 0.52 * sin(p * PI));
+            thread(i % 2 ? a : b, i % 2 ? d : c, i, 4 * expand);
+            const p = out(step(1.04 + 0.074 * i, 1.62 + 0.074 * i, t));
+            if (p === 0) {
+                continue;
             }
-            fill(panel, color(i), step(0.68, 1, p));
+            // 沿对角线向两侧展开，整片填色以免中间出现接缝。
+            const [v, side, u, opposite] = i % 2 ? [a.p, c.p, d.p, b.p] : [b.p, a.p, c.p, d.p];
+            const m = lerp(v, u, 0.5);
+            fill([v, lerp(m, side, p), u, lerp(m, opposite, p)], color(i));
         }
-        rows.forEach((row, j) => row.forEach(({p, size, opacity}) => {
-            const r = size * opacity * strength;
-            const ink = hot(j);
-            glint(p, r * 3.6, ink, 0.34);
-            dot(p, r, ink);
-            dot(p, 0.42 * r, "#fff5ed");
+        rows.forEach((row, j) => row.forEach(({p, size, growth}) => {
+            dot(p, size * growth * strength, color(j));
         }));
-        gloss(portion(1.39, 1.99, t), 0.085);
     }
 
     // 滴墨满页：用每片折页裁剪墨水，水面与飞溅的墨滴分开绘制。
@@ -458,7 +435,8 @@ window.bootLogo = (() => {
     // 反转每道折痕的纵深，左右两个峰点朝前，中线退后。仰角也取反以保持正视轮廓。
     const raisedProfile = profile.map(([x, z]) => [x, -z]);
 
-    function drawPaper(path, {pitch, spin, bank, scale, focus, material, lift, thickness, opacity, shadow, outward = false}) {
+    // 从首帧起保持标志原色，只用折叠、透视和投影表现立体感。
+    function drawPaper(path, {pitch, spin, bank, scale, focus, lift, thickness, shadow}) {
         const perspective = focus / 4400;
         const rotate = (x, y, z) => {
             const u = x * cos(spin) - z * sin(spin);
@@ -475,8 +453,6 @@ window.bootLogo = (() => {
             project(x, -height / 2, z + thickness / 2), project(x, height / 2, z + thickness / 2),
             project(x, -height / 2, z - thickness / 2), project(x, height / 2, z - thickness / 2),
         ]);
-        ctx.save();
-        ctx.globalAlpha *= opacity;
         const bottom = Math.max(...edges.flat().map(p => p[1]));
         ctx.save();
         ctx.translate(512, Math.max(1057, bottom + 76));
@@ -499,49 +475,29 @@ window.bootLogo = (() => {
         for (const i of order) {
             const [a, d, e, h] = edges[i];
             const [b, c, f, g] = edges[i + 1];
-            const dx = path[i + 1][0] - path[i][0];
-            const dz = path[i + 1][1] - path[i][1];
-            const len = Math.hypot(dx, dz);
-            const base = i % 2 === 0 ? [210, 63, 49] : [59, 62, 67];
-            const paint = (points, normal, gain, sky, front = false) => {
-                const [p, q, r] = points;
-                if ((q[0] - p[0]) * (r[1] - p[1]) <= (q[1] - p[1]) * (r[0] - p[0])) {
-                    return;
+            // 同一折页的可见面合并填充，避免相接的边缘因抗锯齿而露出背景。
+            ctx.beginPath();
+            const addFace = (p, q, r, s) => {
+                if ((q[0] - p[0]) * (r[1] - p[1]) > (q[1] - p[1]) * (r[0] - p[0])) {
+                    ctx.moveTo(...p);
+                    ctx.lineTo(...q);
+                    ctx.lineTo(...r);
+                    ctx.lineTo(...s);
+                    ctx.closePath();
                 }
-                const [nx, ny, nz] = rotate(...normal);
-                const diffuse = Math.max(0, outward ? -0.62 * nx - 0.48 * ny + 0.62 * nz : -0.46 * nx - 0.77 * ny + 0.44 * nz);
-                const rim = Math.max(0, 0.78 * nx - 0.58 * ny - 0.16 * nz);
-                const light = (0.77 + diffuse * 0.36 + rim * 0.17) * gain;
-                const ambient = (0.4 + 0.6 * diffuse) * (12 + 21 * (i % 2)) + sky;
-                const shade = factor => "rgb(" + base.map(channel =>
-                    Math.round(mix(channel, (channel * light + ambient) * factor, material))).join(",") + ")";
-                if (!front) {
-                    fill(points, shade(1));
-                    return;
-                }
-                const from = lerp(a, d, 0.5);
-                const to = lerp(b, c, 0.5);
-                const gradient = ctx.createLinearGradient(...from, ...to);
-                const right = outward === (i % 2 === 0);
-                const valley = outward && (i === 1 || i === 2);
-                gradient.addColorStop(right ? 0 : 1, shade(valley ? 0.57 : 0.79));
-                if (valley) {
-                    gradient.addColorStop(right ? 0.14 : 0.86, shade(0.78));
-                }
-                gradient.addColorStop(right ? 1 : 0, shade(outward ? 1.06 : 1));
-                fill(points, gradient);
             };
-            paint([a, b, c, d], [-dz / len, 0, dx / len], 1, 0, true);
-            paint([f, e, h, g], [dz / len, 0, -dx / len], 1, 0);
-            paint([e, f, b, a], [0, -1, 0], 1.04, 19);
-            paint([d, c, g, h], [0, 1, 0], 0.97, 13);
+            addFace(a, b, c, d);
+            addFace(f, e, h, g);
+            addFace(e, f, b, a);
+            addFace(d, c, g, h);
             if (i === 0) {
-                paint([e, a, d, h], [-1, 0, 0], 0.76, 0);
+                addFace(e, a, d, h);
             } else if (i === 3) {
-                paint([b, f, g, c], [1, 0, 0], 0.76, 0);
+                addFace(b, f, g, c);
             }
+            ctx.fillStyle = color(i);
+            ctx.fill();
         }
-        ctx.restore();
     }
 
     const settle = (p, extra) => step(0, 0.81, p) * (1 + extra) - step(0.81, 1, p) * extra;
@@ -565,14 +521,13 @@ window.bootLogo = (() => {
         const cz = path[2][1] - profile[2][1] * move;
         const shape = path.map(([x, z]) => [x - cx, z - cz]);
         const progress = step(0.39, 1.58, t);
-        // 从首帧起保持标志原色，只用折叠、透视和投影表现立体感。
         drawPaper(shape, {
-            thickness: 28 * shade, opacity: 1, shadow: shade * (0.55 + 0.3 * start),
+            thickness: 28 * shade, shadow: shade * (0.55 + 0.3 * start),
             pitch: rest - 0.32 * (1 - turn) + 0.28 * sin(PI * turn),
             spin: -0.86 * (1 - turn),
             bank: -0.14 * (1 - turn),
             scale: 0.67 + 0.33 * progress - 0.06 * (1 - start),
-            focus: shade * 0.95, material: 0, lift: 86 * (1 - start),
+            focus: shade * 0.95, lift: 86 * (1 - start),
         });
     }
 
@@ -585,12 +540,12 @@ window.bootLogo = (() => {
         const shade = 1 - step(outward ? 1.48 : 1.24, 1.90, t);
         const elevation = rest + (1 - turn) * 0.20 + 0.44 * rise;
         drawPaper(outward ? raisedProfile : profile, {
-            thickness: 90 * shade, opacity: start, shadow: shade * 0.88,
+            thickness: 90 * shade, shadow: shade * 0.88,
             pitch: outward ? -elevation : elevation,
             spin: -2.87 * (1 - turn),
             bank: 0.13 * (1 - turn) - 0.19 * rise,
             scale: 0.85 + 0.15 * turn + 0.22 * rise,
-            focus: 1.46 * shade, material: shade, lift: 45 * (1 - start) - 28 * rise, outward,
+            focus: 1.46 * shade, lift: 45 * (1 - start) - 28 * rise,
         });
     }
 

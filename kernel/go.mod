@@ -1,6 +1,6 @@
 module github.com/siyuan-note/siyuan/kernel
 
-go 1.26.11
+go 1.26.12
 
 require (
 	code.sajari.com/docconv v1.3.8

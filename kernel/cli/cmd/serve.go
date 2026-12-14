@@ -90,6 +90,7 @@ var serveCmd = &cobra.Command{
 		model.WatchAssets()
 		model.WatchEmojis()
 		model.WatchThemes()
+		model.WatchData()
 		model.HandleSignal()
 	},
 }

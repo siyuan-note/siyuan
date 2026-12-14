@@ -557,9 +557,21 @@ func incReindex(upserts, removes []string) (upsertRootIDs, removeRootIDs []strin
 }
 
 func removeIndexes(removeFilePaths []string) (removeRootIDs []string) {
+	return removeIndexesWithStatus(removeFilePaths, true)
+}
+
+// removeIndexesWithoutStatus 供外部变更监听器使用，不写入同步进度和状态栏。
+func removeIndexesWithoutStatus(removeFilePaths []string) (removeRootIDs []string) {
+	return removeIndexesWithStatus(removeFilePaths, false)
+}
+
+func removeIndexesWithStatus(removeFilePaths []string, showStatus bool) (removeRootIDs []string) {
 	finishDocTreeChange := cache.BeginDocTreeMutation("")
 	defer finishDocTreeChange()
-	bootProgressPart := int32(10 / float64(len(removeFilePaths)))
+	var bootProgressPart int32
+	if showStatus {
+		bootProgressPart = int32(10 / float64(len(removeFilePaths)))
+	}
 	for i, removeFile := range removeFilePaths {
 		if !strings.HasSuffix(removeFile, ".sy") {
 			continue
@@ -568,10 +580,12 @@ func removeIndexes(removeFilePaths []string) (removeRootIDs []string) {
 		rootID := util.GetTreeID(removeFile)
 		removeRootIDs = append(removeRootIDs, rootID)
 
-		msg := fmt.Sprintf(Conf.Language(39), rootID)
-		updateSyncCheckoutIndexMessage(msg)
-		util.UpdateBootProgress(bootProgressPart, util.BootStageSyncReindexing, int64(i+1), int64(len(removeFilePaths)))
-		pushSyncStatusBar(msg)
+		if showStatus {
+			msg := fmt.Sprintf(Conf.Language(39), rootID)
+			updateSyncCheckoutIndexMessage(msg)
+			util.UpdateBootProgress(bootProgressPart, util.BootStageSyncReindexing, int64(i+1), int64(len(removeFilePaths)))
+			pushSyncStatusBar(msg)
+		}
 
 		cache.RemoveTreeData(rootID)
 		block := treenode.GetBlockTree(rootID)
@@ -595,10 +609,22 @@ func removeIndexes(removeFilePaths []string) (removeRootIDs []string) {
 }
 
 func upsertIndexes(upsertFilePaths []string) (upsertRootIDs []string) {
+	return upsertIndexesWithStatus(upsertFilePaths, true)
+}
+
+// upsertIndexesWithoutStatus 供外部变更监听器使用，不写入同步进度和状态栏。
+func upsertIndexesWithoutStatus(upsertFilePaths []string) (upsertRootIDs []string) {
+	return upsertIndexesWithStatus(upsertFilePaths, false)
+}
+
+func upsertIndexesWithStatus(upsertFilePaths []string, showStatus bool) (upsertRootIDs []string) {
 	finishDocTreeChange := cache.BeginDocTreeMutation("")
 	defer finishDocTreeChange()
 	luteEngine := util.NewLute()
-	bootProgressPart := int32(10 / float64(len(upsertFilePaths)))
+	var bootProgressPart int32
+	if showStatus {
+		bootProgressPart = int32(10 / float64(len(upsertFilePaths)))
+	}
 	for i, upsertFile := range upsertFilePaths {
 		rootID, indexed := func() (string, bool) {
 			if !strings.HasSuffix(upsertFile, ".sy") {
@@ -626,16 +652,18 @@ func upsertIndexes(upsertFilePaths []string) (upsertRootIDs []string) {
 			p := strings.TrimPrefix(upsertFile, box)
 			hpathRefresh.Lock()
 			defer hpathRefresh.Unlock()
-			msg := fmt.Sprintf(Conf.Language(40), util.GetTreeID(p))
-			updateSyncCheckoutIndexMessage(msg)
-			util.UpdateBootProgress(bootProgressPart, util.BootStageSyncReindexing, int64(i+1), int64(len(upsertFilePaths)))
-			pushSyncStatusBar(msg)
+			if showStatus {
+				msg := fmt.Sprintf(Conf.Language(40), util.GetTreeID(p))
+				updateSyncCheckoutIndexMessage(msg)
+				util.UpdateBootProgress(bootProgressPart, util.BootStageSyncReindexing, int64(i+1), int64(len(upsertFilePaths)))
+				pushSyncStatusBar(msg)
+			}
 
 			rootID := util.GetTreeID(p)
 			cache.RemoveTreeData(rootID)
 			tree, err0 := filesys.LoadTree(box, p, luteEngine)
 			if nil != err0 {
-				unindexUnsupportedSyncDocument(box, p, rootID, err0)
+				unindexUnsupportedDocument(box, p, rootID, err0)
 				return "", false
 			}
 			oldDoc := treenode.GetBlockTreeInBox(rootID, box)

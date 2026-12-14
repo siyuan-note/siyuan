@@ -13,8 +13,8 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/treenode"
 )
 
-// unindexUnsupportedSyncDocument 清除旧版本索引和缓存，磁盘中的同步源保持原始字节。
-func unindexUnsupportedSyncDocument(boxID, path, rootID string, err error) {
+// unindexUnsupportedDocument 清除不兼容版本或无效标题的旧索引和缓存，磁盘中的源保持原始字节。
+func unindexUnsupportedDocument(boxID, path, rootID string, err error) {
 	if !errors.Is(err, treenode.ErrSpecTooNew) && !errors.Is(err, documentaddressing.ErrInvalidTitle) {
 		return
 	}

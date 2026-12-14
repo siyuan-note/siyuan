@@ -827,6 +827,10 @@ func closeKernel(ctx context.Context, force, setCurrentWorkspace bool, execInsta
 	diagnostic.Stage("close user guide")
 	removedUserGuide := closeUserGuide()
 
+	// 停止外部变更监听，避免关闭数据库期间继续索引文档。先保存监听状态。
+	diagnostic.Stage("stop data watcher")
+	CloseWatchData()
+
 	// Improve indexing completeness when exiting https://github.com/siyuan-note/siyuan/issues/12039
 	diagnostic.Stage("flush database index")
 	sql.FlushQueue()

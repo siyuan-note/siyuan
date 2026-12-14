@@ -276,8 +276,8 @@ importers:
         specifier: ^1.108.2
         version: 1.108.2
       sass-loader:
-        specifier: ^17.1.0
-        version: 17.1.0(sass@1.108.2)(webpack@5.113.0)
+        specifier: ^17.1.1
+        version: 17.1.1(sass@1.108.2)(webpack@5.113.0)
       sharp:
         specifier: ^0.35.6
         version: 0.35.6(@types/node@24.19.5)
@@ -2649,8 +2649,8 @@ packages:
   sanitize-filename@1.6.4:
     resolution: {integrity: sha512-9ZyI08PsvdQl2r/bBIGubpVdR3RR9sY6RDiWFPreA21C/EFlQhmgo20UZlNjZMMZNubusLhAQozkA0Od5J21Eg==}
 
-  sass-loader@17.1.0:
-    resolution: {integrity: sha512-EZ/u/bLkAErTKvIq/f81Bz6tgL/5Brt8hWOABdTsVdO+nX0PWx2rQhR6fyxVME+MhnQrrwecMDlm2G1y07hhpQ==}
+  sass-loader@17.1.1:
+    resolution: {integrity: sha512-/0DqgO+5tTsXYdbnErt5XzPbRQqD+49brZ8+vKnzOTIRbrgPlPJGghGVFq6xgAjv9pf2TLHvLdrgEYYPEKGtGQ==}
     engines: {node: '>= 22.11.0'}
     peerDependencies:
       '@rspack/core': 0.x || ^1.0.0 || ^2.0.0-0
@@ -5338,7 +5338,7 @@ snapshots:
     dependencies:
       truncate-utf8-bytes: 1.0.2
 
-  sass-loader@17.1.0(sass@1.108.2)(webpack@5.113.0):
+  sass-loader@17.1.1(sass@1.108.2)(webpack@5.113.0):
     optionalDependencies:
       sass: 1.108.2
       webpack: 5.113.0(clean-css@5.3.3)(esbuild@0.28.1)(html-minifier-terser@6.1.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@24.19.5))(webpack-cli@7.3.1)

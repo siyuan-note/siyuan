@@ -53,11 +53,27 @@ if (process.versions.electron && process.type === "browser") {
                         let drawing;
                         if (canvas) {
                             const animation = animations[0];
-                            animation.currentTime = 1000;
-                            window.advanceFrame();
+                            const drawAt = time => {
+                                animation.currentTime = time;
+                                window.advanceFrame();
+                                return canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data;
+                            };
+                            if (svg.dataset.bootVariant === "origami") {
+                                // 首帧、折叠中和收拢时都应有与 SVG 一致的不透明红、灰两色。
+                                const colors = [...svg.querySelectorAll(".logo path")].map(path =>
+                                    parseInt(path.getAttribute("fill").slice(1) + "ff", 16));
+                                for (const time of [0, 750, 1500]) {
+                                    const missing = new Set(colors);
+                                    const rgba = new DataView(drawAt(time).buffer);
+                                    for (let i = 0; i < rgba.byteLength && missing.size; i += 4) {
+                                        missing.delete(rgba.getUint32(i));
+                                    }
+                                    if (missing.size) throw new Error("Missing origami logo colors at " + time + "ms");
+                                }
+                            }
+                            const data = drawAt(1000);
                             const bounds = canvas.getBoundingClientRect();
                             const logo = svg.getBoundingClientRect();
-                            const data = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data;
                             const pixels = new Uint32Array(data.buffer);
                             const signature = pixels.reduce((hash, pixel) => Math.imul(hash ^ pixel, 16777619), 2166136261);
                             applyBootAppearanceOfficialUI({showLogo: false});

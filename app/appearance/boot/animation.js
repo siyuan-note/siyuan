@@ -458,7 +458,7 @@ window.bootLogo = (() => {
     // 反转每道折痕的纵深，左右两个峰点朝前，中线退后。仰角也取反以保持正视轮廓。
     const raisedProfile = profile.map(([x, z]) => [x, -z]);
 
-    function drawPaper(path, {pitch, spin, bank, scale, focus, material, lift, thickness, opacity, shadow, contrast = 1, outward = false}) {
+    function drawPaper(path, {pitch, spin, bank, scale, focus, material, lift, thickness, opacity, shadow, outward = false}) {
         const perspective = focus / 4400;
         const rotate = (x, y, z) => {
             const u = x * cos(spin) - z * sin(spin);
@@ -502,7 +502,7 @@ window.bootLogo = (() => {
             const dx = path[i + 1][0] - path[i][0];
             const dz = path[i + 1][1] - path[i][1];
             const len = Math.hypot(dx, dz);
-            const base = [210, 63, 49].map((channel, k) => mix(channel, [59, 62, 67][k], i % 2 * contrast));
+            const base = i % 2 === 0 ? [210, 63, 49] : [59, 62, 67];
             const paint = (points, normal, gain, sky, front = false) => {
                 const [p, q, r] = points;
                 if ((q[0] - p[0]) * (r[1] - p[1]) <= (q[1] - p[1]) * (r[0] - p[0])) {
@@ -512,7 +512,7 @@ window.bootLogo = (() => {
                 const diffuse = Math.max(0, outward ? -0.62 * nx - 0.48 * ny + 0.62 * nz : -0.46 * nx - 0.77 * ny + 0.44 * nz);
                 const rim = Math.max(0, 0.78 * nx - 0.58 * ny - 0.16 * nz);
                 const light = (0.77 + diffuse * 0.36 + rim * 0.17) * gain;
-                const ambient = (0.4 + 0.6 * diffuse) * (12 + 21 * (i % 2) * contrast) + sky;
+                const ambient = (0.4 + 0.6 * diffuse) * (12 + 21 * (i % 2)) + sky;
                 const shade = factor => "rgb(" + base.map(channel =>
                     Math.round(mix(channel, (channel * light + ambient) * factor, material))).join(",") + ")";
                 if (!front) {
@@ -524,7 +524,7 @@ window.bootLogo = (() => {
                 const gradient = ctx.createLinearGradient(...from, ...to);
                 const right = outward === (i % 2 === 0);
                 const valley = outward && (i === 1 || i === 2);
-                gradient.addColorStop(right ? 0 : 1, shade(valley ? 0.57 : 1 - 0.21 * contrast));
+                gradient.addColorStop(right ? 0 : 1, shade(valley ? 0.57 : 0.79));
                 if (valley) {
                     gradient.addColorStop(right ? 0.14 : 0.86, shade(0.78));
                 }
@@ -565,14 +565,14 @@ window.bootLogo = (() => {
         const cz = path[2][1] - profile[2][1] * move;
         const shape = path.map(([x, z]) => [x - cx, z - cz]);
         const progress = step(0.39, 1.58, t);
+        // 从首帧起保持标志原色，只用折叠、透视和投影表现立体感。
         drawPaper(shape, {
-            thickness: 28 * shade, opacity: start, shadow: shade * (0.55 + 0.3 * start),
+            thickness: 28 * shade, opacity: 1, shadow: shade * (0.55 + 0.3 * start),
             pitch: rest - 0.32 * (1 - turn) + 0.28 * sin(PI * turn),
             spin: -0.86 * (1 - turn),
             bank: -0.14 * (1 - turn),
             scale: 0.67 + 0.33 * progress - 0.06 * (1 - start),
-            focus: shade * 0.95, material: shade, lift: 86 * (1 - start),
-            contrast: step(0.38, 1.19, t),
+            focus: shade * 0.95, material: 0, lift: 86 * (1 - start),
         });
     }
 

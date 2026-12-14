@@ -1,3 +1,4 @@
+import {escapeAttr} from "../../../util/escape";
 import {Constants} from "../../../constants";
 import {setStorageVal} from "../../util/compatibility";
 import {isEncryptedBox} from "../../../util/pathName";
@@ -149,15 +150,41 @@ export const loadMoreSubItems = (blockElement: Element, protyle: IProtyle, group
     state.childPaging[groupID ? `${groupID}/${parentID}` : parentID] = {page: Math.max(1, page), pageSize};
 };
 
+// 按分组的完整渲染结果计算子树末尾，虚拟窗口裁剪时仍能找到屏幕外的父项。
+const subItemsFooters = new WeakMap<IAVTable, Map<string, IAVRow[]>>();
+
+const prepareSubItemsFooters = (table: IAVTable) => {
+    const footers = new Map<string, IAVRow[]>();
+    const parents: IAVRow[] = [];
+    const rows = table.rows || [];
+    rows.forEach((row, index) => {
+        const hierarchy = row.hierarchy;
+        if (!hierarchy) return;
+        if (hierarchy.expanded && hierarchy.childCount) {
+            parents.push(row);
+        }
+        const nextDepth = rows[index + 1]?.hierarchy?.depth || 0;
+        if (parents.length > nextDepth) {
+            // 同一行可能同时结束多层子树，先显示最近父项的入口。
+            footers.set(row.id, parents.splice(nextDepth).reverse());
+        }
+    });
+    subItemsFooters.set(table, footers);
+};
+
 export const reconcileSubItems = (blockElement: HTMLElement, protyle: IProtyle, data: IAV, query: string) => {
     blockElement.toggleAttribute("data-sub-items", Boolean(data.subItems?.enabled));
     blockElement.toggleAttribute("data-sub-items-nested", Boolean(data.view.nested));
-    if (query || !data.view.nested) {
-        return;
-    }
-    const state = getSubItemsRequest(blockElement, protyle, data.viewID);
+    if (!data.view.nested) return;
     const groups = data.view.groups?.length ? data.view.groups : [data.view];
+    const state = query ? undefined : getSubItemsRequest(blockElement, protyle, data.viewID);
     groups.forEach(view => {
+        if (window.siyuan.isPublish || window.siyuan.config?.readonly || protyle.options.history || blockElement.hasAttribute("data-av-host")) {
+            subItemsFooters.delete(view as IAVTable);
+        } else {
+            prepareSubItemsFooters(view as IAVTable);
+        }
+        if (!state) return;
         const groupID = data.view.groups?.length ? view.id : "";
         const ids = new Set(state.groupExpandedIDs[groupID] || []);
         (view as IAVTable).rows?.forEach(row => {
@@ -191,8 +218,19 @@ export const getSubItemsControlHTML = (row: IAVRow, data: IAVTable) => {
         return "";
     }
     const {paging, previous, next} = getSubItemsPaging(row, data);
-    return `<span class="av__sub-items" style="padding-left:${hierarchy.depth * 20}px">${hierarchy.childCount ?
-        `<button class="block__icon block__icon--show" data-type="av-sub-items-toggle" aria-expanded="${hierarchy.expanded}" aria-label="${window.siyuan.languages[hierarchy.expanded ? "collapse" : "expand"]}"><svg${hierarchy.expanded ? ' style="transform:rotate(90deg)"' : ""}><use xlink:href="#iconRight"></use></svg></button>` :
-        '<span class="av__sub-items-space" aria-hidden="true"><svg><use xlink:href="#iconDot"></use></svg></span>'}${hierarchy.expanded && paging ?
+    if (!hierarchy.childCount) {
+        if (!subItemsFooters.has(data)) return "";
+        return `<span class="av__sub-items av__sub-items--leaf" style="padding-left:${hierarchy.depth * 20}px"><button type="button" class="block__icon block__icon--show ariaLabel" data-type="av-sub-items-add" data-position="4north" aria-label="${escapeAttr(window.siyuan.languages.avAddSubItem)}"><svg><use xlink:href="#iconAdd"></use></svg></button></span>`;
+    }
+    return `<span class="av__sub-items" style="padding-left:${hierarchy.depth * 20}px">
+<button class="block__icon block__icon--show" data-type="av-sub-items-toggle" aria-expanded="${hierarchy.expanded}" aria-label="${window.siyuan.languages[hierarchy.expanded ? "collapse" : "expand"]}"><svg${hierarchy.expanded ? ' style="transform:rotate(90deg)"' : ""}><use xlink:href="#iconRight"></use></svg></button>${hierarchy.expanded && paging ?
         `${previous ? `<button class="block__icon block__icon--show" data-type="av-sub-items-more" data-page="${paging.page - 1}" data-page-size="${paging.pageSize}" aria-label="${window.siyuan.languages.previous}"><svg><use xlink:href="#iconLeft"></use></svg></button>` : ""}${next ? `<button class="block__icon block__icon--show" data-type="av-sub-items-more" data-page="${paging.page + 1}" data-page-size="${paging.pageSize}" aria-label="${window.siyuan.languages.next}"><svg><use xlink:href="#iconRight"></use></svg></button>` : ""}` : ""}</span>`;
+};
+
+export const getSubItemsFooterHTML = (row: IAVRow, data: IAVTable) => {
+    const parents = subItemsFooters.get(data)?.get(row.id);
+    if (!parents) return "";
+    return `<div class="av__sub-items-end">${parents.map(parent =>
+        `<div style="padding-left:${(parent.hierarchy.depth + 1) * 20}px"><button type="button" class="b3-button av__button" data-type="av-sub-items-add" data-parent-id="${escapeAttr(parent.id)}"><svg><use xlink:href="#iconAdd"></use></svg><span>${window.siyuan.languages.avAddSubItem}</span></button></div>`
+    ).join("")}</div>`;
 };

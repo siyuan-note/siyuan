@@ -790,8 +790,9 @@ export const captureAVAssetUploadHandler = (protyle: IProtyle, blockElement: HTM
     if (!usePanelTarget && stableCells.length === 0 && cellElements.length > 1) {
         const colId = cellElements[0].dataset.colId;
         let currentRowElement = hasClosestByClassName(cellElements[cellElements.length - 1], "av__row") as HTMLElement;
-        while (currentRowElement?.nextElementSibling?.classList.contains("av__row")) {
+        while (currentRowElement?.nextElementSibling?.matches(".av__row, .av__sub-items-end")) {
             currentRowElement = currentRowElement.nextElementSibling as HTMLElement;
+            if (currentRowElement.classList.contains("av__sub-items-end")) continue;
             const cellElement = currentRowElement.querySelector<HTMLElement>(`.av__cell[data-col-id="${colId}"]`);
             if (cellElement) {
                 targetCellElements.push(cellElement);

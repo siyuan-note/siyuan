@@ -3738,6 +3738,7 @@ img.av__cellassetimg {
 .av__sub-items {
   display: inline-flex;
   align-items: center;
+  height: 1.625em;
   position: absolute;
   left: 8px;
   top: 5px;
@@ -3750,17 +3751,48 @@ img.av__cellassetimg {
     box-sizing: border-box;
   }
 
-  .av__sub-items-space {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    color: var(--b3-theme-on-surface);
+  &--leaf {
+    opacity: 0;
     pointer-events: none;
 
+    &:focus-within {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+}
+
+@media (any-hover: hover) {
+  .av__row:hover .av__sub-items--leaf {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.av__sub-items-end {
+  > div {
+    position: sticky;
+    left: 0;
+    width: fit-content;
+    display: flex;
+  }
+
+  .av[data-av-type="table"] & {
+    border-bottom: 1px solid var(--b3-av-grid-line, var(--b3-theme-surface-lighter));
+
+    > div {
+      // 为行首复选框及两侧外边距预留空间。
+      margin-left: calc(1.25em * .875 + 10px);
+      left: calc(1.25em * .875 + 10px);
+    }
+  }
+
+  .av__button {
+    margin: 0;
+    min-height: 36px;
+
     svg {
-      width: 14px;
+      width: 24px;
       height: 14px;
     }
   }

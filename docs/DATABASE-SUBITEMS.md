@@ -38,7 +38,7 @@ Disabling sub-items for the database restores flat display in all views and pres
 
 ### Creating and moving items
 
-Table views show indentation and expansion controls before the first visible field, following field order and visibility; list views show these controls before the primary field. Items without children show a non-interactive gray dot in place of the expansion button, keeping items at the same level aligned. Item icons stay in the primary field. The item menu provides `Add sub-item`, `Change parent`, and `Promote one level`. The parent selector excludes the current item and its descendants, and supports clearing the parent to move the item to the root level.
+Table views show indentation and expansion controls before the first visible field, following field order and visibility. List views show these controls before the primary field. Items without visible children reserve the same space for alignment. Hover over the row or focus the button with the keyboard to reveal a plus sign for adding a sub-item. Each expanded subtree ends with an `Add sub-item` button. With manual ordering, new items go after all direct children, including those on later pages. Automatic sorting follows the view’s sort rules. On touchscreens, use the item menu or the button at the end of the subtree. Item icons stay in the primary field. The item menu provides `Add sub-item`, `Change parent`, and `Promote one level`. The parent selector excludes the current item and its descendants, and supports clearing the parent to move the item to the root level.
 
 | Operation | Result |
 |---|---|

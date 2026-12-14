@@ -970,7 +970,7 @@ export const onTransaction = (protyle: IProtyle, operations: IOperation[], isUnd
     const undoFocusContext = isUndo ? operations.find(item => item.context?.undoFocusId)?.context : undefined;
     const deferUndoFocus = !!undoFocusContext?.undoFocusEmbedId;
     const pendingUndoEmbedElements = new Set<Element>();
-    operations.forEach(operation => {
+    operations.forEach((operation, index) => {
         if (operation.action === "setDocTitle") {
             if (operation.id === protyle.block.rootID) {
                 void protyle.title?.refresh().catch(error => console.error(error));
@@ -1621,6 +1621,15 @@ export const onTransaction = (protyle: IProtyle, operations: IOperation[], isUnd
             protyle.databaseAttributePanel?.refreshForOperation(operation);
             // 撤销 transaction 会进行推送，需使用推送来进行刷新最新数据 https://github.com/siyuan-note/siyuan/issues/13607
             if (!isUndo) {
+                // 新建条目与同级排序在同一事务完成，保留插入操作的定位和输入焦点。
+                const previous = operations[index - 1];
+                if (operation.action === "reparentAttrViewItems" && previous?.action === "insertAttrViewBlock" &&
+                    previous.avID === operation.avID && previous.blockID === operation.blockID && previous.viewID === operation.viewID &&
+                    previous.groupID === operation.groupID && previous.retData?.insertedItemIDs?.length === 1 &&
+                    previous.parentID === operation.parentID && operation.srcIDs?.length === 1 &&
+                    previous.retData.insertedItemIDs[0] === operation.srcIDs[0]) {
+                    return;
+                }
                 refreshAV(protyle, operation);
             } else if (operation.action === "setAttrViewName") {
                 // setAttrViewName 同文档不会推送，需手动刷新

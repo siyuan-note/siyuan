@@ -6013,7 +6013,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The item menu provides "
+					"Data": "In the nested view, hover over an item with no visible children and click the plus sign on the left to add a sub-item. Expand a parent to add more sub-items at the end of its list. The item menu provides "
 				},
 				{
 					"Type": "NodeTextMark",

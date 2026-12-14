@@ -1,12 +1,13 @@
 import {Constants} from "../../../constants";
 import {avRender} from "./render";
+import {addSubItem} from "./subItems";
 import {loadMoreSubItems, setSubItemsViewportAnchor, toggleSubItems} from "./subItemsState";
 import {getBacklinkScrollElement} from "./backlinkScroll";
 import {locateRequests} from "./locateState";
 
 export const navigateSubItems = (target: Element, blockElement: HTMLElement, protyle: IProtyle) => {
     const type = target.getAttribute("data-type");
-    if (!["av-sub-items-root-page", "av-sub-items-toggle", "av-sub-items-more"].includes(type)) {
+    if (!["av-sub-items-root-page", "av-sub-items-toggle", "av-sub-items-more", "av-sub-items-add"].includes(type)) {
         return false;
     }
     const body = target.closest<HTMLElement>(".av__body");
@@ -14,6 +15,13 @@ export const navigateSubItems = (target: Element, blockElement: HTMLElement, pro
     const groupID = body.dataset.groupId || "";
     const row = target.closest<HTMLElement>(".av__row[data-id]");
     const rowID = row?.dataset.id;
+    if (type === "av-sub-items-add") {
+        if (blockElement.hasAttribute("data-sub-items-nested") && !blockElement.hasAttribute("data-av-host") &&
+            blockElement.contains(target)) {
+            addSubItem(protyle, blockElement, rowID || target.getAttribute("data-parent-id"), groupID);
+        }
+        return true;
+    }
     const top = row?.getBoundingClientRect().top;
     locateRequests.delete(blockElement);
     const scroller = getBacklinkScrollElement(blockElement) || protyle.contentElement;

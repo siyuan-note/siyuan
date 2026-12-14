@@ -65,6 +65,18 @@ const browserCases = async (source: string) => {
         }
         return event;
     };
+    root.innerHTML = '<div data-type="NodeParagraph" data-node-id="paragraph">Text</div>' +
+        '<div class="av" contenteditable="false"><button data-type="av-sub-items-add"></button></div>';
+    root.focus();
+    getSelection().collapse(root.firstElementChild.firstChild, 0);
+    const add = root.querySelector("button");
+    let clicks = 0;
+    add.addEventListener("click", () => clicks++);
+    add.focus();
+    check.ok((await press("Enter", 13)).defaultPrevented);
+    check.ok((await press(" ", 32)).defaultPrevented);
+    add.dispatchEvent(new KeyboardEvent("keydown", {key: "Enter", repeat: true, bubbles: true, cancelable: true}));
+    check.equal(clicks, 2);
     for (const conversion of ["OL2UL", "UL2OL", "UL2TL"]) {
         root.innerHTML = '<div data-type="NodeMindmap" data-node-id="map" class="mindmap" data-subtype="u">' +
             '<div class="mindmap-view" contenteditable="false">Map</div></div>' +

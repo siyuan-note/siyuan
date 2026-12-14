@@ -22,7 +22,7 @@ const operationContext = (blockElement: HTMLElement) => ({
 });
 
 const editable = (protyle: IProtyle, blockElement: HTMLElement) => !protyle.disabled &&
-    !window.siyuan.isPublish && !protyle.options.history && blockElement.isConnected;
+    !window.siyuan.isPublish && !window.siyuan.config?.readonly && !protyle.options.history && blockElement.isConnected;
 
 export const reparentSubItems = (protyle: IProtyle, blockElement: HTMLElement, srcIDs: string[], parentID: string,
                                previousID?: string, nextID?: string, groupID?: string, awaitSave = false) => {
@@ -114,6 +114,16 @@ const openParentPicker = (protyle: IProtyle, blockElement: HTMLElement, srcIDs: 
     if (!isMobile()) input.focus();
 };
 
+export const addSubItem = (protyle: IProtyle, blockElement: HTMLElement, parentID: string, groupID: string) => {
+    if (!parentID || !editable(protyle, blockElement) || !blockElement.hasAttribute("data-sub-items")) {
+        return;
+    }
+    const nested = blockElement.hasAttribute("data-sub-items-nested");
+    toggleSubItems(blockElement, protyle, groupID, parentID, true);
+    insertRows({protyle, blockElement, count: 1, previousID: "", parentID, groupID, animate: !nested,
+        sibling: nested && !getAVData(blockElement)?.view.sorts?.length ? "append" : undefined});
+};
+
 export const addSubItemsMenu = (menu: Menu, protyle: IProtyle, blockElement: HTMLElement,
                               itemIDs: string[], groupID = "") => {
     if (!blockElement.hasAttribute("data-sub-items") || !itemIDs.length) {
@@ -121,9 +131,7 @@ export const addSubItemsMenu = (menu: Menu, protyle: IProtyle, blockElement: HTM
     }
     if (itemIDs.length === 1) {
         menu.addItem({id: "avAddSubItem", icon: "iconAdd", label: window.siyuan.languages.avAddSubItem, click: () => {
-            if (!editable(protyle, blockElement)) return;
-            toggleSubItems(blockElement, protyle, groupID, itemIDs[0], true);
-            insertRows({protyle, blockElement, count: 1, previousID: "", parentID: itemIDs[0], groupID});
+            addSubItem(protyle, blockElement, itemIDs[0], groupID);
         }});
     }
     menu.addItem({id: "avChangeParent", icon: "iconMove", label: window.siyuan.languages.avChangeParent,

@@ -6,7 +6,7 @@ import {runInNewContext} from "node:vm";
 import * as ts from "typescript";
 import * as relationPreview from "./subItemsRelationPreview";
 
-const setup = () => {
+const setup = (sorted = false) => {
     const operations: IOperation[] = [];
     const inserted: unknown[] = [];
     const callbacks: Array<() => void> = [];
@@ -29,7 +29,7 @@ const setup = () => {
                 return fetchResponse();
             }},
             "./view": {getFieldsByData: (data: IAV) => (data.view as IAVTable).columns},
-            "./virtualScroll": {getAVData: (): IAV | undefined => undefined},
+            "./virtualScroll": {getAVData: () => sorted ? {view: {sorts: [{}]}} : undefined},
             "./subItemsRelationPreview": relationPreview,
             "./row": {insertRows: (value: unknown) => inserted.push(value)},
             "./subItemsState": {toggleSubItems: () => {}},
@@ -68,11 +68,26 @@ it("offers shared row actions and creates a sub-item under its parent in one ins
     const add = items.find(item => item.id === "avAddSubItem");
     add.click(undefined, undefined);
     assert.equal(h.inserted.length, 1);
-    assert.equal((h.inserted[0] as {parentID: string}).parentID, "parent");
+    const insertion = h.inserted[0] as Parameters<typeof import("./row").insertRows>[0];
+    assert.equal(insertion.parentID, "parent");
+    assert.equal(insertion.groupID, "group");
+    assert.equal(insertion.sibling, "append");
+    assert.equal(insertion.animate, false);
     items.find(item => item.id === "avPromoteSubItem").click(undefined, undefined);
     assert.equal(h.operations[0].action, "promoteAttrViewItems");
     h.siyuan.isPublish = true;
     add.click(undefined, undefined);
+    assert.equal(h.inserted.length, 1);
+});
+
+it("respects automatic sorting when adding children and rejects stale read-only actions", () => {
+    const h = setup(true);
+    h.api.addSubItem(h.protyle, h.block, "parent", "group");
+    const insertion = h.inserted[0] as Parameters<typeof import("./row").insertRows>[0];
+    assert.equal(insertion.parentID, "parent");
+    assert.equal(insertion.sibling, undefined);
+    h.protyle.disabled = true;
+    h.api.addSubItem(h.protyle, h.block, "parent", "group");
     assert.equal(h.inserted.length, 1);
 });
 

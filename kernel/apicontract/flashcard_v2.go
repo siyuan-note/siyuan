@@ -995,6 +995,8 @@ type FlashcardV2StudyQueueRequest struct {
 	IncludeSuspended bool                 `json:"includeSuspended" api:"optional,nullable"`
 	IncludeBuried    bool                 `json:"includeBuried" api:"optional,nullable"`
 	IncludePaused    bool                 `json:"includePaused" api:"optional,nullable"`
+	// NormalOrder 仅用于间隔复习，省略或为 null 时保留原排序。
+	NormalOrder string `json:"normalOrder,omitempty" api:"optional,nullable,enum=due|difficulty|lapses|random"`
 	// ReinforcementLimit 是强化会话所有卡片的独立总上限，范围为 1 到 500，省略或为 0 时沿用新旧卡上限。
 	ReinforcementLimit int `json:"reinforcementLimit,omitempty" api:"optional,nullable"`
 	// ReinforcementOrder 在截断前排序，仅在强化模式有效；省略时保留会话的默认顺序。

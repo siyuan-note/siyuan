@@ -282,6 +282,7 @@ export interface IFlashcardV2ReviewSessionOptions {
     includeSuspended?: boolean;
     includeBuried?: boolean;
     includePaused?: boolean;
+    normalOrder?: Exclude<TFlashcardV2StudyOrder, "selected">;
     reinforcementOrder?: Exclude<TFlashcardV2StudyOrder, "selected">;
     resumeSessionID?: string;
 }
@@ -1635,7 +1636,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                                         openFlashcardV2ReviewSession(app, reviewSetID, name, {
                                             ...options, ...settings, resumeSessionID: undefined,
                                         }, currentMount, undefined, undefined, () => { button.disabled = false; });
-                                    }, undefined, true);
+                                    }, undefined, "reinforcementOnly");
                             });
                         }).catch(error => {
                             if (!completionProbe.signal.aborted) { console.error("Checking flashcard scope failed", error); }
@@ -3433,7 +3434,7 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
         ...flashcardV2ReviewDay(now),
         newLimit: window.siyuan.config.flashcard.newCardLimit,
         reviewLimit: window.siyuan.config.flashcard.reviewCardLimit,
-        ...(reinforcement ? {reinforcementLimit: 500, reinforcementOrder: options.reinforcementOrder} : {}),
+        ...(reinforcement ? {reinforcementLimit: 500, reinforcementOrder: options.reinforcementOrder} : {normalOrder: options.normalOrder}),
         includeSuspended: options.reviewMode === "reinforcement" && Boolean(options.includeSuspended),
         includeBuried: options.reviewMode === "reinforcement" && Boolean(options.includeBuried),
         includePaused: options.reviewMode === "reinforcement" && Boolean(options.includePaused),

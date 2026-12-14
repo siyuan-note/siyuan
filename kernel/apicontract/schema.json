@@ -38491,6 +38491,22 @@
             }
           ]
         },
+        "normalOrder": {
+          "enum": [
+            "due",
+            "difficulty",
+            "lapses",
+            "random"
+          ],
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "now": {
           "anyOf": [
             {
@@ -55495,6 +55511,26 @@
             }
           ]
         },
+        "documentNormalOrder": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "documentReinforcementOrder": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "heading": {
           "anyOf": [
             {
@@ -61600,6 +61636,12 @@
         "deck": {
           "type": "boolean"
         },
+        "documentNormalOrder": {
+          "type": "string"
+        },
+        "documentReinforcementOrder": {
+          "type": "string"
+        },
         "heading": {
           "type": "boolean"
         },
@@ -61647,6 +61689,8 @@
         "blockquote",
         "callout",
         "deck",
+        "documentNormalOrder",
+        "documentReinforcementOrder",
         "heading",
         "list",
         "mark",
@@ -61720,6 +61764,26 @@
           "anyOf": [
             {
               "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "documentNormalOrder": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "documentReinforcementOrder": {
+          "anyOf": [
+            {
+              "type": "string"
             },
             {
               "type": "null"

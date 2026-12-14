@@ -1162,6 +1162,10 @@ declare namespace Config {
         showOtherImageMasks: boolean;
         /** 顶栏左键直接复习的卡包 ID，空值时打开卡包选择器。 */
         preferredReviewSetID?: string;
+        /** 文档树间隔复习排序，支持 default（默认）、due、difficulty、lapses 和 random。 */
+        documentNormalOrder?: string;
+        /** 文档树强化练习排序，可选值同 documentNormalOrder，分别记忆上次确认的选择。 */
+        documentReinforcementOrder?: string;
         /** 默认打开方式，0：弹窗，1：页签，2：右侧分屏，3：新窗口 */
         openMode: number;
         /**

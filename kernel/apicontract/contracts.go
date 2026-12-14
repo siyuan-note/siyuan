@@ -1644,6 +1644,8 @@ var SetVariables = define[SetVariablesRequest, *SettingVariables]("setVariables"
 // showOtherImageMasks 仅为新建图片遮挡卡提供默认值，省略时保留当前偏好，null 恢复为 false。
 // reviewMode 仅接受 0、1、2，越界值回退 0。
 // SetFlashcard 更新闪卡设置，preferredReviewSetID 为顶栏左键复习的卡包 ID，空字符串或 null 清除该设置。
+// 文档树自定义复习分别使用 documentNormalOrder 和 documentReinforcementOrder 记忆间隔复习和强化练习的排序。
+// 可选 default、due、difficulty、lapses 或 random，省略保留原值，null 或未知值恢复 default。
 var SetFlashcard = define[SetFlashcardRequest, *SettingFlashcard]("setFlashcard", "/api/setting/setFlashcard", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "flashcard", Merge: true}}, "POST")
 
 // SetEditor 使用与启动、导入相同的规范化规则并同步保存。
@@ -2334,6 +2336,9 @@ var SetFlashcardTagAssignments = define[FlashcardV2SetTagAssignmentsRequest, Fla
 
 // StartFlashcardSession 创建闪卡会话；失败返回 code=-1 和空 data。
 // 新建间隔复习使用默认排序且未提供 cardIDs 时，同优先级先选学习中和重学中卡片，再选到期旧卡和新卡。
+// 间隔复习可传 normalOrder，在筛选到期卡后、应用每日和单轮限额前排序。省略或 null 保留原顺序。
+// 两种模式的排序参数仅适用于各自模式，支持 due（最早到期）、difficulty（最难）、lapses（遗忘最多）优先
+// 和 random（按会话种子打乱）。并列时保留原顺序，重试须使用相同排序，已有会话保持原队列。
 // 强化模式可用 reinforcementOrder 临时排序，并用 reinforcementLimit 设置独立总上限（1 到 500）。
 // 省略独立总上限时沿用新旧卡限额。使用独立总上限时，session.reinforcementTotal 报告截断前卡片数。
 var StartFlashcardSession = define[FlashcardV2StudyQueueRequest, FlashcardV2StudyQueueResult]("startFlashcardSession", "/api/flashcard/startSession", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")

@@ -782,7 +782,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " in a document menu to configure normal or reinforcement practice. Clear "
+									"Data": " in the document menu to choose the initial card order. SiYuan remembers the last order you confirmed for spaced review and reinforcement practice separately. In spaced review, cards you studied earlier in the session still take priority when they become due again. Clear "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1389,7 +1389,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose a temporary order when starting reinforcement practice. A session loads up to 500 matching cards and shows the number loaded and the total when the limit is reached."
+					"Data": "A reinforcement practice session loads up to 500 matching cards and shows the number loaded and the total when the limit is reached."
 				}
 			]
 		},

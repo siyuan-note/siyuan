@@ -1730,7 +1730,7 @@ export type FlashcardV2StatisticsStudyDay = { "correct": number; "durationKnown"
 
 export type FlashcardV2StatisticsTimePoint = { "correct": number; "durationKnown": number; "durationTotalMS": number; "reviews": number; "start": number; "uniqueCards": number; };
 
-export type FlashcardV2StudyQueueRequestInput = { "cardIDs"?: Array<string> | null; "includeBuried"?: boolean | null; "includePaused"?: boolean | null; "includeSuspended"?: boolean | null; "newLimit"?: number | null; "now"?: number | null; "operationID"?: string | null; "query"?: FlashcardV2QueryASTInput | null; "reinforcementLimit"?: number | null; "reinforcementOrder"?: "due" | "difficulty" | "lapses" | "random"; "reviewDayEnd"?: number | null; "reviewDayStart"?: number | null; "reviewLimit"?: number | null; "reviewMode"?: string | null; "reviewSetID"?: string | null; "reviewSetIDs"?: Array<string> | null; "seed"?: string | null; "sessionID"?: string | null; };
+export type FlashcardV2StudyQueueRequestInput = { "cardIDs"?: Array<string> | null; "includeBuried"?: boolean | null; "includePaused"?: boolean | null; "includeSuspended"?: boolean | null; "newLimit"?: number | null; "normalOrder"?: "due" | "difficulty" | "lapses" | "random"; "now"?: number | null; "operationID"?: string | null; "query"?: FlashcardV2QueryASTInput | null; "reinforcementLimit"?: number | null; "reinforcementOrder"?: "due" | "difficulty" | "lapses" | "random"; "reviewDayEnd"?: number | null; "reviewDayStart"?: number | null; "reviewLimit"?: number | null; "reviewMode"?: string | null; "reviewSetID"?: string | null; "reviewSetIDs"?: Array<string> | null; "seed"?: string | null; "sessionID"?: string | null; };
 
 export type FlashcardV2StudyQueueResult = { "batch": FlashcardV2OperationBatch; "presetDailyLimited"?: boolean; "session": FlashcardV2StudySession; "sessionCards": Array<FlashcardV2SessionCard> | null; };
 
@@ -2552,7 +2552,7 @@ export type SetFiletreeRequestInput = { "allowCreateDeeper"?: boolean | null; "a
 
 export type SetFlashcardEditLaterRequestInput = { "cardID": string; "changedAt": number; "enabled": boolean; "expectedRevisionID"?: string; "note"?: string; "operationID": string; };
 
-export type SetFlashcardRequestInput = { "ankiConnectEnabled"?: boolean | null; "ankiConnectLocalWithoutKey"?: boolean | null; "ankiConnectNotebook"?: string | null; "blockquote"?: boolean | null; "callout"?: boolean | null; "deck"?: boolean | null; "heading"?: boolean | null; "list"?: boolean | null; "mark"?: boolean | null; "maximumInterval"?: number | null; "newCardLimit"?: number | null; "openMode"?: number | null; "preferredReviewSetID"?: string | null; "requestRetention"?: number | null; "reviewCardLimit"?: number | null; "reviewMode"?: number | null; "showOtherImageMasks"?: boolean | null; "superBlock"?: boolean | null; "weights"?: string | null; };
+export type SetFlashcardRequestInput = { "ankiConnectEnabled"?: boolean | null; "ankiConnectLocalWithoutKey"?: boolean | null; "ankiConnectNotebook"?: string | null; "blockquote"?: boolean | null; "callout"?: boolean | null; "deck"?: boolean | null; "documentNormalOrder"?: string | null; "documentReinforcementOrder"?: string | null; "heading"?: boolean | null; "list"?: boolean | null; "mark"?: boolean | null; "maximumInterval"?: number | null; "newCardLimit"?: number | null; "openMode"?: number | null; "preferredReviewSetID"?: string | null; "requestRetention"?: number | null; "reviewCardLimit"?: number | null; "reviewMode"?: number | null; "showOtherImageMasks"?: boolean | null; "superBlock"?: boolean | null; "weights"?: string | null; };
 
 export type SetGraphConfRequestInput = { "conf": GraphConfigurationFieldsInput; "type": string; };
 
@@ -2722,9 +2722,9 @@ export type SettingFileTree = { "allowCreateDeeper": boolean; "alwaysSelectOpene
 
 export type SettingFileTreeInput = { "allowCreateDeeper"?: boolean | null; "alwaysSelectOpenedFile"?: boolean | null; "boxDocEnabled"?: boolean | null; "closeTabOnDoubleClick"?: boolean | null; "closeTabsOnStart"?: boolean | null; "closeWindowOnLastTabClosed"?: boolean | null; "createDocAtTop"?: boolean | null; "docCreateSaveBox"?: string | null; "docCreateSavePath"?: string | null; "docCreateTemplatePath"?: string | null; "docIconClickMode"?: number | null; "docTreeBatchSize"?: number | null; "largeFileWarningSize"?: number | null; "maxListCount"?: number | null; "maxOpenTabCount"?: number | null; "noSplitScreenWhenOpenTab"?: boolean | null; "openFilesUseCurrentTab"?: boolean | null; "parentDocTitleClickMode"?: number | null; "recentDocsMaxListCount"?: number | null; "recentDocsSort"?: string | null; "refCreateSaveBox"?: string | null; "refCreateSavePath"?: string | null; "removeDocWithoutConfirm"?: boolean | null; "restoreDocPosition"?: boolean | null; "shorthandSaveBox"?: string | null; "shorthandSavePath"?: string | null; "showLockedNotebooks"?: boolean | null; "sort"?: number | null; "tabStartupMode"?: number | null; "useSVGDefaultIcon"?: boolean | null; "useSingleLineSave"?: boolean | null; };
 
-export type SettingFlashcard = { "ankiConnectEnabled": boolean; "ankiConnectLocalWithoutKey": boolean; "ankiConnectNotebook": string; "blockquote": boolean; "callout": boolean; "deck": boolean; "heading": boolean; "list": boolean; "mark": boolean; "maximumInterval": number; "newCardLimit": number; "openMode": number; "preferredReviewSetID": string; "requestRetention": number; "reviewCardLimit": number; "reviewMode": number; "showOtherImageMasks": boolean; "superBlock": boolean; "weights": string; };
+export type SettingFlashcard = { "ankiConnectEnabled": boolean; "ankiConnectLocalWithoutKey": boolean; "ankiConnectNotebook": string; "blockquote": boolean; "callout": boolean; "deck": boolean; "documentNormalOrder": string; "documentReinforcementOrder": string; "heading": boolean; "list": boolean; "mark": boolean; "maximumInterval": number; "newCardLimit": number; "openMode": number; "preferredReviewSetID": string; "requestRetention": number; "reviewCardLimit": number; "reviewMode": number; "showOtherImageMasks": boolean; "superBlock": boolean; "weights": string; };
 
-export type SettingFlashcardInput = { "ankiConnectEnabled"?: boolean | null; "ankiConnectLocalWithoutKey"?: boolean | null; "ankiConnectNotebook"?: string | null; "blockquote"?: boolean | null; "callout"?: boolean | null; "deck"?: boolean | null; "heading"?: boolean | null; "list"?: boolean | null; "mark"?: boolean | null; "maximumInterval"?: number | null; "newCardLimit"?: number | null; "openMode"?: number | null; "preferredReviewSetID"?: string | null; "requestRetention"?: number | null; "reviewCardLimit"?: number | null; "reviewMode"?: number | null; "showOtherImageMasks"?: boolean | null; "superBlock"?: boolean | null; "weights"?: string | null; };
+export type SettingFlashcardInput = { "ankiConnectEnabled"?: boolean | null; "ankiConnectLocalWithoutKey"?: boolean | null; "ankiConnectNotebook"?: string | null; "blockquote"?: boolean | null; "callout"?: boolean | null; "deck"?: boolean | null; "documentNormalOrder"?: string | null; "documentReinforcementOrder"?: string | null; "heading"?: boolean | null; "list"?: boolean | null; "mark"?: boolean | null; "maximumInterval"?: number | null; "newCardLimit"?: number | null; "openMode"?: number | null; "preferredReviewSetID"?: string | null; "requestRetention"?: number | null; "reviewCardLimit"?: number | null; "reviewMode"?: number | null; "showOtherImageMasks"?: boolean | null; "superBlock"?: boolean | null; "weights"?: string | null; };
 
 export type SettingGetSectionRequestInput = { "namespace": string; };
 
@@ -7365,6 +7365,9 @@ export interface APIPOSTRoutes {
     /**
      * 创建闪卡会话；失败返回 code=-1 和空 data。
      * 新建间隔复习使用默认排序且未提供 cardIDs 时，同优先级先选学习中和重学中卡片，再选到期旧卡和新卡。
+     * 间隔复习可传 normalOrder，在筛选到期卡后、应用每日和单轮限额前排序。省略或 null 保留原顺序。
+     * 两种模式的排序参数仅适用于各自模式，支持 due（最早到期）、difficulty（最难）、lapses（遗忘最多）优先
+     * 和 random（按会话种子打乱）。并列时保留原顺序，重试须使用相同排序，已有会话保持原队列。
      * 强化模式可用 reinforcementOrder 临时排序，并用 reinforcementLimit 设置独立总上限（1 到 500）。
      * 省略独立总上限时沿用新旧卡限额。使用独立总上限时，session.reinforcementTotal 报告截断前卡片数。
      */
@@ -9172,6 +9175,8 @@ export interface APIPOSTRoutes {
      * showOtherImageMasks 仅为新建图片遮挡卡提供默认值，省略时保留当前偏好，null 恢复为 false。
      * reviewMode 仅接受 0、1、2，越界值回退 0。
      * SetFlashcard 更新闪卡设置，preferredReviewSetID 为顶栏左键复习的卡包 ID，空字符串或 null 清除该设置。
+     * 文档树自定义复习分别使用 documentNormalOrder 和 documentReinforcementOrder 记忆间隔复习和强化练习的排序。
+     * 可选 default、due、difficulty、lapses 或 random，省略保留原值，null 或未知值恢复 default。
      */
     "/api/setting/setFlashcard": {
         request: SetFlashcardRequestInput;

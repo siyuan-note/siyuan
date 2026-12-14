@@ -244,21 +244,24 @@ type SettingFlashcard struct {
 	// 新建图片遮挡卡默认盖住其他区域，null 恢复默认值。已有卡源使用各自的复习设置。
 	ShowOtherImageMasks bool `json:"showOtherImageMasks" api:"optional,nullable"`
 	// 空字符串或 null 清除首选卡包，顶栏左键打开卡包选择器。
-	PreferredReviewSetID string  `json:"preferredReviewSetID" api:"optional,nullable"`
-	OpenMode             int     `json:"openMode" api:"optional,nullable"`
-	NewCardLimit         int     `json:"newCardLimit" api:"optional,nullable"`
-	ReviewCardLimit      int     `json:"reviewCardLimit" api:"optional,nullable"`
-	Mark                 bool    `json:"mark" api:"optional,nullable"`
-	List                 bool    `json:"list" api:"optional,nullable"`
-	Blockquote           bool    `json:"blockquote" api:"optional,nullable"`
-	Callout              bool    `json:"callout" api:"optional,nullable"`
-	SuperBlock           bool    `json:"superBlock" api:"optional,nullable"`
-	Heading              bool    `json:"heading" api:"optional,nullable"`
-	Deck                 bool    `json:"deck" api:"optional,nullable"`
-	ReviewMode           int     `json:"reviewMode" api:"optional,nullable"`
-	RequestRetention     float64 `json:"requestRetention" api:"optional,nullable"`
-	MaximumInterval      int     `json:"maximumInterval" api:"optional,nullable"`
-	Weights              string  `json:"weights" api:"optional,nullable"`
+	PreferredReviewSetID string `json:"preferredReviewSetID" api:"optional,nullable"`
+	// 文档树自定义复习的排序偏好。未知字符串和 null 恢复 default，省略时保留原值。
+	DocumentNormalOrder        string  `json:"documentNormalOrder" api:"optional,nullable"`
+	DocumentReinforcementOrder string  `json:"documentReinforcementOrder" api:"optional,nullable"`
+	OpenMode                   int     `json:"openMode" api:"optional,nullable"`
+	NewCardLimit               int     `json:"newCardLimit" api:"optional,nullable"`
+	ReviewCardLimit            int     `json:"reviewCardLimit" api:"optional,nullable"`
+	Mark                       bool    `json:"mark" api:"optional,nullable"`
+	List                       bool    `json:"list" api:"optional,nullable"`
+	Blockquote                 bool    `json:"blockquote" api:"optional,nullable"`
+	Callout                    bool    `json:"callout" api:"optional,nullable"`
+	SuperBlock                 bool    `json:"superBlock" api:"optional,nullable"`
+	Heading                    bool    `json:"heading" api:"optional,nullable"`
+	Deck                       bool    `json:"deck" api:"optional,nullable"`
+	ReviewMode                 int     `json:"reviewMode" api:"optional,nullable"`
+	RequestRetention           float64 `json:"requestRetention" api:"optional,nullable"`
+	MaximumInterval            int     `json:"maximumInterval" api:"optional,nullable"`
+	Weights                    string  `json:"weights" api:"optional,nullable"`
 }
 
 // SettingEditor 描述编辑器配置。displayImgName、displayImgTitleAbove、displayImgAlt、blockGutterMode 和 pageScrollButtons 默认关闭，

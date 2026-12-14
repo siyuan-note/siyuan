@@ -1104,10 +1104,10 @@ export const openFlashcardV2Presets = (source?: HTMLElement) => {
 const openFlashcardV2ReviewSetSession = (app: App, reviewSetID: string, name: string,
     defaultMode: "normal" | "reinforcement", query?: IFlashcardQueryAST,
     scope?: {name: string; label: string; query: IFlashcardQueryAST},
-    custom = Boolean(scope)) => {
-    openFlashcardV2ReviewConfig(custom ? window.siyuan.languages.flashcardCustomReview : name, defaultMode, options =>
+    documentTree = false) => {
+    openFlashcardV2ReviewConfig(documentTree || scope ? window.siyuan.languages.flashcardCustomReview : name, defaultMode, options =>
         openFlashcardV2ReviewSession(app, reviewSetID, (options.query && scope?.name) || name,
-            {...options, query: options.query ?? query}), scope);
+            {...options, query: options.query ?? query}), scope, documentTree ? "documentTree" : undefined);
 };
 
 const flashcardV2SourceTypeLabels = () => {
@@ -4614,7 +4614,7 @@ export const openFlashcardV2DocumentTree = (app: App, id: string, mode: "review"
                 openFlashcardV2ReviewSetSession(app, "", window.siyuan.languages.flashcardReviewDocumentTree, "normal", query, {
                     name: window.siyuan.languages.flashcardReviewDocument,
                     label: window.siyuan.languages.flashcardIncludeChildDocuments, query: flashcardV2LocationQuery("rootID", id),
-                });
+                }, true);
             } else {
                 openFlashcardV2Statistics("", query);
             }

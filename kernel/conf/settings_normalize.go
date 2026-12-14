@@ -253,6 +253,14 @@ func NormalizeSearch(search *Search) *Search {
 	return search
 }
 
+func normalizeFlashcardOrder(order, fallback string) string {
+	switch order {
+	case "default", "due", "difficulty", "lapses", "random":
+		return order
+	}
+	return fallback
+}
+
 // NormalizeFlashcard 返回权重修复原因，由调用入口决定是否通知用户。
 func NormalizeFlashcard(flashcard *Flashcard) (*Flashcard, string) {
 	defaults := NewFlashcard()
@@ -265,6 +273,8 @@ func NormalizeFlashcard(flashcard *Flashcard) (*Flashcard, string) {
 	if flashcard.ReviewMode < 0 || flashcard.ReviewMode > 2 {
 		flashcard.ReviewMode = defaults.ReviewMode
 	}
+	flashcard.DocumentNormalOrder = normalizeFlashcardOrder(flashcard.DocumentNormalOrder, defaults.DocumentNormalOrder)
+	flashcard.DocumentReinforcementOrder = normalizeFlashcardOrder(flashcard.DocumentReinforcementOrder, defaults.DocumentReinforcementOrder)
 	if flashcard.NewCardLimit < 0 {
 		flashcard.NewCardLimit = defaults.NewCardLimit
 	}

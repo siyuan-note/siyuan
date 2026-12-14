@@ -81,7 +81,9 @@ func TestAPIContractFlashcardMigratedRequestCompatibility(t *testing.T) {
 	compareFlashcardRequest[apicontract.FlashcardV2ReviewRequest, apicontract.FlashcardV2ReviewResult, flashcardv2.ReviewRequest](t,
 		apicontract.ReviewFlashcard, []string{`{"cardID":"card","answerResult":{"n":9007199254740993}}`, `{"answerResult":null}`, `{"rating":42}`})
 	compareFlashcardRequest[apicontract.FlashcardV2StudyQueueRequest, apicontract.FlashcardV2StudyQueueResult, flashcardv2.StudyQueueRequest](t,
-		apicontract.StartFlashcardSession, []string{`{"ReviewSetID":"set","newLimit":0,"query":null}`, `{"now":null,"includeSuspended":null}`})
+		apicontract.StartFlashcardSession, []string{`{"ReviewSetID":"set","newLimit":0,"query":null}`, `{"now":null,"includeSuspended":null}`,
+			`{"reviewMode":"normal","normalOrder":"difficulty"}`, `{"normalOrder":null}`, `{"normalOrder":false}`,
+			`{"reviewMode":"reinforcement","reinforcementOrder":"lapses"}`})
 	compareFlashcardRequest[apicontract.FlashcardV2GetFlashcardSessionQueueRequest, apicontract.FlashcardV2QueueData, getFlashcardSessionQueueRequest](t,
 		apicontract.GetFlashcardSessionQueue, []string{`{"sessionID":"session","now":123,"reviewDayStart":1,"reviewDayEnd":2}`})
 	compareFlashcardRequest[apicontract.FlashcardV2ListFlashcardConflictsRequest, []apicontract.FlashcardV2EntityConflictGroup, listFlashcardConflictsRequest](t,

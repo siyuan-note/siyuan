@@ -6012,7 +6012,7 @@ const bindFlashcardV2ImageEditor = (element: Element, assetID: string,
     };
     const updateGroups = () => {
         const selected = groupSelect.value;
-        groupSelect.innerHTML = `<option value="">+</option>${groupOrder.map((groupID, index) =>
+        groupSelect.innerHTML = `<option value="">${window.siyuan.languages.new}</option>${groupOrder.map((groupID, index) =>
             `<option value="${escapeAttr(groupID)}">${index + 1}</option>`).join("")}`;
         if (groupOrder.includes(selected)) {
             groupSelect.value = selected;
@@ -6810,10 +6810,12 @@ ${newInlineTargets.length > 0 ? `<div class="card__v2-advanced-section-action"><
         </div>
     </div>
 </div>
-<details class="card__v2-details card__v2-image-options"${window.innerWidth >= 840 ? " open" : ""}>
+<details class="card__v2-details card__v2-disclosure card__v2-image-options"${window.innerWidth >= 840 ? " open" : ""}>
 <summary>${flashcardV2DisclosureIcon}<span>${window.siyuan.languages.config}</span></summary>
-<div class="card__v2-image-options-body">
-<label class="fn__flex-center">${window.siyuan.languages.group}<span class="fn__space"></span><select data-type="imageGroup" class="b3-select"><option value="">+</option></select></label>
+<div class="card__v2-form-section card__v2-image-options-body">
+<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.group}</div>
+    <select data-type="imageGroup" class="b3-select fn__block"><option value="">${window.siyuan.languages.new}</option></select>
+</label>
 <div data-type="imageGroupLocations" class="card__v2-image-group-locations" role="group" aria-label="${escapeAttr(window.siyuan.languages.group)}"></div>
 <div class="card__v2-image-group-locations">
     <button type="button" data-type="pauseAllImageGroups" class="b3-button b3-button--outline" disabled>${window.siyuan.languages.flashcardSuspendAllImageGroups}</button>
@@ -6840,7 +6842,7 @@ ${newInlineTargets.length > 0 ? `<div class="card__v2-advanced-section-action"><
     </div>
 </div>
 <label class="b3-label">
-    <span class="fn__flex-center"><input data-type="imageFrontMode" class="b3-switch" type="checkbox"><span class="fn__space"></span><span>${window.siyuan.languages.flashcardImageHideOtherMasks}</span></span>
+    <span><input data-type="imageFrontMode" class="b3-switch" type="checkbox"><span class="fn__space"></span><span>${window.siyuan.languages.flashcardImageHideOtherMasks}</span></span>
     <span class="b3-label__text">${window.siyuan.languages.flashcardImageHideOtherMasksTip}</span>
 </label>
 </div>

@@ -101,7 +101,7 @@ const setup = (initialShapeType = "rectangle", origin = {x: .1, y: .2} as {x?: n
         querySelector: (selector: string) => orderControls.get(selector),
     }));
     const window = Object.assign(new Control(), {devicePixelRatio: 2, innerHeight: 900,
-        siyuan: {languages: {flashcardImageRegionMustContainMasks: "Include every mask", flashcardSelectImageMask: "Select mask ${index}"},
+        siyuan: {languages: {new: "New", flashcardImageRegionMustContainMasks: "Include every mask", flashcardSelectImageMask: "Select mask ${index}"},
             config: {flashcard: {showOtherImageMasks: front.showOther}}}});
     const document = Object.assign(new Control(), {createElement: () => {
         const node = Object.assign(new Control(), {style: {left: "", top: ""}, remove: () => { markers.delete(node); }});
@@ -392,6 +392,7 @@ test("canvas tools support immediate adjustment, marquee selection from a mask, 
     state.control("mergeImageShapes").emit("click");
     const [group] = state.editor.getConfig().groups;
     assert.equal(group.shapeIDs.length, 2);
+    assert.match(state.control("imageGroup").innerHTML, /^<option value="">New<\/option><option [^>]+>1<\/option>$/);
     state.groupLocations.emit("click", {target: {closest: () => ({dataset: {imageGroupLocation: group.id}})}});
     assert.equal(state.selectionTools.classList.contains("fn__none"), false);
     assert.notEqual(state.viewport.scrollLeft, 0);

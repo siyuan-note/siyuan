@@ -1571,6 +1571,12 @@ const imageEditorLayoutCase = async (css: string, dialogHTML: string) => {
         };
         const before = snapshot();
         options.open = true;
+        const summary = win.getComputedStyle(options.querySelector("summary"));
+        const singleArrow = summary.listStyleType === "none" && summary.display === "flex";
+        const group = options.querySelector<HTMLSelectElement>('[data-type="imageGroup"]');
+        const newGroup = group.value === "" && group.selectedOptions[0].textContent === "New";
+        const groupAligned = group.getBoundingClientRect().left ===
+            options.querySelector('[data-type="pauseAllImageGroups"]').getBoundingClientRect().left;
         doc.querySelector('[data-type="imageMaskLabelField"]').classList.remove("fn__none");
         doc.querySelector('[data-type="imageStepOrder"]').classList.remove("fn__none");
         const after = snapshot();
@@ -1621,7 +1627,7 @@ const imageEditorLayoutCase = async (css: string, dialogHTML: string) => {
         doc.body.style.setProperty("--b3-toolbar-left-mac", "72px");
         const macInset = parseFloat(win.getComputedStyle(header).paddingLeft);
         frame.remove();
-        return {imagePositionStable, docked, inAppFullWidth, rightAligned, windowsInset, detachedInset, macInset, drawingTools, toolsAligned,
+        return {singleArrow, newGroup, groupAligned, imagePositionStable, docked, inAppFullWidth, rightAligned, windowsInset, detachedInset, macInset, drawingTools, toolsAligned,
             backgroundInset, floatingFits, floatingWraps: floatingRows > 1, bareToolbar, opaqueButtons, pauseLabelAndTip,
             ...(!imagePositionStable ? {before, after, layout} : {})};
     };
@@ -1644,7 +1650,7 @@ test("image editor keeps the canvas stationary and fullscreen toolbars reserve w
         dialogHTML.replace("fn__none card__v2-advanced-section", "card__v2-advanced-section") + "</div></div></div></div>";
     const result = await runInAuthoringBrowser("(" + imageEditorLayoutCase.toString() + ")(" +
         JSON.stringify(css) + "," + JSON.stringify(fixture) + ");");
-    assert.deepEqual(result, [true, false].map(docked => ({imagePositionStable: true, docked, inAppFullWidth: true,
+    assert.deepEqual(result, [true, false].map(docked => ({singleArrow: true, newGroup: true, groupAligned: true, imagePositionStable: true, docked, inAppFullWidth: true,
         rightAligned: true, windowsInset: 136.5, detachedInset: 168, macInset: 72, toolsAligned: true, backgroundInset: true,
         floatingFits: true, floatingWraps: !docked, bareToolbar: true, opaqueButtons: true,
         pauseLabelAndTip: ["Suspend", "Suspend until manually resumed"],

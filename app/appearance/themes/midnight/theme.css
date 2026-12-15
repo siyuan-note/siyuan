@@ -183,7 +183,7 @@
     --b3-switch-checked-hover2: var(--b3-button-hover);
 
     /* 操作与浮层 */
-    --b3-button-background: var(--b3-theme-primary);
+    --b3-button-background: #4873cc;
     --b3-button-white-color: #355b9f;
     --b3-button-outline-color: #91b2eb;
     --b3-button-outline-shadow: inset 0 0 0 1px rgba(145, 178, 235, .36);

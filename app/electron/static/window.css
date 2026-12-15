@@ -244,7 +244,7 @@ kbd {
 
 @media (prefers-color-scheme: dark) {
     body {
-        --b3-theme-primary: #5074c0;
+        --b3-theme-primary: #4873cc;
         --b3-theme-primary-text: #a0bff2;
         --b3-focus-color: rgba(137, 174, 239, .8);
         --b3-focus-shadow-color: rgba(137, 174, 239, .3);

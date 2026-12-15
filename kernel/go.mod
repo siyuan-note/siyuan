@@ -79,7 +79,7 @@ require (
 	github.com/siyuan-note/eventbus v0.0.0-20260530125927-d77c74260dce
 	github.com/siyuan-note/filelock v0.0.0-20261117030440-cd4f949beba4
 	github.com/siyuan-note/httpclient v0.0.0-20261111062713-8b98d6bd0703
-	github.com/siyuan-note/logging v0.0.0-20260513050044-06b8e04d5490
+	github.com/siyuan-note/logging v0.0.0-20261215092155-1df9cf4c224c
 	github.com/siyuan-note/riff v0.0.0-20261027020519-fcf37f980d3f
 	github.com/smallnest/chanx v1.2.0
 	github.com/soheilhy/cmux v0.1.5

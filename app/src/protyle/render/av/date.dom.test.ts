@@ -152,6 +152,18 @@ test("date panels embed a shared calendar without changing range, batch, clear o
         close();
         equal(updates.at(-1).content, initial.content, "Ordinary unedited close preserves stored start seconds and milliseconds");
         equal(updates.at(-1).content2, initial.content2, "Ordinary unedited close preserves stored end precision independently");
+        inputs = mount(true);
+        const originalCount = updates.length;
+        const originalTime = inputs[0].closest(".date-picker__split").querySelector<HTMLInputElement>('[data-date-picker-part="time"]');
+        originalTime.focus();
+        originalTime.setSelectionRange(3, 5);
+        originalTime.dispatchEvent(new CompositionEvent("compositionstart", {bubbles: true}));
+        originalTime.value = "12:中文";
+        originalTime.dispatchEvent(new InputEvent("input", {bubbles: true, data: "中文", isComposing: true, inputType: "insertCompositionText"}));
+        originalTime.dispatchEvent(new CompositionEvent("compositionend", {bubbles: true, data: "中文"}));
+        equal(originalTime.value, "12:34", "Rejected composition restores the prior minute");
+        close();
+        equal(updates.length, originalCount, "Rejected composition does not submit a batch edit or discard hidden seconds");
         inputs = mount();
         panel.querySelector<HTMLButtonElement>('button[data-date="2026-02-11"]').click();
         close();

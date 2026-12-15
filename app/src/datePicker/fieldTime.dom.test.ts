@@ -24,6 +24,10 @@ test("popup time drafts normalize on blur and commit while preserving constraint
             const prefix = type === "time" ? "" : "2026-11-12T";
             const field = modules.field.createDateField(host, {type, value: prefix + "10:00", languages});
             const time = host.querySelector<HTMLInputElement>('.date-picker__fields input[placeholder^="HH:mm"]');
+            for (const data of ["中文", "5a", "月", "/"]) {
+                const event = new InputEvent("beforeinput", {bubbles: true, cancelable: true, inputType: "insertText", data});
+                ok(!time.dispatchEvent(event) && time.value === "10:00", "Only time digits and separators are accepted");
+            }
             for (const [raw, expected] of [["000", "00:00"], ["945", "09:45"], ["0945", "09:45"], ["1234", "12:34"], ["2359", "23:59"]]) {
                 edit(time, raw);
                 ok(time.value === raw && field.validate(), "Typing keeps the draft while recognizing complete numeric time");
@@ -100,6 +104,7 @@ test("popup time drafts normalize on blur and commit while preserving constraint
         ok(paste(date, "03/04/2026 09:30") && pasted.commit() === "2026-12-15T15:05:40", "Ambiguous dates leave the pair unchanged");
         ok(paste(date, "20261216091540") && pasted.commit() === "2026-12-16T09:15:40", "Compact timestamps fill both fields");
         ok(!paste(date, "2026-03-01") && !paste(time, "14:30"), "Individual date and time values use ordinary text paste");
+        ok(paste(date, "年月日") && paste(time, "5分") && pasted.commit() === "2026-12-16T09:15:40", "Unrelated text is rejected as a whole");
         pasted.destroy(); host.remove();
         return "popup time cases passed";
     }, sources);

@@ -1,4 +1,5 @@
-import {bindDateSegments, commitTimeInput, createDateField, getDateInputDraft, getTimeInputValue, pasteDateTime, setDateInputDraft} from "./field";
+import {bindDateInputFilter, bindDateSegments, commitTimeInput, createDateField, getDateInputDraft, getTimeInputValue,
+    pasteDateTime, setDateInputDraft} from "./field";
 import {getDateInputLayout, IDateConstraints, isDatePickerType, TDateInputFormat, validateDateValue} from "./model";
 
 interface IInlineDateState {
@@ -258,10 +259,11 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
             };
             const onInput = (event: Event) => {
                 if (forwarding || writing) { return; }
+                if (composing.has(input)) { event.stopImmediatePropagation(); return; }
                 changed = true;
                 const target = event.target as HTMLInputElement;
                 editingParts.set(input, target === time || /[T ]/.test(target.value) ? "time" : "date");
-                if (!composing.has(input) && /[T ]/.test(target.value)) {
+                if (/[T ]/.test(target.value)) {
                     const full = getDateTimeDraft(target.value, normalizeDate);
                     if (validateDateValue(full, {type: "datetime-local", step: "any"}) === "valid") {
                         setInlineDateValue(input, full);
@@ -388,20 +390,37 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
         };
         const change = (event: Event) => {
             if (writing || disposed) { return; }
+            if (composing.has(input)) { event.stopImmediatePropagation(); return; }
             const valid = validateInput(input);
-            if (valid && options.dateFormat && !composing.has(input) &&
+            if (valid && options.dateFormat &&
                 (event.type === "change" || (event as InputEvent).inputType === "insertFromPaste")) {
                 setInlineDateValue(input, getInlineDateValue(input));
             }
-            if (active === input && !composing.has(input) &&
-                (!field || event.type !== "change" || getInlineDateValue(input) !== renderedValue)) { render(); }
+            if (active === input && (!field || event.type !== "change" || getInlineDateValue(input) !== renderedValue)) { render(); }
             const part = editingParts.get(input);
             editingParts.delete(input);
             options.onChange?.(input, {value: getInlineDateValue(input), draft: getDateInputDraft(input), valid,
                 kind: event.type === "change" ? "change" : "input", part});
         };
-        const startComposition = () => { composing.add(input); composingInputs.add(input); validateInput(input); };
-        const endComposition = () => { composing.delete(input); composingInputs.delete(input); change(new view.Event("input")); };
+        let compositionValue: string;
+        const startComposition = () => {
+            compositionValue = getInlineDateValue(input);
+            composing.add(input);
+            composingInputs.add(input);
+            validateInput(input);
+        };
+        const endComposition = () => {
+            composing.delete(input);
+            composingInputs.delete(input);
+            // 仅将合成结束后实际变化的值通知宿主，避免无效输入触发批量保存或清除原有秒数。
+            if (getInlineDateValue(input) !== compositionValue) {
+                const time = splitInputs.get(input)?.time;
+                const target = time && doc.activeElement === time ? time : input;
+                target.dispatchEvent(new view.Event("input", {bubbles: true}));
+            } else {
+                validateInput(input);
+            }
+        };
         input.classList.add("date-picker-input");
         input.autocomplete = "off";
         input.spellcheck = false;
@@ -412,10 +431,10 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
         input.addEventListener("change", change, true);
         input.addEventListener("compositionstart", startComposition);
         input.addEventListener("compositionend", endComposition);
-        const releaseSegments = getInlineDateType(input) === "time" ? undefined :
+        const releaseSegments = getInlineDateType(input) === "time" ? bindDateInputFilter(input, true) :
             bindDateSegments(input, false, () => splitInputs.get(input)?.time, layout);
         releases.push(() => {
-            releaseSegments?.();
+            releaseSegments();
             input.removeEventListener("focus", focus);
             input.removeEventListener("keydown", key, true);
             input.removeEventListener("input", change, true);

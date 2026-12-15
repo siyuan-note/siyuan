@@ -4333,6 +4333,7 @@
 		"481": "Buka SiYuan",
 		"482": "Menunggu konfirmasi snapshot baru dari cloud",
 		"483": "Konflik kunci buku catatan terenkripsi. Simpan ruang kerja dan cadangan kunci di setiap perangkat",
-		"484": "Aset dalam buku catatan terenkripsi tidak dapat disalin sebagai jalur berkas meskipun buku catatan telah dibuka kuncinya"
+		"484": "Aset dalam buku catatan terenkripsi tidak dapat disalin sebagai jalur berkas meskipun buku catatan telah dibuka kuncinya",
+		"485": "Migrasi kartu flash selesai. Jumlah catatan tidak valid yang disimpan di berkas asli tanpa diimpor: %d. Lihat log sistem untuk detailnya"
 	}
 }

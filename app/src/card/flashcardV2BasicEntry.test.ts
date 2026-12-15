@@ -283,3 +283,38 @@ test("source badge uses its own card source for review, management and new advan
     assert.deepEqual(removed, ["qa-source"]);
     assert.deepEqual(opened.slice(1).map(ids => [...ids]), [["list-card"], ["f"]]);
 });
+
+test("flashcard migration retries reuse a timed notification and allow a completed preview with skipped records", () => {
+    const source = readFileSync("src/card/flashcardV2.ts", "utf8");
+    const code = source.slice(source.indexOf("const activateFlashcardV2 ="), source.indexOf("export const ensureFlashcardV2"));
+    const messages: Array<{id: string, timeout: number}> = [];
+    let cancelled = 0;
+    let confirmed = 0;
+    let activated = 0;
+    const report = {Complete: false, InvalidCards: 1, UnmappedLogs: 0, MigratedCards: 1146};
+    const activate = runInNewContext(transpileModule(code + "\nactivateFlashcardV2;", {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText, {
+        window: {siyuan: {languages: {}}},
+        fetchPost: (url: string, _data: unknown, callback: (response: unknown) => void) => {
+            assert.ok(url === "/api/flashcard/previewMigration" || url === "/api/flashcard/activateMigration");
+            callback({data: {report}});
+            return Promise.resolve();
+        },
+        showMessage: (_message: string, timeout: number, _type: string, id: string) => messages.push({id, timeout}),
+        confirmDialog: (options: {confirm: () => void}) => { confirmed++; options.confirm(); },
+    });
+    const start = () => activate(() => { activated++; }, {isCurrent: () => true, cancelled: () => { cancelled++; }});
+    start();
+    report.MigratedCards = 1150;
+    start();
+    assert.equal(cancelled, 2);
+    assert.equal(confirmed, 0);
+    assert.equal(messages.length, 2);
+    assert.ok(messages.every(message => message.id === "flashcard-migration" && message.timeout > 0));
+    report.Complete = true;
+    start();
+    assert.equal(confirmed, 1);
+    assert.equal(activated, 1);
+    assert.equal(messages.length, 2);
+});

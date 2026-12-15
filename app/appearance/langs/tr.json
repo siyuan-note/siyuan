@@ -4333,6 +4333,7 @@
 		"481": "SiYuan’ı aç",
 		"482": "Bulutun yeni anlık görüntüyü doğrulaması bekleniyor",
 		"483": "Şifreli not defteri anahtarları çakışıyor. Her cihazdaki çalışma alanını ve anahtar yedeklerini saklayın",
-		"484": "Şifrelenmiş bir not defterindeki kaynaklar, not defterinin kilidi açılsa bile dosya yolu olarak kopyalanamaz"
+		"484": "Şifrelenmiş bir not defterindeki kaynaklar, not defterinin kilidi açılsa bile dosya yolu olarak kopyalanamaz",
+		"485": "Bilgi kartlarının aktarımı tamamlandı. İçe aktarılmadan özgün dosyalarda tutulan geçersiz kayıt sayısı: %d. Ayrıntılar için sistem günlüğüne bakın"
 	}
 }

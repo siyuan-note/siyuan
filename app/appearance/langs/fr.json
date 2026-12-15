@@ -4333,6 +4333,7 @@
 		"481": "Ouvrir SiYuan",
 		"482": "En attente de confirmation du nouvel instantané par le cloud",
 		"483": "Conflit de clés des carnets chiffrés. Conservez l’espace de travail et les sauvegardes des clés sur chaque appareil",
-		"484": "Les ressources d’un carnet chiffré ne peuvent pas être copiées sous forme de chemins de fichiers, même si le carnet est déverrouillé"
+		"484": "Les ressources d’un carnet chiffré ne peuvent pas être copiées sous forme de chemins de fichiers, même si le carnet est déverrouillé",
+		"485": "Migration des cartes flash terminée. Nombre d’enregistrements non valides conservés dans les fichiers d’origine sans être importés : %d. Consultez le journal système pour plus de détails"
 	}
 }

@@ -75,7 +75,7 @@ type LegacyFileFingerprint struct {
 
 // LegacyMigrationReport 是只保存在本机预览中的迁移统计和隔离结果。
 type LegacyMigrationReport struct {
-	Complete              bool
+	Complete              bool // 所有输入均已计入迁移、加密跳过或旧文件隔离统计。
 	LegacyDecks           int
 	LegacyCards           int
 	MigratedSources       int
@@ -99,6 +99,14 @@ type LegacyMigrationPlan struct {
 	RecordDigest string
 	Changes      []Change
 	Report       LegacyMigrationReport
+	// 仅在本机记录少量定位信息，不将异常数据写入同步记录或预览响应。
+	QuarantineSamples []string `json:"-"`
+}
+
+func (plan *LegacyMigrationPlan) sampleQuarantine(path string, index int, reason string) {
+	if len(plan.QuarantineSamples) < 10 {
+		plan.QuarantineSamples = append(plan.QuarantineSamples, fmt.Sprintf("%q[%d]: %s", path, index, reason))
+	}
 }
 
 // MigrationPreparedPayload 保存可同步的迁移输入水位和候选记录摘要。
@@ -174,12 +182,10 @@ func PrepareLegacyMigration(ctx context.Context, legacyRoot string,
 		OperationID: operationID,
 		InputFiles:  fingerprints,
 		Report: LegacyMigrationReport{
-			Complete:    true,
 			LegacyDecks: legacyDeckCount,
 		},
 	}
-	entities, reviewEvents, logicalTime, err := buildLegacyRecords(ctx, decks, logs, options, &plan.Report,
-		operationID)
+	entities, reviewEvents, logicalTime, err := buildLegacyRecords(ctx, decks, logs, options, &plan)
 	if err != nil {
 		return LegacyMigrationPlan{}, err
 	}
@@ -519,9 +525,27 @@ func legacyMigrationID(fingerprints []LegacyFileFingerprint, options LegacyMigra
 	return DeterministicID("legacy-migration-v1", digest), nil
 }
 
+func invalidLegacyCard(cardID string, card *riff.FSRSCard) string {
+	if card == nil || card.BaseCard == nil || card.C == nil {
+		return "missing card or scheduling data"
+	}
+	if strings.TrimSpace(cardID) == "" || strings.TrimSpace(card.BlockID()) == "" {
+		return "missing card or block ID"
+	}
+	if _, valid := legacyStateName(riff.State(card.C.State)); !valid {
+		return "unsupported card state"
+	}
+	state := legacyReviewState(card.C, cardID)
+	if err := state.validate(); err != nil {
+		return err.Error()
+	}
+	return ""
+}
+
 func buildLegacyRecords(ctx context.Context, decks []legacyDeckInput, logs []legacyLogInput,
-	options LegacyMigrationOptions, report *LegacyMigrationReport,
-	operationID string) ([]plannedEntity, []Event, int64, error) {
+	options LegacyMigrationOptions, plan *LegacyMigrationPlan) ([]plannedEntity, []Event, int64, error) {
+	report := &plan.Report
+	invalidCardIDs := map[string]bool{}
 	var records []legacyCardRecord
 	logicalTime := int64(0)
 	deckNames := map[string]string{}
@@ -535,18 +559,13 @@ func buildLegacyRecords(ctx context.Context, decks []legacyDeckInput, logs []leg
 			cardIDs = append(cardIDs, cardID)
 		}
 		sort.Strings(cardIDs)
-		for _, cardID := range cardIDs {
+		for index, cardID := range cardIDs {
 			report.LegacyCards++
 			card := deck.cards[cardID]
-			if card == nil || card.BaseCard == nil || card.C == nil || strings.TrimSpace(cardID) == "" ||
-				strings.TrimSpace(card.BlockID()) == "" {
+			if reason := invalidLegacyCard(cardID, card); reason != "" {
 				report.InvalidCards++
-				report.Complete = false
-				continue
-			}
-			if _, validState := legacyStateName(riff.State(card.C.State)); !validState {
-				report.InvalidCards++
-				report.Complete = false
+				invalidCardIDs[cardID] = true
+				plan.sampleQuarantine(deck.id+".cards", index, reason)
 				continue
 			}
 			records = append(records, legacyCardRecord{
@@ -615,7 +634,7 @@ func buildLegacyRecords(ctx context.Context, decks []legacyDeckInput, logs []leg
 				GenerationStatus: GenerationActive, CreatedAt: selected.createdAt, UpdatedAt: selected.updatedAt,
 			}},
 		)
-		stateRevisionID := OperationRevisionID(operationID, EntityReviewState, cardID)
+		stateRevisionID := OperationRevisionID(plan.OperationID, EntityReviewState, cardID)
 		currentState := legacyReviewState(selected.card, stateRevisionID)
 		entities = append(entities, plannedEntity{entityType: EntityReviewState, entityID: cardID,
 			updatedAt: selected.updatedAt, payload: ReviewState{CardID: cardID, ReviewStateSnapshot: currentState}})
@@ -645,8 +664,11 @@ func buildLegacyRecords(ctx context.Context, decks []legacyDeckInput, logs []leg
 		}
 		logicalTime = maxInt64(logicalTime, selected.updatedAt)
 	}
-	archivedEntities, archivedLogicalTime := buildLegacyHistoryRecords(logs, safeCardMappings,
-		encryptedLegacyCardIDs, report)
+	reviewEvents, ranges, err := buildLegacyReviewEvents(logs, safeCardMappings, encryptedLegacyCardIDs, invalidCardIDs, plan)
+	if err != nil {
+		return nil, nil, 0, err
+	}
+	archivedEntities, archivedLogicalTime := buildLegacyHistoryRecords(ranges, safeCardMappings, report)
 	entities = append(entities, archivedEntities...)
 	logicalTime = maxInt64(logicalTime, archivedLogicalTime)
 	for _, deck := range decks {
@@ -671,40 +693,36 @@ func buildLegacyRecords(ctx context.Context, decks []legacyDeckInput, logs []leg
 		}
 		report.ReviewSets++
 	}
-	reviewEvents := buildLegacyReviewEvents(logs, safeCardMappings, encryptedLegacyCardIDs, report)
+	logCount := 0
+	for _, file := range logs {
+		logCount += len(file.logs)
+	}
+	report.Complete = report.LegacyCards == report.MigratedCards+report.MergedCards+report.InvalidCards+report.SkippedEncryptedCards &&
+		logCount == report.ReviewEvents+report.UnmappedLogs+report.SkippedEncryptedLogs
 	for _, event := range reviewEvents {
 		logicalTime = maxInt64(logicalTime, event.OccurredAt)
 	}
 	return entities, reviewEvents, logicalTime, nil
 }
 
-// buildLegacyHistoryRecords 为已从当前卡文件移除但仍有复习日志的旧卡建立不可复习的审计映射。
-func buildLegacyHistoryRecords(logFiles []legacyLogInput, mappings map[string]map[string]string,
-	encryptedCardIDs map[string]struct{}, report *LegacyMigrationReport) ([]plannedEntity, int64) {
-	type historyRange struct {
-		createdAt int64
-		updatedAt int64
-	}
-	ranges := map[string]historyRange{}
-	for _, logFile := range logFiles {
-		for _, log := range logFile.logs {
-			if log == nil || strings.TrimSpace(log.CardID) == "" {
-				continue
-			}
-			if _, encrypted := encryptedCardIDs[log.CardID]; encrypted {
-				continue
-			}
-			reviewedAt := normalizeLegacyTimestamp(log.Reviewed)
-			current, found := ranges[log.CardID]
-			if !found || reviewedAt < current.createdAt {
-				current.createdAt = reviewedAt
-			}
-			if !found || reviewedAt > current.updatedAt {
-				current.updatedAt = reviewedAt
-			}
-			ranges[log.CardID] = current
+type legacyHistoryRange struct {
+	createdAt int64
+	updatedAt int64
+}
+
+// 旧日志不含卡包和块 ID，无法唯一关联时只保留历史。
+func legacyHistoryTarget(legacyCardID string, cards map[string]string) (cardID, sourceID string) {
+	if len(cards) == 1 {
+		for id, source := range cards {
+			return id, source
 		}
 	}
+	return DeterministicID("legacy-history-card", legacyCardID), DeterministicID("legacy-history-source", legacyCardID)
+}
+
+// buildLegacyHistoryRecords 只为已通过校验的复习日志建立审计映射。
+func buildLegacyHistoryRecords(ranges map[string]legacyHistoryRange, mappings map[string]map[string]string,
+	report *LegacyMigrationReport) ([]plannedEntity, int64) {
 	legacyCardIDs := make([]string, 0, len(ranges))
 	for legacyCardID := range ranges {
 		legacyCardIDs = append(legacyCardIDs, legacyCardID)
@@ -715,17 +733,9 @@ func buildLegacyHistoryRecords(logFiles []legacyLogInput, mappings map[string]ma
 	for _, legacyCardID := range legacyCardIDs {
 		history := ranges[legacyCardID]
 		cardMappings := mappings[legacyCardID]
-		cardID := ""
-		sourceID := ""
-		if len(cardMappings) == 1 {
-			for mappedCardID, mappedSourceID := range cardMappings {
-				cardID = mappedCardID
-				sourceID = mappedSourceID
-			}
-		} else {
-			sourceID = DeterministicID("legacy-history-source", legacyCardID)
+		cardID, sourceID := legacyHistoryTarget(legacyCardID, cardMappings)
+		if len(cardMappings) != 1 {
 			refID := DeterministicID("legacy-history-source-ref", legacyCardID)
-			cardID = DeterministicID("legacy-history-card", legacyCardID)
 			entities = append(entities,
 				plannedEntity{entityType: EntityCardSource, entityID: sourceID, updatedAt: history.updatedAt,
 					payload: CardSource{ID: sourceID, SchemaID: legacyQuickSchemaID, SourceType: "legacy-history",
@@ -739,7 +749,6 @@ func buildLegacyHistoryRecords(logFiles []legacyLogInput, mappings map[string]ma
 						VariantKey: "legacy-history", GenerationStatus: GenerationDeleted,
 						CreatedAt: history.createdAt, UpdatedAt: history.updatedAt}},
 			)
-			mappings[legacyCardID] = map[string]string{cardID: sourceID}
 			report.ArchivedCards++
 		}
 		aliasID := DeterministicID("legacy-history-alias", legacyCardID)
@@ -809,47 +818,41 @@ func legacyReviewState(card *fsrs.Card, stateRevisionID string) ReviewStateSnaps
 }
 
 func buildLegacyReviewEvents(logFiles []legacyLogInput, mappings map[string]map[string]string,
-	encryptedCardIDs map[string]struct{}, report *LegacyMigrationReport) []Event {
+	encryptedCardIDs map[string]struct{}, invalidCardIDs map[string]bool, plan *LegacyMigrationPlan) ([]Event, map[string]legacyHistoryRange, error) {
 	var ret []Event
+	ranges := map[string]legacyHistoryRange{}
+	report := &plan.Report
 	for _, logFile := range logFiles {
+		// 保留原文件下标，修复后增量导入时其余事件的 ID 才不会变化。
 		for index, log := range logFile.logs {
-			if log == nil {
+			quarantine := func(reason string) {
 				report.UnmappedLogs++
-				report.Complete = false
+				plan.sampleQuarantine(logFile.file.fingerprint.Path, index, reason)
+			}
+			if log == nil || strings.TrimSpace(log.CardID) == "" {
+				quarantine("missing review or card ID")
 				continue
 			}
 			if _, encrypted := encryptedCardIDs[log.CardID]; encrypted {
 				report.SkippedEncryptedLogs++
 				continue
 			}
-			cards := mappings[log.CardID]
-			if len(cards) != 1 {
-				report.UnmappedLogs++
-				report.Complete = false
+			// 异常卡片可能来自加密笔记本，不能将其复习记录当作已删除卡片的历史导入。
+			if invalidCardIDs[log.CardID] {
+				quarantine("review references an invalid card")
 				continue
-			}
-			cardID := ""
-			for mappedCardID := range cards {
-				cardID = mappedCardID
 			}
 			rating, validRating := legacyRating(log.Rating)
 			if !validRating {
-				report.UnmappedLogs++
-				report.Complete = false
-				continue
-			}
-			sourceID := cards[cardID]
-			if sourceID == "" {
-				report.UnmappedLogs++
-				report.Complete = false
+				quarantine("unsupported review rating")
 				continue
 			}
 			state, validState := legacyStateName(log.State)
 			if !validState {
-				report.UnmappedLogs++
-				report.Complete = false
+				quarantine("unsupported review state")
 				continue
 			}
+			cardID, sourceID := legacyHistoryTarget(log.CardID, mappings[log.CardID])
 			schedulerInput, _ := CanonicalJSON(map[string]any{
 				"elapsedDays":   log.ElapsedDays,
 				"scheduledDays": log.ScheduledDays,
@@ -863,9 +866,7 @@ func buildLegacyReviewEvents(logFiles []legacyLogInput, mappings map[string]map[
 			}
 			payloadJSON, payloadErr := CanonicalJSON(payload)
 			if payloadErr != nil {
-				report.UnmappedLogs++
-				report.Complete = false
-				continue
+				return nil, nil, payloadErr
 			}
 			event := Event{
 				EventType: EventReview,
@@ -873,16 +874,22 @@ func buildLegacyReviewEvents(logFiles []legacyLogInput, mappings map[string]map[
 					logFile.file.fingerprint.Path, fmt.Sprintf("%d", index), log.ID, log.CardID),
 				EntityID: cardID, OccurredAt: reviewedAt, Payload: payloadJSON,
 			}
-			if event.Validate() != nil {
-				report.UnmappedLogs++
-				report.Complete = false
-				continue
+			if err := event.Validate(); err != nil {
+				return nil, nil, err
 			}
+			history, found := ranges[log.CardID]
+			if !found || reviewedAt < history.createdAt {
+				history.createdAt = reviewedAt
+			}
+			if !found || reviewedAt > history.updatedAt {
+				history.updatedAt = reviewedAt
+			}
+			ranges[log.CardID] = history
 			ret = append(ret, event)
 			report.ReviewEvents++
 		}
 	}
-	return ret
+	return ret, ranges, nil
 }
 
 func legacyRating(rating riff.Rating) (ReviewRating, bool) {

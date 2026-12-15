@@ -7,9 +7,17 @@ package model
 import (
 	"context"
 	"errors"
+	"os"
+	"path/filepath"
 	"testing"
+	"time"
 
 	"github.com/88250/lute/ast"
+	"github.com/siyuan-note/riff"
+	"github.com/siyuan-note/siyuan/kernel/conf"
+	"github.com/siyuan-note/siyuan/kernel/flashcard"
+	"github.com/siyuan-note/siyuan/kernel/util"
+	"github.com/vmihailenco/msgpack/v5"
 )
 
 func TestFlashcardStartupDoesNotHoldDocumentReadsOrWrites(t *testing.T) {
@@ -38,5 +46,60 @@ func TestFlashcardStartupDoesNotHoldDocumentReadsOrWrites(t *testing.T) {
 	}
 	if _, err := ResolveFlashcardSourceBlockIDs(ctx, []string{block.ID}); !errors.Is(err, context.Canceled) {
 		t.Fatalf("source marker request did not wait: %v", err)
+	}
+}
+
+func TestFlashcardMigrationNotifiesOnceAfterStartup(t *testing.T) {
+	prepareSyncDirectoryTest(t)
+	Conf.Flashcard.Store(conf.NewFlashcard())
+	Conf.System.Load().ID = "migration-test"
+	Conf.Lang = "migration-test"
+	util.Langs[Conf.Lang] = map[int]string{485: "skipped %d"}
+	t.Cleanup(func() { delete(util.Langs, "migration-test") })
+	t.Cleanup(closeFlashcardV2Store)
+	dir := filepath.Join(getRiffDir(), "logs")
+	if err := os.MkdirAll(dir, 0700); err != nil {
+		t.Fatal(err)
+	}
+	data, err := msgpack.Marshal([]*riff.Log{nil, {ID: "review", CardID: "old", Rating: riff.Good, State: riff.Review, Reviewed: 1785900000}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = os.WriteFile(filepath.Join(dir, "202608.msgpack"), data, 0600); err != nil {
+		t.Fatal(err)
+	}
+	ctx := t.Context()
+	preview, err := PreviewLegacyFlashcardMigration(ctx)
+	if err != nil || !preview.Report.Complete || preview.Report.UnmappedLogs != 1 || preview.Report.ReviewEvents != 1 {
+		t.Fatalf("unexpected migration preview: %+v, %v", preview.Report, err)
+	}
+	status, err := autoMigrateLegacyFlashcards(ctx)
+	if err != nil || status.State != flashcard.MigrationStateActive {
+		t.Fatalf("startup migration: %+v, %v", status, err)
+	}
+	// 界面在后台迁移完成后才连接，通知应只发送一次。
+	client := connectSyncCheckoutClient(t, "flashcard-migration")
+	_ = client.SetReadDeadline(time.Now().Add(5 * time.Second))
+	var notice struct {
+		Cmd, Msg string
+		Data     struct {
+			ID           string
+			CloseTimeout int
+		}
+	}
+	if err = client.ReadJSON(&notice); err != nil || notice.Cmd != "msg" || notice.Msg != "skipped 1" ||
+		notice.Data.ID != "flashcard-migration" || notice.Data.CloseTimeout <= 0 {
+		t.Fatalf("unexpected migration notice: %+v, %v", notice, err)
+	}
+	if _, err = ActivateLegacyFlashcardMigration(ctx, preview.MigrationID, preview.RecordDigest); err != nil {
+		t.Fatal(err)
+	}
+	closeFlashcardV2Store()
+	if status, err = autoMigrateLegacyFlashcards(ctx); err != nil || status.State != flashcard.MigrationStateActive {
+		t.Fatalf("reopen migration: %+v, %v", status, err)
+	}
+	util.PushMsg("done", 1000)
+	if err = client.ReadJSON(&notice); err != nil || notice.Msg != "done" {
+		t.Fatalf("unexpected notice after retry: %+v, %v", notice, err)
 	}
 }

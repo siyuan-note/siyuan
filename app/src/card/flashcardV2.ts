@@ -440,7 +440,7 @@ const activateFlashcardV2 = (callback: () => void, readiness?: IFlashcardV2Readi
             `${window.siyuan.languages.invalid}: ${unresolved}`,
         ].join("<br>");
         if (!report.Complete) {
-            showMessage(`${window.siyuan.languages.dataMigration}<br>${summary}`, 0, "error");
+            showMessage(`${window.siyuan.languages.dataMigration}<br>${summary}`, 10000, "error", "flashcard-migration");
             readiness?.cancelled();
             return;
         }

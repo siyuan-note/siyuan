@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/open-spaced-repetition/go-fsrs/v3"
@@ -498,5 +499,104 @@ func TestEmptyWorkspaceCanActivateV2WithBuiltinCompatibilityEntities(t *testing.
 		if pageErr != nil || page.Total != 1 {
 			t.Fatalf("empty workspace lacks built-in entity [%s]: page=%+v err=%v", entityType, page, pageErr)
 		}
+	}
+}
+
+func TestLegacyMigrationQuarantinesInvalidRecordsAndImportsRepairs(t *testing.T) {
+	ctx := t.Context()
+	root := t.TempDir()
+	cardsPath := filepath.Join(root, "deck.cards")
+	logPath := filepath.Join(root, "logs", "202608.msgpack")
+	valid := legacyFSRSCard("valid", "active-block", 1785900000000, 3)
+	invalid := legacyFSRSCard("invalid", "private-block", 1785900000000, 1)
+	invalid.C.State = 99
+	cards := map[string]*riff.FSRSCard{"invalid": invalid, "valid": valid}
+	logs := []*riff.Log{
+		{ID: "invalid-card-log", CardID: "invalid", Rating: riff.Good, State: riff.Review, Reviewed: 1785900000},
+		{ID: "bad-rating", CardID: "bad-history", Rating: 99, State: riff.Review, Reviewed: 1785900001},
+		{ID: "valid-log", CardID: "valid", Rating: riff.Good, State: riff.Review, Reviewed: 1785900002},
+		{ID: "removed", CardID: "old", Rating: riff.Easy, State: riff.Review, Reviewed: 1785900003},
+	}
+	writeMsgpack(t, cardsPath, cards)
+	writeMsgpack(t, logPath, logs)
+	options := preparingMigrationTestOptions()
+	plan := prepareIncrementalMigration(t, ctx, root, options)
+	report := plan.Report
+	if !report.Complete || report.InvalidCards != 1 || report.UnmappedLogs != 2 || report.MigratedCards != 1 ||
+		report.ReviewEvents != 2 || report.ArchivedCards != 1 || len(plan.QuarantineSamples) != 3 {
+		t.Fatalf("unexpected report: %+v, %v", report, plan.QuarantineSamples)
+	}
+	samples := strings.Join(plan.QuarantineSamples, ",")
+	if !strings.Contains(samples, "unsupported card state") || !strings.Contains(samples, "unsupported review rating") ||
+		strings.Contains(samples, "private-block") || strings.Contains(samples, "bad-history") {
+		t.Fatalf("unexpected diagnostics: %s", samples)
+	}
+	candidate := string(mustCanonicalJSON(t, plan.Changes))
+	for _, excluded := range []string{"private-block", "invalid", "bad-history", "unsupported review rating"} {
+		if strings.Contains(candidate, excluded) {
+			t.Fatalf("quarantined metadata reached the migration records: %s", excluded)
+		}
+	}
+	again := prepareIncrementalMigration(t, ctx, root, options)
+	if again.MigrationID != plan.MigrationID || again.RecordDigest != plan.RecordDigest {
+		t.Fatal("same inputs produced different migration records")
+	}
+	v2 := filepath.Join(t.TempDir(), "v2")
+	store := openIncrementalMigrationStore(t, ctx, v2, filepath.Join(t.TempDir(), "source.db"), testWriterA)
+	first := activateIncrementalMigration(t, ctx, store, root, plan)
+	retry := activateIncrementalMigration(t, ctx, store, root, again)
+	if first.ActivationBatch.BatchID != retry.ActivationBatch.BatchID {
+		t.Fatal("retry duplicated activation")
+	}
+	if err := VerifyLegacyMigrationInputs(root, plan.InputFiles); err != nil {
+		t.Fatal(err)
+	}
+	checkCounts := func(store *Store, cards, reviews int) {
+		t.Helper()
+		for table, expected := range map[string]int{"review_states": cards, "review_events": reviews} {
+			var count int
+			if err := store.Projection().db.QueryRowContext(ctx, "SELECT COUNT(*) FROM "+table).Scan(&count); err != nil || count != expected {
+				t.Fatalf("%s = %d, expected %d: %v", table, count, expected, err)
+			}
+		}
+	}
+	checkCounts(store, 1, 2)
+	invalid.C.State = fsrs.Review
+	logs[1].Rating = riff.Hard
+	writeMsgpack(t, cardsPath, cards)
+	writeMsgpack(t, logPath, logs)
+	checkIncrementalMigrationDivergence(t, ctx, store, root)
+	if _, err := store.ActivateLegacyMigration(ctx, root, plan); err == nil {
+		t.Fatal("stale quarantine preview was accepted")
+	}
+	repaired := prepareIncrementalMigration(t, ctx, root, options)
+	if !repaired.Report.Complete || repaired.Report.InvalidCards+repaired.Report.UnmappedLogs != 0 {
+		t.Fatalf("repaired records still quarantined: %+v", repaired.Report)
+	}
+	activateIncrementalMigration(t, ctx, store, root, repaired)
+	checkCounts(store, 2, 4)
+	if err := store.Close(); err != nil {
+		t.Fatal(err)
+	}
+	peer := openIncrementalMigrationStore(t, ctx, v2, filepath.Join(t.TempDir(), "peer.db"), testWriterB)
+	checkCounts(peer, 2, 4)
+}
+
+func TestLegacyMigrationOnlyInvalidRecords(t *testing.T) {
+	ctx := t.Context()
+	root := t.TempDir()
+	badState := legacyFSRSCard("bad", "block", 1785900000000, 1)
+	badState.C.Stability = -1
+	writeMsgpack(t, filepath.Join(root, "deck.cards"), map[string]*riff.FSRSCard{"missing": nil, "bad": badState})
+	writeMsgpack(t, filepath.Join(root, "logs", "invalid.msgpack"), []*riff.Log{nil, {}, {CardID: "old", Rating: riff.Good, State: 99}})
+	plan := prepareIncrementalMigration(t, ctx, root, preparingMigrationTestOptions())
+	if !plan.Report.Complete || plan.Report.InvalidCards != 2 || plan.Report.UnmappedLogs != 3 ||
+		plan.Report.ReviewEvents+plan.Report.ArchivedCards+plan.Report.MigratedCards != 0 {
+		t.Fatalf("unexpected report: %+v", plan.Report)
+	}
+	store := openIncrementalMigrationStore(t, ctx, filepath.Join(t.TempDir(), "v2"), filepath.Join(t.TempDir(), "index.db"), testWriterA)
+	activateIncrementalMigration(t, ctx, store, root, plan)
+	if err := VerifyLegacyMigrationInputs(root, plan.InputFiles); err != nil {
+		t.Fatal(err)
 	}
 }

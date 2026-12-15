@@ -4333,6 +4333,7 @@
 		"481": "SiYuan openen",
 		"482": "Wacht tot de cloud de nieuwe momentopname bevestigt",
 		"483": "Sleutelconflict bij versleutelde notitieboeken. Bewaar de werkruimte en de back-ups van de sleutels op elk apparaat",
-		"484": "Bestanden in een versleuteld notitieboek kunnen ook na ontgrendeling niet als bestandspad worden gekopieerd"
+		"484": "Bestanden in een versleuteld notitieboek kunnen ook na ontgrendeling niet als bestandspad worden gekopieerd",
+		"485": "Migratie van flitskaarten voltooid. Aantal ongeldige records dat in de oorspronkelijke bestanden is bewaard zonder te importeren: %d. Zie het systeemlogboek voor details"
 	}
 }

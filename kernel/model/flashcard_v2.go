@@ -315,7 +315,11 @@ func ActivateLegacyFlashcardMigration(ctx context.Context, migrationID,
 	if err != nil {
 		return flashcardv2.LegacyActivationResult{}, err
 	}
-	return store.ActivateLegacyMigration(ctx, getRiffDir(), plan)
+	status, err := store.LegacyMigrationStatus(ctx)
+	if err != nil {
+		return flashcardv2.LegacyActivationResult{}, err
+	}
+	return activateLegacyFlashcardPlan(ctx, store, status, plan)
 }
 
 // autoMigrateLegacyFlashcards 自动完成首次迁移或衔接同步后出现的旧格式增量。
@@ -346,10 +350,7 @@ func autoMigrateLegacyFlashcards(ctx context.Context) (flashcardv2.LegacyMigrati
 	if err != nil {
 		return status, err
 	}
-	if !plan.Report.Complete {
-		return status, errors.New("legacy flashcard migration has unresolved records")
-	}
-	result, err := store.ActivateLegacyMigration(ctx, getRiffDir(), plan)
+	result, err := activateLegacyFlashcardPlan(ctx, store, status, plan)
 	if err != nil {
 		return status, err
 	}
@@ -357,6 +358,29 @@ func autoMigrateLegacyFlashcards(ctx context.Context) (flashcardv2.LegacyMigrati
 		logging.LogWarnf("create flashcard v2 migration snapshot failed: %s", snapshotErr)
 	}
 	return result.Status, nil
+}
+
+func activateLegacyFlashcardPlan(ctx context.Context, store *flashcardv2.Store, previous flashcardv2.LegacyMigrationStatus,
+	plan flashcardv2.LegacyMigrationPlan) (flashcardv2.LegacyActivationResult, error) {
+	result, err := store.ActivateLegacyMigration(ctx, getRiffDir(), plan)
+	count := plan.Report.InvalidCards + plan.Report.UnmappedLogs
+	if err != nil || count == 0 || previous.State == flashcardv2.MigrationStateActive ||
+		result.Status.State != flashcardv2.MigrationStateActive {
+		return result, err
+	}
+	logging.LogWarnf("flashcard migration [%s] kept invalid cards [%d] and unmapped reviews [%d] in legacy files, samples: %s",
+		plan.MigrationID, plan.Report.InvalidCards, plan.Report.UnmappedLogs, strings.Join(plan.QuarantineSamples, ", "))
+	// 启动迁移可能早于主界面连接，等待期间不能持有卡包锁或阻塞同步。
+	message := fmt.Sprintf(Conf.Language(485), count)
+	go func() {
+		defer logging.Recover()
+		wait, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+		defer cancel()
+		if waitForSyncUI(wait, true, false) == nil {
+			util.PushUpdateMsg("flashcard-migration", message, 10000)
+		}
+	}()
+	return result, nil
 }
 
 func legacyFlashcardMigrationOptions() flashcardv2.LegacyMigrationOptions {

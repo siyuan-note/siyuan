@@ -4333,6 +4333,7 @@
 		"481": "Mở SiYuan",
 		"482": "Đang chờ đám mây xác nhận bản chụp mới",
 		"483": "Xung đột khóa sổ tay đã mã hóa. Hãy giữ lại không gian làm việc và các bản sao lưu khóa trên từng thiết bị",
-		"484": "Không thể sao chép tài nguyên trong sổ tay đã mã hóa dưới dạng đường dẫn tệp ngay cả khi đã mở khóa sổ tay"
+		"484": "Không thể sao chép tài nguyên trong sổ tay đã mã hóa dưới dạng đường dẫn tệp ngay cả khi đã mở khóa sổ tay",
+		"485": "Đã di chuyển thẻ ghi nhớ. Có %d bản ghi không hợp lệ được giữ trong tệp gốc và không được nhập. Xem nhật ký hệ thống để biết chi tiết"
 	}
 }

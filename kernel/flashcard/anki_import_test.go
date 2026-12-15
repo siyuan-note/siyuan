@@ -150,6 +150,16 @@ func TestImportAnkiPackageWritesContentRelationsScheduleHistoryTagsAndMedia(t *t
 	removedRequest.OperationID = "anki-import-removed"
 	removedRequest.ImportedAt++
 	removedRequest.PackagePath = createAnkiImportPackageForTestOptions(t, 1, false)
+	partial := removedRequest
+	partial.OperationID = "anki-partial"
+	partial.PreserveMissing = true
+	if report, err := store.ImportAnkiPackage(ctx, partial); err != nil || report.RetiredSources != 0 {
+		t.Fatalf("partial package retired another package's sources: %+v %v", report, err)
+	}
+	partial.PreserveMissing = false
+	if _, err := store.ImportAnkiPackage(ctx, partial); !errors.Is(err, ErrOperationConflict) {
+		t.Fatalf("retry accepted changed retirement behavior: %v", err)
+	}
 	removed, err := store.ImportAnkiPackage(ctx, removedRequest)
 	if err != nil || removed.RetiredSources != 1 {
 		t.Fatalf("removed Anki note was not retired: report=%+v err=%v", removed, err)

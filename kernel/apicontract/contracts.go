@@ -2270,8 +2270,9 @@ var GetFlashcardStatistics = define[FlashcardV2StatisticsRequest, FlashcardV2Sta
 // GetFlashcardStudyPolicy 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
 var GetFlashcardStudyPolicy = define[FlashcardV2GetFlashcardStudyPolicyRequest, FlashcardV2EntityData]("getFlashcardStudyPolicy", "/api/flashcard/getStudyPolicy", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")
 
-// ImportAnkiFlashcardPackage 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
-var ImportAnkiFlashcardPackage = define[FlashcardV2AnkiUploadRequest, FlashcardV2AnkiImportReport]("importAnkiFlashcardPackage", "/api/flashcard/importAnkiPackage", AuthenticatedAccess|AdminAccess|WritableAccess, MultipartBody, ResponseOptions{}, "POST")
+// ImportAnkiFlashcardPackage 使用 file、notebookID 和独立的 operationID 导入一个卡包，失败返回 code=-1 和空 data。
+// 批量导入时每个包传 preserveMissing="true" 保留同一集合中未包含的卡源，省略或其他值沿用单包清理规则。重试须保持参数不变。
+var ImportAnkiFlashcardPackage = define[FlashcardV2AnkiImportRequest, FlashcardV2AnkiImportReport]("importAnkiFlashcardPackage", "/api/flashcard/importAnkiPackage", AuthenticatedAccess|AdminAccess|WritableAccess, MultipartBody, ResponseOptions{}, "POST")
 
 // InspectInvalidFlashcardSources 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
 var InspectInvalidFlashcardSources = define[EmptyRequest, FlashcardV2InvalidSourcesReport]("inspectInvalidFlashcardSources", "/api/flashcard/inspectInvalidSources", AuthenticatedAccess|AdminAccess, NoBody, ResponseOptions{}, "POST")

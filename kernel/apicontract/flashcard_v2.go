@@ -410,6 +410,13 @@ type FlashcardV2AnkiUploadRequest struct {
 	OperationID string                `json:"operationID" api:"optional"`
 }
 
+type FlashcardV2AnkiImportRequest struct {
+	File            *multipart.FileHeader `json:"file" api:"optional"`
+	NotebookID      string                `json:"notebookID" api:"optional"`
+	OperationID     string                `json:"operationID" api:"optional"`
+	PreserveMissing string                `json:"preserveMissing" api:"optional"`
+}
+
 type FlashcardV2EntityData struct {
 	Found    bool                      `json:"found" api:"optional,nullable"`
 	Revision FlashcardV2EntityRevision `json:"revision" api:"optional,nullable"`

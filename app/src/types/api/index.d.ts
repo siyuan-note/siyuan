@@ -1516,6 +1516,8 @@ export type FlashcardV2AnkiFieldPreview = { "name": string; "ord": number; };
 
 export type FlashcardV2AnkiImportReport = { "cards": number; "collectionID": string; "media": number; "notes": number; "packageDigest": string; "retiredSources": number; "reviewEvents": number; "reviewSets": number; "tags": number; "updatedSources": number; };
 
+export type FlashcardV2AnkiImportRequestInput = { "file"?: Blob; "notebookID"?: string; "operationID"?: string; "preserveMissing"?: string; };
+
 export type FlashcardV2AnkiNoteTypePreview = { "conversion": string; "fields": Array<FlashcardV2AnkiFieldPreview> | null; "id": number; "kind": string; "name": string; "noteCount": number; "templates": Array<FlashcardV2AnkiTemplatePreview> | null; };
 
 export type FlashcardV2AnkiPackagePreview = { "cardCount": number; "collectionCrt": number; "collectionEntry": string; "collectionID": string; "decks": Array<FlashcardV2AnkiDeckPreview> | null; "mediaCount": number; "noteCount": number; "noteTypes": Array<FlashcardV2AnkiNoteTypePreview> | null; "packageDigest": string; "reviewCount": number; "schemaVersion": number; "unsupported": Array<string> | null; };
@@ -7120,10 +7122,11 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin"];
     };
     /**
-     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     * 使用 file、notebookID 和独立的 operationID 导入一个卡包，失败返回 code=-1 和空 data。
+     * 批量导入时每个包传 preserveMissing="true" 保留同一集合中未包含的卡源，省略或其他值沿用单包清理规则。重试须保持参数不变。
      */
     "/api/flashcard/importAnkiPackage": {
-        request: FlashcardV2AnkiUploadRequestInput;
+        request: FlashcardV2AnkiImportRequestInput;
         response: { "code": 0; "data": FlashcardV2AnkiImportReport; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
         body: "multipart";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */

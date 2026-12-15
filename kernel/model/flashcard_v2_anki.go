@@ -54,7 +54,7 @@ type preparedAnkiContentNote struct {
 
 // ImportFlashcardV2AnkiPackage 把 Anki 正文写入普通笔记本，再记录 v2 卡片实体和历史。
 func ImportFlashcardV2AnkiPackage(ctx context.Context, packagePath, notebookID, operationID string,
-	importedAt int64) (flashcardv2.AnkiImportReport, error) {
+	importedAt int64, preserveMissing bool) (flashcardv2.AnkiImportReport, error) {
 	flashcardV2AnkiImportLock.Lock()
 	defer flashcardV2AnkiImportLock.Unlock()
 
@@ -77,6 +77,7 @@ func ImportFlashcardV2AnkiPackage(ctx context.Context, packagePath, notebookID, 
 	return store.ImportAnkiPackage(ctx, flashcardv2.AnkiImportRequest{
 		OperationID: strings.TrimSpace(operationID), PackagePath: packagePath, TargetID: box.ID, ImportedAt: importedAt,
 		NewLimit: confFlashcardSnapshot.NewCardLimit, ReviewLimit: confFlashcardSnapshot.ReviewCardLimit, Writer: writer,
+		PreserveMissing: preserveMissing,
 	})
 }
 

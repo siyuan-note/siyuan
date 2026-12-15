@@ -7900,11 +7900,21 @@ export const openFlashcardV2AnkiPreview = () => {
     const input = document.createElement("input");
     input.type = "file";
     input.accept = ".apkg,application/zip";
+    input.multiple = true;
     input.addEventListener("change", () => {
-        const file = input.files?.[0];
-        if (!file) {
+        const selected = Array.from(input.files || []);
+        if (!selected.length) { return; }
+        if (input.webkitdirectory || selected.length > 1) {
+            const packages = selected.filter(file => /\.apkg$/i.test(file.name))
+                .sort((a, b) => (a.webkitRelativePath || a.name).localeCompare(b.webkitRelativePath || b.name));
+            if (!packages.length) {
+                showMessage(window.siyuan.languages.emptyContent + " (.apkg)");
+                return;
+            }
+            void openAnkiBatch(packages);
             return;
         }
+        const file = selected[0];
         const formData = new ContractFormData({file});
         fetchPost("/api/flashcard/previewAnkiPackage", formData, (response) => {
             const preview = response.data as IAnkiPackagePreview;
@@ -8003,7 +8013,124 @@ ${statisticsItem(window.siyuan.languages.remove, report.retiredSources)}
             });
         });
     }, {once: true});
-    input.click();
+    if (typeof input.webkitdirectory !== "boolean") {
+        input.click();
+        return;
+    }
+    const lang = window.siyuan.languages;
+    const picker = new Dialog({
+        title: lang.flashcardImportAnki,
+        titleIcon: "iconUpload",
+        width: isMobile() ? "92vw" : "420px",
+        content: `<div class="b3-dialog__content fn__flex-column">
+    <button class="b3-button b3-button--outline b3-button--touch">${lang.chooseFile} (.apkg)</button>
+    <div class="fn__hr"></div>
+    <button class="b3-button b3-button--outline b3-button--touch">${lang.markdownOpenFolder}</button>
+</div>`,
+    });
+    picker.element.querySelectorAll("button.b3-button").forEach((button, index) => {
+        button.addEventListener("click", () => {
+            picker.destroy();
+            input.webkitdirectory = index === 1;
+            input.click();
+        });
+    });
+};
+
+const openAnkiBatch = async (files: File[]) => {
+    const lang = window.siyuan.languages;
+    const notebooks = window.siyuan.notebooks.filter(notebook => !notebook.closed && !notebook.encrypted);
+    const items = files.map(file => ({file, ready: false, saved: false, operationID: genUUID()}));
+    let closed = false;
+    const dialog = new Dialog({
+        beforeClose: () => { closed = true; return true; },
+        titleIcon: "iconUpload",
+        title: lang.flashcardImportAnki,
+        width: isMobile() ? "92vw" : "720px",
+        height: "70vh",
+        content: `<div class="b3-dialog__content card__v2-panel card__v2-panel--with-actions">
+<label class="b3-label"><div class="b3-label__text">${lang.targetNotebook}</div>
+<select data-type="notebook" class="b3-select fn__block"${notebooks.length ? "" : " disabled"}>
+${notebooks.map(notebook => `<option value="${escapeAttr(notebook.id)}">${escapeHtml(notebook.name)}</option>`).join("")}
+</select></label>
+<div data-type="progress" aria-live="polite"></div>
+<ul class="b3-list b3-list--background card__v2-panel-list">
+${files.map(file => `<li class="b3-list-item"><div class="fn__flex-1 ft__breakword">${escapeHtml(file.webkitRelativePath || file.name)}<div data-type="status"></div></div></li>`).join("")}
+</ul></div>
+<div class="b3-dialog__action">
+    <button class="b3-button b3-button--cancel">${lang.cancel}</button><div class="fn__space"></div>
+    <button class="b3-button b3-button--text" disabled>${lang.import}</button>
+</div>`,
+    });
+    const [cancel, submit] = Array.from(dialog.element.querySelectorAll<HTMLButtonElement>(".b3-dialog__action .b3-button"));
+    const target = dialog.element.querySelector<HTMLSelectElement>('[data-type="notebook"]');
+    const progress = dialog.element.querySelector<HTMLElement>('[data-type="progress"]');
+    const rows = dialog.element.querySelectorAll<HTMLElement>('[data-type="status"]');
+    cancel.addEventListener("click", () => dialog.destroy());
+    const update = (index: number, message: string, error = false) => {
+        rows[index].textContent = message;
+        rows[index].classList.toggle("ft__error", error);
+    };
+    // 只串行上传卡包，关闭后停止队列，已经开始的写入仍由内核完成。
+    for (const [index, item] of items.entries()) {
+        progress.textContent = `${lang.loading} ${index + 1} / ${items.length}`;
+        const response = await fetchSyncPost("/api/flashcard/previewAnkiPackage",
+            new ContractFormData({file: item.file}), undefined, false).catch((): undefined => undefined);
+        if (closed) { return; }
+        if (response?.code !== 0) {
+            update(index, response?.msg || lang.flashcardLoadFailed, true);
+            continue;
+        }
+        item.ready = true;
+        const warnings = response.data.unsupported || [];
+        update(index, [`${lang.riffCard} ${response.data.cardCount}`, ...warnings].join(" · "), warnings.length > 0);
+    }
+    const ready = items.filter(item => item.ready);
+    progress.textContent = `${lang.import} ${ready.length} / ${items.length}`;
+    submit.disabled = !ready.length || !notebooks.length;
+    const run = async (notebookID: string) => {
+        cancel.textContent = lang.close;
+        let saved = ready.filter(item => item.saved).length;
+        for (const [index, item] of items.entries()) {
+            if (!item.ready || item.saved) { continue; }
+            progress.textContent = `${lang.imported} ${saved} / ${ready.length}`;
+            update(index, lang.loading);
+            const response = await fetchSyncPost("/api/flashcard/importAnkiPackage", new ContractFormData({
+                file: item.file, notebookID, operationID: item.operationID, preserveMissing: "true",
+            }), undefined, false).catch((): undefined => undefined);
+            if (closed) { return; }
+            if (response?.code !== 0) {
+                update(index, response?.msg || lang.flashcardSaveFailed, true);
+                continue;
+            }
+            item.saved = true;
+            saved++;
+            update(index, `${lang.imported} · ${lang.riffCard} ${response.data.cards}`);
+        }
+        progress.textContent = `${lang.imported} ${saved} / ${items.length}`;
+        if (saved < ready.length) {
+            submit.textContent = lang.retry;
+            submit.disabled = false;
+        } else {
+            submit.remove();
+        }
+    };
+    submit.addEventListener("click", () => {
+        if (closed || submit.disabled || !target.value) { return; }
+        const wasLocked = target.disabled;
+        submit.disabled = true;
+        target.disabled = true;
+        ensureFlashcardV2(() => { void run(target.value); }, {
+            isCurrent: () => !closed,
+            cancelled: () => {
+                submit.disabled = false;
+                target.disabled = wasLocked;
+            },
+            failed: () => {
+                if (!closed) { showMessage(lang.flashcardSaveFailed, 6000, "error"); }
+            },
+        });
+    });
 };
 
 const statisticsItem = (label: string, value: string | number) =>

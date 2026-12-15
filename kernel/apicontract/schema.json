@@ -33464,6 +33464,25 @@
       ],
       "additionalProperties": false
     },
+    "FlashcardV2AnkiImportRequestInput": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "format": "binary"
+        },
+        "notebookID": {
+          "type": "string"
+        },
+        "operationID": {
+          "type": "string"
+        },
+        "preserveMissing": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
     "FlashcardV2AnkiNoteTypePreview": {
       "type": "object",
       "properties": {
@@ -176627,7 +176646,7 @@
       ],
       "body": "multipart",
       "request": {
-        "$ref": "#/$defs/FlashcardV2AnkiUploadRequestInput"
+        "$ref": "#/$defs/FlashcardV2AnkiImportRequestInput"
       },
       "response": {
         "anyOf": [

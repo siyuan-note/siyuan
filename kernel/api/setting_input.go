@@ -19,8 +19,13 @@ func mergeSettingPatch(namespace string, patch []byte) ([]byte, error) {
 	switch namespace {
 	case "ai":
 		patch, err = migrateDecisionSettingPatch(patch)
+	case "appearance":
+		patch, err = migrateFollowSettingPatch(patch, "lang", "langOS")
 	case "editor":
 		patch, err = migrateEditorSettingPatch(patch)
+		if err == nil {
+			patch, err = migrateFollowSettingPatch(patch, "rtl", "rtlFollowLang")
+		}
 	}
 	if err != nil {
 		return nil, err
@@ -106,6 +111,27 @@ func migrateDecisionSettingPatch(patch []byte) ([]byte, error) {
 	fields["decision"], err = json.Marshal(decision)
 	if err != nil {
 		return nil, err
+	}
+	return json.Marshal(fields)
+}
+
+// migrateFollowSettingPatch 处理“跟随”开关与其解析值的输入：
+// 旧客户端只提交解析值（如 lang、rtl）时视为固定选择并关闭跟随，避免提交被跟随解析覆盖；
+// 跟随开关为 null 时还原为默认的跟随，避免规范化把缺失值当作旧配置迁移。
+func migrateFollowSettingPatch(patch []byte, valueKey, followKey string) ([]byte, error) {
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(patch, &fields); err != nil {
+		return nil, err
+	}
+	isNull := func(value json.RawMessage) bool { return bytes.Equal(bytes.TrimSpace(value), []byte("null")) }
+	follow, hasFollow := fields[followKey]
+	switch {
+	case hasFollow && isNull(follow):
+		fields[followKey] = json.RawMessage(`true`)
+	case !hasFollow && len(fields[valueKey]) > 0 && !isNull(fields[valueKey]):
+		fields[followKey] = json.RawMessage(`false`)
+	default:
+		return patch, nil
 	}
 	return json.Marshal(fields)
 }

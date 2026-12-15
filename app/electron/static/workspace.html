@@ -373,8 +373,8 @@
     // 渲染可用工作空间列表
     const wsList = JSON.parse(decodeURIComponent(getSearch("workspaces")) || "[]");
     const missing = decodeURIComponent(getSearch("missing"));
-    // 正常启动沿用所选工作空间的界面语言，仅在用户主动切换语言时覆盖。
-    let workspaceLang = missing ? currentLang : "";
+    // 沿用所选工作空间的界面语言（含跟随系统），仅在用户主动切换语言时覆盖。
+    let workspaceLang = "";
     let langData = applyLang(currentLang)
     const renderWsList = () => {
         const root = document.querySelector(".wsList")
@@ -451,14 +451,14 @@
         safeModeButton.addEventListener("click", () => {
             ipcRenderer.send("siyuan-select-workspace", {
                 workspace: crashWorkspace,
-                lang: currentLang,
+                lang: workspaceLang,
                 safeMode: true,
             });
         });
         normalButton.addEventListener("click", () => {
             ipcRenderer.send("siyuan-select-workspace", {
                 workspace: crashWorkspace,
-                lang: currentLang,
+                lang: workspaceLang,
                 safeMode: false,
             });
         });

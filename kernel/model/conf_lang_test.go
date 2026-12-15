@@ -146,3 +146,18 @@ func TestAppearanceLanguageChangeUpdatesFollowingEditorDirection(t *testing.T) {
 		t.Fatal("fixed left-to-right editor changed direction with the interface language")
 	}
 }
+
+func TestEditorStoreResolvesDirectionAgainstCommittedLanguage(t *testing.T) {
+	previousConf := Conf
+	t.Cleanup(func() { Conf = previousConf })
+	Conf = NewAppConf()
+	Conf.Editor.Store(conf.NewEditor())
+	// 模拟编辑器提交在语言切换前完成规范化：解析结果仍是从左到右，而语言已在配置锁内切换为阿拉伯语
+	stale := conf.NewEditor()
+	stale.RTL = false
+	Conf.Lang = "ar"
+	editorSectionSpec().Store(stale)
+	if !Conf.Editor.Load().RTL {
+		t.Fatal("editor store published a direction resolved against the previous language")
+	}
+}

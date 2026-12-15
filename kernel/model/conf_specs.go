@@ -53,13 +53,20 @@ func tagSectionSpec() *SectionSpec[*conf.Tag] {
 }
 
 func editorSectionSpec() *SectionSpec[*conf.Editor] {
-	return newSectionSpec("editor", &Conf.Editor, func(value *conf.Editor) *conf.Editor {
+	spec := newSectionSpec("editor", &Conf.Editor, func(value *conf.Editor) *conf.Editor {
 		value = conf.NormalizeEditor(value)
 		if appearance := Conf.Appearance.Load(); nil != appearance {
 			ResolveEditorDirection(value, appearance.Lang)
 		}
 		return value
 	}, editorReactions()...)
+	store := spec.Store
+	spec.Store = func(value *conf.Editor) {
+		// 规范化在配置锁外执行，期间界面语言可能已提交；持配置锁发布前按当前语言重新解析内容方向
+		ResolveEditorDirection(value, Conf.Lang)
+		store(value)
+	}
+	return spec
 }
 
 // ResolveEditorDirection 在内容方向跟随界面语言时按语言设置 RTL，返回是否有变化。

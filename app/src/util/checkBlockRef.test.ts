@@ -13,7 +13,7 @@ const setup = (pendingTransactions = Promise.resolve()) => {
     const api = {} as typeof import("./checkBlockRef");
     const timers = new Map<number, () => void>();
     const messages: string[] = [];
-    const requests: {signal: AbortSignal, respond: (data: boolean) => void}[] = [];
+    const requests: {signal: AbortSignal, respond: (response: {code: number, data: boolean, msg: string}) => void}[] = [];
     const progressID = "checkBlockRefProgress";
     let timerID = 0;
     let cancel: (() => void) | undefined;
@@ -32,7 +32,7 @@ const setup = (pendingTransactions = Promise.resolve()) => {
     };
     const window = {
         setTimeout: (action: () => void, delay: number) => {
-            assert.equal(delay, 300);
+            assert.ok(delay === 150 || delay === 300);
             timers.set(++timerID, action);
             return timerID;
         },
@@ -64,7 +64,7 @@ const setup = (pendingTransactions = Promise.resolve()) => {
                                     signal: AbortSignal) => {
             assert.equal(url, "/api/block/checkBlockRef");
             assert.equal(process, false);
-            return new Promise(resolve => requests.push({signal, respond: data => resolve({code: 0, data})}));
+            return new Promise(resolve => requests.push({signal, respond: response => resolve(response)}));
         }},
     };
     runInNewContext(source, {
@@ -76,9 +76,15 @@ const setup = (pendingTransactions = Promise.resolve()) => {
         get cancel() { return cancel; },
         get confirmations() { return confirmations; },
         showProgress: () => {
-            assert.equal(timers.size, 1);
-            timers.values().next().value();
+            const progressTimer = [...timers.entries()].find(([id]) => id === 1);
+            assert.ok(progressTimer);
+            progressTimer[1]();
             assert.equal(document.activeElement, button);
+        },
+        advanceTimers: () => {
+            const pending = [...timers.entries()].filter(([id]) => id !== 1);
+            pending.forEach(([, action]) => action());
+            return pending.length;
         },
     };
 };
@@ -108,16 +114,32 @@ test("cancels all checks sharing the progress overlay and ignores a late result"
     f.cancel();
     assert.deepEqual(await Promise.all([deleting, checking]), [false, undefined]);
     assert.ok(f.requests.every(request => request.signal.aborted));
-    f.requests[0].respond(true);
-    f.requests[1].respond(false);
+    f.requests[0].respond({code: 0, data: true, msg: ""});
+    f.requests[1].respond({code: 0, data: false, msg: ""});
     assert.equal(f.cancel, undefined);
     assert.equal(f.confirmations, 0);
     assert.deepEqual(f.messages, []);
 
     const retry = f.api.confirmBlockRef(blocks);
     assert.equal(f.requests[2].signal.aborted, false);
-    f.requests[2].respond(true);
+    f.requests[2].respond({code: 0, data: true, msg: ""});
     assert.equal(await retry, true);
     assert.equal(f.confirmations, 1);
     assert.equal(f.timers.size, 0);
+});
+
+test("retries a transient block-not-found check before cancelling deletion", async () => {
+    const f = setup();
+    const checking = f.api.confirmBlockRef(blocks);
+    await Promise.resolve();
+    assert.equal(f.requests.length, 1);
+    f.requests[0].respond({code: -1, data: false, msg: "block not found"});
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(f.advanceTimers(), 1);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(f.requests.length, 2);
+    f.requests[1].respond({code: 0, data: false, msg: ""});
+    assert.equal(await checking, true);
+    assert.deepEqual(f.messages, []);
+    assert.equal(f.confirmations, 0);
 });

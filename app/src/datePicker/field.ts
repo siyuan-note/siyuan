@@ -1,5 +1,5 @@
 import {addDays, addMonths, candidateForDay, dateToDays, daysInMonth, daysToDate, formatDate, getDateInputLayout, ICivilDate,
-    IDateConstraints, localToday, normalizeTimeDraft, parseDate, TDateInputFormat, validateDateValue, weekday} from "./model";
+    IDateConstraints, localToday, normalizeTimeDraft, parseDate, parsePastedDateTime, TDateInputFormat, validateDateValue, weekday} from "./model";
 import {createYearInputController} from "./yearInput";
 
 const compactTimeDrafts = new WeakMap<HTMLInputElement, {draft: string; value: string}>();
@@ -30,11 +30,14 @@ export const commitTimeInput = (input: HTMLInputElement) => {
     if (value !== getDateInputDraft(input)) { setDateInputDraft(input, value); }
 };
 
-export const pasteDateTime = (event: ClipboardEvent, options: IDateConstraints, input: HTMLInputElement, setValue: (value: string) => void) => {
+export const pasteDateTime = (event: ClipboardEvent, options: IDateConstraints & {dateFormat?: TDateInputFormat},
+                              input: HTMLInputElement, setValue: (value: string) => void) => {
     const text = event.clipboardData?.getData("text/plain").trim();
-    if (!text || !/^\d{4,}-\d{2}-\d{2}[T \t]+\d/.test(text)) { return; }
+    if (!text) { return; }
+    let value = parsePastedDateTime(text, options.dateFormat);
+    if (value === undefined) { return; }
     event.preventDefault();
-    let value = text.replace(/[ \t]+/, "T");
+    if (value === null) { return; }
     // 整分钟控件先校验完整时间，仅在步长不匹配时舍去秒，避免截断后接受非法时间。
     const validity = validateDateValue(value, options);
     if (validity === "step" && (!options.step || Number(options.step) === 60)) {

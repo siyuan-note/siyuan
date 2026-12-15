@@ -4,6 +4,7 @@ import {getFieldsByData} from "./view";
 import {shouldSubmitDateEdit} from "./dateSubmit";
 import {bindLunarDateEvent, getLunarDateHTML} from "./lunarDate";
 import {bindInlineDatePicker, getInlineDateType, getInlineDateValue, setInlineDateValue, validateInlineDateInput} from "../../../datePicker/inline";
+import {normalizeDateDraft} from "../../../datePicker/model";
 
 export const getDateHTML = (cellElements: HTMLElement[], format?: TAVDateFormat) => {
     const cellValue = genCellValueByElement("date", cellElements[0]).date;
@@ -60,17 +61,6 @@ export const getDateHTML = (cellElements: HTMLElement[], format?: TAVDateFormat)
     </button>
 </div>
 </div>`;
-};
-
-const normalizeDateDraft = (value: string) => {
-    const match = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(value) ||
-        /^(\d{4})\/(\d{1,2})\/(\d{1,2})$/.exec(value) ||
-        /^(\d{4})\.(\d{1,2})\.(\d{1,2})$/.exec(value) ||
-        /^(\d{4})年(\d{1,2})月(\d{1,2})日$/.exec(value) ||
-        /^(\d{4})(\d{2})(\d{2})$/.exec(value);
-    if (!match) { return value; }
-    const [, year, month, day] = match;
-    return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
 };
 
 export const bindDateEvent = (options: {

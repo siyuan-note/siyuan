@@ -96,6 +96,9 @@ test("popup time drafts normalize on blur and commit while preserving constraint
         ok(host.querySelector('[aria-selected="true"] [data-date="2026-12-31"]') !== null, "Calendar follows the pasted date");
         ok(paste(time, "0003-03-12T10:12:34.123") && pasted.commit() === "0003-03-12T10:12:34.123", "Pasting into the time field also sets the date");
         ok(paste(date, "2026-02-31 14:30") && pasted.commit() === "0003-03-12T10:12:34.123", "An invalid paste keeps both values");
+        ok(paste(time, "2026年12月15日下午3点5分40秒") && pasted.commit() === "2026-12-15T15:05:40", "Chinese time keeps seconds");
+        ok(paste(date, "03/04/2026 09:30") && pasted.commit() === "2026-12-15T15:05:40", "Ambiguous dates leave the pair unchanged");
+        ok(paste(date, "20261216091540") && pasted.commit() === "2026-12-16T09:15:40", "Compact timestamps fill both fields");
         ok(!paste(date, "2026-03-01") && !paste(time, "14:30"), "Individual date and time values use ordinary text paste");
         pasted.destroy(); host.remove();
         return "popup time cases passed";

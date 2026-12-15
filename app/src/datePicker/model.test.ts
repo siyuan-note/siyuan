@@ -1,7 +1,32 @@
 import * as assert from "node:assert/strict";
 import test from "node:test";
 import {addDays, addMonths, candidateForDay, dateToDays, daysToDate, formatDate, formatTime,
-    normalizeTimeDraft, parseDate, parseTime, validateDateValue, valueToNumber, weekday} from "./model";
+    normalizeTimeDraft, parseDate, parsePastedDateTime, parseTime, validateDateValue, valueToNumber, weekday} from "./model";
+
+test("pasted local timestamps accept common numeric, Chinese and 12-hour formats", () => {
+    for (const text of ["2026-2-3 9:05:40", "2026/02/03\t09:05:40", "2026.2.3  9:05:40", "20260203T090540",
+        "20260203090540", "20260203 09:05:40", "2026年2月3日9时05分40秒", "2026年2月3日 上午9:05:40",
+        "２０２６／２／３　９：０５：４０", "2026-02-03 9:05:40 am"]) {
+        assert.equal(parsePastedDateTime(text), "2026-02-03T09:05:40", text);
+    }
+    for (const [text, value] of [["2026年2月3日下午3点5分", "2026-02-03T15:05"], ["202602031605", "2026-02-03T16:05"],
+        ["2026/2/3 12:05 AM", "2026-02-03T00:05"], ["2026/2/3 12:05PM", "2026-02-03T12:05"],
+        ["2026-02-03T09:05:40.123", "2026-02-03T09:05:40.123"], ["2028.2.29 9:05", "2028-02-29T09:05"],
+        ["2026-2-3 9:5:4", "2026-02-03T09:05:04"], ["2026-2-3 905", "2026-02-03T09:05"],
+        ["15/12/2026 10:16", "2026-12-15T10:16"], ["12/15/2026, 1:16 PM", "2026-12-15T13:16"]]) {
+        assert.equal(parsePastedDateTime(text), value, text);
+    }
+    assert.equal(parsePastedDateTime("03/04/2026 09:05", "day-month-year"), "2026-04-03T09:05");
+    assert.equal(parsePastedDateTime("03.04.2026 09:05", "month-day-year"), "2026-03-04T09:05");
+    assert.equal(parsePastedDateTime("12/15/2026 09:05", "day-month-year"), null);
+    for (const text of ["03/04/2026 09:05", "2026.2.29 9:05", "2026-2/3 09:05", "202602032400", "20260203090560",
+        "2026年2月3日下午13点05分", "2026/2/3 0:05 pm", "2026-02-03T09:05Z", "2026/2/3 09:05 extra"]) {
+        assert.equal(parsePastedDateTime(text), null, text);
+    }
+    for (const text of ["2026-02-03", "09:05", "20260203", "text"]) {
+        assert.equal(parsePastedDateTime(text), undefined, text);
+    }
+});
 
 test("civil date parsing, arithmetic and weekdays do not depend on a timezone", () => {
     for (const value of ["0001-01-01", "0099-12-31", "1900-02-28", "2000-02-29", "2024-03-10", "2024-11-03", "275760-09-13"]) {

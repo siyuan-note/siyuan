@@ -36,7 +36,7 @@ export interface IDateConstraints {
 }
 export type TDateValidity = "valid" | "required" | "format" | "min" | "max" | "step";
 const DAY = 86400000;
-const pad = (value: number, length = 2) => String(value).padStart(length, "0");
+const pad = (value: number | string, length = 2) => String(value).padStart(length, "0");
 export const isDatePickerType = (type: string): type is TDatePickerType =>
     type === "date" || type === "datetime-local" || type === "time";
 export const daysInMonth = (year: number, month: number) =>
@@ -74,6 +74,16 @@ export const addMonths = (date: ICivilDate, amount: number): ICivilDate => {
     const month = serial % 12 + 1;
     return {year, month, day: Math.min(date.day, daysInMonth(year, month), year === 275760 && month === 9 ? 13 : 31)};
 };
+export const normalizeDateDraft = (value: string) => {
+    const match = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(value) ||
+        /^(\d{4})\/(\d{1,2})\/(\d{1,2})$/.exec(value) ||
+        /^(\d{4})\.(\d{1,2})\.(\d{1,2})$/.exec(value) ||
+        /^(\d{4})年(\d{1,2})月(\d{1,2})日$/.exec(value) ||
+        /^(\d{4})(\d{2})(\d{2})$/.exec(value);
+    if (!match) { return value; }
+    const [, year, month, day] = match;
+    return `${year}-${pad(month)}-${pad(day)}`;
+};
 export const normalizeTimeDraft = (value: string) => {
     if (!/^\d{3,4}$/.test(value)) { return value; }
     const hours = value.slice(0, -2).padStart(2, "0");
@@ -87,6 +97,47 @@ export const parseTime = (value: string): number | undefined => {
     if (hour > 23 || minute > 59 || second > 59) { return; }
     return ((hour * 60 + minute) * 60 + second) * 1000 + Number((match[4] || "").padEnd(3, "0"));
 };
+const pastedDate = (value: string, format?: TDateInputFormat) => {
+    const match = /^(\d{1,2})([-./])(\d{1,2})\2(\d{4})$/.exec(value);
+    if (!match) { return normalizeDateDraft(value); }
+    const [, first, , second, year] = match;
+    // 年份在末尾时以列设置为准。没有月日顺序时，只接受能唯一确定月份的日期。
+    let dayFirst = format === "day-month-year";
+    if (!dayFirst && format !== "month-day-year") {
+        if (Number(first) <= 12 && Number(second) <= 12 && Number(first) !== Number(second)) { return; }
+        dayFirst = Number(first) > 12;
+    }
+    return `${year}-${pad(dayFirst ? second : first)}-${pad(dayFirst ? first : second)}`;
+};
+
+const pastedTime = (value: string) => {
+    const time = value.replace(/^(\d{2})(\d{2})(\d{2})$/, "$1:$2:$3")
+        .replace(/[时時点點](\d{1,2})分(?:(\d{1,2})秒)?$/, (_, minute, second) => ":" + minute + (second ? ":" + second : ""));
+    const match = /^(?:(上午|下午) *)?(\d{1,2}):(\d{1,2})(?::(\d{1,2})(\.\d{1,3})?)?(?: *(am|pm))?$/i.exec(normalizeTimeDraft(time));
+    if (!match) { return; }
+    const [, prefix, hours, minutes, seconds, fraction, suffix] = match;
+    if (prefix && suffix) { return; }
+    let hour = Number(hours);
+    if (prefix || suffix) {
+        if (hour < 1 || hour > 12) { return; }
+        hour = hour % 12 + (prefix === "下午" || suffix?.toLowerCase() === "pm" ? 12 : 0);
+    }
+    return `${pad(hour)}:${pad(minutes)}` + (seconds ? ":" + pad(seconds) + (fraction || "") : "");
+};
+
+// undefined 交给原有单字段粘贴逻辑，null 拦截非法或有歧义的完整日期时间。
+export const parsePastedDateTime = (text: string, format?: TDateInputFormat): string | null | undefined => {
+    const value = text.trim().replace(/[０-９：／．－]/g, char => String.fromCharCode(char.charCodeAt(0) - 0xfee0))
+        .replace(/[^\S\r\n]+/g, " ")
+        .replace(/^(\d{8})(\d{4}|\d{6})$/, "$1 $2").replace(/日(?=上午|下午|\d)/, "日 ");
+    const parts = /^(\d[\d年月日./-]+)(?:,? |[Tt])(.+)$/.exec(value);
+    if (!parts) { return; }
+    const date = pastedDate(parts[1], format);
+    const time = pastedTime(parts[2]);
+    if (!date || !parseDate(date) || !time || parseTime(time) === undefined) { return null; }
+    return `${date}T${time}`;
+};
+
 export const formatTime = (value: number) => {
     const hour = Math.floor(value / 3600000);
     const minute = Math.floor(value / 60000) % 60;

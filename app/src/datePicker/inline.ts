@@ -303,7 +303,7 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
             element.addEventListener("paste", event => {
                 if (composing.has(input) || !available(input)) { return; }
                 // 完整时间戳也显式修改了时间，沿用时间框的输入转发逻辑通知宿主。
-                pasteDateTime(event, getConstraints(input), time, value => setInlineDateValue(input, value));
+                pasteDateTime(event, {...getConstraints(input), dateFormat: options.dateFormat}, time, value => setInlineDateValue(input, value));
             });
             element.addEventListener("input", onInput, true);
             element.addEventListener("change", onChange, true);

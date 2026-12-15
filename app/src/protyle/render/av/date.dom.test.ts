@@ -310,6 +310,11 @@ test("date panels embed a shared calendar without changing range, batch, clear o
         equal(inputs[1].value, "15/12/2026", "The pasted end date uses the column format");
         equal(times[1].value, "10:16", "The pasted end time uses minute precision");
         equal(selectedDate(), "2026-12-15", "The calendar follows a paste into the time field");
+        pasteTimestamp(inputs[0], "03/04/2026 1:05 PM");
+        equal(selectedDate(), "2026-04-03", "The configured day-first order resolves ambiguous dates");
+        equal(times[0].value, "13:05", "The time field converts PM to a 24-hour value");
+        pasteTimestamp(times[0], "2026年2月29日 10:16");
+        equal(selectedDate(), "2026-04-03", "An invalid leap day keeps the selected day");
         pasteTimestamp(inputs[0], "2026-12-14T12:34:45");
         equal(selectedDate(), "2026-12-14", "The calendar follows a paste into the date field");
         pasteTimestamp(inputs[0], "2026-12-15 10:16:99");

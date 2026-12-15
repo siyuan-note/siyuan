@@ -183,7 +183,7 @@ const browserCase = async (source: string, slashTypes: typeof FLASHCARD_SLASH_TY
     const placeholders = [];
     const splitTitles = [];
     const splitFocus = [];
-    for (const mode of ["qa", "multiLineAll", "typedAnswer", "choiceSingle", "choiceMultiple"] as const) {
+    for (const mode of ["qa", "multiLineSteps", "typedAnswer", "choiceSingle", "choiceMultiple"] as const) {
         const emptyBlock = paragraph(mode, "/card");
         editor.appendChild(emptyBlock);
         invoke(emptyBlock, 0, 5, mode);
@@ -206,10 +206,49 @@ const browserCase = async (source: string, slashTypes: typeof FLASHCARD_SLASH_TY
     answer.firstElementChild.textContent = "My answer";
     const beforeEditUndo = transactions.length;
     await opened.restore();
-    return {confirmationRequired, split, splitVisible, splitRestored, template, templateVisible, templateRestored,
+    const editedUndo = [edited.textContent, answer.textContent, transactions.length === beforeEditUndo];
+    const multi = paragraph("multi", "/card");
+    editor.append(multi);
+    invoke(multi, 0, 5, "multiLineSteps");
+    await settle();
+    const message = document.createElement("div");
+    message.id = "message";
+    message.innerHTML = '<button data-type="addFlashcardPoint"></button>';
+    document.body.append(message);
+    const saved: string[][] = [];
+    let closed = 0;
+    const finish = opened.bindPoints(message, async ids => { saved.push(ids); }, () => { closed++; });
+    const write = (text: string, offset = text.length) => {
+        const target = editor.lastElementChild.firstElementChild as HTMLElement;
+        target.focus();
+        target.textContent = text;
+        selection.collapse(target.firstChild || target, offset);
+        target.dispatchEvent(new InputEvent("input", {bubbles: true, inputType: "insertText"}));
+    };
+    const enter = (options: KeyboardEventInit = {}) => !editor.dispatchEvent(new KeyboardEvent("keydown",
+        {key: "Enter", cancelable: true, ...options}));
+    const mobile = () => !editor.dispatchEvent(new InputEvent("beforeinput", {inputType: "insertParagraph", cancelable: true}));
+    write("one", 1);
+    const middle = enter();
+    write("one");
+    const handled = [middle, enter({shiftKey: true}), enter({isComposing: true}), enter()];
+    write("two");
+    handled.push(mobile());
+    write("three");
+    message.querySelector("button").click();
+    write("four");
+    write("");
+    handled.push(enter());
+    write("ordinary");
+    handled.push(enter(), mobile());
+    await finish();
+    const authored = [...editor.children].slice(-5).map(block => block.textContent);
+    const pointIDs = Array.from(editor.querySelectorAll<HTMLElement>("[data-node-id]")).slice(-5).map(block => block.dataset.nodeId);
+    const points = {handled, closed, authored, saved: saved.map(ids => ids.map(id => pointIDs.indexOf(id)))};
+    return {points, confirmationRequired, split, splitVisible, splitRestored, template, templateVisible, templateRestored,
         blankNeedsNoConfirmation, list: listChanges, listPreserved, listCaretKept, cancelled, undoMarks,
         unaffected: [changed, replaced, collapsed, selected, switched].map(block => block.textContent), updates,
-        placeholders, splitTitles, splitFocus, editedUndo: [edited.textContent, answer.textContent, transactions.length === beforeEditUndo]};
+        placeholders, splitTitles, splitFocus, editedUndo};
 };
 
 const runInAuthoringBrowser = async (body: string) => {
@@ -237,6 +276,53 @@ const runInAuthoringBrowser = async (body: string) => {
 const authoringSource = (file: string) => transpileModule(readFileSync("src/card/" + file, "utf8"), {
     compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
 }).outputText;
+
+const pointEditorCase = (source: string, css: string) => {
+    const style = document.createElement("style");
+    style.textContent = css;
+    document.head.append(style);
+    const root = document.createElement("div");
+    root.className = "card__v2-advanced-section";
+    root.style.width = "260px";
+    root.style.fontSize = "24px";
+    document.body.append(root);
+    const exports: Record<string, unknown> = {};
+    const excluded: string[][] = [];
+    const dependencies = {
+        "../util/escape": {escapeAttr: String, escapeHtml: String},
+        "./flashcardV2ImageControls": {openFlashcardBlockSearch: (_id: string, select: (id: string, text: string) => void,
+            options: {exclude: string[]}) => {
+            excluded.push(options.exclude);
+            select("c", "C");
+        }},
+    };
+    new Function("exports", "require", source)(exports, (path: keyof typeof dependencies) => dependencies[path]);
+    const original = ["q", "a", "b"];
+    const changes: string[][] = [];
+    const {bindFlashcardPoints} = exports as typeof import("./flashcardV2Points");
+    const ids = bindFlashcardPoints(root, original, id => id.repeat(90), () => changes.push(ids()));
+    const click = (row: number, control: number) =>
+        root.querySelectorAll(".card__v2-point")[row].querySelectorAll("button")[control].click();
+    const fits = root.scrollWidth <= root.clientWidth;
+    root.querySelector<HTMLButtonElement>(":scope > div:last-child button").click();
+    click(2, 0);
+    click(0, 1);
+    click(2, 2);
+    click(0, 2);
+    const locked = [...root.querySelectorAll(".card__v2-point button")].every(button => button.matches(":disabled"));
+    return {original, changes, excluded, locked, fits};
+};
+
+test("multi-line editing keeps the question, changes only the draft order and retains one point", async () => {
+    const css = ["util/_reset.scss", "business/_block.scss", "business/_card.scss"]
+        .map(file => compile("src/assets/scss/" + file, {quietDeps: true}).css).join("\n");
+    const result = await runInAuthoringBrowser("window.siyuan={languages:{}};(" + pointEditorCase.toString() + ")(" +
+        JSON.stringify(authoringSource("flashcardV2Points.ts")) + "," + JSON.stringify(css) + ");");
+    assert.deepEqual(result, {
+        original: ["q", "a", "b"], excluded: [["q", "a", "b"]], locked: true, fits: true,
+        changes: [["q", "a", "b", "c"], ["q", "a", "c", "b"], ["q", "c", "a", "b"], ["q", "c", "a"], ["q", "a"]],
+    });
+});
 
 const blockReferenceFocusCase = (hintProgram: string, selectionProgram: string, focusProgram: string,
     newFileProgram: string, formProgram: string) => {
@@ -695,7 +781,7 @@ const quickTextCase = async (program: string) => {
         fetchFlashcardV2Data: async (_endpoint: string, request: {query: {root: {value: string}}}) => ({
             cards: [{card: {sourceID: request.query.root.value}}],
         }),
-        loadFlashcardV2AdvancedCandidate: async ({card}: {card: {sourceID: string}}) => ({edit: {sourceID: card.sourceID}}),
+        loadFlashcardV2AdvancedCandidate: async ({card}: {card: {sourceID: string}}) => ({edit: {sourceID: card.sourceID, references: [{entityID: "q"}, {entityID: "a"}]}}),
         openFlashcardV2Direction: (sourceID: string) => adjusted.push(sourceID),
         openFlashcardV2AdvancedSourceEditor: (_ids: string[], edit: {sourceID: string}) => adjusted.push(edit.sourceID),
         markFlashcardV2SourceBlock: () => {},
@@ -716,7 +802,8 @@ const quickTextCase = async (program: string) => {
     };
     await action(["q", "a"], "qa", draft);
     await click("adjustFlashcardSource");
-    await action(["q", "a"], "multiLineAll", draft);
+    await action(["q", "a"], "multiLineSteps", {...draft, bindPoints: (_message: HTMLElement, save: (ids: string[]) => Promise<void>) =>
+        async () => { await save(["q", "a", "b"]); await save(["q", "a", "b", "c"]); }});
     await click("adjustFlashcardSource");
     await action(["q", "a"], "typedAnswer", draft);
     await click("undoFlashcardSource");
@@ -737,11 +824,16 @@ test("slash creation uses type defaults and adjusts or undoes only the new card 
     const result: Awaited<ReturnType<typeof quickTextCase>> = await runInAuthoringBrowser(
         "window.siyuan={languages:{undo:'Undo',flashcardQuickTextCreated:'Created'}};(" +
         quickTextCase.toString() + ")(" + JSON.stringify(script) + ");");
-    const [qa, multiLine, typed, undoTyped, single, multiple, undoMultiple, restoreMultiple, retryMultiple] = result.requests;
+    const [qa, multiLine, second, third, typed, undoTyped, single, multiple, undoMultiple, restoreMultiple, retryMultiple] = result.requests;
     assert.equal(qa[0], "createBasicSource");
     assert.equal(qa[1].direction, "forward");
     assert.equal(multiLine[0], "createAdvancedSource");
-    assert.equal(multiLine[1].mode, "multiLineAll");
+    assert.equal(multiLine[1].mode, "multiLineSteps");
+    assert.equal(second[0], "updateAdvancedSource");
+    assert.equal(second[1].expectedRevisionID, "rev-2");
+    assert.equal(third[1].expectedRevisionID, "rev-3");
+    assert.equal(third[1].sourceID, multiLine[1].sourceID);
+    assert.deepEqual(third[1].blockIDs, ["q", "a", "b", "c"]);
     assert.equal(typed[1].mode, "typedAnswer");
     assert.deepEqual(typed[1].typedConfig, {fuzzyMaxRatio: 0.1, trimWhitespace: true, collapseWhitespace: true});
     assert.deepEqual(result.adjusted, [qa[1].sourceID, multiLine[1].sourceID]);
@@ -751,10 +843,10 @@ test("slash creation uses type defaults and adjusts or undoes only the new card 
     }
     assert.deepEqual([undoTyped, undoMultiple, restoreMultiple, retryMultiple].map(([route, body]) =>
         [route, body.sourceID, body.action, body.expectedRevision]), [
-        ["manageSourceLifecycle", typed[1].sourceID, "delete", "rev-3"],
-        ["manageSourceLifecycle", multiple[1].sourceID, "delete", "rev-6"],
-        ["manageSourceLifecycle", multiple[1].sourceID, "restore", "rev-7"],
+        ["manageSourceLifecycle", typed[1].sourceID, "delete", "rev-5"],
         ["manageSourceLifecycle", multiple[1].sourceID, "delete", "rev-8"],
+        ["manageSourceLifecycle", multiple[1].sourceID, "restore", "rev-9"],
+        ["manageSourceLifecycle", multiple[1].sourceID, "delete", "rev-10"],
     ]);
     assert.equal(result.restored, 2);
     assert.equal(result.removed, 2);
@@ -1085,6 +1177,11 @@ test("slash card commands ask before splitting and directly handle empty paragra
         browserCase.toString() + ")(" + JSON.stringify(authoringSource("flashcardV2Authoring.ts")) + "," +
         JSON.stringify(FLASHCARD_SLASH_TYPES) + ");");
     assert.deepEqual(result, {
+        points: {
+            handled: [false, false, false, true, true, true, false, false],
+            closed: 1, authored: ["Question", "one", "two", "three", "ordinary"],
+            saved: [[0, 1, 2], [0, 1, 2, 3], [0, 1, 2, 3, 4], [0, 1, 2, 3]],
+        },
         confirmationRequired: true,
         split: [["update", "Question "], ["insert", " Answer"]],
         splitVisible: ["Question ", " Answer"],
@@ -1716,8 +1813,8 @@ const imageAuthoringAuxiliaryCase = async (searchSource: string, outlineSource: 
         (path: string) => dependencies[path]);
     run(searchSource, searchModule);
     run(outlineSource, outlineModule);
-    const {openFlashcardImageExplanationSearch, readFlashcardImageExplanationSummary} = searchModule as typeof import("./flashcardV2ImageControls");
-    openFlashcardImageExplanationSearch("image-source", (id, summary) => selected.push(id, summary));
+    const {openFlashcardBlockSearch, readFlashcardImageExplanationSummary} = searchModule as typeof import("./flashcardV2ImageControls");
+    openFlashcardBlockSearch("image-source", (id, summary) => selected.push(id, summary));
     const input = dialog.querySelector("input");
     await new Promise(resolve => setTimeout(resolve, 0));
     const currentCandidates = [...dialog.querySelectorAll("button")].map(button => button.querySelector(".b3-list-item__text").textContent);

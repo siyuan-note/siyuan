@@ -128,7 +128,7 @@ const setup = (initialShapeType = "rectangle", origin = {x: .1, y: .2} as {x?: n
             querySelectorAll: () => tools, closest: (selector: string) => selector === ".card__v2-advanced-dialog" ? imageDialog : undefined,
             contains: () => true}),
         bindFlashcardV2Pinch: () => {}, escapeAttr: (value: string) => value, genUUID: () => `generated-${++id}`,
-        openFlashcardImageExplanationSearch: (_source: string, select: (id: string, summary: string) => void) =>
+        openFlashcardBlockSearch: (_source: string, select: (id: string, summary: string) => void) =>
             select("20261128123000-abcdefg", "Explanation"),
         extendFlashcardV2ImageRegion, flashcardImageOCRRegions, flashcardV2ImageRegionContains,
         fetchPost: (url: string, request: {localOnly: boolean}, callback: (value: object) => void) => {

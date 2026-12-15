@@ -17,13 +17,14 @@ import {
 import {openFlashcardV2ReviewConfig} from "./flashcardV2ReviewConfig";
 import {bindFlashcardV2ReviewOptions, flashcardV2ReviewOptionsHTML, flashcardV2StudyOrderHTML} from "./flashcardV2ReviewOptions";
 import {bindFlashcardV2Pinch} from "./flashcardV2ImageViewport";
-import {openFlashcardImageExplanationSearch, readFlashcardImageExplanationSummary} from "./flashcardV2ImageControls";
+import {openFlashcardBlockSearch, readFlashcardImageExplanationSummary} from "./flashcardV2ImageControls";
 import {showFlashcardImageOutline} from "./flashcardV2ImageOutline";
 import {flashcardConfigApi} from "../config/tabs/flashcardRuntime";
 import {priorityLabel, reviewStateLabel} from "./flashcardV2Study";
 import {createFlashcardV2AnkiImportState} from "./flashcardV2AnkiImport";
 import {loadFlashcardV2GroupNumbers} from "./flashcardV2GroupNumber";
 import {openFlashcardV2Template} from "./flashcardV2Template";
+import {bindFlashcardPoints} from "./flashcardV2Points";
 import {openFlashcardV2Ordered} from "./flashcardV2Ordered";
 import {Dialog, renderDialogTitle} from "../dialog";
 import {AdaptiveDialog} from "../dialog/adaptiveDialog";
@@ -6496,7 +6497,7 @@ const bindFlashcardV2ImageEditor = (element: Element, assetID: string,
     }
     explanationSearch?.addEventListener("click", () => {
         const shapeID = shapes[selected]?.id;
-        openFlashcardImageExplanationSearch(sourceBlockID, (id, summary) => {
+        openFlashcardBlockSearch(sourceBlockID, (id, summary) => {
             const index = shapes.findIndex(shape => shape.id === shapeID);
             if (destroyed || index < 0) {
                 return;
@@ -6938,7 +6939,7 @@ ${membershipCardIDs?.length ? `<div class="card__v2-advanced-section-action"><bu
         <option value="cloze">${window.siyuan.languages.flashcardClozeCards}</option>
         <option value="orderedSingle">${window.siyuan.languages.flashcardOrderedSingle}</option>
         <option value="orderedCards">${window.siyuan.languages.flashcardOrderedCards}</option>
-        ${blockIDs.length >= 2 ? `<option value="multiLineAll">${window.siyuan.languages.flashcardMultiLineAll}</option><option value="multiLineSteps">${window.siyuan.languages.flashcardMultiLineSteps}</option>` : ""}
+        ${blockIDs.length >= 2 ? `<option value="multiLineSteps">${window.siyuan.languages.flashcardMultiLineSteps}</option><option value="multiLineAll">${window.siyuan.languages.flashcardMultiLineAll}</option>` : ""}
         ${blockIDs.length >= 2 ? `<option value="typedAnswer">${window.siyuan.languages.flashcardTypedAnswer}</option>` : ""}
         ${imageSource ? `<option value="imageOcclusion">${window.siyuan.languages.flashcardImageOcclusion}</option>` : ""}
         ${blockIDs.length >= 3 ? `<option value="choiceSingle">${window.siyuan.languages.flashcardChoiceSingle}</option><option value="choiceMultiple">${window.siyuan.languages.flashcardChoiceMultiple}</option>` : ""}
@@ -6949,6 +6950,7 @@ ${clozeEditorHTML}
 ${imageEditorHTML}
 ${choiceEditorHTML}
 ${typedEditorHTML}
+${blockIDs.length >= 2 ? "<div data-type=\"multiLineEditor\" class=\"fn__none card__v2-advanced-section\"></div>" : ""}
 <div class="card__v2-advanced-summary"><span>${window.siyuan.languages.blockCount}</span><strong>${blockIDs.length}</strong></div>
 ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
     <div class="b3-label__text">${window.siyuan.languages.flashcardReviewSet}</div>
@@ -6981,6 +6983,13 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                 const imageElement = dialog.element.querySelector('[data-type="imageEditor"]');
                 const choiceElement = dialog.element.querySelector('[data-type="choiceEditor"]');
                 const typedElement = dialog.element.querySelector('[data-type="typedEditor"]');
+                const pointsElement = dialog.element.querySelector<HTMLElement>('[data-type="multiLineEditor"]');
+                const multiLineMode = () => modeElement.value === "multiLineSteps" || modeElement.value === "multiLineAll";
+                let pointIDs: () => string[];
+                const selectedIDs = () => multiLineMode() && pointIDs ? pointIDs() : blockIDs;
+                const updateCount = () => {
+                    dialog.element.querySelector(".card__v2-advanced-summary strong").textContent = String(selectedIDs().length);
+                };
                 const choiceInputs = [...dialog.element.querySelectorAll<HTMLInputElement>('[data-type="choiceCorrect"]')];
                 const dynamicChoice = dialog.element.querySelector('[data-type="choiceDynamic"]') as HTMLInputElement;
                 const dynamicChoiceCount = dialog.element.querySelector('[data-type="choiceDynamicCount"]') as HTMLInputElement;
@@ -7113,6 +7122,14 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                     imageElement?.classList.toggle("fn__none", !imageMode);
                     choiceElement?.classList.toggle("fn__none", !choiceMode);
                     typedElement?.classList.toggle("fn__none", modeElement.value !== "typedAnswer");
+                    pointsElement?.classList.toggle("fn__none", !multiLineMode());
+                    if (multiLineMode() && !pointIDs) {
+                        pointIDs = bindFlashcardPoints(pointsElement, blockIDs, id => flashcardV2BlockText(id, doms[id] || ""), () => {
+                            updateCount();
+                            updateConfirm();
+                        });
+                    }
+                    updateCount();
                     choiceInputs.forEach((input) => {
                         input.type = modeElement.value === "choiceMultiple" ? "checkbox" : "radio";
                     });
@@ -7208,7 +7225,7 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                         sourceID,
                         expectedRevisionID: imageSavedRevision || edit?.expectedRevisionID,
                         mode,
-                        blockIDs: mode === "imageOcclusion" ? [imageSource.blockID] : blockIDs,
+                        blockIDs: mode === "imageOcclusion" ? [imageSource.blockID] : selectedIDs(),
                         contextBlockIDs: contextBlockIDs.length ? contextBlockIDs : undefined,
                         clozeGroups,
                         inlineOcclusions: (mode === "cloze" || mode === "orderedSingle" ||
@@ -7629,11 +7646,12 @@ export const getFlashcardV2BadgeMenuItems = async (blocks: ReadonlyMap<string, E
 const clozeSourceSupportsInlineGroups = (edit: IFlashcardV2AdvancedEdit) =>
     edit.generationConfig.occlusions?.length > 0 && !edit.references.some(reference => reference.role.startsWith("occlusion:"));
 
-const showFlashcardV2CreationMessage = (messageID: string, title: string) => {
+const showFlashcardV2CreationMessage = (messageID: string, title: string, addPoint = false) => {
     const lang = window.siyuan.languages;
     showMessage(`<div class="b3-snackbar__actions"><div class="b3-snackbar__body">${escapeHtml(title)}</div>
+${addPoint ? `<button type="button" data-type="addFlashcardPoint" class="b3-button b3-button--white b3-button--wrap b3-snackbar__action">${escapeHtml(lang.flashcardAddPoint)}</button>` : ""}
 <button type="button" data-type="undoFlashcardSource" class="b3-button b3-button--white b3-button--wrap b3-snackbar__action">${escapeHtml(lang.undo)}</button>
-<button type="button" data-type="adjustFlashcardSource" class="b3-button b3-button--white b3-button--wrap b3-snackbar__action">${escapeHtml(lang.flashcardAdjustClozeGroup)}</button></div>`, 6000, "info", messageID);
+<button type="button" data-type="adjustFlashcardSource" class="b3-button b3-button--white b3-button--wrap b3-snackbar__action">${escapeHtml(lang.flashcardAdjustClozeGroup)}</button></div>`, addPoint ? 0 : 6000, "info", messageID);
     const message = document.querySelector<HTMLElement>(`#message [data-id="${messageID}"] .b3-snackbar__actions`);
     message?.addEventListener("mousedown", event => {
         if (event.target instanceof HTMLButtonElement) { event.preventDefault(); }
@@ -7754,14 +7772,22 @@ const createQuickFlashcardV2TextSource = async (blockIDs: string[], mode: Exclud
     let revisionID = response.data.sourceRevision.revisionID;
     markFlashcardV2SourceBlock(blockIDs[0]);
     const messageID = "flashcard-quick-text";
-    const message = showFlashcardV2CreationMessage(messageID, lang.flashcardQuickTextCreated);
+    const message = showFlashcardV2CreationMessage(messageID, lang.flashcardQuickTextCreated, !!draft.bindPoints);
     if (!message) { return; }
+    const finishPoints = draft.bindPoints?.(message, async ids => {
+        const request = {sourceID, mode: "multiLineSteps", blockIDs: ids, expectedRevisionID: revisionID,
+            operationID: genUUID(), updatedAt: Date.now()};
+        const updated = await retry(() => fetchSyncPost("/api/flashcard/updateAdvancedSource", request));
+        if (updated.code !== 0) { throw new Error(lang.flashcardSaveFailed); }
+        revisionID = updated.data.sourceRevision.revisionID;
+    }, () => hideMessage(messageID));
     const lifecycle = (action: "delete" | "restore", expectedRevision: string) => {
         const request = {sourceID, action, expectedRevision, operationID: genUUID(), changedAt: Date.now()};
         return retry(() => fetchSyncPost("/api/flashcard/manageSourceLifecycle", request));
     };
     message.querySelector('[data-type="undoFlashcardSource"]')?.addEventListener("click", () => {
         void submitFlashcardV2Form(message, async () => {
+            await finishPoints?.();
             const removed = await lifecycle("delete", revisionID);
             if (removed.code !== 0) { return false; }
             try {
@@ -7778,6 +7804,7 @@ const createQuickFlashcardV2TextSource = async (blockIDs: string[], mode: Exclud
     });
     message.querySelector('[data-type="adjustFlashcardSource"]')?.addEventListener("click", () => {
         void submitFlashcardV2Form(message, async () => {
+            await finishPoints?.();
             const result = await fetchFlashcardV2Data<{cards: IFlashcardSearchResult[]}>("/api/flashcard/queryCards", {
                 query: {version: 1, root: {operator: "predicate", field: "sourceID", comparator: "equal", value: sourceID}},
                 options: {now: Date.now(), includeInactive: true, includeSuspended: true, includeBuried: true, includePaused: true},
@@ -7791,7 +7818,8 @@ const createQuickFlashcardV2TextSource = async (blockIDs: string[], mode: Exclud
             const candidate = await loadFlashcardV2AdvancedCandidate(result.cards[0]);
             if (!candidate || !message.isConnected || !draft.isCurrent()) { return false; }
             hideMessage(messageID);
-            openFlashcardV2AdvancedSourceEditor(blockIDs, candidate.edit, undefined, undefined, mode,
+            const ids = mode === "multiLineSteps" ? candidate.edit.references.map(reference => reference.entityID) : blockIDs;
+            openFlashcardV2AdvancedSourceEditor(ids, candidate.edit, undefined, undefined, mode,
                 undefined, response.data.cards.created || []);
             return true;
         });

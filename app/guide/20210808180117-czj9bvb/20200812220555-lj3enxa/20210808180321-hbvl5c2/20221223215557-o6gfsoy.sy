@@ -7,7 +7,7 @@
 		"id": "20221223215557-o6gfsoy",
 		"title": "闪卡",
 		"type": "doc",
-		"updated": "20261211132321"
+		"updated": "20261215193433"
 	},
 	"Children": [
 		{
@@ -259,7 +259,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614194151-667efp1",
-				"updated": "20261211131818"
+				"updated": "20261215193433"
 			},
 			"Children": [
 				{
@@ -274,7 +274,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614194151-l3dy84x",
-				"updated": "20261202175101"
+				"updated": "20261215193433"
 			},
 			"Children": [
 				{
@@ -546,6 +546,97 @@
 				{
 					"Type": "NodeText",
 					"Data": "，可取消快捷制卡，手动创建的卡源会保留。以后再制卡，原来的卡片、排期和复习记录都会恢复。一次选中多个块时，如果所有能制卡的块都已启用快捷制卡，就会一起取消。否则只补上缺少的快捷卡源。整篇文档制卡时，复习卡面会在正文上方显示文档标题。"
+				}
+			]
+		},
+		{
+			"ID": "20261215192049-htp4z7g",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261215192049-htp4z7g",
+				"updated": "20261215193433"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在空段落输入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "多行卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。移动端也可以点键盘工具栏的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "+"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "多行卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。写好题目后，在下方填写第一个要点。在最后一个要点末尾按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或点 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "添加要点"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 继续添加。在空行再按一次 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 就可以接着写正文。"
+				}
+			]
+		},
+		{
+			"ID": "20261215192049-ej4of5n",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261215192049-ej4of5n",
+				"updated": "20261215192049"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "复习时默认逐项揭示，全部揭示后给整张卡评分。点题目旁的闪卡图标调整卡源，可以选择已有块添加为要点、移除要点或调整揭示顺序。这些操作不会删除或移动原文，也不会重置复习进度。"
 				}
 			]
 		},

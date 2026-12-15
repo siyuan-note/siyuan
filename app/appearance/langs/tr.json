@@ -1,4 +1,7 @@
 {
+	"flashcardAddPoint": "Nokta ekle",
+	"flashcardQASlash": "İleri, ters veya çift yönlü tekrar",
+	"flashcardMultiLineSlash": "Tek soru, kilit noktaları tek tek göster",
 	"workspaceSelection": "Başlangıçta çalışma alanı seç",
 	"workspaceSelectionTip": "Etkinleştirildiğinde masaüstü uygulaması her açılışta bir çalışma alanı seçmenizi ister. Devre dışı bırakıldığında son kullandığınız çalışma alanı otomatik olarak açılır. Bu ayar bu cihazdaki tüm çalışma alanları için geçerlidir",
 	"workspaceSelectionError": "Başlangıçta çalışma alanı seçme ayarı okunamadı veya kaydedilemedi",

@@ -1,4 +1,7 @@
 {
+	"flashcardAddPoint": "Dodaj punkt",
+	"flashcardQASlash": "Powtarzaj w przód, wstecz lub w obu kierunkach",
+	"flashcardMultiLineSlash": "Jedno pytanie, odkrywaj punkty po kolei",
 	"workspaceSelection": "Wybierz obszar roboczy przy uruchamianiu",
 	"workspaceSelectionTip": "Po włączeniu aplikacja komputerowa przy każdym uruchomieniu prosi o wybór obszaru roboczego. Po wyłączeniu automatycznie otwiera ostatnio używany obszar roboczy. To ustawienie dotyczy wszystkich obszarów roboczych na tym urządzeniu",
 	"workspaceSelectionError": "Nie można odczytać ani zapisać ustawienia wyboru obszaru roboczego przy uruchamianiu",

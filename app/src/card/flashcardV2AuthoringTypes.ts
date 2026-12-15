@@ -1,6 +1,6 @@
 export const FLASHCARD_SLASH_TYPES = [
     {id: "flashcardQA", mode: "qa", label: "flashcardQA"},
-    {id: "flashcardMultiLine", mode: "multiLineAll", label: "flashcardMultiLine"},
+    {id: "flashcardMultiLine", mode: "multiLineSteps", label: "flashcardMultiLine"},
     {id: "flashcardTypedAnswer", mode: "typedAnswer", label: "flashcardTypedAnswer"},
     {id: "flashcardChoiceSingle", mode: "choiceSingle", label: "flashcardChoiceSingle"},
     {id: "flashcardChoiceMultiple", mode: "choiceMultiple", label: "flashcardChoiceMultiple"},
@@ -24,4 +24,5 @@ export interface IFlashcardV2SlashDraft {
     cancelled: () => void;
     failed: () => void;
     restore: () => Promise<void>;
+    bindPoints?: (message: HTMLElement, save: (ids: string[]) => Promise<void>, close: () => void) => () => Promise<void>;
 }

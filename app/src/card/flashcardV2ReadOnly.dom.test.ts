@@ -220,6 +220,19 @@ const browserCase = async (source: string, luteSource: string, reviewCSS: string
         source: {sourceType: "cloze", generationConfig: {occlusions: ["a", "b", "c", "d"].map((id, displayOrder) =>
             ({id, displayOrder, groupIDs: ["group"]}))}},
     };
+    for (const revealMode of ["steps", "all"]) {
+        const answers = document.createElement("div");
+        answers.innerHTML = "<div data-multi-line-answer class=card__v2-multi-line-answer--hidden>A</div>".repeat(2);
+        const multi = prepareFlashcardV2Reveal(answers, {...model,
+            source: {sourceType: "multi-line", generationConfig: {revealMode}}});
+        check.equal(multi.revealNext(), revealMode === "all");
+        check.equal(answers.firstElementChild.className, "");
+        if (revealMode === "steps") {
+            check.equal(answers.lastElementChild.className, "card__v2-multi-line-answer--hidden");
+            check.equal(multi.revealNext(), true);
+        }
+        check.equal(answers.lastElementChild.className, "");
+    }
     const grouped = prepareFlashcardV2Reveal(cloze, model);
     check.deepEqual(corners(), [["5px", "0px"], ["0px", "0px"], ["0px", "5px"], whole, whole]);
     check.deepEqual(spans.map(rects), geometry);

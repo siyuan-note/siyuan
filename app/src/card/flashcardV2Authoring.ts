@@ -10,7 +10,7 @@ import {fetchSyncPost} from "../util/fetch";
 import {showMessage} from "../dialog/message";
 import {FLASHCARD_SLASH_TYPES, type TFlashcardAuthoringMode} from "./flashcardV2AuthoringTypes";
 
-const hasContent = (fragment: DocumentFragment) =>
+const hasContent = (fragment: DocumentFragment | Element) =>
     Boolean(fragment.textContent.replaceAll(Constants.ZWSP, "").trim() ||
         fragment.querySelector("img, audio, video, iframe, [data-type~=inline-math], [data-type~=block-ref]"));
 
@@ -21,6 +21,137 @@ const childListParagraphs = (block: HTMLElement) => {
     }
     return Array.from(item.querySelectorAll<HTMLElement>(
         ':scope > [data-type="NodeList"] > [data-type="NodeListItem"] > [data-type="NodeParagraph"]'));
+};
+
+// 仅在本次快捷制卡的最后一个要点接管回车。空段落先作为正文，输入内容后再加入卡源。
+const bindMultiLinePoints = (protyle: IProtyle, question: HTMLElement, first: HTMLElement, isCurrent: () => boolean,
+    message: HTMLElement, save: (ids: string[]) => Promise<void>, close: () => void) => {
+    const controller = new AbortController();
+    const {signal} = controller;
+    const editor = protyle.wysiwyg.element;
+    const points = [first];
+    const add = message.querySelector<HTMLButtonElement>('[data-type="addFlashcardPoint"]');
+    const last = () => points[points.length - 1];
+    const content = () => getContenteditableElement(last());
+    const filled = () => hasContent(content());
+    const current = () => !signal.aborted && message.isConnected && isCurrent() && editor.contains(last()) &&
+        last().dataset.type === "NodeParagraph" && !protyle.disabled && !protyle.lite;
+    const stop = () => {
+        controller.abort();
+        observer.disconnect();
+        add.disabled = true;
+    };
+    const finish = () => {
+        if (signal.aborted) { return; }
+        stop();
+        if (message.isConnected) { close(); }
+    };
+    const observer = new MutationObserver(() => {
+        if (!message.isConnected) { stop(); }
+    });
+    observer.observe(document.getElementById("message"), {childList: true, subtree: true});
+    let pending = Promise.resolve();
+    let failed = false;
+    const report = (error: unknown) => {
+        if (failed) { return; }
+        failed = true;
+        finish();
+        console.error("Flashcard point update failed", error);
+        showMessage(window.siyuan.languages.flashcardSaveFailed, 6000, "error");
+    };
+    // 快速连续输入时，先等待新段落落盘，再按顺序使用上次返回的卡源版本。
+    let bound = true;
+    const sync = () => {
+        if (!current() || points.length === 1) { return; }
+        const includeLast = filled();
+        if (bound === includeLast) { return; }
+        bound = includeLast;
+        const answers = bound ? points : points.slice(0, -1);
+        const ids = [question.dataset.nodeId, ...answers.map(point => point.dataset.nodeId)];
+        pending = pending.then(async () => {
+            if (!failed) { await save(ids); }
+        }).catch(report);
+    };
+    const append = () => {
+        if (!current()) { finish(); return; }
+        sync();
+        if (!filled()) {
+            focusBlock(last());
+            return;
+        }
+        const previous = last();
+        const point = genEmptyElement(false, false);
+        const id = point.dataset.nodeId;
+        previous.after(point);
+        points.push(point);
+        bound = false;
+        const inserted = transaction(protyle, [{action: "insert", id, previousID: previous.dataset.nodeId, data: point.outerHTML}],
+            [{action: "delete", id}], {awaitResponse: true});
+        const persisted = Promise.resolve(inserted).catch(error => {
+            if (point === last() && current() && !filled() && point.previousElementSibling === previous) {
+                const focused = point.contains(window.getSelection()?.anchorNode);
+                point.remove();
+                if (focused) { focusBlock(previous, undefined, false); }
+            }
+            report(error);
+        });
+        pending = Promise.all([pending, persisted]).then(() => {});
+        focusBlock(point);
+        point.scrollIntoView({block: "nearest"});
+    };
+    const enter = (event: KeyboardEvent | InputEvent) => {
+        if (!current()) { finish(); return; }
+        const selection = window.getSelection();
+        if (!event.cancelable || event.defaultPrevented || event.isComposing || !selection?.isCollapsed ||
+            !selection.rangeCount || !content().contains(selection.anchorNode) ||
+            protyle.hint?.element && !protyle.hint.element.classList.contains("fn__none")) { return; }
+        const tail = selection.getRangeAt(0).cloneRange();
+        tail.setEnd(content(), content().childNodes.length);
+        if (hasContent(tail.cloneContents())) { return; }
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (!filled()) {
+            sync();
+            if (points.length > 1) {
+                finish();
+            } else {
+                const lang = window.siyuan.languages;
+                showMessage(lang.flashcardInvalidField.replace("${field}", lang.flashcardMultiLinePoint));
+            }
+            return;
+        }
+        append();
+    };
+    editor.addEventListener("keydown", event => {
+        if (event.isComposing || event.keyCode === 229) { return; }
+        if (event.key === "Escape") { finish(); return; }
+        if (event.key === "Enter" && !event.altKey && !event.shiftKey && !event.ctrlKey && !event.metaKey) {
+            enter(event);
+        }
+    }, {signal, capture: true});
+    editor.addEventListener("beforeinput", (event: InputEvent) => {
+        if (event.inputType === "insertParagraph") { enter(event); }
+    }, {signal, capture: true});
+    editor.addEventListener("input", (event: InputEvent) => {
+        if (!event.isComposing) { sync(); }
+    }, {signal});
+    editor.addEventListener("compositionend", sync, {signal});
+    document.addEventListener("focusin", event => {
+        const target = event.target;
+        if (target instanceof Node && target !== editor && !question.contains(target) &&
+            !points.some(point => point.contains(target)) && !message.closest(".b3-snackbar")?.contains(target) &&
+            !message.contains(target)) {
+            sync();
+            finish();
+        }
+    }, {signal});
+    add.addEventListener("click", append, {signal});
+    return async () => {
+        sync();
+        stop();
+        await pending;
+        await protyle.wysiwyg.flushPendingInput();
+    };
 };
 
 export const captureFlashcardSlashCancellation = (protyle: IProtyle, block: HTMLElement, range: Range) => {
@@ -107,7 +238,7 @@ export const runFlashcardSlashCommand = (protyle: IProtyle, block: HTMLElement, 
         if (!bindExisting) {
             const question = isChoice ? lang.flashcardChoiceQuestion : lang.flashcardQuestion;
             const answer = isChoice || mode === "typedAnswer" ? lang.flashcardCorrectAnswer :
-                mode === "multiLineAll" ? lang.flashcardMultiLinePoint : lang.flashcardManagementAnswer;
+                mode === "multiLineSteps" ? lang.flashcardMultiLinePoint : lang.flashcardManagementAnswer;
             content.replaceChildren(hasQuestion ? front : document.createTextNode(question));
             for (let index = 0; index < count; index++) {
                 const paragraph = genEmptyElement(false, false);
@@ -212,7 +343,11 @@ export const runFlashcardSlashCommand = (protyle: IProtyle, block: HTMLElement, 
                 focusByRange(cursor);
             }
         }
-        openFlashcardV2SourceMode(ids, mode, undefined, {isCurrent: open, cancelled: onCancel, failed: onCancel, restore});
+        openFlashcardV2SourceMode(ids, mode, undefined, {
+            isCurrent: open, cancelled: onCancel, failed: onCancel, restore,
+            bindPoints: mode === "multiLineSteps" && !bindExisting ?
+                (message, save, close) => bindMultiLinePoints(protyle, block, append[0], open, message, save, close) : undefined,
+        });
     };
     const reportFailure = (error: unknown) => {
         console.error("Flashcard source preparation failed", error);

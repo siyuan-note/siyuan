@@ -1,4 +1,7 @@
 {
+	"flashcardAddPoint": "Kernpunt toevoegen",
+	"flashcardQASlash": "Voorwaarts, omgekeerd of in beide richtingen oefenen",
+	"flashcardMultiLineSlash": "Eén vraag, toon de kernpunten één voor één",
 	"workspaceSelection": "Werkruimte kiezen bij het opstarten",
 	"workspaceSelectionTip": "Na inschakeling vraagt de desktopapp bij elke start om een werkruimte te kiezen. Als deze optie is uitgeschakeld, wordt de laatst gebruikte werkruimte geopend. Deze instelling geldt voor alle werkruimten op dit apparaat",
 	"workspaceSelectionError": "Kan de instelling voor de werkruimtekeuze bij het opstarten niet lezen of opslaan",

@@ -1,4 +1,7 @@
 {
+	"flashcardAddPoint": "Adicionar ponto",
+	"flashcardQASlash": "Revisão direta, inversa ou bidirecional",
+	"flashcardMultiLineSlash": "Uma pergunta, revele um ponto por vez",
 	"workspaceSelection": "Escolher um espaço de trabalho ao iniciar",
 	"workspaceSelectionTip": "Ao ativar esta opção o aplicativo para desktop solicita que você escolha um espaço de trabalho a cada inicialização. Se estiver desativada, o último espaço de trabalho usado será aberto automaticamente. Esta configuração se aplica a todos os espaços de trabalho deste dispositivo",
 	"workspaceSelectionError": "Não foi possível ler ou salvar a configuração de escolha do espaço de trabalho ao iniciar",

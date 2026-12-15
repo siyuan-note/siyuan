@@ -785,6 +785,11 @@ const renderSlashMenu = (protyle: IProtyle, toolbarElement: Element) => {
         protyle.hint.bindUploadEvent(protyle, utilElement);
         return;
     }
+    const eligibleItems = hintSlash("", protyle, false, {visibilityRoot: SLASH_MENU_ROOT_PATH});
+    const range = protyle.toolbar.range;
+    const block = range?.collapsed && hasClosestBlock(range.startContainer);
+    const multiLine = block && block.dataset.type === "NodeParagraph" &&
+        eligibleItems.find(item => item.entryKey === "flashcardMultiLine");
     let pluginHTML = "";
     protyle.app.plugins.forEach((plugin) => {
         plugin.protyleSlash.forEach(slash => {
@@ -817,6 +822,7 @@ const renderSlashMenu = (protyle: IProtyle, toolbarElement: Element) => {
     ${isDisabledFeature("ai") ? "" : getSlashItem("aiWriting", Constants.ZWSP + 5, "iconSparkles", window.siyuan.languages.aiWriting)}
     ${getSlashItem("database", '<div data-type="NodeAttributeView" data-av-type="table"></div>', "iconDatabase", window.siyuan.languages.database, "true")}
     ${getSlashItem("newSubDocRef", Constants.ZWSP + 6, "iconFile", window.siyuan.languages.newSubDocRef)}
+    ${multiLine ? getSlashItem(multiLine.entryKey, multiLine.value, "iconRiffCard", window.siyuan.languages.flashcardMultiLine, "true") : ""}
 </div>
 <div class="keyboard__slash-title"></div>
 <div class="keyboard__slash-block">
@@ -870,7 +876,6 @@ const renderSlashMenu = (protyle: IProtyle, toolbarElement: Element) => {
     ${builtinStyleHTML}
     ${getSlashItem("clearFontStyle", `style${Constants.ZWSP}`, '<div class="keyboard__slash-icon">A</div>', window.siyuan.languages.clearFontStyle, "true")}
 </div>${pluginHTML}`;
-    const eligibleItems = hintSlash("", protyle, false, {visibilityRoot: SLASH_MENU_ROOT_PATH});
     const buttons = getFrequentSlashButtons(utilElement, eligibleItems
         .filter(item => item.html !== "separator").map(item => item.entryKey));
     prependFrequentSlashButtons(utilElement, getFrequentSlashItems(buttons, button => button.dataset.slashEntryKey));

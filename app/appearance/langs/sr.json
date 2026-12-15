@@ -1,4 +1,7 @@
 {
+	"flashcardAddPoint": "Додај ставку",
+	"flashcardQASlash": "Понављање напред, обрнуто или у оба смера",
+	"flashcardMultiLineSlash": "Једно питање, откривајте ставке једну по једну",
 	"workspaceSelection": "Izbor radnog prostora pri pokretanju",
 	"workspaceSelectionTip": "Nakon uključivanja aplikacija za računar pri svakom pokretanju traži da izaberete radni prostor. Kada je opcija isključena, automatski se otvara poslednji korišćeni radni prostor. Ovo podešavanje važi za sve radne prostore na ovom uređaju",
 	"workspaceSelectionError": "Nije moguće pročitati ili sačuvati podešavanje izbora radnog prostora pri pokretanju",

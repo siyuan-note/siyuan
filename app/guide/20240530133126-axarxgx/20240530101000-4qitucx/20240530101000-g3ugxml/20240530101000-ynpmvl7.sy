@@ -8,7 +8,7 @@
 		"id": "20240530101000-ynpmvl7",
 		"title": "フラッシュカード",
 		"type": "doc",
-		"updated": "20261211132321"
+		"updated": "20261215193433"
 	},
 	"Children": [
 		{
@@ -260,7 +260,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614194342-wa0impz",
-				"updated": "20261211131818"
+				"updated": "20261215193433"
 			},
 			"Children": [
 				{
@@ -275,7 +275,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614194342-ubj6k3j",
-				"updated": "20261202175101"
+				"updated": "20261215193433"
 			},
 			"Children": [
 				{
@@ -547,6 +547,97 @@
 				{
 					"Type": "NodeText",
 					"Data": " を選びます。作成すると、元のブロックの横に黄色の縦線が表示されます。カードソース方式では、同じブロックで「ブロックフラッシュカード」をもう一度選ぶと、クイック作成したカードソースが取り消されます。再度作成すると、元のカード、復習予定、履歴が復元されます。同じブロックで手動作成したカードソースは残ります。複数のブロックを選んだ場合は、すべてのクイックカードソースが有効なら一括で取り消し、そうでなければ不足分を作成または復元します。ドキュメント全体をブロックフラッシュカードにすると、復習時に本文の上にドキュメントのタイトルが表示されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261215192049-uze4i0i",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261215192049-uze4i0i",
+				"updated": "20261215193433"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "空の段落で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を入力し、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "複数行カード"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選びます。モバイルではキーボードのツールバーで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "+"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " をタップして "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "複数行カード"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選ぶこともできます。質問を書き、その下に最初の要点を入力します。最後の要点の末尾で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を押すか、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "要点を追加"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選ぶと次の要点を入力できます。空行でもう一度 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を押すと本文の入力に戻ります。"
+				}
+			]
+		},
+		{
+			"ID": "20261215192049-i1nlk3p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261215192049-i1nlk3p",
+				"updated": "20261215192049"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "初期設定では要点を順に表示し、すべて表示したらカード全体を評価します。質問の横のフラッシュカードアイコンからカードソースを編集すると、既存のブロックを要点として追加したり、要点を外したり、表示順を変えたりできます。元の文章が削除されたり移動したりすることはなく、復習の進捗も保たれます。"
 				}
 			]
 		},

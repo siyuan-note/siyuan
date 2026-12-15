@@ -725,6 +725,39 @@ func TestCreateAdvancedMultiLineSource(t *testing.T) {
 		references[2].Role != "answer:"+config.Answers[1].ID {
 		t.Fatalf("unexpected multi-line references: references=%+v err=%v", references, err)
 	}
+
+	// 连续追加、移除和重新排序只调整同一张卡的答案，不重置复习状态。
+	cardID := result.Cards.Created[0]
+	state, found, err := store.Projection().CurrentEntity(ctx, EntityReviewState, cardID)
+	if err != nil || !found {
+		t.Fatalf("missing initial review state: %v", err)
+	}
+	for index, ids := range [][]string{
+		{"question", "answer-a", "answer-b", "answer-c"},
+		{"question", "answer-c", "answer-a"},
+		{"question", "answer-b", "answer-a", "answer-c"},
+	} {
+		result, err = store.UpdateAdvancedSource(ctx, AdvancedSourceUpdateRequest{
+			OperationID: "multi-line-" + strings.Join(ids, "-"), SourceID: request.SourceID,
+			ExpectedRevision: result.SourceRevision.RevisionID, Mode: request.Mode, BlockIDs: ids, UpdatedAt: int64(20 + index),
+		})
+		if err != nil || len(result.Cards.Created) != 0 || !equalStrings(append(result.Cards.Unchanged, result.Cards.Updated...), []string{cardID}) {
+			t.Fatalf("multi-line edit replaced the card: result=%+v err=%v", result.Cards, err)
+		}
+		refs, err := store.Projection().CardSourceReferences(ctx, request.SourceID)
+		if err != nil || len(refs) != len(ids) {
+			t.Fatalf("unexpected reference count: %v %v", refs, err)
+		}
+		for i, ref := range refs {
+			if ref.EntityID != ids[i] {
+				t.Fatalf("incorrect answer order: %v", refs)
+			}
+		}
+		current, found, err := store.Projection().CurrentEntity(ctx, EntityReviewState, cardID)
+		if err != nil || !found || current.RevisionID != state.RevisionID {
+			t.Fatalf("multi-line edit changed review state: state=%+v err=%v", current, err)
+		}
+	}
 }
 
 func TestCreateAdvancedTypedAnswerSource(t *testing.T) {

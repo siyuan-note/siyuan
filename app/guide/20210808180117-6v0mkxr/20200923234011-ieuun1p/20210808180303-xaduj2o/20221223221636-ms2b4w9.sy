@@ -7,7 +7,7 @@
 		"id": "20221223221636-ms2b4w9",
 		"title": "Flashcards",
 		"type": "doc",
-		"updated": "20261211132321"
+		"updated": "20261215193433"
 	},
 	"Children": [
 		{
@@ -259,7 +259,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614194307-zktvfds",
-				"updated": "20261211131818"
+				"updated": "20261215193433"
 			},
 			"Children": [
 				{
@@ -274,7 +274,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614194307-cejt9yo",
-				"updated": "20261202175101"
+				"updated": "20261215193433"
 			},
 			"Children": [
 				{
@@ -542,6 +542,97 @@
 				{
 					"Type": "NodeText",
 					"Data": ". A yellow line appears beside the source block. In the card-source system, choose Block flashcard again to remove the quick source. Choose it once more to restore the same cards, schedules, and review history. Sources created manually from the same block stay active. When you select several blocks, the action removes quick sources only if they are all active. Otherwise, it creates or restores the missing quick sources. When you turn an entire document into a block flashcard, its title appears above the content during review."
+				}
+			]
+		},
+		{
+			"ID": "20261215192049-d2m2d73",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261215192049-d2m2d73",
+				"updated": "20261215193433"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Type "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in an empty paragraph and choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Multi-line card"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". On mobile, you can also tap "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "+"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on the keyboard toolbar and choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Multi-line card"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Write the question and fill in the first point below it. At the end of the last point, press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or select "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Add point"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to add another. Press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " again on the empty line to resume writing your notes."
+				}
+			]
+		},
+		{
+			"ID": "20261215192049-p8bk6kg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261215192049-p8bk6kg",
+				"updated": "20261215192049"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "By default, you reveal one point at a time and rate the whole card after the last point. Select the flashcard icon beside the question and edit the card source to add an existing block as a point, remove a point, or change the reveal order. Your notes stay in place and you keep your review progress."
 				}
 			]
 		},

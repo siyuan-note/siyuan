@@ -1772,6 +1772,18 @@
     }
   }
 
+  &__v2-point {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding-block: 4px;
+
+    > .block__icon {
+      min-width: 36px;
+      min-height: 36px;
+    }
+  }
+
   &__v2-ordered-steps > .b3-label {
     padding-inline: 0;
   }

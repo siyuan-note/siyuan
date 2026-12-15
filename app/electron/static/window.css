@@ -1,7 +1,7 @@
 /* 桌面端 pre-boot 窗口（init.html / workspace.html）共享样式 */
 
 body {
-    --b3-theme-primary: #426bbc;
+    --b3-theme-primary: #4073cf;
     --b3-theme-primary-text: #355b9f;
     --b3-focus-color: rgba(66, 107, 188, .8);
     --b3-focus-shadow-color: rgba(66, 107, 188, .24);

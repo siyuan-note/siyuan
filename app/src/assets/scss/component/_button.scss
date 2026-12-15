@@ -122,7 +122,7 @@ $active: var(--b3-button-active, var(--b3-theme-primary-lighter));
   }
 
   &--text {
-    color: var(--b3-theme-primary-text, var(--b3-theme-primary));
+    color: var(--b3-button-text-color, var(--b3-theme-primary-text, var(--b3-theme-primary)));
     background-color: transparent;
     @include feedback($hover, $active);
   }

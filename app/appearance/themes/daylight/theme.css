@@ -182,12 +182,14 @@
     --b3-switch-checked-hover2: var(--b3-button-hover);
 
     /* 操作与浮层 */
-    --b3-button-background: var(--b3-theme-primary);
-    --b3-button-white-color: var(--b3-theme-primary-text);
-    --b3-button-outline-shadow: inset 0 0 0 1px rgba(53, 91, 159, .32);
-    --b3-button-outline-hover-shadow: inset 0 0 0 1px rgba(53, 91, 159, .58);
-    --b3-button-hover: rgba(66, 107, 188, .07);
-    --b3-button-active: rgba(66, 107, 188, .14);
+    --b3-button-background: #4073cf;
+    --b3-button-text-color: #3565bb;
+    --b3-button-white-color: var(--b3-button-text-color);
+    --b3-button-outline-color: var(--b3-button-text-color);
+    --b3-button-outline-shadow: inset 0 0 0 1px rgba(53, 101, 187, .32);
+    --b3-button-outline-hover-shadow: inset 0 0 0 1px rgba(53, 101, 187, .58);
+    --b3-button-hover: rgba(64, 115, 207, .07);
+    --b3-button-active: rgba(64, 115, 207, .14);
     --b3-dock-shadow-color: rgba(22, 34, 52, .13);
     --b3-point-shadow: 0 0 1px 0 rgba(0, 0, 0, .1), 0 0 2px 0 rgba(0, 0, 0, .2);
     --b3-dialog-shadow: 0 12px 36px rgba(22, 34, 52, .14), 0 2px 8px rgba(22, 34, 52, .06);

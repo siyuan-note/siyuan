@@ -37,7 +37,7 @@ import {markFlashcardV2SourceBlock} from "./flashcardV2Badge";
 import {readFlashcardV2RenderModel} from "./flashcardV2Render";
 import {captureFlashcardManagementScroll, FlashcardV2ManagementView, type IFlashcardManagementScroll} from "./flashcardV2ManagementView";
 import {
-    bindFlashcardManagementColumns, countFlashcardManagementPage, flashcardManagementColumns, flashcardManagementSortColumns,
+    bindFlashcardManagementColumns, countFlashcardManagementPage, fillFlashcardDeckCell, flashcardManagementColumns, flashcardManagementSortColumns,
     flashcardManagementSortOptions, normalizeFlashcardManagementColumns, normalizeFlashcardManagementSort,
     renderFlashcardManagementTagTree, type IFlashcardManagementColumnLayout, type IFlashcardManagementSort,
 } from "./flashcardV2ManagementLayout";
@@ -153,6 +153,7 @@ interface IFlashcardSearchResult {
     sourcePriority: string;
     inheritedPriority: string;
     defaultPresetID: string;
+    reviewSetIDs?: string[];
     cardTagIDs: string[];
     sourceTagIDs: string[];
     effectiveTagIDs: string[];
@@ -1243,6 +1244,7 @@ ${result.card.editLater ? `<span class="card__v2-edit-later-tools">${result.sour
 </span>
 <span class="card__v2-managed-details"><span data-card-kind data-management-cell="kind">${escapeHtml(grouped ? groupedTitle : kindLabel)}</span><span class="card__manage-row-status" data-management-cell="status" data-review-state="${escapeAttr(result.reviewState.state)}">${statuses.map(status => `<span class="card__v2-managed-badge">${escapeHtml(status)}</span>`).join("")}</span><span class="card__manage-compact-detail">${window.siyuan.languages.flashcardReviews} ${result.reviewState.reps}</span><span data-management-cell="priority">${result.effectivePriority === "unset" ? "—" : escapeHtml(priorityLabel(result.effectivePriority))}</span></span>
 ${managedCardMetrics(result.reviewState)}
+<span class="card__manage-row-deck" data-management-cell="deck">—</span>
 <span class="card__manage-row-tags" data-management-cell="tags" title="${escapeAttr(tags.join(" · "))}">${tags.length ? tags.map(tag => `<span>${escapeHtml(tag)}</span>`).join("") : "—"}</span>
 ${result.sourceType === "qa" ? `<span data-type="direction" class="fn__none b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.flashcardDirectionSettings}"><svg><use xlink:href="#iconBoth"></use></svg></span>` : ""}
 <span data-type="preset" class="fn__none b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.flashcardPreset}"><svg><use xlink:href="#iconSettings"></use></svg></span>
@@ -2706,7 +2708,7 @@ const openFlashcardV2ReviewSetCards = (reviewSetID: string, name: string, offset
     const queryPage = async (pageOffset: number, signal?: AbortSignal, allCards = false) => {
         const pageGrouped = grouped && !allCards;
         const pageSize = allCards ? flashcardV2ManagementBatchSize : flashcardV2ManagementPageSize;
-        const pageOptions = {...options, groupBySource: pageGrouped, ...(allCards ? {} : sort),
+        const pageOptions = {...options, includeReviewSetIDs: !allCards, groupBySource: pageGrouped, ...(allCards ? {} : sort),
             limit: pageSize + 1, offset: pageOffset};
         let total: number;
         let sourceTotal: number;
@@ -3080,6 +3082,12 @@ ${escapeHtml(lang.more)}</button></li></ul>
                 console.error(error);
                 return [];
             });
+            const visibleCards = new Map(cards.map(card => [card.card.id, card]));
+            const deckNames = new Map<string, string>();
+            const fillDeck = (row: HTMLElement) => {
+                fillFlashcardDeckCell(row.querySelector('[data-management-cell="deck"]'),
+                    visibleCards.get(row.dataset.id)?.reviewSetIDs, deckNames);
+            };
             const renderDecks = (decks: {id: string; name: string; count?: number}[]) => {
                 const ordered = [{id: "", name: lang.all}, ...decks];
                 if (reviewSetID && !decks.some(item => item.id === reviewSetID)) { ordered.push({id: reviewSetID, name}); }
@@ -3104,6 +3112,8 @@ ${escapeHtml(lang.more)}</button></li></ul>
             void owner.decks.then(decks => {
                 if (!listenerOptions.signal.aborted && deck.isConnected) {
                     renderDecks(decks);
+                    decks.forEach(item => deckNames.set(item.id, item.name));
+                    list.querySelectorAll<HTMLElement>(".card__v2-managed-card").forEach(fillDeck);
                 }
             });
             const changeFilters = (next: IFlashcardManagementFilters, deckID = reviewSetID, title = name) => {
@@ -3138,7 +3148,6 @@ ${escapeHtml(lang.more)}</button></li></ul>
                 button.setAttribute("aria-label", label + " - " + button.textContent);
             };
             list.querySelectorAll<HTMLElement>("[data-card-front]").forEach(updatePreviewLabel);
-            const visibleCards = new Map(cards.map(card => [card.card.id, card]));
             const currentID = owner.reviewContext?.cardID;
             const current = currentID ? list.querySelector<HTMLElement>(`.card__v2-managed-card[data-id="${CSS.escape(currentID)}"]`) : undefined;
             current?.setAttribute("data-review-current", "");
@@ -4344,6 +4353,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                         const rows = [...fragment.content.querySelectorAll<HTMLElement>(".card__v2-managed-card")];
                         pageEnd.before(fragment.content);
                         rows.forEach(row => {
+                            fillDeck(row);
                             observer.observe(row);
                             updatePreviewLabel(row.querySelector("[data-card-front]"));
                         });

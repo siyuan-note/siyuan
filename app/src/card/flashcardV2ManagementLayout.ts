@@ -4,6 +4,7 @@ import {flashcardV2ReviewDay} from "./flashcardV2Calendar";
 export const flashcardManagementColumns = [
     {key: "flag", label: "flashcardFlag", width: 42, min: 38},
     {key: "front", label: "flashcardManagementQA", width: 220, min: 220, flexible: true},
+    {key: "deck", label: "flashcardReviewSet", width: 150, min: 78},
     {key: "status", label: "cardStatus", width: 110, min: 62},
     {key: "due", label: "flashcardDueTime", width: 86, min: 60, sortable: true},
     {key: "kind", label: "type", width: 100, min: 60},
@@ -61,6 +62,12 @@ export const normalizeFlashcardManagementColumns = (value: unknown): IFlashcardM
         if (!columns.has(key)) { columns.set(key, {key}); }
     });
     return [...columns.values()];
+};
+
+export const fillFlashcardDeckCell = (cell: HTMLElement, ids: readonly string[] | undefined, names: ReadonlyMap<string, string>) => {
+    const decks = (ids || []).map(id => names.get(id)).filter(Boolean).join(" · ");
+    cell.title = decks;
+    cell.textContent = decks || "—";
 };
 
 export const bindFlashcardManagementColumns = (list: HTMLElement, columns: IFlashcardManagementColumnLayout[],

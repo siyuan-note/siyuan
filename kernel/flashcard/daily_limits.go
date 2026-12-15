@@ -292,7 +292,7 @@ func (projection *Projection) eligibleCardsForSession(ctx context.Context, sessi
 	if err != nil {
 		return nil, err
 	}
-	options := CardSearchOptions{Now: now, ForStudy: true, studyCardIDsJSON: string(ids)}
+	options := CardSearchOptions{Now: now, ForStudy: true, scopedCardIDsJSON: string(ids)}
 	if session.ReviewMode == "reinforcement" {
 		options.IncludeSuspended = session.IncludeSuspended
 		options.IncludeBuried = session.IncludeBuried

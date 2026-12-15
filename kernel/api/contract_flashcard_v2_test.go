@@ -161,6 +161,10 @@ func compareFlashcardResponse[Data, Legacy any](t *testing.T, path string, legac
 }
 
 func TestAPIContractFlashcardMigratedResponseCompatibility(t *testing.T) {
+	compareFlashcardResponse[apicontract.FlashcardV2ReviewSetCardPage](t, "/api/flashcard/previewReviewSet",
+		flashcardv2.ReviewSetCardPage{CardIDs: []string{"card"}, Total: 1, Cards: []flashcardv2.CardSearchResult{
+			{Card: flashcardv2.Card{ID: "card", GenerationStatus: flashcardv2.GenerationActive}, ReviewSetIDs: []string{"one", "two"}},
+		}})
 	compareFlashcardResponse[apicontract.FlashcardV2EntityRevision](t, "/api/flashcard/restoreSourceHistory",
 		flashcardv2.EntityRevision{Payload: json.RawMessage(`{"n":9007199254740993}`)})
 	compareFlashcardResponse[apicontract.FlashcardV2ReviewResult](t, "/api/flashcard/reviewCard", flashcardv2.ReviewResult{})

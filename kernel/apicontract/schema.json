@@ -32512,6 +32512,16 @@
             }
           ]
         },
+        "includeReviewSetIDs": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "includeSuspended": {
           "anyOf": [
             {
@@ -32663,6 +32673,12 @@
         },
         "inheritedPriority": {
           "type": "string"
+        },
+        "reviewSetIDs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         },
         "reviewState": {
           "$ref": "#/$defs/FlashcardReviewState"
@@ -34243,6 +34259,16 @@
             }
           ]
         },
+        "includeReviewSetIDs": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "includeSuspended": {
           "anyOf": [
             {
@@ -34384,6 +34410,12 @@
         },
         "inheritedPriority": {
           "type": "string"
+        },
+        "reviewSetIDs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         },
         "reviewState": {
           "$ref": "#/$defs/FlashcardV2ReviewState"

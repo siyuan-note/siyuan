@@ -6,7 +6,7 @@ import {browserSources, canRunBrowser, runBrowserCase} from "../datePicker/test/
 import {runInNewContext} from "node:vm";
 import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
 import {FlashcardV2ManagementView} from "./flashcardV2ManagementView";
-import {countFlashcardManagementPage, flashcardManagementColumns, normalizeFlashcardManagementColumns, normalizeFlashcardManagementSort, renderFlashcardManagementTagTree} from "./flashcardV2ManagementLayout";
+import {countFlashcardManagementPage, fillFlashcardDeckCell, flashcardManagementColumns, normalizeFlashcardManagementColumns, normalizeFlashcardManagementSort, renderFlashcardManagementTagTree} from "./flashcardV2ManagementLayout";
 import {escapeAttr, escapeHtml} from "../util/escape";
 
 const surface = (inside = true) => {
@@ -770,6 +770,7 @@ test("grouped and ungrouped management use the same columns with sorting in the 
         assert.doesNotMatch(rows, /data-card-parent/);
         assert.match(rows, /data-management-cell="front"[\s\S]*data-card-front[\s\S]*data-card-back/);
         assert.match(rows, /data-management-cell="due">—<\/span>[\s\S]*data-management-cell="reps">2<\/span>[\s\S]*data-management-cell="interval">3<\/span>[\s\S]*data-management-cell="difficulty">4<\/span>[\s\S]*data-management-cell="stability">5<\/span>/);
+        assert.match(rows, /data-management-cell="deck">—/);
         assert.match(rows, /data-management-cell="tags" title="Anatomy"><span>Anatomy<\/span><\/span>/);
     }
     const sort = {sortBy: "due", sortDescending: true};
@@ -777,6 +778,7 @@ test("grouped and ungrouped management use the same columns with sorting in the 
     for (const header of [renderHeader(true, undefined, columns), renderHeader(false, sort, columns)]) {
         assert.match(header, /b3-list-item--header card__v2-managed-header/);
         assert.match(header, /data-management-column="front"/);
+        assert.match(header, /data-management-column="deck"/);
         assert.doesNotMatch(header, /data-management-column="(?:parent|back)"/);
         assert.match(header, /data-resize-column[^>]+aria-keyshortcuts=/);
     }
@@ -796,6 +798,18 @@ test("management table and card grid share visible results and one incremental l
     assert.match(css, /grid-template-columns: var\(--flashcard-management-columns\)/);
     assert.match(css, /position: sticky;\s*inset-block-start: 0/);
     assert.match(css, /\[data-card-layout="gallery"\][\s\S]*min-block-size: 148px/);
+});
+
+test("deck cells show all resolved names as text and retain the full title at narrow widths", () => {
+    const cell = {title: "", textContent: ""} as HTMLElement;
+    const names = new Map([["a", "Anatomy"], ["b", "<Biology>"]]);
+    fillFlashcardDeckCell(cell, ["b", "removed", "a"], names);
+    assert.equal(cell.textContent, "<Biology> · Anatomy");
+    assert.equal(cell.title, cell.textContent);
+    fillFlashcardDeckCell(cell, undefined, names);
+    assert.equal(cell.textContent, "—");
+    assert.equal(cell.title, "");
+    assert.deepEqual(normalizeFlashcardManagementColumns([{key: "deck", width: 172}])[0], {key: "deck", width: 172});
 });
 
 test("column settings restore known keys, clamp widths, and retain new columns", () => {
@@ -923,8 +937,8 @@ test("management gallery reserves its footer and the table keeps status badges i
         row.style.fontSize = "";
         management.style.width = "1280px";
         style.textContent = desktopCSS;
-        management.style.setProperty("--flashcard-management-columns", "38px 42px 1fr 64px 80px 70px 90px 98px repeat(4, 64px) 72px");
-        ["flag", "front", "status", "due", "kind", "priority", "reps", "interval", "difficulty", "stability", "tags"].forEach((key, i) =>
+        management.style.setProperty("--flashcard-management-columns", "38px 42px 1fr 78px 64px 80px 70px 90px 98px repeat(4, 64px) 72px");
+        ["flag", "front", "deck", "status", "due", "kind", "priority", "reps", "interval", "difficulty", "stability", "tags"].forEach((key, i) =>
             management.style.setProperty("--flashcard-column-" + key, String(i + 2)));
         management.style.setProperty("--flashcard-management-width", "820px");
         row.getBoundingClientRect();
@@ -950,7 +964,7 @@ test("management gallery reserves its footer and the table keeps status badges i
         if (bounds("[data-card-back]").height || emptyAnswer.getBoundingClientRect().height) {
             throw new Error("The answer switch did not hide the summary");
         }
-        for (const key of ["kind", "priority", "due", "reps", "interval", "difficulty", "stability"]) {
+        for (const key of ["deck", "kind", "priority", "due", "reps", "interval", "difficulty", "stability"]) {
             const selector = '[data-management-cell="' + key + '"]';
             const cell = bounds(selector);
             const heading = header.querySelector(selector).getBoundingClientRect();

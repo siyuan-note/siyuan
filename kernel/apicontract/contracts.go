@@ -94,6 +94,7 @@ var SetFlashcardEditLater = define[SetFlashcardEditLaterRequest, FlashcardEditLa
 // 按卡源分组时不使用按列排序。includeTotal 为 true 时返回分页前匹配的卡片总数。
 // orderedCardIDs 限制查询范围，未指定列排序或分组时按该列表的相对顺序分页。
 // primaryBlockID 匹配主来源块；blockID 匹配任一引用块。includeConflicts 为 true 时，每张卡片返回 hasUnresolvedConflict。
+// includeReviewSetIDs 默认关闭，开启后按卡包名称和 ID 返回每张卡片动态匹配及手动纳入且未排除的 reviewSetIDs，无归属时省略。
 var QueryFlashcards = define[QueryFlashcardsRequest, QueryFlashcardsData](
 	"queryFlashcards", "/api/flashcard/queryCards", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")
 
@@ -2298,6 +2299,7 @@ var PreviewFlashcardMigration = define[EmptyRequest, FlashcardV2LegacyFlashcardM
 // PreviewFlashcardReviewSet 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
 // 合并动态成员、纳入和排除后，按 queryCards 的同一规则排序再分页。
 // orderedCardIDs 与卡包成员和查询条件取交集，再按相同规则排序和分页。
+// returnCards 和 includeReviewSetIDs 同时开启时按 queryCards 规则返回所有所属卡包的 reviewSetIDs，默认省略。
 var PreviewFlashcardReviewSet = define[FlashcardV2PreviewFlashcardReviewSetRequest, FlashcardV2ReviewSetCardPage]("previewFlashcardReviewSet", "/api/flashcard/previewReviewSet", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // ReconcileFlashcardSource 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。

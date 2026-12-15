@@ -234,14 +234,15 @@ type FlashcardV2CardSchemaField struct {
 }
 
 type FlashcardV2CardSearchOptions struct {
-	Now              int64 `json:"now" api:"optional,nullable"`
-	IncludeInactive  bool  `json:"includeInactive" api:"optional,nullable"`
-	IncludeSuspended bool  `json:"includeSuspended" api:"optional,nullable"`
-	IncludeBuried    bool  `json:"includeBuried" api:"optional,nullable"`
-	IncludePaused    bool  `json:"includePaused" api:"optional,nullable"`
-	IncludeConflicts bool  `json:"includeConflicts" api:"optional,nullable"`
-	GroupBySource    bool  `json:"groupBySource" api:"optional,nullable"`
-	ReturnCards      bool  `json:"returnCards" api:"optional,nullable"`
+	Now                 int64 `json:"now" api:"optional,nullable"`
+	IncludeInactive     bool  `json:"includeInactive" api:"optional,nullable"`
+	IncludeSuspended    bool  `json:"includeSuspended" api:"optional,nullable"`
+	IncludeBuried       bool  `json:"includeBuried" api:"optional,nullable"`
+	IncludePaused       bool  `json:"includePaused" api:"optional,nullable"`
+	IncludeConflicts    bool  `json:"includeConflicts" api:"optional,nullable"`
+	IncludeReviewSetIDs bool  `json:"includeReviewSetIDs,omitempty" api:"optional,nullable"`
+	GroupBySource       bool  `json:"groupBySource" api:"optional,nullable"`
+	ReturnCards         bool  `json:"returnCards" api:"optional,nullable"`
 	// SortBy 指定未按卡源分组的卡片排序字段。priority 使用生效的复习优先级。
 	SortBy string `json:"sortBy,omitempty" api:"optional,nullable,enum=due|reps|interval|difficulty|stability|createdAt|priority"`
 	// SortDescending 为 true 时按降序排列，默认升序。
@@ -261,6 +262,7 @@ type FlashcardV2CardSearchResult struct {
 	SourcePriority    string                 `json:"sourcePriority" api:"optional,nullable"`
 	InheritedPriority string                 `json:"inheritedPriority" api:"optional,nullable"`
 	DefaultPresetID   string                 `json:"defaultPresetID" api:"optional,nullable"`
+	ReviewSetIDs      []string               `json:"reviewSetIDs,omitempty"`
 	CardTagIDs        []string               `json:"cardTagIDs" api:"optional,nullable"`
 	SourceTagIDs      []string               `json:"sourceTagIDs" api:"optional,nullable"`
 	EffectiveTagIDs   []string               `json:"effectiveTagIDs" api:"optional,nullable"`

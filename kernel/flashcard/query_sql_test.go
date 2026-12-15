@@ -393,6 +393,54 @@ func TestReviewSetCombinesDynamicMembersIncludesAndExclusions(t *testing.T) {
 	}
 }
 
+func TestManagementCardReviewSetIDs(t *testing.T) {
+	ctx := t.Context()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	const now = int64(1786431600000)
+	setupQueryFixtures(t, ctx, store, now)
+	set := ReviewSet{ID: "manual", Name: "Another deck", DefaultReviewMode: "normal", ReviewLimit: 20}
+	revision, err := NewOperationEntityRevision("add-manual", EntityReviewSet, set.ID, nil, now, false, set)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = store.Apply(ctx, "add-manual", []Change{{Kind: RecordEntityRevision, Revision: &revision}}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err = store.SetReviewSetMemberships(ctx, SetReviewSetMembershipsRequest{
+		OperationID: "include-manual", ReviewSetID: set.ID, CardIDs: []string{"card-query-4"}, Mode: MembershipInclude, ChangedAt: now + 1,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	options := CardSearchOptions{Now: now, IncludeSuspended: true, IncludeBuried: true, ReturnCards: true}
+	projection := store.Projection()
+	page, err := projection.ReviewSetCardPage(ctx, set.ID, options)
+	if err != nil || len(page.Cards) != 1 || page.Cards[0].ReviewSetIDs != nil {
+		t.Fatalf("unexpected default page: %+v %v", page, err)
+	}
+	options.IncludeReviewSetIDs = true
+	cards, err := projection.SearchCards(ctx, nil, options)
+	if err != nil {
+		t.Fatal(err)
+	}
+	expected := map[string][]string{"card-query-1": nil, "card-query-2": nil, "card-query-3": {"review-set-query"}, "card-query-4": {"manual", "review-set-query"}}
+	for _, card := range cards {
+		if want, ok := expected[card.Card.ID]; !ok || !slices.Equal(card.ReviewSetIDs, want) {
+			t.Fatalf("%s: got %v, want %v", card.Card.ID, card.ReviewSetIDs, want)
+		}
+		delete(expected, card.Card.ID)
+	}
+	if len(expected) > 0 {
+		t.Fatalf("missing cards %v", expected)
+	}
+	options.GroupBySource = true
+	options.Limit = 1
+	page, err = projection.ReviewSetCardPage(ctx, set.ID, options)
+	if err != nil || len(page.Cards) != 1 || !slices.Equal(page.Cards[0].ReviewSetIDs, []string{"manual", "review-set-query"}) {
+		t.Fatalf("incorrect grouped memberships: %+v %v", page, err)
+	}
+}
+
 func TestReviewSetSummariesCountMembersAndCurrentlyDueCards(t *testing.T) {
 	ctx := context.Background()
 	store := newGenerationTestStore(t, ctx)

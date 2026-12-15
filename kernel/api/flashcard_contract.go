@@ -65,7 +65,8 @@ var queryFlashcards = contractHandler(apicontract.QueryFlashcards, func(c *gin.C
 		Now: options.Now, IncludeInactive: options.IncludeInactive, IncludeSuspended: options.IncludeSuspended,
 		IncludeBuried: options.IncludeBuried, IncludePaused: options.IncludePaused,
 		IncludeConflicts: options.IncludeConflicts, GroupBySource: options.GroupBySource,
-		ReturnCards: options.ReturnCards, SortBy: options.SortBy, SortDescending: options.SortDescending,
+		IncludeReviewSetIDs: options.IncludeReviewSetIDs,
+		ReturnCards:         options.ReturnCards, SortBy: options.SortBy, SortDescending: options.SortDescending,
 		OrderedCardIDs: options.OrderedCardIDs, Limit: options.Limit, Offset: options.Offset,
 	}
 	ctx := c.Request.Context()
@@ -137,7 +138,8 @@ func flashcardSearchData(results []model.FlashcardV2CardSearchResult) (apicontra
 			},
 			SourceType: result.SourceType, SourceStatus: result.SourceStatus, SourcePriority: result.SourcePriority,
 			InheritedPriority: result.InheritedPriority, DefaultPresetID: result.DefaultPresetID,
-			CardTagIDs: result.CardTagIDs, SourceTagIDs: result.SourceTagIDs, EffectiveTagIDs: result.EffectiveTagIDs,
+			ReviewSetIDs: result.ReviewSetIDs,
+			CardTagIDs:   result.CardTagIDs, SourceTagIDs: result.SourceTagIDs, EffectiveTagIDs: result.EffectiveTagIDs,
 			EffectivePriority: result.EffectivePriority, EffectivePresetID: result.EffectivePresetID,
 			SourceNotebookID: result.SourceNotebookID, SourceRootID: result.SourceRootID, SourcePath: result.SourcePath,
 			SourceAvailable: result.SourceAvailable, SourceBlockID: result.SourceBlockID, SourceTitle: result.SourceTitle,

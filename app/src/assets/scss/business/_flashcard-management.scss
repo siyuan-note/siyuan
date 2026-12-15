@@ -223,8 +223,12 @@
   }
 }
 
+.card__manage-row-deck,
 .card__manage-row-tags {
   display: none;
+}
+
+.card__manage-row-tags {
 
   > span {
     overflow: hidden;
@@ -530,7 +534,7 @@
       text-align: center;
     }
 
-    @each $column in flag, front, status, due, kind, priority, reps, interval, difficulty, stability, tags {
+    @each $column in flag, front, deck, status, due, kind, priority, reps, interval, difficulty, stability, tags {
       [data-management-cell="#{$column}"] {
         grid-column: var(--flashcard-column-#{$column});
       }
@@ -546,6 +550,10 @@
     .card__v2-managed-metrics > span,
     [data-card-kind] {
       font-size: var(--b3-font-size-small);
+    }
+
+    .card__manage-row-deck {
+      display: block;
     }
 
     .card__manage-row-tags {

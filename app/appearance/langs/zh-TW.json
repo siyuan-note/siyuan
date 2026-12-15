@@ -1,4 +1,7 @@
 {
+	"textDirectionFollowLang": "跟隨介面語言",
+	"textDirectionTip": "文件內容的預設方向。跟隨介面語言時，阿拉伯語、希伯來語等由右至左書寫的語言使用由右至左",
+	"languageOS": "跟隨系統",
 	"flashcardAddPoint": "新增要點",
 	"flashcardQASlash": "支援正向、反向或雙向複習",
 	"flashcardMultiLineSlash": "一個問題對應多個要點，可逐項揭示",
@@ -3068,7 +3071,6 @@
 	"justifyTip": "啟用後將內容左右對齊",
 	"rtl": "從右到左（RTL）",
 	"ltr": "從左到右（LTR）",
-	"rtlTip": "啟用後從右至左顯示內容",
 	"height": "高度",
 	"deactivateUser": "註銷帳號",
 	"deactivateUserTip": "<ul class='fn__list'><li>帳號一旦停用就無法恢復，請不要隨意嘗試</li><li>用戶名會被 <code>someone101</code> 填充（後面的數字是用戶編號），密碼會被隨機數重置</li><li>清空用戶暱稱、自我標籤、URL、簡介、頭像、站點連接等資訊</li><li>所有隱私設定開關將恢復預設的公開狀態</li><li>解綁關聯的第三方社交帳號、手機</li><li>用戶名、電子郵件地址、手機號、綁定的第三方帳號以後將不能再次被使用</li><li>用戶狀態被置為停用，禁止登入</li></ul>",

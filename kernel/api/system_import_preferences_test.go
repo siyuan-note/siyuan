@@ -95,6 +95,7 @@ func TestAPIContractImportedPortablePreferences(t *testing.T) {
 	source.Lang = "ja"
 	appearance := source.Appearance.Load()
 	appearance.Lang = "ja"
+	appearance.LangOS = false
 	appearance.HideStatusBar = true
 	appearance.ModeOS = false
 	appearance.Mode = 1

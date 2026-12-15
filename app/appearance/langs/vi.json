@@ -1,4 +1,7 @@
 {
+	"textDirectionFollowLang": "Theo ngôn ngữ giao diện",
+	"textDirectionTip": "Hướng mặc định của nội dung tài liệu. Khi theo ngôn ngữ giao diện, các ngôn ngữ viết từ phải sang trái như tiếng Ả Rập và tiếng Do Thái sẽ hiển thị từ phải sang trái",
+	"languageOS": "Theo hệ thống",
 	"flashcardAddPoint": "Thêm ý",
 	"flashcardQASlash": "Ôn theo chiều thuận, chiều ngược hoặc cả hai",
 	"flashcardMultiLineSlash": "Một câu hỏi, hiện lần lượt từng ý",
@@ -3068,7 +3071,6 @@
 	"justifyTip": "Khi bật hiển thị nội dung căn đều hai lề",
 	"rtl": "Phải sang trái (RTL)",
 	"ltr": "Từ trái sang phải (LTR)",
-	"rtlTip": "Khi bật hiển thị nội dung từ phải sang trái",
 	"height": "Chiều cao",
 	"deactivateUser": "Vô hiệu hóa tài khoản",
 	"deactivateUserTip": "<ul class='fn__list'><li>Không thể khôi phục tài khoản sau khi vô hiệu hóa. Hãy cân nhắc kỹ trước khi tiếp tục</li><li>Tên người dùng sẽ được đổi thành <code>someone101</code> (phần số là mã người dùng), còn mật khẩu sẽ được đặt lại thành một số ngẫu nhiên</li><li>Biệt danh, nhãn tự đặt, URL, giới thiệu, ảnh đại diện, liên kết trang web và các thông tin khác sẽ bị xóa</li><li>Tất cả tùy chọn quyền riêng tư sẽ trở về trạng thái công khai mặc định</li><li>Các tài khoản mạng xã hội bên thứ ba và số điện thoại sẽ được hủy liên kết</li><li><strong>Không thể dùng lại tên người dùng, email, số điện thoại hoặc tài khoản bên thứ ba đã liên kết</strong></li><li>Tài khoản sẽ bị vô hiệu hóa và không thể đăng nhập</li></ul>",

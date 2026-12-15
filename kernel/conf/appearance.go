@@ -33,6 +33,7 @@ type Appearance struct {
 	CodeBlockThemeLight      string              `json:"codeBlockThemeLight"`      // 明亮模式下代码块主题
 	CodeBlockThemeDark       string              `json:"codeBlockThemeDark"`       // 暗黑模式下代码块主题
 	Lang                     string              `json:"lang"`                     // 选择的界面语言，同 AppConf.Lang
+	LangOS                   bool                `json:"langOS"`                   // 界面语言是否跟随系统，启用时 Lang 为按系统语言解析出的结果
 	ThemeJS                  bool                `json:"themeJS"`                  // 是否启用了主题 JavaScript
 	CloseButtonBehavior      int                 `json:"closeButtonBehavior"`      // 关闭按钮行为，0：退出，1：最小化到托盘
 	HideToolbar              bool                `json:"hideToolbar"`              // 是否隐藏顶栏工具栏
@@ -95,6 +96,7 @@ func NewAppearanceForContainer(mobile bool) *Appearance {
 		CodeBlockThemeLight:   "github",
 		CodeBlockThemeDark:    "base16/dracula",
 		Lang:                  "en",
+		LangOS:                true,
 		CloseButtonBehavior:   0,
 		HideToolbar:           true,
 		HideStatusBar:         false,

@@ -53,7 +53,26 @@ func tagSectionSpec() *SectionSpec[*conf.Tag] {
 }
 
 func editorSectionSpec() *SectionSpec[*conf.Editor] {
-	return newSectionSpec("editor", &Conf.Editor, conf.NormalizeEditor, editorReactions()...)
+	return newSectionSpec("editor", &Conf.Editor, func(value *conf.Editor) *conf.Editor {
+		value = conf.NormalizeEditor(value)
+		if appearance := Conf.Appearance.Load(); nil != appearance {
+			ResolveEditorDirection(value, appearance.Lang)
+		}
+		return value
+	}, editorReactions()...)
+}
+
+// ResolveEditorDirection 在内容方向跟随界面语言时按语言设置 RTL，返回是否有变化。
+func ResolveEditorDirection(editor *conf.Editor, lang string) bool {
+	if nil == editor || nil == editor.RTLFollowLang || !*editor.RTLFollowLang {
+		return false
+	}
+	rtl := util.IsRTLLang(lang)
+	if editor.RTL == rtl {
+		return false
+	}
+	editor.RTL = rtl
+	return true
 }
 
 func graphSectionSpec() *SectionSpec[*conf.Graph] {
@@ -126,7 +145,12 @@ func ApplyAppearanceSetting(value *conf.Appearance) ([]Issue, error) {
 
 func appearanceSectionSpec(refreshResources bool) *SectionSpec[*conf.Appearance] {
 	spec := newSectionSpec("appearance", &Conf.Appearance, func(value *conf.Appearance) *conf.Appearance {
-		return conf.NormalizeAppearance(value, util.IsMobileContainer())
+		value = conf.NormalizeAppearance(value, util.IsMobileContainer())
+		if value.LangOS {
+			// 跟随系统时以系统语言解析结果为准，忽略请求中携带的语言
+			value.Lang = ResolveSystemLang()
+		}
+		return value
 	}, Reaction[*conf.Appearance]{Name: "appearance-resources", Changed: func(old, next *conf.Appearance) bool {
 		return refreshResources || old.Lang != next.Lang || old.Icon != next.Icon || old.ThemeLight != next.ThemeLight ||
 			old.ThemeDark != next.ThemeDark || old.Mode != next.Mode || old.ModeOS != next.ModeOS
@@ -142,6 +166,10 @@ func appearanceSectionSpec(refreshResources bool) *SectionSpec[*conf.Appearance]
 		Conf.Appearance.Store(value)
 		Conf.Lang = util.LangToBCP47(value.Lang)
 		util.Lang = Conf.Lang
+		// 跟随界面语言的内容方向与语言在同一次提交中更新并落盘，前端重载时读取到的配置保持一致
+		if editor := cloneConfSection(Conf.Editor.Load()); ResolveEditorDirection(editor, Conf.Lang) {
+			Conf.Editor.Store(editor)
+		}
 	}
 	return spec
 }

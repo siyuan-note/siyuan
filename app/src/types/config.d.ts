@@ -411,6 +411,10 @@ declare namespace Config {
          */
         lang: string;
         /**
+         * Whether the language follows the system language
+         */
+        langOS: boolean;
+        /**
          * List of installed light themes
          */
         lightThemes: IAppearanceTheme[];
@@ -873,9 +877,14 @@ declare namespace Config {
          */
         readOnly: boolean;
         /**
-         * Whether to enable RTL (left-to-right chirography) mode
+         * Whether document content flows right to left by default.
+         * When {@link IEditor.rtlFollowLang} is enabled, this is resolved from the interface language
          */
         rtl: boolean;
+        /**
+         * Whether the content direction follows the interface language
+         */
+        rtlFollowLang: boolean;
         /** 默认关闭；自动判定段落和标题方向，各列表项独立调整标记和缩进，手动方向优先，表格列顺序不变 */
         autoDirection: boolean;
         /**

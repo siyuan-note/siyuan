@@ -326,7 +326,10 @@ type SettingEditor struct {
 	PageScrollButtons bool `json:"pageScrollButtons" api:"optional,nullable"`
 	DynamicLoadBlocks int  `json:"dynamicLoadBlocks" api:"optional,nullable"`
 	Justify           bool `json:"justify" api:"optional,nullable"`
-	RTL               bool `json:"rtl" api:"optional,nullable"`
+	// RTL 为编辑器内容的默认方向；RTLFollowLang 启用时由内核按界面语言解析 RTL 并覆盖请求中的值。
+	// 旧配置缺失 rtlFollowLang 时，已启用 RTL 的保持固定从右到左，其余跟随界面语言；null 恢复为跟随界面语言。
+	RTL           bool  `json:"rtl" api:"optional,nullable"`
+	RTLFollowLang *bool `json:"rtlFollowLang" api:"optional,nullable"`
 	// AutoDirection 默认关闭；段落和标题按首个强方向字符排版，列表项独立调整标记和缩进。
 	// 手动方向优先，表格列顺序不变。
 	AutoDirection       bool     `json:"autoDirection" api:"optional,nullable"`
@@ -541,15 +544,19 @@ type SettingAppearance struct {
 	IconVer                  string                    `json:"iconVer" api:"optional,nullable"`
 	CodeBlockThemeLight      string                    `json:"codeBlockThemeLight" api:"optional,nullable"`
 	CodeBlockThemeDark       string                    `json:"codeBlockThemeDark" api:"optional,nullable"`
-	Lang                     string                    `json:"lang" api:"optional,nullable"`
-	ThemeJS                  bool                      `json:"themeJS" api:"optional,nullable"`
-	CloseButtonBehavior      int                       `json:"closeButtonBehavior" api:"optional,nullable"`
-	HideToolbar              bool                      `json:"hideToolbar" api:"optional,nullable"`
-	HideStatusBar            bool                      `json:"hideStatusBar" api:"optional,nullable"`
-	ShowFloatingStatusBar    bool                      `json:"showFloatingStatusBar" api:"optional,nullable"`
-	StatusBar                *SettingStatusBar         `json:"statusBar" api:"optional,nullable"`
-	Notifications            *SettingNotifications     `json:"notifications" api:"optional,nullable"`
-	EntryVisibility          *SettingEntryVisibility   `json:"entryVisibility" api:"optional,nullable"`
+	// LangOS 启用时内核按系统语言偏好解析界面语言并覆盖 Lang，无有效匹配时使用 en；通过 --lang 或 SIYUAN_LANG
+	// 指定语言启动时关闭。旧配置缺失 langOS 时保持原有固定语言；未保存语言的新工作空间默认跟随系统，
+	// null 恢复为跟随系统，重置设置时保留当前语言选择。
+	Lang                  string                  `json:"lang" api:"optional,nullable"`
+	LangOS                bool                    `json:"langOS" api:"optional,nullable"`
+	ThemeJS               bool                    `json:"themeJS" api:"optional,nullable"`
+	CloseButtonBehavior   int                     `json:"closeButtonBehavior" api:"optional,nullable"`
+	HideToolbar           bool                    `json:"hideToolbar" api:"optional,nullable"`
+	HideStatusBar         bool                    `json:"hideStatusBar" api:"optional,nullable"`
+	ShowFloatingStatusBar bool                    `json:"showFloatingStatusBar" api:"optional,nullable"`
+	StatusBar             *SettingStatusBar       `json:"statusBar" api:"optional,nullable"`
+	Notifications         *SettingNotifications   `json:"notifications" api:"optional,nullable"`
+	EntryVisibility       *SettingEntryVisibility `json:"entryVisibility" api:"optional,nullable"`
 }
 
 // SettingPDFTheme 明亮界面默认 light，暗黑界面默认 dark；主题值只接受 light、dark。

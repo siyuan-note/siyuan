@@ -3,6 +3,7 @@ import {getAllEditor, getAllModels} from "../../layout/getAll";
 import {refreshHeadingNumberMeasurements, setInlineStyle} from "../../util/assets";
 import {reloadProtyle} from "../../protyle/util/reload";
 import {resize} from "../../protyle/util/resize";
+import {config as configApi} from "../util/configApi";
 import {createConfigNamespaceApi} from "../util/namespaceApi";
 import {createSectionRuntime} from "../util/sectionRuntime";
 import {shouldResetBottomBacklinkPanel} from "./editorRuntimeState";
@@ -94,6 +95,15 @@ const runtime = createSectionRuntime<Config.IEditor>({
         },
     }],
 });
+
+/** 内容方向下拉框初值：跟随界面语言时为空字符串 */
+export const editorDirectionValue = (): string =>
+    window.siyuan.config.editor.rtlFollowLang ? "" : (window.siyuan.config.editor.rtl ? "rtl" : "ltr");
+
+/** 内容方向选择：空字符串表示跟随界面语言，由内核按语言解析 rtl */
+export const saveEditorDirection = (value: string) => {
+    configApi.set("editor", value === "" ? {rtlFollowLang: true} : {rtl: value === "rtl", rtlFollowLang: false});
+};
 
 export const editorConfigApi = createConfigNamespaceApi<Config.IEditor>({
     namespace: "editor",

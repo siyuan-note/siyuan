@@ -1,4 +1,7 @@
 {
+	"textDirectionFollowLang": "Interfacetaal volgen",
+	"textDirectionTip": "Standaardrichting van documentinhoud. Bij het volgen van de interfacetaal worden talen die van rechts naar links worden geschreven, zoals Arabisch en Hebreeuws, van rechts naar links weergegeven",
+	"languageOS": "Systeem volgen",
 	"flashcardAddPoint": "Kernpunt toevoegen",
 	"flashcardQASlash": "Voorwaarts, omgekeerd of in beide richtingen oefenen",
 	"flashcardMultiLineSlash": "Eén vraag, toon de kernpunten één voor één",
@@ -3068,7 +3071,6 @@
 	"justifyTip": "Na inschakeling wordt de inhoud uitgevuld",
 	"rtl": "Rechts naar Links",
 	"ltr": "Links naar Rechts",
-	"rtlTip": "Na inschakeling wordt de inhoud van rechts naar links weergegeven",
 	"height": "Hoogte",
 	"deactivateUser": "Account deactiveren",
 	"deactivateUserTip": "<ul class='fn__list'><li>Zodra het account is gedeactiveerd, kan het niet worden hersteld. Probeer dit niet zomaar.</li><li>Gebruikersnaam wordt ingevuld met <code>someone101</code> (cijfer is gebruikersnummer), wachtwoord wordt gereset met willekeurig getal.</li><li>Bijnaam, labels, URL, profiel, avatar, sitelink en andere gegevens worden gewist.</li><li>Alle privacy-instellingen worden teruggezet naar openbaar.</li><li>Gekoppelde sociale accounts van derden en mobiele nummers worden ontkoppeld.</li><li><strong>Gebruikersnaam, e-mailadres, mobiel nummer en gekoppelde accounts van derden kunnen daarna niet opnieuw worden gebruikt.</strong></li><li>Gebruikersstatus wordt gedeactiveerd, inloggen is verboden.</li></ul>",

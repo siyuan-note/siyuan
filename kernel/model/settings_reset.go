@@ -51,7 +51,9 @@ func defaultWorkspaceSettings(current *AppConf) *AppConf {
 	next.Bazaar.Store(bazaar)
 	next.Appearance.Store(conf.NewAppearanceForContainer(util.IsMobileContainer()))
 	next.Appearance.Load().Lang = current.Lang
+	next.Appearance.Load().LangOS = false
 	if current.Appearance.Load() != nil {
+		next.Appearance.Load().LangOS = current.Appearance.Load().LangOS
 		next.Appearance.Load().Mode = current.Appearance.Load().Mode
 		next.Appearance.Load().DarkThemes = current.Appearance.Load().DarkThemes
 		next.Appearance.Load().LightThemes = current.Appearance.Load().LightThemes
@@ -79,6 +81,7 @@ func defaultWorkspaceSettings(current *AppConf) *AppConf {
 	next.UILayout.Store(conf.NormalizeUILayout(next.UILayout.Load()))
 	next.Keymap.Store(conf.NormalizeKeymap(next.Keymap.Load()))
 	next.Editor.Store(conf.NormalizeEditor(next.Editor.Load()))
+	ResolveEditorDirection(next.Editor.Load(), current.Lang)
 	next.Export.Store(conf.NormalizeExport(next.Export.Load()))
 	next.FileTree.Store(conf.NormalizeFileTree(next.FileTree.Load()))
 	next.Tag.Store(conf.NormalizeTag(next.Tag.Load()))

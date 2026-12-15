@@ -1,4 +1,7 @@
 {
+	"textDirectionFollowLang": "Segui la lingua dell'interfaccia",
+	"textDirectionTip": "Direzione predefinita del contenuto dei documenti. Seguendo la lingua dell'interfaccia, le lingue scritte da destra a sinistra come l'arabo e l'ebraico usano la direzione da destra a sinistra",
+	"languageOS": "Segui il sistema",
 	"flashcardAddPoint": "Aggiungi punto",
 	"flashcardQASlash": "Ripasso diretto, inverso o bidirezionale",
 	"flashcardMultiLineSlash": "Una domanda, rivela un punto alla volta",
@@ -3068,7 +3071,6 @@
 	"justifyTip": "Dopo l’attivazione il testo viene giustificato",
 	"rtl": "Da destra a sinistra (RTL)",
 	"ltr": "Da sinistra a destra (LTR)",
-	"rtlTip": "Dopo l’attivazione il contenuto viene visualizzato da destra a sinistra",
 	"height": "Altezza",
 	"deactivateUser": "Disattiva account",
 	"deactivateUserTip": "<ul class='fn__list'><li>Una volta disattivato l'account, non può essere recuperato, non provarlo senza motivo</li><li>Il nome utente sarà sostituito con <code>qualcuno101</code> (seguendo il numero utente), la password sarà reimpostata con un numero casuale</li><li>Cancella nickname dell'utente, etichetta personale, URL, biografia, avatar, collegamento al sito e altre informazioni</li><li >Tutti gli interruttori delle impostazioni sulla privacy torneranno allo stato pubblico predefinito</li><li>Disassocia account social di terze parti, numeri di telefono</li><li><strong>Nome utente, indirizzo e-mail, numero di telefono e account di terze parti associati non potranno più essere usati in futuro</strong></li><li>Lo stato dell'utente sarà impostato su disabilitato, accesso vietato</li></ul>",

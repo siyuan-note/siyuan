@@ -1,4 +1,7 @@
 {
+	"textDirectionFollowLang": "Follow interface language",
+	"textDirectionTip": "Default direction of document content. When following the interface language, right-to-left languages such as Arabic and Hebrew use right to left",
+	"languageOS": "Follow the system",
 	"flashcardAddPoint": "Add point",
 	"flashcardQASlash": "Review forward, in reverse, or both ways",
 	"flashcardMultiLineSlash": "One question, reveal key points one at a time",
@@ -3068,7 +3071,6 @@
 	"justifyTip": "When enabled text is justified",
 	"rtl": "Right to Left (RTL)",
 	"ltr": "Left to Right (LTR)",
-	"rtlTip": "When enabled content flows from right to left",
 	"height": "Height",
 	"deactivateUser": "Deactivate Account",
 	"deactivateUserTip": "<ul class='fn__list'><li>Once the account is deactivated, it cannot be recovered, please do not try it at will</li><li>The username will be filled with <code>someone101</code> (the following The number is the user number), the password will be reset by a random number</li><li>Clear the user's nickname, self-label, URL, profile, avatar, site link and other information</li><li>All privacy setting switches will be restored to the default public state</li><li>Unbound third-party social accounts, mobile phones</li><li><strong>Username, email address, mobile phone number, bound third-party The account will not be able to be used again in the future</strong></li><li>User status is set to disabled, login prohibited</li></ul>",

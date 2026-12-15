@@ -34,6 +34,15 @@ import {syncAppearanceFontInputs} from "./appearanceFontSettings";
 export const appearanceThemeModeValue = (): number =>
     window.siyuan.config.appearance.modeOS ? 2 : window.siyuan.config.appearance.mode;
 
+/** 语言下拉框初值：跟随系统时为空字符串 */
+export const appearanceLangValue = (): string =>
+    window.siyuan.config.appearance.langOS ? "" : window.siyuan.config.appearance.lang;
+
+/** 语言选择：空字符串表示跟随系统，由内核按系统语言解析 lang */
+export const saveLang = (value: string) => {
+    configApi.set("appearance", value === "" ? {langOS: true} : {lang: value, langOS: false});
+};
+
 /** 主题模式选择：合并 mode / modeOS 后提交 */
 export const saveThemeMode = (value: number) => {
     const OSThemeMode = window.matchMedia("(prefers-color-scheme: dark)").matches ? 1 : 0;

@@ -81,6 +81,10 @@ func NormalizeEditor(editor *Editor) *Editor {
 	if editor == nil {
 		editor = defaults
 	}
+	if editor.RTLFollowLang == nil {
+		// 旧配置只有 rtl 开关：已启用 RTL 的保持固定从右到左，未启用的改为跟随界面语言
+		editor.RTLFollowLang = new(!editor.RTL)
+	}
 	if editor.BacklinkSort == nil {
 		editor.BacklinkSort = defaults.BacklinkSort
 	}

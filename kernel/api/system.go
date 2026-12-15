@@ -671,6 +671,10 @@ var importConf = contractHandler(apicontract.SystemImportConf, func(c *gin.Conte
 			appearance.Lang = model.Conf.Lang
 		}
 		appearance.Lang = util.LangToBCP47(appearance.Lang)
+		if appearance.LangOS {
+			// 导入的配置跟随系统语言时按本机系统语言解析
+			appearance.Lang = model.ResolveSystemLang()
+		}
 		model.Conf.Lang = appearance.Lang
 		model.Conf.Appearance.Store(appearance)
 	}
@@ -687,6 +691,7 @@ var importConf = contractHandler(apicontract.SystemImportConf, func(c *gin.Conte
 	}
 	model.Conf.FileTree.Store(importedConf.FileTree.Load())
 	model.Conf.Tag.Store(importedConf.Tag.Load())
+	model.ResolveEditorDirection(importedConf.Editor.Load(), model.Conf.Lang)
 	model.Conf.Editor.Store(importedConf.Editor.Load())
 	model.Conf.Export.Store(importedConf.Export.Load())
 	model.Conf.Graph.Store(importedConf.Graph.Load())

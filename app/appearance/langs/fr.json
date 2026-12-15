@@ -1,4 +1,7 @@
 {
+	"textDirectionFollowLang": "Suivre la langue de l'interface",
+	"textDirectionTip": "Sens par défaut du contenu des documents. En suivant la langue de l'interface, les langues écrites de droite à gauche comme l'arabe et l'hébreu s'affichent de droite à gauche",
+	"languageOS": "Suivre le système",
 	"flashcardAddPoint": "Ajouter un point",
 	"flashcardQASlash": "Réviser dans un sens, dans l’autre ou dans les deux",
 	"flashcardMultiLineSlash": "Une question, révéler les points un à un",
@@ -3068,7 +3071,6 @@
 	"justifyTip": "Après activation le texte est justifié",
 	"rtl": "De droite à gauche (RTL)",
 	"ltr": "De gauche à droite (LTR)",
-	"rtlTip": "Après activation le contenu s’affiche de droite à gauche",
 	"height": "Hauteur",
 	"deactivateUser": "Désactiver le compte",
 	"deactivateUserTip": "<ul class='fn__list'><li>Une fois le compte désactivé, il ne peut pas être récupéré, veuillez ne pas l'essayer à volonté</li><li>Le nom d'utilisateur sera rempli avec <code>someone101 </code> (le numéro suivant est le numéro d'utilisateur), le mot de passe sera réinitialisé par un nombre aléatoire</li><li>Effacer le surnom, l'auto-étiquette, l'URL, le profil, l'avatar, le lien du site de l'utilisateur et autres informations</li><li>Tous les commutateurs de paramètres de confidentialité seront restaurés à l'état public par défaut</li><li>Comptes sociaux tiers non liés, téléphones portables</li><li>Nom d'utilisateur, adresse e-mail, numéro de téléphone mobile, tiers lié Le compte ne pourra plus être utilisé à l'avenir</li><li>Le statut de l'utilisateur est défini sur désactivé, connexion interdite</li></ul>",

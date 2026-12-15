@@ -8,7 +8,6 @@ import (
 	"encoding/json"
 	"errors"
 	"io/fs"
-	"maps"
 	"os"
 	"path"
 	"path/filepath"
@@ -19,10 +18,8 @@ import (
 
 	"github.com/88250/gulu"
 	"github.com/88250/lute/ast"
-	"github.com/88250/lute/parse"
 	"github.com/fsnotify/fsnotify"
 	"github.com/siyuan-note/logging"
-	"github.com/siyuan-note/siyuan/kernel/filesys"
 	"github.com/siyuan-note/siyuan/kernel/sql"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
 	"github.com/siyuan-note/siyuan/kernel/util"
@@ -621,17 +618,7 @@ func (w *dataWatcher) indexDataFileChunk(keys []string, now time.Time) (upsertRo
 			delete(w.missingSince, key)
 			continue
 		}
-		boxID, rel, ok := parseDataWatchKey(key)
-		if !ok {
-			continue
-		}
-		old, known := w.stamps[key]
-		if known && old.Size == stamp.Size && documentMatchesIndex(boxID, rel, absPath) {
-			// 仅修改时间变化且根属性一致，例如 git 重写了相同内容。
-			// 大小变化时仍重新索引，覆盖外部只修改块属性而没有更新 updated 的情况。
-			w.stamps[key] = stamp
-			w.clearRetry(key)
-			delete(w.missingSince, key)
+		if _, _, ok := parseDataWatchKey(key); !ok {
 			continue
 		}
 		fresh[key] = stamp
@@ -1133,29 +1120,6 @@ func filterRemovedDataFiles(keys []string) (ret []string) {
 	}
 	sort.Strings(ret)
 	return
-}
-
-// documentMatchesIndex 比较磁盘源与索引中的根属性，避免无内容变化时重新解析整篇文档。
-func documentMatchesIndex(boxID, rel, absPath string) bool {
-	bt := treenode.GetBlockTreeInBox(util.GetTreeID(rel), boxID)
-	if nil == bt || bt.Path != rel {
-		return false
-	}
-	block := sql.GetBlockInBox(bt.ID, boxID)
-	if nil == block {
-		return false
-	}
-	properties, err := filesys.DocRootProperties(absPath)
-	if nil != err || 0 == len(properties) {
-		return false
-	}
-	indexed := parse.IAL2MapUnEsc(parse.Tokens2IAL([]byte(block.IAL)))
-	// 这两个属性只在运行时使用，不会写入文档源。
-	delete(indexed, "refcount")
-	delete(indexed, "av-names")
-	delete(properties, "refcount")
-	delete(properties, "av-names")
-	return maps.Equal(indexed, properties)
 }
 
 // listBoxDocumentStamps 返回笔记本内文档源相对路径到元数据的映射，路径以 / 开头。

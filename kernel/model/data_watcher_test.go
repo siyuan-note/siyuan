@@ -132,6 +132,25 @@ func TestDiffDataWatchSnapshot(t *testing.T) {
 	}
 }
 
+func TestDiffDataWatchSnapshotDetectsSameSizeModification(t *testing.T) {
+	now := time.Unix(1700000000, 0)
+	key := "20231116220919-s0vnv7y/20231116221400-93ebpks.sy"
+	prev := map[string]util.DataFileStamp{
+		key: {Size: 128, ModTime: 100},
+	}
+	current := map[string]util.DataFileStamp{
+		key: {Size: 128, ModTime: 200},
+	}
+
+	changed, removed := diffDataWatchSnapshot(prev, current, map[string]time.Time{}, now, time.Minute)
+	if 1 != len(changed) || key != changed[0] {
+		t.Fatalf("same-size modification must be detected, changed=%#v removed=%#v", changed, removed)
+	}
+	if 0 != len(removed) {
+		t.Fatalf("unexpected removed files: %#v", removed)
+	}
+}
+
 func TestParseDataWatchKey(t *testing.T) {
 	valid := []string{
 		"20231116220919-s0vnv7y/20231116221400-93ebpks.sy",
@@ -229,5 +248,75 @@ func TestDataWatchKeyOfAbsPath(t *testing.T) {
 	key, ok = dataWatchKeyOfIndexPath("/20231116220919-s0vnv7y/20231116221400-93ebpks.sy")
 	if !ok || "20231116220919-s0vnv7y/20231116221400-93ebpks.sy" != key {
 		t.Fatalf("unexpected key: %q %v", key, ok)
+	}
+}
+
+func TestIndexDataFileChunkSkipsRememberedWrite(t *testing.T) {
+	oldDataDir := util.DataDir
+	util.DataDir = filepath.Join(t.TempDir(), "data")
+	defer func() { util.DataDir = oldDataDir }()
+
+	boxID := "20231116220919-s0vnv7y"
+	key := boxID + "/20231116221400-93ebpks.sy"
+	absPath := filepath.Join(util.DataDir, boxID, "20231116221400-93ebpks.sy")
+	if err := os.MkdirAll(filepath.Dir(absPath), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(absPath, []byte("{}"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	util.RememberDataFileWrite(absPath)
+	defer util.ForgetDataFileWrite(absPath)
+
+	info, err := os.Stat(absPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	stamp := util.DataFileStampOf(info)
+	oldStamp := stamp
+	oldStamp.ModTime -= int64(time.Second)
+	watcher := &dataWatcher{
+		stamps:       map[string]util.DataFileStamp{key: oldStamp},
+		missingSince: map[string]time.Time{},
+		retryAt:      map[string]time.Time{},
+		retryCount:   map[string]int{},
+	}
+
+	rootIDs := watcher.indexDataFileChunk([]string{key}, time.Now())
+	if 0 != len(rootIDs) {
+		t.Fatalf("self write must not be indexed again: %#v", rootIDs)
+	}
+	if stamp != watcher.stamps[key] {
+		t.Fatalf("self write baseline not updated: %#v", watcher.stamps[key])
+	}
+}
+
+func TestDataWatchStateRoundTrip(t *testing.T) {
+	oldConfDir := util.ConfDir
+	util.ConfDir = t.TempDir()
+	defer func() { util.ConfDir = oldConfDir }()
+
+	boxID := "20231116220919-s0vnv7y"
+	key := boxID + "/20231116221400-93ebpks.sy"
+	stamp := util.DataFileStamp{Size: 128, ModTime: 1700000000000000000}
+	watcher := &dataWatcher{
+		stamps: map[string]util.DataFileStamp{key: stamp},
+		boxes:  map[string]bool{boxID: false},
+	}
+	watcher.saveState(true)
+
+	restored := &dataWatcher{
+		stamps: map[string]util.DataFileStamp{},
+		boxes:  map[string]bool{},
+	}
+	restored.loadState()
+	if !restored.stateLoaded {
+		t.Fatal("saved state must be loaded")
+	}
+	if stamp != restored.stamps[key] {
+		t.Fatalf("file stamp not restored: %#v", restored.stamps)
+	}
+	if closed, ok := restored.boxes[boxID]; !ok || closed {
+		t.Fatalf("notebook state not restored: %#v", restored.boxes)
 	}
 }

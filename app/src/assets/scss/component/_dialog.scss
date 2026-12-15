@@ -33,6 +33,10 @@
 
       #windowControls {
         margin-left: auto;
+      }
+
+      #windowControls,
+      #windowControlsLeft {
         -webkit-app-region: no-drag;
 
         .toolbar__item {

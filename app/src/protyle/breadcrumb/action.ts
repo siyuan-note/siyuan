@@ -58,13 +58,13 @@ export const setFullscreen = (element: Element, enter: boolean, btnElement?: Ele
 
     /// #if !MOBILE
     if ("darwin" !== window.siyuan.config.system.os && !isWindow()) {
-        const windowControlsElement = document.getElementById("windowControls");
+        // 桌面环境可把窗口按钮放在左侧，两侧按钮容器都需保持在全屏面板上方。
         if (enter) {
             window.siyuan.zIndex++;
-            windowControlsElement.style.zIndex = window.siyuan.zIndex.toString();
-        } else {
-            windowControlsElement.style.zIndex = "";
         }
+        document.querySelectorAll<HTMLElement>("#windowControls, #windowControlsLeft").forEach(item => {
+            item.style.zIndex = enter ? window.siyuan.zIndex.toString() : "";
+        });
     }
     /// #endif
     if (btnElement) {

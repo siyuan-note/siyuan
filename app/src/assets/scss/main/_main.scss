@@ -311,6 +311,14 @@ body.body--harmony {
     margin-left: 2px;
   }
 
+  // 桌面环境把窗口按钮放在标题栏左侧时使用，贴齐窗口左边缘。
+  #windowControlsLeft {
+    top: 0;
+    z-index: 9;
+    position: relative;
+    margin: 0 2px 0 -5px;
+  }
+
   &__window-gap {
     display: none;
     -webkit-app-region: drag;
@@ -377,7 +385,7 @@ body.body--harmony {
       color: var(--b3-toolbar-emphasis, var(--b3-toolbar-color));
     }
 
-    &:not(.toolbar__item--disabled, .toolbar__item--close, .toolbar__item--active):hover {
+    &:not(.toolbar__item--disabled, .toolbar__item--close, .toolbar__item--active, .toolbar__item--kde):hover {
       background-color: var(--b3-toolbar-hover);
     }
 
@@ -438,6 +446,64 @@ body.body--harmony {
         background-color: var(--b3-theme-error)
       }
     }
+
+    // KDE Breeze 风格的窗口按钮：按钮占满标题栏高度便于点击，悬停时圆形底色与图形颜色互换。
+    &--kde {
+      align-self: stretch;
+      align-items: center;
+      height: auto;
+      margin: 0;
+      padding: 0 3px;
+      border-radius: 0;
+
+      svg {
+        width: 18px;
+        height: 18px;
+        overflow: visible;
+      }
+
+      .toolbar__kde-bg {
+        fill: transparent;
+        transition: var(--b3-transition);
+      }
+
+      .toolbar__kde-glyph {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.2;
+        stroke-linecap: round;
+        stroke-linejoin: miter;
+      }
+
+      &:hover .toolbar__kde-bg {
+        fill: var(--b3-toolbar-color);
+      }
+
+      &:hover .toolbar__kde-glyph {
+        stroke: var(--b3-theme-background);
+      }
+
+      &:active .toolbar__kde-bg {
+        opacity: .7;
+      }
+    }
+
+    // 最外侧按钮到窗口侧边与到顶边的距离相等，间距由脚本按标题栏实际高度计算，默认值对应 32px 顶栏。
+    &--kde-start {
+      padding-left: var(--b3-kde-edge-spacing, 7px);
+    }
+
+    &--kde-end {
+      padding-right: var(--b3-kde-edge-spacing, 7px);
+    }
+
+    &--kde-close:hover .toolbar__kde-bg {
+      fill: var(--b3-theme-error);
+    }
+
+    &--kde-close:hover .toolbar__kde-glyph {
+      stroke: var(--b3-theme-on-error);
+    }
   }
 
   &__window {
@@ -453,16 +519,39 @@ body.body--harmony {
       -webkit-app-region: drag;
     }
 
+    &--left {
+      right: auto;
+      left: 0;
+      height: var(--b3-ui-panel-height, 42px);
+
+      .toolbar__window-drag {
+        order: 1;
+      }
+    }
+
     .toolbar__item {
       padding: var(--b3-ui-window-control-padding, 13.25px);
       height: var(--b3-ui-panel-height, 42px);
       margin: 0;
       border-radius: 0;
 
-      &:not(.toolbar__item--disabled):not(.toolbar__item--close):hover,
+      &:not(.toolbar__item--disabled):not(.toolbar__item--close):not(.toolbar__item--kde):hover,
       &--active {
         background-color: var(--b3-theme-background-light);
       }
+    }
+
+    .toolbar__item--kde {
+      padding: 0 3px;
+      height: auto;
+    }
+
+    .toolbar__item--kde-start {
+      padding-left: var(--b3-kde-edge-spacing, 7px);
+    }
+
+    .toolbar__item--kde-end {
+      padding-right: var(--b3-kde-edge-spacing, 7px);
     }
   }
 
@@ -474,6 +563,11 @@ body.body--harmony {
     white-space: nowrap;
     user-select: none;
   }
+}
+
+// 与 KDE 一样，窗口失去焦点时减淡标题栏按钮图形。
+.body--blur .toolbar__item--kde:not(:hover) .toolbar__kde-glyph {
+  opacity: .6;
 }
 
 html[data-frontend="desktop"] {

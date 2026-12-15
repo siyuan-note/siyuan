@@ -1651,6 +1651,8 @@ var SetVariables = define[SetVariablesRequest, *SettingVariables]("setVariables"
 var SetFlashcard = define[SetFlashcardRequest, *SettingFlashcard]("setFlashcard", "/api/setting/setFlashcard", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "flashcard", Merge: true}}, "POST")
 
 // SetEditor 使用与启动、导入相同的规范化规则并同步保存。
+// rtlFollowLang 为 true 时按界面语言解析 rtl；新工作空间默认开启，旧配置保留原有方向。
+// 单独提交非空 rtl 时固定方向，rtlFollowLang 为 null 时恢复跟随界面语言。
 // 锚文本长度 1–5120 保持不变，小于 1 回退 64；字体大小超出 9–72 回退 16。
 // backlinkGlobalSort、backlinkBlockSort、floatWindowMode、headingEmbedMode 仅接受 0、1、2，越界值回退 0。
 // databaseAttrClickMode、databaseAttrViewMode 仅接受 0、1；codeTabSpaces 仅接受 0、2、4、6、8，越界值回退 0。
@@ -1663,6 +1665,7 @@ var SetFlashcard = define[SetFlashcardRequest, *SettingFlashcard]("setFlashcard"
 var SetEditor = define[SetEditorRequest, *SettingEditor]("setEditor", "/api/setting/setEditor", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "editor", Merge: true}}, "POST")
 
 // PatchSetting 保留省略字段，成功后客户端重新读取配置；通知不包含密码或密钥。
+// 单独提交非空 appearance.lang 或 editor.rtl 时分别关闭 langOS 或 rtlFollowLang，跟随开关为 null 时恢复跟随。
 // export.blockRefMode 的旧值 0、1、5 按旧设置接口的兼容语义转换为 4；启动迁移由配置版本控制。
 // 同步地址沿用专用保存接口的校验，更换来源须保留完整资源检查，间隔使用规范化后的值调度。
 // 存在字段诊断时在 data.issues 返回；error 阻止写入，warning 随已规范化的成功结果返回。
@@ -1685,6 +1688,8 @@ var SetFiletree = define[SetFiletreeRequest, *SettingFileTree]("setFiletree", "/
 var SetSearch = define[SetSearchRequest, *SettingSearch]("setSearch", "/api/setting/setSearch", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "search", Merge: true}}, "POST")
 
 // SetAppearance 限定关闭按钮行为：closeButtonBehavior 仅接受 0、1，越界值回退 0。
+// langOS 为 true 时按内核所在系统的语言偏好解析 lang，无法匹配时使用 en。单独提交非空 lang 时固定语言。
+// 新工作空间默认跟随系统，旧配置保留已保存的语言，langOS 为 null 时恢复跟随系统。
 // entryVisibility 省略时保持当前方案，null 还原默认显隐方案。
 var SetAppearance = define[SetAppearanceRequest, *SettingAppearance]("setAppearance", "/api/setting/setAppearance", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "appearance", Merge: true}}, "POST")
 

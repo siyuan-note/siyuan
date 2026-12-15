@@ -456,6 +456,7 @@ func settingEditorPayload(value *conf.Editor) *apicontract.SettingEditor {
 	result.DynamicLoadBlocks = value.DynamicLoadBlocks
 	result.Justify = value.Justify
 	result.RTL = value.RTL
+	result.RTLFollowLang = value.RTLFollowLang
 	result.AutoDirection = value.AutoDirection
 	result.Spellcheck = value.Spellcheck
 	result.SpellcheckLanguages = value.SpellcheckLanguages
@@ -697,6 +698,7 @@ func settingAppearancePayload(value *conf.Appearance) *apicontract.SettingAppear
 	result.CodeBlockThemeLight = value.CodeBlockThemeLight
 	result.CodeBlockThemeDark = value.CodeBlockThemeDark
 	result.Lang = value.Lang
+	result.LangOS = value.LangOS
 	result.ThemeJS = value.ThemeJS
 	result.CloseButtonBehavior = value.CloseButtonBehavior
 	result.HideToolbar = value.HideToolbar

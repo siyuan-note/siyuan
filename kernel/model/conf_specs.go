@@ -53,7 +53,33 @@ func tagSectionSpec() *SectionSpec[*conf.Tag] {
 }
 
 func editorSectionSpec() *SectionSpec[*conf.Editor] {
-	return newSectionSpec("editor", &Conf.Editor, conf.NormalizeEditor, editorReactions()...)
+	spec := newSectionSpec("editor", &Conf.Editor, func(value *conf.Editor) *conf.Editor {
+		value = conf.NormalizeEditor(value)
+		if appearance := Conf.Appearance.Load(); nil != appearance {
+			ResolveEditorDirection(value, appearance.Lang)
+		}
+		return value
+	}, editorReactions()...)
+	store := spec.Store
+	spec.Store = func(value *conf.Editor) {
+		// 规范化在配置锁外执行，期间界面语言可能已提交；持配置锁发布前按当前语言重新解析内容方向
+		ResolveEditorDirection(value, Conf.Lang)
+		store(value)
+	}
+	return spec
+}
+
+// ResolveEditorDirection 在内容方向跟随界面语言时按语言设置 RTL，返回是否有变化。
+func ResolveEditorDirection(editor *conf.Editor, lang string) bool {
+	if nil == editor || nil == editor.RTLFollowLang || !*editor.RTLFollowLang {
+		return false
+	}
+	rtl := util.IsRTLLang(lang)
+	if editor.RTL == rtl {
+		return false
+	}
+	editor.RTL = rtl
+	return true
 }
 
 func graphSectionSpec() *SectionSpec[*conf.Graph] {
@@ -125,8 +151,14 @@ func ApplyAppearanceSetting(value *conf.Appearance) ([]Issue, error) {
 }
 
 func appearanceSectionSpec(refreshResources bool) *SectionSpec[*conf.Appearance] {
+	var directionChanged bool
 	spec := newSectionSpec("appearance", &Conf.Appearance, func(value *conf.Appearance) *conf.Appearance {
-		return conf.NormalizeAppearance(value, util.IsMobileContainer())
+		value = conf.NormalizeAppearance(value, util.IsMobileContainer())
+		if value.LangOS {
+			// 跟随系统时以系统语言解析结果为准，忽略请求中携带的语言
+			value.Lang = ResolveSystemLang()
+		}
+		return value
 	}, Reaction[*conf.Appearance]{Name: "appearance-resources", Changed: func(old, next *conf.Appearance) bool {
 		return refreshResources || old.Lang != next.Lang || old.Icon != next.Icon || old.ThemeLight != next.ThemeLight ||
 			old.ThemeDark != next.ThemeDark || old.Mode != next.Mode || old.ModeOS != next.ModeOS
@@ -137,11 +169,24 @@ func appearanceSectionSpec(refreshResources bool) *SectionSpec[*conf.Appearance]
 		return true
 	}, Apply: func(old, next *conf.Appearance) {
 		util.BroadcastByType("main", "setAppearance", 0, "", Conf.Appearance.Load())
+		// 内容方向在同一次提交中更新，释放配置锁后再通知按段读取的客户端。
+		if directionChanged {
+			publishConfChanged("editor")
+		}
 	}})
 	spec.Store = func(value *conf.Appearance) {
 		Conf.Appearance.Store(value)
 		Conf.Lang = util.LangToBCP47(value.Lang)
 		util.Lang = Conf.Lang
+		directionChanged = false
+		if editor := Conf.Editor.Load(); editor != nil {
+			// 只更新顶层方向字段，与旧快照共享其余不可变配置。
+			next := *editor
+			directionChanged = ResolveEditorDirection(&next, Conf.Lang)
+			if directionChanged {
+				Conf.Editor.Store(&next)
+			}
+		}
 	}
 	return spec
 }

@@ -1,4 +1,7 @@
 {
+	"textDirectionFollowLang": "Seguir el idioma de la interfaz",
+	"textDirectionTip": "Define la dirección predeterminada del texto en los documentos. Si se sigue el idioma de la interfaz, el texto se muestra de derecha a izquierda en idiomas como el árabe y el hebreo",
+	"languageOS": "Sigue el sistema",
 	"flashcardAddPoint": "Añadir punto",
 	"flashcardQASlash": "Repaso directo, inverso o bidireccional",
 	"flashcardMultiLineSlash": "Una pregunta, revela los puntos uno a uno",
@@ -3068,7 +3071,6 @@
 	"justifyTip": "Al activar esta opción el texto se justifica a ambos lados",
 	"rtl": "De derecha a izquierda (RTL)",
 	"ltr": "De izquierda a derecha (LTR)",
-	"rtlTip": "Al activar esta opción el contenido se muestra de derecha a izquierda",
 	"height": "Alto",
 	"deactivateUser": "Desactivar cuenta",
 	"deactivateUserTip": "<ul class='fn__list'><li>Una vez desactivada la cuenta, no se puede recuperar, por favor no lo intente a voluntad</li><li>El nombre de usuario se rellenará con <code>alguien101</code> (el siguiente número es el número de usuario), la contraseña se restablecerá con un número aleatorio</li><li>Borrar el apodo, la autoetiqueta, la URL, el perfil, el avatar, el enlace del sitio y otra información del usuario</li><li >Todos los interruptores de la configuración de privacidad se restablecerán al estado público por defecto</li>n<li>Las cuentas sociales de terceros, los teléfonos móviles</li><li><strong>nombre de usuario, dirección de correo electrónico, número de teléfono móvil, tercero vinculado. La cuenta no podrá volver a utilizarse en el futuro</strong></li><li>El estado del usuario está desactivado, el inicio de sesión está prohibido</li></ul>",

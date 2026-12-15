@@ -1,4 +1,7 @@
 {
+	"textDirectionFollowLang": "Prati jezik interfejsa",
+	"textDirectionTip": "Podesite podrazumevani smer teksta u dokumentima. Ako smer prati jezik interfejsa, tekst se za jezike poput arapskog i hebrejskog prikazuje zdesna nalevo",
+	"languageOS": "Prati sistem",
 	"flashcardAddPoint": "Додај ставку",
 	"flashcardQASlash": "Понављање напред, обрнуто или у оба смера",
 	"flashcardMultiLineSlash": "Једно питање, откривајте ставке једну по једну",
@@ -3068,7 +3071,6 @@
 	"justifyTip": "Nakon uključivanja sadržaj se prikazuje obostrano poravnat",
 	"rtl": "Sa desna na levo (RTL)",
 	"ltr": "Sleva nadesno (LTR)",
-	"rtlTip": "Nakon uključivanja prikazuje sadržaj sa desna na levo",
 	"height": "Visina",
 	"deactivateUser": "Deaktiviraj nalog",
 	"deactivateUserTip": "<ul class='fn__list'><li>Kada se nalog deaktivira, ne može se povratiti; ne raditi ovo olako</li><li>Korisničko ime će biti popunjeno sa <code>someone101</code> (broj koji sledi je broj korisnika), a lozinka će biti resetovana na nasumični broj</li><li>Briše se korisnički nadimak, samoopis, URL, profil, avatar, veza ka sajtu i ostale informacije</li><li>Sva podešavanja privatnosti biće vraćena na podrazumevano javno stanje</li><li>Odvezuju se nalozi društvenih mreža trećih strana i brojevi mobilnih telefona</li><li><strong>Korisničko ime, adresa e-pošte, broj mobilnog telefona i povezani nalozi trećih strana neće moći ponovo da se koriste ubuduće</strong></li><li>Status korisnika se postavlja na onemogućen, prijava je zabranjena</li></ul>",

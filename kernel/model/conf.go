@@ -357,58 +357,34 @@ func InitConf() {
 		}
 	}
 
-	if "" != util.Lang {
-		initialized := false
-		if util.IsMobileContainer() {
-			// 移动端以上次设置的外观语言为准
-			if "" != Conf.Lang && util.Lang != Conf.Lang {
-				util.Lang = Conf.Lang
-				logging.LogInfof("use the last specified language [%s]", util.Lang)
-				initialized = true
-			}
-		}
-
-		if !initialized {
-			Conf.Lang = util.Lang
-			logging.LogInfof("initialized the specified language [%s]", util.Lang)
-		}
-	} else if "" == Conf.Lang {
-		// 未指定外观语言时使用系统语言
-		// DetectAll 返回按优先级排序的系统语言 Tag 列表（如 en-US、en）
-		deviceLangTags, detectErr := locale.DetectAll()
-		if detectErr != nil {
-			logging.LogDebugf("check device locale failed [%s], using default language [en]", detectErr)
-			util.Lang = "en"
-		} else if len(deviceLangTags) == 0 {
-			logging.LogDebugf("device locale list is empty, using default language [en]")
-			util.Lang = "en"
+	// 未保存外观语言（新工作空间或缺少 lang 字段）时跟随系统语言；
+	// 旧版 conf.json 缺少 appearance.langOS 时无法区分自动检测与用户选择，按固定语言处理
+	followSystemLang := "" == Conf.Lang
+	if appearance := Conf.Appearance.Load(); nil != appearance && appearance.LangOS {
+		followSystemLang = true
+	}
+	if util.IsMobileContainer() {
+		// 移动端宿主每次启动都会传入系统语言
+		mobileDeviceLang = util.Lang
+		if followSystemLang {
+			util.Lang = ResolveSystemLang()
+			logging.LogInfof("initialized language [%s] based on device locale [%s]", util.Lang, mobileDeviceLang)
 		} else {
-			// siYuanLangNames 与 bcp47Tags 按相同顺序排列，Match 返回的 matchIndex 即对应 siYuanLangNames 中的语言名
-			siYuanLangNames := make([]string, 0, len(util.Langs))
-			bcp47Tags := make([]language.Tag, 0, len(util.Langs))
-			for langName := range util.Langs {
-				bcp47Tag, err := language.Parse(langName)
-				if err != nil {
-					logging.LogErrorf("load language [%s] failed: %s", langName, err)
-					continue
-				}
-				siYuanLangNames = append(siYuanLangNames, langName)
-				bcp47Tags = append(bcp47Tags, bcp47Tag)
-			}
-			util.Lang = "en"
-			if len(bcp47Tags) > 0 {
-				matcher := language.NewMatcher(bcp47Tags)
-				_, matchIndex, confidence := matcher.Match(deviceLangTags...)
-				// 系统语言与 SiYuan 支持列表不存在有效匹配时 confidence 为 No，保持默认 en
-				if confidence != language.No {
-					util.Lang = siYuanLangNames[matchIndex]
-				}
-			}
-			logging.LogInfof("initialized language [%s] based on device locale", util.Lang)
+			util.Lang = Conf.Lang
+			logging.LogInfof("use the last specified language [%s]", util.Lang)
 		}
 		Conf.Lang = util.Lang
+	} else if "" != util.Lang {
+		// 通过 --lang 或 SIYUAN_LANG 显式指定的语言作为固定选择保存
+		Conf.Lang = util.Lang
+		followSystemLang = false
+		logging.LogInfof("initialized the specified language [%s]", util.Lang)
+	} else if followSystemLang {
+		util.Lang = ResolveSystemLang()
+		Conf.Lang = util.Lang
+		logging.LogInfof("initialized language [%s] based on device locale", util.Lang)
 	} else {
-		// conf.json 已保存外观语言
+		// conf.json 已保存固定的外观语言
 		util.Lang = Conf.Lang
 	}
 
@@ -421,7 +397,7 @@ func InitConf() {
 
 	Conf.Langs = loadLangs()
 	if confFileExists {
-		applyConfMigrations(Conf, confData)
+		ApplySavedConfMigrations(Conf, confData)
 	} else {
 		// 新工作空间直接使用当前格式，无需迁移
 		Conf.ConfVersion = CurrentConfVersion
@@ -486,6 +462,8 @@ func InitConf() {
 		util.Lang = Conf.Lang
 	}
 	Conf.Appearance.Load().Lang = Conf.Lang
+	Conf.Appearance.Load().LangOS = followSystemLang
+	ResolveEditorDirection(Conf.Editor.Load(), Conf.Lang)
 
 	util.CurrentCloudRegion = Conf.CloudRegion
 
@@ -673,6 +651,61 @@ func initLang() {
 		util.TrayMenuLangs[name] = langMap["_trayMenu"].(map[string]any)
 		util.AttrViewLangs[name] = langMap["_attrView"].(map[string]any)
 	}
+}
+
+// mobileDeviceLang 保存移动端宿主启动时传入的系统语言，跟随系统语言时据此重新解析。
+var mobileDeviceLang string
+
+// ResolveSystemLang 按系统语言偏好匹配支持的界面语言，无有效匹配时返回 en。
+func ResolveSystemLang() string {
+	var deviceLangTags []language.Tag
+	if util.IsMobileContainer() && "" != mobileDeviceLang {
+		deviceLang := util.LangToBCP47(mobileDeviceLang)
+		if _, ok := util.Langs[deviceLang]; ok {
+			return deviceLang
+		}
+		tag, err := language.Parse(deviceLang)
+		if err != nil {
+			logging.LogDebugf("parse device locale [%s] failed [%s], using default language [en]", mobileDeviceLang, err)
+			return "en"
+		}
+		deviceLangTags = []language.Tag{tag}
+	} else {
+		// DetectAll 返回按优先级排序的系统语言 Tag 列表（如 en-US、en）
+		tags, err := locale.DetectAll()
+		if err != nil {
+			logging.LogDebugf("check device locale failed [%s], using default language [en]", err)
+			return "en"
+		}
+		deviceLangTags = tags
+	}
+	if len(deviceLangTags) == 0 {
+		logging.LogDebugf("device locale list is empty, using default language [en]")
+		return "en"
+	}
+
+	// siYuanLangNames 与 bcp47Tags 按相同顺序排列，Match 返回的 matchIndex 即对应 siYuanLangNames 中的语言名
+	siYuanLangNames := make([]string, 0, len(util.Langs))
+	bcp47Tags := make([]language.Tag, 0, len(util.Langs))
+	for langName := range util.Langs {
+		bcp47Tag, err := language.Parse(langName)
+		if err != nil {
+			logging.LogErrorf("load language [%s] failed: %s", langName, err)
+			continue
+		}
+		siYuanLangNames = append(siYuanLangNames, langName)
+		bcp47Tags = append(bcp47Tags, bcp47Tag)
+	}
+	if len(bcp47Tags) == 0 {
+		return "en"
+	}
+	matcher := language.NewMatcher(bcp47Tags)
+	_, matchIndex, confidence := matcher.Match(deviceLangTags...)
+	// 系统语言与支持列表不存在有效匹配时 confidence 为 No，使用默认 en
+	if confidence == language.No {
+		return "en"
+	}
+	return siYuanLangNames[matchIndex]
 }
 
 func loadLangs() (ret []*conf.Lang) {

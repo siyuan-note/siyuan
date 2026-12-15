@@ -605,6 +605,7 @@ func bazaarAppearance(value *conf.Appearance) *apicontract.BazaarAppearance {
 	ret.CodeBlockThemeLight = value.CodeBlockThemeLight
 	ret.CodeBlockThemeDark = value.CodeBlockThemeDark
 	ret.Lang = value.Lang
+	ret.LangOS = value.LangOS
 	ret.ThemeJS = value.ThemeJS
 	ret.CloseButtonBehavior = value.CloseButtonBehavior
 	ret.HideToolbar = value.HideToolbar

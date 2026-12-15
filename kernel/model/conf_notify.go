@@ -31,6 +31,11 @@ func NotifyConfChanged(namespace string) {
 		logging.LogErrorf("skip setting change notification for unknown namespace [%s]", namespace)
 		return
 	}
+	publishConfChanged(namespace)
+}
+
+// publishConfChanged 为已知配置段分配版本并广播，段反应调用时无需再次查询注册表。
+func publishConfChanged(namespace string) {
 	revision := ConfSettingRevision.Add(1)
 	value, _ := confNamespaceRevisions.LoadOrStore(namespace, &atomic.Uint64{})
 	value.(*atomic.Uint64).Store(revision)

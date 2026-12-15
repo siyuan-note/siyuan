@@ -81,6 +81,9 @@ func NormalizeEditor(editor *Editor) *Editor {
 	if editor == nil {
 		editor = defaults
 	}
+	if editor.RTLFollowLang == nil {
+		editor.RTLFollowLang = defaults.RTLFollowLang
+	}
 	if editor.BacklinkSort == nil {
 		editor.BacklinkSort = defaults.BacklinkSort
 	}

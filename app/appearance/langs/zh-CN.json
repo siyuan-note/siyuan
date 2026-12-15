@@ -1,4 +1,7 @@
 {
+	"textDirectionFollowLang": "跟随界面语言",
+	"textDirectionTip": "设置文档的默认文本方向。选择跟随界面语言后，界面使用阿拉伯语、希伯来语等语言时，文本从右向左排列",
+	"languageOS": "跟随系统",
 	"flashcardAddPoint": "添加要点",
 	"flashcardQASlash": "支持正向、反向或双向复习",
 	"flashcardMultiLineSlash": "一个问题对应多个要点，可逐项揭示",
@@ -3068,7 +3071,6 @@
 	"justifyTip": "启用后将内容两端对齐",
 	"rtl": "从右到左（RTL）",
 	"ltr": "从左到右（LTR）",
-	"rtlTip": "启用后从右向左显示内容",
 	"height": "高度",
 	"deactivateUser": "注销账号",
 	"deactivateUserTip": "<ul class='fn__list'><li>账号一旦停用就无法恢复，请不要随意尝试</li><li>用户名会被 <code>someone101</code> 填充（后面的数字是用户编号），密码会被随机数重置</li><li>清空用户昵称、自我标签、URL、简介、头像、站点连接等信息</li><li>所有隐私设置开关将恢复默认的公开状态</li><li>解绑关联的第三方社交账号、手机</li><li><strong>用户名、邮箱、手机号、绑定的第三方账号以后将不能再次被使用</strong></li><li>用户状态被置为停用，禁止登录</li></ul>",

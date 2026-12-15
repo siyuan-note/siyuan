@@ -1,4 +1,7 @@
 {
+	"textDirectionFollowLang": "Arayüz dilini takip et",
+	"textDirectionTip": "Belgelerde varsayılan metin yönünü ayarlayın. Yön arayüz diline göre belirlendiğinde Arapça ve İbranice gibi dillerde metin sağdan sola gösterilir",
+	"languageOS": "Sistemi takip et",
 	"flashcardAddPoint": "Nokta ekle",
 	"flashcardQASlash": "İleri, ters veya çift yönlü tekrar",
 	"flashcardMultiLineSlash": "Tek soru, kilit noktaları tek tek göster",
@@ -3068,7 +3071,6 @@
 	"justifyTip": "Etkinleştirildiğinde metin iki yana yaslanır",
 	"rtl": "Sağdan sola (RTL)",
 	"ltr": "Soldan sağa (LTR)",
-	"rtlTip": "Etkinleştirildiğinde içerik sağdan sola görüntülenir",
 	"height": "Yükseklik",
 	"deactivateUser": "Hesabı devre dışı bırak",
 	"deactivateUserTip": "<ul class='fn__list'><li>Hesap devre dışı bırakıldığında geri alınamaz, lütfen rastgele deneme</li><li>Kullanıcı adı <code>someone101</code> (numara kullanıcı kimliğidir) olarak değiştirilir, şifre rastgele oluşturulur</li><li>Kullanıcı takma adı, profil bilgisi, site bağlantısı vb. temizlenir</li><li>Tüm gizlilik ayarları varsayılan genel duruma döner</li><li>Bağlı üçüncü taraf hesaplar ve telefon numaraları kaldırılır</li><li><strong>Kullanıcı adı, e-posta adresi, telefon numarası ve bağlı hesaplar tekrar kullanılamaz</strong></li><li>Kullanıcı durumu devre dışı olarak ayarlanır, giriş yasaklanır</li></ul>",

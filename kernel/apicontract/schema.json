@@ -20297,6 +20297,9 @@
         "lang": {
           "type": "string"
         },
+        "langOS": {
+          "type": "boolean"
+        },
         "lightThemes": {
           "anyOf": [
             {
@@ -20413,6 +20416,7 @@
         "iconVer",
         "icons",
         "lang",
+        "langOS",
         "lightThemes",
         "lockScreenWallpaper",
         "menuMouseScroll",
@@ -53474,6 +53478,16 @@
             }
           ]
         },
+        "langOS": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "lightThemes": {
           "anyOf": [
             {
@@ -54812,6 +54826,16 @@
           ]
         },
         "rtl": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rtlFollowLang": {
           "anyOf": [
             {
               "type": "boolean"
@@ -57266,6 +57290,9 @@
         "lang": {
           "type": "string"
         },
+        "langOS": {
+          "type": "boolean"
+        },
         "lightThemes": {
           "anyOf": [
             {
@@ -57382,6 +57409,7 @@
         "iconVer",
         "icons",
         "lang",
+        "langOS",
         "lightThemes",
         "lockScreenWallpaper",
         "menuMouseScroll",
@@ -57610,6 +57638,16 @@
           "anyOf": [
             {
               "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "langOS": {
+          "anyOf": [
+            {
+              "type": "boolean"
             },
             {
               "type": "null"
@@ -59441,6 +59479,16 @@
         "rtl": {
           "type": "boolean"
         },
+        "rtlFollowLang": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "spellcheck": {
           "type": "boolean"
         },
@@ -59553,6 +59601,7 @@
         "plantUMLServePath",
         "readOnly",
         "rtl",
+        "rtlFollowLang",
         "spellcheck",
         "spellcheckLanguages",
         "uploadImgMaxWidthPercent",
@@ -60389,6 +60438,16 @@
           ]
         },
         "rtl": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rtlFollowLang": {
           "anyOf": [
             {
               "type": "boolean"

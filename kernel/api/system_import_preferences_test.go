@@ -24,10 +24,10 @@ import (
 
 func importedPreferencesFixture(t *testing.T) {
 	t.Helper()
-	previous, previousMarkdown := model.Conf, util.MarkdownSettings.Load()
+	previous, previousMarkdown, previousLang := model.Conf, util.MarkdownSettings.Load(), util.Lang
 	home, workspace, confDir, temp, readOnly := util.HomeDir, util.WorkspaceDir, util.ConfDir, util.TempDir, util.ReadOnly
 	t.Cleanup(func() {
-		model.Conf = previous
+		model.Conf, util.Lang = previous, previousLang
 		util.HomeDir, util.WorkspaceDir, util.ConfDir, util.TempDir, util.ReadOnly = home, workspace, confDir, temp, readOnly
 		model.ApplyConfRuntime()
 		util.MarkdownSettings.Store(previousMarkdown)
@@ -95,6 +95,7 @@ func TestAPIContractImportedPortablePreferences(t *testing.T) {
 	source.Lang = "ja"
 	appearance := source.Appearance.Load()
 	appearance.Lang = "ja"
+	appearance.LangOS = false
 	appearance.HideStatusBar = true
 	appearance.ModeOS = false
 	appearance.Mode = 1

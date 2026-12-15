@@ -88,7 +88,8 @@ type Editor struct {
 	PageScrollButtons               bool           `json:"pageScrollButtons"`               // 是否显示翻屏按钮，默认关闭
 	DynamicLoadBlocks               int            `json:"dynamicLoadBlocks"`               // 块动态数，下限 48
 	Justify                         bool           `json:"justify"`                         // 是否两端对齐
-	RTL                             bool           `json:"rtl"`                             // 是否从右到左显示
+	RTL                             bool           `json:"rtl"`                             // 是否从右到左显示，跟随界面语言时为解析结果
+	RTLFollowLang                   *bool          `json:"rtlFollowLang"`                   // 内容方向是否跟随界面语言
 	AutoDirection                   bool           `json:"autoDirection"`                   // 是否自动判定段落和标题的文本方向
 	Spellcheck                      bool           `json:"spellcheck"`                      // 是否启用拼写检查
 	SpellcheckLanguages             []string       `json:"spellcheckLanguages"`             // 拼写检查语言
@@ -246,6 +247,7 @@ func NewEditor() *Editor {
 		DynamicLoadBlocks:               192,
 		Justify:                         false,
 		RTL:                             false,
+		RTLFollowLang:                   new(true),
 		Spellcheck:                      false,
 		SpellcheckLanguages:             []string{"en-US"},
 		HashTagSearch:                   new(true),

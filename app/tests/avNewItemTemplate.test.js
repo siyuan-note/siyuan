@@ -67,7 +67,7 @@ const runCases = async (sources, mobile) => {
             }
         }},
         "../../../util/functions": {isMobile: () => mobile},
-        "../../../util/escape": {escapeHtml: String, escapeAttr: String},
+        "../../../util/escape": loadDate("util/escape"),
         "./blockIcon": {getAVBlockIconHTML: () => ""},
         "./view": {getFieldsByData: data => data.fields || []},
         "./capabilities": loadDate("protyle/render/av/capabilities"),

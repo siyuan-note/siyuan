@@ -87,7 +87,7 @@ const genSearchList = (element: Element, keyword: string, options: IOpenSearchAV
             const hasChildren = item.children && item.children.length > 0 && showViews;
             const expandChildren = hasChildren && item.children.some((subItem) => subItem.matched);
             const focusParent = focus?.resultIndex === index && focus.viewIndex === undefined;
-            html += `<div class="b3-list-item b3-list-item--narrow${focusParent ? " b3-list-item--focus" : ""}" data-av-id="${item.avID}" data-block-id="${item.blockID}">
+            html += `<div class="b3-list-item b3-list-item--narrow${focusParent ? " b3-list-item--focus" : ""}" data-av-id="${escapeHtmlTextAndAttr(item.avID)}" data-block-id="${escapeHtmlTextAndAttr(item.blockID)}">
     <span class="b3-list-item__toggle b3-list-item__toggle--hl${showViews ? "" : " fn__none"}" style="height:auto;align-self: stretch;margin: 4px 0;">
         <svg class="b3-list-item__arrow${expandChildren ? " b3-list-item__arrow--open" : ""}">${hasChildren ? '<use xlink:href="#iconRight"></use>' : ""}</svg>
     </span>
@@ -105,7 +105,7 @@ const genSearchList = (element: Element, keyword: string, options: IOpenSearchAV
                 item.children.forEach((subItem, viewIndex) => {
                     const viewDefaultName = getViewName(subItem.viewLayout);
                     const focusView = focus?.resultIndex === index && focus.viewIndex === viewIndex;
-                    html += `<div style="padding-left: 48px;" class="b3-list-item b3-list-item--narrow${focusView ? " b3-list-item--focus" : ""}" data-av-id="${subItem.avID}" data-view-id="${subItem.viewID}" data-block-id="${subItem.blockID}">
+                    html += `<div style="padding-left: 48px;" class="b3-list-item b3-list-item--narrow${focusView ? " b3-list-item--focus" : ""}" data-av-id="${escapeHtmlTextAndAttr(subItem.avID)}" data-view-id="${escapeHtmlTextAndAttr(subItem.viewID)}" data-block-id="${escapeHtmlTextAndAttr(subItem.blockID)}">
 <span class="b3-list-item__text">${escapeHtml(subItem.viewName)}</span> 
 <span class="b3-list-item__meta">${viewDefaultName}</span>
 </div>`;
@@ -1090,7 +1090,7 @@ export const getRelationHTML = (data: IAV, cellElements?: HTMLElement[]) => {
         }
     });
     if (colRelationData && colRelationData.avID) {
-        return `<div data-av-id="${colRelationData.avID}" data-source-av-id="${data.id}" data-key-id="${colId}"${data.subItems?.enabled && colId === data.subItems.parentKeyID ? ' data-sub-items-parent="true"' : ""} class="fn__flex-column av__relation">
+        return `<div data-av-id="${escapeHtmlTextAndAttr(colRelationData.avID)}" data-source-av-id="${escapeHtmlTextAndAttr(data.id)}" data-key-id="${escapeHtmlTextAndAttr(colId)}"${data.subItems?.enabled && colId === data.subItems.parentKeyID ? ' data-sub-items-parent="true"' : ""} class="fn__flex-column av__relation">
 <div>
 <div class="b3-menu__item" data-type="nobg">
     <div class="b3-form__icona fn__flex-1" style="overflow: visible">
@@ -1132,7 +1132,7 @@ const getRelationValue = (menuElement: HTMLElement, items?: HTMLElement[]) => {
 const genCreatedRelationRowHTML = (menuElement: HTMLElement, rowID: string, content: string, blockID = "", isDetached = true) => {
     const headerElement = menuElement.querySelector('[data-relation-type="header"]') as HTMLElement;
     const columns = headerElement?.querySelectorAll<HTMLElement>(".av__relation-table-cell");
-    let cellsHTML = `<span data-relation-column="${escapeAttr(columns?.[0]?.dataset.relationColumn || "")}" class="av__relation-table-cell av__relation-table-primary" data-row-id="${rowID}">
+    let cellsHTML = `<span data-relation-column="${escapeAttr(columns?.[0]?.dataset.relationColumn || "")}" class="av__relation-table-cell av__relation-table-primary" data-row-id="${escapeHtmlTextAndAttr(rowID)}">
     <svg class="b3-menu__icon fn__grab"><use xlink:href="#iconDrag"></use></svg>
     <span class="av__relation-row-icon">${getAVBlockIconHTML({isDetached})}</span>
     <span class="b3-menu__label fn__ellipsis${isDetached ? "" : " popover__block"}" data-id="${escapeAttr(isDetached ? "" : blockID)}">${escapeHtmlTextAndAttr(content)}</span>
@@ -1140,7 +1140,7 @@ const genCreatedRelationRowHTML = (menuElement: HTMLElement, rowID: string, cont
     for (let i = 1; i < (columns?.length || 1); i++) {
         cellsHTML += `<span data-relation-column="${escapeAttr(columns[i].dataset.relationColumn)}" class="av__relation-table-cell${columns[i].classList.contains("fn__none") ? " fn__none" : ""}"></span>`;
     }
-    return `<div data-row-id="${rowID}" data-position="west" data-type="setRelationCell"
+    return `<div data-row-id="${escapeHtmlTextAndAttr(rowID)}" data-position="west" data-type="setRelationCell"
 data-relation-type="selected" class="b3-menu__item av__relation-table-row" draggable="true"
 style="grid-template-columns:${headerElement?.style.gridTemplateColumns || "32px 240px"}">
 <span class="av__relation-table-check"><svg><use xlink:href="#iconCheck"></use></svg></span>${cellsHTML}</div>`;

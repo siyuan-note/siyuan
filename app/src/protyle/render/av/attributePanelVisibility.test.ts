@@ -163,9 +163,9 @@ const browserCases = async (source: string, css: string, columnSource: string, b
             transactions.push([[{action: "setAttrViewColDateFormat", avID, id, type, format}],
                 [{action: "setAttrViewColDateFormat", avID, id, type, format: oldFormat}]]);
         });
-    const columns = new Function("getFieldsByData", "escapeAttr", "escapeHtml", "escapeAriaLabel", "bindRollupData", "transaction", "MenuItem", "Menu", "isMobile", "bindFieldMenus", "getLabelByDateFormat", "fetchSyncPost",
+    const columns = new Function("getFieldsByData", "escapeAttr", "escapeHtml", "escapeAriaLabel", "escapeHtmlTextAndAttr", "bindRollupData", "transaction", "MenuItem", "Menu", "isMobile", "bindFieldMenus", "getLabelByDateFormat", "fetchSyncPost",
         columnSource + "\nreturn {getEditHTML, bindEditEvent};")(
-        (data: IAV) => (data.view as IAVTable).columns, escape, escape, escape, () => {},
+        (data: IAV) => (data.view as IAVTable).columns, escape, escape, escape, escapeHtmlTextAndAttr, () => {},
         (_protyle: IProtyle, operations: IOperation[], undo: IOperation[]) => transactions.push([operations, undo]),
         Item, MobileMenu, () => mobile, bindFieldMenus, (format: string) => format,
         async () => ({code: 0, data: {allowed: false}}));

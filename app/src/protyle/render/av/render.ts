@@ -342,7 +342,7 @@ export const getGroupTitleHTML = (group: IAVView, counter: number) => {
     }
     // av__group-name 为第三方需求，本应用内没有使用，但不能移除 https://github.com/siyuan-note/siyuan/issues/15736
     return `<div class="av__group-title">
-    <div class="av__group-icon ariaLabel" data-type="av-group-fold" data-id="${group.id}" data-position="north" aria-label="${getGroupFoldTip(!!group.groupFolded)}">
+    <div class="av__group-icon ariaLabel" data-type="av-group-fold" data-id="${escapeHtmlTextAndAttr(group.id)}" data-position="north" aria-label="${getGroupFoldTip(!!group.groupFolded)}">
         <svg class="${group.groupFolded ? "" : "av__group-arrow--open"}"><use xlink:href="#iconRight"></use></svg>
     </div>
     <span class="fn__space"></span>
@@ -383,7 +383,7 @@ const renderGroupTable = (options: ITableOptions) => {
             const virtualData = plan.virtualData[group.id];
             const renderBody = !group.groupFolded || virtualData?.locate;
             avBodyHTML += `${getGroupTitleHTML(group, group.rowCount)}
-<div data-group-id="${escapeAttr(group.id)}" data-page-size="${group.pageSize}"${group.nested ? ` data-root-page="${group.nested.page}"` : ""} data-dtype="${escapeAttr(group.groupKey.type)}" data-content="${escapeHtmlTextAndAttr(group.groupValue.text?.content || "")}"${virtualData?.locate ? ' data-av-locate-window="true"' : ""} style="float: left" class="av__body${group.groupFolded ? " fn__none" : ""}">${renderBody ? getTableHTMLs(group, options.blockElement, virtualData, true) : ""}</div>`;
+<div data-group-id="${escapeHtmlTextAndAttr(group.id)}" data-page-size="${group.pageSize}"${group.nested ? ` data-root-page="${group.nested.page}"` : ""} data-dtype="${escapeAttr(group.groupKey.type)}" data-content="${escapeHtmlTextAndAttr(group.groupValue.text?.content || "")}"${virtualData?.locate ? ' data-av-locate-window="true"' : ""} style="float: left" class="av__body${group.groupFolded ? " fn__none" : ""}">${renderBody ? getTableHTMLs(group, options.blockElement, virtualData, true) : ""}</div>`;
         }
     });
     const widthHTML = options.data.viewType === "table" ? getGroupedTableWidthHTML((options.data.view as IAVTable).columns) : "";

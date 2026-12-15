@@ -1,7 +1,7 @@
 import {hasAVCapability, isAVDateType, isAVSelectType} from "./capabilities";
 import {unicode2Emoji} from "../../../emoji";
 import {getColIconByType} from "./col";
-import {escapeHtml} from "../../../util/escape";
+import {escapeHtml, escapeHtmlTextAndAttr} from "../../../util/escape";
 import {setPosition} from "../../../util/setPosition";
 import {getFieldsByData} from "./view";
 import {fetchSyncPost} from "../../../util/fetch";
@@ -86,7 +86,7 @@ export const getGroupsMethodHTML = (columns: IAVColumn[], group: IAVGroup, viewT
         if (!hasAVCapability(item.type, "groupable") || (item.type === "mAsset" && !item.renderTemplate?.trim())) {
             return;
         }
-        html += `<button class="b3-menu__item" data-id="${item.id}" data-type="setGroupMethod">
+        html += `<button class="b3-menu__item" data-id="${escapeHtmlTextAndAttr(item.id)}" data-type="setGroupMethod">
     ${item.icon ? unicode2Emoji(item.icon, "b3-menu__icon", true) : `<svg class="b3-menu__icon"><use xlink:href="#${getColIconByType(item.type)}"></use></svg>`}
     <div class="b3-menu__label">${escapeHtml(item.name) || "&nbsp;"}</div>
     ${group?.field === item.id ? selectHTML : ""}
@@ -221,10 +221,10 @@ export const getGroupsHTML = (columns: IAVColumn[], view: IAVView) => {
 <svg class="b3-menu__icon"><use xlink:href="#icon${item.groupValue.checkbox.checked ? "Check" : "Uncheck"}"></use></svg> ${escapeHtml(column.name || "")}
 </div>`;
                 }
-                groupHTML += `<button class="b3-menu__item${item.groupHidden === 0 ? "" : " b3-menu__item--hidden"}" draggable="${disabledDrag ? "false" : "true"}" data-id="${item.id}">
+                groupHTML += `<button class="b3-menu__item${item.groupHidden === 0 ? "" : " b3-menu__item--hidden"}" draggable="${disabledDrag ? "false" : "true"}" data-id="${escapeHtmlTextAndAttr(item.id)}">
     ${disabledDrag ? "" : '<svg class="b3-menu__icon fn__grab"><use xlink:href="#iconDrag"></use></svg>'}
     ${titleHTML}
-    <svg class="b3-menu__action b3-menu__action--show" data-type="hideGroup" data-id="${item.id}"><use xlink:href="#iconEye${item.groupHidden === 0 ? "" : "off"}"></use></svg>
+    <svg class="b3-menu__action b3-menu__action--show" data-type="hideGroup" data-id="${escapeHtmlTextAndAttr(item.id)}"><use xlink:href="#iconEye${item.groupHidden === 0 ? "" : "off"}"></use></svg>
 </button>`;
             });
             groupHTML = `<button class="b3-menu__separator"></button>

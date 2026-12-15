@@ -11,11 +11,16 @@ const browserCases = (source: string) => {
     const check: typeof assert = require("node:assert/strict");
     const operations: IOperation[][][] = [];
     Object.assign(window, {siyuan: {config: {readonly: false}, languages: new Proxy({}, {get: () => "label"})}});
-    const api = new Function("transaction", "hasClosestByAttribute", "escapeHtml", "getColIconByType", "setPosition", source +
+    const api = new Function("transaction", "hasClosestByAttribute", "getColIconByType", "setPosition", source +
         "\nreturn {bindAVPanelDrag, getPropertiesHTML};")(
         (_protyle: IProtyle, forward: IOperation[], undo: IOperation[]) => operations.push([forward, undo]),
         (element: Element, name: string, value: string) => element?.closest(`[${name}="${value}"]`),
-        (value: string) => value, () => "icon", () => {}) as typeof import("./drag") & typeof import("./properties");
+        () => "icon", () => {}) as typeof import("./drag") & typeof import("./properties");
+    const ids = ['visible "A" &amp;', 'hidden "B" &quot;'];
+    document.body.innerHTML = api.getPropertiesHTML(ids.map((id, index) => ({
+        id, name: "Field", type: "text", hidden: index === 1,
+    })) as IAVColumn[], "table");
+    check.deepEqual(Array.from(document.querySelectorAll<HTMLElement>('[data-type="editCol"]'), field => field.dataset.id), ids);
     const fixture = (hidden = ["C", "D"], order = ["A", "B", "C", "D"], viewType: TAVView = "table") => {
         document.body.innerHTML = "";
         operations.length = 0;
@@ -200,7 +205,7 @@ test("field menu drag validates insertion targets, cancellation, visibility and 
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 45000,
 }, async () => {
-    const source = ["drag.ts", "properties.ts", "../viewType.ts"].map(file =>
+    const source = ["drag.ts", "properties.ts", "../viewType.ts", "../../../../util/escape.ts"].map(file =>
         transpileModule(readFileSync(path.join(__dirname, file), "utf8")
             .replace(/^import [\s\S]*?;\r?\n/gm, "").replace(/^export /gm, ""),
         {compilerOptions: {target: ScriptTarget.ES2022}}).outputText).join("\n");

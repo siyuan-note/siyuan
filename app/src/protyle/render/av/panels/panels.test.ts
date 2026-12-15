@@ -5,6 +5,7 @@ import * as path from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
 import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {escapeHtmlTextAndAttr} from "../../../../util/escape";
 import {isAVCardView} from "../viewType";
 import type {IAVPanelContext, IAVPanelDescriptor, IOpenAVPanelOptions, TAVPanelType} from "./types";
 
@@ -18,6 +19,7 @@ const createPanels = (overrides: Record<string, unknown> = {}) => {
         getColIconByType: (type: string) => `icon-${type}`,
         unicode2Emoji: (icon: string) => `emoji-${icon}`,
         escapeHtml: escape,
+        escapeHtmlTextAndAttr,
         getFieldsByData: (data: {fields: IAVColumn[]}) => data.fields,
         isAVCardView,
         Constants: {TIMEOUT_TRANSITION: 0},

@@ -3,7 +3,7 @@ import {markMenuInnerScroll} from "../../../menus/Menu";
 import {hasClosestByClassName} from "../../util/hasClosest";
 import {upDownHint} from "../../../util/upDownHint";
 import {fetchPost} from "../../../util/fetch";
-import {escapeHtml} from "../../../util/escape";
+import {escapeHtml, escapeHtmlTextAndAttr} from "../../../util/escape";
 import {transaction} from "../../wysiwyg/transaction";
 import {unicode2Emoji} from "../../../emoji";
 import {getColIconByType, getColId} from "./col";
@@ -117,7 +117,7 @@ const genSearchList = (element: Element, keyword: string, avId: string, isRelati
     }, (response) => {
         let html = "";
         response.data.keys.forEach((item, index) => {
-            html += `<div class="b3-list-item b3-list-item--narrow${index === 0 ? " b3-list-item--focus" : ""}" data-col-id="${item.id}" ${isRelation ? `data-target-av-id="${item.relation.avID}"` : `data-col-type="${item.type}"`}>
+            html += `<div class="b3-list-item b3-list-item--narrow${index === 0 ? " b3-list-item--focus" : ""}" data-col-id="${escapeHtmlTextAndAttr(item.id)}" ${isRelation ? `data-target-av-id="${escapeHtmlTextAndAttr(item.relation.avID)}"` : `data-col-type="${escapeHtmlTextAndAttr(item.type)}"`}>
         ${item.icon ? unicode2Emoji(item.icon, "b3-list-item__graphic", true) : `<svg class="b3-list-item__graphic"><use xlink:href="#${getColIconByType(item.type)}"></use></svg>`}
         <span class="b3-list-item__text">${escapeHtml(item.name || window.siyuan.languages.title)}</span>
 </div>`;
@@ -206,7 +206,7 @@ export const getRollupHTML = (options: { data?: IAV, cellElements?: HTMLElement[
     }
     const relationColumn = getFieldsByData(options.data).find((item) => item.id === colData.rollup?.relationKeyID);
     const canFilter = !!relationColumn?.relation?.avID;
-    return `<button class="b3-menu__item" data-type="goSearchRollupCol" data-old-value='${JSON.stringify(colData.rollup || {})}'>
+    return `<button class="b3-menu__item" data-type="goSearchRollupCol" data-old-value="${escapeHtmlTextAndAttr(JSON.stringify(colData.rollup || {}))}">
     <span class="b3-menu__label">${window.siyuan.languages.relation}</span>
     <span class="b3-menu__accelerator"></span>
     <svg class="b3-menu__icon b3-menu__icon--small"><use xlink:href="#iconRight"></use></svg>

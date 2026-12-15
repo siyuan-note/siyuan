@@ -4,14 +4,14 @@ import { isAVCardView } from "../viewType";
 import { transaction } from "../../../wysiwyg/transaction";
 import { getEditHTML, bindEditEvent, getColIconByType } from "../col";
 import { unicode2Emoji } from "../../../../emoji";
-import { escapeHtml } from "../../../../util/escape";
+import { escapeHtml, escapeHtmlTextAndAttr } from "../../../../util/escape";
 import type { IAVPanelDescriptor } from "./types";
 export const getPropertiesHTML = (fields: IAVColumn[], viewType: TAVView) => {
     let showHTML = "";
     let hideHTML = "";
     fields.forEach((item: IAVColumn) => {
         if (item.hidden) {
-            hideHTML += `<button class="b3-menu__item" data-type="editCol" draggable="true" data-id="${item.id}">
+            hideHTML += `<button class="b3-menu__item" data-type="editCol" draggable="true" data-id="${escapeHtmlTextAndAttr(item.id)}">
     <svg class="b3-menu__icon fn__grab"><use xlink:href="#iconDrag"></use></svg>
     <div class="b3-menu__label fn__flex">${item.icon ? unicode2Emoji(item.icon, "b3-menu__icon", true) : `<svg class="b3-menu__icon"><use xlink:href="#${getColIconByType(item.type)}"></use></svg>`}<span class="fn__flex-1">${escapeHtml(item.name) || "&nbsp;"}</span></div>
     <svg class="b3-menu__action" data-type="showCol"><use xlink:href="#iconEye"></use></svg>
@@ -19,7 +19,7 @@ export const getPropertiesHTML = (fields: IAVColumn[], viewType: TAVView) => {
 </button>`;
         }
         else {
-            showHTML += `<button class="b3-menu__item" data-type="editCol" draggable="true" data-id="${item.id}">
+            showHTML += `<button class="b3-menu__item" data-type="editCol" draggable="true" data-id="${escapeHtmlTextAndAttr(item.id)}">
     <svg class="b3-menu__icon fn__grab"><use xlink:href="#iconDrag"></use></svg>
     <div class="b3-menu__label fn__flex">${item.icon ? unicode2Emoji(item.icon, "b3-menu__icon", true) : `<svg class="b3-menu__icon"><use xlink:href="#${getColIconByType(item.type)}"></use></svg>`}<span class="fn__flex-1">${escapeHtml(item.name) || "&nbsp;"}</span></div>
     <svg class="b3-menu__action${item.type === "block" && !isAVCardView(viewType) ? " fn__none" : ""}" data-type="hideCol"><use xlink:href="#iconEyeoff"></use></svg>

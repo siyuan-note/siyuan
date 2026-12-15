@@ -140,9 +140,19 @@ const browserCases = async (sources: string[], css: string, nativeEnabled = true
         panel.innerHTML = '<div class="block__icons" style="display:flex;justify-content:flex-end"><button type="button" style="width:32px;height:30px"><svg><use xlink:href="#iconFullscreen"/></svg></button></div>';
         document.body.append(panel);
         const button = panel.querySelector("button");
+        const left = document.createElement("div");
+        if (platform === "linux") {
+            window.siyuan.config.system.os = "darwin";
+            left.id = "windowControlsLeft";
+            document.getElementById("toolbar").prepend(left);
+        }
         button.addEventListener("click", () => panelFullscreen.fullscreen(panel, button));
         button.click();
         check.ok(panel.classList.contains("fullscreen"));
+        if (platform === "linux") {
+            check.ok(Number(left.style.zIndex) > 8);
+            check.equal(left.style.zIndex, container.style.zIndex);
+        }
         check.ok(document.getElementById("drag").classList.contains("fn__hidden"));
         check.equal(gap.getBoundingClientRect().width, 0, `${platform} hides the drag region during panel fullscreen`);
         let testPoint: {x: number; y: number};
@@ -159,6 +169,8 @@ const browserCases = async (sources: string[], css: string, nativeEnabled = true
         }
         button.click();
         check.ok(!panel.classList.contains("fullscreen"));
+        check.equal(left.style.zIndex, "");
+        left.remove();
         check.ok(Math.abs(gap.getBoundingClientRect().width - 24) < 0.1,
             `${platform} restores the drag region after panel fullscreen`);
         check.equal(getComputedStyle(gap).getPropertyValue("-webkit-app-region"), "drag");

@@ -408,7 +408,14 @@ ${response.data.replace("%pages", "<span class=totalPages></span>").replace("%pa
             }
             return left;
         });
-        if (buttonLayout && !isWindow()) observeRightWindowControls(controls);
+        if (buttonLayout) {
+            if (isWindow()) {
+                // 隐藏置顶和工作空间入口后，右侧按钮仍需撑满标题栏。
+                controls.classList.add("toolbar__window--kde");
+            } else {
+                observeRightWindowControls(controls);
+            }
+        }
     }
     /// #else
     if (!isWindow()) {

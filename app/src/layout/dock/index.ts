@@ -675,7 +675,7 @@ export class Dock {
             this.layout.element.setAttribute("data-temp", this.layout.element.style.transform);
             this.layout.element.style.transform = "none";
             // 窗口控制按钮保持在全屏浮动面板上方。
-            if (window.siyuan.config.system.os !== "darwin" && !isWindow()) {
+            if (!document.body.classList.contains("body--mac") && !isWindow()) {
                 const zIndex = (++window.siyuan.zIndex).toString();
                 document.querySelectorAll<HTMLElement>("#windowControls, #windowControlsLeft").forEach(item => {
                     item.style.zIndex = zIndex;

@@ -3,7 +3,7 @@
 // 例如 I 为最小化、A 为最大化、X 为关闭；思源只绘制这三种按钮，其余字母（菜单、帮助、置顶等）忽略。
 import * as fs from "fs";
 import * as os from "os";
-import * as path from "path";
+import {posix as path} from "node:path";
 
 type WindowButton = "minimize" | "maximize" | "close";
 type WindowButtonLayout = {left: WindowButton[]; right: WindowButton[]};
@@ -31,7 +31,9 @@ const getKwinrcPaths = (env: NodeJS.ProcessEnv, home = os.homedir()): string[] =
 const readKdeGroup = (texts: string[], group: string): Map<string, string> => {
     const values = new Map<string, string>();
     const immutable = new Set<string>();
-    texts.forEach(text => {
+    let locked = false;
+    for (const text of texts) {
+        if (locked) break;
         let inGroup = false;
         let groupImmutable = false;
         text.split(/\r?\n/).forEach(rawLine => {
@@ -43,6 +45,8 @@ const readKdeGroup = (texts: string[], group: string): Map<string, string> => {
             if (header) {
                 inGroup = header[1] === group;
                 groupImmutable = inGroup && (header[2] || "").includes("i");
+                // 整组锁定时，低优先级配置中未写出的键也不能由用户覆盖。
+                if (groupImmutable) locked = true;
                 return;
             }
             if (!inGroup) {
@@ -61,7 +65,7 @@ const readKdeGroup = (texts: string[], group: string): Map<string, string> => {
                 immutable.add(key[1]);
             }
         });
-    });
+    }
     return values;
 };
 

@@ -38,8 +38,10 @@ test("only the decoration group is parsed and later files override earlier ones"
 test("immutable system keys and groups are not overridden by user files", () => {
     assert.equal(readKdeGroup(["[org.kde.kdecoration2]\nButtonsOnRight[$i]=IAX\n",
         "[org.kde.kdecoration2]\nButtonsOnRight=X\n"], "org.kde.kdecoration2").get("ButtonsOnRight"), "IAX");
-    assert.equal(readKdeGroup(["[org.kde.kdecoration2][$i]\nButtonsOnLeft=X\n",
-        "[org.kde.kdecoration2]\nButtonsOnLeft=\n"], "org.kde.kdecoration2").get("ButtonsOnLeft"), "X");
+    const locked = readKdeGroup(["[org.kde.kdecoration2][$i]\nButtonsOnLeft=X\n",
+        "[org.kde.kdecoration2]\nButtonsOnLeft=\nButtonsOnRight=IA\n"], "org.kde.kdecoration2");
+    assert.equal(locked.get("ButtonsOnLeft"), "X");
+    assert.equal(locked.has("ButtonsOnRight"), false);
 });
 
 test("KDE button letters map to minimize, maximize and close in order", () => {

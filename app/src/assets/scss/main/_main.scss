@@ -519,10 +519,14 @@ body.body--harmony {
       -webkit-app-region: drag;
     }
 
+    &--kde,
+    &--left {
+      height: var(--b3-ui-panel-height, 42px);
+    }
+
     &--left {
       right: auto;
       left: 0;
-      height: var(--b3-ui-panel-height, 42px);
 
       .toolbar__window-drag {
         order: 1;

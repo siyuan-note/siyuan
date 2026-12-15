@@ -41,7 +41,8 @@ const rendererModules = (sources) => {
         electron: {ipcRenderer, webFrame}, "../constants": {Constants: {SIYUAN_CMD: "siyuan-cmd"}}, "../layout/util": {},
     });
     const controls = loadRendererModule(sources.controls, {
-        electron: {ipcRenderer}, "../constants": {Constants: {SIYUAN_CMD: "siyuan-cmd", LOCAL_ZOOM: "zoom"}},
+        electron: {ipcRenderer: {send: ipcRenderer.send.bind(ipcRenderer), invoke: async () => undefined}},
+        "../constants": {Constants: {SIYUAN_CMD: "siyuan-cmd", LOCAL_ZOOM: "zoom"}},
         "../util/functions": {setToolbarLeftMac() {}}, "./windowControlsOverlay": overlay,
     });
     document.body.classList.toggle("body--windows", process.platform !== "darwin");

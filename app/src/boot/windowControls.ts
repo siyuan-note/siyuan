@@ -22,20 +22,24 @@ let layoutPromise: Promise<IWindowButtonLayout | undefined>;
 
 // 只接受主进程返回的已知按钮，且每个按钮最多出现一次，异常数据回退为默认布局。
 export const normalizeWindowButtonLayout = (value: unknown): IWindowButtonLayout | undefined => {
-    if (!value || typeof value !== "object") {
+    if (!value || typeof value !== "object" || !("left" in value) || !Array.isArray(value.left) ||
+        !("right" in value) || !Array.isArray(value.right)) {
         return;
     }
     const seen = new Set<TWindowButton>();
-    const pick = (items: unknown) => Array.isArray(items) ? items.reduce<TWindowButton[]>((buttons, item) => {
+    const pick = (items: unknown[]) => items.reduce<TWindowButton[]>((buttons, item) => {
         const button = WINDOW_BUTTONS.find(name => name === item);
         if (button && !seen.has(button)) {
             seen.add(button);
             buttons.push(button);
         }
         return buttons;
-    }, []) : [];
-    const layout = value as Record<string, unknown>;
-    return {left: pick(layout.left), right: pick(layout.right)};
+    }, []);
+    const left = pick(value.left);
+    const right = pick(value.right);
+    // 保留用户明确设置的空布局，无法识别的返回值则沿用默认按钮。
+    if (!left.length && !right.length && (value.left.length || value.right.length)) return;
+    return {left, right};
 };
 
 // Linux 的 KDE Plasma 会话按 KWin 的标题栏按钮设置排列，其他环境返回 undefined 并保持默认布局。

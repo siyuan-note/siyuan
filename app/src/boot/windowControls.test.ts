@@ -111,7 +111,11 @@ test("window buttons follow the desktop layout on both sides of the title bar", 
     assert.deepEqual(marked(fallback, "toolbar__item--kde-start"), []);
 
     assert.equal(normalizeWindowButtonLayout(undefined), undefined);
-    assert.deepEqual(JSON.parse(JSON.stringify(normalizeWindowButtonLayout({left: ["close", "close", "menu"], right: "close"}))),
+    assert.equal(normalizeWindowButtonLayout({}), undefined);
+    assert.equal(normalizeWindowButtonLayout({left: [], right: "close"}), undefined);
+    assert.equal(normalizeWindowButtonLayout({left: ["unknown"], right: []}), undefined);
+    assert.deepEqual(JSON.parse(JSON.stringify(normalizeWindowButtonLayout({left: [], right: []}))), {left: [], right: []});
+    assert.deepEqual(JSON.parse(JSON.stringify(normalizeWindowButtonLayout({left: ["close", "close", "menu"], right: []}))),
         {left: ["close"], right: []});
     assert.deepEqual(JSON.parse(JSON.stringify(normalizeWindowButtonLayout({left: ["close"], right: ["minimize", "close"]}))),
         {left: ["close"], right: ["minimize"]});

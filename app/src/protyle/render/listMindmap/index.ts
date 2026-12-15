@@ -395,15 +395,15 @@ class ListMindmapController {
                 /// #endif
                 if (enter) {
                     const drag = document.getElementById("drag");
-                    const controls = document.getElementById("windowControls");
+                    const controls = Array.from(document.querySelectorAll<HTMLElement>("#windowControls, #windowControlsLeft"),
+                        item => ({item, zIndex: item.style.zIndex}));
                     const dragHidden = drag?.classList.contains("fn__hidden");
-                    const controlsZIndex = controls?.style.zIndex;
                     // 脑图可以从全屏编辑器中打开，退出后恢复原窗口控件状态。
                     restoreFullscreenChrome = () => {
                         drag?.classList.toggle("fn__hidden", !!dragHidden);
-                        if (controls) {
-                            controls.style.zIndex = controlsZIndex;
-                        }
+                        controls.forEach(({item, zIndex}) => {
+                            item.style.zIndex = zIndex;
+                        });
                     };
                 }
                 setFullscreen(this.host, enter, button);

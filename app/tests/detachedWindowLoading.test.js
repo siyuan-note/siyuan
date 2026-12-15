@@ -7,7 +7,8 @@ const runRendererCase = async (sources, expected) => {
     const assert = require("node:assert/strict");
     const load = (source, modules = {}) => {
         const exports = {};
-        new Function("require", "exports", source)(name => modules[name] || {}, exports);
+        new Function("require", "exports", "process", source)(name => modules[name] || {}, exports,
+            source === sources.controls && expected.kde ? {platform: "linux"} : process);
         return exports;
     };
     window.siyuan = {
@@ -36,7 +37,10 @@ const runRendererCase = async (sources, expected) => {
     const constants = {LOCAL_ZOOM: "zoom", SIZE_ZOOM: [{zoom: 1, position: {x: 0, y: 0}}],
         SIYUAN_CMD: "cmd", SIYUAN_GET: "get", TIMEOUT_SNIPPET_LOAD: 5000};
     const electron = {ipcRenderer: {send: (_channel, command) => calls.push(command), on() {},
-        invoke: async (_channel, data) => data.cmd === "isFullScreen" ? windowState.promise : false},
+        invoke: async (_channel, data) => {
+            if (data.cmd === "getWindowButtonLayout") return expected.kde;
+            return data.cmd === "isFullScreen" ? windowState.promise : false;
+        }},
         webFrame: {setZoomFactor() {}}};
     const functions = {isWindow: () => true, setToolbarLeftMac() {}};
     const compatibility = {isMac: () => false, applyPlatformClasses() {}};
@@ -156,6 +160,15 @@ const runRendererCase = async (sources, expected) => {
         const close = document.getElementById("closeWindow");
         const bounds = close.getBoundingClientRect();
         assert.ok(close.contains(document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2)));
+        if (expected.kde) {
+            const left = document.getElementById("windowControlsLeft");
+            assert.equal(close.parentElement, left);
+            assert.ok(wnd.headersElement.getBoundingClientRect().left >= left.getBoundingClientRect().right);
+            document.getElementById("pinWindow").classList.add("fn__none");
+            document.getElementById("windowWorkspace").classList.add("fn__none");
+            assert.equal(document.getElementById("minWindow").getBoundingClientRect().height, bounds.height);
+            assert.ok(bounds.height >= 32);
+        }
         close.click();
         assert.equal(calls.at(-1), "close");
         assert.ok(wnd.element.classList.contains("layout__wnd--center"), "tab position finalized before reveal");
@@ -230,7 +243,8 @@ if (process.versions.electron && process.type === "browser") {
         try {
             for (const expected of [
                 {mode: "light", hex: "#ffffff", background: "rgb(255, 255, 255)", gate: "workspace", document: "finished"},
-                {mode: "dark", hex: "#1e1e1e", background: "rgb(30, 30, 30)", gate: "state", document: "hidden"},
+                {mode: "dark", hex: "#1e1e1e", background: "rgb(30, 30, 30)", gate: "state", document: "hidden",
+                    kde: {left: ["close"], right: ["maximize", "minimize"]}},
                 {mode: "dark", hex: "#234567", background: "rgb(35, 69, 103)", gate: "snippets", document: "removed"},
                 {mode: "dark", hex: "#1e1e1e", background: "rgb(30, 30, 30)", gate: "state", document: "timeout"},
             ]) {

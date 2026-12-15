@@ -57,7 +57,7 @@ export const setFullscreen = (element: Element, enter: boolean, btnElement?: Ele
     /// #endif
 
     /// #if !MOBILE
-    if ("darwin" !== window.siyuan.config.system.os && !isWindow()) {
+    if (!document.body.classList.contains("body--mac") && !isWindow()) {
         // 桌面环境可把窗口按钮放在左侧，两侧按钮容器都需保持在全屏面板上方。
         if (enter) {
             window.siyuan.zIndex++;

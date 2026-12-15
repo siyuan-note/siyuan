@@ -250,6 +250,28 @@ const runCases = async source => {
                 check.equal(root.querySelectorAll('[data-type="NodeMathBlock"]').length, enabled ? 1 : 0);
                 check.doesNotMatch(lute.Md2BlockDOM("\\(typed\\)"), /data-type="inline-math"/);
             }
+            const formula = "\\Delta N=\\frac{2\\times7.49}{3}";
+            const text = "扫频带宽 \\[" + formula + "\\] 其中 \\(N\\)";
+            for (const html of ["", "<p><strong>扫频带宽</strong><br><span data-math-display=\"true\">\\[" +
+                formula + "\\]</span>其中 \\(N\\)</p>"]) {
+                const mixed = await paste(mobile, false, false, undefined, false, {html, text, enabled});
+                const root = document.createElement("div");
+                let dom = mixed.inserted;
+                for (let round = 0; round < 3; round++) {
+                    root.innerHTML = dom;
+                    check.equal(root.querySelectorAll('[data-type="NodeMathBlock"]').length, enabled ? 1 : 0);
+                    check.equal(root.querySelectorAll('[data-type~="inline-math"]').length, enabled ? 1 : 0);
+                    if (enabled) {
+                        check.deepEqual(Array.from(root.children, node => node.dataset.type),
+                            ["NodeParagraph", "NodeMathBlock", "NodeParagraph"]);
+                        check.match(root.firstElementChild.textContent, /扫频带宽/);
+                        check.equal(root.children[1].dataset.content, formula);
+                        check.match(root.lastElementChild.textContent, /其中/);
+                    }
+                    dom = lute.SpinBlockDOM(dom);
+                }
+                check.doesNotMatch(lute.Md2BlockDOM(text), /data-type="NodeMathBlock"/);
+            }
         }
         const result = await paste(mobile);
         check.equal(result.htmlConversions, 0);

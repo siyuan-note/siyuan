@@ -7,7 +7,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 APP_DIR="$REPO_ROOT/app"
 KERNEL_DIR="$REPO_ROOT/kernel"
-DEV_DIR="${SIYUAN_DEV_DIR:-$REPO_ROOT/.cache/nixos-dev}"
+DEV_DIR="$(realpath -m "${SIYUAN_DEV_DIR:-$REPO_ROOT/.cache/nixos-dev}")"
 KERNEL_BIN="$APP_DIR/kernel/SiYuan-Kernel"
 KERNEL_PORT=6806
 
@@ -85,8 +85,37 @@ cmd_kernel_run() {
     [[ -x "$KERNEL_BIN" ]] || cmd_kernel
     mkdir -p "$DEV_DIR/home" "$DEV_DIR/workspace"
     cd "$APP_DIR/kernel"
-    exec ./SiYuan-Kernel serve --mode=dev --home-dir="$DEV_DIR/home" \
+    exec ./SiYuan-Kernel serve --mode=dev --port="$KERNEL_PORT" --home-dir="$DEV_DIR/home" \
         --workspace="$DEV_DIR/workspace" --wd="$APP_DIR"
+}
+
+# 端口可连接并不代表它属于测试内核。核对测试目录的端口记录与进程参数，忽略异常退出留下的旧记录。
+dev_kernel_ready() {
+    port_in_use || return 1
+    python3 - "$DEV_DIR" "$KERNEL_PORT" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+root, port = sys.argv[1:]
+try:
+    ports = json.loads((Path(root) / "home/.config/siyuan/port.json").read_text())
+except (OSError, ValueError):
+    sys.exit(1)
+if not isinstance(ports, dict):
+    sys.exit(1)
+expected = ("--mode=dev", f"--home-dir={root}/home", f"--workspace={root}/workspace", f"--port={port}")
+for pid, value in ports.items():
+    if not pid.isdecimal() or port != value:
+        continue
+    try:
+        args = (Path("/proc") / pid / "cmdline").read_bytes().split(b"\0")
+    except OSError:
+        continue
+    if all(arg.encode() in args for arg in expected):
+        sys.exit(0)
+sys.exit(1)
+PY
 }
 
 cmd_start() {
@@ -94,11 +123,16 @@ cmd_start() {
         echo "Electron binary not found at $ELECTRON_OVERRIDE_DIST_PATH/electron" >&2
         exit 1
     fi
-    if ! port_in_use; then
-        echo "No kernel on port $KERNEL_PORT; run 'scripts/nixos/siyuan-dev.sh kernel-run' in another terminal first." >&2
+    if ! dev_kernel_ready; then
+        echo "No matching dev kernel on port $KERNEL_PORT; run 'scripts/nixos/siyuan-dev.sh kernel-run' in another terminal first." >&2
         exit 1
     fi
-    cd "$APP_DIR" && pnpm run start
+    # Electron 也使用测试内核的工作空间记录和独立的单实例锁。保留原配置目录以读取 KDE 布局。
+    cd "$APP_DIR"
+    local desktop_config="${XDG_CONFIG_HOME:-$HOME/.config}"
+    HOME="$DEV_DIR/home" XDG_CONFIG_HOME="$DEV_DIR/home/.config" \
+        XDG_CONFIG_DIRS="$desktop_config:${XDG_CONFIG_DIRS:-/etc/xdg}" \
+        SIYUAN_WORKSPACE_PATH="$DEV_DIR/workspace" pnpm run start
 }
 
 cmd_run() {
@@ -111,7 +145,7 @@ cmd_run() {
     trap "kill $kernel_pid 2>/dev/null || true" EXIT
     echo "Dev kernel started (pid $kernel_pid), log: $DEV_DIR/kernel.log"
     for _ in $(seq 1 60); do
-        port_in_use && break
+        dev_kernel_ready && break
         if ! kill -0 "$kernel_pid" 2>/dev/null; then
             echo "Dev kernel exited, see $DEV_DIR/kernel.log" >&2
             exit 1

@@ -80,6 +80,15 @@ test("popup time drafts normalize on blur and commit while preserving constraint
             input.dispatchEvent(event);
             return event.defaultPrevented;
         };
+        const minutes = modules.field.createDateField(host, {type: "datetime-local", value: "2026-11-12T10:00", languages,
+            max: "2026-12-31T23:59"});
+        const [minuteDate, minuteTime] = Array.from(host.querySelectorAll<HTMLInputElement>(".date-picker__fields input"));
+        ok(paste(minuteDate, " 2026-12-15 10:16:40 ") && minutes.commit() === "2026-12-15T10:16",
+            "The default minute picker accepts a timestamp with seconds without rounding up");
+        for (const invalid of ["2026-12-16 11:00:60", "2027-01-01 10:16:40"]) {
+            ok(paste(minuteTime, invalid) && minutes.commit() === "2026-12-15T10:16", "Rejected timestamps leave both fields intact");
+        }
+        minutes.destroy();
         const pasted = modules.field.createDateField(host, {type: "datetime-local", value: "2026-11-12T10:00", step: "any", languages});
         const [date, time] = Array.from(host.querySelectorAll<HTMLInputElement>(".date-picker__fields input"));
         ok(date.type === "text" && time.type === "text", "Date and time keep the SiYuan text fields");

@@ -296,6 +296,27 @@ test("date panels embed a shared calendar without changing range, batch, clear o
         close();
         equal(updates.at(-1).content2, new Date(2027, 10, 22, 14, 45).getTime(), "Explicitly pasted time replaces stored precision");
 
+        inputs = mount(true, "day-month-year");
+        const pasteTimestamp = (target: HTMLInputElement, text: string) => {
+            target.focus();
+            const clipboardData = new DataTransfer();
+            clipboardData.setData("text/plain", text);
+            const event = new ClipboardEvent("paste", {bubbles: true, cancelable: true, clipboardData});
+            target.dispatchEvent(event);
+            equal(event.defaultPrevented, true, "A complete timestamp replaces the pair instead of the selected segment");
+        };
+        const times = panel.querySelectorAll<HTMLInputElement>('[data-date-picker-part="time"]');
+        pasteTimestamp(times[1], " 2026-12-15 10:16:40 ");
+        equal(inputs[1].value, "15/12/2026", "The pasted end date uses the column format");
+        equal(times[1].value, "10:16", "The pasted end time uses minute precision");
+        equal(selectedDate(), "2026-12-15", "The calendar follows a paste into the time field");
+        pasteTimestamp(inputs[0], "2026-12-14T12:34:45");
+        equal(selectedDate(), "2026-12-14", "The calendar follows a paste into the date field");
+        pasteTimestamp(inputs[0], "2026-12-15 10:16:99");
+        close();
+        equal(updates.at(-1).content, new Date(2026, 11, 14, 12, 34).getTime(), "Pasting the same minute clears old hidden seconds");
+        equal(updates.at(-1).content2, new Date(2026, 11, 15, 10, 16).getTime(), "Both pasted endpoints are saved independently");
+
         for (const isNotTime of [true, false]) {
             Object.assign(initial, {isNotTime, hasEndDate: false, isNotEmpty2: true, content2: 0});
             inputs = mount(true);

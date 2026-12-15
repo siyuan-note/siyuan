@@ -1,4 +1,4 @@
-import {bindDateSegments, commitTimeInput, createDateField, getDateInputDraft, getTimeInputValue, setDateInputDraft} from "./field";
+import {bindDateSegments, commitTimeInput, createDateField, getDateInputDraft, getTimeInputValue, pasteDateTime, setDateInputDraft} from "./field";
 import {getDateInputLayout, IDateConstraints, isDatePickerType, TDateInputFormat, validateDateValue} from "./model";
 
 interface IInlineDateState {
@@ -300,6 +300,11 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
                 event.stopPropagation();
                 input.dispatchEvent(new view.CompositionEvent(event.type, {data: event.data, bubbles: true}));
             };
+            element.addEventListener("paste", event => {
+                if (composing.has(input) || !available(input)) { return; }
+                // 完整时间戳也显式修改了时间，沿用时间框的输入转发逻辑通知宿主。
+                pasteDateTime(event, getConstraints(input), time, value => setInlineDateValue(input, value));
+            });
             element.addEventListener("input", onInput, true);
             element.addEventListener("change", onChange, true);
             element.addEventListener("blur", onBlur, true);

@@ -30,6 +30,21 @@ export const commitTimeInput = (input: HTMLInputElement) => {
     if (value !== getDateInputDraft(input)) { setDateInputDraft(input, value); }
 };
 
+export const pasteDateTime = (event: ClipboardEvent, options: IDateConstraints, input: HTMLInputElement, setValue: (value: string) => void) => {
+    const text = event.clipboardData?.getData("text/plain").trim();
+    if (!text || !/^\d{4,}-\d{2}-\d{2}[T \t]+\d/.test(text)) { return; }
+    event.preventDefault();
+    let value = text.replace(/[ \t]+/, "T");
+    // 整分钟控件先校验完整时间，仅在步长不匹配时舍去秒，避免截断后接受非法时间。
+    const validity = validateDateValue(value, options);
+    if (validity === "step" && (!options.step || Number(options.step) === 60)) {
+        value = value.slice(0, value.indexOf("T") + 6);
+        if (validateDateValue(value, options) !== "valid") { return; }
+    } else if (validity !== "valid") { return; }
+    setValue(value);
+    input.dispatchEvent(new input.ownerDocument.defaultView.InputEvent("input", {bubbles: true, data: text, inputType: "insertFromPaste"}));
+};
+
 export const bindDateSegments = (input: HTMLInputElement, time: boolean, adjacentInput?: () => HTMLInputElement,
                                  layout = getDateInputLayout()) => {
     const originalInputMode = input.getAttribute("inputmode");
@@ -742,13 +757,7 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
     inputs.forEach(input => {
         if (options.type === "datetime-local") {
             input.addEventListener("paste", event => {
-                const text = event.clipboardData?.getData("text/plain").trim();
-                if (!text || !/^\d{4,}-\d{2}-\d{2}[T \t]+\d/.test(text) || composing.size) { return; }
-                event.preventDefault();
-                const value = text.replace(/[ \t]+/, "T");
-                if (validateDateValue(value, options) !== "valid") { return; }
-                setValue(value);
-                input.dispatchEvent(new doc.defaultView.InputEvent("input", {bubbles: true, data: text, inputType: "insertFromPaste"}));
+                if (!composing.size) { pasteDateTime(event, options, input, setValue); }
             });
         }
         input.addEventListener("change", () => options.onChange?.("change"));

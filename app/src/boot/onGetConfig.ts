@@ -14,7 +14,13 @@ import * as path from "path";
 import {afterExport} from "../protyle/export/util";
 import {savePDF} from "../protyle/export/savePDF";
 import {onWindowsMsg} from "../window/onWindowsMsg";
-import {applyWindowState, initWindowControls} from "./windowControls";
+import {
+    applyWindowState,
+    initWindowControls,
+    loadWindowButtonLayout,
+    observeLeftWindowControls,
+    observeRightWindowControls
+} from "./windowControls";
 import {observeMacWindowButtonPosition} from "./macWindowButtons";
 import {dispatchEditorHistory} from "../protyle/undo/menuHistory";
 /// #endif
@@ -376,13 +382,33 @@ ${response.data.replace("%pages", "<span class=totalPages></span>").replace("%pa
     if (!isMac()) {
         const controls = isWindow() ? document.querySelector<HTMLElement>(".toolbar__window") : document.getElementById("windowControls");
         if (!isWindow()) controls.replaceChildren();
+        // 先取得桌面环境的按钮布局，避免按钮以默认位置渲染后再跳动。
+        const buttonLayout = await loadWindowButtonLayout();
         initWindowControls(controls, () => {
             if (isWindow()) {
                 closeWindow(app);
             } else {
                 winOnClose();
             }
+        }, () => {
+            let left = document.getElementById("windowControlsLeft");
+            if (!left) {
+                left = document.createElement("div");
+                left.id = "windowControlsLeft";
+                if (isWindow()) {
+                    // 独立窗口的右侧按钮栏固定在右上角，左侧按钮栏对称固定在左上角，并保留拖拽区域。
+                    left.className = "toolbar__window toolbar__window--left";
+                    left.innerHTML = '<div class="toolbar__window-drag"></div>';
+                    document.body.append(left);
+                } else {
+                    left.className = "fn__flex";
+                    document.getElementById("toolbar").prepend(left);
+                }
+                observeLeftWindowControls(left);
+            }
+            return left;
         });
+        if (buttonLayout && !isWindow()) observeRightWindowControls(controls);
     }
     /// #else
     if (!isWindow()) {

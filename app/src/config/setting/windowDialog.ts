@@ -26,21 +26,33 @@ export const fitSettingsWindowDialog = (dialog: Dialog) => {
     drag.textContent = title;
     header.replaceChildren(drag);
     container.setAttribute("aria-labelledby", header.id);
+    // 标题两侧留白取左右窗口按钮中较宽的一侧，保持标题居中且不被按钮遮挡。
+    const updateTitleInset = () => {
+        const style = getComputedStyle(header);
+        const controls = header.querySelector("#windowControls");
+        const left = header.querySelector("#windowControlsLeft");
+        const inset = Math.max(parseFloat(style.paddingLeft), parseFloat(style.paddingRight),
+            controls?.getBoundingClientRect().width || 0, left?.getBoundingClientRect().width || 0);
+        header.style.setProperty("--settings-window-title-inset", inset + "px");
+    };
+    const observer = new ResizeObserver(updateTitleInset);
     if (!isMac()) {
         const controls = document.createElement("div");
         controls.id = "windowControls";
         controls.className = "fn__flex";
         header.append(controls);
-        initWindowControls(controls, () => dialog.destroy());
+        initWindowControls(controls, () => dialog.destroy(), () => {
+            let left = header.querySelector<HTMLElement>("#windowControlsLeft");
+            if (!left) {
+                left = document.createElement("div");
+                left.id = "windowControlsLeft";
+                left.className = "fn__flex";
+                header.prepend(left);
+                observer.observe(left);
+            }
+            return left;
+        });
     }
-    const updateTitleInset = () => {
-        const style = getComputedStyle(header);
-        const controls = header.querySelector("#windowControls");
-        const inset = Math.max(parseFloat(style.paddingLeft), parseFloat(style.paddingRight),
-            controls?.getBoundingClientRect().width || 0);
-        header.style.setProperty("--settings-window-title-inset", inset + "px");
-    };
-    const observer = new ResizeObserver(updateTitleInset);
     observer.observe(header);
     const controls = header.querySelector("#windowControls");
     if (controls) observer.observe(controls);

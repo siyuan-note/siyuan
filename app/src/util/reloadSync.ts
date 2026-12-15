@@ -33,7 +33,8 @@ import {removeBlockPanelEditors} from "../block/panelRemoval";
 
 export const reloadSync = (
     app: App,
-    data: { upsertRootIDs: string[], removeRootIDs: string[] },
+    // autoIndex 表示内核在后台索引了磁盘上的外部变更，不应打断用户正在进行的操作
+    data: { upsertRootIDs: string[], removeRootIDs: string[], autoIndex?: boolean },
     hideMsg = true,
     // 同步的时候需要更新只读状态 https://github.com/siyuan-note/siyuan/issues/11517
     // 调整大纲的时候需要使用现有状态 https://github.com/siyuan-note/siyuan/issues/11808

@@ -119,7 +119,7 @@ class App {
                                 reloadSync(this, {upsertRootIDs: [data.data], removeRootIDs: []}, false, false, true);
                                 break;
                             case "syncMergeResult":
-                                reloadSync(this, data.data);
+                                reloadSync(this, data.data, !data.data?.autoIndex);
                                 break;
                             case "readonly":
                                 window.siyuan.config.editor.readOnly = data.data;

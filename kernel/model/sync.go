@@ -609,15 +609,17 @@ func removeIndexesWithStatus(removeFilePaths []string, showStatus bool) (removeR
 }
 
 func upsertIndexes(upsertFilePaths []string) (upsertRootIDs []string) {
-	return upsertIndexesWithStatus(upsertFilePaths, true)
+	upsertRootIDs, _ = upsertIndexesWithStatus(upsertFilePaths, true)
+	return
 }
 
 // upsertIndexesWithoutStatus 供外部变更监听器使用，不写入同步进度和状态栏。
-func upsertIndexesWithoutStatus(upsertFilePaths []string) (upsertRootIDs []string) {
+// failedFilePaths 返回本次未能索引的源路径，调用方可以延后重试而不是丢弃变更。
+func upsertIndexesWithoutStatus(upsertFilePaths []string) (upsertRootIDs, failedFilePaths []string) {
 	return upsertIndexesWithStatus(upsertFilePaths, false)
 }
 
-func upsertIndexesWithStatus(upsertFilePaths []string, showStatus bool) (upsertRootIDs []string) {
+func upsertIndexesWithStatus(upsertFilePaths []string, showStatus bool) (upsertRootIDs, failedFilePaths []string) {
 	finishDocTreeChange := cache.BeginDocTreeMutation("")
 	defer finishDocTreeChange()
 	luteEngine := util.NewLute()
@@ -626,9 +628,10 @@ func upsertIndexesWithStatus(upsertFilePaths []string, showStatus bool) (upsertR
 		bootProgressPart = int32(10 / float64(len(upsertFilePaths)))
 	}
 	for i, upsertFile := range upsertFilePaths {
-		rootID, indexed := func() (string, bool) {
+		sourceFile := upsertFile
+		rootID, indexed, retryable := func() (string, bool, bool) {
 			if !strings.HasSuffix(upsertFile, ".sy") {
-				return "", false
+				return "", false, false
 			}
 
 			upsertFile = filepath.ToSlash(upsertFile)
@@ -637,14 +640,14 @@ func upsertIndexesWithStatus(upsertFilePaths []string, showStatus bool) (upsertR
 			box, _, found := strings.Cut(upsertFile, "/")
 			if !found {
 				// .sy 直接出现在 data 文件夹下，没有出现在笔记本文件夹下的情况
-				return "", false
+				return "", false, false
 			}
 			if IsEncryptedBox(box) {
 				if !isBoxUnlockedForAccess(box) || !isEncryptedBoxMounted(box) {
-					return "", false
+					return "", false, true
 				}
 				if acquireErr := AcquireEncryptedBoxOperation(box); acquireErr != nil {
-					return "", false
+					return "", false, true
 				}
 				defer ReleaseEncryptedBoxOperation(box)
 			}
@@ -664,7 +667,7 @@ func upsertIndexesWithStatus(upsertFilePaths []string, showStatus bool) (upsertR
 			tree, err0 := filesys.LoadTree(box, p, luteEngine)
 			if nil != err0 {
 				unindexUnsupportedDocument(box, p, rootID, err0)
-				return "", false
+				return "", false, true
 			}
 			oldDoc := treenode.GetBlockTreeInBox(rootID, box)
 			refreshPath := oldDoc != nil && oldDoc.BoxID == box && oldDoc.HPath != tree.HPath
@@ -672,14 +675,14 @@ func upsertIndexesWithStatus(upsertFilePaths []string, showStatus bool) (upsertR
 			if refreshPath {
 				if refreshKey, err0 = queueHPathRefreshLocked(tree); err0 != nil {
 					logging.LogErrorf("queue synced document hpaths [%s] failed: %s", rootID, err0)
-					return "", false
+					return "", false, true
 				}
 			}
 			treenode.UpsertBlockTree(tree)
 			if refreshPath {
 				if err0 = treenode.RefreshDocHPaths(tree); err0 != nil {
 					logging.LogErrorf("refresh synced document paths [%s] failed: %s", rootID, err0)
-					return "", false
+					return "", false, true
 				}
 				hpathRefresh.tasks[refreshKey].recover = false
 			}
@@ -690,10 +693,12 @@ func upsertIndexesWithStatus(upsertFilePaths []string, showStatus bool) (upsertR
 				cache.RemoveBlockIAL(b.ID)
 			}
 			cache.RemoveDocIAL(tree.Path)
-			return rootID, true
+			return rootID, true, false
 		}()
 		if indexed {
 			upsertRootIDs = append(upsertRootIDs, rootID)
+		} else if retryable {
+			failedFilePaths = append(failedFilePaths, sourceFile)
 		}
 	}
 

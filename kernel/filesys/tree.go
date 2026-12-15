@@ -507,14 +507,14 @@ func DocIAL(absPath string) (ret map[string]string, err error) {
 	return parseDocIALForMode(file, mode)
 }
 
-// DocUpdated 返回文档根属性中的 updated，用于快速判断磁盘源是否已被索引。
-func DocUpdated(absPath string) (updated string, err error) {
-	// 只读取根属性中的 updated，找到 Properties 后立即停止，避免为后台比对读取整篇文档。
+// DocRootProperties 返回文档根属性，用于快速判断磁盘源是否已被索引。
+func DocRootProperties(absPath string) (ret map[string]string, err error) {
+	// 只读取根属性，找到 Properties 后立即停止，避免为后台比对读取整篇文档。
 	boxID := util.BoxIDFromDataPath(absPath)
 	if boxID != "" && DEKProvider != nil {
 		dek, encrypted, releaseCryptoLease, leaseErr := acquireCryptoLease(boxID)
 		if leaseErr != nil {
-			return "", leaseErr
+			return nil, leaseErr
 		}
 		defer releaseCryptoLease()
 		if encrypted {
@@ -523,14 +523,14 @@ func DocUpdated(absPath string) (updated string, err error) {
 				if !errors.Is(readErr, os.ErrNotExist) {
 					logging.LogErrorf("read file [%s] failed: %s", absPath, readErr)
 				}
-				return "", readErr
+				return nil, readErr
 			}
 			relPath := filepath.ToSlash(strings.TrimPrefix(absPath, filepath.Join(util.DataDir, boxID)+string(os.PathSeparator)))
 			plain, decErr := decryptDataWithDEK(boxID, relPath, raw, dek)
 			if decErr != nil {
-				return "", decErr
+				return nil, decErr
 			}
-			return parseDocumentUpdated(bytes.NewReader(plain))
+			return parseDocRootProperties(bytes.NewReader(plain))
 		}
 	}
 
@@ -541,13 +541,13 @@ func DocUpdated(absPath string) (updated string, err error) {
 		if !errors.Is(err, os.ErrNotExist) {
 			logging.LogErrorf("open file [%s] failed: %s", absPath, err)
 		}
-		return "", err
+		return nil, err
 	}
 	defer file.Close()
-	return parseDocumentUpdated(file)
+	return parseDocRootProperties(file)
 }
 
-func parseDocumentUpdated(reader io.Reader) (updated string, err error) {
+func parseDocRootProperties(reader io.Reader) (ret map[string]string, err error) {
 	buffered := bufio.NewReaderSize(reader, 512)
 	if prefix, _ := buffered.Peek(3); bytes.Equal(prefix, []byte("\xef\xbb\xbf")) {
 		_, _ = buffered.Discard(3)
@@ -559,18 +559,17 @@ func parseDocumentUpdated(reader io.Reader) (updated string, err error) {
 			return nil == iter.Error
 		}
 
-		var properties map[string]string
-		iter.ReadVal(&properties)
-		if nil == iter.Error {
-			updated = properties["updated"]
+		iter.ReadVal(&ret)
+		if nil != iter.Error {
+			ret = nil
 		}
 		// 根属性位于 Children 之前，读取完成后无需继续扫描正文。
 		return false
 	})
 	if nil != iter.Error {
-		return "", iter.Error
+		return nil, iter.Error
 	}
-	return updated, nil
+	return ret, nil
 }
 
 // docIALReader 保留底层读取错误，避免将临时 I/O 失败当成 JSON 损坏。

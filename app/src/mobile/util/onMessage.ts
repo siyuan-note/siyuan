@@ -109,7 +109,7 @@ export const onMessage = (app: App, data: IWebSocketData) => {
                 reloadEmoji();
                 break;
             case "syncMergeResult":
-                reloadSync(app, data.data);
+                reloadSync(app, data.data, !data.data?.autoIndex);
                 break;
             case "setConf":
                 window.siyuan.config = data.data;

@@ -158,7 +158,7 @@ export class App {
                             reloadEmoji();
                             break;
                         case "syncMergeResult":
-                            reloadSync(this, data.data);
+                            reloadSync(this, data.data, !data.data?.autoIndex);
                             break;
                         case "reloaddoc":
                             reloadSync(this, {upsertRootIDs: [data.data], removeRootIDs: []}, false, false, true);

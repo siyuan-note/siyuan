@@ -444,7 +444,8 @@ func (w *dataWatcher) flushPending() {
 
 	if 0 < len(upsertRootIDs)+len(removeRootIDs) {
 		sql.FlushQueue()
-		// 复用同步后的前端刷新事件，重载受影响的编辑器、文档树、大纲和反链。
+		// 与同步流程保持一致：先触发文档树重载，再复用同步后的前端刷新事件，重载受影响的编辑器、大纲和反链。
+		ReloadFiletree()
 		util.BroadcastByType("main", "syncMergeResult", 0, "", map[string]any{
 			"upsertRootIDs": upsertRootIDs,
 			"removeRootIDs": removeRootIDs,
@@ -824,6 +825,8 @@ func (w *dataWatcher) scanFull() (done bool) {
 
 	if 0 < len(upsertRootIDs)+len(removeRootIDs) {
 		sql.FlushQueue()
+		// 与同步流程保持一致：先触发文档树重载，再复用同步后的前端刷新事件，重载受影响的编辑器、大纲和反链。
+		ReloadFiletree()
 		util.BroadcastByType("main", "syncMergeResult", 0, "", map[string]any{
 			"upsertRootIDs": upsertRootIDs,
 			"removeRootIDs": removeRootIDs,

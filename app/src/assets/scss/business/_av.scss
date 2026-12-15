@@ -1917,28 +1917,26 @@
       right: -2.5px;
     }
 
-    &--select {
-      background-color: var(--b3-theme-primary-lightest);
-
-      &::after {
-        content: '';
-        position: absolute;
-        top: 2px;
-        left: 2px;
-        right: 2px;
-        bottom: 2px;
-        border-radius: var(--b3-border-radius-s);
-        box-shadow: 0 0 0 2px var(--b3-theme-primary-lighter);
-        pointer-events: none;
-      }
+    &--select,
+    &--active {
+      // 将选区叠在条件配色和单元格自定义底色上，拖动填充时也能看清覆盖范围。
+      background-image: linear-gradient(var(--b3-theme-primary-lightest), var(--b3-theme-primary-lightest));
     }
 
-    &--active {
-      background-color: var(--b3-theme-primary-lightest);
+    &--select::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      right: 2px;
+      bottom: 2px;
+      border-radius: var(--b3-border-radius-s);
+      box-shadow: 0 0 0 2px var(--b3-theme-primary-lighter);
+      pointer-events: none;
+    }
 
-      &.av__cell--select::after {
-        box-shadow: 0 0 0 2px var(--b3-theme-primary);
-      }
+    &--active.av__cell--select::after {
+      box-shadow: 0 0 0 2px var(--b3-theme-primary);
     }
 
     &--header {

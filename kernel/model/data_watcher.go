@@ -377,6 +377,22 @@ func (w *dataWatcher) enqueueEvent(event fsnotify.Event) bool {
 	return false
 }
 
+// broadcastExternalIndexResult 复用同步后的前端刷新事件。
+// 空切片必须序列化为 [] 而不是 null，前端 reloadSync 会直接调用 removeRootIDs.includes。
+func broadcastExternalIndexResult(upsertRootIDs, removeRootIDs []string) {
+	if nil == upsertRootIDs {
+		upsertRootIDs = []string{}
+	}
+	if nil == removeRootIDs {
+		removeRootIDs = []string{}
+	}
+	util.BroadcastByType("main", "syncMergeResult", 0, "", map[string]any{
+		"upsertRootIDs": upsertRootIDs,
+		"removeRootIDs": removeRootIDs,
+		"autoIndex":     true,
+	})
+}
+
 // flushPending 处理已排队的事件、延时重试和删除宽限期。
 func (w *dataWatcher) flushPending() {
 	if w.stopped() {
@@ -446,11 +462,7 @@ func (w *dataWatcher) flushPending() {
 		sql.FlushQueue()
 		// 与同步流程保持一致：先触发文档树重载，再复用同步后的前端刷新事件，重载受影响的编辑器、大纲和反链。
 		ReloadFiletree()
-		util.BroadcastByType("main", "syncMergeResult", 0, "", map[string]any{
-			"upsertRootIDs": upsertRootIDs,
-			"removeRootIDs": removeRootIDs,
-			"autoIndex":     true,
-		})
+		broadcastExternalIndexResult(upsertRootIDs, removeRootIDs)
 		logging.LogInfof("indexed external document changes [upsert=%d, remove=%d]", len(upsertRootIDs), len(removeRootIDs))
 		changed = true
 	}
@@ -827,11 +839,7 @@ func (w *dataWatcher) scanFull() (done bool) {
 		sql.FlushQueue()
 		// 与同步流程保持一致：先触发文档树重载，再复用同步后的前端刷新事件，重载受影响的编辑器、大纲和反链。
 		ReloadFiletree()
-		util.BroadcastByType("main", "syncMergeResult", 0, "", map[string]any{
-			"upsertRootIDs": upsertRootIDs,
-			"removeRootIDs": removeRootIDs,
-			"autoIndex":     true,
-		})
+		broadcastExternalIndexResult(upsertRootIDs, removeRootIDs)
 		logging.LogInfof("indexed external document changes [upsert=%d, remove=%d]", len(upsertRootIDs), len(removeRootIDs))
 		w.dirty = true
 	}

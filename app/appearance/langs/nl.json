@@ -1,4 +1,7 @@
 {
+	"avSubItemsFilterScope": "Filterbereik",
+	"avSubItemsAll": "Alle items",
+	"avSubItemsRootsOnly": "Alleen items op het hoogste niveau",
 	"trustRemoteJSEmbeds": "Ingesloten JavaScript-query’s toestaan",
 	"trustRemoteJSEmbedsTip": "Na inschakeling worden queryscripts uit externe documenten lokaal uitgevoerd. Schakel dit alleen in als u de inhoud vertrouwt",
 	"remoteJSEmbedsDisabled": "Deze externe verbinding staat geen ingesloten //!js-query’s toe",

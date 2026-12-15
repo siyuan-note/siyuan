@@ -136,6 +136,19 @@ func (tx *Transaction) changeAttributeViewSubItems(op *Operation) error {
 			return errors.New("database sub-items are disabled")
 		}
 		view.SubItemsDisplay = display
+	case "setAttrViewSubItemsFilterRootsOnly":
+		rootsOnly, ok := op.Data.(bool)
+		if !ok {
+			return errors.New("database sub-item filter scope requires a boolean")
+		}
+		view, e := resolveAttributeViewView(current, op.ViewID, "", op.BlockID)
+		if e != nil {
+			return e
+		}
+		if !current.HasSubItems() || view.SubItemsDisplay != "nested" || (view.LayoutType != av.LayoutTypeTable && view.LayoutType != av.LayoutTypeList) {
+			return errors.New("database sub-item filter scope requires a nested table or list")
+		}
+		view.SubItemsFilterRootsOnly = rootsOnly
 	case "reparentAttrViewItems", "promoteAttrViewItems", "duplicateAttrViewSubtree":
 		if !current.HasSubItems() {
 			return errors.New("database sub-items are disabled")

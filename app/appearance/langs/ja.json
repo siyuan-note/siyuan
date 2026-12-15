@@ -1,4 +1,7 @@
 {
+	"avSubItemsFilterScope": "フィルターの適用範囲",
+	"avSubItemsAll": "すべての項目",
+	"avSubItemsRootsOnly": "最上位の項目のみ",
 	"trustRemoteJSEmbeds": "JavaScript クエリ埋め込みブロックの実行を許可",
 	"trustRemoteJSEmbedsTip": "有効にするとリモート文書内のクエリスクリプトがこの端末で実行されます。文書の内容を信頼できる場合のみ有効にしてください",
 	"remoteJSEmbedsDisabled": "このリモート接続では //!js クエリ埋め込みブロックの実行が許可されていません",

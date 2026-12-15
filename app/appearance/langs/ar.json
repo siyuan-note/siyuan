@@ -1,4 +1,7 @@
 {
+	"avSubItemsFilterScope": "نطاق التصفية",
+	"avSubItemsAll": "كل العناصر",
+	"avSubItemsRootsOnly": "عناصر المستوى الأعلى فقط",
 	"trustRemoteJSEmbeds": "السماح باستعلامات JavaScript المضمّنة",
 	"trustRemoteJSEmbedsTip": "عند التمكين تعمل نصوص الاستعلامات في المستندات البعيدة على هذا الجهاز. فعّل هذا الخيار فقط إذا كنت تثق بمحتوى المستندات",
 	"remoteJSEmbedsDisabled": "لا يسمح هذا الاتصال البعيد باستعلامات //!js المضمّنة",

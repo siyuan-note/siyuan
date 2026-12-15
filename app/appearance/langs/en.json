@@ -1,4 +1,7 @@
 {
+	"avSubItemsFilterScope": "Filter scope",
+	"avSubItemsAll": "All items",
+	"avSubItemsRootsOnly": "Top-level items only",
 	"trustRemoteJSEmbeds": "Allow JavaScript query embeds",
 	"trustRemoteJSEmbedsTip": "When enabled query scripts in remote documents run on this device. Enable only if you trust the document contents",
 	"remoteJSEmbedsDisabled": "This remote connection does not allow //!js query embeds",

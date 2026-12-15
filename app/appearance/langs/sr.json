@@ -1,4 +1,7 @@
 {
+	"avSubItemsFilterScope": "Опсег филтрирања",
+	"avSubItemsAll": "Све ставке",
+	"avSubItemsRootsOnly": "Само ставке највишег нивоа",
 	"trustRemoteJSEmbeds": "Dozvoli ugrađene JavaScript upite",
 	"trustRemoteJSEmbedsTip": "Nakon uključivanja skripte upita iz udaljenih dokumenata izvršavaju se na ovom uređaju. Uključite samo ako verujete sadržaju dokumenata",
 	"remoteJSEmbedsDisabled": "Ova udaljena veza ne dozvoljava ugrađene //!js upite",

@@ -458,14 +458,15 @@ type AVKeyValues struct {
 }
 
 type AVViewData struct {
-	SubItemsDisplay  string `json:"subItemsDisplay,omitempty" api:"enum=flat|nested"`
-	ID               string `json:"id" api:"optional,nullable"`
-	Icon             string `json:"icon" api:"optional,nullable"`
-	Name             string `json:"name" api:"optional,nullable"`
-	Desc             string `json:"desc" api:"optional,nullable"`
-	HideAttrViewName bool   `json:"hideAttrViewName" api:"optional,nullable"`
-	Type             string `json:"type" api:"optional,nullable,enum=table|list|gallery|kanban|calendar|chart"`
-	PageSize         int    `json:"pageSize" api:"optional,nullable"`
+	SubItemsDisplay         string `json:"subItemsDisplay,omitempty" api:"enum=flat|nested"`
+	SubItemsFilterRootsOnly bool   `json:"subItemsFilterRootsOnly,omitempty"`
+	ID                      string `json:"id" api:"optional,nullable"`
+	Icon                    string `json:"icon" api:"optional,nullable"`
+	Name                    string `json:"name" api:"optional,nullable"`
+	Desc                    string `json:"desc" api:"optional,nullable"`
+	HideAttrViewName        bool   `json:"hideAttrViewName" api:"optional,nullable"`
+	Type                    string `json:"type" api:"optional,nullable,enum=table|list|gallery|kanban|calendar|chart"`
+	PageSize                int    `json:"pageSize" api:"optional,nullable"`
 }
 
 type AVNewItemTemplate struct {
@@ -531,28 +532,29 @@ type AVAttributeViewCustomColor struct {
 }
 
 type AVView struct {
-	SubItemsDisplay   string                    `json:"subItemsDisplay,omitempty" api:"enum=flat|nested"`
-	ConditionalColors []*AVConditionalColorRule `json:"conditionalColors" api:"optional,nullable"`
-	ID                string                    `json:"id" api:"optional,nullable"`
-	Icon              string                    `json:"icon" api:"optional,nullable"`
-	Name              string                    `json:"name" api:"optional,nullable"`
-	HideAttrViewName  bool                      `json:"hideAttrViewName" api:"optional,nullable"`
-	Desc              string                    `json:"desc" api:"optional,nullable"`
-	Filters           []*AVViewFilter           `json:"filters,omitempty" api:"optional,nullable"`
-	Sorts             []*AVViewSort             `json:"sorts,omitempty" api:"optional,nullable"`
-	PageSize          int                       `json:"pageSize" api:"optional,nullable"`
-	LayoutType        string                    `json:"type" api:"optional,nullable,enum=table|list|gallery|kanban|calendar|chart"`
-	Table             *AVLayoutTable            `json:"table,omitempty" api:"optional,nullable"`
-	Chart             *AVChartSettings          `json:"chart,omitempty" api:"optional,nullable"`
-	Calendar          *AVLayoutCalendar         `json:"calendar,omitempty" api:"optional,nullable"`
-	List              *AVLayoutTable            `json:"list,omitempty" api:"optional,nullable"`
-	Gallery           *AVLayoutGallery          `json:"gallery,omitempty" api:"optional,nullable"`
-	Kanban            *AVLayoutKanban           `json:"kanban,omitempty" api:"optional,nullable"`
-	ItemIDs           []string                  `json:"itemIds,omitempty" api:"optional,nullable"`
-	Group             *AVViewGroup              `json:"group,omitempty" api:"optional,nullable"`
-	GroupCreated      int64                     `json:"groupCreated" api:"optional,nullable"`
-	Groups            []*AVView                 `json:"groups,omitempty" api:"optional,nullable"`
-	GroupItemIDs      []string                  `json:"groupItemIds" api:"optional,nullable"`
+	SubItemsDisplay         string                    `json:"subItemsDisplay,omitempty" api:"enum=flat|nested"`
+	SubItemsFilterRootsOnly bool                      `json:"subItemsFilterRootsOnly,omitempty"`
+	ConditionalColors       []*AVConditionalColorRule `json:"conditionalColors" api:"optional,nullable"`
+	ID                      string                    `json:"id" api:"optional,nullable"`
+	Icon                    string                    `json:"icon" api:"optional,nullable"`
+	Name                    string                    `json:"name" api:"optional,nullable"`
+	HideAttrViewName        bool                      `json:"hideAttrViewName" api:"optional,nullable"`
+	Desc                    string                    `json:"desc" api:"optional,nullable"`
+	Filters                 []*AVViewFilter           `json:"filters,omitempty" api:"optional,nullable"`
+	Sorts                   []*AVViewSort             `json:"sorts,omitempty" api:"optional,nullable"`
+	PageSize                int                       `json:"pageSize" api:"optional,nullable"`
+	LayoutType              string                    `json:"type" api:"optional,nullable,enum=table|list|gallery|kanban|calendar|chart"`
+	Table                   *AVLayoutTable            `json:"table,omitempty" api:"optional,nullable"`
+	Chart                   *AVChartSettings          `json:"chart,omitempty" api:"optional,nullable"`
+	Calendar                *AVLayoutCalendar         `json:"calendar,omitempty" api:"optional,nullable"`
+	List                    *AVLayoutTable            `json:"list,omitempty" api:"optional,nullable"`
+	Gallery                 *AVLayoutGallery          `json:"gallery,omitempty" api:"optional,nullable"`
+	Kanban                  *AVLayoutKanban           `json:"kanban,omitempty" api:"optional,nullable"`
+	ItemIDs                 []string                  `json:"itemIds,omitempty" api:"optional,nullable"`
+	Group                   *AVViewGroup              `json:"group,omitempty" api:"optional,nullable"`
+	GroupCreated            int64                     `json:"groupCreated" api:"optional,nullable"`
+	Groups                  []*AVView                 `json:"groups,omitempty" api:"optional,nullable"`
+	GroupItemIDs            []string                  `json:"groupItemIds" api:"optional,nullable"`
 	// SubItemsItemIDs 保留树形分组的独立手工顺序；缺省回退既有组及视图顺序，不改变平铺成员。
 	SubItemsItemIDs []string     `json:"subItemsItemIds,omitempty" api:"optional,nullable"`
 	GroupCalc       *AVGroupCalc `json:"groupCalc,omitempty" api:"optional,nullable"`

@@ -1,4 +1,7 @@
 {
+	"avSubItemsFilterScope": "필터 적용 범위",
+	"avSubItemsAll": "모든 항목",
+	"avSubItemsRootsOnly": "최상위 항목만",
 	"trustRemoteJSEmbeds": "임베드된 JavaScript 쿼리 실행 허용",
 	"trustRemoteJSEmbedsTip": "활성화하면 원격 문서의 쿼리 스크립트가 이 기기에서 실행됩니다. 문서 내용을 신뢰하는 경우에만 활성화하세요",
 	"remoteJSEmbedsDisabled": "이 원격 연결에서는 임베드된 //!js 쿼리 실행이 허용되지 않습니다",

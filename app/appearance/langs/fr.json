@@ -1,4 +1,7 @@
 {
+	"avSubItemsFilterScope": "Portée du filtre",
+	"avSubItemsAll": "Tous les éléments",
+	"avSubItemsRootsOnly": "Éléments de premier niveau uniquement",
 	"trustRemoteJSEmbeds": "Autoriser les requêtes JavaScript intégrées",
 	"trustRemoteJSEmbedsTip": "Après activation les scripts de requête des documents distants s’exécutent sur cet appareil. Activez cette option uniquement si vous faites confiance au contenu",
 	"remoteJSEmbedsDisabled": "Cette connexion distante n’autorise pas les requêtes //!js intégrées",

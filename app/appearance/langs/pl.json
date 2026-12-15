@@ -1,4 +1,7 @@
 {
+	"avSubItemsFilterScope": "Zakres filtrowania",
+	"avSubItemsAll": "Wszystkie elementy",
+	"avSubItemsRootsOnly": "Tylko elementy najwyższego poziomu",
 	"trustRemoteJSEmbeds": "Zezwalaj na osadzone zapytania JavaScript",
 	"trustRemoteJSEmbedsTip": "Po włączeniu skrypty zapytań ze zdalnych dokumentów działają na tym urządzeniu. Włącz tylko wtedy, gdy ufasz treści dokumentów",
 	"remoteJSEmbedsDisabled": "To połączenie zdalne nie zezwala na osadzone zapytania //!js",

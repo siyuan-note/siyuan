@@ -1602,7 +1602,7 @@ export const onTransaction = (protyle: IProtyle, operations: IOperation[], isUnd
             protyle.databaseAttributePanel?.refreshForOperation(operation);
             return;
         }
-        if (["setAttrViewRelationDetail", "updateAttrViewRelationItems", "setAttrViewSubItems", "setAttrViewSubItemsDisplay", "reparentAttrViewItems", "promoteAttrViewItems", "duplicateAttrViewSubtree",
+        if (["setAttrViewRelationDetail", "updateAttrViewRelationItems", "setAttrViewSubItems", "setAttrViewSubItemsDisplay", "setAttrViewSubItemsFilterRootsOnly", "reparentAttrViewItems", "promoteAttrViewItems", "duplicateAttrViewSubtree",
             "addAttrViewCol", "updateAttrViewCol", "updateAttrViewColOptions",
             "updateAttrViewColOption", "updateAttrViewCell", "updateAttrViewCells", "sortAttrViewRow", "sortAttrViewCol", "setAttrViewColHidden",
             "setAttrViewColWrap", "setAttrViewColWidth", "setAttrViewColsWidth", "setAttrViewColAlign", "removeAttrViewColOption", "setAttrViewName", "setAttrViewFilters",

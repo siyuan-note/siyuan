@@ -59,7 +59,7 @@ Multirow paste in a nested view follows the current page's visible item order, i
 
 ### Filtering and searching
 
-A nested view evaluates filters for each item before adding the ancestor paths of matching items. Ancestors included only for context use subdued styling and a context marker so that they are not mistaken for filter matches.
+By default, a nested view evaluates filters for each item before adding the ancestor paths of matching items. Ancestors included only for context use subdued styling and a context marker so that they are not mistaken for filter matches.
 
 | Condition | Display |
 |---|---|
@@ -67,6 +67,8 @@ A nested view evaluates filters for each item before adding the ancestor paths o
 | Other siblings do not match | Hide those siblings |
 | A parent matches but its children do not | Show the parent without adding nonmatching children |
 | No items match | Show an empty result without retaining context items that have no matching descendants |
+
+In nested tables and lists, **Sub-items - Filter scope - Top-level items only** applies view filters to the top-level items in the accessible hierarchy. Each matching item keeps its full subtree, including descendants in counts and calculations. The setting is saved per view as `subItemsFilterRootsOnly` (default `false`) and ignored in flat display. Current-document filters and search still evaluate each item within the retained trees.
 
 Search uses the same ancestor rules and temporarily expands matching paths. Clearing the search restores the previous expansion state. Filter changes do not rewrite relations or promote filtered-out children to roots. Context items retain their existing editing permissions; ancestor inclusion, counts, and navigation must not broaden data visibility.
 

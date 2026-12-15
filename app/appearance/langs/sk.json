@@ -1,4 +1,7 @@
 {
+	"avSubItemsFilterScope": "Rozsah filtrovania",
+	"avSubItemsAll": "Všetky položky",
+	"avSubItemsRootsOnly": "Len položky najvyššej úrovne",
 	"trustRemoteJSEmbeds": "Povoliť vložené dopyty JavaScript",
 	"trustRemoteJSEmbedsTip": "Po zapnutí sa skripty dopytov zo vzdialených dokumentov spúšťajú v tomto zariadení. Zapnite len vtedy, ak dôverujete obsahu dokumentov",
 	"remoteJSEmbedsDisabled": "Toto vzdialené pripojenie nepovoľuje vložené dopyty //!js",

@@ -1,4 +1,7 @@
 {
+	"avSubItemsFilterScope": "Filterbereich",
+	"avSubItemsAll": "Alle Einträge",
+	"avSubItemsRootsOnly": "Nur Einträge der obersten Ebene",
 	"trustRemoteJSEmbeds": "Eingebettete JavaScript-Abfragen zulassen",
 	"trustRemoteJSEmbedsTip": "Nach der Aktivierung werden Abfrageskripte aus entfernten Dokumenten lokal ausgeführt. Nur aktivieren, wenn Sie den Dokumentinhalten vertrauen",
 	"remoteJSEmbedsDisabled": "Diese Remoteverbindung erlaubt keine eingebetteten //!js-Abfragen",

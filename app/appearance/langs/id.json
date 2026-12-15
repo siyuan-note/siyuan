@@ -1,4 +1,7 @@
 {
+	"avSubItemsFilterScope": "Cakupan filter",
+	"avSubItemsAll": "Semua item",
+	"avSubItemsRootsOnly": "Hanya item tingkat teratas",
 	"trustRemoteJSEmbeds": "Izinkan kueri JavaScript tersemat",
 	"trustRemoteJSEmbedsTip": "Saat diaktifkan skrip kueri dari dokumen jarak jauh dijalankan di perangkat ini. Aktifkan hanya jika Anda memercayai isi dokumen",
 	"remoteJSEmbedsDisabled": "Koneksi jarak jauh ini tidak mengizinkan kueri //!js tersemat",

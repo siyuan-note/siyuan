@@ -3811,6 +3811,11 @@ img.av__cellassetimg {
   white-space: nowrap;
 }
 
+// 与左侧返回按钮占用的宽度对称，移动端的返回按钮位于独立标题栏。
+.av__sub-items-title {
+  margin-right: 28px;
+}
+
 .av__sub-items-preview {
   display: flex;
   flex-direction: column;

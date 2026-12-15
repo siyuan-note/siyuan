@@ -1,4 +1,7 @@
 {
+	"avSubItemsFilterScope": "Alcance del filtro",
+	"avSubItemsAll": "Todos los elementos",
+	"avSubItemsRootsOnly": "Solo elementos de nivel superior",
 	"trustRemoteJSEmbeds": "Permitir consultas JavaScript incrustadas",
 	"trustRemoteJSEmbedsTip": "Al activar esta opción los scripts de consulta de documentos remotos se ejecutan en este dispositivo. Actívala solo si confías en el contenido",
 	"remoteJSEmbedsDisabled": "Esta conexión remota no permite consultas //!js incrustadas",

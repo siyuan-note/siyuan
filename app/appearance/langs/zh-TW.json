@@ -1,4 +1,7 @@
 {
+	"avSubItemsFilterScope": "篩選範圍",
+	"avSubItemsAll": "所有條目",
+	"avSubItemsRootsOnly": "僅頂層條目",
 	"trustRemoteJSEmbeds": "允許執行 JavaScript 查詢嵌入區塊",
 	"trustRemoteJSEmbedsTip": "啟用後遠端文件中的查詢指令碼會在本機執行，請僅在信任文件內容時啟用",
 	"remoteJSEmbedsDisabled": "目前的遠端連線未允許執行 //!js 查詢嵌入區塊",

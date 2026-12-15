@@ -1,4 +1,7 @@
 {
+	"avSubItemsFilterScope": "Ambito del filtro",
+	"avSubItemsAll": "Tutti gli elementi",
+	"avSubItemsRootsOnly": "Solo elementi di primo livello",
 	"trustRemoteJSEmbeds": "Consenti query JavaScript incorporate",
 	"trustRemoteJSEmbedsTip": "Dopo l’attivazione gli script di query dei documenti remoti vengono eseguiti su questo dispositivo. Attiva solo se ritieni attendibile il contenuto",
 	"remoteJSEmbedsDisabled": "Questa connessione remota non consente query //!js incorporate",

@@ -1,4 +1,7 @@
 {
+	"avSubItemsFilterScope": "筛选范围",
+	"avSubItemsAll": "所有条目",
+	"avSubItemsRootsOnly": "仅顶层条目",
 	"trustRemoteJSEmbeds": "允许执行 JavaScript 查询嵌入块",
 	"trustRemoteJSEmbedsTip": "启用后远程文档中的查询脚本将在本机执行，请仅在信任文档内容时启用",
 	"remoteJSEmbedsDisabled": "当前远程连接未允许执行 //!js 查询嵌入块",

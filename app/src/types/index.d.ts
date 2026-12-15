@@ -1279,6 +1279,8 @@ interface IAVItemConditionalColors {
 
 interface IAVView {
     subItemsDisplay?: "flat" | "nested";
+    /** 树形表格、列表中仅对顶层条目应用视图筛选。默认为 false，搜索和当前文档筛选仍逐条匹配。 */
+    subItemsFilterRootsOnly?: boolean;
     nested?: IAVNestedResult;
     conditionalColors?: IAVConditionalColorRule[];
     name?: string;

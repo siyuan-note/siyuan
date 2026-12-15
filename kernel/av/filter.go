@@ -131,11 +131,11 @@ func FilterWithContext(viewable Viewable, attrView *AttributeView, rollupFurther
 		}
 	}
 
-	filterByContext(collection, attrView, rollupFurtherCollections, cachedAttrViews, context)
+	FilterByContext(collection, attrView, rollupFurtherCollections, cachedAttrViews, context)
 }
 
-// filterByContext 将物理数据库块的上下文筛选与当前视图筛选按 AND 组合。
-func filterByContext(collection Collection, attrView *AttributeView,
+// FilterByContext 将物理数据库块的上下文筛选与当前视图筛选按 AND 组合。
+func FilterByContext(collection Collection, attrView *AttributeView,
 	rollupFurtherCollections map[string]*RollupRenderContext, cachedAttrViews map[string]*AttributeView,
 	context *FilterContext) {
 	if nil == context || "" == context.KeyID {

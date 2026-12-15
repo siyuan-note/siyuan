@@ -5845,7 +5845,48 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "筛选出子项时，会保留从顶层到它的路径，其他不符合条件的同级条目会隐藏。树形显示时，子项跟随顶层父项分组，自己的字段值不变。平铺时，每个条目按自己的字段值分组。"
+					"Data": "默认逐条筛选。筛选出子项时，会保留从顶层到它的路径，其他不符合条件的同级条目会隐藏。树形显示时，子项跟随顶层父项分组，自己的字段值不变。平铺时，每个条目按自己的字段值分组。"
+				}
+			]
+		},
+		{
+			"ID": "20261215164008-cdau0yo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261215164008-cdau0yo",
+				"updated": "20261215164008"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在表格或列表的树形显示中，如果希望筛选未完成的任务时仍能看到已完成的子任务，请选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "父子条目"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "筛选范围"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "仅顶层条目"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。符合条件的顶层条目会保留各级子项，子项也参与统计。顶层条目不再符合条件时，整棵树一起隐藏。搜索仍会逐条匹配保留下来的条目。"
 				}
 			]
 		},

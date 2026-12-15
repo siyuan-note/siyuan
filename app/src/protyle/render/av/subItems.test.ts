@@ -8,6 +8,7 @@ import * as relationPreview from "./subItemsRelationPreview";
 
 const setup = (sorted = false) => {
     const operations: IOperation[] = [];
+    const scopes: IMenu[] = [];
     const inserted: unknown[] = [];
     const callbacks: Array<() => void> = [];
     const requests: Array<{path: string; payload: unknown}> = [];
@@ -28,6 +29,7 @@ const setup = (sorted = false) => {
                 requests.push({path, payload});
                 return fetchResponse();
             }},
+            "./fieldMenu": {bindFieldSubmenu: (_item: HTMLElement, _owner: HTMLElement, options: IMenu) => scopes.push(options)},
             "./view": {getFieldsByData: (data: IAV) => (data.view as IAVTable).columns},
             "./virtualScroll": {getAVData: () => sorted ? {view: {sorts: [{}]}} : undefined},
             "./subItemsRelationPreview": relationPreview,
@@ -41,7 +43,7 @@ const setup = (sorted = false) => {
     const block = {isConnected: true, dataset: {avId: "db", nodeId: "carrier"},
         hasAttribute: () => true, getAttribute: () => "view"} as unknown as HTMLElement;
     const protyle = {options: {}} as IProtyle;
-    return {api: module.exports as typeof import("./subItems"), operations, inserted, block, protyle, siyuan,
+    return {scopes, api: module.exports as typeof import("./subItems"), operations, inserted, block, protyle, siyuan,
         callbacks, requests, setResponse: (response: () => Promise<unknown>) => { fetchResponse = response; }};
 };
 
@@ -101,9 +103,10 @@ it("keeps nesting choices limited to table/list while exposing database configur
         assert.match(disabled, /^<div class="b3-menu__items">/);
         assert.match(disabled, /block__icon--menu-back" data-type="go-config"/);
         assert.match(disabled, /b3-menu__label ft__center/);
-        const html = h.api.getSubItemsSettingsHTML({viewType, view: {subItemsDisplay: "nested"},
+        const html = h.api.getSubItemsSettingsHTML({viewType, viewID: "view", views: [{id: "view", subItemsDisplay: "nested"}], view: {},
             subItems: {enabled: true, parentKeyID: "parent", childrenKeyID: "children"}} as IAV);
         assert.match(html, /avDisableSubItems/);
+        assert.equal(html.includes("subItemsFilterScope"), viewType === "table" || viewType === "list");
         assert.equal(html.includes('data-sub-items-display="nested"'), viewType === "table" || viewType === "list");
         assert.equal(html.includes('class="b3-menu__checked"'), viewType === "table" || viewType === "list");
     }
@@ -245,6 +248,32 @@ it("keeps settings open and refreshes actual enabled state and display checks af
     assert.doesNotMatch(menu.html, /data-sub-items-display/);
     assert.equal(menu.removed(), 0);
     assert.equal(resized, 3);
+});
+
+it("applies the chosen scope to the active nested view and refreshes its check mark", async () => {
+    const h = setup();
+    const menu = settingsMenu();
+    const data = {id: "db", viewID: "view", viewType: "table", view: {columns: []}, subItems: {enabled: true},
+        views: [{id: "other", subItemsFilterRootsOnly: true}, {id: "view", subItemsDisplay: "nested"}]} as IAV;
+    h.api.bindSubItemsSettings(menu.element, h.protyle, h.block, data);
+    const choices = h.scopes[0].submenu;
+    assert.equal(choices[0].checked, true);
+    choices[0].click(undefined, undefined);
+    assert.equal(h.operations.length, 0);
+    choices[1].click(undefined, undefined);
+    assert.equal(h.operations[0].action, "setAttrViewSubItemsFilterRootsOnly");
+    assert.equal(h.operations[0].viewID, "view");
+    assert.equal(h.operations[0].data, true);
+    h.setResponse(async () => ({code: 0, data: {...data, views: [{id: "view", subItemsDisplay: "nested", subItemsFilterRootsOnly: true}]}}));
+    h.callbacks.shift()();
+    await flushSettings();
+    assert.equal(h.scopes[1].submenu[1].checked, true);
+    choices[1].click(undefined, undefined);
+    assert.equal(h.operations.length, 1);
+    h.scopes[1].submenu[0].click(undefined, undefined);
+    assert.equal(h.operations[1].data, false);
+    data.views[0].subItemsDisplay = "flat";
+    assert.doesNotMatch(h.api.getSubItemsSettingsHTML(data), /subItemsFilterScope/);
 });
 
 it("ignores settings refreshes after closing, changing view or receiving a newer transaction", async () => {

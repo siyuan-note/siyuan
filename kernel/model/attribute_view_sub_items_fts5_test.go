@@ -300,6 +300,39 @@ func TestSubItemsCellBatchAndAtomicRejection(t *testing.T) {
 	}
 }
 
+func TestSubItemsFilterRootsOnlyTransaction(t *testing.T) {
+	fixture, db, _, _ := setupSubItemsTest(t, false)
+	op := &Operation{Action: "setAttrViewSubItemsFilterRootsOnly", AvID: db.ID, BlockID: fixture.sourceID, ViewID: db.Views[0].ID, Data: true}
+	if err := (&Transaction{}).changeAttributeViewSubItems(op); err == nil {
+		t.Fatal("accepted flat view")
+	}
+	runSubItemsOperation(t, &Operation{Action: "setAttrViewSubItemsDisplay", AvID: db.ID, BlockID: fixture.sourceID, ViewID: op.ViewID, Data: "nested"})
+	invalid := *op
+	invalid.Data = "true"
+	if err := (&Transaction{}).changeAttributeViewSubItems(&invalid); err == nil {
+		t.Fatal("accepted string scope")
+	}
+	tx := runSubItemsOperation(t, op)
+	check := func(want bool) {
+		t.Helper()
+		current := readAttributeViewItemsTest(t, db.ID)
+		if current.Views[0].SubItemsFilterRootsOnly != want || current.Views[1].SubItemsFilterRootsOnly {
+			t.Fatal("unexpected filter scope after transaction")
+		}
+	}
+	check(true)
+	if err := PerformTxSync(&Transaction{isReplay: true, DoOperations: cloneOperations(tx.UndoOperations)}); err != nil {
+		t.Fatal(err)
+	}
+	check(false)
+	if err := PerformTxSync(&Transaction{isReplay: true, DoOperations: cloneOperations(tx.DoOperations)}); err != nil {
+		t.Fatal(err)
+	}
+	check(true)
+	runSubItemsOperation(t, &Operation{Action: op.Action, AvID: db.ID, BlockID: fixture.sourceID, ViewID: op.ViewID, Data: false})
+	check(false)
+}
+
 func TestSubItemsEnableUndoRetainsFormat(t *testing.T) {
 	fixture, source, _, _ := setupAttributeViewItemsTest(t, false)
 	source.Spec = 13

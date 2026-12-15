@@ -1,4 +1,7 @@
 {
+	"avSubItemsFilterScope": "Phạm vi lọc",
+	"avSubItemsAll": "Tất cả mục",
+	"avSubItemsRootsOnly": "Chỉ mục cấp cao nhất",
 	"trustRemoteJSEmbeds": "Cho phép truy vấn JavaScript nhúng",
 	"trustRemoteJSEmbedsTip": "Khi bật các tập lệnh truy vấn trong tài liệu từ xa sẽ chạy trên thiết bị này. Chỉ bật nếu bạn tin tưởng nội dung tài liệu",
 	"remoteJSEmbedsDisabled": "Kết nối từ xa này không cho phép truy vấn //!js nhúng",

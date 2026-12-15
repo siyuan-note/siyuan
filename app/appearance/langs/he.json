@@ -1,4 +1,7 @@
 {
+	"avSubItemsFilterScope": "טווח הסינון",
+	"avSubItemsAll": "כל הפריטים",
+	"avSubItemsRootsOnly": "פריטים ברמה העליונה בלבד",
 	"trustRemoteJSEmbeds": "אפשר שאילתות JavaScript מוטמעות",
 	"trustRemoteJSEmbedsTip": "לאחר ההפעלה תסריטי שאילתות ממסמכים מרוחקים יפעלו במכשיר זה. יש להפעיל רק אם תוכן המסמכים מהימן",
 	"remoteJSEmbedsDisabled": "החיבור המרוחק הזה אינו מאפשר שאילתות //!js מוטמעות",

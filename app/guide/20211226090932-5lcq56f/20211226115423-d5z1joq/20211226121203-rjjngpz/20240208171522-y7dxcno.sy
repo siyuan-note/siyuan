@@ -5845,7 +5845,48 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "篩選出子項時，會保留從頂層到它的路徑，其他不符合條件的同級項目會隱藏。樹形顯示時，子項跟隨頂層父項分組，自己的欄位值不變。平鋪時，每個項目按自己的欄位值分組。"
+					"Data": "預設逐條篩選。篩選出子項時，會保留從頂層到它的路徑，其他不符合條件的同級項目會隱藏。樹形顯示時，子項跟隨頂層父項分組，自己的欄位值不變。平鋪時，每個項目按自己的欄位值分組。"
+				}
+			]
+		},
+		{
+			"ID": "20261215164008-7f665m4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261215164008-7f665m4",
+				"updated": "20261215164008"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在表格或清單的樹狀顯示中，若希望篩選未完成的任務時仍能看到已完成的子任務，請選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "父子條目"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "篩選範圍"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "僅頂層條目"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。符合條件的頂層條目會保留各層子項，子項也會納入統計。頂層條目不再符合條件時，整棵樹會一起隱藏。搜尋仍會逐一比對保留的條目。"
 				}
 			]
 		},

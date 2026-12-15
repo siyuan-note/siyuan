@@ -1,4 +1,7 @@
 {
+	"avSubItemsFilterScope": "Filtre kapsamı",
+	"avSubItemsAll": "Tüm öğeler",
+	"avSubItemsRootsOnly": "Yalnızca en üst düzey öğeler",
 	"trustRemoteJSEmbeds": "Gömülü JavaScript sorgularına izin ver",
 	"trustRemoteJSEmbedsTip": "Etkinleştirildiğinde uzak belgelerdeki sorgu betikleri bu cihazda çalışır. Yalnızca belge içeriğine güveniyorsanız etkinleştirin",
 	"remoteJSEmbedsDisabled": "Bu uzak bağlantı gömülü //!js sorgularına izin vermiyor",

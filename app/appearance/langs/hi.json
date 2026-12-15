@@ -1,4 +1,7 @@
 {
+	"avSubItemsFilterScope": "फ़िल्टर का दायरा",
+	"avSubItemsAll": "सभी आइटम",
+	"avSubItemsRootsOnly": "केवल शीर्ष स्तर के आइटम",
 	"trustRemoteJSEmbeds": "एम्बेड की गई JavaScript क्वेरी की अनुमति दें",
 	"trustRemoteJSEmbedsTip": "सक्षम होने पर दूरस्थ दस्तावेज़ों की क्वेरी स्क्रिप्ट इस डिवाइस पर चलती हैं। दस्तावेज़ों की सामग्री पर भरोसा होने पर ही सक्षम करें",
 	"remoteJSEmbedsDisabled": "इस दूरस्थ कनेक्शन में एम्बेड की गई //!js क्वेरी की अनुमति नहीं है",

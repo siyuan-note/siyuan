@@ -1,4 +1,7 @@
 {
+	"avSubItemsFilterScope": "ขอบเขตการกรอง",
+	"avSubItemsAll": "ทุกรายการ",
+	"avSubItemsRootsOnly": "เฉพาะรายการระดับบนสุด",
 	"trustRemoteJSEmbeds": "อนุญาตคิวรี JavaScript แบบฝัง",
 	"trustRemoteJSEmbedsTip": "เมื่อเปิดใช้งาน สคริปต์คิวรีในเอกสารระยะไกลจะทำงานบนอุปกรณ์นี้ เปิดใช้เฉพาะเมื่อเชื่อถือเนื้อหาเอกสารเท่านั้น",
 	"remoteJSEmbedsDisabled": "การเชื่อมต่อระยะไกลนี้ไม่อนุญาตคิวรี //!js แบบฝัง",

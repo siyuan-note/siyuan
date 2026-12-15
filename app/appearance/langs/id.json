@@ -1,6 +1,6 @@
 {
 	"textDirectionFollowLang": "Ikuti bahasa antarmuka",
-	"textDirectionTip": "Arah bawaan konten dokumen. Saat mengikuti bahasa antarmuka, bahasa yang ditulis dari kanan ke kiri seperti Arab dan Ibrani ditampilkan dari kanan ke kiri",
+	"textDirectionTip": "Atur arah teks bawaan dalam dokumen. Jika mengikuti bahasa antarmuka, teks ditampilkan dari kanan ke kiri untuk bahasa seperti Arab dan Ibrani",
 	"languageOS": "Ikuti sistem",
 	"flashcardAddPoint": "Tambah poin",
 	"flashcardQASlash": "Ulas maju, terbalik, atau dua arah",

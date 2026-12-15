@@ -411,7 +411,8 @@ declare namespace Config {
          */
         lang: string;
         /**
-         * Whether the language follows the system language
+         * Whether the interface follows the system language of the kernel host.
+         * New workspaces follow the system by default. Existing workspaces keep their saved language.
          */
         langOS: boolean;
         /**
@@ -882,7 +883,8 @@ declare namespace Config {
          */
         rtl: boolean;
         /**
-         * Whether the content direction follows the interface language
+         * Whether the default content direction follows the interface language.
+         * New workspaces enable this by default. Existing workspaces keep their saved direction.
          */
         rtlFollowLang: boolean;
         /** 默认关闭；自动判定段落和标题方向，各列表项独立调整标记和缩进，手动方向优先，表格列顺序不变 */

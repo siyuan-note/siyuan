@@ -1,6 +1,6 @@
 {
 	"textDirectionFollowLang": "Follow interface language",
-	"textDirectionTip": "Default direction of document content. When following the interface language, right-to-left languages such as Arabic and Hebrew use right to left",
+	"textDirectionTip": "Set the default text direction for documents. When following the interface language, text flows from right to left for languages such as Arabic and Hebrew",
 	"languageOS": "Follow the system",
 	"flashcardAddPoint": "Add point",
 	"flashcardQASlash": "Review forward, in reverse, or both ways",

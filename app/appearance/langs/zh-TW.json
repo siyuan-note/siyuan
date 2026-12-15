@@ -1,6 +1,6 @@
 {
 	"textDirectionFollowLang": "跟隨介面語言",
-	"textDirectionTip": "文件內容的預設方向。跟隨介面語言時，阿拉伯語、希伯來語等由右至左書寫的語言使用由右至左",
+	"textDirectionTip": "設定文件的預設文字方向。選擇跟隨介面語言後，介面使用阿拉伯文、希伯來文等語言時，文字由右向左排列",
 	"languageOS": "跟隨系統",
 	"flashcardAddPoint": "新增要點",
 	"flashcardQASlash": "支援正向、反向或雙向複習",

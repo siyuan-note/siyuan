@@ -21,56 +21,61 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
+func prepareAppearanceSetting(t *testing.T) {
+	t.Helper()
+	previous, readOnly, mode, lang := model.Conf, util.ReadOnly, util.Mode, util.Lang
+	working, appearance, themes, icons := util.WorkingDir, util.AppearancePath, util.ThemesPath, util.IconsPath
+	confDir, dataDir, repoDir := util.ConfDir, util.DataDir, util.RepoDir
+	t.Cleanup(func() {
+		model.Conf, util.ReadOnly, util.Mode, util.Lang = previous, readOnly, mode, lang
+		util.WorkingDir, util.AppearancePath, util.ThemesPath, util.IconsPath = working, appearance, themes, icons
+		util.ConfDir, util.DataDir, util.RepoDir = confDir, dataDir, repoDir
+		model.ApplyConfRuntime()
+	})
+	root := t.TempDir()
+	t.Cleanup(model.CloseWatchThemes)
+	util.WorkingDir, util.ConfDir = filepath.Join(root, "working"), filepath.Join(root, "conf")
+	util.DataDir, util.RepoDir = filepath.Join(root, "data"), filepath.Join(root, "repo")
+	util.AppearancePath = filepath.Join(util.ConfDir, "appearance")
+	util.ThemesPath, util.IconsPath = filepath.Join(util.DataDir, "themes"), filepath.Join(util.DataDir, "icons")
+	if err := os.MkdirAll(util.ConfDir, 0755); err != nil {
+		t.Fatal(err)
+	}
+	util.Mode, util.ReadOnly = "prod", false
+	model.Conf = model.NewAppConf()
+	model.NormalizeAppConf(model.Conf)
+	write := func(path, content string) {
+		t.Helper()
+		if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(content), 0644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, name := range []string{"daylight", "midnight", "custom"} {
+		base := filepath.Join(util.WorkingDir, "appearance", "themes", name)
+		if name == "custom" {
+			base = filepath.Join(util.ThemesPath, name)
+		}
+		write(filepath.Join(base, "theme.json"), `{"name":"`+name+`","version":"1.0.0","modes":["light","dark"]}`)
+		write(filepath.Join(base, "theme.css"), ":root {}")
+	}
+	for _, name := range []string{"litheness", "custom"} {
+		base := filepath.Join(util.WorkingDir, "appearance", "icons", name)
+		if name == "custom" {
+			base = filepath.Join(util.IconsPath, name)
+		}
+		write(filepath.Join(base, "icon.json"), `{"name":"`+name+`","version":"1.0.0"}`)
+		write(filepath.Join(base, "icon.js"), "// icon")
+	}
+	write(filepath.Join(util.WorkingDir, "appearance", "emojis", "conf.json"), "[]")
+}
+
 func TestAPIContractAppearanceSameSelectionRefreshesPackages(t *testing.T) {
 	for _, endpoint := range []string{"setAppearance", "patch"} {
 		t.Run(endpoint, func(t *testing.T) {
-			previous, readOnly, mode, lang := model.Conf, util.ReadOnly, util.Mode, util.Lang
-			working, appearance, themes, icons := util.WorkingDir, util.AppearancePath, util.ThemesPath, util.IconsPath
-			confDir, dataDir, repoDir := util.ConfDir, util.DataDir, util.RepoDir
-			t.Cleanup(func() {
-				model.Conf, util.ReadOnly, util.Mode, util.Lang = previous, readOnly, mode, lang
-				util.WorkingDir, util.AppearancePath, util.ThemesPath, util.IconsPath = working, appearance, themes, icons
-				util.ConfDir, util.DataDir, util.RepoDir = confDir, dataDir, repoDir
-				model.ApplyConfRuntime()
-			})
-			root := t.TempDir()
-			t.Cleanup(model.CloseWatchThemes)
-			util.WorkingDir, util.ConfDir = filepath.Join(root, "working"), filepath.Join(root, "conf")
-			util.DataDir, util.RepoDir = filepath.Join(root, "data"), filepath.Join(root, "repo")
-			util.AppearancePath = filepath.Join(util.ConfDir, "appearance")
-			util.ThemesPath, util.IconsPath = filepath.Join(util.DataDir, "themes"), filepath.Join(util.DataDir, "icons")
-			if err := os.MkdirAll(util.ConfDir, 0755); err != nil {
-				t.Fatal(err)
-			}
-			util.Mode, util.ReadOnly = "prod", false
-			model.Conf = model.NewAppConf()
-			model.NormalizeAppConf(model.Conf)
-			write := func(path, content string) {
-				t.Helper()
-				if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
-					t.Fatal(err)
-				}
-				if err := os.WriteFile(path, []byte(content), 0644); err != nil {
-					t.Fatal(err)
-				}
-			}
-			for _, name := range []string{"daylight", "midnight", "custom"} {
-				base := filepath.Join(util.WorkingDir, "appearance", "themes", name)
-				if name == "custom" {
-					base = filepath.Join(util.ThemesPath, name)
-				}
-				write(filepath.Join(base, "theme.json"), `{"name":"`+name+`","version":"1.0.0","modes":["light","dark"]}`)
-				write(filepath.Join(base, "theme.css"), ":root {}")
-			}
-			for _, name := range []string{"litheness", "custom"} {
-				base := filepath.Join(util.WorkingDir, "appearance", "icons", name)
-				if name == "custom" {
-					base = filepath.Join(util.IconsPath, name)
-				}
-				write(filepath.Join(base, "icon.json"), `{"name":"`+name+`","version":"1.0.0"}`)
-				write(filepath.Join(base, "icon.js"), "// icon")
-			}
-			write(filepath.Join(util.WorkingDir, "appearance", "emojis", "conf.json"), "[]")
+			prepareAppearanceSetting(t)
 			selected := conf.NewAppearance()
 			selected.ThemeLight, selected.ThemeDark, selected.Icon = "custom", "custom", "custom"
 			selected.ModeOS, selected.HideStatusBar = false, true

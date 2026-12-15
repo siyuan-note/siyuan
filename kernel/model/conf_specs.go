@@ -151,6 +151,7 @@ func ApplyAppearanceSetting(value *conf.Appearance) ([]Issue, error) {
 }
 
 func appearanceSectionSpec(refreshResources bool) *SectionSpec[*conf.Appearance] {
+	var directionChanged bool
 	spec := newSectionSpec("appearance", &Conf.Appearance, func(value *conf.Appearance) *conf.Appearance {
 		value = conf.NormalizeAppearance(value, util.IsMobileContainer())
 		if value.LangOS {
@@ -168,14 +169,23 @@ func appearanceSectionSpec(refreshResources bool) *SectionSpec[*conf.Appearance]
 		return true
 	}, Apply: func(old, next *conf.Appearance) {
 		util.BroadcastByType("main", "setAppearance", 0, "", Conf.Appearance.Load())
+		// 内容方向在同一次提交中更新，释放配置锁后再通知按段读取的客户端。
+		if directionChanged {
+			publishConfChanged("editor")
+		}
 	}})
 	spec.Store = func(value *conf.Appearance) {
 		Conf.Appearance.Store(value)
 		Conf.Lang = util.LangToBCP47(value.Lang)
 		util.Lang = Conf.Lang
-		// 跟随界面语言的内容方向与语言在同一次提交中更新并落盘，前端重载时读取到的配置保持一致
-		if editor := cloneConfSection(Conf.Editor.Load()); ResolveEditorDirection(editor, Conf.Lang) {
-			Conf.Editor.Store(editor)
+		directionChanged = false
+		if editor := Conf.Editor.Load(); editor != nil {
+			// 只更新顶层方向字段，与旧快照共享其余不可变配置。
+			next := *editor
+			directionChanged = ResolveEditorDirection(&next, Conf.Lang)
+			if directionChanged {
+				Conf.Editor.Store(&next)
+			}
 		}
 	}
 	return spec

@@ -397,7 +397,7 @@ func InitConf() {
 
 	Conf.Langs = loadLangs()
 	if confFileExists {
-		applyConfMigrations(Conf, confData)
+		ApplySavedConfMigrations(Conf, confData)
 	} else {
 		// 新工作空间直接使用当前格式，无需迁移
 		Conf.ConfVersion = CurrentConfVersion

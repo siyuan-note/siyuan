@@ -328,7 +328,7 @@ type SettingEditor struct {
 	Justify           bool `json:"justify" api:"optional,nullable"`
 	// RTL 为编辑器内容的默认方向；RTLFollowLang 启用时由内核按界面语言解析 RTL。
 	// 请求提交 rtl 但未提交 rtlFollowLang 时视为固定方向；rtlFollowLang 为 null 时恢复为跟随界面语言。
-	// 旧配置缺失 rtlFollowLang 时，已启用 RTL 的保持固定从右到左，其余跟随界面语言。
+	// 旧配置缺失 rtlFollowLang 时保留原有固定方向，新工作空间默认跟随界面语言。
 	RTL           bool  `json:"rtl" api:"optional,nullable"`
 	RTLFollowLang *bool `json:"rtlFollowLang" api:"optional,nullable"`
 	// AutoDirection 默认关闭；段落和标题按首个强方向字符排版，列表项独立调整标记和缩进。

@@ -1,6 +1,6 @@
 {
 	"textDirectionFollowLang": "Prati jezik interfejsa",
-	"textDirectionTip": "Podrazumevani smer sadržaja dokumenta. Kada prati jezik interfejsa, jezici koji se pišu zdesna nalevo, kao što su arapski i hebrejski, prikazuju se zdesna nalevo",
+	"textDirectionTip": "Podesite podrazumevani smer teksta u dokumentima. Ako smer prati jezik interfejsa, tekst se za jezike poput arapskog i hebrejskog prikazuje zdesna nalevo",
 	"languageOS": "Prati sistem",
 	"flashcardAddPoint": "Додај ставку",
 	"flashcardQASlash": "Понављање напред, обрнуто или у оба смера",

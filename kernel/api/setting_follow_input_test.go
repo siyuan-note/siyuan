@@ -8,8 +8,8 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/model"
+	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
 func TestFollowSettingInputKeepsLegacyClientsAndRestoresDefault(t *testing.T) {
@@ -47,38 +47,97 @@ func TestFollowSettingInputKeepsLegacyClientsAndRestoresDefault(t *testing.T) {
 	}
 }
 
-func TestEditorDirectionInputThroughMerge(t *testing.T) {
-	previousConf := model.Conf
-	t.Cleanup(func() { model.Conf = previousConf })
-	model.Conf = model.NewAppConf()
-	model.Conf.Lang = "en"
-	editor := conf.NewEditor()
-	editor.RTL = true
-	editor.RTLFollowLang = new(false)
-	model.Conf.Editor.Store(editor)
-
-	decode := func(patch string) *conf.Editor {
-		t.Helper()
-		merged, err := mergeSettingPatch("editor", []byte(patch))
-		if err != nil {
-			t.Fatal(err)
-		}
-		next := conf.NewEditor()
-		if err = json.Unmarshal(merged, next); err != nil {
-			t.Fatal(err)
-		}
-		return conf.NormalizeEditor(next)
+func TestAPIContractFollowEditorDirection(t *testing.T) {
+	for _, endpoint := range []string{"setEditor", "patch"} {
+		t.Run(endpoint, func(t *testing.T) {
+			importedPreferencesFixture(t)
+			util.ReadOnly = true
+			model.Conf.Lang = "en"
+			for _, tc := range []struct {
+				body        string
+				rtl, follow bool
+			}{
+				{`{"RTL":true}`, true, false},
+				{`{"RTLFollowLang":null}`, false, true},
+				{`{"rtl":true}`, true, false},
+				{`{"rtl":true,"RTLFollowLang":true}`, false, true},
+				{`{"RTL":true,"rtl":false}`, false, false},
+				{`{"rtlFollowLang":null}`, false, true},
+			} {
+				body, handler := tc.body, setEditor
+				if endpoint == "patch" {
+					body, handler = `{"editor":`+body+`}`, patchSetting
+				}
+				code, msg, _ := settingContractRequest(t, endpoint, handler, body)
+				editor := model.Conf.Editor.Load()
+				if code != 0 || editor.RTL != tc.rtl || editor.RTLFollowLang == nil || *editor.RTLFollowLang != tc.follow {
+					t.Fatalf("%s: code=%d msg=%s rtl=%t follow=%v", body, code, msg, editor.RTL, editor.RTLFollowLang)
+				}
+			}
+		})
 	}
+}
 
-	// null 还原为跟随界面语言，不能被规范化当作旧配置迁移为固定 RTL
-	if next := decode(`{"rtlFollowLang":null}`); nil == next.RTLFollowLang || !*next.RTLFollowLang {
-		t.Fatalf("null rtlFollowLang merged to %v", next.RTLFollowLang)
+func TestAPIContractFollowLanguageRevisions(t *testing.T) {
+	for _, endpoint := range []string{"setAppearance", "patch"} {
+		t.Run(endpoint, func(t *testing.T) {
+			prepareAppearanceSetting(t)
+			systemLang := model.ResolveSystemLang()
+			model.Conf.Lang, util.Lang = "en", "en"
+			readEditor := func() (bool, uint64) {
+				data := requestSettingSection(t, model.RoleAdministrator, `{"namespace":"editor"}`)
+				return data.Conf.Editor.RTL, data.Revision
+			}
+			for _, tc := range []struct {
+				body, lang  string
+				rtl, follow bool
+			}{
+				{`{"Lang":"ar"}`, "ar", true, false},
+				{`{"lang":"he"}`, "he", true, false},
+				{`{"lang":"fr"}`, "fr", false, false},
+				{`{"lang":"ar","LangOS":true}`, systemLang, util.IsRTLLang(systemLang), true},
+				{`{"lang":"ar","langOS":false}`, "ar", true, false},
+				{`{"LangOS":null}`, systemLang, util.IsRTLLang(systemLang), true},
+			} {
+				body, handler := tc.body, setAppearance
+				if endpoint == "patch" {
+					body, handler = `{"appearance":`+body+`}`, patchSetting
+				}
+				before, revision := readEditor()
+				code, msg, _ := settingContractRequest(t, endpoint, handler, body)
+				model.CloseWatchThemes()
+				appearance := model.Conf.Appearance.Load()
+				if code != 0 || appearance.Lang != tc.lang || appearance.LangOS != tc.follow || util.Lang != tc.lang {
+					t.Fatalf("%s: code=%d msg=%s lang=%s follow=%t", body, code, msg, appearance.Lang, appearance.LangOS)
+				}
+				after, nextRevision := readEditor()
+				if after != tc.rtl || (before != after) != (nextRevision > revision) {
+					t.Fatalf("%s: rtl %t -> %t, revision %d -> %d", body, before, after, revision, nextRevision)
+				}
+			}
+		})
 	}
+}
 
-	// 跟随界面语言时，旧客户端只提交 rtl 也应生效
-	model.Conf.Editor.Load().RTL = false
-	model.Conf.Editor.Load().RTLFollowLang = new(true)
-	if next := decode(`{"rtl":true}`); !next.RTL || nil == next.RTLFollowLang || *next.RTLFollowLang {
-		t.Fatalf("legacy rtl patch merged to rtl [%t] rtlFollowLang [%v]", next.RTL, next.RTLFollowLang)
+func TestAPIContractImportLanguageAndDirection(t *testing.T) {
+	importedPreferencesFixture(t)
+	util.Lang = "en"
+	systemLang := model.ResolveSystemLang()
+	for _, tc := range []struct {
+		raw, lang string
+		rtl       bool
+	}{
+		{`{"appearance":{"lang":"ar"},"editor":{"rtl":false}}`, "ar", false},
+		{`{"appearance":{"lang":"en"},"editor":{"rtl":true}}`, "en", true},
+		{`{"appearance":{"lang":"he"},"editor":{"rtlFollowLang":true}}`, "he", true},
+		{`{"appearance":{"langOS":true},"editor":{"rtlFollowLang":true}}`, systemLang, util.IsRTLLang(systemLang)},
+	} {
+		if code := importPreferencesRequest(t, "language.json", []byte(tc.raw)); code != 0 {
+			t.Fatalf("import failed: %d", code)
+		}
+		if util.Lang != tc.lang || model.Conf.Lang != tc.lang || model.Conf.Appearance.Load().Lang != tc.lang ||
+			model.Conf.Editor.Load().RTL != tc.rtl {
+			t.Fatalf("import %s: runtime=%s config=%s rtl=%t", tc.raw, util.Lang, model.Conf.Lang, model.Conf.Editor.Load().RTL)
+		}
 	}
 }

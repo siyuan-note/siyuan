@@ -1,6 +1,6 @@
 {
 	"textDirectionFollowLang": "Der Oberflächensprache folgen",
-	"textDirectionTip": "Standardrichtung des Dokumentinhalts. Beim Folgen der Oberflächensprache werden rechtsläufige Sprachen wie Arabisch und Hebräisch von rechts nach links dargestellt",
+	"textDirectionTip": "Legt die Standardtextrichtung in Dokumenten fest. Wenn sie der Sprache der Benutzeroberfläche folgt, wird Text etwa bei Arabisch oder Hebräisch von rechts nach links angezeigt",
 	"languageOS": "Dem System folgen",
 	"flashcardAddPoint": "Kernpunkt hinzufügen",
 	"flashcardQASlash": "Vorwärts, rückwärts oder beidseitig lernen",

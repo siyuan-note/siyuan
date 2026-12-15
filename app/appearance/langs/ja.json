@@ -1,6 +1,6 @@
 {
 	"textDirectionFollowLang": "インターフェース言語に従う",
-	"textDirectionTip": "ドキュメント内容の既定の方向。インターフェース言語に従う場合、アラビア語やヘブライ語など右から左に書く言語では右から左になります",
+	"textDirectionTip": "文書の既定の文字方向を設定します。インターフェース言語に従う場合、アラビア語やヘブライ語などでは文字が右から左に並びます",
 	"languageOS": "システムに従う",
 	"flashcardAddPoint": "要点を追加",
 	"flashcardQASlash": "正方向、逆方向、双方向で復習",

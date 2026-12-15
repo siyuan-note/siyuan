@@ -1,6 +1,6 @@
 {
 	"textDirectionFollowLang": "Arayüz dilini takip et",
-	"textDirectionTip": "Belge içeriğinin varsayılan yönü. Arayüz dili takip edildiğinde Arapça ve İbranice gibi sağdan sola yazılan diller sağdan sola gösterilir",
+	"textDirectionTip": "Belgelerde varsayılan metin yönünü ayarlayın. Yön arayüz diline göre belirlendiğinde Arapça ve İbranice gibi dillerde metin sağdan sola gösterilir",
 	"languageOS": "Sistemi takip et",
 	"flashcardAddPoint": "Nokta ekle",
 	"flashcardQASlash": "İleri, ters veya çift yönlü tekrar",

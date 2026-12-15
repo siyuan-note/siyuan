@@ -1,6 +1,6 @@
 {
 	"textDirectionFollowLang": "Interfacetaal volgen",
-	"textDirectionTip": "Standaardrichting van documentinhoud. Bij het volgen van de interfacetaal worden talen die van rechts naar links worden geschreven, zoals Arabisch en Hebreeuws, van rechts naar links weergegeven",
+	"textDirectionTip": "Stel de standaardtekstrichting voor documenten in. Als de richting de interfacetaal volgt, loopt de tekst bij talen zoals Arabisch en Hebreeuws van rechts naar links",
 	"languageOS": "Systeem volgen",
 	"flashcardAddPoint": "Kernpunt toevoegen",
 	"flashcardQASlash": "Voorwaarts, omgekeerd of in beide richtingen oefenen",

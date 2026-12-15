@@ -1,6 +1,6 @@
 {
 	"textDirectionFollowLang": "Suivre la langue de l'interface",
-	"textDirectionTip": "Sens par défaut du contenu des documents. En suivant la langue de l'interface, les langues écrites de droite à gauche comme l'arabe et l'hébreu s'affichent de droite à gauche",
+	"textDirectionTip": "Définit le sens du texte par défaut dans les documents. Si le sens suit la langue de l’interface, le texte s’affiche de droite à gauche pour des langues comme l’arabe et l’hébreu",
 	"languageOS": "Suivre le système",
 	"flashcardAddPoint": "Ajouter un point",
 	"flashcardQASlash": "Réviser dans un sens, dans l’autre ou dans les deux",

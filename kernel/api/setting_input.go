@@ -117,18 +117,29 @@ func migrateDecisionSettingPatch(patch []byte) ([]byte, error) {
 
 // migrateFollowSettingPatch 处理“跟随”开关与其解析值的输入：
 // 旧客户端只提交解析值（如 lang、rtl）时视为固定选择并关闭跟随，避免提交被跟随解析覆盖；
-// 跟随开关为 null 时还原为默认的跟随，避免规范化把缺失值当作旧配置迁移。
+// 跟随开关为 null 时还原为默认的跟随。
 func migrateFollowSettingPatch(patch []byte, valueKey, followKey string) ([]byte, error) {
 	var fields map[string]json.RawMessage
 	if err := json.Unmarshal(patch, &fields); err != nil {
 		return nil, err
 	}
+	// 与配置段合并一致，忽略大小写，同一字段有多种写法时按键名排序取最后一个。
+	findKey := func(name string) string {
+		var matched string
+		for key := range fields {
+			if key > matched && strings.EqualFold(key, name) {
+				matched = key
+			}
+		}
+		return matched
+	}
 	isNull := func(value json.RawMessage) bool { return bytes.Equal(bytes.TrimSpace(value), []byte("null")) }
-	follow, hasFollow := fields[followKey]
+	value := fields[findKey(valueKey)]
+	followName := findKey(followKey)
 	switch {
-	case hasFollow && isNull(follow):
-		fields[followKey] = json.RawMessage(`true`)
-	case !hasFollow && len(fields[valueKey]) > 0 && !isNull(fields[valueKey]):
+	case followName != "" && isNull(fields[followName]):
+		fields[followName] = json.RawMessage(`true`)
+	case followName == "" && len(value) > 0 && !isNull(value):
 		fields[followKey] = json.RawMessage(`false`)
 	default:
 		return patch, nil

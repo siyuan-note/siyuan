@@ -638,7 +638,7 @@ var importConf = contractHandler(apicontract.SystemImportConf, func(c *gin.Conte
 	importSnippet := importedConf.Snippet.Load() != nil
 	importVariables := importedConf.Variables.Load() != nil
 	// 导入的旧版配置与启动加载执行相同的格式迁移。
-	model.ApplyImportedConfMigrations(importedConf, data)
+	model.ApplySavedConfMigrations(importedConf, data)
 	preserveImportedAISecrets(importedConf.AI.Load(), model.Conf.AI.Load())
 	if err = validateAIProviderHeaders(importedConf.AI.Load()); err != nil {
 		ret = apicontract.Failure[apicontract.Null](-1, err.Error())
@@ -676,6 +676,7 @@ var importConf = contractHandler(apicontract.SystemImportConf, func(c *gin.Conte
 			appearance.Lang = model.ResolveSystemLang()
 		}
 		model.Conf.Lang = appearance.Lang
+		util.Lang = appearance.Lang
 		model.Conf.Appearance.Store(appearance)
 	}
 	if importOCR {

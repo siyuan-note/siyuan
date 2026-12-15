@@ -1,6 +1,6 @@
 {
 	"textDirectionFollowLang": "Seguir el idioma de la interfaz",
-	"textDirectionTip": "Dirección predeterminada del contenido de los documentos. Al seguir el idioma de la interfaz, los idiomas que se escriben de derecha a izquierda, como el árabe y el hebreo, usan de derecha a izquierda",
+	"textDirectionTip": "Define la dirección predeterminada del texto en los documentos. Si se sigue el idioma de la interfaz, el texto se muestra de derecha a izquierda en idiomas como el árabe y el hebreo",
 	"languageOS": "Sigue el sistema",
 	"flashcardAddPoint": "Añadir punto",
 	"flashcardQASlash": "Repaso directo, inverso o bidireccional",

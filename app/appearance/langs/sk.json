@@ -1,6 +1,6 @@
 {
 	"textDirectionFollowLang": "Podľa jazyka rozhrania",
-	"textDirectionTip": "Predvolený smer obsahu dokumentov. Pri nasledovaní jazyka rozhrania sa jazyky písané sprava doľava, napríklad arabčina a hebrejčina, zobrazujú sprava doľava",
+	"textDirectionTip": "Nastavte predvolený smer textu v dokumentoch. Ak sa smer riadi jazykom rozhrania, pri jazykoch ako arabčina a hebrejčina sa text zobrazuje sprava doľava",
 	"languageOS": "Podľa systému",
 	"flashcardAddPoint": "Pridať bod",
 	"flashcardQASlash": "Opakovanie vpred, opačne alebo oboma smermi",

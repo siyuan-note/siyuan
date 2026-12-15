@@ -1,6 +1,6 @@
 {
 	"textDirectionFollowLang": "인터페이스 언어 따르기",
-	"textDirectionTip": "문서 내용의 기본 방향입니다. 인터페이스 언어를 따르면 아랍어, 히브리어 등 오른쪽에서 왼쪽으로 쓰는 언어는 오른쪽에서 왼쪽으로 표시됩니다",
+	"textDirectionTip": "문서의 기본 텍스트 방향을 설정합니다. 인터페이스 언어를 따를 때 아랍어나 히브리어 등에서는 텍스트가 오른쪽에서 왼쪽으로 표시됩니다",
 	"languageOS": "시스템 따르기",
 	"flashcardAddPoint": "핵심 내용 추가",
 	"flashcardQASlash": "정방향, 역방향 또는 양방향으로 복습",

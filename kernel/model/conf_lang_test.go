@@ -5,6 +5,7 @@
 package model
 
 import (
+	"encoding/json"
 	"testing"
 
 	"github.com/siyuan-note/siyuan/kernel/conf"
@@ -76,14 +77,28 @@ func TestSettingsResetPreservesLanguageSelection(t *testing.T) {
 }
 
 func TestEditorDirectionMigratesLegacyRTLSwitch(t *testing.T) {
-	for _, rtl := range []bool{true, false} {
-		editor := conf.NewEditor()
-		editor.RTL = rtl
-		editor.RTLFollowLang = nil
-		normalized := conf.NormalizeEditor(editor)
-		// 旧配置已启用 RTL 时保持固定方向，未启用时改为跟随界面语言
-		if normalized.RTLFollowLang == nil || *normalized.RTLFollowLang == rtl || normalized.RTL != rtl {
-			t.Fatalf("legacy rtl [%t] normalized to rtl [%t] rtlFollowLang [%v]", rtl, normalized.RTL, normalized.RTLFollowLang)
+	for _, tc := range []struct {
+		raw         string
+		rtl, follow bool
+	}{
+		{`{}`, false, false},
+		{`{"confVersion":8}`, false, false},
+		{`{"editor":{}}`, false, false},
+		{`{"editor":{"rtl":false}}`, false, false},
+		{`{"editor":{"rtl":true}}`, true, false},
+		{`{"editor":{"rtl":false,"rtlFollowLang":true}}`, true, true},
+		{`{"editor":{"rtl":false,"rtlFollowLang":false}}`, false, false},
+	} {
+		saved := NewAppConf()
+		raw := []byte(tc.raw)
+		if err := json.Unmarshal(raw, saved); err != nil {
+			t.Fatal(err)
+		}
+		ApplySavedConfMigrations(saved, raw)
+		editor := conf.NormalizeEditor(saved.Editor.Load())
+		ResolveEditorDirection(editor, "ar")
+		if editor.RTLFollowLang == nil || *editor.RTLFollowLang != tc.follow || editor.RTL != tc.rtl {
+			t.Fatalf("loaded %s with rtl [%t] rtlFollowLang [%v]", tc.raw, editor.RTL, editor.RTLFollowLang)
 		}
 	}
 }

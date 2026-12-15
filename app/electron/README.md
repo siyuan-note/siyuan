@@ -82,6 +82,7 @@
 | `first-open` | 无工作空间记录 | `init.html` 供选择语言与工作空间目录 |
 | `crash-recovery` | 存在上次崩溃记录 | `workspace.html`，携带安全模式选项与崩溃信息；内核启动成功后才清除崩溃记录 |
 | `workspace-missing` | 上次的工作空间已不存在 | `workspace.html`，列出可用工作空间 |
+| `workspace-choice` | 已启用「启动时选择工作空间」，未通过命令行或环境变量指定工作空间且非隐藏启动 | `workspace.html`，按最近使用顺序列出可用工作空间，选择后才启动内核 |
 | `local-kernel` | 其余情形 | 以命令行的工作空间、端口、语言与安全模式启动本机内核 |
 
 ### 内核启动与主窗口启动

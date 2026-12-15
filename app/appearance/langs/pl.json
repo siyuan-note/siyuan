@@ -1,4 +1,7 @@
 {
+	"workspaceSelection": "Wybierz obszar roboczy przy uruchamianiu",
+	"workspaceSelectionTip": "Po włączeniu aplikacja komputerowa przy każdym uruchomieniu prosi o wybór obszaru roboczego. Po wyłączeniu automatycznie otwiera ostatnio używany obszar roboczy. To ustawienie dotyczy wszystkich obszarów roboczych na tym urządzeniu",
+	"workspaceSelectionError": "Nie można odczytać ani zapisać ustawienia wyboru obszaru roboczego przy uruchamianiu",
 	"avSubItemsFilterScope": "Zakres filtrowania",
 	"avSubItemsAll": "Wszystkie elementy",
 	"avSubItemsRootsOnly": "Tylko elementy najwyższego poziomu",

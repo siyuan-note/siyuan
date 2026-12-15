@@ -1,4 +1,7 @@
 {
+	"workspaceSelection": "Arbeitsbereich beim Start auswählen",
+	"workspaceSelectionTip": "Nach der Aktivierung fragt die Desktop-App bei jedem Start nach dem Arbeitsbereich. Andernfalls öffnet sie den zuletzt verwendeten Arbeitsbereich. Diese Einstellung gilt für alle Arbeitsbereiche auf diesem Gerät",
+	"workspaceSelectionError": "Die Einstellung zur Auswahl des Arbeitsbereichs beim Start konnte nicht gelesen oder gespeichert werden",
 	"avSubItemsFilterScope": "Filterbereich",
 	"avSubItemsAll": "Alle Einträge",
 	"avSubItemsRootsOnly": "Nur Einträge der obersten Ebene",

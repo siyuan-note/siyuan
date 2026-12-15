@@ -1,4 +1,7 @@
 {
+	"workspaceSelection": "启动时选择工作空间",
+	"workspaceSelectionTip": "启用后每次启动桌面端时先选择工作空间。关闭时自动打开上次使用的工作空间。此设置适用于本机所有工作空间",
+	"workspaceSelectionError": "无法读取或保存启动时选择工作空间的设置",
 	"avSubItemsFilterScope": "筛选范围",
 	"avSubItemsAll": "所有条目",
 	"avSubItemsRootsOnly": "仅顶层条目",

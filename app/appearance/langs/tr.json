@@ -1,4 +1,7 @@
 {
+	"workspaceSelection": "Başlangıçta çalışma alanı seç",
+	"workspaceSelectionTip": "Etkinleştirildiğinde masaüstü uygulaması her açılışta bir çalışma alanı seçmenizi ister. Devre dışı bırakıldığında son kullandığınız çalışma alanı otomatik olarak açılır. Bu ayar bu cihazdaki tüm çalışma alanları için geçerlidir",
+	"workspaceSelectionError": "Başlangıçta çalışma alanı seçme ayarı okunamadı veya kaydedilemedi",
 	"avSubItemsFilterScope": "Filtre kapsamı",
 	"avSubItemsAll": "Tüm öğeler",
 	"avSubItemsRootsOnly": "Yalnızca en üst düzey öğeler",

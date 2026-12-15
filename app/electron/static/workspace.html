@@ -286,7 +286,7 @@
         <h2 data-i18n="title"></h2>
         <div class="slogan" data-i18n="slogan"></div>
         <div class="fn__flex-1"></div>
-        <div class="missing-tip">
+        <div class="missing-tip fn__none">
             <div data-i18n="missingTip"></div>
             <div class="missing-path"><code class="missing"></code></div>
         </div>
@@ -371,8 +371,10 @@
     const {ipcRenderer} = require("electron")
 
     // 渲染可用工作空间列表
-    const wsRaw = decodeURIComponent(getSearch("workspaces"))
-    const wsList = wsRaw.split("\n").filter(item => "" !== item.trim())
+    const wsList = JSON.parse(decodeURIComponent(getSearch("workspaces")) || "[]");
+    const missing = decodeURIComponent(getSearch("missing"));
+    // 正常启动沿用所选工作空间的界面语言，仅在用户主动切换语言时覆盖。
+    let workspaceLang = missing ? currentLang : "";
     let langData = applyLang(currentLang)
     const renderWsList = () => {
         const root = document.querySelector(".wsList")
@@ -397,7 +399,7 @@
             btn.addEventListener("click", () => {
                 ipcRenderer.send("siyuan-select-workspace", {
                     workspace: p,
-                    lang: currentLang,
+                    lang: workspaceLang,
                 })
             })
             div.appendChild(text)
@@ -410,10 +412,12 @@
     langSelect.value = currentLang
     document.querySelector(".version").textContent = `v${getSearch("v")}`
     document.querySelector(".icon").src = decodeURIComponent(`${getSearch("icon")}`)
-    document.querySelector(".missing").textContent = decodeURIComponent(getSearch("missing"))
+    document.querySelector(".missing").textContent = missing;
+    document.querySelector(".missing-tip").classList.toggle("fn__none", !missing);
 
     langSelect.addEventListener("change", (event) => {
-        langData = applyLang(event.target.value)
+        langData = applyLang(event.target.value);
+        workspaceLang = currentLang;
         // 重新渲染列表项按钮文案
         renderWsList()
     })
@@ -481,7 +485,7 @@
         }
         ipcRenderer.send("siyuan-select-workspace", {
             workspace: initPath,
-            lang: currentLang,
+            lang: workspaceLang,
         });
     });
 </script>

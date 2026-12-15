@@ -111,7 +111,7 @@ const bootstrap = (): void => {
     // 独立 Markdown 入口与工作空间无关，同样不读取这份记录。
     const lastWorkspace = !remoteMode && !isMarkdownStartup() && !firstOpen &&
         !getArgFrom(launchArguments, "--workspace") ?
-        readLastWorkspace(paths.confDir, writeLog) : emptyLastWorkspaceProbe();
+        readLastWorkspace(paths.confDir, writeLog, openAsHidden) : emptyLastWorkspaceProbe();
     setStartupSnapshot({
         remoteKernelTarget: remoteKernel.target, remoteKernelArgError: remoteKernel.error,
         openAsHidden, firstOpen, initialDeepLink, ...lastWorkspace,

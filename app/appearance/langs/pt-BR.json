@@ -1,4 +1,7 @@
 {
+	"workspaceSelection": "Escolher um espaço de trabalho ao iniciar",
+	"workspaceSelectionTip": "Ao ativar esta opção o aplicativo para desktop solicita que você escolha um espaço de trabalho a cada inicialização. Se estiver desativada, o último espaço de trabalho usado será aberto automaticamente. Esta configuração se aplica a todos os espaços de trabalho deste dispositivo",
+	"workspaceSelectionError": "Não foi possível ler ou salvar a configuração de escolha do espaço de trabalho ao iniciar",
 	"avSubItemsFilterScope": "Escopo do filtro",
 	"avSubItemsAll": "Todos os itens",
 	"avSubItemsRootsOnly": "Apenas itens de nível superior",

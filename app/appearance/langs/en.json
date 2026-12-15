@@ -1,4 +1,7 @@
 {
+	"workspaceSelection": "Choose a workspace at startup",
+	"workspaceSelectionTip": "When enabled the desktop app asks you to choose a workspace at startup. When disabled it opens the last workspace you used. This setting applies to all workspaces on this device",
+	"workspaceSelectionError": "Unable to read or save the workspace startup setting",
 	"avSubItemsFilterScope": "Filter scope",
 	"avSubItemsAll": "All items",
 	"avSubItemsRootsOnly": "Top-level items only",

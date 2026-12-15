@@ -1,10 +1,26 @@
-// `siyuan-get` 的系统与界面设置命令：Linux 输入法兼容、辅助功能、代理、麦克风与拼写检查语言。
+// `siyuan-get` 的系统与界面设置命令：启动时选择工作空间、Linux 输入法兼容、辅助功能、代理、麦克风与拼写检查语言。
 import * as electron from "electron";
 import {paths} from "../shared/runtime";
+import {readEnabledSetting, writeEnabledSetting} from "../startup/enabledSettingFile";
+import {workspaceSelectionFile} from "../startup/lastWorkspace";
 import {getAccessibilityState, setAccessibilityEnabled} from "../startup/accessibility";
 import {getLinuxInputMethodState, setLinuxInputMethodEnabled} from "../startup/linuxInputMethod";
 import {setProxy} from "../window/windowNavigation";
 import type {GetHandler} from "./getContract";
+
+const workspaceSelectionSetting: GetHandler = ({data, kernelTarget, isMainFrame, initialized}) => {
+    if (!initialized || kernelTarget?.mode !== "local" || !isMainFrame) {
+        throw new Error("Workspace selection setting is unavailable");
+    }
+    if (data.cmd === "setWorkspaceSelection") {
+        if (typeof data.enabled !== "boolean") {
+            throw new TypeError("Invalid workspace selection setting");
+        }
+        writeEnabledSetting(workspaceSelectionFile(paths.confDir), data.enabled);
+        return {enabled: data.enabled};
+    }
+    return {enabled: readEnabledSetting(workspaceSelectionFile(paths.confDir))};
+};
 
 const getLinuxInputMethodSetting: GetHandler = ({data, kernelTarget, isMainFrame, initialized}) => {
     if (process.platform !== "linux" || !initialized || !kernelTarget || !isMainFrame) {
@@ -38,6 +54,8 @@ const getMicrophone: GetHandler = () => electron.systemPreferences.getMediaAcces
 const askMicrophone: GetHandler = () => electron.systemPreferences.askForMediaAccess("microphone");
 
 const systemSettingHandlers: Record<string, GetHandler> = {
+    "getWorkspaceSelection": workspaceSelectionSetting,
+    "setWorkspaceSelection": workspaceSelectionSetting,
     "getLinuxInputMethodSetting": getLinuxInputMethodSetting,
     "setLinuxInputMethodSetting": getLinuxInputMethodSetting,
     "getAccessibilitySetting": getAccessibilitySetting,

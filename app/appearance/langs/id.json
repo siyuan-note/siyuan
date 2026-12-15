@@ -1,4 +1,7 @@
 {
+	"workspaceSelection": "Pilih ruang kerja saat memulai",
+	"workspaceSelectionTip": "Saat diaktifkan aplikasi desktop meminta Anda memilih ruang kerja setiap kali dibuka. Jika dinonaktifkan, ruang kerja terakhir yang Anda gunakan akan terbuka secara otomatis. Pengaturan ini berlaku untuk semua ruang kerja di perangkat ini",
+	"workspaceSelectionError": "Tidak dapat membaca atau menyimpan pengaturan pemilihan ruang kerja saat memulai",
 	"avSubItemsFilterScope": "Cakupan filter",
 	"avSubItemsAll": "Semua item",
 	"avSubItemsRootsOnly": "Hanya item tingkat teratas",

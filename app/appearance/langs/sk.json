@@ -1,4 +1,7 @@
 {
+	"workspaceSelection": "Vybrať pracovný priestor pri spustení",
+	"workspaceSelectionTip": "Po zapnutí vás počítačová aplikácia pri každom spustení vyzve na výber pracovného priestoru. Po vypnutí sa automaticky otvorí naposledy použitý pracovný priestor. Toto nastavenie platí pre všetky pracovné priestory v tomto zariadení",
+	"workspaceSelectionError": "Nastavenie výberu pracovného priestoru pri spustení sa nepodarilo načítať alebo uložiť",
 	"avSubItemsFilterScope": "Rozsah filtrovania",
 	"avSubItemsAll": "Všetky položky",
 	"avSubItemsRootsOnly": "Len položky najvyššej úrovne",

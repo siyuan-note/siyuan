@@ -1,4 +1,7 @@
 {
+	"workspaceSelection": "Scegli un’area di lavoro all’avvio",
+	"workspaceSelectionTip": "Dopo l’attivazione l’app desktop chiede di scegliere un’area di lavoro a ogni avvio. Se l’opzione è disattivata, si apre l’ultima area di lavoro utilizzata. Questa impostazione si applica a tutte le aree di lavoro del dispositivo",
+	"workspaceSelectionError": "Impossibile leggere o salvare l’impostazione per la scelta dell’area di lavoro all’avvio",
 	"avSubItemsFilterScope": "Ambito del filtro",
 	"avSubItemsAll": "Tutti gli elementi",
 	"avSubItemsRootsOnly": "Solo elementi di primo livello",

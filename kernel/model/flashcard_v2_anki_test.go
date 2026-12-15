@@ -96,3 +96,21 @@ func TestAnkiDescendantRejectsSiblingContainer(t *testing.T) {
 		t.Fatal("Anki field must not be recovered from a sibling container")
 	}
 }
+
+func TestAnkiPackageDocumentLocation(t *testing.T) {
+	rootID := ast.NewNodeID()
+	writer := &flashcardV2AnkiContentWriter{packageTitle: ankiPackageTitle(filepath.Join("upload", "词汇.A1.apkg"))}
+	if p, title := writer.documentLocation(rootID, 1); p != "/"+rootID+".sy" || title != "词汇.A1" {
+		t.Fatalf("first document: %q %q", p, title)
+	}
+	if p, title := writer.documentLocation(rootID, 2); !strings.HasPrefix(p, "/"+rootID+"/") || title != "词汇.A1 2" {
+		t.Fatalf("child document: %q %q", p, title)
+	}
+	if title := ankiPackageTitle(".apkg"); title != "Anki" {
+		t.Fatalf("empty package title: %q", title)
+	}
+	writer.packageTitle = ""
+	if p, title := writer.documentLocation(rootID, 2); strings.Count(p, "/") != 1 || !strings.HasPrefix(title, "Anki ") {
+		t.Fatalf("AnkiConnect document: %q %q", p, title)
+	}
+}

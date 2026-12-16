@@ -167,10 +167,16 @@ func (writer *flashcardV2AnkiContentWriter) WriteNotes(ctx context.Context,
 		}
 		ret[current.note.SourceID] = written
 	}
-	rootID := ast.NewNodeID()
+	var rootID string
 	for offset := 0; offset < len(pending); offset += ankiImportNotesPerDocument {
 		if err := ctx.Err(); err != nil {
 			return nil, err
+		}
+		if offset == 0 && writer.packageTitle != "" {
+			rootID = ast.NewNodeID()
+			if _, err := createFlashcardV2AnkiDocument(writer.notebookID, "/"+rootID+".sy", writer.packageTitle, ""); err != nil {
+				return nil, err
+			}
 		}
 		end := min(offset+ankiImportNotesPerDocument, len(pending))
 		written, err := writer.createAnkiDocument(pending[offset:end], rootID, offset/ankiImportNotesPerDocument+1)
@@ -334,9 +340,6 @@ func (writer *flashcardV2AnkiContentWriter) documentLocation(rootID string, part
 	if writer.packageTitle == "" {
 		// AnkiConnect 没有卡包文件，沿用按时间命名的独立文档。
 		return "/" + ast.NewNodeID() + ".sy", "Anki " + time.UnixMilli(writer.importedAt).Format("2006-01-02 15-04") + " " + strconv.Itoa(part)
-	}
-	if part == 1 {
-		return "/" + rootID + ".sy", writer.packageTitle
 	}
 	return "/" + rootID + "/" + ast.NewNodeID() + ".sy", writer.packageTitle + " " + strconv.Itoa(part)
 }

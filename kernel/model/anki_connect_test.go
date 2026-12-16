@@ -60,17 +60,18 @@ func TestAnkiConnectQueries(t *testing.T) {
 	}
 }
 
-func TestAnkiConnectWorkspaceIntegration(t *testing.T) {
+func setupAnkiWorkspaceTest(t *testing.T) (*Box, *conf.BoxConf) {
+	t.Helper()
 	if os.Getenv("SIYUAN_TEST_ANKI_CONNECT") != "1" {
 		// 正文缓存与闪卡数据库具有进程级状态，使用独立测试进程隔离工作区。
 		ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 		defer cancel()
-		command := exec.CommandContext(ctx, os.Args[0], "-test.run=^TestAnkiConnectWorkspaceIntegration$", "-test.v")
+		command := exec.CommandContext(ctx, os.Args[0], "-test.run=^"+t.Name()+"$", "-test.v")
 		command.Env = append(os.Environ(), "SIYUAN_TEST_ANKI_CONNECT=1")
 		if output, err := command.CombinedOutput(); err != nil {
-			t.Fatalf("AnkiConnect subprocess: %v\n%s", err, output)
+			t.Fatalf("Anki workspace subprocess: %v\n%s", err, output)
 		}
-		return
+		return nil, nil
 	}
 	root := t.TempDir()
 	util.DataDir, util.TempDir, util.ConfDir, util.QueueDir = filepath.Join(root, "data"), root, root, filepath.Join(root, "queue")
@@ -102,8 +103,16 @@ func TestAnkiConnectWorkspaceIntegration(t *testing.T) {
 	sql.InitDatabase(true)
 	sql.InitHistoryDatabase(true)
 	sql.InitAssetContentDatabase(true)
-	defer sql.CloseDatabase()
-	defer closeFlashcardV2Store()
+	t.Cleanup(sql.CloseDatabase)
+	t.Cleanup(closeFlashcardV2Store)
+	return box, boxConf
+}
+
+func TestAnkiConnectWorkspaceIntegration(t *testing.T) {
+	box, boxConf := setupAnkiWorkspaceTest(t)
+	if box == nil {
+		return
+	}
 	ctx := context.Background()
 	preview, err := PreviewLegacyFlashcardMigration(ctx)
 	if err != nil {
@@ -171,7 +180,7 @@ func TestAnkiConnectWorkspaceIntegration(t *testing.T) {
 		t.Fatalf("expected one stored Anki note, got %d (err=%v)", len(notes), err)
 	}
 	content := notes[0].Content
-	tree, err := LoadTreeByBlockIDInExactBox(content.ExistingContainerID, boxID)
+	tree, err := LoadTreeByBlockIDInExactBox(content.ExistingContainerID, box.ID)
 	if err != nil {
 		t.Fatal(err)
 	}

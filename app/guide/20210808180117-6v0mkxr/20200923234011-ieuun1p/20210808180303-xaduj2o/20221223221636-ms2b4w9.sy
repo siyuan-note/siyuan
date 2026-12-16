@@ -2563,7 +2563,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The main menu also offers decks, scheduling presets, statistics, and Anki import. SiYuan imports .apkg decks and their media from current and legacy Anki formats. Select one or more files, or choose a folder if your device supports it. Folder imports include .apkg files in subfolders. Check the previews and choose an open, unencrypted notebook. Batch imports keep cards from other packages in the same collection. New documents use the package filename without the extension. After the first 100 notes, each group of up to 100 notes goes into a child document. Before cleaning up invalid cards, run the check to distinguish closed notebooks from genuinely missing sources."
+					"Data": "The main menu also offers decks, scheduling presets, statistics, and Anki import. SiYuan imports .apkg decks and their media from current and legacy Anki formats. Select one or more files, or choose a folder if your device supports it. Folder imports include .apkg files in subfolders. Check the previews and choose an open, unencrypted notebook. Batch imports keep cards from other packages in the same collection. The parent document takes its name from the package filename without the extension. All notes go into numbered child documents, up to 100 notes each. Before cleaning up invalid cards, run the check to distinguish closed notebooks from genuinely missing sources."
 				}
 			]
 		},

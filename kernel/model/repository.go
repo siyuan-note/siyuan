@@ -2046,7 +2046,7 @@ func formatSyncRepoErrorMsg(err error) string {
 	if IsSyncCloudPending(err) {
 		return Conf.Language(482)
 	}
-	if errors.Is(err, context.Canceled) {
+	if isSyncCanceled(err) {
 		return Conf.Language(433)
 	}
 	if conf.ProviderSiYuan == Conf.Sync.Load().Provider && errors.Is(err, dejavu.ErrCloudStorageSizeExceeded) {
@@ -2116,7 +2116,7 @@ func syncRepoDownloadWithDecision(decisions []SyncSourceDecision) (err error) {
 		planSyncAfter(fixSyncInterval)
 
 		logging.LogErrorf("sync data repo download failed: %s", err)
-		msg := fmt.Sprintf(Conf.Language(80), formatRepoErrorMsg(err))
+		msg := formatSyncRepoErrorMsg(err)
 		UpdateSyncConf(func(s *conf.Sync) { s.Stat = msg })
 		pushSyncStatusBar(msg)
 		err = pushSyncError(msg, err)
@@ -2218,7 +2218,7 @@ func syncRepoUploadWithDecision(decisions []SyncSourceDecision) (err error) {
 		planSyncAfter(fixSyncInterval)
 
 		logging.LogErrorf("sync data repo upload failed: %s", err)
-		msg := fmt.Sprintf(Conf.Language(80), formatRepoErrorMsg(err))
+		msg := formatSyncRepoErrorMsg(err)
 		UpdateSyncConf(func(s *conf.Sync) { s.Stat = msg })
 		pushSyncStatusBar(msg)
 		if !errors.Is(err, context.Canceled) {
@@ -2457,7 +2457,7 @@ func syncRepoWithContext(ctx context.Context, exit, byHand bool) (cloudPublished
 		planSyncAfter(fixSyncInterval)
 
 		logging.LogErrorf("sync data repo failed: %s", err)
-		msg := fmt.Sprintf(Conf.Language(80), formatRepoErrorMsg(err))
+		msg := formatSyncRepoErrorMsg(err)
 		UpdateSyncConf(func(s *conf.Sync) { s.Stat = msg })
 		pushSyncStatusBar(msg)
 		if !errors.Is(err, context.Canceled) && (1 > autoSyncErrCount.Load() || byHand) {

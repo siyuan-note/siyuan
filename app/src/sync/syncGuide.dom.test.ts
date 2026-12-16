@@ -233,6 +233,7 @@ const browserCases = async (sources: string[], styles: string[], inputSource: st
                 await new Promise(resolve => setTimeout(resolve, 0));
                 check.equal(requests.length, 1, "stale previews trigger one refresh, never another sync");
                 check.equal(requests[0].url, "/api/sync/getSyncSourceState");
+                check.equal(requests[0].headers["X-Siyuan-Sync-Notice"], "2");
                 check.equal(document.querySelector('input[name="upload"]:checked'), null);
                 check.match(document.body.textContent, /Review the latest preview and choose again/);
                 requests.shift().reply({code: -1, msg: "preview unavailable"});
@@ -306,6 +307,7 @@ const browserCases = async (sources: string[], styles: string[], inputSource: st
             config.sync.mode = 3;
             guide.syncGuide();
             check.equal(requests[0].url, "/api/sync/getSyncSourceState");
+            check.equal(requests[0].headers["X-Siyuan-Sync-Notice"], "2");
             const manualState = {pending: false, source: "same-source", localID: "local", cloudID: "cloud",
                 localFiles: 12, cloudFiles: 10, overwriteFiles: 1, removeFiles: 2};
             requests.shift().reply({code: 0, data: manualState});

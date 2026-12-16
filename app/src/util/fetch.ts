@@ -112,7 +112,8 @@ export const fetchPost = ((
                     isGetFile202 = true;
                 }
                 if (response.headers.get("content-type")?.indexOf("application/json") > -1) {
-                    if (url === "/api/sync/performSync" && headers?.[Constants.SIYUAN_SYNC_NOTICE_HEADER] === "2") {
+                    if ((url === "/api/sync/performSync" || url === "/api/sync/getSyncSourceState") &&
+                        headers?.[Constants.SIYUAN_SYNC_NOTICE_HEADER] === "2") {
                         syncNotice = response.headers.get(Constants.SIYUAN_SYNC_NOTICE_HEADER);
                     }
                     return response.json();
@@ -144,7 +145,7 @@ export const fetchPost = ((
         }
         if (typeof response === "object" && typeof response.msg === "string" && typeof response.code === "number") {
             if (response.code === -1) {
-                if (syncNotice === "pending") {
+                if (syncNotice === "pending" && url === "/api/sync/performSync") {
                     cb?.({...response, code: Constants.SYNC_RESULT_CLOUD_PENDING});
                     return;
                 }

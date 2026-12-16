@@ -6,7 +6,6 @@ package model
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"path"
 	"sync"
@@ -268,12 +267,12 @@ func (task *syncCheckoutTask) finish(repo *dejavu.Repo, syncErr *error) {
 		calcPetalDiff(task.beforePetals, changes)
 		processSyncMergeResult(false, true, changes, &dejavu.TrafficStat{}, "c", 0, true, task.previousNotebookConfs)
 	}
-	if errors.Is(*syncErr, context.Canceled) {
+	if isSyncCanceled(*syncErr) {
 		msg := Conf.Language(433)
 		UpdateSyncConf(func(s *conf.Sync) { s.Stat = msg })
 		pushSyncStatusBar(msg)
 		notice := pushSyncNotice(msg, 0, 10000)
-		if msg != "" && allSyncErrorCauses(*syncErr, func(cause error) bool { return cause == context.Canceled }) {
+		if msg != "" {
 			*syncErr = notifiedSyncError{*syncErr, notice}
 		}
 	}

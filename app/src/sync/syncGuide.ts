@@ -9,7 +9,7 @@ import {fetchPost, fetchSyncPost} from "../util/fetch";
 import {isMobile} from "../util/functions";
 import {processSync} from "../dialog/processSystem";
 import {openSyncCheckoutProgress} from "./checkoutProgress";
-import type {PerformSyncRequestInput} from "../types/api";
+import type {PerformSyncRequestInput, SyncSourceState} from "../types/api";
 /// #if !MOBILE
 import {openSetting} from "../config";
 /// #endif
@@ -265,33 +265,38 @@ export const syncGuide = (app?: App, openSettings = () => openSyncSetting(app)) 
     syncNow();
 };
 
+const syncNoticeHeaders = () => ({[Constants.SIYUAN_SYNC_NOTICE_HEADER]: "2"});
+
 const requestSync = async (request: PerformSyncRequestInput) => {
     let code: number | undefined;
     await fetchPost("/api/sync/performSync", request, response => {
         code = response.code;
-    }, {[Constants.SIYUAN_SYNC_NOTICE_HEADER]: "2"});
+    }, syncNoticeHeaders());
     return code;
 };
 
+const requestSyncSourceState = (ready: (state: SyncSourceState) => void) =>
+    fetchPost("/api/sync/getSyncSourceState", {}, response => ready(response.data), syncNoticeHeaders());
+
 const syncNow = () => {
-    fetchPost("/api/sync/getSyncSourceState", {}, response => {
+    void requestSyncSourceState(state => {
         const manual = window.siyuan.config.sync.mode === 3;
-        if (response.data.source && !response.data.cloudID && !manual) {
-            void requestSync({upload: true, source: response.data.source,
-                localID: response.data.localID, cloudID: ""}).then(result => {
-                if (result === 2) chooseSyncDirection(response.data, true);
+        if (state.source && !state.cloudID && !manual) {
+            void requestSync({upload: true, source: state.source,
+                localID: state.localID, cloudID: ""}).then(result => {
+                if (result === 2) chooseSyncDirection(state, true);
             });
             return;
         }
-        if (!response.data.pending && !manual) {
+        if (!state.pending && !manual) {
             void requestSync({});
             return;
         }
-        chooseSyncDirection(response.data);
+        chooseSyncDirection(state);
     });
 };
 
-const chooseSyncDirection = (state: import("../types/api").SyncSourceState, refresh = false) => {
+const chooseSyncDirection = (state: SyncSourceState, refresh = false) => {
     const isManual = () => window.siyuan.config.sync.mode === 3;
     const hasPreview = () => state.pending || isManual() && !!state.source;
     const renderPreview = () => {
@@ -347,9 +352,10 @@ const chooseSyncDirection = (state: import("../types/api").SyncSourceState, refr
         notice.textContent = window.siyuan.languages._kernel[464];
         notice.classList.remove("fn__none");
         try {
-            const response = await fetchSyncPost("/api/sync/getSyncSourceState", {});
-            if (response.code !== 0 || !manualDialog.element.isConnected) return;
-            state = response.data;
+            let preview: SyncSourceState;
+            await requestSyncSourceState(data => { preview = data; });
+            if (!preview || !manualDialog.element.isConnected) return;
+            state = preview;
             if (!state.source && !isManual()) {
                 manualDialog.invalidate();
                 return;

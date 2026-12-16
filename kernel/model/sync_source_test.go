@@ -5,6 +5,7 @@
 package model
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"net/http"
@@ -25,6 +26,11 @@ func TestSyncSourcePreviewDoesNotPushNotifications(t *testing.T) {
 	connection := connectSyncCheckoutClient(t, "source-preview-notifications")
 	pushSyncSourceDecisionError("stale preview", dejavu.ErrSyncSourcePreviewChanged)
 	pushSyncSourceDecisionError("wrapped stale preview", fmt.Errorf("wrapped: %w", dejavu.ErrSyncSourcePreviewChanged))
+	pushSyncError("index canceled", fmt.Errorf("index: %w", context.Canceled))
+	pushSyncSourceDecisionError("download canceled", context.Canceled)
+	if isSyncCanceled(errors.Join(context.Canceled, errors.New("recovery failed"))) {
+		t.Fatal("cancellation hid a recovery failure")
+	}
 	err := pushSyncSourceDecisionError("cloud unavailable", errors.New("cloud unavailable"))
 	notice, _ := SyncErrorNoticeFor(err)
 	util.BroadcastByType("main", "sourcePreviewBarrier", 0, "", nil)

@@ -211,25 +211,27 @@ it("shows the HTTP sync notice if the socket reconnects after missing its push",
     assert.deepEqual(displayed, [["Sync failed", 0, "error", id]]);
 });
 
-it("shows a sync notice once in either delivery order and displays a different ID independently", async () => {
-    const id = "sync-notice-abcd0123456789ef";
-    const otherId = "sync-notice-abcd0123456789ee";
-    const msg = "Sync canceled";
-    const pushed = {cmd: "msg", code: 0, msg, data: {id, closeTimeout: 10000}};
-    for (const socketFirst of [true, false]) {
-        const {processMessage, displayed} = loadSyncNoticeProcessor();
-        const state = loadFetchPost(async () => new Response(JSON.stringify({code: -1, msg, data: null}), {
-            headers: {"Content-Type": "application/json", "X-Siyuan-Sync-Notice": id + ";0;10000"},
-        }), processMessage);
-        if (socketFirst) processMessage(pushed);
-        await state.fetchPost("/api/sync/performSync", {}, () => assert.fail("failed sync reached the success callback"),
-            {"X-Siyuan-Sync-Notice": "2"});
-        if (!socketFirst) processMessage(pushed);
-        assert.deepEqual(displayed, [[msg, 10000, "info", id]]);
-        processMessage({...pushed, data: {...pushed.data, id: otherId}});
-        assert.deepEqual(displayed, [[msg, 10000, "info", id], [msg, 10000, "info", otherId]]);
-    }
-});
+for (const url of ["/api/sync/getSyncSourceState", "/api/sync/performSync"]) {
+    it(`shows one cancellation notice for ${url} in either delivery order and displays a different ID independently`, async () => {
+        const id = "sync-notice-abcd0123456789ef";
+        const otherId = "sync-notice-abcd0123456789ee";
+        const msg = "Sync canceled";
+        const pushed = {cmd: "msg", code: 0, msg, data: {id, closeTimeout: 10000}};
+        for (const socketFirst of [true, false]) {
+            const {processMessage, displayed} = loadSyncNoticeProcessor();
+            const state = loadFetchPost(async () => new Response(JSON.stringify({code: -1, msg, data: null}), {
+                headers: {"Content-Type": "application/json", "X-Siyuan-Sync-Notice": id + ";0;10000"},
+            }), processMessage);
+            if (socketFirst) processMessage(pushed);
+            await state.fetchPost(url, {}, () => assert.fail("canceled sync reached the success callback"),
+                {"X-Siyuan-Sync-Notice": "2"});
+            if (!socketFirst) processMessage(pushed);
+            assert.deepEqual(displayed, [[msg, 10000, "info", id]]);
+            processMessage({...pushed, data: {...pushed.data, id: otherId}});
+            assert.deepEqual(displayed, [[msg, 10000, "info", id], [msg, 10000, "info", otherId]]);
+        }
+    });
+}
 
 it("leaves pending cloud confirmation to the sync status", async () => {
     const {fetchPost, notifications} = loadFetchPost(async () => new Response(JSON.stringify({

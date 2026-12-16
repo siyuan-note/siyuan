@@ -16,7 +16,7 @@ if (process.versions.electron && process.type === "browser") {
             win.webContents.debugger.attach("1.3");
             await win.webContents.debugger.sendCommand("Page.enable");
             const streaks = ["original", "left", "inward", "right"];
-            const drawings = ["pen", "links", "ink", "pixels", "origami", "orbit", "ridges"];
+            const drawings = ["cross", "peaks", "ink", "pixels", "whirl"];
             const variants = [...streaks, ...drawings];
             for (const page of ["electron/static/boot.html", "appearance/boot/index.html"]) {
                 const frames = new Set();
@@ -61,15 +61,14 @@ if (process.versions.electron && process.type === "browser") {
                                 return canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data;
                             };
                             const variant = svg.dataset.bootVariant;
-                            const paper = ["origami", "orbit", "ridges"].includes(variant);
-                            if (paper || ["pen", "links", "ink"].includes(variant)) {
-                                // 折纸从首帧检查，墨滴在落下途中检查，描边和双链等两色都出现再检查。
-                                const firstSample = paper ? 0 : variant === "ink" ? 250 : 500;
+                            if (variant !== "pixels") {
+                                // 墨滴在落下途中检查，光带等两色都进入画布后再检查。
+                                const firstSample = variant === "ink" ? 250 : 500;
                                 const colors = [...svg.querySelectorAll(".logo path")].map(path =>
                                     parseInt(path.getAttribute("fill").slice(1) + "ff", 16));
                                 // 两种原色的绿色分量接近，混色边缘也不应超出上限，允许一档舍入误差。
                                 const maxGreen = Math.max(...colors.map(color => (color >>> 16) & 255)) + 1;
-                                for (const time of [firstSample, 750, 1500]) {
+                                for (const time of [firstSample, 750, 1500, 1930]) {
                                     const missing = new Set(colors);
                                     const rgba = new DataView(drawAt(time).buffer);
                                     for (let i = 0; i < rgba.byteLength; i += 4) {
@@ -134,7 +133,7 @@ if (process.versions.electron && process.type === "browser") {
         }
     }).catch(error => { console.error(error); app.exit(1); });
 } else {
-    require("node:test").test("boot pages select all eleven animations and finish them when startup completes", {timeout: 60000}, async () => {
+    require("node:test").test("boot pages select all nine animations and finish them when startup completes", {timeout: 60000}, async () => {
         const profile = fs.mkdtempSync(path.join(os.tmpdir(), "siyuan-boot-variants-"));
         const env = {...process.env}; delete env.ELECTRON_RUN_AS_NODE;
         try {

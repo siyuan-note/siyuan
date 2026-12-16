@@ -6,6 +6,7 @@ package model
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"os"
 	"path/filepath"
@@ -80,16 +81,34 @@ func TestFlashcardMigrationNotifiesOnceAfterStartup(t *testing.T) {
 	// 界面在后台迁移完成后才连接，通知应只发送一次。
 	client := connectSyncCheckoutClient(t, "flashcard-migration")
 	_ = client.SetReadDeadline(time.Now().Add(5 * time.Second))
-	var notice struct {
-		Cmd, Msg string
-		Data     struct {
-			ID           string
-			CloseTimeout int
+	type notification struct {
+		ID           string
+		CloseTimeout int
+	}
+	readNotice := func() (string, notification) {
+		t.Helper()
+		for {
+			var frame struct {
+				Cmd, Msg string
+				Data     json.RawMessage
+			}
+			if err := client.ReadJSON(&frame); err != nil {
+				t.Fatalf("read notification: %v", err)
+			}
+			// 同步状态等启动事件可能先到，且载荷结构不同。
+			if frame.Cmd != "msg" {
+				continue
+			}
+			var data notification
+			if err := json.Unmarshal(frame.Data, &data); err != nil {
+				t.Fatalf("decode notification %q: %v", frame.Msg, err)
+			}
+			return frame.Msg, data
 		}
 	}
-	if err = client.ReadJSON(&notice); err != nil || notice.Cmd != "msg" || notice.Msg != "skipped 1" ||
-		notice.Data.ID != "flashcard-migration" || notice.Data.CloseTimeout <= 0 {
-		t.Fatalf("unexpected migration notice: %+v, %v", notice, err)
+	if msg, notice := readNotice(); msg != "skipped 1" ||
+		notice.ID != "flashcard-migration" || notice.CloseTimeout <= 0 {
+		t.Fatalf("unexpected migration notice: %q, %+v", msg, notice)
 	}
 	if _, err = ActivateLegacyFlashcardMigration(ctx, preview.MigrationID, preview.RecordDigest); err != nil {
 		t.Fatal(err)
@@ -99,7 +118,7 @@ func TestFlashcardMigrationNotifiesOnceAfterStartup(t *testing.T) {
 		t.Fatalf("reopen migration: %+v, %v", status, err)
 	}
 	util.PushMsg("done", 1000)
-	if err = client.ReadJSON(&notice); err != nil || notice.Msg != "done" {
-		t.Fatalf("unexpected notice after retry: %+v, %v", notice, err)
+	if msg, notice := readNotice(); msg != "done" {
+		t.Fatalf("unexpected notice after retry: %q, %+v", msg, notice)
 	}
 }

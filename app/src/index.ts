@@ -66,7 +66,7 @@ import {ipcRenderer} from "electron";
 import {getActiveTab, getDockByType, setTabPosition} from "./layout/tabUtil";
 import {exportLayout} from "./layout/util";
 import {Editor} from "./editor";
-import {watchAndroidFoldableLayout} from "./util/androidFoldableLayout";
+import {watchAdaptiveWindowLayout} from "./util/adaptiveWindowLayout";
 import {Files} from "./layout/dock/Files";
 import {Tag} from "./layout/dock/Tag";
 import {appearanceConfigApi, refreshAppearance} from "./config/tabs/appearanceRuntime";
@@ -400,7 +400,7 @@ export class App {
                         bootSync();
                         exitAfterSettingsReset();
                         completeStartup();
-                        watchAndroidFoldableLayout("desktop", () => {
+                        watchAdaptiveWindowLayout("desktop", () => {
                             const editor = getActiveTab(false)?.model;
                             return editor instanceof Editor ? editor.editor?.protyle.block.rootID : undefined;
                         }, async () => {

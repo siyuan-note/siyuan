@@ -56,7 +56,7 @@ import {
     writeText
 } from "../protyle/util/compatibility";
 import {getCurrentEditor, openMobileFileById} from "./editor";
-import {watchAndroidFoldableLayout} from "../util/androidFoldableLayout";
+import {watchAdaptiveWindowLayout} from "../util/adaptiveWindowLayout";
 import {ensureOnboarding} from "../onboarding";
 import {checkPublishServiceClosed} from "../util/processMessage";
 import {initRightMenu} from "./menu";
@@ -284,7 +284,7 @@ class App {
                             mainWs.flushMainMessages();
                             bootSync();
                             completeStartup();
-                            watchAndroidFoldableLayout("mobile", () => getCurrentEditor()?.protyle.block.rootID, saveMobileLayout);
+                            watchAdaptiveWindowLayout("mobile", () => getCurrentEditor()?.protyle.block.rootID, saveMobileLayout);
                             fetchPost("/api/setting/getCloudUser", {});
                         }), undefined, startupRequestFailed);
                     }), undefined, startupRequestFailed);

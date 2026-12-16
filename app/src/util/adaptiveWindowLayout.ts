@@ -5,11 +5,12 @@ import {desktopModeCookie} from "./cookie";
 
 type Layout = "desktop" | "mobile";
 
-const transitionParam = "androidFoldableLayout";
-
-export const watchAndroidFoldableLayout = (layout: Layout, getDocumentID: () => string,
+export const watchAdaptiveWindowLayout = (layout: Layout, getDocumentID: () => string,
                                             saveLayout: () => Promise<boolean>) => {
-    if (!window.JSAndroid) return;
+    if (!window.JSAndroid && !window.JSHarmony) return;
+    const harmony = !!window.JSHarmony;
+    const transitionParam = harmony ? "harmonyWindowLayout" : "androidFoldableLayout";
+    const attribute = harmony ? "data-harmony-window-layout" : "data-android-foldable-layout";
 
     const startupURL = new URL(window.location.href);
     if (startupURL.searchParams.get(transitionParam) === "1") {
@@ -25,7 +26,7 @@ export const watchAndroidFoldableLayout = (layout: Layout, getDocumentID: () => 
     let inputVersion = 0;
     let failedTarget: Layout;
     const targetLayout = (): Layout | undefined => {
-        const target = root.dataset.androidFoldableLayout;
+        const target = root.getAttribute(attribute);
         if (target !== "desktop" && target !== "mobile" || target === layout || desktopModeCookie.hasOverride()) return;
         return target;
     };
@@ -68,7 +69,7 @@ export const watchAndroidFoldableLayout = (layout: Layout, getDocumentID: () => 
             observer.disconnect();
         } catch (error) {
             failedTarget = target;
-            console.warn("Could not switch the Android foldable layout", error);
+            console.warn("Could not switch the window layout", error);
             showMessage(window.siyuan.languages.settingsPendingSaveError, 6000, "error");
         } finally {
             if (!navigating) {
@@ -82,7 +83,7 @@ export const watchAndroidFoldableLayout = (layout: Layout, getDocumentID: () => 
         failedTarget = undefined;
         void switchLayout();
     });
-    observer.observe(root, {attributes: true, attributeFilter: ["data-android-foldable-layout"]});
+    observer.observe(root, {attributes: true, attributeFilter: [attribute]});
     document.addEventListener("compositionstart", () => { composing = true; }, true);
     document.addEventListener("compositionend", () => { composing = false; }, true);
     document.addEventListener("input", () => { inputVersion++; }, true);

@@ -3,20 +3,23 @@ import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {ModuleKind, transpileModule} from "typescript";
 
-const source = transpileModule(readFileSync(new URL("./androidFoldableLayout.ts", import.meta.url), "utf8"), {
+const source = transpileModule(readFileSync(new URL("./adaptiveWindowLayout.ts", import.meta.url), "utf8"), {
     compilerOptions: {module: ModuleKind.CommonJS},
 }).outputText;
 
 const settle = () => new Promise<void>(resolve => setImmediate(resolve));
 
-const setup = (options: {layout?: "desktop" | "mobile"; override?: boolean; failSave?: boolean; href?: string} = {}) => {
+const setup = (options: {harmony?: boolean; layout?: "desktop" | "mobile"; override?: boolean; failSave?: boolean; href?: string} = {}) => {
     const events: string[] = [];
     const layout = options.layout ?? "mobile";
-    const root = {dataset: {androidFoldableLayout: ""}};
+    const attribute = options.harmony ? "data-harmony-window-layout" : "data-android-foldable-layout";
+    let target = "";
+    const root = {getAttribute: (name: string) => name === attribute ? target : null};
     let onLayoutChanged: () => void;
     let save: () => Promise<boolean> = async () => !options.failSave;
     const window = {
-        JSAndroid: {},
+        JSAndroid: options.harmony ? undefined : {},
+        JSHarmony: options.harmony ? {} : undefined,
         siyuan: {dialogs: [] as unknown[], languages: {settingsPendingSaveError: "save failed"}},
         location: {
             href: options.href ?? `http://127.0.0.1:6806/stage/build/${layout}/`,
@@ -28,7 +31,10 @@ const setup = (options: {layout?: "desktop" | "mobile"; override?: boolean; fail
     const document = {documentElement: root, addEventListener: (): void => {}};
     class MutationObserver {
         constructor(callback: () => void) { onLayoutChanged = callback; }
-        observe() {}
+        observe(element: unknown, config: MutationObserverInit) {
+            assert.equal(element, root);
+            assert.deepEqual(config.attributeFilter, [attribute]);
+        }
         disconnect() {}
     }
     const dependencies = {
@@ -44,16 +50,16 @@ const setup = (options: {layout?: "desktop" | "mobile"; override?: boolean; fail
         },
         "./cookie": {desktopModeCookie: {hasOverride: () => !!options.override}},
     };
-    const exports = {} as typeof import("./androidFoldableLayout");
+    const exports = {} as typeof import("./adaptiveWindowLayout");
     new Function("exports", "require", "window", "document", "MutationObserver", "HTMLElement", "console", source)(
         exports, (name: keyof typeof dependencies) => dependencies[name], window, document, MutationObserver, class {},
         {warn: (): void => {}},
     );
-    exports.watchAndroidFoldableLayout(layout, () => "20261211000000-abcdefg", () => save());
+    exports.watchAdaptiveWindowLayout(layout, () => "20261211000000-abcdefg", () => save());
     return {
         events,
         setLayout: (layout: string) => {
-            root.dataset.androidFoldableLayout = layout;
+            target = layout;
             onLayoutChanged();
         },
         setSave: (callback: () => Promise<boolean>) => { save = callback; },
@@ -109,4 +115,34 @@ test("Android foldable layout stays on the current page if folded back before sa
 test("Android foldable layout removes the one-time document link after startup", () => {
     const app = setup({href: "http://127.0.0.1:6806/stage/build/mobile/?androidFoldableLayout=1&url=siyuan%3A%2F%2Fblocks%2Fdoc"});
     assert.deepEqual(app.events, ["http://127.0.0.1:6806/stage/build/mobile/"]);
+});
+
+test("Harmony tablet reopens the same document in both layouts and clears the transition URL", async () => {
+    for (const layout of ["desktop", "mobile"] as const) {
+        const target = layout === "mobile" ? "desktop" : "mobile";
+        const app = setup({harmony: true, layout});
+        app.setLayout(target);
+        await settle();
+        assert.deepEqual(app.events.slice(0, 2), ["flush editor", "confirm editor save"]);
+        const href = app.events[2];
+        const destination = new URL(href);
+        assert.equal(destination.pathname, `/stage/build/${target}/`);
+        assert.equal(destination.searchParams.get("harmonyWindowLayout"), "1");
+        assert.equal(destination.searchParams.get("url"), "siyuan://blocks/20261211000000-abcdefg");
+        assert.deepEqual(setup({harmony: true, layout: target, href}).events, [destination.origin + destination.pathname]);
+    }
+});
+
+test("Harmony tablet retains manual layouts, failed saves and a window restored during save", async () => {
+    const manual = setup({harmony: true, override: true});
+    const failed = setup({harmony: true, failSave: true});
+    const restored = setup({harmony: true});
+    manual.setLayout("desktop");
+    failed.setLayout("desktop");
+    restored.setLayout("desktop");
+    restored.setLayout("mobile");
+    await settle();
+    assert.deepEqual(manual.events, []);
+    assert.deepEqual(failed.events, ["flush editor", "confirm editor save", "save failed"]);
+    assert.deepEqual(restored.events, ["flush editor", "confirm editor save"]);
 });

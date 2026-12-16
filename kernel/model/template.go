@@ -340,19 +340,40 @@ func DocSaveAsTemplateInDirectory(id, name, directory string, overwrite bool, da
 	if err = validateTemplateRelativePath(directory, true); err != nil {
 		return
 	}
+	content, err := ExportTemplateSource(id, databaseMode)
+	// 兼容原有另存为接口：来源块不存在时跳过写入。工具直接调用 ExportTemplateSource 以报告错误。
+	if errors.Is(err, ErrBlockNotFound) {
+		return 0, nil
+	}
+	if err != nil {
+		return 0, err
+	}
+	name = util.TruncateLenFileName(util.FilterFileName(name) + ".md")
+	return saveTemplateFile(path.Join(directory, name), content, overwrite)
+}
+
+// ExportTemplateSource 将指定文档或块导出为模板源码，不写入模板库。
+func ExportTemplateSource(id string, databaseMode TemplateDatabaseMode) (string, error) {
 	if databaseMode == "" {
 		databaseMode = TemplateDatabaseModeCopy
 	}
 	if TemplateDatabaseModeCopy != databaseMode && TemplateDatabaseModeReference != databaseMode {
-		return 0, fmt.Errorf("unsupported template database mode [%s]", databaseMode)
+		return "", fmt.Errorf("unsupported template database mode [%s]", databaseMode)
 	}
 
 	bt := treenode.GetBlockTree(id)
 	if nil == bt {
-		return
+		return "", ErrBlockNotFound
 	}
 
-	tree := prepareExportTree(bt)
+	tree, err := filesys.LoadTree(bt.BoxID, bt.Path, NewLute())
+	if err != nil {
+		return "", err
+	}
+	if bt.Type != "d" && treenode.GetNodeInTree(tree, id) == nil {
+		return "", ErrBlockNotFound
+	}
+	tree = selectExportTree(tree, bt)
 	tree.Root.RemoveIALAttr(templateExportNameAttr)
 	tree.Root.RemoveIALAttr(templateExportDirectoryAttr)
 	markTemplateAttributeViewModes(tree.Root, databaseMode)
@@ -425,9 +446,24 @@ func DocSaveAsTemplateInDirectory(id, name, directory string, overwrite bool, da
 		md = append(md, []byte("\n")...)
 		md = append(md, parse.IAL2Tokens(tree.Root.KramdownIAL)...)
 	}
+	return string(md), nil
+}
 
-	name = util.FilterFileName(name) + ".md"
-	name = util.TruncateLenFileName(name)
+// CreateTemplateFile 按模板库相对路径写入源码，不清理或改写路径。目标已存在且不允许覆盖时返回 1。
+func CreateTemplateFile(relativePath, content string, overwrite bool) (int, error) {
+	if !strings.EqualFold(path.Ext(relativePath), ".md") {
+		return 0, errors.New("template source must use the .md extension")
+	}
+	if err := validateNewTemplateName(relativePath); err != nil {
+		return 0, err
+	}
+	if len(content) > maxTemplateSourceSize {
+		return 0, errors.New("template source is too large")
+	}
+	return saveTemplateFile(relativePath, content, overwrite)
+}
+
+func saveTemplateFile(relativePath, content string, overwrite bool) (code int, err error) {
 	templateFileLock.Lock()
 	defer templateFileLock.Unlock()
 	root, err := openTemplateRoot()
@@ -435,7 +471,6 @@ func DocSaveAsTemplateInDirectory(id, name, directory string, overwrite bool, da
 		return 0, err
 	}
 	defer root.Close()
-	relativePath := path.Join(directory, name)
 	if err = checkTemplateFilePath(root, relativePath); err != nil {
 		return 0, err
 	}
@@ -452,7 +487,7 @@ func DocSaveAsTemplateInDirectory(id, name, directory string, overwrite bool, da
 		return 0, statErr
 	}
 
-	err = writeTemplateSource(root, relativePath, string(md), errors.Is(statErr, os.ErrNotExist))
+	err = writeTemplateSource(root, relativePath, content, errors.Is(statErr, os.ErrNotExist))
 	if err == nil {
 		IncSyncIfNeeded(abs)
 	}

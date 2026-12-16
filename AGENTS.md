@@ -131,7 +131,5 @@ Use the user's language in chat. Make published messages stand alone with verifi
 
 ### LD246
 
-- Send `User-Agent: SiYuan-Coding-Agent` to `ld246.com`. Read `data.article` from `GET /api/v2/article/{articleId}?p=1`, incrementing `p` for replies. Fetch Markdown via `GET /article/raw/{articleId}`.
-- Upload screenshots via authenticated `POST /upload/editor` using `multipart/form-data`. Repeat the `file[]` field for each file. Check `data.errFiles` and match each original filename to its URL in `data.succMap`. Embed verified URLs in Markdown comments as `![description](URL)`. After posting or editing, verify that the images load without sending credentials to the image host.
-- Create comments via `POST /api/v2/comment` with `articleId` and `commentContent`. Add `commentOriginalCommentId` for replies. Edit your own comments via `PUT /api/v2/comment/{commentId}` with `commentContent`. For Markdown set `commentContentType: "markdown"`. Omit `commentVisible` to preserve visibility.
-- Authenticate with `Authorization: token <LD_TOKEN>` from the environment. On Windows check process, user and machine scopes in order. Never output credentials. Verify HTTP status and JSON `code` (`0` means success), then read back changes.
+- Use `ld246` for LD246 operations. Run `ld246 --help` for commands. Markdown is the default. Use `-F` for files and `--image` for screenshots.
+- Publish or edit only when authorized. If verification fails, check the target before retrying.

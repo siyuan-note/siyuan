@@ -441,6 +441,38 @@ const browserCases = async (source: string, keyboardSource: string) => {
     check.equal(outerReleases, 0, "mindmap key releases do not reach the source editor");
     window.removeEventListener("keydown", keydown);
     window.removeEventListener("keyup", keyup);
+
+    const press = (target: HTMLElement) => {
+        target.dispatchEvent(new PointerEvent("pointerdown", {bubbles: true, pointerType: "mouse", buttons: 1}));
+        target.dispatchEvent(new MouseEvent("mousedown", {bubbles: true, buttons: 1}));
+    };
+    const pressOutside = () => {
+        document.body.dispatchEvent(new MouseEvent("mouseover", {bubbles: true}));
+        press(document.body);
+    };
+    window.siyuan.config.editor.floatWindowMode = 0;
+    hover();
+    await settle();
+    check.equal(window.siyuan.blockPanels.length, 1);
+    pressOutside();
+    check.equal(window.siyuan.blockPanels.length, 0, "a quick outside press closes the preview before selection starts");
+    window.siyuan.config.editor.floatWindowMode = 1;
+    const openCtrlPreview = () => {
+        window.siyuan.ctrlIsPressed = true;
+        hover();
+        window.siyuan.ctrlIsPressed = false;
+        return window.siyuan.blockPanels[0];
+    };
+    const preview = openCtrlPreview();
+    press(preview.element);
+    check.equal(window.siyuan.blockPanels[0], preview, "pressing inside preserves the preview");
+    pressOutside();
+    check.equal(window.siyuan.blockPanels.length, 0, "a quick outside press also closes a Ctrl preview");
+    const fixed = openCtrlPreview();
+    fixed.element.dataset.pin = "true";
+    pressOutside();
+    check.equal(window.siyuan.blockPanels[0], fixed, "outside presses preserve pinned panels");
+    fixed.destroy();
     outer.remove();
     return "Popover interaction cases passed";
 };

@@ -291,8 +291,8 @@ importers:
         specifier: npm:@typescript/typescript6@^6.0.2
         version: '@typescript/typescript6@6.0.2'
       vditor:
-        specifier: 4.0.2-alpha.14
-        version: 4.0.2-alpha.14
+        specifier: 4.0.2-alpha.15
+        version: 4.0.2-alpha.15
       webpack:
         specifier: ^5.113.0
         version: 5.113.0(clean-css@5.3.3)(esbuild@0.28.1)(html-minifier-terser@6.1.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@24.19.5))(webpack-cli@7.3.1)
@@ -2927,8 +2927,8 @@ packages:
   utila@0.4.0:
     resolution: {integrity: sha512-Z0DbgELS9/L/75wZbro8xAnT50pBVFQZ+hUEueGDU5FN51YSCYM+jdxsfCiHjwNP/4LCDD0i/graKpeBnOXKRA==}
 
-  vditor@4.0.2-alpha.14:
-    resolution: {integrity: sha512-ZLZAHFx9+3nXJIKD3VE9wBYuFKl7vmlcgAhHYRUMZseUrJWKmD68ZgJFqrJ+IMg9ru8ujjdFfz7gZSxbO+ernQ==}
+  vditor@4.0.2-alpha.15:
+    resolution: {integrity: sha512-sRt8M5arqZaSctRLpPnfG/kqVyCQEHVrlRIs1fX1+p5mnmAs9Tmtgjxd4mJ+OJTmuXalYGqX9Q9nezfFmJCNPg==}
 
   watchpack@2.6.4:
     resolution: {integrity: sha512-5H3Tce2GfzWbcr9VnSqyak2whFaONw4BdmI5BDnMXold4qSlCFd64XaMQESRh2vkDKmdUkv6rUo17UvZ9f9nXw==}
@@ -5636,7 +5636,7 @@ snapshots:
 
   utila@0.4.0: {}
 
-  vditor@4.0.2-alpha.14:
+  vditor@4.0.2-alpha.15:
     dependencies:
       diff-match-patch: 1.0.5
 

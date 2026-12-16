@@ -66,6 +66,26 @@ const browserCases = async (cdn: string, lutePath: string, imagesOrigin: string)
     resource.innerHTML = policy.sanitize('<link href="https://invalid.example/style.css" rel="stylesheet">');
     check.equal(resource.content.querySelector("link"), null, "the href exception applies only to anchors");
     policy.destroy();
+    {
+        const element = document.createElement("div");
+        document.body.append(element);
+        const editor = await api.createMarkdownEditor({element, initialValue: "", mode: "ir", cdn, lutePath, onEdit() {}});
+        editor.focus();
+        await require("electron").ipcRenderer.invoke("markdown-undo-input", " ");
+        check.equal(element.querySelector(".vditor-ir .vditor-reset").textContent, " ", "IR preserves the first space");
+        await require("electron").ipcRenderer.invoke("markdown-undo-input", "   ");
+        await require("electron").ipcRenderer.invoke("markdown-undo-input", "code");
+        await tick();
+        check.equal(editor.flush().content, "```\ncode\n```\n", "four spaces start an indented code block");
+        editor.setMode("wysiwyg");
+        editor.setValue("- `src/auth.ts`\n");
+        const code = element.querySelector(".vditor-wysiwyg li code");
+        check.ok(code);
+        const style = getComputedStyle(code);
+        check.ok(parseFloat(style.paddingLeft) > 0 && style.paddingLeft === style.paddingRight, "inline code has horizontal padding");
+        editor.destroy();
+        element.remove();
+    }
     for (const mode of ["ir", "wysiwyg"] as const) {
         const element = document.createElement("div");
         document.body.append(element);
@@ -861,7 +881,7 @@ const browserCases = async (cdn: string, lutePath: string, imagesOrigin: string)
     return "Markdown editor DOM cases passed";
 };
 
-test("Vditor 4.0.2-alpha.14 adapter preserves content and isolates programmatic, input, composition and preview events", {
+test("Vditor 4.0.2-alpha.15 adapter preserves content and isolates programmatic, input, composition and preview events", {
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 45000,
 }, async () => {

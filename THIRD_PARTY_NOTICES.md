@@ -25315,7 +25315,7 @@ The editor reuses SiYuan's shared Lute build. It also bundles Vditor's Mermaid 1
 | KaTeX mhchem extension (standalone Markdown editor) | 0.16.9 (mhchem 3.3.0) | MIT AND Apache-2.0 | [upstream](https://github.com/KaTeX/KaTeX/blob/v0.16.9/contrib/mhchem/mhchem.js) | app/stage/build/markdown/vditor/dist/js/katex/mhchem.min.js; upstream attribution is copied to vditor/licenses/KaTeX-mhchem-NOTICE |
 | Highlight.js (standalone Markdown editor) | 11.7.0 | BSD-3-Clause | [upstream](https://github.com/highlightjs/highlight.js/tree/11.7.0) | app/stage/build/markdown/vditor/dist/js/highlight.js/; LICENSE and stylesheet attribution comments are retained |
 
-### vditor 4.0.2-alpha.14 - LICENSE
+### vditor 4.0.2-alpha.15 - LICENSE
 
 ```text
 MIT License

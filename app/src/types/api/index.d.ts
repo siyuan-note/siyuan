@@ -504,7 +504,7 @@ export type AVIDData = { "id": string; };
 
 export type AVItemConditionalColors = { "background"?: AVValueSelect; "properties"?: Record<string, AVValueSelect | null>; };
 
-export type AVItemHierarchy = { "childCount": number; "context": boolean; "depth": number; "expanded": boolean; "parentID"?: string; };
+export type AVItemHierarchy = { "childCount": number; "context": boolean; "depth": number; "expanded": boolean; "filterMismatch"?: boolean; "parentID"?: string; };
 
 export type AVKanban = { "cardAspectRatio": number; "cardAspectRatioValue": number; "cardCount": number; "cardLayout": number; "cardSize": number; "cardWidth": number; "cards": Array<AVKanbanCard | null> | null; "conditionalColors": Array<AVConditionalColorRule | null> | null; "coverFrom": number; "coverFromAssetKeyID"?: string; "desc": string; "displayEmptyFields": boolean; "displayFieldName": boolean; "fields": Array<AVKanbanField | null> | null; "fillColBackgroundColor": boolean; "filters": Array<AVViewFilter | null> | null; "fitImage": boolean; "group": AVViewGroup | null; "groupCalc"?: AVGroupCalc; "groupFolded": boolean; "groupHidden": number; "groupKey"?: AVKey; "groupValue"?: AVValue; "groups"?: Array<AVViewInstance>; "hideAttrViewName": boolean; "icon": string; "id": string; "name": string; "pageSize": number; "showIcon": boolean; "showRelationIcon": boolean; "sorts": Array<AVViewSort | null> | null; "wrapField": boolean; } | ({ "cardAspectRatio": number; "cardAspectRatioValue": number; "cardCount": number; "cardLayout": number; "cardSize": number; "cardWidth": number; "cards": Array<AVKanbanCard | null> | null; "coverFrom": number; "coverFromAssetKeyID"?: string; "displayEmptyFields": boolean; "displayFieldName": boolean; "fields": Array<AVKanbanField | null> | null; "fillColBackgroundColor": boolean; "fitImage": boolean; } & { "conditionalColors"?: never; "desc"?: never; "filters"?: never; "group"?: never; "groupCalc"?: never; "groupFolded"?: never; "groupHidden"?: never; "groupKey"?: never; "groupValue"?: never; "groups"?: never; "hideAttrViewName"?: never; "icon"?: never; "id"?: never; "name"?: never; "pageSize"?: never; "showIcon"?: never; "showRelationIcon"?: never; "sorts"?: never; "wrapField"?: never; });
 
@@ -5016,6 +5016,8 @@ export interface APIPOSTRoutes {
      * 发布读者未指定 blockID 时，数据库至少有一个可发现且有权访问的数据库块。统计仅使用读者有权访问的行和关联值。
      * 树形表格、列表的 views[].subItemsFilterRootsOnly 默认为 false。为 true 时视图筛选仅判断顶层条目，
      * 保留的后代一并参与统计，当前文档筛选和搜索仍逐条匹配。平铺请求忽略此选项。
+     * 仅筛选顶层条目时，自身不符合视图筛选但随顶层条目保留的子项标记 hierarchy.filterMismatch=true。
+     * 省略表示无需淡化。只为补齐路径而显示的祖先仍只标记 context，不参与统计。
      */
     "/api/av/renderAttributeView": {
         request: RenderAttributeViewRequestInput;

@@ -1892,6 +1892,8 @@ var RenderHistoryAttributeView = define[RenderHistoryAttributeViewRequest, AVArc
 // 发布读者未指定 blockID 时，数据库至少有一个可发现且有权访问的数据库块。统计仅使用读者有权访问的行和关联值。
 // 树形表格、列表的 views[].subItemsFilterRootsOnly 默认为 false。为 true 时视图筛选仅判断顶层条目，
 // 保留的后代一并参与统计，当前文档筛选和搜索仍逐条匹配。平铺请求忽略此选项。
+// 仅筛选顶层条目时，自身不符合视图筛选但随顶层条目保留的子项标记 hierarchy.filterMismatch=true。
+// 省略表示无需淡化。只为补齐路径而显示的祖先仍只标记 context，不参与统计。
 var RenderAttributeView = define[RenderAttributeViewRequest, AVRenderResult]("renderAttributeView", "/api/av/renderAttributeView", AuthenticatedAccess, JSONBody, ResponseOptions{DataOnError: true, FastJSON: true}, "POST")
 var GetAttributeViewCalendarUndated = define[AVCalendarUndatedRequest, AVCalendarUndatedData]("getAttributeViewCalendarUndated", "/api/av/getAttributeViewCalendarUndated", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 

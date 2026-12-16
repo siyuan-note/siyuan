@@ -77,6 +77,11 @@ func TestNestedFilterRootsOnly(t *testing.T) {
 					t.Fatalf("got %d rows, %d matches and calc %+v, expected %v and %d matches", len(table.Rows), table.RowCount, table.Columns[0].Calc.Result, positions, count)
 				}
 				for i, position := range positions {
+					h := table.Rows[i].Hierarchy
+					wantMismatch := view.SubItemsFilterRootsOnly && !h.Context && (position == 1 || position == 2)
+					if h.FilterMismatch != wantMismatch {
+						t.Fatalf("unexpected mismatch flag for item %d: %+v", position, h)
+					}
 					if table.Rows[i].ID != ids[position] {
 						t.Fatalf("unexpected row %d at position %d", slices.Index(ids, table.Rows[i].ID), i)
 					}
@@ -109,6 +114,37 @@ func TestNestedFilterRootsOnly(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestNestedFilterMismatchTracksChildEdits(t *testing.T) {
+	db, ids := nestedFixture(t, 4)
+	if err := db.SetSubItemsParents(map[string]string{ids[1]: ids[0], ids[2]: ids[1], ids[3]: ids[0]}); err != nil {
+		t.Fatal(err)
+	}
+	view := db.Views[0]
+	view.SubItemsFilterRootsOnly = true
+	primary := db.GetBlockKeyValues()
+	primary.Values[1].Block.Content = "Done"
+	primary.Values[3].Block.Content = "Done"
+	check := func(want ...bool) {
+		t.Helper()
+		table := nestedRender(t, db, "", 1, 50, nil, AttributeViewRenderOptions{Nested: &av.NestedRequest{ExpandedIDs: ids}})
+		if len(table.Rows) != len(want) || table.RowCount != len(want) {
+			t.Fatal("filter changed subtree membership")
+		}
+		for i, row := range table.Rows {
+			if row.ID != ids[i] || row.Hierarchy.Context || row.Hierarchy.FilterMismatch != want[i] {
+				t.Fatalf("item %d: unexpected hierarchy %+v", i, row.Hierarchy)
+			}
+		}
+	}
+	check(false, false, false, false)
+	view.Filters = []*av.ViewFilter{{Column: primary.Key.ID, Operator: av.FilterOperatorDoesNotContain, Value: &av.Value{Type: av.KeyTypeBlock, Block: &av.ValueBlock{Content: "Done"}}}}
+	check(false, true, false, true)
+	primary.Values[1].Block.Content = "Open"
+	check(false, false, false, true)
+	view.Filters = nil
+	check(false, false, false, false)
 }
 
 func TestNestedRootFilterRespectsCurrentDocument(t *testing.T) {
@@ -283,7 +319,7 @@ func TestNestedGroupsFollowRootAndCountMatchesOnce(t *testing.T) {
 	for _, group := range result.Groups {
 		table := av.TableFromViewable(group)
 		if seen[table.Name] {
-			if table.RowCount != 2 || len(table.Rows) != 2 || table.Rows[1].ID != ids[1] || table.Columns[0].Calc.Result.Number.Content != 2 {
+			if table.RowCount != 2 || len(table.Rows) != 2 || table.Rows[1].ID != ids[1] || !table.Rows[1].Hierarchy.FilterMismatch || table.Columns[0].Calc.Result.Number.Content != 2 {
 				t.Fatalf("group %s did not include the complete subtree", table.Name)
 			}
 			delete(seen, table.Name)

@@ -5,6 +5,7 @@
 package api
 
 import (
+	"bytes"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -79,6 +80,9 @@ func TestAVSubItemsRenderAndCandidateContract(t *testing.T) {
 	}
 	if result.Code != 0 || result.Data.SubItems == nil || len(result.Data.View.Rows) != 3 || result.Data.View.Rows[1].Hierarchy.ParentID != ids[0] {
 		t.Fatalf("nested response: %s", response.Body.String())
+	}
+	if result.Data.View.Rows[1].Hierarchy.FilterMismatch || bytes.Contains(response.Body.Bytes(), []byte(`"filterMismatch"`)) {
+		t.Fatal("unfiltered hierarchy should omit filterMismatch")
 	}
 	path = "/api/av/getAttributeViewRelationCandidates"
 	response = callAttributeViewContextFilterAPI(t, path, map[string]any{"avID": database.ID, "excludeItemIDs": []string{ids[0]}}, getAttributeViewRelationCandidates)
@@ -155,6 +159,10 @@ func TestAVSubItemsRenderAndCandidateContract(t *testing.T) {
 	decodeAttributeViewContextFilterAPIResponse(t, response, &result)
 	if result.Code != 0 || len(result.Data.View.Rows) != 2 || result.Data.View.Rows[1].ID != ids[1] || result.Data.View.Nested.MatchedCount != 2 {
 		t.Fatalf("root filter lost a retained child: %s", response.Body.String())
+	}
+	child := result.Data.View.Rows[1].Hierarchy
+	if result.Data.View.Rows[0].Hierarchy.FilterMismatch || child == nil || child.Context || !child.FilterMismatch {
+		t.Fatalf("expected only the retained child to carry filterMismatch: %s", response.Body.String())
 	}
 	path = "/api/av/getAttributeViewItemStatuses"
 	response = callAttributeViewContextFilterAPI(t, path, map[string]any{"id": database.ID, "nested": map[string]any{}, "itemIDs": ids}, getAttributeViewItemStatuses)

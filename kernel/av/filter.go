@@ -108,30 +108,32 @@ func Filter(viewable Viewable, attrView *AttributeView, rollupFurtherCollections
 func FilterWithContext(viewable Viewable, attrView *AttributeView, rollupFurtherCollections map[string]*RollupRenderContext,
 	cachedAttrViews map[string]*AttributeView, context *FilterContext) {
 	collection := viewable.(Collection)
-	filters := collection.GetFilters()
-	if 0 < len(filters) {
-		// 归一化为单一根组：spec 5 起顶层应为一个根组；旧数据/异常数据为扁平叶子数组时，
-		// 在内存里包成隐式 AND 根组参与求值，不修改原数据、不崩溃。
-		root := normalizeFiltersAsRoot(filters)
-		if nil != root {
-			// 递归收集所有叶子引用的列 ID 在 values 中的下标，避免每行重复查找。
-			fields := collection.GetFields()
-			colIndexByColumn := map[string]int{}
-			collectLeafColumnIndexes([]*ViewFilter{root}, fields, colIndexByColumn)
-
-			var items []Item
-			for _, item := range collection.GetItems() {
-				values := item.GetValues()
-				if evalNode(root, values, colIndexByColumn, attrView, item.GetID(), rollupFurtherCollections,
-					cachedAttrViews) {
-					items = append(items, item)
-				}
+	if matches := NewViewFilterMatcher(collection, attrView, rollupFurtherCollections, cachedAttrViews); matches != nil {
+		var items []Item
+		for _, item := range collection.GetItems() {
+			if matches(item) {
+				items = append(items, item)
 			}
-			collection.SetItems(items)
 		}
+		collection.SetItems(items)
 	}
 
 	FilterByContext(collection, attrView, rollupFurtherCollections, cachedAttrViews, context)
+}
+
+// NewViewFilterMatcher 为同一渲染计划的条目复用列索引和视图筛选规则，无规则时返回 nil。
+// 当前文档筛选独立执行，不参与子项自身是否符合视图筛选的判断。
+func NewViewFilterMatcher(collection Collection, attrView *AttributeView, rollupFurtherCollections map[string]*RollupRenderContext,
+	cachedAttrViews map[string]*AttributeView) func(Item) bool {
+	root := normalizeFiltersAsRoot(collection.GetFilters())
+	if root == nil {
+		return nil
+	}
+	colIndexByColumn := map[string]int{}
+	collectLeafColumnIndexes([]*ViewFilter{root}, collection.GetFields(), colIndexByColumn)
+	return func(item Item) bool {
+		return evalNode(root, item.GetValues(), colIndexByColumn, attrView, item.GetID(), rollupFurtherCollections, cachedAttrViews)
+	}
 }
 
 // FilterByContext 将物理数据库块的上下文筛选与当前视图筛选按 AND 组合。

@@ -47,7 +47,7 @@ const getRowsHTML = () => {
         data.rows = [0, 1, 2, 2, 0].map((depth, index) => {
             const leaf = index >= 3;
             return {
-                id: `${type}-${leaf ? "leaf-" : ""}${depth}`, hierarchy: {depth, expanded: index < 2, childCount: leaf ? 0 : 2, context: false},
+                id: `${type}-${leaf ? "leaf-" : ""}${depth}`, hierarchy: {depth, filterMismatch: index === 2, expanded: index < 2, childCount: leaf ? 0 : 2, context: false},
                 cells: [{id: "value", valueType: "block", value: {type: "block", isDetached: true, block: {content: "Title"}}}],
             } as IAVRow;
         });
@@ -65,7 +65,7 @@ const getRowsHTML = () => {
         const value = {type, mSelect: [{content: "Status"}], checkbox: {checked: false},
             number: {content: 123, isNotEmpty: true}, url: {content: "https://example.com"}, text: {content: "Wrapped text"}} as IAVCellValue;
         const rows = [0, 2].map(depth => getRowHTML({type: "table", data, pinIndex: 1, rowIndex: depth, row: {
-            id: `first-${type}-${depth}`, hierarchy: {depth, childCount: 60, context: false, expanded: type === "select"},
+            id: `first-${type}-${depth}`, hierarchy: {depth, filterMismatch: depth === 2, childCount: 60, context: false, expanded: type === "select"},
             cells: [{valueType: "text", value: {type: "text", text: {content: "Hidden"}}},
                 {valueType: type, value}, {valueType: "block", value: {type: "block", block: {content: "Title", id: "bound"}}}],
         } as IAVRow})).join("");
@@ -148,6 +148,18 @@ const checkLayout = (mobile: boolean, clickCode: string) => {
         const primary = cell.querySelector<HTMLElement>(".av__cellprimary");
         const title = cell.querySelector<HTMLElement>(".av__celltext");
         const actions = cell.querySelector<HTMLElement>(".av__row-actions");
+        check.equal(getComputedStyle(cell).opacity, "0.7");
+        check.equal(getComputedStyle(root.querySelector(".av__cell")).opacity, "1");
+        check.equal(row.hasAttribute("aria-label"), false);
+        for (const state of ["av__row--select", "av__row--hl"]) {
+            row.classList.add(state);
+            check.equal(getComputedStyle(cell).opacity, "1");
+            row.classList.remove(state);
+        }
+        controls.querySelector("button").focus();
+        check.equal(getComputedStyle(cell).opacity, "1");
+        controls.querySelector("button").blur();
+        check.equal(getComputedStyle(cell).opacity, "0.7");
         check.equal(cell.dataset.subItemsCell, "true");
         check.ok(controls.getBoundingClientRect().right <= primary.getBoundingClientRect().left + 1);
         check.ok(primary.getBoundingClientRect().top < controls.getBoundingClientRect().bottom,
@@ -189,6 +201,16 @@ const checkLayout = (mobile: boolean, clickCode: string) => {
             const content = cell.querySelector<HTMLElement>(".b3-chip, .fn__flex, .av__celltext");
             check.equal(cell.dataset.colId, "first");
             check.ok(controls.closest(".av__colsticky--freeze"));
+            check.equal(getComputedStyle(controls.closest(".av__colsticky--freeze")).opacity, "1");
+            for (const field of row.querySelectorAll(".av__cell")) {
+                const opacity = row.dataset.index === "2" ? "0.7" : "1";
+                check.equal(getComputedStyle(field).opacity, opacity);
+                for (const state of ["av__cell--select", "av__cell--active"]) {
+                    field.classList.add(state);
+                    check.equal(getComputedStyle(field).opacity, "1");
+                    field.classList.remove(state);
+                }
+            }
             check.equal(row.querySelector('[data-dtype="block"] .av__sub-items'), null);
             check.ok(controls.getBoundingClientRect().right <= content.getBoundingClientRect().left + 1,
                 `${block.dataset.firstType} controls overlap content`);

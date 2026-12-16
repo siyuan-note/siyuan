@@ -3801,6 +3801,14 @@ img.av__cellassetimg {
   color: var(--b3-theme-on-surface);
 }
 
+// 保持冻结列容器不透明，横向滚动时遮住下方的单元格。
+.av__row--filter-mismatch:not(.av__row--select):not(.av__row--hl):not(:focus-within) {
+  > .av__cell:not(.av__cell--select):not(.av__cell--active),
+  > .av__colsticky > .av__cell:not(.av__cell--select):not(.av__cell--active) {
+    opacity: .7;
+  }
+}
+
 .av__sub-items-count {
   display: flex;
   align-items: center;

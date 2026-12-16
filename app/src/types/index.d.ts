@@ -1184,6 +1184,8 @@ interface IAVItemHierarchy {
     depth: number;
     childCount: number;
     context: boolean;
+    /** 仅筛选顶层条目时，随顶层条目保留但自身不符合视图筛选的子项。仍计入统计，省略时不淡化。 */
+    filterMismatch?: boolean;
     expanded: boolean;
 }
 

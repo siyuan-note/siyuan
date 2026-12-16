@@ -11464,6 +11464,9 @@
         "expanded": {
           "type": "boolean"
         },
+        "filterMismatch": {
+          "type": "boolean"
+        },
         "parentID": {
           "type": "string"
         }

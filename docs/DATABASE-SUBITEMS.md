@@ -68,7 +68,7 @@ By default, a nested view evaluates filters for each item before adding the ance
 | A parent matches but its children do not | Show the parent without adding nonmatching children |
 | No items match | Show an empty result without retaining context items that have no matching descendants |
 
-In nested tables and lists, **Sub-items - Filter scope - Top-level items only** applies view filters to the top-level items in the accessible hierarchy. Each matching item keeps its full subtree, including descendants in counts and calculations. The setting is saved per view as `subItemsFilterRootsOnly` (default `false`) and ignored in flat display. Current-document filters and search still evaluate each item within the retained trees.
+In nested tables and lists, **Sub-items - Filter scope - Top-level items only** applies view filters to the top-level items in the accessible hierarchy. Each matching item keeps its full subtree. Descendants that fail the view filters appear dimmed. They remain editable and included in counts and calculations. The setting is saved per view as `subItemsFilterRootsOnly` (default `false`) and ignored in flat display. Current-document filters and search still evaluate each item within the retained trees.
 
 Search uses the same ancestor rules and temporarily expands matching paths. Clearing the search restores the previous expansion state. Filter changes do not rewrite relations or promote filtered-out children to roots. Context items retain their existing editing permissions; ancestor inclusion, counts, and navigation must not broaden data visibility.
 

@@ -241,6 +241,7 @@ func nestedPageEnd(page, size, count int) int {
 }
 
 type nestedProjection struct {
+	matchesFilter func(av.Item) bool
 	parents       map[string]string
 	children      map[string][]string
 	roots         []string
@@ -454,15 +455,14 @@ func renderNestedAttributeView(attrView *av.AttributeView, view *av.View, query 
 		further := sql.GetFurtherCollectionsWithContext(attrView, cached, context)
 		if view.SubItemsFilterRootsOnly && len(view.Filters) > 0 {
 			// 仅视图筛选按顶层条目决定整棵子树的去留，当前文档筛选和搜索仍逐条判断。
-			planTable.Rows = slices.DeleteFunc(planTable.Rows, func(row *av.TableRow) bool {
-				return projection.parents[row.ID] != ""
-			})
-			av.Filter(plan, attrView, further, cached)
+			projection.matchesFilter = av.NewViewFilterMatcher(planTable, attrView, further, cached)
 			roots := map[string]bool{}
-			for _, row := range planTable.Rows {
-				roots[row.ID] = true
+			for _, row := range all {
+				if projection.parents[row.ID] == "" && (projection.matchesFilter == nil || projection.matchesFilter(row)) {
+					roots[row.ID] = true
+				}
 			}
-			planTable.Rows = nil
+			planTable.Rows = planTable.Rows[:0]
 			for _, row := range all {
 				if roots[projection.rootOf[row.ID]] {
 					planTable.Rows = append(planTable.Rows, row)
@@ -708,7 +708,13 @@ func renderNestedPage(attrView *av.AttributeView, view, group *av.View, projecti
 		stack = stack[:len(stack)-1]
 		ids = append(ids, node.id)
 		children := projection.children[node.id]
-		hierarchy[node.id] = &av.ItemHierarchy{ParentID: projection.parents[node.id], Depth: node.depth, ChildCount: len(children), Context: !projection.matched[node.id], Expanded: expanded[node.id]}
+		// 分页后只判断当前可见的子项。淡化不影响统计，搜索补齐的祖先继续按上下文显示。
+		matched := projection.matched[node.id]
+		hierarchy[node.id] = &av.ItemHierarchy{
+			ParentID: projection.parents[node.id], Depth: node.depth, ChildCount: len(children),
+			Context: !matched, Expanded: expanded[node.id],
+			FilterMismatch: node.depth > 0 && matched && projection.matchesFilter != nil && !projection.matchesFilter(projection.rows[node.id]),
+		}
 		if !expanded[node.id] || len(children) == 0 {
 			continue
 		}

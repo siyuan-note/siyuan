@@ -131,5 +131,5 @@ Use the user's language in chat. Make published messages stand alone with verifi
 
 ### LD246
 
-- Use `ld246` for LD246 operations. Run `ld246 --help` for commands. Markdown is the default. Use `-F` for files and `--image` for screenshots.
+- Use [`ld246`](https://github.com/88250/ld246-cli) for LD246 operations. Run `ld246 --help` for commands. Markdown is the default. Use `-F` for files and `--image` for screenshots.
 - Publish or edit only when authorized. If verification fails, check the target before retrying.

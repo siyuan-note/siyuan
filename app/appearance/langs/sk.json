@@ -1,4 +1,5 @@
 {
+	"syncCheckingData": "Kontrolujú sa údaje synchronizácie...",
 	"textDirectionFollowLang": "Podľa jazyka rozhrania",
 	"textDirectionTip": "Nastavte predvolený smer textu v dokumentoch. Ak sa smer riadi jazykom rozhrania, pri jazykoch ako arabčina a hebrejčina sa text zobrazuje sprava doľava",
 	"languageOS": "Podľa systému",

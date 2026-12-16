@@ -8,8 +8,9 @@ import {showMessage} from "../dialog/message";
 import {fetchPost, fetchSyncPost} from "../util/fetch";
 import {isMobile} from "../util/functions";
 import {processSync} from "../dialog/processSystem";
-import {openSyncCheckoutProgress} from "./checkoutProgress";
-import type {PerformSyncRequestInput, SyncSourceState} from "../types/api";
+import {cancelManualSync, openSyncCheckoutProgress, withManualSyncProgress} from "./checkoutProgress";
+import {getProgressContentHTML, updateProgressContent} from "../dialog/progress";
+import type {PerformSyncRequestInput, SyncCheckoutState, SyncSourceState} from "../types/api";
 /// #if !MOBILE
 import {openSetting} from "../config";
 /// #endif
@@ -279,16 +280,21 @@ const requestSyncSourceState = (ready: (state: SyncSourceState) => void) =>
     fetchPost("/api/sync/getSyncSourceState", {}, response => ready(response.data), syncNoticeHeaders());
 
 const syncNow = () => {
+    if (window.siyuan.config.sync.mode === 3) {
+        if (!document.querySelector(`[data-key="${Constants.DIALOG_SYNCCHOOSEDIRECTION}"]:not([data-dialog-closing])`)) {
+            chooseSyncDirection();
+        }
+        return;
+    }
     void requestSyncSourceState(state => {
-        const manual = window.siyuan.config.sync.mode === 3;
-        if (state.source && !state.cloudID && !manual) {
+        if (state.source && !state.cloudID) {
             void requestSync({upload: true, source: state.source,
                 localID: state.localID, cloudID: ""}).then(result => {
                 if (result === 2) chooseSyncDirection(state, true);
             });
             return;
         }
-        if (!state.pending && !manual) {
+        if (!state.pending) {
             void requestSync({});
             return;
         }
@@ -296,9 +302,9 @@ const syncNow = () => {
     });
 };
 
-const chooseSyncDirection = (state: SyncSourceState, refresh = false) => {
-    const isManual = () => window.siyuan.config.sync.mode === 3;
-    const hasPreview = () => state.pending || isManual() && !!state.source;
+const chooseSyncDirection = (state?: SyncSourceState, refresh = false) => {
+    const manual = !state;
+    const hasPreview = () => state?.pending || manual && !!state?.source;
     const renderPreview = () => {
         if (!hasPreview()) return "";
         const values: Record<string, string | number> = {
@@ -308,14 +314,19 @@ const chooseSyncDirection = (state: SyncSourceState, refresh = false) => {
         const template = state.pending ? window.siyuan.languages.syncSourcePreview : window.siyuan.languages.syncManualPreview;
         return template.replace(/\$\{(\w+)\}/g, (_match: string, key: string) => escapeHtml(String(values[key])));
     };
-    let previewReady = true;
+    const labelClass = manual ? "sync-manual__row" : "b3-label";
+    const optionClass = manual ? "sync-manual__row sync-manual__option" : "fn__flex b3-label";
+    let previewReady = !!state;
+    let busy = false;
     const manualDialog = new AdaptiveDialog({
+        beforeClose: () => !busy,
+        containerClassName: manual ? "sync-manual" : undefined,
         titleIcon: "iconCloud",
-        title: window.siyuan.languages.chooseSyncDirection,
-        content: `<div class="b3-dialog__content">
-    <div class="b3-label${hasPreview() ? "" : " fn__none"}" data-type="sync-source-preview">${renderPreview()}</div>
-    <div class="b3-label ft__error fn__none" data-type="sync-source-notice" role="status" aria-live="polite"></div>
-    <label class="fn__flex b3-label">
+        title: manual ? window.siyuan.languages.sync : window.siyuan.languages.chooseSyncDirection,
+        content: `<div class="b3-dialog__content" data-type="sync-direction">
+    <div class="${labelClass}${hasPreview() ? "" : " fn__none"}" data-type="sync-source-preview">${renderPreview()}</div>
+    <div class="${labelClass} ft__error fn__none" data-type="sync-source-notice" role="status" aria-live="polite"></div>
+    <label class="${optionClass}">
         <input type="radio" name="upload" value="true">
         <span class="fn__space"></span>
         <div>
@@ -323,8 +334,8 @@ const chooseSyncDirection = (state: SyncSourceState, refresh = false) => {
             <div class="b3-label__text">${window.siyuan.languages.uploadData2CloudTip}</div>
         </div>
     </label>
-    <label class="fn__flex b3-label">
-        <input type="radio" name="upload" value="false"${state.source && !state.cloudID ? " disabled" : ""}>
+    <label class="${optionClass}">
+        <input type="radio" name="upload" value="false"${state?.source && !state.cloudID ? " disabled" : ""}>
         <span class="fn__space"></span>
         <div>
             ${window.siyuan.languages.downloadDataFromCloud}
@@ -332,65 +343,139 @@ const chooseSyncDirection = (state: SyncSourceState, refresh = false) => {
         </div>
     </label>
 </div>
+${manual ? `<div class="b3-dialog__content sync-manual__status fn__none" data-type="sync-progress">
+    <div class="sync-manual__checking" role="status">
+        <span class="b3-dialog__icon sync-manual__indicator" aria-hidden="true"><span class="b3-loading b3-loading--small"></span></span>
+        <span>${window.siyuan.languages.syncCheckingData}</span>
+    </div>
+    <div class="sync-manual__progress">${getProgressContentHTML()}</div>
+</div>` : ""}
 <div class="b3-dialog__action">
     <button class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div>
     <button class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button>
 </div>`,
         width: isMobile() ? "92vw" : "520px",
     });
-    manualDialog.element.setAttribute("data-key", Constants.DIALOG_SYNCCHOOSEDIRECTION);
-    const btnsElement = manualDialog.element.querySelectorAll(".b3-button");
-    const refreshPreview = async () => {
+    const root = manualDialog.element;
+    root.setAttribute("data-key", Constants.DIALOG_SYNCCHOOSEDIRECTION);
+    const btnsElement = root.querySelectorAll<HTMLButtonElement>(".b3-button");
+    const setStage = (stage: "checking" | "direction" | "syncing") => {
+        busy = stage !== "direction";
+        root.setAttribute("aria-busy", String(busy));
+        root.querySelector(".b3-dialog__header").innerHTML = renderDialogTitle(
+            busy ? window.siyuan.languages.sync : window.siyuan.languages.chooseSyncDirection, "iconCloud");
+        root.querySelector('[data-type="sync-direction"]').classList.toggle("fn__none", busy);
+        root.querySelector('[data-type="sync-progress"]').classList.toggle("fn__none", !busy);
+        root.querySelector(".sync-manual__checking").classList.toggle("fn__none", stage !== "checking");
+        root.querySelector(".sync-manual__progress").classList.toggle("fn__none", stage !== "syncing");
+        btnsElement[0].disabled = busy;
+        btnsElement[1].disabled = busy;
+        btnsElement[1].classList.toggle("fn__none", busy);
+        root.querySelector(".b3-dialog__action .fn__space")?.classList.toggle("fn__none", busy);
+        manualDialog.focusWhenReady(() => root.querySelector(".b3-dialog__container"));
+    };
+    const updateProgress = (task?: SyncCheckoutState) => {
+        btnsElement[0].disabled = !task || task.canceling;
+        const progress = root.querySelector(".sync-manual__progress");
+        if (task && !progress.classList.contains("fn__none")) {
+            updateProgressContent(progress, task.message || window.siyuan.languages._kernel[81], task.current, task.total, "percent");
+        }
+    };
+    const refreshPreview = async (initial = false) => {
         previewReady = false;
-        manualDialog.element.querySelectorAll<HTMLInputElement>("input[name=upload]").forEach(input => {
+        root.querySelectorAll<HTMLInputElement>("input[name=upload]").forEach(input => {
             input.checked = false;
         });
-        const previewElement = manualDialog.element.querySelector<HTMLElement>('[data-type="sync-source-preview"]');
+        const previewElement = root.querySelector<HTMLElement>('[data-type="sync-source-preview"]');
         previewElement.textContent = "";
         previewElement.classList.add("fn__none");
-        const notice = manualDialog.element.querySelector<HTMLElement>('[data-type="sync-source-notice"]');
-        notice.textContent = window.siyuan.languages._kernel[464];
-        notice.classList.remove("fn__none");
+        const notice = root.querySelector<HTMLElement>('[data-type="sync-source-notice"]');
+        notice.textContent = initial ? "" : window.siyuan.languages._kernel[464];
+        notice.classList.toggle("fn__none", initial);
+        let timer: number;
+        if (manual) {
+            setStage("checking");
+            if (initial) {
+                // 短预览只展示方向选择；等待期间对话框仍拦截底层输入。
+                root.classList.add("sync-manual--waiting");
+                timer = window.setTimeout(() => root.classList.remove("sync-manual--waiting"), 500);
+            }
+        }
         try {
             let preview: SyncSourceState;
-            await requestSyncSourceState(data => { preview = data; });
-            if (!preview || !manualDialog.element.isConnected) return;
+            const request = () => requestSyncSourceState(data => { preview = data; });
+            if (manual) {
+                await withManualSyncProgress(root, updateProgress, request);
+            } else {
+                await request();
+            }
+            if (!preview || !root.isConnected) return;
             state = preview;
-            if (!state.source && !isManual()) {
+            if (!state.source && !manual) {
                 manualDialog.invalidate();
                 return;
             }
-            manualDialog.element.querySelector<HTMLInputElement>('input[name="upload"][value="false"]').disabled =
+            root.querySelector<HTMLInputElement>('input[name="upload"][value="false"]').disabled =
                 !!state.source && !state.cloudID;
             previewElement.innerHTML = renderPreview();
             previewElement.classList.toggle("fn__none", !hasPreview());
             previewReady = true;
         } finally {
+            if (manual) {
+                window.clearTimeout(timer);
+                if (initial && !previewReady) {
+                    busy = false;
+                    manualDialog.destroy();
+                } else {
+                    root.classList.remove("sync-manual--waiting");
+                    setStage("direction");
+                }
+            }
             btnsElement[1].textContent = previewReady ? window.siyuan.languages.confirm : window.siyuan.languages.refresh;
         }
     };
     btnsElement[0].addEventListener("click", () => {
-        manualDialog.destroy();
+        if (busy) cancelManualSync();
+        else manualDialog.destroy();
     });
     btnsElement[1].addEventListener("click", () => {
-        if (!manualDialog.element.isConnected || manualDialog.element.dataset.dialogClosing === "true") {
+        if (busy || !root.isConnected || root.dataset.dialogClosing === "true") {
             return;
         }
         if (!previewReady) {
+            if (manual) {
+                void refreshPreview();
+                return;
+            }
             void manualDialog.runPending(async () => {
                 await refreshPreview();
                 return false;
             });
             return;
         }
-        const uploadElement = manualDialog.element.querySelector("input[name=upload]:checked") as HTMLInputElement;
+        const uploadElement = root.querySelector<HTMLInputElement>("input[name=upload]:checked");
         if (!uploadElement) {
             showMessage(window.siyuan.languages.plsChoose);
             return;
         }
         const upload = uploadElement.value === "true";
         const request = state.source ? {upload, source: state.source, localID: state.localID, cloudID: state.cloudID} : {upload};
-        if (!state.source || isManual() && !state.pending) {
+        if (manual) {
+            setStage("syncing");
+            updateProgressContent(root.querySelector(".sync-manual__progress"), window.siyuan.languages._kernel[81]);
+            void withManualSyncProgress(root, updateProgress, () => requestSync(request)).then(code => {
+                if (code === 2) {
+                    void refreshPreview();
+                } else if (state.pending && code !== 0 && code !== Constants.SYNC_RESULT_CLOUD_PENDING) {
+                    setStage("direction");
+                } else {
+                    busy = false;
+                    manualDialog.destroy();
+                }
+            });
+            return;
+        }
+        if (!state.source) {
             manualDialog.destroy();
             void requestSync(request).then(code => {
                 if (code === 2) chooseSyncDirection(state, true);
@@ -406,7 +491,9 @@ const chooseSyncDirection = (state: SyncSourceState, refresh = false) => {
             return code === 0 || code === Constants.SYNC_RESULT_CLOUD_PENDING;
         });
     });
-    if (refresh) {
+    if (manual) {
+        void refreshPreview(true);
+    } else if (refresh) {
         void manualDialog.runPending(async () => {
             await refreshPreview();
             return false;

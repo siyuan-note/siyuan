@@ -1,4 +1,5 @@
 {
+	"syncCheckingData": "Đang kiểm tra dữ liệu đồng bộ...",
 	"textDirectionFollowLang": "Theo ngôn ngữ giao diện",
 	"textDirectionTip": "Đặt hướng văn bản mặc định trong tài liệu. Khi hướng văn bản theo ngôn ngữ giao diện, văn bản hiển thị từ phải sang trái đối với các ngôn ngữ như tiếng Ả Rập và tiếng Do Thái",
 	"languageOS": "Theo hệ thống",

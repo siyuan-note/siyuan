@@ -1,4 +1,5 @@
 {
+	"syncCheckingData": "Sprawdzanie danych synchronizacji...",
 	"textDirectionFollowLang": "Zgodnie z językiem interfejsu",
 	"textDirectionTip": "Ustaw domyślny kierunek tekstu w dokumentach. Jeśli kierunek zależy od języka interfejsu, dla języków takich jak arabski i hebrajski tekst jest wyświetlany od prawej do lewej",
 	"languageOS": "Podążaj za systemem",

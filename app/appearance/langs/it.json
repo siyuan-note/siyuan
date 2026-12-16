@@ -1,4 +1,5 @@
 {
+	"syncCheckingData": "Verifica dei dati di sincronizzazione...",
 	"textDirectionFollowLang": "Segui la lingua dell'interfaccia",
 	"textDirectionTip": "Imposta la direzione predefinita del testo nei documenti. Se la direzione segue la lingua dell’interfaccia, il testo scorre da destra a sinistra per lingue come l’arabo e l’ebraico",
 	"languageOS": "Segui il sistema",

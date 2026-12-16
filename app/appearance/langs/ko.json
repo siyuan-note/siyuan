@@ -1,4 +1,5 @@
 {
+	"syncCheckingData": "동기화 데이터 확인 중...",
 	"textDirectionFollowLang": "인터페이스 언어 따르기",
 	"textDirectionTip": "문서의 기본 텍스트 방향을 설정합니다. 인터페이스 언어를 따를 때 아랍어나 히브리어 등에서는 텍스트가 오른쪽에서 왼쪽으로 표시됩니다",
 	"languageOS": "시스템 따르기",

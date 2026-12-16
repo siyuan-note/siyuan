@@ -1,4 +1,5 @@
 {
+	"syncCheckingData": "Vérification des données de synchronisation...",
 	"textDirectionFollowLang": "Suivre la langue de l'interface",
 	"textDirectionTip": "Définit le sens du texte par défaut dans les documents. Si le sens suit la langue de l’interface, le texte s’affiche de droite à gauche pour des langues comme l’arabe et l’hébreu",
 	"languageOS": "Suivre le système",

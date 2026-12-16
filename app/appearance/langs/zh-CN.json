@@ -1,4 +1,5 @@
 {
+	"syncCheckingData": "正在检查同步数据...",
 	"textDirectionFollowLang": "跟随界面语言",
 	"textDirectionTip": "设置文档的默认文本方向。选择跟随界面语言后，界面使用阿拉伯语、希伯来语等语言时，文本从右向左排列",
 	"languageOS": "跟随系统",

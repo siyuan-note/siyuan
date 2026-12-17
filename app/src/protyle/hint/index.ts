@@ -786,8 +786,14 @@ export class Hint {
             !this.element.classList.contains("fn__none") && this.element.contains(loadingElement);
     }
 
-    public bindUploadEvent(protyle: IProtyle, element: HTMLElement) {
+    public bindUploadEvent(protyle: IProtyle, element: HTMLElement, onUpload?: (protyle: IProtyle) => void) {
         element.querySelectorAll('input[type="file"]').forEach(item => {
+            const notifyUpload = () => {
+                // 系统选择器返回时，原来的插入面板可能已被替换。
+                if (onUpload && element.contains(item)) {
+                    onUpload(protyle);
+                }
+            };
             const captureInsertPosition = () => {
                 let range = protyle.toolbar.range;
                 if (!range || !protyle.wysiwyg.element.contains(range.startContainer) ||
@@ -823,6 +829,7 @@ export class Hint {
                         }
                         range.deleteContents();
                         range.collapse(true);
+                        notifyUpload();
                         uploadFiles(protyle, files, undefined, undefined, undefined, {
                             document: target,
                             insertPosition: createUploadInsertPosition(range,
@@ -850,6 +857,7 @@ export class Hint {
                 range.deleteContents();
                 range.collapse(true);
                 recordSlashExecution(item.closest<HTMLElement>("[data-slash-entry-key]")?.dataset.slashEntryKey);
+                notifyUpload();
                 uploadFiles(protyle, event.target.files, event.target, undefined, undefined, {
                     document: uploadDocument,
                     htmlAsIframe: event.target.dataset.uploadMode === "html-iframe",

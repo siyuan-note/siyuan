@@ -86,12 +86,6 @@
   &__thinking {
     display: contents;
 
-    .agent-chat__thinking-card,
-    .agent-chat__thinking-header,
-    .agent-chat__thinking-body {
-      opacity: inherit;
-    }
-
     .agent-chat__thinking-card {
       display: contents;
     }

@@ -73,9 +73,9 @@
 
 思源笔记是一款隐私优先的个人知识管理系统，支持细粒度块级引用和 Markdown 所见即所得。
 
-![在思源桌面端和手机端查看本周共读计划](screenshots/zh/feature0.png)
+![在思源桌面端和手机端查看本周共读计划](https://b3log.org/siyuan/static/zh/feature0.png)
 
-![用数据库关联作者和书籍，在书架上查看作品](screenshots/zh/feature5-1.png)
+![用数据库关联作者和书籍，在书架上查看作品](https://b3log.org/siyuan/static/zh/feature2-5.png)
 
 如需了解更多，请阅读[在线用户指南](https://siyuan-cn.b3log.org/)或前往[思源笔记官方讨论区](https://ld246.com/domain/siyuan)交流。
 

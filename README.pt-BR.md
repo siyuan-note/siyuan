@@ -70,9 +70,9 @@
 
 O SiYuan é um sistema de gerenciamento de conhecimento pessoal que prioriza a privacidade, com suporte a referências em nível de bloco e edição Markdown WYSIWYG.
 
-![feature0.png](screenshots/feature0.png)
+![Plano de leitura da semana no SiYuan no computador e no celular](https://b3log.org/siyuan/static/feature0.png)
 
-![feature5-1.png](screenshots/feature5-1.png)
+![Banco de dados que relaciona autores e livros, com as capas em uma visualização de cartões](https://b3log.org/siyuan/static/feature2-5.png)
 
 Para saber mais, leia o [guia do usuário online](https://siyuan-en.b3log.org/) ou participe do [fórum de discussão do SiYuan em inglês](https://liuyun.io).
 

@@ -71,9 +71,9 @@
 SiYuan is a privacy-first personal knowledge management system, supporting fine-grained block-level reference and Markdown
 WYSIWYG.
 
-![feature0.png](screenshots/feature0.png)
+![This week’s reading plan in SiYuan on desktop and mobile](https://b3log.org/siyuan/static/feature0.png)
 
-![feature5-1.png](screenshots/feature5-1.png)
+![A database linking authors to their books, with book covers in a card view](https://b3log.org/siyuan/static/feature2-5.png)
 
 To learn more, read the [online user guide](https://siyuan-en.b3log.org/) or join the [SiYuan English Discussion Forum](https://liuyun.io).
 

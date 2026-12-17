@@ -70,9 +70,9 @@
 
 SiYuanは、プライバシーを最優先とする個人の知識管理システムであり、細かいブロックレベルの参照とMarkdown WYSIWYGをサポートしています。
 
-![feature0.png](screenshots/feature0.png)
+![デスクトップ版とモバイル版の SiYuan で今週の読書計画を表示](https://b3log.org/siyuan/static/feature0.png)
 
-![feature5-1.png](screenshots/feature5-1.png)
+![著者と書籍を関連付けたデータベースと、表紙を並べたカードビュー](https://b3log.org/siyuan/static/feature2-5.png)
 
 詳細については、[オンラインユーザーガイド](https://siyuan-en.b3log.org/)をご覧いただくか、[SiYuan英語ディスカッションフォーラム](https://liuyun.io)をご利用ください。
 

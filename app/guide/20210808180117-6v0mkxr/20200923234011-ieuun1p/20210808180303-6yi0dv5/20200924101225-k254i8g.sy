@@ -3129,7 +3129,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use the arrow on the left of the title to fold or expand the callout. To see just the callout and its contents, select the button on the right. Select it again to go up one level, or use the breadcrumbs to return to an ancestor block."
+					"Data": "Use the arrow at the right end of the title bar to fold or expand the callout. On a computer, move the pointer over the title bar to reveal the arrow. A folded callout keeps its icon and title visible."
 				}
 			]
 		},

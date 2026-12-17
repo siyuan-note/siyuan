@@ -378,29 +378,24 @@ const browserCases = async (sources: string[], luteSource: string, styles: strin
     new Function("exports", sources[9])(focus);
     new Function("exports", "require", sources[8])(fold, () => ({...dependencies, ...focus,
         hasViewFoldContext: () => false, clearSelect() {}, preventScroll() {}, scrollCenter() {}}));
-    const navigation: string[] = [];
-    new Function("exports", "require", sources[7])(actions, () => ({...dependencies, ...fold,
-        zoomOut: ({id}: {id: string}) => navigation.push(id),
-        enterBack: (_: IProtyle, id: string) => navigation.push("back:" + id),
-    }));
+    new Function("exports", "require", sources[7])(actions, () => ({...dependencies, ...fold}));
     let selecting = false;
     Object.assign(protyle, {options: {}, toolbar: {isMultiSelectMode: () => selecting}});
-    Object.assign(window.siyuan.languages, {fold: "Fold/Expand", enter: "Zoom in", enterBack: "Zoom out"});
+    Object.assign(window.siyuan.languages, {fold: "Fold/Expand"});
     const outer = setup("> [!NOTE] Outer\n> Text\n>\n> > [!TIP] Nested\n> > Child\n");
     outer.removeAttribute("fold");
     const child = outer.querySelector<HTMLElement>(".callout");
     const original = lute.BlockDOM2StdMd(root.innerHTML);
     const dispose = actions.bindCalloutActions(protyle, root);
     const arrow = child.querySelector<HTMLButtonElement>('[data-callout-action="fold"]');
-    const zoom = child.querySelector<HTMLButtonElement>('[data-callout-action="focus"]');
+    check.deepEqual(Array.from(arrow.parentElement.querySelectorAll("button")), [arrow]);
     check.equal(lute.BlockDOM2StdMd(root.innerHTML), original, "controls stay out of Markdown");
     check.doesNotMatch(lute.SpinBlockDOM(root.innerHTML), /data-callout-action/);
     check.equal(arrow.getAttribute("aria-expanded"), "true");
     getSelection().removeAllRanges();
     selecting = true;
     arrow.click();
-    zoom.click();
-    check.equal(transactions.length + navigation.length, 0);
+    check.equal(transactions.length, 0);
     selecting = false;
     arrow.click();
     await Promise.resolve();
@@ -408,7 +403,17 @@ const browserCases = async (sources: string[], luteSource: string, styles: strin
     check.equal(outer.hasAttribute("fold"), false);
     const style = document.head.appendChild(document.createElement("style"));
     for (const css of styles) {
-        style.textContent = css;
+        style.textContent = css + "\nbutton[data-callout-action] { transition: none; }";
+        check.equal(getComputedStyle(arrow).opacity, "1", "collapsed callouts always show the arrow");
+        const outerArrow = outer.querySelector<HTMLButtonElement>('[data-callout-action="fold"]');
+        const outerTitle = outer.querySelector(".callout-title");
+        const left = outerTitle.getBoundingClientRect().left;
+        const touch = matchMedia("(hover: none), (pointer: coarse)").matches;
+        check.equal(getComputedStyle(outerArrow).opacity, touch ? "1" : "0");
+        outerArrow.focus();
+        check.equal(getComputedStyle(outerArrow).opacity, "1", "keyboard focus reveals the arrow");
+        check.equal(outerTitle.getBoundingClientRect().left, left);
+        outerArrow.blur();
         for (const width of [320, 720]) {
             root.style.width = width + "px";
             root.style.fontSize = width === 320 ? "24px" : "16px";
@@ -425,25 +430,24 @@ const browserCases = async (sources: string[], luteSource: string, styles: strin
                 check.ok(Math.abs(rect.top + rect.height / 2 - bounds.top - bounds.height / 2) < 1, "centered header items");
                 right = rect.right;
             }
-            check.equal(zoom.getBoundingClientRect().left - title.getBoundingClientRect().right, 4);
+            check.equal(header.querySelector(".callout-icon").getBoundingClientRect().left, bounds.left, "no blank space before the icon");
+            check.equal(arrow.getBoundingClientRect().left - title.getBoundingClientRect().right, 4);
+            check.equal(arrow.getBoundingClientRect().right, bounds.right);
         }
     }
     check.equal(transactions[0].doOperations[0].id, child.dataset.nodeId);
     check.equal(transactions[0].undoOperations[0].data, JSON.stringify({fold: ""}));
-    zoom.click();
     Object.assign(protyle.block, {id: child.dataset.nodeId, rootID: "doc", showAll: true});
     await focus.applyFocusFold(protyle);
     check.equal(arrow.getAttribute("aria-expanded"), "true");
-    check.equal(zoom.getAttribute("aria-label"), "Zoom out");
-    zoom.click();
-    check.deepEqual(navigation, [child.dataset.nodeId, "back:" + child.dataset.nodeId]);
+    check.equal(arrow.parentElement.querySelectorAll("button").length, 1, "focus keeps only the fold arrow");
     protyle.block.showAll = false;
     await focus.applyFocusFold(protyle);
     check.equal(child.getAttribute("fold"), "1");
     check.equal(transactions.length, 1, "temporary expansion must not write to the document");
     root.innerHTML = root.innerHTML + '<div class="tab-item"><div class="callout-info"></div></div>';
     await Promise.resolve();
-    check.equal(root.querySelectorAll("button[data-callout-action]").length, 4);
+    check.equal(root.querySelectorAll("button[data-callout-action]").length, 2);
     root.querySelector<HTMLButtonElement>('.callout .callout [data-callout-action="fold"]').click();
     check.equal(transactions.length, 2, "restored buttons handle a click once");
     dispose();

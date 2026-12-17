@@ -377,6 +377,14 @@ const browserCases = async (sources: string[], styles: string[], inputSource: st
             check.ok(!current.classList.contains("sync-manual--waiting"));
             check.equal(current.querySelector(".b3-loading").getClientRects().length, 0);
             check.match(document.body.textContent, /Manual: 12 local; 10 cloud; overwrite 1; remove 2/);
+            const radios = current.querySelectorAll('input[name="upload"]');
+            check.equal(radios.length, 2);
+            radios.forEach(radio => {
+                const circle = radio.getBoundingClientRect();
+                const text = radio.parentElement.lastElementChild;
+                const firstLineCenter = text.getBoundingClientRect().top + parseFloat(getComputedStyle(text).lineHeight) / 2;
+                check.ok(Math.abs(circle.top + circle.height / 2 - firstLineCenter) <= 1, "radio aligns with the first line of the option");
+            });
             document.querySelector<HTMLInputElement>(`input[name="upload"][value="${!mobile}"]`).checked = true;
             const manualConfirm = document.querySelectorAll<HTMLButtonElement>(".b3-dialog__action button")[1];
             manualConfirm.click();

@@ -1,6 +1,7 @@
 import type {FileTreeGetDocRequestInput} from "../types/api";
 import {Protyle} from "../protyle";
 import {setEditor} from "./util/setEmpty";
+import {closeMobileKeyboardPanel} from "./util/keyboardToolbar";
 import {closePanel} from "./util/closePanel";
 import {Constants} from "../constants";
 import {fetchPost} from "../util/fetch";
@@ -266,6 +267,9 @@ export const loadMobileFileById = (app: App, id: string, action: TProtyleAction[
         if (window.siyuan.mobile.editor) {
             const editor = window.siyuan.mobile.editor;
             const prepareEditor = () => {
+                if (previousRootID !== data.data.rootID) {
+                    closeMobileKeyboardPanel(editor.protyle);
+                }
                 invalidateTrackedRanges(editor.protyle);
                 editor.protyle.notebookId = data.data.box;
                 editor.protyle.title.element.removeAttribute("data-render");

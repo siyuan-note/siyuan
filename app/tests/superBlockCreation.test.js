@@ -85,6 +85,7 @@ const cases = async source => {
             return true;
         },
         callMobileAppShowKeyboard: () => keyboardRequests++,
+        closeMobileKeyboardPanel: () => {},
         getEmbedChildOperationParentID: () => undefined,
         revealTabsForTarget: () => {},
         getSemanticMarkerPrefixLengthForNode: () => 0,

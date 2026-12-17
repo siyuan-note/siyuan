@@ -109,7 +109,10 @@ for (const iosPhotos of [false, true]) {
             lite: false,
             toolbar: {range: {collapsed: true}},
             app: {plugins: [] as unknown[]},
-            hint: {splitChar: "", lastIndex: 0, bindUploadEvent: () => boundUploads++},
+            hint: {splitChar: "", lastIndex: 0, bindUploadEvent: (_editor: unknown, _host: unknown, onUpload: unknown) => {
+                assert.equal(onUpload, environment.closeMobileKeyboardPanel);
+                boundUploads++;
+            }},
             options: {upload: {}},
         };
         const environment = {
@@ -123,6 +126,7 @@ for (const iosPhotos of [false, true]) {
             hasClosestBlock: () => ({dataset: {type: "NodeParagraph"}}),
             getLiteSlashMenuHTML: (items: {entryKey: string}[]) => items.map(item =>
                 `<button data-slash-entry-key="${item.entryKey}"></button>`).join(""),
+            closeMobileKeyboardPanel: () => {},
             isInAndroid: () => false,
             canPickIOSPhotos: () => iosPhotos,
             isBuiltinInlineStyleVisible: () => false,

@@ -55,6 +55,7 @@ const setup = (legacy?: IScrollAttr, encrypted = false) => {
     const toolbar = {value: "Document"};
     const bottomBacklink = {close: (): Promise<void> | undefined => undefined, updates: 0};
     let clearedSearchHighlights = 0;
+    const closedPanels: IProtyle[] = [];
     const window: any = {siyuan: {
         storage: {positions: {root: clone(legacy)}},
         config: {editor: {dynamicLoadBlocks: 128, databaseAttrShow: true}, fileTree: {}}, mobile: {},
@@ -141,6 +142,7 @@ const setup = (legacy?: IScrollAttr, encrypted = false) => {
         "../protyle/render/av/databaseRowNavigation": execute(compile(read("../protyle/render/av/databaseRowNavigation.ts")), {}),
         "../plugin/EventBusCore": {forEachPluginSubscriber: noop},
         "./util/setEmpty": {setEditor: (visible = true) => presentation.push(visible ? "show" : "hide")},
+        "./util/keyboardToolbar": {closeMobileKeyboardPanel: (editor: IProtyle) => closedPanels.push(editor)},
         "./util/closePanel": {closePanel: noop},
         "./util/mobileBars": {bindMobileBarsScroll: noop},
         "./util/mobileTopBar": {restoreMobileTopBarLayout: noop},
@@ -168,12 +170,22 @@ const setup = (legacy?: IScrollAttr, encrypted = false) => {
         await constructor.restore.call({protyle, destroyed, afterOnGet: noop,
             getDoc: (value: IProtyleOptions) => constructor.getDoc.call({protyle, afterOnGet: noop}, value)}, options, options);
     };
-    return {docAttrs, load, loadDesktop, switchRow, requests, rendered, constructed, window, presentation, attributes, bottomBacklink,
+    return {closedPanels, docAttrs, load, loadDesktop, switchRow, requests, rendered, constructed, window, presentation, attributes, bottomBacklink,
         pauseAttrs: () => { pendingAttrs = new Promise<void>(resolve => { releaseAttrs = resolve; }); },
         releaseAttrs: () => releaseAttrs(),
         get clearedSearchHighlights() { return clearedSearchHighlights; },
         get docRequest() { return requests.filter(item => item.url === "/api/filetree/getDoc").at(-1)?.data; }};
 };
+
+test("reusing a mobile editor closes the keyboard panel only when the document changes", async () => {
+    const state = setup();
+    const editor = await state.load();
+    await state.load();
+    assert.equal(state.closedPanels.length, 0);
+    editor.block.rootID = "previous";
+    await state.load();
+    assert.deepEqual(state.closedPanels, [editor]);
+});
 
 test("disabling document position restoration starts cold and reused mobile editors at the top", async () => {
     const state = setup(position(8000));

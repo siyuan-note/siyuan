@@ -782,7 +782,7 @@ const renderSlashMenu = (protyle: IProtyle, toolbarElement: Element) => {
         utilElement.innerHTML = getLiteSlashMenuHTML(items, !!isInAndroid());
         const buttons = getFrequentSlashButtons(utilElement, items.map(item => item.entryKey));
         prependFrequentSlashButtons(utilElement, getFrequentSlashItems(buttons, button => button.dataset.slashEntryKey));
-        protyle.hint.bindUploadEvent(protyle, utilElement);
+        protyle.hint.bindUploadEvent(protyle, utilElement, closeMobileKeyboardPanel);
         return;
     }
     const eligibleItems = hintSlash("", protyle, false, {visibilityRoot: SLASH_MENU_ROOT_PATH});
@@ -879,7 +879,7 @@ const renderSlashMenu = (protyle: IProtyle, toolbarElement: Element) => {
     const buttons = getFrequentSlashButtons(utilElement, eligibleItems
         .filter(item => item.html !== "separator").map(item => item.entryKey));
     prependFrequentSlashButtons(utilElement, getFrequentSlashItems(buttons, button => button.dataset.slashEntryKey));
-    protyle.hint.bindUploadEvent(protyle, utilElement);
+    protyle.hint.bindUploadEvent(protyle, utilElement, closeMobileKeyboardPanel);
 };
 
 export const showKeyboardToolbarUtil = (oldScrollTop: number) => {
@@ -1021,6 +1021,15 @@ const hideKeyboardToolbarUtil = (restoreKeyboard = false) => {
         getMobileToolbarPaddingElement(editor.protyle)?.style.setProperty("padding-bottom", "48px");
     }
     resetKeyboardToolbarUtilButtons();
+};
+
+export const closeMobileKeyboardPanel = (protyle: IProtyle) => {
+    if (toolbarProtyle !== protyle || (!showUtil && keyboardPanelTop === undefined)) {
+        return;
+    }
+    keyboardPanelClosing = false;
+    hideKeyboardToolbarUtil();
+    hideKeyboardToolbar(false);
 };
 
 export const hideKeyboardToolbarUtilOnEditorClick = () => {

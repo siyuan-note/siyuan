@@ -1,7 +1,7 @@
 import {getAVCellShowIcon} from "./entryIcon";
 import {isAVTimestampType} from "./capabilities";
 import {cloneAVCellValueSnapshot} from "./cellValue";
-import {getSubItemsCellStyle, getSubItemsControlHTML} from "./subItemsState";
+import {getSubItemsCellStyle, getSubItemsControlHTML, getSubItemsFooterHTML} from "./subItemsState";
 import {getConditionalItemStyle, getConditionalCellStyle} from "./conditionalColor";
 import {isTableLikeView} from "./viewType";
 import {updateFrozenColumns} from "./frozenColumns";
@@ -67,6 +67,7 @@ export const getRowHTML = (options: {
     rowIndex: number
     type: TAVView
     pinIndex?: number
+    placeholder?: boolean
 }) => {
     let html = "";
     if (options.type === "gallery") {
@@ -221,7 +222,7 @@ ${cell.color ? `color:${cell.color};` : ""}">${renderCell(cell.value, options.ro
     const treeColumnIndex = tableRow.hierarchy ? tableData.columns.findIndex(column =>
         !column.hidden && (!isList || column.type === "block")) : -1;
 
-    html = `<div class="av__row${tableRow.conditionalColors ? " av__row--conditional" : ""}${tableRow.hierarchy?.context ? " av__row--context" : ""}" data-index="${options.rowIndex}" data-id="${escapeAttr(tableRow.id)}"${tableRow.hierarchy ? ` data-parent-id="${escapeAttr(tableRow.hierarchy.parentID || "")}" data-depth="${tableRow.hierarchy.depth}"${tableRow.hierarchy.context ? ` aria-label="${window.siyuan.languages.avSubItemsContext}"` : ""}` : ""} style="${getConditionalItemStyle(tableRow)}">`;
+    html = `<div class="av__row${tableRow.conditionalColors ? " av__row--conditional" : ""}${tableRow.hierarchy?.context ? " av__row--context" : ""}${tableRow.hierarchy?.filterMismatch ? " av__row--filter-mismatch" : ""}" data-index="${options.rowIndex}" data-id="${escapeAttr(tableRow.id)}"${tableRow.hierarchy ? ` data-parent-id="${escapeAttr(tableRow.hierarchy.parentID || "")}" data-depth="${tableRow.hierarchy.depth}"${tableRow.hierarchy.context ? ` aria-label="${window.siyuan.languages.avSubItemsContext}"` : ""}` : ""} style="${getConditionalItemStyle(tableRow)}">`;
     if (pinIndex > -1) {
         html += `<div class="av__colsticky av__colsticky--freeze"><div class="av__firstcol"><svg><use xlink:href="#iconUncheck"></use></svg>${getFreezeDragHTML()}</div>`;
     } else {
@@ -254,7 +255,7 @@ ${cell.color ? `color:${cell.color};` : ""}">${index === treeColumnIndex ? getSu
             html += "</div>";
         }
     });
-    return html + "<div></div></div>";
+    return html + "<div></div></div>" + (!options.placeholder && tableRow.hierarchy ? getSubItemsFooterHTML(tableRow, tableData) : "");
 };
 
 const getFreezeDragHTML = () => `<div class="av__freeze-drag ariaLabel" data-position="east" aria-label="${escapeAttr(window.siyuan.languages.freezeDrag)}"></div>`;
@@ -1011,7 +1012,7 @@ export const insertRows = (options: {
     previousID: string,
     groupID?: string,
     parentID?: string,
-    sibling?: {id: string, above: boolean},
+    sibling?: {id: string, above: boolean} | "append",
     animate?: boolean,
     openFilteredItem?: boolean,
 }) => {
@@ -1043,7 +1044,8 @@ export const insertRows = (options: {
         context: getAVFilteredTipContext("target", options.protyle, options.openFilteredItem ?? true),
     }];
     if (options.sibling) {
-        // 树形分组有独立排序，使用同父项作为锚点，避免分页和后代行影响插入位置。
+        // 无锚点时由内核追加到完整同级序列末尾，避免把当前分页最后一行或后代当作同级锚点。
+        const anchor = options.sibling === "append" ? undefined : options.sibling;
         operations.push({
             action: "reparentAttrViewItems",
             avID,
@@ -1051,8 +1053,8 @@ export const insertRows = (options: {
             viewID,
             groupID: options.groupID,
             parentID: options.parentID,
-            previousID: options.sibling.above ? undefined : options.sibling.id,
-            nextID: options.sibling.above ? options.sibling.id : undefined,
+            previousID: anchor?.above ? undefined : anchor?.id,
+            nextID: anchor?.above ? anchor.id : undefined,
             srcIDs,
         });
     }

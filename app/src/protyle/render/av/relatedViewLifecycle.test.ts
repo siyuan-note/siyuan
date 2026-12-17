@@ -121,6 +121,29 @@ test("transaction refresh and retained attribute hosts preserve automatic templa
     assert.equal(f.automaticRefreshes.at(-1), true);
 });
 
+test("returning to a hidden document reactivates its related view after database edits", () => {
+    const f = fixture();
+    const body = f.panel(true);
+    const view = f.mount(body);
+    f.api.syncRelatedAVViews(body);
+    body.classList.add("fn__none");
+    f.listeners.forEach(listener => listener("target"));
+    f.flush();
+    assert.equal(view.host.active, false);
+    assert.equal(f.renderCount(), 1);
+
+    const {AVAttributePanel} = evaluateModule<typeof import("./attributePanel")>(
+        compileModule("src/protyle/render/av/attributePanel.ts"), {require: (id: string) => id === "./relatedView" ? f.api : {}});
+    const panel = Object.assign(Object.create(AVAttributePanel.prototype), {bodyElement: body});
+    body.classList.remove("fn__none");
+    panel.onTabShow();
+    assert.equal(view.host.active, true);
+    assert.equal(view.host.available, true);
+    assert.deepEqual(f.automaticRefreshes, [false, true]);
+    panel.onTabShow();
+    assert.equal(f.renderCount(), 2);
+});
+
 test("related refresh preserves the mounted table while new membership is pending", () => {
     const f = fixture();
     const source = f.panel(true);

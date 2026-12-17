@@ -32,6 +32,7 @@ const transactionActions: Record<IOperation["action"], true> = {
     "setAttrViewNewItemTemplates": true,
     "setAttrViewSubItems": true,
     "setAttrViewSubItemsDisplay": true,
+    "setAttrViewSubItemsFilterRootsOnly": true,
     "reparentAttrViewItems": true,
     "promoteAttrViewItems": true,
     "duplicateAttrViewSubtree": true,

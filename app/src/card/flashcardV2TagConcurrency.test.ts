@@ -3,6 +3,7 @@ import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
 import {ScriptTarget, transpileModule} from "typescript";
+import {buildFlashcardV2TagAssignmentGroups, getFlashcardV2TagSelection} from "./flashcardV2State";
 
 test("source tag editing loads the selected source's direct tags and ignores a closed or read-only editor", () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
@@ -112,16 +113,21 @@ test("tag definitions stay usable when deleting a tag refreshes the management v
     assert.equal(canOpen(), false);
 });
 
-test("tag creation and child editing serialize assignment saves and unknown close refreshes", async () => {
+const flush = () => new Promise(resolve => setImmediate(resolve));
+
+const openTags = (target: "card" | "source", ids: string | string[]) => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
     const script = source.slice(source.indexOf("const openFlashcardV2Tags ="), source.indexOf("const openFlashcardV2FlagDefinitions ="));
     const handlers = new Map<string, (event?: unknown) => void>();
     const nodes = new Map<string, any>();
     const node = (key: string): any => {
         if (!nodes.has(key)) {
+            const classes = new Set<string>();
             nodes.set(key, {value: key === "[data-tag-name]" ? "new" : "", disabled: false, innerHTML: "",
                 addEventListener: (type: string, handler: (event?: unknown) => void) => handlers.set(`${key}:${type}`, handler),
-                focus() {}});
+                focus() {}, querySelectorAll: (): HTMLButtonElement[] => [],
+                classList: {add: (name: string) => classes.add(name), remove: (name: string) => classes.delete(name),
+                    contains: (name: string) => classes.has(name)}});
         }
         return nodes.get(key);
     };
@@ -129,12 +135,13 @@ test("tag creation and child editing serialize assignment saves and unknown clos
     let options: any;
     let childClose: () => void;
     let refreshes = 0;
-    let assignments = 0;
+    const requests: Array<{tagIDs: string[], targetType: string, operationID: string}> = [];
+    let errors = 0;
     let release: () => void;
     let creationCallback: (value: unknown) => void;
-    let assignmentRelease: () => void;
-    let plans = 0;
-    const buttons = [node("cancel"), node("confirm")];
+    let assignmentRelease: (success: boolean) => void;
+    let operation = 0;
+    const buttons = [node("close"), node("submit")];
     const element = {isConnected: true,
         getAttribute: (key: string) => attrs.get(key), setAttribute: (key: string, value: string) => attrs.set(key, value),
         removeAttribute: (key: string) => attrs.delete(key),
@@ -145,15 +152,21 @@ test("tag creation and child editing serialize assignment saves and unknown clos
         Dialog: class {element = element; constructor(value: unknown) {options = value;} destroy() {
             if (options.beforeClose()) {element.isConnected = false; options.destroyCallback();}
         }},
-        fetchPost: (url: string, _payload: unknown, callback: (value: unknown) => void) => {
+        fetchPost: (url: string, payload: typeof requests[number], callback: (value: unknown) => void) => {
             if (url.endsWith("listEntities")) {callback({data: {entities: [{entityID: "old", payload: {id: "old"}}]}}); return Promise.resolve();}
             if (url.endsWith("saveTag")) {creationCallback = callback; return new Promise<void>(resolve => {release = resolve;});}
-            assignments++;
-            return new Promise<void>(resolve => {assignmentRelease = resolve;});
+            assert.equal(url, "/api/flashcard/setTagAssignments");
+            requests.push(payload);
+            return new Promise<void>(resolve => {
+                assignmentRelease = (success) => {
+                    if (success) {callback({});}
+                    resolve();
+                };
+            });
         },
         openFlashcardV2TagEditor: (_revision: unknown, _tags: unknown, _saved: unknown, close: () => void) => {childClose = close;},
-        FlashcardV2TagSave: class {close() {} async run(groups: any[], save: any) {return save(groups[0], {operationID: "save", changedAt: 1});}},
-        buildFlashcardV2TagAssignmentGroups: (ids: string[]) => {plans++; return [{targetIDs: ids, tagIDs: ["old"]}];},
+        genUUID: () => String(++operation),
+        buildFlashcardV2TagAssignmentGroups, getFlashcardV2TagSelection,
         flashcardV2ManagementBatchSize: 200,
         submitFlashcardV2Form: async (_element: unknown, save: () => Promise<boolean>) => {
             attrs.set("aria-busy", "true");
@@ -161,69 +174,135 @@ test("tag creation and child editing serialize assignment saves and unknown clos
         },
         createFlashcardV2Operation: () => () => ({operationID: "same", changedAt: 1}),
         readFlashcardV2Revision: (value: unknown) => value, isFlashcardTag() {},
-        getFlashcardV2TagSelection: () => ({selected: [] as string[], mixed: [] as string[]}),
         flashcardTagParentOptions: () => "", renderFlashcardTagChoices: () => "", renderFlashcardSelectedTags: () => "",
         escapeAttr: (value: string) => value, isMobile: () => false,
         flashcardV2DisclosureIcon: "",
-        window: {siyuan: {languages: {}}}, showMessage() {},
+        window: {siyuan: {languages: {close: "Close", retry: "Retry", confirm: "Confirm"}}}, showMessage() {errors++;},
+        target, ids,
         callback: () => {refreshes++;},
     };
-    runInNewContext(transpileModule(`${script}\nopenFlashcardV2Tags("card", "a", [], callback);`, {
+    const save = readFileSync("src/card/flashcardV2TagSave.ts", "utf8");
+    runInNewContext(transpileModule(`${save.slice(save.indexOf("class FlashcardV2TagSave"))}\n${script}\nopenFlashcardV2Tags(target, ids, [], callback);`, {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText, state);
     const edit = () => handlers.get("[data-tag-list]:click")({target: {closest: (selector: string) =>
         selector.includes("editTag") ? {dataset: {type: "editTag"}} : {dataset: {id: "old"}}}});
+    return {
+        element, attrs, options, node, edit, requests,
+        get childClose() {return childClose;},
+        get creationCallback() {return creationCallback;},
+        get refreshes() {return refreshes;},
+        get errors() {return errors;},
+        create: () => handlers.get('[data-type="createTag"]:click')(),
+        finishCreation: () => release(),
+        finishSave: (success = true) => assignmentRelease(success),
+        close: () => handlers.get("close:click")(),
+        submit: () => handlers.get("submit:click")(),
+        change: (value: string, checked = true) => handlers.get("[data-tag-list]:change")({target: {
+            type: "checkbox", value, checked, setAttribute() {},
+        }}),
+        remove: (id: string) => handlers.get("[data-selected-tags]:click")({target: {closest: () => ({dataset: {removeTag: id}})}}),
+    };
+};
+
+test("single card saves immediately, coalesces rapid changes and finishes before closing", async () => {
+    const editor = openTags("card", "a");
+    assert.match(editor.options.content, />Close</);
+    assert.doesNotMatch(editor.options.content, />Confirm</);
+    editor.change("old");
+    assert.deepEqual(editor.requests[0].tagIDs, ["old"]);
+    editor.change("next");
+    editor.remove("old");
+    assert.equal(editor.requests.length, 1);
+    assert.equal(editor.options.beforeClose(), false);
+    editor.finishSave();
+    await flush();
+    assert.deepEqual(editor.requests[1].tagIDs, ["next"]);
+    assert.equal(editor.element.isConnected, true);
+    editor.finishSave();
+    await flush();
+    assert.equal(editor.element.isConnected, false);
+    assert.equal(editor.refreshes, 1);
+});
+
+test("new source tags save automatically and failed assignments can be retried", async () => {
+    const editor = openTags("source", "a");
+    editor.create();
+    editor.creationCallback({data: {entityID: "same", payload: {id: "same"}}});
+    editor.finishCreation();
+    await flush();
+    assert.deepEqual(editor.requests[0].tagIDs, ["same"]);
+    assert.equal(editor.requests[0].targetType, "source");
+    editor.close();
+    editor.finishSave(false);
+    await flush();
+    assert.equal(editor.errors, 1);
+    assert.equal(editor.node("submit").classList.contains("fn__none"), false);
+    assert.equal(editor.element.isConnected, true);
+    editor.submit();
+    assert.equal(editor.node("submit").classList.contains("fn__none"), true);
+    assert.deepEqual(editor.requests[1], editor.requests[0]);
+    editor.finishSave();
+    await flush();
+    assert.equal(editor.element.isConnected, true);
+    editor.change("same", false);
+    assert.deepEqual(editor.requests[2].tagIDs, []);
+    editor.finishSave();
+    await flush();
+    editor.close();
+    assert.equal(editor.refreshes, 1);
+});
+
+test("batch tags require confirmation and serialize creation, editing and assignment saves", async () => {
+    const editor = openTags("card", ["a", "b"]);
+    const {edit, attrs, submit, close, create, element, node, requests} = editor;
+    assert.match(editor.options.content, />Confirm</);
     edit();
     assert.equal(attrs.get("aria-busy"), "true");
-    handlers.get("confirm:click")();
+    submit();
     assert.equal(element.isConnected, true);
-    assert.equal(assignments, 0);
+    assert.equal(requests.length, 0);
+    const childClose = editor.childClose;
     childClose();
     assert.equal(attrs.has("aria-busy"), false);
-    handlers.get('[data-type="createTag"]:click')();
+    create();
     assert.equal(attrs.get("aria-busy"), "true");
-    childClose = undefined;
     edit();
-    assert.equal(childClose, undefined);
-    handlers.get("confirm:click")();
-    handlers.get("cancel:click")();
+    assert.equal(editor.childClose, childClose);
+    submit();
+    close();
     assert.equal(element.isConnected, true);
-    release(); // 服务端可能已提交，但响应丢失。
-    await new Promise(resolve => setImmediate(resolve));
+    editor.finishCreation(); // 服务端可能已提交，但响应丢失。
+    await flush();
     assert.equal(attrs.has("aria-busy"), false);
-    let checkboxUpdates = 0;
-    const change = () => handlers.get("[data-tag-list]:change")({target: {
-        type: "checkbox", value: "old", checked: true, setAttribute() {checkboxUpdates++;}, closest: (): undefined => undefined,
-    }});
-    change();
-    handlers.get("confirm:click")();
-    assert.equal(assignments, 1);
+    editor.change("old");
+    assert.equal(requests.length, 0);
+    submit();
+    assert.equal(requests.length, 1);
     assert.equal(attrs.get("aria-busy"), "true");
-    childClose = undefined;
-    creationCallback = undefined;
+    const creationCallback = editor.creationCallback;
     edit();
-    handlers.get('[data-type="createTag"]:click')();
-    change();
-    handlers.get("confirm:click")();
-    assert.equal(childClose, undefined);
-    assert.equal(creationCallback, undefined);
-    assert.equal(plans, 1);
-    assert.equal(checkboxUpdates, 1);
-    assignmentRelease();
-    await new Promise(resolve => setImmediate(resolve));
-    handlers.get('[data-type="createTag"]:click')();
+    create();
+    editor.change("next");
+    submit();
+    assert.equal(editor.childClose, childClose);
+    assert.equal(editor.creationCallback, creationCallback);
+    assert.equal(requests.length, 1);
+    editor.finishSave(false);
+    await flush();
+    create();
     const before = node("[data-tag-list]").innerHTML;
     let lateRenders = 0;
     Object.defineProperty(node("[data-tag-list]"), "innerHTML", {
         get: () => before, set: () => {lateRenders++;},
     });
     element.isConnected = false; // 外部销毁绕过普通关闭守卫。
-    options.destroyCallback();
-    creationCallback({entityID: "late", payload: {id: "late"}});
-    release();
-    await new Promise(resolve => setImmediate(resolve));
+    editor.options.destroyCallback();
+    editor.creationCallback({data: {entityID: "late", payload: {id: "late"}}});
+    editor.finishCreation();
+    await flush();
     assert.equal(node("[data-tag-list]").innerHTML, before);
     assert.equal(lateRenders, 0);
-    assert.equal(refreshes, 1);
-    assert.equal(assignments, 1);
+    assert.equal(editor.refreshes, 1);
+    assert.equal(requests.length, 1);
 });

@@ -1184,6 +1184,8 @@ interface IAVItemHierarchy {
     depth: number;
     childCount: number;
     context: boolean;
+    /** 仅筛选顶层条目时，随顶层条目保留但自身不符合视图筛选的子项。仍计入统计，省略时不淡化。 */
+    filterMismatch?: boolean;
     expanded: boolean;
 }
 
@@ -1279,6 +1281,8 @@ interface IAVItemConditionalColors {
 
 interface IAVView {
     subItemsDisplay?: "flat" | "nested";
+    /** 树形表格、列表中仅对顶层条目应用视图筛选。默认为 false，搜索和当前文档筛选仍逐条匹配。 */
+    subItemsFilterRootsOnly?: boolean;
     nested?: IAVNestedResult;
     conditionalColors?: IAVConditionalColorRule[];
     name?: string;
@@ -1327,6 +1331,12 @@ interface IAVCalendarSettings {
      * 系统时间源或带显示模板的日期字段拒绝指定 calendarDate；省略或传 null 时沿用常规创建流程。
      */
     dateKeyID: string;
+    /**
+     * 可选结束字段。省略、空字符串或同一个字段时沿用开始字段单元格中的区间。
+     * 选择不同字段后分别取两列的主日期。只填写一列时在该日期显示条目。
+     * 结束字段失效时保留绑定，按开始字段的主日期显示。
+     */
+    endDateKeyID?: string;
     /** 可选单选字段，使用已有选项颜色；空字符串表示不使用字段颜色。 */
     colorKeyID: string;
     /** 一周起始日，0 为星期日，1 为星期一，依次至 6 为星期六。 */

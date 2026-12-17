@@ -480,7 +480,7 @@ func performTx(tx *Transaction) (ret *TxErr) {
 				ret = tx.doSetAttrViewColAttributePanelVisibility(op)
 			case "insertAttrViewBlock":
 				ret = tx.doInsertAttrViewBlock(op)
-			case "setAttrViewSubItems", "setAttrViewSubItemsDisplay", "reparentAttrViewItems", "promoteAttrViewItems", "duplicateAttrViewSubtree":
+			case "setAttrViewSubItems", "setAttrViewSubItemsDisplay", "setAttrViewSubItemsFilterRootsOnly", "reparentAttrViewItems", "promoteAttrViewItems", "duplicateAttrViewSubtree":
 				ret = tx.doAttributeViewSubItems(op)
 			case "removeAttrViewBlock":
 				ret = tx.doRemoveAttrViewBlock(op)

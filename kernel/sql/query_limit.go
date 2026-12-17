@@ -19,11 +19,16 @@ type QueryLimitInfo struct {
 // QueryWithRowLimitInfo 在 SQL 自身限制之外封顶返回行数，并多读取一行判断是否截断。
 // 直接执行原始语句，保留注释、递归查询和解析器不支持的 SQLite 语法。
 func QueryWithRowLimitInfo(stmt string, limit int) (rows []map[string]any, info QueryLimitInfo, err error) {
+	return QueryWithRowLimitInfoInBox(stmt, limit, "")
+}
+
+// QueryWithRowLimitInfoInBox 在目标笔记本的数据库内限制读取行数，避免先读出全部结果再截断。
+func QueryWithRowLimitInfoInBox(stmt string, limit int, boxID string) (rows []map[string]any, info QueryLimitInfo, err error) {
 	if limit < 1 || limit == math.MaxInt {
 		return nil, info, errors.New("invalid SQL row limit")
 	}
 	info.Limit = limit
-	rows, err = queryRawStmtRows(stmt, limit+1, nil, true)
+	rows, err = queryRawStmtRows(stmt, limit+1, nil, true, boxID)
 	if err != nil {
 		return nil, QueryLimitInfo{}, err
 	}

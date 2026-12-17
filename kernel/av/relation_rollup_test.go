@@ -137,7 +137,7 @@ func TestRollupExactRelationFilterUsesWholeSet(t *testing.T) {
 func TestRollupRelationContextFilterUsesDerivedValues(t *testing.T) {
 	source, target, rollup := relationRollupFixture()
 	table := &Table{Rows: []*TableRow{{ID: "project"}, {ID: "empty-project"}}}
-	filterByContext(table, source, nil, map[string]*AttributeView{target.ID: target},
+	FilterByContext(table, source, nil, map[string]*AttributeView{target.ID: target},
 		&FilterContext{KeyID: rollup.ID, CurrentDocumentItemIDs: []string{"alice"}})
 	if len(table.Rows) != 1 || table.Rows[0].ID != "project" {
 		t.Fatalf("unexpected context rows: %+v", table.Rows)

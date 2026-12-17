@@ -19,6 +19,11 @@ var ErrFileChanged = errors.New("source changed during operation")
 
 // WriteFileIfUnchanged 在同一文件锁内比对扫描源并原子写入；original 为 nil 时要求目标不存在。
 func WriteFileIfUnchanged(path string, original, data []byte) error {
+	return WriteFileIfUnchangedWithPreflight(path, original, data, nil)
+}
+
+// WriteFileIfUnchangedWithPreflight 在文件锁内确认源匹配后、替换文件前调用 beforeWrite。
+func WriteFileIfUnchangedWithPreflight(path string, original, data []byte, beforeWrite func()) error {
 	filelock.Lock(path)
 	defer filelock.Unlock(path)
 	current, err := os.ReadFile(path)
@@ -33,6 +38,9 @@ func WriteFileIfUnchanged(path string, original, data []byte) error {
 		return err
 	} else if !bytes.Equal(current, original) {
 		return fmt.Errorf("%w: %s", ErrFileChanged, path)
+	}
+	if beforeWrite != nil {
+		beforeWrite()
 	}
 	return gulu.File.WriteFileSafer(path, data, 0644)
 }

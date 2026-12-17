@@ -42,6 +42,7 @@ const rendererSource = () => {
     const integration = `exports.bindNativeDoubleClick = function(element, toolbar) {
         const protyle = {toolbar};
         const getAVTemplateInteractiveElement = () => undefined;
+        const isAndroidTouchDoubleClick = () => false;
         (function() { ${doubleClick}; }).call({element});
     };
     exports.createNativeTableTap = function(element) {

@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可以用屬性替區塊命名、加上別名，或記錄進度。每項屬性都有名稱和值，例如「進度」的值可以是 30。下方列出內建屬性，也說明如何新增自己的屬性。"
+					"Data": "可以給內容區塊起名、加別名，也可以用自訂屬性記錄進度。每項屬性都有名稱和值，例如「進度」的值可以是 30。"
 				}
 			]
 		},
@@ -63,12 +63,12 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "開啟目標區塊的 "
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "區塊標選單"
+					"TextMarkTextContent": "區塊標菜單"
 				},
 				{
 					"Type": "NodeText",
@@ -81,7 +81,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。先試著為一個段落填寫命名或別名，再重新開啟面板檢查結果；屬性描述的是這個區塊，不會取代正文。需要依進度篩選時，在自訂屬性中新增 progress，值填 30，再新增 priority，值填 2。儲存後依下方查詢範例使用 custom-progress 和 custom-priority。"
+					"Data": " 中填寫命名、別名或備註，正文保持不變。"
 				}
 			]
 		},
@@ -185,7 +185,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "區塊標選單"
+					"TextMarkTextContent": "區塊標菜單"
 				},
 				{
 					"Type": "NodeText",
@@ -249,7 +249,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "內置屬性"
+					"Data": "內建屬性"
 				}
 			]
 		},
@@ -434,7 +434,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在屬性面板中，多個別名分別顯示為標籤。點擊「新增別名」新增，點擊既有別名編輯，點擊其關閉圖示刪除。輸入時可用英文逗號分隔，批次新增多個別名。"
+					"Data": "一次新增多個別名時，用英文逗號分隔。"
 				}
 			]
 		},
@@ -448,25 +448,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 或移開輸入焦點儲存，按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Esc"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 取消本次輸入。新輸入會移除前後空白、過濾空項和完全相同的重複項。"
+					"Data": "首尾空格和重複的別名會自動去掉。"
 				}
 			]
 		},
@@ -495,7 +477,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "拖曳別名可調整順序，放開後儲存；觸控螢幕也支援拖曳。拖曳時按 "
+					"Data": "電腦和手機上都可以拖曳別名排序，鬆手後自動儲存。拖曳時按 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -504,7 +486,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 可取消排序。"
+					"Data": " 可取消。"
 				}
 			]
 		},
@@ -533,7 +515,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "例如，當我們為內容區塊設置了 "
+					"Data": "下面的 SQL 查詢會找出同時滿足 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -542,7 +524,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "、 "
+					"Data": " 和 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -551,7 +533,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 屬性後，則可以通過 SQL 查詢出所有進度為 30、優先級為 2 的內容區塊："
+					"Data": " 的內容區塊。"
 				}
 			]
 		},

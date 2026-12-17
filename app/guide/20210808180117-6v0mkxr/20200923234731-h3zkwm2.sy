@@ -85,7 +85,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Notes, assets, history, snapshots, flashcard progress and the current history retention period are preserved. Accounts, authentication, sync and encryption keys, AI/MCP connections, secrets, variables, language and network configuration are also preserved."
+					"Data": "Resetting leaves notes, assets, history, snapshots, flashcard progress, and history retention unchanged. It also keeps your accounts, authentication and sync settings, keys, AI and MCP connections, credentials, variables, language, and network settings."
 				}
 			]
 		},
@@ -156,7 +156,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Before resetting, exit SiYuan normally and back up the complete workspace. If you have encrypted notebooks, also keep separate, matching encryption key backups and confirm that the master password works. Delete old cloud sync directories and snapshots only after the new sync completes, data is verified, and recovery materials are safely preserved."
+					"Data": "Resetting the repository deletes its key and all local snapshots from this device and turns off cloud sync. It leaves the documents in your workspace intact."
 				}
 			]
 		},
@@ -191,7 +191,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "If the data repo key is correctly initialized on multiple devices before, the key is the same on all devices and can be set in "
+									"Data": "Check another device that synced this workspace. If it still has the key, choose "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -236,7 +236,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " retrieve"
+									"Data": " there and import the key on this device"
 								}
 							]
 						}
@@ -264,7 +264,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "If it has not been configured correctly before (for example, the keys on multiple devices are inconsistent) or all devices are unavailable and the key string cannot be obtained, you can reset the key by following the steps below:"
+									"Data": "Only reset the repository if you cannot retrieve a working key from any device"
 								}
 							]
 						},
@@ -303,7 +303,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "Exit SiYuan normally and back up the complete workspace; for encrypted notebooks, also preserve matching encryption key backups and the master password"
+													"Data": "If you use on-demand downloads, switch to “Download all” and wait for it to finish. Quit SiYuan normally and back up the entire workspace. For encrypted notebooks, save a separate key backup and check that the master password works"
 												}
 											]
 										}
@@ -331,6 +331,10 @@
 												"updated": "20261021111316"
 											},
 											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "Restart SiYuan and choose "
+												},
 												{
 													"Type": "NodeTextMark",
 													"TextMarkType": "kbd",
@@ -400,7 +404,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "Reinitialize the data repo key. After initializing the key on one device, other devices import the key"
+													"Data": "Generate a new repository key on one device and import it on the others"
 												}
 											]
 										}
@@ -430,7 +434,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "Use a new cloud sync directory; delete the old directory only after the new sync completes, data is verified, and recovery materials are safely preserved"
+													"Data": "Sync to a new cloud directory and check that your notes and assets are all there"
 												}
 											]
 										}
@@ -460,7 +464,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "Delete old cloud snapshots only after the new sync completes, data is verified, and recovery materials are safely preserved"
+													"Data": "Only after verifying your data and saving the keys and backups needed for recovery should you delete any old cloud directories or snapshots"
 												}
 											]
 										}
@@ -580,7 +584,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Images and files inserted into a document are references to assets. Deleting content from a document removes only the reference at that location, not the corresponding asset, because the same asset may also be referenced by other documents, databases, document title images, or HTML."
+					"Data": "When you insert an image or attachment, the note stores a reference to the file. Deleting it from the note removes just that reference."
 				}
 			]
 		},
@@ -594,21 +598,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "For example, if two notes use the same image, removing it from the first note still leaves the second one using the file. Keeping the attachment also allows undo and sync to work. To reclaim space, check for unused assets across the workspace."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-67csx38",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-67csx38",
-				"updated": "20261128162557"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Therefore, SiYuan does not automatically delete assets when content references are removed and does not provide an option to enable this behavior."
+					"Data": "For example, if two notes share an image, removing it from the first leaves it visible in the second. Databases, title images, and HTML can also use the same file."
 				}
 			]
 		},
@@ -622,7 +612,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After confirming that these files are no longer needed, review and clean them in "
+					"Data": "To free space, review the files under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -649,7 +639,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Cleanup operations are recorded in "
+					"Data": " and remove only those you no longer need. You can recover files deleted by mistake from "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -660,7 +650,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". If an asset is deleted by mistake, select Assets in Data History and roll it back."
+					"Data": " during the retention period."
 				}
 			]
 		},
@@ -784,7 +774,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "If installed via app store, please update via app store"
+									"Data": "If you installed SiYuan from an app store, update it through the same store"
 								}
 							]
 						}
@@ -812,7 +802,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "If it is installed through the installation package on the desktop, you can open the option of "
+									"Data": "If you used the Windows or macOS installer, turn on "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -839,7 +829,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ", so that SiYuan automatically downloads the latest installer and prompts you to install it. When you exit, you can open the release announcement, then choose Install now or Not now"
+									"Data": ". Once the update downloads, you can choose whether to install it when you quit"
 								}
 							]
 						}
@@ -867,7 +857,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "If it is installed by manual installation package, please download the installation package again to install"
+									"Data": "To update manually, download the latest package for your operating system"
 								}
 							]
 						}
@@ -885,7 +875,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "You can "
+					"Data": "You can also choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -894,7 +884,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ in "
+					"Data": " under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -917,21 +907,21 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Current Version"
+					"TextMarkTextContent": "Current version"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", or pay attention to "
+					"Data": " or download SiYuan from the "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
 					"TextMarkAHref": "https://b3log.org/siyuan/",
-					"TextMarkTextContent": "Official website"
+					"TextMarkTextContent": "official website"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to get the new version."
+					"Data": "."
 				}
 			]
 		},
@@ -960,21 +950,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Does it support data synchronization through a third-party sync disk?"
-				}
-			]
-		},
-		{
-			"ID": "20220808181718-tcv74v2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220808181718-tcv74v2",
-				"updated": "20220808181719"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Data synchronization through third-party synchronization disks is not supported, otherwise data may be corrupted. "
+					"Data": "Can I keep my workspace in a synced folder?"
 				}
 			]
 		},
@@ -988,7 +964,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Although it does not support third-party sync disks, it supports "
+					"Data": "No. Syncing the workspace folder directly can corrupt your data. To use your own storage service, see "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1013,7 +989,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "You can also transfer data manually by exporting and importing Data; this is not continuous synchronization. Back up the destination workspace before importing. See Import and Export for the scope and steps."
+					"Data": "To move notes once, export Data on one device and import it on the other. Back up the destination workspace first. See the import and export guide for details."
 				}
 			]
 		},
@@ -1048,34 +1024,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Desktop: "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Settings"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "App"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
+									"Data": "On desktop and mobile, choose "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1084,67 +1033,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Settings"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "App"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
+									"Data": " or "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "Import Data"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220619172044-r6xfdvm",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220619172044-r6xfdvm",
-						"updated": "20261016191102"
-					},
-					"Children": [
-						{
-							"ID": "20220619172044-ccusmko",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220619172044-ccusmko",
-								"updated": "20261016191102"
-							},
-							"Children": [
+								},
 								{
 									"Type": "NodeText",
-									"Data": "Mobile: "
+									"Data": " under "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1168,51 +1066,6 @@
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Export Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Settings"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "App"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Import Data"
 								}
 							]
 						}
@@ -1230,7 +1083,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On macOS, SiYuan will access the Desktop, Documents, and iCloud drive folders to detect whether the workspace is placed under the iCloud synchronization path. Please rest assured that SiYuan will never snoop on your personal data."
+					"Data": "On macOS, SiYuan checks the Desktop, Documents, and iCloud Drive folders to see whether iCloud syncs your workspace."
 				}
 			]
 		},
@@ -1245,7 +1098,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "What if some blocks (such as paragraph blocks in list items) cannot find the block icon?"
+					"Data": "Why are some block icons missing?"
 				}
 			]
 		},
@@ -1259,7 +1112,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "By default, block indicators are simplified. Lists with only one item retain both the list and list item indicators. To also show indicators hidden by the simplified display along the current block's first-child chain, turn on "
+					"Data": "SiYuan simplifies block icons by default. For example, the first paragraph inside a list item may have no visible icon. Turn on "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1295,7 +1148,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Each indicator opens the corresponding block menu and provides a drag handle."
+					"Data": " to open the menu for that paragraph or drag it by its icon."
 				}
 			]
 		},
@@ -1396,7 +1249,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The data is saved in the "
+					"Data": "SiYuan keeps your notes and related files in the "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " folder of your "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1407,7 +1269,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " folder, in the workspace/data/ folder:"
+					"Data": ". Here are the main folders inside it."
 				}
 			]
 		},
@@ -1441,17 +1303,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "assets"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ is used to save all inserted "
+									"Data": " holds "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1459,6 +1317,10 @@
 									"TextMarkBlockRefID": "20200924100744-br924ar",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "assets"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " inserted into notes"
 								}
 							]
 						}
@@ -1485,17 +1347,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "emojis"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ is used to save emoji images"
+									"Data": " holds custom emoji images"
 								}
 							]
 						}
@@ -1522,17 +1380,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "snippets"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ is used to save code snippets"
+									"Data": " holds code snippets"
 								}
 							]
 						}
@@ -1559,28 +1413,24 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "storage"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ is used to save query conditions, layouts and "
+									"Data": " stores search queries, layouts, and "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20221223221636-ms2b4w9",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "flashcards"
+									"TextMarkTextContent": "flashcard"
 								},
 								{
 									"Type": "NodeText",
-									"Data": ", etc"
+									"Data": " data"
 								}
 							]
 						}
@@ -1607,17 +1457,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "templates"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ is used to save "
+									"Data": " holds "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1651,17 +1497,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "widgets"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ is used to save "
+									"Data": " holds "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1695,17 +1537,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "plugins"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ is used to save "
+									"Data": " holds "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1713,6 +1551,28 @@
 									"TextMarkBlockRefID": "20230506205948-yah52eb",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "plugins"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ". The "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "themes"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " and "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "icons"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " folders hold third-party themes and icon packs"
 								}
 							]
 						}
@@ -1739,17 +1599,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "public"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ is used to save public data"
+									"Data": " holds public data"
 								}
 							]
 						}
@@ -1777,7 +1633,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "The rest of the folders are the notebook folders created by the user, files with the suffix of "
+									"Data": "Each notebook has its own folder. The "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1786,7 +1642,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​​​​ in the notebook folder store document data. Ordinary notebooks store document data as JSON. Encrypted notebooks store document files as ciphertext, which must not be read or edited directly as JSON. See "
+									"Data": " files in a regular notebook contain JSON. In encrypted notebooks, you cannot read or edit these files directly as JSON. See "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1838,15 +1694,19 @@
 			},
 			"Children": [
 				{
+					"Type": "NodeText",
+					"Data": "For paid features and subscriptions, see "
+				},
+				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20230805231614-vqn28eh",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Member&apos;s privileges"
+					"TextMarkTextContent": "Membership benefits"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " can only be used after payment, please refer to "
+					"Data": " and "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1885,7 +1745,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SiYuan is completely open source, and the complete source code can be found on GitHub."
+					"Data": "Yes. The full source code is available on GitHub."
 				}
 			]
 		},
@@ -1914,7 +1774,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The name \"SiYuan\" comes from the Chinese idiom \"饮水思源\", which means \"when drinking water, one should remember where it comes from\" and is used to describe the virtues of not forgetting one's roots and gratitude."
+					"Data": "The name SiYuan comes from the Chinese idiom “饮水思源”, which means “when drinking water, remember its source”. It expresses gratitude for where we come from."
 				}
 			]
 		},
@@ -1928,7 +1788,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "We hope that users of SiYuan note-taking software for knowledge management will not forget the sources and connections of their knowledge, and more importantly, will not forget to contribute to society and all of humanity with what they have learned."
+					"Data": "We hope your notes help you remember where ideas came from, discover connections between them, and use what you learn to give back to others."
 				}
 			]
 		}

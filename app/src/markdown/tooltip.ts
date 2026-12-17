@@ -19,6 +19,7 @@ export const createMarkdownTooltips = (root: HTMLElement) => {
     let target: HTMLElement;
     let described: HTMLElement;
     let dismissed: HTMLElement;
+    let hovered = false;
     let touchInput = view.matchMedia("(hover: none)").matches;
     let disposed = false;
     let feedbackTimeout: number;
@@ -55,6 +56,7 @@ export const createMarkdownTooltips = (root: HTMLElement) => {
         if (target !== element || described !== (focus ?? element)) hide();
         target = element;
         described = focus ?? element;
+        hovered = !focus && !feedback;
         // 提示只读取界面标签，正文链接、图片的 title 与序列化内容保持原样。
         tooltip.textContent = text;
         const ids = new Set((described.getAttribute("aria-describedby") ?? "").split(/\s+/).filter(Boolean));
@@ -80,8 +82,10 @@ export const createMarkdownTooltips = (root: HTMLElement) => {
             top = Math.max(0, Math.min(view.innerHeight - height, anchor.top + (anchor.height - height) / 2));
         } else {
             const north = position.endsWith("north");
-            const placement = getAnchoredMenuPosition(north ? view.innerHeight - anchor.top + gap : anchor.bottom + gap,
-                anchor.height + gap * 2, height, view.innerHeight, 0);
+            const southGap = hovered ? Math.max(gap,
+                parseFloat(view.getComputedStyle(tooltip).getPropertyValue("--b3-tooltips-south-gap")) || 0) : gap;
+            const placement = getAnchoredMenuPosition(north ? view.innerHeight - anchor.top + gap : anchor.bottom + southGap,
+                anchor.height + gap + southGap, height, view.innerHeight, 0);
             top = north ? view.innerHeight - placement.top - placement.height : placement.top;
             tooltip.style.maxHeight = `${placement.height}px`;
         }
@@ -146,7 +150,7 @@ export const createMarkdownTooltips = (root: HTMLElement) => {
         if (records.some(record => record.type === "attributes" &&
             ["class", "style", "hidden", "open"].includes(record.attributeName) &&
             (record.target as Element).contains(target))) {hide(); return;}
-        if (message(target) !== tooltip.textContent) show(target, described);
+        if (message(target) !== tooltip.textContent) show(target, hovered ? undefined : described);
     });
     observer.observe(root, {childList: true, subtree: true, attributes: true,
         attributeFilter: ["data-tooltip", "data-tooltip-shortcut", "aria-label", "class", "style", "hidden", "inert", "open"]});

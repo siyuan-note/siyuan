@@ -163,7 +163,7 @@ func (store *Store) CreateBasicSource(ctx context.Context, request BasicSourceRe
 }
 
 func basicCardIdentity(cardID, sourceID string) (templateID, variantKey string) {
-	forwardID := GeneratedCardID(sourceID, basicForwardTemplateID, BasicDirectionForward)
+	forwardID := BasicForwardCardID(sourceID)
 	if cardID == forwardID {
 		return basicForwardTemplateID, BasicDirectionForward
 	}
@@ -406,9 +406,14 @@ func basicActiveCardIDs(sourceID, direction string) []string {
 
 func basicCardIDs(sourceID string) []string {
 	return []string{
-		GeneratedCardID(sourceID, basicForwardTemplateID, BasicDirectionForward),
+		BasicForwardCardID(sourceID),
 		GeneratedCardID(sourceID, basicReverseTemplateID, BasicDirectionReverse),
 	}
+}
+
+// BasicForwardCardID 返回普通问答卡源正向卡的稳定 ID。
+func BasicForwardCardID(sourceID string) string {
+	return GeneratedCardID(sourceID, basicForwardTemplateID, BasicDirectionForward)
 }
 
 func (store *Store) ensureBasicEntities(ctx context.Context) error {

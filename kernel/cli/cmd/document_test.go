@@ -15,6 +15,7 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/model"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
 	"github.com/siyuan-note/siyuan/kernel/util"
+	"github.com/spf13/cobra"
 )
 
 func TestStructuredTitlesCLI(t *testing.T) {
@@ -77,5 +78,22 @@ func TestStructuredTitlesCLI(t *testing.T) {
 	}
 	if _, err := resolvePath(box.ID, "", "/Plain"); err == nil {
 		t.Fatal("unready index accepted")
+	}
+	cmd := &cobra.Command{}
+	cmd.Flags().String("parent", "", "")
+	if err := cmd.Flags().Set("parent", slash.Root.ID); err != nil {
+		t.Fatal(err)
+	}
+	if got, err := documentParentPath(cmd, box.ID); err != nil || got != slash.Path {
+		t.Fatalf("direct parent lookup: %q, %v", got, err)
+	}
+	if _, err := documentParentPath(cmd, "20261023000000-cli0002"); err == nil {
+		t.Fatal("accepted parent in another notebook")
+	}
+	if err := cmd.Flags().Set("parent", ""); err != nil {
+		t.Fatal(err)
+	}
+	if got, err := documentParentPath(cmd, box.ID); err != nil || got != "/" {
+		t.Fatal(got, err)
 	}
 }

@@ -80,7 +80,8 @@ describe("mobile top bar layout", () => {
             screen,
             innerWidth: 1200,
             innerHeight: 800,
-            matchMedia: () => ({matches: browser.innerWidth > browser.innerHeight}),
+            matchMedia: (query: string) => ({matches: query === "(min-width: 480px)" ?
+                browser.innerWidth >= 480 : browser.innerWidth > browser.innerHeight}),
         };
 
         Object.defineProperty(globalThis, "document", {
@@ -139,6 +140,11 @@ describe("mobile top bar layout", () => {
             }
 
             screen.orientation.type = "landscape-primary";
+            browser.innerWidth = 360;
+            updateMobileTopBarLayout();
+            assert.equal(bodyElement.classList.contains("mobile-topbar--merged"), false);
+            assert.deepEqual(topBarElement.children, [toolbarSidebarLeft, toolbarName, toolbarNameReadonly, toolbarSync, toolbarSidebarRight]);
+            browser.innerWidth = 800;
             updateMobileTopBarLayout();
             assert.equal(bodyElement.classList.contains("mobile-topbar--merged"), true);
             editorElement.classList.add("fn__none");

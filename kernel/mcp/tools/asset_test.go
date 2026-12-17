@@ -96,6 +96,11 @@ func TestNewAssetUploadToolResultPreservesPartialResults(t *testing.T) {
 	if !result.IsError {
 		t.Fatal("partial upload result must be marked as an error")
 	}
+	output := result.StructuredContent.(map[string]any)
+	if len(output["succeeded"].([]model.AssetUploadSuccess)) != 1 || len(output["failed"].([]model.AssetUploadFailure)) != 1 {
+		t.Fatal(output)
+	}
+
 	content := result.Content[0].Text
 	if !strings.Contains(content, "good.png -> assets/good.png") || !strings.Contains(content, "missing.png: file not found") {
 		t.Fatalf("partial upload content = %q", content)

@@ -25,7 +25,7 @@ const browserCases = async (sources: Record<string, string>, css: string, theme:
         check.equal(focus.outlineStyle, "solid");
         check.equal(focus.outlineWidth, "2px");
         const probe = document.createElement("span");
-        probe.style.color = "var(--b3-theme-primary)";
+        probe.style.color = "var(--b3-focus-color)";
         document.body.append(probe);
         check.equal(focus.outlineColor, getComputedStyle(probe).color);
         select.remove(); probe.remove();
@@ -171,6 +171,7 @@ const browserCases = async (sources: Record<string, string>, css: string, theme:
         check.ok(content.scrollWidth <= content.clientWidth + 1, `no horizontal clipping at ${width}: ${content.scrollWidth}/${content.clientWidth}`);
     }
     const action = unchangedRoot.querySelector<HTMLButtonElement>(".b3-dialog__action .b3-button:last-child");
+    check.ok(action.classList.contains("b3-button--text"), "Desktop color confirmation uses a text button");
     const dialogBounds = () => {
         const {top, height} = unchangedRoot.querySelector(".b3-dialog__container").getBoundingClientRect();
         return [top, height, action.getBoundingClientRect().top];

@@ -6,7 +6,7 @@
 		"id": "20260612191214-ymtlxn2",
 		"title": "命令列",
 		"type": "doc",
-		"updated": "20261128162543"
+		"updated": "20261213112536"
 	},
 	"Children": [
 		{
@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源筆記內建 CLI（Command Line Interface），可直接存取工作空間資料，無需啟動核心服務。適合腳本化處理、批次管理，以及搭配 AI 智能體對筆記資料進行讀寫操作。"
+					"Data": "思源的命令列工具（CLI）可以在終端機中搜尋筆記、批次修改內容或建立快照。腳本和 AI 智能體也能呼叫這些命令，無需先啟動核心服務。"
 				}
 			]
 		},
@@ -86,16 +86,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "CLI 可執行檔為 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "&lt;安裝目錄&gt;/resources/kernel/SiYuan-Kernel"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​，可透過 "
+					"Data": "命令 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -104,7 +95,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 命令呼叫。"
+					"Data": " 呼叫的是思源安裝目錄裡的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "&lt;安裝目錄&gt;/resources/kernel/SiYuan-Kernel"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -225,7 +225,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "如果找不到命令，請檢查 Windows 中思源的應用程式執行別名是否已啟用，以及 "
+									"Data": "如果找不到命令，請檢查商店版的應用執行別名是否啟用，以及 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -243,7 +243,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中。上述命令可檢查命令解析結果；同時安裝多個思源版本或 "
+									"Data": " 中。如果裝了多個版本，用上面的命令確認實際呼叫的程式，再檢查 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -252,7 +252,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 順序可能導致呼叫其他可執行檔"
+									"Data": " 順序"
 								}
 							]
 						},
@@ -376,13 +376,26 @@
 							},
 							"Children": [
 								{
+									"Type": "NodeText",
+									"Data": "在 "
+								},
+								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "strong",
 									"TextMarkTextContent": "Linux"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "：安裝後建立軟連結"
+									"Data": " 上，把下面的 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/path/to/SiYuan"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 換成實際安裝目錄，再建立符號連結"
 								}
 							]
 						},
@@ -405,7 +418,7 @@
 								},
 								{
 									"Type": "NodeCodeBlockCode",
-									"Data": "ln -s <安裝目錄>/resources/kernel/SiYuan-Kernel /usr/local/bin/siyuan\n"
+									"Data": "ln -s \"/path/to/SiYuan/resources/kernel/SiYuan-Kernel\" /usr/local/bin/siyuan\n"
 								},
 								{
 									"Type": "NodeCodeBlockFenceCloseMarker",
@@ -467,7 +480,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "支援時使用 "
+									"Data": "命令支援 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -476,7 +489,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 預演變更；預演成功不保證實際執行成功"
+									"Data": " 時，先預覽會改動哪些資料"
 								}
 							]
 						}
@@ -536,7 +549,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "單次 CLI 指令不支援加密筆記本及其區塊、原始檔案、歷史和快照檔案內容，即使已在應用中解鎖也不支援。工作空間中只要存在加密筆記本，"
+									"Data": "單次 CLI 命令不能存取加密筆記本及其區塊、原始檔案、歷史或快照檔案內容，即使已在應用中解鎖也是如此。工作空間裡只要有加密筆記本，就不能用 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -545,7 +558,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 就會被拒絕。請透過應用內的 "
+									"Data": "。請在應用的 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -581,7 +594,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 匯出資料封存檔，依 "
+									"Data": " 中匯出，按《"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -592,7 +605,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 說明復原，並分開保管相符的金鑰備份和主密碼"
+									"Data": "》的說明恢復。配套的金鑰備份和主密碼要分開保管"
 								}
 							]
 						}
@@ -998,7 +1011,7 @@
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "一般單次指令的指令碼應始終傳入 "
+							"Data": "在腳本里請用 "
 						},
 						{
 							"Type": "NodeTextMark",
@@ -1007,7 +1020,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": "，避免選錯資料。"
+							"Data": " 指定工作空間，避免改錯資料。未指定時，"
 						},
 						{
 							"Type": "NodeTextMark",
@@ -1016,7 +1029,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": " 可以回退至最後一個已註冊工作空間；"
+							"Data": " 可以使用最後註冊的工作空間。"
 						},
 						{
 							"Type": "NodeTextMark",
@@ -1025,7 +1038,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": " 依 "
+							"Data": " 按《"
 						},
 						{
 							"Type": "NodeTextMark",
@@ -1036,7 +1049,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": " 選擇工作空間，未指定 "
+							"Data": "》中的規則選擇工作空間，省略 "
 						},
 						{
 							"Type": "NodeTextMark",
@@ -1045,11 +1058,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": " 時使用設定的日誌層級。僅在支援的指令中使用 "
-						},
-						{
-							"Type": "NodeText",
-							"Data": "​"
+							"Data": " 時沿用配置的日誌級別。並非所有命令都支援 "
 						},
 						{
 							"Type": "NodeTextMark",
@@ -1059,15 +1068,6 @@
 						{
 							"Type": "NodeText",
 							"Data": "。"
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "--dry-run"
-						},
-						{
-							"Type": "NodeText",
-							"Data": " 用於預演支援的變更，不保證實際執行時所有檢查都會通過。"
 						}
 					]
 				}
@@ -1402,17 +1402,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "--hpath"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​：透過人類可讀路徑定位（如 "
+									"Data": " 用文件標題組成的路徑定位，例如 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1421,7 +1417,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​），適用於 "
+									"Data": "。可用於 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1430,16 +1426,12 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 和 "
+									"Data": " 和 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "import"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
 								}
 							]
 						}
@@ -1499,7 +1491,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260618123823-n8l9nsl",
-				"updated": "20261024162311"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -1514,7 +1506,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123823-mfpgqq7",
-				"updated": "20261016112115"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -1528,7 +1520,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260618123823-1nk5pvb",
-				"updated": "20261016112115"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -1547,7 +1539,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 支援以 "
+					"Data": " 可加 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1556,7 +1548,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 輸出 JSON 供指令碼處理。請核對各指令的輸出約定：即使全域格式設為 JSON，"
+					"Data": "，方便腳本讀取。即使加上 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--format json"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1565,7 +1566,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 仍輸出表格，"
+					"Data": " 預設仍輸出表格，"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1574,7 +1575,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 仍輸出原文。"
+					"Data": " 預設仍輸出檔案原文。"
 				}
 			]
 		},
@@ -1589,7 +1590,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "安全驗證"
+					"Data": "預演修改和刪除"
 				}
 			]
 		},
@@ -1603,7 +1604,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "對於支援 "
+					"Data": "先加上 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1612,7 +1613,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 的修改或刪除操作，先預演並核對 "
+					"Data": "，核對 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1621,7 +1622,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 輸出。預演不會執行實際執行時的全部檢查；移除參數前仍應確認工作空間和備份。"
+					"Data": " 後面的內容。預演不會執行全部檢查。去掉這個引數前，仍需確認工作空間選對了，並且有可用的備份。"
 				}
 			]
 		},
@@ -1650,25 +1651,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "透過 "
+					"Data": "用 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "dailynote create"
+					"TextMarkTextContent": "dailynote append"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ + "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "block append"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ 批次寫入日記記錄；透過 "
+					"Data": " 可以把文字直接追加到今日日記，還沒有日記時會自動建立。用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1677,7 +1669,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 批次設定文件圖示、標籤。"
+					"Data": " 可以設定文件圖示和標籤。"
 				}
 			]
 		},
@@ -1706,7 +1698,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": "用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1715,7 +1707,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 命令支援對 blocks 等系統表執行唯讀 SQL 查詢，用於統計分析區塊類型分布、最近修改文件等。"
+					"Data": " 對 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "blocks"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 等系統表執行唯讀查詢，例如統計各類區塊的數量，或查詢最近修改的文件。"
 				}
 			]
 		},
@@ -1744,11 +1745,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "以 "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
+					"Data": "用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1757,7 +1754,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 建立快照檢查點。"
+					"Data": " 建立快照。"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1766,7 +1763,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 僅匯出完整 "
+					"Data": " 只打包 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1775,7 +1772,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 目錄，不包含 "
+					"Data": " 目錄，"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1802,7 +1799,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 等工作空間目錄，不是整個工作空間備份；存在任何加密筆記本時會拒絕執行。"
+					"Data": " 等目錄需另行備份。工作空間包含加密筆記本時，請在應用中匯出。"
 				}
 			]
 		},
@@ -1812,7 +1809,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260618123823-higd400",
-				"updated": "20261128162557"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -1827,7 +1824,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123823-7kfhqkb",
-				"updated": "20260618123823"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -1842,7 +1839,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20260618123823-k899ye0",
-				"updated": "20260618123823"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -1855,11 +1852,70 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan --help           # 列出所有可用命令\nsiyuan block --help     # 檢視 block 子命令的參數說明\n"
+					"Data": "siyuan --help           # 列出所有可用命令\nsiyuan block --help     # 檢視 block 子命令的參數說明\nsiyuan skill --help\nsiyuan bazaar --help\nsiyuan web --help\nsiyuan http-request --help\nsiyuan unzip --help\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
 					"Data": "```"
+				}
+			]
+		},
+		{
+			"ID": "20261213112536-wc7rzsu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261213112536-wc7rzsu",
+				"updated": "20261213112536"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan flashcard --help"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 查看複習集和閃卡命令。處理筆記中的圖片時，先用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "image list"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "pdf list"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 列出圖片。預覽或擷取 PDF 圖片時，將清單中的版本號傳給 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "pdf preview"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "pdf extract"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。圖片預處理和 PDF 圖片預覽會傳回 Base64 資料。生成圖片和連網請求可能會向外部服務傳送資料並產生費用。"
 				}
 			]
 		},
@@ -1869,7 +1925,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123823-lxvuc99",
-				"updated": "20260618123823"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -1888,7 +1944,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "檢視已註冊的工作空間資訊。"
+					"Data": "先用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "workspace list"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 確認工作空間的路徑，再用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "workspace info"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 檢視詳情。"
 				}
 			]
 		},
@@ -2061,7 +2135,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123823-czs3p6f",
-				"updated": "20260618123823"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -2601,7 +2675,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123823-jv2jg2e",
-				"updated": "20260618123823"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -2615,12 +2689,80 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260618123823-ux1u46q",
-				"updated": "20260618123823"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "管理文件的建立、查詢、移動和刪除。"
+					"Data": "建立子文件時，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "document create --path"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 要填由文件 ID 組成的路徑。例如，把 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/parent-doc-id"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "parent-doc-id"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 換成上級文件的實際 ID。省略路徑會在筆記本根目錄建立文件。"
+				}
+			]
+		},
+		{
+			"ID": "20261213112536-4mc1evq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261213112536-4mc1evq",
+				"updated": "20261213112536"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "列出、建立或移動子文件時，可以用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--parent"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 指定上層文件 ID，此時請勿再傳入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--path"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--hpath"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -3383,7 +3525,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan document list --notebook notebook-id\nsiyuan document list --notebook notebook-id --hpath \"/資料夾\"\n\nsiyuan document create --notebook notebook-id --title \"新文件\"\nsiyuan document create --notebook notebook-id --title \"新文件\" --path \"/資料夾\"\nsiyuan document create --notebook notebook-id --title \"新文件\" --markdown \"# 標題\"\n\nsiyuan document get --id doc-id\nsiyuan document remove --id doc-id\nsiyuan document rename --id doc-id --title \"新標題\"\nsiyuan document duplicate --id doc-id\nsiyuan document info --id doc-id\nsiyuan document search \"關鍵字\"\n\nsiyuan document move --id doc-id --notebook target-nb\nsiyuan document move --id doc-id --notebook target-nb --hpath \"/目標資料夾\"\n"
+					"Data": "siyuan document list --notebook notebook-id\nsiyuan document list --notebook notebook-id --hpath \"/資料夾\"\n\nsiyuan document create --notebook notebook-id --title \"新文件\"\nsiyuan document create --notebook notebook-id --title \"新文件\" --path \"/parent-doc-id\"\nsiyuan document create --notebook notebook-id --title \"新文件\" --markdown \"# 標題\"\n\nsiyuan document get --id doc-id\nsiyuan document remove --id doc-id\nsiyuan document rename --id doc-id --title \"新標題\"\nsiyuan document duplicate --id doc-id\nsiyuan document info --id doc-id\nsiyuan document search \"關鍵字\"\n\nsiyuan document move --id doc-id --notebook target-nb\nsiyuan document move --id doc-id --notebook target-nb --hpath \"/目標資料夾\"\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -3397,7 +3539,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123823-c380p94",
-				"updated": "20260809232000"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -3411,12 +3553,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260618123823-4ehpfpb",
-				"updated": "20260618123823"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "對文件中的區塊進行查詢、插入、更新、刪除和移動。內容可透過 "
+					"Data": "寫入區塊內容時，用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3425,7 +3567,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 直接寫入，也可透過 "
+					"Data": " 直接傳入 Markdown，或用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3434,7 +3576,57 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 從檔案讀取。"
+					"Data": " 從檔案讀取。更新時加上 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--lock-type"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，如果新內容會改變區塊類型，思源就會拒絕這次更新。"
+				}
+			]
+		},
+		{
+			"ID": "20261213112536-uuektux",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261213112536-uuektux",
+				"updated": "20261213112536"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "寫入區塊 DOM 時加上 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--data-type dom"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。要在某個區塊前方插入，用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--next"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 指定該區塊 ID，插到後方則用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--previous"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。頁籤、心智圖及其子項預設鎖定區塊類型。"
 				}
 			]
 		},
@@ -3449,7 +3641,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20260618123823-hmq307w",
-				"updated": "20260618123823"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -3856,7 +4048,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "["
 								},
 								{
 									"Type": "NodeTextMark",
@@ -3865,7 +4057,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ ["
+									"Data": "​] ["
 								},
 								{
 									"Type": "NodeTextMark",
@@ -3902,7 +4094,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​]"
+									"Data": "] ["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--next"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
 								}
 							]
 						},
@@ -4149,6 +4350,19 @@
 								{
 									"Type": "NodeText",
 									"Data": "​]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " ["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--lock-type"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
 								}
 							]
 						},
@@ -4424,7 +4638,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123823-pyzz7jy",
-				"updated": "20260618123823"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -4592,7 +4806,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123823-5n9vh1d",
-				"updated": "20261024160716"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -4611,7 +4825,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "支援依筆記本、路徑和區塊類型篩選，並提供多種搜尋方法與排序。"
+					"Data": "可以按筆記本、路徑和區塊類型縮小搜尋範圍。要用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -4620,7 +4834,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 是語意搜尋，需要啟用嵌入模型並準備嵌入索引；請先在應用中依 "
+					"Data": " 按語意搜尋，請先在應用中按《"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -4631,7 +4845,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 完成設定和索引。資源檔案搜尋只支援方法 0–3。"
+					"Data": "》的說明啟用嵌入模型並建立索引。"
 				}
 			]
 		},
@@ -4849,7 +5063,79 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "按子類型過濾：h1 至 h6 為標題層級；list:o/u/t 為列表區塊，listItem:o/u/t 為列表項區塊（o=有序、u=無序、t=任務），可重複指定；不再支援裸 o/u/t"
+									"Data": "標題用 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "h1"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 到 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "h6"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "，清單用 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "list:o"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "、"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "list:u"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "、"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "list:t"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "，清單項目用 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "listItem:o"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "、"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "listItem:u"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "、"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "listItem:t"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "。o、u、t 分別表示有序、無序和任務，不能單獨使用。可多次指定"
 								}
 							]
 						}
@@ -5204,7 +5490,43 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "加上 --asset 可改為搜尋資源檔案（PDF/Word/Excel/txt 等）的內容索引，用 --ext 按副檔名過濾（可重複）。該模式下 --method 僅支援 0-3，--order-by 取值為 0 相關性降序、1 相關性升序、2 更新升序、3 更新降序。"
+					"Data": "新增 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--asset"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可搜尋 PDF、Word、Excel、文字等資源檔案的已索引內容。用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--ext"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 指定副檔名，可重複使用。此時 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--method"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 只支援 0 到 3。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--order-by"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 選 0 或 1 按相關性降序或升序排列，選 2 或 3 按更新時間升序或降序排列。"
 				}
 			]
 		},
@@ -5245,7 +5567,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "加上 --get-asset 改為按路徑取得單一資源檔案的完整已索引內容（位置參數作為路徑，如 assets/report.pdf）。適合在 --asset 搜尋後取某個檔案的全文。"
+					"Data": "用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--asset"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 找到檔案後，可把路徑作為引數，再加上 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--get-asset"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，讀取該檔案已編入索引的全部文字。"
 				}
 			]
 		},
@@ -5282,7 +5622,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123823-62idd5q",
-				"updated": "20260618123823"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -5455,7 +5795,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123823-0jo0f52",
-				"updated": "20260618123823"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -5474,7 +5814,34 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "將資料上傳到雲端或從雲端下載。"
+					"Data": "執行 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan sync"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 同步資料。完全手動模式需要指定方向。先確認哪一端的資料要保留，再用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "sync push"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 上傳或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "sync pull"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 下載。"
 				}
 			]
 		},
@@ -5686,7 +6053,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123823-fcc5zu8",
-				"updated": "20261016112115"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -5705,7 +6072,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "匯出文件至不同格式，"
+					"Data": "用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -5714,7 +6081,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 指定輸出檔案。"
+					"Data": " 指定匯出檔案。"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -5723,7 +6090,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 僅封裝工作空間的 "
+					"Data": " 只打包 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -5732,7 +6099,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 目錄，存在任何加密筆記本時會拒絕執行。支援的應用內備份與復原方式見 "
+					"Data": " 目錄。工作空間裡有加密筆記本時，請按《"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -5743,7 +6110,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": "》中的說明在應用裡備份和恢復。"
 				}
 			]
 		},
@@ -6270,7 +6637,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123823-sl7sdvi",
-				"updated": "20261016112115"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -6289,7 +6656,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "將外部檔案匯入到指定筆記本。"
+					"Data": "匯入 Markdown 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".sy.zip"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 時，請指定目標筆記本。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "import data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 會把備份寫入目前工作空間，可能覆蓋同名檔案。匯入前請先備份。"
 				}
 			]
 		},
@@ -6688,7 +7073,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260630162856-ttrk7s5",
-				"updated": "20260630162856"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -6707,7 +7092,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "列出、閱讀雲端收集箱剪藏（網頁、訊息、附件等），並將它們轉換為本機文件。需要訂閱會員。"
+					"Data": "訂閱會員可以查看雲端收集箱，將剪藏轉成本機文件。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "inbox convert"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 預設會刪除轉換成功的雲端原件。若要保留原件，請加上 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--remove-after=false"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -6739,7 +7142,7 @@
 									"Children": [
 										{
 											"Type": "NodeText",
-											"Data": "Command"
+											"Data": "命令"
 										}
 									]
 								},
@@ -6749,7 +7152,7 @@
 									"Children": [
 										{
 											"Type": "NodeText",
-											"Data": "Arguments"
+											"Data": "參數"
 										}
 									]
 								},
@@ -6759,7 +7162,7 @@
 									"Children": [
 										{
 											"Type": "NodeText",
-											"Data": "Description"
+											"Data": "說明"
 										}
 									]
 								}
@@ -6885,7 +7288,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "取得單條剪藏的完整 markdown"
+									"Data": "取得一則剪藏的完整 Markdown 內容"
 								}
 							]
 						}
@@ -7037,7 +7440,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan inbox list\nsiyuan inbox list --page 2\n\nsiyuan inbox get --id shorthand-id\n\nsiyuan inbox convert --ids \"id1,id2\" --notebook notebook-id\nsiyuan inbox convert --ids \"id1,id2\" --notebook notebook-id --path \"/資料夾\"\nsiyuan inbox convert --ids \"id1\" --notebook notebook-id --remove-after=false\n"
+					"Data": "siyuan inbox list\nsiyuan inbox list --page 2\n\nsiyuan inbox get --id shorthand-id\n\nsiyuan inbox convert --ids \"id1,id2\" --notebook notebook-id --remove-after=false\nsiyuan inbox convert --ids \"id1,id2\" --notebook notebook-id --path \"/資料夾/\" --remove-after=false\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -7051,7 +7454,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123823-j69nhj0",
-				"updated": "20261128162557"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -7070,7 +7473,34 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "檢視和管理文件歷史版本。先用 history get 檢查目標內容，再執行 history rollback；回復會改寫對應的目前資料。history clear 會清空全部歷史，清理前先確認不再需要這些還原點，並保留目前資料的備份。"
+					"Data": "先用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "history get"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 檢視歷史版本。確認無誤後再用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "history rollback"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 回復，它會改寫目前資料。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "history clear"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 會清空全部歷史，清理前請備份目前資料，確認不再需要這些恢復點。"
 				}
 			]
 		},
@@ -7587,7 +8017,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan history list\nsiyuan history list --notebook notebook-id --op delete --type 0 --page 1\nsiyuan history search \"關鍵字\" --notebook notebook-id --op update\nsiyuan history get --path \"history/...\"\nsiyuan history rollback --path \"history/...\"\nsiyuan history clear\n"
+					"Data": "siyuan history list\nsiyuan history list --notebook notebook-id --op delete --type 0 --page 1\nsiyuan history search \"關鍵字\" --notebook notebook-id --op update\nsiyuan history get --path \"history/...\"\nsiyuan history rollback --path \"history/...\"\nsiyuan history clear --dry-run\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -7601,7 +8031,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123823-u9bugi8",
-				"updated": "20261128162557"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -7620,7 +8050,34 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "建立和管理工作空間快照。repo checkout 回復到所選快照，repo file rollback 只還原指定檔案；先預覽或比較內容，並備份需要保留的目前資料。repo purge 清理舊快照，會減少可用的還原點。"
+					"Data": "復原前請先比較快照並備份要保留的目前資料。用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "repo checkout"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 回到指定快照，只恢復一個檔案則用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "repo file rollback"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "repo purge"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 會清理舊快照，可用的恢復點會減少。"
 				}
 			]
 		},
@@ -8381,7 +8838,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan repo list\nsiyuan repo list --tag --page 1\nsiyuan repo create --memo \"升級前備份\"\nsiyuan repo tag --id snapshot-id --name \"v1.0\"\nsiyuan repo untag --name \"v1.0\"\nsiyuan repo checkout --id snapshot-id\nsiyuan repo diff --left id1 --right id2\nsiyuan repo search \"關鍵字\"\nsiyuan repo purge\nsiyuan repo file get --id file-id\nsiyuan repo file rollback --id file-id\nsiyuan repo file open --id file-id\nsiyuan repo file export --id file-id\n"
+					"Data": "siyuan repo list\nsiyuan repo list --tag --page 1\nsiyuan repo create --memo \"升級前備份\"\nsiyuan repo tag --id snapshot-id --name \"v1.0\"\nsiyuan repo untag --name \"v1.0\"\nsiyuan repo checkout --id snapshot-id\nsiyuan repo diff --left id1 --right id2\nsiyuan repo search \"關鍵字\"\nsiyuan repo purge --dry-run\nsiyuan repo file get --id file-id\nsiyuan repo file rollback --id file-id\nsiyuan repo file open --id file-id\nsiyuan repo file export --id file-id\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -8395,7 +8852,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123823-2db6bge",
-				"updated": "20260618123823"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -8414,7 +8871,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "檢視區塊的反向連結和提及關係，重新整理反向連結索引。"
+					"Data": "查詢哪些區塊引用或提及了這個區塊，也可以重新整理反向連結索引。"
 				}
 			]
 		},
@@ -8802,7 +9259,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123823-mlzvrcc",
-				"updated": "20260618123823"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -8821,7 +9278,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "管理標籤的檢視、重新命名和刪除。"
+					"Data": "可以按關鍵詞查詢標籤，或重新命名、刪除標籤。"
 				}
 			]
 		},
@@ -9078,7 +9535,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123823-hday5ze",
-				"updated": "20261128162557"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -9097,7 +9554,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "取得和設定區塊的自訂屬性。"
+					"Data": "可以讀取區塊的內建屬性和自訂屬性，一次設定多個值。"
 				}
 			]
 		},
@@ -9363,7 +9820,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123823-7nss21w",
-				"updated": "20260618123823"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -9382,7 +9839,34 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "管理文件中的資源檔案。"
+					"Data": "清理前，先用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "asset unused"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 核對檔案清單。執行 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "asset clean"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 時若不指定 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--path"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，會清理所有未使用的資源。"
 				}
 			]
 		},
@@ -9673,7 +10157,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan asset upload --id doc-id --file ./image.png --file ./doc.pdf\nsiyuan asset unused\nsiyuan asset clean\nsiyuan asset clean --path \"assets/xxx.png\"\nsiyuan asset stat --path \"assets/image/xxx.png\"\n"
+					"Data": "siyuan asset upload --id doc-id --file ./image.png --file ./doc.pdf\nsiyuan asset unused\nsiyuan asset clean --dry-run\nsiyuan asset clean --path \"assets/xxx.png\" --dry-run\nsiyuan asset stat --path \"assets/image/xxx.png\"\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -9687,7 +10171,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123823-vve0o4s",
-				"updated": "20260618123823"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -9706,7 +10190,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "管理書籤的檢視、重新命名和刪除。"
+					"Data": "檢視書籤，按名稱修改或刪除。"
 				}
 			]
 		},
@@ -9987,7 +10471,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123823-68rq10j",
-				"updated": "20261024162311"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -10001,12 +10485,107 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260618123823-i7mnve2",
-				"updated": "20260618123823"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "管理資料庫的欄位、列和檢視。"
+					"Data": "用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--av"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 指定要操作的資料庫。清理前，請用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "database unused"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 檢查清單。不指定 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--av"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 就執行 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "database clean"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 會清理所有未使用的資料庫。"
+				}
+			]
+		},
+		{
+			"ID": "20261213112536-r5yf21p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261213112536-r5yf21p",
+				"updated": "20261213112536"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "database create --parent"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 指定父區塊 ID 建立資料庫。把傳回的資料庫、區塊和檢視 ID 傳給 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "database view get"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。修改篩選、排序、分組或版面配置時，把查詢結果中的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "revision"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 傳給 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--revision"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。批次新增資料列時，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "database items add --av db-id --items -"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 會從標準輸入讀取 JSON 陣列。"
 				}
 			]
 		},
@@ -11355,7 +11934,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan database search \"關鍵字\"\nsiyuan database get --av db-id\nsiyuan database render --av db-id --view view-id --query \"篩選\" --page 1 --size 50\nsiyuan database keys --av db-id\n\nsiyuan database key add --av db-id --name \"狀態\" --type select\nsiyuan database key add --av db-id --name \"金額\" --type number --icon 1f4b0\nsiyuan database key add --av db-id --name \"備註\" --type text --prev previous-key-id\nsiyuan database key remove --av db-id --key key-id --remove-relation-dest\n\nsiyuan database unused\nsiyuan database clean\nsiyuan database clean --av db-id\n\nsiyuan database item add --av db-id\nsiyuan database item add --av db-id --block block-id --content \"文字\"\nsiyuan database item add --av db-id --view view-id --previous prev-id\nsiyuan database item remove --av db-id --ids \"item1,item2\"\nsiyuan database item update --av db-id --key key-id --item item-id --value '{\"content\": \"新值\"}'\n"
+					"Data": "siyuan database search \"關鍵字\"\nsiyuan database get --av db-id\nsiyuan database render --av db-id --view view-id --query \"篩選\" --page 1 --size 50\nsiyuan database keys --av db-id\n\nsiyuan database key add --av db-id --name \"狀態\" --type select\nsiyuan database key add --av db-id --name \"金額\" --type number --icon 1f4b0\nsiyuan database key add --av db-id --name \"備註\" --type text --prev previous-key-id\nsiyuan database key remove --av db-id --key key-id --remove-relation-dest\n\nsiyuan database unused\nsiyuan database clean --dry-run\nsiyuan database clean --av db-id --dry-run\n\nsiyuan database item add --av db-id\nsiyuan database item add --av db-id --block block-id --content \"文字\"\nsiyuan database item add --av db-id --view view-id --previous prev-id\nsiyuan database item remove --av db-id --ids \"item1,item2\"\nsiyuan database item update --av db-id --key key-id --item item-id --value '{\"content\": \"新值\"}'\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -11369,7 +11948,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123823-15eexa2",
-				"updated": "20260618123823"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -11388,7 +11967,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "管理每日筆記的建立和內容附加。"
+					"Data": "在今日日記的開頭或末尾新增內容時，如果日記還不存在，思源會先建立它。"
 				}
 			]
 		},
@@ -11701,7 +12280,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123823-chsmlf1",
-				"updated": "20260809232000"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -11720,7 +12299,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "管理範本檔案，支援搜尋、建立、演算和將文件另存為範本。範本路徑為 "
+					"Data": "讀寫範本時，路徑從 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -11729,7 +12308,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 下的相對路徑。"
+					"Data": " 開始計算。還可以把已有文件另存為範本。"
 				}
 			]
 		},
@@ -12194,7 +12773,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123823-oez8c91",
-				"updated": "20260618123823"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -12208,12 +12787,116 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260618123823-zg85ys6",
-				"updated": "20260618123823"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "操作工作空間內的檔案，所有路徑均為工作空間相對路徑。"
+					"Data": "檔案操作的目標路徑都相對於工作空間。例如，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/temp/readme.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 指的是工作空間 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "temp"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 目錄裡的檔案。"
+				}
+			]
+		},
+		{
+			"ID": "20261213112536-v55esj5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261213112536-v55esj5",
+				"updated": "20261213112536"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "編輯 UTF-8 文字檔時，先用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "file read temp/demo.txt --with-metadata"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 讀取 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "revision"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。執行 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "file edit"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 時用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--expected-revision"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 指定這個版本，用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--edits"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 傳入由 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "oldText"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "newText"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 配對組成的 JSON 陣列。每段原文必須恰好出現一次。加上 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--dry-run"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可以預覽差異。"
 				}
 			]
 		},
@@ -13023,7 +13706,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 預設為 "
+					"Data": " 預設是 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -13032,7 +13715,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，設定 "
+					"Data": "。要關閉為瀏覽器擴充套件額外提供的 6806 埠反向代理，設定 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -13041,7 +13724,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 可關閉供瀏覽器擴充功能使用的額外 6806 連接埠反向代理。該參數不改變 "
+					"Data": "。這不會改變 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -13050,7 +13733,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 或發布服務；主服務設定為 "
+					"Data": " 或發布服務的埠。主服務若使用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -13059,7 +13742,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 時仍監聽 6806。原先透過該反向代理連線的用戶端需要改用主服務的實際連接埠。移除該參數或將其設為 true 並重新啟動核心即可恢復反向代理。"
+					"Data": "，仍會監聽 6806。原先透過代理連線的用戶端需要改用主服務埠。去掉該引數或設為 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "true"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 後重新啟動核心，就能恢復反向代理。"
 				}
 			]
 		},

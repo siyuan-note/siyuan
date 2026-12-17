@@ -1,5 +1,7 @@
 import {test} from "node:test";
-import {readLastWorkspace} from "./lastWorkspace";
+import {paths as runtimePaths} from "../shared/runtime";
+import {mockElectron} from "../fixtures/electronStub";
+import {readLastWorkspace, workspaceSelectionFile} from "./lastWorkspace";
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const os = require("node:os");
@@ -81,4 +83,48 @@ test("readLastWorkspace treats an empty list as no previous workspace", () => {
             lastWorkspacePath: "", lastWorkspaceMissing: false, missingWorkspacePath: "", availableWorkspaces: [],
         });
     });
+});
+
+test("workspace selection persists locally and only prompts on interactive startup", (t: any) => {
+    mockElectron(t);
+    const {systemSettingHandlers} = require("../ipc/systemSettings");
+    const previous = runtimePaths.confDir;
+    const environment = process.env.SIYUAN_WORKSPACE_PATH;
+    const {root, paths} = makeDirectories("first", "第二个 #1");
+    try {
+        delete process.env.SIYUAN_WORKSPACE_PATH;
+        withConfDir([paths[1], paths[0], path.join(root, "removed"), paths[1]], confDir => {
+            runtimePaths.confDir = confDir;
+            const get = {cmd: "getWorkspaceSelection"};
+            const set = {cmd: "setWorkspaceSelection", enabled: true};
+            const invoke = (data, overrides = {}) => systemSettingHandlers[data.cmd]({
+                data, initialized: true, kernelTarget: {mode: "local"}, isMainFrame: true, ...overrides,
+            });
+            assert.deepEqual(invoke(get), {enabled: false});
+            for (const overrides of [{initialized: false}, {isMainFrame: false}, {kernelTarget: {mode: "remote"}}]) {
+                assert.throws(() => invoke(set, overrides), /unavailable/);
+            }
+            assert.throws(() => invoke({...set, enabled: "false"}), /Invalid/);
+            assert.deepEqual(invoke(set), {enabled: true});
+            assert.deepEqual(invoke(get), {enabled: true});
+            const available = (hidden = false) => readLastWorkspace(confDir, assert.fail, hidden).availableWorkspaces;
+            assert.deepEqual(available(), [paths[1], paths[0]]);
+            assert.deepEqual(available(true), []);
+            process.env.SIYUAN_WORKSPACE_PATH = paths[0];
+            assert.deepEqual(available(), []);
+            delete process.env.SIYUAN_WORKSPACE_PATH;
+            assert.deepEqual(invoke({...set, enabled: false}), {enabled: false});
+            assert.deepEqual(available(), []);
+            fs.writeFileSync(workspaceSelectionFile(confDir), "{");
+            assert.throws(() => invoke(get), SyntaxError);
+            const logged = [];
+            assert.deepEqual(readLastWorkspace(confDir, message => logged.push(message)).availableWorkspaces, []);
+            assert.match(logged[0], /read workspace selection setting failed/);
+        });
+    } finally {
+        if (environment === undefined) delete process.env.SIYUAN_WORKSPACE_PATH;
+        else process.env.SIYUAN_WORKSPACE_PATH = environment;
+        runtimePaths.confDir = previous;
+        fs.rmSync(root, {recursive: true, force: true});
+    }
 });

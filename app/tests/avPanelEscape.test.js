@@ -55,7 +55,10 @@ const runCases = async (compiled, mobile) => {
     let submissions = 0;
     const panel = load(compiled.panel, {
         "./panels/registry": {getAVPanelDescriptor: () => ({
-            render: context => {context.html = "<input>"; return true;},
+            render: context => {
+                context.html = context.options.type === "date" ? '<input type="checkbox"><input data-date-endpoint>' : "<input>";
+                return true;
+            },
             bind: context => {context.closeCB = () => submissions++;},
         })},
         "./groups": {getPageSize: () => ({unGroupPageSize: 50, groupPageSize: {}})},
@@ -97,11 +100,15 @@ const runCases = async (compiled, mobile) => {
             cellElements: cells, data: {viewType: "table"}});
         const element = document.querySelector(".av__panel");
         check.ok(element);
-        element.querySelector("input").focus();
+        if (type === "date") {
+            check.equal(document.activeElement, element.querySelector("[data-date-endpoint]"), "Opening a date focuses the field after the switches");
+        } else {
+            element.querySelector("input").focus();
+        }
         return element;
     };
     const escape = () => {
-        const input = document.querySelector(".av__panel input");
+        const input = document.querySelector(".av__panel input:not([type=checkbox])");
         const event = new KeyboardEvent("keydown", {key: "Escape", bubbles: true, cancelable: true});
         let failure;
         input.addEventListener("keydown", event => {

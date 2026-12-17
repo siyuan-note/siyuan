@@ -84,16 +84,30 @@ const browserCases = (css, header, mobile) => {
                 }
             }
             const container = document.querySelector(".av__container");
+            const template = create.querySelector('[data-type="av-add-template"]');
+            check.ok(template.offsetWidth >= 28 && template.offsetHeight >= 28, "the template arrow keeps its touch target");
             container.scrollLeft = container.scrollWidth;
             check.ok(create.getBoundingClientRect().right <= container.getBoundingClientRect().right + 1,
                 `${size}: the new-item buttons remain reachable`);
             if (size === 16) {
-                if (container.clientWidth >= 340) {
+                if (container.clientWidth >= 272) {
                     check.ok(container.scrollWidth <= container.clientWidth + 1, "normal text fits without scrolling");
                 }
                 const label = view.querySelector("span");
                 check.ok(label.scrollWidth > label.clientWidth, "long view names are truncated");
             }
+            // 非表格视图不会横向滚动整个容器，长翻译下模板按钮也应可达。
+            container.scrollLeft = 0;
+            container.classList.add("fn__block");
+            container.style.width = "272px";
+            if (size === 16) {
+                check.ok(template.getBoundingClientRect().right <= container.getBoundingClientRect().right + 1,
+                    "the complete New button fits on a 320px phone");
+            }
+            create.firstElementChild.textContent = "새로 만들기";
+            toolbar.scrollLeft = toolbar.scrollWidth;
+            check.ok(template.getBoundingClientRect().right <= container.getBoundingClientRect().right + 1,
+                "the toolbar scrolls independently when needed");
             toolbar.classList.add("av__views--search");
             check.equal(getComputedStyle(create).display, "none");
             check.equal(getComputedStyle(view).display, "none");

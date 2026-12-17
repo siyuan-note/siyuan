@@ -588,7 +588,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Текстовые файлы размером более 4 МБ не поддерживаются"
+									"Data": "Для текстовых файлов предел составляет 4 МиБ"
 								}
 							]
 						}
@@ -616,7 +616,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "PDF-файлы объёмом более 1024 страниц не поддерживаются"
+									"Data": "В PDF должно быть не более 1024 страниц"
 								}
 							]
 						}
@@ -644,7 +644,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "По умолчанию PDF-файлы размером более 128 МБ не поддерживаются; увеличить лимит до 256 МБ можно с помощью переменной окружения "
+									"Data": "По умолчанию размер PDF ограничен 128 МиБ. Переменная окружения "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -653,16 +653,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ (значение указывается в байтах), например:"
+									"Data": " задаёт предел в байтах. Например, "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": "SIYUAN_PDF_ASSET_CONTENT_INDEX_MAX_SIZE=256000000"
+									"TextMarkTextContent": "SIYUAN_PDF_ASSET_CONTENT_INDEX_MAX_SIZE=268435456"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": " увеличивает его до 256 МиБ"
 								}
 							]
 						}
@@ -690,7 +690,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "В клиентах Android/iOS поиск по содержимому PDF не поддерживается."
+									"Data": "Локальные ядра Android, iOS и HarmonyOS не поддерживают поиск по тексту PDF"
 								}
 							]
 						}

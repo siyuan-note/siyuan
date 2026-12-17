@@ -194,7 +194,8 @@ func pandocZipPath(pandocDir, goos, goarch string) string {
 	name := ""
 	switch goos {
 	case "windows":
-		if "amd64" == goarch {
+		// Windows 11 ARM64 通过系统的 x64 仿真运行内置 Pandoc。
+		if "amd64" == goarch || "arm64" == goarch {
 			name = "pandoc-windows-amd64.zip"
 		}
 	case "darwin":
@@ -214,7 +215,7 @@ func pandocZipPath(pandocDir, goos, goarch string) string {
 
 func pandocBinPath(pandocDir string) string {
 	if gulu.OS.IsWindows() {
-		if "amd64" == runtime.GOARCH {
+		if "amd64" == runtime.GOARCH || "arm64" == runtime.GOARCH {
 			return filepath.Join(pandocDir, "bin", "pandoc.exe")
 		}
 	} else if gulu.OS.IsDarwin() {

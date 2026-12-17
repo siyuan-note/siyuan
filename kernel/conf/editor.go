@@ -52,6 +52,7 @@ type Editor struct {
 	DisplayImgName                  bool           `json:"displayImgName"`                  // 是否显示图片文件名
 	DisplayImgTitleAbove            bool           `json:"displayImgTitleAbove"`            // 是否在图片上方显示标题
 	DisplayImgAlt                   bool           `json:"displayImgAlt"`                   // 是否显示图片提示文本
+	UploadImgMaxWidthPercent        *int           `json:"uploadImgMaxWidthPercent"`        // 新上传图片默认最大宽度，单位：%，0 表示不限制
 	DatabaseShowIcon                *bool          `json:"databaseShowIcon"`                // 新建数据库视图是否显示主键内容图标
 	DatabaseShowRelationIcon        *bool          `json:"databaseShowRelationIcon"`        // 新建数据库视图是否显示关联、汇总内容图标
 	DatabaseAttrShow                *bool          `json:"databaseAttrShow"`                // 是否在文档顶部显示数据库属性
@@ -87,7 +88,8 @@ type Editor struct {
 	PageScrollButtons               bool           `json:"pageScrollButtons"`               // 是否显示翻屏按钮，默认关闭
 	DynamicLoadBlocks               int            `json:"dynamicLoadBlocks"`               // 块动态数，下限 48
 	Justify                         bool           `json:"justify"`                         // 是否两端对齐
-	RTL                             bool           `json:"rtl"`                             // 是否从右到左显示
+	RTL                             bool           `json:"rtl"`                             // 是否从右到左显示，跟随界面语言时为解析结果
+	RTLFollowLang                   *bool          `json:"rtlFollowLang"`                   // 内容方向是否跟随界面语言
 	AutoDirection                   bool           `json:"autoDirection"`                   // 是否自动判定段落和标题的文本方向
 	Spellcheck                      bool           `json:"spellcheck"`                      // 是否启用拼写检查
 	SpellcheckLanguages             []string       `json:"spellcheckLanguages"`             // 拼写检查语言
@@ -100,6 +102,7 @@ type Editor struct {
 	BacklinkContainChildren         bool           `json:"backlinkContainChildren"`         // 反向链接是否包含子块进行计算
 	BacklinkHideReference           bool           `json:"backlinkHideReference"`           // 反链面板是否隐藏传递型纯引用块
 	BacklinkShowBottom              bool           `json:"backlinkShowBottom"`              // 是否在文档底部显示反向链接
+	BacklinkFontSize                int            `json:"backlinkFontSize"`                // 反链和提及的展开正文像素字号，0 沿用默认字号
 	BacklinkSort                    *int           `json:"backlinkSort"`                    // 反向链接排序方式
 	BacklinkGlobalSort              int            `json:"backlinkGlobalSort"`              // 0 文档分组，1 全局锚文本升序，2 全局锚文本降序
 	BacklinkBlockSort               int            `json:"backlinkBlockSort"`               // 文档内引用排序：0 正文顺序，1 锚文本升序，2 锚文本降序
@@ -210,6 +213,7 @@ func NewEditor() *Editor {
 		CodeLigatures:                   false,
 		DisplayBookmarkIcon:             true,
 		DisplayNetImgMark:               true,
+		UploadImgMaxWidthPercent:        new(50),
 		DatabaseShowIcon:                new(true),
 		DatabaseShowRelationIcon:        new(true),
 		DatabaseAttrShow:                new(true),
@@ -243,6 +247,7 @@ func NewEditor() *Editor {
 		DynamicLoadBlocks:               192,
 		Justify:                         false,
 		RTL:                             false,
+		RTLFollowLang:                   new(true),
 		Spellcheck:                      false,
 		SpellcheckLanguages:             []string{"en-US"},
 		HashTagSearch:                   new(true),
@@ -251,6 +256,7 @@ func NewEditor() *Editor {
 		BackmentionExpandCount:          -1,
 		BacklinkContainChildren:         true,
 		BacklinkShowBottom:              false,
+		BacklinkFontSize:                0,
 		BacklinkSort:                    new(util.SortModeUpdatedDESC),
 		BackmentionSort:                 new(util.SortModeUpdatedDESC),
 		HeadingNumber:                   false,

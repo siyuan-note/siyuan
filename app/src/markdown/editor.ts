@@ -3,6 +3,7 @@ import {createMarkdownDiagramPreview} from "./diagramPreview";
 import {createMarkdownCapabilityToken} from "./identity";
 import {MARKDOWN_DOCUMENT_BYTES, MARKDOWN_RENDER_BYTES, MARKDOWN_RECOVERY_BYTES, markdownByteLength} from "./limits";
 import {externalMarkdownLink, markdownLinkDestination} from "./link";
+import {getBlockLinkID} from "../util/nodeID";
 import {createMarkdownPanelAnimation} from "./panelAnimation";
 import {createMarkdownResourcePolicy, isRelativeMarkdownResource, MarkdownResourceResolver} from "./resourcePolicy";
 
@@ -81,6 +82,7 @@ export interface MarkdownEditorOptions {
     onHistoryChange?(state: {canUndo: boolean; canRedo: boolean}): void;
     onOutlineChange?(state: MarkdownOutlineState): void;
     onLink?(url: string): void;
+    onBlockLink?(blockID: string): void;
     onDocumentLink?(reference: string): void;
     resolveResource?: MarkdownResourceResolver;
     onResourceUnavailable?(reference?: string): void;
@@ -369,7 +371,9 @@ export const createMarkdownEditor = async (options: MarkdownEditorOptions,
     const followLink = (link: Element) => {
         const destination = markdownLinkDestination(link, policy.originalAttribute);
         if (!destination) return;
-        if (externalMarkdownLink(destination)) options.onLink?.(destination);
+        const blockID = getBlockLinkID(destination);
+        if (blockID && options.onBlockLink) options.onBlockLink(blockID);
+        else if (externalMarkdownLink(destination)) options.onLink?.(destination);
         else options.onDocumentLink?.(destination);
     };
 
@@ -571,7 +575,7 @@ export const createMarkdownEditor = async (options: MarkdownEditorOptions,
                 preview: {mode: recoverySourceOnly ? "editor" : "both", actions: [], delay: 150, markdown: {sanitize: true},
                     theme: {current: dark ? "dark" : "light"},
                     hljs: {style: dark ? "github-dark" : "github"},
-                    math: {engine: "KaTeX"}, render: {media: {enable: false}, diagram: {enable: false}}, transform: policy.sanitize,
+                    math: {engine: "KaTeX", inlineDigit: true}, render: {media: {enable: false}, diagram: {enable: false}}, transform: policy.sanitize,
                     parse: () => {
                         policy.hydrate(element);
                         if (finishInitialPreview) {
@@ -602,7 +606,7 @@ export const createMarkdownEditor = async (options: MarkdownEditorOptions,
                 after: () => queueMicrotask(() => {
                     try {
                         if (destroyed) return;
-                        if (instance.version !== "4.0.2-alpha.14") throw new Error("Unsupported Markdown editor version");
+                        if (instance.version !== "4.0.2-alpha.15") throw new Error("Unsupported Markdown editor version");
                         if (element.id) instance.vditor.outline.element.id = `${element.id}-outline`;
                         outlineAnimation = createMarkdownPanelAnimation({
                             element: instance.vditor.outline.element,

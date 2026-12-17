@@ -34,6 +34,7 @@ type StudyQueueRequest struct {
 	IncludeSuspended   bool                                  `json:"includeSuspended"`
 	IncludeBuried      bool                                  `json:"includeBuried"`
 	IncludePaused      bool                                  `json:"includePaused"`
+	NormalOrder        string                                `json:"normalOrder,omitempty"`
 	ReinforcementLimit int                                   `json:"reinforcementLimit,omitempty"`
 	ReinforcementOrder string                                `json:"reinforcementOrder,omitempty"`
 	ValidateCardIDs    func(context.Context, []string) error `json:"-"`
@@ -176,6 +177,9 @@ func (store *Store) StartStudySession(ctx context.Context, request StudyQueueReq
 	if mode != "reinforcement" && (request.ReinforcementLimit != 0 || request.ReinforcementOrder != "") {
 		return StudyQueueResult{}, errors.New("flashcard reinforcement options require reinforcement mode")
 	}
+	if mode != "normal" && request.NormalOrder != "" {
+		return StudyQueueResult{}, errors.New("flashcard normal order requires normal mode")
+	}
 	if mode == "normal" && (request.IncludeSuspended || request.IncludeBuried || request.IncludePaused) {
 		return StudyQueueResult{}, errors.New("normal flashcard review cannot include paused, suspended or buried cards")
 	}
@@ -266,8 +270,12 @@ func (store *Store) StartStudySession(ctx context.Context, request StudyQueueReq
 		}
 		sort.Slice(results, func(i, j int) bool { return positions[results[i].Card.ID] < positions[results[j].Card.ID] })
 	}
-	if request.ReinforcementOrder != "" {
-		sortReinforcementQueue(results, request.ReinforcementOrder, seed)
+	order := request.NormalOrder
+	if mode == "reinforcement" {
+		order = request.ReinforcementOrder
+	}
+	if order != "" {
+		sortTemporaryStudyQueue(results, order, seed)
 	}
 	var eligibleBeforeDailyLimit []CardSearchResult
 	if mode == "normal" {
@@ -296,7 +304,7 @@ func (store *Store) StartStudySession(ctx context.Context, request StudyQueueReq
 			return StudyQueueResult{}, err
 		}
 	}
-	selectionDigest, err := checksum(cardIDs)
+	selectionDigest, err := studySelectionDigest(cardIDs, request.NormalOrder)
 	if err != nil {
 		return StudyQueueResult{}, err
 	}
@@ -571,9 +579,10 @@ func (request *StudyQueueRequest) validate() error {
 	if request.ReinforcementLimit < 0 || request.ReinforcementLimit > MaxReinforcementSessionCards {
 		return errors.New("flashcard reinforcement session limit is invalid")
 	}
-	switch request.ReinforcementOrder {
-	case "", "due", "difficulty", "lapses", "random":
-	default:
+	if !validStudyOrder(request.NormalOrder) {
+		return errors.New("flashcard normal session order is invalid")
+	}
+	if !validStudyOrder(request.ReinforcementOrder) {
 		return errors.New("flashcard reinforcement session order is invalid")
 	}
 	if request.ReviewSetID == "" && request.ReviewMode != "reinforcement" &&
@@ -650,8 +659,16 @@ func sortStudyQueue(results []CardSearchResult, order ReviewSetOrder, seed strin
 	})
 }
 
-// sortReinforcementQueue 保留临时排序中并列卡片原有的顺序。
-func sortReinforcementQueue(results []CardSearchResult, order, seed string) {
+func validStudyOrder(order string) bool {
+	switch order {
+	case "", "due", "difficulty", "lapses", "random":
+		return true
+	}
+	return false
+}
+
+// sortTemporaryStudyQueue 在应用额度前排序，数值相同的卡片保留原顺序。
+func sortTemporaryStudyQueue(results []CardSearchResult, order, seed string) {
 	if order == "random" {
 		sortStudyQueue(results, ReviewSetOrder{Mode: ReviewSetOrderRandom}, seed, false)
 		return
@@ -688,6 +705,17 @@ func limitStudyQueue(results []CardSearchResult, newLimit, reviewLimit int) []Ca
 		ret = append(ret, result)
 	}
 	return ret
+}
+
+// 间隔复习的临时排序参与幂等校验，避免在严格解码的同步会话中新增字段。未指定时沿用原有摘要。
+func studySelectionDigest(cardIDs []string, normalOrder string) (string, error) {
+	if normalOrder == "" {
+		return checksum(cardIDs)
+	}
+	return checksum(struct {
+		CardIDs     []string `json:"cardIDs"`
+		NormalOrder string   `json:"normalOrder"`
+	}{cardIDs, normalOrder})
 }
 
 func studyQueueResultFromBatch(batch OperationBatch, request StudyQueueRequest) (StudyQueueResult, error) {
@@ -761,7 +789,7 @@ func studyQueueResultFromBatch(batch OperationBatch, request StudyQueueRequest) 
 	for index := range result.SessionCards {
 		cardIDs[index] = result.SessionCards[index].CardID
 	}
-	digest, err := checksum(cardIDs)
+	digest, err := studySelectionDigest(cardIDs, request.NormalOrder)
 	if err != nil || digest != result.Session.SelectionDigest {
 		return StudyQueueResult{}, ErrOperationConflict
 	}

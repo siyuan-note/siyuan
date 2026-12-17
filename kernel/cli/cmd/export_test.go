@@ -93,6 +93,23 @@ func TestTextExportDryRunWithoutOutput(t *testing.T) {
 			input := &cobra.Command{}
 			input.Flags().String("id", "20260913000000-missing", "")
 			input.Flags().String("output", "", "")
+			if command == exportMdCmd {
+				input.Flags().Int("ref-mode", 4, "")
+				input.Flags().Int("embed-mode", 0, "")
+				input.Flags().Bool("yfm", true, "")
+				for _, name := range []string{"ref-mode", "embed-mode"} {
+					flag := input.Flags().Lookup(name)
+					if err := input.Flags().Set(name, "9"); err != nil {
+						t.Fatal(err)
+					}
+					if err := command.RunE(input, nil); err == nil {
+						t.Fatalf("accepted invalid --%s", name)
+					}
+					if err := input.Flags().Set(name, flag.DefValue); err != nil {
+						t.Fatal(err)
+					}
+				}
+			}
 			if err := command.RunE(input, nil); err != nil {
 				t.Fatal(err)
 			}

@@ -6,12 +6,14 @@ package cmd
 
 import (
 	"bytes"
+	"encoding/json"
 	"errors"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 
+	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/model"
 	"github.com/siyuan-note/siyuan/kernel/util"
 	"github.com/spf13/cobra"
@@ -83,4 +85,92 @@ func TestWriteTemplateSearchResults(t *testing.T) {
 			t.Fatalf("template search output missing %q: %q", expected, text)
 		}
 	}
+}
+
+func TestTemplateUpdateUsesCurrentRevision(t *testing.T) {
+	previousDir, previousFormat, previousDryRun := util.DataDir, outputFormat, dryRun
+	previousConf := model.Conf
+	model.Conf = model.NewAppConf()
+	model.Conf.Sync.Store(conf.NewSync())
+	t.Cleanup(func() { model.Conf = previousConf })
+	util.DataDir, outputFormat, dryRun = t.TempDir(), "json", false
+	t.Cleanup(func() { util.DataDir, outputFormat, dryRun = previousDir, previousFormat, previousDryRun })
+
+	var output bytes.Buffer
+	for _, command := range []*cobra.Command{templateGetCmd, templateUpdateCmd} {
+		command.SetOut(&output)
+		t.Cleanup(func() { command.SetOut(nil) })
+		for _, name := range []string{"path", "revision", "data", "file"} {
+			flag := command.Flags().Lookup(name)
+			if flag != nil {
+				value, changed := flag.Value.String(), flag.Changed
+				t.Cleanup(func() { _ = flag.Value.Set(value); flag.Changed = changed })
+			}
+		}
+	}
+	set := func(command *cobra.Command, name, value string) {
+		t.Helper()
+		if err := command.Flags().Set(name, value); err != nil {
+			t.Fatal(err)
+		}
+	}
+	file := filepath.Join(util.DataDir, "templates", "group", "note.md")
+	if err := os.MkdirAll(filepath.Dir(file), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(file, []byte("original"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	assertContent := func(want string) {
+		t.Helper()
+		data, err := os.ReadFile(file)
+		if err != nil || string(data) != want {
+			t.Fatalf("template content = %q, error = %v; want %q", data, err, want)
+		}
+	}
+	set(templateGetCmd, "path", "group/note.md")
+	if err := templateGetCmd.RunE(templateGetCmd, nil); err != nil {
+		t.Fatal(err)
+	}
+	var source struct{ Content, Revision string }
+	if err := json.Unmarshal(output.Bytes(), &source); err != nil || source.Content != "original" || source.Revision == "" {
+		t.Fatalf("unexpected template source: %s, %v", &output, err)
+	}
+	output.Reset()
+	set(templateUpdateCmd, "path", file)
+	set(templateUpdateCmd, "data", "updated")
+	if err := templateUpdateCmd.RunE(templateUpdateCmd, nil); err == nil {
+		t.Fatal("update without revision accepted")
+	}
+	set(templateUpdateCmd, "revision", source.Revision)
+	dryRun = true
+	if err := templateUpdateCmd.RunE(templateUpdateCmd, nil); err != nil {
+		t.Fatal(err)
+	}
+	assertContent("original")
+	dryRun = false
+	output.Reset()
+	if err := templateUpdateCmd.RunE(templateUpdateCmd, nil); err != nil {
+		t.Fatal(err)
+	}
+	assertContent("updated")
+	var result struct{ Revision string }
+	if err := json.Unmarshal(output.Bytes(), &result); err != nil || result.Revision == "" || result.Revision == source.Revision {
+		t.Fatalf("unexpected update result: %s, %v", &output, err)
+	}
+	set(templateUpdateCmd, "data", "")
+	if err := templateUpdateCmd.RunE(templateUpdateCmd, nil); err == nil {
+		t.Fatal("stale revision accepted")
+	}
+	assertContent("updated")
+	set(templateUpdateCmd, "path", "group/missing.md")
+	set(templateUpdateCmd, "revision", result.Revision)
+	if err := templateUpdateCmd.RunE(templateUpdateCmd, nil); !errors.Is(err, os.ErrNotExist) {
+		t.Fatalf("updating missing template: %v", err)
+	}
+	set(templateUpdateCmd, "path", "group/note.md")
+	if err := templateUpdateCmd.RunE(templateUpdateCmd, nil); err != nil {
+		t.Fatal(err)
+	}
+	assertContent("")
 }

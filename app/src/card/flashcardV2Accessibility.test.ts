@@ -30,7 +30,7 @@ test("the leading flag is a named native menu button on the wide table", () => {
     assert.doesNotMatch(leading, /iconRiffCard/);
     const css = readFileSync("src/assets/scss/business/_card.scss", "utf8");
     assert.match(css, /\.card__v2-managed-leading > button:focus-visible,/);
-    assert.match(css, /\.card__manage-row-actions > button:focus-visible\s*\{\s*outline: 2px solid var\(--b3-theme-primary\)/);
+    assert.match(css, /\.card__manage-row-actions > button:focus-visible\s*\{\s*@include mixin\.focus-ring\(2px, -2px\)/);
 });
 
 test("direct flag menus clear a visible tooltip before positioning", () => {

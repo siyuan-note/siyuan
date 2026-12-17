@@ -25,7 +25,7 @@ test("connection restart waits for every detached window to finish closing", asy
 
 test("switching removes stale connection flags and keeps unrelated launch settings", () => {
     const args = ["main.js", "--workspace=D:/notes", "--port=6806", "--safe-mode=1", "--openAsHidden",
-        "--remote=https://a.example", "--trust-remote-extensions", "--ignore-certificate-errors",
+        "--remote=https://a.example", "--trust-remote-extensions", "--trust-remote-js-embeds", "--ignore-certificate-errors",
         "--disable-web-security", "--no-proxy-server", "--lang=en", "siyuan://blocks/test", "--foo=bar"];
     assert.deepEqual(connectionArgs(args, {mode: "remote", origin: "https://B.example:443/", lang: "ja"},
         "https://a.example"), ["main.js", "--foo=bar", "--remote=https://b.example", "--lang=ja"]);
@@ -36,6 +36,10 @@ test("switching removes stale connection flags and keeps unrelated launch settin
         .includes("--trust-remote-extensions"), false);
     assert.equal(connectionArgs(args, {mode: "remote", origin: "https://b.example", trustRemoteExtensions: true}, "https://a.example")
         .includes("--trust-remote-extensions"), true);
+    assert.equal(connectionArgs(args, {mode: "remote", origin: "https://a.example", trustRemoteJSEmbeds: false},
+        "https://a.example").includes("--trust-remote-js-embeds"), false);
+    assert.equal(connectionArgs([], {mode: "remote", origin: "https://b.example", trustRemoteJSEmbeds: true},
+        "https://a.example").includes("--trust-remote-js-embeds"), true);
     assert.throws(() => connectionArgs(args, {mode: "remote", origin: "http://example.com"}, ""));
     assert.throws(() => connectionArgs(args, {mode: "local", path: "relative"}, ""));
     const localPath = path.join(os.tmpdir(), "notes with spaces");
@@ -53,13 +57,15 @@ test("connection history preserves corrupt or unsupported files and writes atomi
     const directory = fs.mkdtempSync(path.join(os.tmpdir(), "siyuan-connections-test-"));
     const file = path.join(directory, "connections.json");
     try {
-        assert.deepEqual(readConnections(file), {version: 1, origins: [], migrated: [], trustedOrigins: []});
+        assert.deepEqual(readConnections(file), {version: 1, origins: [], migrated: [], trustedOrigins: [], trustedJSEmbedOrigins: []});
         writeConnections(file, {version: 1, origins: ["https://EXAMPLE.com:443/", "https://example.com"], migrated: [],
-            trustedOrigins: []});
+            trustedOrigins: [], trustedJSEmbedOrigins: []});
         assert.deepEqual(readConnections(file).origins, ["https://example.com"]);
         assert.deepEqual(readConnections(file).trustedOrigins, []);
         writeConnections(file, {...readConnections(file), trustedOrigins: ["https://EXAMPLE.com:443/", "https://example.com:8443"]});
         assert.deepEqual(readConnections(file).trustedOrigins, ["https://example.com"]);
+        fs.writeFileSync(file, JSON.stringify({version: 1, origins: ["https://example.com"], trustedOrigins: ["https://example.com"]}));
+        assert.deepEqual(readConnections(file).trustedJSEmbedOrigins, []);
         assert.deepEqual(fs.readdirSync(directory), ["connections.json"]);
         for (const contents of ["corrupt", '{"version":2,"origins":[]}',
             '{"version":1,"origins":["http://example.com"]}',

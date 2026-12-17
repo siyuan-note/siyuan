@@ -107,7 +107,7 @@ class GitHub:
 
 def local_assets(directory, tag):
     base = f'siyuan-{tag[1:]}'
-    names = {base + suffix for suffix in ('-linux.AppImage', '-linux.tar.gz', '-linux.deb',
+    names = {base + suffix for suffix in ('-linux.AppImage', '-linux.AppImage.zsync', '-linux.tar.gz', '-linux.deb',
              '-linux.rpm', '-mac.dmg', '-mac-arm64.dmg', '-win.exe', '.apk')}
     manifest = 'SHA256SUMS.txt'
     if {item.name for item in directory.iterdir()} != names | {manifest}:

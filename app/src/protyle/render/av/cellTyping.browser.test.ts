@@ -86,8 +86,10 @@ test("database selection shows native preedit and opens a text editor once with 
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText;
     const styles = readFileSync("src/assets/scss/business/_av.scss", "utf8");
-    const cursorStyles = compileString(".av {" + styles.slice(styles.indexOf("  &__cursor {"), styles.indexOf("  &__container {")) + "}" +
-        readFileSync("src/assets/scss/component/_text-field.scss", "utf8")).css;
+    const cursor = styles.slice(styles.indexOf("  &__cursor {"), styles.indexOf("  &__container {"));
+    const cursorStyles = compileString(`@use "component/text-field"; .av {${cursor}}`, {
+        loadPaths: ["src/assets/scss"],
+    }).css;
     const profile = mkdtempSync(join(tmpdir(), "siyuan-av-cell-typing-"));
     const runner = join(profile, "run.cjs");
     const setupScript = `(() => { const __name = value => value; (${setup.toString()})(${JSON.stringify(source)}, ${JSON.stringify(cursorStyles)}); })()`;

@@ -102,6 +102,19 @@ func TestRawStatementQueriesHonourRowLimit(t *testing.T) {
 	}
 }
 
+func TestQueryWithRowLimitInfoInBox(t *testing.T) {
+	testDB, boxID := useEncryptedQueryTestDB(t)
+	for _, id := range []string{"first", "second", "third"} {
+		insertEncryptedQueryTestBlock(t, testDB, id, "", "root", "p")
+	}
+	for _, limit := range []int{2, 3} {
+		rows, info, err := QueryWithRowLimitInfoInBox("SELECT id FROM blocks ORDER BY id LIMIT 3", limit, boxID)
+		if err != nil || len(rows) != limit || info.Limit != limit || info.Truncated != (limit < 3) || rows[0]["id"] != "first" {
+			t.Fatalf("limit %d: %+v %+v %v", limit, rows, info, err)
+		}
+	}
+}
+
 func TestBlockRawStatementRowLimitsInBothDatabases(t *testing.T) {
 	testDB, boxID := useEncryptedQueryTestDB(t)
 	previousDB := db

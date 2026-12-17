@@ -9,8 +9,10 @@ import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
 
 const {parse} = require("ifdef-loader/preprocessor");
 
-const browserCases = async (sources: string[], styles: string[], inputSource: string) => {
+const browserCases = async (sources: string[], styles: string[], inputSource: string, dialogSource: string, checkoutSource: string, progressSource: string) => {
     const check: typeof assert = require("node:assert/strict");
+    const dialog = {} as typeof import("../dialog");
+    new Function("exports", "require", dialogSource)(dialog, () => ({}));
     for (const [mobile, code] of sources.entries()) {
         const style = document.createElement("style");
         style.textContent = styles[mobile];
@@ -25,9 +27,11 @@ const browserCases = async (sources: string[], styles: string[], inputSource: st
             class Dialog {
                 element = document.createElement("div");
                 pending = false;
-                constructor(options: {content: string}) {
-                    this.element.innerHTML = '<div class="b3-dialog__header"></div><div class="b3-dialog__body">' +
-                        options.content + "</div>";
+                constructor(options: {title: string, titleIcon?: string, content: string}) {
+                    this.element.classList.add("b3-dialog--open");
+                    this.element.innerHTML = '<div class="b3-dialog__container" tabindex="-1"><div class="b3-dialog__header">' +
+                        dialog.renderDialogTitle(options.title, options.titleIcon) + '</div><div class="b3-dialog__body">' +
+                        options.content + "</div></div>";
                     document.body.append(this.element);
                 }
                 destroy() { this.element.remove(); }
@@ -46,14 +50,16 @@ const browserCases = async (sources: string[], styles: string[], inputSource: st
                 }
             }
             const dependencies: Record<string, unknown> = {
+                "../dialog": dialog,
                 "../dialog/adaptiveDialog": {AdaptiveDialog: Dialog},
                 "../dialog/message": {showMessage: (message: string) => messages.push(message)},
                 "../util/escape": {escapeHtml: (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")},
                 "../util/needSubscribe": {needSubscribe: () => false, isPaidUser: () => true},
-                "./checkoutProgress": {openSyncCheckoutProgress: () => false},
+                "../layout/getAll": {getAllEditor: (): never[] => []},
+                "../util/reloadSync": {waitForSyncReloads: async () => {}},
                 "../util/functions": {isMobile: () => !!mobile},
-                "../constants": {Constants: {DIALOG_SYNCCHOOSEDIR: "choose-dir", DIALOG_SETPASSWORD: "set-password",
-                    SIYUAN_SYNC_NOTICE_HEADER: "X-Siyuan-Sync-Notice"}},
+                "../constants": {Constants: {DIALOG_SYNCCHOOSEDIR: "choose-dir", DIALOG_SETPASSWORD: "set-password", DIALOG_SYNCCHOOSEDIRECTION: "direction",
+                    SIYUAN_SYNC_NOTICE_HEADER: "X-Siyuan-Sync-Notice", SYNC_RESULT_CLOUD_PENDING: 3}},
                 "../util/hostCapabilities": {sanitizeKernelHTML: (value: string) => value},
                 "../dialog/processSystem": {processSync() {}},
                 "../dialog/confirmDialog": {confirmDialog: ({confirm}: {confirm: () => void}) =>
@@ -75,12 +81,26 @@ const browserCases = async (sources: string[], styles: string[], inputSource: st
                         }});
                     })}},
             };
-            const browserWindow = {siyuan: {config, languages: new Proxy({}, {get: (_target, name) => name === "_kernel" ?
-                    {464: "Review the latest preview and choose again"} : name === "syncSourcePreview" ?
+            let reveal: () => void;
+            const browserWindow = {setInterval: window.setInterval.bind(window), clearInterval: window.clearInterval.bind(window),
+                setTimeout: (callback: () => void, delay: number) => {
+                    check.equal(delay, 500);
+                    reveal = callback;
+                    return 1;
+                },
+                clearTimeout: () => { reveal = undefined; },
+                siyuan: {config, languages: new Proxy({}, {get: (_target, name) => name === "_kernel" ?
+                    {81: "Syncing...", 464: "Review the latest preview and choose again"} : name === "syncSourcePreview" ?
                     "Local ${local}; cloud ${cloud}; ${device}; upload ${upload}; overwrite ${overwrite}; remove ${remove}" :
                     name === "syncManualPreview" ? "Manual: ${local} local; ${cloud} cloud; overwrite ${overwrite}; remove ${remove}" : String(name)})}};
             const inputDialog = {};
             const getDependency = (name: string) => dependencies[name] || {};
+            const checkout = {} as typeof import("./checkoutProgress");
+            const progress = {};
+            new Function("exports", progressSource)(progress);
+            dependencies["../dialog/progress"] = progress;
+            new Function("exports", "require", "window", checkoutSource)(checkout, getDependency, browserWindow);
+            dependencies["./checkoutProgress"] = checkout;
             dependencies["./adaptiveDialog"] = dependencies["../dialog/adaptiveDialog"];
             new Function("exports", "require", "window", "document", inputSource)(
                 inputDialog, getDependency, browserWindow, document);
@@ -104,6 +124,7 @@ const browserCases = async (sources: string[], styles: string[], inputSource: st
                 initialize.reply({code: 0, data: {key: "fixture-key"}});
                 await new Promise(resolve => setTimeout(resolve, 0));
             }
+            check.equal(document.querySelector(".b3-dialog__header use").getAttribute("xlink:href"), "#iconFolder");
             const list = document.querySelector(".b3-dialog__content").lastElementChild;
             const enable = document.querySelector<HTMLButtonElement>(".b3-dialog__action button");
             check.ok(list.querySelector(".b3-loading"));
@@ -228,6 +249,7 @@ const browserCases = async (sources: string[], styles: string[], inputSource: st
                 await new Promise(resolve => setTimeout(resolve, 0));
                 check.equal(requests.length, 1, "stale previews trigger one refresh, never another sync");
                 check.equal(requests[0].url, "/api/sync/getSyncSourceState");
+                check.equal(requests[0].headers["X-Siyuan-Sync-Notice"], "2");
                 check.equal(document.querySelector('input[name="upload"]:checked'), null);
                 check.match(document.body.textContent, /Review the latest preview and choose again/);
                 requests.shift().reply({code: -1, msg: "preview unavailable"});
@@ -253,6 +275,14 @@ const browserCases = async (sources: string[], styles: string[], inputSource: st
                 requests.shift().reply({code: 0});
                 await new Promise(resolve => setTimeout(resolve, 0));
                 check.equal(buttons[1].isConnected, false);
+                guide.syncGuide();
+                requests.shift().reply({code: 0, data: {pending: true, source: "pending-cloud", localID: "local", cloudID: "cloud"}});
+                document.querySelector<HTMLInputElement>('input[name="upload"][value="true"]').checked = true;
+                document.querySelectorAll<HTMLButtonElement>(".b3-dialog__action button")[1].click();
+                requests.shift().reply({code: 3});
+                await new Promise(resolve => setTimeout(resolve, 0));
+                check.equal(document.querySelector('input[name="upload"]'), null, "cloud confirmation dismisses the direction dialog");
+                check.equal(requests.length, 0);
                 guide.syncGuide();
                 requests.shift().reply({code: 0, data: {pending: true, source: "another-source", localID: "local", cloudID: "cloud"}});
                 document.querySelector<HTMLInputElement>('input[name="upload"][value="true"]').checked = true;
@@ -291,12 +321,70 @@ const browserCases = async (sources: string[], styles: string[], inputSource: st
                 await new Promise(resolve => setTimeout(resolve, 0));
             }
             config.sync.mode = 3;
+            const tick = () => new Promise(resolve => setTimeout(resolve, 0));
+            const send = (taskID: string, revision: number, done = false) => checkout.syncCheckoutProgress({
+                cmd: "syncProgress", code: done ? 2 : 0, msg: "", data: {taskID, revision, blocking: true, phase: done ? "done" : "applying",
+                    current: 1, total: 4, message: "Syncing files"},
+            });
             guide.syncGuide();
+            guide.syncGuide();
+            check.equal(requests.length, 1);
+            const first = document.querySelector('[data-key="direction"]');
+            check.ok(first.classList.contains("sync-manual--waiting"));
+            send("checking", 1);
+            check.equal(document.getElementById("sync-checkout-progress"), null);
+            const blocked = new Event("beforeinput", {bubbles: true, cancelable: true});
+            document.body.dispatchEvent(blocked);
+            check.equal(blocked.defaultPrevented, true);
+            const cancel = first.querySelector<HTMLButtonElement>(".b3-button--cancel");
+            cancel.focus();
+            check.notEqual(document.activeElement, cancel, "hidden cancel is not keyboard accessible");
+            reveal();
+            check.ok(!first.classList.contains("sync-manual--waiting"));
+            cancel.focus();
+            check.equal(document.activeElement, cancel);
+            const spinner = first.querySelector(".sync-manual__checking .b3-loading");
+            check.ok(spinner && spinner.getBoundingClientRect().width > 0);
+            const icon = spinner.getBoundingClientRect();
+            const label = first.querySelector(".sync-manual__checking > span:last-child").getBoundingClientRect();
+            check.equal(icon.width, icon.height);
+            check.ok(Math.abs(icon.top + icon.height / 2 - label.top - label.height / 2) <= 1);
+            check.equal(first.querySelector('[data-type="sync-direction"]').getClientRects().length, 0);
+            cancel.click();
+            cancel.click();
+            check.equal(requests.length, 2);
+            check.equal(requests[1].url, "/api/sync/cancelSyncCheckout");
+            const cancellation = requests.pop();
+            check.deepEqual(cancellation.data, {taskID: "checking"});
+            cancellation.reply({code: 0, data: {requested: true}});
+            requests.shift().reply({code: -1, data: null});
+            await tick();
+            check.ok(first.isConnected, "stay protected until the task ends");
+            send("checking", 2, true);
+            await tick();
+            check.equal(first.isConnected, false);
+            check.equal(document.body.dispatchEvent(new Event("beforeinput", {bubbles: true, cancelable: true})), true);
+            guide.syncGuide();
+            const current = document.querySelector('[data-key="direction"]');
+            check.ok(current.classList.contains("sync-manual--waiting"));
             check.equal(requests[0].url, "/api/sync/getSyncSourceState");
+            check.equal(requests[0].headers["X-Siyuan-Sync-Notice"], "2");
             const manualState = {pending: false, source: "same-source", localID: "local", cloudID: "cloud",
                 localFiles: 12, cloudFiles: 10, overwriteFiles: 1, removeFiles: 2};
             requests.shift().reply({code: 0, data: manualState});
+            await tick();
+            check.equal(reveal, undefined);
+            check.ok(!current.classList.contains("sync-manual--waiting"));
+            check.equal(current.querySelector(".b3-loading").getClientRects().length, 0);
             check.match(document.body.textContent, /Manual: 12 local; 10 cloud; overwrite 1; remove 2/);
+            const radios = current.querySelectorAll('input[name="upload"]');
+            check.equal(radios.length, 2);
+            radios.forEach(radio => {
+                const circle = radio.getBoundingClientRect();
+                const text = radio.parentElement.lastElementChild;
+                const firstLineCenter = text.getBoundingClientRect().top + parseFloat(getComputedStyle(text).lineHeight) / 2;
+                check.ok(Math.abs(circle.top + circle.height / 2 - firstLineCenter) <= 1, "radio aligns with the first line of the option");
+            });
             document.querySelector<HTMLInputElement>(`input[name="upload"][value="${!mobile}"]`).checked = true;
             const manualConfirm = document.querySelectorAll<HTMLButtonElement>(".b3-dialog__action button")[1];
             manualConfirm.click();
@@ -305,12 +393,17 @@ const browserCases = async (sources: string[], styles: string[], inputSource: st
             check.equal(requests[0].url, "/api/sync/performSync");
             check.deepEqual(requests[0].data, {upload: !mobile, source: "same-source", localID: "local", cloudID: "cloud"});
             check.equal(requests[0].headers["X-Siyuan-Sync-Notice"], "2");
-            check.equal(manualConfirm.isConnected, false, "manual sync leaves the editor usable while the request is pending");
+            check.ok(manualConfirm.isConnected && manualConfirm.disabled);
+            send("syncing", 3);
+            check.equal(current.querySelector(".b3-dialog__progress-label").textContent, "25%");
+            check.equal(document.getElementById("sync-checkout-progress"), null);
+            send("syncing", 4, true);
             requests.shift().reply({code: 2, msg: "", data: null});
             await new Promise(resolve => setTimeout(resolve, 0));
             check.equal(requests[0].url, "/api/sync/getSyncSourceState");
             requests.shift().reply({code: 0, data: {...manualState, localID: "new-local", localFiles: 13, removeFiles: 3}});
             await new Promise(resolve => setTimeout(resolve, 0));
+            check.equal(document.querySelector('[data-key="direction"]'), current);
             check.match(document.body.textContent, /Manual: 13 local; 10 cloud; overwrite 1; remove 3/);
             check.equal(document.querySelector('input[name="upload"]:checked'), null);
             check.equal(requests.length, 0);
@@ -318,9 +411,15 @@ const browserCases = async (sources: string[], styles: string[], inputSource: st
 
             guide.syncGuide();
             requests.shift().reply({code: 0, data: {...manualState, cloudID: "", cloudFiles: 0, overwriteFiles: 0, removeFiles: 0}});
+            await tick();
             check.equal(requests.length, 0, "a manual upload to empty storage requires confirmation");
             check.match(document.body.textContent, /Manual: 12 local; 0 cloud; overwrite 0; remove 0/);
             check.equal(document.querySelector<HTMLInputElement>('input[name="upload"][value="false"]').disabled, true);
+            document.querySelector<HTMLInputElement>('input[name="upload"][value="true"]').checked = true;
+            document.querySelectorAll<HTMLButtonElement>(".b3-dialog__action button")[1].click();
+            requests.shift().reply({code: 0});
+            await tick();
+            check.equal(document.querySelector('[data-key="direction"]'), null);
         }
     }
     return "Sync setup directory cases passed";
@@ -336,9 +435,17 @@ test("sync setup, manual and changed-source previews, and error notifications wo
         parse(source, {MOBILE: mobile, BROWSER: true}, false, true), {
             compilerOptions: {target: ScriptTarget.ES2021, module: ModuleKind.CommonJS},
         }).outputText);
+    const dialogSource = transpileModule(readFileSync("src/dialog/index.ts", "utf8"), {
+        compilerOptions: {target: ScriptTarget.ES2021, module: ModuleKind.CommonJS},
+    }).outputText;
     const inputSource = transpileModule(readFileSync("src/dialog/inputDialog.ts", "utf8"), {
         compilerOptions: {target: ScriptTarget.ES2021, module: ModuleKind.CommonJS},
     }).outputText;
+    const compile = (file: string) => transpileModule(readFileSync(file, "utf8"), {
+        compilerOptions: {target: ScriptTarget.ES2021, module: ModuleKind.CommonJS},
+    }).outputText;
+    const checkoutSource = compile("src/sync/checkoutProgress.ts");
+    const progressSource = compile("src/dialog/progress.ts");
     const sass = require("sass");
     const styles = ["base", "mobile"].map(name => sass.compile(path.resolve("src/assets/scss/" + name + ".scss"), {
         logger: sass.Logger.silent,
@@ -346,7 +453,7 @@ test("sync setup, manual and changed-source previews, and error notifications wo
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-sync-guide-test-"));
     const script = path.join(temporary, "run.cjs");
     const browserSource = `(async () => { const __name = value => value;
-try { return {result: await (${browserCases.toString()})(${JSON.stringify(sources)}, ${JSON.stringify(styles)}, ${JSON.stringify(inputSource)})}; }
+try { return {result: await (${browserCases.toString()})(${JSON.stringify(sources)}, ${JSON.stringify(styles)}, ${JSON.stringify(inputSource)}, ${JSON.stringify(dialogSource)}, ${JSON.stringify(checkoutSource)}, ${JSON.stringify(progressSource)})}; }
 catch (error) { return {error: error.stack}; } })()`;
     writeFileSync(script, `const {app, BrowserWindow} = require("electron");
 app.setPath("userData", ${JSON.stringify(path.join(temporary, "profile"))});

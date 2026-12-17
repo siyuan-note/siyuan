@@ -380,6 +380,15 @@ export const mountMarkdownApplication = async (bridge: MarkdownBridge, root = do
                     scheduleResourcePrompt();
                 },
                 onLink: url => {if (current()) void bridge.openLink(url).catch(() => {if (current()) reportError();});},
+                onBlockLink: bridge.openBlockLink && (blockID => {
+                    if (!current()) return;
+                    const unavailable = () => {
+                        if (!current()) return;
+                        actionMessage = text("markdownLinkUnavailable");
+                        render(documentSession.getState());
+                    };
+                    void bridge.openBlockLink(blockID).then(opened => {if (!opened) unavailable();}, unavailable);
+                }),
                 onDocumentLink: prepareDocumentLink && (reference => {
                     if (current()) runAction(() => {
                         if (current()) return openDocumentTarget(() => prepareDocumentLink(reference), "markdownLinkUnavailable");

@@ -617,7 +617,7 @@ export const renderFlashcardV2AnkiTemplate = (model: IFlashcardV2RenderModel, si
     if (model.source.sourceType !== "anki" || spec?.type !== "anki" || typeof spec.markup !== "string") {
         return;
     }
-    const safeMarkup = window.DOMPurify.sanitize(spec.markup, {
+    const sanitize = (html: string) => window.DOMPurify.sanitize(html, {
         FORBID_TAGS: ["script", "style", "iframe", "frame", "frameset", "object", "embed"],
         FORBID_ATTR: ["style"],
         ALLOWED_URI_REGEXP: flashcardV2TemplateURI,
@@ -652,7 +652,8 @@ export const renderFlashcardV2AnkiTemplate = (model: IFlashcardV2RenderModel, si
         }
         return flashcardV2ReferenceHTML(reference, doms);
     }).join("");
-    return renderNodes(parseAnkiTemplate(safeMarkup));
+    // 字段替换和条件分支会改变 HTML 结构，插入页面前需重新净化完整卡面。
+    return sanitize(renderNodes(parseAnkiTemplate(sanitize(spec.markup))));
 };
 
 const flashcardV2ReferenceText = (dom: string) => {
@@ -967,8 +968,24 @@ const hideTextOcclusion = (element: Element, occlusionID: string) => {
 
 const revealTextOcclusion = (element: Element, occlusionID: string) => {
     findOcclusionElements(element, occlusionID).forEach((item) => {
-        item.classList.remove("card__v2-occlusion");
+        item.classList.remove("card__v2-occlusion", "card__v2-occlusion--join-start", "card__v2-occlusion--join-end");
         item.removeAttribute("inert");
+    });
+};
+
+const joinAdjacentTextOcclusions = (element: Element, steps: string[][]) => {
+    // 有序多空会同时遮住后续答案，只连接在同一步揭晓的相邻行内标记。
+    const stepByID = new Map<string, string[]>();
+    steps.forEach(step => step.forEach(id => stepByID.set(id, step)));
+    const marks = element.querySelectorAll("span[data-occlusion-id]");
+    marks.forEach((mark, index) => {
+        const previous = marks[index - 1];
+        if (!previous || mark.previousSibling !== previous) { return; }
+        const step = stepByID.get(mark.getAttribute("data-occlusion-id"));
+        if (step && step === stepByID.get(previous.getAttribute("data-occlusion-id"))) {
+            previous.classList.add("card__v2-occlusion--join-end");
+            mark.classList.add("card__v2-occlusion--join-start");
+        }
     });
 };
 
@@ -981,6 +998,7 @@ const prepareTextOcclusions = (element: Element, plan: IFlashcardV2OcclusionPlan
     const pending = new Set(hidden);
     const steps = plan.steps.map((step) => step.filter((occlusionID) => pending.delete(occlusionID)))
         .filter((step) => step.length > 0);
+    joinAdjacentTextOcclusions(element, steps);
     let index = 0;
     return {
         revealNext: () => {

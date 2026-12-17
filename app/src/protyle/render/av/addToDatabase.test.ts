@@ -4,11 +4,12 @@ import {ScriptTarget} from "typescript";
 import {loadModule} from "../../../testSupport/loadModule";
 
 test("adding graph documents to a database preserves explicit positioning and undo transaction context", () => {
-    const searches: {target: HTMLElement, position: IPosition, callback: (row: unknown) => void}[] = [];
+    const searches: {boundBlockIDs: string[], target: HTMLElement, position: IPosition, callback: (row: unknown) => void}[] = [];
     const operations: IOperation[][] = [];
     const exports = loadModule<typeof import("./addToDatabase")>("src/protyle/render/av/addToDatabase.ts", {
         Lute: {NewNodeID: () => "item"},
         require: (name: string) => {
+            if (name === "../../util/hasClosest") { return {hasClosestBlock: (block: HTMLElement) => block}; }
             if (name === "./relation") { return {openSearchAV: (options: typeof searches[number]) => searches.push(options)}; }
             if (name === "../../wysiwyg/transaction") { return {
                 transaction: (_protyle: unknown, data: IOperation[]) => operations.push(data)}; }
@@ -34,4 +35,12 @@ test("adding graph documents to a database preserves explicit positioning and un
     exports.addFilesToDatabase([row]);
     assert.equal(searches[1].target, row);
     assert.equal(searches[1].position, undefined);
+    const editor = {block: {rootID: "root"}, breadcrumb: {element: target}, wysiwyg: {element: {
+        querySelectorAll: () => [{getAttribute: () => "paragraph"}],
+    }}} as unknown as IProtyle;
+    exports.addEditorToDatabase(editor, undefined, "title");
+    exports.addEditorToDatabase(editor, undefined);
+    exports.addBlocksToDatabase(["one", "two"], target);
+    assert.deepEqual(searches.map(search => Array.from(search.boundBlockIDs)),
+        [["document"], ["tree-document"], ["root"], ["paragraph"], ["one", "two"]]);
 });

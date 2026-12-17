@@ -25,7 +25,7 @@ import {CALLOUT_PRESETS} from "../../protyle/wysiwyg/calloutType";
 
 const getKeymapLabel = (key: string) => {
     if (key === "riffCard") {
-        return window.siyuan.languages.spaceRepetition;
+        return window.siyuan.languages.flashcardReviewPreferredDeck;
     }
     if (key === "spaceRepetition") {
         return window.siyuan.languages.keymapFlashcardReviewScope;
@@ -76,7 +76,8 @@ const bindKeymapToolbar = (root: HTMLElement) => {
     });
     root.querySelector("#keymapResetBtn")?.addEventListener("click", () => {
         confirmDialog({
-            title: "⚠️ " + window.siyuan.languages.reset,
+            titleIcon: "iconTriangleAlert",
+            title: window.siyuan.languages.reset,
             text: window.siyuan.languages.confirmReset,
             confirm: () => {
                 keymapSaveQueue = trackSettingSave(keymapSaveQueue.then(async () => {

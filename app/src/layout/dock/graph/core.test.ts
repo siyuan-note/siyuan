@@ -30,13 +30,35 @@ describe("graph data normalization", () => {
 
         assert.equal(data.nodes.length, 2);
         assert.equal(data.nodes[0].type, "NodeDocument");
-        assert.equal(data.links.length, 1);
+        assert.equal(data.renderLinks.length, 1);
         assert.deepEqual(Array.from(data.sources), [0]);
         assert.deepEqual(Array.from(data.targets), [1]);
         assert.deepEqual(Array.from(data.degrees), [1, 1]);
         assert.deepEqual(data.components.map((component) => component.nodeIndices), [[0, 1]]);
         assert.equal(data.sizes[0], 10);
         assert.equal(data.sizes[1], 30);
+    });
+
+    it("draws each directed link type once while preserving repeated links for layout", () => {
+        const data = normalizeGraphData(nodes, [
+            {from: "b", to: "a", ref: true},
+            {from: "a", to: "b", ref: true},
+            {from: "a", to: "b", ref: false},
+            {from: "b", to: "a", ref: true},
+            {from: "a", to: "b", ref: false},
+            {from: "a", to: "b", ref: true},
+        ], 10);
+
+        assert.deepEqual(data.renderLinks, [
+            {source: 0, target: 1, ref: false},
+            {source: 0, target: 1, ref: true},
+            {source: 1, target: 0, ref: true},
+        ]);
+        assert.deepEqual(Array.from(data.sources), [0, 0, 0, 0, 1, 1]);
+        assert.deepEqual(Array.from(data.targets), [1, 1, 1, 1, 0, 0]);
+        assert.deepEqual(Array.from(data.references), [0, 0, 1, 1, 1, 1]);
+        assert.deepEqual(Array.from(data.degrees), [6, 6]);
+        assert.deepEqual(Array.from(data.sizes), [10, 30]);
     });
 
     it("creates stable positions and restores known nodes", () => {
@@ -54,7 +76,7 @@ describe("graph data normalization", () => {
         const first = normalizeGraphData(nodes, [{from: "a", to: "b", ref: true}], 15);
         const second = normalizeGraphData(nodes.slice().reverse(), [{from: "a", to: "b", ref: true}], 15);
         assert.deepEqual(second.nodes.map((node) => node.id), first.nodes.map((node) => node.id));
-        assert.deepEqual(second.links, first.links);
+        assert.deepEqual(second.renderLinks, first.renderLinks);
         assert.deepEqual(createInitialPositions(second, 400), createInitialPositions(first, 400));
     });
 

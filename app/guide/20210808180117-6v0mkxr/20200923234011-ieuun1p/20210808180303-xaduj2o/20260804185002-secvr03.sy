@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Secrets and variables centrally manage reusable values for skills, MCP services, agent tools, and plugins. Secrets are intended for sensitive data such as passwords and API tokens. Their values are encrypted at rest and do not enter AI conversations. Variables are intended for addresses, names, and other non-sensitive parameters. Their values are stored in plain text and may enter AI conversations."
+					"Data": "If several skills, MCP services, agent tools or plugins need the same value, save it once. Use a secret for a password or API token. SiYuan stores secrets encrypted and leaves the values out of AI conversations. Use variables for details such as addresses and names. Variables are stored as plain text and may be sent to the AI model."
 				}
 			]
 		},

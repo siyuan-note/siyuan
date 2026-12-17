@@ -27,6 +27,26 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
         type: "date", value: "2024-02-28", locale: "en-US", languages, ...options,
     });
     const navigation = () => Array.from(host.querySelectorAll<HTMLButtonElement>(".date-picker__navigation .block__icon"));
+    const checkToolbar = () => {
+        const toolbar = host.querySelector<HTMLElement>(".date-picker__navigation");
+        const heading = toolbar.querySelector<HTMLElement>(".date-picker__month-heading");
+        const [previous, next] = navigation();
+        const today = toolbar.querySelector<HTMLButtonElement>(".date-picker__today");
+        equal(heading.nextElementSibling, previous, "Previous follows the month and year in focus order");
+        equal(previous.nextElementSibling, next, "Month arrows are adjacent");
+        equal(next.nextElementSibling, today, "Today follows the month arrows");
+        const rtl = getComputedStyle(toolbar).direction === "rtl";
+        const gap = (a: HTMLElement, b: HTMLElement) => rtl ?
+            a.getBoundingClientRect().left - b.getBoundingClientRect().right :
+            b.getBoundingClientRect().left - a.getBoundingClientRect().right;
+        const spacing = parseFloat(getComputedStyle(toolbar).columnGap);
+        ok(Math.abs(gap(heading, previous) - spacing) < 1 && Math.abs(gap(previous, next) - spacing) < 1,
+            "Both arrows stay next to the month heading");
+        const edge = rtl ? "left" : "right";
+        ok(gap(next, today) >= 0 && Math.abs(today.getBoundingClientRect()[edge] - toolbar.getBoundingClientRect()[edge]) < 1,
+            "Today sits at the trailing edge without overlapping the arrows");
+        ok(toolbar.scrollWidth <= toolbar.clientWidth + 1, "Navigation fits the available width");
+    };
     const month = () => host.querySelector<HTMLButtonElement>('[data-month][aria-pressed="true"]').dataset.month;
     const monthButton = (value: number) => host.querySelector<HTMLButtonElement>(`[data-month="${value}"]`);
     const openMonths = () => host.querySelector<HTMLButtonElement>(".date-picker__month-toggle").click();
@@ -48,6 +68,7 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
         }
     };
     const field = create();
+    checkToolbar();
     const caption = host.querySelector<HTMLElement>(".date-picker__heading");
     equal(caption.getAttribute("aria-live"), "polite", "Month changes remain announced");
     equal(getComputedStyle(caption).clipPath, "inset(50%)", "Duplicate month caption is visually clipped");
@@ -69,6 +90,14 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
     equal(field.commit(), "2024-02-28", "Month navigation does not select a date");
     ok(host.scrollWidth <= host.clientWidth + 1, "Navigation fits the narrow host");
     field.destroy(); host.replaceChildren();
+
+    const compact = modules.field.createDateField(host, {type: "date", value: "2024-09-01", locale: "fr-FR",
+        languages: {...languages, calendarToday: "Aujourd’hui"}});
+    compact.element.classList.add("date-picker--inline");
+    checkToolbar();
+    openMonths();
+    checkToolbar();
+    compact.destroy(); host.replaceChildren();
 
     for (const [value, expected] of [["2024-01-31", "2024-02-29"], ["2025-01-31", "2025-02-28"], ["2025-01-04", "2025-02-04"]]) {
         const picker = create({value});
@@ -131,6 +160,7 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
     constrained.destroy();
     host.replaceChildren(); host.dir = "rtl";
     const rtl = create({locale: "ar-EG"});
+    checkToolbar();
     const [rtlPrevious, rtlNext] = navigation();
     equal(rtlPrevious.querySelector("use").getAttribute("xlink:href"), "#iconRight", "RTL previous points toward earlier months");
     equal(rtlNext.querySelector("use").getAttribute("xlink:href"), "#iconLeft", "RTL next points toward later months");

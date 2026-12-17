@@ -51,6 +51,26 @@ const checkLayout = (markup: string, mobile: boolean) => {
     pins.classList.add("fn__none");
     check.ok(top(files) - top(scroll) <= 2, "notebooks start at the top without pins");
     checkFooter();
+
+    files.style.width = mobile ? "300px" : "232px";
+    files.innerHTML = `<ul class="b3-list b3-list--background" role="tree">
+<li data-tree-key="doc" style="--file-tree-depth:4" class="b3-list-item file-tree__row${mobile ? "" : " b3-list-item--hide-action"}">
+<span class="b3-list-item__toggle"><svg class="b3-list-item__arrow"></svg></span><span class="b3-list-item__icon"></span>
+<span class="b3-list-item__text">A long document title in a nested directory</span>
+<span class="b3-list-item__action"><svg></svg></span><span class="b3-list-item__action"><svg></svg></span></li></ul>`;
+    const row = files.querySelector("li");
+    const title = row.querySelector<HTMLElement>(".b3-list-item__text");
+    const width = title.clientWidth;
+    check.ok(width >= (mobile ? 90 : 70), "deep titles keep readable space in narrow panels: " + width);
+    pins.classList.remove("fn__none");
+    pinned.classList.remove("fn__none");
+    pinned.style.width = files.style.width;
+    pinned.innerHTML = files.innerHTML;
+    check.equal(pinned.querySelector(".b3-list-item__text").clientWidth, width, "pinned and ordinary documents use the same indent");
+    row.classList.remove("b3-list-item--hide-action");
+    check.equal(title.clientWidth, width, "showing actions does not reflow the document name");
+    row.style.setProperty("--file-tree-depth", "30");
+    check.ok(title.clientWidth > 0 && row.scrollWidth <= row.clientWidth + 1, "deep rows do not push actions outside the panel");
 };
 
 test("pinned documents and notebooks move through the same document panel viewport", {

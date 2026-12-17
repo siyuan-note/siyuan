@@ -59,10 +59,10 @@ export const openDocumentTitleDialog = (options: {id: string, notebook?: string,
             closePending = false;
         }
     };
-    let width = "560px";
+    let width = "520px";
     let actionHTML = `<div class="b3-dialog__action">
 <button class="b3-button b3-button--cancel" data-type="cancel">${escapeHtml(window.siyuan.languages.cancel)}</button>
-<div class="fn__space"></div><button class="b3-button" data-type="confirm">${escapeHtml(window.siyuan.languages.confirm)}</button></div>`;
+<div class="fn__space"></div><button class="b3-button b3-button--text" data-type="confirm">${escapeHtml(window.siyuan.languages.confirm)}</button></div>`;
     /// #if MOBILE
     width = "100vw";
     actionHTML = `<div class="b3-dialog__action mobile-sheet-action-bar"><div class="mobile-sheet-action-group">
@@ -70,6 +70,7 @@ export const openDocumentTitleDialog = (options: {id: string, notebook?: string,
 <button class="b3-button b3-button--touch b3-button--wrap" data-type="confirm">${escapeHtml(window.siyuan.languages.confirm)}</button></div></div>`;
     /// #endif
     const dialog = new Dialog({
+        titleIcon: "iconEdit",
         title: window.siyuan.languages.rename,
         width,
         /// #if MOBILE

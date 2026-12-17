@@ -301,11 +301,11 @@ export class GraphWebGLRenderer implements IGraphRenderer {
         });
         this.upload(this.nodeSizeBuffer, state.data.sizes, gl.DYNAMIC_DRAW);
         this.upload(this.nodeColorBuffer, this.nodeColors, gl.STATIC_DRAW);
-        const edgeCount = state.data.links.length;
+        const edgeCount = state.data.renderLinks.length;
         this.edgeColors = new Float32Array(edgeCount * 4);
         this.edgeReferences = new Float32Array(edgeCount);
         this.edgeTargetSizes = new Float32Array(edgeCount);
-        state.data.links.forEach((link, index) => {
+        state.data.renderLinks.forEach((link, index) => {
             this.edgeColors.set(getColor(link.ref ? state.palette.referenceLine : state.palette.line), index * 4);
             this.edgeReferences[index] = link.ref ? 1 : 0;
             this.edgeTargetSizes[index] = state.data.sizes[link.target];
@@ -315,7 +315,7 @@ export class GraphWebGLRenderer implements IGraphRenderer {
         this.upload(this.edgeTargetSizeBuffer, this.edgeTargetSizes, gl.DYNAMIC_DRAW);
         const arrowIndices: number[] = [];
         if (state.options.arrow) {
-            state.data.links.forEach((link, index) => {
+            state.data.renderLinks.forEach((link, index) => {
                 if (link.ref) {
                     arrowIndices.push(index);
                 }
@@ -325,7 +325,7 @@ export class GraphWebGLRenderer implements IGraphRenderer {
         this.arrowColors = new Float32Array(this.arrowIndices.length * 4);
         this.arrowSizes = new Float32Array(this.arrowIndices.length);
         this.arrowIndices.forEach((edgeIndex, index) => {
-            const link = state.data.links[edgeIndex];
+            const link = state.data.renderLinks[edgeIndex];
             this.arrowColors.set(getColor(state.palette.referenceLine), index * 4);
             this.arrowSizes[index] = state.data.sizes[link.target];
         });
@@ -342,8 +342,8 @@ export class GraphWebGLRenderer implements IGraphRenderer {
     private updatePositions(state: IGraphRenderState) {
         const gl = this.gl;
         this.upload(this.nodePositionBuffer, state.positions, gl.DYNAMIC_DRAW);
-        this.edgeEndpoints = new Float32Array(state.data.links.length * 4);
-        state.data.links.forEach((link, index) => {
+        this.edgeEndpoints = new Float32Array(state.data.renderLinks.length * 4);
+        state.data.renderLinks.forEach((link, index) => {
             const offset = index * 4;
             this.edgeEndpoints[offset] = state.positions[link.source * 2];
             this.edgeEndpoints[offset + 1] = state.positions[link.source * 2 + 1];
@@ -374,8 +374,8 @@ export class GraphWebGLRenderer implements IGraphRenderer {
             this.nodeStates[state.selected] = 2;
         }
         this.upload(this.nodeStateBuffer, this.nodeStates, gl.DYNAMIC_DRAW);
-        this.edgeStates = new Float32Array(state.data.links.length);
-        state.data.links.forEach((link, index) => {
+        this.edgeStates = new Float32Array(state.data.renderLinks.length);
+        state.data.renderLinks.forEach((link, index) => {
             if (link.source === state.selected || link.target === state.selected ||
                 link.source === state.hovered || link.target === state.hovered) {
                 this.edgeStates[index] = 1;
@@ -414,7 +414,7 @@ export class GraphWebGLRenderer implements IGraphRenderer {
         gl.uniform1f(this.getUniform(this.edgeProgram, "u_highlight_opacity"),
             getGraphEdgeOpacity(state.options.lineOpacity, true));
         gl.uniform4fv(this.getUniform(this.edgeProgram, "u_highlight"), this.highlightLine);
-        gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, state.data.links.length);
+        gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, state.data.renderLinks.length);
     }
 
     private drawArrows(state: IGraphRenderState) {

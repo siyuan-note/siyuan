@@ -74,7 +74,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Вручную создайте или отредактируйте в файловой системе текстовый файл "
+					"Data": "Откройте или создайте текстовый файл "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -83,7 +83,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, где каждая строка задаёт игнорируемый путь (поддерживается синтаксис gitignore). Например:"
+					"Data": ". Укажите по одному пути в строке в формате gitignore. Замените ID блокнота и документа в примерах своими."
 				}
 			]
 		},
@@ -143,17 +143,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "20261122113000-tymtpbe/20261122113000-u3pmciy.sy"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: исключить из индексации документ 20261122113000-u3pmciy.sy​ в блокноте data/20261122113000-tymtpbe"
+									"Data": " исключает один документ"
 								}
 							]
 						}
@@ -180,17 +176,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "20261122113000-tymtpbe/**/*"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: исключить из индексации все документы в блокноте data/20261122113000-tymtpbe"
+									"Data": " исключает все документы блокнота"
 								}
 							]
 						}

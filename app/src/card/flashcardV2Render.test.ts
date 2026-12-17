@@ -221,7 +221,7 @@ describe("flashcardV2Render", () => {
         let sanitizeOptions: { FORBID_ATTR?: string[] } | undefined;
         globalThis.window = {DOMPurify: {sanitize: (value: string, options: { FORBID_ATTR?: string[] }) => {
             sanitizeOptions = options;
-            return value;
+            return value.replaceAll(' style="color:red"', "");
         }}} as Window & typeof globalThis;
         try {
             const ankiModel = {
@@ -237,9 +237,11 @@ describe("flashcardV2Render", () => {
                 },
                 schema: {fields: [{id: "front", name: "Front"}, {id: "back", name: "Back"}]},
             } as IFlashcardV2RenderModel;
-            const doms = {"front-block": "<div>Question</div>", "back-block": "<div>Answer</div>"};
+            const doms = {"front-block": '<div style="color:red">Question</div>', "back-block": '<div style="color:red">Answer</div>'};
             const front = renderFlashcardV2AnkiTemplate(ankiModel, "front", doms);
             const back = renderFlashcardV2AnkiTemplate(ankiModel, "back", doms, front);
+            assert.doesNotMatch(front, /style=/);
+            assert.doesNotMatch(back, /style=/);
             assert.match(front, /Question/);
             assert.match(front, /data-anki-type-answer="back"/);
             assert.match(back, /Question/);

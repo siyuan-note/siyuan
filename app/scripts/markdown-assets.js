@@ -10,7 +10,7 @@ const DIAGRAM_ASSETS = [
     ["vditor/diagrams/LICENSE.graphviz", "js/graphviz/LICENSE.graphviz"],
     ["vditor/diagrams/LICENSE.expat", "js/graphviz/LICENSE.expat"],
 ];
-const VDITOR_VERSION = "4.0.2-alpha.14";
+const VDITOR_VERSION = "4.0.2-alpha.15";
 const appRoot = path.resolve(__dirname, "..");
 const LEGACY_LUTE_ASSET = "vditor/dist/js/lute/lute.min.js";
 const SHARED_LUTE_ASSET = "stage/protyle/js/lute/lute.min.js";

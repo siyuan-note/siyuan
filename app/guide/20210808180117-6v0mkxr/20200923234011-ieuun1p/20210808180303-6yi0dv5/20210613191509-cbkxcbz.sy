@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use attributes to name a block, give it an alias, or track progress. Each attribute has a name and a value. For example, a progress attribute might have the value 30. You can use the built-in attributes below or add your own."
+					"Data": "Give a block a name or aliases, or add a custom attribute to track progress. Each attribute has a name and a value. For example, the value of “progress” could be 30."
 				}
 			]
 		},
@@ -63,7 +63,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open the target's "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -77,11 +77,11 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Attributes"
+					"TextMarkTextContent": "Attribute"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Try setting a name or alias on a paragraph and reopen the panel to check it; attributes describe the block without replacing its text. To filter by progress, add the custom attribute progress with value 30 and priority with value 2. After saving, use custom-progress and custom-priority in the query example below."
+					"Data": " to give a block a name, aliases or a memo without changing its text."
 				}
 			]
 		},
@@ -194,7 +194,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Attributes"
+					"TextMarkTextContent": "Attribute"
 				},
 				{
 					"Type": "NodeText",
@@ -433,7 +433,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the attribute panel, aliases appear as separate chips. Click Add alias to add one or click an existing alias to edit it; click its close icon to remove it. Separate multiple aliases with English commas to add them together. "
+					"Data": "Separate multiple aliases with commas."
 				}
 			]
 		},
@@ -447,29 +447,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Press "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to save, or move focus away from the input. Press "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Esc"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to cancel the current input. Leading and trailing whitespace, empty entries and exact duplicates are removed from new input."
-				},
-				{
-					"Type": "NodeText",
-					"Data": " "
+					"Data": "SiYuan trims spaces at both ends and removes duplicate aliases."
 				}
 			]
 		},
@@ -498,7 +476,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Drag aliases to reorder them; the order is saved when you release. Touchscreens also support dragging. Press "
+					"Data": "Drag aliases to reorder them on desktop or mobile. Release to save, or press "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -507,7 +485,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " while dragging to cancel the reorder."
+					"Data": " while dragging to cancel."
 				}
 			]
 		},
@@ -536,7 +514,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "For example, when we set the properties of "
+					"Data": "This SQL query finds blocks with both "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -554,7 +532,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " for the content block, we can query all content blocks with a progress of 30 and a priority of 2 through SQL:"
+					"Data": "."
 				}
 			]
 		},

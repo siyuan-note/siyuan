@@ -550,6 +550,7 @@ export const mountMcpServersBlock = (root: HTMLElement) => {
             const serverID = getMcpServerID(actionEl);
             if (serverID) {
                 confirmDialog({
+                    titleIcon: "iconLinkOff",
                     title: window.siyuan.languages.mcpDisconnectAuthorization,
                     text: window.siyuan.languages.mcpDisconnectAuthorizationConfirm,
                     confirm: () => {
@@ -754,6 +755,7 @@ const openMcpServerDialogWithEnvironment = (root: HTMLElement, serverName: strin
         : JSON.stringify(initialServer.headers, null, 2);
 
     const dialog = new AdaptiveDialog({
+        titleIcon: "iconSettings",
         title: isNew ? window.siyuan.languages.addAiMcpServer : window.siyuan.languages.aiMcpServerSettings,
         width: isMobile() ? "92vw" : "520px",
         height: "80vh",

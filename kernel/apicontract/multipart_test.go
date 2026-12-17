@@ -10,6 +10,19 @@ import (
 	"testing"
 )
 
+func TestContractAnkiImportPreserveMissing(t *testing.T) {
+	form := &multipart.Form{Value: map[string][]string{"operationID": {"id"}, "notebookID": {"box"}}}
+	request, err := ImportAnkiFlashcardPackage.DecodeMultipart(form)
+	if err != nil || request.PreserveMissing != "" || request.NotebookID != "box" || request.OperationID != "id" {
+		t.Fatalf("legacy Anki import: %+v %v", request, err)
+	}
+	form.Value["preserveMissing"] = []string{"true", "false"}
+	request, err = ImportAnkiFlashcardPackage.DecodeMultipart(form)
+	if err != nil || request.PreserveMissing != "true" {
+		t.Fatalf("batch Anki import: %+v %v", request, err)
+	}
+}
+
 func TestMultipartRequestCompatibility(t *testing.T) {
 	first := &multipart.FileHeader{Filename: "first.json"}
 	form := &multipart.Form{

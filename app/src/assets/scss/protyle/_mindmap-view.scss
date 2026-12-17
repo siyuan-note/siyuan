@@ -168,7 +168,7 @@
     flex-shrink: 0;
 
     &:focus-within {
-      outline: 1px solid var(--b3-theme-primary);
+      @include focus-ring;
       border-radius: var(--b3-border-radius);
     }
   }
@@ -414,8 +414,7 @@
     cursor: default;
 
     &:focus-visible {
-      outline: 1px solid var(--b3-theme-primary);
-      outline-offset: 2px;
+      @include focus-ring(1px, 2px);
     }
 
     &:hover:not(.mindmap-view__node--dragging):not(.mindmap-view__node--editing):not(.mindmap-view__node--selected) {
@@ -704,7 +703,7 @@
     }
 
     &:focus-visible {
-      outline: 1px solid var(--b3-theme-primary);
+      @include focus-ring;
     }
 
     svg {
@@ -919,7 +918,7 @@
     border: 0;
     border-radius: 10px;
     background: var(--b3-theme-background);
-    color: var(--b3-theme-primary);
+    color: var(--b3-theme-primary-text, var(--b3-theme-primary));
     font: inherit;
     font-size: 11px;
     text-overflow: ellipsis;
@@ -931,7 +930,7 @@
     }
 
     &--selected {
-      outline: inset 0 0 0 2px solid var(--b3-theme-primary);
+      box-shadow: inset 0 0 0 2px var(--b3-theme-primary);
     }
   }
 
@@ -1245,9 +1244,13 @@
     }
 
     &__node--selected,
-    &__summary--selected,
-    &__relation--selected {
+    &__summary--selected {
       outline: none;
+    }
+
+    &__relation {
+      outline: none;
+      box-shadow: none;
     }
   }
 }

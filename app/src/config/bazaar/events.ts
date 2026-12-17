@@ -198,10 +198,11 @@ const ACTION_HANDLERS = {
             }
             if (pkgType === "plugins") {
                 if (window.siyuan.config.bazaar.petalDisabled) {
-                    confirmDialog({title: window.siyuan.languages.confirm, text: window.siyuan.languages.enablePluginTip2});
+                    confirmDialog({titleIcon: "iconPlugin", title: window.siyuan.languages.confirm, text: window.siyuan.languages.enablePluginTip2});
                 } else {
                     confirmDialog({
-                        title: "💡 " + window.siyuan.languages.enablePlugin,
+                        titleIcon: "iconPlugin",
+                        title: window.siyuan.languages.enablePlugin,
                         text: window.siyuan.languages.enablePluginTip,
                         confirm: () => {
                             controller._setPluginEnabled(app, installItem, true, () => {
@@ -234,7 +235,8 @@ const ACTION_HANDLERS = {
             return HANDLED;
         }
         confirmDialog({
-            title: "⬆️ " + window.siyuan.languages.updateAll,
+            titleIcon: "iconDownload",
+            title: window.siyuan.languages.updateAll,
             text: window.siyuan.languages.confirmUpdateAll,
             confirm: () => {
                 if (controller._batchUpdatePreferenceSaving) return;
@@ -277,7 +279,8 @@ const ACTION_HANDLERS = {
         if (!target.classList.contains("b3-button--progress") && !target.hasAttribute("disabled") &&
             packageName && pkgType) {
             confirmDialog({
-                title: "⬆️ " + window.siyuan.languages.update,
+                titleIcon: "iconDownload",
+                title: window.siyuan.languages.update,
                 text: window.siyuan.languages.confirmUpdate,
                 confirm: () => {
                     const updateItem = availableItem || updatedItem?.available || pkgItem;
@@ -330,7 +333,8 @@ const ACTION_HANDLERS = {
         const config = BAZAAR_PACKAGE_CONFIG[pkgType];
         const keyword = (mount.element.querySelector(`.config-bazaar__panel[data-type="${config.tabType}"] .b3-text-field`) as HTMLInputElement).value;
         confirmDialog({
-            title: "⚠️ " + window.siyuan.languages.uninstall,
+            titleIcon: "iconTriangleAlert",
+            title: window.siyuan.languages.uninstall,
             text: window.siyuan.languages.confirmUninstall.replace("${name}", escapeHtml(uninstallName)),
             confirm: () => {
                 const request = controller._beginBazaarRequest(pkgType, mount);

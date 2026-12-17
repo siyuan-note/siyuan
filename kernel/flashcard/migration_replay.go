@@ -100,7 +100,7 @@ func replayLegacyPreparation(batch *OperationBatch) (legacyMigrationVariant, leg
 		return variant, replay, nil
 	}
 
-	if err := validateLegacyReplayPreparation(original, &payload); err != nil {
+	if err := validateLegacyReplayPreparation(original, &payload, false); err != nil {
 		return variant, replay, err
 	}
 	variant = legacyMigrationVariant{payload.MigrationID, payload.RecordDigest}
@@ -122,11 +122,11 @@ func replayLegacyPreparation(batch *OperationBatch) (legacyMigrationVariant, leg
 }
 
 // 分段已经校验结构和规范载荷，迁移候选的每条修订至多有一个父修订，记录可直接编码。
-func validateLegacyReplayPreparation(records []Change, payload *MigrationPreparedPayload) error {
+func validateLegacyReplayPreparation(records []Change, payload *MigrationPreparedPayload, allowEmpty bool) error {
 	if strings.TrimSpace(payload.MigrationID) == "" {
 		return errors.New("legacy migration plan identity is incomplete")
 	}
-	if len(records) == 0 {
+	if len(records) == 0 && !allowEmpty {
 		return errors.New("operation must contain at least one change")
 	}
 	digest, err := legacyReplayRecordDigest(records)
@@ -136,7 +136,7 @@ func validateLegacyReplayPreparation(records []Change, payload *MigrationPrepare
 	if digest != payload.RecordDigest {
 		return errors.New("legacy migration plan record digest changed")
 	}
-	if payload.EntityCount+payload.ReviewEventCount != len(records) {
+	if payload.EntityCount < 0 || payload.ReviewEventCount < 0 || payload.EntityCount+payload.ReviewEventCount != len(records) {
 		return errors.New("legacy migration prepared event does not match its records")
 	}
 	return nil
@@ -192,7 +192,7 @@ func findLegacyMigrationCollision(batches []OperationBatch, indexes []int) (lega
 			return legacyMigrationCollision{}, nil
 		}
 		if len(*group) == 0 {
-			if err = validateLegacyReplayPreparation(batch.Changes[:len(batch.Changes)-1], &payload); err != nil {
+			if err = validateLegacyReplayPreparation(batch.Changes[:len(batch.Changes)-1], &payload, false); err != nil {
 				return legacyMigrationCollision{}, err
 			}
 		}

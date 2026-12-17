@@ -3,6 +3,7 @@ export type TKernelConnection = {
     ownsKernel: boolean;
     kernelOrigin: string;
     trustRemoteExtensions?: boolean;
+    trustRemoteJSEmbeds?: boolean;
     extensionScriptNonce?: string;
 };
 
@@ -13,6 +14,7 @@ export type THostCapabilities = {
     importExport: boolean;
     documentImportExport: boolean;
     plugins: boolean;
+    jsEmbeds: boolean;
     workspaces: boolean;
     customAppearance: boolean;
     widgets: boolean;
@@ -52,14 +54,16 @@ export const isRemoteKernel = () => resolveRemoteKernel(hostConnection, window.l
 export const resolveHostCapabilities = (remoteKernel: boolean, connection: TKernelConnection | undefined,
                                         origin: string): THostCapabilities => {
     const ownsKernel = !remoteKernel && connection?.ownsKernel !== false;
-    const trustedExtensions = remoteKernel && connection?.kernelMode === "remote" &&
-        connection.kernelOrigin === origin && connection.trustRemoteExtensions === true;
+    const matchingRemote = remoteKernel && connection?.kernelMode === "remote" &&
+        connection.kernelOrigin === origin;
+    const trustedExtensions = matchingRemote && connection.trustRemoteExtensions === true;
     return {
         remoteKernel,
         ownsKernel,
         localFileSystem: !remoteKernel,
         importExport: !remoteKernel,
         documentImportExport: true,
+        jsEmbeds: !remoteKernel || (matchingRemote && connection.trustRemoteJSEmbeds === true),
         plugins: !remoteKernel || trustedExtensions,
         workspaces: !remoteKernel,
         customAppearance: !remoteKernel || trustedExtensions,
@@ -67,6 +71,9 @@ export const resolveHostCapabilities = (remoteKernel: boolean, connection: TKern
         oidcAuthentication: !remoteKernel,
     };
 };
+
+export const getJSEmbedRestriction = (safeMode: boolean, capabilities: THostCapabilities) =>
+    safeMode ? "safeModeJSTip" : capabilities.jsEmbeds ? undefined : "remoteJSEmbedsDisabled";
 
 export const getHostCapabilities = (): THostCapabilities =>
     resolveHostCapabilities(isRemoteKernel(), hostConnection, window.location.origin);

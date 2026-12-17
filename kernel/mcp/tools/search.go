@@ -17,15 +17,16 @@ var SearchTool = &Tool{
 	InputSchema: ToolSchema{
 		Type: "object",
 		Properties: map[string]Property{
+			"limit":    {Type: "integer", Description: "Optional positive row cap for fulltext method=2, as in sql.query"},
 			"action":   {Type: "string", Description: "Operation: fulltext, semantic, asset, or getasset", Enum: []string{"fulltext", "semantic", "asset", "getasset"}},
 			"query":    {Type: "string", Description: "Search keywords (required for fulltext/semantic/asset)"},
 			"page":     {Type: "number", Description: "Page number (default 1)"},
 			"pageSize": {Type: "number", Description: "Results per page (default 32 for fulltext, semantic and asset; values below 1 also use 32)"},
-			"notebook": {Type: "string", Description: "Comma-separated notebook IDs to filter (optional, fulltext/semantic only)"},
-			"path":     {Type: "string", Description: "Comma-separated path prefixes to filter (optional, fulltext/semantic only); for getasset, a single asset file path like 'assets/foo.pdf'"},
-			"type":     {Type: "string", Description: "Comma-separated block types to filter, e.g. 'document,heading,paragraph' (optional, fulltext/semantic only)"},
-			"subtype":  {Type: "string", Description: "Comma-separated block subtypes to filter, e.g. 'h1,list:o,listItem:t' (heading: h1-h6; list/listItem: o=ordered, u=unordered, t=task) (optional, fulltext/semantic only)"},
-			"ext":      {Type: "string", Description: "Comma-separated asset file extensions to filter, e.g. 'pdf,docx,xlsx' (optional, asset only)"},
+			"notebook": stringListProperty("Array or comma-separated notebook IDs to filter (optional, fulltext/semantic only)"),
+			"path":     stringListProperty("Array or comma-separated path prefixes to filter (optional, fulltext/semantic only); for getasset, a single asset file path like 'assets/foo.pdf'"),
+			"type":     stringListProperty("Array or comma-separated block types to filter, e.g. 'document,heading,paragraph' (optional, fulltext/semantic only)"),
+			"subtype":  stringListProperty("Array or comma-separated block subtypes to filter, e.g. 'h1,list:o,listItem:t' (heading: h1-h6; list/listItem: o=ordered, u=unordered, t=task) (optional, fulltext/semantic only)"),
+			"ext":      stringListProperty("Array or comma-separated asset file extensions to filter, e.g. 'pdf,docx,xlsx' (optional, asset only)"),
 			"method":   {Type: "number", Description: "Search method: fulltext/asset 0=keyword 1=query-syntax 2=sql 3=regex (default 0). fulltext method=2 delegates query to the sql tool and returns SQL rows, with the same read-only checks and default 100-row limit. Use SQL LIMIT/OFFSET for pagination; page, pageSize, path, type, subtype, orderBy and groupBy are ignored. notebook only selects an encrypted notebook database (exactly one notebook required when encrypted); filter ordinary notebooks in SQL"},
 			"orderBy":  {Type: "number", Description: "Sort order — fulltext: 0=type 1=created-asc 2=created-desc 3=updated-asc 4=updated-desc 5=content 6=relevance-asc 7=relevance-desc; asset: 0=relevance-desc 1=relevance-asc 2=updated-asc 3=updated-desc (default 0)"},
 			"groupBy":  {Type: "number", Description: "Group by (fulltext only): 0=none 1=document (default 0)"},
@@ -64,22 +65,21 @@ func searchHandler(args map[string]any) (CallToolResult, error) {
 	}, nil
 }
 
-func fulltextSearch(args map[string]any) (CallToolResult, error) {
-	query, _ := args["query"].(string)
-	page := 1
-	if v, ok := args["page"].(float64); ok {
-		page = int(v)
-	}
-	pageSize := 32
-	if v, ok := args["pageSize"].(float64); ok {
-		pageSize = int(v)
-	}
+func searchPage(args map[string]any) (page, pageSize int) {
+	page, _ = toInt(args["page"])
+	pageSize, _ = toInt(args["pageSize"])
 	if page < 1 {
 		page = 1
 	}
 	if pageSize < 1 {
 		pageSize = 32
 	}
+	return
+}
+
+func fulltextSearch(args map[string]any) (CallToolResult, error) {
+	query, _ := args["query"].(string)
+	page, pageSize := searchPage(args)
 
 	notebooks := parseStringSlice(args["notebook"])
 	paths := parseStringSlice(args["path"])
@@ -98,9 +98,6 @@ func fulltextSearch(args map[string]any) (CallToolResult, error) {
 		groupBy = int(v)
 	}
 
-	var blocks []*model.Block
-	var matchedCount, matchedRootCount, pageCount int
-	var docMode bool
 	encryptedNotebook := encryptedSearchNotebook(notebooks)
 	if encryptedNotebook != "" {
 		if len(notebooks) != 1 {
@@ -120,75 +117,31 @@ func fulltextSearch(args map[string]any) (CallToolResult, error) {
 	}
 	if method == 2 {
 		// SQL 模式复用通用行查询，笔记本读锁覆盖校验和查询过程。
-		return sqlQuery(map[string]any{"stmt": query, "notebook": encryptedNotebook})
-	}
-	if encryptedNotebook != "" {
-		blocks, matchedCount, matchedRootCount, pageCount, docMode = model.FullTextSearchBlock(model.BlockSearchOptions{
-			Query:    query,
-			Boxes:    notebooks,
-			Paths:    paths,
-			Types:    types,
-			SubTypes: subtypes,
-			Method:   method,
-			OrderBy:  orderBy,
-			GroupBy:  groupBy,
-			Page:     page,
-			PageSize: pageSize,
-			BoxID:    encryptedNotebook,
-		})
-	} else {
-		blocks, matchedCount, matchedRootCount, pageCount, docMode = model.FullTextSearchBlock(model.BlockSearchOptions{
-			Query:    query,
-			Boxes:    notebooks,
-			Paths:    paths,
-			Types:    types,
-			SubTypes: subtypes,
-			Method:   method,
-			OrderBy:  orderBy,
-			GroupBy:  groupBy,
-			Page:     page,
-			PageSize: pageSize,
-		})
-	}
-
-	if matchedCount == 0 {
-		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "No results found."}}}, nil
-	}
-
-	var sb strings.Builder
-	fmt.Fprintf(&sb, "Found %d results (page %d/%d):\n\n", matchedCount, page, pageCount)
-	for _, b := range blocks {
-		content := b.Markdown
-		if content == "" {
-			content = b.Content
+		input := map[string]any{"stmt": query, "notebook": encryptedNotebook}
+		if limit, ok := args["limit"]; ok {
+			input["limit"] = limit
 		}
-		content = truncateText(content, 200)
-		fmt.Fprintf(&sb, "- [%s] %s\n  %s\n  id: %s\n\n", b.HPath, b.Type, content, b.ID)
+		return sqlQuery(input)
 	}
-	if docMode {
-		fmt.Fprintf(&sb, "(grouped by document, %d documents matched)\n", matchedRootCount)
-	}
-	return CallToolResult{
-		Content: []ContentItem{{Type: "text", Text: sb.String()}},
-	}, nil
+	blocks, matchedCount, matchedRootCount, pageCount, docMode := model.FullTextSearchBlock(model.BlockSearchOptions{
+		Query:    query,
+		Boxes:    notebooks,
+		Paths:    paths,
+		Types:    types,
+		SubTypes: subtypes,
+		Method:   method,
+		OrderBy:  orderBy,
+		GroupBy:  groupBy,
+		Page:     page,
+		PageSize: pageSize,
+		BoxID:    encryptedNotebook,
+	})
+	return searchBlocksResult(blocks, matchedCount, matchedRootCount, pageCount, page, pageSize, docMode, false)
 }
 
 func semanticSearch(args map[string]any) (CallToolResult, error) {
 	query, _ := args["query"].(string)
-	page := 1
-	if v, ok := args["page"].(float64); ok {
-		page = int(v)
-	}
-	pageSize := 32
-	if v, ok := args["pageSize"].(float64); ok {
-		pageSize = int(v)
-	}
-	if page < 1 {
-		page = 1
-	}
-	if pageSize < 1 {
-		pageSize = 32
-	}
+	page, pageSize := searchPage(args)
 
 	notebooks := parseStringSlice(args["notebook"])
 	if encryptedSearchNotebook(notebooks) != "" {
@@ -205,44 +158,59 @@ func semanticSearch(args map[string]any) (CallToolResult, error) {
 		query, notebooks, paths, types, subtypes, page, pageSize, nil, nil,
 	)
 
-	if matchedCount == 0 {
-		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "No semantic search results. Make sure AI embedding is configured in SiYuan settings."}}}, nil
-	}
+	return searchBlocksResult(blocks, matchedCount, matchedRootCount, pageCount, page, pageSize, false, true)
+}
 
-	var sb strings.Builder
-	fmt.Fprintf(&sb, "Found %d semantic results (page %d/%d):\n\n", matchedCount, page, pageCount)
-	for _, b := range blocks {
-		content := b.Markdown
-		if content == "" {
-			content = b.Content
-		}
-		content = truncateText(content, 200)
-		fmt.Fprintf(&sb, "- [%s] %s\n  %s\n  id: %s\n\n", b.HPath, b.Type, content, b.ID)
+func searchBlockItem(b *model.Block) map[string]any {
+	content := b.Markdown
+	if content == "" {
+		content = b.Content
 	}
-	if matchedRootCount > 0 {
+	return map[string]any{"id": b.ID, "rootID": b.RootID, "box": b.Box, "hPath": b.HPath, "type": b.Type, "content": truncateText(content, 200)}
+}
+
+func searchBlocksResult(blocks []*model.Block, matchedCount, matchedRootCount, pageCount, page, pageSize int, docMode, semantic bool) (CallToolResult, error) {
+	data := pageData(page, pageSize, matchedCount, pageCount)
+	data["matchedBlockCount"], data["matchedRootCount"], data["docMode"] = matchedCount, matchedRootCount, docMode
+	items := make([]map[string]any, 0, len(blocks))
+	var sb strings.Builder
+	if matchedCount == 0 {
+		data["blocks"] = items
+		msg := "No results found."
+		if semantic {
+			msg = "No semantic search results. Make sure AI embedding is configured in SiYuan settings."
+		}
+		return textResult(msg, data), nil
+	}
+	label := "results"
+	if semantic {
+		label = "semantic results"
+	}
+	fmt.Fprintf(&sb, "Found %d %s (page %d/%d):\n\n", matchedCount, label, page, pageCount)
+	for _, b := range blocks {
+		item := searchBlockItem(b)
+		if len(b.Children) > 0 {
+			children := make([]map[string]any, 0, len(b.Children))
+			for _, child := range b.Children {
+				children = append(children, searchBlockItem(child))
+			}
+			item["children"] = children
+		}
+		items = append(items, item)
+		fmt.Fprintf(&sb, "- [%s] %s\n  %s\n  id: %s\n\n", b.HPath, b.Type, item["content"], b.ID)
+	}
+	if docMode {
+		fmt.Fprintf(&sb, "(grouped by document, %d documents matched)\n", matchedRootCount)
+	} else if semantic && matchedRootCount > 0 {
 		fmt.Fprintf(&sb, "(%d documents matched)\n", matchedRootCount)
 	}
-	return CallToolResult{
-		Content: []ContentItem{{Type: "text", Text: sb.String()}},
-	}, nil
+	data["blocks"] = items
+	return textResult(sb.String(), data), nil
 }
 
 func assetSearch(args map[string]any) (CallToolResult, error) {
 	query, _ := args["query"].(string)
-	page := 1
-	if v, ok := args["page"].(float64); ok {
-		page = int(v)
-	}
-	pageSize := 32
-	if v, ok := args["pageSize"].(float64); ok {
-		pageSize = int(v)
-	}
-	if page < 1 {
-		page = 1
-	}
-	if pageSize < 1 {
-		pageSize = 32
-	}
+	page, pageSize := searchPage(args)
 
 	// ext 入参为逗号分隔的扩展名白名单，底层按 map[string]bool 接收
 	extSlice := parseStringSlice(args["ext"])
@@ -265,8 +233,12 @@ func assetSearch(args map[string]any) (CallToolResult, error) {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: err.Error()}}, IsError: true}, nil
 	}
 
+	data := pageData(page, pageSize, matchedAssetCount, pageCount)
+	data["matchedAssetCount"] = matchedAssetCount
+	items := make([]map[string]any, 0, len(assetContents))
+	data["assetContents"] = items
 	if matchedAssetCount == 0 {
-		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "No asset content results found."}}}, nil
+		return textResult("No asset content results found.", data), nil
 	}
 
 	var sb strings.Builder
@@ -274,15 +246,15 @@ func assetSearch(args map[string]any) (CallToolResult, error) {
 	for _, a := range assetContents {
 		content := a.Content
 		content = truncateText(content, 200)
+		items = append(items, map[string]any{"id": a.ID, "name": a.Name, "path": a.Path, "ext": a.Ext, "hSize": a.HSize, "content": content})
 		fmt.Fprintf(&sb, "- [%s] %s\n", a.Ext, a.Name)
 		fmt.Fprintf(&sb, "  path: %s\n", a.Path)
 		fmt.Fprintf(&sb, "  size: %s\n", a.HSize)
 		fmt.Fprintf(&sb, "  content: %s\n", content)
 		fmt.Fprintf(&sb, "  id: %s\n\n", a.ID)
 	}
-	return CallToolResult{
-		Content: []ContentItem{{Type: "text", Text: sb.String()}},
-	}, nil
+	data["assetContents"] = items
+	return textResult(sb.String(), data), nil
 }
 
 func getAssetHandler(args map[string]any) (CallToolResult, error) {
@@ -296,7 +268,7 @@ func getAssetHandler(args map[string]any) (CallToolResult, error) {
 
 	a := model.GetAssetContentByPath(path)
 	if a == nil {
-		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "No indexed content found for path: " + path + " (the file may not be indexed yet)"}}}, nil
+		return textResult("No indexed content found for path: "+path+" (the file may not be indexed yet)", map[string]any{"path": path, "found": false}), nil
 	}
 
 	var sb strings.Builder
@@ -307,17 +279,23 @@ func getAssetHandler(args map[string]any) (CallToolResult, error) {
 	fmt.Fprintf(&sb, "ID: %s\n", a.ID)
 	sb.WriteString("\nContent:\n")
 	sb.WriteString(a.Content)
-	return CallToolResult{
-		Content: []ContentItem{{Type: "text", Text: sb.String()}},
-	}, nil
+	return textResult(sb.String(), map[string]any{"id": a.ID, "name": a.Name, "path": a.Path, "ext": a.Ext, "hSize": a.HSize, "content": a.Content}), nil
 }
 
 func parseStringSlice(v any) []string {
-	s, ok := v.(string)
-	if !ok || s == "" {
-		return nil
+	var parts []string
+	switch value := v.(type) {
+	case string:
+		parts = strings.Split(value, ",")
+	case []string:
+		parts = value
+	case []any:
+		for _, item := range value {
+			if str, ok := item.(string); ok {
+				parts = append(parts, str)
+			}
+		}
 	}
-	parts := strings.Split(s, ",")
 	var result []string
 	for _, p := range parts {
 		p = strings.TrimSpace(p)

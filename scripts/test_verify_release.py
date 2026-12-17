@@ -85,6 +85,7 @@ class WorkflowAssetsTests(unittest.TestCase):
             destination.mkdir()
             names = (
                 ("siyuan-linux", "siyuan-3.9.0-linux.AppImage"),
+                ("siyuan-linux", "siyuan-3.9.0-linux.AppImage.zsync"),
                 ("siyuan-linux", "siyuan-3.9.0-linux.tar.gz"),
                 ("siyuan-linux", "siyuan-3.9.0-linux.deb"),
                 ("siyuan-linux", "siyuan-3.9.0-linux.rpm"),
@@ -105,12 +106,43 @@ class WorkflowAssetsTests(unittest.TestCase):
             with self.assertRaisesRegex(release.VerificationError, "siyuan-3.9.0.apk"):
                 release.collect_workflow_assets(source, destination, "3.9.0")
 
+    def test_appimage_zsync_matches_the_exact_release_and_block_count(self):
+        for version, suffix in (("3.9.1-alpha.7", ""), ("3.9.1", ""), ("3.9.1", "-arm64")):
+            with self.subTest(version=version, suffix=suffix), tempfile.TemporaryDirectory() as tmp:
+                image = Path(tmp) / f"siyuan-{version}-linux{suffix}.AppImage"
+                image.write_bytes(b"a" * 2049)
+                path = image.with_suffix(".AppImage.zsync")
+                sha1 = release.hashlib.sha1(image.read_bytes()).hexdigest()
+                url = f"https://github.com/siyuan-note/siyuan/releases/download/v{version}/{image.name}"
+                header = (f"zsync: 0.6.2\nFilename: {image.name}\nBlocksize: 2048\nLength: 2049\n"
+                          f"Hash-Lengths: 2,2,4\nURL: {url}\nSHA-1: {sha1}\n\n")
+                data = header.encode() + bytes(12)
+                path.write_bytes(data)
+                report = Path(tmp) / "report.json"
+                args = argparse.Namespace(directory=Path(tmp), version=version, baseline=None, report=report, sevenzip=None)
+                package = {"target": "Linux", "resource_count": 1}
+                with patch.object(release, "verify_package", return_value=package) as verify, contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(release.verify(args), 0)
+                verify.assert_called_once()
+                entries = json.loads(report.read_text(encoding="utf-8"))["packages"]
+                self.assertEqual([entry["name"] for entry in entries], [image.name, path.name])
+                self.assertEqual(entries[1]["sha256"], release.hashlib.sha256(data).hexdigest())
+                for bad in (data[:-1], data.replace(b"/v3.", b"/v4."), data.replace(b"2049", b"2048"),
+                            data.replace(b"Filename: ", b"Filename: other-"), data.replace(b"2048", b"0")):
+                    path.write_bytes(bad)
+                    with self.assertRaises(release.VerificationError):
+                        release.verify_appimage_zsync(path, version)
+                path.write_bytes(data)
+                image.write_bytes(b"b" * 2049)
+                with self.assertRaisesRegex(release.VerificationError, "SHA-1"):
+                    release.verify_appimage_zsync(path, version)
+
     def test_startup_results_must_match_every_required_asset(self):
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)
             packages = [
                 {"name": f"siyuan-3.9.0{suffix}", "sha256": "a" * 64, "status": "PASS"}
-                for suffix in ("-linux.AppImage", "-linux.tar.gz", "-linux.rpm", "-mac.dmg", ".apk")
+                for suffix in ("-linux.AppImage", "-linux.AppImage.zsync", "-linux.tar.gz", "-linux.rpm", "-mac.dmg", ".apk")
             ]
             for index, (target, suffix) in enumerate((
                 ("windows", "-win.exe"), ("macos", "-mac-arm64.dmg"),
@@ -123,7 +155,7 @@ class WorkflowAssetsTests(unittest.TestCase):
                 packages.append({"name": name, "sha256": sha, "status": "PASS"})
                 path.write_text(json.dumps({"filename": name, "sha256": sha, "status": "PASS"}))
             release.verify_startup_results(directory, packages, "3.9.0")
-            for suffix in ("-linux.AppImage", ".apk"):
+            for suffix in ("-linux.AppImage", "-linux.AppImage.zsync", ".apk"):
                 with self.subTest(missing=suffix), self.assertRaisesRegex(release.VerificationError, f"siyuan-3.9.0{suffix}"):
                     release.verify_startup_results(directory, [
                         package for package in packages if not package["name"].endswith(suffix)

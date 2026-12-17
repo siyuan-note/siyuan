@@ -24,7 +24,7 @@ export const prepareSubItemsRefresh = (blockElement: HTMLElement, protyle: IProt
     const relationKeys = config ? [config.parentKeyID, config.childrenKeyID] : [];
     const relationChanged = (operation.action === "updateAttrViewCell" && relationKeys.includes(operation.keyID)) ||
         (operation.action === "updateAttrViewCells" && operation.cellUpdates?.some(cell => relationKeys.includes(cell.keyID)));
-    const structureChanged = relationChanged || ["setAttrViewSubItems", "setAttrViewSubItemsDisplay", "reparentAttrViewItems",
+    const structureChanged = relationChanged || ["setAttrViewSubItems", "setAttrViewSubItemsDisplay", "setAttrViewSubItemsFilterRootsOnly", "reparentAttrViewItems",
         "promoteAttrViewItems", "duplicateAttrViewSubtree", "insertAttrViewBlock", "removeAttrViewBlock"].includes(operation.action);
     const cellChanged = ["updateAttrViewCell", "updateAttrViewCells"].includes(operation.action);
     if ((!structureChanged && !cellChanged) || locateRequests.has(blockElement)) {

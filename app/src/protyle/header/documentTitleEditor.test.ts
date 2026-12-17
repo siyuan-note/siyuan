@@ -115,7 +115,7 @@ test("rename construction retains local undo and toolbar history while inline ti
                 addEventListener: (type: string, listener: () => void) => wysiwygListeners.set(type, listener)},
             getBlockHTML: () => "initial", destroy: () => {},
             instance: {enable: () => { disabled = false; }, disable: () => { disabled = true; }}};
-        const owner = {element: {classList: {contains: () => draft}}, block: {rootID: "doc"},
+        const owner = {element: Object.assign(new EventTarget(), {classList: {contains: () => draft}}), block: {rootID: "doc"},
             preview: {element: {classList: {contains: () => !preview}}}};
         const host = {classList: {add: () => {}}, dataset: {}, closest: () => inline ? {} : null,
             addEventListener: (type: string, listener: (event?: unknown) => void, capture = false) =>

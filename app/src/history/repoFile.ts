@@ -101,7 +101,8 @@ export const rollbackRepoFile = (element: Element) => {
     const name = element.getAttribute("data-title") || element.querySelector(".b3-list-item__text").textContent.trim();
     const time = dayjs(parseInt(element.getAttribute("data-created"))).format("YYYY-MM-DD HH:mm:ss");
     confirmDialog({
-        title: "⚠️ " + window.siyuan.languages.rollback,
+        titleIcon: "iconTriangleAlert",
+        title: window.siyuan.languages.rollback,
         text: window.siyuan.languages.rollbackConfirm.replace("${name}", () => escapeHtml(name)).replace("${time}", time),
         confirm: async () => {
             const response = await fetchSyncPost("/api/repo/rollbackRepoSnapshotFile", {

@@ -1,26 +1,22 @@
 const fs = require("fs");
 const fsPromises = fs.promises;
 const path = require("path");
-const {Arch} = require("electron-builder");
 const unzipper = require("unzipper");
 
 module.exports = async function afterPack(context) {
-  const {appOutDir, arch, electronPlatformName, packager} = context;
-  await extractPackagedPandoc(appOutDir, packager, electronPlatformName, arch);
+  const {appOutDir, electronPlatformName, packager} = context;
+  await extractPackagedPandoc(appOutDir, packager, electronPlatformName);
   if (electronPlatformName === "darwin") {
     await require("./quicklook").compileQuickLook(path.join(appOutDir, `${packager.appInfo.productFilename}.app`), packager.appInfo.version);
   }
 };
 
-async function extractPackagedPandoc(appOutDir, packager, platform, arch) {
+async function extractPackagedPandoc(appOutDir, packager, platform) {
   const resourcePath = getPackagedResourcePath(appOutDir, packager, platform);
   const archivePath = path.join(resourcePath, "pandoc.zip");
   try {
     await fsPromises.access(archivePath);
   } catch (error) {
-    if (error.code === "ENOENT" && platform === "win32" && arch === Arch.arm64) {
-      return;
-    }
     if (error.code === "ENOENT") {
       throw new Error(`Packaged Pandoc archive not found: ${archivePath}`, {cause: error});
     }
@@ -54,5 +50,3 @@ function getPackagedResourcePath(appOutDir, packager, platform) {
   }
   return path.join(appOutDir, "resources");
 }
-
-module.exports.extractPackagedPandoc = extractPackagedPandoc;

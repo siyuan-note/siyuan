@@ -31,10 +31,11 @@ export const useShell = (cmd: "showItemInFolder" | "openPath", filePath: string)
         return;
     }
     /// #if !BROWSER
-    ipcRenderer.send(Constants.SIYUAN_CMD, {
-        cmd,
-        filePath: filePath
-    });
+    const appearance = cmd === "openPath" ? {
+        themeMode: document.documentElement.dataset.themeMode,
+        compact: document.documentElement.dataset.uiDensity === "compact",
+    } : {};
+    ipcRenderer.send(Constants.SIYUAN_CMD, {cmd, filePath, ...appearance});
     /// #endif
 };
 
@@ -188,6 +189,8 @@ export const getAssetName = (assetPath: string) => {
     return pathPosix().basename(pathWithoutQuery, getAssetExtension(pathWithoutQuery)).replace(/-\d{14}-\w{7}$/, "");
 };
 
+export const isFileURL = (link: string) => /^file:/i.test(link.trim());
+
 export const isLocalPath = (link: string) => {
     if (!link) {
         return false;
@@ -199,7 +202,7 @@ export const isLocalPath = (link: string) => {
     }
 
     link = link.toLowerCase();
-    if (link.startsWith("assets/") || link.startsWith("file://") || link.startsWith("\\\\") /* Windows 网络共享路径 */) {
+    if (link.startsWith("assets/") || isFileURL(link) || link.startsWith("\\\\") /* Windows 网络共享路径 */) {
         return true;
     }
 
@@ -215,7 +218,7 @@ export const isNetworkFilePath = (link: string) => {
     if (/^[\\/]{2}/.test(address)) {
         return true;
     }
-    if (!/^file:\/\//i.test(address)) {
+    if (!isFileURL(address)) {
         return false;
     }
     try {
@@ -298,7 +301,8 @@ export const movePathTo = (options: {
         return;
     }
     const dialog = new Dialog({
-        title: `<div style="padding: 8px;">
+        titleIcon: "iconMove",
+        title: `<div>
     ${options.title || window.siyuan.languages.move}
     <div style="max-height: 16px;line-height: 14px;-webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0) 0, #000 6px);padding-bottom: 4px;margin-bottom: -4px" class="ft__smaller ft__on-surface fn__hidescrollbar"></div>
 </div>`,
@@ -326,7 +330,6 @@ export const movePathTo = (options: {
             }
         }
     });
-    dialog.element.querySelector(".b3-dialog__header").setAttribute("style", "padding:0");
     dialog.element.setAttribute("data-key", Constants.DIALOG_MOVEPATHTO);
     if (options.paths && options.paths.length > 0) {
         fetchPost("/api/filetree/getHPathsByPaths", {paths: options.paths}, (response) => {

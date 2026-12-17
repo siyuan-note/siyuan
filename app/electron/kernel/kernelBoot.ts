@@ -2,8 +2,8 @@
 // 本机请求（localKernelRequest）、启动预算（kernelBootBudget）与启动诊断（kernelDiagnostics）各自独立，
 // 本文件只保留编排；内建依赖与协作者按组注入，入口只传会变化的部分。
 import {
-    BOOT_ANIMATION_SETTLE_MS, BOOT_PROGRESS_TIMEOUT_MS, LOCK_RETRY_DEADLINE_MS, PROGRESS_FAILURE_LIMIT,
-    PROGRESS_POLL_INTERVAL_MS, PROGRESS_RETRY_INTERVAL_MS, VERSION_RETRY_INTERVAL_MS,
+    BOOT_PROGRESS_TIMEOUT_MS, LOCK_RETRY_DEADLINE_MS, PROGRESS_FAILURE_LIMIT,
+    PROGRESS_POLL_INTERVAL_MS, PROGRESS_RETRY_INTERVAL_MS, versionRetryDelay,
     bootProgressTimedOut, canRetryProgress, exhaustedVersionAttempts, isLocalKernelRequestTimeout, lockRetryExpired,
 } from "./kernelBootBudget";
 import {describeKernelExit} from "./kernelExitCodes";
@@ -384,7 +384,7 @@ const createKernelBoot = ({
                     attempt.settle(false);
                     return false;
                 }
-                await sleep(VERSION_RETRY_INTERVAL_MS);
+                await sleep(versionRetryDelay(count));
                 continue;
             }
             if (settleIfCanceled(attempt)) {
@@ -433,8 +433,7 @@ const createKernelBoot = ({
                 progressFailures = 0;
                 const {progress, details} = progressData.data;
                 if (progress >= 100) {
-                    // 内核完成后等待动画快进收尾再进入主窗口。
-                    await sleep(BOOT_ANIMATION_SETTLE_MS);
+                    // 启动页会保留到主窗口就绪，动画收尾与主窗口加载可以同时进行。
                     attempt.settle(bootCanceled(attempt) ? false : kernelPort);
                     return;
                 }

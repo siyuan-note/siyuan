@@ -405,9 +405,11 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
-      - name: Install RPM build tools
+      - name: Install Linux package build tools
         if: fromJSON(inputs.config).goos == 'linux'
-        run: sudo apt-get install -y rpm
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y rpm binutils zsync
 
       - name: Building Electron App
         if: ${{ !inputs.runtime_only }}
@@ -442,6 +444,7 @@ jobs:
           name: siyuan-linux
           path: |
             ${{ github.workspace }}/go/src/github.com/${{ github.repository }}/app/build/siyuan-*-linux.AppImage
+            ${{ github.workspace }}/go/src/github.com/${{ github.repository }}/app/build/siyuan-*-linux.AppImage.zsync
             ${{ github.workspace }}/go/src/github.com/${{ github.repository }}/app/build/siyuan-*-linux.tar.gz
             ${{ github.workspace }}/go/src/github.com/${{ github.repository }}/app/build/siyuan-*-linux.deb
             ${{ github.workspace }}/go/src/github.com/${{ github.repository }}/app/build/siyuan-*-linux.rpm

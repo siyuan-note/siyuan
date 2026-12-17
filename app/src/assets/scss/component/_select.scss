@@ -1,3 +1,5 @@
+@use "../util/mixin";
+
 .b3-select {
   border: 0;
   border-radius: var(--b3-border-radius);
@@ -5,7 +7,7 @@
   box-sizing: border-box;
   line-height: 20px;
   color: var(--b3-theme-on-background);
-  transition: box-shadow 120ms 0ms cubic-bezier(0, 0, .2, 1), background-color .2s cubic-bezier(0, 0, .2, 1) 0ms;
+  @include mixin.control-transition(box-shadow);
   height: 28px;
   font-size: 14px;
   box-shadow: inset 0 0 0 1px var(--b3-border-color);
@@ -14,21 +16,25 @@
   cursor: pointer;
   overflow: hidden; // iphonex
 
-  &:hover {
-    box-shadow: inset 0 0 0 1px var(--b3-border-color), 0 0 0 .6px var(--b3-border-color);
-    background-color: var(--b3-theme-surface);
+  &:where(:not(.b3-select--noborder, :disabled, [aria-disabled="true"])):hover {
+    box-shadow: inset 0 0 0 1px mixin.$field-hover-border;
   }
 
-  &:focus {
-    box-shadow: inset 0 0 0 1px var(--b3-theme-primary-light), 0 0 0 .6px var(--b3-theme-primary-lighter);
+  &:disabled,
+  &[aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  &:where(:not(.b3-select--noborder)):focus {
+    @include mixin.focus-ring(1px, -1px);
+    box-shadow: mixin.$field-focus-shadow;
   }
 
   &--noborder {
     box-shadow: none;
 
-    &:hover,
-    &:focus {
-      box-shadow: none;
+    &:focus-visible {
+      @include mixin.focus-ring(1px, -1px);
     }
   }
 
@@ -39,6 +45,9 @@
       appearance: base-select;
       white-space: nowrap;
       field-sizing: content;
+      // 将选中文字裁剪在内容区内，为主题背景中的下拉箭头保留空间。
+      overflow: clip;
+      overflow-clip-margin: content-box;
 
       &:disabled {
         opacity: .68;
@@ -48,7 +57,7 @@
         appearance: base-select;
         color: var(--b3-theme-on-background);
         border-radius: var(--b3-border-radius-b);
-        box-shadow: var(--b3-dialog-shadow);
+        box-shadow: var(--b3-menu-shadow, var(--b3-dialog-shadow));
         border: 1px solid var(--b3-theme-surface-lighter);
         background-color: var(--b3-menu-background);
         padding: 8px;
@@ -72,7 +81,7 @@
         }
 
         &:checked {
-          color: var(--b3-theme-primary);
+          color: var(--b3-theme-primary-text, var(--b3-theme-primary));
         }
 
         &:hover {
@@ -80,8 +89,7 @@
         }
 
         &:focus-visible {
-          outline: 2px solid var(--b3-theme-primary);
-          outline-offset: -2px;
+          @include mixin.focus-ring(2px, -2px);
         }
       }
     }

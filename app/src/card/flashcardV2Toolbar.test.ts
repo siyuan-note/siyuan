@@ -119,3 +119,68 @@ test("global review uses a valid preferred deck and falls back to all cards with
         assert.equal(h.dialogCount(), 0);
     }
 });
+
+test("deck management shows healthy counts and refreshes only the deck whose conflict was resolved", () => {
+    const renderStart = source.indexOf("const renderReviewSet =");
+    const renderEnd = source.indexOf("const editableReviewSetPredicates:");
+    const managementStart = source.indexOf("const showFlashcardV2ReviewSets =");
+    const management = transpileModule(source.slice(renderStart, renderEnd) + source.slice(managementStart, end) +
+        "\nshowFlashcardV2ReviewSets;", {compilerOptions: {target: ScriptTarget.ES2022}}).outputText;
+    const deck = (entityID: string, name: string) => ({entityID, revisionID: name, payload: {name}});
+    const rows = ["healthy", "conflicted"].map(id => ({dataset: {id}, contains: () => false, outerHTML: ""}));
+    const summaryRequests: string[][] = [];
+    let click: (event: {target: object}) => void;
+    let resolve: () => void;
+    let resolved = false;
+    const show = runInNewContext(management, {
+        window: {siyuan: {languages: JSON.parse(readFileSync("appearance/langs/en.json", "utf8"))}},
+        document: {activeElement: null},
+        isMobile: () => false,
+        escapeHtml: (value: string) => value,
+        escapeAttr: (value: string) => value,
+        readFlashcardV2Revision: (value: unknown) => value,
+        getFlashcardDeckDisplayName: (payload: {name: string}) => payload.name,
+        isFlashcardReviewSet: () => true,
+        Dialog: class {
+            element = {isConnected: true, querySelectorAll: () => rows,
+                addEventListener: (_event: string, listener: typeof click) => { click = listener; }};
+        },
+        fetchPost: (url: string, params: {reviewSetIDs?: string[]; entityID?: string}, callback: (r: object) => void) => {
+            if (url === "/api/flashcard/listEntities") {
+                callback({data: {entities: [deck("healthy", "Healthy"), deck("conflicted", "Conflicted")]}});
+            } else if (url === "/api/flashcard/getEntity") {
+                assert.equal(params.entityID, "conflicted");
+                callback({data: {found: true, revision: deck("conflicted", "Merged")}});
+            } else {
+                assert.equal(url, "/api/flashcard/summarizeReviewSets");
+                summaryRequests.push([...params.reviewSetIDs]);
+                callback({data: {summaries: resolved ? {conflicted: {cards: 14, due: 5}} : {healthy: {cards: 9, due: 3}}}});
+            }
+            return Promise.resolve();
+        },
+        openFlashcardV2Conflicts: (callback: () => void, id: string) => {
+            assert.equal(id, "conflicted");
+            resolve = () => { resolved = true; callback(); };
+            return Promise.resolve();
+        },
+    }) as (app: object) => void;
+    show({});
+    assert.match(rows[0].outerHTML, /__meta">[^<]+ 9</);
+    assert.match(rows[0].outerHTML, /__meta">[^<]+ 3</);
+    assert.doesNotMatch(rows[0].outerHTML, /reviewSetConflict/);
+    assert.match(rows[1].outerHTML, /data-type="reviewSetConflict"/);
+    assert.doesNotMatch(rows[1].outerHTML, /data-type="review"/);
+    const button = {
+        disabled: false,
+        closest: (selector: string) => selector === ".b3-list-item" ? rows[1] : button,
+        getAttribute: () => "reviewSetConflict",
+    };
+    click({target: button});
+    resolve();
+    assert.deepEqual(summaryRequests, [["healthy", "conflicted"], ["conflicted"]]);
+    assert.match(rows[1].outerHTML, /Merged/);
+    assert.match(rows[1].outerHTML, /__meta">[^<]+ 14</);
+    assert.match(rows[1].outerHTML, /__meta">[^<]+ 5</);
+    assert.match(rows[1].outerHTML, /data-type="review"/);
+    assert.doesNotMatch(rows[1].outerHTML, /reviewSetConflict/);
+});

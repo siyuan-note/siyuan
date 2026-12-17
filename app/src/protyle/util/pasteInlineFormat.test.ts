@@ -420,7 +420,8 @@ test("inline formatting, block references and pasted links survive editing and s
             extract("protyle/toolbar/util", ["mergeSameInlineElement"]) + extract("util/functions", ["isArrayEqual"]),
         transaction: extract("protyle/wysiwyg/transaction", ["updateTransaction"]),
         ref: extract("util/functions", ["isDynamicRef"]),
-        input: extract("protyle/wysiwyg/input", ["inputBlock", "normalizeInlineFontFamilyStyles", "updateInput", "updateGutterAfterInput"]),
+        input: extract("protyle/wysiwyg/input", ["inputBlock", "normalizeInlineFontFamilyStyles", "splitFormatAtListMarker",
+            "updateInput", "updateGutterAfterInput"]),
     };
     const source = `const __name = value => value; (${browserCases.toString()})(${JSON.stringify(sources)}, ${JSON.stringify(snippets)})`;
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-paste-inline-format-"));

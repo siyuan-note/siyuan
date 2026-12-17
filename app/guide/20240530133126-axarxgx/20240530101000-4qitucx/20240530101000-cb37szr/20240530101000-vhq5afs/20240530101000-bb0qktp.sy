@@ -21,133 +21,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "クラウドストレージの容量は "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "8GB"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ で、以下の用途に分かれています:"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-s6zbftf",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"ID": "20240530101000-popdkji",
-				"id": "20240530101000-s6zbftf",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"ID": "20240530101000-5mi0ht7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-ddep41c",
-						"id": "20240530101000-5mi0ht7",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-gyyhjlp",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-vipf9os",
-								"id": "20240530101000-gyyhjlp",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "同期データ:"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 暗号化され、同期機能に提供されます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-mnxodhl",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-dmx9jw8",
-						"id": "20240530101000-mnxodhl",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-e29cpkt",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-0x9ctja",
-								"id": "20240530101000-e29cpkt",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "バックアップデータ:"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 暗号化され、バックアップ機能に提供されます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-6bjy90h",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-h0yekv3",
-						"id": "20240530101000-6bjy90h",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-h9j3oov",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-ntbdhm1",
-								"id": "20240530101000-h9j3oov",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "アセット:"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " HTTPS CDN を通じて WeChat MP、Zhihu、Yuque などへ提供されます"
-								}
-							]
-						}
-					]
+					"Data": "初期容量の 8 GB は、同期データ、クラウドバックアップ、アップロードしたリソースファイルで共有します。"
 				}
 			]
 		},
@@ -161,10 +35,6 @@
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "使用状況は "
-				},
-				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
 					"TextMarkTextContent": "設定"
@@ -176,11 +46,20 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "クラウド"
+					"TextMarkTextContent": "アカウントと同期"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " から確認できます。"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "同期"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で使用量を確認できます。"
 				}
 			]
 		},
@@ -211,109 +90,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "同期データとバックアップデータは端末で暗号化してからアップロードされ、この二種類の平文はクラウドに保存されません。外部への配信に使うアセットホスティングは対象外です。暗号化バックアップとして扱わないでください。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-5guc3e3",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"ID": "20240530101000-oam1qt2",
-				"id": "20240530101000-5guc3e3",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"ID": "20240530101000-letxanh",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-li0wpeu",
-						"id": "20240530101000-letxanh",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-8q4qbnr",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-2go2mz5",
-								"id": "20240530101000-8q4qbnr",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "暗号化キーはローカルにのみ保存され、クラウドにアップロードされることはありません"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-v10v89y",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-ffs6gw1",
-						"id": "20240530101000-v10v89y",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-27bbyos",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-hm68x3h",
-								"id": "20240530101000-27bbyos",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "暗号化と復号化の処理はすべてローカルデバイス上で行われます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-cntutwd",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-ujnknqs",
-						"id": "20240530101000-cntutwd",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-64ozd8p",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-qez0p0o",
-								"id": "20240530101000-64ozd8p",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "使用されている暗号化アルゴリズムは、業界で認められた安全性の高い AES GCM です"
-								}
-							]
-						}
-					]
+					"Data": "同期とバックアップでは、端末上で AES-GCM を使ってデータを暗号化、復号します。リポジトリキーは端末にのみ保存され、クラウドには送信されません。外部への共有用にアップロードしたリソースファイルは、この暗号化の対象外です。"
 				}
 			]
 		},
@@ -345,7 +122,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "だれかが私のクラウドデータを復号化できますか？"
+					"Data": "開発者は同期データやバックアップを復号できますか？"
 				}
 			]
 		},
@@ -360,7 +137,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "いいえ、できません。キーを紛失した場合は開発者を含め誰もクラウド上のデータを復元できません。"
+					"Data": "いいえ。リポジトリキーを紛失すると、開発者でもクラウドのデータを復元できません。"
 				}
 			]
 		},

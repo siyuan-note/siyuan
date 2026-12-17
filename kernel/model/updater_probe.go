@@ -12,6 +12,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -37,7 +38,7 @@ var errInstallPkgProbeAbandoned = errors.New("install package probe was abandone
 var errNoUsableInstallPkgSource = errors.New("no install package source could be probed")
 
 // installPkgProbe 是一个正在探测的下载源。探测期间读取的字节暂存在内存中，
-// 胜出后由同一个连接继续读完并落盘，落选时立即断开。
+// 胜出后由同一个连接继续读取，落选时立即断开。
 type installPkgProbe struct {
 	url      string
 	limit    int64
@@ -55,6 +56,7 @@ type installPkgProbe struct {
 	body          io.ReadCloser
 	buffer        []byte
 	contentLength int64
+	acceptRanges  bool
 	err           error
 	elected       bool
 	abandoned     bool
@@ -68,7 +70,7 @@ func newInstallPkgProbe(parent context.Context, pkgURL string, limit int64, even
 	}
 }
 
-// probeAndDownloadInstallPkg 并发探测各源，选出让本机吞吐最高的源在同一连接上继续下载。
+// probeAndDownloadInstallPkg 并发探测各源，复用吞吐最高的源的连接继续下载。
 // 探测失败时返回错误，调用方仍可按原顺序重新完整下载。
 func probeAndDownloadInstallPkg(installDir string, urls []string, metadata *installPackageMetadata) error {
 	return probeAndDownloadInstallPkgWithin(installDir, urls, metadata, installPkgProbeWindow, installPkgProbeBytes)
@@ -196,12 +198,14 @@ func (p *installPkgProbe) run(installDir string, metadata *installPackageMetadat
 	return p.download(body, installDir, metadata)
 }
 
+func newInstallPkgClient() *req.Client {
+	// 整次下载由上下文限时，避免客户端默认的两分钟超时提前中断有效连接。
+	return req.C().SetTimeout(0).SetTLSHandshakeTimeout(7 * time.Second).DisableInsecureSkipVerify().SetUserAgent(util.UserAgent)
+}
+
 // open 打开下载连接，校验响应状态与内容编码，返回可继续读取的响应体。
-// 安装包必须拿到原始字节，因此显式声明 identity 并拒绝任何内容编码。
 func (p *installPkgProbe) open() (io.ReadCloser, error) {
-	// 整次下载由探测上下文限时，避免客户端默认的两分钟超时提前中断有效连接。
-	client := req.C().SetTimeout(0).SetTLSHandshakeTimeout(7 * time.Second).DisableInsecureSkipVerify().SetUserAgent(util.UserAgent)
-	response, err := client.R().SetContext(p.ctx).SetHeader("Accept-Encoding", "identity").DisableAutoReadResponse().Get(p.url)
+	response, err := newInstallPkgClient().R().SetContext(p.ctx).SetHeader("Accept-Encoding", "identity").DisableAutoReadResponse().Get(p.url)
 	if nil != err {
 		return nil, err
 	}
@@ -216,17 +220,13 @@ func (p *installPkgProbe) open() (io.ReadCloser, error) {
 	}
 	p.mu.Lock()
 	p.body, p.contentLength = response.Body, response.ContentLength
+	p.acceptRanges = strings.EqualFold(response.Header.Get("Accept-Ranges"), "bytes")
 	p.mu.Unlock()
 	return response.Body, nil
 }
 
-// download 把探测阶段暂存的字节写入临时文件，并继续读同一个连接直到结束，然后校验并发布安装包。
+// download 复用胜出源的响应体和已读字节。未探测的单源下载先创建临时文件，再发起请求。
 func (p *installPkgProbe) download(body io.ReadCloser, installDir string, metadata *installPackageMetadata) (err error) {
-	p.mu.Lock()
-	buffer, total := p.buffer, p.contentLength
-	p.buffer = nil
-	p.mu.Unlock()
-
 	temporary, err := os.CreateTemp(installDir, metadata.FileName+".*.part")
 	if err != nil {
 		logging.LogErrorf("create temporary install package failed: %s", err)
@@ -239,38 +239,26 @@ func (p *installPkgProbe) download(body io.ReadCloser, installDir string, metada
 			logging.LogErrorf("remove incomplete install package [%s] failed: %s", temporaryPath, removeErr)
 		}
 	}()
+	if body == nil {
+		body, err = p.open()
+		if err != nil {
+			return err
+		}
+		defer p.closeBody()
+	}
+
+	p.mu.Lock()
+	buffer := p.buffer
+	p.buffer = nil
+	p.mu.Unlock()
 	if _, err = temporary.Write(buffer); err != nil {
-		logging.LogErrorf("write probed install package bytes failed: %s", err)
-		return
+		return err
 	}
 
 	logging.LogInfof("downloading install package [%s] from offset [%d]", p.url, len(buffer))
-	written, chunk, lastPush := int64(len(buffer)), make([]byte, 32*1024), time.Now()
-	for {
-		var read int
-		var readErr error
-		read, readErr = body.Read(chunk)
-		if 0 < read {
-			if _, err = temporary.Write(chunk[:read]); err != nil {
-				logging.LogErrorf("write install package [%s] failed: %s", p.url, err)
-				return
-			}
-			written += int64(read)
-			if 0 < total && 1*time.Second <= time.Since(lastPush) {
-				lastPush = time.Now()
-				progress := fmt.Sprintf("%.2f%%", float64(written)/float64(total)*100.0)
-				util.PushStatusBar(fmt.Sprintf(Conf.Language(133), progress))
-			}
-		}
-		if io.EOF == readErr {
-			err = nil
-			break
-		}
-		if nil != readErr {
-			err = readErr
-			logging.LogErrorf("download install package [%s] failed: %s", p.url, err)
-			return
-		}
+	if err = p.transfer(temporary, body, int64(len(buffer))); err != nil {
+		logging.LogErrorf("download install package [%s] failed: %s", p.url, err)
+		return err
 	}
 
 	if err = temporary.Close(); err != nil {

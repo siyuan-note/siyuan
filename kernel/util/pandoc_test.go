@@ -21,7 +21,8 @@ func TestPandocZipPath(t *testing.T) {
 		want   string
 	}{
 		{name: "Windows AMD64", goos: "windows", goarch: "amd64", want: "pandoc-windows-amd64.zip"},
-		{name: "Windows ARM64", goos: "windows", goarch: "arm64"},
+		{name: "Windows ARM64", goos: "windows", goarch: "arm64", want: "pandoc-windows-amd64.zip"},
+		{name: "Windows 386", goos: "windows", goarch: "386"},
 		{name: "Darwin AMD64", goos: "darwin", goarch: "amd64", want: "pandoc-darwin-amd64.zip"},
 		{name: "Darwin ARM64", goos: "darwin", goarch: "arm64", want: "pandoc-darwin-arm64.zip"},
 		{name: "Linux AMD64", goos: "linux", goarch: "amd64", want: "pandoc-linux-amd64.zip"},
@@ -50,12 +51,12 @@ func TestInitPandocExtractsDevelopmentArchive(t *testing.T) {
 	root := preparePandocTest(t)
 	installedPandocDir := filepath.Join(WorkingDir, "pandoc")
 	installedPandocBin := pandocBinPath(installedPandocDir)
-	if "" == installedPandocBin {
-		t.Skip("Pandoc is not supported on this platform")
-	}
 	pandocZip := pandocZipPath(installedPandocDir, runtime.GOOS, runtime.GOARCH)
 	if "" == pandocZip {
 		t.Skip("Pandoc archive is not available on this platform")
+	}
+	if "" == installedPandocBin {
+		t.Fatal("missing executable path for supported Pandoc archive")
 	}
 	writePandocTestArchive(t, pandocZip, installedPandocBin, []byte("test-pandoc"))
 

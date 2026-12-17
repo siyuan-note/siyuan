@@ -56,6 +56,7 @@ export const mountPluginSnapshots = (app: App, root: HTMLElement, setRestoring: 
     const restore = (snapshot: PluginSnapshot, packageName: string) => {
         if (busy || !active() || window.siyuan.config.readonly) { return; }
         confirmDialog({
+            titleIcon: "iconTriangleAlert",
             title: lang.rollback,
             text: lang.pluginSnapshotRestoreTip.replace("${name}", () => escapeHtml(packageName)),
             confirm: async () => {

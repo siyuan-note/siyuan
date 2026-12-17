@@ -17,6 +17,7 @@ import {openBy} from "../../editor/util";
 const confirmSkillAction = (title: string, text: string, remove = false): Promise<boolean> => new Promise(resolve => {
     let accepted = false;
     const dialog = new AdaptiveDialog({
+        titleIcon: remove ? "iconTrashcan" : "iconHelp",
         title,
         width: isMobile() ? "92vw" : "520px",
         content: `<div class="b3-dialog__content ft__breakword">${text}</div>
@@ -92,6 +93,7 @@ ${mobile ? "" : `<div class="skill-manager__actions">${button("save", lang.save)
         window.removeEventListener("beforeunload", beforeUnload);
     };
     const dialog = mobile ? undefined : new Dialog({
+        titleIcon: "iconSparkles",
         title: escapeHtml(lang.agentWorkspaceSkills),
         width: "min(1100px, 96vw)",
         height: "min(800px, 90vh)",

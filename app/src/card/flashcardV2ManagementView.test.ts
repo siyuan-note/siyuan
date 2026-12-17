@@ -6,7 +6,7 @@ import {browserSources, canRunBrowser, runBrowserCase} from "../datePicker/test/
 import {runInNewContext} from "node:vm";
 import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
 import {FlashcardV2ManagementView} from "./flashcardV2ManagementView";
-import {countFlashcardManagementPage, flashcardManagementColumns, normalizeFlashcardManagementColumns, normalizeFlashcardManagementSort, renderFlashcardManagementTagTree} from "./flashcardV2ManagementLayout";
+import {countFlashcardManagementPage, fillFlashcardDeckCell, flashcardManagementColumns, normalizeFlashcardManagementColumns, normalizeFlashcardManagementSort, renderFlashcardManagementTagTree} from "./flashcardV2ManagementLayout";
 import {escapeAttr, escapeHtml} from "../util/escape";
 
 const surface = (inside = true) => {
@@ -364,7 +364,7 @@ test("management reuses its dialog and groups batch commands in the menu", () =>
     assert.doesNotMatch(management, /<select data-type="batchAction"/);
     assert.match(management, /label: lang\.flashcardReviewState, icon: "iconPause", submenu:/);
     assert.match(management, /label: lang\.flashcardPreset, icon: "iconSettings", submenu:/);
-    assert.match(management, /if \(action === "reset"\) \{\s*confirmDialog\(\{\s*title: window\.siyuan\.languages\.reset,/);
+    assert.match(management, /if \(action === "reset"\) \{\s*confirmDialog\(\{\s*titleIcon: "iconRestore",\s*title: window\.siyuan\.languages\.reset,/);
 });
 
 test("batch reset waits for confirmation and only submits selected cards in the loaded list", () => {
@@ -435,6 +435,94 @@ test("management exposes desktop actions and puts flag and tag settings beside t
     assert.match(sidebar, /section\("decks"[^\n]*type: "deckSettings"/);
     assert.match(sidebar, /section\("flags"[\s\S]*?type: "flagDefinitions"/);
     assert.match(sidebar, /section\("tags"[^\n]*type: "tagDefinitions"/);
+});
+
+test("deck settings stay visible while toggling and scrolling the four filter sections", {
+    skip: !canRunBrowser, timeout: 45000,
+}, async () => {
+    const source = readFileSync("src/card/flashcardV2.ts", "utf8");
+    const section = source.slice(source.indexOf("const section = (key: string, title:"), source.indexOf("const content = `<div class=\"b3-dialog__content fn__flex-column card__v2-management"));
+    const binding = source.slice(source.indexOf('const sidebar = management.querySelector<HTMLElement>(".card__manage-sidebar")'),
+        source.indexOf("let listWasHidden ="));
+    const styles = (entry: string) => compile("src/assets/scss/" + entry + ".scss", {logger: Logger.silent}).css;
+    const result = await runBrowserCase(async (data, desktopCSS) => {
+        const style = document.head.appendChild(document.createElement("style"));
+        const management = document.body.appendChild(document.createElement("div"));
+        management.className = "card__v2-management fn__flex-column";
+        management.style.height = "260px";
+        const lang = JSON.parse(data.languages);
+        const bind = new Function("management", "lang", "window", "escapeAttr", "escapeHtml", data.script);
+        const identity = (text: string) => text;
+        for (const width of [1080, 375, 320]) {
+            style.textContent = (width > 720 ? desktopCSS : data.mobileCSS) + (width === 375 ? data.dark : data.light);
+            management.style.fontSize = width === 320 ? "20px" : "";
+            management.style.width = width + "px";
+            bind(management, lang, {siyuan: {config: {readonly: false}}}, identity, identity);
+            const sidebar = management.querySelector<HTMLElement>(".card__manage-sidebar");
+            const gear = sidebar.querySelector<HTMLButtonElement>('[data-type="deckSettings"]');
+            const toggle = sidebar.querySelector<HTMLButtonElement>("[data-section-toggle-all]");
+            const sections = [...sidebar.querySelectorAll<HTMLButtonElement>("[data-section-toggle]")];
+            const check = (count: number) => {
+                const panels = [...sidebar.querySelectorAll<HTMLElement>("[data-section-panel]")];
+                const visible = panels.filter(panel => !panel.hidden);
+                if (visible.length !== count || sections.some((button, i) => button.getAttribute("aria-expanded") !== String(!panels[i].hidden)) ||
+                    toggle.querySelector("use").href.baseVal !== (count === 4 ? "#iconContract" : "#iconExpand") ||
+                    toggle.getAttribute("aria-label") !== (count === 4 ? lang.foldAll : lang.expandAll)) {
+                    throw Error("Unexpected section state at " + width);
+                }
+                if (visible.some((panel, i) => i && panel.offsetTop < visible[i - 1].offsetTop + visible[i - 1].offsetHeight)) {
+                    throw Error("Overlapping panels");
+                }
+            };
+            if (width < 720) {
+                check(0);
+                sections[0].click();
+                sections[1].click();
+                check(1);
+                toggle.click();
+            }
+            check(4);
+            sidebar.scrollTop = sidebar.scrollHeight;
+            const bounds = sidebar.getBoundingClientRect();
+            for (const button of [gear, toggle]) {
+                const rect = button.getBoundingClientRect();
+                if (!sidebar.scrollTop || !rect.width || rect.top < bounds.top || rect.bottom > bounds.bottom ||
+                    rect.right > bounds.right || getComputedStyle(button).opacity === "0") {
+                    throw Error("Hidden sidebar action at " + width);
+                }
+            }
+            toggle.click();
+            check(0);
+            toggle.click();
+            check(4);
+            sections[2].click();
+            check(3);
+            toggle.click();
+            check(4);
+            bind(management, lang, {siyuan: {config: {readonly: true}}}, identity, identity);
+            if (management.querySelector('[data-type="deckSettings"]') || !management.querySelector("[data-section-toggle-all]")) {
+                throw Error("Unexpected read-only controls");
+            }
+        }
+        return "ok";
+    }, {
+        script: transpileModule(`
+            const owner = {collapsedSections: new Set()};
+            const listenerOptions = {};
+            const sidebarID = "test";
+            ${section}
+            const html = ["decks", "status", "flags", "tags"].map(key => section(key, key, "<div style='height:150px'></div>",
+                key === "status" ? undefined : {type: key === "decks" ? "deckSettings" : key, label: key})).join("");
+            management.innerHTML = '<div class="card__manage-workspace"><aside class="card__manage-sidebar">' + html + '</aside></div>';
+            ${binding}
+            updateSections();
+        `, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText,
+        languages: readFileSync("appearance/langs/en.json", "utf8"),
+        mobileCSS: styles("mobile"),
+        dark: readFileSync("appearance/themes/midnight/theme.css", "utf8"),
+        light: readFileSync("appearance/themes/daylight/theme.css", "utf8"),
+    }, styles("base"), {show: false, width: 1200});
+    assert.equal(result.trim(), "ok");
 });
 
 test("status and flag filters keep their counts visible across sidebar layouts", {
@@ -682,6 +770,7 @@ test("grouped and ungrouped management use the same columns with sorting in the 
         assert.doesNotMatch(rows, /data-card-parent/);
         assert.match(rows, /data-management-cell="front"[\s\S]*data-card-front[\s\S]*data-card-back/);
         assert.match(rows, /data-management-cell="due">—<\/span>[\s\S]*data-management-cell="reps">2<\/span>[\s\S]*data-management-cell="interval">3<\/span>[\s\S]*data-management-cell="difficulty">4<\/span>[\s\S]*data-management-cell="stability">5<\/span>/);
+        assert.match(rows, /data-management-cell="deck">—/);
         assert.match(rows, /data-management-cell="tags" title="Anatomy"><span>Anatomy<\/span><\/span>/);
     }
     const sort = {sortBy: "due", sortDescending: true};
@@ -689,6 +778,7 @@ test("grouped and ungrouped management use the same columns with sorting in the 
     for (const header of [renderHeader(true, undefined, columns), renderHeader(false, sort, columns)]) {
         assert.match(header, /b3-list-item--header card__v2-managed-header/);
         assert.match(header, /data-management-column="front"/);
+        assert.match(header, /data-management-column="deck"/);
         assert.doesNotMatch(header, /data-management-column="(?:parent|back)"/);
         assert.match(header, /data-resize-column[^>]+aria-keyshortcuts=/);
     }
@@ -708,6 +798,18 @@ test("management table and card grid share visible results and one incremental l
     assert.match(css, /grid-template-columns: var\(--flashcard-management-columns\)/);
     assert.match(css, /position: sticky;\s*inset-block-start: 0/);
     assert.match(css, /\[data-card-layout="gallery"\][\s\S]*min-block-size: 148px/);
+});
+
+test("deck cells show all resolved names as text and retain the full title at narrow widths", () => {
+    const cell = {title: "", textContent: ""} as HTMLElement;
+    const names = new Map([["a", "Anatomy"], ["b", "<Biology>"]]);
+    fillFlashcardDeckCell(cell, ["b", "removed", "a"], names);
+    assert.equal(cell.textContent, "<Biology> · Anatomy");
+    assert.equal(cell.title, cell.textContent);
+    fillFlashcardDeckCell(cell, undefined, names);
+    assert.equal(cell.textContent, "—");
+    assert.equal(cell.title, "");
+    assert.deepEqual(normalizeFlashcardManagementColumns([{key: "deck", width: 172}])[0], {key: "deck", width: 172});
 });
 
 test("column settings restore known keys, clamp widths, and retain new columns", () => {
@@ -835,8 +937,8 @@ test("management gallery reserves its footer and the table keeps status badges i
         row.style.fontSize = "";
         management.style.width = "1280px";
         style.textContent = desktopCSS;
-        management.style.setProperty("--flashcard-management-columns", "38px 42px 1fr 64px 80px 70px 90px 98px repeat(4, 64px) 72px");
-        ["flag", "front", "status", "due", "kind", "priority", "reps", "interval", "difficulty", "stability", "tags"].forEach((key, i) =>
+        management.style.setProperty("--flashcard-management-columns", "38px 42px 1fr 78px 64px 80px 70px 90px 98px repeat(4, 64px) 72px");
+        ["flag", "front", "deck", "status", "due", "kind", "priority", "reps", "interval", "difficulty", "stability", "tags"].forEach((key, i) =>
             management.style.setProperty("--flashcard-column-" + key, String(i + 2)));
         management.style.setProperty("--flashcard-management-width", "820px");
         row.getBoundingClientRect();
@@ -862,7 +964,7 @@ test("management gallery reserves its footer and the table keeps status badges i
         if (bounds("[data-card-back]").height || emptyAnswer.getBoundingClientRect().height) {
             throw new Error("The answer switch did not hide the summary");
         }
-        for (const key of ["kind", "priority", "due", "reps", "interval", "difficulty", "stability"]) {
+        for (const key of ["deck", "kind", "priority", "due", "reps", "interval", "difficulty", "stability"]) {
             const selector = '[data-management-cell="' + key + '"]';
             const cell = bounds(selector);
             const heading = header.querySelector(selector).getBoundingClientRect();

@@ -10,14 +10,17 @@ const code = transpileModule(source.slice(source.indexOf("export const getArticl
     compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
 }).outputText;
 
-test("search preview applies query, attributes and rich title only after document navigation completes", () => {
+test("search preview applies query, attributes and title after navigation without taking focus", () => {
     const callbacks: Array<(response: unknown) => void> = [];
-    let render: {beforeAVRender: () => void, afterCB: () => void, isValid: () => boolean};
+    let render: {beforeAVRender: () => void, afterCB: () => void, isValid: () => boolean, suppressFocus: boolean};
     const applied: string[] = [];
     let current = true;
     const protyle = {notebookId: "box", scroll: {lastScrollTop: 3}, query: {key: "old"},
         contentElement: {classList: {add() {}, remove() {}}}, options: {render: {title: true}},
-        title: {render: () => applied.push("title")}, wysiwyg: {renderCustom: () => applied.push("attributes")}};
+        title: {render: (_owner: unknown, _response: unknown, suppressFocus: boolean) => {
+            assert.equal(suppressFocus, true);
+            applied.push("title");
+        }}, wysiwyg: {renderCustom: () => applied.push("attributes")}};
     const api: {getArticle?: (options: unknown) => void} = {};
     runInNewContext(code, {exports: api,
         window: {siyuan: {config: {editor: {dynamicLoadBlocks: 128}}}}, Constants: {CB_GET_HTML: "html"},
@@ -30,6 +33,7 @@ test("search preview applies query, attributes and rich title only after documen
     api.getArticle({id: "new-root", edit: {protyle}, value: "new"});
     callbacks[0]({code: 0, data: {ial: {title: "New title"}}});
     callbacks[1]({code: 0, data: {rootID: "new-root"}});
+    assert.equal(render.suppressFocus, true);
     assert.equal(protyle.query.key, "old");
     assert.deepEqual(applied, []);
     render.beforeAVRender();

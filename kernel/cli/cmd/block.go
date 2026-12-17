@@ -5,6 +5,7 @@
 package cmd
 
 import (
+	"cmp"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -13,6 +14,7 @@ import (
 	"text/tabwriter"
 
 	"github.com/siyuan-note/siyuan/kernel/filesys"
+	"github.com/siyuan-note/siyuan/kernel/mcp/tools"
 	"github.com/siyuan-note/siyuan/kernel/model"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
 	"github.com/siyuan-note/siyuan/kernel/util"
@@ -174,25 +176,22 @@ var blockStatCmd = &cobra.Command{
 // ─── Write ─────────────────────────────────────────────────────────────────────
 
 var blockInsertCmd = &cobra.Command{
-	Use:   "insert --parent <id> [--data <markdown> | --file <path>]",
+	Use:   "insert [--parent <id>] [--previous <id> | --next <id>] [--data <content> | --file <path>]",
 	Short: "Insert block",
 	RunE: func(cmd *cobra.Command, args []string) error {
 		parentID, _ := cmd.Flags().GetString("parent")
 		previousID, _ := cmd.Flags().GetString("previous")
-		if parentID == "" {
-			return fmt.Errorf("--parent is required")
+		nextID, _ := cmd.Flags().GetString("next")
+		if parentID == "" && previousID == "" && nextID == "" {
+			return fmt.Errorf("--parent, --previous or --next is required")
 		}
-
 		if dryRun {
-			fmt.Printf("[dry-run] Would insert block under parent %s\n", parentID)
-			if previousID != "" {
-				fmt.Printf("         after previous sibling %s\n", previousID)
-			}
+			fmt.Printf("[dry-run] Would insert block (parent=%s, previous=%s, next=%s)\n", parentID, previousID, nextID)
 			return nil
 		}
 
-		// 仅靠 parentID 定位目标时（无 previousID），目标必须是容器块，否则非法嵌套
-		if previousID == "" {
+		// 仅靠 parentID 定位目标时，目标必须是容器块，否则非法嵌套
+		if previousID == "" && nextID == "" {
 			if err := treenode.CheckContainerParent(parentID); err != nil {
 				return err
 			}
@@ -203,17 +202,21 @@ var blockInsertCmd = &cobra.Command{
 			return err
 		}
 
-		dom := markdownToBlockDOM(data)
+		dom, err := cliBlockDOM(cmd, data)
+		if err != nil {
+			return err
+		}
 		operation := &model.Operation{
 			Action:     "insert",
 			Data:       dom,
 			ParentID:   parentID,
 			PreviousID: previousID,
+			NextID:     nextID,
 		}
 		if err = model.PerformTxSync(&model.Transaction{DoOperations: []*model.Operation{operation}}); err != nil {
 			return err
 		}
-		if bt := treenode.GetBlockTree(parentID); bt != nil {
+		if bt := treenode.GetBlockTree(cmp.Or(nextID, previousID, parentID)); bt != nil {
 			model.AppendPushReloadProtyleEntry(bt.RootID)
 		}
 		return printBlockWriteResult(operation.ID)
@@ -221,7 +224,7 @@ var blockInsertCmd = &cobra.Command{
 }
 
 var blockAppendCmd = &cobra.Command{
-	Use:   "append --parent <id> [--data <markdown> | --file <path>]",
+	Use:   "append --parent <id> [--data <content> | --file <path>]",
 	Short: "Append block",
 	RunE: func(cmd *cobra.Command, args []string) error {
 		parentID, _ := cmd.Flags().GetString("parent")
@@ -244,7 +247,10 @@ var blockAppendCmd = &cobra.Command{
 			return err
 		}
 
-		dom := markdownToBlockDOM(data)
+		dom, err := cliBlockDOM(cmd, data)
+		if err != nil {
+			return err
+		}
 		operation := &model.Operation{
 			Action:   "appendInsert",
 			Data:     dom,
@@ -261,7 +267,7 @@ var blockAppendCmd = &cobra.Command{
 }
 
 var blockPrependCmd = &cobra.Command{
-	Use:   "prepend --parent <id> [--data <markdown> | --file <path>]",
+	Use:   "prepend --parent <id> [--data <content> | --file <path>]",
 	Short: "Prepend block",
 	RunE: func(cmd *cobra.Command, args []string) error {
 		parentID, _ := cmd.Flags().GetString("parent")
@@ -284,7 +290,10 @@ var blockPrependCmd = &cobra.Command{
 			return err
 		}
 
-		dom := markdownToBlockDOM(data)
+		dom, err := cliBlockDOM(cmd, data)
+		if err != nil {
+			return err
+		}
 		operation := &model.Operation{
 			Action:   "prependInsert",
 			Data:     dom,
@@ -321,7 +330,7 @@ func writeBlockWriteResult(output io.Writer, id string) error {
 }
 
 var blockUpdateCmd = &cobra.Command{
-	Use:   "update --id <id> [--data <markdown> | --file <path>]",
+	Use:   "update --id <id> [--data <content> | --file <path>]",
 	Short: "Update block",
 	RunE: func(cmd *cobra.Command, args []string) error {
 		id, _ := cmd.Flags().GetString("id")
@@ -338,12 +347,27 @@ var blockUpdateCmd = &cobra.Command{
 		if err != nil {
 			return err
 		}
+		dataType, _ := cmd.Flags().GetString("data-type")
+		if dataType != "markdown" {
+			data, err = cliBlockDOM(cmd, data)
+			if err != nil {
+				return err
+			}
+		}
 		lockType, _ := cmd.Flags().GetBool("lock-type")
+		if !cmd.Flags().Changed("lock-type") {
+			if bt := treenode.GetBlockTree(id); bt != nil {
+				switch bt.Type {
+				case "tabs", "tab", "mindmap", "mindmap_item":
+					lockType = true
+				}
+			}
+		}
 
 		_, rootIDs, err := model.PerformBlockUpdates([]model.BlockUpdateInput{{
 			ID:       id,
 			Data:     data,
-			DataType: "markdown",
+			DataType: dataType,
 			LockType: lockType,
 		}})
 		if err != nil {
@@ -572,6 +596,18 @@ func resolveData(cmd *cobra.Command) (string, error) {
 	return string(stdinData), nil
 }
 
+func cliBlockDOM(cmd *cobra.Command, data string) (string, error) {
+	dataType, _ := cmd.Flags().GetString("data-type")
+	switch dataType {
+	case "dom":
+		return tools.PrepareBlockDOM(data)
+	case "markdown":
+		return markdownToBlockDOM(data), nil
+	default:
+		return "", fmt.Errorf("--data-type must be markdown or dom")
+	}
+}
+
 func markdownToBlockDOM(md string) string {
 	luteEngine := util.NewLute()
 	luteEngine.SetHTMLTag2TextMark(true)
@@ -592,20 +628,25 @@ func init() {
 	blockStatCmd.Flags().String("id", "", "block ID")
 
 	blockInsertCmd.Flags().String("parent", "", "parent block ID")
-	blockInsertCmd.Flags().String("data", "", "markdown content")
+	blockInsertCmd.Flags().String("data", "", "block content")
 	blockInsertCmd.Flags().String("file", "", "read content from file path (- for stdin)")
 	blockInsertCmd.Flags().String("previous", "", "previous sibling block ID")
+	blockInsertCmd.Flags().String("next", "", "next sibling block ID")
+	blockInsertCmd.MarkFlagsMutuallyExclusive("previous", "next")
+	for _, command := range []*cobra.Command{blockInsertCmd, blockAppendCmd, blockPrependCmd, blockUpdateCmd, dailynoteAppendCmd, dailynotePrependCmd} {
+		command.Flags().String("data-type", "markdown", "input type: markdown | dom")
+	}
 
 	blockAppendCmd.Flags().String("parent", "", "parent block ID")
-	blockAppendCmd.Flags().String("data", "", "markdown content")
+	blockAppendCmd.Flags().String("data", "", "block content")
 	blockAppendCmd.Flags().String("file", "", "read content from file path (- for stdin)")
 
 	blockPrependCmd.Flags().String("parent", "", "parent block ID")
-	blockPrependCmd.Flags().String("data", "", "markdown content")
+	blockPrependCmd.Flags().String("data", "", "block content")
 	blockPrependCmd.Flags().String("file", "", "read content from file path (- for stdin)")
 
 	blockUpdateCmd.Flags().String("id", "", "block ID")
-	blockUpdateCmd.Flags().String("data", "", "markdown content")
+	blockUpdateCmd.Flags().String("data", "", "block content")
 	blockUpdateCmd.Flags().String("file", "", "read content from file path (- for stdin)")
 	blockUpdateCmd.Flags().Bool("lock-type", false, "reject update when the parsed block type differs from the existing block type")
 

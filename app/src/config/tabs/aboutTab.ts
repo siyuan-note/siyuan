@@ -134,6 +134,7 @@ const mountAboutVersionSlot = (root: HTMLElement) => {
             /// #endif
             const text = lines.join("\n");
             const dialog = new AdaptiveDialog({
+                titleIcon: "iconInfo",
                 title: window.siyuan.languages.runtimeInfo,
                 width: "min(720px, 92vw)",
                 content: `<div class="b3-dialog__content">

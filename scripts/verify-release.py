@@ -29,7 +29,7 @@ KERNEL_NAMES = {"siyuan-kernel", "siyuan-kernel.exe", "libgojni.so", "libkernel.
 VERSION = r"[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z.-]+)?"
 PACKAGE_VERSION = re.compile(r"^siyuan-(\d+\.\d+\.\d+(?:-(?:alpha|beta|rc)(?:\.[0-9A-Za-z]+)*)?)(?=[-.])", re.I)
 WORKFLOW_ASSET_GROUPS = {
-    "siyuan-linux": ("-linux.AppImage", "-linux.tar.gz", "-linux.deb", "-linux.rpm"),
+    "siyuan-linux": ("-linux.AppImage", "-linux.AppImage.zsync", "-linux.tar.gz", "-linux.deb", "-linux.rpm"),
     "siyuan-mac.dmg": ("-mac.dmg",),
     "siyuan-mac-arm64.dmg": ("-mac-arm64.dmg",),
     "siyuan-win.exe": ("-win.exe",),
@@ -560,6 +560,37 @@ def verify_package(package, baselines=None, sevenzip=None, version=None):
                                 + "\n".join(errors[:30]))
 
 
+def verify_appimage_zsync(path, version):
+    image = path.with_suffix("")
+    if image.name not in (f"siyuan-{version}-linux.AppImage", f"siyuan-{version}-linux-arm64.AppImage"):
+        raise VerificationError(f"AppImage 更新文件名或版本不匹配：{path.name}")
+    with path.open("rb") as stream:
+        header, separator, _ = stream.read(4096).partition(b"\n\n")
+    if not separator:
+        raise VerificationError("缺少 zsync 文件头")
+    fields = {}
+    for line in header.decode("ascii").splitlines():
+        key, sep, value = line.partition(": ")
+        if not sep or key in fields:
+            raise VerificationError("zsync 文件头无效")
+        fields[key] = value
+    with image.open("rb") as stream:
+        # SHA-1 是 zsync 协议中的目标文件摘要，发布清单仍对两个文件分别计算 SHA-256。
+        sha1 = hashlib.file_digest(stream, "sha1").hexdigest()
+    length = image.stat().st_size
+    expected = {"Filename": image.name, "Length": str(length), "SHA-1": sha1,
+                "URL": f"https://github.com/siyuan-note/siyuan/releases/download/v{version}/{image.name}"}
+    for key, value in expected.items():
+        if fields.get(key) != value:
+            raise VerificationError(f"zsync {key} 与 {image.name} 不匹配")
+    block = int(fields.get("Blocksize", "0"))
+    sizes = re.fullmatch(r"[12],([1-4]),([1-9]|1[0-6])", fields.get("Hash-Lengths", ""))
+    if not fields.get("zsync") or not sizes or block <= 0 or block & (block - 1):
+        raise VerificationError("zsync 分块参数无效")
+    if path.stat().st_size != len(header) + 2 + ((length + block - 1) // block) * sum(map(int, sizes.groups())):
+        raise VerificationError("zsync 分块校验表长度不匹配")
+
+
 def collect_workflow_assets(source, destination, version):
     if not version or not re.fullmatch(VERSION, version):
         raise VerificationError("校验工作流产物需要有效的 --version")
@@ -591,7 +622,7 @@ def verify_startup_results(directory, packages, version):
     digests = {package["name"]: package["sha256"] for package in packages if package["status"] == "PASS"}
     expected = {f"siyuan-{version}{suffix}" for group in WORKFLOW_ASSET_GROUPS.values() for suffix in group}
     if digests.keys() != expected:
-        raise VerificationError(f"需要八个发布资产通过静态检查，缺少 {sorted(expected - digests.keys())}，"
+        raise VerificationError(f"需要全部发布资产通过静态检查，缺少 {sorted(expected - digests.keys())}，"
                                 f"多出 {sorted(digests.keys() - expected)}")
     for target, suffix in suffixes.items():
         path = directory / f"startup-{target}" / f"{target}.json"
@@ -623,7 +654,7 @@ def verify_directory(args, folder, source):
         lower = path.name.lower()
         if lower in {"sha256sums.txt", "checksum.exe"} or lower.endswith(SIDECARS):
             continue
-        if path.is_file() and lower.endswith(PACKAGES):
+        if path.is_file() and lower.endswith(PACKAGES + (".appimage.zsync",)):
             packages.append(path)
         else:
             unknown.append(path.name)
@@ -646,10 +677,15 @@ def verify_directory(args, folder, source):
         print(f"正在校验：{package.name}", flush=True)
         entry = {"name": package.name, "sha256": digest(package)}
         try:
-            entry.update(verify_package(package, baselines, find_7z(args.sevenzip), version))
+            if package.name.endswith(".AppImage.zsync"):
+                verify_appimage_zsync(package, version)
+                entry.update(target="AppImage.zsync", version=version)
+                print(f"[PASS] {package.name}：更新文件与 AppImage 匹配")
+            else:
+                entry.update(verify_package(package, baselines, find_7z(args.sevenzip), version))
+                detail = "摘要与基准一致" if baselines else "内核及前端版本检查通过"
+                print(f"[PASS] {package.name}：{entry['target']}，{detail}，扫描 {entry['resource_count']} 个资源")
             entry["status"] = "PASS"
-            detail = "摘要与基准一致" if baselines else "内核及前端版本检查通过"
-            print(f"[PASS] {package.name}：{entry['target']}，{detail}，扫描 {entry['resource_count']} 个资源")
         except (VerificationError, OSError, ValueError, tarfile.TarError, zipfile.BadZipFile,
                 subprocess.SubprocessError) as error:
             entry.update(status="FAIL", error=str(error))
@@ -666,7 +702,7 @@ def verify_directory(args, folder, source):
             failed = True
     if args.report:
         args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"校验完成：{len(packages)} 个安装包，{'未通过' if failed else '全部通过'}")
+    print(f"校验完成：{len(packages)} 个发布文件，{'未通过' if failed else '全部通过'}")
     return 1 if failed else 0
 
 
@@ -680,7 +716,7 @@ def main():
     check.add_argument("directory", nargs="?", type=Path)
     check.add_argument("--baseline", type=Path, action="append", help="可选，额外按可信基准比较完整摘要；通常无需使用")
     check.add_argument("--report", type=Path, help="写入 JSON 报告")
-    check.add_argument("--workflow-artifacts", action="store_true", help="检查工作流下载目录中完整的八个发布资产，需要指定 --version")
+    check.add_argument("--workflow-artifacts", action="store_true", help="检查工作流下载目录中完整的九个发布资产，需要指定 --version")
     check.add_argument("--startup-results", type=Path, help="检查 Windows、macOS 和 Linux 启动验收报告的结果与安装包摘要")
     baseline = sub.add_parser("baseline", help="从独立可信构建产物生成基准")
     baseline.add_argument("--resources", type=Path, required=True, help="包含 stage、appearance、guide、changelogs 的目录")

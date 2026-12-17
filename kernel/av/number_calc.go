@@ -27,6 +27,10 @@ func calculationNumber(value *Value) float64 {
 	return result
 }
 
+func isEmptyRollupNumberInput(value *Value) bool {
+	return nil == value || (KeyTypeNumber == value.Type || KeyTypeTemplate == value.Type) && value.IsEmpty()
+}
+
 func (sum *decimalSum) add(value float64) {
 	if math.IsNaN(value) || math.IsInf(value, 0) {
 		sum.nonFinite += value

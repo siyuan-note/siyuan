@@ -50,6 +50,7 @@ export const reorderSortedFileTree = async (sourceIDs: string[], targetID: strin
             const text = window.siyuan.languages.fileTreeDragRemoveSorts + (moveTarget.fromPaths.length > 0 ?
                 `<br><br>${window.siyuan.languages.fileTreeMoveKeepSortTip}` : "");
             confirmDialog({
+                titleIcon: "iconSort",
                 title: window.siyuan.languages.removeSorts,
                 text: text,
                 confirm: () => resolve("reorder"),

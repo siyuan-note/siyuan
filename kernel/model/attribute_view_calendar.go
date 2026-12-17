@@ -66,7 +66,7 @@ func setAttrViewCalendar(operation *Operation) error {
 		return av.ErrWrongLayoutType
 	}
 	// 字段绑定独立保存，缺失或类型变化由渲染器显示设置提示，撤销可以恢复此前的绑定。
-	for _, id := range []string{settings.DateKeyID, settings.ColorKeyID} {
+	for _, id := range []string{settings.DateKeyID, settings.EndDateKeyID, settings.ColorKeyID} {
 		if id == "" {
 			continue
 		}

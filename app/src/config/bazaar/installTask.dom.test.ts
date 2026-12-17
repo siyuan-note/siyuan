@@ -71,7 +71,7 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
         "../../protyle/util/hasClosest": {hasClosestByAttribute: (element: HTMLElement, attribute: string) => element.closest(`[${attribute}]`)},
         "../../util/functions": {getFrontend: () => "browser-mobile"},
         "../../dialog/confirmDialog": {confirmDialog: ({title, confirm}: {title: string, confirm: () => void}) => {
-            if (title.startsWith("⬆️")) {
+            if (title === window.siyuan.languages.update || title === window.siyuan.languages.updateAll) {
                 confirm();
             } else {
                 confirmations++;

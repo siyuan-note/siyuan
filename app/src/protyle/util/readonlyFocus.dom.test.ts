@@ -36,12 +36,16 @@ test("locking the focused editor preserves shortcuts and clicking the document e
         const body = panel.querySelector<HTMLElement>(".protyle-wysiwyg");
         let protyle: {element: HTMLElement, contentElement: HTMLElement, wysiwyg: {element: HTMLElement}, disabled: boolean};
         let shortcuts = 0;
+        let acknowledgeShortcut: () => void;
         window.addEventListener("keydown", event => {
             if (event.key === "F9") {
                 event.preventDefault();
                 disable(protyle);
-            } else if (event.key === "F8" && (event.target as HTMLElement).closest(".protyle")) {
-                shortcuts++;
+            } else if (event.key === "F8") {
+                if ((event.target as HTMLElement).closest(".protyle")) {
+                    shortcuts++;
+                }
+                acknowledgeShortcut();
             }
         });
         Object.assign(window, {verifyReadonlyFocus: (theme: string) => {
@@ -49,12 +53,18 @@ test("locking the focused editor preserves shortcuts and clicking the document e
             body.contentEditable = "true";
             protyle = {element: panel, contentElement: content, wysiwyg: {element: body}, disabled: false};
             body.focus();
+            Object.assign(window, {readonlyShortcutHandled: new Promise<void>(resolve => {
+                acknowledgeShortcut = resolve;
+            })});
         }, inspectReadonlyFocus: () => {
             const focused = document.activeElement === panel;
             const outline = getComputedStyle(panel).outlineStyle;
             const field = panel.querySelector("input");
             field.focus();
             const {left, top} = body.getBoundingClientRect();
+            Object.assign(window, {readonlyClickHandled: new Promise<void>(resolve => {
+                content.addEventListener("click", () => resolve(), {once: true});
+            })});
             return {focused, outline, fieldOutline: getComputedStyle(field).outlineStyle !== "none",
                 x: Math.round(left + 24), y: Math.round(top + 68)};
         }, readonlyScrollTop: () => content.scrollTop, readonlyShortcutCount: () => shortcuts});
@@ -71,9 +81,12 @@ test("locking the focused editor preserves shortcuts and clicking the document e
                 win.webContents.sendInputEvent({type: "keyDown", keyCode});
                 win.webContents.sendInputEvent({type: "keyUp", keyCode});
             }
+            // 等待渲染进程处理按键，避免读取焦点时 F9 尚未执行。
+            await win.webContents.executeJavaScript("window.readonlyShortcutHandled");
             const {x, y, ...focus} = await win.webContents.executeJavaScript("window.inspectReadonlyFocus()");
             win.webContents.sendInputEvent({type: "mouseDown", x, y, button: "left", clickCount: 1});
             win.webContents.sendInputEvent({type: "mouseUp", x, y, button: "left", clickCount: 1});
+            await win.webContents.executeJavaScript("window.readonlyClickHandled");
             const positions = [await win.webContents.executeJavaScript("window.readonlyScrollTop()")];
             for (const [key, windowsVirtualKeyCode] of [["PageDown", 34], ["ArrowDown", 40], ["ArrowUp", 38], ["PageUp", 33]]) {
                 for (const type of ["rawKeyDown", "keyUp"]) {

@@ -411,6 +411,11 @@ declare namespace Config {
          */
         lang: string;
         /**
+         * Whether the interface follows the system language of the kernel host.
+         * New workspaces follow the system by default. Existing workspaces keep their saved language.
+         */
+        langOS: boolean;
+        /**
          * List of installed light themes
          */
         lightThemes: IAppearanceTheme[];
@@ -651,6 +656,8 @@ declare namespace Config {
          * Whether to show backlinks at the bottom of the document
          */
         backlinkShowBottom: boolean;
+        /** 反链和提及展开正文的像素字号，0 沿用默认字号 */
+        backlinkFontSize: number;
         /**
          * Backlink sort mode
          */
@@ -705,6 +712,8 @@ declare namespace Config {
         displayImgTitleAbove: boolean;
         /** 全局在图片标题下显示提示文本，默认关闭，不写入文档属性 */
         displayImgAlt: boolean;
+        /** 新上传图片默认最大宽度，按编辑器宽度的百分比计，默认 50，0 表示不限制 */
+        uploadImgMaxWidthPercent: number;
         /**
          * Whether to show database attributes at the top of the document
          */
@@ -869,9 +878,15 @@ declare namespace Config {
          */
         readOnly: boolean;
         /**
-         * Whether to enable RTL (left-to-right chirography) mode
+         * Whether document content flows right to left by default.
+         * When {@link IEditor.rtlFollowLang} is enabled, this is resolved from the interface language
          */
         rtl: boolean;
+        /**
+         * Whether the default content direction follows the interface language.
+         * New workspaces enable this by default. Existing workspaces keep their saved direction.
+         */
+        rtlFollowLang: boolean;
         /** 默认关闭；自动判定段落和标题方向，各列表项独立调整标记和缩进，手动方向优先，表格列顺序不变 */
         autoDirection: boolean;
         /**
@@ -1158,6 +1173,10 @@ declare namespace Config {
         showOtherImageMasks: boolean;
         /** 顶栏左键直接复习的卡包 ID，空值时打开卡包选择器。 */
         preferredReviewSetID?: string;
+        /** 文档树间隔复习排序，支持 default（默认）、due、difficulty、lapses 和 random。 */
+        documentNormalOrder?: string;
+        /** 文档树强化练习排序，可选值同 documentNormalOrder，分别记忆上次确认的选择。 */
+        documentReinforcementOrder?: string;
         /** 默认打开方式，0：弹窗，1：页签，2：右侧分屏，3：新窗口 */
         openMode: number;
         /**
@@ -1578,6 +1597,8 @@ declare namespace Config {
         graphView?: IKey;
         globalGraph?: IKey;
         riffCard?: IKey;
+        /** 继续上次未完成的闪卡复习，默认未绑定。没有可恢复的进度或复习已打开时不执行。 */
+        flashcardResumePreviousReview?: IKey;
         /** 打开管理闪卡，默认未绑定。 */
         flashcardManageCards?: IKey;
         config?: IKey;

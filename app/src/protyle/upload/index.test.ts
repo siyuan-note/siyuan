@@ -23,6 +23,7 @@ const createHarness = (failLocalUpload = false) => {
     let delayConfirmation = false;
     let renderRange: Range | undefined;
     let insertedHTML = "";
+    const widthLimits: number[] = [];
     const protyle = {
         lite: false,
         element: {isConnected: true},
@@ -67,8 +68,11 @@ const createHarness = (failLocalUpload = false) => {
         "../util/insertHTML": {insertHTML: (html: string) => { insertedHTML = html; }},
         "../util/hasClosest": {hasClosestBlock: (): undefined => undefined},
         "../../util/pathName": {pathPosix: () => ({extname: (name: string) => name.slice(name.lastIndexOf("."))})},
-        "../../asset/renderAssets": {genAssetHTML: (type: string, path: string) =>
-            type === ".heic" ? `<img src="${path}">` : `<video src="${path}"></video>`},
+        "../../asset/renderAssets": {genAssetHTML: (...args: Parameters<typeof import("../../asset/renderAssets").genAssetHTML>) => {
+            const [type, path] = args;
+            widthLimits.push(args[5]);
+            return type === ".heic" ? `<img src="${path}">` : `<video src="${path}"></video>`;
+        }},
         "../runtimeCapabilities": {isProtyleUploadDisabled: () => false},
         "../../util/hostCapabilities": {getHostCapabilities: () => ({localFileSystem: true})},
         "../../constants": {Constants: {SIZE_UPLOAD_TIP_SIZE: 1024, SIYUAN_APPID: "upload-window",
@@ -106,7 +110,8 @@ const createHarness = (failLocalUpload = false) => {
         FormData: FormDataStub, XMLHttpRequest: XHRStub, DataTransferItem: class {},
         location: {origin: "https://siyuan.test"},
         document: {baseURI: "https://siyuan.test/stage/build/app/", body: {contains: () => protyle.element.isConnected}},
-        window: {siyuan: {languages: {uploading: "uploading", upload: "upload", uploadFileTooLarge: "${x} ${y}"}}}, console, setTimeout: () => 0,
+        window: {siyuan: {languages: {uploading: "uploading", upload: "upload", uploadFileTooLarge: "${x} ${y}"},
+            config: {editor: {uploadImgMaxWidthPercent: 50}}}}, console, setTimeout: () => 0,
     });
     const api = module.exports as typeof import("./index") & {
         renderUploadedLabel(responseText: string, protyle: IProtyle,
@@ -124,7 +129,7 @@ const createHarness = (failLocalUpload = false) => {
                 true, options, () => { consumed++; }, (_succeeded, result) => completions.push(result));
         }
     };
-    return {protyle, requests, results, completions, start, headers, resume: () => resolvePlugin(undefined),
+    return {protyle, requests, results, completions, start, headers, widthLimits, resume: () => resolvePlugin(undefined),
         delayConfirmation: () => { delayConfirmation = true; }, confirm: () => confirm(),
         consumed: () => consumed, onComplete: (callback: () => void) => { onComplete = callback; },
         renderLivePhotos: async (files: File[], pairs: import("./livePhotoPairs").ILivePhotoPair[],
@@ -139,6 +144,13 @@ const createHarness = (failLocalUpload = false) => {
 const settle = () => new Promise(resolve => setImmediate(resolve));
 
 describe("upload document binding", () => {
+    it("limits uploaded assets but leaves linked local images alone", async () => {
+        const harness = createHarness();
+        const files = ["a.heic", "b.heic"].map(name => new File([name], name));
+        await harness.renderLivePhotos(files, [], {"a.heic": "assets/a.heic?box=demo", "b.heic": "file:///b.heic"});
+        assert.deepEqual(harness.widthLimits, [50, 0]);
+    });
+
     it("inserts both successful stills and only their matching legacy Live Photo video after a partial upload", async () => {
         const harness = createHarness();
         const files = ["a.heic", "a.mov", "b.heic", "b.mov"].map(name => new File([name], name));

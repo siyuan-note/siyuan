@@ -115,7 +115,8 @@ const rendererSource = () => {
         extract("wysiwyg/keydown", ["keydown"]) +
         extract("util/tableVirtualizationDOM", ["TABLE_VIRTUAL_ID"]) +
         extract("wysiwyg/transaction", ["updateTransaction"]) +
-        extract("wysiwyg/input", ["inputBlock", "normalizeInlineFontFamilyStyles", "updateInput", "updateGutterAfterInput"]) + `
+        extract("wysiwyg/input", ["inputBlock", "normalizeInlineFontFamilyStyles", "splitFormatAtListMarker",
+            "updateInput", "updateGutterAfterInput"]) + `
         export function checkMobileInput(event, editor) {
             let composing = true;
             const scrollRequests = [];

@@ -52,6 +52,7 @@ export const openFlashcardV2ImageUpload = (protyle: IProtyle, block: HTMLElement
     let inserting = false;
     let committed = false;
     const dialog = new Dialog({
+        titleIcon: "iconImage",
         title: lang.flashcardImageOcclusion,
         width: isMobile() ? "92vw" : "420px",
         content: `<div class="b3-dialog__content">
@@ -123,7 +124,8 @@ export const openFlashcardV2ImageUpload = (protyle: IProtyle, block: HTMLElement
             if (!replaceParagraph) {
                 getContenteditableElement(updated).replaceChildren(...remaining.cloneNode(true).childNodes);
             }
-            getContenteditableElement(imageBlock).innerHTML = genAssetHTML(extension, asset, filename, filename);
+            getContenteditableElement(imageBlock).innerHTML = genAssetHTML(extension, asset, filename, filename,
+                false, window.siyuan.config.editor.uploadImgMaxWidthPercent);
             const changes: IOperation[] = [{action: "update", id, data: updated.outerHTML}];
             const undo: IOperation[] = [{action: "update", id, data: original}];
             if (!replaceParagraph) {

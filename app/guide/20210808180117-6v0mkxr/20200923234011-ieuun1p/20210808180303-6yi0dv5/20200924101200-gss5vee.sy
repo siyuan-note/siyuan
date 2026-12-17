@@ -38,7 +38,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "There are two types of links in the document content:"
+					"Data": "Links in a note can take you to a website or to another block in SiYuan."
 				}
 			]
 		},
@@ -89,7 +89,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Standard URL hyperlinks, opened with a browser, used for Internet resource access"
+									"Data": "Web links usually open in your browser"
 								}
 							]
 						}
@@ -121,18 +121,18 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "The content block link established by "
+									"Data": "A block "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20200924101256-f8b1sbi",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "ref"
+									"TextMarkTextContent": "reference"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " is used for two-way linking within SiYuan"
+									"Data": " takes you to the source. The source’s backlinks lead back to your note"
 								}
 							]
 						}
@@ -196,7 +196,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Select Focus from the block menu to focus the editor on that content block. When you select embedded content, the editor breadcrumb stops at the embed block. You can focus the embed block itself or open the source document"
+									"Data": "To work on one block at a time, choose Focus from its block menu. For embedded content the path ends at the embed. You can focus on the embed or open the source document"
 								}
 							]
 						}
@@ -226,7 +226,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Jump in context through the breadcrumb navigation at the top of the editor"
+									"Data": "The path at the top of the editor is called the breadcrumb trail. Choose a heading or document name to return to it"
 								}
 							]
 						}
@@ -342,7 +342,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The relationship diagram is divided into document level and global. The relationship diagram of the document is expanded based on the current document block and presents all the content blocks (forward links and reverse links) related to the document; the global relationship diagram is all the block and link relationships in all notebooks."
+					"Data": "The document graph shows which blocks the current document links to and which ones link back. The global graph shows connections across notebooks."
 				}
 			]
 		},
@@ -414,7 +414,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Backlinks are calculated at the document level and list the blocks that reference or mention content blocks in the current document. Whether child blocks are included is controlled by "
+					"Data": "The backlinks panel shows where other notes reference or mention content in this document. To include child blocks, enable "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -429,6 +429,15 @@
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Editor"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Bidirectional Links"
 				},
 				{
 					"Type": "NodeText",
@@ -575,7 +584,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The daily note, notebook, current-document exclusion, and reference exclusion filters are temporary. They apply only to the current panel, are not saved permanently, and are not shared between the bottom and sidebar backlink panels."
+					"Data": "Filters for daily notes or notebooks and exclusions for the current document or references are temporary. They apply only to the open panel."
 				}
 			]
 		},
@@ -588,13 +597,17 @@
 			},
 			"Children": [
 				{
+					"Type": "NodeText",
+					"Data": "SiYuan remembers "
+				},
+				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Collapse by block type"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " is remembered. For example, if you collapse list blocks in the backlinks below document A, that choice is restored when you reopen it and does not affect document B. The bottom and sidebar backlink panels remember separate choices for the same document. When viewing backlinks for an individual content block, its folding choices are also remembered separately."
+					"Data": " separately for each document’s sidebar and bottom panel. Backlinks for an individual block have their own setting."
 				}
 			]
 		},
@@ -627,7 +640,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Mentions are searched using the content block name, alias, reference anchor text and document name in the current document as keywords (keyword sources can be selected in "
+					"Data": "Want to find notes that use a document’s title even if they don’t link to it? Look under Mentions. In "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -654,7 +667,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "), the search results are blocks of content that contain these keywords."
+					"Data": " you can also use block names, aliases and anchor text as search terms."
 				}
 			]
 		},
@@ -667,17 +680,13 @@
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "tag",
 					"TextMarkTextContent": "Note"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​: Mentions search the body and the titles, document-level names, and aliases of other documents. Document matches use a title preview; the current document is excluded. Titles use the same matching rules as the body: bold, italic, and link text can match, while inline code, formulas, code blocks, charts, and reference anchor text do not. Enabled block-attribute search options control names and aliases; backlink-mention options select the keyword sources."
+					"Data": " — SiYuan checks the titles and text of other documents. Bold, italic and linked text can match. It skips code, formulas, charts and block reference text. To search document names and aliases, enable the corresponding block attribute search options."
 				}
 			]
 		},
@@ -705,13 +714,44 @@
 			},
 			"Children": [
 				{
+					"Type": "NodeText",
+					"Data": "Under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Editor"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Behavior"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", turn on "
+				},
+				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Hide breadcrumb icons"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in the same settings is off by default. It hides icons on text entries in regular and global breadcrumbs, but keeps icon-only entries, arrows, and submenu icons. Desktop hover previews of documents and blocks remain available."
+					"Data": " to show just the text for labeled items. Icon-only items and arrows remain visible. On desktop you can still hover to preview a document or block."
 				}
 			]
 		}

@@ -105,6 +105,7 @@ ${escapeHtml(lang[statisticsSections[tab]])}</button>`).join("")}</div>
 <div data-statistics-content></div></div></div>`;
     const dialog = mount ? undefined : new AdaptiveDialog({
         mobileSheet: {initiallyExpanded: true},
+        titleIcon: "iconChartColumnIncreasing",
         title: lang.flashcardStatistics,
         containerClassName: "card__dashboard-dialog",
         width: "min(1180px, 96vw)",

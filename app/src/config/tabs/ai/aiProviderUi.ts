@@ -828,6 +828,7 @@ const openProviderDetail = (root: HTMLElement, providerId?: string, preset?: IPr
     const closeDetail = () => {
         if (JSON.stringify(draft) !== initialJSON || headersInput.value !== initialHeadersText) {
             confirmDialog({
+                titleIcon: "iconTriangleAlert",
                 title: window.siyuan.languages.confirm,
                 text: window.siyuan.languages.discardUnsavedChanges,
                 confirm: leaveDetail,
@@ -1259,7 +1260,7 @@ export const mountGroupedModelPicker = (
         if (group === "imageGeneration") return;
         const session = getBuiltinAISession();
         if (!session) return;
-        void refreshBuiltinAIAccount().then(() => {
+        void refreshBuiltinAIAccount(false).then(() => {
             if (element.isConnected && session === getBuiltinAISession()) update();
         }).catch((): void => {});
     };

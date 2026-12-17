@@ -244,21 +244,24 @@ type SettingFlashcard struct {
 	// 新建图片遮挡卡默认盖住其他区域，null 恢复默认值。已有卡源使用各自的复习设置。
 	ShowOtherImageMasks bool `json:"showOtherImageMasks" api:"optional,nullable"`
 	// 空字符串或 null 清除首选卡包，顶栏左键打开卡包选择器。
-	PreferredReviewSetID string  `json:"preferredReviewSetID" api:"optional,nullable"`
-	OpenMode             int     `json:"openMode" api:"optional,nullable"`
-	NewCardLimit         int     `json:"newCardLimit" api:"optional,nullable"`
-	ReviewCardLimit      int     `json:"reviewCardLimit" api:"optional,nullable"`
-	Mark                 bool    `json:"mark" api:"optional,nullable"`
-	List                 bool    `json:"list" api:"optional,nullable"`
-	Blockquote           bool    `json:"blockquote" api:"optional,nullable"`
-	Callout              bool    `json:"callout" api:"optional,nullable"`
-	SuperBlock           bool    `json:"superBlock" api:"optional,nullable"`
-	Heading              bool    `json:"heading" api:"optional,nullable"`
-	Deck                 bool    `json:"deck" api:"optional,nullable"`
-	ReviewMode           int     `json:"reviewMode" api:"optional,nullable"`
-	RequestRetention     float64 `json:"requestRetention" api:"optional,nullable"`
-	MaximumInterval      int     `json:"maximumInterval" api:"optional,nullable"`
-	Weights              string  `json:"weights" api:"optional,nullable"`
+	PreferredReviewSetID string `json:"preferredReviewSetID" api:"optional,nullable"`
+	// 文档树自定义复习的排序偏好。未知字符串和 null 恢复 default，省略时保留原值。
+	DocumentNormalOrder        string  `json:"documentNormalOrder" api:"optional,nullable"`
+	DocumentReinforcementOrder string  `json:"documentReinforcementOrder" api:"optional,nullable"`
+	OpenMode                   int     `json:"openMode" api:"optional,nullable"`
+	NewCardLimit               int     `json:"newCardLimit" api:"optional,nullable"`
+	ReviewCardLimit            int     `json:"reviewCardLimit" api:"optional,nullable"`
+	Mark                       bool    `json:"mark" api:"optional,nullable"`
+	List                       bool    `json:"list" api:"optional,nullable"`
+	Blockquote                 bool    `json:"blockquote" api:"optional,nullable"`
+	Callout                    bool    `json:"callout" api:"optional,nullable"`
+	SuperBlock                 bool    `json:"superBlock" api:"optional,nullable"`
+	Heading                    bool    `json:"heading" api:"optional,nullable"`
+	Deck                       bool    `json:"deck" api:"optional,nullable"`
+	ReviewMode                 int     `json:"reviewMode" api:"optional,nullable"`
+	RequestRetention           float64 `json:"requestRetention" api:"optional,nullable"`
+	MaximumInterval            int     `json:"maximumInterval" api:"optional,nullable"`
+	Weights                    string  `json:"weights" api:"optional,nullable"`
 }
 
 // SettingEditor 描述编辑器配置。displayImgName、displayImgTitleAbove、displayImgAlt、blockGutterMode 和 pageScrollButtons 默认关闭，
@@ -323,7 +326,11 @@ type SettingEditor struct {
 	PageScrollButtons bool `json:"pageScrollButtons" api:"optional,nullable"`
 	DynamicLoadBlocks int  `json:"dynamicLoadBlocks" api:"optional,nullable"`
 	Justify           bool `json:"justify" api:"optional,nullable"`
-	RTL               bool `json:"rtl" api:"optional,nullable"`
+	// RTL 为编辑器内容的默认方向；RTLFollowLang 启用时由内核按界面语言解析 RTL。
+	// 请求提交 rtl 但未提交 rtlFollowLang 时视为固定方向；rtlFollowLang 为 null 时恢复为跟随界面语言。
+	// 旧配置缺失 rtlFollowLang 时保留原有固定方向，新工作空间默认跟随界面语言。
+	RTL           bool  `json:"rtl" api:"optional,nullable"`
+	RTLFollowLang *bool `json:"rtlFollowLang" api:"optional,nullable"`
 	// AutoDirection 默认关闭；段落和标题按首个强方向字符排版，列表项独立调整标记和缩进。
 	// 手动方向优先，表格列顺序不变。
 	AutoDirection       bool     `json:"autoDirection" api:"optional,nullable"`
@@ -339,6 +346,7 @@ type SettingEditor struct {
 	BacklinkContainChildren bool   `json:"backlinkContainChildren" api:"optional,nullable"`
 	BacklinkHideReference   bool   `json:"backlinkHideReference" api:"optional,nullable"`
 	BacklinkShowBottom      bool   `json:"backlinkShowBottom" api:"optional,nullable"`
+	BacklinkFontSize        int    `json:"backlinkFontSize" api:"optional,nullable"`
 	BacklinkSort            *int   `json:"backlinkSort" api:"optional,nullable"`
 	BacklinkGlobalSort      int    `json:"backlinkGlobalSort" api:"optional,nullable"`
 	BacklinkBlockSort       int    `json:"backlinkBlockSort" api:"optional,nullable"`
@@ -356,6 +364,9 @@ type SettingEditor struct {
 	// 文档顶部与独立条目面板的字段布局：0 单栏，1 双栏按行（默认），2 双栏按列；空间不足时使用单栏。
 	// 省略保留当前值，null 或越界整数恢复默认，按列时按可见字段数量均分，奇数时左栏多一个。
 	DatabaseAttrLayout *int `json:"databaseAttrLayout" api:"optional,nullable"`
+	// UploadImgMaxWidthPercent 是新上传图片的默认最大显示宽度，按编辑器宽度的百分比计，默认 50；0 表示不限制，
+	// 省略保留当前值，null 或越界整数恢复默认。
+	UploadImgMaxWidthPercent *int `json:"uploadImgMaxWidthPercent" api:"optional,nullable"`
 
 	// 手动添加思维导图节点的形状支持 theme、underline、rectangle 和 capsule。
 	// theme（默认）沿用导图主题，未知字符串或 null 恢复默认，省略保留当前值。
@@ -534,15 +545,19 @@ type SettingAppearance struct {
 	IconVer                  string                    `json:"iconVer" api:"optional,nullable"`
 	CodeBlockThemeLight      string                    `json:"codeBlockThemeLight" api:"optional,nullable"`
 	CodeBlockThemeDark       string                    `json:"codeBlockThemeDark" api:"optional,nullable"`
-	Lang                     string                    `json:"lang" api:"optional,nullable"`
-	ThemeJS                  bool                      `json:"themeJS" api:"optional,nullable"`
-	CloseButtonBehavior      int                       `json:"closeButtonBehavior" api:"optional,nullable"`
-	HideToolbar              bool                      `json:"hideToolbar" api:"optional,nullable"`
-	HideStatusBar            bool                      `json:"hideStatusBar" api:"optional,nullable"`
-	ShowFloatingStatusBar    bool                      `json:"showFloatingStatusBar" api:"optional,nullable"`
-	StatusBar                *SettingStatusBar         `json:"statusBar" api:"optional,nullable"`
-	Notifications            *SettingNotifications     `json:"notifications" api:"optional,nullable"`
-	EntryVisibility          *SettingEntryVisibility   `json:"entryVisibility" api:"optional,nullable"`
+	// LangOS 启用时内核按系统语言偏好解析界面语言，无有效匹配时使用 en；通过 --lang 或 SIYUAN_LANG
+	// 指定语言启动时关闭。请求提交 lang 但未提交 langOS 时视为固定语言；langOS 为 null 时恢复为跟随系统。
+	// 旧配置缺失 langOS 时保持原有固定语言；未保存语言的新工作空间默认跟随系统，重置设置时保留当前语言选择。
+	Lang                  string                  `json:"lang" api:"optional,nullable"`
+	LangOS                bool                    `json:"langOS" api:"optional,nullable"`
+	ThemeJS               bool                    `json:"themeJS" api:"optional,nullable"`
+	CloseButtonBehavior   int                     `json:"closeButtonBehavior" api:"optional,nullable"`
+	HideToolbar           bool                    `json:"hideToolbar" api:"optional,nullable"`
+	HideStatusBar         bool                    `json:"hideStatusBar" api:"optional,nullable"`
+	ShowFloatingStatusBar bool                    `json:"showFloatingStatusBar" api:"optional,nullable"`
+	StatusBar             *SettingStatusBar       `json:"statusBar" api:"optional,nullable"`
+	Notifications         *SettingNotifications   `json:"notifications" api:"optional,nullable"`
+	EntryVisibility       *SettingEntryVisibility `json:"entryVisibility" api:"optional,nullable"`
 }
 
 // SettingPDFTheme 明亮界面默认 light，暗黑界面默认 dark；主题值只接受 light、dark。

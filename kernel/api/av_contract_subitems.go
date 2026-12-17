@@ -37,7 +37,7 @@ func toContractAVItemHierarchy(value *av.ItemHierarchy) *apicontract.AVItemHiera
 	if value == nil {
 		return nil
 	}
-	return &apicontract.AVItemHierarchy{ParentID: value.ParentID, Depth: value.Depth, ChildCount: value.ChildCount, Context: value.Context, Expanded: value.Expanded}
+	return &apicontract.AVItemHierarchy{ParentID: value.ParentID, Depth: value.Depth, ChildCount: value.ChildCount, Context: value.Context, FilterMismatch: value.FilterMismatch, Expanded: value.Expanded}
 }
 
 func toContractAVSubItemsConfig(value *av.SubItemsConfig) *apicontract.AVSubItemsConfig {

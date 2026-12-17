@@ -114,7 +114,7 @@ export class Breadcrumb {
         }
         /// #endif
         element.innerHTML = `${isMobile() ?
-            `<button class="protyle-breadcrumb__icon" data-type="mobile-menu">${window.siyuan.languages.breadcrumb}</button>` :
+            `<button type="button" class="protyle-breadcrumb__toggle" data-type="mobile-menu"><span class="protyle-breadcrumb__icon">${window.siyuan.languages.breadcrumb}</span></button>` :
             '<div class="protyle-breadcrumb__bar"></div>'}
 <span class="protyle-breadcrumb__space"></span>
 <div class="protyle-breadcrumb__plugin protyle-breadcrumb__actions">
@@ -1071,7 +1071,8 @@ ${isMobile() ? `<button class="${menuButtonClass}" data-type="command-panel" dat
                             click() {
                                 if (!needSubscribe()) {
                                     confirmDialog({
-                                        title: "📦 " + window.siyuan.languages.uploadAssets2CDN,
+                                        titleIcon: "iconUpload",
+                                        title: window.siyuan.languages.uploadAssets2CDN,
                                         text: window.siyuan.languages.uploadAssets2CDNConfirmTip,
                                         confirm: () => {
                                             fetchPost("/api/asset/uploadCloud", {id: protyle.block.id});
@@ -1090,7 +1091,8 @@ ${isMobile() ? `<button class="${menuButtonClass}" data-type="command-panel" dat
                                         return;
                                     }
                                     confirmDialog({
-                                        title: "🤩 " + window.siyuan.languages.share2Liandi,
+                                        titleIcon: "iconPublish",
+                                        title: window.siyuan.languages.share2Liandi,
                                         text: window.siyuan.languages.share2LiandiConfirmTip.replace("${accountServer}", getCloudURL("")),
                                         confirm: () => {
                                             fetchPost("/api/export/export2Liandi", {id: protyle.block.parentID});

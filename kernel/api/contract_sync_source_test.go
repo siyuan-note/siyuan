@@ -11,10 +11,13 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/gin-gonic/gin"
 	"github.com/siyuan-note/dejavu"
 	"github.com/siyuan-note/siyuan/kernel/apicontract"
+	"github.com/siyuan-note/siyuan/kernel/model"
+	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
 func TestAPIContractSyncSourceDecision(t *testing.T) {
@@ -43,6 +46,69 @@ func TestAPIContractSyncSourceDecision(t *testing.T) {
 	recorder := httptest.NewRecorder()
 	engine.ServeHTTP(recorder, httptest.NewRequest("POST", "/api/sync/getSyncSourceState", strings.NewReader("ignored")))
 	requireAPIContract(t, "POST", "/api/sync/getSyncSourceState", recorder)
+}
+
+func TestAPIContractManualSyncPreviewCancellation(t *testing.T) {
+	setupDeferredAssetAPIWorkspace(t, false, nil)
+	model.Conf.Sync.Load().Mode = 3
+	langs := util.Langs
+	t.Cleanup(func() { util.Langs = langs })
+	const canceled = "Sync canceled"
+	util.Langs = map[string]map[int]string{"en": {433: canceled}}
+
+	const path = "/api/sync/getSyncSourceState"
+	engine := gin.New()
+	engine.POST(path, getSyncSourceState)
+	connection := connectSettingNotifications(t, engine)
+	request := httptest.NewRequest("POST", path, nil)
+	request.Header.Set(syncNoticeHeader, "2")
+	recorder := httptest.NewRecorder()
+	done := make(chan struct{})
+	t.Cleanup(func() { <-done })
+	go func() {
+		defer close(done)
+		engine.ServeHTTP(recorder, request)
+	}()
+
+	// 在编辑器确认保存前取消，确保覆盖预览阶段的 HTTP 返回和实际推送。
+	_ = connection.SetReadDeadline(time.Now().Add(5 * time.Second))
+	var noticeID string
+	for {
+		var event struct {
+			Cmd, Msg string
+			Code     int
+			Data     struct{ TaskID, Phase, ID string }
+		}
+		if err := connection.ReadJSON(&event); err != nil {
+			t.Fatal(err)
+		}
+		if event.Cmd == "syncProgress" && event.Data.Phase == "preparing" {
+			if !model.CancelSyncCheckout(event.Data.TaskID) {
+				t.Fatal("preview could not be canceled")
+			}
+		}
+		if event.Cmd == "msg" {
+			if event.Code != 0 || event.Msg != canceled || noticeID != "" {
+				t.Fatalf("unexpected notification: %+v", event)
+			}
+			noticeID = event.Data.ID
+		}
+		if event.Cmd == "syncProgress" && event.Data.Phase == "done" {
+			break
+		}
+	}
+	<-done
+	requireAPIContract(t, "POST", path, recorder)
+	var response struct {
+		Code int
+		Msg  string
+	}
+	if err := json.Unmarshal(recorder.Body.Bytes(), &response); err != nil || response.Code != -1 || response.Msg != canceled {
+		t.Fatalf("unexpected preview response: %s (%v)", recorder.Body, err)
+	}
+	if header := recorder.Header().Get(syncNoticeHeader); noticeID == "" || header != noticeID+";0;10000" {
+		t.Fatalf("preview notice %q did not match push %q", header, noticeID)
+	}
 }
 
 func TestAPIContractSyncSourcePreviewFailure(t *testing.T) {

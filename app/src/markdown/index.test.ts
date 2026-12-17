@@ -20,6 +20,7 @@ const setup = (withAppearance = false) => {
     const responses: boolean[] = [];
     const preferenceWrites: unknown[] = [];
     const openedLinks: string[] = [];
+    const openedBlocks: string[] = [];
     const documentLinks: string[] = [];
     let failEditor = false;
     let resolveResource: (value: string) => void;
@@ -27,6 +28,7 @@ const setup = (withAppearance = false) => {
     const element = {className: "", inert: true, textContent: "", style: {setProperty() {}}, replaceChildren() {}, setAttribute() {}};
     const bridge = {
         host: {}, resolveResource: () => resource, openLink: async (url: string) => {openedLinks.push(url);},
+        openBlockLink: async (id: string) => {openedBlocks.push(id); return id !== "missing";},
         appearance: withAppearance ? async (): Promise<undefined> => undefined : undefined,
         preferences: async (patch: Partial<import("./bridge").MarkdownPreferences>) => {preferenceWrites.push({...patch});},
         tree: {commitOpen: async () => snapshot("b")}, bootstrap: async () => snapshot("b"),
@@ -80,7 +82,7 @@ const setup = (withAppearance = false) => {
             state: () => ({editor, session, pendingSwitch, frozen, documentGeneration, history, outline, resourceUnavailable, preferences, activeMode, actionMessage, switchFailed})};
     `, {compilerOptions: {target: ScriptTarget.ES2022}}).outputText;
     const lifecycle = new Function("deps", `with (deps) { ${body} }`)(deps);
-    return {lifecycle, callbacks, editors, renders, responses, bridge, resolveResource, preferenceWrites, openedLinks, documentLinks, appliedAppearances,
+    return {lifecycle, callbacks, editors, renders, responses, bridge, resolveResource, preferenceWrites, openedLinks, openedBlocks, documentLinks, appliedAppearances,
         failEditor(value: boolean) {failEditor = value;}};
 };
 const snapshot = (sessionId: string) => ({sessionId, content: sessionId + "\n", lang: "en", preferences: {mode: "ir", theme: "light"}});
@@ -359,4 +361,18 @@ test("window actions still report errors after document replacement but never af
     fail(new Error("Failure after disposal"));
     await closing;
     assert.equal(renders.length, before);
+});
+
+test("block links report unavailable workspaces and reject stale editor callbacks", async () => {
+    const {lifecycle, callbacks, openedBlocks, openedLinks} = setup();
+    await lifecycle.initializeDocument(snapshot("a"));
+    callbacks[0].onBlockLink("20201225220955-f8lsff2");
+    callbacks[0].onBlockLink("missing");
+    await Promise.resolve();
+    assert.deepEqual(openedBlocks, ["20201225220955-f8lsff2", "missing"]);
+    assert.deepEqual(openedLinks, []);
+    assert.equal(lifecycle.state().actionMessage, "markdownLinkUnavailable");
+    await lifecycle.initializeDocument(snapshot("b"));
+    callbacks[0].onBlockLink("stale");
+    assert.equal(openedBlocks.length, 2);
 });

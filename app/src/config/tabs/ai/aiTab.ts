@@ -322,6 +322,7 @@ const registerAiEmbeddingGroup = (tab: SettingTabBuilder) => {
         afterMount: (root) => {
             root.querySelector("#rebuildEmbeddingIndex")?.addEventListener("click", () => {
                 confirmDialog({
+                    titleIcon: "iconDatabaseBackup",
                     title: window.siyuan.languages.rebuildEmbeddingIndex,
                     text: window.siyuan.languages.rebuildEmbeddingIndexConfirmTip,
                     confirm: () => {

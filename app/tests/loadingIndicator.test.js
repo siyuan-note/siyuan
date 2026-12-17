@@ -79,6 +79,16 @@ const browserCases = async (sources, entries, themes) => {
     for (const entry of ["base", "mobile", "export"]) {
         for (const theme of ["light", "dark"]) {
             styles.textContent = entries[entry] + themes[theme];
+            if (entry === "base") {
+                host.innerHTML = '<div class="toolbar__item"></div>' +
+                    '<div id="barSync" data-topbar-entry="barSync" class="toolbar__item toolbar__item--active" aria-busy="true">' +
+                    '<span class="b3-loading b3-loading--small" aria-hidden="true"></span></div>' +
+                    '<div class="toolbar__item toolbar__item--active"></div>';
+                const [idle, sync, selected] = host.children;
+                check.equal(getComputedStyle(sync.firstElementChild).color, getComputedStyle(idle).color);
+                check.equal(getComputedStyle(sync).backgroundColor, getComputedStyle(idle).backgroundColor);
+                check.notEqual(getComputedStyle(selected).backgroundColor, getComputedStyle(idle).backgroundColor);
+            }
             for (const fontSize of [14, 24]) {
                 for (const variant of ["", "b3-button--outline"]) {
                     host.innerHTML = '<div class="memory-manager__actions"><button class="b3-button ' + variant +

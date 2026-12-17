@@ -315,7 +315,11 @@ func ActivateLegacyFlashcardMigration(ctx context.Context, migrationID,
 	if err != nil {
 		return flashcardv2.LegacyActivationResult{}, err
 	}
-	return store.ActivateLegacyMigration(ctx, getRiffDir(), plan)
+	status, err := store.LegacyMigrationStatus(ctx)
+	if err != nil {
+		return flashcardv2.LegacyActivationResult{}, err
+	}
+	return activateLegacyFlashcardPlan(ctx, store, status, plan)
 }
 
 // autoMigrateLegacyFlashcards 自动完成首次迁移或衔接同步后出现的旧格式增量。
@@ -346,10 +350,7 @@ func autoMigrateLegacyFlashcards(ctx context.Context) (flashcardv2.LegacyMigrati
 	if err != nil {
 		return status, err
 	}
-	if !plan.Report.Complete {
-		return status, errors.New("legacy flashcard migration has unresolved records")
-	}
-	result, err := store.ActivateLegacyMigration(ctx, getRiffDir(), plan)
+	result, err := activateLegacyFlashcardPlan(ctx, store, status, plan)
 	if err != nil {
 		return status, err
 	}
@@ -357,6 +358,29 @@ func autoMigrateLegacyFlashcards(ctx context.Context) (flashcardv2.LegacyMigrati
 		logging.LogWarnf("create flashcard v2 migration snapshot failed: %s", snapshotErr)
 	}
 	return result.Status, nil
+}
+
+func activateLegacyFlashcardPlan(ctx context.Context, store *flashcardv2.Store, previous flashcardv2.LegacyMigrationStatus,
+	plan flashcardv2.LegacyMigrationPlan) (flashcardv2.LegacyActivationResult, error) {
+	result, err := store.ActivateLegacyMigration(ctx, getRiffDir(), plan)
+	count := plan.Report.InvalidCards + plan.Report.UnmappedLogs
+	if err != nil || count == 0 || previous.State == flashcardv2.MigrationStateActive ||
+		result.Status.State != flashcardv2.MigrationStateActive {
+		return result, err
+	}
+	logging.LogWarnf("flashcard migration [%s] kept invalid cards [%d] and unmapped reviews [%d] in legacy files, samples: %s",
+		plan.MigrationID, plan.Report.InvalidCards, plan.Report.UnmappedLogs, strings.Join(plan.QuarantineSamples, ", "))
+	// 启动迁移可能早于主界面连接，等待期间不能持有卡包锁或阻塞同步。
+	message := fmt.Sprintf(Conf.Language(485), count)
+	go func() {
+		defer logging.Recover()
+		wait, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+		defer cancel()
+		if waitForSyncUI(wait, true, false) == nil {
+			util.PushUpdateMsg("flashcard-migration", message, 10000)
+		}
+	}()
+	return result, nil
 }
 
 func legacyFlashcardMigrationOptions() flashcardv2.LegacyMigrationOptions {
@@ -744,7 +768,7 @@ func PreviewFlashcardV2ReviewSet(ctx context.Context, reviewSetID string,
 	return page, nil
 }
 
-// SummarizeFlashcardV2ReviewSets 返回复习集列表的成员数量和当前到期数量。
+// SummarizeFlashcardV2ReviewSets 返回无未解决冲突的复习集的成员数量和当前到期数量。
 func SummarizeFlashcardV2ReviewSets(ctx context.Context, reviewSetIDs []string,
 	now int64) (map[string]flashcardv2.ReviewSetSummary, error) {
 	store, err := requireFlashcardV2Store(ctx, false)
@@ -841,13 +865,13 @@ func ManageFlashcardV2SourceLifecycle(ctx context.Context,
 	return store.ManageSourceLifecycle(ctx, request)
 }
 
-// ListFlashcardV2Conflicts 返回需要用户选择内容分支的未解决冲突。
-func ListFlashcardV2Conflicts(ctx context.Context, limit int) ([]flashcardv2.EntityConflictGroup, error) {
+// ListFlashcardV2Conflicts 返回未解决冲突，可限定到指定复习集。
+func ListFlashcardV2Conflicts(ctx context.Context, limit int, reviewSetID string) ([]flashcardv2.EntityConflictGroup, error) {
 	store, err := requireFlashcardV2Store(ctx, false)
 	if err != nil {
 		return nil, err
 	}
-	return store.Projection().ListEntityConflicts(ctx, limit)
+	return store.Projection().ListEntityConflicts(ctx, limit, reviewSetID)
 }
 
 // ResolveFlashcardV2Conflict 以用户选择的分支生成覆盖全部并发父修订的合并修订。
@@ -857,10 +881,17 @@ func ResolveFlashcardV2Conflict(ctx context.Context,
 	if err != nil {
 		return flashcardv2.EntityRevision{}, err
 	}
-	request.ValidateSelected = func(revision flashcardv2.EntityRevision) error {
-		return validateFlashcardV2EntityBoundary(revision.EntityType, revision.Deleted, revision.Payload)
-	}
+	request.ValidateSelected = validateFlashcardV2ConflictSelection
 	return store.ResolveEntityConflict(ctx, request)
+}
+
+func validateFlashcardV2ConflictSelection(revision flashcardv2.EntityRevision, preservesSourceRef bool) error {
+	err := validateFlashcardV2EntityBoundary(revision.EntityType, revision.Deleted, revision.Payload)
+	var missing flashcardBlockMissingError
+	if preservesSourceRef && errors.As(err, &missing) {
+		return nil
+	}
+	return err
 }
 
 // CreateFlashcardV2AdvancedSource 由有序普通块创建分组挖空或有序多空卡源。

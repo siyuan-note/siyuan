@@ -29,7 +29,10 @@ var documentListCmd = &cobra.Command{
 	Short: "List documents in a notebook",
 	RunE: func(cmd *cobra.Command, args []string) error {
 		notebook, _ := cmd.Flags().GetString("notebook")
-		docPath, _ := cmd.Flags().GetString("path")
+		docPath, err := documentParentPath(cmd, notebook)
+		if err != nil {
+			return err
+		}
 		hpath, _ := cmd.Flags().GetString("hpath")
 		if notebook == "" {
 			return fmt.Errorf("--notebook is required")
@@ -59,7 +62,10 @@ var documentCreateCmd = &cobra.Command{
 	RunE: func(cmd *cobra.Command, args []string) error {
 		notebook, _ := cmd.Flags().GetString("notebook")
 		title, _ := cmd.Flags().GetString("title")
-		dir, _ := cmd.Flags().GetString("path")
+		dir, err := documentParentPath(cmd, notebook)
+		if err != nil {
+			return err
+		}
 		markdown, _ := cmd.Flags().GetString("markdown")
 		if notebook == "" {
 			return fmt.Errorf("--notebook is required")
@@ -79,7 +85,7 @@ var documentCreateCmd = &cobra.Command{
 			return nil
 		}
 
-		_, err := model.CreateDocByMd(notebook, docPath, title, markdown, nil, nil)
+		_, err = model.CreateDocByMd(notebook, docPath, title, markdown, nil, nil)
 		if err != nil {
 			return formatNotebookWriteError(notebook, err)
 		}
@@ -87,6 +93,28 @@ var documentCreateCmd = &cobra.Command{
 		fmt.Println(id)
 		return nil
 	},
+}
+
+func documentParentPath(cmd *cobra.Command, notebook string) (string, error) {
+	if !cmd.Flags().Changed("parent") {
+		return cmd.Flags().GetString("path")
+	}
+	id, _ := cmd.Flags().GetString("parent")
+	if id == "" {
+		return "/", nil
+	}
+	// CLI 不执行服务启动时的全量文档元数据恢复。按 ID 定位只需要目标笔记本的块树。
+	if notebook == "" {
+		return "", fmt.Errorf("--notebook is required")
+	}
+	parent := treenode.GetBlockTreeInExactBox(id, notebook)
+	if parent == nil || parent.Type != "d" {
+		return "", fmt.Errorf("parent document %s not found in notebook %s", id, notebook)
+	}
+	if model.IsBoxDoc(notebook, id) {
+		return "/", nil
+	}
+	return parent.Path, nil
 }
 
 func normalizeDocumentCreateParentPath(parentPath string) string {
@@ -203,7 +231,10 @@ var documentMoveCmd = &cobra.Command{
 	RunE: func(cmd *cobra.Command, args []string) error {
 		id, _ := cmd.Flags().GetString("id")
 		toNotebook, _ := cmd.Flags().GetString("notebook")
-		toPath, _ := cmd.Flags().GetString("path")
+		toPath, err := documentParentPath(cmd, toNotebook)
+		if err != nil {
+			return err
+		}
 		hpath, _ := cmd.Flags().GetString("hpath")
 		if id == "" || toNotebook == "" {
 			return fmt.Errorf("--id and --notebook are required")
@@ -429,6 +460,13 @@ func init() {
 	documentDuplicateCmd.Flags().String("id", "", "document block ID to duplicate")
 	documentInfoCmd.Flags().String("id", "", "document block ID")
 
+	for _, command := range []*cobra.Command{documentCreateCmd, documentMoveCmd, documentListCmd} {
+		command.Flags().String("parent", "", "parent document ID (empty for notebook root)")
+		command.MarkFlagsMutuallyExclusive("parent", "path")
+		if command.Flags().Lookup("hpath") != nil {
+			command.MarkFlagsMutuallyExclusive("parent", "hpath")
+		}
+	}
 	rootCmd.AddCommand(documentCmd)
 	documentCmd.AddCommand(documentListCmd)
 	documentCmd.AddCommand(documentCreateCmd)

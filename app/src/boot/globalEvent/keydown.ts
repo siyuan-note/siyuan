@@ -54,7 +54,7 @@ import {setZoom} from "../../layout/topBar";
 /// #endif
 import {openHistory} from "../../history/history";
 import {openAllFlashcards, openCard, openCardByScope} from "../../card/openCard";
-import {openFlashcardV2BlockScope, openFlashcardV2DocumentTree, openFlashcardV2Management} from "../../card/flashcardV2";
+import {openFlashcardV2BlockScope, openFlashcardV2DocumentTree, openFlashcardV2Management, resumePreviousFlashcardReview} from "../../card/flashcardV2";
 import {lockScreen} from "../../dialog/processSystem";
 import {isWindow} from "../../util/functions";
 import {reloadProtyle} from "../../protyle/util/reload";
@@ -358,9 +358,14 @@ const documentKeydown = (app: App, event: KeyboardEvent, protyle: IProtyle, rang
     }
     if (!event.repeat && !protyle.options.backlinkData &&
         matchHotKey(window.siyuan.config.keymap.editor.general.editMode, event)) {
+        event.preventDefault();
+        // 闪卡编辑器切换到导出预览后可能失去焦点，仅允许从已有预览返回编辑。
+        if (protyle.preview.element.classList.contains("fn__none") &&
+            protyle.element.closest(".card__block, [data-flashcard-source-editor]")) {
+            return true;
+        }
         toggleEditMode(protyle);
         saveLayout();
-        event.preventDefault();
         return true;
     }
     return false;
@@ -1311,6 +1316,7 @@ export const windowKeyDown = (app: App, event: KeyboardEvent) => {
         hideElements(["dialog"]);
         switchDialog = new Dialog({
             positionId: Constants.DIALOG_SWITCHTAB,
+            titleIcon: "iconTabs",
             title: window.siyuan.languages.switchTab,
             content: `<div class="fn__flex-column switch-doc">
     <input style="opacity: 0;height: 0.1px;box-sizing: border-box;margin: 0;padding: 0;border: 0;">
@@ -1493,6 +1499,13 @@ export const windowKeyDown = (app: App, event: KeyboardEvent) => {
     }
     if (matchHotKey(window.siyuan.config.keymap.general.flashcardManageCards, event)) {
         openFlashcardV2Management();
+        event.preventDefault();
+        return;
+    }
+    if (!isTabWindow && matchHotKey(window.siyuan.config.keymap.general.flashcardResumePreviousReview, event)) {
+        if (!event.repeat) {
+            resumePreviousFlashcardReview(app);
+        }
         event.preventDefault();
         return;
     }

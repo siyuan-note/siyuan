@@ -38,7 +38,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20211226123302-akitvb1",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "導入和導出"
+					"TextMarkTextContent": "匯入和匯出"
 				}
 			]
 		},
@@ -354,7 +354,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "AI與擴充"
+					"Data": "AI 與擴充"
 				}
 			],
 			"HeadingLevel": 2
@@ -389,7 +389,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20230506211210-1roopyo",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "插件"
+					"TextMarkTextContent": "外掛"
 				}
 			]
 		},
@@ -506,7 +506,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20230104151953-48hwkwf",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "分享文檔到社區"
+					"TextMarkTextContent": "分享文件到社區"
 				}
 			]
 		},

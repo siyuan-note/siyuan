@@ -19,7 +19,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "先选择要保护或找回的内容"
+					"Data": "从哪里找回笔记？"
 				}
 			],
 			"HeadingLevel": 2
@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "误改一篇文档时，先查文件历史；要恢复较大范围的数据状态时，再检查快照范围。自动保存、历史和快照各有用途，都不能替代设备之外的独立备份。"
+					"Data": "误改了一篇文档，先看文件历史。要把一批文件恢复到同一时间点，可以查看数据快照。恢复前请先保留现有数据，并确认哪些文件会被替换。"
 				}
 			]
 		},
@@ -48,11 +48,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "恢复步骤与范围见："
-				},
-				{
-					"Type": "NodeText",
-					"Data": " "
+					"Data": "本机恢复的步骤见《"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -63,7 +59,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " / "
+					"Data": "》。从云端取回备份请看《"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -74,7 +70,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " / "
+					"Data": "》。恢复《"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -82,6 +78,10 @@
 					"TextMarkBlockRefID": "20260907120000-crycn01",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "加密笔记本"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "》前还要准备好主密码和对应的密钥备份。"
 				}
 			]
 		},
@@ -97,20 +97,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "本地设备"
-				}
-			]
-		},
-		{
-			"ID": "20230422103807-3y0po58",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230422103807-3y0po58",
-				"updated": "20261024161440"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "思源通过自动保存、文件历史和数据快照提供不同层次的本地恢复能力："
 				}
 			]
 		},
@@ -145,7 +131,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "编辑器中的内容变更会自动保存到磁盘上，实际写入磁盘时间会根据文档大小有所不同，通常情况下 1 秒以内会完成最终保存"
+									"Data": "思源会自动保存修改，通常在 1 秒内写入磁盘。较大的文档可能需要更长时间"
 								}
 							]
 						}
@@ -173,7 +159,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "支持"
+									"Data": "从《"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -181,6 +167,10 @@
 									"TextMarkBlockRefID": "20220615111435-ownalnb",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "文件历史"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "》可以找回文档或附件的旧版本"
 								}
 							]
 						}
@@ -208,7 +198,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "支持"
+									"Data": "《"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -216,6 +206,10 @@
 									"TextMarkBlockRefID": "20220615112531-5yos96d",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "数据快照"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "》记录了某个时间点的数据，可以在回滚前查看内容"
 								}
 							]
 						}
@@ -243,7 +237,16 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "支持导出和导入包含 data 目录的 Data 压缩包；它不是包含配置、文件历史和本地仓库的完整工作空间备份"
+									"Data": "导出的 Data 压缩包只包含 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 目录，不含工作空间配置、文件历史和本地数据仓库"
 								}
 							]
 						}
@@ -271,7 +274,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "禁止通过第三方同步盘软件同步数据以避免造成文件损坏"
+									"Data": "请勿用第三方同步盘直接同步工作空间，以免损坏文件"
 								}
 							]
 						}
@@ -329,7 +332,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "后的内容与预期不同，可以通过以下方式检查并找回先前的版本："
+					"Data": "后发现笔记和预期不同，可以先检查下面几处。"
 				}
 			]
 		},
@@ -364,7 +367,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "同步前生成数据快照，如果出现非预期的同步结果则可以通过该快照回滚"
+									"Data": "思源会在同步前创建快照，需要时可回滚到这份快照"
 								}
 							]
 						}
@@ -392,7 +395,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "同步时如果发生文件冲突"
+									"Data": "同一文件的两版内容发生冲突时，可在检测到冲突的设备上通过文件历史找回另一版"
 								}
 							]
 						},
@@ -405,33 +408,6 @@
 								"updated": "20261024163013"
 							},
 							"Children": [
-								{
-									"ID": "20230422111237-qjf48w4",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20230422111237-qjf48w4"
-									},
-									"Children": [
-										{
-											"ID": "20230422111237-bibelfs",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20230422111237-bibelfs",
-												"updated": "20230422111245"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "自动生成文件历史，可以通过文件历史回滚"
-												}
-											]
-										}
-									]
-								},
 								{
 									"ID": "20230422111247-182j3sj",
 									"Type": "NodeListItem",
@@ -454,7 +430,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "也可以开启 "
+													"Data": "如果希望下次冲突时另存一篇文档，可以提前开启 "
 												},
 												{
 													"Type": "NodeTextMark",
@@ -477,11 +453,16 @@
 												{
 													"Type": "NodeTextMark",
 													"TextMarkType": "kbd",
-													"TextMarkTextContent": "同步冲突时生成冲突文档"
+													"TextMarkTextContent": "同步"
 												},
 												{
 													"Type": "NodeText",
-													"Data": ""
+													"Data": " - "
+												},
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "kbd",
+													"TextMarkTextContent": "同步冲突时生成冲突文档"
 												}
 											]
 										}
@@ -559,7 +540,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "总结"
+					"Data": "怎样确认备份可用？"
 				}
 			]
 		},
@@ -573,7 +554,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "定期确认备份是否存在、时间是否合适，以及恢复所需的密钥是否可用。发现异常时，先保留现有数据，再按相应恢复流程操作。"
+					"Data": "定期检查备份日期，确认找得到恢复所需的密钥。"
 				}
 			]
 		},
@@ -587,7 +568,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "尽管如此，我们依然建议你参考 321 备份原则（至少 3 个副本、2 种介质和 1 个异地存储）进行定期数据备份。"
+					"Data": "可以按 3-2-1 原则安排备份。至少保留 3 份数据，分放在 2 种存储介质上，其中 1 份保存在异地。"
 				}
 			]
 		},

@@ -8,7 +8,7 @@ const noop = () => {};
 const setup = (mobile = false) => {
     const listeners = new Map<string, (event: unknown) => void>();
     const timers = new Map<number, () => void>();
-    const requests: {signal: AbortSignal, callback: (response: unknown) => void}[] = [];
+    const requests: {data: {keyword: string, blockID: string, excludeBoundBlockIDs: string[]}, signal: AbortSignal, callback: (response: unknown) => void}[] = [];
     const positions: IPosition[] = [];
     let closeCallback: () => void;
     let focusCount = 0;
@@ -34,9 +34,9 @@ const setup = (mobile = false) => {
                 addItem(options: IMenu) { options.bind(element as unknown as HTMLElement); }
                 open(position: IPosition) { positions.push(position); }
             }}; }
-            if (name === "../../../util/fetch") { return {fetchPost: (_url: string, _data: unknown,
+            if (name === "../../../util/fetch") { return {fetchPost: (_url: string, data: typeof requests[number]["data"],
                 callback: (response: unknown) => void, _headers: unknown, _process: unknown, signal: AbortSignal) => {
-                requests.push({signal, callback});
+                requests.push({data, signal, callback});
             }}; }
             if (name === "../../../util/functions") { return {isMobile: () => mobile}; }
             if (name === "../../util/hasClosest") { return {hasTopClosestByClassName: (): null => null}; }
@@ -47,7 +47,7 @@ const setup = (mobile = false) => {
         window: {siyuan: {menus: {menu}, languages: {}},
             setTimeout: (callback: () => void) => { timers.set(++timerId, callback); return timerId; }},
     }, ScriptTarget.ES2021);
-    exports.openSearchAV({avID: "", purpose: "addToDatabase", position: {x: 60, y: 90},
+    exports.openSearchAV({avID: "", purpose: "addToDatabase", boundBlockIDs: ["first", "second"], position: {x: 60, y: 90},
         target: {getBoundingClientRect: () => ({left: 0, bottom: 0, height: 0})} as HTMLElement});
     const respond = (index: number) => requests[index].callback({data: {results: []}});
     const search = () => {
@@ -95,6 +95,8 @@ for (const mobile of [false, true]) {
         picker.search();
         picker.runTimers();
         assert.equal(picker.requests.length, 2);
+        assert.deepEqual(picker.requests.map(({data}) => [data.keyword, data.blockID, data.excludeBoundBlockIDs]),
+            [["", "first", ["first", "second"]], ["database", "first", ["first", "second"]]]);
         picker.close();
         assert.equal(picker.requests[1].signal.aborted, true);
         picker.respond(1);

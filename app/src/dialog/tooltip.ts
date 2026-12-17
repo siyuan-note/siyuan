@@ -151,6 +151,9 @@ export const showTooltip = (
     }
     const position = positionOverride || target.getAttribute("data-position");
     const parentRect = target.parentElement.getBoundingClientRect();
+    const southGap = (gap: number) => isHoverTooltip && !interactive && space !== 0
+        ? Math.max(gap, parseFloat(getComputedStyle(messageElement).getPropertyValue("--b3-tooltips-south-gap")) || 0)
+        : gap;
 
     let left;
     let top;
@@ -202,8 +205,9 @@ export const showTooltip = (
         left = Math.max(0, targetRect.left - (messageElement.clientWidth - targetRect.width) / 2);
         top = targetRect.top - messageElement.clientHeight - positionDiff;
         if (top < 0) {
-            if (targetRect.top < window.innerHeight - targetRect.bottom) {
-                top = targetRect.bottom + positionDiff;
+            const below = targetRect.bottom + southGap(positionDiff);
+            if (targetRect.top - positionDiff < window.innerHeight - below) {
+                top = below;
                 messageElement.style.maxHeight = (window.innerHeight - top) + "px";
             } else {
                 top = 0;
@@ -217,7 +221,7 @@ export const showTooltip = (
         // ${number}south & 默认值
         const positionDiff = parseInt(position) || space;
         left = Math.max(0, targetRect.left - (messageElement.clientWidth - targetRect.width) / 2);
-        top = targetRect.bottom + positionDiff;
+        top = targetRect.bottom + southGap(positionDiff);
 
         if (top + messageElement.clientHeight > window.innerHeight) {
             if (targetRect.top - positionDiff > window.innerHeight - top) {

@@ -33,10 +33,16 @@ const refreshCookie = (name: string, value: string, maxAge: number = COOKIE_MAX_
     document.cookie = name + "=" + value + ";path=" + path + ";max-age=" + maxAge;
 };
 
+const readDesktopModePreference = () => {
+    const raw = readCookieValue("siyuan-desktop-mode");
+    if (raw === "true") return true;
+    if (raw === "false") return false;
+};
+
 export const desktopModeCookie = {
+    hasOverride: () => readDesktopModePreference() !== undefined,
     read: () => {
-        const raw = readCookieValue("siyuan-desktop-mode");
-        return raw === "true" || (raw !== "false" && !isMobile()); // 考虑存在 cookie 和不存在 cookie 的情况
+        return readDesktopModePreference() ?? !isMobile();
     },
     set: (enabled: boolean) => {
         document.cookie = "siyuan-desktop-mode=" + (enabled ? "true" : "false") + ";path=/;max-age=" + COOKIE_MAX_AGE;

@@ -68,6 +68,7 @@ type RangeSpec = ControlSpecBase & {
     min: number;
     max: number;
     step: number;
+    includeZero?: boolean;
 };
 type SelectSpec = ControlSpecBase & {
     options: {
@@ -297,6 +298,7 @@ class SettingGroupBuilder<TId extends string> {
             min: spec.min,
             max: spec.max,
             step: spec.step,
+            includeZero: spec.includeZero,
             readConfig: spec.readConfig as (() => number) | undefined,
         }));
     }

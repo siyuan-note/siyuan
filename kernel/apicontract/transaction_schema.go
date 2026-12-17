@@ -41,6 +41,7 @@ var transactionActionPayloads = []transactionActionPayload{
 	{"setAttrViewNewItemTemplates", reflect.TypeFor[TransactionNewItemTemplates](), reflect.TypeFor[Null]()},
 	{"setAttrViewSubItems", reflect.TypeFor[TransactionSubItems](), reflect.TypeFor[Null]()},
 	{"setAttrViewSubItemsDisplay", reflect.TypeFor[string](), reflect.TypeFor[Null]()},
+	{"setAttrViewSubItemsFilterRootsOnly", reflect.TypeFor[bool](), reflect.TypeFor[Null]()},
 	{"reparentAttrViewItems", reflect.TypeFor[Null](), reflect.TypeFor[Null]()},
 	{"promoteAttrViewItems", reflect.TypeFor[Null](), reflect.TypeFor[Null]()},
 	{"duplicateAttrViewSubtree", reflect.TypeFor[Null](), reflect.TypeFor[TransactionInsertedItems]()},

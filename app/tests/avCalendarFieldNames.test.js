@@ -22,7 +22,7 @@ const calendarItem = mobile => {
         "../entryIcon": entryIcon,
         "../../../../util/escape": escapes,
         "../../../../util/functions": {isMobile: () => mobile},
-        "./date": {getCalendarDate: value => value.date, isCalendarDateEditable: () => true},
+        "./date": {getCalendarDate: value => value?.date, isCalendarDateEditable: value => value?.type === "date"},
         "../conditionalColor": {getConditionalBackground: () => ""},
         "../cellValue": {cellValueIsEmpty: () => false},
         "../cell": {renderCell: value => `<span class="av__celltext">${escapes.escapeHtml(String(value.text?.content ?? value.number?.content ?? "[ ]"))}</span>`},

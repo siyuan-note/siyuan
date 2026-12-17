@@ -74,6 +74,19 @@ const browserCases = async (sources: string[]) => {
     disposeAgain();
     check.equal(active(), false);
     document.body.style.cssText = "--b3-font-size:16px;--mobile-top-safe-area:20px;--mobile-bottom-bar-safe-area:30px";
+    document.body.innerHTML = `<div class="b3-menu b3-menu--fullscreen b3-menu--sheet" data-name="breadcrumb-mobile-path" style="height:360px;transition:none">
+<div class="b3-menu__title b3-menu__title--root"></div><div class="b3-menu__items b3-menu__items--menu">
+<button class="b3-menu__item">Notebook</button><button class="b3-menu__item">Document</button></div></div>`;
+    const pathMenu = document.querySelector<HTMLElement>(".b3-menu--sheet");
+    const items = pathMenu.querySelector<HTMLElement>(".b3-menu__items");
+    check.equal(items.clientHeight, items.scrollHeight, "short paths show every entry");
+    check.ok(pathMenu.clientHeight < 300, "short paths do not reserve a half-empty sheet");
+    pathMenu.classList.add("b3-menu--expanded");
+    check.equal(pathMenu.clientHeight, 360, "explicitly expanding a short path preserves the selected height");
+    pathMenu.classList.remove("b3-menu--expanded");
+    items.innerHTML = items.innerHTML.repeat(8);
+    check.equal(pathMenu.clientHeight, 360, "long paths respect the available height");
+    check.ok(items.scrollHeight > items.clientHeight);
     document.body.innerHTML = `<div class="mobile-bottom-sheet-dialog b3-dialog--open"><div class="b3-dialog">
 <div class="b3-dialog__scrim"></div><div class="b3-dialog__container mobile-bottom-sheet" style="width:100vw">
 <div class="b3-menu__title b3-menu__title--root"></div><div class="b3-dialog__header">Title</div>

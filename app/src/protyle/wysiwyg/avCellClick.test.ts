@@ -12,7 +12,8 @@ const source = ts.createSourceFile("index.ts", readFileSync("src/protyle/wysiwyg
 const handlers = new Map<string, ts.ArrowFunction>();
 const visit = (node: ts.Node) => {
     if (ts.isCallExpression(node) && node.expression.getText(source) === "this.element.addEventListener" &&
-        ts.isStringLiteral(node.arguments[0]) && ts.isArrowFunction(node.arguments[1])) {
+        ts.isStringLiteral(node.arguments[0]) && ts.isArrowFunction(node.arguments[1]) &&
+        (node.arguments[0].text !== "mousedown" || node.arguments.length === 2)) {
         handlers.set(node.arguments[0].text, node.arguments[1]);
     }
     node.forEachChild(visit);
@@ -93,7 +94,7 @@ const checkClicks = async (code: string, mobile: boolean) => {
     };
     const protyle = {element, contentElement: element, wysiwyg: {element}, toolbar: {isMultiSelectMode: () => false},
         gutter: {renderMenu: (_protyle: unknown, embed: HTMLElement) => {contextEmbed = embed;}},
-        disabled: false, options: {}};
+        disabled: false, options: {render: {breadcrumb: false}}};
     const menu = document.createElement("div");
     menu.className = "fn__none";
     window.siyuan = {menus: {menu: {element: menu, popup() {}, fullscreen() {}}}, config: {keymap: {general: {}, editor: {

@@ -1226,6 +1226,7 @@ export class Files extends Model {
                 if (!this.element.getAttribute("disabled")) {
                     this.element.setAttribute("disabled", "disabled");
                     confirmDialog({
+                        titleIcon: "iconDatabaseBackup",
                         title: window.siyuan.languages.rebuildDataIndex,
                         text: window.siyuan.languages.rebuildDataIndexTip,
                         confirm: () => {

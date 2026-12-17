@@ -108,6 +108,7 @@ export const onGetnotebookconf = (data: INotebookConf) => {
     } else {
         const dialog = new Dialog({
             width: "80vw",
+            titleIcon: "iconNotebook",
             title: titleHTML,
             content: contentHTML
         });

@@ -1,7 +1,7 @@
 import {describe, it} from "node:test";
 import * as assert from "node:assert/strict";
 import {
-    detectRemoteKernel, hasRemoteArgument, isExternalURLAllowed, resolveHostCapabilities, resolveRemoteKernel,
+    detectRemoteKernel, getJSEmbedRestriction, hasRemoteArgument, isExternalURLAllowed, resolveHostCapabilities, resolveRemoteKernel,
     type TKernelConnection,
 } from "./hostCapabilities";
 
@@ -38,6 +38,20 @@ describe("trusted remote extension capabilities", () => {
     it("does not grant trust from query strings or renderer command line arguments", () => {
         const remote = detectRemoteKernel("?remote=1&trustRemoteExtensions=true", ["--trust-remote-extensions"]);
         assert.equal(resolveHostCapabilities(remote, undefined, connection.kernelOrigin).plugins, false);
+    });
+
+    it("keeps query script trust independent and honors safe mode", () => {
+        const trusted = {...connection, trustRemoteExtensions: false, trustRemoteJSEmbeds: true};
+        const embeds = resolveHostCapabilities(true, trusted, connection.kernelOrigin);
+        assert.equal(embeds.plugins, false);
+        assert.equal(getJSEmbedRestriction(false, embeds), undefined);
+        assert.equal(getJSEmbedRestriction(true, embeds), "safeModeJSTip");
+        for (const restricted of [resolveHostCapabilities(true, connection, connection.kernelOrigin),
+            resolveHostCapabilities(true, trusted, connection.kernelOrigin + ":8443"),
+            resolveHostCapabilities(true, undefined, connection.kernelOrigin)]) {
+            assert.equal(getJSEmbedRestriction(false, restricted), "remoteJSEmbedsDisabled");
+            assert.equal(getJSEmbedRestriction(true, restricted), "safeModeJSTip");
+        }
     });
 
     it("preserves local capabilities", () => {

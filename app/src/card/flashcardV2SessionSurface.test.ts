@@ -342,6 +342,7 @@ test("mobile and desktop review group marks, management and scheduling controls"
     assert.doesNotMatch(render.mobile, /data-type="review-placement"|data-type="review-fullscreen"/);
     assert.match(render.desktop, /data-type="edit-later"[^>]*data-tooltip-shortcut="T"[^>]*>[\s\S]*?#iconClock/);
     assert.match(render.desktop, /data-type="schedule"[^>]*>[\s\S]*?#iconCalendar/);
+    assert.match(source, /id: "flashcardV2Skip",\s*icon: "iconForward",\s*label: lang\.skip/);
     assert.match(render.desktop, /data-type="read-aloud"[^>]*aria-keyshortcuts="R"/);
     for (const html of [render.desktop, render.mobile]) {
         assert.match(html, /data-type="study-later"[^>]*aria-keyshortcuts="Z"/);
@@ -350,7 +351,7 @@ test("mobile and desktop review group marks, management and scheduling controls"
     assert.match(render.desktop, /data-type="resume-review"[^>]*data-tooltip-shortcut="Ctrl\+Enter"/);
     assert.doesNotMatch(render.desktop, /<details/);
     assert.match(render.mobile, /card__v2-session-header toolbar toolbar--border[\s\S]*#iconRiffCard[\s\S]*Flashcards/);
-    assert.match(render.mobile, /card__v2-session-meta[^>]*>\s*<button[^>]*data-type="review-info"[^>]*aria-expanded="false">Breadcrumb<\/button>[\s\S]*?data-flashcard-count[\s\S]*?<\/div>\s*<div data-flashcard-info[^>]*hidden>/);
+    assert.match(render.mobile, /card__v2-session-meta[^>]*>\s*<button[^>]*data-type="review-info"[^>]*aria-expanded="false"><span class="protyle-breadcrumb__icon">Breadcrumb<\/span><\/button>[\s\S]*?data-flashcard-count[\s\S]*?<\/div>\s*<div data-flashcard-info[^>]*hidden>/);
     assert.match(render.mobile, /data-type="flag"[^>]*toolbar__button/);
     for (const markup of [render.mobile, render.desktop]) {
         assert.match(markup, /data-type="show"[^>]*b3-button--text[^>]*>\s*<div class="card__icon" aria-hidden="true">👀<\/div>/u);
@@ -393,22 +394,53 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
             const header = surface.querySelector<HTMLElement>(".card__v2-session-header");
             if (mobile) {
                 const exports = {} as typeof import("./flashcardV2ReviewCounter");
-                new Function("exports", "require", data.counterSource)(exports, () => ({escapeHtml: String}));
-                Object.assign(window, {siyuan: {languages: {flashcardNewCard: "New", flashcardReviewCard: "Review"}}});
+                class AdaptiveDialog {
+                    element = document.body.appendChild(document.createElement("div"));
+                    destroy: () => void;
+                    constructor({content, destroyCallback}: {content: string; destroyCallback: () => void}) {
+                        this.element.innerHTML = content;
+                        this.destroy = () => {
+                            this.element.remove();
+                            destroyCallback();
+                        };
+                    }
+                }
+                new Function("exports", "require", data.counterSource)(exports, () =>
+                    ({escapeHtml: String, reviewStateLabel: String, AdaptiveDialog}));
+                Object.assign(window, {siyuan: {languages: {flashcardNewCard: "New", flashcardReviewCard: "Review",
+                    flashcardSessionProgress: "Review progress", flashcardSessionCompleted: "Completed", close: "Close"}}});
                 const bound = exports.bindFlashcardV2ReviewCounter(surface, true, () => undefined);
                 const panel = surface.querySelector<HTMLElement>("[data-flashcard-info]");
                 const meta = surface.querySelector(".card__v2-session-meta");
                 const toggle = meta.querySelector<HTMLButtonElement>('[data-type="review-info"]');
                 const counterButton = meta.querySelector<HTMLButtonElement>("[data-flashcard-counter]");
-                const count = counterButton.querySelector("[data-flashcard-count]");
-                bound.update({newCards: {position: 1, total: 3}, oldCards: {position: 2, total: 4}} as Parameters<typeof bound.update>[0]);
+                const count = counterButton.querySelector<HTMLElement>("[data-flashcard-count]");
+                const progress = {newCards: {position: 1, total: 3}, oldCards: {position: 2, total: 4},
+                    completed: 2, remaining: 5, total: 7, new: 3, learning: 0, review: 4, relearning: 0, skipped: 0};
+                bound.update(progress);
                 const position = counterButton.getBoundingClientRect();
+                const pill = toggle.querySelector<HTMLElement>(".protyle-breadcrumb__icon");
                 if (!panel.hidden || !position.width || position.left <= toggle.getBoundingClientRect().right ||
-                    position.height < 44 || toggle.getBoundingClientRect().height < 44 ||
+                    [counterButton, toggle].some(button => button.offsetWidth < 44 || button.offsetHeight < 44) ||
+                    pill.offsetHeight !== 24 ||
                     count.textContent !== "1 / 3 + 2 / 4" ||
-                    count.nextElementSibling?.querySelector("use")?.getAttribute("xlink:href") !== "#iconInfo") {
+                    meta.querySelectorAll("button").length !== 2 ||
+                    counterButton.querySelector("use").getAttribute("xlink:href") !== "#iconInfo" ||
+                    counterButton.getAttribute("aria-haspopup") !== "dialog" || counterButton.hasAttribute("aria-pressed")) {
                     throw Error("Progress is visible and tappable beside the collapsed breadcrumb");
                 }
+                const hitArea = toggle.getBoundingClientRect();
+                for (const y of [hitArea.top + 2, hitArea.bottom - 2]) {
+                    if (document.elementFromPoint(hitArea.left + 5, y) !== toggle) { throw Error("Breadcrumb hit area"); }
+                }
+                toggle.focus();
+                const transparent = "rgba(0, 0, 0, 0)";
+                if (!toggle.matches(":focus-visible") || getComputedStyle(pill).outlineStyle === "none" ||
+                    getComputedStyle(pill).backgroundColor === transparent || getComputedStyle(toggle).backgroundColor !== transparent ||
+                    getComputedStyle(toggle).getPropertyValue("-webkit-tap-highlight-color") !== transparent) {
+                    throw Error("Only the breadcrumb label should show feedback inside the transparent touch target");
+                }
+                toggle.blur();
                 toggle.click();
                 if (panel.hidden || toggle.getAttribute("aria-expanded") !== "true" ||
                     counterButton.getBoundingClientRect().top !== position.top) {
@@ -416,6 +448,21 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
                 }
                 toggle.click();
                 if (!panel.hidden || toggle.getAttribute("aria-expanded") !== "false") { throw Error("Collapse breadcrumb"); }
+                counterButton.click();
+                const details = document.querySelector("[data-flashcard-queue-details]");
+                if (!details?.textContent.includes("Completed2") || !count.offsetWidth) {
+                    throw Error("Opening details must keep the counts visible");
+                }
+                bound.update({...progress, completed: 3, newCards: {position: 2, total: 3}});
+                if (!details.textContent.includes("Completed3") || !count.offsetWidth ||
+                    String(count.textContent) !== "2 / 3 + 2 / 4") {
+                    throw Error("A progress update must refresh both the counts and details");
+                }
+                document.querySelector<HTMLButtonElement>(".b3-dialog__action button").click();
+                if (!count.offsetWidth || String(count.textContent) !== "2 / 3 + 2 / 4" ||
+                    document.querySelector("[data-flashcard-queue-details]")) {
+                    throw Error("Closing details must keep the latest counts visible");
+                }
                 const reference = document.createElement("div");
                 reference.className = "toolbar toolbar--border mobile-topbar";
                 document.body.appendChild(reference);
@@ -425,7 +472,8 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
                     throw Error("Review toolbar differs in height from document toolbar");
                 }
                 const title = header.querySelector<HTMLElement>(".toolbar__title .fn__ellipsis");
-                if (title.scrollWidth > title.clientWidth) {
+                const logo = header.querySelector<SVGElement>(".toolbar__title .block__logoicon");
+                if (title.scrollWidth > title.clientWidth || logo.getBoundingClientRect().width < parseFloat(getComputedStyle(title).fontSize)) {
                     throw Error("Flashcard title is clipped at " + width + " px");
                 }
                 bound.destroy();
@@ -494,7 +542,30 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
     }, {desktop: render(false), mobile: render(true), mobileStyles: css("mobile"), counterSource,
         longIntervals: JSON.stringify(["3 个月 30 天", "1年 2个月 23天 18小时", "12 Jahre 11 Monate 24 Tage", "12 месяцев 24 дня 22 часа"]),
         dark: readFileSync("appearance/themes/midnight/theme.css", "utf8"),
-        light: readFileSync("appearance/themes/daylight/theme.css", "utf8")}, css("base"), {height: 640});
+        light: readFileSync("appearance/themes/daylight/theme.css", "utf8")}, css("base"), {height: 640, interact: async win => {
+        const debug = win.webContents.debugger;
+        await debug.sendCommand("DOM.enable");
+        await debug.sendCommand("CSS.enable");
+        const {root} = await debug.sendCommand("DOM.getDocument");
+        const selector = '[data-type="review-info"]';
+        const {nodeId} = await debug.sendCommand("DOM.querySelector", {nodeId: root.nodeId, selector});
+        const feedback = async (forcedPseudoClasses: string[]) => {
+            await debug.sendCommand("CSS.forcePseudoState", {nodeId, forcedPseudoClasses});
+            return win.webContents.executeJavaScript(`(() => {
+                const toggle = document.querySelector('${selector}');
+                const outer = getComputedStyle(toggle);
+                if (outer.backgroundColor !== "rgba(0, 0, 0, 0)" || outer.boxShadow !== "none") {
+                    throw Error("Breadcrumb feedback filled the touch target");
+                }
+                return getComputedStyle(toggle.firstElementChild).backgroundColor;
+            })()`);
+        };
+        const idle = await feedback([]);
+        if (await feedback(["hover", "active"]) === idle || await feedback(["hover"]) !== idle) {
+            throw Error("The breadcrumb label must respond to a press and reset on release");
+        }
+        return "Layout verified";
+    }});
     assert.match(result, /Layout verified/);
 });
 

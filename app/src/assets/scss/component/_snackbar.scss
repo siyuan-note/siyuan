@@ -30,7 +30,7 @@ html[data-frontend="browser-desktop"] body:not(.body--toolbar-hide):not(.body--w
   app-region: no-drag;
 
   &:not(:first-child) {
-    margin-top: 16px;
+    margin-top: 8px;
   }
 
   &--hide {
@@ -64,24 +64,26 @@ html[data-frontend="browser-desktop"] body:not(.body--toolbar-hide):not(.body--w
   }
 
   &--error .b3-snackbar__content {
-    padding-left: 28px;
+    padding-left: 36px;
+  }
 
-    &::after {
-      content: "❗";
-      position: absolute;
-      left: 8px;
-      top: 8px;
-      font-size: 16px;
-    }
+  &__error {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    width: 16px;
+    height: 16px;
+    color: var(--b3-snackbar-error, var(--b3-theme-on-primary));
+    pointer-events: none;
   }
 
   &__content {
     line-height: 20px;
     border-radius: var(--b3-border-radius);
-    padding: 8px;
-    color: var(--b3-theme-on-primary);
+    padding: 10px 12px;
+    color: var(--b3-snackbar-color, var(--b3-theme-on-primary));
     font-size: inherit;
-    background-color: var(--b3-tooltips-background);
+    background-color: var(--b3-snackbar-background, var(--b3-tooltips-background));
     box-sizing: border-box;
     box-shadow: var(--b3-tooltips-shadow);
     word-break: break-word;
@@ -90,11 +92,11 @@ html[data-frontend="browser-desktop"] body:not(.body--toolbar-hide):not(.body--w
     display: inline-block;
 
     &--close {
-      padding-right: 34px;
+      padding-right: 40px;
     }
 
     a {
-      color: var(--b3-theme-on-primary);
+      color: inherit;
       text-decoration: underline;
     }
 
@@ -111,17 +113,43 @@ html[data-frontend="browser-desktop"] body:not(.body--toolbar-hide):not(.body--w
   &__close {
     position: absolute;
     cursor: pointer;
-    height: 18px;
-    width: 18px;
-    color: var(--b3-theme-on-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    width: 32px;
+    border: 0;
+    padding: 0;
+    border-radius: var(--b3-border-radius);
+    background-color: transparent;
+    color: var(--b3-snackbar-color, var(--b3-theme-on-primary));
     transition: var(--b3-transition);
-    right: 8px;
-    top: 9px;
+    right: 4px;
+    top: 4px;
     box-sizing: border-box;
     opacity: .68;
 
-    &:hover {
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background-color: color-mix(in srgb, currentColor 12%, transparent);
       opacity: 1;
+    }
+
+    &:focus-visible {
+      outline: 1px solid currentColor;
+      outline-offset: -2px;
+    }
+
+    @media (pointer: coarse) {
+      width: 40px;
+      height: 40px;
+      top: 0;
+      right: 0;
     }
   }
 

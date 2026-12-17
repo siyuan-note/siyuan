@@ -1,6 +1,6 @@
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {test} from "node:test";
+import {mock, test} from "node:test";
 import {runInNewContext} from "node:vm";
 import {createSourceFile, forEachChild, isCallExpression, ModuleKind, ScriptTarget, transpileModule, type Node} from "typescript";
 
@@ -48,6 +48,8 @@ const harness = (id: string, buried = false) => {
         notifyFlashcardV2ReviewChange: (type: string) => history.push(type),
         skipManagedSessionCards: (ids: string[], action: string) => mutations.push({ids, action}),
         reviewActionTip: () => ({}), nextLocalDay: () => 86400000,
+        setCurrentDue: mock.fn(() => true),
+        outline: {toggle: mock.fn(() => true)},
         escapeHtml: (value: string) => value,
         showMessage: (value: string) => { notice = value; },
         openFlashcardV2CardHistory: (id: string) => history.push(id),
@@ -112,6 +114,18 @@ test("review bury and unbury share the clock icon and keep their respective acti
         assert.equal(h.mutations[0].action, buried ? "unbury" : "bury");
         assert.deepEqual(Array.from(h.mutations[0].ids), ["card"]);
     }
+});
+
+test("opening the due date dialog closes the scheduling menu even when the shortcut handler returns true", () => {
+    const h = harness("flashcardV2SetDue");
+    assert.equal(h.click(), undefined);
+    assert.equal(h.state.setCurrentDue.mock.callCount(), 1);
+});
+
+test("toggling the outline closes the review menu on success", () => {
+    const h = harness("flashcardV2WorkspaceOutline");
+    assert.equal(h.click(), undefined);
+    assert.equal(h.state.outline.toggle.mock.callCount(), 1);
 });
 
 test("review reset requires confirmation and refuses a stale card or ended session", () => {

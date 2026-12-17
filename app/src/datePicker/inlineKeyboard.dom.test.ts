@@ -52,17 +52,17 @@ async function mountInlineDate(source: Record<string, string>) {
         const rect = element.getBoundingClientRect();
         return {x: rect.left + rect.width / 2, y: rect.top + rect.height / 2};
     };
-    const monthPoint = () => {
-        const style = getComputedStyle(date);
+    const segmentPoint = (offset: number, input = date) => {
+        const style = getComputedStyle(input);
         const measure = document.createElement("canvas").getContext("2d");
         measure.font = style.font;
         return {
-            x: date.getBoundingClientRect().left + parseFloat(style.paddingLeft) + parseFloat(style.borderLeftWidth) +
-                measure.measureText("2026-1").width,
-            y: center(date).y,
+            x: input.getBoundingClientRect().left + parseFloat(style.paddingLeft) + parseFloat(style.borderLeftWidth) +
+                measure.measureText(input.value.slice(0, offset)).width,
+            y: center(input).y,
         };
     };
-    Object.assign(window, {dateCase: {date, time, binding, inspect, monthPoint,
+    Object.assign(window, {dateCase: {date, time, binding, inspect, segmentPoint,
         calendarDayPoint: (day: string) => center(calendar.querySelector('button[data-date="' + day + '"]')),
         setValue: (value: string) => setInlineDateValue(date, value),
     }});
@@ -120,7 +120,26 @@ test("typing a date advances to time and choosing a calendar day keeps that time
     });
 });
 
-test("time segments support compact confirmation and roll a selected minute", browserOptions, async () => {
+test("clicking the minutes starts a replacement even when the previous minute ends in 9", browserOptions, async () => {
+    await runKeyboardCase("2026-12-15T12:29", async win => {
+        const assert: typeof import("node:assert/strict") = require("node:assert/strict");
+        const {webContents} = win;
+        const read = () => webContents.executeJavaScript("dateCase.inspect()");
+        const point = await webContents.executeJavaScript("dateCase.segmentPoint(4, dateCase.time)");
+        for (const [digits, expected] of [["35", "35"], ["07", "07"], ["9", "09"], ["0", "00"]]) {
+            await webContents.executeJavaScript("dateCase.date.focus()");
+            await webContents.debugger.sendCommand("Input.dispatchMouseEvent", {type: "mousePressed", button: "left", clickCount: 1, ...point});
+            await webContents.debugger.sendCommand("Input.dispatchMouseEvent", {type: "mouseReleased", button: "left", clickCount: 1, ...point});
+            assert.deepEqual((await read()).timeSelection, [3, 5], digits);
+            for (const text of digits) { await webContents.debugger.sendCommand("Input.insertText", {text}); }
+            assert.equal((await read()).value, "2026-12-15T12:" + expected);
+            assert.equal((await read()).valid, true);
+        }
+        return "";
+    });
+});
+
+test("time segments support compact confirmation and only roll a minute during continued typing", browserOptions, async () => {
     await runKeyboardCase("2026-11-13T09:45", async win => {
         const assert: typeof import("node:assert/strict") = require("node:assert/strict");
         const {webContents} = win;
@@ -147,11 +166,13 @@ test("time segments support compact confirmation and roll a selected minute", br
         assert.equal(blurred.valid, true);
         await webContents.executeJavaScript("dateCase.time.focus(); dateCase.time.setSelectionRange(3, 5)");
         await webContents.debugger.sendCommand("Input.insertText", {text: "4"});
-        assert.equal((await read()).value, "2026-11-13T01:34");
+        assert.equal((await read()).value, "2026-11-13T01:04");
 
         await webContents.executeJavaScript('dateCase.setValue("2026-11-13T10:12"); dateCase.time.focus(); dateCase.time.setSelectionRange(3, 5)');
         await webContents.debugger.sendCommand("Input.insertText", {text: "3"});
-        assert.equal((await read()).value, "2026-11-13T10:23");
+        assert.equal((await read()).value, "2026-11-13T10:03");
+        await webContents.debugger.sendCommand("Input.insertText", {text: "4"});
+        assert.equal((await read()).value, "2026-11-13T10:34");
 
         await webContents.executeJavaScript('dateCase.setValue("2026-11-13T12:34:56.123"); dateCase.time.setSelectionRange(3, 5)');
         for (const text of "569") {
@@ -160,6 +181,29 @@ test("time segments support compact confirmation and roll a selected minute", br
         const afterOverflow = await read();
         assert.equal(afterOverflow.time, "12:56:56.123");
         assert.equal(afterOverflow.valid, true);
+        return "";
+    });
+});
+
+test("date and time reject unrelated text and restore the selected segment after IME input", browserOptions, async () => {
+    await runKeyboardCase("2026-12-15T12:29", async win => {
+        const assert: typeof import("node:assert/strict") = require("node:assert/strict");
+        const {webContents} = win;
+        const read = () => webContents.executeJavaScript("dateCase.inspect()");
+        for (const part of ["date", "time"]) {
+            await webContents.executeJavaScript(`dateCase.${part}.focus()`);
+            const initial = await read();
+            for (const text of ["x", "中文", "3a", part === "date" ? ":" : "/"]) {
+                await webContents.debugger.sendCommand("Input.insertText", {text});
+                assert.equal((await read()).value, initial.value, text);
+            }
+            await webContents.debugger.sendCommand("Input.imeSetComposition", {text: "zhong", selectionStart: 5, selectionEnd: 5});
+            await webContents.debugger.sendCommand("Input.insertText", {text: "中"});
+            const restored = await read();
+            assert.equal(restored.value, initial.value);
+            assert.deepEqual(restored[part + "Selection"], initial[part + "Selection"]);
+            assert.equal(restored.valid, true);
+        }
         return "";
     });
 });
@@ -174,7 +218,7 @@ test("date segments keep their width when navigated, cleared and edited", browse
             await webContents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyUp", key, windowsVirtualKeyCode, modifiers});
         };
         assert.deepEqual((await read()).dateSelection, [0, 4], "Date focus selects the year");
-        const month = await webContents.executeJavaScript("dateCase.monthPoint()");
+        const month = await webContents.executeJavaScript("dateCase.segmentPoint(6)");
         await webContents.executeJavaScript("dateCase.time.focus()");
         await webContents.debugger.sendCommand("Input.dispatchMouseEvent", {type: "mousePressed", button: "left", clickCount: 1, ...month});
         await webContents.debugger.sendCommand("Input.dispatchMouseEvent", {type: "mouseReleased", button: "left", clickCount: 1, ...month});
@@ -225,17 +269,36 @@ test("date segments keep their width when navigated, cleared and edited", browse
     });
 });
 
-test("a selected day shifts digits within the valid date range", browserOptions, async () => {
-    await runKeyboardCase("2026-02-12", async win => {
+test("clicking the day starts a replacement and only continued typing shifts the completed day", browserOptions, async () => {
+    await runKeyboardCase("2026-02-16", async win => {
         const assert: typeof import("node:assert/strict") = require("node:assert/strict");
         const {webContents} = win;
-        await webContents.executeJavaScript("dateCase.date.setSelectionRange(8, 10)");
+        const read = () => webContents.executeJavaScript("dateCase.inspect()");
+        const clickDay = async () => {
+            const point = await webContents.executeJavaScript("dateCase.segmentPoint(9)");
+            await webContents.debugger.sendCommand("Input.dispatchMouseEvent", {type: "mousePressed", button: "left", clickCount: 1, ...point});
+            await webContents.debugger.sendCommand("Input.dispatchMouseEvent", {type: "mouseReleased", button: "left", clickCount: 1, ...point});
+        };
+        await clickDay();
+        assert.deepEqual((await read()).dateSelection, [8, 10]);
+        await webContents.debugger.sendCommand("Input.insertText", {text: "1"});
+        assert.equal((await read()).value, "2026-02-01");
+        await webContents.debugger.sendCommand("Input.insertText", {text: "2"});
+        assert.equal((await read()).value, "2026-02-12");
         await webContents.debugger.sendCommand("Input.insertText", {text: "3"});
-        const shifted = await webContents.executeJavaScript("dateCase.inspect()");
+        const shifted = await read();
         assert.equal(shifted.value, "2026-02-23");
         assert.equal(shifted.valid, true);
         await webContents.debugger.sendCommand("Input.insertText", {text: "9"});
-        assert.equal((await webContents.executeJavaScript("dateCase.inspect()")).value, "2026-02-23");
+        assert.equal((await read()).value, "2026-02-23");
+        await clickDay();
+        await webContents.debugger.sendCommand("Input.insertText", {text: "0"});
+        await webContents.debugger.sendCommand("Input.insertText", {text: "7"});
+        assert.equal((await read()).value, "2026-02-07");
+        await clickDay();
+        await webContents.debugger.sendCommand("Input.insertText", {text: "2"});
+        assert.equal((await read()).value, "2026-02-02");
+        assert.equal((await read()).valid, true);
         return "";
     }, "date");
 });

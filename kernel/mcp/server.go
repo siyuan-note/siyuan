@@ -145,6 +145,8 @@ func newServer() *mcpsdk.Server {
 		Version: util.Ver,
 	}, &mcpsdk.ServerOptions{
 		Capabilities: &mcpsdk.ServerCapabilities{},
+		Instructions: "When citing a SiYuan block in a response to the user, use a Markdown link with the block ID returned by SiYuan, " +
+			"for example [Block title](siyuan://blocks/20261211000000-abcdefg). Use the actual block ID in the link.",
 	})
 	server.AddReceivingMiddleware(privateCacheMiddleware())
 	return server
@@ -336,6 +338,13 @@ func syncGuardedTool(server *mcpsdk.Server, name string, tool *tools.Tool, allow
 			}
 			content = append(content, converted)
 		}
+		// 应用内智能体单独消费 ModelAttachments，外部客户端通过标准图片内容接收预览。
+		for _, attachment := range result.ModelAttachments {
+			if attachment.Type == "image" && len(attachment.Data) > 0 && attachment.MIMEType != "" {
+				content = append(content, &mcpsdk.ImageContent{Data: attachment.Data, MIMEType: attachment.MIMEType})
+			}
+		}
+
 		structuredContent := result.StructuredContent
 		if result.HasStructuredContent() && structuredContent == nil {
 			structuredContent = json.RawMessage("null")

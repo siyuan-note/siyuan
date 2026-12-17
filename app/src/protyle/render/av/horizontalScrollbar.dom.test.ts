@@ -125,7 +125,8 @@ const exerciseScrollbar = async (sourceCode: string) => {
     beforeTrack.focus({preventScroll: true});
     await ipcRenderer.invoke("press-key", "Tab", "Tab", 9);
     check.equal(document.activeElement, track);
-    check.equal(getComputedStyle(track).outlineStyle, "auto", "Tab uses the browser's visible focus indicator");
+    check.equal(getComputedStyle(track).outlineStyle, "solid");
+    check.equal(getComputedStyle(track).outlineColor, "rgb(37, 99, 235)", "Tab follows the local theme color");
     await ipcRenderer.invoke("press-key", "End", "End", 35);
     await settle();
     check.equal(second.source.scrollLeft, second.source.scrollWidth - second.source.clientWidth);

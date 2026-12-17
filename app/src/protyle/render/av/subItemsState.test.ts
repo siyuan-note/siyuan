@@ -13,11 +13,12 @@ const setup = () => {
         compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022},
     }).outputText, {module, exports: module.exports,
         require: (id: string) => ({
+            "../../../util/escape": {escapeAttr: (value: string) => value.replaceAll('"', "&quot;")},
             "../../../constants": {Constants: {CUSTOM_SY_AV_VIEW: "view"}},
             "../../util/compatibility": {setStorageVal: (_key: string, value: unknown) => writes.push(value)},
             "../../../util/pathName": {isEncryptedBox: (id: string) => id === "encrypted"},
         }[id]),
-        window: {siyuan: {storage, languages: {expand: "Expand", collapse: "Collapse", previous: "Previous", next: "Next"}}},
+        window: {siyuan: {storage, languages: {avAddSubItem: "Add sub-item", expand: "Expand", collapse: "Collapse", previous: "Previous", next: "Next"}}},
     });
     return {api: module.exports as typeof import("./subItemsState"), writes, storage};
 };
@@ -27,6 +28,7 @@ const block = () => {
     const attributes = new Map([["view", "v"], ["data-av-id", "db"]]);
     const element = {
         getAttribute: (name: string) => attributes.get(name),
+        hasAttribute: (name: string) => attributes.has(name),
         setAttribute: (name: string, value: string) => attributes.set(name, value),
         toggleAttribute: (name: string, value: boolean) => value ? attributes.set(name, "") : attributes.delete(name),
         querySelector: () => ({textContent: search}),
@@ -131,21 +133,47 @@ it("renders accessible fold and bounded previous/next child-page controls for a 
     assert.equal(api.getSubItemsCellStyle({} as IAVRow, view), "");
 });
 
-it("marks leaves at each depth without exposing an expansion control or changing peer alignment", () => {
+it("offers direct creation on leaves without exposing an expansion control or changing peer alignment", () => {
     const {api} = setup();
-    const view = {columns: [], rows: []} as IAVTable;
+    const view = {columns: [], rows: [], nested: {}} as IAVTable;
+    api.reconcileSubItems(block().element, protyle(), {view} as IAV, "");
     for (const depth of [0, 2]) {
         const leaf = {id: "leaf", hierarchy: {depth, childCount: 0, expanded: false, context: false}} as IAVRow;
         const parent = {...leaf, hierarchy: {...leaf.hierarchy, childCount: 2}};
         const html = api.getSubItemsControlHTML(leaf, view);
-        assert.match(html, /aria-hidden="true"/);
-        assert.match(html, /xlink:href="#iconDot"/);
-        assert.doesNotMatch(html, /<button|data-type=|aria-expanded=|tabindex=/);
+        assert.match(html, /data-type="av-sub-items-add"/);
+        assert.match(html, /aria-label="Add sub-item"/);
+        assert.doesNotMatch(html, /#iconDot|aria-expanded=|av-sub-items-toggle/);
         assert.equal(api.getSubItemsCellStyle(leaf, view), api.getSubItemsCellStyle(parent, view));
         assert.match(api.getSubItemsControlHTML(parent, view), /data-type="av-sub-items-toggle"/);
         assert.doesNotMatch(api.getSubItemsControlHTML(parent, view), /#iconDot/);
     }
     assert.equal(api.getSubItemsControlHTML({} as IAVRow, view), "");
+});
+
+it("places nested add buttons once at each subtree boundary, including search and repeated groups", () => {
+    const {api} = setup();
+    const item = (id: string, depth: number, expanded = false) =>
+        ({id, hierarchy: {depth, expanded, childCount: expanded ? 80 : 0}} as IAVRow);
+    const last = item("last", 2);
+    const rows = [item("root", 0, true), item('a"b', 1, true), last, item("other", 0)];
+    const first = {id: "first", rows, nested: {}} as IAVTable;
+    const second = {id: "second", rows: [...rows.slice(0, 3), item("peer", 1)], nested: {}} as IAVTable;
+    const data = {view: {nested: {}, groups: [first, second]}} as unknown as IAV;
+    const editor = protyle();
+    const element = block().element;
+    api.reconcileSubItems(element, editor, data, "query");
+    const tail = api.getSubItemsFooterHTML(last, first);
+    assert.match(tail, /padding-left:40px.*data-parent-id="a&quot;b".*padding-left:20px.*data-parent-id="root"/);
+    assert.doesNotMatch(tail, /av__row|data-index=|data-id=/);
+    assert.equal(api.getSubItemsFooterHTML(rows[1], first), "");
+    assert.doesNotMatch(api.getSubItemsFooterHTML(last, second), /data-parent-id="root"/);
+    assert.match(api.getSubItemsFooterHTML(second.rows[3], second), /data-parent-id="root"/);
+    editor.options.history = {created: "history"} as IProtyle["options"]["history"];
+    api.reconcileSubItems(element, editor, data, "");
+    assert.equal(api.getSubItemsFooterHTML(last, first), "");
+    assert.equal(api.getSubItemsControlHTML(last, first), "");
+    assert.match(api.getSubItemsControlHTML(rows[0], first), /av-sub-items-toggle/);
 });
 
 it("restores a deep expanded row inside only its group with a bounded virtual window", () => {

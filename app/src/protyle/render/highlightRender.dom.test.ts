@@ -149,6 +149,8 @@ test("code highlighting renders Zig in the editor and preview and preserves the 
     const source = compile(readFileSync(path.join(__dirname, "../util/selectionOffsets.ts"), "utf8")) + "\n" +
         compile(readFileSync(path.join(__dirname, "../wysiwyg/compositionInput.ts"), "utf8")) + "\n" +
         compile(readFileSync(path.join(__dirname, "../util/longTextWrap.ts"), "utf8")) + "\n" +
+        compile(readFileSync(path.join(__dirname, "../util/backlinkFontSize.ts"), "utf8")) + "\n" +
+        compile(readFileSync(path.join(__dirname, "tabsVisibility.ts"), "utf8")) + "\n" +
         compile(readFileSync(path.join(__dirname, "highlightRender.ts"), "utf8"));
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-code-highlight-test-"));
     const script = path.join(temporary, "run.cjs");

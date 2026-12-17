@@ -16,6 +16,7 @@ const setup = () => {
     }}, dispatchEvent: () => {}} as unknown as Window & typeof globalThis;
     Object.defineProperty(globalThis, "window", {configurable: true, value: testWindow});
     const messages: string[] = [];
+    let aiRefreshes = 0;
     const requests: Array<{
         token: string;
         finish: (code: number, data: cloudUser.TCloudUser | null) => void;
@@ -34,6 +35,7 @@ const setup = () => {
         CustomEvent: class {},
         require: (name: string) => {
             if (name === "./cloudUser") return cloudUser;
+            if (name === "../../ai/builtinAccount") return {refreshBuiltinAIAccount: async () => { aiRefreshes++; }};
             if (name === "../../ai/builtinPending") return {restorePendingBuiltinAIRequests: () => {}};
             if (name === "../../dialog/message") return {showMessage: (message: string) => messages.push(message)};
             if (name === "../../dialog/processSystem") return {processSync: () => {}};
@@ -51,6 +53,7 @@ const setup = () => {
         },
     });
     return {runtime, user, testWindow, root, classes, messages, requests, createUser,
+        get aiRefreshes() { return aiRefreshes; },
         restore: () => Object.defineProperty(globalThis, "window", {configurable: true, value: originalWindow})};
 };
 
@@ -69,11 +72,13 @@ test("opening account settings fetches the current token, applies renewed status
         assert.deepEqual(ui.messages, []);
         await ui.runtime.refreshCloudUser(false, ui.root);
         assert.equal(ui.requests.length, 1);
+        assert.equal(ui.aiRefreshes, 0);
         const manual = ui.runtime.refreshCloudUser(true, ui.root);
         await Promise.resolve();
         assert.equal(ui.requests[1].token, "new-token");
         ui.requests[1].finish(0, ui.createUser("alice", "new-token", 0));
         await manual;
+        assert.equal(ui.aiRefreshes, 1);
         assert.deepEqual(ui.messages, ["Refreshed"]);
     } finally { ui.restore(); }
 });
@@ -86,6 +91,7 @@ test("confirmed invalid credentials clear the account and retain the login name"
         ui.requests[0].finish(255, null);
         await pending;
         assert.equal(ui.testWindow.siyuan.user, null);
+        assert.equal(ui.aiRefreshes, 0);
         assert.equal(cloudUser.getCloudLoginUserName(), "alice");
         assert.deepEqual(ui.messages, ["Failed"]);
     } finally { ui.restore(); }

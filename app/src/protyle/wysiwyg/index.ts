@@ -61,6 +61,7 @@ import {getTableCellPlainText, mergeTableCellContents} from "../util/tableCellRi
 import {resolveDocumentBlockElement} from "../util/outlineBlock";
 import {isMobile} from "../../util/functions";
 import {previewDocImage} from "../preview/image";
+import {handleMermaidLink} from "../preview/mermaidLink";
 import {getDiagramBlock, previewDiagram} from "../preview/diagram";
 import {
     contentMenu,
@@ -1769,6 +1770,11 @@ export class WYSIWYG {
                         columnElements.push(columnElement);
                     }
                 });
+                const groupWidthElement = nodeElement.querySelector<HTMLElement>(
+                    `:scope > .av__container > .av__group-width > [data-col-id="${dragColId}"]`);
+                if (groupWidthElement) {
+                    columnElements.push(groupWidthElement);
+                }
                 const initialDragRight = dragRect.right;
                 const widthScale = dragRect.width / oldWidth || 1;
                 const snapGuideThreshold = 16;
@@ -2134,6 +2140,7 @@ export class WYSIWYG {
                         dragElement.style.height = "";
                         dragElement.removeAttribute("width");
                         dragElement.removeAttribute("height");
+                        dragElement.parentElement.style.removeProperty("max-width");
                         dragElement.parentElement.style.width = width + "px";
                         return;
                     }
@@ -3796,6 +3803,29 @@ export class WYSIWYG {
         });
 
         let beforeContextmenuRange: Range;
+        /// #if MOBILE
+        let lastTouchPointerDown = -Infinity;
+        let androidTouchDoubleClick = false;
+        const isRecentTouch = (event: MouseEvent) => event.timeStamp >= lastTouchPointerDown &&
+            event.timeStamp - lastTouchPointerDown < Constants.TIMEOUT_LONGPRESS;
+        const isAndroidTouchDoubleClick = (event: MouseEvent) => event.button === 0 && event.detail === 2 &&
+            isRecentTouch(event) && !!isInAndroid();
+        const getMobileWordSelection = (target: HTMLElement) => {
+            const nodeElement = hasClosestBlock(target);
+            const selection = getSelection();
+            if (nodeElement && !isNotEditBlock(nodeElement) && !nodeElement.classList.contains("av") &&
+                !target.closest(".protyle-action, .protyle-attr, a, button, input, textarea, select") &&
+                target.closest("[contenteditable]")?.getAttribute("contenteditable") !== "false" &&
+                selection?.rangeCount && !selection.isCollapsed && selection.toString() &&
+                nodeElement.contains(selection.anchorNode) && nodeElement.contains(selection.focusNode)) {
+                return {nodeElement, range: selection.getRangeAt(0)};
+            }
+        };
+        // Android WebView 在双击的第二次 mousedown 后、dblclick 前请求系统菜单。
+        this.element.addEventListener("mousedown", (event: MouseEvent) => {
+            androidTouchDoubleClick = isAndroidTouchDoubleClick(event);
+        }, true);
+        /// #endif
         this.element.addEventListener("contextmenu", async (event: MouseEvent & { detail: any }) => {
             if (event.shiftKey || protyle.toolbar.isMultiSelectMode()) {
                 return;
@@ -3808,9 +3838,17 @@ export class WYSIWYG {
             }
             const selectElements = protyle.wysiwyg.element.querySelectorAll(".protyle-wysiwyg--select");
             /// #if MOBILE
-            if (!event.detail.target && (!(event instanceof PointerEvent) || event.pointerType !== "mouse") &&
+            // Android WebView 双击选词时会派发无鼠标按钮的 contextmenu，指针类型却是 mouse。
+            const mouseContextMenu = event instanceof PointerEvent && event.pointerType === "mouse" &&
+                (event.button !== -1 || !isRecentTouch(event));
+            if (!event.detail.target && !mouseContextMenu &&
                 selectElements.length === 0 && !isInEmbedBlock(target) && shouldUseNativeTextMenu(target, this.element)) {
-                // 不在系统选词菜单上叠加正文浮层，保留原生选区和选择手柄。
+                if (androidTouchDoubleClick && isRecentTouch(event) && getMobileWordSelection(target)) {
+                    // 保留 WebView 已建立的选区，由后续 dblclick 显示思源工具栏。
+                    event.preventDefault();
+                    return;
+                }
+                // 长按沿用系统文字菜单和选择手柄。
                 protyle.toolbar.subElement.classList.add("fn__none");
                 if (event.isTrusted && !protyle.disabled && window.JSAndroid?.prepareWordSelection) {
                     const blockElement = hasClosestBlock(target);
@@ -4061,6 +4099,10 @@ export class WYSIWYG {
         });
 
         this.element.addEventListener("pointerdown", (event: PointerEvent) => {
+            /// #if MOBILE
+            lastTouchPointerDown = event.pointerType === "touch" ? event.timeStamp : -Infinity;
+            androidTouchDoubleClick = false;
+            /// #endif
             clearTouchBlockSelection(protyle, event);
             if (getSelection().rangeCount > 0) {
                 beforeContextmenuRange = getSelection().getRangeAt(0);
@@ -4860,8 +4902,7 @@ export class WYSIWYG {
             }
             const target = event.target as HTMLElement;
             /// #if MOBILE
-            if (shouldUseNativeTextMenu(target, this.element)) {
-                // 双击选词与长按共用系统文字菜单，避免正文浮层覆盖后续触摸位置。
+            if (shouldUseNativeTextMenu(target, this.element) && !isAndroidTouchDoubleClick(event)) {
                 protyle.toolbar.subElement.classList.add("fn__none");
                 return;
             }
@@ -4913,23 +4954,19 @@ export class WYSIWYG {
             // https://github.com/siyuan-note/siyuan/issues/12691
             const diagramElement = getDiagramBlock(hasClosestBlock(target) as HTMLElement);
             if (diagramElement) {
+                if (handleMermaidLink(protyle.app, event)) {
+                    return;
+                }
                 previewDiagram(diagramElement);
                 event.stopPropagation();
                 event.preventDefault();
                 return;
             }
             /// #if MOBILE
-            const nodeElement = hasClosestBlock(target);
-            const selection = getSelection();
-            if (nodeElement && !isNotEditBlock(nodeElement) && !nodeElement.classList.contains("av") &&
-                !target.closest(".protyle-action, .protyle-attr, a, button, input, textarea, select") &&
-                target.closest("[contenteditable]")?.getAttribute("contenteditable") !== "false" &&
-                selection?.rangeCount && !selection.isCollapsed && selection.toString() &&
-                nodeElement.contains(selection.anchorNode) && nodeElement.contains(selection.focusNode)) {
-                if (isAndroidWordSelectionPending(nodeElement)) {
-                    return;
-                }
-                protyle.toolbar.range = expandAndroidWordSelection(nodeElement) || selection.getRangeAt(0);
+            const wordSelection = getMobileWordSelection(target);
+            if (wordSelection && !isAndroidWordSelectionPending(wordSelection.nodeElement)) {
+                const {nodeElement, range} = wordSelection;
+                protyle.toolbar.range = expandAndroidWordSelection(nodeElement) || range;
                 contentMenu(protyle, nodeElement);
             }
             /// #endif
@@ -5001,6 +5038,9 @@ export class WYSIWYG {
             const templateInteractiveElement = getAVTemplateInteractiveElement(event.target);
             if (templateInteractiveElement && !isAVTemplateLink(templateInteractiveElement)) {
                 event.stopPropagation();
+                return;
+            }
+            if (handleMermaidLink(protyle.app, event)) {
                 return;
             }
             const ctrlIsPressed = isOnlyMeta(event);

@@ -1,3 +1,4 @@
+import {getEditorContextFontSize} from "../util/backlinkFontSize";
 import {toggleMenu} from "../../menus/menuToggle";
 import {copyBlockSelection, cutBlockSelection} from "../util/blockClipboard";
 import {
@@ -835,7 +836,7 @@ export class Gutter {
         const itemRect = item.getBoundingClientRect();
         // 命中偏移 6px，见 https://github.com/siyuan-note/siyuan/issues/12166
         let gutterTop = this.element.getBoundingClientRect().top + 6;
-        if (itemRect.height < Math.floor(window.siyuan.config.editor.fontSize * 1.625) + 8) {
+        if (itemRect.height < Math.floor(getEditorContextFontSize(this.element) * 1.625) + 8) {
             gutterTop = gutterTop - (itemRect.height - this.element.clientHeight) / 2;
         }
         return itemRect.top <= gutterTop && itemRect.bottom >= gutterTop;
@@ -3980,7 +3981,7 @@ data-type="fold"${viewOccurrenceID ? ` data-view-occurrence-id="${encodeURICompo
             const firstButtonHeight = fullGutter ? (this.element.firstElementChild as HTMLElement)?.offsetHeight : 0;
             const gutterMarginHeight = getGutterMarginHeight(
                 rect.height, firstButtonHeight || this.element.clientHeight, fullGutter ? firstButtonHeight : this.naturalHeight,
-                window.siyuan.config.editor.fontSize);
+                getEditorContextFontSize(this.element));
             if (typeof gutterMarginHeight === "number") {
                 marginHeight = gutterMarginHeight;
             } else if (

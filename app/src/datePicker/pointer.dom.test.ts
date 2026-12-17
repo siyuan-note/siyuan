@@ -95,7 +95,7 @@ test("native pointer activation completes before month editing changes the ancho
             }
             for (const action of ["today", "clear", "next", "confirm", "confirm-preview", "cancel"]) {
                 await run(`openCase(${top},"${action === "confirm-preview" ? "2030" : ""}",${action === "today" || action === "clear"})`); await tick();
-                const selector = action === "today" ? ".date-picker__navigation > button:first-of-type" :
+                const selector = action === "today" ? ".date-picker__today" :
                     action === "clear" ? '[data-action="clear"]' : action === "next" ? '[aria-label="Next"]' :
                         `[data-action="${action === "confirm-preview" ? "confirm" : action}"]`;
                 await click(selector);

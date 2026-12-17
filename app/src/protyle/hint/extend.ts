@@ -101,6 +101,7 @@ interface ISlashMenuEntry {
     label?: string;           // 显示名称，默认为 filter[0]
     hotkey?: string;
     marker?: string;          // 未设置快捷键时显示的标记符
+    description?: string;
     keepHotkeySlot?: boolean; // 未设置快捷键时仍保留快捷键位
     suffix?: string;          // 显示名称后追加的 HTML，例如文件选择框
 }
@@ -114,7 +115,8 @@ const genSlashMenuEntryHTML = (entry: ISlashMenuEntry) => {
         (entry.graphic || "");
     return `<div class="b3-list-item__first">${graphic}` +
         `<span class="b3-list-item__text">${entry.label ?? entry.filter[0]}</span>` +
-        `${accelerator}${entry.suffix || ""}</div>`;
+        `${accelerator}${entry.suffix || ""}</div>` +
+        (entry.description ? `<div class="b3-list-item__meta">${escapeHtml(entry.description)}</div>` : "");
 };
 
 export const getBuiltinSlashMenuItems = (protyle: IProtyle): IHintData[] => {
@@ -170,6 +172,8 @@ export const getBuiltinSlashMenuItems = (protyle: IProtyle): IHintData[] => {
         !isEncryptedBox(protyle.notebookId) ?
         FLASHCARD_SLASH_TYPES.map(({id, label, mode}) => ({
             id, filter: [window.siyuan.languages[label], window.siyuan.languages.riffCard, "flashcard"],
+            description: mode === "qa" ? window.siyuan.languages.flashcardQASlash :
+                mode === "multiLineSteps" ? window.siyuan.languages.flashcardMultiLineSlash : undefined,
             value: "flashcard:" + mode,
             icon: "iconRiffCard",
         })) : []), {
@@ -933,6 +937,7 @@ export const hintRenderTemplate = (value: string, protyle: IProtyle, nodeElement
         if (docTreePlan?.id) {
             hideElements(["util"], protyle);
             confirmDialog({
+                titleIcon: "iconFileText",
                 title: window.siyuan.languages.template,
                 text: genTemplateDocTreePlanHTML(docTreePlan, window.siyuan.languages.newSubDoc),
                 confirm: () => {

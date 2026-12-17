@@ -32,19 +32,19 @@ var previewAnkiFlashcardPackage = contractHandler(apicontract.PreviewAnkiFlashca
 	return flashcardPayloadResponse[apicontract.FlashcardV2AnkiPackagePreview](preview)
 }, limitAnkiFlashcardUpload[apicontract.FlashcardV2AnkiPackagePreview])
 
-var importAnkiFlashcardPackage = contractHandler(apicontract.ImportAnkiFlashcardPackage, func(c *gin.Context, input apicontract.FlashcardV2AnkiUploadRequest) apicontract.Response[apicontract.FlashcardV2AnkiImportReport] {
-	form, writePath, cleanup, err := saveAnkiImportUpload(c)
+var importAnkiFlashcardPackage = contractHandler(apicontract.ImportAnkiFlashcardPackage, func(c *gin.Context, input apicontract.FlashcardV2AnkiImportRequest) apicontract.Response[apicontract.FlashcardV2AnkiImportReport] {
+	_, writePath, cleanup, err := saveAnkiImportUpload(c)
 	if err != nil {
 		return apicontract.Failure[apicontract.FlashcardV2AnkiImportReport](-1, err.Error())
 	}
 	defer cleanup()
-	notebookID := firstFlashcardFormValue(form.Value["notebookID"])
-	operationID := firstFlashcardFormValue(form.Value["operationID"])
+	notebookID := strings.TrimSpace(input.NotebookID)
+	operationID := strings.TrimSpace(input.OperationID)
 	if notebookID == "" || operationID == "" {
 		return apicontract.Failure[apicontract.FlashcardV2AnkiImportReport](-1, "Anki import notebook and operation ID are required")
 	}
 	report, err := model.ImportFlashcardV2AnkiPackage(c.Request.Context(), writePath, notebookID,
-		operationID, time.Now().UnixMilli())
+		operationID, time.Now().UnixMilli(), input.PreserveMissing == "true")
 	if err != nil {
 		return apicontract.Failure[apicontract.FlashcardV2AnkiImportReport](-1, err.Error())
 	}
@@ -67,13 +67,6 @@ func saveAnkiImportUpload(c *gin.Context) (form *multipart.Form, writePath strin
 		return nil, "", nil, errors.New("Anki package upload exceeds its size limit")
 	}
 	return
-}
-
-func firstFlashcardFormValue(values []string) string {
-	if len(values) == 0 {
-		return ""
-	}
-	return strings.TrimSpace(values[0])
 }
 
 type activateFlashcardMigrationRequest struct {
@@ -125,7 +118,8 @@ type getFlashcardHistoryRequest struct {
 }
 
 type listFlashcardConflictsRequest struct {
-	Limit int `json:"limit"`
+	Limit       int    `json:"limit"`
+	ReviewSetID string `json:"reviewSetID"`
 }
 
 type deleteFlashcardReviewSetRequest struct {
@@ -281,7 +275,7 @@ var listFlashcardConflicts = contractHandler(apicontract.ListFlashcardConflicts,
 	if err != nil {
 		return apicontract.Failure[[]apicontract.FlashcardV2EntityConflictGroup](-1, err.Error())
 	}
-	result, err := model.ListFlashcardV2Conflicts(c.Request.Context(), request.Limit)
+	result, err := model.ListFlashcardV2Conflicts(c.Request.Context(), request.Limit, request.ReviewSetID)
 	if err != nil {
 		return apicontract.Failure[[]apicontract.FlashcardV2EntityConflictGroup](-1, err.Error())
 	}

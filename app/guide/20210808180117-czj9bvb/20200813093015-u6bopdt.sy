@@ -71,7 +71,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中可恢复当前工作空间的普通偏好设置、内置快捷键、菜单和移动端工具栏设置，以及当前窗口布局。"
+					"Data": " 中可将当前工作空间的偏好、内置快捷键、菜单、移动端工具栏和当前窗口布局恢复为默认设置。"
 				}
 			]
 		},
@@ -85,7 +85,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "笔记、资源、历史、快照、闪卡学习进度及当前历史保留天数都会保留。账号、认证、同步和加密密钥、AI/MCP 连接、密钥、变量、语言及网络配置也会保留。"
+					"Data": "笔记、资源、历史、快照、闪卡进度和历史保留天数都不受影响。账号、鉴权、同步、加密密钥、AI 和 MCP 连接、凭据、变量、语言和网络设置也会保留。"
 				}
 			]
 		},
@@ -99,7 +99,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "已安装的主题和图标不会删除，但会切换为默认外观。插件、代码片段及其启用状态、插件快捷键和已保存布局都会保留。更新通道、无障碍、Linux 输入法和开机自启等应用全局设置保持不变。"
+					"Data": "思源会切换到默认外观，已安装的主题和图标仍会保留。插件和代码片段的启用状态、插件快捷键、已保存的布局以及更新通道等全局设置都不变。"
 				}
 			]
 		},
@@ -113,7 +113,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "重置前，连接此工作空间的所有客户端必须完成保存；保存失败时会取消重置。随后客户端会重新加载。通过本地桌面应用发起时，桌面应用会在重载后退出，请重新启动；移动端和浏览器端仅重新加载。"
+					"Data": "重置前，连接到这个工作空间的所有客户端都会先保存修改。任何一端保存失败，重置就会取消。重置后各端会重新加载。从本机桌面端发起重置时，应用还会退出，需要重新启动。"
 				}
 			]
 		},
@@ -128,7 +128,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "数据仓库密钥遗失怎么办？"
+					"Data": "数据仓库密钥丢了怎么办？"
 				}
 			]
 		},
@@ -142,7 +142,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "数据仓库密钥用于快照和同步，与加密笔记本的主密码及密钥备份不同。重置数据仓库不能恢复遗失的加密笔记本主密码，也不能替代匹配的加密密钥备份。"
+					"Data": "数据仓库密钥用来保护快照和同步数据。重置仓库找不回加密笔记本的主密码，也不能代替加密笔记本的密钥备份。"
 				}
 			]
 		},
@@ -156,7 +156,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "重置前，请先正常退出思源并备份完整工作空间；如有加密笔记本，还应单独保存匹配的加密密钥备份，并确认主密码可用。完成新同步并确认数据完整、恢复材料已妥善保存后，再按需删除旧同步目录和云端快照。"
+					"Data": "重置会删除本机的仓库密钥和所有本地快照，关闭云端同步，工作空间里的文档会保留。"
 				}
 			]
 		},
@@ -191,7 +191,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "如果之前在多个设备上正确初始化过数据仓库密钥的话，那么该密钥在所有设备上都是相同的，可以在 "
+									"Data": "先检查其他同步过这个工作空间的设备。如果密钥还在，选择 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -236,7 +236,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 找回"
+									"Data": "，把密钥导入当前设备即可"
 								}
 							]
 						}
@@ -264,7 +264,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "如果之前没有正确配置（比如多个设备上密钥不一致）或者所有设备均不可用，已经无法获得密钥字符串，则可通过如下步骤重置密钥："
+									"Data": "所有设备上都找不到可用的密钥时，再按下面的步骤重置"
 								}
 							]
 						},
@@ -303,7 +303,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "正常退出思源后，备份完整工作空间；如有加密笔记本，同时保留匹配的加密密钥备份和主密码"
+													"Data": "如果启用了按需下载，先切换到「全部下载」并等待完成。正常退出思源，备份整个工作空间。有加密笔记本时，还要另存密钥备份，并确认主密码可用"
 												}
 											]
 										}
@@ -331,6 +331,10 @@
 												"updated": "20261021111316"
 											},
 											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "重新启动思源，选择 "
+												},
 												{
 													"Type": "NodeTextMark",
 													"TextMarkType": "kbd",
@@ -400,7 +404,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "重新初始化数据仓库密钥，在一台设备上初始化密钥以后，其他设备导入密钥"
+													"Data": "在一台设备上生成新的数据仓库密钥，在其他设备上导入同一把密钥"
 												}
 											]
 										}
@@ -430,7 +434,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "云端改用新的同步目录；完成新同步并确认数据完整、恢复材料已妥善保存后，再按需删除旧同步目录"
+													"Data": "使用新的云端目录完成同步，检查笔记和资源文件是否齐全"
 												}
 											]
 										}
@@ -460,7 +464,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "完成新同步并确认数据完整、恢复材料已妥善保存后，再按需删除旧云端快照"
+													"Data": "确认数据完整、恢复所需的密钥和备份都已妥善保存后，再按需删除旧同步目录和旧云端快照"
 												}
 											]
 										}
@@ -566,7 +570,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "删除笔记中的图片或文件后，为什么资源文件仍然保留？"
+					"Data": "从笔记里删了图片，为什么原文件还在？"
 				}
 			]
 		},
@@ -580,7 +584,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "笔记中插入的图片或文件是对资源文件的引用。删除笔记中的内容只会删除当前位置的引用，不会同时删除对应的资源文件，因为同一资源还可能被其他文档、数据库、题头图或 HTML 等内容引用。"
+					"Data": "插入图片或附件时，笔记里保存的是指向资源文件的引用。删除图片或附件，只会去掉这一处引用。"
 				}
 			]
 		},
@@ -594,7 +598,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "例如，同一张图放在两篇笔记里，删掉第一篇里的图片后，第二篇仍要用到原文件。思源会保留附件供其他引用、撤销和同步使用。需要释放空间时，可以手动检查整个工作空间中的未引用资源。"
+					"Data": "例如，两篇笔记用了同一张图，删掉其中一篇里的图片，另一篇仍然能显示它。数据库、题头图和 HTML 里也可能用到同一个文件。"
 				}
 			]
 		},
@@ -608,7 +612,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "确认不再需要这些文件后，可在 "
+					"Data": "要释放空间，请在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -635,7 +639,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中检查并清理。清理操作会生成"
+					"Data": " 中核对文件，确认不再需要后再清理。误删时，可以在历史保留期内从《"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -646,7 +650,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，如果发生误删，可在数据历史中选择资源文件进行回滚。"
+					"Data": "》找回。"
 				}
 			]
 		},
@@ -675,7 +679,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在状态异常弹窗左下角点击 "
+					"Data": "在异常提示窗口中选择 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -684,7 +688,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，即可保存 ZIP 压缩包。也可以在 "
+					"Data": "，可以把日志保存为 ZIP 文件。也可以从 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -720,7 +724,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中导出日志。"
+					"Data": " 导出。"
 				}
 			]
 		},
@@ -770,7 +774,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "如果是通过应用商店安装的，请通过应用商店更新"
+									"Data": "从应用商店安装的版本，直接在原商店更新"
 								}
 							]
 						}
@@ -797,7 +801,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "如果是桌面端通过安装包安装的，可打开 "
+									"Data": "Windows 和 macOS 用户通过安装包安装桌面版后，可以开启 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -824,7 +828,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 选项，这样思源会自动下载最新版安装包并提示安装。退出时可查看发布公告，再选择「现在安装」或「暂不安装」"
+									"Data": "。下载完成后，退出时可选择是否安装"
 								}
 							]
 						}
@@ -851,7 +855,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "如果是通过手动安装包安装的，请再次下载安装包安装"
+									"Data": "手动更新时，请下载对应系统的新版安装包"
 								}
 							]
 						}
@@ -869,7 +873,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可在 "
+					"Data": "可以在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -896,7 +900,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中 "
+					"Data": " 中选择 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -905,7 +909,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​，也可以通过关注"
+					"Data": "，也可以到"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -915,7 +919,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "来获取新版本。"
+					"Data": "下载。"
 				}
 			]
 		},
@@ -929,7 +933,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "由更高版本写入的文档，如果属性仍可读取，会在文档树中以淡色占位显示标题和图标。请升级思源后再打开或编辑，仍可通过展开箭头浏览下级文档。"
+					"Data": "如果文档使用了当前版本不支持的新格式，文档树里可能只显示浅色的标题和图标。你仍然可以展开它查看下级文档。要打开或编辑这篇文档，请先升级思源。"
 				}
 			]
 		},
@@ -944,15 +948,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "支持通过第三方同步盘进行"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "数据同步"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "吗？"
+					"Data": "可以用第三方同步盘同步工作空间吗？"
 				}
 			]
 		},
@@ -966,7 +962,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "不支持通过第三方同步盘进行数据同步，否则可能会导致数据损坏。虽然不支持第三方同步盘，但是支持"
+					"Data": "不可以。用同步盘直接同步工作空间可能会损坏数据。要使用自己的存储服务，请参阅《"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -977,7 +973,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": "》。"
 				}
 			]
 		},
@@ -991,7 +987,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "也可以通过导出和导入 Data 手动转移数据；这不是持续同步。导入前先备份目标工作空间，具体范围和步骤见导入导出章节。"
+					"Data": "如果只想把笔记转移到另一台设备，可以手动导出和导入 Data。导入前请先备份目标工作空间。具体步骤见「导入导出」。"
 				}
 			]
 		},
@@ -1026,7 +1022,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "桌面端："
+									"Data": "桌面端和移动端都可以在 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1053,7 +1049,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " - "
+									"Data": " 中选择 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1062,130 +1058,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "设置"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "应用"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "数据"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "导入 Data"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220619171850-ldv3f31",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220619171850-ldv3f31",
-						"updated": "20261016191102"
-					},
-					"Children": [
-						{
-							"ID": "20220619171850-jx3xl19",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220619171850-jx3xl19",
-								"updated": "20261016191102"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "移动端："
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "设置"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "应用"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "数据"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "导出 Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "设置"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "应用"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "数据"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
+									"Data": " 或 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1208,7 +1081,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 macOS 上思源会访问桌面、文稿和 iCloud 云盘文件夹，目的是为了检测工作空间是否放置在 iCloud 同步路径下，思源绝不会窥探你的个人数据，请放心。"
+					"Data": "在 macOS 上，思源会访问「桌面」「文稿」和 iCloud 云盘文件夹，以检查工作空间是否在 iCloud 同步目录下。"
 				}
 			]
 		},
@@ -1223,7 +1096,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "有的块（比如在列表项中的段落块）找不到块标怎么办？"
+					"Data": "找不到段落等内容块的块标怎么办？"
 				}
 			]
 		},
@@ -1237,7 +1110,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "默认使用精简块标。只有一个列表项时，也会保留列表块和列表项块标。若要补全当前块及其连续首个子块中被精简隐藏的块标，可启用 "
+					"Data": "思源默认精简显示块标。比如，列表项里第一个段落的块标可能会隐藏。开启 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1273,7 +1146,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，通过各个块标直接打开对应块的菜单或拖拽该块。"
+					"Data": " 后，就能用相应的块标打开菜单或拖动这个块。"
 				}
 			]
 		},
@@ -1287,7 +1160,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "当内容块的块标未显示时，可将光标置于该内容块中，多次按 "
+					"Data": "也可以把光标放进块里，反复按 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1305,7 +1178,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 选中该内容块，再按 "
+					"Data": " 直到选中整个块，再按 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1323,7 +1196,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 打开块标菜单；macOS 使用 "
+					"Data": " 打开块标菜单。macOS 上用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1374,7 +1247,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "数据保存在"
+					"Data": "笔记和相关文件保存在"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1385,7 +1258,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "文件夹下，在工作空间/data/ 文件夹下："
+					"Data": "的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 目录下。各个文件夹的用途如下。"
 				}
 			]
 		},
@@ -1419,17 +1301,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "assets"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 用于保存所有插入的"
+									"Data": " 存放插入笔记的"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1463,17 +1341,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "emojis"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 用于保存自定义图标表情图片"
+									"Data": " 存放自定义表情图片"
 								}
 							]
 						}
@@ -1500,17 +1374,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "snippets"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 用于保存代码片段"
+									"Data": " 存放代码片段"
 								}
 							]
 						}
@@ -1537,17 +1407,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "storage"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 用于保存查询条件、布局和"
+									"Data": " 存放查询条件、布局和"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1585,17 +1451,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "templates"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 用于保存"
+									"Data": " 存放"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1629,17 +1491,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "widgets"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 用于保存"
+									"Data": " 存放"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1673,17 +1531,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "plugins"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 用于保存"
+									"Data": " 存放"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1691,6 +1545,28 @@
 									"TextMarkBlockRefID": "20230506210010-houyyvy",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "插件"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "，"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "themes"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 和 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "icons"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 分别存放第三方主题和图标包"
 								}
 							]
 						}
@@ -1717,17 +1593,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "public"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 用于保存公开的数据"
+									"Data": " 存放公开数据"
 								}
 							]
 						}
@@ -1755,7 +1627,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "其余文件夹就是用户自己创建的笔记本文件夹，笔记本文件夹下 "
+									"Data": "每个笔记本都有自己的文件夹，里面的 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1764,7 +1636,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​​​​ 后缀的文件用于保存文档数据。普通笔记本的文档数据以 JSON 保存；加密笔记本的文档文件以密文保存，不能直接作为 JSON 读取或编辑，详见"
+									"Data": " 文件保存文档内容。普通笔记本使用 JSON 格式，"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1772,6 +1644,10 @@
 									"TextMarkBlockRefID": "20260907120000-crycn01",
 									"TextMarkBlockRefSubtype": "d",
 									"TextMarkTextContent": "加密笔记本"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "中的文件经过加密，不能直接当作 JSON 读取或编辑"
 								}
 							]
 						}
@@ -1808,7 +1684,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "大部分功能是免费的，即使是在商业环境下使用。"
+					"Data": "大部分功能都可以免费使用，包括商用。"
 				}
 			]
 		},
@@ -1821,6 +1697,10 @@
 			},
 			"Children": [
 				{
+					"Type": "NodeText",
+					"Data": "付费功能和订阅服务见《"
+				},
+				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20230805222417-2lj3dvk",
@@ -1829,7 +1709,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "需要付费后才能使用，请参考"
+					"Data": "》，价格请查看"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1853,7 +1733,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果你没有会员特权需求但又想支持开发，欢迎进行捐赠："
+					"Data": "如果你想支持思源的开发，也欢迎通过"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1863,7 +1743,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": "捐赠。"
 				}
 			]
 		},
@@ -1892,7 +1772,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源笔记是完全开源的，在 GitHub 上可以找到完整的源代码。"
+					"Data": "思源是开源软件，完整源代码可以在 GitHub 上查看。"
 				}
 			]
 		},
@@ -1921,7 +1801,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源这个名字取自中国古代成语“饮水思源”，其字面意思是“喝水的时候，要想到水是从哪里来的”，比喻不忘本、知感恩。"
+					"Data": "「思源」取自成语「饮水思源」。喝水时想起水的源头，寓意不忘本、懂得感恩。"
 				}
 			]
 		},
@@ -1935,7 +1815,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "我们希望用户在使用思源笔记进行知识管理的时候不要忘记知识的出处和关联，更重要的是不要忘记通过自己的所学回报社会，回报全人类。"
+					"Data": "我们希望你在记笔记时，能记住知识从哪里来，发现知识之间的联系，也能用所学回报社会。"
 				}
 			]
 		}

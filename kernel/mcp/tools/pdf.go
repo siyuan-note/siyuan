@@ -16,7 +16,7 @@ var PDFTool = &Tool{
 	Title: "PDF embedded images",
 	Description: "Extract embedded raster images from a local PDF referenced by a SiYuan document. " +
 		"list(documentID, path, pages?, offset=0, limit=20, revision?) returns page/object selections and a content revision; pass the revision when continuing a list. " +
-		"preview(documentID, path, revision, page, object) attaches one image to the current model without saving an asset. " +
+		"preview(documentID, path, revision, page, object) returns one MCP image or attaches it to the current Agent model without saving an asset. " +
 		"extract(documentID, path, revision, id, images) saves up to 20 selected images into target document id's notebook and returns per-image artifacts, sourceURL and errors. " +
 		"Use block insert/append with the returned asset paths to add images and PDF page links to the note; extraction alone does not insert blocks. " +
 		"Always list before preview/extract; if the PDF changed, list again. PDFs are limited to 64 MiB; images to 20 MiB/40 megapixels. " +

@@ -26,25 +26,40 @@ const domainAPI = () => {
     return exports;
 };
 
-test("creation opens bound and detached rows in the requested pane", async () => {
+test("ordinary row opens follow the tab preference and explicit destinations take precedence", async () => {
     for (const isDetached of [false, true]) {
         for (const databaseAttrShow of [false, true]) {
-            const calls: Array<{position?: string; removeCurrentTab?: boolean}> = [];
+            const calls: IOpenFileOptions[] = [];
+            const fileTree = {noSplitScreenWhenOpenTab: false};
             const api = {} as typeof import("./openDatabaseRow");
             const open = async (options: IOpenFileOptions) => { calls.push(options); return {}; };
             runInNewContext(rowCode, {exports: api,
-                window: {siyuan: {config: {editor: {databaseAttrShow}}, languages: {untitled: "Untitled"}}},
+                window: {siyuan: {config: {editor: {databaseAttrShow}, fileTree}, languages: {untitled: "Untitled"}}},
                 require: (name: string) => name === "../../../editor/util" ? {openFile: open, openFileById: open} :
-                    {getDatabaseRowNavigation: (): undefined => undefined},
+                    {getDatabaseRowNavigation: (): undefined => undefined, getAllTabs: (): never[] => []},
             });
             const data: IDatabaseRowOpenData = {avID: "database", databaseBlockID: "carrier", notebookID: "notebook",
                 itemID: "row", valueID: "value", title: "Entry", boundBlockID: "document", isDetached};
-            await api.openDatabaseRowByData({app: {}} as Pick<IProtyle, "app">, data, {currentPane: true});
-            assert.equal(calls[0].position, undefined);
-            assert.equal(calls[0].removeCurrentTab, false);
-            if (isDetached || !databaseAttrShow) {
-                await api.openDatabaseRowByData({app: {}} as Pick<IProtyle, "app">, data);
-                assert.equal(calls[1].position, "right");
+            const openRow = async (options?: Parameters<typeof api.openDatabaseRowByData>[2]) => {
+                await api.openDatabaseRowByData({app: {}} as Pick<IProtyle, "app">, data, options);
+                return calls.pop();
+            };
+            for (const noSplit of [false, true]) {
+                fileTree.noSplitScreenWhenOpenTab = noSplit;
+                const ordinary = await openRow();
+                assert.equal(ordinary.position, noSplit ? undefined : "right");
+                assert.equal(ordinary.removeCurrentTab, false);
+                if (!isDetached && databaseAttrShow) {
+                    assert.equal(ordinary.openNewTab, true);
+                }
+                for (const currentPane of [false, true]) {
+                    const created = await openRow({currentPane});
+                    assert.equal(created.position, currentPane ? undefined : "right");
+                    assert.equal(created.removeCurrentTab, false);
+                }
+                for (const position of ["right", "bottom"]) {
+                    assert.equal((await openRow({position})).position, position);
+                }
             }
         }
     }
@@ -108,7 +123,8 @@ const setup = (restored = false, notebookID = "notebook") => {
     if (restored) {
         makeTab(data, true);
     }
-    const siyuan = {config: {editor: {databaseAttrShow: true}}, languages: {untitled: "Untitled"}, layout: {}};
+    const siyuan = {config: {editor: {databaseAttrShow: true}, fileTree: {noSplitScreenWhenOpenTab: false}},
+        languages: {untitled: "Untitled"}, layout: {}};
     const common = {
         window: {siyuan},
         document: {querySelectorAll: (): Element[] => [], querySelector: () => wnd.element},

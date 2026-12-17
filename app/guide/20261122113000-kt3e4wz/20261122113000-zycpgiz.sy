@@ -122,6 +122,74 @@
 					]
 				},
 				{
+					"ID": "20261213123600-681b83b",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261213123600-681b83b",
+						"updated": "20261213123600"
+					},
+					"Children": [
+						{
+							"ID": "20261213123600-9e10c11",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261213123600-9e10c11",
+								"updated": "20261213123600"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Douyin "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://www.douyin.com/user/MS4wLjABAAAA_-4wPuq_7Zjn3_tA8V535nNSl8z-7HPwP1SjNypBZkaAOaNtlyy3Ayve9dTMbGbX",
+									"TextMarkTextContent": "SiYuan"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261213123600-e63b0b0",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261213123600-e63b0b0",
+						"updated": "20261213123600"
+					},
+					"Children": [
+						{
+							"ID": "20261213123600-65ef036",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261213123600-65ef036",
+								"updated": "20261213123600"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Toutiao "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://www.toutiao.com/c/user/92503221513/",
+									"TextMarkTextContent": "SiYuan"
+								}
+							]
+						}
+					]
+				},
+				{
 					"ID": "20261122113000-96yfpjb",
 					"Type": "NodeListItem",
 					"ListData": {
@@ -143,7 +211,12 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Каналы WeChat"
+									"Data": "Каналы WeChat "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "思源笔记-SiYuan"
 								}
 							]
 						},
@@ -163,7 +236,7 @@
 									"Type": "NodeImage",
 									"Data": "span",
 									"Properties": {
-										"style": "width: 122px;"
+										"style": "width: 240px;"
 									},
 									"Children": [
 										{
@@ -174,7 +247,7 @@
 										},
 										{
 											"Type": "NodeLinkText",
-											"Data": "image"
+											"Data": "思源笔记-SiYuan"
 										},
 										{
 											"Type": "NodeCloseBracket"
@@ -184,7 +257,7 @@
 										},
 										{
 											"Type": "NodeLinkDest",
-											"Data": "assets/image-20261016110739-z66jts8.png"
+											"Data": "assets/wechat-channels-20261213123600-55f5b5c.jpg"
 										},
 										{
 											"Type": "NodeCloseParen"
@@ -193,7 +266,7 @@
 								},
 								{
 									"Type": "NodeKramdownSpanIAL",
-									"Data": "{: style=\"width: 122px;\"}"
+									"Data": "{: style=\"width: 240px;\"}"
 								},
 								{
 									"Type": "NodeText",
@@ -322,7 +395,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": "Сообщество B3log"
+									"TextMarkTextContent": "思源笔记"
 								},
 								{
 									"Type": "NodeText",
@@ -412,7 +485,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": "B3log Open Source"
+									"TextMarkTextContent": "SiYuan"
 								},
 								{
 									"Type": "NodeText",
@@ -421,8 +494,42 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "a",
-									"TextMarkAHref": "https://x.com/b3logos",
-									"TextMarkTextContent": "https://x.com/b3logos"
+									"TextMarkAHref": "https://x.com/siyuan_note",
+									"TextMarkTextContent": "https://x.com/siyuan_note"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261213123600-496030c",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261213123600-496030c",
+						"updated": "20261213123600"
+					},
+					"Children": [
+						{
+							"ID": "20261213123600-5fe73fe",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261213123600-5fe73fe",
+								"updated": "20261213123600"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "YouTube "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://www.youtube.com/channel/UCAWYVSVjuRFdebBjAUrfnkw",
+									"TextMarkTextContent": "SiYuan"
 								}
 							]
 						}

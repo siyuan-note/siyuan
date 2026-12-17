@@ -3,6 +3,7 @@ import {copyDocumentTitlePreview} from "../protyle/header/documentTitlePreview";
 import {getFlashcardV2InlineEditor} from "../card/flashcardV2InlineEditor";
 import {Layout} from "./index";
 import {revealAndroidTabletTab} from "./androidTabletTabStrip";
+import {observeDocumentTabs} from "./documentTabs";
 import {genUUID} from "../util/genID";
 import {
     fixWndFlex1,
@@ -208,6 +209,19 @@ export class Wnd {
         if (!dragElement) {
             return;
         }
+        observeDocumentTabs(this.headersElement, () => this.children.filter(tab => {
+            const init = tab.headElement?.dataset.initdata;
+            return tab.model instanceof Editor || (!tab.model && init && JSON.parse(init).instance === "Editor");
+        }).map(tab => tab.headElement));
+        // 页签栏还会因分屏和侧栏伸缩而变窄，手动横向滚动时保留浏览位置。
+        let headerWidth = 0;
+        new ResizeObserver(([entry]) => {
+            const width = entry.contentRect.width;
+            if (width > 0 && width !== headerWidth) {
+                this.showHeading();
+            }
+            headerWidth = width;
+        }).observe(this.headersElement);
         this.headersElement.addEventListener("mousedown", (event) => {
             // 点击鼠标滚轮关闭
             if (event.button !== 1) {
@@ -707,9 +721,15 @@ export class Wnd {
                             }
                         }
                     }
+                    const wasHidden = item.panelElement.classList.contains("fn__none");
                     item.panelElement.classList.remove("fn__none");
-                    if (isPhablet() && item.model instanceof Editor) {
-                        restoreTabPosition(item.model.editor.protyle);
+                    if (item.model instanceof Editor) {
+                        if (wasHidden) {
+                            item.model.editor.protyle.databaseAttributePanel?.onTabShow();
+                        }
+                        if (isPhablet()) {
+                            restoreTabPosition(item.model.editor.protyle);
+                        }
                     }
                 }
                 currentTab = item;

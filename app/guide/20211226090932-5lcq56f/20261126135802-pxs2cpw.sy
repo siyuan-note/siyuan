@@ -64,7 +64,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "WorkBuddy 連接器已上架。可在 WorkBuddy 的連接器市集中搜尋「SiYuan」，新增「SiYuan Official Connector」，接著填寫思源執行個體的網址和 API Token。"
+					"Data": "在 WorkBuddy 的連接器市集搜尋「SiYuan」，新增「SiYuan Official Connector」，填寫思源的存取網址和 API Token。"
 				}
 			]
 		},
@@ -78,7 +78,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可在思源的 "
+					"Data": "在思源的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -114,7 +114,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 查看權杖。請只在信任的連接器中填寫。連線後，可以先搜尋一篇已知標題的文件，確認連到預期的工作空間。"
+					"Data": " 中查看權杖。只將權杖提供給信任的連接器。連線後，可以依標題搜尋一篇熟悉的筆記，確認連到正確的工作空間。"
 				}
 			]
 		},
@@ -163,7 +163,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "豆包外掛已上架。可在豆包電腦版的外掛市集搜尋並新增「思源笔记」。"
+					"Data": "在豆包電腦版的外掛市集搜尋並新增「思源笔记」。"
 				}
 			]
 		},
@@ -212,7 +212,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "OpenAI 外掛尚未上架。如需在 ChatGPT 桌面版的 Codex 中使用，請從 GitHub 儲存庫下載本機安裝套件，並依照儲存庫中的說明手動安裝。"
+					"Data": "若要在 ChatGPT 桌面版的 Codex 中使用思源，請從下方 GitHub 儲存庫下載本機安裝套件，依照儲存庫中的說明安裝。"
 				}
 			]
 		},
@@ -261,7 +261,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "千問辦公連接器適用於桌面版，透過思源內建的命令列工具存取本機工作空間，無需 API Token。上架後，可在千問辦公的 "
+					"Data": "千問辦公桌面版透過思源內建的命令列工具存取本機工作空間，無需 API Token。連接器上架後，在 "
 				},
 				{
 					"Type": "NodeTextMark",

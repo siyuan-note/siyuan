@@ -2,6 +2,7 @@
 // 所有命令都登记在同一张表里，新增命令只需增加一个表项；需要前置校验的命令在校验不通过时直接返回。
 import * as electron from "electron";
 import * as path from "node:path";
+import {fileURLToPath} from "node:url";
 import {state, writeLog} from "../shared/runtime";
 import {WINDOW_PAGE} from "../shared/pagePaths";
 import {getWindowByContentId} from "../window/windowLookup";
@@ -17,6 +18,7 @@ import {Channel} from "../shared/channels";
 import {handleAgentNotification} from "./agentNotifications";
 import {loadAppMenuLanguages} from "../shared/language";
 import {getLocalDocumentToOpen} from "./localDocument";
+import {confirmLocalFile} from "../window/localFileDialog";
 
 /** 一条命令执行时可见的上下文。载荷形状随命令变化，由各命令自行解释。 */
 type CommandContext = {
@@ -37,6 +39,22 @@ const isLocalShellPath = (filePath: unknown): filePath is string =>
     typeof filePath === "string" && !filePath.includes("\0") &&
     (process.platform === "win32" ? /^[a-z]:[\\/]/i.test(filePath) :
         path.isAbsolute(filePath) && !filePath.startsWith("//"));
+
+// 系统打开和定位都使用同一个已解码的本机路径。
+const resolveLocalShellPath = (value: unknown): string | undefined => {
+    if (typeof value !== "string" || value.includes("\0")) {
+        return;
+    }
+    let filePath = value;
+    if (/^file:/i.test(value.trim())) {
+        try {
+            filePath = fileURLToPath(value);
+        } catch {
+            return;
+        }
+    }
+    return isLocalShellPath(filePath) ? filePath : undefined;
+};
 
 // 全局快捷键切换窗口后，Windows 与 Linux 的托盘菜单文案需要随可见状态刷新。
 const getActiveWorkspace = (fallbackWorkspace?: Workspace): Workspace | undefined => {
@@ -111,17 +129,20 @@ const commands: Record<string, CommandHandler> = {
             writeLog("ignored showing a server path in remote kernel mode");
             return;
         }
-        if (isSenderMainFrame && isLocalShellPath(data.filePath)) {
-            electron.shell.showItemInFolder(data.filePath);
-        }
+        if (!isSenderMainFrame) return;
+        const filePath = resolveLocalShellPath(data.filePath);
+        if (filePath) electron.shell.showItemInFolder(filePath);
     },
     openPath: async ({data, window, sender, remoteSender, isSenderMainFrame}) => {
         if (remoteSender) {
             writeLog("ignored opening a server path in remote kernel mode");
             return;
         }
-        const filePath: unknown = data.filePath;
-        if (!window || !isSenderMainFrame || !isLocalShellPath(filePath)) {
+        if (!window || !isSenderMainFrame) {
+            return;
+        }
+        const filePath = resolveLocalShellPath(data.filePath);
+        if (!filePath) {
             return;
         }
         const target = getWindowKernelTarget(sender.id);
@@ -149,16 +170,8 @@ const commands: Record<string, CommandHandler> = {
             if (!message || !cancel || !open) {
                 return;
             }
-            const {response} = await electron.dialog.showMessageBox(window, {
-                type: "warning",
-                message,
-                detail: filePath,
-                buttons: [cancel, open],
-                defaultId: 0,
-                cancelId: 0,
-                noLink: true,
-            });
-            if (response === 1 && !window.isDestroyed() &&
+            const confirmed = await confirmLocalFile(window, {message, filePath, cancel, open}, data.themeMode, data.compact === true);
+            if (confirmed && !window.isDestroyed() &&
                 sender.mainFrame === senderFrame && getWindowKernelTarget(sender.id) === target) {
                 await electron.shell.openPath(filePath);
             }

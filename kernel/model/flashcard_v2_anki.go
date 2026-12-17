@@ -35,8 +35,9 @@ const ankiImportNotesPerDocument = 100
 var flashcardV2AnkiImportLock sync.Mutex
 
 type flashcardV2AnkiContentWriter struct {
-	notebookID string
-	importedAt int64
+	notebookID   string
+	importedAt   int64
+	packageTitle string
 }
 
 type preparedAnkiContentField struct {
@@ -53,7 +54,7 @@ type preparedAnkiContentNote struct {
 
 // ImportFlashcardV2AnkiPackage 把 Anki 正文写入普通笔记本，再记录 v2 卡片实体和历史。
 func ImportFlashcardV2AnkiPackage(ctx context.Context, packagePath, notebookID, operationID string,
-	importedAt int64) (flashcardv2.AnkiImportReport, error) {
+	importedAt int64, preserveMissing bool) (flashcardv2.AnkiImportReport, error) {
 	flashcardV2AnkiImportLock.Lock()
 	defer flashcardV2AnkiImportLock.Unlock()
 
@@ -71,11 +72,12 @@ func ImportFlashcardV2AnkiPackage(ctx context.Context, packagePath, notebookID, 
 	if err != nil {
 		return flashcardv2.AnkiImportReport{}, err
 	}
-	writer := &flashcardV2AnkiContentWriter{notebookID: box.ID, importedAt: importedAt}
+	writer := &flashcardV2AnkiContentWriter{notebookID: box.ID, importedAt: importedAt, packageTitle: ankiPackageTitle(packagePath)}
 	confFlashcardSnapshot := Conf.LoadFlashcard()
 	return store.ImportAnkiPackage(ctx, flashcardv2.AnkiImportRequest{
 		OperationID: strings.TrimSpace(operationID), PackagePath: packagePath, TargetID: box.ID, ImportedAt: importedAt,
 		NewLimit: confFlashcardSnapshot.NewCardLimit, ReviewLimit: confFlashcardSnapshot.ReviewCardLimit, Writer: writer,
+		PreserveMissing: preserveMissing,
 	})
 }
 
@@ -165,12 +167,19 @@ func (writer *flashcardV2AnkiContentWriter) WriteNotes(ctx context.Context,
 		}
 		ret[current.note.SourceID] = written
 	}
+	var rootID string
 	for offset := 0; offset < len(pending); offset += ankiImportNotesPerDocument {
 		if err := ctx.Err(); err != nil {
 			return nil, err
 		}
+		if offset == 0 && writer.packageTitle != "" {
+			rootID = ast.NewNodeID()
+			if _, err := createFlashcardV2AnkiDocument(writer.notebookID, "/"+rootID+".sy", writer.packageTitle, ""); err != nil {
+				return nil, err
+			}
+		}
 		end := min(offset+ankiImportNotesPerDocument, len(pending))
-		written, err := writer.createAnkiDocument(pending[offset:end], offset/ankiImportNotesPerDocument+1)
+		written, err := writer.createAnkiDocument(pending[offset:end], rootID, offset/ankiImportNotesPerDocument+1)
 		if err != nil {
 			return nil, err
 		}
@@ -318,8 +327,25 @@ func isAnkiDescendant(node, ancestor *ast.Node) bool {
 	return false
 }
 
+func ankiPackageTitle(packagePath string) string {
+	name := filepath.Base(packagePath)
+	title := normalizeDocumentTitle(strings.TrimSuffix(name, filepath.Ext(name)))
+	if title == "" {
+		return "Anki"
+	}
+	return title
+}
+
+func (writer *flashcardV2AnkiContentWriter) documentLocation(rootID string, part int) (string, string) {
+	if writer.packageTitle == "" {
+		// AnkiConnect 没有卡包文件，沿用按时间命名的独立文档。
+		return "/" + ast.NewNodeID() + ".sy", "Anki " + time.UnixMilli(writer.importedAt).Format("2006-01-02 15-04") + " " + strconv.Itoa(part)
+	}
+	return "/" + rootID + "/" + ast.NewNodeID() + ".sy", writer.packageTitle + " " + strconv.Itoa(part)
+}
+
 func (writer *flashcardV2AnkiContentWriter) createAnkiDocument(notes []preparedAnkiContentNote,
-	part int) (map[string]flashcardv2.AnkiWrittenNote, error) {
+	rootID string, part int) (map[string]flashcardv2.AnkiWrittenNote, error) {
 	engine := util.NewLute()
 	var content strings.Builder
 	for index := range notes {
@@ -342,10 +368,8 @@ func (writer *flashcardV2AnkiContentWriter) createAnkiDocument(notes []preparedA
 		note.container = ankiSuperBlockDOM(note.written.ContainerID, "row", children.String(), attributes)
 		content.WriteString(note.container)
 	}
-	documentID := ast.NewNodeID()
-	title := "Anki " + time.UnixMilli(writer.importedAt).Format("2006-01-02 15-04") + " " + strconv.Itoa(part)
-	tree, err := createFlashcardV2AnkiDocument(writer.notebookID, "/"+documentID+".sy", title,
-		content.String())
+	documentPath, title := writer.documentLocation(rootID, part)
+	tree, err := createFlashcardV2AnkiDocument(writer.notebookID, documentPath, title, content.String())
 	if err != nil {
 		return nil, err
 	}

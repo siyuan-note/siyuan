@@ -268,7 +268,8 @@ const renderMobileOnboarding = (app: App) => {
     if (!shouldShowOnboarding() || mobileOnboardingDialog || mobileOnboardingInSettings) return;
     const appearance = onboardingAppearance(true);
     const dialog = new AdaptiveDialog({
-        title: onboardingTitle(),
+        titleIcon: "iconSparkles",
+        title: window.siyuan.languages.onboardingWelcome,
         content: `<div class="b3-dialog__content onboarding-sheet__content">
     <p>${window.siyuan.languages.onboardingDescription}</p>
     ${appearance}

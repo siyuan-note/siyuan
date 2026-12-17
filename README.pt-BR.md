@@ -18,7 +18,8 @@
 <a title="Commits no GitHub" target="_blank" href="https://github.com/siyuan-note/siyuan/commits/master"><img src="https://img.shields.io/github/commit-activity/m/siyuan-note/siyuan.svg?style=flat-square"></a>
 <a title="Último commit" target="_blank" href="https://github.com/siyuan-note/siyuan/commits/master"><img src="https://img.shields.io/github/last-commit/siyuan-note/siyuan.svg?style=flat-square&color=FF9900"></a>
 <br><br>
-<a title="X" target="_blank" href="https://x.com/b3logos"><img alt="Seguir no X" src="https://img.shields.io/twitter/follow/b3logos?label=Follow&style=social"></a>
+<a title="X" target="_blank" href="https://x.com/siyuan_note"><img alt="Seguir no X" src="https://img.shields.io/badge/%40siyuan__note-000000?logo=x&style=flat-square"></a>
+<a title="YouTube" target="_blank" href="https://www.youtube.com/channel/UCAWYVSVjuRFdebBjAUrfnkw"><img alt="SiYuan YouTube" src="https://img.shields.io/badge/YouTube-FF0000?logo=youtube&logoColor=white&style=flat-square"></a>
 <br><br>
 <a href="https://trendshift.io/repositories/3949" target="_blank"><img src="https://trendshift.io/api/badge/repositories/3949" alt="siyuan-note%2Fsiyuan | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
 </p>

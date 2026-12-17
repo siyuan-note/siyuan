@@ -1,3 +1,67 @@
+.sync-manual {
+  max-height: calc(100dvh - 32px);
+
+  &--waiting .b3-dialog {
+    opacity: 0;
+  }
+
+  &--waiting .b3-dialog__container {
+    visibility: hidden;
+  }
+
+  &__row,
+  &__status {
+    line-height: 1.5;
+    word-break: normal;
+    overflow-wrap: anywhere;
+  }
+
+  &__row:not(:last-child) {
+    margin-bottom: 16px;
+  }
+
+  &__option {
+    display: grid;
+    grid-template-columns: 18px 8px minmax(0, 1fr);
+    grid-template-rows: 1lh auto;
+    align-items: center;
+
+    > input {
+      justify-self: center;
+    }
+
+    > div {
+      grid-column: 3;
+      grid-row: 1 / -1;
+    }
+  }
+
+  &__status {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__checking,
+  &__progress {
+    margin-block: auto;
+  }
+
+  &__checking {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__indicator {
+    display: grid;
+    place-items: center;
+  }
+
+  &__progress [data-type="message"] {
+    white-space: pre-line;
+  }
+}
+
 .sync-checkout {
   position: fixed;
   inset: 0;

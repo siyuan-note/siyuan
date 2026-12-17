@@ -137,3 +137,22 @@ test("startup does not create windows itself", async (t) => {
     assert.equal(order.includes("newBrowserWindow"), false);
     assert.equal(runtime.state.startup.firstOpen, true);
 });
+
+for (const arg of ["", "--openAsHidden", "--workspace=other"]) {
+    test("workspace chooser at desktop startup " + (arg || "without arguments"), async t => {
+        const {confDir, root} = createBootstrapFixture(t);
+        const saved = process.env.SIYUAN_WORKSPACE_PATH;
+        delete process.env.SIYUAN_WORKSPACE_PATH;
+        t.after(() => {
+            if (saved !== undefined) process.env.SIYUAN_WORKSPACE_PATH = saved;
+        });
+        const recent = path.join(root, "recent");
+        fs.mkdirSync(recent);
+        fs.writeFileSync(path.join(confDir, "workspace.json"), JSON.stringify([recent]));
+        fs.writeFileSync(path.join(confDir, "workspace-selection.json"), '{"enabled":true}');
+        if (arg) process.argv.push(arg);
+        await runBootstrap();
+        assert.equal(runtime.state.startup.firstOpen, false);
+        assert.deepEqual(runtime.state.startup.availableWorkspaces, arg ? [] : [recent]);
+    });
+}

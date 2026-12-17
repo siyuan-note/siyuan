@@ -63,7 +63,7 @@ const confirmEncryptedExport = (notebookId: string, callback: () => void) => {
         callback();
         return;
     }
-    confirmDialog({title: window.siyuan.languages.export, text: window.siyuan.languages.encryptedExportRiskTip, confirm: callback});
+    confirmDialog({titleIcon: "iconTriangleAlert", title: window.siyuan.languages.export, text: window.siyuan.languages.encryptedExportRiskTip, confirm: callback});
 };
 
 const openFileTreeSearch = async (app: App, notebookId: string, pathString: string, hasReplace: boolean) => {

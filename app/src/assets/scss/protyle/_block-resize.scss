@@ -1,3 +1,5 @@
+@use "../util/mixin";
+
 .protyle-block-resize {
   --protyle-resize-bottom-height: 12px;
   --protyle-resize-side-length: 40px;
@@ -90,8 +92,7 @@
 
   &:focus-visible {
     opacity: 1;
-    outline: 1px solid var(--b3-theme-primary);
-    outline-offset: -2px;
+    @include mixin.focus-ring(1px, -2px);
   }
 
   &.touch-resize-active {

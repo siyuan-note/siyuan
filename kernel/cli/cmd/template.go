@@ -9,9 +9,12 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"path/filepath"
+	"strings"
 	"text/tabwriter"
 
 	"github.com/siyuan-note/siyuan/kernel/model"
+	"github.com/siyuan-note/siyuan/kernel/util"
 
 	"github.com/spf13/cobra"
 )
@@ -65,9 +68,20 @@ func writeTemplateSearchResults(output io.Writer, results []*model.TemplateSearc
 
 var templateGetCmd = &cobra.Command{
 	Use:   "get --path <path>",
-	Short: "Read template content",
+	Short: "Read template content (JSON includes the revision)",
 	RunE: func(cmd *cobra.Command, args []string) error {
 		p, _ := cmd.Flags().GetString("path")
+		if outputFormat == "json" {
+			path, err := managedTemplatePath(p)
+			if err != nil {
+				return err
+			}
+			source, err := model.ManageTemplateFiles(model.TemplateFileRequest{Action: "read", Path: path})
+			if err != nil {
+				return err
+			}
+			return json.NewEncoder(cmd.OutOrStdout()).Encode(source)
+		}
 		data, err := model.ReadTemplateFile(p)
 		if err != nil {
 			return err
@@ -178,6 +192,67 @@ var templateCreateCmd = &cobra.Command{
 	},
 }
 
+var templateUpdateCmd = &cobra.Command{
+	Use:   "update --path <path> --revision <revision> [--data <markdown> | --file <path>]",
+	Short: "Update an existing template using the revision from template get --format json",
+	Args:  cobra.NoArgs,
+	RunE: func(cmd *cobra.Command, args []string) error {
+		p, _ := cmd.Flags().GetString("path")
+		revision, _ := cmd.Flags().GetString("revision")
+		if strings.TrimSpace(revision) == "" {
+			return fmt.Errorf("--revision is required")
+		}
+		path, err := managedTemplatePath(p)
+		if err != nil {
+			return err
+		}
+		var content string
+		if cmd.Flags().Changed("data") {
+			content, _ = cmd.Flags().GetString("data")
+		} else {
+			content, err = resolveData(cmd)
+			if err != nil {
+				return err
+			}
+		}
+		if dryRun {
+			fmt.Fprintf(cmd.OutOrStdout(), "[dry-run] Would update template: %s\n", path)
+			return nil
+		}
+		result, err := model.ManageTemplateFiles(model.TemplateFileRequest{
+			Action: "write", Path: path, Content: content, Revision: revision,
+		})
+		if err != nil {
+			return err
+		}
+		model.IncSyncIfNeeded(filepath.Join(util.DataDir, "templates", filepath.FromSlash(path)))
+		if outputFormat == "json" {
+			return json.NewEncoder(cmd.OutOrStdout()).Encode(result)
+		}
+		fmt.Fprintln(cmd.OutOrStdout(), "ok")
+		return nil
+	},
+}
+
+func managedTemplatePath(input string) (string, error) {
+	abs, err := model.ResolveTemplatePath(input)
+	if err != nil {
+		return "", err
+	}
+	base, err := filepath.Abs(filepath.Join(util.DataDir, "templates"))
+	if err != nil {
+		return "", err
+	}
+	rel, err := filepath.Rel(base, abs)
+	if err != nil {
+		return "", err
+	}
+	if !strings.EqualFold(filepath.Ext(rel), ".md") {
+		return "", fmt.Errorf("template source must use the .md extension")
+	}
+	return filepath.ToSlash(rel), nil
+}
+
 func init() {
 	templateGetCmd.Flags().String("path", "", "template path (absolute or relative to data/templates)")
 	templateRemoveCmd.Flags().String("path", "", "template path (absolute or relative to data/templates)")
@@ -191,6 +266,12 @@ func init() {
 	templateCreateCmd.Flags().String("file", "", "read content from file path (- for stdin)")
 	templateCreateCmd.Flags().Bool("overwrite", false, "overwrite if exists")
 
+	templateUpdateCmd.Flags().String("path", "", "template path (absolute or relative to data/templates)")
+	templateUpdateCmd.Flags().String("revision", "", "current revision from template get --format json")
+	templateUpdateCmd.Flags().String("data", "", "markdown content")
+	templateUpdateCmd.Flags().String("file", "", "read content from file path (- for stdin)")
+	templateUpdateCmd.MarkFlagsMutuallyExclusive("data", "file")
+
 	rootCmd.AddCommand(templateCmd)
 	templateCmd.AddCommand(templateSearchCmd)
 	templateCmd.AddCommand(templateGetCmd)
@@ -198,4 +279,5 @@ func init() {
 	templateCmd.AddCommand(templateRenderCmd)
 	templateCmd.AddCommand(templateSaveAsCmd)
 	templateCmd.AddCommand(templateCreateCmd)
+	templateCmd.AddCommand(templateUpdateCmd)
 }

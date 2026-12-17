@@ -8,6 +8,7 @@ export const openAgentInstructions = () => {
         let saving = false;
         const dialog = openInputDialog({
             mobileSheet: {beforeClose: () => !saving},
+            titleIcon: "iconSparkles",
             title: window.siyuan.languages.agentInstructions,
             value: response.data.content,
             multiline: true,

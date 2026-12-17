@@ -760,6 +760,7 @@ export class AgentChat extends Model {
                 const sessionID = this.sessionId;
                 const builtinScope = isBuiltinAIModelID(nextModel) ? getBuiltinAISelectionScope() : "";
                 confirmDialog({
+                    titleIcon: "iconTriangleAlert",
                     title: window.siyuan.languages.confirm,
                     text: window.siyuan.languages.agentModelSwitchWarning,
                     confirm: () => {
@@ -4196,6 +4197,7 @@ export class AgentChat extends Model {
         }
         return new Promise((resolve) => {
             confirmDialog({
+                titleIcon: "iconTriangleAlert",
                 title: window.siyuan.languages.confirm,
                 text: window.siyuan.languages.agentEditHistoryWarning,
                 confirm: () => resolve(true),
@@ -4677,7 +4679,8 @@ export class AgentChat extends Model {
         rollbackBtn.addEventListener("click", () => {
             const confirmText = (L.rollbackConfirm || "Rollback cannot be undone").replace("${name}", L.dataSnapshot || "Snapshot").replace("${time}", shortID);
             confirmDialog({
-                title: "⚠️ " + (L.rollback || "Rollback"),
+                titleIcon: "iconTriangleAlert",
+                title: (L.rollback || "Rollback"),
                 text: confirmText,
                 confirm: () => {
                     fetchPost("/api/repo/checkoutRepo", {id: snapshotID, sessionID: this.sessionId}, () => {

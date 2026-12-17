@@ -220,7 +220,7 @@ export const onGet = (options: {
         }
         if (options.protyle.options.render.title) {
             // 页签没有打开
-            options.protyle.title.render(options.protyle, response);
+            options.protyle.title.render(options.protyle, response, options.suppressFocus);
         } else {
             if (options.protyle.options.render.background) {
                 options.protyle.background.render(response.data.ial, options.protyle.block.rootID);

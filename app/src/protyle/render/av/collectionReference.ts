@@ -54,7 +54,7 @@ export const mountCollectionReference = (host: HTMLElement, source: AVAutomation
         } else if (target.hasAttribute("data-reference-document")) {
             void setReference(protyle.block.rootID);
         } else if (target.hasAttribute("data-reference")) {
-            openInputDialog({title: lang.automationCollectionReference, value: source.referenceID || "",
+            openInputDialog({titleIcon: "iconRef", title: lang.automationCollectionReference, value: source.referenceID || "",
                 description: lang.automationCollectionReferenceTip,
                 onConfirm: async (value, dialog) => {
                     const id = parseCollectionReference(value);

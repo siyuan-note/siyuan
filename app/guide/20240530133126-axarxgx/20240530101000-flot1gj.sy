@@ -38,7 +38,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "パフォーマンスは、ハードウェア、システム負荷、データ量、内容の構造によって変わります。動作が遅い場合は、起動、検索、編集、ネットワークアクセスのどこで起きているかを確認し、以下の該当する項目を調整してください。"
+					"Data": "アプリ全体が遅いのか、検索、特定のドキュメントの編集、リモート接続などの操作だけが遅いのかを確認します。"
 				}
 			]
 		},
@@ -52,7 +52,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "遅さを再現できる操作を一つ選んでください。一度に一つだけ設定を変え、同じ文書と操作で比較します。改善しなければ元に戻すと、複数の変更で原因が分からなくなるのを防げます。"
+					"Data": "設定は 1 つずつ変え、同じドキュメントで同じ操作を試します。改善しなければ設定を元に戻します。"
 				}
 			]
 		},
@@ -68,22 +68,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "全体的なパフォーマンス"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-6uyjtxl",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-poiidzi",
-				"id": "20240530101000-6uyjtxl",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "最適化の提案:"
+					"Data": "起動や検索が遅い"
 				}
 			]
 		},
@@ -120,13 +105,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "使用頻度の低いドキュメントやクリップは専用のノートにまとめる"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": これらのノートを普段は閉じておくことで、データベースのインデックス数が減りパフォーマンスが向上します"
+									"Data": "使用頻度の低いドキュメントやクリップは別のノートブックにまとめ、使わないときは閉じてインデックスの対象を減らします"
 								}
 							]
 						}
@@ -156,25 +136,34 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "検索が遅い場合は "
 								},
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "kbd strong",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "設定"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "検索"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
 									"TextMarkTextContent": "検索結果の表示件数"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "を減らす"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": 検索リクエストの応答時間を監視し、応答時間がしきい値を超えると、この設定項目を小さくするように促すプロンプトが表示されます"
+									"Data": " を減らします"
 								}
 							]
 						},
@@ -189,7 +178,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "パフォーマンス監視のしきい値は、環境変数 "
+									"Data": "検索に 15 秒以上かかると、表示件数を減らすよう案内が出ます。通知の基準は環境変数 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -198,42 +187,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ で設定できます (ミリ秒単位)。デフォルト値は15000 (15秒) です"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-b1rx3yh",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-bx9iknw",
-						"id": "20240530101000-b1rx3yh",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-zsevmzh",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-dh324qg",
-								"id": "20240530101000-zsevmzh",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "十分なシステムリソースを確保する"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": メモリや CPU の使用率が高すぎる場合は、不要なアプリケーションを終了してシステム設定を調整してください"
+									"Data": " でミリ秒単位で指定できます。既定値は 15000 です"
 								}
 							]
 						}
@@ -262,43 +216,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "SSD を使用する"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": ワークスペースを SSD に配置すると全体的なパフォーマンスを効果的に向上できます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-r3q228b",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-u7zziem",
-						"id": "20240530101000-r3q228b",
-						"updated": "20261024163429"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-rl65h11",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-4wk4uei",
-								"id": "20240530101000-rl65h11",
-								"updated": "20261024163429"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ハードウェアのリソースが不足している場合は、ボトルネックに応じてメモリ、CPU、ストレージの増強を検討してください"
+									"Data": "ドキュメントを開いたり保存したりするのにも時間がかかる場合は、ワークスペースを SSD に置く方法もあります"
 								}
 							]
 						}
@@ -318,22 +237,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "エディタのパフォーマンス"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-ode6qmq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-33y0dke",
-				"id": "20240530101000-ode6qmq",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "最適化の提案:"
+					"Data": "入力や貼り付けが遅い"
 				}
 			]
 		},
@@ -400,25 +304,43 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "数式、コード、グラフの多いドキュメントでは、"
 								},
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "kbd strong",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "設定"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "エディタ"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "動作"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
 									"TextMarkTextContent": "動的に読み込まれるブロックの数"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "を減らす"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": 特に数式ブロック、コードブロック、チャートブロックが多い場合はこの数値を減らすことでパフォーマンスを改善できます。最適な値は環境によって異なるため、調整しながら判断してください"
+									"Data": " を減らしてみてください"
 								}
 							]
 						}
@@ -462,7 +384,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "デスクトップ版では、長文の編集や貼り付けが遅くなる環境への対策として、アクセシビリティ対応が既定で無効です。スクリーンリーダーなどを使う場合は "
+									"Data": "デスクトップ版の "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -498,7 +420,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " で有効にできます。この端末の全ワークスペースに適用され、変更後は SiYuan を完全に終了して再起動する必要があります。有効にして遅くなった場合は、無効にして再起動し、動作を比較してください"
+									"Data": " は既定でオフです。スクリーンリーダーを使う場合はオンにしてください。この設定は端末内のすべてのワークスペースに適用されます。変更後は SiYuan を完全に終了して再起動してください。環境によっては、オンにすると長文の編集や貼り付けが遅くなる場合があります"
 								}
 							]
 						}
@@ -529,6 +451,10 @@
 				"updated": "20261016191102"
 			},
 			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "定期的に "
+				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -563,7 +489,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " から、定期的にインデックスを最適化することをお勧めします。"
+					"Data": " を実行できます。"
 				}
 			]
 		},
@@ -577,7 +503,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "リファレンス：パフォーマンスに影響する要因"
+					"Data": "遅さの原因を調べるには"
 				}
 			],
 			"HeadingLevel": 2
@@ -592,7 +518,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "全体的なパフォーマンスの要因"
+					"Data": "複数のドキュメントが遅い"
 				}
 			],
 			"HeadingLevel": 3
@@ -631,42 +557,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "ブロックの数とサイズ：ドキュメントの読み込み、検索、書き込みに影響します。ハードウェアや構造にも左右されるため、ブロック数だけで判断しないでください"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-yy2z4sk",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-5vg1g63",
-						"id": "20240530101000-yy2z4sk",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-k1tjt5v",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-itwrh1g",
-								"id": "20240530101000-k1tjt5v",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "システム環境"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": オペレーティングシステムの現在の負荷が全体的なパフォーマンスに影響します"
+									"Data": "メモリと CPU の使用状況を確認します。ドキュメントを開く速度や検索、保存の速度には、ブロック数に加えてブロックの大きさや構成も影響します"
 								}
 							]
 						}
@@ -696,12 +587,12 @@
 							"Children": [
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "ネットワーク環境"
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "ネットワークサービス"
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": ネットワークサーバを利用する場合、ネットワークの品質がリクエストの応答時間に影響を与えます"
+									"Data": " を利用しているときは、同じドキュメントをローカルでも開いてみます。リモート接続時だけ遅ければ、まず通信状況を確認してください"
 								}
 							]
 						}
@@ -719,7 +610,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "エディタのパフォーマンスの要因"
+					"Data": "特定のドキュメントだけが遅い"
 				}
 			],
 			"HeadingLevel": 3
@@ -734,76 +625,6 @@
 				"updated": "20261128160511"
 			},
 			"Children": [
-				{
-					"ID": "20240530101000-61omzlw",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-vhjdu1c",
-						"id": "20240530101000-61omzlw",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-6bghfd4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-3sss1mf",
-								"id": "20240530101000-6bghfd4",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "リーフブロックのサイズ"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": リーフブロックに数多くの文字が含まれている場合、エディタがフリーズすることがあります"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-ybc6ckx",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-rhgbxjx",
-						"id": "20240530101000-ybc6ckx",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-c9di4bf",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-ugx6o2i",
-								"id": "20240530101000-c9di4bf",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "動的にロードされるブロックの数"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": 数式ブロック、コードブロック、チャートブロックが数多くロードされると、エディタがフリーズすることがあります"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20240530101000-i1o28d1",
 					"Type": "NodeListItem",
@@ -827,13 +648,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "コードブロックの行番号"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": 大量のコンテンツが含まれているコードブロックで行番号を表示すると、エディタがフリーズすることがあります"
+									"Data": "長いコードブロックがある場合は、行番号を非表示にしてみます"
 								}
 							]
 						}
@@ -862,13 +678,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "数式、画像、チャート"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": ドキュメントに数多くの数式、画像、チャートが含まれている場合、エディタがフリーズすることがあります"
+									"Data": "数式や画像、グラフが多ければ、いま必要のない部分を折りたたんで編集しやすくなるか試してください"
 								}
 							]
 						}

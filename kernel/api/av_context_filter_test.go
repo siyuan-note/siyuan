@@ -18,6 +18,7 @@ import (
 
 	"github.com/88250/lute/ast"
 	"github.com/gin-gonic/gin"
+	"github.com/siyuan-note/siyuan/kernel/apicontract"
 	"github.com/siyuan-note/siyuan/kernel/av"
 	"github.com/siyuan-note/siyuan/kernel/cache"
 	"github.com/siyuan-note/siyuan/kernel/conf"
@@ -34,6 +35,75 @@ type attributeViewContextFilterAPIFixture struct {
 	paragraphID   string
 	relationKeyID string
 	textKeyID     string
+}
+
+func TestAPIContractSearchAttributeViewExcludeBoundBlocks(t *testing.T) {
+	fixture := setupAttributeViewContextFilterAPITest(t)
+	db := fixture.attrView
+	tree, err := model.LoadTreeByBlockIDInExactBox(fixture.paragraphID, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	box := &model.Box{ID: tree.Box}
+	if err = box.SaveConf(conf.NewBoxConf()); err != nil {
+		t.Fatal(err)
+	}
+	// 文档与段落都带有数据库属性，只有段落实际绑定。
+	tree.Root.SetIALAttr(av.NodeAttrNameAvs, db.ID)
+	treenode.GetNodeInTree(tree, fixture.paragraphID).SetIALAttr(av.NodeAttrNameAvs, db.ID)
+	if _, err = filesys.WriteTree(tree); err != nil {
+		t.Fatal(err)
+	}
+	db.Name = "Projects"
+	db.Views[0].Name = "Overview"
+	primary := db.GetBlockKeyValues()
+	itemID := ast.NewNodeID()
+	primary.Values = []*av.Value{{ID: ast.NewNodeID(), KeyID: primary.Key.ID, BlockID: itemID,
+		Type: av.KeyTypeBlock, Block: &av.ValueBlock{ID: fixture.paragraphID, Content: "Context filter"}}}
+	db.Views[0].ItemIDs = []string{itemID}
+	db.Views[0].Filters = []*av.ViewFilter{{Column: primary.Key.ID, Operator: av.FilterOperatorContains,
+		Value: &av.Value{Type: av.KeyTypeBlock, Block: &av.ValueBlock{Content: "hidden"}}}}
+	if err = av.SaveAttributeView(db); err != nil {
+		t.Fatal(err)
+	}
+	av.UpsertBlockRel(db.ID, fixture.databaseID)
+	const path = "/api/av/searchAttributeView"
+	check := func(keyword string, ids []string, want int) {
+		t.Helper()
+		payload := map[string]any{"keyword": keyword, "includeViewMatches": true}
+		if len(ids) > 0 {
+			payload["blockID"] = ids[0]
+			payload["excludeBoundBlockIDs"] = ids
+		}
+		recorder := callAttributeViewContextFilterAPI(t, path, payload, searchAttributeView)
+		requireAPIContract(t, http.MethodPost, path, recorder)
+		var response struct {
+			Code int                       `json:"code"`
+			Data *apicontract.AVSearchData `json:"data"`
+		}
+		decodeAttributeViewContextFilterAPIResponse(t, recorder, &response)
+		if response.Code != 0 || response.Data == nil || len(response.Data.Results) != want {
+			t.Fatalf("search %q for %v expected %d results: %s", keyword, ids, want, recorder.Body.String())
+		}
+		if want == 1 {
+			result := response.Data.Results[0]
+			if result.AvID != db.ID || len(result.Children) != 1 || keyword == "Overview" && !result.Children[0].Matched {
+				t.Fatalf("unexpected database or view: %s", recorder.Body.String())
+			}
+		}
+	}
+	for _, keyword := range []string{"", "Projects", "Overview"} {
+		check(keyword, nil, 1)
+		check(keyword, []string{fixture.paragraphID}, 0)
+		check(keyword, []string{tree.Root.ID}, 1)
+		check(keyword, []string{fixture.paragraphID, tree.Root.ID}, 1)
+	}
+	primary.Values[0].Block.ID = tree.Root.ID
+	if err = av.SaveAttributeView(db); err != nil {
+		t.Fatal(err)
+	}
+	check("Overview", []string{fixture.paragraphID}, 1)
+	check("Projects", []string{tree.Root.ID}, 0)
 }
 
 func TestSetAttrViewContextFilterHandler(t *testing.T) {

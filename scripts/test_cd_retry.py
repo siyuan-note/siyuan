@@ -139,21 +139,30 @@ class RetryTests(unittest.TestCase):
         self.assertEqual(sleep.call_count, 11)
         self.assertEqual(api.calls, [])
 
-    def test_local_manifest_validates_all_eight_and_manifest(self):
+    def test_local_manifest_validates_packages_zsync_and_manifest(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             names = ['siyuan-3.9.0-alpha.6' + suffix for suffix in [
-                '-linux.AppImage', '-linux.tar.gz', '-linux.deb', '-linux.rpm', '-mac.dmg',
+                '-linux.AppImage', '-linux.AppImage.zsync', '-linux.tar.gz', '-linux.deb', '-linux.rpm', '-mac.dmg',
                 '-mac-arm64.dmg', '-win.exe', '.apk']]
             rows = []
             for name in names:
                 (root / name).write_text(name)
                 rows.append(f'{hashlib.sha256(name.encode()).hexdigest()}  {name}')
             (root / 'SHA256SUMS.txt').write_text('\n'.join(rows) + '\n')
-            self.assertEqual(len(cd.local_assets(root, Release.tag)), 9)
-            (root / names[0]).write_text('tampered')
+            self.assertEqual(len(cd.local_assets(root, Release.tag)), 10)
+            (root / names[1]).write_text('tampered')
             with self.assertRaisesRegex(ValueError, 'do not match'):
                 cd.local_assets(root, Release.tag)
+
+    def test_appimage_updates_are_packaged_and_published_with_the_image(self):
+        workflows = Path(__file__).resolve().parents[1] / ".github/workflows"
+        desktop = (workflows / "desktop-build.yml").read_text(encoding="utf-8")
+        cd_workflow = (workflows / "cd.yml").read_text(encoding="utf-8")
+        self.assertIn("binutils zsync", desktop)
+        for suffix in (".AppImage", ".AppImage.zsync"):
+            self.assertIn(f"/app/build/siyuan-*-linux{suffix}\n", desktop)
+            self.assertIn('cp "siyuan-linux/siyuan-${VERSION}-linux' + suffix + '" release-assets/', cd_workflow)
 
     def test_workflow_uses_retry_controller_without_mutating_previous_packages(self):
         workflow = (Path(__file__).resolve().parents[1] / '.github/workflows/cd.yml').read_text()

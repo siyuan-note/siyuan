@@ -143,6 +143,7 @@ export const createConfiguredDocument = async (input: Omit<PlanDocCreateRequestI
             return;
         }
         const dialog = confirmDialog({
+            titleIcon: "iconAddDoc",
             title: window.siyuan.languages.newFile,
             text: `${message}<br><br>${escapeHtml(window.siyuan.languages.documentCreationRecovery)}`,
             confirm: () => {

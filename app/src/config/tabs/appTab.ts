@@ -77,6 +77,11 @@ const registerAppGeneralGroup = (tab: SettingTabBuilder) => {
         });
     }
     /// #endif
+    /// #if !BROWSER && !MOBILE
+    if (getHostCapabilities().workspaces) {
+        group.slot(desktopSwitch("workspaceSelection", "WorkspaceSelection"));
+    }
+    /// #endif
     group.slot({
         key: "networkProxy",
         keywords: [
@@ -95,126 +100,74 @@ const registerAppGeneralGroup = (tab: SettingTabBuilder) => {
         afterMount: mountNetworkProxy,
     });
     /// #if !BROWSER
-    group.slot({
-        key: "accessibilitySupport",
-        keywords: [window.siyuan.languages.accessibilitySupport, window.siyuan.languages.accessibilitySupportTip],
-        html: () => `<label class="fn__flex b3-label config-item">
-    <div class="fn__flex-1 config-item__main">
-        ${genConfigItemName(window.siyuan.languages.accessibilitySupport)}
-        <div class="b3-label__text">${window.siyuan.languages.accessibilitySupportTip}</div>
-        <div id="accessibilitySupportStatus" class="b3-label__text fn__none" role="status"></div>
-    </div>
-    <span class="fn__space"></span>
-    <input id="accessibilitySupport" class="b3-switch fn__flex-center" type="checkbox" disabled>
-</label>`,
-        afterMount: mountAccessibilitySetting,
-    });
+    group.slot(desktopSwitch("accessibilitySupport", "AccessibilitySetting"));
     if (process.platform === "linux") {
-        group.slot({
-            key: "linuxInputMethod",
-            keywords: [window.siyuan.languages.linuxInputMethod, window.siyuan.languages.linuxInputMethodTip],
-            html: () => `<label class="fn__flex b3-label config-item">
-        <div class="fn__flex-1 config-item__main">
-            ${genConfigItemName(window.siyuan.languages.linuxInputMethod)}
-            <div class="b3-label__text">${window.siyuan.languages.linuxInputMethodTip}</div>
-            <div id="linuxInputMethodStatus" class="b3-label__text fn__none" role="status"></div>
-        </div>
-        <span class="fn__space"></span>
-        <input id="linuxInputMethod" class="b3-switch fn__flex-center" type="checkbox" disabled>
-    </label>`,
-            afterMount: mountLinuxInputMethodSetting,
-        });
+        group.slot(desktopSwitch("linuxInputMethod", "LinuxInputMethodSetting"));
     }
     /// #endif
 };
 
 /// #if !BROWSER
-const mountAccessibilitySetting = async (root: HTMLElement) => {
-    const input = root.querySelector<HTMLInputElement>("#accessibilitySupport");
-    const status = root.querySelector<HTMLElement>("#accessibilitySupportStatus");
-    let enabled = false;
-    const showStatus = (text: string) => {
-        status.textContent = text;
-        status.classList.toggle("fn__none", !text);
-    };
-    try {
-        const setting: {enabled: boolean; override: boolean | null} = await ipcRenderer.invoke(Constants.SIYUAN_GET, {
-            cmd: "getAccessibilitySetting",
-        });
-        enabled = setting.enabled;
-        input.checked = setting.override ?? enabled;
-        if (setting.override !== null) {
-            showStatus(window.siyuan.languages.accessibilitySupportOverrideTip);
-            return;
-        }
-        input.disabled = false;
-    } catch (error) {
-        console.warn("read accessibility setting failed", error);
-        showStatus(window.siyuan.languages.accessibilitySupportError);
-        return;
-    }
-    input.addEventListener("change", async () => {
-        input.disabled = true;
-        showStatus("");
-        try {
-            const setting: {enabled: boolean} = await ipcRenderer.invoke(Constants.SIYUAN_GET, {
-                cmd: "setAccessibilitySetting", enabled: input.checked,
+// 这些开关在启动内核前生效，统一向桌面主进程读写本机设置。
+const desktopSwitch = (key: "workspaceSelection" | "accessibilitySupport" | "linuxInputMethod", command: string) => {
+    const languages = window.siyuan.languages;
+    return {
+        key,
+        keywords: [languages[key], languages[key + "Tip"]],
+        html: () => `<label class="fn__flex b3-label config-item">
+    <div class="fn__flex-1 config-item__main">
+        ${genConfigItemName(languages[key])}
+        <div class="b3-label__text">${languages[key + "Tip"]}</div>
+        <div id="${key}Status" class="b3-label__text fn__none" role="status"></div>
+    </div>
+    <span class="fn__space"></span>
+    <input id="${key}" class="b3-switch fn__flex-center" type="checkbox" disabled>
+</label>`,
+        afterMount: async (root: HTMLElement) => {
+            const input = root.querySelector<HTMLInputElement>("#" + key);
+            const status = root.querySelector<HTMLElement>("#" + key + "Status");
+            let enabled = false;
+            const showStatus = (text: string) => {
+                status.textContent = text;
+                status.classList.toggle("fn__none", !text);
+            };
+            try {
+                const setting: {enabled: boolean; override?: boolean | null} = await ipcRenderer.invoke(Constants.SIYUAN_GET, {
+                    cmd: "get" + command,
+                });
+                enabled = setting.enabled;
+                input.checked = setting.override ?? enabled;
+                if (typeof setting.override === "boolean") {
+                    showStatus(languages[key + "OverrideTip"]);
+                    return;
+                }
+                input.disabled = false;
+            } catch (error) {
+                console.warn("read " + key + " setting failed", error);
+                showStatus(languages[key + "Error"]);
+                return;
+            }
+            input.addEventListener("change", async () => {
+                input.disabled = true;
+                showStatus("");
+                try {
+                    const setting: {enabled: boolean} = await ipcRenderer.invoke(Constants.SIYUAN_GET, {
+                        cmd: "set" + command, enabled: input.checked,
+                    });
+                    enabled = setting.enabled;
+                } catch (error) {
+                    console.warn("save " + key + " setting failed", error);
+                    showStatus(languages[key + "Error"]);
+                } finally {
+                    input.checked = enabled;
+                    input.disabled = false;
+                }
             });
-            enabled = setting.enabled;
-        } catch (error) {
-            console.warn("save accessibility setting failed", error);
-            showStatus(window.siyuan.languages.accessibilitySupportError);
-        } finally {
-            input.checked = enabled;
-            input.disabled = false;
-        }
-    });
-};
-
-const mountLinuxInputMethodSetting = async (root: HTMLElement) => {
-    const input = root.querySelector<HTMLInputElement>("#linuxInputMethod");
-    const status = root.querySelector<HTMLElement>("#linuxInputMethodStatus");
-    let enabled = false;
-    const showStatus = (text: string) => {
-        status.textContent = text;
-        status.classList.toggle("fn__none", !text);
+        },
     };
-    try {
-        const setting: {enabled: boolean; override: boolean | null} = await ipcRenderer.invoke(Constants.SIYUAN_GET, {
-            cmd: "getLinuxInputMethodSetting",
-        });
-        enabled = setting.enabled;
-        input.checked = setting.override ?? enabled;
-        if (setting.override !== null) {
-            showStatus(window.siyuan.languages.linuxInputMethodOverrideTip);
-            return;
-        }
-        input.disabled = false;
-    } catch (error) {
-        console.warn("read Linux input method setting failed", error);
-        showStatus(window.siyuan.languages.linuxInputMethodError);
-        return;
-    }
-    input.addEventListener("change", async () => {
-        input.disabled = true;
-        showStatus("");
-        try {
-            const setting: {enabled: boolean} = await ipcRenderer.invoke(Constants.SIYUAN_GET, {
-                cmd: "setLinuxInputMethodSetting", enabled: input.checked,
-            });
-            enabled = setting.enabled;
-        } catch (error) {
-            console.warn("save Linux input method setting failed", error);
-            showStatus(window.siyuan.languages.linuxInputMethodError);
-        } finally {
-            input.checked = enabled;
-            input.disabled = false;
-        }
-    });
 };
 /// #endif
 
-// 直接连接和使用系统代理时不使用主机与端口，由界面自行取值
 const isManualProxyScheme = (scheme: string) => "" !== scheme && "system" !== scheme;
 
 const genNetworkProxyHtml = (): string => {

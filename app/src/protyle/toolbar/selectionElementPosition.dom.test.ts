@@ -118,6 +118,18 @@ body {margin:0;font-family:Arial,sans-serif}
                     subject.setSelectionElementPosition(protyle, toolbarElement);
                     check.ok(toolbarElement.getBoundingClientRect().bottom <= range.getBoundingClientRect().top - 7.5,
                         "a selection at the bottom moves above all selected lines");
+                    toolbarElement.innerHTML = '<button class="protyle-toolbar__item" style="width:52vw">Format</button>'.repeat(2);
+                    for (const left of [0, window.innerWidth]) {
+                        subject.rangePosition.left = left;
+                        subject.setSelectionElementPosition(protyle, toolbarElement);
+                        const wrapped = toolbarElement.getBoundingClientRect();
+                        check.ok(wrapped.left >= 7.5 && wrapped.right <= window.innerWidth - 7.5,
+                            "wide toolbars stay within both viewport edges: " + JSON.stringify(wrapped));
+                        const firstRow = toolbarElement.firstElementChild.getBoundingClientRect();
+                        const lastRow = toolbarElement.lastElementChild.getBoundingClientRect();
+                        check.ok(lastRow.top >= firstRow.bottom - .5 && lastRow.bottom <= range.getBoundingClientRect().top - 7.5,
+                            "all rows fit above the selection: " + JSON.stringify({wrapped, firstRow, lastRow}));
+                    }
                     cases++;
                 }
             }

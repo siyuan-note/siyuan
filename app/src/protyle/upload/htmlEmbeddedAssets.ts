@@ -12,8 +12,13 @@ export interface IHTMLEmbeddedAsset {
 
 export const isHTMLBase64Image = (value: string) => /^data:image\/[^,]+;base64,/i.test(value.trim());
 
+// 微信公众号等网页会把 SVG 图片放在带属性的 pre 中，需要作为图片上传。
+// 包含 code 的 pre 会由 Lute 转换为代码块，其中的 SVG 通常是复制按钮等界面图标，不能把整个代码块替换为图片。
+const isInlineSVGBlock = (element: Element) =>
+    element.hasAttributes() && !!element.querySelector("svg") && !element.querySelector("code");
+
 export const hasHTMLEmbeddedAssets = (root: ParentNode) => {
-    if (Array.from(root.querySelectorAll("pre")).some(element => element.hasAttributes() && element.querySelector("svg"))) {
+    if (Array.from(root.querySelectorAll("pre")).some(isInlineSVGBlock)) {
         return true;
     }
     return Array.from(root.querySelectorAll("[href], [src]")).some(element =>
@@ -23,8 +28,7 @@ export const hasHTMLEmbeddedAssets = (root: ParentNode) => {
         }));
 };
 
-const getInlineSVGBlocks = (root: ParentNode) => new Set(Array.from(root.querySelectorAll("pre")).filter(element =>
-    element.hasAttributes() && element.querySelector("svg")));
+const getInlineSVGBlocks = (root: ParentNode) => new Set(Array.from(root.querySelectorAll("pre")).filter(isInlineSVGBlock));
 
 export const validateHTMLEmbeddedAssetSizes = (root: ParentNode, maxBytes?: number) => {
     const svgBlocks = getInlineSVGBlocks(root);

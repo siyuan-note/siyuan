@@ -74,7 +74,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在文件系统上手动创建或编辑 "
+					"Data": "打开或新建文本文件 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -83,7 +83,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 文本文件，其中每一行作为一个忽略路径，支持 gitignore 语法。例如："
+					"Data": "，每行写一条要忽略的路径。可以使用 gitignore 语法。请把示例中的笔记本和文档 ID 换成自己的。"
 				}
 			]
 		},
@@ -143,17 +143,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "20210808180117-6v0mkxr/20200923234011-ieuun1p.sy"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​：忽略 data/20210808180117-6v0mkxr 笔记本下的 20200923234011-ieuun1p.sy​ 文档编入索引"
+									"Data": " 只排除指定的文档"
 								}
 							]
 						}
@@ -180,17 +176,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "20210808180117-6v0mkxr/**/*"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​：忽略 data/20210808180117-6v0mkxr 笔记本下的所有文档编入索引"
+									"Data": " 排除这个笔记本里的所有文档"
 								}
 							]
 						}

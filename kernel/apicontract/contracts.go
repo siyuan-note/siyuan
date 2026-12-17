@@ -94,6 +94,7 @@ var SetFlashcardEditLater = define[SetFlashcardEditLaterRequest, FlashcardEditLa
 // 按卡源分组时不使用按列排序。includeTotal 为 true 时返回分页前匹配的卡片总数。
 // orderedCardIDs 限制查询范围，未指定列排序或分组时按该列表的相对顺序分页。
 // primaryBlockID 匹配主来源块；blockID 匹配任一引用块。includeConflicts 为 true 时，每张卡片返回 hasUnresolvedConflict。
+// includeReviewSetIDs 默认关闭，开启后按卡包名称和 ID 返回每张卡片动态匹配及手动纳入且未排除的 reviewSetIDs，无归属时省略。
 var QueryFlashcards = define[QueryFlashcardsRequest, QueryFlashcardsData](
 	"queryFlashcards", "/api/flashcard/queryCards", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")
 
@@ -681,7 +682,8 @@ var GetInlineStyles = define[EmptyRequest, *InlineStyles]("getInlineStyles", "/a
 var SetInlineStyles = define[SetInlineStylesRequest, *InlineStyles]("setInlineStyles", "/api/storage/setInlineStyles", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "storage", Mode: SettingSilent}}, "POST")
 var SetWorkspaceAVPalette = define[WorkspaceAVPaletteRequest, *InlineStyles]("setWorkspaceAVPalette", "/api/storage/setWorkspaceAVPalette", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "storage", Mode: SettingSilent}}, "POST")
 
-// 根据编辑器 mathDelimiterCompatibility 设置识别正文中的 \(...\) 和独占段落的 \[...\]，默认开启。
+// 根据编辑器 mathDelimiterCompatibility 设置识别正文中的 \(...\) 和 \[...\]，默认开启。
+// 与正文同段的块级公式会独立成块，公式元素明确指定的 data-math-display 优先于分隔符。
 // 保留表格和文字格式，跳过代码及已有公式；未闭合分隔符保留为正文。输出使用既有公式节点。
 var HTML2BlockDOM = define[HTMLClipboardRequest, HTMLClipboardData]("html2BlockDOM", "/api/lute/html2BlockDOM", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 
@@ -1650,9 +1652,13 @@ var SetVariables = define[SetVariablesRequest, *SettingVariables]("setVariables"
 // showOtherImageMasks 仅为新建图片遮挡卡提供默认值，省略时保留当前偏好，null 恢复为 false。
 // reviewMode 仅接受 0、1、2，越界值回退 0。
 // SetFlashcard 更新闪卡设置，preferredReviewSetID 为顶栏左键复习的卡包 ID，空字符串或 null 清除该设置。
+// 文档树自定义复习分别使用 documentNormalOrder 和 documentReinforcementOrder 记忆间隔复习和强化练习的排序。
+// 可选 default、due、difficulty、lapses 或 random，省略保留原值，null 或未知值恢复 default。
 var SetFlashcard = define[SetFlashcardRequest, *SettingFlashcard]("setFlashcard", "/api/setting/setFlashcard", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "flashcard", Merge: true}}, "POST")
 
 // SetEditor 使用与启动、导入相同的规范化规则并同步保存。
+// rtlFollowLang 为 true 时按界面语言解析 rtl；新工作空间默认开启，旧配置保留原有方向。
+// 单独提交非空 rtl 时固定方向，rtlFollowLang 为 null 时恢复跟随界面语言。
 // 锚文本长度 1–5120 保持不变，小于 1 回退 64；字体大小超出 9–72 回退 16。
 // backlinkGlobalSort、backlinkBlockSort、floatWindowMode、headingEmbedMode 仅接受 0、1、2，越界值回退 0。
 // databaseAttrClickMode、databaseAttrViewMode 仅接受 0、1；codeTabSpaces 仅接受 0、2、4、6、8，越界值回退 0。
@@ -1660,9 +1666,12 @@ var SetFlashcard = define[SetFlashcardRequest, *SettingFlashcard]("setFlashcard"
 // hideBreadcrumbIcons 隐藏面包屑中有文字的路径项图标，独立于 globalBreadcrumb，默认关闭，null 恢复默认。
 // mindmapDefaultNodeShape 只用于手动添加的思维导图节点，默认 theme 表示跟随主题，null 恢复默认。
 // localFileOpenConfirmation 默认 all。risky-or-unknown 仅对桌面主进程识别的普通本地文件免确认，null 恢复默认。
+// backlinkFontSize 设置反链和提及展开正文的像素字号，非零值限制在 9 至 72，默认 0 沿用原有字号，null 恢复默认。
+// uploadImgMaxWidthPercent 按可用宽度的百分比限制新上传图片，取值 0–100，0 不限制，省略保留当前值，null 或越界恢复默认 50。
 var SetEditor = define[SetEditorRequest, *SettingEditor]("setEditor", "/api/setting/setEditor", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "editor", Merge: true}}, "POST")
 
 // PatchSetting 保留省略字段，成功后客户端重新读取配置；通知不包含密码或密钥。
+// 单独提交非空 appearance.lang 或 editor.rtl 时分别关闭 langOS 或 rtlFollowLang，跟随开关为 null 时恢复跟随。
 // export.blockRefMode 的旧值 0、1、5 按旧设置接口的兼容语义转换为 4；启动迁移由配置版本控制。
 // 同步地址沿用专用保存接口的校验，更换来源须保留完整资源检查，间隔使用规范化后的值调度。
 // 存在字段诊断时在 data.issues 返回；error 阻止写入，warning 随已规范化的成功结果返回。
@@ -1685,6 +1694,8 @@ var SetFiletree = define[SetFiletreeRequest, *SettingFileTree]("setFiletree", "/
 var SetSearch = define[SetSearchRequest, *SettingSearch]("setSearch", "/api/setting/setSearch", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "search", Merge: true}}, "POST")
 
 // SetAppearance 限定关闭按钮行为：closeButtonBehavior 仅接受 0、1，越界值回退 0。
+// langOS 为 true 时按内核所在系统的语言偏好解析 lang，无法匹配时使用 en。单独提交非空 lang 时固定语言。
+// 新工作空间默认跟随系统，旧配置保留已保存的语言，langOS 为 null 时恢复跟随系统。
 // entryVisibility 省略时保持当前方案，null 还原默认显隐方案。
 var SetAppearance = define[SetAppearanceRequest, *SettingAppearance]("setAppearance", "/api/setting/setAppearance", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "appearance", Merge: true}}, "POST")
 
@@ -1767,6 +1778,8 @@ var GetAttributeViewPrimaryKeyValues = define[GetAttributeViewPrimaryKeyValuesRe
 // 全部候选排序后分页，仅影响本次查询，不修改视图和 selectedRows 顺序。
 // 省略 sort 时按创建时间倒序；不存在的字段或无效方向返回错误。
 // keyword 在分页前匹配字段内容；无显示模板的空主键也匹配当前语言的未命名占位文字，遵循搜索大小写设置。
+// 仅在提供 relationContext 且 excludeLinked 为 true 时，计数和分页前从 rows 排除该字段已关联的条目。
+// 不排除未关联的子条目，selectedRows 保持不变。省略或传 null 时保留原有候选。
 var GetAttributeViewRelationCandidates = define[GetAttributeViewRelationCandidatesRequest, AVRelationCandidatesData]("getAttributeViewRelationCandidates", "/api/av/getAttributeViewRelationCandidates", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 var AppendAttributeViewDetachedBlocksWithValues = define[AppendAttributeViewDetachedBlocksWithValuesRequest, Null]("appendAttributeViewDetachedBlocksWithValues", "/api/av/appendAttributeViewDetachedBlocksWithValues", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 var AddAttributeViewBlocks = define[AddAttributeViewBlocksRequest, Null]("addAttributeViewBlocks", "/api/av/addAttributeViewBlocks", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
@@ -1862,6 +1875,9 @@ var CreateAttributeViewItemWithMarkdown = define[CreateAttributeViewItemWithMark
 
 // 批量绑定先解析所有目标；歧义时尚未创建文档或改动绑定，selection 对共享的保存路径生效。
 var CreateAttributeViewItemDocs = define[CreateAttributeViewItemDocsRequest, AVCreateItemDocsResult]("createAttributeViewItemDocs", "/api/av/createAttributeViewItemDocs", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{DataOnError: true, AdditionalCodes: []int{1}}, "POST")
+
+// excludeBoundBlockIDs 可选，在限制结果数量前排除已绑定全部指定块的数据库及其视图。
+// 按块 ID 匹配，不受视图筛选影响。省略、null 或空数组均保留原有结果，可与 excludes 叠加。
 var SearchAttributeView = define[SearchAttributeViewRequest, AVSearchData]("searchAttributeView", "/api/av/searchAttributeView", AuthenticatedAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 var RenderSnapshotAttributeView = define[RenderSnapshotAttributeViewRequest, AVArchiveRenderData]("renderSnapshotAttributeView", "/api/av/renderSnapshotAttributeView", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")
 var RenderHistoryAttributeView = define[RenderHistoryAttributeViewRequest, AVArchiveRenderData]("renderHistoryAttributeView", "/api/av/renderHistoryAttributeView", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")
@@ -1880,6 +1896,10 @@ var RenderHistoryAttributeView = define[RenderHistoryAttributeViewRequest, AVArc
 // 同库模板一并延后；仅排序依赖模板时先返回条目，完成查询后确定顺序。
 // 筛选、分组、统计、日历和嵌套视图依赖模板时仅返回结构，完成查询后重新请求最终结果。
 // 发布读者未指定 blockID 时，数据库至少有一个可发现且有权访问的数据库块。统计仅使用读者有权访问的行和关联值。
+// 树形表格、列表的 views[].subItemsFilterRootsOnly 默认为 false。为 true 时视图筛选仅判断顶层条目，
+// 保留的后代一并参与统计，当前文档筛选和搜索仍逐条匹配。平铺请求忽略此选项。
+// 仅筛选顶层条目时，自身不符合视图筛选但随顶层条目保留的子项标记 hierarchy.filterMismatch=true。
+// 省略表示无需淡化。只为补齐路径而显示的祖先仍只标记 context，不参与统计。
 var RenderAttributeView = define[RenderAttributeViewRequest, AVRenderResult]("renderAttributeView", "/api/av/renderAttributeView", AuthenticatedAccess, JSONBody, ResponseOptions{DataOnError: true, FastJSON: true}, "POST")
 var GetAttributeViewCalendarUndated = define[AVCalendarUndatedRequest, AVCalendarUndatedData]("getAttributeViewCalendarUndated", "/api/av/getAttributeViewCalendarUndated", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 
@@ -2194,6 +2214,7 @@ var SystemAddUIProcess = define[EmptyRequest, Null]("addUIProcess", "/api/system
 // 请求头 X-Siyuan-Template-App/Session 指定当前非发布主窗口，启用格式 10 的事件 HTTP 规则会返回 httpAutomationJobs。
 // 编辑先提交，再由该窗口继续单次任务，网络等待不阻塞编辑；输入中的 httpAutomationJobs 被忽略。
 // 任务仅包含标识和摘要，不持有明文快照；无有效窗口的 API 写入只保存编辑，不执行事件 HTTP 动作。
+// setAttrViewSubItemsFilterRootsOnly 通过布尔值 data 设置指定树形表格或列表的筛选范围，false 恢复逐条筛选。
 var PerformTransactions = define[PerformTransactionsRequest, []*Transaction]("performTransactions", "/api/transactions", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{AdditionalCodes: []int{-409}}, "POST")
 var UndoState = define[TransactionUndoStateRequest, TransactionUndoState]("undoState", "/api/transactions/undoState", AuthenticatedAccess, JSONBody, ResponseOptions{}, "POST")
 var PerformUndo = define[TransactionHistoryRequest, TransactionHistoryResult]("performUndo", "/api/transactions/undo", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
@@ -2209,6 +2230,8 @@ var AnkiConnect = define[AnkiConnectRequest, AnkiConnectResponse]("ankiConnect",
 var ActivateFlashcardMigration = define[FlashcardV2ActivateFlashcardMigrationRequest, FlashcardV2LegacyActivationResult]("activateFlashcardMigration", "/api/flashcard/activateMigration", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // CreateAdvancedFlashcardSource 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+// 整块分组挖空可用 contextBlockIDs 指定 blockIDs 中只显示的块，不能重复或加入分组。其余块至少一个，须全部显式分组。
+// 省略或留空时沿用原规则，未指定 clozeGroups 时每块一组，指定后须覆盖所有挖空目标。
 // 图片遮挡组可用 visibleRegion 指定复习区域，归一化矩形须位于原图内并覆盖本组的每个遮挡，省略时显示整张图。
 // 图片遮挡组可用 stepOrder 按顺序揭晓，须包含本组的所有遮挡且至少有两步；生成同一张卡，最后统一评分。
 var CreateAdvancedFlashcardSource = define[FlashcardV2AdvancedSourceRequest, FlashcardV2AdvancedSourceResult]("createAdvancedFlashcardSource", "/api/flashcard/createAdvancedSource", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
@@ -2261,13 +2284,16 @@ var GetFlashcardStatistics = define[FlashcardV2StatisticsRequest, FlashcardV2Sta
 // GetFlashcardStudyPolicy 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
 var GetFlashcardStudyPolicy = define[FlashcardV2GetFlashcardStudyPolicyRequest, FlashcardV2EntityData]("getFlashcardStudyPolicy", "/api/flashcard/getStudyPolicy", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")
 
-// ImportAnkiFlashcardPackage 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
-var ImportAnkiFlashcardPackage = define[FlashcardV2AnkiUploadRequest, FlashcardV2AnkiImportReport]("importAnkiFlashcardPackage", "/api/flashcard/importAnkiPackage", AuthenticatedAccess|AdminAccess|WritableAccess, MultipartBody, ResponseOptions{}, "POST")
+// ImportAnkiFlashcardPackage 使用 file、notebookID 和独立的 operationID 导入一个卡包，失败返回 code=-1 和空 data。
+// 批量导入时每个包传 preserveMissing="true" 保留同一集合中未包含的卡源，省略或其他值沿用单包清理规则。重试须保持参数不变。
+var ImportAnkiFlashcardPackage = define[FlashcardV2AnkiImportRequest, FlashcardV2AnkiImportReport]("importAnkiFlashcardPackage", "/api/flashcard/importAnkiPackage", AuthenticatedAccess|AdminAccess|WritableAccess, MultipartBody, ResponseOptions{}, "POST")
 
 // InspectInvalidFlashcardSources 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
 var InspectInvalidFlashcardSources = define[EmptyRequest, FlashcardV2InvalidSourcesReport]("inspectInvalidFlashcardSources", "/api/flashcard/inspectInvalidSources", AuthenticatedAccess|AdminAccess, NoBody, ResponseOptions{}, "POST")
 
-// ListFlashcardConflicts 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+// ListFlashcardConflicts 返回未解决的闪卡实体冲突。limit 取 1 到 1000；reviewSetID 非空时只查询该复习集。
+// 省略 reviewSetID、传 null 或空字符串时列出所有类型的冲突。复习集冲突优先，两类均按发现时间排列。
+// 结果在排序后按 limit 截取；失败返回 code=-1 和空 data。
 var ListFlashcardConflicts = define[FlashcardV2ListFlashcardConflictsRequest, []FlashcardV2EntityConflictGroup]("listFlashcardConflicts", "/api/flashcard/listConflicts", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // ListFlashcardEntities 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
@@ -2291,12 +2317,14 @@ var PreviewFlashcardMigration = define[EmptyRequest, FlashcardV2LegacyFlashcardM
 // PreviewFlashcardReviewSet 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
 // 合并动态成员、纳入和排除后，按 queryCards 的同一规则排序再分页。
 // orderedCardIDs 与卡包成员和查询条件取交集，再按相同规则排序和分页。
+// returnCards 和 includeReviewSetIDs 同时开启时按 queryCards 规则返回所有所属卡包的 reviewSetIDs，默认省略。
 var PreviewFlashcardReviewSet = define[FlashcardV2PreviewFlashcardReviewSetRequest, FlashcardV2ReviewSetCardPage]("previewFlashcardReviewSet", "/api/flashcard/previewReviewSet", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // ReconcileFlashcardSource 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
 var ReconcileFlashcardSource = define[FlashcardV2ReconcileFlashcardSourceRequest, FlashcardV2ReconcileResult]("reconcileFlashcardSource", "/api/flashcard/reconcileSource", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 
-// ResolveFlashcardConflict 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+// ResolveFlashcardConflict 按选中的版本合并闪卡冲突。当现行卡源引用与所有冲突分支的内容完全一致时，
+// 来源块暂不可用仍可合并修订，加密笔记本限制仍然适用。失败返回 code=-1 和空 data。
 var ResolveFlashcardConflict = define[FlashcardV2ConflictResolutionRequest, FlashcardV2EntityRevision]("resolveFlashcardConflict", "/api/flashcard/resolveConflict", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // RestoreFlashcardSourceHistory 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
@@ -2328,17 +2356,22 @@ var SetFlashcardTagAssignments = define[FlashcardV2SetTagAssignmentsRequest, Fla
 
 // StartFlashcardSession 创建闪卡会话；失败返回 code=-1 和空 data。
 // 新建间隔复习使用默认排序且未提供 cardIDs 时，同优先级先选学习中和重学中卡片，再选到期旧卡和新卡。
+// 间隔复习可传 normalOrder，在筛选到期卡后、应用每日和单轮限额前排序。省略或 null 保留原顺序。
+// 两种模式的排序参数仅适用于各自模式，支持 due（最早到期）、difficulty（最难）、lapses（遗忘最多）优先
+// 和 random（按会话种子打乱）。并列时保留原顺序，重试须使用相同排序，已有会话保持原队列。
 // 强化模式可用 reinforcementOrder 临时排序，并用 reinforcementLimit 设置独立总上限（1 到 500）。
 // 省略独立总上限时沿用新旧卡限额。使用独立总上限时，session.reinforcementTotal 报告截断前卡片数。
 var StartFlashcardSession = define[FlashcardV2StudyQueueRequest, FlashcardV2StudyQueueResult]("startFlashcardSession", "/api/flashcard/startSession", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 
-// SummarizeFlashcardReviewSets 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+// SummarizeFlashcardReviewSets 批量返回复习集的卡片数和到期数。成功响应的 summaries 省略有未解决冲突的复习集。
+// 请求最多包含 1000 个不同的复习集，now 为正数的毫秒时间戳；复习集不存在或查询失败时返回 code=-1 和空 data。
 var SummarizeFlashcardReviewSets = define[FlashcardV2SummarizeFlashcardReviewSetsRequest, FlashcardV2SummariesData]("summarizeFlashcardReviewSets", "/api/flashcard/summarizeReviewSets", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // UndoFlashcardReview 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
 var UndoFlashcardReview = define[FlashcardV2ReviewUndoRequest, FlashcardV2ReviewUndoResult]("undoFlashcardReview", "/api/flashcard/undoReview", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // UpdateAdvancedFlashcardSource 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+// 整块分组挖空的 contextBlockIDs 与创建接口规则相同，省略或留空时没有只显示的块。保留分组 ID 可沿用原卡的复习进度。
 var UpdateAdvancedFlashcardSource = define[FlashcardV2AdvancedSourceUpdateRequest, FlashcardV2AdvancedSourceResult]("updateAdvancedFlashcardSource", "/api/flashcard/updateAdvancedSource", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // UpdateBasicFlashcardDirection 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
@@ -2381,6 +2414,7 @@ var AIMemoryCancel = define[AIMemoryTaskRequest, EmptyRequest]("cancelAIMemory",
 var AIMemoryCapabilities = define[EmptyRequest, AIMemoryCapabilitiesData]("capabilitiesAIMemory", "/api/ai/memory/capabilities", AuthenticatedAccess|AdminAccess, NoBody, ResponseOptions{}, "POST")
 
 // PreviewAdvancedFlashcardSource 只读构造内置静态题型模型及普通块快照，不打开闪卡存储或迁移旧数据。
+// 整块分组挖空的 contextBlockIDs 与创建接口规则相同，省略或留空时没有只显示的块，显式指定的块只展示、不生成卡片。
 // 来源必须存在于开放的非加密笔记本；不支持动态干扰项和插件，最多 1000 个块和变体。
 // 图片遮挡组的 visibleRegion 与创建接口使用相同的复习区域校验。
 // 模型 ID 仅供草稿渲染，未保存卡片、排期、历史或会话；失败返回 code=-1 和空 data。

@@ -46,7 +46,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": "B3log Open Source"
+									"TextMarkTextContent": "SiYuan"
 								},
 								{
 									"Type": "NodeText",
@@ -55,8 +55,42 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "a",
-									"TextMarkAHref": "https://x.com/b3logos",
-									"TextMarkTextContent": "https://x.com/b3logos"
+									"TextMarkAHref": "https://x.com/siyuan_note",
+									"TextMarkTextContent": "https://x.com/siyuan_note"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261213123600-82f0ded",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261213123600-82f0ded",
+						"updated": "20261213123600"
+					},
+					"Children": [
+						{
+							"ID": "20261213123600-cce293b",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261213123600-cce293b",
+								"updated": "20261213123600"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "YouTube "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://www.youtube.com/channel/UCAWYVSVjuRFdebBjAUrfnkw",
+									"TextMarkTextContent": "SiYuan"
 								}
 							]
 						}

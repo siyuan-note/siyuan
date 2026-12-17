@@ -169,6 +169,7 @@ const insertAVPastePlaceholder = (bodyElement: HTMLElement, view: IAVTable, row:
         data: view,
         row,
         rowIndex,
+        placeholder: true,
         pinIndex: getAVPastePinIndex(bodyElement),
         type: bodyElement.closest<HTMLElement>(".av")?.dataset.avType === "list" ? "list" : "table",
     }));
@@ -214,6 +215,7 @@ const syncAVPasteRowCells = (options: {
         data: options.view,
         row: options.row,
         rowIndex: options.rowIndex,
+        placeholder: true,
         pinIndex: getAVPastePinIndex(options.bodyElement),
         type: options.bodyElement.closest<HTMLElement>(".av")?.dataset.avType === "list" ? "list" : "table",
     });
@@ -255,6 +257,7 @@ const confirmAVPasteHeader = () => {
             }
         };
         const dialog = new AdaptiveDialog({
+            titleIcon: "iconPaste",
             title: window.siyuan.languages.avPasteHeaderTitle,
             content: `<div class="b3-dialog__content">
     <div class="ft__breakword">${window.siyuan.languages.avPasteHeaderTip}</div>

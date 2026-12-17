@@ -60,6 +60,7 @@ export const openFlashcardV2SourceHistory = async (sourceID: string, changed: ()
     const lang = window.siyuan.languages;
     let closed = false;
     const dialog = new Dialog({
+        titleIcon: "iconHistory",
         title: lang.flashcardSourceHistory,
         width: isMobile() ? "92vw" : "900px",
         height: "80vh",
@@ -212,6 +213,7 @@ ${renderSourceHistoryConfiguration(item.revision.payload.generationConfig, ids, 
         } else if (target.dataset.action === "restore" && selected && !restore.disabled) {
             const revisionID = selected.revision.revisionID;
             confirmDialog({
+                titleIcon: "iconRestore",
                 title: lang.flashcardSourceRestore,
                 text: lang.flashcardSourceRestoreConfirm,
                 confirm: async () => {

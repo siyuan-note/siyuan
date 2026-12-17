@@ -7,10 +7,36 @@ import * as escape from "./escape";
 import * as mergePathSegments from "./mergePathSegments";
 
 const names = loadModule<typeof import("./pathName")>("src/util/pathName.ts", {
+    URL,
     window: {siyuan: {languages: {_kernel: {16: "Untitled"}}}},
     require: (id: string) => id === "path" ? path : id === "./escape" ? escape :
-        id === "./mergePathSegments" ? mergePathSegments : {},
+        id === "./mergePathSegments" ? mergePathSegments :
+            id === "../protyle/util/compatibility" ? {isWindows: () => false} : {},
 }, ScriptTarget.ES2021);
+
+test("only local file opening sends the requesting window's current appearance", () => {
+    const sent: unknown[] = [];
+    const dataset = {themeMode: "dark", uiDensity: "compact"};
+    const {useShell} = loadModule<typeof import("./pathName")>("src/util/pathName.ts", {
+        document: {documentElement: {dataset}},
+        require: (id: string) => ({
+            "./hostCapabilities": {getHostCapabilities: () => ({localFileSystem: true})},
+            "../constants": {Constants: {SIYUAN_CMD: "siyuan-cmd"}},
+            electron: {ipcRenderer: {send: (_: string, data: object) => sent.push({...data})}},
+        })[id] || {},
+    }, ScriptTarget.ES2021);
+    const filePath = "attachment.docx";
+    useShell("openPath", filePath);
+    dataset.themeMode = "light";
+    dataset.uiDensity = "comfortable";
+    useShell("openPath", filePath);
+    useShell("showItemInFolder", filePath);
+    assert.deepEqual(sent, [
+        {cmd: "openPath", filePath, themeMode: "dark", compact: true},
+        {cmd: "openPath", filePath, themeMode: "light", compact: false},
+        {cmd: "showItemInFolder", filePath},
+    ]);
+});
 
 test("document display names preserve complete literal titles", () => {
     for (const title of ["Plain", "A/B", "/A//B/", "A／B", "A%2FB", ".", "..", "/", "A/../B",
@@ -46,6 +72,15 @@ test("asset names and extensions ignore query strings and fragments", () => {
         assert.equal(names.getAssetExtension(assetPath), extension, assetPath);
         assert.equal(names.getAssetName(assetPath), name, assetPath);
     }
+});
+
+test("file URLs classify as local file links and retain the network-path check", () => {
+    for (const address of ["file:///notes/report.txt", "file://localhost/notes/report.txt", "File:///notes/report.txt"]) {
+        assert.equal(names.isLocalPath(address), true, address);
+        assert.equal(names.isNetworkFilePath(address), false, address);
+    }
+    assert.equal(names.isNetworkFilePath("file://files.invalid/shared/report.txt"), true);
+    assert.equal(names.isLocalPath("https://example.com/report.txt"), false);
 });
 
 test("storage paths keep valid segments inside the root", () => {

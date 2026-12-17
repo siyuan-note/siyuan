@@ -26,7 +26,7 @@ func TestValidateLegacyJournalChecksums(t *testing.T) {
 	if batch.OperationDigest, err = checksum(batch.Changes); err != nil {
 		t.Fatal(err)
 	}
-	if err = sealBatch(&batch); err != nil {
+	if batch.Checksum, err = checksum(batch); err != nil {
 		t.Fatal(err)
 	}
 	replayed := batch

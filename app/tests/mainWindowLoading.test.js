@@ -36,7 +36,7 @@ const runCase = async (sources, options) => {
     const functions = {isWindow: () => false, setToolbarLeftMac() {}};
     const tabletInsets = load(sources.tabletInsets);
     const tabs = load(sources.tabs, {"../util/functions": functions, "./getAll": {getAllWnds},
-        "./androidTabletInsets": tabletInsets});
+        "./androidTabletInsets": tabletInsets, "./androidTabletTabStrip": load(sources.tabletTabStrip)});
     const compatibility = {isMac: () => false, isWindows: () => true,
         applyPlatformClasses() { document.body.classList.add(options.native ? "body--windows" : "body--linux"); },
         initWindowOpenOverride() {}, initNativeDialogOverride() {}};
@@ -187,7 +187,8 @@ if (process.versions.electron && process.type === "browser") {
         for (const [key, file] of Object.entries({host: "boot/onGetConfig.ts", browserHost: "boot/onGetConfig.ts",
             loading: "boot/loading.ts", paint: "util/windowPaint.ts", controls: "boot/windowControls.ts",
             overlay: "boot/windowControlsOverlay.ts", harmonyControls: "boot/harmonyWindowControls.ts",
-            tabs: "layout/tabUtil.ts", tabletInsets: "layout/androidTabletInsets.ts", color: "util/color.ts"})) {
+            tabs: "layout/tabUtil.ts", tabletInsets: "layout/androidTabletInsets.ts", tabletTabStrip: "layout/androidTabletTabStrip.ts",
+            color: "util/color.ts"})) {
             const source = require("ifdef-loader/preprocessor").parse(fs.readFileSync(path.join(__dirname, "../src", file), "utf8"),
                 {BROWSER: key === "browserHost", MOBILE: false}, false, true);
             sources[key] = ts.transpileModule(source, {compilerOptions: {module: ts.ModuleKind.CommonJS,

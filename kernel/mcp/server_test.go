@@ -119,8 +119,12 @@ func TestModernProtocolClient(t *testing.T) {
 		session.Close()
 	})
 
-	if result := session.InitializeResult(); result == nil || result.ProtocolVersion != protocolVersion20260728 {
+	result := session.InitializeResult()
+	if result == nil || result.ProtocolVersion != protocolVersion20260728 {
 		t.Fatalf("unexpected protocol version: %#v", result)
+	}
+	if !strings.Contains(result.Instructions, "[Block title](siyuan://blocks/20261211000000-abcdefg)") {
+		t.Fatalf("modern client did not receive block link instructions: %q", result.Instructions)
 	}
 	if session.ID() != "" {
 		t.Fatalf("modern protocol must not create a session ID: %q", session.ID())
@@ -231,6 +235,49 @@ func TestContentToolDescriptionsReachMCPClients(t *testing.T) {
 	}
 	if len(contentTools) != 0 {
 		t.Fatalf("content tools were not listed: %v", contentTools)
+	}
+}
+
+func TestFlashcardMCPToolsAdvertiseReadAndWriteEffects(t *testing.T) {
+	server, httpServer := newTestHTTPServer(t)
+	want := map[string]bool{
+		"flashcard_list_review_sets": true, "flashcard_get_review_set": true,
+		"flashcard_query_cards": true, "flashcard_get_stats": true,
+		"flashcard_add_cards": false, "flashcard_update_card": false, "flashcard_remove_cards": false,
+	}
+	for name := range want {
+		tool := tools.GetTool(name)
+		if tool == nil || tool.AgentOnly || tool.Source != "native" {
+			t.Fatalf("flashcard tool is missing from the shared registry: %s", name)
+		}
+		effects, found := tool.EffectsFor("")
+		if readOnly := want[name]; !found || !effects.LocalRead || effects.LocalWrite == readOnly {
+			t.Fatalf("unexpected effects for %s: %+v", name, effects)
+		}
+		syncTool(server, name, tool)
+	}
+	client := mcpsdk.NewClient(&mcpsdk.Implementation{Name: "flashcard-mcp-test", Version: "1.0.0"}, nil)
+	session, err := client.Connect(t.Context(), &mcpsdk.StreamableClientTransport{Endpoint: httpServer.URL}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { session.Close() })
+	result, err := session.ListTools(t.Context(), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tool := range result.Tools {
+		expected, found := want[tool.Name]
+		if !found {
+			continue
+		}
+		if readOnly := tool.Annotations != nil && tool.Annotations.ReadOnlyHint; readOnly != expected {
+			t.Fatalf("MCP client received the wrong read-only hint for %s", tool.Name)
+		}
+		delete(want, tool.Name)
+	}
+	if len(want) != 0 {
+		t.Fatalf("MCP client did not receive all flashcard tools: %v", want)
 	}
 }
 
@@ -546,7 +593,8 @@ func TestNonTextToolContentIsPreserved(t *testing.T) {
 		InputSchema: tools.ToolSchema{Type: "object"},
 		Handler: func(map[string]any) (tools.CallToolResult, error) {
 			return tools.CallToolResult{
-				Content: []tools.ContentItem{imageContent},
+				Content:          []tools.ContentItem{imageContent},
+				ModelAttachments: []tools.ModelAttachment{{Type: "image", MIMEType: "image/jpeg", Data: []byte("preview")}},
 			}, nil
 		},
 	})
@@ -564,8 +612,12 @@ func TestNonTextToolContentIsPreserved(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(result.Content) != 1 {
+	if len(result.Content) != 2 {
 		t.Fatalf("unexpected content: %#v", result.Content)
+	}
+	preview, ok := result.Content[1].(*mcpsdk.ImageContent)
+	if !ok || string(preview.Data) != "preview" || preview.MIMEType != "image/jpeg" {
+		t.Fatalf("unexpected preview: %#v", result.Content[1])
 	}
 	image, ok := result.Content[0].(*mcpsdk.ImageContent)
 	if !ok || string(image.Data) != "image-data" || image.MIMEType != "image/png" {
@@ -742,11 +794,15 @@ func TestLegacyProtocolSession(t *testing.T) {
 			var initializeResponse struct {
 				Result struct {
 					ProtocolVersion string `json:"protocolVersion"`
+					Instructions    string `json:"instructions"`
 				} `json:"result"`
 			}
 			decodeResponse(t, response, &initializeResponse)
 			if initializeResponse.Result.ProtocolVersion != protocolVersion {
 				t.Fatalf("unexpected legacy protocol version: %q", initializeResponse.Result.ProtocolVersion)
+			}
+			if !strings.Contains(initializeResponse.Result.Instructions, "[Block title](siyuan://blocks/20261211000000-abcdefg)") {
+				t.Fatalf("legacy client did not receive block link instructions: %q", initializeResponse.Result.Instructions)
 			}
 
 			response = postMCP(t, httpServer.URL,

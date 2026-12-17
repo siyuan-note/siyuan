@@ -8,7 +8,7 @@ import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
 const {parse} = require("ifdef-loader/preprocessor");
 
 const createPanel = (mobile: boolean) => {
-    const siyuan = {config: {readonly: false, editor: {readOnly: true, databaseAttrShow: true}},
+    const siyuan = {config: {readonly: false, editor: {readOnly: true, databaseAttrShow: true}, fileTree: {noSplitScreenWhenOpenTab: false}},
         isPublish: false, languages: {}, dialogs: [] as unknown[]};
     const source = {app: {}, disabled: false, block: {rootID: "document"}, options: {history: {}}} as IProtyle;
     const target = {disabled: true, block: {rootID: "document"}, highlight: {}, hint: {}, id: "row"} as IProtyle;

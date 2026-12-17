@@ -406,8 +406,10 @@ for (const mobile of [true, false]) {
             }).outputText;
         }
         const scss = readFileSync(path.join(__dirname, "../../assets/scss/protyle/_protyle.scss"), "utf8");
-        const css = compileString(scss.slice(scss.indexOf(".protyle-breadcrumb {"),
-            scss.indexOf('.b3-menu[data-name^="breadcrumb-children-"')), {logger: Logger.silent}).css;
+        const css = compileString('@use "util/mixin";\n' + scss.slice(scss.indexOf(".protyle-breadcrumb {"),
+            scss.indexOf('.b3-menu[data-name^="breadcrumb-children-"')), {
+            loadPaths: [path.join(__dirname, "../../assets/scss")], logger: Logger.silent,
+        }).css;
         const source = `const __name = value => value; (${browserCases.toString()})(${JSON.stringify(sources)}, ${mobile}, ${JSON.stringify(css)})`;
         const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-breadcrumb-dom-"));
         const script = path.join(temporary, "run.cjs");

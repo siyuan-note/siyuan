@@ -10,6 +10,7 @@ import {getCloudURL, getIndexURL} from "../util/about";
 import {iOSPurchase} from "../../util/iOSPurchase";
 import {mountBuiltinAIHistoryEntry} from "./ai/builtinAIWallet";
 import {restorePendingBuiltinAIRequests} from "../../ai/builtinPending";
+import {refreshBuiltinAIAccount} from "../../ai/builtinAccount";
 import {hideElements} from "../../protyle/ui/hideElements";
 /// #if MOBILE
 import {closePanel} from "../../mobile/util/closePanel";
@@ -68,6 +69,9 @@ export const refreshCloudUser = async (force = false, root?: Element) => {
     icon?.classList.add("fn__rotate");
     try {
         const result = await requestCloudUserRefresh(key, force);
+        if (force && result?.code === 0 && key === getCloudUserRefreshKey()) {
+            void refreshBuiltinAIAccount();
+        }
         if (result && root?.isConnected) {
             if (result.code !== 0) {
                 showMessage(result.msg);
@@ -273,12 +277,13 @@ const bindAccountMainEvent = (accountSettingsRoot: Element) => {
 };
 
 const showDeactivateConfirm = (callback: () => void) => {
-    confirmDialog({title: "⚠️ " + window.siyuan.languages.deactivateUser, text: window.siyuan.languages.deactivateUserTip, confirm: callback});
+    confirmDialog({titleIcon: "iconTriangleAlert", title: window.siyuan.languages.deactivateUser, text: window.siyuan.languages.deactivateUserTip, confirm: callback});
 };
 
 const openAccountDeactivateAuthDialog = () => {
     const dialog = new AdaptiveDialog({
-        title: "⚠️ " + window.siyuan.languages.deactivateUser,
+        titleIcon: "iconTriangleAlert",
+        title: window.siyuan.languages.deactivateUser,
         width: isMobile() ? "92vw" : "520px",
         content: `<div class="config-account--auth">${genAccountAuthHTML("deactivate")}</div>`,
     });
@@ -319,6 +324,7 @@ const bindAccountPaymentEvent = (accountSettingsRoot: Element) => {
                 activationCodeInput.value = "";
             }
             confirmDialog({
+                titleIcon: "iconKey",
                 title: window.siyuan.languages.activationCode,
                 text: response.msg,
                 confirm: () => {

@@ -79,8 +79,8 @@ func GetSyncSourceState() (ret apicontract.SyncSourceState, err error) {
 	if err != nil {
 		return ret, err
 	}
-	changed, err := repo.SyncSourceChanged()
-	if err != nil || !changed && Conf.Sync.Load().Mode != 3 {
+	sourceChanged, err := repo.SyncSourceChanged()
+	if err != nil || !sourceChanged && Conf.Sync.Load().Mode != 3 {
 		return ret, err
 	}
 	remote, err := repo.GetCloudLatest(newSyncContext())
@@ -95,7 +95,8 @@ func GetSyncSourceState() (ret apicontract.SyncSourceState, err error) {
 		return ret, err
 	}
 	defer checkout.finish(repo, &err)
-	if _, err = repo.IndexWithOptions("Preview one-way sync", false, nil, dejavu.IndexOptions{FullCheck: true}); err != nil {
+	// 同源预览复用已校验的文件记录，确认同步方向时仍完整校验本地内容。
+	if _, err = repo.IndexWithOptions("Preview one-way sync", false, nil, dejavu.IndexOptions{FullCheck: sourceChanged}); err != nil {
 		return ret, err
 	}
 	preview, err := repo.PreviewSyncSource(remote, newSyncContext())
@@ -106,7 +107,7 @@ func GetSyncSourceState() (ret apicontract.SyncSourceState, err error) {
 	if err != nil {
 		return ret, err
 	}
-	ret = apicontract.SyncSourceState{Pending: changed && remote.ID != "", Source: syncSourceIdentity(Conf.Sync.Load().Provider, c),
+	ret = apicontract.SyncSourceState{Pending: sourceChanged && remote.ID != "", Source: syncSourceIdentity(Conf.Sync.Load().Provider, c),
 		LocalID: preview.LocalID, CloudID: remote.ID, LocalFiles: preview.LocalFiles, CloudFiles: len(remote.Files),
 		CloudCreated: remote.Created, CloudDevice: remote.SystemName, UploadFiles: preview.UploadFiles,
 		OverwriteFiles: preview.OverwriteFiles, RemoveFiles: preview.RemoveFiles}

@@ -31,11 +31,12 @@ type AVNestedChildPage struct {
 }
 
 type AVItemHierarchy struct {
-	ParentID   string `json:"parentID,omitempty"`
-	Depth      int    `json:"depth"`
-	ChildCount int    `json:"childCount"`
-	Context    bool   `json:"context"`
-	Expanded   bool   `json:"expanded"`
+	ParentID       string `json:"parentID,omitempty"`
+	Depth          int    `json:"depth"`
+	ChildCount     int    `json:"childCount"`
+	Context        bool   `json:"context"`
+	FilterMismatch bool   `json:"filterMismatch,omitempty"`
+	Expanded       bool   `json:"expanded"`
 }
 
 type AVSubItemsConfig struct {

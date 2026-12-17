@@ -74,7 +74,7 @@ test("a file request is routed to the editor before remote mode rejects the inst
 });
 
 test("normal launches and macOS activation from a Markdown-only process restore workspace startup checks", async t => {
-    const scenarios = ["existing", "explicit", "environment", "first", "missing", "crash"] as const;
+    const scenarios = ["existing", "choice", "explicit", "environment", "first", "missing", "crash"] as const;
     const entries = ["second-instance", "activate"] as const;
     for (const {scenario, entry} of scenarios.flatMap(scenario => entries.map(entry => ({scenario, entry})))) {
         if (entry === "activate" && scenario === "explicit") continue;
@@ -88,6 +88,7 @@ test("normal launches and macOS activation from a Markdown-only process restore 
             const missing = path.join(directory, "missing");
             if (scenario !== "first") fs.writeFileSync(path.join(directory, "workspace.json"),
                 JSON.stringify([workspace, ...(scenario === "missing" ? [missing] : [])]));
+            if (scenario !== "existing") fs.writeFileSync(path.join(directory, "workspace-selection.json"), JSON.stringify({enabled: true}));
             const environmentWorkspace = process.env.SIYUAN_WORKSPACE_PATH;
             delete process.env.SIYUAN_WORKSPACE_PATH;
             if (scenario === "environment") process.env.SIYUAN_WORKSPACE_PATH = path.join(directory, "environment");
@@ -152,6 +153,7 @@ test("normal launches and macOS activation from a Markdown-only process restore 
             startSecondInstance({initKernel: async request => {requests.push(request); return 6806;},
                 initMainWindow: port => {opened.push(port);}});
             const argv = ["siyuan", ...(scenario === "explicit" ? ["--workspace=" + workspace] : [])];
+            if (scenario === "choice") argv.push("--port=7123", "--safe-mode=true");
             const launch = () => entry === "activate" ? app.emit("activate", {}) :
                 queueSecondInstance({} as ElectronEvent, argv);
             launch();
@@ -168,7 +170,10 @@ test("normal launches and macOS activation from a Markdown-only process restore 
                 assert.equal(requests.length, 0);
                 assert.equal(windows.length, 1);
                 assert.equal(path.basename(windows[0].file), scenario === "first" ? "init.html" : "workspace.html");
-                if (scenario === "missing") assert.equal(windows[0].query.missing, missing);
+                if (scenario === "choice" || scenario === "missing") {
+                    assert.equal(windows[0].query.missing, scenario === "missing" ? missing : "");
+                    assert.deepEqual(JSON.parse(windows[0].query.workspaces), [workspace]);
+                }
                 if (scenario === "crash") {
                     assert.equal(windows[0].query.crash, "1");
                     assert.equal(windows[0].query.workspace, workspace);
@@ -187,7 +192,8 @@ test("normal launches and macOS activation from a Markdown-only process restore 
                 await Promise.resolve();
                 assert.equal(requests.length, 1);
                 assert.equal(requests[0].workspace, workspace);
-                assert.equal(requests[0].safeMode, scenario === "crash");
+                assert.equal(requests[0].safeMode, scenario === "crash" || (scenario === "choice" && entry !== "activate"));
+                if (scenario === "choice" && entry !== "activate") assert.equal(requests[0].port, "7123");
                 assert.deepEqual(opened, [6806]);
                 assert.equal(listeners.size, 0);
                 if (scenario === "crash") assert.equal(fs.existsSync(runtime.paths.appCrashMarkerPath), false);

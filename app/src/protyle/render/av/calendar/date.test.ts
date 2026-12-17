@@ -139,6 +139,23 @@ test("calendar packing splits cross-week events without overlapping lanes", () =
     assert.equal(segments[0].ends, false);
 });
 
+test("separate calendar fields use only their primary dates", () => {
+    const date = (dayText?: string): IAVCellValue => ({type: "date", date: {content: dayText && day(dayText),
+        isNotEmpty: !!dayText, isNotTime: true, hasEndDate: true, isNotEmpty2: true, content2: day("2026-03-21")}});
+    const start = date("2026-03-08");
+    const end = date("2026-03-10");
+    assert.deepEqual(getCalendarInterval(start, "", {value: end}),
+        {start: day("2026-03-08"), end: day("2026-03-11"), invalid: false});
+    assert.deepEqual(getCalendarInterval(start, "", {value: date()}),
+        {start: day("2026-03-08"), end: day("2026-03-09"), invalid: false});
+    assert.deepEqual(getCalendarInterval(date(), "", {value: end}),
+        {start: day("2026-03-10"), end: day("2026-03-11"), invalid: false});
+    assert.deepEqual(getCalendarInterval(end, "", {value: start}),
+        {start: day("2026-03-10"), end: day("2026-03-11"), invalid: true});
+    assert.equal(getCalendarInterval(date(), "", {value: date()}), undefined);
+    assert.equal(getCalendarInterval(start).end, day("2026-03-22"));
+});
+
 test("drag preserves wall-clock times and supports either endpoint", () => {
     const start = new Date(2026, 2, 7, 10, 30).getTime();
     const end = new Date(2026, 2, 9, 16, 45).getTime();

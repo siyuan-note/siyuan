@@ -79,7 +79,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ファイルシステム上に "
+					"Data": "テキストファイル "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -88,7 +88,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ というテキストファイルを作成して編集します。各行が除外するパスとして機能する gitignore 構文をサポートしています:"
+					"Data": " を開くか新規作成し、除外するパスを 1 行に一つずつ gitignore の書式で書きます。例のノートブック ID と文書 ID は自分のものに置き換えてください。"
 				}
 			]
 		},
@@ -150,17 +150,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "20210808180117-6v0mkxr/20200923234011-ieuun1p.sy"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: data/20210808180117-6v0mkxr というノートブックにある 20200923234011-ieuun1p.sy というドキュメントのインデックスを除外します"
+									"Data": " は指定した文書だけを除外"
 								}
 							]
 						}
@@ -188,17 +184,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "20210808180117-6v0mkxr/**/*"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: data/20210808180117-6v0mkxr というノートブックにあるすべてのドキュメントのインデックスを除外します"
+									"Data": " はノートブック内の全ての文書を除外"
 								}
 							]
 						}

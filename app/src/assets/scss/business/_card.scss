@@ -1,3 +1,4 @@
+@use "../util/mixin";
 @use "../util/function";
 
 .workspace-review-outline--active {
@@ -42,8 +43,7 @@
 }
 
 .card__v2-session .block__icon:focus-visible {
-  outline: 2px solid var(--b3-theme-primary);
-  outline-offset: -2px;
+  @include mixin.focus-ring(2px, -2px);
 }
 
 [data-flashcard-v2-review] > .b3-dialog > .b3-dialog__scrim {
@@ -74,6 +74,12 @@
     overflow: auto hidden;
     box-shadow: none;
 
+    .block__logoicon {
+      inline-size: 20px;
+      block-size: 20px;
+      padding: 0;
+    }
+
     > .card__v2-session-toolbar {
       flex: none;
       flex-wrap: nowrap;
@@ -100,8 +106,9 @@
       padding-inline: 2px;
 
       .block__logoicon {
-        margin-inline: 0 2px;
-        padding: 0;
+        inline-size: 1em;
+        block-size: 1em;
+        margin-inline: 0 1px;
       }
     }
   }
@@ -109,8 +116,8 @@
   .card__v2-session-meta {
     align-items: center;
 
-    > .protyle-breadcrumb__icon,
-    > .card__v2-queue-counter {
+    > button {
+      min-inline-size: 44px;
       min-block-size: 44px;
     }
   }
@@ -586,6 +593,16 @@
     > * {
       visibility: hidden;
     }
+
+    &--join-start {
+      border-start-start-radius: 0;
+      border-end-start-radius: 0;
+    }
+
+    &--join-end {
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
+    }
   }
 
   &__v2-image-occlusion {
@@ -833,7 +850,7 @@
   }
 
   &__v2-anki-cloze {
-    color: var(--b3-theme-primary);
+    color: var(--b3-theme-primary-text, var(--b3-theme-primary));
     font-weight: 600;
   }
 
@@ -1705,7 +1722,7 @@
     cursor: pointer;
 
     &:hover {
-      color: var(--b3-theme-primary);
+      color: var(--b3-theme-primary-text, var(--b3-theme-primary));
     }
   }
 
@@ -1752,6 +1769,18 @@
         overflow-wrap: anywhere;
         white-space: pre-wrap;
       }
+    }
+  }
+
+  &__v2-point {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding-block: 4px;
+
+    > .block__icon {
+      min-width: 36px;
+      min-height: 36px;
     }
   }
 
@@ -1879,7 +1908,7 @@
   &__v2-managed-badge {
     padding: 0 5px;
     border-radius: 8px;
-    color: var(--b3-theme-primary);
+    color: var(--b3-theme-primary-text, var(--b3-theme-primary));
     background-color: var(--b3-theme-primary-lightest);
   }
 }
@@ -1978,9 +2007,6 @@
 }
 
 .card__v2-image-options-body {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
   padding: 8px;
 }
 
@@ -2086,8 +2112,7 @@
 
 .card__v2-managed-leading > button:focus-visible,
 .card__manage-row-actions > button:focus-visible {
-  outline: 2px solid var(--b3-theme-primary);
-  outline-offset: -2px;
+  @include mixin.focus-ring(2px, -2px);
 }
 
 .card__v2-queue-counter {
@@ -2129,8 +2154,7 @@
   }
 
   > button:focus-visible {
-    outline: 2px solid var(--b3-theme-primary);
-    outline-offset: -2px;
+    @include mixin.focus-ring(2px, -2px);
   }
 }
 
@@ -2244,7 +2268,7 @@
   }
 
   > [aria-pressed="true"] {
-    color: var(--b3-theme-primary);
+    color: var(--b3-theme-primary-text, var(--b3-theme-primary));
     box-shadow: inset 0 -2px var(--b3-theme-primary);
   }
 }
@@ -2261,7 +2285,7 @@
 }
 
 .card__manage-layout-toggle > [aria-pressed="true"] {
-  color: var(--b3-theme-primary);
+  color: var(--b3-theme-primary-text, var(--b3-theme-primary));
   background: var(--b3-theme-primary-lightest);
   border-color: var(--b3-theme-primary);
 }

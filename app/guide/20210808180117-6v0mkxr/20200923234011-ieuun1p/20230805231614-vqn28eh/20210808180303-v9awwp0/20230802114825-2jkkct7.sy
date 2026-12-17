@@ -63,7 +63,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After content reaches the cloud, open the "
+					"Data": "Open "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -72,16 +72,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " panel in SiYuan and use "
+					"Data": " ("
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Refresh"
+					"TextMarkTextContent": "Alt"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " if needed. Select an item, choose "
+					"Data": "+"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "6"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "). Choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -90,7 +99,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in its menu, and select the destination notebook or document. Check the new document at that location."
+					"Data": " from an item’s menu and select a notebook or parent document. Each item becomes a new document. If a recent item is missing, use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Refresh"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -104,7 +122,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "With an editable document open, you can instead choose "
+					"Data": "To append the content to an open, editable document, choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -113,7 +131,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to append content at the end. Successfully transferred items are removed from the cloud inbox. Check the destination content after the operation; the inbox should not be your only archive."
+					"Data": ". Both actions remove the original item from the cloud inbox once the transfer succeeds."
 				}
 			]
 		},
@@ -128,7 +146,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "How to use"
+					"Data": "Send items to your inbox"
 				}
 			]
 		},
@@ -142,7 +160,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Currently, the following method are provided for data access."
+					"Data": "With a subscription, you can send items to your inbox through the API."
 				}
 			]
 		},
@@ -157,7 +175,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Reference: API input"
+					"Data": "Send via the API"
 				}
 			]
 		},
@@ -229,7 +247,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Body"
+									"Data": "Example request body"
 								}
 							]
 						},
@@ -284,7 +302,17 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "The authentication method is the HTTP request header "
+									"Data": "Get your API token from "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://liuyun.io/settings/account",
+									"TextMarkTextContent": "LiuYun - Settings - Account"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ". Set the HTTP "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -293,7 +321,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​, the value is "
+									"Data": " header to "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -302,13 +330,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ (note case and spaces), API Token can be found at "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "a",
-									"TextMarkAHref": "https://liuyun.io/settings/account",
-									"TextMarkTextContent": "LiuYun - Settings - Account"
+									"Data": ", preserving capitalization and spaces"
 								}
 							]
 						}
@@ -370,7 +392,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Frequency limit: Up to 128 inserts per 24 hours"
+									"Data": "Send up to 128 items per 24 hours"
 								}
 							]
 						}

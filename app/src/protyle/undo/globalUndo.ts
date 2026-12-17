@@ -324,7 +324,8 @@ export const requestUndo = async (protyle: IProtyle, rootID?: string) => {
             try {
                 confirmed = await new Promise<boolean>((resolve) => {
                     confirmDialog({
-                        title: `⚠️ ${window.siyuan.languages.undo}`,
+                        titleIcon: "iconTriangleAlert",
+                        title: window.siyuan.languages.undo,
                         text: `<div data-undo-confirmation="true">${window.siyuan.languages.undoCrossDocConfirm}<div style="margin-top: 8px;">${names.map(n => `• ${n}`).join("<br>")}</div></div>`,
                         confirm: () => resolve(true),
                         cancel: () => resolve(false),

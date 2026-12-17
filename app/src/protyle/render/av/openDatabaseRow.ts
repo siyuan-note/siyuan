@@ -420,14 +420,16 @@ export const openDatabaseRowByData = async (protyle: Pick<IProtyle, "app">, data
             });
         }, true, true);
     /// #else
+    const currentPane = options?.currentPane ?? window.siyuan.config.fileTree.noSplitScreenWhenOpenTab;
+    const position = options?.position ?? (currentPane ? undefined : "right");
     if (openStandalone) {
         if (!data.databaseBlockID) {
             return false;
         }
         const opened = await openFile({
             app: protyle.app,
-            position: options?.currentPane ? undefined : options?.position || "right",
-            removeCurrentTab: options?.currentPane ? false : options && !options.keepAVPanel ? undefined : false,
+            position,
+            removeCurrentTab: options?.position && !options.keepAVPanel ? undefined : false,
             keepAVPanel: options?.keepAVPanel,
             custom: {
                 id: "siyuan-database-row",
@@ -451,12 +453,12 @@ export const openDatabaseRowByData = async (protyle: Pick<IProtyle, "app">, data
     if (!data.boundBlockID) {
         return false;
     }
-    if (options?.currentPane || (options && !options.keepAVPanel)) {
+    if (options?.currentPane || options?.position) {
         const opened = await openFileById({
             app: protyle.app,
             id: data.boundBlockID,
             notebookId: data.notebookID,
-            position: options.currentPane ? undefined : options.position,
+            position,
             removeCurrentTab: options.currentPane ? false : undefined,
             zoomIn: true,
             afterOpen(model: Editor) {
@@ -492,7 +494,7 @@ export const openDatabaseRowByData = async (protyle: Pick<IProtyle, "app">, data
         app: protyle.app,
         id: data.boundBlockID,
         notebookId: data.notebookID,
-        position: "right",
+        position,
         openNewTab: true,
         removeCurrentTab: false,
         keepAVPanel: options?.keepAVPanel,

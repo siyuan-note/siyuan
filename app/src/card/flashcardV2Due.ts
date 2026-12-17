@@ -14,6 +14,7 @@ export const openFlashcardV2Due = (cardIDs: string[], due: number, callback: () 
     let changed = false;
     const batches = Math.ceil(cardIDs.length / Math.max(batchSize, 1));
     const dialog = new Dialog({
+        titleIcon: "iconCalendar",
         title: lang.setDueTime,
         destroyCallback: () => { if (changed) { callback(); } },
         width: isMobile() ? "92vw" : "460px",

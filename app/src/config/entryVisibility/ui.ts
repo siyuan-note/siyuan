@@ -774,7 +774,7 @@ const openProfileEditor = (root: HTMLElement, profileID?: string) => {
     };
     const closeEditor = () => {
         if (JSON.stringify(draft) !== initialJSON) {
-            confirmDialog({title: window.siyuan.languages.confirm, text: window.siyuan.languages.discardUnsavedChanges, confirm: leaveEditor});
+            confirmDialog({titleIcon: "iconTriangleAlert", title: window.siyuan.languages.confirm, text: window.siyuan.languages.discardUnsavedChanges, confirm: leaveEditor});
             return;
         }
         leaveEditor();

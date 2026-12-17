@@ -14,6 +14,7 @@ export const openPluginPublishData = async (packageName: string) => {
         return;
     }
     confirmDialog({
+        titleIcon: "iconPublish",
         title: window.siyuan.languages.pluginPublishData,
         text: `<div>${escapeHtml(packageName)}</div>` +
         escapeHtml(granted ? window.siyuan.languages.pluginPublishDataRevokeTip :

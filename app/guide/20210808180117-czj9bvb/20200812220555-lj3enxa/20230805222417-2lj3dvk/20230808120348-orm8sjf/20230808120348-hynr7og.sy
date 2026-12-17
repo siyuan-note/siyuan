@@ -63,7 +63,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "内容进入云端后，在思源打开 "
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -72,16 +72,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 面板，必要时 "
+					"Data": " 面板（"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "刷新"
+					"TextMarkTextContent": "Alt"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。选择条目，在条目菜单中使用 "
+					"Data": "+"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "6"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）里打开条目菜单，选择 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -90,7 +99,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 并选择目标笔记本或文档；完成后到目标位置核对新文档。"
+					"Data": "，再选择笔记本或上级文档。每个条目都会存成一篇新文档。看不到刚发来的内容时，点 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "刷新"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -104,7 +122,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "若已打开可编辑文档，也可选 "
+					"Data": "要把内容追加到已打开的文档末尾，请选 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -113,7 +131,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，内容会追加到文末。成功转入的条目会从云端收集箱移除；操作后请核对目标内容，收集箱不应作为唯一存档。"
+					"Data": "。文档必须可编辑。无论用哪种方式，转入成功后，云端收集箱里的原条目都会移除。"
 				}
 			]
 		},
@@ -128,7 +146,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用方式"
+					"Data": "把内容发送到收集箱"
 				}
 			]
 		},
@@ -142,7 +160,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "目前提供以下两种方式进行数据接入。"
+					"Data": "订阅后，可以通过微信或 API 发送内容。"
 				}
 			]
 		},
@@ -316,7 +334,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "关注后点击右下角绑定账号"
+									"Data": "在公众号右下角绑定账号"
 								}
 							]
 						}
@@ -345,59 +363,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "对该公众号发送消息（可从收藏中选择待发送消息），仅支持文本、图片和"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "超链接"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230808120348-bwadia9",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NS4=",
-						"Num": 5
-					},
-					"Properties": {
-						"id": "20230808120348-bwadia9",
-						"updated": "20260809232000"
-					},
-					"Children": [
-						{
-							"ID": "20230808120348-0nar5il",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230808120348-0nar5il",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在思源中打开收集箱面板（"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Alt"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "6"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "）"
+									"Data": "给公众号发送文本、图片或链接，也可以从微信收藏中转发"
 								}
 							]
 						}
@@ -415,7 +381,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "关注公众号并绑定账号后除了可以通过公众号输入，也可以通过添加 "
+					"Data": "绑定后，还可以添加 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -424,7 +390,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 为联系人后输入，这样可以直接转发聊天记录。"
+					"Data": " 为联系人，直接转发聊天记录。"
 				}
 			]
 		},
@@ -477,7 +443,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "支持的消息类型为文本、图片、语音、视频和文件，单个图片、语音、视频和文件的大小不超过 20MB。"
+					"Data": "小助手能接收文本、图片、语音、视频和文件。单个附件不能超过 20 MB。"
 				}
 			]
 		},
@@ -535,7 +501,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "仅限订阅会员使用，未订阅或者订阅过期后联系人关系会被删除"
+									"Data": "订阅到期后，小助手会从联系人中移除"
 								}
 							]
 						}
@@ -563,7 +529,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "网页剪藏限制：每个用户每分钟最多接收 7 条剪藏请求，每 24 小时最多接收 128 条；每个用户最多保留 7 条未完成请求，其中 1 条正在处理，其余按顺序排队。超过限制的请求不会进入云端收集箱，请稍后重试"
+									"Data": "网页剪藏每分钟最多 7 条，每 24 小时最多 128 条。最多保留 7 条未完成的请求，按顺序逐条处理。超出限制的内容不会进入收集箱，请稍后重试"
 								}
 							]
 						}
@@ -582,7 +548,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "参考：通过 API 接入"
+					"Data": "通过 API 发送"
 				}
 			]
 		},
@@ -649,7 +615,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Body"
+									"Data": "请求正文示例"
 								}
 							]
 						},
@@ -704,25 +670,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "鉴权方式为 HTTP 请求标头 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "Authorization"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "，值为 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "token {Your API Token}"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "（注意大小写和空格），API Token 可以 "
+									"Data": "从"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -732,7 +680,25 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中找到"
+									"Data": "获取 API Token，把 HTTP 请求头 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "Authorization"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 设为 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "token {Your API Token}"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "。请保留大小写和空格"
 								}
 							]
 						}
@@ -794,7 +760,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "频率限制：每 24 小时最多插入 128 条"
+									"Data": "每 24 小时最多发送 128 条"
 								}
 							]
 						}

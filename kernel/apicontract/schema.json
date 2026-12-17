@@ -9672,6 +9672,9 @@
         "displayFieldName": {
           "type": "boolean"
         },
+        "endDateKeyID": {
+          "type": "string"
+        },
         "rowLimit": {
           "type": "integer"
         },
@@ -9697,6 +9700,9 @@
         },
         "displayFieldName": {
           "type": "boolean"
+        },
+        "endDateKeyID": {
+          "type": "string"
         },
         "rowLimit": {
           "type": "integer"
@@ -11459,6 +11465,9 @@
           "type": "integer"
         },
         "expanded": {
+          "type": "boolean"
+        },
+        "filterMismatch": {
           "type": "boolean"
         },
         "parentID": {
@@ -16846,6 +16855,9 @@
             "nested"
           ]
         },
+        "subItemsFilterRootsOnly": {
+          "type": "boolean"
+        },
         "subItemsItemIds": {
           "type": "array",
           "items": {
@@ -16911,6 +16923,9 @@
             "flat",
             "nested"
           ]
+        },
+        "subItemsFilterRootsOnly": {
+          "type": "boolean"
         },
         "type": {
           "type": "string",
@@ -20321,6 +20336,9 @@
         "lang": {
           "type": "string"
         },
+        "langOS": {
+          "type": "boolean"
+        },
         "lightThemes": {
           "anyOf": [
             {
@@ -20437,6 +20455,7 @@
         "iconVer",
         "icons",
         "lang",
+        "langOS",
         "lightThemes",
         "lockScreenWallpaper",
         "menuMouseScroll",
@@ -32542,6 +32561,16 @@
             }
           ]
         },
+        "includeReviewSetIDs": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "includeSuspended": {
           "anyOf": [
             {
@@ -32693,6 +32722,12 @@
         },
         "inheritedPriority": {
           "type": "string"
+        },
+        "reviewSetIDs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         },
         "reviewState": {
           "$ref": "#/$defs/FlashcardReviewState"
@@ -32935,6 +32970,12 @@
             "$ref": "#/$defs/FlashcardV2AdvancedClozeGroupInput"
           }
         },
+        "contextBlockIDs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
         "correctOptionIndexes": {
           "type": "array",
           "items": {
@@ -33019,6 +33060,19 @@
               "type": "array",
               "items": {
                 "$ref": "#/$defs/FlashcardV2AdvancedClozeGroupInput"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "contextBlockIDs": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
               }
             },
             {
@@ -33220,6 +33274,19 @@
               "type": "array",
               "items": {
                 "$ref": "#/$defs/FlashcardV2AdvancedClozeGroupInput"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "contextBlockIDs": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
               }
             },
             {
@@ -33438,6 +33505,25 @@
         "tags",
         "updatedSources"
       ],
+      "additionalProperties": false
+    },
+    "FlashcardV2AnkiImportRequestInput": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "format": "binary"
+        },
+        "notebookID": {
+          "type": "string"
+        },
+        "operationID": {
+          "type": "string"
+        },
+        "preserveMissing": {
+          "type": "string"
+        }
+      },
       "additionalProperties": false
     },
     "FlashcardV2AnkiNoteTypePreview": {
@@ -34241,6 +34327,16 @@
             }
           ]
         },
+        "includeReviewSetIDs": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "includeSuspended": {
           "anyOf": [
             {
@@ -34382,6 +34478,12 @@
         },
         "inheritedPriority": {
           "type": "string"
+        },
+        "reviewSetIDs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         },
         "reviewState": {
           "$ref": "#/$defs/FlashcardV2ReviewState"
@@ -35906,6 +36008,16 @@
           "anyOf": [
             {
               "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reviewSetID": {
+          "anyOf": [
+            {
+              "type": "string"
             },
             {
               "type": "null"
@@ -38479,6 +38591,22 @@
             }
           ]
         },
+        "normalOrder": {
+          "enum": [
+            "due",
+            "difficulty",
+            "lapses",
+            "random"
+          ],
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "now": {
           "anyOf": [
             {
@@ -39674,6 +39802,16 @@
               "items": {
                 "type": "string"
               }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "excludeLinked": {
+          "anyOf": [
+            {
+              "type": "boolean"
             },
             {
               "type": "null"
@@ -52282,6 +52420,19 @@
             }
           ]
         },
+        "excludeBoundBlockIDs": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "excludes": {
           "anyOf": [
             {
@@ -53804,6 +53955,16 @@
             }
           ]
         },
+        "langOS": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "lightThemes": {
           "anyOf": [
             {
@@ -54445,6 +54606,16 @@
           ]
         },
         "backlinkExpandCount": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "backlinkFontSize": {
           "anyOf": [
             {
               "type": "integer"
@@ -55141,6 +55312,16 @@
             }
           ]
         },
+        "rtlFollowLang": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "spellcheck": {
           "anyOf": [
             {
@@ -55158,6 +55339,16 @@
               "items": {
                 "type": "string"
               }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "uploadImgMaxWidthPercent": {
+          "anyOf": [
+            {
+              "type": "integer"
             },
             {
               "type": "null"
@@ -55872,6 +56063,26 @@
           "anyOf": [
             {
               "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "documentNormalOrder": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "documentReinforcementOrder": {
+          "anyOf": [
+            {
+              "type": "string"
             },
             {
               "type": "null"
@@ -57574,6 +57785,9 @@
         "lang": {
           "type": "string"
         },
+        "langOS": {
+          "type": "boolean"
+        },
         "lightThemes": {
           "anyOf": [
             {
@@ -57690,6 +57904,7 @@
         "iconVer",
         "icons",
         "lang",
+        "langOS",
         "lightThemes",
         "lockScreenWallpaper",
         "menuMouseScroll",
@@ -57918,6 +58133,16 @@
           "anyOf": [
             {
               "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "langOS": {
+          "anyOf": [
+            {
+              "type": "boolean"
             },
             {
               "type": "null"
@@ -59409,6 +59634,9 @@
         "backlinkExpandCount": {
           "type": "integer"
         },
+        "backlinkFontSize": {
+          "type": "integer"
+        },
         "backlinkGlobalSort": {
           "type": "integer"
         },
@@ -59746,6 +59974,16 @@
         "rtl": {
           "type": "boolean"
         },
+        "rtlFollowLang": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "spellcheck": {
           "type": "boolean"
         },
@@ -59756,6 +59994,16 @@
               "items": {
                 "type": "string"
               }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "uploadImgMaxWidthPercent": {
+          "anyOf": [
+            {
+              "type": "integer"
             },
             {
               "type": "null"
@@ -59781,6 +60029,7 @@
         "backlinkBlockSort",
         "backlinkContainChildren",
         "backlinkExpandCount",
+        "backlinkFontSize",
         "backlinkGlobalSort",
         "backlinkHideReference",
         "backlinkMentionExclude",
@@ -59847,8 +60096,10 @@
         "plantUMLServePath",
         "readOnly",
         "rtl",
+        "rtlFollowLang",
         "spellcheck",
         "spellcheckLanguages",
+        "uploadImgMaxWidthPercent",
         "virtualBlockRef",
         "virtualBlockRefExclude",
         "virtualBlockRefInclude"
@@ -59985,6 +60236,16 @@
           ]
         },
         "backlinkExpandCount": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "backlinkFontSize": {
           "anyOf": [
             {
               "type": "integer"
@@ -60681,6 +60942,16 @@
             }
           ]
         },
+        "rtlFollowLang": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "spellcheck": {
           "anyOf": [
             {
@@ -60698,6 +60969,16 @@
               "items": {
                 "type": "string"
               }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "uploadImgMaxWidthPercent": {
+          "anyOf": [
+            {
+              "type": "integer"
             },
             {
               "type": "null"
@@ -61966,6 +62247,12 @@
         "deck": {
           "type": "boolean"
         },
+        "documentNormalOrder": {
+          "type": "string"
+        },
+        "documentReinforcementOrder": {
+          "type": "string"
+        },
         "heading": {
           "type": "boolean"
         },
@@ -62013,6 +62300,8 @@
         "blockquote",
         "callout",
         "deck",
+        "documentNormalOrder",
+        "documentReinforcementOrder",
         "heading",
         "list",
         "mark",
@@ -62086,6 +62375,26 @@
           "anyOf": [
             {
               "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "documentNormalOrder": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "documentReinforcementOrder": {
+          "anyOf": [
+            {
+              "type": "string"
             },
             {
               "type": "null"
@@ -75461,6 +75770,223 @@
               "anyOf": [
                 {
                   "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "deckID": {
+              "type": "string"
+            },
+            "format": {
+              "type": "string"
+            },
+            "globalID": {
+              "type": "string"
+            },
+            "groupID": {
+              "type": "string"
+            },
+            "id": {
+              "type": "string"
+            },
+            "ignoreDefaultFill": {
+              "type": "boolean"
+            },
+            "isDetached": {
+              "type": "boolean"
+            },
+            "isTwoWay": {
+              "type": "boolean"
+            },
+            "keyID": {
+              "type": "string"
+            },
+            "layout": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "nextID": {
+              "type": "string"
+            },
+            "parentID": {
+              "type": "string"
+            },
+            "previousID": {
+              "type": "string"
+            },
+            "relationContext": {
+              "$ref": "#/$defs/AVRelationContext"
+            },
+            "removeDest": {
+              "type": "boolean"
+            },
+            "retData": {
+              "type": "null"
+            },
+            "rootID": {
+              "type": "string"
+            },
+            "rowID": {
+              "type": "string"
+            },
+            "srcIDs": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "srcs": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/TransactionSourceFieldsInput"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "targetGroupID": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "",
+                "block",
+                "text",
+                "number",
+                "date",
+                "select",
+                "mSelect",
+                "url",
+                "email",
+                "phone",
+                "location",
+                "mAsset",
+                "template",
+                "created",
+                "updated",
+                "checkbox",
+                "relation",
+                "rollup",
+                "lineNumber"
+              ]
+            },
+            "viewID": {
+              "type": "string"
+            },
+            "viewIDs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "action",
+            "id",
+            "rootID",
+            "parentID",
+            "previousID",
+            "nextID",
+            "blockIDs",
+            "blockID",
+            "deckID",
+            "avID",
+            "srcIDs",
+            "srcs",
+            "isDetached",
+            "name",
+            "type",
+            "format",
+            "keyID",
+            "rowID",
+            "isTwoWay",
+            "backRelationKeyID",
+            "removeDest",
+            "layout",
+            "groupID",
+            "targetGroupID",
+            "viewID",
+            "ignoreDefaultFill",
+            "context",
+            "data",
+            "retData"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "setAttrViewSubItemsFilterRootsOnly"
+              ]
+            },
+            "avID": {
+              "type": "string"
+            },
+            "backRelationKeyID": {
+              "type": "string"
+            },
+            "blockID": {
+              "type": "string"
+            },
+            "blockIDs": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cellUpdates": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/TransactionCellUpdate"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "context": {
+              "$ref": "#/$defs/TransactionContext"
+            },
+            "data": {
+              "anyOf": [
+                {
+                  "type": "boolean"
                 },
                 {
                   "type": "null"
@@ -104372,6 +104898,377 @@
               "anyOf": [
                 {
                   "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "deckID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "format": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "globalID": {
+              "type": "string"
+            },
+            "groupID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "ignoreDefaultFill": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "isDetached": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "isTwoWay": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "keyID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "layout": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "nextID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "parentID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "previousID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "relationContext": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/AVRelationContextInput"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "removeDest": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "retData": {
+              "type": "null"
+            },
+            "rootID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "rowID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "srcIDs": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "srcs": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/TransactionSourceFieldsInput"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "targetGroupID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": {
+              "enum": [
+                "",
+                "block",
+                "text",
+                "number",
+                "date",
+                "select",
+                "mSelect",
+                "url",
+                "email",
+                "phone",
+                "location",
+                "mAsset",
+                "template",
+                "created",
+                "updated",
+                "checkbox",
+                "relation",
+                "rollup",
+                "lineNumber"
+              ],
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "viewID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "viewIDs": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "setAttrViewSubItemsFilterRootsOnly"
+              ]
+            },
+            "avID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "backRelationKeyID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "blockID": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "blockIDs": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cellUpdates": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/TransactionCellUpdateInput"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "context": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/TransactionContext"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data": {
+              "anyOf": [
+                {
+                  "type": "boolean"
                 },
                 {
                   "type": "null"
@@ -138905,6 +139802,7 @@
           "setAttrViewNewItemTemplates",
           "setAttrViewSubItems",
           "setAttrViewSubItemsDisplay",
+          "setAttrViewSubItemsFilterRootsOnly",
           "reparentAttrViewItems",
           "promoteAttrViewItems",
           "duplicateAttrViewSubtree",
@@ -177331,7 +178229,7 @@
       ],
       "body": "multipart",
       "request": {
-        "$ref": "#/$defs/FlashcardV2AnkiUploadRequestInput"
+        "$ref": "#/$defs/FlashcardV2AnkiImportRequestInput"
       },
       "response": {
         "anyOf": [

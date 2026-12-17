@@ -53,6 +53,119 @@ func nestedRender(t *testing.T, database *av.AttributeView, query string, page, 
 	return av.TableFromViewable(instance)
 }
 
+func TestNestedFilterRootsOnly(t *testing.T) {
+	for _, layout := range []av.LayoutType{av.LayoutTypeTable, av.LayoutTypeList} {
+		t.Run(string(layout), func(t *testing.T) {
+			db, ids := nestedFixture(t, 6)
+			if err := db.SetSubItemsParents(map[string]string{ids[1]: ids[0], ids[2]: ids[1], ids[4]: ids[3]}); err != nil {
+				t.Fatal(err)
+			}
+			view := db.Views[0]
+			if layout == av.LayoutTypeList {
+				view.LayoutType, view.List, view.Table = layout, view.Table, nil
+			}
+			view.GetTableLayout().Columns[0].Calc = &av.FieldCalc{Operator: av.CalcOperatorCountAll}
+			primary := db.GetBlockKeyValues()
+			for _, i := range []int{1, 2, 3} {
+				primary.Values[i].Block.Content += " Done"
+			}
+			view.Filters = []*av.ViewFilter{{Column: primary.Key.ID, Operator: av.FilterOperatorDoesNotContain, Value: &av.Value{Type: av.KeyTypeBlock, Block: &av.ValueBlock{Content: "Done"}}}}
+			expanded := AttributeViewRenderOptions{Nested: &av.NestedRequest{ExpandedIDs: ids}}
+			check := func(table *av.Table, count int, positions ...int) {
+				t.Helper()
+				if len(table.Rows) != len(positions) || table.RowCount != count || table.Nested.MatchedCount != count || table.Columns[0].Calc.Result.Number.Content != float64(count) {
+					t.Fatalf("got %d rows, %d matches and calc %+v, expected %v and %d matches", len(table.Rows), table.RowCount, table.Columns[0].Calc.Result, positions, count)
+				}
+				for i, position := range positions {
+					h := table.Rows[i].Hierarchy
+					wantMismatch := view.SubItemsFilterRootsOnly && !h.Context && (position == 1 || position == 2)
+					if h.FilterMismatch != wantMismatch {
+						t.Fatalf("unexpected mismatch flag for item %d: %+v", position, h)
+					}
+					if table.Rows[i].ID != ids[position] {
+						t.Fatalf("unexpected row %d at position %d", slices.Index(ids, table.Rows[i].ID), i)
+					}
+				}
+			}
+			check(nestedRender(t, db, "", 1, 50, nil, expanded), 3, 0, 3, 4, 5)
+			view.SubItemsFilterRootsOnly = true
+			check(nestedRender(t, db, "", 1, 50, nil, expanded), 4, 0, 1, 2, 5)
+			check(nestedRender(t, db, "", 1, 1, nil, AttributeViewRenderOptions{}), 4, 0)
+			found := nestedRender(t, db, "0002", 1, 50, nil, AttributeViewRenderOptions{})
+			check(found, 1, 0, 1, 2)
+			if !found.Rows[0].Hierarchy.Context || !found.Rows[1].Hierarchy.Context || found.Rows[2].Hierarchy.Context {
+				t.Fatal("search lost ancestor context")
+			}
+			check(nestedRender(t, db, "0004", 1, 50, nil, expanded), 0)
+			scoped := expanded
+			scoped.ScopeFilter = func(instance av.Viewable) av.Viewable {
+				table := av.TableFromViewable(instance)
+				table.Rows = slices.DeleteFunc(table.Rows, func(row *av.TableRow) bool { return row.ID == ids[0] })
+				return instance
+			}
+			check(nestedRender(t, db, "", 1, 50, nil, scoped), 1, 5)
+			flat, err := renderAttributeView(db, "", view.ID, "", "", 1, 50, nil, false, false, nil, "")
+			if err != nil {
+				t.Fatal(err)
+			}
+			rows := av.TableFromViewable(flat).Rows
+			if len(rows) != 3 || rows[1].ID != ids[4] {
+				t.Fatal("root filter affected flat results")
+			}
+		})
+	}
+}
+
+func TestNestedFilterMismatchTracksChildEdits(t *testing.T) {
+	db, ids := nestedFixture(t, 4)
+	if err := db.SetSubItemsParents(map[string]string{ids[1]: ids[0], ids[2]: ids[1], ids[3]: ids[0]}); err != nil {
+		t.Fatal(err)
+	}
+	view := db.Views[0]
+	view.SubItemsFilterRootsOnly = true
+	primary := db.GetBlockKeyValues()
+	primary.Values[1].Block.Content = "Done"
+	primary.Values[3].Block.Content = "Done"
+	check := func(want ...bool) {
+		t.Helper()
+		table := nestedRender(t, db, "", 1, 50, nil, AttributeViewRenderOptions{Nested: &av.NestedRequest{ExpandedIDs: ids}})
+		if len(table.Rows) != len(want) || table.RowCount != len(want) {
+			t.Fatal("filter changed subtree membership")
+		}
+		for i, row := range table.Rows {
+			if row.ID != ids[i] || row.Hierarchy.Context || row.Hierarchy.FilterMismatch != want[i] {
+				t.Fatalf("item %d: unexpected hierarchy %+v", i, row.Hierarchy)
+			}
+		}
+	}
+	check(false, false, false, false)
+	view.Filters = []*av.ViewFilter{{Column: primary.Key.ID, Operator: av.FilterOperatorDoesNotContain, Value: &av.Value{Type: av.KeyTypeBlock, Block: &av.ValueBlock{Content: "Done"}}}}
+	check(false, true, false, true)
+	primary.Values[1].Block.Content = "Open"
+	check(false, false, false, true)
+	view.Filters = nil
+	check(false, false, false, false)
+}
+
+func TestNestedRootFilterRespectsCurrentDocument(t *testing.T) {
+	db, ids := nestedFixture(t, 4)
+	if err := db.SetSubItemsParents(map[string]string{ids[1]: ids[0], ids[2]: ids[1], ids[3]: ids[0]}); err != nil {
+		t.Fatal(err)
+	}
+	view := db.Views[0]
+	view.SubItemsFilterRootsOnly = true
+	view.Filters = []*av.ViewFilter{{Column: db.GetBlockKeyValues().Key.ID, Operator: av.FilterOperatorContains, Value: &av.Value{Type: av.KeyTypeBlock, Block: &av.ValueBlock{Content: "0000"}}}}
+	filter := &av.FilterContext{KeyID: db.SubItems.ParentKeyID, CurrentDocumentItemIDs: []string{ids[1]}}
+	instance, err := renderNestedAttributeView(db, view, "", 1, 50, nil, false, false, nil, "", filter, AttributeViewRenderOptions{Nested: &av.NestedRequest{ExpandedIDs: ids}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	table := av.TableFromViewable(instance)
+	if table.RowCount != 1 || len(table.Rows) != 3 || table.Rows[2].ID != ids[2] || !table.Rows[0].Hierarchy.Context || !table.Rows[1].Hierarchy.Context {
+		t.Fatalf("current-document filter did not narrow retained descendants: %+v", table)
+	}
+}
+
 func TestNestedRenderingSearchAndScope(t *testing.T) {
 	database, ids := nestedFixture(t, 4)
 	if err := database.SetSubItemsParents(map[string]string{ids[1]: ids[0], ids[2]: ids[1]}); err != nil {
@@ -151,7 +264,9 @@ func TestNestedRenderingLegacyFlatAndInvalidGraph(t *testing.T) {
 func TestNestedProjectionOrdersSiblingsAndAncestors(t *testing.T) {
 	index := &av.SubItemsIndex{Parents: map[string]string{"a": "", "b": "a", "c": "a", "d": "b", "e": ""}}
 	rows := []*av.TableRow{{ID: "d"}, {ID: "c"}, {ID: "b"}, {ID: "a"}, {ID: "e"}}
-	projection := projectNestedRows(index, rows, map[string]bool{"c": true, "d": true})
+	projection := newNestedProjection(index, rows)
+	projection.matched = map[string]bool{"c": true, "d": true}
+	projection.projectMatches(rows)
 	if !reflect.DeepEqual(projection.roots, []string{"a"}) || !reflect.DeepEqual(projection.children["a"], []string{"c", "b"}) || projection.rootOf["d"] != "a" {
 		t.Fatalf("invalid ordered projection: %+v", projection)
 	}
@@ -193,6 +308,27 @@ func TestNestedGroupsFollowRootAndCountMatchesOnce(t *testing.T) {
 	}
 	if !seen["A"] || !seen["B"] {
 		t.Fatalf("multi-select groups missing: %+v", seen)
+	}
+
+	view.SubItemsFilterRootsOnly = true
+	view.Filters = []*av.ViewFilter{{Column: database.GetBlockKeyValues().Key.ID, Operator: av.FilterOperatorContains, Value: &av.Value{Type: av.KeyTypeBlock, Block: &av.ValueBlock{Content: "0000"}}}}
+	result = nestedRender(t, database, "", 1, 50, nil, AttributeViewRenderOptions{Nested: &av.NestedRequest{ExpandedIDs: ids}})
+	if result.RowCount != 2 || result.Nested.RootCount != 1 || result.Columns[0].Calc.Result.Number.Content != 2 {
+		t.Fatal("root filtering did not count the subtree exactly once")
+	}
+	for _, group := range result.Groups {
+		table := av.TableFromViewable(group)
+		if seen[table.Name] {
+			if table.RowCount != 2 || len(table.Rows) != 2 || table.Rows[1].ID != ids[1] || !table.Rows[1].Hierarchy.FilterMismatch || table.Columns[0].Calc.Result.Number.Content != 2 {
+				t.Fatalf("group %s did not include the complete subtree", table.Name)
+			}
+			delete(seen, table.Name)
+		} else if table.RowCount != 0 || len(table.Rows) != 0 {
+			t.Fatal("retained child leaked into its own group")
+		}
+	}
+	if len(seen) != 0 {
+		t.Fatalf("lost root groups: %v", seen)
 	}
 }
 

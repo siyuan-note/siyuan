@@ -555,8 +555,12 @@ const {getFileMatchers, copyFiles} = require(path.join(library, "fileMatcher.js"
         self.builder.wsl_root = self.root / "wsl"
         for selected in (True, False):
             self.args.platforms = ["linux", "harmony"] if selected else ["linux"]
-            with patch.object(self.builder, "wsl") as wsl, patch.object(self.builder, "collect"):
+            with patch.object(self.builder, "wsl") as wsl, patch.object(self.builder, "collect") as collect:
                 self.builder.linux()
+            files = [p.name for p in collect.call_args.args[0]]
+            self.assertEqual(len(files), 10)
+            for arch in ("", "-arm64"):
+                self.assertIn(f"siyuan-3.8.4-linux{arch}.AppImage.zsync", files)
             self.assertEqual("--with-harmony-kernel" in wsl.call_args.args[0], selected)
 
     def test_parallel_linux_waits_for_session_process(self):

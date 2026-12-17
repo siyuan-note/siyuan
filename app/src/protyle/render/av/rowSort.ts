@@ -53,7 +53,7 @@ export const sortAVRows = async (protyle: IProtyle, blockElement: HTMLElement, s
             transaction(protyle, preview.doOperations, preview.undoOperations);
         };
         if (preview.conflict) {
-            confirmDialog({title: window.siyuan.languages.removeSorts, text: window.siyuan.languages.avDragRemoveSorts, confirm: apply});
+            confirmDialog({titleIcon: "iconSort", title: window.siyuan.languages.removeSorts, text: window.siyuan.languages.avDragRemoveSorts, confirm: apply});
         } else {
             apply();
         }

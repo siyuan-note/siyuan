@@ -778,7 +778,7 @@ test("boot progress recovers from certificate and network changes without exitin
         const fixture = setup(t, request => request === 1 ? new Error("net::ERR_" + error) : 100);
         assert.equal(await fixture.run(), 6806);
         assert.equal(fixture.requests(), 2);
-        assert.deepEqual(fixture.waits, [500, 200]);
+        assert.deepEqual(fixture.waits, [500]);
         assert.equal(exits(fixture).length, 0);
         assert.equal(fixture.window.destroyed, false);
     }
@@ -841,10 +841,24 @@ test("boot times out after progress stops even when the kernel keeps responding"
     assert.ok(fixture.events.some(event => Array.isArray(event) && event[1] === "Boot timeout"));
 });
 
+test("version polling finds newly listening kernels early and retains its full startup budget", async (t) => {
+    const fixture = setup(t, () => 100, {version: () => new Error("net::ERR_CONNECTION_REFUSED")});
+    assert.equal(await fixture.run(), undefined);
+    assert.equal(fixture.versionRequests(), 15);
+    assert.deepEqual(fixture.waits.slice(0, 4), [100, 200, 300, 400]);
+    assert.equal(fixture.waits.reduce((sum, delay) => sum + delay, 0), 7000);
+});
+
+test("a ready kernel hands off to the main window without waiting for the splash animation", async (t) => {
+    const fixture = setup(t, () => 100);
+    assert.equal(await fixture.run(), 6806);
+    assert.deepEqual(fixture.waits, []);
+});
+
 test("ordinary progress polling still waits for completion", async (t) => {
     const fixture = setup(t, request => request === 1 ? 50 : 100);
     assert.equal(await fixture.run(), 6806);
-    assert.deepEqual(fixture.waits, [100, 200]);
+    assert.deepEqual(fixture.waits, [100]);
     assert.equal(exits(fixture).length, 0);
 });
 
@@ -895,8 +909,11 @@ test("a late successful response cannot complete a canceled startup", async (t) 
     assert.equal(exits(fixture).length, 1);
 });
 
-test("kernel exit while finishing the startup animation does not open the main window", async (t) => {
-    const fixture = setup(t, () => 100, {onSleep: (ms, state) => state.closeKernel(0)});
+test("kernel exit during the final progress response does not open the main window", async (t) => {
+    const fixture = setup(t, (_request, state) => {
+        state.closeKernel(0);
+        return 100;
+    });
     assert.equal(await fixture.run(), undefined);
     assert.equal(exits(fixture).length, 0);
 });

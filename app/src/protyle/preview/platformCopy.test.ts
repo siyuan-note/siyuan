@@ -1,13 +1,14 @@
 import * as assert from "node:assert/strict";
 import {before, describe, it} from "node:test";
 
+let applyImageLayout: typeof import("./platformCopy").applyImageLayout;
 let buildExpandedTableGrid: typeof import("./platformCopy").buildExpandedTableGrid;
 let getPlatformListMarker: typeof import("./platformCopy").getPlatformListMarker;
 let getWechatCodeLines: typeof import("./platformCopy").getWechatCodeLines;
 
 before(async () => {
     Object.assign(globalThis, {NODE_ENV: "test", SIYUAN_VERSION: "test"});
-    ({buildExpandedTableGrid, getPlatformListMarker, getWechatCodeLines} = await import("./platformCopy"));
+    ({applyImageLayout, buildExpandedTableGrid, getPlatformListMarker, getWechatCodeLines} = await import("./platformCopy"));
 });
 
 interface ITestCell {
@@ -51,6 +52,62 @@ describe("getWechatCodeLines", () => {
 
     it("keeps single spaces inside a line breakable", () => {
         assert.deepEqual(getWechatCodeLines("const value = 1;"), ["const value = 1;"]);
+    });
+});
+
+describe("applyImageLayout", () => {
+    interface IFakeStyle {
+        cssText: string;
+        display: string;
+        marginLeft: string;
+        marginRight: string;
+        maxWidth: string;
+        textAlign: string;
+        width: string;
+    }
+
+    const createElement = (style: Partial<IFakeStyle> = {}): HTMLElement => ({
+        style: {
+            cssText: "", display: "", marginLeft: "", marginRight: "", maxWidth: "", textAlign: "", width: "",
+            ...style,
+        },
+    }) as unknown as HTMLElement;
+
+    const createImage = (containerStyle: Partial<IFakeStyle>): HTMLImageElement => ({
+        parentElement: createElement(containerStyle),
+    }) as unknown as HTMLImageElement;
+
+    const createTargetImage = (style: Partial<IFakeStyle> = {}): HTMLImageElement =>
+        createElement(style) as HTMLImageElement;
+
+    it("keeps the upload max-width on a copied image", () => {
+        const target = createTargetImage();
+        applyImageLayout(createElement({textAlign: "center"}), createImage({maxWidth: "calc(60% - 8px)"}), target);
+
+        assert.equal(target.style.maxWidth, "calc(60% - 8px)");
+        assert.equal(target.style.width, "");
+        assert.equal(target.style.display, "block");
+        assert.equal(target.style.marginLeft, "auto");
+        assert.equal(target.style.marginRight, "auto");
+    });
+
+    it("keeps the upload max-width inside a copied figure", () => {
+        const target = createTargetImage();
+        const figure = createElement();
+        applyImageLayout(createElement({cssText: "text-align: center;", textAlign: "center"}),
+            createImage({maxWidth: "calc(25% - 8px)"}), target, figure);
+
+        assert.equal(target.style.maxWidth, "calc(25% - 8px)");
+        assert.equal(figure.style.cssText, "text-align: center;");
+        assert.equal(target.style.display, "", "the figure carries the image alignment");
+    });
+
+    it("copies a manual width without the removed max-width", () => {
+        const target = createTargetImage();
+        applyImageLayout(createElement(), createImage({width: "calc(40% - 8px)"}), target);
+
+        assert.equal(target.style.width, "calc(40% - 8px)");
+        assert.equal(target.style.maxWidth, "");
     });
 });
 

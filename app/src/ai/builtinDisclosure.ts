@@ -22,6 +22,7 @@ export const confirmBuiltinAutomation = (scope: string, signal?: AbortSignal) =>
         resolve(accepted && session === getBuiltinAISession() && !signal?.aborted);
     };
     const dialog = confirmDialog({
+        titleIcon: "iconInfo",
         title: escape(lang.aiBuiltinDisclosureTitle),
         text: `<div class="config-ai-wallet"><p>${escape(scope)}</p></div>`,
         confirmLabel: escape(lang.enable),

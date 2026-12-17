@@ -64,35 +64,40 @@
     box-sizing: border-box;
 
     &__action {
-      text-align: center;
-      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px 8px;
       background-color: var(--b3-theme-surface);
 
       button {
-        background-color: var(--b3-theme-surface);
-        color: var(--b3-theme-on-surface);
-        line-height: 20px;
-        border: 0;
-        margin: 0 10px;
-        cursor: pointer;
-        padding: 0 7px;
         font-size: 12px;
 
-        &.protyle-preview__action--current,
-        &:hover {
-          color: var(--b3-theme-primary);
+        // 自定义预览操作保留原有类名和样式。
+        &:where(:not(.b3-button)) {
           background-color: var(--b3-theme-surface);
+          color: var(--b3-theme-on-surface);
+          line-height: 20px;
+          border: 0;
+          cursor: pointer;
+          padding: 0 7px;
+
+          &:hover {
+            color: var(--b3-theme-primary-text, var(--b3-theme-primary));
+          }
+
+          svg {
+            fill: currentColor;
+            height: 15px;
+            width: 15px;
+            vertical-align: middle;
+          }
         }
 
-        &:focus {
-          outline: none;
-        }
-
-        svg {
-          fill: currentColor;
-          height: 15px;
-          width: 15px;
-          vertical-align: middle;
+        &.protyle-preview__action--current {
+          color: var(--b3-theme-primary-text, var(--b3-theme-primary));
+          background-color: var(--b3-list-focus);
         }
       }
     }

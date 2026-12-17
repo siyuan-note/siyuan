@@ -3,7 +3,7 @@ import {setFullscreen} from "../protyle/breadcrumb/action";
 import {breadcrumbArrow, breadcrumbItemContents} from "../protyle/breadcrumb/item";
 import {bindFlashcardV2ReviewCounter, flashcardV2ReviewCounterHTML} from "./flashcardV2ReviewCounter";
 import {bindFlashcardV2EditorSaveKey, flashcardV2SaveShortcut} from "./flashcardV2Form";
-import {Dialog} from "../dialog";
+import {Dialog, renderDialogTitle} from "../dialog";
 import {AdaptiveDialog} from "../dialog/adaptiveDialog";
 import {notifyFlashcardV2ReviewChange} from "./flashcardV2ReviewChanges";
 import {onFlashcardReviewManagementChange} from "./flashcardV2ManagementWindow";
@@ -192,6 +192,7 @@ const reviewActionTip = (label: string, description: string): Pick<IMenu, "actio
                 return;
             }
             const tip = new AdaptiveDialog({
+                titleIcon: "iconInfo",
                 title: escapeHtml(label),
                 content: '<div class="b3-dialog__content">' + escapeHtml(description) + "</div>" +
                     '<div class="b3-dialog__action"><button type="button" class="b3-button b3-button--text">' +
@@ -281,6 +282,7 @@ export interface IFlashcardV2ReviewSessionOptions {
     includeSuspended?: boolean;
     includeBuried?: boolean;
     includePaused?: boolean;
+    normalOrder?: Exclude<TFlashcardV2StudyOrder, "selected">;
     reinforcementOrder?: Exclude<TFlashcardV2StudyOrder, "selected">;
     resumeSessionID?: string;
 }
@@ -321,7 +323,7 @@ const createSessionSurface = (options: ConstructorParameters<typeof AdaptiveDial
         const Surface = options.mobileSheet ? AdaptiveDialog : Dialog;
         const controller = reusable ? new AbortController() : undefined;
         let reviewOptions: typeof options;
-        const dialog = new Surface({...options,
+        const dialog = new Surface({...options, titleIcon: "iconRiffCard",
             beforeClose: reusable ? () => reviewOptions?.beforeClose?.() !== false : options.beforeClose,
             mobileSheet: reusable && options.mobileSheet ? {...options.mobileSheet,
                 beforeClose: reason => reviewOptions?.mobileSheet?.beforeClose?.(reason) ?? true,
@@ -356,7 +358,7 @@ const createSessionSurface = (options: ConstructorParameters<typeof AdaptiveDial
                         container.removeAttribute("aria-labelledby");
                         dialog.element.setAttribute("data-key", Constants.DIALOG_OPENCARD);
                     } else {
-                        header.innerHTML = next.title || "";
+                        header.innerHTML = renderDialogTitle(next.title, "iconRiffCard");
                         container.removeAttribute("aria-label");
                         if (next.title) { container.setAttribute("aria-labelledby", header.id); }
                     }
@@ -994,7 +996,7 @@ ${mobile ? `<span class="toolbar__title toolbar__title--readonly">${flashcardSes
 </div>
 </div>
 ${mobile ? `<div class="protyle-breadcrumb card__v2-session-meta">
-    <button type="button" class="protyle-breadcrumb__icon" data-type="review-info" aria-expanded="false">${escapeHtml(lang.breadcrumb)}</button>
+    <button type="button" class="protyle-breadcrumb__toggle" data-type="review-info" aria-expanded="false"><span class="protyle-breadcrumb__icon">${escapeHtml(lang.breadcrumb)}</span></button>
     <span class="protyle-breadcrumb__space"></span>
     ${flashcardV2ReviewCounterHTML(true)}
 </div>
@@ -1440,6 +1442,7 @@ export const openFlashcardV2SourceEditor = (app: App, blockID: string, callback:
     let saving = false;
     let saved = false;
     const dialog = new Dialog({
+        titleIcon: "iconEdit",
         title: lang.edit,
         width: mobile ? "100vw" : "80vw",
         height: mobile ? "100dvh" : "78vh",
@@ -1599,7 +1602,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                     }
                     const completionProbe = new AbortController();
                     const completionDialog = createSessionSurface({
-                        title: mobile ? flashcardSessionTitle(name) : escapeHtml(name),
+                        title: escapeHtml(name),
                         mobileSheet,
                         width: "520px",
                         content: `<div class="b3-dialog__content card__empty card__empty--space card__v2-completion">${sessionCompletionContent(options.reviewMode, 0, initiallyLimited)}</div>`,
@@ -1633,7 +1636,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                                         openFlashcardV2ReviewSession(app, reviewSetID, name, {
                                             ...options, ...settings, resumeSessionID: undefined,
                                         }, currentMount, undefined, undefined, () => { button.disabled = false; });
-                                    }, undefined, true);
+                                    }, undefined, "reinforcementOnly");
                             });
                         }).catch(error => {
                             if (!completionProbe.signal.aborted) { console.error("Checking flashcard scope failed", error); }
@@ -2551,6 +2554,7 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
             };
             const resetCurrentCard = (current: IFlashcardV2SessionQueueCard) => {
                 confirmDialog({
+                    titleIcon: "iconRestore",
                     title: window.siyuan.languages.reset,
                     text: window.siyuan.languages.resetCardTip.replace("${x}", "1"),
                     confirm: () => {
@@ -2590,6 +2594,7 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                     }
                     const reason = {bury: "sourceBuried", suspend: "sourceSuspended", reset: "sourceReset", remove: "sourceRemoved"}[action];
                     confirmDialog({
+                        titleIcon: action === "remove" ? "iconTrashcan" : "iconRiffCard",
                         title, confirmLabel: title, isDelete: action === "remove",
                         text: escapeHtml(summary),
                         confirm: () => {
@@ -2680,7 +2685,7 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                     if (reviewDisposed) { return; }
                     const controller = new AbortController();
                     const lang = window.siyuan.languages;
-                    const management = new AdaptiveDialog({title: lang.flashcardManageCards, width: "min(1320px, 96vw)",
+                    const management = new AdaptiveDialog({titleIcon: "iconRiffCard", title: lang.flashcardManageCards, width: "min(1320px, 96vw)",
                         height: "min(960px, 94vh)", containerClassName: "card__dashboard-dialog",
                         mobileSheet: {initiallyExpanded: true}, content: "<div class=\"fn__flex-column fn__flex-1\" data-review-management></div>",
                         destroyCallback: () => {
@@ -2696,7 +2701,9 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                     if (mobile) { surface.classList.add("fn__none"); }
                     openFlashcardReviewManagement(context, {element: management.element.querySelector("[data-review-management]"),
                         signal: controller.signal, close: closeManagementActivity,
-                        setTitle: title => { management.element.querySelector(".b3-dialog__header").textContent = title; }});
+                        setTitle: title => {
+                            management.element.querySelector(".b3-dialog__header").innerHTML = renderDialogTitle(escapeHtml(title), "iconRiffCard");
+                        }});
                 } catch (error) {
                     if (!reviewDisposed) {
                         console.error(error);
@@ -2734,6 +2741,7 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                         if (scheduling) {
                             menu.addItem({
                                 id: "flashcardV2Skip",
+                                icon: "iconForward",
                                 label: lang.skip,
                                 accelerator: "0 / X",
                                 ...reviewActionTip(lang.skip, lang.flashcardReviewSkipTip),
@@ -2744,7 +2752,8 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                                 icon: "iconCalendar",
                                 label: window.siyuan.languages.setDueTime,
                                 accelerator: "U",
-                                click: setCurrentDue,
+                                // 快捷键用 true 表示已处理，菜单会将它理解为保持打开。
+                                click: () => void setCurrentDue(),
                             });
                             menu.addItem({id: "flashcardV2Reset", icon: "iconRefresh", label: lang.reset,
                                 ...reviewActionTip(lang.reset, lang.flashcardReviewResetTip), click: () => resetCurrentCard(current)});
@@ -2846,7 +2855,7 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                                     id: "flashcardV2WorkspaceOutline",
                                     icon: "iconOutline",
                                     label: lang.outline,
-                                    click: () => outline.toggle(),
+                                    click: () => void outline.toggle(),
                                 });
                             }
                         }
@@ -3425,7 +3434,7 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
         ...flashcardV2ReviewDay(now),
         newLimit: window.siyuan.config.flashcard.newCardLimit,
         reviewLimit: window.siyuan.config.flashcard.reviewCardLimit,
-        ...(reinforcement ? {reinforcementLimit: 500, reinforcementOrder: options.reinforcementOrder} : {}),
+        ...(reinforcement ? {reinforcementLimit: 500, reinforcementOrder: options.reinforcementOrder} : {normalOrder: options.normalOrder}),
         includeSuspended: options.reviewMode === "reinforcement" && Boolean(options.includeSuspended),
         includeBuried: options.reviewMode === "reinforcement" && Boolean(options.includeBuried),
         includePaused: options.reviewMode === "reinforcement" && Boolean(options.includePaused),

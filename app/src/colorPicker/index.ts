@@ -76,12 +76,12 @@ export const openInternalColorPicker = (options: Omit<IColorPickerOptions, "owne
     owner?.sessions.add(ownerDestroyed);
     const createPanel = () => {
         const dialog = resources.dialog = runtime.createDialog({
-            title: " ", content: "", width: "360px",
+            titleIcon: "iconPaintBucket", title: " ", content: "", width: "360px",
             beforeClose: () => { closing = true; finish("dismiss"); return true; },
             destroyCallback: () => finish("dismiss"),
         });
         const title = dialog.element.querySelector<HTMLElement>(".b3-dialog__header");
-        if (title) { title.textContent = options.title || lang.color; }
+        if (title) { (title.querySelector(".b3-dialog__title-text") || title).textContent = options.title || lang.color; }
         const container = dialog.element.querySelector<HTMLElement>(".b3-dialog__body");
         const content = doc.createElement("div");
         content.className = "b3-dialog__content";
@@ -94,7 +94,7 @@ export const openInternalColorPicker = (options: Omit<IColorPickerOptions, "owne
         cancel.textContent = lang.cancel;
         const apply = doc.createElement("button");
         apply.type = "button";
-        apply.className = "b3-button" + touchClass;
+        apply.className = "b3-button b3-button--text" + touchClass;
         apply.textContent = lang.confirm;
         const space = doc.createElement("span");
         space.className = "fn__space";

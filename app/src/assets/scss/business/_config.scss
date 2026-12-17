@@ -1,3 +1,5 @@
+@use "../util/mixin";
+
 .config-chatgpt__actions,
 .config-chatgpt__account {
   gap: 8px;
@@ -335,8 +337,8 @@
   &-title {
     display: block;
     margin: var(--b3-ui-config-title-margin, 24px 16px 16px 16px);
-    font-size: 15px;
-    font-weight: bold;
+    font-size: 16px;
+    font-weight: 600;
 
     &--action {
       display: flex;
@@ -348,11 +350,16 @@
     background-color: var(--b3-theme-surface);
     border-radius: var(--b3-border-radius-b);
 
+    > .config-item {
+      border-bottom-color: var(--b3-config-divider, var(--b3-border-color));
+    }
+
     .config-item.config-item--last-visible {
       border-bottom: 0;
     }
 
     .b3-label__text {
+      color: var(--b3-config-description, var(--b3-theme-on-surface));
       font-size: 13px !important;
     }
   }
@@ -372,6 +379,10 @@
     font-size: 14px;
     min-height: auto;
     overflow: visible;
+
+    & + .b3-switch {
+      margin-inline-start: 12px;
+    }
   }
 
   &-font-family {
@@ -426,6 +437,7 @@
 
   &-name {
     font-size: 15px;
+    font-weight: 500;
   }
 
   &-side-panel {
@@ -443,6 +455,7 @@
 
     & > .config__side {
       user-select: none;
+      background-color: var(--b3-sidebar-background, transparent);
       width: 280px;
       display: flex;
       flex-direction: column;
@@ -754,7 +767,7 @@
       }
 
       &--active {
-        color: var(--b3-theme-primary);
+        color: var(--b3-theme-primary-text, var(--b3-theme-primary));
       }
 
       &:disabled {
@@ -818,8 +831,7 @@
 
   &-bazaar {
     &__skip-update:focus-visible {
-      outline: 2px solid var(--b3-theme-primary);
-      outline-offset: 2px;
+      @include mixin.focus-ring(2px, 2px);
     }
 
     &__main {
@@ -832,7 +844,7 @@
       backdrop-filter: blur(8px);
       background-color: var(--b3-theme-background);
       background-color: color-mix(in srgb, var(--b3-theme-background) 88%, transparent);
-      color: var(--b3-theme-primary);
+      color: var(--b3-theme-primary-text, var(--b3-theme-primary));
       display: flex;
       flex-direction: column;
       font-size: 18px;
@@ -1719,7 +1731,7 @@
 
       &--current {
         background-color: var(--b3-theme-primary-lightest);
-        color: var(--b3-theme-primary);
+        color: var(--b3-theme-primary-text, var(--b3-theme-primary));
         font-weight: 600;
       }
     }
@@ -1738,7 +1750,7 @@
 
       &--current {
         background-color: var(--b3-theme-primary-lightest);
-        color: var(--b3-theme-primary);
+        color: var(--b3-theme-primary-text, var(--b3-theme-primary));
         font-weight: 600;
       }
 

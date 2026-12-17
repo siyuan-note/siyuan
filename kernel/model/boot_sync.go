@@ -15,6 +15,18 @@ import (
 
 var bootSyncScheduled atomic.Bool
 
+func isSyncCheckoutBusy(err error) bool {
+	return allSyncErrorCauses(err, func(cause error) bool { return cause == errSyncCheckoutBusy })
+}
+
+func bootSyncScope() string {
+	source, err := buildCloudConf()
+	if err != nil {
+		return ""
+	}
+	return assetDownloadScope(Conf.Sync.Load().Provider, source, Conf.Repo.Load().Key)
+}
+
 func syncUIReady(requireMain bool) bool {
 	sessions := util.SessionsByType("main")
 	if requireMain && len(sessions) == 0 {

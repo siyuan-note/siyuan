@@ -547,6 +547,11 @@ func ResolveDocTreeSortMode(boxID, listPath string) (sortMode int, err error) {
 }
 
 func ListDocTree(boxID, listPath string, sortMode int, flashcard, showHidden bool, maxListCount int) (ret []*File, totals int, err error) {
+	return ListDocTreePage(boxID, listPath, sortMode, flashcard, showHidden, 0, maxListCount)
+}
+
+// ListDocTreePage 在过滤隐藏文档并排序后分页，只补全本页文档的引用数等信息。
+func ListDocTreePage(boxID, listPath string, sortMode int, flashcard, showHidden bool, offset, maxListCount int) (ret []*File, totals int, err error) {
 	//os.MkdirAll("pprof", 0755)
 	//cpuProfile, _ := os.Create("pprof/cpu_profile_list_doc_tree")
 	//pprof.StartCPUProfile(cpuProfile)
@@ -698,7 +703,9 @@ func ListDocTree(boxID, listPath string, sortMode int, flashcard, showHidden boo
 	box.fillSort(&docs)
 	sortDocTreeFiles(docs, sortMode)
 	totals = len(docs)
-	ret = append(ret, docs[:min(maxListCount, totals)]...)
+	offset = min(max(offset, 0), totals)
+	count := min(max(maxListCount, 0), totals-offset)
+	ret = append(ret, docs[offset:offset+count]...)
 	elapsed = time.Since(start).Milliseconds()
 	if 200 < elapsed {
 		logging.LogInfof("sort docs elapsed [%dms]", elapsed)

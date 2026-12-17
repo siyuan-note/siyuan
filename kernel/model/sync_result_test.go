@@ -18,6 +18,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/siyuan-note/dejavu"
 	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
@@ -60,7 +61,7 @@ func TestSyncResultPersistenceAndLegacyConfiguration(t *testing.T) {
 	previousLangs := util.Langs
 	t.Cleanup(func() { util.Langs = previousLangs })
 	Conf.Lang = "en"
-	util.Langs = map[string]map[int]string{"en": {80: "Sync failed: %s"}}
+	util.Langs = map[string]map[int]string{"en": {80: "Sync failed: %s", 482: "Waiting for the cloud"}}
 	readSavedSync := func() conf.Sync {
 		t.Helper()
 		data, err := os.ReadFile(filepath.Join(util.ConfDir, "conf.json"))
@@ -92,6 +93,18 @@ func TestSyncResultPersistenceAndLegacyConfiguration(t *testing.T) {
 	}
 	if saved := readSavedSync(); saved.LastResult != 1 || saved.Synced != lastSuccess {
 		t.Fatalf("success persisted an unexpected result: %+v", saved)
+	}
+
+	pending := fmt.Errorf("publication: %w", dejavu.ErrSiYuanSyncPublishPending)
+	publishSyncResult(2, pending)
+	if saved := readSavedSync(); saved.LastResult != conf.SyncResultCloudPending || saved.Synced != lastSuccess || saved.Stat != "Waiting for the cloud" {
+		t.Fatalf("pending publication persisted an unexpected result: %+v", saved)
+	}
+	if _, pushed := SyncErrorNoticeFor(pushSyncError("unexpected notice", pending)); pushed {
+		t.Fatal("pending publication sent an error notice")
+	}
+	if IsSyncCloudPending(errors.Join(pending, errors.New("cleanup failed"))) {
+		t.Fatal("pending publication hid an independent error")
 	}
 	UpdateSyncConf(func(s *conf.Sync) { s.Stat = "Previous success" })
 	publishSyncResult(2, nil)

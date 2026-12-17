@@ -22,7 +22,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "クラウドサービスには以下の機能が含まれます:"
+					"Data": "サブスクリプションで次のクラウドサービスを利用できます。"
 				}
 			]
 		},
@@ -213,17 +213,13 @@
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "tag",
 					"TextMarkTextContent": "注意事項"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​: クラウドサービスに関する"
+					"Data": " — お申し込みの前に各サービスの「"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -231,6 +227,10 @@
 					"TextMarkBlockRefID": "20240530101000-75auqcn",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "制限事項"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "」をご確認ください。"
 				}
 			]
 		},
@@ -245,7 +245,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "クラウドサービスを利用するには有料サブスクリプションが必要です:"
+					"Data": "お住まいの地域を選ぶと、料金と申し込み方法を確認できます。"
 				}
 			]
 		},

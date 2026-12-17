@@ -36,7 +36,6 @@ const mountDate = (requireExplicitChange = false) => {
     const exports = loadModule<typeof import("./date")>(join(__dirname, "date.ts"), {
         Date,
         CustomEvent: class {},
-        document: {querySelector: () => ({dispatchEvent: () => close()})},
         require: (name: string) => ({
             "dayjs": require("dayjs"),
             "./dateSubmit": {shouldSubmitDateEdit: (dirty: boolean, explicit: boolean) => dirty || !explicit},
@@ -55,8 +54,12 @@ const mountDate = (requireExplicitChange = false) => {
             }},
         })[name] || {},
     }, ScriptTarget.ES2020);
-    const close = exports.bindDateEvent({menuElement: {querySelectorAll: () => inputs, querySelector: () => ({})}, requireExplicitChange} as unknown as
-        Parameters<typeof exports.bindDateEvent>[0]);
+    const menuElement = {
+        closest: () => ({dispatchEvent: () => close()}),
+        querySelectorAll: (selector: string) => selector === "[data-date-endpoint]" ? inputs.slice(0, 2) : [],
+        querySelector: (selector: string) => ({"[data-date-end]": inputs[2], "[data-date-include-time]": inputs[3], "[data-date-inline]": {}})[selector],
+    };
+    const close = exports.bindDateEvent({menuElement, requireExplicitChange} as unknown as Parameters<typeof exports.bindDateEvent>[0]);
     return {inputs, updates, pickers, close, setValid: (value: boolean) => { valid = value; }};
 };
 

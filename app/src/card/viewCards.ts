@@ -231,6 +231,7 @@ export const viewCards = (app: App, deckID: string, title: string, deckType: "Tr
                     break;
                 } else if (type === "resetAll") {
                     confirmDialog({
+                        titleIcon: "iconRestore",
                         title: window.siyuan.languages.reset,
                         text: window.siyuan.languages.resetCardTip.replace("${x}", dialog.element.querySelector(".counter").textContent),
                         confirm: () => {

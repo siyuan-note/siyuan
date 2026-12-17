@@ -21,7 +21,7 @@ const functions = [
     extract("cell.ts", ["genCellValueByElement", "genCellValue",
         "createCellInputTarget", "captureAVCellInput", "updateCellsValue"]),
     extract("openMenuPanel.ts", ["openMenuPanel"]),
-    extract("date.ts", ["normalizeDateDraft", "bindDateEvent", "getFullYearTime"]),
+    extract("date.ts", ["bindDateEvent", "getFullYearTime"]),
     extract("lunarDate.ts", ["bindLunarDateEvent"]),
     extract("panels/date.ts", ["datePanel"]),
     extract("select.ts", ["bindSelectEvent", "removeCellOption", "addColOptionOrCell", "setColOption"]),
@@ -155,6 +155,7 @@ const fixture = (type, {count = 1, batch = "", groups = false, cached = true, re
         ...load("capabilities"), ...load("cellValue"), ...load("batchValue"), ...load("dragFillValue"),
         ...load("viewType"), ...load("dateSubmit"), ...load("selectionState"), ...load("panelTarget"),
         ...load("assetUploadTarget"), ...load("relationPosition"),
+        normalizeDateDraft: load("../../../datePicker/model").normalizeDateDraft,
         escapeHtmlTextAndAttr: load("../../../util/escape").escapeHtmlTextAndAttr,
         document, window, CustomEvent, setTimeout,
         cellValues: plain(values),
@@ -274,8 +275,10 @@ const fixture = (type, {count = 1, batch = "", groups = false, cached = true, re
         inputs[2].checked = false;
         inputs[3].checked = false;
         const host = element();
-        const menuElement = {querySelectorAll: () => inputs,
-            querySelector: selector => selector === "[data-date-inline]" ? host : null};
+        const menuElement = {
+            querySelectorAll: selector => selector === "[data-date-endpoint]" ? inputs.slice(0, 2) : [],
+            querySelector: selector => ({"[data-date-end]": inputs[2], "[data-date-include-time]": inputs[3], "[data-date-inline]": host})[selector],
+        };
         const panelContext = {options: {protyle, blockElement: block, cellElements: cells, requireExplicitChange: true},
             data: state.data, fields: columns, menuElement, cellRect: cells.at(-1).getBoundingClientRect()};
         api.datePanel.bind(panelContext);

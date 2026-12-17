@@ -921,7 +921,7 @@ const beginTask = (protyle: IProtyle, source: IAIEditorSource) => {
         start();
         return;
     }
-    confirmDialog({title: window.siyuan.languages.aiEdit, text: window.siyuan.languages.aiReplaceCurrentTask, confirm: start});
+    confirmDialog({titleIcon: "iconSparkles", title: window.siyuan.languages.aiEdit, text: window.siyuan.languages.aiReplaceCurrentTask, confirm: start});
 };
 
 export const startAIEditorAction = (protyle: IProtyle, elements: HTMLElement[], range: Range | undefined,

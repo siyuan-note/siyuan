@@ -16,7 +16,8 @@ const source = createSourceFile("index.ts", text, ScriptTarget.Latest, true);
 const handlers = new Map<string, ArrowFunction>();
 const visit = (node: import("typescript").Node) => {
     if (isCallExpression(node) && node.expression.getText(source) === "this.element.addEventListener" &&
-        isStringLiteral(node.arguments[0]) && isArrowFunction(node.arguments[1])) {
+        isStringLiteral(node.arguments[0]) && isArrowFunction(node.arguments[1]) &&
+        (node.arguments[0].text !== "mousedown" || node.arguments.length === 2)) {
         handlers.set(node.arguments[0].text, node.arguments[1]);
     }
     node.forEachChild(visit);

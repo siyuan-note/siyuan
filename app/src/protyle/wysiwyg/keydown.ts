@@ -335,6 +335,15 @@ export const keydown = (protyle: IProtyle, editorElement: HTMLElement) => {
             event.stopPropagation();
             return;
         }
+        // 子项按钮获得焦点时，正文选区可能仍在其他块中，必须先按实际焦点处理。
+        if (event.target.localName === "button" && event.target.dataset.type?.startsWith("av-sub-items-")) {
+            event.stopPropagation();
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                if (!event.repeat) event.target.click();
+            }
+            return;
+        }
         const mindmap = event.target.closest(".mindmap-view");
         if (mindmap && !mindmap.contains(editorElement)) {
             // 脑图未处理的快捷键复用通用命令，不能进入隐藏源块的正文编辑逻辑。

@@ -98,6 +98,7 @@ ${canOpenFolder ? button("open", lang.showInFolder) : ""}
     };
     let element: HTMLElement;
     const dialog = mobile ? undefined : new Dialog({
+        titleIcon: "iconFolder",
         title: lang.templateManager,
         width: "min(1440px, 96vw)",
         height: "min(800px, 90vh)",
@@ -165,7 +166,7 @@ ${canOpenFolder ? button("open", lang.showInFolder) : ""}
             }
         };
         if (dirty()) {
-            confirmDialog({title: lang.confirm, text: lang.discardUnsavedChanges, confirm: proceed});
+            confirmDialog({titleIcon: "iconTriangleAlert", title: lang.confirm, text: lang.discardUnsavedChanges, confirm: proceed});
         } else {
             proceed();
         }
@@ -434,6 +435,7 @@ ${canOpenFolder ? button("open", lang.showInFolder) : ""}
     };
     const move = ({entry, revision}: TemplateActionTarget) => {
         const prompt = new AdaptiveDialog({
+            titleIcon: "iconMove",
             title: lang.move,
             width: "min(520px, 92vw)",
             content: `<div class="b3-dialog__content"><label>${lang.savePath}<div class="fn__hr"></div><select class="b3-select fn__block"></select></label></div>
@@ -699,6 +701,7 @@ ${canOpenFolder ? button("open", lang.showInFolder) : ""}
         }
         if (action === "revokeAllHTTP") {
             confirmDialog({
+                titleIcon: "iconLinkOff",
                 title: lang.templateHTTPRevokeAll,
                 text: lang.templateHTTPRevokeAllConfirm,
                 confirm: async () => {

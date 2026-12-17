@@ -49,8 +49,12 @@ test("branch precedence follows the order the entry relies on", () => {
         assert.equal(branch.appCrashInfo, crashInfo);
     });
     withState({remoteKernelArgError: undefined, remoteKernelTarget: undefined,
-        firstOpen: false, lastWorkspaceMissing: true}, () => {
+        firstOpen: false, lastWorkspaceMissing: true, availableWorkspaces: ["/other"]}, () => {
         assert.equal(resolveStartupBranch(undefined).branch, "workspace-missing");
+    });
+    withState({firstOpen: false, lastWorkspaceMissing: false, availableWorkspaces: ["/last"]}, () => {
+        assert.equal(resolveStartupBranch(crashInfo).branch, "crash-recovery");
+        assert.equal(resolveStartupBranch(undefined).branch, "workspace-choice");
     });
     withState({remoteKernelArgError: undefined, remoteKernelTarget: undefined,
         firstOpen: false, lastWorkspaceMissing: false}, () => {

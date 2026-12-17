@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
 import {compile} from "sass";
 
 const browserCase = async (source: string, luteSource: string, reviewCSS: string, previewSource: string, modeSource: string,
@@ -28,8 +28,13 @@ const browserCase = async (source: string, luteSource: string, reviewCSS: string
     await insert("unexpected typing");
     check.match(baseline.textContent, /unexpected typing/, "the original card surface accepts native text entry");
     baseline.remove();
-    const protect = new Function(source + "\nreturn makeFlashcardV2ContentReadOnly;")() as
-        typeof import("./flashcardV2Render").makeFlashcardV2ContentReadOnly;
+    const load = (script: string, modules: Record<string, unknown> = {}) => {
+        const exports: Record<string, unknown> = {};
+        new Function("exports", "require", script)(exports, (id: string) => modules[id]);
+        return exports;
+    };
+    const {makeFlashcardV2ContentReadOnly: protect, prepareFlashcardV2Reveal, flashcardV2ReferenceHTML, selectFlashcardV2References} =
+        load(source, {"../util/escape": {escapeAttr: String}}) as typeof import("./flashcardV2Render");
     for (const label of ["front", "back", "context", "explanation"]) {
         const surface = mount();
         const paragraph = surface.querySelector<HTMLElement>('[contenteditable="true"]');
@@ -69,11 +74,6 @@ const browserCase = async (source: string, luteSource: string, reviewCSS: string
     const style = document.createElement("style");
     style.textContent = reviewCSS;
     document.head.append(style);
-    const load = (script: string, modules?: Record<string, unknown>) => {
-        const exports: Record<string, unknown> = {};
-        new Function("exports", "require", script)(exports, (id: string) => modules[id]);
-        return exports;
-    };
     const tabs = load(tabsModules.render, {
         "./tabsState": load(tabsModules.state),
         "./tabsVisibility": load(tabsModules.visibility),
@@ -201,6 +201,72 @@ const browserCase = async (source: string, luteSource: string, reviewCSS: string
     check.equal(getComputedStyle(block.firstElementChild).visibility, "hidden");
     check.equal(getComputedStyle(layout.querySelector("input")).fontSize, "26px");
 
+    const cloze = document.createElement("div");
+    layout.append(cloze);
+    cloze.style.setProperty("--b3-border-radius", "5px");
+    const mark = (id: string, text: string, color: string) =>
+        `<span data-type="mark text" data-occlusion-id="${id}" style="color:${color}">${text}</span>`;
+    const phrase = mark("a", "长期执政", "red") + mark("a", "的马克思主义", "white") + mark("b", "政党", "red");
+    cloze.innerHTML = phrase + "、怎么建设" + mark("c", "另一处", "red") + " " + mark("d", "结尾", "white");
+    const spans = [...cloze.querySelectorAll("span")];
+    const geometry = spans.map(rects);
+    const corners = () => spans.map(span => {
+        const computed = getComputedStyle(span);
+        return [computed.borderStartStartRadius, computed.borderStartEndRadius];
+    });
+    const whole = ["5px", "5px"];
+    const model: import("./flashcardV2Render").IFlashcardV2RenderModel = {
+        card: {id: "card", variantKey: "variant", variantData: {groupIDs: ["group"]}}, references: [], template: {},
+        source: {sourceType: "cloze", generationConfig: {occlusions: ["a", "b", "c", "d"].map((id, displayOrder) =>
+            ({id, displayOrder, groupIDs: ["group"]}))}},
+    };
+    for (const revealMode of ["steps", "all"]) {
+        const answers = document.createElement("div");
+        answers.innerHTML = "<div data-multi-line-answer class=card__v2-multi-line-answer--hidden>A</div>".repeat(2);
+        const multi = prepareFlashcardV2Reveal(answers, {...model,
+            source: {sourceType: "multi-line", generationConfig: {revealMode}}});
+        check.equal(multi.revealNext(), revealMode === "all");
+        check.equal(answers.firstElementChild.className, "");
+        if (revealMode === "steps") {
+            check.equal(answers.lastElementChild.className, "card__v2-multi-line-answer--hidden");
+            check.equal(multi.revealNext(), true);
+        }
+        check.equal(answers.lastElementChild.className, "");
+    }
+    const grouped = prepareFlashcardV2Reveal(cloze, model);
+    check.deepEqual(corners(), [["5px", "0px"], ["0px", "0px"], ["0px", "5px"], whole, whole]);
+    check.deepEqual(spans.map(rects), geometry);
+    check.ok(spans.every(span => span.inert && getComputedStyle(span).webkitTextFillColor === "rgba(0, 0, 0, 0)"));
+    check.equal(grouped.revealNext(), true);
+    check.ok(spans.every(span => !span.inert && !span.className));
+    check.deepEqual(spans.map(rects), geometry);
+    const ordered = prepareFlashcardV2Reveal(cloze, {
+        ...model, card: {...model.card, variantData: {mode: "single", stepIDs: ["first", "second"]}},
+        source: {sourceType: "ordered", generationConfig: {steps: [
+            {id: "first", displayOrder: 0, occlusionIDs: ["a"]},
+            {id: "second", displayOrder: 1, occlusionIDs: ["b"]},
+        ]}},
+    });
+    check.deepEqual(corners().slice(0, 3), [["5px", "0px"], ["0px", "5px"], whole]);
+    check.equal(ordered.revealNext(), false);
+    check.deepEqual(spans.map(span => span.inert), [false, false, true, false, false]);
+    check.equal(ordered.revealNext(), true);
+    check.ok(spans.every(span => !span.inert && !span.className));
+
+    const context = document.createElement("div");
+    layout.append(context);
+    const contextDOMs = {heading: "<h2>Area</h2>", formula: '<div data-type="NodeMathBlock">A=xy</div>', note: "<p>Side lengths</p>"};
+    const references = Object.keys(contextDOMs).map((entityID, sort) => ({entityID, entityType: "block", sort,
+        fieldID: "content", role: entityID === "formula" ? "occlusion:a" : "content"}));
+    context.innerHTML = selectFlashcardV2References(references, {fieldID: "content"})
+        .map(ref => flashcardV2ReferenceHTML(ref, contextDOMs)).join("");
+    const formula = prepareFlashcardV2Reveal(context, {...model, references,
+        source: {sourceType: "cloze", generationConfig: {occlusions: [{id: "a", displayOrder: 1, groupIDs: ["group"]}]}}});
+    const visibility = () => [...context.children].map(child => getComputedStyle(child.firstElementChild).visibility);
+    check.deepEqual(visibility(), ["visible", "hidden", "visible"]);
+    check.equal(formula.revealNext(), true);
+    check.deepEqual(visibility(), ["visible", "visible", "visible"]);
+
     const previews: Array<{src: string, video?: string}> = [];
     const preview = new Function("previewImages", "removeCompressURL", "Constants",
         previewSource + "\nreturn previewFlashcardV2Image;")(
@@ -229,13 +295,6 @@ test("review content stays read-only, renders query embeds, switches tabs and ma
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 45000,
 }, async () => {
-    const file = createSourceFile("flashcardV2Render.ts", readFileSync("src/card/flashcardV2Render.ts", "utf8"),
-        ScriptTarget.ES2021, true);
-    const helper = file.statements.filter(isVariableStatement).find(statement =>
-        statement.declarationList.declarations.some(declaration => declaration.name.getText(file) === "makeFlashcardV2ContentReadOnly"));
-    assert.ok(helper);
-    const source = transpileModule(helper.getText(file).replace(/^export /, ""),
-        {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
     const session = readFileSync("src/card/flashcardV2Session.ts", "utf8");
     const start = session.indexOf("const previewFlashcardV2Image =");
     const end = session.indexOf("const renderFlashcardV2Card =", start);
@@ -247,6 +306,7 @@ test("review content stays read-only, renders query embeds, switches tabs and ma
         .map(file => compile(file).css).join("\n");
     const compileModule = (file: string) => transpileModule(readFileSync(file, "utf8"),
         {compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021}}).outputText;
+    const source = compileModule("src/card/flashcardV2Render.ts");
     const mode = compileModule("src/card/flashcardMode.ts");
     const tabsSource = transpileModule(session.slice(session.indexOf("const renderFlashcardV2Tabs ="), end),
         {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;

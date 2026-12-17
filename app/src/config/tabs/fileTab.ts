@@ -289,6 +289,7 @@ const registerFileManagementGroup = (tab: SettingTabBuilder) => {
         afterMount: (root) => {
             root.querySelector("#clearHistory")?.addEventListener("click", () => {
                 confirmDialog({
+                    titleIcon: "iconClear",
                     title: window.siyuan.languages.clearHistory,
                     text: window.siyuan.languages.confirmClearHistory,
                     confirm: () => {

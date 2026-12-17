@@ -12,12 +12,14 @@ import (
 	"path/filepath"
 	"reflect"
 	"slices"
+	"strings"
 
 	"github.com/88250/lute/ast"
 	"github.com/88250/lute/parse"
 	"github.com/siyuan-note/filelock"
 	"github.com/siyuan-note/siyuan/kernel/av"
 	"github.com/siyuan-note/siyuan/kernel/cache"
+	"github.com/siyuan-note/siyuan/kernel/filesys"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
@@ -115,6 +117,100 @@ func (tx *Transaction) restoreEmbeddedAttributeViewHistory(filename, boxID, avID
 	}
 	return tx.saveAttributeViewFieldChanges(&attributeViewFieldsSnapshot{boxID: boxID},
 		map[string]*av.AttributeView{avID: current}, map[string]*av.AttributeView{avID: historical})
+}
+
+type attributeViewBacklinkRepair struct {
+	tree     *parse.Tree
+	blockIDs []string
+}
+
+// 仅给回滚前后仍绑定同一块的原有条目补写其他文档的反向关联。
+func (tx *Transaction) restoreRetainedAttributeViewBacklinks(restored *parse.Tree, previousRootID, avBoxID string, avIDs []string) ([]attributeViewBacklinkRepair, error) {
+	if tx.attributeViewRollback == nil {
+		return nil, nil
+	}
+
+	type document struct{ box, path, rootID string }
+	targets := map[document]map[string][]string{}
+	for _, avID := range avIDs {
+		before := tx.attributeViewRollback.views[avBoxID+"/"+avID]
+		if before == nil || before.GetBlockKeyValues() == nil {
+			continue
+		}
+		after, err := tx.historyRecovery.readCurrent(avID, avBoxID)
+		if err != nil {
+			return nil, err
+		}
+		previousTargets := map[string]string{}
+		for _, row := range before.GetBlockKeyValues().Values {
+			if row != nil && !row.IsDetached && row.Block != nil && row.BlockID != "" {
+				previousTargets[row.BlockID] = row.Block.ID
+			}
+		}
+		for _, row := range after.GetBlockKeyValues().Values {
+			if row == nil || row.IsDetached || row.Block == nil || row.Block.ID == "" || previousTargets[row.BlockID] != row.Block.ID {
+				continue
+			}
+			bt := attributeViewBindingBlockTree(row.Block.ID, avBoxID)
+			if bt == nil || bt.BoxID == restored.Box && (bt.RootID == previousRootID || bt.RootID == restored.ID) {
+				continue
+			}
+			doc := document{box: bt.BoxID, path: bt.Path, rootID: bt.RootID}
+			if targets[doc] == nil {
+				targets[doc] = map[string][]string{}
+			}
+			targets[doc][row.Block.ID] = append(targets[doc][row.Block.ID], avID)
+		}
+	}
+
+	var repairs []attributeViewBacklinkRepair
+	luteEngine := util.NewLute()
+	for doc, blocks := range targets {
+		tree, before, err := filesys.LoadTreeSnapshot(doc.box, doc.path, luteEngine)
+		if os.IsNotExist(err) {
+			continue
+		}
+		if err != nil {
+			return nil, err
+		}
+		if tree.ID != doc.rootID {
+			continue
+		}
+		repair := attributeViewBacklinkRepair{tree: tree}
+		ast.Walk(tree.Root, func(node *ast.Node, entering bool) ast.WalkStatus {
+			if !entering || !node.IsBlock() || len(blocks[node.ID]) == 0 {
+				return ast.WalkContinue
+			}
+			original := node.IALAttr(av.NodeAttrNameAvs)
+			var avIDs []string
+			if original != "" {
+				avIDs = strings.Split(original, ",")
+			}
+			for _, avID := range blocks[node.ID] {
+				if !slices.Contains(avIDs, avID) {
+					avIDs = append(avIDs, avID)
+				}
+			}
+			if updated := strings.Join(avIDs, ","); updated != original {
+				node.SetIALAttr(av.NodeAttrNameAvs, updated)
+				repair.blockIDs = append(repair.blockIDs, node.ID)
+			}
+			return ast.WalkContinue
+		})
+		if len(repair.blockIDs) == 0 {
+			continue
+		}
+		if err = filesys.RecordTreeWrites(tree, before, func(after []byte) error {
+			return tx.historyRecovery.recordTree(tree, before, after)
+		}, func() error {
+			_, writeErr := filesys.WriteTreeIfUnchanged(tree, before)
+			return writeErr
+		}); err != nil {
+			return nil, err
+		}
+		repairs = append(repairs, repair)
+	}
+	return repairs, nil
 }
 
 // 普通笔记本的数据库定义存放在全局目录，恢复笔记本时同时恢复内嵌数据库和缺失绑定条目。

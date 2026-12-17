@@ -24,7 +24,7 @@ func TestImportMathDelimiters(t *testing.T) {
 		editor := conf.NewEditor()
 		editor.MathDelimiterCompatibility = new(enabled)
 		Conf.Editor.Store(editor)
-		source := []byte("| Formula | Value |\n| --- | --- |\n| \\(\\hat VY\\) | 0.60 |\n\n\\[\nx+y\n\\]\n\n```tex\n\\(code\\)\n```")
+		source := []byte("| Formula | Value |\n| --- | --- |\n| \\(\\hat VY\\) | 0.60 |\n\n\\[\nx+y\n\\]\n\n前文 \\[z^2\\] 后文\n\n```tex\n\\(code\\)\n```")
 		tree, _, _, _ := parseStdMd(source, true)
 		inline, block := 0, 0
 		ast.Walk(tree.Root, func(n *ast.Node, entering bool) ast.WalkStatus {
@@ -42,7 +42,7 @@ func TestImportMathDelimiters(t *testing.T) {
 		if enabled {
 			want = 1
 		}
-		if inline != want || block != want {
+		if inline != want || block != 2*want {
 			t.Fatalf("enabled=%v inline=%d block=%d", enabled, inline, block)
 		}
 		engine := util.NewLute()
@@ -52,12 +52,13 @@ func TestImportMathDelimiters(t *testing.T) {
 			t.Fatal(err)
 		}
 		dom := engine.SpinBlockDOM(engine.Tree2BlockDOM(restored, engine.RenderOptions, engine.ParseOptions))
-		if strings.Count(dom, `data-type="inline-math"`) != want || strings.Count(dom, `data-type="NodeMathBlock"`) != want {
+		if strings.Count(dom, `data-type="inline-math"`) != want || strings.Count(dom, `data-type="NodeMathBlock"`) != 2*want {
 			t.Fatalf("saved formulas changed after reopening: %s", dom)
 		}
 		if enabled {
 			markdown := engine.BlockDOM2StdMd(dom)
-			if !strings.Contains(markdown, "$\\hat VY$") || !strings.Contains(markdown, "$$\nx+y\n$$") {
+			if !strings.Contains(markdown, "$\\hat VY$") || !strings.Contains(markdown, "$$\nx+y\n$$") ||
+				!strings.Contains(markdown, "前文\n\n$$\nz^2\n$$\n\n后文") {
 				t.Fatalf("export lost canonical formulas: %s", markdown)
 			}
 		}

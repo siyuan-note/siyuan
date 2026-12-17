@@ -4,35 +4,51 @@ import {test} from "node:test";
 import {runInNewContext} from "node:vm";
 import {ScriptTarget, transpileModule} from "typescript";
 import {isProtyleBlockDropAsReference, registerProtyleRuntimeCapabilities} from "../runtimeCapabilities";
-import {isCopyBlockDrag, isFragmentBlockDrag, uniqueDragIds} from "./dragDocument";
+import {getBlockDragInsertPosition, isCopyBlockDrag, isFragmentBlockDrag, uniqueDragIds} from "./dragDocument";
 
 const source = readFileSync("src/protyle/util/editorCommonEvent.ts", "utf8");
 const fileTreeDrop = source.indexOf("const ids = event.dataTransfer.getData(Constants.SIYUAN_DROP_FILE)");
-const start = source.indexOf("const avID =", fileTreeDrop);
+const start = source.indexOf("const bodyElement =", fileTreeDrop);
 const end = source.indexOf('blockElement.setAttribute("updated", newUpdated);', start);
 assert.ok(fileTreeDrop > 0 && start > fileTreeDrop && end > start);
 const compiled = transpileModule(source.slice(start, end), {
     compilerOptions: {target: ScriptTarget.ES2021},
 }).outputText;
 
-for (const count of [1, 3]) {
-    test(`file tree drop: undo and redo ${count} document entries without removing existing entries`, () => {
+for (const {count, parentID, before, sorted} of [
+    {count: 1, before: false},
+    {count: 3, before: true},
+    {count: 1, parentID: "", before: true},
+    {count: 1, parentID: "parent", before: true},
+    {count: 3, parentID: "parent", before: false},
+    {count: 1, parentID: "parent", before: true, sorted: true},
+]) {
+    test(`file tree drop: undo and redo ${count} document entries (${parentID ?? "flat"}, ${before ? "before" : "after"}${sorted ? ", sorted" : ""})`, () => {
         const ids = Array.from({length: count}, (_, index) => `document-${index}`);
         let nextID = 0;
+        let animated = false;
         let operations: IOperation[];
         let inverse: IOperation[];
         const blockElement = {
             dataset: {nodeId: "database-block"},
             getAttribute: (name: string) => name === "data-av-id" ? "database" : "20261028000000",
+            hasAttribute: (name: string) => name === "data-sub-items-nested" && parentID !== undefined,
+        };
+        const targetElement = {
+            classList: {contains: (name: string) => name === (before ? "dragover__top" : "dragover__bottom")},
+            getAttribute: (name: string) => name === "data-parent-id" ? parentID ?? null : "target",
         };
         runInNewContext(compiled, {
-            ids, blockElement, protyle: {}, previousID: "previous",
-            bodyElement: {getAttribute: () => "group"},
+            ids, blockElement, targetElement, protyle: {},
+            hasClosestByClassName: () => ({getAttribute: () => "group"}),
+            getBlockDragInsertPosition,
+            getAVPreviousItemID: () => "previous",
+            getAVData: () => ({view: {sorts: sorted ? [{}] : []}}),
             Lute: {NewNodeID: () => `item-${++nextID}`},
             dayjs: () => ({format: () => "20261028010000"}),
             getAVViewID: () => "view",
             getAVFilteredTipContext: () => ({}),
-            insertAttrViewBlockAnimation: () => {},
+            insertAttrViewBlockAnimation: () => {animated = true;},
             transaction: (_protyle: IProtyle, forward: IOperation[], backward: IOperation[]) => {
                 operations = forward;
                 inverse = backward;
@@ -40,9 +56,12 @@ for (const count of [1, 3]) {
         });
         assert.deepEqual(Array.from(operations[0].srcs, src => src.id), ids);
         assert.ok(operations[0].srcs.every(src => !src.isDetached && !ids.includes(src.itemID)));
-        assert.equal(operations[0].previousID, "previous");
+        assert.equal(operations[0].parentID, parentID);
+        assert.equal(operations[0].previousID, before ? "previous" : "target");
+        assert.equal(operations[0].nextID, parentID !== undefined && before && !sorted ? "target" : undefined);
         assert.equal(operations[0].groupID, "group");
         assert.equal(operations[0].viewID, "view");
+        assert.equal(animated, parentID === undefined);
         const entries = new Map([["existing-item", ids[0]]]);
         const apply = (items: IOperation[]) => items.forEach(operation => {
             if (operation.action === "insertAttrViewBlock") {

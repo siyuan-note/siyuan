@@ -5,6 +5,9 @@
 package model
 
 import (
+	"context"
+
+	"github.com/siyuan-note/dejavu"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
@@ -28,11 +31,21 @@ func pushSyncNotice(msg string, code, closeTimeout int) SyncErrorNotice {
 	return notice
 }
 
+func isSyncCanceled(err error) bool {
+	return allSyncErrorCauses(err, func(cause error) bool { return cause == context.Canceled })
+}
+
 func pushSyncError(msg string, err error) error {
-	if msg == "" {
+	// 取消提示由同步任务在收尾时统一发送。
+	if msg == "" || IsSyncCloudPending(err) || isSyncCanceled(err) {
 		return err
 	}
 	return notifiedSyncError{err, pushSyncNotice(msg, -1, 0)}
+}
+
+// IsSyncCloudPending 仅在所有错误原因均为等待云端确认时返回 true，避免隐藏同时发生的实际失败。
+func IsSyncCloudPending(err error) bool {
+	return allSyncErrorCauses(err, func(cause error) bool { return cause == dejavu.ErrSiYuanSyncPublishPending })
 }
 
 // SyncErrorNoticeFor 只有一条通知覆盖整个错误时，HTTP 和 WebSocket 才共用该通知。

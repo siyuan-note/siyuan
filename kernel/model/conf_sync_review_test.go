@@ -64,6 +64,28 @@ func TestConfSyncPatchSchedulesTheNormalizedInterval(t *testing.T) {
 	}
 }
 
+func TestConfSyncPatchNormalizesS3CredentialsForTheRepository(t *testing.T) {
+	prepareConfConsistencyTest(t)
+	normalizeAppConf(Conf)
+	util.ReadOnly = true
+	UpdateSyncConf(func(value *conf.Sync) { value.Provider = conf.ProviderS3 })
+	patch := []byte(`{"s3":{"endpoint":"s3.example","bucket":"bucket","region":"region","accessKey":" access\t","secretKey":"\r\nsecret key "}}`)
+	if _, err := ApplySyncSettingPatch(patch); err != nil {
+		t.Fatal(err)
+	}
+	s3 := Conf.Sync.Load().S3
+	if s3.AccessKey != "access" || s3.SecretKey != "secret key" {
+		t.Fatal("saved S3 credentials do not match the trimmed probe credentials")
+	}
+	cloudConf, err := buildCloudConf()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cloudConf.S3.AccessKey != s3.AccessKey || cloudConf.S3.SecretKey != s3.SecretKey {
+		t.Fatal("the repository did not receive the normalized S3 credentials")
+	}
+}
+
 func TestConfSyncProviderSettersKeepHeldInputsImmutable(t *testing.T) {
 	prepareConfConsistencyTest(t)
 	normalizeAppConf(Conf)

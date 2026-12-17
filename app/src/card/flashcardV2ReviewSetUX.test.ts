@@ -2,7 +2,9 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, forEachChild, isVariableStatement, ModuleKind, ScriptTarget, transpileModule, type Node,
+    type VariableStatement} from "typescript";
+import {canRunBrowser, runBrowserCase} from "../datePicker/test/browser";
 import {loadModule} from "../testSupport/loadModule";
 
 const source = readFileSync("src/card/flashcardV2.ts", "utf8");
@@ -84,12 +86,21 @@ test("review-set actions remain visible and use native keyboard-activatable butt
     assert.match(source, /type === "cards" \|\|/);
     const css = readFileSync("src/assets/scss/business/_card.scss", "utf8");
     assert.match(css, /\.card__v2-review-set\s*\{\s*flex-wrap: wrap;/);
-    assert.match(css, /> button:focus-visible\s*\{\s*outline: 2px solid var\(--b3-theme-primary\)/);
+    assert.match(css, /> button:focus-visible\s*\{\s*@include mixin\.focus-ring\(2px, -2px\)/);
 });
 
 test("summary refresh restores the focused action without stealing focus outside the row", () => {
-    const snippet = source.slice(source.indexOf("const refreshReviewSet ="),
-        source.indexOf("const refreshReviewSetSummary ="));
+    const file = createSourceFile("flashcardV2.ts", source, ScriptTarget.ES2021, true);
+    const findRefreshReviewSet = (node: Node): VariableStatement | undefined => {
+        if (isVariableStatement(node) && node.declarationList.declarations.some(declaration =>
+            declaration.name.getText(file) === "refreshReviewSet")) {
+            return node;
+        }
+        return forEachChild(node, findRefreshReviewSet);
+    };
+    const statement = findRefreshReviewSet(file);
+    assert.ok(statement);
+    const snippet = statement.getText(file);
     const script = transpileModule(`${snippet}\nrefreshReviewSet(revision);`, {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText;
@@ -107,7 +118,11 @@ test("summary refresh restores the focused action without stealing focus outside
         runInNewContext(script, {
             document: {activeElement: {dataset: {type: "review"}}},
             dialog: {element: {querySelectorAll: () => [replaced ? newItem : oldItem]}},
-            revision: {entityID: "set"}, summaries: {}, renderReviewSet: () => "row",
+            revision: {entityID: "set"}, summaries: new Map([["set", {cards: 2, due: 1}]]),
+            renderReviewSet: (_revision: unknown, summary: {cards: number, due: number}) => {
+                assert.deepEqual(summary, {cards: 2, due: 1});
+                return "row";
+            },
         });
         assert.ok(replaced);
         assert.equal(focused, inside ? '[data-type="review"]' : "");
@@ -124,69 +139,72 @@ test("advanced source choices reuse keyboard-accessible picker controls", () => 
     assert.match(picker, /closest<HTMLElement>\("\[data-type='newAdvancedSource'\], \[data-candidate-index\]"\)/);
 });
 
-test("empty membership shows a cancellable create path without assigning cards automatically", () => {
+test("creating a deck keeps the selection and waits for membership confirmation", {
+    skip: !canRunBrowser, timeout: 45000,
+}, async () => {
     const snippet = source.slice(source.indexOf("const openFlashcardV2Membership ="),
         source.indexOf("const basicSourceDirection ="));
-    for (const create of [false, true]) {
-        const requests: string[] = [];
-        const dialogs: Array<{content: string, closed: boolean, clicks: Array<() => void>}> = [];
-        let saved: (revision: unknown, canContinue: boolean) => void;
-        let refreshed = false;
-        runInNewContext(transpileModule(`${snippet}\nopenFlashcardV2Membership(["card"], () => refreshed());`, {
-            compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
-        }).outputText, {
-            window: {siyuan: {languages: new Proxy({}, {get: (_, key) => String(key)})}},
+    const result = await runBrowserCase(async (data) => {
+        const languages = JSON.parse(data.languages);
+        const element = document.body.appendChild(document.createElement("div"));
+        const submissions: unknown[][] = [];
+        let save: (revision: unknown, canContinue: boolean) => void;
+        let opened = 0;
+        let closed = 0;
+        const handlers = {
+            window: {siyuan: {languages}},
             isMobile: () => false,
-            createFlashcardV2MembershipSubmission: () => ({}),
+            Dialog: class {
+                element = element;
+                constructor(options: {content: string}) { element.innerHTML = options.content; }
+                destroy() { closed++; }
+            },
+            createFlashcardV2MembershipSubmission: () => ({submit: (...args: unknown[]) => submissions.push(args.slice(0, 3))}),
+            submitFlashcardV2Form: (_element: HTMLElement, submit: () => void) => submit(),
             readFlashcardV2Revision: (revision: unknown) => revision,
             isFlashcardReviewSet: () => true,
-            getFlashcardDeckDisplayName,
+            getFlashcardDeckDisplayName: (deck: {name: string}) => deck.name,
             escapeAttr: (value: string) => value,
             escapeHtml: (value: string) => value,
-            fetchPost: (url: string, _data: unknown, callback: (response: unknown) => void) => {
-                requests.push(url);
-                callback({data: {entities: requests.length === 1 ? [] : [{entityID: "new-set", payload: {name: "New deck"}}]}});
+            openFlashcardV2ReviewSetEditor: (_revision: unknown, callback: typeof save) => {
+                opened++;
+                save = callback;
             },
-            Dialog: class {
-                readonly state: typeof dialogs[number];
-                readonly element: {querySelectorAll: () => unknown[], querySelector: () => unknown};
-                constructor(options: {content: string}) {
-                    this.state = {content: options.content, closed: false, clicks: []};
-                    dialogs.push(this.state);
-                    this.element = {querySelector: () => ({value: "include", addEventListener: () => {}, classList: {toggle: () => {}}}),
-                        querySelectorAll: () => [0, 1].map((index) => ({
-                        addEventListener: (_event: string, click: () => void) => { this.state.clicks[index] = click; },
-                    }))};
-                }
-                destroy() { this.state.closed = true; }
-            },
-            openFlashcardV2ReviewSetEditor: (revision: unknown, callback: (revision: unknown, canContinue: boolean) => void) => {
-                assert.equal(revision, undefined);
-                saved = callback;
-            },
-            refreshed: () => { refreshed = true; },
-        });
-        assert.match(dialogs[0].content, /emptyContent/);
-        assert.match(dialogs[0].content, />new<\/button>/);
-        dialogs[0].clicks[create ? 1 : 0]();
-        assert.equal(dialogs[0].closed, true);
-        assert.equal(requests.length, 1);
-        assert.equal(Boolean(saved), create);
-        if (create) {
-            const firstSave = saved;
-            dialogs[0].clicks[1]();
-            assert.strictEqual(saved, firstSave);
-            saved({}, false);
-            assert.equal(dialogs.length, 1);
-            saved({}, true);
-            assert.equal(dialogs.length, 2);
-            assert.match(dialogs[1].content, /New deck/);
-            assert.match(dialogs[1].content, />confirm<\/button>/);
-            assert.equal(requests.length, 2);
+        };
+        for (const existing of [false, true]) {
+            const entities = existing ? [{entityID: "old", payload: {name: "Old"}}] : [];
+            const fetchPost = (_url: string, _data: unknown, callback: (response: unknown) => void) => callback({data: {entities}});
+            new Function(...Object.keys(handlers), "fetchPost", data.script)(...Object.values(handlers), fetchPost);
+            const deck = element.querySelector<HTMLSelectElement>('[data-type="reviewSet"]');
+            const mode = element.querySelector<HTMLSelectElement>('[data-type="mode"]');
+            const create = element.querySelector<HTMLButtonElement>('[data-type="createDeck"]');
+            const [cancel, confirm] = element.querySelectorAll<HTMLButtonElement>(".b3-dialog__action button");
+            if (confirm.disabled === existing || deck.disabled === existing) { throw Error("Invalid initial state"); }
+            mode.value = "automatic";
+            mode.dispatchEvent(new Event("change"));
+            const before = opened;
+            create.click();
+            create.click();
+            await Promise.resolve();
+            if (opened !== before + 1) { throw Error("Duplicate editor"); }
+            const revision = {entityID: "new", payload: {name: "<New>"}};
+            save(revision, false);
+            if (deck.value !== (existing ? "old" : "")) { throw Error("Late save changed selection"); }
+            save(revision, true);
+            if (deck.selectedOptions[0].text !== "<New>" || deck.options.length !== entities.length + 1 ||
+                mode.disabled || confirm.disabled || !element.querySelector('[data-type="automaticTip"]').classList.contains("fn__none") ||
+                submissions.length !== before || closed !== before) { throw Error("Incorrect state after creation"); }
+            confirm.click();
+            cancel.click();
         }
-        assert.ok(requests.every(url => url === "/api/flashcard/listEntities"));
-        assert.equal(refreshed, false);
-    }
+        return JSON.stringify({submissions, closed});
+    }, {
+        script: transpileModule(snippet + '\nopenFlashcardV2Membership(["a", "b"], () => {});', {
+            compilerOptions: {target: ScriptTarget.ES2021},
+        }).outputText,
+        languages: readFileSync("appearance/langs/en.json", "utf8"),
+    }, "", {show: false});
+    assert.deepEqual(JSON.parse(result), {submissions: Array(2).fill(["new", ["a", "b"], "include"]), closed: 2});
 });
 
 

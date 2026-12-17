@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"math"
 	"strings"
 
 	"github.com/88250/lute/ast"
@@ -19,7 +20,7 @@ import (
 
 var DocumentTool = &Tool{
 	Name:        "document",
-	Description: "Document operations. Actions: get(id), create(notebook, parentID, title, markdown?), list(notebook, parentID=notebook root by default), delete(id), rename(id, title), move(id, notebook, parentID), duplicate(id), search_docs(keyword), info(id). Use block.get for individual block content and block.get_kramdown for document body or stored block Markdown. document.get provides metadata and the document title, not the document body. Use export for export-formatted output. search_docs discovers documents by title path (hPath) or exact document ID, also matching notebook names and configured name/alias/memo fields; use search.fulltext for block content and sql.query for structured filters or statistics. list returns at most 128 visible direct child documents, excluding hidden documents, not a recursive tree, and reports truncation when more children exist. Use parentID=\"\" for the notebook root. Titles are independent literal text. The legacy path=hPath parameter checks each candidate ancestor chain; ambiguous paths, empty or slash-containing ancestor titles and unavailable indexes return explicit errors. Never derive identity or hierarchy from a display hPath.",
+	Description: "Document operations. Actions: get(id), create(notebook, parentID, title, markdown?), list(notebook, parentID=notebook root by default, page=1, pageSize=128), delete(id, dryRun?), rename(id, title), move(id, notebook, parentID, dryRun?), duplicate(id), search_docs(keyword), info(id). Use block.get for individual block content and block.get_kramdown for document body or stored block Markdown. document.get provides metadata and the document title, not the document body. Use export for export-formatted output. search_docs discovers documents by title path (hPath) or exact document ID, also matching notebook names and configured name/alias/memo fields; use search.fulltext for block content and sql.query for structured filters or statistics. list returns at most 128 visible direct child documents, excluding hidden documents, not a recursive tree, and reports truncation when more children exist. Increment page while hasMore is true. Use parentID=\"\" for the notebook root. Titles are independent literal text. The legacy path=hPath parameter checks each candidate ancestor chain; ambiguous paths, empty or slash-containing ancestor titles and unavailable indexes return explicit errors. Never derive identity or hierarchy from a display hPath.",
 	EffectScope: EffectScopeLocal,
 	ActionEffects: map[string]ToolEffects{
 		"get":         {LocalRead: true},
@@ -35,6 +36,9 @@ var DocumentTool = &Tool{
 	InputSchema: ToolSchema{
 		Type: "object",
 		Properties: map[string]Property{
+			"dryRun":   {Type: "boolean", Description: "Preview delete or move without writing. Normal permissions still apply."},
+			"page":     {Type: "integer", Description: "One-based page for list (default 1)"},
+			"pageSize": {Type: "integer", Description: "Visible children per page for list (1-128, default 128)"},
 			"action":   {Type: "string", Description: "Operation", Enum: []string{"get", "create", "list", "delete", "rename", "move", "duplicate", "search_docs", "info"}},
 			"id":       {Type: "string", Description: "Document block ID"},
 			"title":    {Type: "string", Description: "Document title (for create, rename)"},
@@ -60,6 +64,9 @@ func documentHandler(args map[string]any) (CallToolResult, error) {
 
 func documentContextHandler(ctx context.Context, args map[string]any) (CallToolResult, error) {
 	action, _ := args["action"].(string)
+	if args["dryRun"] == true && !SupportsDryRun("document", action) {
+		return blockToolError("dryRun is supported only for delete or move")
+	}
 	switch action {
 	case "get":
 		return documentGet(args)
@@ -102,10 +109,10 @@ func documentGet(args map[string]any) (CallToolResult, error) {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "document not found: " + id}}, IsError: true}, nil
 	}
 
-	return CallToolResult{Content: []ContentItem{{Type: "text", Text: fmt.Sprintf(
+	return textResult(fmt.Sprintf(
 		"ID: %s\nTitle: %s\nHPath: %s\nBox: %s\nContent: %s\nMarkdown: %s\nType: %s\nCreated: %s\nUpdated: %s",
 		b.ID, b.Name, b.HPath, b.Box, b.Content, b.Markdown, b.Type, b.Created, b.Updated,
-	)}}}, nil
+	), blockReadData(b)), nil
 }
 
 func documentCreate(ctx context.Context, args map[string]any) (CallToolResult, error) {
@@ -128,7 +135,7 @@ func documentCreate(ctx context.Context, args map[string]any) (CallToolResult, e
 		if err != nil {
 			return documentTargetFailure(fmt.Errorf("create doc failed: %w", err)), nil
 		}
-		return CallToolResult{Content: []ContentItem{{Type: "text", Text: fmt.Sprintf("document created: %s (hPath: %s)", doc.ID, doc.DisplayPath)}}}, nil
+		return textResult(fmt.Sprintf("document created: %s (hPath: %s)", doc.ID, doc.DisplayPath), map[string]any{"action": "create", "id": doc.ID, "notebook": notebook, "hPath": doc.DisplayPath}), nil
 	}
 	hPath, _ := args["path"].(string)
 	if title == "" {
@@ -151,7 +158,7 @@ func documentCreate(ctx context.Context, args map[string]any) (CallToolResult, e
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: fmt.Sprintf("create doc failed: %s", err)}}, IsError: true}, nil
 	}
 
-	return CallToolResult{Content: []ContentItem{{Type: "text", Text: fmt.Sprintf("document created: %s (hPath: %s)", tree.Root.ID, hPath)}}}, nil
+	return textResult(fmt.Sprintf("document created: %s (hPath: %s)", tree.Root.ID, hPath), map[string]any{"action": "create", "id": tree.Root.ID, "notebook": notebook, "hPath": hPath}), nil
 }
 
 type documentTarget struct {
@@ -240,20 +247,36 @@ func documentList(args map[string]any) (CallToolResult, error) {
 		return documentTargetFailure(err), nil
 	}
 
-	files, total, err := model.ListDocTree(notebook, target.path, 0, false, false, 128)
+	page, err := positiveInt(args, "page", 1)
+	if err != nil {
+		return blockToolError(err.Error())
+	}
+	size, err := positiveInt(args, "pageSize", 128)
+	if err != nil || size > 128 {
+		return blockToolError("pageSize must be an integer from 1 to 128")
+	}
+	if page-1 > math.MaxInt/size {
+		return blockToolError("page is too large")
+	}
+	files, total, err := model.ListDocTreePage(notebook, target.path, 0, false, false, (page-1)*size, size)
 	if err != nil {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: fmt.Sprintf("list docs failed: %s", err)}}, IsError: true}, nil
 	}
 
 	var sb strings.Builder
 	fmt.Fprintf(&sb, "Documents in %s (hPath: %s):\n\n", notebook, target.hPath)
+	data := pageData(page, size, total, (total+size-1)/size)
+	items := make([]map[string]any, 0, len(files))
 	for _, f := range files {
-		fmt.Fprintf(&sb, "- %s (id: %s, hPath: %s)\n", f.Name, f.ID, strings.TrimRight(target.hPath, "/")+"/"+f.Name)
+		hPath := strings.TrimRight(target.hPath, "/") + "/" + f.Name
+		items = append(items, map[string]any{"name": f.Name, "id": f.ID, "hPath": hPath})
+		fmt.Fprintf(&sb, "- %s (id: %s, hPath: %s)\n", f.Name, f.ID, hPath)
 	}
-	if total > len(files) {
-		fmt.Fprintf(&sb, "\nTruncated: showing %d of %d visible direct child documents (limit: 128). This is not a complete listing.\n", len(files), total)
+	data["notebook"], data["hPath"], data["files"] = notebook, target.hPath, items
+	if data["hasMore"] == true {
+		fmt.Fprintf(&sb, "\nTruncated: showing %d of %d visible direct child documents (limit: %d). This is not a complete listing. Request page %d for more.\n", len(files), total, size, page+1)
 	}
-	return CallToolResult{Content: []ContentItem{{Type: "text", Text: sb.String()}}}, nil
+	return textResult(sb.String(), data), nil
 }
 
 func documentDelete(args map[string]any) (CallToolResult, error) {
@@ -267,10 +290,13 @@ func documentDelete(args map[string]any) (CallToolResult, error) {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: fmt.Sprintf("load doc failed: %s", err)}}, IsError: true}, nil
 	}
 
+	if args["dryRun"] == true {
+		return previewResult("delete", map[string]any{"id": tree.Root.ID, "notebook": tree.Box, "path": tree.Path, "includesDescendants": true})
+	}
 	if err = model.RemoveDoc(tree.Box, tree.Path); err != nil {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: fmt.Sprintf("delete doc failed: %s", err)}}, IsError: true}, nil
 	}
-	return CallToolResult{Content: []ContentItem{{Type: "text", Text: "document deleted: " + id}}}, nil
+	return textResult("document deleted: "+id, map[string]any{"action": "delete", "id": tree.Root.ID, "notebook": tree.Box}), nil
 }
 
 func documentRename(args map[string]any) (CallToolResult, error) {
@@ -289,7 +315,7 @@ func documentRename(args map[string]any) (CallToolResult, error) {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: fmt.Sprintf("rename doc failed: %s", err)}}, IsError: true}, nil
 	}
 
-	return CallToolResult{Content: []ContentItem{{Type: "text", Text: fmt.Sprintf("document renamed: %s -> %s", id, title)}}}, nil
+	return textResult(fmt.Sprintf("document renamed: %s -> %s", id, title), map[string]any{"action": "rename", "id": tree.Root.ID, "title": title}), nil
 }
 
 func documentMove(args map[string]any) (CallToolResult, error) {
@@ -307,11 +333,14 @@ func documentMove(args map[string]any) (CallToolResult, error) {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: fmt.Sprintf("load doc failed: %s", err)}}, IsError: true}, nil
 	}
 
+	if args["dryRun"] == true {
+		return previewResult("move", map[string]any{"id": tree.Root.ID, "sourceNotebook": tree.Box, "sourcePath": tree.Path, "notebook": notebook, "targetPath": target.path, "hPath": target.hPath})
+	}
 	if err := model.MoveDocs([]string{tree.Path}, notebook, target.path, nil); err != nil {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: fmt.Sprintf("move doc failed: %s", err)}}, IsError: true}, nil
 	}
 
-	return CallToolResult{Content: []ContentItem{{Type: "text", Text: fmt.Sprintf("document moved: %s -> %s (hPath: %s)", id, notebook, target.hPath)}}}, nil
+	return textResult(fmt.Sprintf("document moved: %s -> %s (hPath: %s)", id, notebook, target.hPath), map[string]any{"action": "move", "id": tree.Root.ID, "notebook": notebook, "targetPath": target.path, "hPath": target.hPath}), nil
 }
 
 func documentDuplicate(args map[string]any) (CallToolResult, error) {
@@ -325,11 +354,12 @@ func documentDuplicate(args map[string]any) (CallToolResult, error) {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: fmt.Sprintf("load doc failed: %s", err)}}, IsError: true}, nil
 	}
 
+	sourceID := tree.Root.ID
 	if err = model.DuplicateDoc(tree); err != nil {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: fmt.Sprintf("duplicate doc failed: %s", err)}}, IsError: true}, nil
 	}
 	util.PushReloadFiletree()
-	return CallToolResult{Content: []ContentItem{{Type: "text", Text: "document duplicated: " + id}}}, nil
+	return textResult("document duplicated: "+id, map[string]any{"action": "duplicate", "id": tree.Root.ID, "sourceID": sourceID}), nil
 }
 
 func documentSearchDocs(args map[string]any) (CallToolResult, error) {
@@ -339,21 +369,23 @@ func documentSearchDocs(args map[string]any) (CallToolResult, error) {
 	}
 
 	docs := model.SearchDocs(keyword, false, nil)
+	items := make([]map[string]any, 0, len(docs))
 	if len(docs) == 0 {
-		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "no documents found"}}}, nil
+		return textResult("no documents found", map[string]any{"documents": items, "count": len(items)}), nil
 	}
 
 	var sb strings.Builder
 	fmt.Fprintf(&sb, "Search results matching '%s' (%d):\n\n", keyword, len(docs))
 	for _, d := range docs {
 		typ, id, name := model.SearchDocDisplayFields(d)
+		items = append(items, map[string]any{"type": typ, "id": id, "name": name, "box": d["box"], "hPath": d["hPath"]})
 		if typ == "NOTEBOOK" {
 			fmt.Fprintf(&sb, "- [%s] %s (id: %s, hPath: %s)\n", typ, name, id, d["hPath"])
 		} else {
 			fmt.Fprintf(&sb, "- [%s] %s (id: %s, notebook: %s, hPath: %s)\n", typ, name, id, d["box"], d["hPath"])
 		}
 	}
-	return CallToolResult{Content: []ContentItem{{Type: "text", Text: sb.String()}}}, nil
+	return textResult(sb.String(), map[string]any{"documents": items, "count": len(items)}), nil
 }
 
 func documentInfo(args map[string]any) (CallToolResult, error) {
@@ -387,5 +419,5 @@ func documentInfo(args map[string]any) (CallToolResult, error) {
 		}
 	}
 
-	return CallToolResult{Content: []ContentItem{{Type: "text", Text: sb.String()}}}, nil
+	return textResult(sb.String(), map[string]any{"id": info.ID, "rootID": info.RootID, "name": info.Name, "refCount": info.RefCount, "subFileCount": info.SubFileCount, "icon": info.Icon, "refIDs": info.RefIDs, "attrViews": info.AttrViews, "ial": info.IAL}), nil
 }

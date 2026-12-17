@@ -166,6 +166,7 @@ size-adjust: 85%;
             },
             saveExportFile: async () => {}},
         "../../util/hostCapabilities": {getHostCapabilities: () => ({documentImportExport: true}),
+            getJSEmbedRestriction: (): undefined => undefined,
             sanitizeKernelHTML: (value: string) => value},
         "../../menus/util": {writePNGBlob: async (blob: Blob) => {
             rememberBlob(blob);

@@ -34,6 +34,7 @@ export const showHeadingBatchDialog = async (protyle: IProtyle, isCurrent: () =>
         let withSubheadingCounts: number[] = response.data.withSubheadingCounts;
         let closed = false;
         const dialog = new AdaptiveDialog({
+            titleIcon: "iconHeadings",
             title: languages.headingBatch,
             width: isMobile() ? "92vw" : "420px",
             content: `<div class="b3-dialog__content">

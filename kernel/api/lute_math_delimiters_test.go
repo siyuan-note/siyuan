@@ -45,6 +45,7 @@ func TestHTML2BlockDOMContractMathDelimiters(t *testing.T) {
 	}{
 		{"basic", `<table><tr><th>Formula</th><th>Value</th></tr><tr><td>\(\hat VY\)</td><td>0.60</td></tr></table><p>\[x+y\]</p><p><code>\(code\)</code></p><p>unclosed \(x</p>`, "", 1, 1},
 		{"captured ChatGPT", fixture.HTML, fixture.Text, 3, 2},
+		{"mixed display", `<p><strong>相位差</strong><br><span data-math-display="true">\[ \Delta \phi = \frac{2\pi}{\lambda} \cdot \Delta L \]</span>其中：\(\lambda\)</p>`, "", 1, 1},
 		{"styled and protected", `<p><strong>\(x+y\)</strong> <em>\(z\)</em></p><p><mark>\[w\]</mark></p><p><a href="https://example.com/\(path\)">\(link\)</a> <code>\(code\)</code></p>`, "", 2, 1},
 	}
 	for _, enabled := range []bool{true, false} {
@@ -84,6 +85,18 @@ func TestHTML2BlockDOMContractMathDelimiters(t *testing.T) {
 						for _, text := range []string{"0.60", "code", "unclosed"} {
 							if !strings.Contains(response.Data, text) {
 								t.Fatalf("lost %q: %s", text, response.Data)
+							}
+						}
+					} else if tc.name == "mixed display" {
+						before, after := strings.Index(response.Data, "相位差"), strings.Index(response.Data, "其中：")
+						if before < 0 || before >= after {
+							t.Fatalf("lost surrounding text: %s", response.Data)
+						}
+						if enabled {
+							between := response.Data[before:after]
+							if !strings.Contains(between, `data-content="\Delta \phi = \frac{2\pi}{\lambda} \cdot \Delta L"`) ||
+								strings.Count(response.Data, `data-type="NodeParagraph"`) != 2 || !strings.Contains(between, `data-type="NodeMathBlock"`) {
+								t.Fatalf("expected a display formula between paragraphs: %s", response.Data)
 							}
 						}
 					} else if tc.name == "captured ChatGPT" {

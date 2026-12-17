@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在搜索对话框中打开 "
+					"Data": "想只看有序列表中的某一项？打开 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -43,7 +43,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，展开标题、列表块或列表项块，可分别选择标题级别或有序、无序、任务子类型。列表块与列表项块的选择互不影响，例如仅勾选列表项块下的有序即可筛选有序列表项块。"
+					"Data": "，展开「列表项块」，只勾选「有序」。「列表块」和「列表项块」分开设置，前者查整份列表，后者查单个列表项。标题也可以按级别筛选。"
 				}
 			]
 		},
@@ -115,33 +115,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "d"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 文档块（仅在文档名上"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "搜索"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "，不会"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "搜索"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "文档包含内容块）"
+									"Data": " 文档块（只查文档标题，不查正文）"
 								}
 							]
 						}
@@ -168,33 +148,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "h"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 标题块（仅在标题名上"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "搜索"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "，不会"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "搜索"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "标题块下方内容块）"
+									"Data": " 标题块（只查标题本身，不查下方的内容）"
 								}
 							]
 						}

@@ -109,6 +109,18 @@ test("row-relative insertion uses the database parent, group and an exact anchor
                     assert.equal(reorder.nextID, above ? "anchor" : undefined);
                 }
                 assert.equal(animated, !nested);
+                if (nested && !sorted && !above) {
+                    exports.insertRows({protyle: {} as IProtyle, blockElement: block, count: 1, previousID: "",
+                        groupID: "group", parentID: "parent", sibling: "append", animate: false});
+                    const [add, append] = operations;
+                    assert.equal(append.action, "reparentAttrViewItems");
+                    assert.equal(append.previousID, undefined);
+                    assert.equal(append.nextID, undefined);
+                    assert.equal(append.groupID, "group");
+                    assert.equal(append.parentID, "parent");
+                    assert.equal(append.srcIDs[0], add.srcs[0].itemID);
+                    assert.equal(inverse[0].srcIDs[0], add.srcs[0].itemID);
+                }
             }
         }
     }

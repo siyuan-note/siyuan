@@ -20,20 +20,22 @@ import (
 
 // AnkiImportRequest 描述一次可恢复、可重复执行的 Anki 卡包导入。
 type AnkiImportRequest struct {
-	OperationID string            `json:"operationID"`
-	PackagePath string            `json:"-"`
-	TargetID    string            `json:"targetID,omitempty"`
-	ImportedAt  int64             `json:"importedAt"`
-	NewLimit    int               `json:"newLimit,omitempty"`
-	ReviewLimit int               `json:"reviewLimit,omitempty"`
-	Writer      AnkiContentWriter `json:"-"`
+	PreserveMissing bool              `json:"preserveMissing,omitempty"`
+	OperationID     string            `json:"operationID"`
+	PackagePath     string            `json:"-"`
+	TargetID        string            `json:"targetID,omitempty"`
+	ImportedAt      int64             `json:"importedAt"`
+	NewLimit        int               `json:"newLimit,omitempty"`
+	ReviewLimit     int               `json:"reviewLimit,omitempty"`
+	Writer          AnkiContentWriter `json:"-"`
 }
 
 type ankiImportOperationPayload struct {
-	PackageDigest string `json:"packageDigest"`
-	CollectionID  string `json:"collectionID"`
-	TargetID      string `json:"targetID,omitempty"`
-	ImportedAt    int64  `json:"importedAt"`
+	PreserveMissing bool   `json:"preserveMissing,omitempty"`
+	PackageDigest   string `json:"packageDigest"`
+	CollectionID    string `json:"collectionID"`
+	TargetID        string `json:"targetID,omitempty"`
+	ImportedAt      int64  `json:"importedAt"`
 }
 
 // AnkiImportReport 汇总写入正文和 v2 权威记录的结果。
@@ -134,7 +136,10 @@ func (store *Store) ImportAnkiPackage(ctx context.Context,
 			report.UpdatedSources++
 		}
 	}
-	report.RetiredSources, err = store.retireMissingAnkiSources(ctx, request, data, written)
+	// 批量选择的文件可能是同一集合的不同子集，单个文件不能代表整个集合。
+	if !request.PreserveMissing {
+		report.RetiredSources, err = store.retireMissingAnkiSources(ctx, request, data, written)
+	}
 	if err != nil {
 		return AnkiImportReport{}, err
 	}
@@ -159,13 +164,13 @@ func (store *Store) bindAnkiImportOperation(ctx context.Context, request AnkiImp
 		if err := decodeStrictJSON(existing.Changes[0].Event.Payload, &payload); err != nil ||
 			payload.PackageDigest != preview.PackageDigest ||
 			(payload.CollectionID != preview.CollectionID && payload.CollectionID != preview.legacyCollectionID) ||
-			payload.TargetID != request.TargetID || payload.ImportedAt <= 0 {
+			payload.PreserveMissing != request.PreserveMissing || payload.TargetID != request.TargetID || payload.ImportedAt <= 0 {
 			return request, ErrOperationConflict
 		}
 		request.ImportedAt = payload.ImportedAt
 		return request, nil
 	}
-	payload := ankiImportOperationPayload{PackageDigest: preview.PackageDigest,
+	payload := ankiImportOperationPayload{PackageDigest: preview.PackageDigest, PreserveMissing: request.PreserveMissing,
 		CollectionID: preview.CollectionID, TargetID: request.TargetID, ImportedAt: request.ImportedAt}
 	payloadJSON, err := CanonicalJSON(payload)
 	if err != nil {

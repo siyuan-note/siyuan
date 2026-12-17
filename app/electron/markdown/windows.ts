@@ -12,6 +12,7 @@ import {MarkdownTree, treeFailure} from "./tree";
 import {createMarkdownTreeView} from "./treeView";
 import {getSidebarKeymap, readSidebarKeymap, SidebarKeymap} from "../../src/util/dockKeymap";
 import {isMarkdownSidebarShortcut} from "./shortcuts";
+import {isNodeID} from "../../src/util/nodeID";
 import type {App, BrowserWindow as ElectronWindow, Dialog, Input, IpcMain, IpcMainInvokeEvent, MessageBoxOptions, NativeTheme, Protocol,
     Shell, TitleBarOverlay, WebContents} from "electron";
 import type {FSWatcher} from "node:fs";
@@ -36,6 +37,7 @@ export type MarkdownWindowsOptions = {
     rootDirectory: string; configDirectory: string; lang?: string | (() => string); platform?: NodeJS.Platform;
     systemFonts?: (language: string) => Promise<MarkdownSystemFont[]>;
     onAppearance?: () => void;
+    openBlockLink?: (blockID: string, source?: string) => boolean;
     onEmpty?: () => void; host?: MarkdownDesktopHost; windowControls: MarkdownWindowControls; devTools: MarkdownDevTools;
 };
 export type MarkdownWindows = {
@@ -92,7 +94,7 @@ const trustedEvent = (event: Pick<IpcMainInvokeEvent, "sender" | "senderFrame">,
 };
 
 const createMarkdownWindows = ({app, BrowserWindow, ipcMain, dialog, shell, rootDirectory, configDirectory,
-    lang, platform = process.platform, nativeTheme, systemFonts, onAppearance, onEmpty, host: injectedHost, windowControls, devTools}: MarkdownWindowsOptions): MarkdownWindows => {
+    lang, platform = process.platform, nativeTheme, systemFonts, onAppearance, openBlockLink, onEmpty, host: injectedHost, windowControls, devTools}: MarkdownWindowsOptions): MarkdownWindows => {
     const directory = path.join(rootDirectory, "stage", "build", "markdown");
     const host = injectedHost || new MarkdownDesktopHost({directory: path.join(configDirectory, "recovery")});
     const preferences = createMarkdownPreferences(configDirectory);
@@ -703,6 +705,10 @@ const createMarkdownWindows = ({app, BrowserWindow, ipcMain, dialog, shell, root
             case "resource": {
                 const resolved = await current.resources.resolve(payload, currentTarget(record)?.descriptor.path);
                 return stillCurrent() ? resolved : undefined;
+            }
+            case "block-link": {
+                if (!isNodeID(payload) || quitting || record.closing || !stillCurrent()) return false;
+                return openBlockLink?.(payload, record.shortcutSource) ?? false;
             }
             case "link": {
                 if (typeof payload !== "string" || payload.length > 8192) throw new Error("Invalid Markdown link");

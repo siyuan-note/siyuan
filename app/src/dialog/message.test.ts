@@ -31,7 +31,7 @@ const cases = async (source: string, styles: string[], themes: string[], notific
     };
     const api = new Function(...Object.keys(dependencies), source + "return {initMessage, showMessage, rememberSnapshotRollback};")(
         ...Object.values(dependencies));
-    window.siyuan = {zIndex: 0, languages: {rollbackCompleted: "Rollback completed"}, config: {system: {workspaceDir: "/notes"}}} as unknown as typeof window.siyuan;
+    window.siyuan = {zIndex: 0, languages: {rollbackCompleted: "Rollback completed", close: "Close"}, config: {system: {workspaceDir: "/notes"}}} as unknown as typeof window.siyuan;
     const message = document.createElement("div");
     message.id = "message";
     document.body.append(message);
@@ -48,6 +48,7 @@ const cases = async (source: string, styles: string[], themes: string[], notific
     check.equal(message.querySelector('[data-id="startup"] .b3-snackbar__content').innerHTML, startup,
         "initializing notifications preserves inline buttons and the surrounding text");
     check.equal(message.querySelector('[data-id="startup-error"] .b3-snackbar__content').innerHTML, startupError + " vtest");
+    check.ok(message.querySelector('[data-id="startup-error"] .b3-snackbar__error use'));
     check.equal(message.querySelectorAll('[data-id="startup-actions"] .b3-snackbar__body').length, 1,
         "initializing notifications preserves the explicitly supplied action layout");
     const notification = notifications[0];
@@ -299,7 +300,9 @@ const cases = async (source: string, styles: string[], themes: string[], notific
     api.initMessage();
     check.match(message.textContent, /Rollback completed/);
     const rollbackNotice = message.querySelector('[data-id="snapshot-rolled-back"]');
-    rollbackNotice.querySelector(".b3-snackbar__close").dispatchEvent(new MouseEvent("click", {bubbles: true}));
+    const close = rollbackNotice.querySelector<HTMLButtonElement>("button.b3-snackbar__close");
+    check.equal(close.getAttribute("aria-label"), "Close");
+    close.click();
     check.ok(rollbackNotice.classList.contains("b3-snackbar--hide"));
     api.initMessage();
     check.doesNotMatch(message.textContent, /Rollback completed/);

@@ -432,6 +432,101 @@ func TestUpdateAdvancedSourcePreservesEmptyInlineClozeGroup(t *testing.T) {
 	}
 }
 
+func TestAdvancedClozeContextBlocksKeepOrderAndSchedules(t *testing.T) {
+	ctx := context.Background()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	applyGenerationEntities(t, ctx, store, "context-preset", 1, testSchedulerPreset(legacyPresetID, false, false))
+	request := AdvancedSourceRequest{OperationID: "context-create", SourceID: "context-source",
+		Mode: AdvancedModeCloze, BlockIDs: []string{"heading", "formula", "note"}, CreatedAt: 10,
+		ContextBlockIDs: []string{"note", "heading"}, ClozeGroups: []AdvancedClozeGroup{
+			{ID: "other"}, {ID: "answer", DisplayOrder: 1, BlockIDs: []string{"formula"}},
+		}}
+	formulaID := GeneratedCardID(request.SourceID, advancedClozeTemplateID, "group:answer")
+	otherID := GeneratedCardID(request.SourceID, advancedClozeTemplateID, "group:other")
+	preview, err := PreviewAdvancedSource(request)
+	if err != nil || len(preview) != 1 || preview[0].Card.ID != formulaID {
+		t.Fatalf("unexpected context preview: %+v, %v", preview, err)
+	}
+	created, err := store.CreateAdvancedSource(ctx, request)
+	if err != nil || !equalStrings(created.Cards.Created, []string{formulaID}) {
+		t.Fatalf("only the formula should generate a card: %+v, %v", created, err)
+	}
+	references, err := store.Projection().CardSourceReferences(ctx, request.SourceID)
+	if err != nil || len(references) != 3 {
+		t.Fatalf("missing context references: %+v, %v", references, err)
+	}
+	maskID := DeterministicID("advanced-occlusion", request.SourceID, "formula")
+	for i, role := range []string{"content", "occlusion:" + maskID, "content"} {
+		ref := references[i]
+		if ref.EntityID != request.BlockIDs[i] || ref.Sort != i || !ref.Required || ref.Role != role ||
+			preview[0].References[i].Role != role {
+			t.Fatalf("invalid context reference: %+v", ref)
+		}
+	}
+	var config ClozeGenerationConfig
+	if err = decodeStrictJSON(preview[0].Source.GenerationConfig, &config); err != nil || len(config.Occlusions) != 1 ||
+		config.Occlusions[0].ID != maskID || config.Occlusions[0].DisplayOrder != 1 {
+		t.Fatalf("unexpected formula mask: %+v, %v", config, err)
+	}
+	update := AdvancedSourceUpdateRequest{OperationID: "group-all", SourceID: request.SourceID,
+		ExpectedRevision: created.SourceRevision.RevisionID, Mode: request.Mode, BlockIDs: request.BlockIDs,
+		ClozeGroups: []AdvancedClozeGroup{{ID: "other", BlockIDs: request.ContextBlockIDs}, request.ClozeGroups[1]}, UpdatedAt: 20}
+	both, err := store.UpdateAdvancedSource(ctx, update)
+	if err != nil || !equalStrings(both.Cards.Created, []string{otherID}) {
+		t.Fatalf("could not group context: %+v, %v", both, err)
+	}
+	if _, err = store.ManageCards(ctx, CardManagementRequest{OperationID: "context-schedule",
+		CardIDs: []string{formulaID, otherID}, Action: CardActionSetDue, ChangedAt: 25, Due: 999}); err != nil {
+		t.Fatal(err)
+	}
+	only, err := store.UpdateAdvancedSource(ctx, AdvancedSourceUpdateRequest{OperationID: "only-formula",
+		SourceID: request.SourceID, ExpectedRevision: both.SourceRevision.RevisionID, Mode: request.Mode,
+		BlockIDs: request.BlockIDs, ContextBlockIDs: request.ContextBlockIDs, ClozeGroups: request.ClozeGroups, UpdatedAt: 30})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for id, status := range map[string]GenerationStatus{formulaID: GenerationActive, otherID: GenerationDeleted} {
+		revision, found, readErr := store.Projection().CurrentEntity(ctx, EntityCard, id)
+		var card Card
+		if readErr != nil || !found || decodeStrictJSON(revision.Payload, &card) != nil || card.GenerationStatus != status {
+			t.Fatalf("unexpected generation status: %s %+v, %v", id, card, readErr)
+		}
+		assertReviewStateForTest(t, ctx, store, id, 999, 0)
+	}
+	update.OperationID, update.ExpectedRevision, update.UpdatedAt = "restore-group", only.SourceRevision.RevisionID, 40
+	restored, err := store.UpdateAdvancedSource(ctx, update)
+	if err != nil || !containsString(restored.Cards.Updated, otherID) {
+		t.Fatalf("context group did not recover its card: %+v, %v", restored, err)
+	}
+	assertReviewStateForTest(t, ctx, store, otherID, 999, 0)
+}
+
+func TestAdvancedClozeRejectsInvalidContext(t *testing.T) {
+	for name, change := range map[string]func(*AdvancedSourceRequest){
+		"unlisted":  func(r *AdvancedSourceRequest) { r.ContextBlockIDs = []string{"missing", "a"} },
+		"duplicate": func(r *AdvancedSourceRequest) { r.ContextBlockIDs = []string{"a", "a"} },
+		"overlap":   func(r *AdvancedSourceRequest) { r.ClozeGroups[0].BlockIDs = []string{"a", "b"} },
+		"no groups": func(r *AdvancedSourceRequest) { r.ClozeGroups = nil },
+		"no targets": func(r *AdvancedSourceRequest) {
+			r.ContextBlockIDs = r.BlockIDs
+			r.ClozeGroups[0].BlockIDs = nil
+		},
+		"ordered": func(r *AdvancedSourceRequest) { r.Mode, r.ClozeGroups = AdvancedModeOrderedSingle, nil },
+		"inline": func(r *AdvancedSourceRequest) {
+			r.InlineOcclusions = []AdvancedInlineOcclusion{{ID: "mark", BlockID: "b"}}
+			r.ClozeGroups[0] = AdvancedClozeGroup{ID: "group", OcclusionIDs: []string{"mark"}}
+		},
+	} {
+		request := AdvancedSourceRequest{SourceID: "draft", Mode: AdvancedModeCloze, BlockIDs: []string{"a", "b"},
+			ContextBlockIDs: []string{"a"}, ClozeGroups: []AdvancedClozeGroup{{ID: "group", BlockIDs: []string{"b"}}}}
+		change(&request)
+		if _, err := PreviewAdvancedSource(request); err == nil {
+			t.Errorf("accepted invalid context: %s", name)
+		}
+	}
+}
+
 func TestCreateAdvancedSourceRejectsUngroupedClozeBlock(t *testing.T) {
 	ctx := context.Background()
 	store := newGenerationTestStore(t, ctx)
@@ -629,6 +724,39 @@ func TestCreateAdvancedMultiLineSource(t *testing.T) {
 		references[1].Role != "answer:"+config.Answers[0].ID ||
 		references[2].Role != "answer:"+config.Answers[1].ID {
 		t.Fatalf("unexpected multi-line references: references=%+v err=%v", references, err)
+	}
+
+	// 连续追加、移除和重新排序只调整同一张卡的答案，不重置复习状态。
+	cardID := result.Cards.Created[0]
+	state, found, err := store.Projection().CurrentEntity(ctx, EntityReviewState, cardID)
+	if err != nil || !found {
+		t.Fatalf("missing initial review state: %v", err)
+	}
+	for index, ids := range [][]string{
+		{"question", "answer-a", "answer-b", "answer-c"},
+		{"question", "answer-c", "answer-a"},
+		{"question", "answer-b", "answer-a", "answer-c"},
+	} {
+		result, err = store.UpdateAdvancedSource(ctx, AdvancedSourceUpdateRequest{
+			OperationID: "multi-line-" + strings.Join(ids, "-"), SourceID: request.SourceID,
+			ExpectedRevision: result.SourceRevision.RevisionID, Mode: request.Mode, BlockIDs: ids, UpdatedAt: int64(20 + index),
+		})
+		if err != nil || len(result.Cards.Created) != 0 || !equalStrings(append(result.Cards.Unchanged, result.Cards.Updated...), []string{cardID}) {
+			t.Fatalf("multi-line edit replaced the card: result=%+v err=%v", result.Cards, err)
+		}
+		refs, err := store.Projection().CardSourceReferences(ctx, request.SourceID)
+		if err != nil || len(refs) != len(ids) {
+			t.Fatalf("unexpected reference count: %v %v", refs, err)
+		}
+		for i, ref := range refs {
+			if ref.EntityID != ids[i] {
+				t.Fatalf("incorrect answer order: %v", refs)
+			}
+		}
+		current, found, err := store.Projection().CurrentEntity(ctx, EntityReviewState, cardID)
+		if err != nil || !found || current.RevisionID != state.RevisionID {
+			t.Fatalf("multi-line edit changed review state: state=%+v err=%v", current, err)
+		}
 	}
 }
 

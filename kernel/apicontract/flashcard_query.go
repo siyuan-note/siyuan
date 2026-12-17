@@ -59,14 +59,15 @@ func (expression *FlashcardQueryExpression) UnmarshalJSON(data []byte) error {
 // FlashcardSearchOptions 的开关默认均为 false，now 为毫秒时间戳，limit 为 0 时最多返回一百万张。
 // limit 与 offset 必须非负；groupBySource 按卡源分页并返回整组卡片，未分组时按卡片分页。
 type FlashcardSearchOptions struct {
-	Now              int64 `json:"now" api:"optional,nullable"`
-	IncludeInactive  bool  `json:"includeInactive" api:"optional,nullable"`
-	IncludeSuspended bool  `json:"includeSuspended" api:"optional,nullable"`
-	IncludeBuried    bool  `json:"includeBuried" api:"optional,nullable"`
-	IncludePaused    bool  `json:"includePaused" api:"optional,nullable"`
-	IncludeConflicts bool  `json:"includeConflicts" api:"optional,nullable"`
-	GroupBySource    bool  `json:"groupBySource" api:"optional,nullable"`
-	ReturnCards      bool  `json:"returnCards" api:"optional,nullable"`
+	Now                 int64 `json:"now" api:"optional,nullable"`
+	IncludeInactive     bool  `json:"includeInactive" api:"optional,nullable"`
+	IncludeSuspended    bool  `json:"includeSuspended" api:"optional,nullable"`
+	IncludeBuried       bool  `json:"includeBuried" api:"optional,nullable"`
+	IncludePaused       bool  `json:"includePaused" api:"optional,nullable"`
+	IncludeConflicts    bool  `json:"includeConflicts" api:"optional,nullable"`
+	IncludeReviewSetIDs bool  `json:"includeReviewSetIDs,omitempty" api:"optional,nullable"`
+	GroupBySource       bool  `json:"groupBySource" api:"optional,nullable"`
+	ReturnCards         bool  `json:"returnCards" api:"optional,nullable"`
 	// IncludeTotal 为 queryCards 返回分页前的匹配卡片数，分组时也按卡片计数。
 	IncludeTotal bool `json:"includeTotal,omitempty" api:"optional,nullable"`
 	// SortBy 指定未按卡源分组的卡片排序字段。priority 按暂停、未设置、保持、学习、考试的顺序排列。
@@ -121,6 +122,7 @@ type FlashcardSearchResult struct {
 	SourcePriority        string               `json:"sourcePriority"`
 	InheritedPriority     string               `json:"inheritedPriority"`
 	DefaultPresetID       string               `json:"defaultPresetID"`
+	ReviewSetIDs          []string             `json:"reviewSetIDs,omitempty"`
 	CardTagIDs            []string             `json:"cardTagIDs"`
 	SourceTagIDs          []string             `json:"sourceTagIDs"`
 	EffectiveTagIDs       []string             `json:"effectiveTagIDs"`

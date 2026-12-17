@@ -566,6 +566,7 @@ const setRelation = (pdf: any) => {
         configItem.ids = [];
     }
     const dialog = new AdaptiveDialog({
+        titleIcon: "iconLink",
         title: window.siyuan.languages.relation,
         content: `<div class="b3-dialog__content">
     <div class="fn__flex">
@@ -1099,6 +1100,7 @@ const copyAnno = (idPath: string, fileName: string, pdf: any, annotationElement 
                     return;
                 }
                 confirmDialog({
+                    titleIcon: "iconUpload",
                     title: window.siyuan.languages.upload,
                     text: msg,
                     confirm: capture,

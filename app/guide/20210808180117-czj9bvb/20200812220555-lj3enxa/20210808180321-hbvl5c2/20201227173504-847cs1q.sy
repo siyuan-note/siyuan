@@ -122,7 +122,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "先完成一个能登录并保留数据的部署：准备宿主机上的专用工作空间目录，设置鉴权，再按下面的具体命令挂载并启动。已有工作空间先保留独立备份；入口脚本会调整挂载目录的所有权，不要把无关目录作为工作空间挂载。"
+					"Data": "请为思源单独准备一个目录。启动脚本会更改挂载目录及其内容的所有者，切勿挂载无关目录。如果要使用已有工作空间，请先单独备份。"
 				}
 			]
 		},
@@ -443,7 +443,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "登录后创建一条测试笔记，重新打开网页确认能读到。另在宿主机核对工作空间挂载目录中已产生数据；确认挂载正确前不要删除容器。仅能打开登录页，不代表数据已正确持久化。"
+					"Data": "登录后新建一条测试笔记，重新打开网页确认能读到它。再到宿主机的挂载目录中检查是否生成了数据。确认挂载正确之前，请勿删除容器。"
 				}
 			]
 		},
@@ -820,7 +820,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "当主服务使用的端口不是 6806 时，思源还会在 6806 可用时启动反向代理，方便浏览器扩展通过固定地址连接。在 "
+					"Data": "如果主服务使用其他端口，思源默认会在 6806 空闲时启动反向代理，方便浏览器扩展连接。要关闭这个代理，给 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -829,7 +829,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 命令中添加 "
+					"Data": " 加上 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -838,16 +838,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 可关闭这个额外反代，默认值为 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--fixed-port=true"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。主服务仍监听 "
+					"Data": "，并让原来通过代理连接的客户端改用主服务端口。主服务仍使用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -856,7 +847,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 指定的端口，包括 6806，发布服务也不受影响。关闭后，原先通过该反代连接的客户端需要改用主服务的实际端口。移除该参数或将其设为 true 并重启内核即可恢复反代。"
+					"Data": " 指定的端口，发布服务也不受影响。要恢复代理，移除该参数或改回 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--fixed-port=true"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，再重启内核。"
 				}
 			]
 		},
@@ -923,18 +923,18 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "更多的参数可参考"
+					"Data": "其他选项见《"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20200828105441-r76vmu5",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "这里"
+					"TextMarkTextContent": "内核参数"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。下面是一条启动命令示例："
+					"Data": "》。如果宿主机和容器使用不同的路径，可参考 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -943,11 +943,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。通过 Docker 部署并启用发布服务时，除伺服端口映射外，还需在创建容器的命令中添加 "
+					"Data": "。要启用发布服务，还需映射发布端口，例如 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -956,7 +952,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。Docker 端口映射格式为宿主机端口:容器端口；若修改发布服务端口，应同步调整容器端口，访问时使用宿主机端口。请使用固定的发布服务端口，不要设置为 0。"
+					"Data": "。冒号前是访问时使用的宿主机端口，后面是容器内的发布端口。请使用固定的发布端口，不能设为 0。"
 				}
 			]
 		},
@@ -1086,7 +1082,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "整体程序位于 "
+					"Data": "程序文件保存在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1095,7 +1091,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 下，基本上就是 Electron 安装包 resources 文件夹下的结构："
+					"Data": "。各目录的用途如下。"
 				}
 			]
 		},

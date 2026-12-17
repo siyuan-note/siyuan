@@ -11,7 +11,7 @@ const compile = file => ts.transpileModule(readFileSync(path.join(__dirname, "..
 }).outputText;
 
 // 使用实际菜单与搜索逻辑，在真实移动端样式下验证交互和尺寸，避免输入框撑开顶栏。
-const browserCases = async ({css, modules, languages}) => {
+const browserCases = async ({css, modules, navigationModules, languages}) => {
     const check = require("node:assert/strict");
     const style = document.createElement("style");
     style.textContent = css;
@@ -201,7 +201,34 @@ const browserCases = async ({css, modules, languages}) => {
     native = true;
     document.body.innerHTML = '<div id="menu" class="b3-menu b3-menu--fullscreen" style="width:320px"></div>';
     const menu = document.getElementById("menu");
-    dependencies.initRightMenu({});
+    navigationModules.forEach(load);
+    let manage;
+    Object.assign(dependencies, {
+        getSettingTabDefs: () => [{id: "bazaar", title: "Bazaar", icon: "iconBazaar"}],
+        openSetting: dependencies.openMobileSetting,
+        isBazaarAvailable: () => true,
+        isInIOS: () => false,
+        isMobile: () => true,
+        watchSettingTabInteractions() {},
+        unmountBazaarTab() {},
+        getActiveMobileSecondaryEditor() {},
+        clearActiveMobileSecondaryEditor() {},
+        toggleMenu: ({build}) => build({}, {show: open => open()}),
+        Menu: class {
+            addItem(item) {
+                if (item.id === "manage" && !item.ignore) {
+                    manage = item;
+                }
+                return document.createElement("button");
+            }
+            addSeparator() {}
+            fullscreen() {}
+        },
+    });
+    window.siyuan.menus = {menu: {remove() {}}};
+    document.body.insertAdjacentHTML("beforeend", `<div id="model"><button class="toolbar__icon"><svg><use></use></svg></button>
+        <span class="toolbar__text"></span><div id="modelClose"></div><div id="modelMain"></div></div>`);
+    dependencies.initRightMenu({plugins: []});
     dependencies.popMenu();
     const [workspaces, navigation] = menu.querySelectorAll("[data-menu-group]");
     check.equal(workspaces.dataset.menuGroup, "workspaces");
@@ -219,6 +246,32 @@ const browserCases = async ({css, modules, languages}) => {
     workspaces.querySelector("#menuManageWorkspaces").click();
     check.equal(workspaceManager.title, languages.workspaceList);
     check.match(workspaceManager.content, /data-workspace-list/);
+    const groups = menu.querySelector(".mobile-main-menu__groups");
+    menu.style.height = "480px";
+    groups.scrollTop = menu.querySelector("#menuPlugin").getBoundingClientRect().top - groups.getBoundingClientRect().top;
+    const position = groups.scrollTop;
+    check.ok(position > 0, "the plugin entry is below the first screen");
+    menu.querySelector("#menuPlugin").click();
+    check.ok(manage);
+    manage.click();
+    await new Promise(resolve => setTimeout(resolve));
+    check.ok(document.querySelector('#modelMain [data-setting-tab="bazaar"]'));
+    document.querySelector("#model .toolbar__icon").click();
+    check.equal(document.getElementById("model").style.transform, "");
+    check.equal(groups.scrollTop, position, "returning from plugin management keeps the More menu position");
+    dependencies.closePanel();
+    check.equal(groups.scrollTop, 0, "closing the More menu still resets its position");
+
+    dependencies.popMenu();
+    menu.querySelector('[data-type="menu-search-open"]').click();
+    const input = menu.querySelector(".mobile-main-menu__search input");
+    input.value = "editor";
+    input.dispatchEvent(new InputEvent("input"));
+    await new Promise(resolve => setTimeout(resolve));
+    check.ok(menu.querySelector(".mobile-setting-menu__result input"));
+    dependencies.openMobileSetting({}, "bazaar");
+    check.equal(input.value, "");
+    check.ok(!menu.querySelector(".mobile-setting-menu__result input"), "opening a settings panel unmounts inline results");
     return "Mobile main menu search cases passed";
 };
 
@@ -237,12 +290,14 @@ if (process.versions.electron && process.type === "browser") {
                 "mobile/menu/workspaceMenu.ts", "card/flashcardV2Resume.ts", "card/flashcardMenu.ts",
                 "mobile/menu/mainMenu.ts", "mobile/menu/mainMenuSearch.ts",
                 "mobile/menu/index.ts"].map(compile);
+            const navigationModules = ["mobile/menu/model.ts", "mobile/util/closePanel.ts", "mobile/menu/settingPanel.ts",
+                "plugin/openTopBarMenu.ts"].map(compile);
             const languages = JSON.parse(readFileSync(path.join(__dirname, "../appearance/langs/en.json"), "utf8"));
             for (const theme of ["daylight", "midnight"]) {
                 await win.loadURL("data:text/html,<html><body></body></html>");
                 const themeCSS = readFileSync(path.join(__dirname, `../appearance/themes/${theme}/theme.css`), "utf8");
                 assert.equal(await win.webContents.executeJavaScript(
-                    `(async () => { try { return await (${browserCases.toString()})(${JSON.stringify({css: css + themeCSS, modules, languages})}); } catch (error) { return error.stack; } })()`),
+                    `(async () => { try { return await (${browserCases.toString()})(${JSON.stringify({css: css + themeCSS, modules, navigationModules, languages})}); } catch (error) { return error.stack; } })()`),
                 "Mobile main menu search cases passed");
             }
             console.log("Mobile main menu search cases passed");
@@ -258,7 +313,7 @@ if (process.versions.electron && process.type === "browser") {
         app.exit(1);
     });
 } else {
-    test("mobile main menu preserves search behavior and opens workspace switching and management from the first group", {
+    test("mobile main menu handles search, workspace actions and returning from plugin management", {
         skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
         timeout: 120000,
     }, async () => {

@@ -914,6 +914,7 @@ export class MobileTabs {
         const rows = orderTabsForOverview(this.state.tabs)
             .map((tab) => this.renderOverviewItem(tab)).join("");
         openModel({
+            icon: "iconTabs",
             title: `${window.siyuan.languages.mobileTabs} ${this.state.tabs.length}`,
             html: `<div class="mobile-tabs" data-name="${escapeAttr(Constants.MENU_MOBILE_TABS_OVERVIEW)}">
     <div class="mobile-tabs__list">${rows || `<div class="b3-list--empty">${window.siyuan.languages.emptyContent}</div>`}</div>

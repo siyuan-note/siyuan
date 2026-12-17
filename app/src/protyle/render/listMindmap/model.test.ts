@@ -3150,10 +3150,21 @@ const browserCases = async (sourceCode: string, css: string, taskSource: string,
         host.style.removeProperty(`--b3-mindmap-line-${property}`);
         host.style.removeProperty(`--b3-mindmap-relation-${property}`);
     });
+    view.setReadOnly(true);
+    const relationElement = host.querySelector<HTMLButtonElement>(".mindmap-view__relation");
+    check.equal(getComputedStyle(relationElement).color, "rgb(18, 58, 188)");
+    host.style.setProperty("--b3-theme-primary-text", "#a0bff2");
+    relationElement.click();
+    check.equal(getComputedStyle(relationElement).visibility, "visible");
+    check.equal(getComputedStyle(relationElement).color, "rgb(160, 191, 242)");
+    check.equal(getComputedStyle(relationElement).boxShadow, "rgb(18, 58, 188) 0px 0px 0px 2px inset");
+    view.clearSelection();
+    check.equal(getComputedStyle(relationElement).boxShadow, "none");
+    view.setReadOnly(false);
+    host.style.removeProperty("--b3-theme-primary-text");
     host.style.setProperty("--b3-theme-primary", primaryColor);
     view.draw();
-    host.querySelector<HTMLButtonElement>(".mindmap-view__relation").click();
-    const relationElement = host.querySelector<HTMLElement>(".mindmap-view__relation");
+    relationElement.click();
     relationElement.dispatchEvent(new PointerEvent("pointerover", {bubbles: true}));
     check.equal(host.querySelector<HTMLElement>('[role="tooltip"]').hidden, true);
     const relationPoint = centerPoint(relationElement);
@@ -3231,6 +3242,7 @@ const browserCases = async (sourceCode: string, css: string, taskSource: string,
     model.metadata.relations[0].color = "var(--b3-font-background1)";
     view.update(model);
     check.equal(host.querySelector("canvas").getContext("2d").strokeStyle, "#123456");
+    check.equal(getComputedStyle(relationElement).color, "rgb(18, 52, 86)");
     pressDelete();
     check.deepEqual(relationDeletions, ["relation-test"]);
     blank();
@@ -6265,7 +6277,8 @@ test("list mindmap mutations preserve block data in the real DOM and Lute", {
     let mouseDownBinding: import("typescript").CallExpression;
     const findMouseDown = (node: import("typescript").Node) => {
         if (typescript.isCallExpression(node) && node.expression.getText(wysiwygSource) === "this.element.addEventListener" &&
-            node.arguments[0]?.getText(wysiwygSource) === '"mousedown"') {
+            node.arguments[0]?.getText(wysiwygSource) === '"mousedown"' && node.arguments.length === 2) {
+            assert.equal(mouseDownBinding, undefined);
             mouseDownBinding = node;
         }
         typescript.forEachChild(node, findMouseDown);

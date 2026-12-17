@@ -13,9 +13,12 @@ import {resolveAppLanguage} from "../shared/language";
 import {getArgFrom} from "../shared/argv";
 import {getTitleBarOverlayOptions, updateTitleBarOverlay} from "../window/windowControlsOverlay";
 import {isDevToolsShortcut, toggleDevTools} from "../window/devToolsDock";
-import {getBootWindows} from "../window/windowRegistry";
+import {getBootWindows, isWindowInitialized} from "../window/windowRegistry";
+import {getAppWindow, isHandshakenAppWindow} from "../window/windowLookup";
+import {showWindow} from "../window/windowVisibility";
+import {Channel} from "../shared/channels";
 import type {ExpectedMarkdownFile} from "../markdown/disk";
-import type {MarkdownLaunchRequest} from "../shared/types";
+import type {MarkdownLaunchRequest, Workspace} from "../shared/types";
 
 // 文件请求来自轻量入口：`--markdown[=file]`、位置参数里的 Markdown 路径，以及 macOS 的文件打开事件。
 const isMarkdownLaunchRequested = (argv: string[]): boolean =>
@@ -90,6 +93,24 @@ const routeMarkdownLaunch = (argv: string[], cwd = process.cwd()): boolean => {
     return true;
 };
 
+const getMarkdownWorkspaceKey = (workspace: Workspace): string => workspace.kernelTarget.mode === "remote" ?
+    "remote:" + workspace.kernelTarget.origin : workspace.workspaceDir ? "local:" + workspace.workspaceDir :
+        "window:" + workspace.webContentsId;
+
+// 有来源的文档回到原工作区，从系统打开的文档使用最近活动的主窗口。
+const openMarkdownBlockLink = (blockID: string, source?: string): boolean => {
+    if (state.exit.updateInstall || isSystemShuttingDown()) return false;
+    const window = source ? state.workspaces.find(workspace => getMarkdownWorkspaceKey(workspace) === source)?.browserWindow :
+        getAppWindow();
+    if (!window || !isHandshakenAppWindow(window) || window.webContents.isDestroyed() || !isWindowInitialized(window.webContents.id)) {
+        return false;
+    }
+    showWindow(window);
+    window.focus();
+    window.webContents.send(Channel.SIYUAN_OPEN_URL, "siyuan://blocks/" + blockID);
+    return true;
+};
+
 // app ready 后创建窗口管理器与退出协调；Markdown 关闭最后一个窗口时由 onEmpty 决定是否退出。
 const createMarkdownEditors = (): void => {
     const {app, BrowserWindow, ipcMain, dialog, shell, protocol, nativeTheme} = electron;
@@ -111,6 +132,7 @@ const createMarkdownEditors = (): void => {
             [getArgFrom(process.argv, "--lang") as string] : app.getPreferredSystemLanguages()),
         systemFonts,
         onAppearance: () => { void quickLookFonts?.refresh(); },
+        openBlockLink: openMarkdownBlockLink,
         platform: process.platform,
         windowControls: {getOptions: getTitleBarOverlayOptions, update: updateTitleBarOverlay},
         devTools: {isShortcut: isDevToolsShortcut, toggle: toggleDevTools},
@@ -168,6 +190,7 @@ const acceptMarkdownFileOpen = (): void => {
 };
 
 export {
+    getMarkdownWorkspaceKey,
     detectMarkdownStartup,
     prepareMarkdownSchemes,
     createMarkdownEditors,

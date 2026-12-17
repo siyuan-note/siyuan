@@ -113,6 +113,19 @@ var rootCmd = &cobra.Command{
 	},
 }
 
+func rejectEncryptedBlockID(id string) error {
+	if id == "" {
+		return nil
+	}
+	if model.IsEncryptedBox(id) {
+		return fmt.Errorf("CLI does not support encrypted notebook [%s]", id)
+	}
+	if bt := treenode.GetBlockTree(id); bt != nil && model.IsEncryptedBox(bt.BoxID) {
+		return fmt.Errorf("CLI does not support encrypted notebook [%s]", bt.BoxID)
+	}
+	return nil
+}
+
 // rejectEncryptedNotebookCLI 拒绝 CLI 对加密笔记本及其块的操作。
 // 加密笔记本只能通过应用内专用流程解锁和操作，避免 CLI 进程成为明文或密文文件的旁路入口。
 func rejectEncryptedNotebookCLI(cmd *cobra.Command, args []string) error {
@@ -129,23 +142,7 @@ func rejectEncryptedNotebookCLI(cmd *cobra.Command, args []string) error {
 		}
 	}
 
-	var encryptedTarget string
-	checkID := func(id string) bool {
-		if id == "" {
-			return false
-		}
-		if model.IsEncryptedBox(id) {
-			encryptedTarget = id
-			return true
-		}
-		if bt := treenode.GetBlockTree(id); bt != nil && model.IsEncryptedBox(bt.BoxID) {
-			encryptedTarget = bt.BoxID
-			return true
-		}
-		return false
-	}
-
-	for _, flagName := range []string{"notebook", "box", "id", "ids", "parent", "previous", "block"} {
+	for _, flagName := range []string{"notebook", "box", "id", "ids", "parent", "previous", "next", "block", "document", "av"} {
 		flag := cmd.Flags().Lookup(flagName)
 		if flag == nil {
 			continue
@@ -156,8 +153,8 @@ func rejectEncryptedNotebookCLI(cmd *cobra.Command, args []string) error {
 		}
 		for _, value := range values {
 			for id := range strings.SplitSeq(value, ",") {
-				if checkID(strings.TrimSpace(id)) {
-					return fmt.Errorf("CLI does not support encrypted notebook [%s]", encryptedTarget)
+				if err := rejectEncryptedBlockID(strings.TrimSpace(id)); err != nil {
+					return err
 				}
 			}
 		}

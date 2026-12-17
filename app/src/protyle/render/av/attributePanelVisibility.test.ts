@@ -106,9 +106,17 @@ const browserCases = async (source: string, css: string, columnSource: string, b
     bound.disabled = false;
     boundPanel.updateReadonly();
     check.equal(boundPanel.element.querySelector('[data-type="av-bind-document"]').disabled, false);
+    boundPanel.onTabShow();
+    check.equal(pending.length, 0, "a completed panel does not fetch again on tab switches");
     boundPanel.render(true);
     check.equal(pending.length, 1, "subsequent refreshes request fresh attributes");
+    const stale = pending.shift();
+    boundPanel.onTabShow();
+    check.equal(pending.length, 1, "an unfinished background request is retried when the tab returns");
     pending.shift()();
+    const currentBody = boundPanel.element.querySelector(".protyle-db-attr__body");
+    stale();
+    check.equal(boundPanel.element.querySelector(".protyle-db-attr__body"), currentBody);
     boundPanel.element.remove();
     config.editor.databaseAttrUseTabs = true;
     const tabPanel = new Panel({disabled: false});
@@ -155,9 +163,9 @@ const browserCases = async (source: string, css: string, columnSource: string, b
             transactions.push([[{action: "setAttrViewColDateFormat", avID, id, type, format}],
                 [{action: "setAttrViewColDateFormat", avID, id, type, format: oldFormat}]]);
         });
-    const columns = new Function("getFieldsByData", "escapeAttr", "escapeHtml", "escapeAriaLabel", "bindRollupData", "transaction", "MenuItem", "Menu", "isMobile", "bindFieldMenus", "getLabelByDateFormat", "fetchSyncPost",
+    const columns = new Function("getFieldsByData", "escapeAttr", "escapeHtml", "escapeAriaLabel", "escapeHtmlTextAndAttr", "bindRollupData", "transaction", "MenuItem", "Menu", "isMobile", "bindFieldMenus", "getLabelByDateFormat", "fetchSyncPost",
         columnSource + "\nreturn {getEditHTML, bindEditEvent};")(
-        (data: IAV) => (data.view as IAVTable).columns, escape, escape, escape, () => {},
+        (data: IAV) => (data.view as IAVTable).columns, escape, escape, escape, escapeHtmlTextAndAttr, () => {},
         (_protyle: IProtyle, operations: IOperation[], undo: IOperation[]) => transactions.push([operations, undo]),
         Item, MobileMenu, () => mobile, bindFieldMenus, (format: string) => format,
         async () => ({code: 0, data: {allowed: false}}));

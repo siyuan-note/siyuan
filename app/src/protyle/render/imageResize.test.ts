@@ -29,13 +29,22 @@ const browserCases = async (source: string, resizeSource: string, luteSource: st
     root.dataset.readonly = "false";
     document.body.appendChild(root);
     const dispose = api.bindImageResize(root);
-    const canvas = document.createElement("canvas");
-    canvas.width = 200;
-    canvas.height = 100;
-    const context = canvas.getContext("2d");
-    context.fillStyle = "#6495ed";
-    context.fillRect(0, 0, 200, 100);
-    const url = canvas.toDataURL();
+    const urls = new Map<string, string>();
+    const imageURL = (width: number) => {
+        const height = width / 2;
+        const key = `${width}x${height}`;
+        if (!urls.has(key)) {
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const context = canvas.getContext("2d");
+            context.fillStyle = "#6495ed";
+            context.fillRect(0, 0, width, height);
+            urls.set(key, canvas.toDataURL());
+        }
+        return urls.get(key);
+    };
+    const url = imageURL(200);
     const settle = () => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
     {
         const editor = {displayImgName: false, displayImgTitleAbove: false, displayImgAlt: true};
@@ -170,12 +179,15 @@ const browserCases = async (source: string, resizeSource: string, luteSource: st
         stop();
         batch.remove();
     }
-    const create = async (legacy = false) => {
+    const create = async (legacy = false, limit?: {percent?: number, naturalWidth: number}) => {
         root.style.zoom = "";
         root.innerHTML = lute.Md2BlockDOM('![description](assets/sample.png "caption")');
         const image = root.querySelector<HTMLImageElement>("img");
         image.loading = "eager";
-        image.src = url;
+        image.src = limit ? imageURL(limit.naturalWidth) : url;
+        if (limit?.percent) {
+            image.parentElement.style.maxWidth = `calc(${limit.percent}% - 8px)`;
+        }
         if (legacy) {
             image.style.width = "200px";
             image.style.height = "80px";
@@ -297,6 +309,36 @@ const browserCases = async (source: string, resizeSource: string, luteSource: st
             check.equal(lute.BlockDOM2StdMd(root.innerHTML), after, "redo restores the new width");
             check.equal(root.querySelectorAll(".protyle-block-resize").length, 3, "replay does not duplicate controls");
         }
+    }
+    // 上传限制只缩小超出比例的大图，手动拖拽时解除限制并保存实际宽度。
+    {
+        const unconstrained = await create(false, {naturalWidth: 800});
+        const fullWidth = unconstrained.clientWidth;
+        const limited = await create(false, {percent: 50, naturalWidth: 800});
+        const block = limited.closest<HTMLElement>("[data-node-id]");
+        const blockStyle = getComputedStyle(block);
+        const limit = (block.clientWidth - parseFloat(blockStyle.paddingLeft) - parseFloat(blockStyle.paddingRight)) / 2 - 8;
+        check.ok(fullWidth > limit, `the unconstrained image is wider than the upload limit: ${fullWidth} > ${limit}`);
+        check.ok(Math.abs(limited.clientWidth - limit) <= 1,
+            `the upload limit constrains oversized images: image=${limited.clientWidth}, limit=${limit}`);
+        check.ok(limited.clientWidth * 2 < 800, "the constrained image is narrower than its natural width");
+        check.equal(limited.parentElement.style.maxWidth, "calc(50% - 8px)");
+        const small = await create(false, {percent: 50, naturalWidth: 120});
+        check.equal(small.clientWidth, 120, "the upload limit does not enlarge smaller images");
+        const dragged = await create(false, {percent: 50, naturalWidth: 800});
+        check.equal(dragged.clientWidth, limit, "the dragged image starts at the upload limit");
+        updates.length = 0;
+        begin(dragged, "width", new MouseEvent("mousedown", {clientX: 300, clientY: 200}));
+        document.onmousemove(new MouseEvent("mousemove", {clientX: 340, clientY: 200}));
+        check.equal(dragged.parentElement.style.maxWidth, "", "dragging removes the upload width limit");
+        check.equal(dragged.clientWidth, limit + 40, "dragging grows the image beyond the upload limit");
+        document.onmouseup(new MouseEvent("mouseup"));
+        check.equal(updates.length, 1);
+        const replayed = document.createElement("div");
+        replayed.innerHTML = updates[0].after;
+        const saved = replayed.querySelector<HTMLElement>(".img > span:nth-child(2)");
+        check.equal(parseFloat(saved.style.width), dragged.clientWidth, "the saved image keeps the dragged width");
+        check.equal(saved.style.maxWidth, "", "the saved image keeps the manual width without the upload limit");
     }
     // 脑图隔离冒泡事件，图片缩放仍需收到节点内部的移动和松开事件。
     for (const isolated of [false, true]) {

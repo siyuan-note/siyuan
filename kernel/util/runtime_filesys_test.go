@@ -101,7 +101,7 @@ func TestFileSysStatusCheckMissingFileDiagnostics(t *testing.T) {
 					f.Close()
 				}
 			} else {
-				err = os.Rename(source, target)
+				err = renameFileSysProbe(source, target)
 			}
 			if !errors.Is(err, os.ErrNotExist) {
 				t.Fatalf("fault injection did not produce a missing-path error: %v", err)
@@ -199,6 +199,7 @@ func TestFileSysStatusCheckProtectionStructure(t *testing.T) {
 	for _, fragment := range []string{
 		"for range 7", "for range 32", "time.Sleep(5 * time.Second)", "RandomSleep(500, 1000)",
 		`filepath.Join(dir, "check_consistency")`, `tmp + "_renamed"`,
+		"renameFileSysProbe(tmp, renamed)", "renameFileSysProbe(renamed, tmp)",
 		`!entry.IsDir() && strings.Contains(entry.Name(), "check_")`, "if 1 < len(lines)",
 		"if IsCloudDrivePath(WorkspaceDir)", "checkFileSysStatusLock.TryLock()",
 	} {
@@ -209,7 +210,7 @@ func TestFileSysStatusCheckProtectionStructure(t *testing.T) {
 	if strings.Count(body, "ReportFileSysFatalError(fileSysStatusCheckError(err))") != 3 || strings.Count(body, "ReportFileSysFatalError(") != 12 {
 		t.Fatal("fatal error branches changed")
 	}
-	if strings.Count(body, "os.Rename(") != 2 || strings.Count(body, "os.Open(") != 1 || strings.Count(body, "newFileSysStatusCheckData()") != 1 {
+	if strings.Count(body, "renameFileSysProbe(") != 2 || strings.Count(body, "os.Open(") != 1 || strings.Count(body, "newFileSysStatusCheckData()") != 1 {
 		t.Fatal("probe operations changed")
 	}
 	var formatted bytes.Buffer

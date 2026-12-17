@@ -6,7 +6,7 @@
 		"id": "20260612192252-sgw2paw",
 		"title": "Command Line Interface",
 		"type": "doc",
-		"updated": "20261128162543"
+		"updated": "20261213112536"
 	},
 	"Children": [
 		{
@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SiYuan ships with a built-in CLI (Command Line Interface) that accesses workspace data directly, with no need to start the kernel server. It is well suited for scripting, batch management, and read/write operations on notes in conjunction with AI agents."
+					"Data": "Use the SiYuan command line (CLI) to search notes, make bulk edits or create snapshots from a terminal. Scripts and AI agents can run these commands without starting a kernel server first."
 				}
 			]
 		},
@@ -376,13 +376,26 @@
 							},
 							"Children": [
 								{
+									"Type": "NodeText",
+									"Data": "On "
+								},
+								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "strong",
 									"TextMarkTextContent": "Linux"
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": create a symlink after installing"
+									"Data": ", replace "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/path/to/SiYuan"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " with the installation directory before creating the symbolic link"
 								}
 							]
 						},
@@ -405,7 +418,7 @@
 								},
 								{
 									"Type": "NodeCodeBlockCode",
-									"Data": "ln -s <install-dir>/resources/kernel/SiYuan-Kernel /usr/local/bin/siyuan\n"
+									"Data": "ln -s \"/path/to/SiYuan/resources/kernel/SiYuan-Kernel\" /usr/local/bin/siyuan\n"
 								},
 								{
 									"Type": "NodeCodeBlockFenceCloseMarker",
@@ -1513,7 +1526,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260618124055-203hgdc",
-				"updated": "20261024162311"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -1528,7 +1541,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-0mkve1p",
-				"updated": "20261016112115"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -1542,7 +1555,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260618124055-e5v5ouu",
-				"updated": "20261016112115"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -1570,7 +1583,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " for script processing. Check each command’s output contract: "
+					"Data": " for script processing. By default, "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1588,7 +1601,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " prints raw content even when the global format is JSON."
+					"Data": " prints raw content even with "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--format json"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -1664,25 +1686,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Batch-write daily-note entries with "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "dailynote create"
+					"TextMarkTextContent": "dailynote append"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ + "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "block append"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​; batch-set document icons and tags with "
+					"Data": " to add text to today’s note. It creates the note if needed. Set document icons and tags with "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1691,7 +1704,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​."
+					"Data": "."
 				}
 			]
 		},
@@ -1822,7 +1835,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260618124055-5xyayt6",
-				"updated": "20261128162556"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -1837,7 +1850,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-t743b2w",
-				"updated": "20260618124055"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -1852,7 +1865,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20260618124055-0ismt95",
-				"updated": "20260618124055"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -1865,11 +1878,70 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan --help           # List all available commands\nsiyuan block --help     # Show arguments for the block subcommand\n"
+					"Data": "siyuan --help           # List all available commands\nsiyuan block --help     # Show arguments for the block subcommand\nsiyuan skill --help\nsiyuan bazaar --help\nsiyuan web --help\nsiyuan http-request --help\nsiyuan unzip --help\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
 					"Data": "```"
+				}
+			]
+		},
+		{
+			"ID": "20261213112536-s3v1tun",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261213112536-s3v1tun",
+				"updated": "20261213112536"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan flashcard --help"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to find commands for review sets and cards. For images in notes, start with "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "image list"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "pdf list"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Pass the PDF revision from the list to "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "pdf preview"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "pdf extract"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Image preparation and PDF previews return Base64 data. Image generation and web requests can send data to external providers and may incur charges."
 				}
 			]
 		},
@@ -1879,7 +1951,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-7q8are7",
-				"updated": "20260618124055"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -2071,7 +2143,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-g4hrg8z",
-				"updated": "20260618124055"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -2611,7 +2683,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-800rg2b",
-				"updated": "20260618124055"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -2625,12 +2697,80 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260618124055-09frnln",
-				"updated": "20260618124055"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Manage creation, lookup, moving, and deletion of documents."
+					"Data": "To create a child document, pass a path of document IDs to "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "document create --path"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". For example, replace "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "parent-doc-id"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/parent-doc-id"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " with the parent document’s ID. Omit the path to create the document at the notebook root."
+				}
+			]
+		},
+		{
+			"ID": "20261213112536-a642zrj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261213112536-a642zrj",
+				"updated": "20261213112536"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To list, create or move child documents, pass the parent document ID with "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--parent"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Omit "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--path"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--hpath"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in this case."
 				}
 			]
 		},
@@ -3393,7 +3533,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan document list --notebook notebook-id\nsiyuan document list --notebook notebook-id --hpath \"/folder\"\n\nsiyuan document create --notebook notebook-id --title \"New Doc\"\nsiyuan document create --notebook notebook-id --title \"New Doc\" --path \"/folder\"\nsiyuan document create --notebook notebook-id --title \"New Doc\" --markdown \"# Title\"\n\nsiyuan document get --id doc-id\nsiyuan document remove --id doc-id\nsiyuan document rename --id doc-id --title \"New Title\"\nsiyuan document duplicate --id doc-id\nsiyuan document info --id doc-id\nsiyuan document search \"keyword\"\n\nsiyuan document move --id doc-id --notebook target-nb\nsiyuan document move --id doc-id --notebook target-nb --hpath \"/target-folder\"\n"
+					"Data": "siyuan document list --notebook notebook-id\nsiyuan document list --notebook notebook-id --hpath \"/folder\"\n\nsiyuan document create --notebook notebook-id --title \"New Doc\"\nsiyuan document create --notebook notebook-id --title \"New Doc\" --path \"/parent-doc-id\"\nsiyuan document create --notebook notebook-id --title \"New Doc\" --markdown \"# Title\"\n\nsiyuan document get --id doc-id\nsiyuan document remove --id doc-id\nsiyuan document rename --id doc-id --title \"New Title\"\nsiyuan document duplicate --id doc-id\nsiyuan document info --id doc-id\nsiyuan document search \"keyword\"\n\nsiyuan document move --id doc-id --notebook target-nb\nsiyuan document move --id doc-id --notebook target-nb --hpath \"/target-folder\"\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -3407,7 +3547,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-o0i15h9",
-				"updated": "20260809232000"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -3421,12 +3561,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260618124055-f4pf02t",
-				"updated": "20260618124055"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Query, insert, update, delete, and move blocks within a document. Content can be supplied directly via "
+					"Data": "Pass Markdown with "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3435,7 +3575,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ or read from a file via "
+					"Data": " or read it from a file with "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3444,7 +3584,57 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​."
+					"Data": ". When updating a block, add "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--lock-type"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to reject changes that would turn it into a different block type."
+				}
+			]
+		},
+		{
+			"ID": "20261213112536-o5v0rm3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261213112536-o5v0rm3",
+				"updated": "20261213112536"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--data-type dom"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " for block DOM input. To insert beside a block, specify its ID with "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--next"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to insert before it or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--previous"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to insert after it. Tabs and mind maps, including their items, lock the block type by default."
 				}
 			]
 		},
@@ -3459,7 +3649,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20260618124055-439om86",
-				"updated": "20260618124055"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -3866,7 +4056,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "["
 								},
 								{
 									"Type": "NodeTextMark",
@@ -3875,7 +4065,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ ["
+									"Data": "​] ["
 								},
 								{
 									"Type": "NodeTextMark",
@@ -3912,7 +4102,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​]"
+									"Data": "] ["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--next"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
 								}
 							]
 						},
@@ -4159,6 +4358,19 @@
 								{
 									"Type": "NodeText",
 									"Data": "​]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " ["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--lock-type"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
 								}
 							]
 						},
@@ -4434,7 +4646,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-zimbean",
-				"updated": "20260618124055"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -4602,7 +4814,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-ddm1efp",
-				"updated": "20261024160716"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -5292,7 +5504,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-f1m7l4b",
-				"updated": "20260618124055"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -5465,7 +5677,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-4jpnmem",
-				"updated": "20260618124055"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -5484,7 +5696,34 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Upload data to the cloud or download from the cloud."
+					"Data": "Run "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan sync"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to sync your data. In fully manual mode, choose a direction. Check which copy to keep before uploading with "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "sync push"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or downloading with "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "sync pull"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -5696,7 +5935,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-4cmyqw3",
-				"updated": "20261016112115"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -6280,7 +6519,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-id9ovtn",
-				"updated": "20261016112115"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -6299,7 +6538,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Import external files into a specified notebook."
+					"Data": "Choose a notebook when importing Markdown or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".sy.zip"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". The "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "import data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " command writes to the current workspace and can overwrite files at the same paths. Back up the workspace first."
 				}
 			]
 		},
@@ -6698,7 +6955,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260630162856-vs945w2",
-				"updated": "20260630162856"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -6717,7 +6974,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "List, read, and convert cloud inbox shorthands (clipped web pages, messages, and attachments) into local documents. Requires a subscription."
+					"Data": "Subscribers can read cloud inbox items and convert them to local documents. By default, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "inbox convert"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " deletes each cloud original after a successful conversion. Add "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--remove-after=false"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to keep the originals."
 				}
 			]
 		},
@@ -6895,7 +7170,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Get a shorthand with full markdown"
+									"Data": "Get the full Markdown for one inbox item"
 								}
 							]
 						}
@@ -7047,7 +7322,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan inbox list\nsiyuan inbox list --page 2\n\nsiyuan inbox get --id shorthand-id\n\nsiyuan inbox convert --ids \"id1,id2\" --notebook notebook-id\nsiyuan inbox convert --ids \"id1,id2\" --notebook notebook-id --path \"/folder\"\nsiyuan inbox convert --ids \"id1\" --notebook notebook-id --remove-after=false\n"
+					"Data": "siyuan inbox list\nsiyuan inbox list --page 2\n\nsiyuan inbox get --id shorthand-id\n\nsiyuan inbox convert --ids \"id1,id2\" --notebook notebook-id --remove-after=false\nsiyuan inbox convert --ids \"id1,id2\" --notebook notebook-id --path \"/folder/\" --remove-after=false\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -7061,7 +7336,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-zg1h26k",
-				"updated": "20261128162556"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -7597,7 +7872,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan history list\nsiyuan history list --notebook notebook-id --op delete --type 0 --page 1\nsiyuan history search \"keyword\" --notebook notebook-id --op update\nsiyuan history get --path \"history/...\"\nsiyuan history rollback --path \"history/...\"\nsiyuan history clear\n"
+					"Data": "siyuan history list\nsiyuan history list --notebook notebook-id --op delete --type 0 --page 1\nsiyuan history search \"keyword\" --notebook notebook-id --op update\nsiyuan history get --path \"history/...\"\nsiyuan history rollback --path \"history/...\"\nsiyuan history clear --dry-run\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -7611,7 +7886,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-rwjs5xr",
-				"updated": "20261128162556"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -8391,7 +8666,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan repo list\nsiyuan repo list --tag --page 1\nsiyuan repo create --memo \"backup before upgrade\"\nsiyuan repo tag --id snapshot-id --name \"v1.0\"\nsiyuan repo untag --name \"v1.0\"\nsiyuan repo checkout --id snapshot-id\nsiyuan repo diff --left id1 --right id2\nsiyuan repo search \"keyword\"\nsiyuan repo purge\nsiyuan repo file get --id file-id\nsiyuan repo file rollback --id file-id\nsiyuan repo file open --id file-id\nsiyuan repo file export --id file-id\n"
+					"Data": "siyuan repo list\nsiyuan repo list --tag --page 1\nsiyuan repo create --memo \"backup before upgrade\"\nsiyuan repo tag --id snapshot-id --name \"v1.0\"\nsiyuan repo untag --name \"v1.0\"\nsiyuan repo checkout --id snapshot-id\nsiyuan repo diff --left id1 --right id2\nsiyuan repo search \"keyword\"\nsiyuan repo purge --dry-run\nsiyuan repo file get --id file-id\nsiyuan repo file rollback --id file-id\nsiyuan repo file open --id file-id\nsiyuan repo file export --id file-id\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -8405,7 +8680,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-eyy7hxk",
-				"updated": "20260618124055"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -8812,7 +9087,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-cpno70b",
-				"updated": "20260618124055"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -9088,7 +9363,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-86twxy7",
-				"updated": "20261024162311"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -9373,7 +9648,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-g30k0np",
-				"updated": "20260618124055"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -9392,7 +9667,34 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Manage asset files within documents."
+					"Data": "Check the list from "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "asset unused"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " first. Running "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "asset clean"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " without "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--path"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " removes all unused assets."
 				}
 			]
 		},
@@ -9683,7 +9985,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan asset upload --id doc-id --file ./image.png --file ./doc.pdf\nsiyuan asset unused\nsiyuan asset clean\nsiyuan asset clean --path \"assets/xxx.png\"\nsiyuan asset stat --path \"assets/image/xxx.png\"\n"
+					"Data": "siyuan asset upload --id doc-id --file ./image.png --file ./doc.pdf\nsiyuan asset unused\nsiyuan asset clean --dry-run\nsiyuan asset clean --path \"assets/xxx.png\" --dry-run\nsiyuan asset stat --path \"assets/image/xxx.png\"\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -9697,7 +9999,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-tg9eg8o",
-				"updated": "20260618124055"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -9997,7 +10299,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-680zq7t",
-				"updated": "20261024162311"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -10011,12 +10313,107 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260618124055-9hxeo1k",
-				"updated": "20260618124055"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Manage database fields, rows, and views."
+					"Data": "Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--av"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to identify a database. Check the list from "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "database unused"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " before cleanup. Running "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "database clean"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " without "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--av"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " removes all unused databases."
+				}
+			]
+		},
+		{
+			"ID": "20261213112536-1umsc1s",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261213112536-1umsc1s",
+				"updated": "20261213112536"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "database create --parent"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " with a parent block ID. Keep the returned database, block and view IDs for "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "database view get"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Pass its "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "revision"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " as "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--revision"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " when replacing filters, sorting, grouping or layout. For batch inserts, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "database items add --av db-id --items -"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " reads a JSON array from standard input."
 				}
 			]
 		},
@@ -11365,7 +11762,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan database search \"keyword\"\nsiyuan database get --av db-id\nsiyuan database render --av db-id --view view-id --query \"filter\" --page 1 --size 50\nsiyuan database keys --av db-id\n\nsiyuan database key add --av db-id --name \"status\" --type select\nsiyuan database key add --av db-id --name \"amount\" --type number --icon 1f4b0\nsiyuan database key add --av db-id --name \"note\" --type text --prev previous-key-id\nsiyuan database key remove --av db-id --key key-id --remove-relation-dest\n\nsiyuan database unused\nsiyuan database clean\nsiyuan database clean --av db-id\n\nsiyuan database item add --av db-id\nsiyuan database item add --av db-id --block block-id --content \"text\"\nsiyuan database item add --av db-id --view view-id --previous prev-id\nsiyuan database item remove --av db-id --ids \"item1,item2\"\nsiyuan database item update --av db-id --key key-id --item item-id --value '{\"content\": \"new value\"}'\n"
+					"Data": "siyuan database search \"keyword\"\nsiyuan database get --av db-id\nsiyuan database render --av db-id --view view-id --query \"filter\" --page 1 --size 50\nsiyuan database keys --av db-id\n\nsiyuan database key add --av db-id --name \"status\" --type select\nsiyuan database key add --av db-id --name \"amount\" --type number --icon 1f4b0\nsiyuan database key add --av db-id --name \"note\" --type text --prev previous-key-id\nsiyuan database key remove --av db-id --key key-id --remove-relation-dest\n\nsiyuan database unused\nsiyuan database clean --dry-run\nsiyuan database clean --av db-id --dry-run\n\nsiyuan database item add --av db-id\nsiyuan database item add --av db-id --block block-id --content \"text\"\nsiyuan database item add --av db-id --view view-id --previous prev-id\nsiyuan database item remove --av db-id --ids \"item1,item2\"\nsiyuan database item update --av db-id --key key-id --item item-id --value '{\"content\": \"new value\"}'\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -11379,7 +11776,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-st5d5xf",
-				"updated": "20260618124055"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -11711,7 +12108,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-krii2n8",
-				"updated": "20260809232000"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -12204,7 +12601,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-abun8dx",
-				"updated": "20260618124055"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
@@ -12218,12 +12615,107 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260618124055-26klr3g",
-				"updated": "20260618124055"
+				"updated": "20261213112536"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Operate on files within the workspace. All paths are relative to the workspace."
+				}
+			]
+		},
+		{
+			"ID": "20261213112536-g9an36i",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261213112536-g9an36i",
+				"updated": "20261213112536"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For a UTF-8 file such as "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "temp/demo.txt"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", get the "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "revision"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " with "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "file read temp/demo.txt --with-metadata"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Pass it to "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "file edit"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " with "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--expected-revision"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and supply a JSON array of "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "oldText"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "newText"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " pairs with "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--edits"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Each original string must occur exactly once. Preview the diff with "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--dry-run"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},

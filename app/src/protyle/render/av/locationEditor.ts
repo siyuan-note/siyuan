@@ -40,6 +40,7 @@ export const openAVLocationEditor = (options: AVLocationEditorOptions) => {
     let ownerObserver: MutationObserver | undefined;
     const endEditorSession = options.ownerElement ? beginAVEditorSession(options.ownerElement) : undefined;
     const dialog = new Dialog({
+        titleIcon: "iconMapPin",
         title: escapeHtml(languages.location),
         width: mobile ? "100vw" : "480px",
         content: `<div class="b3-dialog__content">

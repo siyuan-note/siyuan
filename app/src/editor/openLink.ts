@@ -1,4 +1,4 @@
-import {getAssetExtension, isLocalPath, isNetworkFilePath} from "../util/pathName";
+import {getAssetExtension, isFileURL, isLocalPath, isNetworkFilePath} from "../util/pathName";
 /// #if !BROWSER
 import {shell} from "electron";
 /// #endif
@@ -29,7 +29,7 @@ import {openMobilePDF} from "../mobile/pdf";
 /// #endif
 
 const isPreviewableAsset = (assetPath: string) => {
-    if (isLocalPath(assetPath) && !assetPath.startsWith("assets/") && !assetPath.startsWith("file://")) {
+    if (isLocalPath(assetPath) && !assetPath.startsWith("assets/") && !isFileURL(assetPath)) {
         return false;
     }
     const extension = getAssetExtension(assetPath).toLowerCase();
@@ -89,7 +89,7 @@ export const openLink = (app: App, aLink: string, event?: MouseEvent, ctrlIsPres
     const originalLinkAddress = linkAddress;
     const isAsset = linkAddress.startsWith("assets/");
     let pdfParams;
-    if (isLocalPath(linkAddress) && !linkAddress.startsWith("file://")) {
+    if (isLocalPath(linkAddress) && !isFileURL(linkAddress)) {
         if (linkAddress.startsWith("assets/")) {
             const resolvedPdfLink = resolvePdfAssetLink(linkAddress);
             linkAddress = resolvedPdfLink.linkAddress;
@@ -156,7 +156,7 @@ export const openLink = (app: App, aLink: string, event?: MouseEvent, ctrlIsPres
         openAssetByAction(app, linkAddress, pdfParams, action);
     } else if (linkAddress) {
         /// #if !BROWSER
-        if (!canOpenExternalURL(linkAddress)) {
+        if (!canOpenExternalURL(linkAddress) || URL.parse(linkAddress)?.protocol === "file:") {
             return;
         }
         shell.openExternal(linkAddress).catch((e) => {

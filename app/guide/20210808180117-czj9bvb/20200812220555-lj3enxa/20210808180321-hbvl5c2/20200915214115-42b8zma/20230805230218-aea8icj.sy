@@ -19,7 +19,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要找附件里的一句话，在 "
+					"Data": "想找附件里的一句话，在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -37,7 +37,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，输入记得的几个词。这个入口搜索文件正文；可搜索的格式和大小限制见下文。"
+					"Data": "，输入记得的几个词。可以搜索以下类型的文件。"
 				}
 			]
 		},
@@ -587,7 +587,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "不支持大于 4MB 的文本文件"
+									"Data": "文本文件不能超过 4 MiB"
 								}
 							]
 						}
@@ -615,7 +615,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "不支持大于 1024 页的 PDF"
+									"Data": "每份 PDF 最多 1024 页"
 								}
 							]
 						}
@@ -643,7 +643,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "默认不支持大于 128MB 的 PDF，可通过环境变量 "
+									"Data": "PDF 大小默认上限为 128 MiB。可用环境变量 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -652,16 +652,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 设置，值的单位是字节，比如："
+									"Data": " 调整，单位为字节。例如，"
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": "SIYUAN_PDF_ASSET_CONTENT_INDEX_MAX_SIZE=256000000"
+									"TextMarkTextContent": "SIYUAN_PDF_ASSET_CONTENT_INDEX_MAX_SIZE=268435456"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 将上限调整为 256MB"
+									"Data": " 将上限调到 256 MiB"
 								}
 							]
 						}
@@ -689,11 +689,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Android/iOS 端不支持 PDF "
-								},
-								{
-									"Type": "NodeText",
-									"Data": "资源文件内容搜索"
+									"Data": "Android、iOS 和 HarmonyOS 的本地内核不支持搜索 PDF 正文"
 								}
 							]
 						}

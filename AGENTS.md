@@ -129,7 +129,7 @@ Use the user's language in chat. Make published messages stand alone with verifi
 - For non-ASCII writes on Windows or when encoding is uncertain, pass a unique temporary UTF-8 JSON file to `gh api --method <method> "<endpoint>" --input "<path>"`. Remove it after read-back verification.
 - Capture UTF-8 output directly with Node or Python, or handle the PowerShell 5.1 BOM. For single text fields use `--jq` and trim only the final newline.
 
-### LD246.com 和流云.com
+### ld246.com 和 liuyun.io
 
 - Use [`ld246`](https://github.com/88250/ld246-cli) (`ld246 --help`). Pass an `ld246.com` or `liuyun.io` URL. Without a URL, LD246 is the default. Use `--site liuyun` for Liuyun.
 - Publish or edit only when authorized. If verification fails, check the target before retrying.

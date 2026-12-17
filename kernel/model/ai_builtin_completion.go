@@ -35,6 +35,7 @@ func NewBuiltinAIProviderClient(authorize func(context.Context, openai.ChatCompl
 		desired := max(request.MaxCompletionTokens, request.MaxTokens)
 		if desired > 0 {
 			round.MaxOutputTokens = min(round.MaxOutputTokens, desired)
+			round.explicitMaxOutputTokens = true
 		}
 		var toolChoice json.RawMessage
 		if request.ToolChoice != nil {

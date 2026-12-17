@@ -40,27 +40,39 @@ func BuiltinAIReasoningEffort(effort string) (string, bool) {
 }
 
 type BuiltinAIRound struct {
-	Session         BuiltinAICloudSession
-	StatusVersion   uint64
-	RequestKey      string
-	ReasoningEffort string
-	MaxOutputTokens int
-	Limits          apicontract.AIBuiltinLimits
-	BeforeSend      func() error
+	Session                 BuiltinAICloudSession
+	StatusVersion           uint64
+	RequestKey              string
+	ReasoningEffort         string
+	MaxOutputTokens         int
+	explicitMaxOutputTokens bool
+	Limits                  apicontract.AIBuiltinLimits
+	BeforeSend              func() error
 }
 
 type builtinAIGeneration struct {
-	ContractVersion   int                            `json:"contractVersion"`
-	RequestKey        string                         `json:"requestKey"`
-	StatusVersion     uint64                         `json:"statusVersion"`
-	ProviderKey       string                         `json:"providerKey"`
-	ModelKey          string                         `json:"modelKey"`
-	ReasoningEffort   string                         `json:"reasoningEffort"`
-	Messages          []openai.ChatCompletionMessage `json:"messages"`
-	MaxOutputTokens   int                            `json:"maxOutputTokens"`
-	DisclosureVersion string                         `json:"disclosureVersion"`
-	Tools             []openai.Tool                  `json:"tools,omitempty"`
-	ToolChoice        json.RawMessage                `json:"tool_choice,omitempty"`
+	ContractVersion         int                            `json:"contractVersion"`
+	RequestKey              string                         `json:"requestKey"`
+	StatusVersion           uint64                         `json:"statusVersion"`
+	ProviderKey             string                         `json:"providerKey"`
+	ModelKey                string                         `json:"modelKey"`
+	ReasoningEffort         string                         `json:"reasoningEffort"`
+	Messages                []openai.ChatCompletionMessage `json:"messages"`
+	MaxOutputTokens         int                            `json:"maxOutputTokens"`
+	ExplicitMaxOutputTokens bool                           `json:"explicitMaxOutputTokens,omitempty"`
+	DisclosureVersion       string                         `json:"disclosureVersion"`
+	Tools                   []openai.Tool                  `json:"tools,omitempty"`
+	ToolChoice              json.RawMessage                `json:"tool_choice,omitempty"`
+}
+
+func (round BuiltinAIRound) streamTimeoutSeconds() int {
+	// 上游生成结束后，给云端结算及返回末帧预留一分钟。
+	const maxGenerationSeconds = 600
+	seconds := round.Limits.MaxStreamSeconds
+	if seconds <= 0 {
+		seconds = maxGenerationSeconds
+	}
+	return min(seconds, maxGenerationSeconds) + 60
 }
 
 func (round BuiltinAIRound) Open(ctx context.Context, messages []openai.ChatCompletionMessage, tools []openai.Tool, toolChoice json.RawMessage) (*BuiltinAIStream, error) {
@@ -74,8 +86,9 @@ func (round BuiltinAIRound) Open(ctx context.Context, messages []openai.ChatComp
 	body, err := json.Marshal(builtinAIGeneration{
 		ContractVersion: 1, RequestKey: round.RequestKey, StatusVersion: round.StatusVersion,
 		ProviderKey: BuiltinAIProvider, ModelKey: BuiltinAIModel, ReasoningEffort: round.ReasoningEffort,
-		Messages: messages, MaxOutputTokens: round.MaxOutputTokens, DisclosureVersion: BuiltinAIDisclosure,
-		Tools: tools, ToolChoice: toolChoice,
+		Messages: messages, MaxOutputTokens: round.MaxOutputTokens, ExplicitMaxOutputTokens: round.explicitMaxOutputTokens,
+		DisclosureVersion: BuiltinAIDisclosure,
+		Tools:             tools, ToolChoice: toolChoice,
 	})
 	if err != nil || (round.Limits.MaxRequestBytes > 0 && len(body) > round.Limits.MaxRequestBytes) {
 		return nil, &BuiltinAICloudError{Reason: "INVALID_REQUEST"}
@@ -85,11 +98,7 @@ func (round BuiltinAIRound) Open(ctx context.Context, messages []openai.ChatComp
 			return nil, err
 		}
 	}
-	timeout := 5 * time.Minute
-	if round.Limits.MaxStreamSeconds > 0 && round.Limits.MaxStreamSeconds < 300 {
-		timeout = time.Duration(round.Limits.MaxStreamSeconds) * time.Second
-	}
-	ctx, cancel := context.WithTimeout(ctx, timeout)
+	ctx, cancel := context.WithTimeout(ctx, time.Duration(round.streamTimeoutSeconds())*time.Second)
 	bodyStream, err := round.Session.OpenStream(ctx, body)
 	if err != nil {
 		cancel()

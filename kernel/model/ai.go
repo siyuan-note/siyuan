@@ -442,10 +442,7 @@ func chatGPTComplete(ctx context.Context, cfg *conf.AI, msg string, background b
 
 	timeout := prov.RequestTimeout
 	if round != nil && timeout <= 0 {
-		timeout = 300
-		if round.Limits.MaxStreamSeconds > 0 {
-			timeout = min(timeout, round.Limits.MaxStreamSeconds)
-		}
+		timeout = round.streamTimeoutSeconds()
 	}
 	gpt := &OpenAIGPT{c: client, apiBaseURL: prov.BaseURL, protocol: prov.Protocol, m: m,
 		timeout: timeout, maxCompletionTokens: editing.MaxCompletionTokens, temperature: editing.Temperature}

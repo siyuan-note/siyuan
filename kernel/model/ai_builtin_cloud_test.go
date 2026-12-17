@@ -36,6 +36,57 @@ func setBuiltinAICloudTestUser(t *testing.T, id, token string) {
 	Conf.SetUser(&conf.User{UserId: id, UserToken: token})
 }
 
+func TestBuiltinAICompletionLimits(t *testing.T) {
+	setBuiltinAICloudTestUser(t, "test-user", "test-session")
+	session, err := CurrentBuiltinAICloudSession()
+	if err != nil {
+		t.Fatal(err)
+	}
+	const limit = 384 * 1024
+	for _, tc := range []struct {
+		desired, maximum, seconds, wantTokens, wantTimeout int
+	}{
+		{0, limit, 600, limit, 660},
+		{limit, limit, 600, limit, 660},
+		{limit + 1, limit, 900, limit, 660},
+		{256, limit, 0, 256, 660},
+		{0, 8192, 150, 8192, 210},
+		{65536, 8192, 150, 8192, 210},
+	} {
+		round := BuiltinAIRound{Session: session, RequestKey: "k1", ReasoningEffort: "high", MaxOutputTokens: tc.maximum,
+			Limits: apicontract.AIBuiltinLimits{MaxOutputTokens: tc.maximum, MaxStreamSeconds: tc.seconds}}
+		client := NewBuiltinAIProviderClient(func(context.Context, openai.ChatCompletionRequest) (BuiltinAIRound, error) {
+			return round, nil
+		})
+		start := time.Now()
+		builtinAICloudHTTP = newBuiltinAIHTTPClient(cloudAuthTestTransport(func(req *http.Request) (*http.Response, error) {
+			defer req.Body.Close()
+			var body builtinAIGeneration
+			if err := json.NewDecoder(req.Body).Decode(&body); err != nil {
+				t.Fatal(err)
+			}
+			if body.MaxOutputTokens != tc.wantTokens || body.ExplicitMaxOutputTokens != (tc.desired > 0) {
+				t.Fatalf("%+v: output limit %d, explicit %t", tc, body.MaxOutputTokens, body.ExplicitMaxOutputTokens)
+			}
+			deadline, ok := req.Context().Deadline()
+			timeout := time.Duration(tc.wantTimeout) * time.Second
+			if !ok || deadline.Before(start.Add(timeout)) || deadline.After(time.Now().Add(timeout)) {
+				t.Fatalf("%+v: unexpected stream timeout %v", tc, time.Until(deadline))
+			}
+			return &http.Response{StatusCode: http.StatusOK, Header: http.Header{"Content-Type": {"text/event-stream"}},
+				Body: io.NopCloser(strings.NewReader(""))}, nil
+		}))
+		stream, err := util.CreateOpenAICompletionStream(context.Background(), client, "openai", openai.ChatCompletionRequest{
+			Model: BuiltinAIModel, MaxCompletionTokens: tc.desired,
+			Messages: []openai.ChatCompletionMessage{{Role: "user", Content: "test"}},
+		}, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		stream.Close()
+	}
+}
+
 func TestBuiltinAIStreamKeepsOutputBeforeBilling(t *testing.T) {
 	setBuiltinAICloudTestUser(t, "test-user", "test-session")
 	session, err := CurrentBuiltinAICloudSession()

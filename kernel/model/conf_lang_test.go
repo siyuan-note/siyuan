@@ -5,12 +5,68 @@
 package model
 
 import (
+	"bytes"
 	"encoding/json"
+	"os"
+	"path/filepath"
+	"reflect"
+	"strconv"
+	"strings"
 	"testing"
 
 	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
+
+func useBundledLanguages(t testing.TB) {
+	t.Helper()
+	dir, langs, times := util.WorkingDir, util.Langs, util.TimeLangs
+	actions, tray, attrs := util.TaskActionLangs, util.TrayMenuLangs, util.AttrViewLangs
+	t.Cleanup(func() {
+		util.WorkingDir, util.Langs, util.TimeLangs = dir, langs, times
+		util.TaskActionLangs, util.TrayMenuLangs, util.AttrViewLangs = actions, tray, attrs
+	})
+	util.WorkingDir = filepath.Join("..", "..", "app")
+	util.Langs = map[string]map[int]string{}
+	util.TimeLangs = map[string]map[string]any{}
+	util.TaskActionLangs = map[string]map[string]any{}
+	util.TrayMenuLangs = map[string]map[string]any{}
+	util.AttrViewLangs = map[string]map[string]any{}
+}
+
+func TestStartupLanguagesMatchBundledTranslations(t *testing.T) {
+	useBundledLanguages(t)
+	initLang()
+	paths, err := filepath.Glob(filepath.Join(util.WorkingDir, "appearance", "langs", "*.json"))
+	if err != nil || len(paths) == 0 || len(paths) != len(util.Langs) {
+		t.Fatalf("loaded %d of %d languages: %v", len(util.Langs), len(paths), err)
+	}
+	for _, path := range paths {
+		name := strings.TrimSuffix(filepath.Base(path), ".json")
+		data, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var full map[string]any
+		if err = json.Unmarshal(bytes.TrimPrefix(data, []byte("\xef\xbb\xbf")), &full); err != nil {
+			t.Fatal(err)
+		}
+		messages := map[string]any{}
+		for key, value := range util.Langs[name] {
+			if key != -1 {
+				messages[strconv.Itoa(key)] = value
+			}
+		}
+		for key, got := range map[string]any{
+			"_label": util.Langs[name][-1], "_kernel": messages, "_time": util.TimeLangs[name],
+			"_taskAction": util.TaskActionLangs[name], "_trayMenu": util.TrayMenuLangs[name], "_attrView": util.AttrViewLangs[name],
+		} {
+			if !reflect.DeepEqual(full[key], got) {
+				t.Errorf("%s: different translations for %s", name, key)
+			}
+		}
+	}
+}
 
 // langTestEnvironment 使用移动端宿主传入的系统语言，避免测试结果依赖运行机器的系统语言。
 func langTestEnvironment(t *testing.T, deviceLang string) {

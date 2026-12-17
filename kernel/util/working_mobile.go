@@ -11,6 +11,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"time"
 
 	"github.com/88250/gulu"
 	figure "github.com/common-nighthawk/go-figure"
@@ -19,6 +20,7 @@ import (
 )
 
 func BootMobile(container, appDir, workspaceBaseDir, lang string) {
+	start := time.Now()
 	IncBootProgress(3, BootStageStarting)
 	initMime()
 	initHttpClient()
@@ -52,6 +54,7 @@ func BootMobile(container, appDir, workspaceBaseDir, lang string) {
 	bootBanner := figure.NewFigure("SiYuan", "", true)
 	logging.LogInfo("\n" + bootBanner.String())
 	logBootInfo()
+	logging.LogInfof("initialized mobile workspace [elapsed=%s]", time.Since(start))
 }
 
 func initWorkspaceDirMobile(workspaceBaseDir string) {

@@ -8,6 +8,7 @@ package model
 
 import (
 	"bytes"
+	"context"
 	"errors"
 	"os"
 	"path/filepath"
@@ -27,9 +28,74 @@ func TestDocumentTitleConditionalCommit(t *testing.T) {
 		return
 	}
 	boxID := prepareDocumentTitleFeatureBox(t)
+	testDocumentTitleTreeOrder(t, boxID)
 	testDocumentTitleConditionalCommit(t, boxID)
 	testDocumentTitleCommitDescendantPaths(t, boxID)
 	testDocumentTitlePlainStorage(t, boxID)
+}
+
+func testDocumentTitleTreeOrder(t *testing.T, boxID string) {
+	initial := Conf.FileTree.Load()
+	defer Conf.FileTree.Store(initial)
+	for _, nested := range []bool{false, true} {
+		parentID, parentPath := "", "/"
+		if nested {
+			parent := newHPathTestDoc(t, boxID, "/", "Parent", 1)
+			parentID, parentPath = parent.ID, parent.Path
+		}
+		doc := newHPathTestDoc(t, boxID, parentPath, "Alpha", 1)
+		sibling := newHPathTestDoc(t, boxID, parentPath, "Beta", 1)
+		doc.Root.SetIALAttr("updated", "20200101000000")
+		saveDocumentTitleFeatureTree(t, doc)
+		list := func(mode int) *DocTreeRange {
+			t.Helper()
+			settings := *initial
+			settings.Sort = mode
+			Conf.FileTree.Store(&settings)
+			batch, err := ListDocTreeRange(context.Background(), boxID, parentID, 0, 10, "", DocTreeAccess{})
+			if err != nil || len(batch.Files) != 2 {
+				t.Fatalf("list parent %q, sort %d: %+v, %v", parentID, mode, batch, err)
+			}
+			return batch
+		}
+		check := func(first, second string) {
+			t.Helper()
+			for _, mode := range []int{util.SortModeNameASC, util.SortModeAlphanumASC} {
+				files := list(mode).Files
+				if files[0].ID != first || files[1].ID != second {
+					t.Fatalf("parent %q, sort %d: unexpected order %q, %q", parentID, mode, files[0].Name, files[1].Name)
+				}
+			}
+		}
+		check(doc.ID, sibling.ID)
+		revisions := map[int]string{}
+		for _, mode := range []int{util.SortModeUpdatedASC, util.SortModeSizeASC, util.SortModeCustom} {
+			revisions[mode] = list(mode).Revision
+		}
+		tx := titleWriteTestTransaction(t, doc, "Zeta")
+		if err := PerformTxSync(tx); err != nil {
+			t.Fatal(err)
+		}
+		check(sibling.ID, doc.ID)
+		for mode, revision := range revisions {
+			changed := list(mode).Revision != revision
+			if changed != (mode != util.SortModeCustom) {
+				t.Fatalf("parent %q, sort %d: revision changed = %t", parentID, mode, changed)
+			}
+		}
+		for index, operations := range [][]*Operation{tx.UndoOperations, tx.DoOperations} {
+			replay := &Transaction{DoOperations: cloneOperations(operations)}
+			replay.MarkReplay()
+			if err := PerformTxSync(replay); err != nil {
+				t.Fatal(err)
+			}
+			if index == 0 {
+				check(doc.ID, sibling.ID)
+			} else {
+				check(sibling.ID, doc.ID)
+			}
+		}
+	}
 }
 
 func testDocumentTitlePlainStorage(t *testing.T, boxID string) {

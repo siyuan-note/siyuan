@@ -671,6 +671,10 @@ button:focus-visible,
 .markdown-resource-directories__list {
   max-height: min(360px, 45vh);
   overflow-y: auto;
+  // 为开关的焦点框留出空间，键盘切换目录时也避免被滚动边缘裁剪。
+  padding: 4px;
+  margin: -4px;
+  scroll-padding-block: 4px;
 }
 
 .markdown-resource-directories__item {

@@ -30,8 +30,22 @@ export const workspaceLockedMessage: StaticMessage = {
 export const kernelPortUnavailableMessage: StaticMessage = {
     titleZh: "获取内核服务端口失败",
     titleEn: "Failed to Obtain Kernel Service Port",
-    content: "<div>获取内核服务端口失败，请确保程序拥有网络权限并不受防火墙和杀毒软件阻止。</div>" +
-        "<div>Failed to obtain kernel service port. Please ensure SiYuan has network permissions and is not blocked by firewalls or antivirus software.</div>",
+    content: "<div>无法分配本机端口，请查看 <a href=\"#\" data-log-path>~/.config/siyuan/app.log</a> 获取详细信息</div>" +
+        "<div>Unable to allocate a local port. See <a href=\"#\" data-log-path>~/.config/siyuan/app.log</a> for details</div>",
+};
+
+export const kernelCertificateMessage: StaticMessage = {
+    titleZh: "内核证书验证失败",
+    titleEn: "Kernel certificate verification failed",
+    content: "<div>无法验证本机内核的 HTTPS 证书，请查看 <a href=\"#\" data-log-path>~/.config/siyuan/app.log</a> 获取详细信息</div>" +
+        "<div>Unable to verify the local kernel's HTTPS certificate. See <a href=\"#\" data-log-path>~/.config/siyuan/app.log</a> for details</div>",
+};
+
+export const kernelVersionQueryMessage: StaticMessage = {
+    titleZh: "获取内核版本失败",
+    titleEn: "Failed to query the kernel version",
+    content: "<div>未能获取有效的内核版本信息，请查看 <a href=\"#\" data-log-path>~/.config/siyuan/app.log</a> 获取详细信息</div>" +
+        "<div>Unable to obtain a valid kernel version. See <a href=\"#\" data-log-path>~/.config/siyuan/app.log</a> for details</div>",
 };
 
 export const bootTimeoutMessage: StaticMessage = {

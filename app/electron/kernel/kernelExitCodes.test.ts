@@ -27,7 +27,7 @@ test("known failure codes keep their titles and log locations", () => {
     const port = describeKernelExit(21, {port: "6806"});
     assert.equal(port.titleZh, "监听端口 6806 失败");
     assert.equal(port.titleEn, "Failed to listen to port 6806");
-    assert.match(port.content, /6806/);
+    assert.match(port.content, /already in use/);
 
     const workspace = describeKernelExit(25, {});
     assert.equal(workspace.titleZh, "初始化工作空间失败");

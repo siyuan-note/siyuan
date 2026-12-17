@@ -946,6 +946,26 @@ $block-rtl-selector: ".protyle-block--rtl" !default;
     min-height: 26px !important;
   }
 
+  .callout > .callout-info {
+    > .callout-icon {
+      flex-shrink: 0;
+      justify-content: center;
+    }
+
+    > .callout-title {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    > [data-callout-action="focus"] {
+      margin-inline-start: 4px;
+    }
+
+    .protyle.rtl & > [data-callout-action="fold"][aria-expanded="false"] svg {
+      transform: scaleX(-1);
+    }
+  }
+
   div[fold="1"][data-type="NodeHeading"]::before {
     content: "";
     height: 16px;
@@ -971,12 +991,15 @@ $block-rtl-selector: ".protyle-block--rtl" !default;
   }
 
   [data-node-id][fold="1"]:not(.li):not([data-type="NodeHeading"]) {
-    @include mixin.text-clamp(1);
-    opacity: .38;
+    // 提示块折叠后仍保留完整标题和可操作的按钮。
+    &:not(:where(.callout)) {
+      @include mixin.text-clamp(1);
+      opacity: .38;
+    }
 
     // 隐藏容器块的后续子块，避免光标移入折叠内容带来的一系列问题
     &.bq > [data-node-id] ~ [data-node-id],
-    &.callout > .callout-content > [data-node-id] ~ [data-node-id] {
+    &.callout > .callout-content {
       display: none;
     }
 
@@ -999,15 +1022,6 @@ $block-rtl-selector: ".protyle-block--rtl" !default;
 
     &.list {
       height: calc(1.625em + 12px);
-    }
-
-    &.callout {
-      display: block;
-      height: auto;
-
-      > .callout-content {
-        display: none;
-      }
     }
 
     &.tabs {

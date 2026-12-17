@@ -131,5 +131,5 @@ Use the user's language in chat. Make published messages stand alone with verifi
 
 ### ld246.com 和 liuyun.io
 
-- Use [`ld246`](https://github.com/88250/ld246-cli) (`ld246 --help`). Pass an `ld246.com` or `liuyun.io` URL. Without a URL, LD246 is the default. Use `--site liuyun` for Liuyun.
+- Use [`ld246`](https://github.com/88250/ld246-cli) (`ld246 --help`). Pass an `ld246.com` or `liuyun.io` URL. Without a URL, LD246 is the default. Use `--site liuyun` for Liuyun. Use `-F FILE` for the UTF-8 body and `--image FILE` for each image.
 - Publish or edit only when authorized. If verification fails, check the target before retrying.

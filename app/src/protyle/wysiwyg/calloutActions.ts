@@ -20,7 +20,7 @@ export const bindCalloutActions = (protyle: IProtyle, root: HTMLElement) => {
             header.append(fold);
         }
         const expanded = block.getAttribute("fold") !== "1";
-        fold.setAttribute("aria-label", window.siyuan.languages.fold);
+        fold.setAttribute("aria-label", expanded ? window.siyuan.languages.collapse : window.siyuan.languages.expand);
         fold.setAttribute("aria-expanded", String(expanded));
         fold.querySelector("use").setAttribute("href", expanded ? "#iconDown" : "#iconRight");
         // 保留正文选区，并让键盘激活按钮时的回车和空格由浏览器处理。

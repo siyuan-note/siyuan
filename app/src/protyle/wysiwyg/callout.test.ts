@@ -381,7 +381,7 @@ const browserCases = async (sources: string[], luteSource: string, styles: strin
     new Function("exports", "require", sources[7])(actions, () => ({...dependencies, ...fold}));
     let selecting = false;
     Object.assign(protyle, {options: {}, toolbar: {isMultiSelectMode: () => selecting}});
-    Object.assign(window.siyuan.languages, {fold: "Fold/Expand"});
+    Object.assign(window.siyuan.languages, {collapse: "Collapse", expand: "Expand"});
     const outer = setup("> [!NOTE] Outer\n> Text\n>\n> > [!TIP] Nested\n> > Child\n");
     outer.removeAttribute("fold");
     const child = outer.querySelector<HTMLElement>(".callout");
@@ -392,6 +392,7 @@ const browserCases = async (sources: string[], luteSource: string, styles: strin
     check.equal(lute.BlockDOM2StdMd(root.innerHTML), original, "controls stay out of Markdown");
     check.doesNotMatch(lute.SpinBlockDOM(root.innerHTML), /data-callout-action/);
     check.equal(arrow.getAttribute("aria-expanded"), "true");
+    check.equal(arrow.getAttribute("aria-label"), "Collapse");
     getSelection().removeAllRanges();
     selecting = true;
     arrow.click();
@@ -400,6 +401,7 @@ const browserCases = async (sources: string[], luteSource: string, styles: strin
     arrow.click();
     await Promise.resolve();
     check.equal(arrow.getAttribute("aria-expanded"), "false");
+    check.equal(arrow.getAttribute("aria-label"), "Expand");
     check.equal(outer.hasAttribute("fold"), false);
     const style = document.head.appendChild(document.createElement("style"));
     for (const css of styles) {
@@ -437,13 +439,21 @@ const browserCases = async (sources: string[], luteSource: string, styles: strin
     }
     check.equal(transactions[0].doOperations[0].id, child.dataset.nodeId);
     check.equal(transactions[0].undoOperations[0].data, JSON.stringify({fold: ""}));
+    child.removeAttribute("fold");
+    await Promise.resolve();
+    check.equal(arrow.getAttribute("aria-label"), "Collapse", "undoing a fold updates the action");
+    child.setAttribute("fold", "1");
+    await Promise.resolve();
+    check.equal(arrow.getAttribute("aria-label"), "Expand");
     Object.assign(protyle.block, {id: child.dataset.nodeId, rootID: "doc", showAll: true});
     await focus.applyFocusFold(protyle);
     check.equal(arrow.getAttribute("aria-expanded"), "true");
+    check.equal(arrow.getAttribute("aria-label"), "Collapse");
     check.equal(arrow.parentElement.querySelectorAll("button").length, 1, "focus keeps only the fold arrow");
     protyle.block.showAll = false;
     await focus.applyFocusFold(protyle);
     check.equal(child.getAttribute("fold"), "1");
+    check.equal(arrow.getAttribute("aria-label"), "Expand");
     check.equal(transactions.length, 1, "temporary expansion must not write to the document");
     root.innerHTML = root.innerHTML + '<div class="tab-item"><div class="callout-info"></div></div>';
     await Promise.resolve();

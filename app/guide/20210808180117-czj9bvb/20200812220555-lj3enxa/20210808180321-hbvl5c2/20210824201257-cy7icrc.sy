@@ -6,7 +6,7 @@
 		"id": "20210824201257-cy7icrc",
 		"title": "挂件",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261217152626"
 	},
 	"Children": [
 		{
@@ -122,7 +122,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128154110-5h86j2d",
-				"updated": "20261201155052"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -160,12 +160,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230512170809-69w37zm",
-				"updated": "20261201155052"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果想给思源添加菜单命令或侧栏面板，请参阅《"
+					"Data": "如果想给思源添加菜单命令或侧栏面板，请参阅"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -176,7 +176,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》。"
+					"Data": "。"
 				}
 			]
 		},

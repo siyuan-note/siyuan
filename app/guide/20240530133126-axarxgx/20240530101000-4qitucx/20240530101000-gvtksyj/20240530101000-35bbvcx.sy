@@ -7,7 +7,7 @@
 		"id": "20240530101000-35bbvcx",
 		"title": "コンテンツブロックの種類",
 		"type": "doc",
-		"updated": "20261211132321"
+		"updated": "20261217152720"
 	},
 	"Children": [
 		{
@@ -17,7 +17,7 @@
 			"Properties": {
 				"ID": "20240530101000-6nam42g",
 				"id": "20240530101000-n0tipvh",
-				"updated": "20261211132321"
+				"updated": "20261217152720"
 			},
 			"Children": [
 				{
@@ -39,7 +39,7 @@
 			"Properties": {
 				"ID": "20240530101000-pyh5ez5",
 				"id": "20240530101000-qyiokg1",
-				"updated": "20261211132321"
+				"updated": "20261217152720"
 			},
 			"Children": [
 				{
@@ -48,7 +48,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 書式の実例は「"
+					"Data": " 書式の実例は"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -59,7 +59,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "」を参照してください。"
+					"Data": "を参照してください。"
 				}
 			]
 		},
@@ -1565,7 +1565,7 @@
 			"Properties": {
 				"ID": "20240530101000-rjjxxn8",
 				"id": "20240530101000-p035stn",
-				"updated": "20261211131818"
+				"updated": "20261217152720"
 			},
 			"Children": [
 				{
@@ -3699,7 +3699,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20240530101000-gtx9sbs",
-				"updated": "20261128153038"
+				"updated": "20261217152720"
 			},
 			"Children": [
 				{
@@ -3854,12 +3854,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128153026-6twx0qb",
-				"updated": "20261128153026"
+				"updated": "20261217152720"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "タイトルの複製と表示については「"
+					"Data": "タイトルの複製と表示については"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3870,7 +3870,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "」をご覧ください。"
+					"Data": "をご覧ください。"
 				}
 			]
 		},

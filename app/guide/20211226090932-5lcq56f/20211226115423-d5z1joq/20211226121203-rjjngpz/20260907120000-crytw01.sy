@@ -6,7 +6,7 @@
 		"id": "20260907120000-crytw01",
 		"title": "加密筆記本",
 		"type": "doc",
-		"updated": "20261217151804"
+		"updated": "20261217152626"
 	},
 	"Children": [
 		{
@@ -626,12 +626,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128145745-9um0gkm",
-				"updated": "20261128145745"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如何復原資料"
+					"Data": "如何復原資料？"
 				}
 			],
 			"HeadingLevel": 2
@@ -641,12 +641,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128145745-hm1hrt1",
-				"updated": "20261128145745"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果誤改或誤刪了內容，先保留現有資料。解鎖後，在《"
+					"Data": "如果誤改或誤刪了內容，先保留現有資料。解鎖後，在"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -657,7 +657,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》中檢視檔案歷史或快照，確認復原範圍。要復原整個已刪除的筆記本，還需要相符的金鑰備份和主密碼。"
+					"Data": "中檢視檔案歷史或快照，確認復原範圍。要復原整個已刪除的筆記本，還需要相符的金鑰備份和主密碼。"
 				}
 			]
 		},
@@ -666,12 +666,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128145745-x0yfcle",
-				"updated": "20261128145745"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果本機遺失了金鑰設定，請按《"
+					"Data": "如果本機遺失了金鑰設定，請按"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -682,7 +682,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》中的說明匯入金鑰備份，再用對應的主密碼解鎖。"
+					"Data": "中的說明匯入金鑰備份，再用對應的主密碼解鎖。"
 				}
 			]
 		},

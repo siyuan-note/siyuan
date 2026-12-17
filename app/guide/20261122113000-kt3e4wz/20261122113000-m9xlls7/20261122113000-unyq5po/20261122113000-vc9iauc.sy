@@ -6,7 +6,7 @@
 		"id": "20261122113000-vc9iauc",
 		"title": "Рабочее пространство",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261217152720"
 	},
 	"Children": [
 		{
@@ -583,7 +583,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-72n8moh",
-				"updated": "20261128144423"
+				"updated": "20261217152720"
 			},
 			"Children": [
 				{
@@ -612,7 +612,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-i4ug6bg",
-				"updated": "20261122113000"
+				"updated": "20261217152720"
 			},
 			"Children": [
 				{
@@ -698,7 +698,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-pet7tjh",
-						"updated": "20261122113000"
+						"updated": "20261217152720"
 					},
 					"Children": [
 						{
@@ -706,7 +706,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-c4okzb4",
-								"updated": "20261122113000"
+								"updated": "20261217152720"
 							},
 							"Children": [
 								{
@@ -720,7 +720,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " хранятся заметки и вложения. Подробнее см. в разделе «"
+									"Data": " хранятся заметки и вложения. Подробнее см. в разделе "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -728,10 +728,6 @@
 									"TextMarkBlockRefID": "20261122113000-6cd0d4h",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "Структура папки данных"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "»"
 								}
 							]
 						}

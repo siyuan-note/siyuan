@@ -6,7 +6,7 @@
 		"id": "20230808120348-lgcp9zm",
 		"title": "数据备份",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261217152626"
 	},
 	"Children": [
 		{
@@ -55,7 +55,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230808120348-zi8ct0p",
-				"updated": "20261201173223"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -268,12 +268,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260914101605-mzqjppz",
-				"updated": "20260914101605"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如需一次删除多个备份标记，请参阅《"
+					"Data": "如需一次删除多个备份标记，请参阅"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -284,7 +284,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》。"
+					"Data": "。"
 				}
 			]
 		},
@@ -363,7 +363,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20230808120348-ag2s56w",
-				"updated": "20261201173223"
+				"updated": "20261217152626"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -428,12 +428,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230808120348-tbzcgy7",
-				"updated": "20261128143005"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "下载不会改动当前笔记。执行《"
+					"Data": "下载不会改动当前笔记。执行"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -444,7 +444,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》才会用快照替换现有数据，请先另存要保留的内容。要恢复已删除的加密笔记本，还需备好对应的主密码、笔记本密钥备份和全局密钥备份。"
+					"Data": "才会用快照替换现有数据，请先另存要保留的内容。要恢复已删除的加密笔记本，还需备好对应的主密码、笔记本密钥备份和全局密钥备份。"
 				}
 			]
 		},

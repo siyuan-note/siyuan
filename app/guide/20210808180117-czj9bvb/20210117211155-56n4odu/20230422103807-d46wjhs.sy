@@ -6,7 +6,7 @@
 		"id": "20230422103807-d46wjhs",
 		"title": "数据可用性保障",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261217152626"
 	},
 	"Children": [
 		{
@@ -14,7 +14,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142011-e71lxly",
-				"updated": "20261128142011"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -43,12 +43,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142011-nc9yp69",
-				"updated": "20261128142011"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "本机恢复的步骤见《"
+					"Data": "本机恢复的步骤见"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -59,7 +59,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》。从云端取回备份请看《"
+					"Data": "。从云端取回备份请看"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -70,7 +70,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》。恢复《"
+					"Data": "。恢复"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -81,7 +81,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》前还要准备好主密码和对应的密钥备份。"
+					"Data": "前还要准备好主密码和对应的密钥备份。"
 				}
 			]
 		},
@@ -91,7 +91,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230422112334-gs95gig",
-				"updated": "20261201155052"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -106,7 +106,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230422103932-75ctqj2",
-				"updated": "20261016111431"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -146,7 +146,7 @@
 					},
 					"Properties": {
 						"id": "20230422104539-ggakha5",
-						"updated": "20230422110554"
+						"updated": "20261217152626"
 					},
 					"Children": [
 						{
@@ -154,12 +154,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230422104539-6lrglh5",
-								"updated": "20230422110554"
+								"updated": "20261217152626"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "从《"
+									"Data": "从"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -170,7 +170,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "》可以找回文档或附件的旧版本"
+									"Data": "可以找回文档或附件的旧版本"
 								}
 							]
 						}
@@ -185,7 +185,7 @@
 					},
 					"Properties": {
 						"id": "20230422105131-lnuf75q",
-						"updated": "20230422110550"
+						"updated": "20261217152626"
 					},
 					"Children": [
 						{
@@ -193,13 +193,9 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230422105131-7q6xxdg",
-								"updated": "20230422110550"
+								"updated": "20261217152626"
 							},
 							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "《"
-								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
@@ -209,7 +205,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "》记录了某个时间点的数据，可以在回滚前查看内容"
+									"Data": "记录了某个时间点的数据，可以在回滚前查看内容"
 								}
 							]
 						}

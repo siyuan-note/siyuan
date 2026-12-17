@@ -6,7 +6,7 @@
 		"id": "20200905090211-2vixtlf",
 		"title": "内容块类型",
 		"type": "doc",
-		"updated": "20261211132321"
+		"updated": "20261217152626"
 	},
 	"Children": [
 		{
@@ -1507,7 +1507,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104090624-9qgquxh",
-				"updated": "20261211131818"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -3512,7 +3512,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104090624-5abfwla",
-				"updated": "20261128153037"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -3647,12 +3647,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128153026-hk27pr4",
-				"updated": "20261128153026"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "复制文档时如何处理标题，详见《"
+					"Data": "复制文档时如何处理标题，详见"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3663,7 +3663,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》。"
+					"Data": "。"
 				}
 			]
 		},

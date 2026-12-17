@@ -6,7 +6,7 @@
 		"id": "20220708102441-u6wopo9",
 		"title": "資料備份",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261217152626"
 	},
 	"Children": [
 		{
@@ -55,7 +55,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220708102537-lsmjxx1",
-				"updated": "20261201173238"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -268,12 +268,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260914101605-f18jtxf",
-				"updated": "20260914101605"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如需一次刪除多個備份標記，請參閱《"
+					"Data": "如需一次刪除多個備份標記，請參閱"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -284,7 +284,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》。"
+					"Data": "。"
 				}
 			]
 		},
@@ -363,7 +363,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20220708102537-5rj2b7z",
-				"updated": "20261201173238"
+				"updated": "20261217152626"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -428,12 +428,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220708102537-71k3bpk",
-				"updated": "20261128143005"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "下載不會改動目前的筆記。執行《"
+					"Data": "下載不會改動目前的筆記。執行"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -444,7 +444,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》才會用快照取代現有資料，請先另存要保留的內容。要復原已刪除的加密筆記本，還需備妥對應的主密碼、筆記本金鑰備份和全域金鑰備份。"
+					"Data": "才會用快照取代現有資料，請先另存要保留的內容。要復原已刪除的加密筆記本，還需備妥對應的主密碼、筆記本金鑰備份和全域金鑰備份。"
 				}
 			]
 		}

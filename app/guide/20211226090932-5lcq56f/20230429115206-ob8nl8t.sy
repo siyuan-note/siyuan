@@ -7,7 +7,7 @@
 		"id": "20230429115206-ob8nl8t",
 		"title": "術語表",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261217152626"
 	},
 	"Children": [
 		{
@@ -45,7 +45,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230429115345-lqayfnx",
-				"updated": "20261201155052"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -103,7 +103,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429115345-c4656ol",
-				"updated": "20261024161440"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -131,12 +131,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429115345-6ofc1rc",
-				"updated": "20260730184353"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "錨文字是連結上能看到的文字。超連結、區塊引用和 PDF 標註引用都有錨文字。區塊引用的文字可以固定，也可以隨原文更新。詳見《"
+					"Data": "錨文字是連結上能看到的文字。超連結、區塊引用和 PDF 標註引用都有錨文字。區塊引用的文字可以固定，也可以隨原文更新。詳見"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -147,7 +147,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》。"
+					"Data": "。"
 				}
 			]
 		},
@@ -468,7 +468,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230429115527-wfbg55f",
-				"updated": "20261128162557"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -483,7 +483,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429115527-yhcnfl4",
-				"updated": "20261128162557"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -497,12 +497,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429115527-mm605dn",
-				"updated": "20261128162031"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "資料倉庫金鑰用於加密快照。多台裝置同步時要用同一把金鑰，可以從另一台裝置匯入，也可以用相同的密碼短語生成。詳見《"
+					"Data": "資料倉庫金鑰用於加密快照。多台裝置同步時要用同一把金鑰，可以從另一台裝置匯入，也可以用相同的密碼短語生成。詳見"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -513,7 +513,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》。請把它和加密筆記本的主密碼分開保管。"
+					"Data": "。請把它和加密筆記本的主密碼分開保管。"
 				}
 			]
 		},

@@ -6,7 +6,7 @@
 		"id": "20260804171001-semnt01",
 		"title": "语义搜索",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261217152626"
 	},
 	"Children": [
 		{
@@ -342,7 +342,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170132-55xn41q",
-				"updated": "20261128150307"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -470,7 +470,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804170142-l7xz360",
-				"updated": "20260809232000"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -618,12 +618,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170149-mf52qpn",
-				"updated": "20260804180000"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "保存后请重建嵌入索引。这里排除的内容仍能在普通全文搜索中找到。要让全文搜索也跳过这些内容，请参阅《"
+					"Data": "保存后请重建嵌入索引。这里排除的内容仍能在普通全文搜索中找到。要让全文搜索也跳过这些内容，请参阅"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -634,7 +634,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》。"
+					"Data": "。"
 				}
 			]
 		},

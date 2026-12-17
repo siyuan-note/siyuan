@@ -6,7 +6,7 @@
 		"id": "20261122113000-bc92ann",
 		"title": "Искусственный интеллект",
 		"type": "doc",
-		"updated": "20261211131818"
+		"updated": "20261217152720"
 	},
 	"Children": [
 		{
@@ -573,7 +573,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261122113000-f6k3v2h",
-				"updated": "20261126150544"
+				"updated": "20261217152720"
 			},
 			"Children": [
 				{
@@ -588,12 +588,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-r3y9mns",
-				"updated": "20261126150544"
+				"updated": "20261217152720"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Чтобы агент отбирал, классифицировал или оценивал заметки по общим критериям, выберите TypeSafe System One (Jev) или OpenAI Decisions API в разделе «"
+					"Data": "Чтобы агент отбирал, классифицировал или оценивал заметки по общим критериям, выберите TypeSafe System One (Jev) или OpenAI Decisions API в разделе "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -604,7 +604,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "»."
+					"Data": "."
 				}
 			]
 		},

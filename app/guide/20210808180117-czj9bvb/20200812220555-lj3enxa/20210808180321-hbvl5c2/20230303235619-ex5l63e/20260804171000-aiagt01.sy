@@ -6,7 +6,7 @@
 		"id": "20260804171000-aiagt01",
 		"title": "AI 智能体",
 		"type": "doc",
-		"updated": "20261211131818"
+		"updated": "20261217152626"
 	},
 	"Children": [
 		{
@@ -1227,7 +1227,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170054-w5eqebc",
-				"updated": "20261128151248"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -1241,7 +1241,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170055-qbwm9vb",
-				"updated": "20260812170000"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -1273,7 +1273,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中添加 stdio 或 HTTP 服务。这里可以填写启动命令或服务地址，并查看连接状态和工具数量。要从其他应用访问思源，请参阅《"
+					"Data": " 中添加 stdio 或 HTTP 服务。这里可以填写启动命令或服务地址，并查看连接状态和工具数量。要从其他应用访问思源，请参阅"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1284,7 +1284,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》。"
+					"Data": "。"
 				}
 			]
 		},
@@ -1307,7 +1307,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024164212-hpykagy",
-				"updated": "20261024164212"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -1330,7 +1330,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中管理可复用的参数，详见《"
+					"Data": " 中管理可复用的参数，详见"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1341,7 +1341,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》。外部 MCP 工具可能会发送本地数据、修改其他系统中的内容或产生费用。批准前请核对确认卡片。"
+					"Data": "。外部 MCP 工具可能会发送本地数据、修改其他系统中的内容或产生费用。批准前请核对确认卡片。"
 				}
 			]
 		},

@@ -6,7 +6,7 @@
 		"id": "20260907120000-crycn01",
 		"title": "加密笔记本",
 		"type": "doc",
-		"updated": "20261217151804"
+		"updated": "20261217152626"
 	},
 	"Children": [
 		{
@@ -626,12 +626,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128145745-q89yj4l",
-				"updated": "20261128145745"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如何恢复数据"
+					"Data": "如何恢复数据？"
 				}
 			],
 			"HeadingLevel": 2
@@ -641,12 +641,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128145745-t4gzcvo",
-				"updated": "20261128145745"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果误改或误删了内容，先保留现有数据。解锁后，在《"
+					"Data": "如果误改或误删了内容，先保留现有数据。解锁后，在"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -657,7 +657,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》中查看文件历史或快照，确认恢复范围。要恢复整个已删除的笔记本，还需要匹配的密钥备份和主密码。"
+					"Data": "中查看文件历史或快照，确认恢复范围。要恢复整个已删除的笔记本，还需要匹配的密钥备份和主密码。"
 				}
 			]
 		},
@@ -666,12 +666,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128145745-zu4f6gh",
-				"updated": "20261128145745"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果本机丢失了密钥配置，请按《"
+					"Data": "如果本机丢失了密钥配置，请按"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -682,7 +682,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》中的说明导入密钥备份，再用对应的主密码解锁。"
+					"Data": "中的说明导入密钥备份，再用对应的主密码解锁。"
 				}
 			]
 		},

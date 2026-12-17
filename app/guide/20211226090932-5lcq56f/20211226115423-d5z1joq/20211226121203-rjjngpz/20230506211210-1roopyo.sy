@@ -6,7 +6,7 @@
 		"id": "20230506211210-1roopyo",
 		"title": "外掛",
 		"type": "doc",
-		"updated": "20261128150301"
+		"updated": "20261217152626"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230506211224-qhnwy60",
-				"updated": "20261024160716"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -43,12 +43,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230512195251-z81h9wi",
-				"updated": "20261024160716"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果只想在文件裡插入獨立的小工具，可以參閱《"
+					"Data": "如果只想在文件裡插入獨立的小工具，可以參閱"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -59,7 +59,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》。"
+					"Data": "。"
 				}
 			]
 		},

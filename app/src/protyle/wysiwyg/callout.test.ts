@@ -410,10 +410,8 @@ const browserCases = async (sources: string[], luteSource: string, styles: strin
         const outerArrow = outer.querySelector<HTMLButtonElement>('[data-callout-action="fold"]');
         const outerTitle = outer.querySelector(".callout-title");
         const left = outerTitle.getBoundingClientRect().left;
-        const touch = matchMedia("(hover: none), (pointer: coarse)").matches;
-        check.equal(getComputedStyle(outerArrow).opacity, touch ? "1" : "0");
+        check.equal(getComputedStyle(outerArrow).opacity, "1", "mobile callouts keep the arrow visible without hover");
         outerArrow.focus();
-        check.equal(getComputedStyle(outerArrow).opacity, "1", "keyboard focus reveals the arrow");
         check.equal(outerTitle.getBoundingClientRect().left, left);
         outerArrow.blur();
         for (const width of [320, 720]) {

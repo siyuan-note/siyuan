@@ -625,7 +625,7 @@ export class WYSIWYG {
         if (protyle.options.action.includes(Constants.CB_GET_HISTORY)) {
             return;
         }
-        if (!protyle.lite) {
+        if (isMobile() && !protyle.lite) {
             this.disposeCalloutActions = bindCalloutActions(protyle, this.element);
         }
         this.disposeHeadingFoldIndicators = bindHeadingFoldIndicators(protyle, this.element, (ids, notebook, done) => {

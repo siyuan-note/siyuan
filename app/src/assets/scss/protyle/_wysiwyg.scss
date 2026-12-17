@@ -957,21 +957,9 @@ $block-rtl-selector: ".protyle-block--rtl" !default;
       overflow-wrap: anywhere;
     }
 
-    // 箭头放在标题栏末端，显隐时图标、标题和换行位置保持不变。
+    // 移动端的折叠按钮固定在标题栏末端。
     > [data-callout-action="fold"] {
       margin-inline-start: 4px;
-    }
-
-    &:hover > [data-callout-action="fold"],
-    &:focus-within > [data-callout-action="fold"],
-    > [data-callout-action="fold"][aria-expanded="false"] {
-      opacity: 1;
-    }
-
-    @media (hover: none), (pointer: coarse) {
-      > [data-callout-action="fold"] {
-        opacity: 1;
-      }
     }
 
     .protyle.rtl & > [data-callout-action="fold"][aria-expanded="false"] svg {
@@ -1004,7 +992,7 @@ $block-rtl-selector: ".protyle-block--rtl" !default;
   }
 
   [data-node-id][fold="1"]:not(.li):not([data-type="NodeHeading"]) {
-    // 提示块折叠后仍保留完整标题和折叠箭头。
+    // 提示块折叠后仍保留完整标题。
     &:not(:where(.callout)) {
       @include mixin.text-clamp(1);
       opacity: .38;

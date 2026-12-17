@@ -13,7 +13,7 @@ export const bindCalloutActions = (protyle: IProtyle, root: HTMLElement) => {
         if (!fold) {
             fold = document.createElement("button");
             fold.type = "button";
-            fold.className = "block__icon block__icon--tap block__icon--touch ariaLabel";
+            fold.className = "block__icon block__icon--show block__icon--tap block__icon--touch ariaLabel";
             fold.dataset.calloutAction = "fold";
             fold.dataset.position = "north";
             fold.innerHTML = '<svg aria-hidden="true"><use></use></svg>';

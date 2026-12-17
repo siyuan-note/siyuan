@@ -200,6 +200,13 @@
     > button {
       flex-shrink: 0;
     }
+
+    // 窄窗口中块标纵向排列，较窄的折叠三角形也要对齐列中心。
+    > button[data-type="NodeCallout"],
+    > button[data-type="fold"] {
+      display: flex;
+      justify-content: center;
+    }
   }
 
   &[data-scrollable="true"] span {

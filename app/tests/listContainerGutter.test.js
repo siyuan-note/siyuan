@@ -106,7 +106,7 @@ function bindInsert(protyle) {
     }).outputText;
 };
 
-const cases = async (source, fullSource, css) => {
+const cases = async (source, fullSource, css, typography) => {
     const check = require("node:assert/strict");
     const noop = () => false;
     let multiSelect = false;
@@ -123,14 +123,21 @@ const cases = async (source, fullSource, css) => {
         updateStatusBarHover: noop,
         getAllModels: () => ({editor: [{editor: {protyle}}], backlink: []}), getAllEditor: () => [{protyle}],
         isGutterInsertStateMatched: (count, insert) => count === (insert ? 4 : 0),
-        getBlockTypeName: type => type, getIconByType: () => "iconTest",
+        getBlockTypeName: type => type, getIconByType: () => "iconTest", escapeAttr: value => value,
         genGutterBlockButtonHTML: data => `<button data-type="${data.type}" data-node-id="${data.nodeID}"><svg><use href="#iconTest"></use></svg><span ${data.draggable ? 'draggable="true"' : ""}></span></button>`,
         hideTooltip: noop, clearSelect: noop, isOnlyMeta: noop, isEncryptedBox: noop,
         prepareCrossBlockTextSelection: noop, getContenteditableElement: element => element.querySelector('[contenteditable="true"]'),
         genEmptyElement: () => {const element = document.createElement("div"); element.innerHTML = '<div contenteditable="true"></div>'; return element;},
         getLangByType: type => type, canShowGutterInsert: () => true,
         setDragTipGhost: noop, stringifyBlockDragData: JSON.stringify, restoreGutterRange: noop,
-        setFold: (_owner, element) => {folded.push(element.dataset.nodeId); return {fold: 1};},
+        setFold: (_owner, element) => {
+            folded.push(element.dataset.nodeId);
+            const fold = element.getAttribute("fold") === "1" ? 0 : 1;
+            if (element.dataset.type === "NodeCallout") {
+                element.setAttribute("fold", String(fold));
+            }
+            return {fold};
+        },
         markGutterForFoldRestore: () => true, isGutterTouchDragging: noop,
         toggleMenu: options => options.build(null, {show: callback => callback()}),
     };
@@ -138,7 +145,7 @@ const cases = async (source, fullSource, css) => {
     const {render: renderFull, windowMouseMove, bindHover, getNodeElement, isMatchNode, bindInteractions, bindInsert, mobileMultiSelect, getPadding} = new Function(...Object.keys(dependencies),
         fullSource + "\nreturn {render, windowMouseMove, bindHover, getNodeElement, isMatchNode, bindInteractions, bindInsert, mobileMultiSelect, getPadding};")(...Object.values(dependencies));
     let mobile = false;
-    window.siyuan = {languages: {fold: "Fold", rowTip: "Row", addBelowAbove: "Add"}, layout: {}, blockPanels: [],
+    window.siyuan = {languages: {fold: "Fold", collapse: "Collapse", expand: "Expand", rowTip: "Row", addBelowAbove: "Add"}, layout: {}, blockPanels: [],
         config: {editor: {fontSize: 16, rtl: false}, system: {workspaceDir: "test"}}};
     const style = document.createElement("style");
     style.textContent = `body {margin:0; width:1000px; height:800px} .protyle-wysiwyg {margin:80px 180px;width:500px}
@@ -324,6 +331,74 @@ ${legacyMindmap ? 'custom-sy-list-mindmap="1"' : ""}>${content}${attr}</div>${p(
     gutter.isMatchNode = (...args) => isMatchNode.apply(gutter, args);
     gutter.renderMenu = (_owner, button) => clicked.push(gutter.getNodeElement(protyle, button).dataset.nodeId);
     bindInteractions.call(gutter, protyle);
+    const calloutStyle = document.head.appendChild(document.createElement("style"));
+    calloutStyle.textContent = typography;
+    const callout = `<div data-node-id="tip" data-type="NodeCallout" class="callout"><div class="callout-info"><span class="callout-icon">💡</span><span class="callout-title">Tip</span></div><div class="callout-content">${p("body")}</div>${attr}</div>`;
+    for (const full of [false, true]) {
+        window.siyuan.config.editor.blockGutterMode = full;
+        root.innerHTML = callout;
+        const header = root.querySelector(".callout-info");
+        mobile = true;
+        hover(header);
+        check.equal(gutter.element.querySelector('[data-type="fold"]'), null);
+        mobile = false;
+        const titleLeft = header.querySelector(".callout-title").getBoundingClientRect().left;
+        hover(header);
+        for (const collapsed of [false, true]) {
+            if (collapsed) {
+                header.querySelector(".callout-title").innerHTML = "Long<br>callout<br>title";
+                hover(header);
+            }
+            const arrow = gutter.element.querySelector('[data-type="fold"]');
+            check.equal(arrow.previousElementSibling.dataset.nodeId, "tip");
+            check.equal(arrow.getAttribute("aria-expanded"), String(!collapsed));
+            check.equal(arrow.getAttribute("aria-label"), collapsed ? "Expand" : "Collapse");
+            check.equal(arrow.querySelector("use").getAttribute("xlink:href"), "#iconPlay");
+            check.equal(arrow.querySelector("svg").style.transform, collapsed ? "" : "rotate(90deg)");
+            const bounds = arrow.getBoundingClientRect();
+            const title = header.getBoundingClientRect();
+            check.ok(Math.abs(bounds.top + bounds.height / 2 - title.top - title.height / 2) < 1, "centered on the callout title");
+            check.equal(root.firstElementChild.getBoundingClientRect().left - bounds.right, 4);
+            check.equal(header.querySelector(".callout-title").getBoundingClientRect().left, titleLeft);
+            arrow.dispatchEvent(new MouseEvent("click", {bubbles: true, altKey: collapsed}));
+            check.deepEqual(errors, []);
+            check.equal(folded.at(-1), "tip");
+        }
+        if (full) {
+            root.style.paddingLeft = "24px";
+            hover(header);
+            const column = gutter.element.getBoundingClientRect();
+            const title = header.getBoundingClientRect();
+            check.equal(gutter.element.style.flexDirection, "column");
+            check.ok(Math.abs(column.top + column.height / 2 - title.top - title.height / 2) < 1);
+            for (const icon of gutter.element.querySelectorAll('button[data-node-id] svg, button[data-type="fold"] svg')) {
+                const bounds = icon.getBoundingClientRect();
+                check.ok(Math.abs(column.left + column.width / 2 - bounds.left - bounds.width / 2) < 1);
+            }
+            root.style.paddingLeft = "";
+            hover(header);
+        }
+        hover(root.querySelector(".p"));
+        check.equal(gutter.element.querySelector('[data-type="fold"]'), null, "body blocks have their own gutter");
+        root.innerHTML = `<div data-node-id="list" data-type="NodeList" class="list"><div data-node-id="item" data-type="NodeListItem" class="li"><div class="protyle-action">-</div>${callout}${p("after")}${attr}</div>${attr}</div>`;
+        hover(root.querySelector(".callout-info"));
+        const arrows = [...gutter.element.querySelectorAll('[data-type="fold"]')];
+        check.deepEqual(arrows.map(button => button.previousElementSibling.dataset.nodeId), ["item", "tip"]);
+        arrows.forEach(button => button.click());
+        check.deepEqual(folded.slice(-2), ["item", "tip"]);
+        if (!full) {
+            root.style.paddingLeft = "24px";
+            hover(root.querySelector(".callout-info"));
+            const stacked = [...gutter.element.querySelectorAll('[data-type="fold"]')];
+            check.deepEqual(stacked.map(button => button.nextElementSibling.dataset.nodeId), ["tip", "item"]);
+            stacked[1].click();
+            stacked[0].click();
+            check.deepEqual(folded.slice(-2), ["item", "tip"]);
+            root.style.paddingLeft = "";
+        }
+    }
+    calloutStyle.remove();
+    window.siyuan.config.editor.blockGutterMode = false;
     const assertTargets = ids => {
         check.deepEqual(state().ids, ids);
         for (const id of ids) {
@@ -723,10 +798,11 @@ if (process.versions.electron && process.type === "browser") {
         assert.deepEqual(viewport, [1100, 900], "gutter fixture requires the exact content viewport");
         // 在后台执行命中测试，避免抢占前台，并验证计时器和动画帧不依赖窗口可见性。
         win.hide();
-        const css = ["protyle/_wysiwyg.scss", "protyle/_protyle.scss", "business/_block.scss", "util/_function.scss"].map(file =>
-            require("sass").compile(path.join(__dirname, "../src/assets/scss", file), {quietDeps: true}).css).join("\n");
+        const compile = file => require("sass").compile(path.join(__dirname, "../src/assets/scss", file), {quietDeps: true}).css;
+        const css = ["protyle/_wysiwyg.scss", "protyle/_protyle.scss", "business/_block.scss", "util/_function.scss"].map(compile).join("\n");
+        const typography = compile("component/_typography.scss");
         const result = await win.webContents.executeJavaScript(`(async () => {
-            try { return {message: await (${cases.toString()})(${JSON.stringify(sources())}, ${JSON.stringify(sources(true))}, ${JSON.stringify(css)})}; }
+            try { return {message: await (${cases.toString()})(${JSON.stringify(sources())}, ${JSON.stringify(sources(true))}, ${JSON.stringify(css)}, ${JSON.stringify(typography)})}; }
             catch (error) { return {error: error.stack}; }
         })()`);
         assert.ok(!result.error, result.error);

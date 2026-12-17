@@ -1369,6 +1369,19 @@
   padding-inline: 0;
 }
 
+// 单元格已有上下留白，仅去掉首尾段落靠近边框的间距，保留段落之间的间距。
+.table__cell-rich > .p:first-child,
+.table__cell-editor .protyle-wysiwyg > .p:first-child {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.table__cell-rich > .p:last-child,
+.table__cell-editor .protyle-wysiwyg > .p:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
 .protyle-wysiwyg [data-type="NodeTable"] {
   td.dragover__top,
   td.dragover__bottom,

@@ -6,7 +6,7 @@
 		"id": "20260907120000-crytw01",
 		"title": "加密筆記本",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261217151804"
 	},
 	"Children": [
 		{
@@ -708,6 +708,113 @@
 				{
 					"Type": "NodeText",
 					"Data": "。移出筆記本會影響其他同步裝置。找回原來的主密碼和金鑰後，再到獨立的工作空間復原。"
+				}
+			]
+		},
+		{
+			"ID": "20261217151738-jlmh70x",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261217151738-jlmh70x",
+				"updated": "20261217151804"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "忘記主密碼怎麼辦？"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261217151738-kitjir6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261217151738-kitjir6",
+				"updated": "20261217151804"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "思源無法找回主密碼。同一工作空間裡的加密筆記本共用一個主密碼，新增加密筆記本也需要輸入這個密碼。新密碼無法解鎖原來的筆記本。"
+				}
+			]
+		},
+		{
+			"ID": "20261217151738-eqtz01f",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20261217151738-eqtz01f",
+				"updated": "20261217151804"
+			},
+			"Children": [
+				{
+					"ID": "20261217151738-a1jnth6",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261217151738-a1jnth6",
+						"updated": "20261217151804"
+					},
+					"Children": [
+						{
+							"ID": "20261217151738-jvtt0dx",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261217151738-jvtt0dx",
+								"updated": "20261217151804"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "如果這個工作空間從未關聯過同步，請先"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20260925180231-gsybyqh",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "封存並移出"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "所有加密筆記本和相關復原資料，這一步無需輸入主密碼。確認移出前，請把封存檔儲存到工作空間外。移出後，停用再重新啟用加密功能，就可以設定新主密碼"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261217151738-u025d6f",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261217151738-u025d6f",
+						"updated": "20261217151804"
+					},
+					"Children": [
+						{
+							"ID": "20261217151738-xslj5ej",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261217151738-xslj5ej",
+								"updated": "20261217151804"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "如果這個工作空間關聯過同步，即使暫停同步或清除同步設定，也無法停用加密功能。請保留原工作空間，另建一個獨立的工作空間，在那裡啟用加密功能並設定新主密碼。如需同步，請使用另一個雲端同步目錄"
+								}
+							]
+						}
+					]
 				}
 			]
 		},

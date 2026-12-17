@@ -6,7 +6,7 @@
 		"id": "20260907120000-cryja01",
 		"title": "暗号化ノートブック",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261217151804"
 	},
 	"Children": [
 		{
@@ -708,6 +708,113 @@
 				{
 					"Type": "NodeText",
 					"Data": "できます。移出すると同期先の端末にも反映されます。元のマスターパスワードとキーが見つかったら、別のワークスペースで復元してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261217151738-4qg218n",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261217151738-4qg218n",
+				"updated": "20261217151804"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "マスターパスワードを忘れたらどうすればよいですか？"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261217151738-fpv0hsi",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261217151738-fpv0hsi",
+				"updated": "20261217151804"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "SiYuan ではマスターパスワードを復元できません。同じワークスペース内の暗号化ノートブックはすべて同じマスターパスワードを使います。暗号化ノートブックを新しく作成するときにも、このパスワードが必要です。新しいパスワードでは元のノートブックのロックを解除できません。"
+				}
+			]
+		},
+		{
+			"ID": "20261217151738-vnku5la",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20261217151738-vnku5la",
+				"updated": "20261217151804"
+			},
+			"Children": [
+				{
+					"ID": "20261217151738-7fg0p8q",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261217151738-7fg0p8q",
+						"updated": "20261217151804"
+					},
+					"Children": [
+						{
+							"ID": "20261217151738-fsxjvu6",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261217151738-fsxjvu6",
+								"updated": "20261217151804"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "このワークスペースで一度も同期を設定していない場合は、すべての暗号化ノートブックと復元に必要なデータを"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20260925180231-8huz7ss",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "アーカイブして移出"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "します。この操作にマスターパスワードは不要です。移出を確定する前に、アーカイブをワークスペースの外に保存してください。移出後に暗号化をいったん無効にしてから再度有効にすると、新しいマスターパスワードを設定できます"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261217151738-znydtru",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261217151738-znydtru",
+						"updated": "20261217151804"
+					},
+					"Children": [
+						{
+							"ID": "20261217151738-finsohx",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261217151738-finsohx",
+								"updated": "20261217151804"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "このワークスペースで同期を設定したことがある場合は、同期を一時停止したり設定を消去したりしても、暗号化を無効にできません。元のワークスペースを残したまま別のワークスペースを作成し、そこで暗号化を有効にして新しいマスターパスワードを設定してください。同期する場合は、別のクラウド同期ディレクトリを使ってください"
+								}
+							]
+						}
+					]
 				}
 			]
 		},

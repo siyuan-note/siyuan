@@ -4337,6 +4337,7 @@
 		"482": "Čaká sa na potvrdenie novej snímky cloudom",
 		"483": "Konflikt kľúčov šifrovaných zápisníkov. Na každom zariadení si ponechajte pracovný priestor a zálohy kľúčov",
 		"484": "Zdroje v šifrovanom zápisníku nemožno kopírovať ako cesty k súborom ani po odomknutí zápisníka",
-		"485": "Migrácia kartičiek bola dokončená. Počet neplatných záznamov ponechaných v pôvodných súboroch bez importu: %d. Podrobnosti nájdete v systémovom denníku"
+		"485": "Migrácia kartičiek bola dokončená. Počet neplatných záznamov ponechaných v pôvodných súboroch bez importu: %d. Podrobnosti nájdete v systémovom denníku",
+		"486": "Vybraný balíček už neexistuje. Vyberte iný balíček alebo zrušte výber a skúste to znova"
 	}
 }

@@ -7,6 +7,7 @@ package flashcard
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"strings"
 	"testing"
 )
@@ -547,8 +548,8 @@ func TestCreateAdvancedSourceRejectsInvalidReviewSetWithoutPartialSource(t *test
 		testSchedulerPreset(legacyPresetID, false, false))
 	request := AdvancedSourceRequest{OperationID: "advanced-invalid-source", SourceID: "source-invalid-advanced",
 		Mode: AdvancedModeCloze, BlockIDs: []string{"block-a"}, ReviewSetIDs: []string{"missing"}, CreatedAt: 10}
-	if _, err := store.CreateAdvancedSource(ctx, request); err == nil {
-		t.Fatal("advanced source with a missing review set was accepted")
+	if _, err := store.CreateAdvancedSource(ctx, request); !errors.Is(err, ErrReviewSetNotFound) {
+		t.Fatalf("expected missing review set error, got %v", err)
 	}
 	if revision, found, err := store.Projection().CurrentEntity(ctx, EntityCardSource, request.SourceID); err != nil ||
 		found || len(revision.Payload) != 0 {

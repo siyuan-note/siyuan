@@ -4337,6 +4337,7 @@
 		"482": "Oczekiwanie na potwierdzenie nowej migawki przez chmurę",
 		"483": "Konflikt kluczy zaszyfrowanych notatników. Zachowaj obszar roboczy i kopie zapasowe kluczy na każdym urządzeniu",
 		"484": "Zasobów zaszyfrowanego notatnika nie można kopiować jako ścieżek plików nawet po odblokowaniu notatnika",
-		"485": "Migracja fiszek zakończona. Liczba nieprawidłowych wpisów pozostawionych w oryginalnych plikach bez importowania: %d. Szczegóły znajdziesz w dzienniku systemowym"
+		"485": "Migracja fiszek zakończona. Liczba nieprawidłowych wpisów pozostawionych w oryginalnych plikach bez importowania: %d. Szczegóły znajdziesz w dzienniku systemowym",
+		"486": "Wybrana talia już nie istnieje. Wybierz inną talię lub usuń zaznaczenie i spróbuj ponownie"
 	}
 }

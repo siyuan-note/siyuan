@@ -4337,6 +4337,7 @@
 		"482": "Waiting for the cloud to confirm the new snapshot",
 		"483": "Encrypted notebook key conflict. Keep the workspace and key backups on each device",
 		"484": "Assets in encrypted notebooks cannot be copied as file paths, even when the notebook is unlocked",
-		"485": "Flashcard migration complete. Invalid records (%d) were skipped and kept in the original files. See the system log for details"
+		"485": "Flashcard migration complete. Invalid records (%d) were skipped and kept in the original files. See the system log for details",
+		"486": "A selected deck no longer exists. Select another deck or clear the selection and try again"
 	}
 }

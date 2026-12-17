@@ -56,6 +56,7 @@ func (projection *Projection) excludedSessionCards(ctx context.Context, session 
 	}
 	rows, err := projection.db.QueryContext(ctx, `SELECT DISTINCT membership.card_id
 		FROM review_set_memberships membership
+		JOIN review_sets s ON s.id = membership.review_set_id
 		JOIN entities current ON current.entity_type = ? AND current.entity_id = membership.id
 		WHERE membership.mode = ? AND current.deleted = 0 AND current.updated_at >= ?
 		AND membership.review_set_id IN (SELECT value FROM json_each(?))

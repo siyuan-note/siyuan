@@ -35,6 +35,6 @@ export const setSelectMenuPosition = (menuElement: HTMLElement, cellElement: HTM
     // 属性刷新会替换字段元素，继续使用最近的有效锚点，避免菜单跳到窗口左上角。
     const rect = menuAnchors.get(menuElement);
     if (rect) {
-        setAVCellPanelPosition(menuElement, rect);
+        setAVCellPanelPosition(menuElement, rect, 0, window.visualViewport);
     }
 };

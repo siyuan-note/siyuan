@@ -6,7 +6,7 @@
 		"id": "20201227173504-847cs1q",
 		"title": "Docker 伺服",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261217152626"
 	},
 	"Children": [
 		{
@@ -759,7 +759,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128145848-q4vrq4v",
-				"updated": "20261128145848"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -918,12 +918,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210301201353-sffb1m7",
-				"updated": "20261128145920"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "其他选项见《"
+					"Data": "其他选项见"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -934,7 +934,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》。如果宿主机和容器使用不同的路径，可参考 "
+					"Data": "。如果宿主机和容器使用不同的路径，可参考 "
 				},
 				{
 					"Type": "NodeTextMark",

@@ -4356,6 +4356,7 @@
 		"482": "Wartet auf die Cloud-Bestätigung des neuen Schnappschusses",
 		"483": "Schlüsselkonflikt bei verschlüsselten Notizbüchern. Bewahren Sie den Arbeitsbereich und die Schlüsselsicherungen auf jedem Gerät auf",
 		"484": "Der Dateipfad einer Ressource in einem verschlüsselten Notizbuch kann auch nach dem Entsperren nicht kopiert werden",
-		"485": "Die Lernkarten wurden migriert. Ungültige Einträge, die nur in den Originaldateien verbleiben: %d. Details stehen im Systemprotokoll"
+		"485": "Die Lernkarten wurden migriert. Ungültige Einträge, die nur in den Originaldateien verbleiben: %d. Details stehen im Systemprotokoll",
+		"486": "Ein ausgewählter Kartenstapel existiert nicht mehr. Wähle einen anderen Stapel oder hebe die Auswahl auf und versuche es erneut"
 	}
 }

@@ -6,7 +6,7 @@
 		"id": "20260612191136-feqbi1x",
 		"title": "命令行接口",
 		"type": "doc",
-		"updated": "20261213112536"
+		"updated": "20261217152626"
 	},
 	"Children": [
 		{
@@ -436,7 +436,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260618123536-nmbxuga",
-				"updated": "20261128162543"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -453,7 +453,7 @@
 			},
 			"Properties": {
 				"id": "20260618123536-xfjp9yn",
-				"updated": "20261128162557"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -530,7 +530,7 @@
 					"Type": "NodeListItem",
 					"Properties": {
 						"id": "20261016112115-8y5a6i5",
-						"updated": "20261016112115"
+						"updated": "20261217152626"
 					},
 					"ListData": {
 						"Typ": 1,
@@ -544,7 +544,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261016112115-aimtqbe",
-								"updated": "20261016112115"
+								"updated": "20261217152626"
 							},
 							"Children": [
 								{
@@ -594,7 +594,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中导出，按《"
+									"Data": " 中导出，按"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -605,7 +605,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "》的说明恢复。配套的密钥备份和主密码要分开保管"
+									"Data": "的说明恢复。配套的密钥备份和主密码要分开保管"
 								}
 							]
 						}
@@ -619,7 +619,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260618123536-hiq4p1p",
-				"updated": "20261016112115"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -994,7 +994,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260618123536-39f67uc",
-				"updated": "20261016112115"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -1006,7 +1006,7 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20260618123536-4th77fq",
-						"updated": "20261016112115"
+						"updated": "20261217152626"
 					},
 					"Children": [
 						{
@@ -1038,7 +1038,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": " 按《"
+							"Data": " 按"
 						},
 						{
 							"Type": "NodeTextMark",
@@ -1049,7 +1049,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": "》中的规则选择工作空间，省略 "
+							"Data": "中的规则选择工作空间，省略 "
 						},
 						{
 							"Type": "NodeTextMark",
@@ -1809,7 +1809,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260618123536-56wxe3i",
-				"updated": "20261213112536"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -4806,7 +4806,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123536-erb905s",
-				"updated": "20261213112536"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -4820,7 +4820,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260618123536-e9wu5ih",
-				"updated": "20261016112115"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -4834,7 +4834,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 按语义搜索，请先在应用中按《"
+					"Data": " 按语义搜索，请先在应用中按"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -4845,7 +4845,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》的说明启用嵌入模型并建立索引。"
+					"Data": "的说明启用嵌入模型并建立索引。"
 				}
 			]
 		},
@@ -6053,7 +6053,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123536-j2jjfdn",
-				"updated": "20261213112536"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -6067,7 +6067,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260618123536-4s61zaa",
-				"updated": "20261016112115"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -6099,7 +6099,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 目录。工作空间里有加密笔记本时，请按《"
+					"Data": " 目录。工作空间里有加密笔记本时，请按"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -6110,7 +6110,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》中的说明在应用里备份和恢复。"
+					"Data": "中的说明在应用里备份和恢复。"
 				}
 			]
 		},

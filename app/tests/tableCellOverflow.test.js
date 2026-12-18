@@ -34,6 +34,26 @@ const prepareCell = ({editing, fontSize, align, content, inline = true}) => {
     return {x, y, width: Math.ceil(rect.right) - x, height: Math.ceil(rect.bottom + fontSize) - y};
 };
 
+const measureParagraphAlignment = () => {
+    const [single, multiple] = document.querySelectorAll("th");
+    const first = multiple.querySelector(".p");
+    const last = first.cloneNode(true);
+    if (last.dataset.nodeId) {
+        last.dataset.nodeId = "20261115100000-glyph02";
+    }
+    first.after(last);
+    single.innerHTML = first.firstElementChild.innerHTML;
+    const textBounds = element => {
+        const range = document.createRange();
+        range.selectNodeContents(element.querySelector("span"));
+        return range.getBoundingClientRect();
+    };
+    const top = textBounds(first).top - textBounds(single).top;
+    const gap = last.firstElementChild.getBoundingClientRect().top - first.firstElementChild.getBoundingClientRect().bottom;
+    single.style.verticalAlign = "bottom";
+    return {top, bottom: textBounds(single).bottom - textBounds(last).bottom, gap};
+};
+
 const checkContentLayout = () => {
     const check = require("node:assert/strict");
     const cell = document.querySelector("th:last-child");
@@ -99,6 +119,11 @@ const runElectron = async () => {
                 const themeKey = await win.webContents.insertCSS(readFileSync(path.join(__dirname,
                     `../appearance/themes/${theme}/theme.css`), "utf8"));
                 for (const editing of [false, true]) {
+                    await evaluate(prepareCell, {editing, fontSize: 16, align: "left", inline: false,
+                        content: '<span data-type="code">Name</span>'});
+                    const {top, bottom, gap} = await evaluate(measureParagraphAlignment);
+                    assert.deepEqual({top, bottom}, {top: 0, bottom: 0}, "first and last lines align across cells");
+                    assert.ok(gap > 0, "paragraphs retain their internal spacing");
                     for (const fontSize of [32, 64]) {
                         for (const align of ["left", "center", "right"]) {
                             const label = `${entry}/${theme}/${editing ? "editing" : "preview"}/${fontSize}/${align}`;

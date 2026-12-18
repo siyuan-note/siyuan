@@ -5,6 +5,8 @@
 package cmd
 
 import (
+	"time"
+
 	"github.com/siyuan-note/logging"
 	"github.com/siyuan-note/siyuan/kernel/cache"
 	"github.com/siyuan-note/siyuan/kernel/flashcard"
@@ -53,18 +55,23 @@ var serveCmd = &cobra.Command{
 	Run: func(cmd *cobra.Command, args []string) {
 		// --workspace 使用 rootCmd 的 persistent flag，环境变量回退与默认值由 util.BootWithFlags 处理。
 		ws := workspacePath
-
+		start := time.Now()
 		util.BootWithFlags(ws, serveWdPath, servePort, serveReadOnly, serveAccessAuthCode, serveLang, serveMode, serveSSL, serveAttachUI, serveSafeMode, serveEnablePprof, serveFixedPort)
 
+		workspaceReady := time.Now()
 		model.InitJwtKey()
 		model.InitConf()
+		confReady := time.Now()
 		model.InitAppearance()
+		appearanceReady := time.Now()
 		go server.Serve(false, model.Conf.CookieKey)
 		sql.InitDatabase(false)
 		sql.InitHistoryDatabase(false)
 		sql.InitAssetContentDatabase(false)
 		// 数据库打开后重新应用搜索配置，使 PRAGMA case_sensitive_like 对新连接生效
 		model.ApplySearchRuntime()
+		logging.LogInfof("kernel startup phases [workspace=%s, config=%s, appearance=%s, databases=%s]",
+			workspaceReady.Sub(start), confReady.Sub(workspaceReady), appearanceReady.Sub(confReady), time.Since(appearanceReady))
 
 		model.BootSyncData()
 		model.CleanupEmptyPluginStorageDirs()

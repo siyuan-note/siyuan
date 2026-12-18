@@ -815,7 +815,15 @@ func CreateFlashcardV2BasicSource(ctx context.Context,
 		return flashcardv2.BasicSourceResult{}, err
 	}
 	request.BlockMetadata = flashcardV2CreationMetadata(request.BlockIDs)
-	return store.CreateBasicSource(ctx, request)
+	result, err := store.CreateBasicSource(ctx, request)
+	return result, flashcardCreationError(err)
+}
+
+func flashcardCreationError(err error) error {
+	if errors.Is(err, flashcardv2.ErrReviewSetNotFound) {
+		return errors.New(Conf.Language(486))
+	}
+	return err
 }
 
 // CreateFlashcardV2QuickSources 为每个普通块创建独立的默认单块快速卡。
@@ -906,7 +914,8 @@ func CreateFlashcardV2AdvancedSource(ctx context.Context,
 		return flashcardv2.AdvancedSourceResult{}, err
 	}
 	request.BlockMetadata = flashcardV2CreationMetadata(request.BlockIDs)
-	return store.CreateAdvancedSource(ctx, request)
+	result, err := store.CreateAdvancedSource(ctx, request)
+	return result, flashcardCreationError(err)
 }
 
 // UpdateFlashcardV2AdvancedSource 原子更新内置高级卡源并保留稳定卡的排期和历史。

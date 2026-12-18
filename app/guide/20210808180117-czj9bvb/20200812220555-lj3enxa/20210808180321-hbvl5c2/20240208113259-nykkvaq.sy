@@ -7,7 +7,7 @@
 		"id": "20240208113259-nykkvaq",
 		"title": "数据库",
 		"type": "doc",
-		"updated": "20261211131818"
+		"updated": "20261217152626"
 	},
 	"Children": [
 		{
@@ -107,7 +107,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240208113259-sp3g7zb",
-				"updated": "20261024161058"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -135,12 +135,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261012014537-er8y3wx",
-				"updated": "20261024161058"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "各列可以存放哪些内容，见《"
+					"Data": "各列可以存放哪些内容，见"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -151,7 +151,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》。想在列底部计数或求和，见《"
+					"Data": "。想在列底部计数或求和，见"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -162,7 +162,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》。"
+					"Data": "。"
 				}
 			]
 		},
@@ -3445,7 +3445,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240208120846-72y7j0d",
-				"updated": "20261030030559"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -3459,12 +3459,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240208120239-p91v2cn",
-				"updated": "20240208164309"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "模板字段用《"
+					"Data": "模板字段用"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3475,7 +3475,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》中的语法读取同一行的其他字段，计算并显示结果。"
+					"Data": "中的语法读取同一行的其他字段，计算并显示结果。"
 				}
 			]
 		},
@@ -3924,7 +3924,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261030030559-etrddmk",
-				"updated": "20261030030559"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -3938,7 +3938,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 读取外部数据。需要授权时，请在当前窗口确认。所有行共用请求额度，详见《"
+					"Data": " 读取外部数据。需要授权时，请在当前窗口确认。所有行共用请求额度，详见"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3949,7 +3949,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》。"
+					"Data": "。"
 				}
 			]
 		},

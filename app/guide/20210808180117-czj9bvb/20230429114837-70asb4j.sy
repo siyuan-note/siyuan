@@ -7,7 +7,7 @@
 		"id": "20230429114837-70asb4j",
 		"title": "术语表",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261217152626"
 	},
 	"Children": [
 		{
@@ -55,7 +55,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230429114837-ua8g2lw",
-				"updated": "20261201155052"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -113,7 +113,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429114837-2z8tol5",
-				"updated": "20261024161440"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -151,12 +151,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429114837-oovriku",
-				"updated": "20230429092328"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "锚文本是链接上能看到的文字。超链接、块引用和 PDF 标注引用都有锚文本。块引用的文字可以固定，也可以随原文更新。详见《"
+					"Data": "锚文本是链接上能看到的文字。超链接、块引用和 PDF 标注引用都有锚文本。块引用的文字可以固定，也可以随原文更新。详见"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -167,7 +167,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》。"
+					"Data": "。"
 				}
 			]
 		},
@@ -487,7 +487,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230429114837-a0mufyr",
-				"updated": "20261128162557"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -512,7 +512,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429114837-btaob5b",
-				"updated": "20261128162557"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -526,12 +526,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429114837-zf8859i",
-				"updated": "20261128162031"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "数据仓库密钥用于加密快照。多台设备同步时要用同一把密钥，可以从另一台设备导入，也可以用相同的密码短语生成。详见《"
+					"Data": "数据仓库密钥用于加密快照。多台设备同步时要用同一把密钥，可以从另一台设备导入，也可以用相同的密码短语生成。详见"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -542,7 +542,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》。请把它和加密笔记本的主密码分开保管。"
+					"Data": "。请把它和加密笔记本的主密码分开保管。"
 				}
 			]
 		},

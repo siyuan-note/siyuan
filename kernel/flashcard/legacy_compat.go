@@ -69,6 +69,7 @@ func (projection *Projection) LegacyQuickCards(ctx context.Context, deckID strin
 	membershipClause := ""
 	if deckID != "" {
 		membershipClause = ` AND EXISTS (SELECT 1 FROM review_set_memberships m
+			JOIN review_sets rs ON rs.id = m.review_set_id
 			WHERE m.review_set_id = ? AND m.card_id = c.id AND m.mode = ?)
 			AND NOT EXISTS (SELECT 1 FROM review_set_memberships m
 			WHERE m.review_set_id = ? AND m.card_id = c.id AND m.mode = ?)`

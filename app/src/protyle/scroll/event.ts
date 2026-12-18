@@ -1,5 +1,6 @@
 import {Constants} from "../../constants";
 import {hideElements} from "../ui/hideElements";
+import {getGutterFoldButton} from "../ui/gutterVisibility";
 import {isMobile} from "../../util/functions";
 import {stickyRow} from "../render/av/row";
 import {trimAVRowsSync} from "../render/av/virtualScroll";
@@ -12,7 +13,7 @@ import {scheduleAVHorizontalScrollbar} from "../render/av/horizontalScrollbar";
 let getIndexTimeout: number;
 const avScrollPending = new WeakSet<HTMLElement>();
 export const scrollEvent = (protyle: IProtyle, element: HTMLElement) => {
-    element.addEventListener("scroll", () => {
+    element.addEventListener("scroll", (event) => {
         const elementRect = element.getBoundingClientRect();
         if (!protyle.toolbar.element.classList.contains("fn__none")) {
             const initY = protyle.toolbar.element.getAttribute("data-inity").split(Constants.ZWSP);
@@ -51,7 +52,10 @@ export const scrollEvent = (protyle: IProtyle, element: HTMLElement) => {
             protyle.contentElement.setAttribute("data-scrolltop", element.scrollTop.toString());
         }
 
-        if (!window.siyuan.dragElement) { // https://ld246.com/article/1649638389841
+        // 展开后只刷新布局，保留当前块的折叠按钮，鼠标停在原处即可再次折叠。
+        const unfoldedBlockID = event instanceof CustomEvent && event.detail?.unfoldedBlockID;
+        const keepGutter = unfoldedBlockID && getGutterFoldButton(protyle.gutter?.element, unfoldedBlockID);
+        if (!window.siyuan.dragElement && !keepGutter) { // https://ld246.com/article/1649638389841
             hideElements(["gutterOnly"], protyle);
         }
 

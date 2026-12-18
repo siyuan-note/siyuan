@@ -4356,6 +4356,7 @@
 		"482": "Aguardando a confirmação do novo instantâneo pela nuvem",
 		"483": "Conflito de chaves de cadernos criptografados. Mantenha o espaço de trabalho e os backups das chaves em cada dispositivo",
 		"484": "Os recursos de um caderno criptografado não podem ser copiados como caminhos de arquivo, mesmo com o caderno desbloqueado",
-		"485": "Migração dos cartões de memorização concluída. Registros inválidos mantidos nos arquivos originais sem importação: %d. Consulte o log do sistema para mais detalhes"
+		"485": "Migração dos cartões de memorização concluída. Registros inválidos mantidos nos arquivos originais sem importação: %d. Consulte o log do sistema para mais detalhes",
+		"486": "Um dos baralhos selecionados não existe mais. Escolha outro baralho ou limpe a seleção e tente novamente"
 	}
 }

@@ -6,7 +6,7 @@
 		"id": "20200813004931-q4cu8na",
 		"title": "什么是内容块",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261217152626"
 	},
 	"Children": [
 		{
@@ -48,7 +48,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104090752-2n7t087",
-				"updated": "20261201155052"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -94,12 +94,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104090752-c49qfvi",
-				"updated": "20261024160716"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "想知道每种块能包含哪些内容，请参阅《"
+					"Data": "想知道每种块能包含哪些内容，请参阅"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -110,7 +110,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》。"
+					"Data": "。"
 				}
 			]
 		},

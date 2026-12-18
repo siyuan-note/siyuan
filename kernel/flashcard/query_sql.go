@@ -18,7 +18,8 @@ import (
 const maxCardSearchLimit = 1000000
 
 var (
-	errReviewSetNotFound = errors.New("flashcard review set was not found")
+	// ErrReviewSetNotFound 表示指定的卡包不存在或已删除。
+	ErrReviewSetNotFound = errors.New("flashcard review set was not found")
 	errReviewSetConflict = errors.New("flashcard review set has an unresolved conflict")
 )
 
@@ -532,7 +533,7 @@ func (projection *Projection) fillReviewSetIDs(ctx context.Context, cards []Card
 	}
 	for _, id := range sets {
 		page, err := projection.reviewSetCardPageWithEligible(ctx, id, nil, options, cards, true)
-		if errors.Is(err, errReviewSetConflict) || errors.Is(err, errReviewSetNotFound) {
+		if errors.Is(err, errReviewSetConflict) || errors.Is(err, ErrReviewSetNotFound) {
 			continue
 		}
 		if err != nil {
@@ -592,7 +593,8 @@ func (projection *Projection) ReviewSetSummaries(ctx context.Context, reviewSetI
 		if err = projection.db.QueryRowContext(ctx, `SELECT
 			COALESCE(SUM(CASE WHEN membership.mode = ? THEN 1 ELSE 0 END), 0),
 			COALESCE(SUM(CASE WHEN membership.mode = ? THEN 1 ELSE 0 END), 0)
-			FROM review_set_memberships membership WHERE membership.review_set_id = ?
+			FROM review_set_memberships membership JOIN cards c ON c.id = membership.card_id
+			WHERE membership.review_set_id = ?
 			AND NOT EXISTS (SELECT 1 FROM entity_conflicts conflict WHERE conflict.entity_type = ?
 				AND conflict.entity_id = membership.id AND conflict.resolved = 0)`, MembershipInclude,
 			MembershipExclude, reviewSetID, EntityReviewSetMembership).Scan(&summary.Included, &summary.Excluded); err != nil {
@@ -631,7 +633,7 @@ func (projection *Projection) reviewSetCardPageWithEligible(ctx context.Context,
 		return ReviewSetCardPage{}, err
 	}
 	if !found || revision.Deleted {
-		return ReviewSetCardPage{}, errReviewSetNotFound
+		return ReviewSetCardPage{}, ErrReviewSetNotFound
 	}
 	if !options.IncludeConflicts {
 		conflicted, conflictErr := projection.entityHasUnresolvedConflict(ctx, EntityReviewSet, reviewSetID)

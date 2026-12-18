@@ -516,7 +516,7 @@ func TestReviewSetSummariesSkipConflictedSetsUntilResolved(t *testing.T) {
 	if summaries, err = projection.ReviewSetSummaries(ctx, ids[:1], now); err != nil || summaries == nil || len(summaries) != 0 {
 		t.Fatalf("expected an empty map for a conflicted set: summaries=%+v err=%v", summaries, err)
 	}
-	if _, err = projection.ReviewSetSummaries(ctx, []string{"missing-set", healthyID}, now); !errors.Is(err, errReviewSetNotFound) {
+	if _, err = projection.ReviewSetSummaries(ctx, []string{"missing-set", healthyID}, now); !errors.Is(err, ErrReviewSetNotFound) {
 		t.Fatalf("expected the missing review set error: %v", err)
 	}
 	if _, err = store.StartStudySession(ctx, StudyQueueRequest{OperationID: "blocked-study", SessionID: "blocked",

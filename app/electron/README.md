@@ -11,7 +11,7 @@
 | `shared/` | 跨层基础件，不引用其他目录 | `runtime`（运行期状态）、`types`（领域类型）、`channels`（IPC 通道名）、`desktopDefaults`（固定值与 UA）、`staticMessages`、`errorWindow`、`language`、`crashHistory`、`pagePaths`、`traySupport`、`windowRoundTrip`、`atomicJsonFile`、`timing`、`argv`、`builtinArgs`、`logging`、`errors`、`electronRemote` |
 | `startup/` | 启动期条件与进程级事件 | `bootstrap`、`startupBranches`、`startupSwitches`、`chromiumSwitches`、`secondInstance`、`appLifecycle`、`systemShutdown`、`updateCoordination`、`linuxInputMethod`、`accessibility`、`protocolClient`、`lastWorkspace`、`enabledSettingFile` |
 | `window/` | 窗口的创建、导航与生命周期 | `mainWindow`、`bootWindows`、`openWindow`、`windowLookup`（按 id 与焦点查找）、`windowVisibility`（显隐切换）、`appExit`（工作空间与应用退出）、`windowRegistry`、`windowLifecycle`、`windowNavigation`、`windowPreferences`、`windowGeometry`、`windowControlsOverlay`、`windowMessaging`、`windowWorkspaces`、`settingsWindows`、`settingsTaskBridge`、`appMenu`、`appMenuSession`、`trayMenu`、`blockDrag`、`globalShortcutBindings`、`rendererCrash` |
-| `kernel/` | 本机内核：进程启动、就绪探测与退出编排 | `kernelBoot`、`kernelBootBudget`、`kernelExit`、`kernelEndpoint`、`kernelExitCodes`、`kernelRequestLog`、`kernelDiagnostics`、`localKernelRequest`、`previousKernelExit`（上一次内核的退出等待与恢复）、`workspaceInfo`、`notebookSystemLock`、`appleSiliconWarning` |
+| `kernel/` | 本机内核：进程启动、就绪探测与退出编排 | `kernelBoot`、`kernelBootBudget`、`kernelExit`、`kernelEndpoint`、`kernelExitCodes`、`kernelRequestLog`、`kernelDiagnostics`、`localKernelRequest`、`startupKernelExit`（取消启动后跟踪子进程退出）、`previousKernelExit`（上一次内核的退出等待与恢复）、`workspaceInfo`、`notebookSystemLock`、`appleSiliconWarning` |
 | `remote/` | 远端内核：连接管理、认证、协议处理与页面获取 | `connectionManager`、`connectionRuntime`、`connectionStore`、`remoteBoot`、`remoteKernel`、`remoteDocument`（内联脚本识别与 CSP）、`remoteKernelAuth`、`remoteProtocol`、`sessionHeaders`、`webPageFetch`、`webPageNetwork`、`remoteExport` |
 | `markdown/` | 独立 Markdown 窗口、文件事务与恢复；不依赖其他主进程层，标题栏等宿主能力由入口注入 | `windows`、`preload`、`host`、`disk`、`registry`、`recoveryStore`、`resources`、`imageImport`、`tree`、`treeView`、`preferences`、`codec`、`launch`、`lifecycle`、`replaceFile` |
 | `ipc/` | IPC 通道注册，按通道域拆分；以入参校验与转交为主，剪贴板编解码与文件对话框的实现亦保留在这一层。`getChannel` 仅负责远程内核拦截、上下文组装与分派，领域处理器按对象展开合并；`register` 是全部通道的装配点 | `getChannel`+`getContract` 与四张领域表（`clipboard`/`windowCommands`/`systemSettings`/`connectionCommands`）、`workspace`、`appEvents`、`commandChannel`、`dialogs`、`exportPreview`、`shellIntegration`、`register`、`clipboardFormat`、`richClipboard` |
@@ -90,6 +90,10 @@
 `initKernel()`（`kernel/kernelBoot.ts`）先确定工作空间的三级回退：命令行 `--workspace` → `SIYUAN_WORKSPACE_PATH` → 上次工作空间；三者皆空时记录日志并返回。若同一工作空间已有启动记录或主窗口，则仅显示该窗口，不重复启动。实际启动内核时依次执行：Apple 芯片提示与内核程序存在性检查 → 分配端口 → 等待上一个工作空间退出（仅限本进程启动的内核）→ 启动进程 → 轮询 `/api/system/version` → 轮询 `/api/system/bootProgress` → 交回端口。失败一律以 `undefined` 结束。
 
 单次尝试的等待 Promise 必须由三条路径之一结算：就绪轮询返回、内核进程 `close` 回调、`before-quit` 取消；尝试本身抛出异常时同样结算为失败，否则调用方会永久等待。`settle` 只生效一次，后到的路径不覆盖已交回的结果。
+
+桌面端拉起的内核在开始监听前需要初始化工作空间和外观资源。版本查询从创建进程返回后开始计时，请求与重试等待合计最多 30 秒。连接被拒绝时允许在时限内持续探测，其他错误和外部开发内核仍有 15 次请求上限。获取版本后再单独计算启动进度的停滞时间。
+
+启动失败或取消后，桌面端核对子进程 PID 与 `port.json` 登记的端口，请求正常退出。子进程关闭前再次打开同一工作空间时，启动页等待旧进程退出，期间继续处理退出同步失败等需要用户确认的情况。
 
 `initMainWindow()`（`window/mainWindow.ts`）以隐藏状态创建窗口，取得网络配置后载入主界面，登记窗口账本并清除启动记录。前端通过 `siyuan-ready-to-show` 请求显示窗口并关闭启动页，此时也会转交命令行中的 `siyuan://` 深链。`siyuan-event` 握手表示当前页面已注册保存监听。握手前关闭窗口时，由主进程直接处理退出，并请求本机自有内核正常退出。
 

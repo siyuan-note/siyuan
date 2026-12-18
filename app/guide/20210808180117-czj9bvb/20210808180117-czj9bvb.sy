@@ -8,7 +8,7 @@
 		"id": "20210808180117-czj9bvb",
 		"title": "思源笔记用户指南",
 		"type": "doc",
-		"updated": "20261128160510"
+		"updated": "20261217152626"
 	},
 	"Children": [
 		{
@@ -16,12 +16,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260722113904-24g72fp",
-				"updated": "20261128160510"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "打开《"
+					"Data": "打开"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -32,7 +32,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》，试着写下第一条笔记，或按主题查找用法。"
+					"Data": "，试着写下第一条笔记，或按主题查找用法。"
 				}
 			]
 		}

@@ -7,7 +7,7 @@
 		"id": "20240530101000-cpm26sr",
 		"title": "データ可用性の保証",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261217152720"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142011-iu8ufqj",
-				"updated": "20261128142011"
+				"updated": "20261217152720"
 			},
 			"Children": [
 				{
@@ -44,12 +44,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142011-vriq5vn",
-				"updated": "20261128142011"
+				"updated": "20261217152720"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "端末での復元は「"
+					"Data": "端末での復元は"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -60,7 +60,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "」、クラウドからの取り出しは「"
+					"Data": "、クラウドからの取り出しは"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -71,7 +71,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "」をご覧ください。「"
+					"Data": "をご覧ください。"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -82,7 +82,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "」の復元には対応するマスターパスワードとキーバックアップも必要です。"
+					"Data": "の復元には対応するマスターパスワードとキーバックアップも必要です。"
 				}
 			]
 		},
@@ -93,7 +93,7 @@
 			"Properties": {
 				"ID": "20240530101000-gemdixd",
 				"id": "20240530101000-hju8n1m",
-				"updated": "20261201155052"
+				"updated": "20261217152720"
 			},
 			"Children": [
 				{
@@ -109,7 +109,7 @@
 			"Properties": {
 				"ID": "20240530101000-4r38tjf",
 				"id": "20240530101000-k0rqy1f",
-				"updated": "20261016111431"
+				"updated": "20261217152720"
 			},
 			"Children": [
 				{
@@ -152,7 +152,7 @@
 					"Properties": {
 						"ID": "20240530101000-3o9jy11",
 						"id": "20240530101000-4u51q0c",
-						"updated": "20240530101000"
+						"updated": "20261217152720"
 					},
 					"Children": [
 						{
@@ -161,13 +161,9 @@
 							"Properties": {
 								"ID": "20240530101000-utkgy5i",
 								"id": "20240530101000-rd10o0d",
-								"updated": "20240530101000"
+								"updated": "20261217152720"
 							},
 							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "「"
-								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
@@ -177,7 +173,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "」からドキュメントや添付ファイルの以前の版を復元できます"
+									"Data": "からドキュメントや添付ファイルの以前の版を復元できます"
 								}
 							]
 						}
@@ -193,7 +189,7 @@
 					"Properties": {
 						"ID": "20240530101000-ai1n0gk",
 						"id": "20240530101000-lienq97",
-						"updated": "20240530101000"
+						"updated": "20261217152720"
 					},
 					"Children": [
 						{
@@ -202,13 +198,9 @@
 							"Properties": {
 								"ID": "20240530101000-ydpcna5",
 								"id": "20240530101000-7mgwg64",
-								"updated": "20240530101000"
+								"updated": "20261217152720"
 							},
 							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "「"
-								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
@@ -218,7 +210,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "」ではロールバックする前にその時点の内容を確認できます"
+									"Data": "ではロールバックする前にその時点の内容を確認できます"
 								}
 							]
 						}

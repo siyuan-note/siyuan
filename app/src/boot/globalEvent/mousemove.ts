@@ -34,13 +34,10 @@ const getRightBlock = (element: HTMLElement, x: number, y: number) => {
         nodeElement.classList.contains("bq") || nodeElement.classList.contains("callout")
     )) {
         nodeElement = document.elementFromPoint(left, y) as HTMLElement;
+        // 命中提示块标题栏时停止向右查找，仍用所属提示块渲染块标，避免经过留白时折叠箭头消失。
         const calloutInfoElement = hasClosestByClassName(nodeElement, "callout-info");
-        if (calloutInfoElement) {
-            nodeElement = calloutInfoElement;
-            break;
-        }
         nodeElement = hasClosestBlock(nodeElement) as HTMLElement;
-        if (lastNodeElement && lastNodeElement === nodeElement) {
+        if (calloutInfoElement || lastNodeElement && lastNodeElement === nodeElement) {
             break;
         }
         lastNodeElement = nodeElement;

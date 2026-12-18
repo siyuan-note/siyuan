@@ -4356,6 +4356,7 @@
 		"482": "Чека се да облак потврди нови снимак",
 		"483": "Сукоб кључева шифрованих бележница. Сачувајте радни простор и резервне копије кључева на сваком уређају",
 		"484": "Ресурси у шифрованој бележници не могу се копирати као путање до датотека чак ни када је бележница откључана",
-		"485": "Prenos kartica za učenje je završen. Broj neispravnih zapisa koji su ostali u izvornim datotekama bez uvoza: %d. Detalji su u sistemskom dnevniku"
+		"485": "Prenos kartica za učenje je završen. Broj neispravnih zapisa koji su ostali u izvornim datotekama bez uvoza: %d. Detalji su u sistemskom dnevniku",
+		"486": "Изабрани шпил више не постоји. Изаберите други шпил или поништите избор и покушајте поново"
 	}
 }

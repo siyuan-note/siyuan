@@ -6,7 +6,7 @@
 		"id": "20260907120000-cryen01",
 		"title": "Encrypted Notebook",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261217152527"
 	},
 	"Children": [
 		{
@@ -626,12 +626,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128145745-0y8xliz",
-				"updated": "20261128145745"
+				"updated": "20261217152527"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Recovering your notes"
+					"Data": "How do I recover my notes?"
 				}
 			],
 			"HeadingLevel": 2
@@ -708,6 +708,113 @@
 				{
 					"Type": "NodeText",
 					"Data": ". Removing the notebook also affects synced devices. Once you have the original master password and key, restore it in a separate workspace."
+				}
+			]
+		},
+		{
+			"ID": "20261217151738-znk0qc1",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261217151738-znk0qc1",
+				"updated": "20261217151804"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "What if I forget my master password?"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261217151738-64vtpig",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261217151738-64vtpig",
+				"updated": "20261217151804"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "SiYuan cannot recover your master password. All encrypted notebooks in a workspace share that password, so you need it even to create another encrypted notebook. A new password cannot unlock your old notebooks."
+				}
+			]
+		},
+		{
+			"ID": "20261217151738-7a2lxvf",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20261217151738-7a2lxvf",
+				"updated": "20261217151804"
+			},
+			"Children": [
+				{
+					"ID": "20261217151738-q6u007p",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261217151738-q6u007p",
+						"updated": "20261217151804"
+					},
+					"Children": [
+						{
+							"ID": "20261217151738-zjmacfc",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261217151738-zjmacfc",
+								"updated": "20261217151804"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "If you have never linked this workspace to sync, "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20260925180231-tsba9iv",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "archive and remove"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " all encrypted notebooks and their recovery data. You do not need the master password for this. Save the archive outside the workspace before confirming removal. Turn encryption off and back on to set a new master password"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261217151738-o206kja",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261217151738-o206kja",
+						"updated": "20261217151804"
+					},
+					"Children": [
+						{
+							"ID": "20261217151738-q88n81b",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261217151738-q88n81b",
+								"updated": "20261217151804"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "If you have ever linked this workspace to sync, you cannot turn encryption off, even if you pause sync or clear its settings. Keep the original workspace and create a separate one. Enable encryption there and set a new master password. If you need sync, use a different cloud sync directory"
+								}
+							]
+						}
+					]
 				}
 			]
 		},

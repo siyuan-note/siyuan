@@ -6,7 +6,7 @@
 		"id": "20211226120055-9mityht",
 		"title": "什麼是內容區塊",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261217152626"
 	},
 	"Children": [
 		{
@@ -44,7 +44,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120120-es5r7jz",
-				"updated": "20261201155052"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -86,12 +86,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226120120-8gxppvd",
-				"updated": "20261024160716"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "想知道每種區塊能包含哪些內容，請參閱《"
+					"Data": "想知道每種區塊能包含哪些內容，請參閱"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -102,7 +102,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》。"
+					"Data": "。"
 				}
 			]
 		},

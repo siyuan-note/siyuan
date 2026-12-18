@@ -71,9 +71,9 @@
 SiYuan, gizliliği ön planda tutan kişisel bir bilgi yönetim sistemidir.  
 Blok düzeyinde referansları ve Markdown WYSIWYG düzenlemeyi destekler.
 
-![feature0.png](screenshots/feature0.png)
+![Masaüstünde ve telefonda SiYuan ile haftalık okuma planı](https://b3log.org/siyuan/static/feature0.png)
 
-![feature5-1.png](screenshots/feature5-1.png)
+![Yazarları kitaplarıyla ilişkilendiren veritabanı ve kitap kapaklarının kart görünümü](https://b3log.org/siyuan/static/feature2-5.png)
 
 Daha fazla bilgi için [çevrimiçi kullanıcı rehberini](https://siyuan-en.b3log.org/) inceleyebilir veya [SiYuan İngilizce Tartışma Forumu](https://liuyun.io)’na katılabilirsin.
 

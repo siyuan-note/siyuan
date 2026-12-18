@@ -339,6 +339,9 @@ func (projection *Projection) ValidateBusinessChanges(ctx context.Context, chang
 			return fmt.Errorf("unsupported flashcard record kind [%s]", change.Kind)
 		}
 	}
+	if err = validateMembershipReferences(ctx, tx, normalizedChanges); err != nil {
+		return err
+	}
 	return validateBusinessReferences(ctx, tx)
 }
 

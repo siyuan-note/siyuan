@@ -7,7 +7,7 @@
 		"id": "20261122113000-r4qe8qg",
 		"title": "Мобильное приложение",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261217152720"
 	},
 	"Children": [
 		{
@@ -1331,7 +1331,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-7cpbf8b",
-				"updated": "20261128140431"
+				"updated": "20261217152720"
 			},
 			"Children": [
 				{
@@ -1376,7 +1376,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-zbykkif",
-				"updated": "20261128140431"
+				"updated": "20261217152720"
 			},
 			"Children": [
 				{
@@ -1407,7 +1407,7 @@
 			},
 			"Properties": {
 				"id": "20261122113000-n2ohtsl",
-				"updated": "20261128144608"
+				"updated": "20261217152720"
 			},
 			"Children": [
 				{
@@ -1538,7 +1538,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-ozctb3n",
-						"updated": "20261126195848"
+						"updated": "20261217152720"
 					},
 					"Children": [
 						{
@@ -1546,12 +1546,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-nvwxhq4",
-								"updated": "20261126195848"
+								"updated": "20261217152720"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Запустите синхронизацию данных, чтобы файл появился в рабочем пространстве SiYuan на Android. Порядок настройки описан в разделе «"
+									"Data": "Запустите синхронизацию данных, чтобы файл появился в рабочем пространстве SiYuan на Android. Порядок настройки описан в разделе "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1559,10 +1559,6 @@
 									"TextMarkBlockRefID": "20261122113000-pocthw9",
 									"TextMarkBlockRefSubtype": "d",
 									"TextMarkTextContent": "Синхронизация данных"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "»"
 								}
 							]
 						}

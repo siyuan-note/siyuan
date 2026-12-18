@@ -296,10 +296,13 @@ func (conf *AppConf) SetUser(user *conf.User) {
 }
 
 func InitConf() {
+	start := time.Now()
 	if err := recoverEncryptedAssetCleanupOperations(); err != nil {
 		logging.LogFatalf(logging.ExitCodeFileSysErr, "recover encrypted asset cleanup failed: %s", err)
 	}
+	langStart := time.Now()
 	initLang()
+	langElapsed := time.Since(langStart)
 	if err := recoverSettingsReset(); err != nil {
 		logging.LogFatalf(logging.ExitCodeFileSysErr, "recover settings reset failed: %s", err)
 		return
@@ -588,6 +591,7 @@ func InitConf() {
 	go util.InitPandoc(Conf.Export.Load().PandocBin)
 	go util.InitTesseract()
 	InitOCR()
+	logging.LogInfof("loaded kernel configuration [elapsed=%s, languages=%s]", time.Since(start), langElapsed)
 }
 
 func normalizeFileTreeDefaultIcon(fileTree *conf.FileTree, confFileExists bool) *conf.FileTree {
@@ -598,6 +602,16 @@ func normalizeFileTreeDefaultIcon(fileTree *conf.FileTree, confFileExists bool) 
 		}
 	}
 	return fileTree
+}
+
+// 只解码内核使用的字段，避免为每种语言构造整套前端文案。
+type kernelLanguage struct {
+	Label      string            `json:"_label"`
+	Kernel     map[string]string `json:"_kernel"`
+	Time       map[string]any    `json:"_time"`
+	TaskAction map[string]any    `json:"_taskAction"`
+	TrayMenu   map[string]any    `json:"_trayMenu"`
+	AttrView   map[string]any    `json:"_attrView"`
 }
 
 func initLang() {
@@ -618,6 +632,9 @@ func initLang() {
 	}
 
 	for _, langName := range langNames {
+		if !strings.HasSuffix(langName, ".json") {
+			continue
+		}
 		jsonPath := filepath.Join(p, langName)
 		data, err := os.ReadFile(jsonPath)
 		if err != nil {
@@ -625,31 +642,32 @@ func initLang() {
 			continue
 		}
 		data = bytes.TrimPrefix(data, []byte("\xef\xbb\xbf"))
-		langMap := map[string]any{}
-		if err := gulu.JSON.UnmarshalJSON(data, &langMap); err != nil {
-			logging.LogErrorf("parse language configuration failed [%s] failed: %s", jsonPath, err)
+		var lang kernelLanguage
+		if err := gulu.JSON.UnmarshalJSON(data, &lang); err != nil {
+			logging.LogErrorf("parse language configuration [%s] failed: %s", jsonPath, err)
 			continue
 		}
-
-		kernelMap := map[int]string{}
-		label := langMap["_label"].(string)
-		kernelLangs := langMap["_kernel"].(map[string]any)
-		for k, v := range kernelLangs {
+		if lang.Kernel == nil || lang.Time == nil {
+			logging.LogErrorf("incomplete kernel language configuration [%s]", jsonPath)
+			continue
+		}
+		kernelMap := make(map[int]string, len(lang.Kernel)+1)
+		for k, v := range lang.Kernel {
 			num, convErr := strconv.Atoi(k)
 			if nil != convErr {
-				logging.LogErrorf("parse language configuration [%s] item [%d] failed: %s", p, num, convErr)
+				logging.LogErrorf("parse language configuration [%s] item [%s] failed: %s", jsonPath, k, convErr)
 				continue
 			}
-			kernelMap[num] = v.(string)
+			kernelMap[num] = v
 		}
-		kernelMap[-1] = label
-		name := langName[:strings.LastIndex(langName, ".")]
+		kernelMap[-1] = lang.Label
+		name := strings.TrimSuffix(langName, ".json")
 		util.Langs[name] = kernelMap
 
-		util.RegisterTimeLanguage(name, langMap["_time"].(map[string]any))
-		util.TaskActionLangs[name] = langMap["_taskAction"].(map[string]any)
-		util.TrayMenuLangs[name] = langMap["_trayMenu"].(map[string]any)
-		util.AttrViewLangs[name] = langMap["_attrView"].(map[string]any)
+		util.RegisterTimeLanguage(name, lang.Time)
+		util.TaskActionLangs[name] = lang.TaskAction
+		util.TrayMenuLangs[name] = lang.TrayMenu
+		util.AttrViewLangs[name] = lang.AttrView
 	}
 }
 

@@ -105,6 +105,34 @@ test("returning from management restores undo and discards history for excluded 
     }
 });
 
+test("deck edits preserve the revealed answer or advance if the current card leaves the session", async () => {
+    const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
+    const sync = source.slice(source.indexOf("const syncAfterManagement ="), source.indexOf("const openManagement ="));
+    const js = transpileModule(sync + "syncAfterManagement();", {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
+    for (const skipped of [false, true]) {
+        const card = {card: {id: "card"}, sessionCard: {status: "queued"}, reviewState: {stateRevisionID: "rev"}};
+        const queue = [card];
+        const nextCard = mock.fn();
+        const renderCurrent = mock.fn();
+        const context: Record<string, unknown> = {
+            queue, index: 0, renderCurrent, nextCard, managementVisited: true, closeManagementActivity: undefined,
+            requestPending: false, reviewDisposed: false, reveals: 1, transferredAnswer: undefined,
+            canUseReviewActions: () => true, updateUndoButton() {}, notifyDailyLimit() {}, invalidateUndo() {},
+            answerInputs: () => [{value: "answer", checked: true}], sessionID: "study", managementLifecycle: new AbortController(),
+            flashcardV2ReviewDay: () => ({}), fetchSyncPost: async () => ({
+                code: 0, data: {cards: [{...card, sessionCard: {status: skipped ? "skipped" : "queued"}}]},
+            }),
+            refreshFlashcardV2Queue: (items: typeof queue, refreshed: typeof queue) => { items[0] = refreshed[0]; },
+        };
+        await runInNewContext(js, context);
+        assert.equal(nextCard.mock.callCount(), skipped ? 1 : 0);
+        assert.equal(renderCurrent.mock.callCount(), skipped ? 0 : 1);
+        assert.equal(JSON.stringify(context.transferredAnswer), skipped ? undefined :
+            JSON.stringify({reveals: 1, values: [{value: "answer", checked: true}]}));
+        assert.equal(context.requestPending, false);
+    }
+});
+
 test("review bury and unbury share the clock icon and keep their respective actions", () => {
     for (const buried of [false, true]) {
         const h = harness("flashcardV2Bury", buried);

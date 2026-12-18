@@ -943,6 +943,17 @@ const browserCases = async (languages: Record<string, string>) => {
     const resourceActions = resourcePanel.querySelector<HTMLElement>(".b3-dialog__action");
     check.ok(resourceActions.querySelector('button[type="submit"].b3-button--text'));
     check.ok(resourceList.scrollHeight > resourceList.clientHeight, "long directory lists scroll");
+    const checkSwitchFocus = (input: HTMLInputElement) => {
+        const list = resourceList.getBoundingClientRect();
+        const rect = input.getBoundingClientRect();
+        // 共享开关的焦点框宽 1px，向外偏移 2px。
+        check.ok(rect.left >= list.left + 3 && rect.right <= list.right - 3 &&
+            rect.top >= list.top + 3 && rect.bottom <= list.bottom - 3, "directory switch focus ring fits inside the scrollport");
+    };
+    checkSwitchFocus(resourceCheckboxes()[0]);
+    const middleSwitch = resourceCheckboxes()[20];
+    middleSwitch.scrollIntoView({block: "end"});
+    checkSwitchFocus(middleSwitch);
     const actionTop = resourceActions.getBoundingClientRect().top;
     resourceList.scrollTop = resourceList.scrollHeight;
     await tick();

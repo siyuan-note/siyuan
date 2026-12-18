@@ -6,7 +6,7 @@
 		"id": "20260617122823-56cr2zv",
 		"title": "表格计算",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261217152626"
 	},
 	"Children": [
 		{
@@ -277,7 +277,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260617123133-yfcvt0u",
-				"updated": "20261024161816"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -767,7 +767,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260617123133-x9hwxlb",
-				"updated": "20260617123133"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -781,12 +781,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260617123133-uf5x4ef",
-				"updated": "20260617123133"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "计算公式沿用《"
+					"Data": "计算公式沿用"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -797,7 +797,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》的 Go 模板语法，写在 "
+					"Data": "的 Go 模板语法，写在 "
 				},
 				{
 					"Type": "NodeTextMark",

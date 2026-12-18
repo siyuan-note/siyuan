@@ -7,7 +7,7 @@
 		"id": "20200813093015-u6bopdt",
 		"title": "常见问题",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261217152626"
 	},
 	"Children": [
 		{
@@ -565,7 +565,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260807094000-a1s2e3t",
-				"updated": "20261201183337"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -607,7 +607,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260807094000-faqcn03",
-				"updated": "20261128162557"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -639,7 +639,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中核对文件，确认不再需要后再清理。误删时，可以在历史保留期内从《"
+					"Data": " 中核对文件，确认不再需要后再清理。误删时，可以在历史保留期内从"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -650,7 +650,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》找回。"
+					"Data": "找回。"
 				}
 			]
 		},
@@ -943,7 +943,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210918114843-6xo7hmr",
-				"updated": "20261128162557"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -957,12 +957,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220808181019-df3ssjs",
-				"updated": "20220808181532"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "不可以。用同步盘直接同步工作空间可能会损坏数据。要使用自己的存储服务，请参阅《"
+					"Data": "不可以。用同步盘直接同步工作空间可能会损坏数据。要使用自己的存储服务，请参阅"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -973,7 +973,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》。"
+					"Data": "。"
 				}
 			]
 		},
@@ -1661,7 +1661,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201224120447-kp1qdga",
-				"updated": "20261016202635"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -1693,12 +1693,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230406111417-9705mvn",
-				"updated": "20230806004356"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "付费功能和订阅服务见《"
+					"Data": "付费功能和订阅服务见"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1709,7 +1709,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》，价格请查看"
+					"Data": "，价格请查看"
 				},
 				{
 					"Type": "NodeTextMark",

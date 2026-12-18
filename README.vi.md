@@ -70,9 +70,9 @@
 
 SiYuan là hệ thống quản lý tri thức cá nhân ưu tiên quyền riêng tư, hỗ trợ tham chiếu ở cấp độ khối (block-level) với độ chi tiết cao cùng định dạng Markdown theo kiểu WYSIWYG (những gì bạn thấy cũng là những gì bạn nhận được).
 
-![Giao diện SiYuan](screenshots/feature0.png)
+![Kế hoạch đọc sách tuần này trong SiYuan trên máy tính và điện thoại](https://b3log.org/siyuan/static/feature0.png)
 
-![Trình chỉnh sửa SiYuan](screenshots/feature5-1.png)
+![Cơ sở dữ liệu liên kết tác giả với sách và hiển thị bìa sách dạng thẻ](https://b3log.org/siyuan/static/feature2-5.png)
 
 Để tìm hiểu thêm, hãy đọc [hướng dẫn sử dụng trực tuyến](https://siyuan-en.b3log.org/) hoặc tham gia [diễn đàn SiYuan tiếng Anh](https://liuyun.io).
 

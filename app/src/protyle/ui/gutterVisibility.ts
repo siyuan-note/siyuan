@@ -25,6 +25,10 @@ export const hideGutterElements = (elements: HTMLElement[], hidden: boolean) => 
 
 export const shouldHideGutterAfterFold = (foldStatus: number) => foldStatus < 0;
 
+// 同一组块标可能包含多枚折叠按钮，窄窗口中还会反转排列顺序。
+export const getGutterFoldButton = (gutter: HTMLElement, id: string) =>
+    gutter?.querySelector<HTMLButtonElement>(`button[data-fold-id="${CSS.escape(id)}"]`);
+
 const GUTTER_FOLD_RESTORE_ATTRIBUTE = "data-fold-restore-id";
 
 export const markGutterForFoldRestore = (element: HTMLElement, id: string | null, foldStatus: number) => {

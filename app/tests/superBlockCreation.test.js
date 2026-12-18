@@ -60,7 +60,9 @@ const cases = async source => {
     const fadedBlocks = new Set();
     const transaction = (_protyle, forward, backward) => submitted.push({forward, backward});
     const getEditorRange = () => protyle.toolbar.range;
+    const closeMobileKeyboardPanel = () => {};
     const deps = {
+        closeMobileKeyboardPanel,
         SLASH_MENU_ROOT_PATH: "mobile.slash",
         hintSlash: () => [],
         getFrequentSlashButtons: () => [],
@@ -85,7 +87,6 @@ const cases = async source => {
             return true;
         },
         callMobileAppShowKeyboard: () => keyboardRequests++,
-        closeMobileKeyboardPanel: () => {},
         getEmbedChildOperationParentID: () => undefined,
         revealTabsForTarget: () => {},
         getSemanticMarkerPrefixLengthForNode: () => 0,
@@ -352,11 +353,18 @@ const cases = async source => {
         }
     }
     protyle.lite = false;
-    hint.bindUploadEvent = () => {};
+    let uploadBindings = 0;
+    hint.bindUploadEvent = (editor, host, onUpload) => {
+        check.equal(editor, protyle);
+        check.equal(host, toolbar.querySelector(".keyboard__util"));
+        check.equal(onUpload, closeMobileKeyboardPanel);
+        uploadBindings++;
+    };
     protyle.hint = hint;
     const toolbar = document.createElement("div");
     toolbar.innerHTML = '<div class="keyboard__util"></div>';
     api.renderSlashMenu(protyle, toolbar);
+    check.equal(uploadBindings, 1);
     for (const layout of ["col", "row"]) {
         const button = Array.from(toolbar.querySelectorAll("button")).find(item =>
             decodeURIComponent(item.dataset.value) === api.getSuperBlockCommand(layout));

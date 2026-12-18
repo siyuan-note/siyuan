@@ -7,7 +7,7 @@
 		"id": "20221223221636-ms2b4w9",
 		"title": "Flashcards",
 		"type": "doc",
-		"updated": "20261215193433"
+		"updated": "20261218100545"
 	},
 	"Children": [
 		{
@@ -2058,7 +2058,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-ce6xy98",
-				"updated": "20261211132321"
+				"updated": "20261218100545"
 			},
 			"Children": [
 				{
@@ -2361,7 +2361,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-vtb34uk",
-				"updated": "20261211131818"
+				"updated": "20261218100545"
 			},
 			"Children": [
 				{
@@ -2424,6 +2424,20 @@
 				{
 					"Type": "NodeText",
 					"Data": "During review, you can flag or tag a card, or mark it for later editing. Use More to view the current queue, or act on cards from the same source. Actions on sibling cards can reach other decks, so check the count before confirming. On desktop, button tooltips and menus show shortcuts. Use Read aloud to hear the card."
+				}
+			]
+		},
+		{
+			"ID": "20261218100545-a0596k5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261218100545-a0596k5",
+				"updated": "20261218100545"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Choose Deck next to the review counter to change the current card’s decks. Check or uncheck decks, then confirm. To let a deck’s filters decide, use the circular arrows beside its name. If the card leaves the scope of this session, review continues with the next card without grading this one."
 				}
 			]
 		},

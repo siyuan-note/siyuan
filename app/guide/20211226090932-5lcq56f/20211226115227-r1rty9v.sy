@@ -7,7 +7,7 @@
 		"id": "20211226115227-r1rty9v",
 		"title": "常見問題",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261217152626"
 	},
 	"Children": [
 		{
@@ -565,7 +565,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260807094000-a1s2e3w",
-				"updated": "20261201183337"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -607,7 +607,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260807094000-faqtw03",
-				"updated": "20261128162557"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -639,7 +639,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中確認哪些檔案不再需要，再進行清理。誤刪時，可以在歷史保留期內從《"
+					"Data": " 中確認哪些檔案不再需要，再進行清理。誤刪時，可以在歷史保留期內從"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -650,7 +650,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》找回。"
+					"Data": "找回。"
 				}
 			]
 		},
@@ -945,7 +945,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220808181824-pwnc2gx",
-				"updated": "20261128162557"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -959,12 +959,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20221112205526-ivjea9z",
-				"updated": "20230805233124"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "不可以。直接同步工作空間可能會損毀資料。若要使用自己的儲存服務，請參閱《"
+					"Data": "不可以。直接同步工作空間可能會損毀資料。若要使用自己的儲存服務，請參閱"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -975,7 +975,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》。"
+					"Data": "。"
 				}
 			]
 		},
@@ -1659,7 +1659,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226115356-x0hmcor",
-				"updated": "20211225214824"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -1687,12 +1687,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230406111448-rqncida",
-				"updated": "20230806004418"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "付費功能和訂閱服務見《"
+					"Data": "付費功能和訂閱服務見"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1703,7 +1703,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》，價格請檢視"
+					"Data": "，價格請檢視"
 				},
 				{
 					"Type": "NodeTextMark",

@@ -6,7 +6,7 @@
 		"id": "20211226122523-rl8356a",
 		"title": "在瀏覽器上使用",
 		"type": "doc",
-		"updated": "20261128145745"
+		"updated": "20261217152626"
 	},
 	"Children": [
 		{
@@ -299,7 +299,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128145745-etskdj0",
-				"updated": "20261128145745"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -429,7 +429,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804120201-oidclog",
-				"updated": "20261128145920"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -443,12 +443,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804190501-oidcrf2",
-				"updated": "20261128145920"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "設定登入和排查問題的方法見《"
+					"Data": "設定登入和排查問題的方法見"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -459,7 +459,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》。"
+					"Data": "。"
 				}
 			]
 		},

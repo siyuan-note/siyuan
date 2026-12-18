@@ -6,7 +6,7 @@
 		"id": "20260907120000-crycn01",
 		"title": "加密笔记本",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261217152626"
 	},
 	"Children": [
 		{
@@ -626,12 +626,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128145745-q89yj4l",
-				"updated": "20261128145745"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如何恢复数据"
+					"Data": "如何恢复数据？"
 				}
 			],
 			"HeadingLevel": 2
@@ -641,12 +641,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128145745-t4gzcvo",
-				"updated": "20261128145745"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果误改或误删了内容，先保留现有数据。解锁后，在《"
+					"Data": "如果误改或误删了内容，先保留现有数据。解锁后，在"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -657,7 +657,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》中查看文件历史或快照，确认恢复范围。要恢复整个已删除的笔记本，还需要匹配的密钥备份和主密码。"
+					"Data": "中查看文件历史或快照，确认恢复范围。要恢复整个已删除的笔记本，还需要匹配的密钥备份和主密码。"
 				}
 			]
 		},
@@ -666,12 +666,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128145745-zu4f6gh",
-				"updated": "20261128145745"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果本机丢失了密钥配置，请按《"
+					"Data": "如果本机丢失了密钥配置，请按"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -682,7 +682,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》中的说明导入密钥备份，再用对应的主密码解锁。"
+					"Data": "中的说明导入密钥备份，再用对应的主密码解锁。"
 				}
 			]
 		},
@@ -708,6 +708,113 @@
 				{
 					"Type": "NodeText",
 					"Data": "。移出笔记本会影响其他同步设备。找回原来的主密码和密钥后，再到独立的工作空间恢复。"
+				}
+			]
+		},
+		{
+			"ID": "20261217151738-ipt24p9",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261217151738-ipt24p9",
+				"updated": "20261217151804"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "忘记主密码怎么办？"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261217151738-1ceh8el",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261217151738-1ceh8el",
+				"updated": "20261217151804"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "思源无法找回主密码。同一工作空间里的加密笔记本共用一个主密码，新建加密笔记本也需要输入这个密码。新密码无法解锁原来的笔记本。"
+				}
+			]
+		},
+		{
+			"ID": "20261217151738-v6uexxj",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20261217151738-v6uexxj",
+				"updated": "20261217151804"
+			},
+			"Children": [
+				{
+					"ID": "20261217151738-7y58vvy",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261217151738-7y58vvy",
+						"updated": "20261217151804"
+					},
+					"Children": [
+						{
+							"ID": "20261217151738-og4vuod",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261217151738-og4vuod",
+								"updated": "20261217151804"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "如果这个工作空间从未关联过同步，请先"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20260925180231-wqj5mq8",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "归档并移出"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "所有加密笔记本和相关恢复数据，这一步无需输入主密码。确认移出前，请把归档保存到工作空间外。移出后，停用再重新启用加密功能，就可以设置新主密码"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261217151738-nxsuvk0",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261217151738-nxsuvk0",
+						"updated": "20261217151804"
+					},
+					"Children": [
+						{
+							"ID": "20261217151738-4m7hn5v",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261217151738-4m7hn5v",
+								"updated": "20261217151804"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "如果这个工作空间关联过同步，即使暂停同步或清除同步配置，也无法停用加密功能。请保留原工作空间，另建一个独立的工作空间，在那里启用加密功能并设置新主密码。如需同步，请使用另一个云端同步目录"
+								}
+							]
+						}
+					]
 				}
 			]
 		},

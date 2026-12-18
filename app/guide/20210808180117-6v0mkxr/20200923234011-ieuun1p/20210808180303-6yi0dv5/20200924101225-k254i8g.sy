@@ -3120,6 +3120,20 @@
 			]
 		},
 		{
+			"ID": "20261218005121-9aza3ux",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261218005121-9aza3ux",
+				"updated": "20261218005121"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On a computer, hover over the callout title and click the triangle next to the block icon to fold or expand the callout. On mobile, tap the arrow at the right end of the title bar. A folded callout keeps its icon and title visible."
+				}
+			]
+		},
+		{
 			"ID": "20260905124213-wbxn79t",
 			"Type": "NodeHeading",
 			"Properties": {

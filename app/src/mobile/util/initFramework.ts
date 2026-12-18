@@ -365,20 +365,20 @@ export const initFramework = async (app: App, isStart: boolean) => {
     });
     initEditorName();
     if (isStart && window.siyuan.config.fileTree.tabStartupMode === 2) {
-        window.siyuan.mobile.tabs.closeAll();
-    } else {
-        await window.siyuan.mobile.tabs.removeMissingTabs();
+        window.siyuan.mobile.tabs.keepPinnedTabsOnStartup();
     }
+    await window.siyuan.mobile.tabs.removeMissingTabs();
     const systemURL = new URLSearchParams(window.location.search).get("url") || window.JSAndroid?.getBlockURL();
     processMobileSystemUri(app, systemURL);
     if (getOpenNotebookCount() > 0) {
-        if (window.JSAndroid && parseSiYuanUriInfo(systemURL) && window.openFileByURL(systemURL)) {
-            return;
-        }
-        const info = parseUriInfo();
+        const androidInfo = window.JSAndroid && parseSiYuanUriInfo(systemURL);
+        const info = androidInfo || parseUriInfo();
         if (info.id) {
             if (openStandaloneDatabaseItemByURI(app, info)) {
                 finishMobileStartup();
+                return;
+            }
+            if (androidInfo && window.openFileByURL(systemURL)) {
                 return;
             }
             if (info.avItemID) {
@@ -398,9 +398,6 @@ export const initFramework = async (app: App, isStart: boolean) => {
         }
         if (isStart && window.siyuan.config.fileTree.tabStartupMode === 1) {
             window.siyuan.mobile.tabs.activateStartupBlank();
-            return;
-        }
-        if (isStart && window.siyuan.config.fileTree.tabStartupMode === 2) {
             return;
         }
         const tabs = window.siyuan.mobile.tabs;

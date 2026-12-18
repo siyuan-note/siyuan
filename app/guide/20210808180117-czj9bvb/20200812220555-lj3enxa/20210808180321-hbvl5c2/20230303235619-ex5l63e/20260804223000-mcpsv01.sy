@@ -6,7 +6,7 @@
 		"id": "20260804223000-mcpsv01",
 		"title": "MCP 服务",
 		"type": "doc",
-		"updated": "20261128151227"
+		"updated": "20261217152626"
 	},
 	"Children": [
 		{
@@ -357,7 +357,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260926135700-06e5wr2",
-				"updated": "20261128151227"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -496,12 +496,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804223013-mcpcn13",
-				"updated": "20261128151248"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要直接发送 HTTP 请求，请参阅《"
+					"Data": "要直接发送 HTTP 请求，请参阅"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -512,7 +512,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》。要让思源连接外部 MCP 服务，请参阅《"
+					"Data": "。要让思源连接外部 MCP 服务，请参阅"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -523,7 +523,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》。"
+					"Data": "。"
 				}
 			]
 		}

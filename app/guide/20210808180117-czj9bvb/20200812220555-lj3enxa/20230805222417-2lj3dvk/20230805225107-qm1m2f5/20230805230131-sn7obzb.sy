@@ -6,7 +6,7 @@
 		"id": "20230805230131-sn7obzb",
 		"title": "对接第三方云端存储",
 		"type": "doc",
-		"updated": "20261128161308"
+		"updated": "20261217152626"
 	},
 	"Children": [
 		{
@@ -356,7 +356,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614133043-h36hnh5",
-				"updated": "20261128162557"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -615,12 +615,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128161308-c2a7a8y",
-				"updated": "20261128161308"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "密钥设置和添加设备的步骤见《"
+					"Data": "密钥设置和添加设备的步骤见"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -631,7 +631,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》。首次同步后，请在另一台设备上确认文档和附件都能打开。"
+					"Data": "。首次同步后，请在另一台设备上确认文档和附件都能打开。"
 				}
 			]
 		},

@@ -7,7 +7,7 @@
 		"id": "20261122113000-hhra6d7",
 		"title": "База данных",
 		"type": "doc",
-		"updated": "20261211131818"
+		"updated": "20261217152720"
 	},
 	"Children": [
 		{
@@ -163,7 +163,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-fwzktic",
-				"updated": "20261126150544"
+				"updated": "20261217152720"
 			},
 			"Children": [
 				{
@@ -178,7 +178,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-m82691h",
-				"updated": "20261126150544"
+				"updated": "20261217152720"
 			},
 			"Children": [
 				{
@@ -262,7 +262,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-8q16ag9",
-						"updated": "20261126150544"
+						"updated": "20261217152720"
 					},
 					"Children": [
 						{
@@ -270,12 +270,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-thme93q",
-								"updated": "20261126150544"
+								"updated": "20261217152720"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Расчёты по столбцам описаны в разделе «"
+									"Data": "Расчёты по столбцам описаны в разделе "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -283,10 +283,6 @@
 									"TextMarkBlockRefID": "20261122113000-hwt09co",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "Вычисления в таблице"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "»"
 								}
 							]
 						}
@@ -3493,7 +3489,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-vqmn1ux",
-				"updated": "20261126150544"
+				"updated": "20261217152720"
 			},
 			"Children": [
 				{
@@ -3972,7 +3968,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-y8vuuco",
-				"updated": "20261126150544"
+				"updated": "20261217152720"
 			},
 			"Children": [
 				{
@@ -3986,7 +3982,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". При появлении запроса подтвердите доступ к сети в текущем окне. Лимит запросов общий для всех строк. Подробнее см. «"
+					"Data": ". При появлении запроса подтвердите доступ к сети в текущем окне. Лимит запросов общий для всех строк. Подробнее см. "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3997,7 +3993,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "»."
+					"Data": "."
 				}
 			]
 		},

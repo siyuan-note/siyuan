@@ -189,8 +189,13 @@ export const openMenuPanel = (options: IOpenAVPanelOptions) => {
         };
         let tabRect = getAnchorRect() ||
             options.blockElement.querySelector(`.av__views, .av__row[data-col-id="${options.colId}"] > .block__logo`)?.getBoundingClientRect();
-        const resizeMenu = ignoreRows && !options.cellElements?.length && !isMobile() ? () => {
+        const trackSelect = options.type === "select" && !isMobile();
+        const resizeMenu = trackSelect || (ignoreRows && !options.cellElements?.length && !isMobile()) ? () => {
             if (!menuElement.isConnected) {
+                return;
+            }
+            if (trackSelect) {
+                setSelectMenuPosition(menuElement, options.cellElements[options.cellElements.length - 1]);
                 return;
             }
             tabRect = getAnchorRect() || options.blockElement.querySelector(".av__views")?.getBoundingClientRect();
@@ -207,16 +212,30 @@ export const openMenuPanel = (options: IOpenAVPanelOptions) => {
                 setPosition(menuElement, tabRect.right - menuElement.clientWidth, tabRect.bottom, tabRect.height, 0, true);
             }
         } : undefined;
+        const viewport = trackSelect ? window.visualViewport : undefined;
+        // 清空搜索词会让列表重新变长，仅在超出可见区域时移动菜单，避免输入时搜索框跳动。
+        const selectResize = trackSelect ? new ResizeObserver(() => {
+            const bottom = viewport ? Math.min(window.innerHeight, viewport.offsetTop + viewport.height) : window.innerHeight;
+            if (menuElement.getBoundingClientRect().bottom > bottom + 0.5) {
+                resizeMenu();
+            }
+        }) : undefined;
+        selectResize?.observe(menuElement);
         if (resizeMenu) {
             window.addEventListener("resize", resizeMenu);
+            viewport?.addEventListener("resize", resizeMenu);
+            viewport?.addEventListener("scroll", resizeMenu);
         }
         if (options.destroyCallback || resizeMenu) {
             const renderedPanelElement = avPanelElement;
             const observer = new MutationObserver(() => {
                 if (!renderedPanelElement.isConnected) {
                     observer.disconnect();
+                    selectResize?.disconnect();
                     if (resizeMenu) {
                         window.removeEventListener("resize", resizeMenu);
+                        viewport?.removeEventListener("resize", resizeMenu);
+                        viewport?.removeEventListener("scroll", resizeMenu);
                     }
                     options.destroyCallback?.();
                 }

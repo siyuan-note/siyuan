@@ -44,7 +44,7 @@ import {focusBlock, getBlockElementsByRange, getEditorRange, selectBlocksByRange
 import {focusByRange} from "../util/selectionOffsets";
 import {getHeadingConversionElements} from "../wysiwyg/headingConversion";
 import {hideElements} from "../ui/hideElements";
-import {isGutterTouchDragging, markGutterForFoldRestore} from "../ui/gutterVisibility";
+import {getGutterFoldButton, isGutterTouchDragging, markGutterForFoldRestore} from "../ui/gutterVisibility";
 import {highlightRender} from "../render/highlightRender";
 import {blockRender} from "../render/blockRender";
 import {embedBreadcrumbMenu} from "./embedBreadcrumbMenu";
@@ -454,7 +454,8 @@ export class Gutter {
                 if (buttonElement.getAttribute("disabled")) {
                     return;
                 }
-                const blockButtonElement = buttonElement.previousElementSibling || buttonElement.nextElementSibling;
+                // 精简模式空间不足时会反转按钮顺序，按块 ID 区分同一行的列表项和提示块。
+                const blockButtonElement = this.element.querySelector(`button[data-node-id="${CSS.escape(buttonElement.dataset.foldId)}"]`);
                 const foldElement = this.getNodeElement(protyle, blockButtonElement);
                 if (!foldElement) {
                     hideElements(["gutter"], protyle);
@@ -465,7 +466,10 @@ export class Gutter {
                     buttonElement.setAttribute("disabled", "disabled");
                 }
                 let foldStatus = -1;
-                if (event.altKey && foldElement.getAttribute("data-type") === "NodeHeading") {
+                if (foldElement.getAttribute("data-type") === "NodeCallout") {
+                    foldStatus = setFold(protyle, foldElement).fold;
+                    this.render(protyle, foldElement);
+                } else if (event.altKey && foldElement.getAttribute("data-type") === "NodeHeading") {
                     foldHeadingGroup(protyle, foldElement, "children").finally(() => {
                         buttonElement.removeAttribute("disabled");
                     });
@@ -562,8 +566,7 @@ export class Gutter {
                     hideElements(["gutter"], protyle);
                     return;
                 }
-                const foldButton = buttonElement.nextElementSibling?.getAttribute("data-type") === "fold" ?
-                    buttonElement.nextElementSibling : buttonElement.parentElement.querySelector("[data-type='fold']");
+                const foldButton = getGutterFoldButton(buttonElement.parentElement, foldElement.getAttribute("data-node-id"));
                 const foldArrow = foldButton?.querySelector("svg");
                 if (buttonElement.getAttribute("data-type") === "NodeHeading") {
                     foldHeadingGroup(protyle, foldElement, "siblings");
@@ -3637,6 +3640,8 @@ export class Gutter {
         let listItem;
         let hideParent = false;
         const embedContext = getEmbedGutterOperationContext(nodeElement);
+        const calloutHeader = nodeElement.getAttribute("data-type") === "NodeCallout" && !isMultiSelect &&
+            !embedContext && !protyle.lite && !isMobile() ? nodeElement.querySelector(":scope > .callout-info") : null;
         const embedElement = embedContext ? isInEmbedBlock(nodeElement, false) : false;
         const embedID = embedElement ? embedElement.getAttribute("data-node-id") : undefined;
         while (nodeElement) {
@@ -3672,17 +3677,12 @@ export class Gutter {
                     // 不单独显示，要不然在块的间隔中，gutter 会跳来跳去的
                     if (!fullGutter && !isMultiSelect && !mindmapElement && !listItemContainer &&
                         ["NodeBlockquote", "NodeList", "NodeCallout", "NodeSuperBlock"].includes(type)) {
-                        if (target && type === "NodeCallout") {
-                            // Callout 标题需显示
-                            const calloutInfoElement = hasTopClosestByClassName(target, "callout-info");
-                            if (calloutInfoElement) {
-                                element = calloutInfoElement;
-                            } else {
-                                return;
-                            }
-                        } else {
+                        // 提示块只在标题栏悬停或折叠后刷新时显示块标。
+                        const info = type === "NodeCallout" && (target ? hasTopClosestByClassName(target, "callout-info") : calloutHeader);
+                        if (!info) {
                             return;
                         }
+                        element = calloutHeader ? nodeElement : info;
                     }
 
                     let topElement = selectedElement || (fullGutter || tabsHeader || mindmapElement ? nodeElement : getTopAloneElement(nodeElement));
@@ -3766,18 +3766,21 @@ export class Gutter {
                     draggable: !protyle.disabled && !embedContext,
                 }) : "";
                 let foldHTML = "";
-                if (type === "NodeListItem" && nodeElement.childElementCount > 3 || type === "NodeHeading") {
-                    const fold = nodeElement.getAttribute("fold");
-                    foldHTML = `<button class="ariaLabel" data-delay="500" data-position="parentW" aria-label="${window.siyuan.languages.fold}"
-data-type="fold"${viewOccurrenceID ? ` data-view-occurrence-id="${encodeURIComponent(viewOccurrenceID)}"` : ""} style="cursor:inherit;"><svg style="width: 10px;${fold && fold === "1" ? "" : "transform:rotate(90deg)"}"><use xlink:href="#iconPlay"></use></svg></button>`;
+                const calloutFold = calloutHeader && nodeElement === gutterBlockElement;
+                if (type === "NodeListItem" && nodeElement.childElementCount > 3 || type === "NodeHeading" || calloutFold) {
+                    const folded = nodeElement.getAttribute("fold") === "1";
+                    const label = calloutFold ? (folded ? window.siyuan.languages.expand : window.siyuan.languages.collapse) :
+                        window.siyuan.languages.fold;
+                    foldHTML = `<button class="ariaLabel" data-delay="500" data-position="parentW" aria-label="${escapeAttr(label)}"${calloutFold ? ` aria-expanded="${!folded}"` : ""}
+data-type="fold" data-fold-id="${escapeAttr(dataNodeId)}"${viewOccurrenceID ? ` data-view-occurrence-id="${encodeURIComponent(viewOccurrenceID)}"` : ""} style="cursor:inherit;"><svg style="width: 10px;${folded ? "" : "transform:rotate(90deg)"}"><use xlink:href="#iconPlay"></use></svg></button>`;
                 }
                 if (!hideParent) {
-                    // 完整层级的折叠按钮紧邻所属块标，避免命中子块或其他层级。
-                    html = buttonHTML + (fullGutter ? foldHTML : "") + html;
+                    // 列表项首块为提示块时，两枚折叠按钮分别紧邻所属块标。
+                    html = buttonHTML + (fullGutter || calloutHeader ? foldHTML : "") + html;
                 }
                 if (type === "NodeListItem" || type === "NodeList") {
                     listItem = nodeElement;
-                    if (!fullGutter && type === "NodeListItem" && nodeElement.childElementCount > 3) {
+                    if (!fullGutter && !calloutHeader && type === "NodeListItem" && nodeElement.childElementCount > 3) {
                         html = containsListItemContainer ?
                             html + foldHTML : buttonHTML + foldHTML;
                     }
@@ -3979,9 +3982,14 @@ data-type="fold"${viewOccurrenceID ? ` data-view-occurrence-id="${encodeURICompo
         }
         if (!element.classList.contains("av__row")) {
             const firstButtonHeight = fullGutter ? (this.element.firstElementChild as HTMLElement)?.offsetHeight : 0;
-            const gutterMarginHeight = getGutterMarginHeight(
-                rect.height, firstButtonHeight || this.element.clientHeight, fullGutter ? firstButtonHeight : this.naturalHeight,
-                getEditorContextFontSize(this.element));
+            // 提示块按整个标题栏居中，换行和折叠都不受正文高度影响。
+            const titleRect = calloutHeader && !listItem ? calloutHeader.getBoundingClientRect() : null;
+            const titleGutterHeight = titleRect && fullGutter && buttonCount === 2 ?
+                this.element.clientHeight : firstButtonHeight || this.naturalHeight;
+            const gutterMarginHeight = titleRect ?
+                titleRect.top - rect.top + (titleRect.height - titleGutterHeight) / 2 :
+                getGutterMarginHeight(rect.height, firstButtonHeight || this.element.clientHeight,
+                    fullGutter ? firstButtonHeight : this.naturalHeight, getEditorContextFontSize(this.element));
             if (typeof gutterMarginHeight === "number") {
                 marginHeight = gutterMarginHeight;
             } else if (

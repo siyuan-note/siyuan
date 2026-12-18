@@ -4356,6 +4356,7 @@
 		"482": "Esperando que la nube confirme la nueva instantánea",
 		"483": "Conflicto de claves de cuadernos cifrados. Conserva el espacio de trabajo y las copias de seguridad de las claves en cada dispositivo",
 		"484": "Los recursos de un cuaderno cifrado no se pueden copiar como rutas de archivo, aunque el cuaderno esté desbloqueado",
-		"485": "Migración de tarjetas flash completada. Registros no válidos conservados en los archivos originales sin importar: %d. Consulta el registro del sistema para más detalles"
+		"485": "Migración de tarjetas flash completada. Registros no válidos conservados en los archivos originales sin importar: %d. Consulta el registro del sistema para más detalles",
+		"486": "Uno de los mazos seleccionados ya no existe. Elige otro mazo o borra la selección e inténtalo de nuevo"
 	}
 }

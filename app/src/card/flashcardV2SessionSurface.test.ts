@@ -333,6 +333,8 @@ test("mobile and desktop review group marks, management and scheduling controls"
         const header = markup.slice(0, markup.indexOf("card__v2-session-breadcrumb"));
         assert.match(header, /data-flashcard-marks[\s\S]*data-type="flag"[\s\S]*data-type="card-tags"[\s\S]*data-type="edit-later"[\s\S]*data-flashcard-toolbar/);
         assert.match(header, /data-flashcard-toolbar[\s\S]*data-type="edit-source"[\s\S]*data-type="read-aloud"[\s\S]*data-type="more"/);
+        assert.equal(markup.match(/data-type="card-decks"/g)?.length, 1);
+        assert.match(markup, /data-type="card-decks"[^>]*aria-haspopup="dialog" disabled/);
         const footer = markup.slice(markup.indexOf("card__v2-session-footer"));
         assert.match(footer, /data-flashcard-action="ratings"[\s\S]*data-type="study-later"[\s\S]*data-type="schedule"/);
         assert.equal(footer.indexOf('data-type="undo-review"') < footer.indexOf('data-flashcard-action="ratings"'), markup === render.desktop);
@@ -424,7 +426,8 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
                     [counterButton, toggle].some(button => button.offsetWidth < 44 || button.offsetHeight < 44) ||
                     pill.offsetHeight !== 24 ||
                     count.textContent !== "1 / 3 + 2 / 4" ||
-                    meta.querySelectorAll("button").length !== 2 ||
+                    meta.querySelectorAll("button").length !== 3 ||
+                    meta.querySelector('[data-type="card-decks"]').getBoundingClientRect().width < 44 ||
                     counterButton.querySelector("use").getAttribute("xlink:href") !== "#iconInfo" ||
                     counterButton.getAttribute("aria-haspopup") !== "dialog" || counterButton.hasAttribute("aria-pressed")) {
                     throw Error("Progress is visible and tappable beside the collapsed breadcrumb");
@@ -528,6 +531,17 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
                 }
                 const left = undo.getBoundingClientRect();
                 const right = later.getBoundingClientRect();
+                const bounds = surface.getBoundingClientRect();
+                const end = schedule.getBoundingClientRect();
+                const actions = surface.querySelector(revealed ? '[data-flashcard-action="ratings"]' :
+                    '[data-flashcard-action="reveal"]').getBoundingClientRect();
+                if (Math.abs(actions.left - bounds.left - (bounds.right - actions.right)) > 1) {
+                    throw Error("Review actions should be centered at " + width);
+                }
+                if (end.width < 44 || bounds.right - end.right < 7 ||
+                    Math.abs(bounds.right - end.right - (left.left - bounds.left)) > 1) {
+                    throw Error("Queue controls need matching side margins at " + width);
+                }
                 undo.disabled = !undo.disabled;
                 if (undo.getBoundingClientRect().left !== left.left || later.getBoundingClientRect().left !== right.left ||
                     left.right >= right.left) { throw Error("Undo and queue controls moved"); }

@@ -40,7 +40,8 @@ const describeFailure = (code: number, port: number | string): KernelExitReport 
                 kind: "error",
                 titleZh: "监听端口 " + port + " 失败",
                 titleEn: "Failed to listen to port " + port,
-                content: "<div>监听 " + port + " 端口失败，请确保程序拥有网络权限并不受防火墙和杀毒软件阻止。</div><div>Failed to listen to port " + port + ", please make sure the program has network permissions and is not blocked by firewalls and antivirus software.</div>",
+                content: "<div>请检查该端口是否已被占用，以及思源是否有权限监听该端口</div>" +
+                    "<div>Check whether the port is already in use and whether SiYuan has permission to listen on it</div>",
                 emoji: "⚠️",
             };
         case 25:

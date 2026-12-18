@@ -315,7 +315,7 @@ func (projection *Projection) eligibleCardsForSession(ctx context.Context, sessi
 		clear(members)
 		for _, setID := range setIDs {
 			page, pageErr := projection.reviewSetCardPageWithEligible(ctx, setID, nil, options, results, true)
-			if errors.Is(pageErr, errReviewSetNotFound) || errors.Is(pageErr, errReviewSetConflict) {
+			if errors.Is(pageErr, ErrReviewSetNotFound) || errors.Is(pageErr, errReviewSetConflict) {
 				continue
 			}
 			if pageErr != nil {

@@ -7,7 +7,7 @@
 		"id": "20211226115825-mhcslw2",
 		"title": "內容區塊",
 		"type": "doc",
-		"updated": "20261201155337"
+		"updated": "20261217152626"
 	},
 	"Children": [
 		{
@@ -15,12 +15,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155337-12bootx",
-				"updated": "20261201155337"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "想從一篇筆記跳到另一篇的某個段落，請看《"
+					"Data": "想從一篇筆記跳到另一篇的某個段落，請看"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -31,7 +31,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》。想把不同文件裡的任務或摘錄放在一起看，請看《"
+					"Data": "。想把不同文件裡的任務或摘錄放在一起看，請看"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -42,7 +42,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》。"
+					"Data": "。"
 				}
 			]
 		},

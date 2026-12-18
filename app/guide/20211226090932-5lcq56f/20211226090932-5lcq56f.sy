@@ -8,7 +8,7 @@
 		"id": "20211226090932-5lcq56f",
 		"title": "思源筆記用戶指南",
 		"type": "doc",
-		"updated": "20261128160510"
+		"updated": "20261217152626"
 	},
 	"Children": [
 		{
@@ -16,12 +16,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260722113917-mft5i5n",
-				"updated": "20261128160510"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "開啟《"
+					"Data": "開啟"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -32,7 +32,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》，試著寫下第一則筆記，或按主題查詢用法。"
+					"Data": "，試著寫下第一則筆記，或按主題查詢用法。"
 				}
 			]
 		}

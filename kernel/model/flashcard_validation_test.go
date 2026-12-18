@@ -7,6 +7,7 @@ package model
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"path/filepath"
 	"slices"
 	"testing"
@@ -15,6 +16,20 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/treenode"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
+
+func TestFlashcardCreationError(t *testing.T) {
+	oldConf, oldLangs := Conf, util.Langs
+	Conf = &AppConf{Lang: "en"}
+	util.Langs = map[string]map[int]string{"en": {486: "select a different deck"}}
+	t.Cleanup(func() { Conf, util.Langs = oldConf, oldLangs })
+	err := flashcardCreationError(fmt.Errorf("create: %w", flashcardv2.ErrReviewSetNotFound))
+	if err == nil || err.Error() != "select a different deck" {
+		t.Fatalf("missing localized deck error: %v", err)
+	}
+	if flashcardCreationError(nil) != nil || flashcardCreationError(flashcardv2.ErrRevisionConflict) != flashcardv2.ErrRevisionConflict {
+		t.Fatal("unexpected change to unrelated creation result")
+	}
+}
 
 func TestFlashcardConflictSelectionPreservesMissingReferenceWithoutBypassingEncryption(t *testing.T) {
 	oldConf, oldLangs := Conf, util.Langs

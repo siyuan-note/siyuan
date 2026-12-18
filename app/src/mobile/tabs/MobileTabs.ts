@@ -305,6 +305,18 @@ export class MobileTabs {
         });
     }
 
+    // 启动时只整理页签，等处理完外部链接和引导页后再恢复首屏。
+    keepPinnedTabsOnStartup() {
+        const pinned = this.state.tabs.filter((tab) => tab.pin);
+        const pinnedRoots = new Set(pinned.map((tab) => tab.current?.rootID));
+        const rootIDs = this.state.tabs.map((tab) => tab.current?.rootID)
+            .filter((id): id is string => !!id && !pinnedRoots.has(id));
+        if (rootIDs.length) {
+            fetchPost("/api/storage/batchUpdateRecentDocCloseTime", {rootIDs});
+        }
+        this.setStartupTabs(pinned);
+    }
+
     async removeMissingTabs() {
         const rootIDs = [...new Set(this.state.tabs.map((tab) => tab.current?.rootID).filter((rootID): rootID is string => !!rootID))];
         if (rootIDs.length === 0) {
@@ -324,18 +336,20 @@ export class MobileTabs {
         if (missingRootIDs.size === 0) {
             return;
         }
-        const activeTabID = this.state.activeTabID;
         this.state.tabs.forEach((tab) => {
             tab.backStack = tab.backStack.filter((entry) => !missingRootIDs.has(entry.rootID));
             tab.forwardStack = tab.forwardStack.filter((entry) => !missingRootIDs.has(entry.rootID));
         });
-        this.state.tabs = this.state.tabs.filter((tab) => !tab.current || !missingRootIDs.has(tab.current.rootID));
-        this.activationBackStack = this.activationBackStack.filter((tabID) =>
-            this.state.tabs.some((tab) => tab.id === tabID));
-        this.activationForwardStack = this.activationForwardStack.filter((tabID) =>
-            this.state.tabs.some((tab) => tab.id === tabID));
-        if (!this.state.tabs.some((tab) => tab.id === activeTabID)) {
-            this.state.activeTabID = [...this.state.tabs].sort((a, b) => b.activeAt - a.activeAt)[0]?.id;
+        this.setStartupTabs(this.state.tabs.filter((tab) => !tab.current || !missingRootIDs.has(tab.current.rootID)));
+    }
+
+    private setStartupTabs(tabs: MobileTab[]) {
+        this.state.tabs = tabs;
+        const tabIDs = new Set(tabs.map((tab) => tab.id));
+        this.activationBackStack = this.activationBackStack.filter((id) => tabIDs.has(id));
+        this.activationForwardStack = this.activationForwardStack.filter((id) => tabIDs.has(id));
+        if (!this.activeTab) {
+            this.state.activeTabID = [...tabs].sort((a, b) => b.activeAt - a.activeAt)[0]?.id;
         }
         this.persist();
         this.updateCounter();

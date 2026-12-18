@@ -6,7 +6,7 @@
 		"id": "20230805232903-erdoerp",
 		"title": "對接第三方雲端儲存",
 		"type": "doc",
-		"updated": "20261128161308"
+		"updated": "20261217152626"
 	},
 	"Children": [
 		{
@@ -356,7 +356,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614133445-cca54fs",
-				"updated": "20261128162557"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -615,12 +615,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128161308-w6jx66l",
-				"updated": "20261128161308"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "金鑰設定和新增裝置的步驟見《"
+					"Data": "金鑰設定和新增裝置的步驟見"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -631,7 +631,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "》。首次同步後，請在另一台裝置上確認文件和附件都能開啟。"
+					"Data": "。首次同步後，請在另一台裝置上確認文件和附件都能開啟。"
 				}
 			]
 		}

@@ -9,6 +9,7 @@ import {removeFoldHeading} from "./heading";
 import {getSbChildBlockCount, getTopAloneElement} from "../wysiwyg/getBlock";
 import {fetchSyncPost} from "../../util/fetch";
 import {stopFocusFold} from "./focusFold";
+import {getGutterFoldButton} from "../ui/gutterVisibility";
 import {
     getViewFoldOccurrenceID,
     hasViewFoldContext,
@@ -263,8 +264,7 @@ export const foldHeadingGroup = async (protyle: IProtyle, nodeElement: Element,
                     window.clearTimeout(timeout);
                     const currentElement = nodeElement.isConnected ? nodeElement :
                         protyle.wysiwyg.element.querySelector(`[data-node-id="${id}"]`);
-                    const blockButtonElement = protyle.gutter.element.querySelector(`[data-node-id="${id}"]`);
-                    const arrowElement = blockButtonElement?.parentElement?.querySelector("[data-type='fold'] > svg") as HTMLElement;
+                    const arrowElement = getGutterFoldButton(protyle.gutter.element, id)?.querySelector("svg");
                     if (currentElement && arrowElement) {
                         arrowElement.style.transform = currentElement.getAttribute("fold") === "1" ? "" : "rotate(90deg)";
                     }

@@ -7,7 +7,7 @@ import {test} from "node:test";
 import {promisify} from "node:util";
 import {createSourceFile, isClassDeclaration, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
 
-const browserCases = async (sources: string[], luteSource: string) => {
+const browserCases = async (sources: string[], luteSource: string, styles: string[]) => {
     const check: typeof assert = require("node:assert/strict");
     new Function(luteSource)();
     const lute = Lute.New();
@@ -372,10 +372,97 @@ const browserCases = async (sources: string[], luteSource: string) => {
             check.equal(undoOperations[0].context.undoFocusId, emptyID);
         }
     }
+    const actions = {} as typeof import("./calloutActions");
+    const fold = {} as typeof import("../util/blockFold");
+    const focus = {} as typeof import("../util/focusFold");
+    new Function("exports", sources[9])(focus);
+    new Function("exports", "require", sources[8])(fold, () => ({...dependencies, ...focus,
+        hasViewFoldContext: () => false, clearSelect() {}, preventScroll() {}, scrollCenter() {}}));
+    new Function("exports", "require", sources[7])(actions, () => ({...dependencies, ...fold}));
+    let selecting = false;
+    Object.assign(protyle, {options: {}, toolbar: {isMultiSelectMode: () => selecting}});
+    Object.assign(window.siyuan.languages, {collapse: "Collapse", expand: "Expand"});
+    const outer = setup("> [!NOTE] Outer\n> Text\n>\n> > [!TIP] Nested\n> > Child\n");
+    outer.removeAttribute("fold");
+    const child = outer.querySelector<HTMLElement>(".callout");
+    const original = lute.BlockDOM2StdMd(root.innerHTML);
+    const dispose = actions.bindCalloutActions(protyle, root);
+    const arrow = child.querySelector<HTMLButtonElement>('[data-callout-action="fold"]');
+    check.deepEqual(Array.from(arrow.parentElement.querySelectorAll("button")), [arrow]);
+    check.equal(lute.BlockDOM2StdMd(root.innerHTML), original, "controls stay out of Markdown");
+    check.doesNotMatch(lute.SpinBlockDOM(root.innerHTML), /data-callout-action/);
+    check.equal(arrow.getAttribute("aria-expanded"), "true");
+    check.equal(arrow.getAttribute("aria-label"), "Collapse");
+    getSelection().removeAllRanges();
+    selecting = true;
+    arrow.click();
+    check.equal(transactions.length, 0);
+    selecting = false;
+    arrow.click();
+    await Promise.resolve();
+    check.equal(arrow.getAttribute("aria-expanded"), "false");
+    check.equal(arrow.getAttribute("aria-label"), "Expand");
+    check.equal(outer.hasAttribute("fold"), false);
+    const style = document.head.appendChild(document.createElement("style"));
+    for (const css of styles) {
+        style.textContent = css + "\nbutton[data-callout-action] { transition: none; }";
+        check.equal(getComputedStyle(arrow).opacity, "1", "collapsed callouts always show the arrow");
+        const outerArrow = outer.querySelector<HTMLButtonElement>('[data-callout-action="fold"]');
+        const outerTitle = outer.querySelector(".callout-title");
+        const left = outerTitle.getBoundingClientRect().left;
+        check.equal(getComputedStyle(outerArrow).opacity, "1", "mobile callouts keep the arrow visible without hover");
+        outerArrow.focus();
+        check.equal(outerTitle.getBoundingClientRect().left, left);
+        outerArrow.blur();
+        for (const width of [320, 720]) {
+            root.style.width = width + "px";
+            root.style.fontSize = width === 320 ? "24px" : "16px";
+            const header = arrow.parentElement;
+            const title = header.querySelector(".callout-title");
+            title.textContent = "Nested callout with a long title";
+            const bounds = header.getBoundingClientRect();
+            check.equal(getComputedStyle(child.querySelector(".callout-content")).display, "none");
+            check.equal(getComputedStyle(child).opacity, "1");
+            let right = bounds.left;
+            for (const item of header.children) {
+                const rect = item.getBoundingClientRect();
+                check.ok(rect.width > 0 && rect.left >= right && rect.right <= bounds.right, "header items fit without overlap");
+                check.ok(Math.abs(rect.top + rect.height / 2 - bounds.top - bounds.height / 2) < 1, "centered header items");
+                right = rect.right;
+            }
+            check.equal(header.querySelector(".callout-icon").getBoundingClientRect().left, bounds.left, "no blank space before the icon");
+            check.equal(arrow.getBoundingClientRect().left - title.getBoundingClientRect().right, 4);
+            check.equal(arrow.getBoundingClientRect().right, bounds.right);
+        }
+    }
+    check.equal(transactions[0].doOperations[0].id, child.dataset.nodeId);
+    check.equal(transactions[0].undoOperations[0].data, JSON.stringify({fold: ""}));
+    child.removeAttribute("fold");
+    await Promise.resolve();
+    check.equal(arrow.getAttribute("aria-label"), "Collapse", "undoing a fold updates the action");
+    child.setAttribute("fold", "1");
+    await Promise.resolve();
+    check.equal(arrow.getAttribute("aria-label"), "Expand");
+    Object.assign(protyle.block, {id: child.dataset.nodeId, rootID: "doc", showAll: true});
+    await focus.applyFocusFold(protyle);
+    check.equal(arrow.getAttribute("aria-expanded"), "true");
+    check.equal(arrow.getAttribute("aria-label"), "Collapse");
+    check.equal(arrow.parentElement.querySelectorAll("button").length, 1, "focus keeps only the fold arrow");
+    protyle.block.showAll = false;
+    await focus.applyFocusFold(protyle);
+    check.equal(child.getAttribute("fold"), "1");
+    check.equal(arrow.getAttribute("aria-label"), "Expand");
+    check.equal(transactions.length, 1, "temporary expansion must not write to the document");
+    root.innerHTML = root.innerHTML + '<div class="tab-item"><div class="callout-info"></div></div>';
+    await Promise.resolve();
+    check.equal(root.querySelectorAll("button[data-callout-action]").length, 2);
+    root.querySelector<HTMLButtonElement>('.callout .callout [data-callout-action="fold"]').click();
+    check.equal(transactions.length, 2, "restored buttons handle a click once");
+    dispose();
     return "Callout editor cases passed";
 };
 
-test("callout conversion and exiting an empty paragraph use undoable transactions", {
+test("callout conversion, paragraph exit, folding and focus preserve content and undo", {
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 45000,
 }, async () => {
@@ -400,13 +487,18 @@ test("callout conversion and exiting an empty paragraph use undoable transaction
     const sources = [conversionSource, readFileSync(path.join(__dirname, "calloutType.ts"), "utf8"),
         readFileSync(path.join(__dirname, "callout.ts"), "utf8"), `class CalloutMenu { ${menuSource} }`,
         readFileSync(path.join(__dirname, "calloutShortcut.ts"), "utf8"), enterHelpersSource,
-        readFileSync(path.join(__dirname, "enter.ts"), "utf8")]
+        readFileSync(path.join(__dirname, "enter.ts"), "utf8"), readFileSync(path.join(__dirname, "calloutActions.ts"), "utf8"),
+        readFileSync(path.join(__dirname, "../util/blockFold.ts"), "utf8"), readFileSync(path.join(__dirname, "../util/focusFold.ts"), "utf8")]
         .map(text => transpileModule(text, {compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021}}).outputText);
     const luteSource = readFileSync("stage/protyle/js/lute/lute.min.js", "utf8");
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-callout-test-"));
     const script = path.join(temporary, "run.cjs");
+    const sass = require("sass");
+    const styles = ["base", "mobile"].map(entry => sass.compile(path.resolve(__dirname,
+        `../../assets/scss/${entry}.scss`), {logger: sass.Logger.silent}).css);
     const code = "(async () => { try { const __name = value => value; return await (" + browserCases.toString() + ")(" +
-        JSON.stringify(sources) + "," + JSON.stringify(luteSource) + "); } catch (error) { return error.stack; } })()";
+        JSON.stringify(sources) + "," + JSON.stringify(luteSource) + "," + JSON.stringify(styles) +
+        "); } catch (error) { return error.stack; } })()";
     writeFileSync(script, `const {app, BrowserWindow} = require("electron");
 app.setPath("userData", ${JSON.stringify(path.join(temporary, "profile"))});
 app.whenReady().then(async () => {

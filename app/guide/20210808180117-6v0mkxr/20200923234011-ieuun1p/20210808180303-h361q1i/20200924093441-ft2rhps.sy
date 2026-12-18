@@ -2222,7 +2222,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in it to remove the paragraph and return to the title. This sample meeting notice uses five kinds of callouts. Press "
+					"Data": " in it to remove the paragraph and return to the title. If the title is empty and there is no body, press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Backspace"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to turn the callout into an empty paragraph and keep typing in the same place. This sample meeting notice uses five kinds of callouts. Press "
 				},
 				{
 					"Type": "NodeTextMark",

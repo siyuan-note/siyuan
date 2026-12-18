@@ -1911,10 +1911,16 @@ export const removeEmptyCallout = (protyle: IProtyle, title: HTMLElement, range:
         !editor.contains(block) || getBlockSelectionModeElement(editor) || editor.querySelector(`.${BLOCK_SELECTION_CLASS}`)) {
         return false;
     }
-    block.classList.add(BLOCK_SELECTION_CLASS);
-    void removeBlock(protyle, block, range, "Backspace").finally(() => {
-        block.classList.remove(BLOCK_SELECTION_CLASS);
-    });
+    range.insertNode(document.createElement("wbr"));
+    const oldHTML = block.outerHTML;
+    const paragraph = genEmptyElement(false, true, block.dataset.nodeId);
+    block.classList.replace("callout", "p");
+    block.dataset.type = "NodeParagraph";
+    block.removeAttribute("data-subtype");
+    block.removeAttribute("fold");
+    block.replaceChildren(paragraph.firstElementChild, block.querySelector(":scope > .protyle-attr") || paragraph.lastElementChild);
+    updateTransaction(protyle, block, oldHTML);
+    focusByWbr(block, range);
     return true;
 };
 

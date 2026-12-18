@@ -259,6 +259,7 @@ func getSyncSourceStateContract(c *gin.Context, _ apicontract.EmptyRequest) apic
 var performSync = contractHandler(apicontract.PerformSync, performSyncContract)
 
 const syncNoticeHeader = "X-Siyuan-Sync-Notice"
+const repoNoticeHeader = "X-Siyuan-Repo-Notice"
 
 func performSyncContract(c *gin.Context, request apicontract.PerformSyncRequest) (ret apicontract.Response[apicontract.Null]) {
 	confSyncSnapshot := model.Conf.LoadSync()
@@ -335,6 +336,10 @@ func performSyncFailure(c *gin.Context, err error) apicontract.Response[apicontr
 
 // 预览和执行同步都可能被取消，两者通过同一通知 ID 合并 HTTP 和 WebSocket 提示。
 func syncFailureMessage(c *gin.Context, err error) string {
+	repoMessage, repoNotice := model.RepoFailureNotice(err, false)
+	if repoNotice != "" {
+		c.Header(repoNoticeHeader, repoNotice)
+	}
 	if version := c.GetHeader(syncNoticeHeader); version == "1" || version == "2" {
 		notice, pushed := model.SyncErrorNoticeFor(err)
 		if version == "2" && notice.ID != "" {
@@ -345,6 +350,9 @@ func syncFailureMessage(c *gin.Context, err error) string {
 		if version == "1" && pushed {
 			c.Header(syncNoticeHeader, "pushed")
 		}
+	}
+	if repoNotice != "" {
+		return repoMessage
 	}
 	return err.Error()
 }

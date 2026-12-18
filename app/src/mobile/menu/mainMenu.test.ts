@@ -3,6 +3,7 @@ import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
 import {ModuleKind, transpileModule} from "typescript";
+import {feedbackURL} from "../../util/feedback";
 
 test("native mobile menus list workspaces before navigation and omit the standalone Markdown entry", () => {
     const compiled = transpileModule(readFileSync("src/mobile/menu/mainMenu.ts", "utf8"), {
@@ -53,6 +54,7 @@ test("native mobile menus list workspaces before navigation and omit the standal
                 isDisabledFeature: () => false,
                 isInMobileApp: () => true,
                 getHostCapabilities: () => ({importExport: true}),
+                feedbackURL,
                 getSettingTabDefs: (): never[] => [],
                 escapeAttr: (value: string) => value,
                 canManageMobileWorkspaces: () => Object.keys(host).length > 0,
@@ -60,6 +62,7 @@ test("native mobile menus list workspaces before navigation and omit the standal
             }),
         });
         const html = exports.renderMobileMainMenuHTML();
+        assert.ok(html.includes("https://liuyun.io/article/1686530886208"));
         assert.deepEqual([...html.matchAll(/data-menu-group="([^"]+)"/g)].slice(0, 2).map(match => match[1]),
             ["workspaces", "navigation"]);
         assert.equal(html.includes('class="b3-menu__group fn__none" data-menu-group="workspaces"'), !Object.keys(host).length);

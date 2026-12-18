@@ -285,7 +285,7 @@ if (process.versions.electron && process.type === "browser") {
             const css = sass.compile(path.join(__dirname, "../src/assets/scss/mobile.scss"), {
                 logger: sass.Logger.silent,
             }).css;
-            const modules = ["util/escape.ts", "config/search/normalize.ts", "mobile/menu/searchFilter.ts",
+            const modules = ["util/escape.ts", "util/feedback.ts", "config/search/normalize.ts", "mobile/menu/searchFilter.ts",
                 "mobile/dock/mobileFilterInput.ts", "mobile/menu/mainMenuCollapse.ts", "mobile/menu/workspaceManager.ts",
                 "mobile/menu/workspaceMenu.ts", "card/flashcardV2Resume.ts", "card/flashcardMenu.ts",
                 "mobile/menu/mainMenu.ts", "mobile/menu/mainMenuSearch.ts",

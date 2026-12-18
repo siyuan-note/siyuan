@@ -9,6 +9,9 @@ import {withFetchTimeout} from "../util/fetchTimeout";
 const source = transpileModule(readFileSync(join(__dirname, "processSystem.ts"), "utf8"), {
     compilerOptions: {module: ModuleKind.CommonJS},
 }).outputText;
+const exportSource = transpileModule(readFileSync(join(__dirname, "../util/exportSystemLog.ts"), "utf8"), {
+    compilerOptions: {module: ModuleKind.CommonJS},
+}).outputText;
 
 const loadDialog = (importExport: boolean, isMobile: boolean, request: () => Promise<unknown>) => {
     const saved: string[] = [];
@@ -16,20 +19,23 @@ const loadDialog = (importExport: boolean, isMobile: boolean, request: () => Pro
     let content = "";
     const buttons = new Map<string, {disabled: boolean; click?: () => Promise<void>}>();
     const exports = {} as typeof import("./processSystem");
-    runInNewContext(source, {
-        exports,
+    const logActions = {};
+    const context = {
         require: (id: string) => ({
+            "../util/exportSystemLog": logActions,
             "../constants": {Constants: {SIYUAN_VERSION: "test", DIALOG_STATEEXCEPTED: "abnormal"}},
-            "../util/fetch": {fetchSyncPost: (url: string) => {
+            "./fetch": {fetchSyncPost: (url: string) => {
                 assert.equal(url, "/api/system/exportLog");
                 return request();
             }},
-            "../util/fetchTimeout": {withFetchTimeout},
+            "./fetchTimeout": {withFetchTimeout},
+            "./hostCapabilities": {getHostCapabilities: () => ({importExport})},
             "../util/hostCapabilities": {getHostCapabilities: () => ({importExport})},
             "../util/functions": {isMobile: () => isMobile},
             "../protyle/util/compatibility": {saveExportFile: async (url: string) => { saved.push(url); }},
             "./hostQuit": {createHostQuitGuard: () => ({})},
             "./message": {showMessage: (...args: unknown[]) => errors.push(args)},
+            "../dialog/message": {showMessage: (...args: unknown[]) => errors.push(args)},
             "./adaptiveDialog": {AdaptiveDialog: class {
                 public element = {
                     isConnected: true,
@@ -48,7 +54,9 @@ const loadDialog = (importExport: boolean, isMobile: boolean, request: () => Pro
         document: {getElementById: (): null => null},
         window: {siyuan: {languages: {exportSystemLog: "Export log", _kernel: {97: "Exit", 290: "Export failed"}}}},
         console: {warn() {}},
-    });
+    };
+    runInNewContext(exportSource, {...context, exports: logActions});
+    runInNewContext(source, {...context, exports});
     exports.transactionError();
     return {saved, errors, buttons, content};
 };

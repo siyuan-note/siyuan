@@ -6,6 +6,7 @@ package model
 
 import (
 	"context"
+	"errors"
 
 	"github.com/siyuan-note/dejavu"
 	"github.com/siyuan-note/siyuan/kernel/util"
@@ -24,11 +25,29 @@ type notifiedSyncError struct {
 func (err notifiedSyncError) Unwrap() error { return err.error }
 
 func pushSyncNotice(msg string, code, closeTimeout int) SyncErrorNotice {
+	return broadcastSyncNotice(msg, code, closeTimeout, "")
+}
+
+func broadcastSyncNotice(msg string, code, closeTimeout int, repoNotice string) SyncErrorNotice {
 	notice := SyncErrorNotice{
 		ID: "sync-notice-" + util.RandString(16), Message: msg, Code: code, CloseTimeout: closeTimeout,
 	}
-	util.BroadcastByType("main", "msg", code, msg, map[string]any{"id": notice.ID, "closeTimeout": closeTimeout})
+	data := map[string]any{"id": notice.ID, "closeTimeout": closeTimeout}
+	if repoNotice != "" {
+		data["repoNotice"] = repoNotice
+	}
+	util.BroadcastByType("main", "msg", code, msg, data)
 	return notice
+}
+
+func pushBootSyncError(msg string, err error) {
+	if !errors.Is(err, dejavu.ErrRepoFatal) {
+		util.PushErrMsg(msg, 0)
+		return
+	}
+	if _, pushed := SyncErrorNoticeFor(err); !pushed {
+		pushSyncError(msg, err)
+	}
 }
 
 func isSyncCanceled(err error) bool {
@@ -40,7 +59,8 @@ func pushSyncError(msg string, err error) error {
 	if msg == "" || IsSyncCloudPending(err) || isSyncCanceled(err) {
 		return err
 	}
-	return notifiedSyncError{err, pushSyncNotice(msg, -1, 0)}
+	_, repoNotice := RepoFailureNotice(err, false)
+	return notifiedSyncError{err, broadcastSyncNotice(msg, -1, 0, repoNotice)}
 }
 
 // IsSyncCloudPending 仅在所有错误原因均为等待云端确认时返回 true，避免隐藏同时发生的实际失败。

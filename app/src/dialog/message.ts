@@ -55,7 +55,8 @@ export const initMessage = () => {
     });
 
     document.querySelectorAll("#tempMessage > div").forEach((item) => {
-        showMessage(item.innerHTML, parseInt(item.getAttribute("data-timeout")), item.getAttribute("data-type"), item.getAttribute("data-message-id"));
+        showMessage(item.innerHTML, parseInt(item.getAttribute("data-timeout")), item.getAttribute("data-type"),
+            item.getAttribute("data-message-id"), item.getAttribute("data-repo-notice"));
         item.remove();
     });
     try {
@@ -72,7 +73,7 @@ export const initMessage = () => {
 };
 
 // type: info/error; timeout: 0 手动关闭；-1 永不关闭
-export const showMessage = (message: string, timeout = 6000, type = "info", messageId?: string) => {
+export const showMessage = (message: string, timeout = 6000, type = "info", messageId?: string, repoNotice?: string) => {
     if (!message) {
         return;
     }
@@ -111,6 +112,9 @@ id="tempMessage"></div>`);
 data-timeout="${timeout}" 
 data-type="${type}" 
 data-message-id="${safeMessageId || ""}">${safeMessage}</div>`);
+        if (typeof repoNotice === "string") {
+            tempMessages.lastElementChild.setAttribute("data-repo-notice", repoNotice);
+        }
         return;
     }
     const id = safeMessageId || genUUID();
@@ -122,6 +126,9 @@ data-message-id="${safeMessageId || ""}">${safeMessage}</div>`);
     if (existElement) {
         window.clearTimeout(parseInt(existElement.getAttribute("data-timeoutid")));
         existElement.innerHTML = content;
+        if (repoNotice && type === "error") {
+            mountRepoNotice(existElement, repoNotice);
+        }
         if (type === "error") {
             existElement.classList.add("b3-snackbar--error");
         } else {
@@ -146,6 +153,9 @@ data-message-id="${safeMessageId || ""}">${safeMessage}</div>`);
     messagesElement.parentElement.classList.add("b3-snackbars--show");
     messagesElement.parentElement.style.zIndex = (++window.siyuan.zIndex).toString();
     messagesElement.insertAdjacentHTML("afterbegin", messageHTML + "</div>");
+    if (repoNotice && type === "error") {
+        mountRepoNotice(messagesElement.firstElementChild, repoNotice);
+    }
     setTimeout(() => {
         messagesElement.querySelectorAll(".b3-snackbar--hide").forEach(item => {
             item.classList.remove("b3-snackbar--hide");
@@ -160,6 +170,11 @@ data-message-id="${safeMessageId || ""}">${safeMessage}</div>`);
         behavior: "smooth"
     });
     return id;
+};
+
+const mountRepoNotice = (element: Element, metadata: string) => {
+    const {renderRepoNotice}: typeof import("./repoNotice") = require("./repoNotice");
+    renderRepoNotice(element.querySelector(".b3-snackbar__content"), metadata);
 };
 
 export const hideMessage = (id?: string) => {

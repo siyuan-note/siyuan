@@ -15,6 +15,7 @@ import {MenuItem} from "../menus/Menu";
 import {Constants} from "../constants";
 import {escapeAriaLabel} from "../util/escape";
 import {openLink} from "../editor/openLink";
+import {feedbackURL} from "../util/feedback";
 import {waitForPendingTransactions} from "../protyle/util/transactionQueue";
 
 export const initStatus = (isWindow = false) => {
@@ -79,11 +80,7 @@ export const initStatus = (isWindow = false) => {
                             label: window.siyuan.languages.feedback,
                             icon: "iconFeedback",
                             click: () => {
-                                if ("zh-CN" === window.siyuan.config.lang) {
-                                    openLink(window.siyuan.ws.app, "https://ld246.com/article/1649901726096");
-                                } else {
-                                    openLink(window.siyuan.ws.app, "https://liuyun.io/article/1686530886208");
-                                }
+                                openLink(window.siyuan.ws.app, feedbackURL(window.siyuan.config.lang));
                             }
                         }).element);
                         /// #if !BROWSER

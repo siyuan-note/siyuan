@@ -15,9 +15,65 @@ import (
 	"os"
 	"strings"
 
+	"github.com/siyuan-note/dejavu"
 	"github.com/siyuan-note/dejavu/cloud"
+	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/studio-b12/gowebdav"
 )
+
+// 状态栏和 API 使用简短的本地化原因，通知另附操作建议。路径、对象 ID 和原始错误只写日志。
+var repoFailureReasons = []struct {
+	cause     error
+	key       int
+	folderKey int
+	advice    string
+}{
+	{dejavu.ErrInvalidSnapshotRef, 487, 0, "local"},
+	{dejavu.ErrMissingSnapshotIndex, 488, 0, "local"},
+	{dejavu.ErrMissingLatestIndex, 489, 503, "all"},
+	{dejavu.ErrMissingSyncIndex, 490, 504, "all"},
+	{dejavu.ErrSnapshotIndexMismatch, 491, 0, "local"},
+	{dejavu.ErrInvalidSnapshotIndex, 492, 0, "local"},
+	{dejavu.ErrMissingSnapshotFile, 493, 0, "local"},
+	{dejavu.ErrMissingSnapshotChunk, 494, 0, "local"},
+	{dejavu.ErrRepoReadPermission, 495, 0, "permission"},
+	{dejavu.ErrSnapshotFileRead, 496, 0, "local"},
+	{dejavu.ErrInconsistentIndexedFile, 497, 0, "local"},
+	{dejavu.ErrCloudFileMismatch, 498, 505, "retry"},
+	{dejavu.ErrCloudChunkMismatch, 499, 506, "retry"},
+	{dejavu.ErrCloudHistoryMismatch, 500, 507, "history"},
+	{dejavu.ErrMissingSyncData, 501, 0, "all"},
+	{dejavu.ErrMissingBackupData, 502, 0, "local"},
+}
+
+func repoFailureReason(err error, provider int) (int, string) {
+	for _, reason := range repoFailureReasons {
+		if errors.Is(err, reason.cause) {
+			if provider == conf.ProviderLocal && reason.folderKey != 0 {
+				return reason.folderKey, reason.advice
+			}
+			return reason.key, reason.advice
+		}
+	}
+	return 23, "all"
+}
+
+// RepoFailureNotice 为 HTTP 和 WebSocket 提供相同的通知元数据。仅传递内置标识，按钮由前端按宿主能力生成。
+func RepoFailureNotice(err error, backup bool) (message, notice string) {
+	if !errors.Is(err, dejavu.ErrRepoFatal) {
+		return "", ""
+	}
+	storage := Conf.Sync.Load().Provider
+	key, advice := repoFailureReason(err, storage)
+	title := 80
+	if backup {
+		title = 84
+	}
+	provider := conf.ProviderToStr(storage)
+	message = fmt.Sprintf(Conf.Language(title), Conf.Language(key)+" (Provider: "+provider+")")
+	notice = fmt.Sprintf("%d;%d;%s;%s", title, key, advice, provider)
+	return
+}
 
 // cloudLockErrorDetail 仅展示本地化的错误类别和主机名，不展示请求地址、凭据或响应正文。
 func cloudLockErrorDetail(err error, language func(int) string) string {

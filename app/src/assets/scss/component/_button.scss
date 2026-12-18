@@ -201,6 +201,21 @@ $active: var(--b3-button-active, var(--b3-theme-primary-lighter));
     }
   }
 
+  &--snackbar {
+    color: inherit;
+    font-size: inherit;
+    background-color: transparent;
+    @include feedback(color-mix(in srgb, currentColor 18%, transparent), color-mix(in srgb, currentColor 24%, transparent));
+
+    @media (pointer: coarse) {
+      min-height: 44px;
+    }
+  }
+
+  &--snackbar-emphasis {
+    background-color: color-mix(in srgb, currentColor 12%, transparent);
+  }
+
   &--white {
     padding: 4px 8px;
     font-size: 12px;

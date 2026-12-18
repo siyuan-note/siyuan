@@ -139,6 +139,10 @@ var downloadCloudSnapshot = contractHandler(apicontract.DownloadCloudSnapshot, f
 
 var uploadCloudSnapshot = contractHandler(apicontract.UploadCloudSnapshot, func(c *gin.Context, request apicontract.UploadCloudSnapshotRequest) apicontract.Response[apicontract.Null] {
 	if err := model.UploadCloudSnapshot(request.Tag, request.ID); err != nil {
+		if message, notice := model.RepoFailureNotice(err, true); notice != "" {
+			c.Header(repoNoticeHeader, notice)
+			return apicontract.Failure[apicontract.Null](-1, message)
+		}
 		return apicontract.Failure[apicontract.Null](-1, err.Error())
 	}
 

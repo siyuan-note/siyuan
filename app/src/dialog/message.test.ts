@@ -7,7 +7,7 @@ import {test} from "node:test";
 import {promisify} from "node:util";
 import {ScriptTarget, transpileModule} from "typescript";
 
-const cases = async (source: string, styles: string[], themes: string[], notifications: string[]) => {
+const cases = async (source: string, styles: string[], themes: string[], notifications: string[], repoSource: string, repoLang: ILanguages) => {
     const check = require("node:assert/strict");
     let ownsKernel = true;
     let finish: () => void;
@@ -17,7 +17,7 @@ const cases = async (source: string, styles: string[], themes: string[], notific
     const dependencies = {
         sessionStorage: {setItem: session.set.bind(session), getItem: session.get.bind(session), removeItem: session.delete.bind(session)},
         genUUID: () => "test-message", Constants: {SIYUAN_VERSION: "test"}, progressLoading: () => {},
-        getHostCapabilities: () => ({remoteKernel: !ownsKernel, ownsKernel}),
+        getHostCapabilities: () => ({remoteKernel: !ownsKernel, ownsKernel, importExport: ownsKernel}),
         sanitizeKernelHTML: (value: string) => value,
         fetchPost: (url: string, data: {version: string}, callback: () => void) => {
             check.equal(url, "/api/system/downloadUpdate");
@@ -29,9 +29,25 @@ const cases = async (source: string, styles: string[], themes: string[], notific
             });
         },
     };
-    const api = new Function(...Object.keys(dependencies), source + "return {initMessage, showMessage, rememberSnapshotRollback};")(
-        ...Object.values(dependencies));
-    window.siyuan = {zIndex: 0, languages: {rollbackCompleted: "Rollback completed", close: "Close"}, config: {system: {workspaceDir: "/notes"}}} as unknown as typeof window.siyuan;
+    const links: string[] = [];
+    const saved: string[] = [];
+    let exported = 0;
+    const repoDependencies = {
+        ...dependencies,
+        openLink: (_app: unknown, url: string) => links.push(url),
+        fetchSyncPost: async (url: string) => {
+            check.equal(url, "/api/system/exportLog");
+            exported++;
+            return {code: 0, data: {zip: "/export/system-log.zip"}};
+        },
+        withFetchTimeout: (run: () => Promise<unknown>) => run(),
+        saveExportFile: (file: string) => saved.push(file),
+    };
+    const repo = new Function(...Object.keys(repoDependencies), repoSource + "return {renderRepoNotice};")(...Object.values(repoDependencies));
+    const api = new Function(...Object.keys(dependencies), "require", source + "return {initMessage, showMessage, rememberSnapshotRollback};")(
+        ...Object.values(dependencies), (name: string) => {check.equal(name, "./repoNotice"); return repo;});
+    window.siyuan = {zIndex: 0, languages: {...repoLang, rollbackCompleted: "Rollback completed", close: "Close"},
+        ws: {}, config: {lang: "zh-CN", system: {workspaceDir: "/notes"}}} as unknown as typeof window.siyuan;
     const message = document.createElement("div");
     message.id = "message";
     document.body.append(message);
@@ -40,6 +56,7 @@ const cases = async (source: string, styles: string[], themes: string[], notific
     api.showMessage(startup, -1, "info", "startup");
     api.showMessage(startupError, 0, "error", "startup-error");
     api.showMessage(notifications[0], -1, "info", "startup-actions");
+    api.showMessage("Short status", 0, "error", "repo", "80;490;all;SiYuan");
     check.equal(document.querySelector('#tempMessage [data-message-id="startup"]').innerHTML, startup);
     check.equal(document.querySelector('#tempMessage [data-message-id="startup-error"]').innerHTML, startupError);
     check.equal(document.querySelectorAll("#tempMessage .b3-snackbar__body").length, 1);
@@ -55,6 +72,40 @@ const cases = async (source: string, styles: string[], themes: string[], notific
     const notify = () => api.showMessage(notification, -1, "info", "update-notify");
     const button = () => message.querySelector<HTMLButtonElement>('[data-id="update-notify"] [data-type="download-update"]');
     const tick = () => new Promise(resolve => setTimeout(resolve, 30));
+    const repoContent = message.querySelector<HTMLElement>('[data-id="repo"] .b3-snackbar__content');
+    check.ok(repoContent.textContent.includes(repoLang._kernel[490]));
+    check.ok(repoContent.textContent.includes(repoLang.repoLogAll));
+    check.equal(repoContent.textContent.match(/vtest/g).length, 1);
+    const logButton = repoContent.querySelector<HTMLButtonElement>('[data-action="export-log"]');
+    logButton.click();
+    logButton.click();
+    check.equal(logButton.disabled, true);
+    await tick();
+    check.equal(logButton.disabled, false);
+    check.equal(exported, 1);
+    check.deepEqual(saved, ["/export/system-log.zip"]);
+    check.equal(links.length, 0);
+    notifications.push(repoContent.innerHTML);
+    const feedback = repoContent.querySelector<HTMLButtonElement>('[data-action="feedback"]');
+    feedback.click();
+    window.siyuan.config.lang = "zh-TW";
+    feedback.click();
+    window.siyuan.config.lang = "en";
+    feedback.click();
+    check.deepEqual(links, ["https://ld246.com/article/1649901726096", "https://liuyun.io/article/1686530886208",
+        "https://liuyun.io/article/1686530886208"]);
+    ownsKernel = false;
+    api.showMessage("Backup", 0, "error", "repo", "84;502;local;WebDAV");
+    check.equal(repoContent.isConnected, false);
+    const remote = message.querySelector('[data-id="repo"]');
+    check.ok(remote.textContent.includes(repoLang.repoBackupFailed));
+    check.ok(remote.textContent.includes(repoLang.repoLogRemote));
+    check.equal(remote.querySelector('[data-action="export-log"]'), null);
+    check.ok(remote.querySelector('[data-action="feedback"]'));
+    api.showMessage("Fallback", 0, "error", "repo", "80;490;all;untrusted");
+    check.equal(remote.querySelector("[data-action]"), null);
+    check.equal(remote.textContent, "Fallback vtest");
+    ownsKernel = true;
     notify();
     button().click();
     check.equal(button().disabled, true);
@@ -247,8 +298,15 @@ const cases = async (source: string, styles: string[], themes: string[], notific
                                 body.getBoundingClientRect().bottom + 7, "actions start below the body"));
                         }
                         const last = buttons.at(-1);
-                        if (last && body) check.ok(Math.abs(last.getBoundingClientRect().right - body.getBoundingClientRect().right) < 1,
-                            "the final action is aligned to the right edge");
+                        if (last && body) {
+                            if (parent.classList.contains("b3-snackbar__actions--start")) {
+                                check.ok(Math.abs(buttons[0].getBoundingClientRect().left - body.getBoundingClientRect().left) < 1,
+                                    "repository actions start below the reason");
+                            } else {
+                                check.ok(Math.abs(last.getBoundingClientRect().right - body.getBoundingClientRect().right) < 1,
+                                    "the final action is aligned to the right edge");
+                            }
+                        }
                         const compactButton = notificationContent.querySelector<HTMLElement>(":scope > .b3-snackbar__action");
                         if (compactButton && notification.dataset.id === `fixture-${compactIndex}` && width === 1024 && fontSize === 14) {
                             const text = doc.createRange();
@@ -324,6 +382,9 @@ test("notifications preserve inline reading order, custom layouts, actions, retr
     }).css);
     const themes = ["daylight", "midnight"].map(name => readFileSync(`appearance/themes/${name}/theme.css`, "utf8"));
     const lang = JSON.parse(readFileSync("appearance/langs/zh-CN.json", "utf8"));
+    const repoSource = transpileModule(["util/escape", "util/feedback", "util/exportSystemLog", "dialog/repoNotice"]
+        .map(file => readFileSync(`src/${file}.ts`, "utf8").replace(/^import .*;\r?\n/gm, "").replace(/^export /gm, ""))
+        .join("\n") + "\nconst escape = escapeHtmlTextAndAttr;", {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
     const button = (label: string) => `<button type="button" class="b3-button b3-button--white">${label}</button>`;
     const updateTemplate = readFileSync("../kernel/model/updater.go", "utf8")
         .match(/message = fmt.Sprintf\(`([^`]+b3-snackbar__actions[^`]+)`/)[1];
@@ -380,7 +441,8 @@ app.whenReady().then(async () => {
         await win.loadURL("about:blank");
         console.log(await win.webContents.executeJavaScript(${JSON.stringify(
         "const __name = value => value; (" + cases.toString() + ")(" + JSON.stringify(source) + ", " + JSON.stringify(styles) +
-        ", " + JSON.stringify(themes) + ", " + JSON.stringify(notifications) + ")")}));
+        ", " + JSON.stringify(themes) + ", " + JSON.stringify(notifications) + ", " + JSON.stringify(repoSource) +
+        ", " + JSON.stringify(lang) + ")")}));
         app.exit(0);
     } catch (error) { console.error(error); app.exit(1); }
 });`);

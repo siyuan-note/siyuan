@@ -18,6 +18,7 @@ import {openTemplateManager} from "../../template/manager";
 import {isDisabledFeature, isInMobileApp} from "../../protyle/util/compatibility";
 import {getHostCapabilities} from "../../util/hostCapabilities";
 import {escapeAttr} from "../../util/escape";
+import {feedbackURL} from "../../util/feedback";
 import {getSettingTabDefs, settingTabToMenuId, type ISettingTabShell, type TSettingTab} from "../../config/setting/tabs";
 import {canManageMobileWorkspaces} from "./workspaceManager";
 
@@ -278,8 +279,7 @@ export const MOBILE_MAIN_MENU_GROUPS: IMobileMainMenuGroup[] = [{
         id: "menuFeedback",
         icon: "iconFeedback",
         label: lang("feedback"),
-        href: () => "zh-CN" === window.siyuan.config.lang ?
-            "https://ld246.com/article/1649901726096" : "https://liuyun.io/article/1686530886208",
+        href: () => feedbackURL(window.siyuan.config.lang),
     }],
 }];
 

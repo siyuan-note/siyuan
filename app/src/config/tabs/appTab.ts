@@ -8,6 +8,7 @@ import type {SettingTabBuilder} from "../setting/builder";
 import {confirmResetSettings} from "../setting/reset";
 import {Constants} from "../../constants";
 import {fetchPost} from "../../util/fetch";
+import {exportSystemLog} from "../../util/exportSystemLog";
 /// #if !MOBILE
 import {reloadUI} from "../../layout/util";
 /// #endif
@@ -407,11 +408,8 @@ const registerAppMaintenanceGroup = (tab: SettingTabBuilder) => {
             label: window.siyuan.languages.export,
             icon: "iconDownload",
             afterMount: (root) => {
-                root.querySelector("#exportLog")?.addEventListener("click", () => {
-                    fetchPost("/api/system/exportLog", {}, (response) => {
-                        void saveExportFile(response.data.zip);
-                    });
-                });
+                const button = root.querySelector<HTMLButtonElement>("#exportLog");
+                button?.addEventListener("click", () => exportSystemLog(button));
             },
         });
     }

@@ -160,11 +160,26 @@ html[data-frontend="browser-desktop"] body:not(.body--toolbar-hide):not(.body--w
     align-items: center;
     gap: 8px;
     min-width: 0;
+
+    &--start {
+      justify-content: flex-start;
+    }
   }
 
   &__body {
     flex: 0 0 100%;
     min-width: 0;
+
+    &--stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      line-height: max(20px, 1.4em);
+    }
+  }
+
+  &__hint {
+    opacity: .8;
   }
 
   &__action {

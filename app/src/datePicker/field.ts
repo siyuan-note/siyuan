@@ -21,7 +21,10 @@ export const setDateInputDraft = (input: HTMLInputElement, value: string) => {
 
 export const getTimeInputValue = (input: HTMLInputElement) => {
     const compact = compactTimeDrafts.get(input);
-    const draft = getDateInputDraft(input);
+    const segment = currentSegmentDraft(input);
+    const draft = segment?.draft ?? input.value;
+    // 小时首位仍可续输。分钟已完整时，按显示的两位小时校验和提交，保留原始分段供后续输入。
+    if (segment && /^\d:\d{2}(?:$|:)/.test(draft)) { return segment.display; }
     return compact?.draft === draft ? compact.value : normalizeTimeDraft(draft);
 };
 

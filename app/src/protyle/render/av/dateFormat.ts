@@ -1,3 +1,4 @@
+import {parsePastedDateTime} from "../../../datePicker/model";
 import {isAVDateType} from "./capabilities";
 import {formatLunarDate, lunarToSolar, parseLunarDate, solarToLunar} from "./lunarCalendar";
 const pad = (value: number) => value.toString().padStart(2, "0");
@@ -174,8 +175,15 @@ export const parseDateValue = (value: string, format: TAVDateFormat = "", allowL
     if (endpoints.length > 2) {
         return {content: null, isNotEmpty: false, content2: null, isNotEmpty2: false, hasEndDate: false, isNotTime: true};
     }
-    const start = parseDateEndpoint(endpoints[0], format, allowLunar);
-    const end = endpoints.length === 2 ? parseDateEndpoint(endpoints[1], format, allowLunar) : undefined;
+    const parseEndpoint = (text: string) => {
+        const timestamp = parsePastedDateTime(text, format === "full" || format === "lunar" || !format ? undefined : format);
+        if (!timestamp) { return parseDateEndpoint(text, format, allowLunar); }
+        // 与日期选择器一致，先校验完整时间，再按数据库的分钟精度写入。
+        const [date, time] = timestamp.split("T");
+        return parseDateEndpoint(date + " " + time.slice(0, 5), "", false);
+    };
+    const start = parseEndpoint(endpoints[0]);
+    const end = endpoints.length === 2 ? parseEndpoint(endpoints[1]) : undefined;
     if (!start || (endpoints.length === 2 && !end)) {
         return {content: null, isNotEmpty: false, content2: null, isNotEmpty2: false, hasEndDate: false, isNotTime: true};
     }

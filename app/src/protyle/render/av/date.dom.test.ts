@@ -455,6 +455,25 @@ test("date panels embed a shared calendar without changing range, batch, clear o
         equal(confirmations, 2, "An invalid end prevents closing from the start calendar");
         equal(updates.length, beforeConfirm + 2, "Confirmation validates both endpoints before saving");
         close();
+        Object.assign(initial, {content: new Date(2026, 11, 18, 23, 15).getTime(), hasEndDate: false});
+        inputs = mount(true);
+        const midnight = panel.querySelector<HTMLInputElement>('[data-date-picker-part="time"]');
+        midnight.focus();
+        const typeTime = (digit: string) => midnight.dispatchEvent(new InputEvent("beforeinput",
+            {data: digit, inputType: "insertText", bubbles: true, cancelable: true}));
+        typeTime("0");
+        equal(midnight.value, "00:15", "A single zero displays midnight and retains the minute");
+        equal(midnight.selectionStart, 0, "The hour still accepts a second digit");
+        midnight.setSelectionRange(4, 4);
+        midnight.click();
+        typeTime("1");
+        typeTime("8");
+        equal(midnight.value, "00:18", "Replacing minutes retains the displayed hour");
+        dayKey("Enter");
+        equal(confirmations, 3, "Enter from the minute segment closes the panel");
+        equal(updates.length, beforeConfirm + 3, "Enter saves the edited time once");
+        equal(updates.at(-1).content, new Date(2026, 11, 18, 0, 18).getTime(), "Saved time matches the display");
+        Object.assign(initial, savedInitial);
         panel.removeEventListener("click", onClose);
 
         Object.assign(window, {nativeDatePanel: {panel, updates, mount, close: () => close()}});

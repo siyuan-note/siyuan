@@ -288,6 +288,23 @@
 		"copied": "Kopirano",
 		"close": "Zatvori"
 	},
+	"sv": {
+		"startupFailed": "SiYuan kunde inte starta",
+		"startupStage": "Misslyckat steg: ${stage}",
+		"startupReload": "Ladda om",
+		"startupCopy": "Kopiera feldetaljer",
+		"startupTimeout": "Tidsgränsen för start löpte ut",
+		"startupStagePage": "Läser in sidan",
+		"startupStageConfiguration": "Läser konfiguration",
+		"startupStageEngine": "Läser in redigeringsmotorn",
+		"startupStagePlugins": "Läser in plugins",
+		"startupStageStorage": "Läser inställningar",
+		"startupStageLanguage": "Läser in språkpaketet",
+		"startupStageInterface": "Initierar gränssnittet",
+		"startupCopyFailed": "Kunde inte kopiera. Markera och kopiera feldetaljerna manuellt",
+		"copied": "Kopierat",
+		"close": "Stäng"
+	},
 	"th": {
 		"startupFailed": "ไม่สามารถเริ่ม SiYuan ได้",
 		"startupStage": "ขั้นตอนที่ล้มเหลว: ${stage}",

@@ -49,6 +49,7 @@ import {
     removeBlock,
     removeBlockPreservingSelectionMode,
     removeCrossBlockRange,
+    removeEmptyCallout,
     removeImage
 } from "./remove";
 import {
@@ -547,6 +548,12 @@ export const keydown = (protyle: IProtyle, editorElement: HTMLElement) => {
                 return;
             }
             if (event.key === "Backspace" || event.key === "Delete") {
+                if (event.key === "Backspace" && !event.altKey && !event.shiftKey && isNotCtrl(event) &&
+                    removeEmptyCallout(protyle, calloutTitleElement, range)) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    return;
+                }
                 const offset = getTitleOffset(range);
                 if (range.collapsed && ((event.key === "Backspace" && offset.start === 0) ||
                     (event.key === "Delete" && offset.end === getTitleLength()))) {

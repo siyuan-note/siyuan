@@ -108,7 +108,8 @@ import {
     ICrossBlockComposition,
     prepareCrossBlockComposition,
     removeBlockPreservingSelectionMode,
-    removeCrossBlockRange
+    removeCrossBlockRange,
+    removeEmptyCallout
 } from "./remove";
 import {highlightRender} from "../render/highlightRender";
 import {openAttr} from "../../menus/commonMenuItem";
@@ -4610,6 +4611,14 @@ export class WYSIWYG {
                     event.stopPropagation();
                     return;
                 }
+            }
+            // 部分软键盘只发送 beforeinput，Android 已转发的退格由 keydown 处理。
+            if (calloutTitleElement && !unidentifiedState && !isComposition && !event.isComposing &&
+                event.inputType === "deleteContentBackward" &&
+                removeEmptyCallout(protyle, calloutTitleElement, getEditorRange(this.element))) {
+                event.preventDefault();
+                event.stopPropagation();
+                return;
             }
             if (crossBlockComposition && isComposition &&
                 ["insertText", "insertReplacementText", "insertCompositionText"].includes(event.inputType)) {

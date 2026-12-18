@@ -1898,6 +1898,26 @@ export const removeBlock = async (protyle: IProtyle, blockElement: Element, rang
     focusByWbr(protyle.wysiwyg.element, range);
 };
 
+export const removeEmptyCallout = (protyle: IProtyle, title: HTMLElement, range: Range) => {
+    if (protyle.disabled || !range.collapsed || !title.contains(range.startContainer) ||
+        title.textContent.replaceAll(Constants.ZWSP, "") !== "" || title.querySelector(":not(br, wbr)")) {
+        return false;
+    }
+    const block = hasClosestBlock(title);
+    const editor = protyle.wysiwyg.element;
+    // 页签共用标题样式。只有没有正文块的提示块可以直接删除，折叠和空段落都保留。
+    if (!block || block.dataset.type !== "NodeCallout" ||
+        block.querySelector(":scope > .callout-content")?.childElementCount !== 0 ||
+        !editor.contains(block) || getBlockSelectionModeElement(editor) || editor.querySelector(`.${BLOCK_SELECTION_CLASS}`)) {
+        return false;
+    }
+    block.classList.add(BLOCK_SELECTION_CLASS);
+    void removeBlock(protyle, block, range, "Backspace").finally(() => {
+        block.classList.remove(BLOCK_SELECTION_CLASS);
+    });
+    return true;
+};
+
 export const removeBlockPreservingSelectionMode = async (protyle: IProtyle, blockElement: Element, range: Range,
                                                        type: "Delete" | "Backspace" | "remove",
                                                        skipRefCheck = false) => {

@@ -68,7 +68,7 @@ const setup = () => {
     const state: EditorState = Object.create(moduleExports.DocumentTitleEditor.prototype);
     Object.defineProperty(state, "editable", {value: {blur: () => {}}});
     Object.assign(state, {
-        owner: {id: "owner", block: {rootID: "document"}, undo: {add: () => mirrors++}},
+        host: new EventTarget(), owner: {element: Object.assign(new EventTarget(), {classList: {contains: () => false}}), id: "owner", block: {rootID: "document"}, undo: {add: () => mirrors++}},
         saved: "initial", revision: "r0", composing: false, disposed: false, refreshPending: false,
         fragment: {getBlockHTML: () => html, protyle: {wysiwyg: {flushPendingInput: () => {}}}},
         refresh: async () => { refreshes++; state.refreshPending = false; },
@@ -87,7 +87,7 @@ const setup = () => {
 const tick = () => new Promise<void>(resolve => setImmediate(resolve));
 
 const markAsDraft = (state: EditorState) => {
-    state.owner.element = {classList: {contains: (name: string) => name === "document-title-dialog"}} as unknown as HTMLElement;
+    Object.assign(state.owner.element, {classList: {contains: (name: string) => name === "document-title-dialog"}});
     Object.assign(state, {updateEditable: () => {}});
 };
 
@@ -103,7 +103,8 @@ test("rename construction retains local undo and toolbar history while inline ti
         let disabled = false;
         let floating = false;
         let cleared = false;
-        const subElement = {remove: () => { floating = false; }, replaceChildren: () => { cleared = true; }};
+        const hiddenHints: unknown[] = [];
+        const subElement = {classList: {contains: () => true}, remove: () => { floating = false; }, replaceChildren: () => { cleared = true; }};
         const listeners = new Map<string, (event?: unknown) => void>();
         const wysiwygListeners = new Map<string, () => void>();
         let toolbarHides = 0;
@@ -118,6 +119,8 @@ test("rename construction retains local undo and toolbar history while inline ti
         const owner = {element: Object.assign(new EventTarget(), {classList: {contains: () => draft}}), block: {rootID: "doc"},
             preview: {element: {classList: {contains: () => !preview}}}};
         const host = {classList: {add: () => {}}, dataset: {}, closest: () => inline ? {} : null,
+            contains: (target: unknown) => target === editable,
+            removeEventListener: (type: string) => listeners.delete(type + ":capture"),
             addEventListener: (type: string, listener: (event?: unknown) => void, capture = false) =>
                 listeners.set(type + (capture ? ":capture" : ""), listener)};
         const moduleExports: {DocumentTitleEditor?: new (...args: unknown[]) => {destroy: () => void}} = {};
@@ -135,6 +138,10 @@ test("rename construction retains local undo and toolbar history while inline ti
                 toolbarUndo = run;
             },
             Constants: {TIMEOUT_INPUT: 256},
+            hideElements: (types: string[], protyle: unknown) => {
+                assert.deepEqual(Array.from(types), ["hint"]);
+                hiddenHints.push(protyle);
+            },
             hideAllElements: (types: string[]) => {
                 assert.deepEqual(Array.from(types), ["toolbar"]);
                 toolbarHides++;
@@ -153,6 +160,9 @@ test("rename construction retains local undo and toolbar history while inline ti
                 mobile: preview ? {editor: {protyle: owner}} : {}}}});
         const editor = new moduleExports.DocumentTitleEditor(owner, host, {blockDOM: "initial", revision: "r0"}, () => {}, () => {});
         assert.equal(floating, inline, "only top-bar title menus escape their clipping and stacking ancestors");
+        listeners.get("pointerdown:capture")?.({target: editable});
+        owner.element.dispatchEvent(new Event("pointerdown"));
+        assert.deepEqual(hiddenHints, draft ? [] : [owner, fragment.protyle]);
         wysiwygListeners.get("mousedown")();
         assert.equal(toolbarHides, 1, "title pointer selection hides body and title toolbars despite stopped bubbling");
         let stopped = false;
@@ -174,6 +184,8 @@ test("rename construction retains local undo and toolbar history while inline ti
             assert.equal(scheduled, 0);
         }
         editor.destroy();
+        owner.element.dispatchEvent(new Event("pointerdown"));
+        assert.equal(hiddenHints.length, draft ? 0 : 2);
         assert.equal(floating, false, "destroy removes the top-bar menu from the page");
         assert.equal(cleared, inline, "destroy clears a detached top-bar menu's content");
     }

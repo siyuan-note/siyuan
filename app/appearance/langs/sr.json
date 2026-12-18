@@ -1,4 +1,6 @@
 {
+	"trustRemoteAppLinks": "Dozvoli otvaranje spoljnih aplikacija putem veza",
+	"trustRemoteAppLinksTip": "Nakon uključivanja klikom na veze u udaljenim dokumentima možete otvoriti Zotero, VS Code, VS Code Insiders ili Obsidian na ovom uređaju. Uključite samo ako verujete sadržaju dokumenata",
 	"repoSyncFailed": "Sinhronizacija nije uspela",
 	"repoBackupFailed": "Pravljenje rezervne kopije nije uspelo",
 	"repoLogLocal": "Uz prijavu priložite sistemski dnevnik ovog uređaja",

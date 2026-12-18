@@ -1,4 +1,6 @@
 {
+	"trustRemoteAppLinks": "Allow links to open external apps",
+	"trustRemoteAppLinksTip": "When enabled clicking links in remote documents can open Zotero, VS Code, VS Code Insiders or Obsidian on this device. Enable only if you trust the document contents",
 	"repoSyncFailed": "Sync failed",
 	"repoBackupFailed": "Backup failed",
 	"repoLogLocal": "Include the system log from this device when reporting the issue",

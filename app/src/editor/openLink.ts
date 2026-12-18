@@ -20,7 +20,7 @@ import {
 } from "./assetOpen";
 import {emitOpenAsset, emitOpenLink, resolveOpenLinkEvent} from "./openLinkEvent";
 import {resolvePdfAssetLink} from "./pdfAssetLink";
-import {canOpenExternalURL, getHostCapabilities} from "../util/hostCapabilities";
+import {canOpenExternalURL, canOpenRemoteAppLink, getHostCapabilities} from "../util/hostCapabilities";
 /// #if !MOBILE
 import {openAssetNewWindow} from "../window/openNewWindow";
 /// #endif
@@ -84,7 +84,9 @@ export const openAssetByAction = (
     /// #endif
 };
 
-export const openLink = (app: App, aLink: string, event?: MouseEvent, ctrlIsPressed = false) => {
+export const openLink = (app: App, aLink: string, trigger?: MouseEvent | KeyboardEvent, ctrlIsPressed = false) => {
+    // 打开快捷键仅用于确认用户操作，组合键不参与资源打开方式和块链接的分屏判断。
+    const event = trigger && !("key" in trigger) ? trigger : undefined;
     let linkAddress = Lute.UnEscapeHTMLStr(aLink);
     const originalLinkAddress = linkAddress;
     const isAsset = linkAddress.startsWith("assets/");
@@ -156,7 +158,8 @@ export const openLink = (app: App, aLink: string, event?: MouseEvent, ctrlIsPres
         openAssetByAction(app, linkAddress, pdfParams, action);
     } else if (linkAddress) {
         /// #if !BROWSER
-        if (!canOpenExternalURL(linkAddress) || URL.parse(linkAddress)?.protocol === "file:") {
+        if (URL.parse(linkAddress)?.protocol === "file:" ||
+            (!canOpenExternalURL(linkAddress) && !canOpenRemoteAppLink(linkAddress, trigger, getHostCapabilities()))) {
             return;
         }
         shell.openExternal(linkAddress).catch((e) => {

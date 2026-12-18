@@ -1,4 +1,6 @@
 {
+	"trustRemoteAppLinks": "Toestaan dat links externe apps openen",
+	"trustRemoteAppLinksTip": "Na inschakeling kunt u op links in externe documenten klikken om Zotero, VS Code, VS Code Insiders of Obsidian op dit apparaat te openen. Schakel dit alleen in als u de inhoud vertrouwt",
 	"repoSyncFailed": "Synchronisatie mislukt",
 	"repoBackupFailed": "Back-up mislukt",
 	"repoLogLocal": "Voeg het systeemlogboek van dit apparaat toe aan de melding",

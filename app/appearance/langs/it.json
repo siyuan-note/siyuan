@@ -1,4 +1,6 @@
 {
+	"trustRemoteAppLinks": "Consenti ai link di aprire app esterne",
+	"trustRemoteAppLinksTip": "Dopo l’attivazione puoi aprire Zotero, VS Code, VS Code Insiders o Obsidian su questo dispositivo facendo clic sui link nei documenti remoti. Attiva solo se ritieni attendibile il contenuto",
 	"repoSyncFailed": "Sincronizzazione non riuscita",
 	"repoBackupFailed": "Backup non riuscito",
 	"repoLogLocal": "Allega il registro di sistema di questo dispositivo alla segnalazione",

@@ -1,4 +1,6 @@
 {
+	"trustRemoteAppLinks": "링크로 외부 앱 열기 허용",
+	"trustRemoteAppLinksTip": "활성화하면 원격 문서의 링크를 클릭하여 이 기기에서 Zotero, VS Code, VS Code Insiders 또는 Obsidian을 열 수 있습니다. 문서 내용을 신뢰하는 경우에만 활성화하세요",
 	"repoSyncFailed": "동기화 실패",
 	"repoBackupFailed": "백업 실패",
 	"repoLogLocal": "문제를 신고할 때 이 기기의 시스템 로그를 첨부하세요",

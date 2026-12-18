@@ -16,11 +16,12 @@ export const openRemoteConnection = (initialOrigin = "") => {
     let checked = false;
     let authenticated = false;
     let initialized = false;
-    let history: {origin: string, trustRemoteExtensions: boolean, trustRemoteJSEmbeds: boolean}[] = [];
+    let history: {origin: string, trustRemoteExtensions: boolean, trustRemoteJSEmbeds: boolean, trustRemoteAppLinks: boolean}[] = [];
     const dialog = new Dialog({
         titleIcon: "iconGlobe",
         title: escapeHtml(languages.connectRemoteKernel),
         width: "600px",
+        containerClassName: "remote-connection-dialog",
         content: `<div class="b3-dialog__content" style="word-break:normal;overflow-wrap:anywhere">
     <div class="ft__on-surface">${escapeHtml(languages.switchConnectionRestartTip)}</div>
     <div class="fn__hr"></div>
@@ -36,6 +37,10 @@ export const openRemoteConnection = (initialOrigin = "") => {
         <label class="fn__flex"><input data-field="embeds" type="checkbox" class="b3-switch fn__flex-center"><span class="fn__space"></span>${escapeHtml(languages.trustRemoteJSEmbeds)}</label>
         <div class="fn__hr"></div>
         <div class="ft__on-surface">${escapeHtml(languages.trustRemoteJSEmbedsTip)}</div>
+        <div class="fn__hr"></div>
+        <label class="fn__flex"><input data-field="appLinks" type="checkbox" class="b3-switch fn__flex-center"><span class="fn__space"></span>${escapeHtml(languages.trustRemoteAppLinks)}</label>
+        <div class="fn__hr"></div>
+        <div class="ft__on-surface">${escapeHtml(languages.trustRemoteAppLinksTip)}</div>
         <div data-field="auth" class="fn__none">
             <div class="fn__hr"></div>
             <input data-field="authCode" class="b3-text-field fn__block" type="password" autocomplete="current-password">
@@ -80,6 +85,7 @@ export const openRemoteConnection = (initialOrigin = "") => {
     const connect = field<HTMLButtonElement>("connect");
     const trust = field<HTMLInputElement>("trust");
     const embeds = field<HTMLInputElement>("embeds");
+    const appLinks = field<HTMLInputElement>("appLinks");
     const selectedOrigin = () => {
         try {
             return new URL(origin.value.trim()).origin;
@@ -88,8 +94,11 @@ export const openRemoteConnection = (initialOrigin = "") => {
         }
     };
     const restoreTrust = () => {
-        trust.checked = history.some(entry => entry.origin === selectedOrigin() && entry.trustRemoteExtensions);
-        embeds.checked = history.some(entry => entry.origin === selectedOrigin() && entry.trustRemoteJSEmbeds);
+        const address = selectedOrigin();
+        const entry = history.find(item => item.origin === address);
+        trust.checked = entry?.trustRemoteExtensions === true;
+        embeds.checked = entry?.trustRemoteJSEmbeds === true;
+        appLinks.checked = entry?.trustRemoteAppLinks === true;
     };
     const form = dialog.element.querySelector("form");
     const message = (value = "", error = true) => {
@@ -126,7 +135,7 @@ export const openRemoteConnection = (initialOrigin = "") => {
             }
         }
     };
-    const renderHistory = (entries: {origin: string, trustRemoteExtensions: boolean, trustRemoteJSEmbeds: boolean}[]) => {
+    const renderHistory = (entries: typeof history) => {
         history = entries;
         field("historySection").classList.toggle("fn__none", entries.length === 0);
         field("history").replaceChildren();
@@ -145,6 +154,7 @@ export const openRemoteConnection = (initialOrigin = "") => {
             const trustLabels = [
                 ["trustRemoteExtensions", "trustRemoteExtensionsTip"],
                 ["trustRemoteJSEmbeds", "trustRemoteJSEmbedsTip"],
+                ["trustRemoteAppLinks", "trustRemoteAppLinksTip"],
             ] as const;
             const labels = trustLabels.map(([key, tip]) => {
                 const trustLabel = document.createElement("label");
@@ -217,6 +227,7 @@ export const openRemoteConnection = (initialOrigin = "") => {
         const address = origin.value.trim();
         const trustRemoteExtensions = trust.checked;
         const trustRemoteJSEmbeds = embeds.checked;
+        const trustRemoteAppLinks = appLinks.checked;
         connect.disabled = true;
         message(languages.checkingRemoteKernel, false);
         try {
@@ -238,7 +249,7 @@ export const openRemoteConnection = (initialOrigin = "") => {
                 authenticated = result.authenticated;
             }
             if (authenticated) {
-                const opened = await invoke("open", {origin: address, trustRemoteExtensions, trustRemoteJSEmbeds});
+                const opened = await invoke("open", {origin: address, trustRemoteExtensions, trustRemoteJSEmbeds, trustRemoteAppLinks});
                 if (!closed && sequence === requestSequence) {
                     message(opened.error || languages.switchConnectionRestartTip, !!opened.error);
                 }
@@ -269,6 +280,7 @@ export const openRemoteConnection = (initialOrigin = "") => {
     });
     trust.addEventListener("change", reset);
     embeds.addEventListener("change", reset);
+    appLinks.addEventListener("change", reset);
     field("cancel").addEventListener("click", () => dialog.destroy());
     field("refreshCaptcha").addEventListener("click", refreshCaptcha);
     connect.addEventListener("click", () => form.requestSubmit());

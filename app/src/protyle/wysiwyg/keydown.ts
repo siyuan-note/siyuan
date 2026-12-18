@@ -2909,7 +2909,7 @@ export const keydown = (protyle: IProtyle, editorElement: HTMLElement) => {
         if (matchHotKey(window.siyuan.config.keymap.editor.general.openBy, event)) {
             const aElement = hasClosestByAttribute(range.startContainer, "data-type", "a");
             if (aElement) {
-                openLink(protyle.app, aElement.getAttribute("data-href"), undefined, false);
+                openLink(protyle.app, aElement.getAttribute("data-href"), event);
                 event.preventDefault();
                 event.stopPropagation();
                 return;

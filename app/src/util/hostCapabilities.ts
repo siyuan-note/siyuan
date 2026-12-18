@@ -4,6 +4,7 @@ export type TKernelConnection = {
     kernelOrigin: string;
     trustRemoteExtensions?: boolean;
     trustRemoteJSEmbeds?: boolean;
+    trustRemoteAppLinks?: boolean;
     extensionScriptNonce?: string;
 };
 
@@ -15,6 +16,7 @@ export type THostCapabilities = {
     documentImportExport: boolean;
     plugins: boolean;
     jsEmbeds: boolean;
+    appLinks: boolean;
     workspaces: boolean;
     customAppearance: boolean;
     widgets: boolean;
@@ -64,6 +66,7 @@ export const resolveHostCapabilities = (remoteKernel: boolean, connection: TKern
         importExport: !remoteKernel,
         documentImportExport: true,
         jsEmbeds: !remoteKernel || (matchingRemote && connection.trustRemoteJSEmbeds === true),
+        appLinks: !remoteKernel || (matchingRemote && connection.trustRemoteAppLinks === true),
         plugins: !remoteKernel || trustedExtensions,
         workspaces: !remoteKernel,
         customAppearance: !remoteKernel || trustedExtensions,
@@ -105,6 +108,17 @@ export const isExternalURLAllowed = (
 
 export const canOpenExternalURL = (url: string) =>
     isExternalURLAllowed(url, isRemoteKernel());
+
+// 只在笔记链接的点击和打开快捷键中使用，不能放宽通用导航或自动授权请求的协议限制。
+export const canOpenRemoteAppLink = (url: string, trigger: MouseEvent | KeyboardEvent | undefined,
+                                     capabilities: THostCapabilities) => {
+    if (!capabilities.remoteKernel || !capabilities.appLinks || !trigger?.isTrusted ||
+        (trigger.type !== "click" && !(trigger.type === "keydown" && "repeat" in trigger && !trigger.repeat))) {
+        return false;
+    }
+    return /^(?:zotero|vscode|vscode-insiders|obsidian):\/\/\S/i.test(url) &&
+        !/[\r\n\t]/.test(url) && URL.canParse(url);
+};
 
 export const sanitizeKernelHTML = (html: string) => {
     if (!isRemoteKernel()) {

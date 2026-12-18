@@ -2,7 +2,7 @@
 // 启动开关与连接切换共用这一份名单，新增内置参数只改这里。
 const BUILTIN_ARG_NAMES = [
     "--workspace", "--openAsHidden", "--port", "--safe-mode", "--lang",
-    "--connection-session", "--remote", "--trust-remote-extensions", "--trust-remote-js-embeds", "--markdown",
+    "--connection-session", "--remote", "--trust-remote-extensions", "--trust-remote-js-embeds", "--trust-remote-app-links", "--markdown",
 ];
 
 // 内置参数可以写成裸名（--openAsHidden）或 name=value，比较时只看等号前的名字。

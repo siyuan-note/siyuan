@@ -1,4 +1,6 @@
 {
+	"trustRemoteAppLinks": "Zezwalaj na otwieranie zewnętrznych aplikacji za pomocą linków",
+	"trustRemoteAppLinksTip": "Po włączeniu kliknięcie linku w zdalnym dokumencie może otworzyć Zotero, VS Code, VS Code Insiders lub Obsidian na tym urządzeniu. Włącz tylko wtedy, gdy ufasz treści dokumentów",
 	"repoSyncFailed": "Synchronizacja nie powiodła się",
 	"repoBackupFailed": "Nie udało się utworzyć kopii zapasowej",
 	"repoLogLocal": "Dołącz do zgłoszenia dziennik systemowy tego urządzenia",

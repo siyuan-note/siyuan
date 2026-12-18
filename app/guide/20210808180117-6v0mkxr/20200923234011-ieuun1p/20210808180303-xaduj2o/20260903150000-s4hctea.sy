@@ -381,6 +381,38 @@
 			]
 		},
 		{
+			"ID": "20261218203453-orqpu16",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261218203453-orqpu16",
+				"updated": "20261218203453"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If you trust the contents of the remote documents, select "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Allow links to open external apps"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the connection window or history, or add "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--trust-remote-app-links"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to the command line. This option is off by default and independent of plugin and script permissions. The desktop client saves your choice in the connection window per server address and port. Reconnect after changing it. Clicking a link or using the open shortcut passes it to Zotero, VS Code, VS Code Insiders or Obsidian installed on this device."
+				}
+			]
+		},
+		{
 			"ID": "20260929104853-9rh86m3",
 			"Type": "NodeHeading",
 			"Properties": {

@@ -25,7 +25,11 @@ button:disabled { opacity: .5; cursor: default; }
         transition-timing-function: cubic-bezier(.2, 0, 0, 1);
     }
 }
-#addressTip, #restartTip, #trustTip, #embedsTip { opacity: .75; }
+#addressTip,
+#restartTip,
+#trustTip,
+#embedsTip,
+#appLinksTip { opacity: .75; }
 #message { overflow-wrap: anywhere; min-height: 24px; }
 fieldset { border: 0; padding: 8px 0; margin: 0; }
 .actions, .entry { display: flex; gap: 8px; margin-top: 12px; }

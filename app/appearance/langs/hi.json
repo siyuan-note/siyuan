@@ -1,4 +1,6 @@
 {
+	"trustRemoteAppLinks": "लिंक से बाहरी ऐप खोलने की अनुमति दें",
+	"trustRemoteAppLinksTip": "सक्षम होने पर दूरस्थ दस्तावेज़ों के लिंक पर क्लिक करके इस डिवाइस पर Zotero, VS Code, VS Code Insiders या Obsidian खोल सकते हैं। दस्तावेज़ों की सामग्री पर भरोसा होने पर ही सक्षम करें",
 	"repoSyncFailed": "सिंक विफल",
 	"repoBackupFailed": "बैकअप विफल",
 	"repoLogLocal": "समस्या की रिपोर्ट में इस डिवाइस का सिस्टम लॉग संलग्न करें",

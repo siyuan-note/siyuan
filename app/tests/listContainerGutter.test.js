@@ -360,7 +360,18 @@ ${legacyMindmap ? 'custom-sy-list-mindmap="1"' : ""}>${content}${attr}</div>${p(
             check.ok(Math.abs(bounds.top + bounds.height / 2 - title.top - title.height / 2) < 1, "centered on the callout title");
             check.equal(root.firstElementChild.getBoundingClientRect().left - bounds.right, 4);
             check.equal(header.querySelector(".callout-title").getBoundingClientRect().left, titleLeft);
-            arrow.dispatchEvent(new MouseEvent("click", {bubbles: true, altKey: collapsed}));
+            // 从标题经过竖线和编辑器留白逐像素移向箭头，点击最终坐标实际命中的按钮。
+            const y = Math.floor(bounds.top + bounds.height / 2);
+            const end = Math.floor(bounds.left + bounds.width / 2);
+            let hit;
+            for (let x = Math.ceil(titleLeft + 4); x >= end; x--) {
+                const target = document.elementFromPoint(x, y);
+                hover(target, x, y, target !== hit);
+                hit = target;
+            }
+            const button = document.elementFromPoint(end, y).closest("button");
+            check.equal(button?.dataset.type, "fold", "crossing the editor margin must not replace the arrow with the block icon");
+            button.dispatchEvent(new MouseEvent("click", {bubbles: true, altKey: collapsed, clientX: end, clientY: y}));
             check.deepEqual(errors, []);
             check.equal(folded.at(-1), "tip");
         }

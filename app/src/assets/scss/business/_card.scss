@@ -2715,6 +2715,35 @@
     gap: 4px;
     padding-inline: 8px;
   }
+
+  :where(.b3-dialog__container:has(> .resize__d)) .card__v2-session-footer {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    // Keep the full action hit area above the dialog's bottom resize handle.
+    padding-block-end: 8px;
+
+    > .card__v2-session-actions {
+      grid-area: 1 / 1 / 2 / -1;
+    }
+
+    > .block__icon {
+      grid-row: 2;
+      min-block-size: 44px;
+    }
+
+    > [data-flashcard-undo] {
+      grid-column: 1;
+      margin-inline-end: 0;
+    }
+
+    > [data-type="study-later"] {
+      grid-column: 3;
+    }
+
+    > [data-type="schedule"] {
+      grid-column: 4;
+    }
+  }
 }
 
 .card__v2-session-host {

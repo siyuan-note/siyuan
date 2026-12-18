@@ -277,7 +277,8 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         menus: {menu: {element: document.createElement("div"), remove() {}}},
         languages: {flashcardNewCard: "New cards", flashcardReviewCard: "Review cards", flashcardSessionProgress: "Progress",
             flashcardHideSessionCount: "Hide count", flashcardShowSessionCount: "Show count", breadcrumb: "Breadcrumb",
-            cardShowAnswer: "Show answer", flashcardStudyLater: "Study later", ...sources.completionLanguages}};
+            cardShowAnswer: "Show answer", flashcardStudyLater: "Study later", cardRatingAgain: "Again",
+            cardRatingHard: "Hard to remember", cardRatingGood: "Good", cardRatingEasy: "Easy", ...sources.completionLanguages}};
     const load = (source, modules) => {
         const exports = {};
         new Function("require", "exports", source)(name => modules[name], exports);
@@ -408,14 +409,14 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         const reveal = modal.querySelector('[data-flashcard-action="reveal"]');
         const ratings = modal.querySelector('[data-flashcard-action="ratings"]');
         const later = footer.querySelector('[data-type="study-later"]');
-        const checkUndoArea = actions => {
+        const checkUndoArea = (actions, stacked = mobile) => {
             const row = actions.getBoundingClientRect();
             const rect = undo.getBoundingClientRect();
             const laterRect = later.getBoundingClientRect();
             assert.ok(rect.width >= 44);
             assert.ok(rect.right <= laterRect.left);
             assert.ok(Math.abs(rect.top - laterRect.top) <= 1);
-            if (mobile) {
+            if (stacked) {
                 assert.ok(rect.top >= row.bottom - 1);
                 assert.ok(rect.height >= 44);
             } else {
@@ -423,7 +424,7 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
                 assert.ok(Math.abs(rect.top - row.top) <= 1);
                 assert.ok(Math.abs(rect.bottom - row.bottom) <= 1);
             }
-            for (const y of [rect.top + 1, Math.min(innerHeight - 2, rect.bottom - (mobile ? 1 : 8))]) {
+            for (const y of [rect.top + 1, Math.min(innerHeight - 2, rect.bottom - (stacked ? 1 : 8))]) {
                 const hit = document.elementFromPoint(rect.left + rect.width / 2, y);
                 assert.ok(undo.contains(hit), JSON.stringify({mobile, y, rect, viewport: [innerWidth, innerHeight],
                     hit: hit?.className}));
@@ -439,7 +440,8 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         modal.style.width = "300px";
         modal.style.fontSize = "24px";
         assert.ok(toolbar.scrollWidth <= toolbar.clientWidth + 1);
-        checkUndoArea(ratings);
+        checkUndoArea(ratings, true);
+        assert.ok(undo.getBoundingClientRect().bottom <= modal.getBoundingClientRect().bottom + 1);
         if (mobile) {
             infoToggle.click();
             assert.equal(button.getAttribute("aria-haspopup"), "dialog");

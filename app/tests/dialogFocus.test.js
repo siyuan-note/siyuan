@@ -441,6 +441,12 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         modal.style.fontSize = "24px";
         assert.ok(toolbar.scrollWidth <= toolbar.clientWidth + 1);
         checkUndoArea(ratings, true);
+        assert.equal(getComputedStyle(footer).paddingBlockEnd, mobile ? "0px" : "8px");
+        for (const action of [later, footer.querySelector('[data-type="schedule"]')]) {
+            const rect = action.getBoundingClientRect();
+            assert.ok(rect.width >= 44 && rect.height >= 44);
+            assert.ok(action.contains(document.elementFromPoint(rect.left + rect.width / 2, rect.bottom - 1)));
+        }
         assert.ok(undo.getBoundingClientRect().bottom <= modal.getBoundingClientRect().bottom + 1);
         if (mobile) {
             infoToggle.click();

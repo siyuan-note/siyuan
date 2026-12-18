@@ -2716,10 +2716,10 @@
     padding-inline: 8px;
   }
 
-  :where(.b3-dialog__container:has(> .resize__d)) .card__v2-session-footer {
+  :where(.b3-dialog__container:not(.mobile-bottom-sheet)) .card__v2-session-footer {
     display: grid;
     grid-template-columns: auto 1fr auto auto;
-    // Keep the full action hit area above the dialog's bottom resize handle.
+    // 普通对话框底部需为缩放手柄留出空间，移动端抽屉已移除手柄。
     padding-block-end: 8px;
 
     > .card__v2-session-actions {

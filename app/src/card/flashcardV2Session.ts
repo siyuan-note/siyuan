@@ -900,9 +900,11 @@ const setReviewActionsEnabled = (dialog: IFlashcardSessionSurface, enabled: bool
     const contentElement = dialog.element.querySelector(".card__block");
     contentElement?.setAttribute("aria-busy", enabled ? "false" : "true");
     dialog.element.querySelectorAll<HTMLButtonElement>(
-        "[data-type=show], [data-type=study-later], [data-type=schedule], [data-type=card-tags], [data-type=edit-later], " +
+        "[data-type=show], [data-type=study-later], [data-type=schedule], [data-type=card-tags], [data-type=card-decks], [data-type=edit-later], " +
         "[data-type=flag], [data-rating], .card__v2-completion-actions button")
-        .forEach(button => { button.disabled = !enabled; });
+        .forEach(button => {
+            button.disabled = !enabled || (button.dataset.type === "card-decks" && window.siyuan.config.readonly);
+        });
 };
 
 const finishSession = (sessionID: string, status: "completed" | "abandoned", callback?: () => void) => {
@@ -974,8 +976,10 @@ const sessionContent = (mobile: boolean, name: string, reinforcement: boolean, e
     const lang = window.siyuan.languages;
     const iconButton = (type: string, label: string, icon: string, attrs = "", classes = toolbarClasses) =>
         `<button data-type="${type}" class="${classes}" aria-label="${escapeAriaLabel(label)}" ${attrs}><svg aria-hidden="true"><use xlink:href="#${icon}"></use></svg></button>`;
+    const decks = iconButton("card-decks", lang.flashcardReviewSet, "iconDatabase", 'aria-haspopup="dialog" disabled',
+        mobile ? actionClasses + " block__icon--touch" : actionClasses);
     const marks = iconButton("flag", lang.flashcardFlag, "iconFlag", 'aria-haspopup="menu" disabled') +
-        iconButton("card-tags", lang.flashcardCurrentCardTags, "iconTag", "disabled") +
+        iconButton("card-tags", lang.flashcardCurrentCardTags, "iconTag", "disabled") + (mobile ? "" : decks) +
         iconButton("edit-later", lang.flashcardEditLater, "iconClock", 'aria-keyshortcuts="T" data-tooltip-shortcut="T" disabled');
     const actions = iconButton("edit-source", lang.edit, "iconEdit", 'aria-keyshortcuts="E" data-tooltip-shortcut="E" disabled') +
         iconButton("read-aloud", lang.flashcardReadAloud, "iconPlay", 'aria-keyshortcuts="R" data-tooltip-shortcut="R"',
@@ -998,7 +1002,7 @@ ${mobile ? `<span class="toolbar__title toolbar__title--readonly">${flashcardSes
 ${mobile ? `<div class="protyle-breadcrumb card__v2-session-meta">
     <button type="button" class="protyle-breadcrumb__toggle" data-type="review-info" aria-expanded="false"><span class="protyle-breadcrumb__icon">${escapeHtml(lang.breadcrumb)}</span></button>
     <span class="protyle-breadcrumb__space"></span>
-    ${flashcardV2ReviewCounterHTML(true)}
+    ${decks}${flashcardV2ReviewCounterHTML(true)}
 </div>
 <div data-flashcard-info class="card__v2-session-info" hidden>
     <div class="card__v2-session-breadcrumb card__v2-session-path"><div data-flashcard-path class="protyle-breadcrumb__bar"></div></div>
@@ -2713,6 +2717,30 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                     managementOpening = false;
                 }
             };
+            const openCurrentDecks = async () => {
+                if (!canUseReviewActions() || window.siyuan.config.readonly) { return; }
+                const cardID = queue[index].card.id;
+                const generation = renderGeneration;
+                const current = () => !reviewDisposed && !sessionFinished && generation === renderGeneration &&
+                    dialog.element.dataset.dialogClosing !== "true" && queue[index]?.card.id === cardID;
+                managementOpening = true;
+                try {
+                    const {openFlashcardV2CardDecks} = await import("./flashcardV2");
+                    if (!current()) { return; }
+                    const editor = await openFlashcardV2CardDecks(cardID, managementLifecycle.signal, current, changed => {
+                        closeManagementActivity = undefined;
+                        if (!current()) { return; }
+                        managementVisited ||= changed;
+                        dialog.element.focus({preventScroll: true});
+                        void syncAfterManagement();
+                    });
+                    if (editor) { closeManagementActivity = () => editor.destroy(); }
+                } catch {
+                    if (current()) { showMessage(window.siyuan.languages.flashcardLoadFailed); }
+                } finally {
+                    managementOpening = false;
+                }
+            };
             const returnToReview = () => {
                 if (document.hasFocus() && dialog.element.getClientRects().length > 0 &&
                     (dialog.mount || window.siyuan.dialogs.at(-1)?.element.contains(dialog.element))) {
@@ -3016,7 +3044,7 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                 if (sourcePanel && !target.closest('[data-type="edit-source"]')) {
                     if (requestPending) { return; }
                     const reviewAction = target.closest(
-                        '[data-rating], [data-type="schedule"], [data-type="card-tags"], [data-type="edit-later"], [data-type="flag"], [data-type="study-later"], [data-type="undo-review"], [data-type="more"], [data-type="review-placement"]');
+                        '[data-rating], [data-type="schedule"], [data-type="card-tags"], [data-type="card-decks"], [data-type="edit-later"], [data-type="flag"], [data-type="study-later"], [data-type="undo-review"], [data-type="more"], [data-type="review-placement"]');
                     requestPending = true;
                     try {
                         await sourcePanel.close();
@@ -3218,6 +3246,7 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                     return;
                 }
                 if (target.closest('[data-type="edit-later"]')) { editCurrentLater(); return; }
+                if (target.closest('[data-type="card-decks"]')) { void openCurrentDecks(); return; }
                 if (target.closest('[data-type="card-tags"]') && canUseReviewActions()) { queryCurrentCardTags(); return; }
                 const placement = target.closest<HTMLElement>('[data-type="review-placement"]');
                 if (placement && dialog.move && canUseReviewActions()) {

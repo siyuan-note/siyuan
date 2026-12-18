@@ -23,6 +23,44 @@ const setup = () => {
     return {requests, factory};
 };
 
+test("review changes only edited decks, adds before removing and resumes a partial save", async () => {
+    const script = source.slice(source.indexOf("const flashcardDeckMode ="), source.indexOf("export const openFlashcardV2CardDecks ="));
+    const save = runInNewContext(js(script + "\nsaveFlashcardV2CardDecks;")) as
+        (id: string, inputs: Map<unknown, string>, submission: ReturnType<ReturnType<typeof setup>["factory"]>,
+            saved: () => void) => Promise<boolean>;
+    const {requests, factory} = setup();
+    const submission = factory();
+    const inputs = new Map([
+        [{value: "old", checked: false, indeterminate: false}, "include"],
+        [{value: "dynamic", checked: true, indeterminate: false}, "include"],
+        [{value: "reset", checked: false, indeterminate: true}, "exclude"],
+        [{value: "new", checked: true, indeterminate: false}, "exclude"],
+    ]);
+    let changed = 0;
+    const submit = () => save("current", inputs, submission, () => changed++);
+    const first = submit();
+    for (const mode of ["include", "automatic"]) {
+        const request = requests.at(-1);
+        assert.equal(request.payload.mode, mode);
+        assert.deepEqual(Array.from(request.payload.cardIDs), ["current"]);
+        request.succeed();
+        request.finish();
+        await new Promise(resolve => setImmediate(resolve));
+    }
+    assert.equal(requests[2].payload.mode, "exclude");
+    requests[2].finish();
+    assert.equal(await first, false);
+    assert.equal(changed, 2);
+    const retry = submit();
+    assert.equal(requests[3].payload.operationID, requests[2].payload.operationID);
+    requests[3].succeed();
+    requests[3].finish();
+    assert.equal(await retry, true);
+    assert.equal(await submit(), true);
+    assert.equal(requests.length, 4);
+    assert.equal(changed, 3);
+});
+
 test("membership submissions block duplicate single and batch actions until settlement", async () => {
     const {requests, factory} = setup();
     const submitter = factory();

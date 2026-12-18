@@ -8136,14 +8136,17 @@ ${files.map(file => `<li class="b3-list-item"><div class="fn__flex-1 ft__breakwo
 const statisticsItem = (label: string, value: string | number) =>
     `<div class="b3-list-item"><span class="b3-list-item__text">${escapeHtml(label)}</span><span class="b3-list-item__meta">${escapeHtml(String(value))}</span></div>`;
 
-const loadFlashcardDeckOptions = async (signal?: AbortSignal, withCounts = false) => {
+const loadFlashcardDeckOptions = async (signal?: AbortSignal, withCounts = false, requireComplete = false) => {
     const decks: {id: string; name: string; count?: number}[] = [];
     const limit = 200;
     for (let offset = 0; !signal?.aborted; offset += limit) {
         const response = await fetchSyncPost("/api/flashcard/listEntities", {
             entityType: "reviewSet", options: {limit, offset},
         }, undefined, false, signal);
-        if (response.code !== 0) { break; }
+        if (response.code !== 0) {
+            if (requireComplete) { throw new Error(window.siyuan.languages.flashcardLoadFailed); }
+            break;
+        }
         const entities = response.data.entities;
         const summary = withCounts && entities.length ? await fetchSyncPost("/api/flashcard/summarizeReviewSets", {
             reviewSetIDs: entities.map(entity => entity.entityID), now: Date.now(),
@@ -8156,6 +8159,139 @@ const loadFlashcardDeckOptions = async (signal?: AbortSignal, withCounts = false
         if (response.data.entities.length < limit) { break; }
     }
     return decks;
+};
+
+const flashcardDeckMode = (input: HTMLInputElement) =>
+    input.indeterminate ? "automatic" : input.checked ? "include" : "exclude";
+
+// 只写入用户修改的卡包，避免把动态筛选命中的卡片固定为手动成员。换包时先加入再移出。
+const saveFlashcardV2CardDecks = async (cardID: string, inputs: Map<HTMLInputElement, ReturnType<typeof flashcardDeckMode>>,
+    submission: ReturnType<typeof createFlashcardV2MembershipSubmission>, onSaved: () => void) => {
+    for (const mode of ["include", "automatic", "exclude"] as const) {
+        for (const [input, previous] of inputs) {
+            if (previous === mode || flashcardDeckMode(input) !== mode) { continue; }
+            if (!await submission.submit(input.value, cardID, mode, () => {
+                inputs.set(input, mode);
+                onSaved();
+            })) { return false; }
+        }
+    }
+    return true;
+};
+
+export const openFlashcardV2CardDecks = async (cardID: string, signal: AbortSignal, isCurrent: () => boolean,
+    onClose: (changed: boolean) => void) => {
+    const lang = window.siyuan.languages;
+    const [decks, result] = await Promise.all([
+        loadFlashcardDeckOptions(signal, false, true),
+        fetchSyncPost("/api/flashcard/queryCards", {
+            query: {version: 1, root: {operator: "predicate", field: "cardID", comparator: "equal", value: cardID}},
+            options: {now: Date.now(), includeInactive: true, includeSuspended: true, includeBuried: true,
+                includePaused: true, includeConflicts: true, includeReviewSetIDs: true, limit: 1},
+        }, undefined, false, signal),
+    ]);
+    if (!isCurrent() || signal.aborted) { return; }
+    const card = result.code === 0 ? result.data.cards?.[0] : undefined;
+    if (card?.card.id !== cardID) { throw new Error(lang.flashcardLoadFailed); }
+    const members = new Set(card.reviewSetIDs);
+    const submission = createFlashcardV2MembershipSubmission();
+    let changed = false;
+    let saving = false;
+    const dialog = new Dialog({
+        titleIcon: "iconDatabase", title: lang.flashcardReviewSet, width: isMobile() ? "92vw" : "460px",
+        beforeClose: () => !saving || signal.aborted,
+        destroyCallback: () => {
+            if (changed) { notifyFlashcardV2ReviewChange("flashcard-review-decks-changed"); }
+            onClose(changed);
+        },
+        content: `<div class="b3-dialog__content card__v2-form card__v2-deck-form">
+<input type="search" class="b3-text-field" placeholder="${escapeAttr(lang.search)}" aria-label="${escapeAttr(lang.search)}">
+<div class="card__v2-deck-list"><span class="ft__on-surface" data-empty>${escapeHtml(lang.emptyContent)}</span></div>
+<div class="ft__on-surface fn__none" data-tip>${escapeHtml(lang.flashcardMembershipAutomaticTip)}</div>
+</div><div class="b3-dialog__action">
+<button type="button" data-type="createDeck" class="b3-button b3-button--outline">${escapeHtml(lang.createDeck)}</button>
+<span class="fn__flex-1"></span><button type="button" data-type="cancel" class="b3-button b3-button--cancel">${escapeHtml(lang.cancel)}</button>
+<div class="fn__space"></div><button type="button" data-type="save" class="b3-button b3-button--text" disabled>${escapeHtml(lang.confirm)}</button></div>`,
+    });
+    const root = dialog.element;
+    const alive = () => isCurrent() && root.isConnected && root.dataset.dialogClosing !== "true";
+    const search = root.querySelector<HTMLInputElement>('input[type="search"]');
+    const list = root.querySelector<HTMLElement>(".card__v2-deck-list");
+    const save = root.querySelector<HTMLButtonElement>('[data-type="save"]');
+    const inputs = new Map<HTMLInputElement, ReturnType<typeof flashcardDeckMode>>();
+    const filter = () => {
+        const text = search.value.trim().toLowerCase();
+        let found = false;
+        for (const row of list.querySelectorAll("div")) {
+            const match = row.querySelector("label").textContent.toLowerCase().includes(text);
+            row.classList.toggle("fn__none", !match);
+            found ||= match;
+        }
+        list.querySelector("[data-empty]").classList.toggle("fn__none", found);
+    };
+    const update = () => {
+        root.querySelector("[data-tip]").classList.toggle("fn__none", ![...inputs.keys()].some(input => input.indeterminate));
+        save.disabled = ![...inputs].some(([input, previous]) => flashcardDeckMode(input) !== previous);
+    };
+    const add = (id: string, name: string) => {
+        const row = document.createElement("div");
+        row.innerHTML = `<label class="card__v2-checkbox"><input type="checkbox"><span>${escapeHtml(name)}</span></label>
+<button type="button" class="block__icon block__icon--show block__icon--touch ariaLabel" aria-pressed="false"
+aria-label="${escapeAttr(lang.flashcardMembershipAutomatic)}"><svg><use xlink:href="#iconRefresh"></use></svg></button>`;
+        const input = row.querySelector("input");
+        const automatic = row.querySelector("button");
+        input.value = id;
+        input.checked = members.has(id);
+        inputs.set(input, flashcardDeckMode(input));
+        input.addEventListener("change", () => {
+            automatic.setAttribute("aria-pressed", "false");
+            update();
+        });
+        automatic.addEventListener("click", () => {
+            input.indeterminate = !input.indeterminate;
+            automatic.setAttribute("aria-pressed", String(input.indeterminate));
+            update();
+        });
+        list.append(row);
+        return input;
+    };
+    decks.forEach(deck => add(deck.id, deck.name));
+    filter();
+    search.addEventListener("input", filter);
+    const create = root.querySelector<HTMLButtonElement>('[data-type="createDeck"]');
+    create.addEventListener("click", async () => {
+        create.disabled = true;
+        try {
+            await openFlashcardV2ReviewSetEditor(undefined, (saved, canContinue) => {
+                if (!canContinue || !alive()) { return; }
+                const input = add(saved.entityID, getFlashcardDeckDisplayName(saved.payload));
+                input.checked = true;
+                search.value = "";
+                filter();
+                update();
+                input.scrollIntoView({block: "nearest"});
+            }, "", undefined, alive);
+        } finally {
+            create.disabled = false;
+        }
+    });
+    root.querySelector('[data-type="cancel"]').addEventListener("click", () => dialog.destroy());
+    save.addEventListener("click", () => {
+        if (!alive() || window.siyuan.config.readonly || create.disabled) { return; }
+        void submitFlashcardV2Form(root, async () => {
+            saving = true;
+            try {
+                const saved = await saveFlashcardV2CardDecks(cardID, inputs, submission, () => { changed = true; });
+                if (!saved) { return false; }
+            } finally {
+                saving = false;
+            }
+            dialog.destroy();
+            return true;
+        });
+    });
+    if (!isMobile()) { search.focus(); }
+    return dialog;
 };
 
 export const openFlashcardV2Statistics = (reviewSetID = "", query?: IFlashcardQueryAST) => {

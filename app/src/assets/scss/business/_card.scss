@@ -1793,6 +1793,30 @@
     padding-inline: 0;
   }
 
+  &__v2-deck-form {
+    word-break: normal;
+    overflow-wrap: anywhere;
+  }
+
+  &__v2-deck-list {
+    overflow: auto;
+    max-height: 42vh;
+
+    > div {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+    }
+
+    label {
+      flex: 1;
+      align-self: stretch;
+      min-width: 0;
+      cursor: pointer;
+    }
+  }
+
   &__v2-checklist {
     display: flex;
     flex-wrap: wrap;

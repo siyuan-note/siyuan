@@ -367,7 +367,9 @@ padding-left: ${horizontalPadding}px; padding-right: ${horizontalPadding}px;}`;
             const titleWysiwyg = host.querySelector<HTMLElement>(".protyle-wysiwyg");
             const toolbar = host.querySelector<HTMLElement>(".protyle-toolbar");
             const subElement = host.querySelector<HTMLElement>(".protyle-util");
-            const protyle = {block: {}, undo: {}, lite: true, wysiwyg: {element: titleWysiwyg},
+            const createHint = () => ({element: document.createElement("div"), deactivateEmojiPanel() {}});
+            const bodyHint = createHint();
+            const protyle = {block: {}, undo: {}, lite: true, hint: createHint(), wysiwyg: {element: titleWysiwyg},
                 toolbar: {element: toolbar, subElement, isMultiSelectMode: () => false}};
             const fragment = {protyle, wysiwyg: titleWysiwyg, getBlockHTML: () => titleWysiwyg.innerHTML,
                 instance: {enable() {}, disable() {}}, destroy() {}};
@@ -396,7 +398,7 @@ padding-left: ${horizontalPadding}px; padding-right: ${horizontalPadding}px;}`;
                 root.append(ownerElement);
                 ownerElement.append(host);
             }
-            const mounted = new MountedEditor({element: ownerElement, block: {rootID: "document"}}, host,
+            const mounted = new MountedEditor({element: ownerElement, hint: bodyHint, block: {rootID: "document"}}, host,
                 {blockDOM: titleWysiwyg.innerHTML, revision: "revision"}, () => {}, () => {});
             const editable = mounted.editable as HTMLElement;
             const range = document.createRange();
@@ -479,13 +481,18 @@ padding-left: ${horizontalPadding}px; padding-right: ${horizontalPadding}px;}`;
             const body = document.createElement("div");
             ownerElement.append(body);
             const press = (target: HTMLElement) => target.dispatchEvent(new PointerEvent("pointerdown", {bubbles: true, pointerType: "touch"}));
+            press(editable);
+            check.equal(bodyHint.element.classList.contains("fn__none"), !draft);
+            check.equal(protyle.hint.element.classList.contains("fn__none"), false);
             if (mobile && !draft) {
                 check.equal(subElement.parentElement, document.body);
-                press(editable);
                 press(field);
                 check.equal(subElement.classList.contains("fn__none"), false, "title and menu presses keep actions available");
-                body.addEventListener("pointerdown", event => event.stopPropagation());
-                press(body);
+            }
+            body.addEventListener("pointerdown", event => event.stopPropagation());
+            press(body);
+            check.equal(protyle.hint.element.classList.contains("fn__none"), !draft);
+            if (mobile && !draft) {
                 check.equal(subElement.classList.contains("fn__none"), true, "pressing the body dismisses the floating title menu");
             }
             mounted.destroy();

@@ -1905,7 +1905,7 @@ export const removeEmptyCallout = (protyle: IProtyle, title: HTMLElement, range:
     }
     const block = hasClosestBlock(title);
     const editor = protyle.wysiwyg.element;
-    // 页签共用标题样式。只有没有正文块的提示块可以直接删除，折叠和空段落都保留。
+    // 页签共用标题样式。提示块含有正文块时不转换，包括折叠的正文和空段落。
     if (!block || block.dataset.type !== "NodeCallout" ||
         block.querySelector(":scope > .callout-content")?.childElementCount !== 0 ||
         !editor.contains(block) || getBlockSelectionModeElement(editor) || editor.querySelector(`.${BLOCK_SELECTION_CLASS}`)) {
@@ -1919,6 +1919,8 @@ export const removeEmptyCallout = (protyle: IProtyle, title: HTMLElement, range:
     block.removeAttribute("data-subtype");
     block.removeAttribute("fold");
     block.replaceChildren(paragraph.firstElementChild, block.querySelector(":scope > .protyle-attr") || paragraph.lastElementChild);
+    // 转换沿用原块 ID，软键盘直接提交文字时需要用带光标的空段落撤销这次输入。
+    protyle.wysiwyg.lastHTMLs[block.dataset.nodeId] = block.outerHTML;
     updateTransaction(protyle, block, oldHTML);
     focusByWbr(block, range);
     return true;

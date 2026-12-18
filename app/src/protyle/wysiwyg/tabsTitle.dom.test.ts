@@ -13,7 +13,7 @@ const browserCases = async (source: string, css: string) => {
     const focused: Element[] = [];
     const updates: string[] = [];
     const api = new Function("focusBlock", "hideElements", "updateTransaction", source +
-        "\nreturn {tabsRender, destroyTabsRender, titleKeydown, TitleHint, openAddMenu};")(
+        "\nreturn {tabsRender, destroyTabsRender, titleKeydown, TitleHint, openAddMenu, recordNativeInputUndo};")(
         (element: Element) => focused.push(element),
         (_types: string[], protyle: IProtyle) => protyle.hint.element.classList.add("fn__none"),
         (_protyle: IProtyle, _block: Element, oldHTML: string) => updates.push(oldHTML));
@@ -142,9 +142,10 @@ const browserCases = async (source: string, css: string) => {
         const heading = callout.querySelector(".callout-title");
         const body = callout.querySelector(".callout-content");
         const caret = document.createRange();
+        const lastHTMLs: Record<string, string> = {};
         const press = (key = "Backspace", options: KeyboardEventInit = {}) => {
             const event = new KeyboardEvent("keydown", {key, cancelable: true, ...options});
-            api.titleKeydown(heading, callout, caret, event, {wysiwyg: {element: editor}});
+            api.titleKeydown(heading, callout, caret, event, {wysiwyg: {element: editor, lastHTMLs}});
             return event.defaultPrevented;
         };
         caret.selectNodeContents(heading);
@@ -170,6 +171,7 @@ const browserCases = async (source: string, css: string) => {
         press();
         body.replaceChildren();
         check.equal(updates.length, 0);
+        lastHTMLs.callout = callout.outerHTML;
         (heading as HTMLElement).focus();
         check.equal(press(), true);
         check.equal(updates.length, 1);
@@ -181,6 +183,10 @@ const browserCases = async (source: string, css: string) => {
         check.equal(paragraph.hasAttribute("data-subtype"), false);
         check.equal(window.getSelection().anchorNode, paragraph.firstElementChild);
         check.ok(window.getSelection().isCollapsed);
+        // 软键盘直接提交文字时没有新的 keydown 或 compositionstart，撤销输入应回到空段落。
+        api.recordNativeInputUndo(new InputEvent("beforeinput", {inputType: "insertText", data: "new"}), editor, lastHTMLs);
+        check.match(lastHTMLs.callout, /NodeParagraph.*<wbr>/);
+        check.equal(lastHTMLs.callout.replace("<wbr>", ""), paragraph.outerHTML);
         document.execCommand("insertText", false, "new");
         check.deepEqual(Array.from(editor.children, item => item.textContent), ["before", "new", "after"]);
         for (const titleClass of ["callout-title", "callout-title tab-item-title"]) {
@@ -296,6 +302,7 @@ test("titles prioritize hint selection and preserve custom emoji and editing bou
         "src/protyle/render/tabsRender.ts", "src/protyle/wysiwyg/blockSelection.ts"]
         .map(file => compile(readFileSync(file, "utf8"))).join("\n") +
         declaration("src/protyle/wysiwyg/remove.ts", "removeEmptyCallout") +
+        declaration("src/protyle/wysiwyg/nativeInputUndo.ts", "recordNativeInputUndo") +
         declaration("src/block/util.ts", "genEmptyElement") +
         declaration("src/protyle/util/selection.ts", "focusByWbr") + compile(`
         window.siyuan = {config: {editor: {spellcheck: false}}};

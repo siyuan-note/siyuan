@@ -2,13 +2,13 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isCallExpression, ModuleKind, Node, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isCallExpression, ModuleKind, Node, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 import {loadModule} from "../../../testSupport/loadModule";
 import {createAVCellUpdateOperation} from "./cellValue";
 import {isAVReadonlyType} from "./capabilities";
 import {getAVHostIdentity} from "./host";
 
-const source = createSourceFile("cell.ts", readFileSync("src/protyle/render/av/cell.ts", "utf8"), ScriptTarget.Latest);
+const source = createSourceFile("cell.ts", readFileSync("src/protyle/render/av/cell.ts", "utf8"));
 const inputSave = source.statements.find(statement => statement.getText(source).startsWith("const updateCellValueByInput"));
 let inputKeydown: Node;
 const findInputKeydown = (node: Node) => {

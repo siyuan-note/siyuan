@@ -3,7 +3,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {resolve} from "node:path";
 import {createContext, runInContext} from "node:vm";
-import {transpileModule, ModuleKind} from "typescript";
+import {transpileModule, ModuleKind} from "../../testSupport/typescript.mjs";
 
 test("menu sync includes language changes even when shortcuts stay unchanged", () => {
     const source = readFileSync(resolve("src/boot/globalEvent/commonHotkey.ts"), "utf8");

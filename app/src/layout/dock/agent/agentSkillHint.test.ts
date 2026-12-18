@@ -1,15 +1,14 @@
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 import * as catalog from "../../../config/entryVisibility/catalog";
 import * as profile from "../../../config/entryVisibility/profile";
 import {registerBuiltinSlashHint} from "../../../protyle/hint/builtinSlash";
 import {loadModule} from "../../../testSupport/loadModule";
 import {isSkillHintRequestActive, shouldYieldSkillHint} from "./agentHintState";
 
-const composer = createSourceFile("AgentComposer.ts", readFileSync("src/layout/dock/agent/AgentComposer.ts", "utf8"),
-    ScriptTarget.Latest, true);
+const composer = createSourceFile("AgentComposer.ts", readFileSync("src/layout/dock/agent/AgentComposer.ts", "utf8"));
 const selected = new Set(["skillHintRequestIDs", "skillSlashCommands", "prepareAgentHint", "isSkillHintEnabled", "hintSkill"]);
 const source = transpileModule(composer.statements.filter(statement => isVariableStatement(statement) &&
     statement.declarationList.declarations.some(declaration => selected.has(declaration.name.getText(composer))))

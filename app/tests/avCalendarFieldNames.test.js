@@ -3,7 +3,7 @@ const {mkdtempSync, readFileSync, rmSync} = require("node:fs");
 const path = require("node:path");
 const os = require("node:os");
 const {runInNewContext} = require("node:vm");
-const {transpileModule, ModuleKind, ScriptTarget} = require("typescript");
+const {transpileModule, ModuleKind, ScriptTarget} = require("../src/testSupport/typescript.mts");
 const sass = require("sass");
 
 const escapes = {};

@@ -851,7 +851,7 @@ if (process.versions.electron && process.type === "browser") {
                     });
                 }
             });
-            const ts = require("typescript");
+            const ts = require("../src/testSupport/typescript.mts");
             const {withAnchoredInputRuntime} = require("./fixtures/anchoredInputRuntime.cjs");
             const source = withAnchoredInputRuntime(ts.transpileModule(fs.readFileSync(path.join(__dirname, "../src/dialog/index.ts"), "utf8"), {
                 compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020},

@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const {readFileSync} = require("node:fs");
 const {test} = require("node:test");
 const {runInNewContext} = require("node:vm");
-const {ModuleKind, ScriptTarget, transpileModule} = require("typescript");
+const {ModuleKind, ScriptTarget, transpileModule} = require("../src/testSupport/typescript.mts");
 
 const compiled = transpileModule(readFileSync("src/layout/dock/GlobalBacklinkList.ts", "utf8"), {
     compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},

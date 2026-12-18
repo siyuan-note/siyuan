@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 const source = readFileSync("src/card/flashcardV2.ts", "utf8");
 const forms = readFileSync("src/card/flashcardV2Form.ts", "utf8");
 const operation = forms.slice(forms.indexOf("export const createFlashcardV2Operation ="), forms.indexOf("// 展开错误字段"))

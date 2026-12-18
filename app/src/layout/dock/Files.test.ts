@@ -2,15 +2,15 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isClassDeclaration, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import type {DocTreeController} from "./docTree/DocTreeController";
 import {DocTreeModel} from "./docTree/DocTreeModel";
 import type {IDocumentTabDragData} from "../../util/fileTreeMove";
 
-const source = createSourceFile("Files.ts", readFileSync("src/layout/dock/Files.ts", "utf8"), ScriptTarget.Latest, true);
+const source = createSourceFile("Files.ts", readFileSync("src/layout/dock/Files.ts", "utf8"));
 const declaration = source.statements.find(isClassDeclaration);
 const methods = declaration.members.filter(member =>
-    ["selectItem", "getLeaf", "setCurrent", "toggleLeaf", "reorderSortedDocuments", "dropDocumentTab"].includes(member.name?.getText(source))).map(member => member.getText(source));
+    ["selectItem", "getLeaf", "setCurrent", "toggleLeaf", "reorderSortedDocuments", "dropDocumentTab"].includes(getNameOfDeclaration(member)?.getText(source))).map(member => member.getText(source));
 const compiled = transpileModule(`class Adapter {${methods.join("\n")}} exports.Adapter = Adapter;`, {
     compilerOptions: {target: ScriptTarget.ES2022},
 }).outputText;

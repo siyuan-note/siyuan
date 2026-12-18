@@ -6,7 +6,7 @@ import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {compile as compileSCSS, Logger} from "sass";
-import {createSourceFile, isIfStatement, isMethodDeclaration, isVariableStatement, Node, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isIfStatement, isMethodDeclaration, isVariableStatement, Node, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const browserCases = async (source: string, css: string) => {
     const check = require("node:assert/strict");
@@ -257,7 +257,7 @@ test("titles prioritize hint selection and preserve custom emoji and editing bou
     const compile = (source: string) => transpileModule(source.replace(/^import [\s\S]*?;\r?\n/gm, "")
         .replace(/^export /gm, ""), {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
     const file = "src/protyle/wysiwyg/keydown.ts";
-    const ast = createSourceFile(file, readFileSync(file, "utf8"), ScriptTarget.ES2021, true);
+    const ast = createSourceFile(file, readFileSync(file, "utf8"));
     let handler: string;
     const visit = (node: Node) => {
         if (isIfStatement(node) && node.expression.getText(ast) ===
@@ -269,14 +269,14 @@ test("titles prioritize hint selection and preserve custom emoji and editing bou
     visit(ast);
     assert.ok(handler);
     const declaration = (file: string, name: string) => {
-        const tree = createSourceFile(file, readFileSync(file, "utf8"), ScriptTarget.ES2021, true);
+        const tree = createSourceFile(file, readFileSync(file, "utf8"));
         const match = tree.statements.find(statement => isVariableStatement(statement) &&
             statement.declarationList.declarations.some(item => item.name.getText(tree) === name));
         assert.ok(match, name);
         return compile(match.getText(tree));
     };
     const mobileFile = "src/mobile/util/keyboardToolbar.ts";
-    const mobileAst = createSourceFile(mobileFile, readFileSync(mobileFile, "utf8"), ScriptTarget.ES2021, true);
+    const mobileAst = createSourceFile(mobileFile, readFileSync(mobileFile, "utf8"));
     let addHandler: string;
     const visitMobile = (node: Node) => {
         if (isIfStatement(node) && node.expression.getText(mobileAst) === 'type === "add"') {
@@ -286,7 +286,7 @@ test("titles prioritize hint selection and preserve custom emoji and editing bou
     };
     visitMobile(mobileAst);
     assert.ok(addHandler);
-    const hintAst = createSourceFile("hint.ts", readFileSync("src/protyle/hint/index.ts", "utf8"), ScriptTarget.ES2021, true);
+    const hintAst = createSourceFile("hint.ts", readFileSync("src/protyle/hint/index.ts", "utf8"));
     let select: string;
     const visitHint = (node: Node) => {
         if (isMethodDeclaration(node) && node.name.getText(hintAst) === "select") {

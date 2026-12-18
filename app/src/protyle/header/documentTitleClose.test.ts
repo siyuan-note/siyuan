@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {queueTransaction, waitForPendingTransactions} from "../util/transactionQueue";
 
 test("desktop tab close awaits title acknowledgement, preserves failures and ignores moved or replaced tabs", async () => {

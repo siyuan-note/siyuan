@@ -3,10 +3,9 @@ import {join} from "node:path";
 import {runInNewContext} from "node:vm";
 import {it} from "node:test";
 import * as assert from "node:assert/strict";
-import * as ts from "typescript";
+import * as ts from "../../testSupport/typescript.mjs";
 
-const sourceFile = ts.createSourceFile("mobile/index.ts", readFileSync(join(__dirname, "../index.ts"), "utf8"),
-    ts.ScriptTarget.Latest, true);
+const sourceFile = ts.createSourceFile("mobile/index.ts", readFileSync(join(__dirname, "../index.ts"), "utf8"));
 const appClass = sourceFile.statements.find(node => ts.isClassDeclaration(node) && node.name?.text === "App") as ts.ClassDeclaration;
 const statements = appClass.members.find(ts.isConstructorDeclaration).body.statements;
 const clickBinding = statements.find(node => node.getText(sourceFile).startsWith('window.addEventListener("click",'));

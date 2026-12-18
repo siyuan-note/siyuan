@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const cases = async (source: string, styles: string[], themes: string[], notifications: string[], repoSource: string, repoLang: ILanguages) => {
     const check = require("node:assert/strict");

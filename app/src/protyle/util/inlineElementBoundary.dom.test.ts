@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const browserCases = async (sources: Record<string, string>, entrySource: string, selectionSource: string,
                             siblingSource: string) => {
@@ -305,7 +305,7 @@ test("clicks, arrows, input, paste and line breaks preserve semantic inline boun
     }).outputText;
     const read = (name: string) => readFileSync(path.join(__dirname, "..", name + ".ts"), "utf8");
     const extract = (file: string, names: string[]) => {
-        const source = createSourceFile(file, read(file), ScriptTarget.Latest, true);
+        const source = createSourceFile(file, read(file));
         return compile(names.map(name => {
             const declaration = source.statements.filter(isVariableStatement).flatMap(statement =>
                 Array.from(statement.declarationList.declarations)).find(item => item.name.getText(source) === name);

@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, transpileModule} from "typescript";
+import {ModuleKind, transpileModule} from "../../../testSupport/typescript.mjs";
 
 test("mobile MCP deletion waits for persistence and retries without removing other servers", async () => {
     const servers = [{name: "remove"}, {name: "keep"}];

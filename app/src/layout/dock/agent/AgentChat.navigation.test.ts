@@ -6,7 +6,7 @@ import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {compile, Logger} from "sass";
-import {createSourceFile, forEachChild, isMethodDeclaration, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isMethodDeclaration, ModuleKind, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 
 const browserCases = async (sources: Record<string, string>, css: string, mobile: boolean) => {
     const check: typeof assert = require("node:assert/strict");
@@ -281,14 +281,13 @@ test("agent navigation keeps previews outside its click targets, paints short li
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 60000,
 }, async () => {
-    const source = createSourceFile("AgentChat.ts", readFileSync(path.join(__dirname, "AgentChat.ts"), "utf8"),
-        ScriptTarget.Latest, true);
+    const source = createSourceFile("AgentChat.ts", readFileSync(path.join(__dirname, "AgentChat.ts"), "utf8"));
     const methods: string[] = [];
     const names = new Set(["initNavRail", "resolveNavMarker", "showNavPreview", "resetNavPreview", "updateNavEmphasis",
         "rebuildNavMarkers", "updateActiveMarker", "jumpToMessage"]);
-    const visit = (node: import("typescript").Node) => {
+    const visit = (node: import("../../../testSupport/typescript.mjs").Node) => {
         if (isMethodDeclaration(node) && names.has(node.name.getText(source))) methods.push(node.getText(source));
-        forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(source);
     assert.equal(methods.length, names.size);

@@ -6,14 +6,14 @@ import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {runInNewContext} from "node:vm";
-import * as ts from "typescript";
+import * as ts from "../../../testSupport/typescript.mjs";
 import * as sass from "sass";
 import {isAVDateType, isAVTextType} from "./capabilities";
 
 const getRowsHTML = () => {
     const languages = new Proxy({}, {get: (_target, key) => String(key)});
     const escape = (value: string) => value;
-    const source = ts.createSourceFile("cell.ts", readFileSync("src/protyle/render/av/cell.ts", "utf8"), ts.ScriptTarget.ES2022, true);
+    const source = ts.createSourceFile("cell.ts", readFileSync("src/protyle/render/av/cell.ts", "utf8"));
     const statement = source.statements.find(node => ts.isVariableStatement(node) &&
         node.declarationList.declarations.some(declaration => declaration.name.getText(source) === "renderCell"));
     const renderCell = runInNewContext(ts.transpileModule(statement.getText(source).replace(/^export /, ""), {
@@ -243,7 +243,7 @@ const testLayout = (stylesheet: string) => test(`${stylesheet} table/list tree t
     const directory = mkdtempSync(path.join(tmpdir(), "siyuan-sub-items-layout-"));
     const css = sass.compile(`src/assets/scss/${stylesheet}.scss`, {style: "compressed", silenceDeprecations: ["legacy-js-api"]}).css;
     const html = `<style>:root{--b3-theme-primary:blue;--b3-theme-primary-lightest:#eef;--b3-border-color:#ccc}body{width:390px}.av{width:390px}</style><style>${css}</style><div contenteditable="true" class="protyle-wysiwyg">${getRowsHTML()}</div>`;
-    const actionSource = ts.createSourceFile("action.ts", readFileSync("src/protyle/render/av/action.ts", "utf8"), ts.ScriptTarget.ES2022, true);
+    const actionSource = ts.createSourceFile("action.ts", readFileSync("src/protyle/render/av/action.ts", "utf8"));
     const clickStatements = actionSource.statements.filter(node => ts.isVariableStatement(node) &&
         node.declarationList.declarations.some(declaration =>
             ["followAVRichTextLink", "openReadonlyAVRichText", "avClick"].includes(declaration.name.getText(actionSource))));

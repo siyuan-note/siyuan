@@ -3,7 +3,7 @@ const {EventEmitter} = require("node:events");
 const {readFileSync} = require("node:fs");
 const {test} = require("node:test");
 const {runInNewContext} = require("node:vm");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 const {mockElectron, resetElectronStub} = require("../electron/fixtures/electronStub");
 
 const compile = file => ts.transpileModule(readFileSync(file, "utf8"), {

@@ -2,13 +2,12 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, forEachChild, isCallExpression, isVariableStatement, Node, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isCallExpression, isVariableStatement, Node, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import * as gutterVisibility from "../../protyle/ui/gutterVisibility";
 import * as touchSelection from "./touchSelection";
 
 const {setGutterTouchDragging} = gutterVisibility;
-const source = createSourceFile("keyboardToolbar.ts", readFileSync("src/mobile/util/keyboardToolbar.ts", "utf8"),
-    ScriptTarget.Latest, true);
+const source = createSourceFile("keyboardToolbar.ts", readFileSync("src/mobile/util/keyboardToolbar.ts", "utf8"));
 const declaration = source.statements.find(node => isVariableStatement(node) &&
     node.declarationList.declarations.some(item => item.name.getText(source) === "hideKeyboardToolbarByApp"));
 assert.ok(declaration);
@@ -133,7 +132,7 @@ test("mobile emoji insertion replaces the insert menu without restoring the keyb
             node.arguments[0].getText(source).includes('"touchend"')) {
             handler = node.arguments[1].getText(source);
         }
-        forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(source);
     assert.ok(handler);

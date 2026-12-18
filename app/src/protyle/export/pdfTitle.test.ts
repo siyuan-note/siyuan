@@ -4,12 +4,11 @@ import {readFileSync, readdirSync} from "node:fs";
 import * as path from "node:path";
 import test from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {toScriptLiteral} from "./scriptLiteral";
 
 test("PDF previews preserve localized titles and suggest safe filenames in the remembered directory", async () => {
-    const rename = createSourceFile("rename.ts", readFileSync(path.join(__dirname, "../../editor/rename.ts"), "utf8"),
-        ScriptTarget.Latest, true);
+    const rename = createSourceFile("rename.ts", readFileSync(path.join(__dirname, "../../editor/rename.ts"), "utf8"));
     const sanitizer = rename.statements.filter(isVariableStatement)
         .flatMap(statement => Array.from(statement.declarationList.declarations))
         .find(item => item.name.getText(rename) === "replaceLocalPath");
@@ -19,7 +18,7 @@ test("PDF previews preserve localized titles and suggest safe filenames in the r
     }).outputText) as (name: string) => string;
     const defaultDirectory = path.resolve("pdf-exports");
     const text = readFileSync(path.join(__dirname, "index.ts"), "utf8");
-    const source = createSourceFile("export.ts", text, ScriptTarget.Latest, true);
+    const source = createSourceFile("export.ts", text);
     const render = source.statements.filter(isVariableStatement)
         .flatMap(statement => Array.from(statement.declarationList.declarations))
         .find(item => item.name.getText(source) === "renderPDF");

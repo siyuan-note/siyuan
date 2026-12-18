@@ -2,10 +2,10 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {getDocTreeActionItems} from "../../menus/navigationSelection";
 
-const source = createSourceFile("keydown.ts", readFileSync("src/boot/globalEvent/keydown.ts", "utf8"), ScriptTarget.Latest, true);
+const source = createSourceFile("keydown.ts", readFileSync("src/boot/globalEvent/keydown.ts", "utf8"));
 const declaration = source.statements.find(statement => isVariableStatement(statement) &&
     statement.declarationList.declarations.some(item => item.name.getText(source) === "fileTreeKeydown"));
 const compiled = transpileModule(declaration.getText(source), {compilerOptions: {target: ScriptTarget.ES2022}}).outputText;

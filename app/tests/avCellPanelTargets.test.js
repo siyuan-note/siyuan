@@ -3,15 +3,14 @@ const {readFileSync} = require("node:fs");
 const path = require("node:path");
 const {test} = require("node:test");
 const {runInNewContext} = require("node:vm");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
 const directory = path.join(__dirname, "../src/protyle/render/av");
 const compile = text => ts.transpileModule(text, {
     compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022},
 }).outputText;
 const extract = (file, names) => {
-    const source = ts.createSourceFile(file, readFileSync(path.join(directory, file), "utf8"),
-        ts.ScriptTarget.ES2022, true);
+    const source = ts.createSourceFile(file, readFileSync(path.join(directory, file), "utf8"));
     const statements = source.statements.filter(statement => ts.isVariableStatement(statement) &&
         statement.declarationList.declarations.some(declaration => names.includes(declaration.name.getText(source))));
     assert.equal(statements.length, names.length, file);

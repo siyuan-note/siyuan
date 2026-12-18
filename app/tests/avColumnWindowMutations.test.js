@@ -1,14 +1,14 @@
 const assert = require("node:assert/strict");
 const {readFileSync} = require("node:fs");
 const {test} = require("node:test");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
 const load = (file, name, dependencies) => {
-    const source = ts.createSourceFile(file, readFileSync(file, "utf8"), ts.ScriptTarget.ES2022, true);
+    const source = ts.createSourceFile(file, readFileSync(file, "utf8"));
     let declaration;
     const visit = node => {
         if (ts.isVariableDeclaration(node) && node.name.getText(source) === name) declaration = node;
-        ts.forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(source);
     assert.ok(declaration);

@@ -3,7 +3,7 @@ import {join} from "node:path";
 import {describe, it} from "node:test";
 import * as assert from "node:assert/strict";
 import {runInNewContext} from "node:vm";
-import * as ts from "typescript";
+import * as ts from "../../testSupport/typescript.mjs";
 import {resolveDockPanelVisibility} from "./panelVisibility";
 import {resolveDockResponsiveLayout} from "./responsiveLayout";
 

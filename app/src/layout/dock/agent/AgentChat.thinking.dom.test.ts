@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isClassDeclaration, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, ModuleKind, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 
 const browserCases = async (sources: Record<string, string>) => {
     const check: typeof assert = require("node:assert/strict");
@@ -291,15 +291,14 @@ const browserCases = async (sources: Record<string, string>) => {
 test("thinking tools preserve round grouping, duplicate calls and running state in desktop and mobile views", {
     timeout: 30000,
 }, async () => {
-    const source = createSourceFile("AgentChat.ts", readFileSync("src/layout/dock/agent/AgentChat.ts", "utf8"),
-        ScriptTarget.Latest, true);
+    const source = createSourceFile("AgentChat.ts", readFileSync("src/layout/dock/agent/AgentChat.ts", "utf8"));
     const declaration = source.statements.find(item => isClassDeclaration(item) && item.name?.text === "AgentChat");
     assert.ok(declaration && isClassDeclaration(declaration));
     const names = new Set(["handleSSEEvent", "getActiveThinkingCard", "appendToolCall", "setToolCallRunning",
         "finishToolCall", "appendThinking", "appendReasoning", "flushReasoningUpdate", "collectCurrentThinkingStep",
         "formatThinkingHeader", "refreshThinkingHeaderText", "finishActiveThinking", "flushThinkingStep",
         "renderMergedThinkingCard", "captureRunViewState", "captureRunView", "restoreRunView", "appendRetry", "appendQuestion"]);
-    const methods = declaration.members.filter(item => names.has(item.name?.getText(source))).map(item => item.getText(source));
+    const methods = declaration.members.filter(item => names.has(getNameOfDeclaration(item)?.getText(source))).map(item => item.getText(source));
     assert.equal(methods.length, names.size);
     const compile = (content: string) => transpileModule(content, {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2022},

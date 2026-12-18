@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import test from "node:test";
 import {readFileSync} from "node:fs";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isPropertyAssignment, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isPropertyAssignment, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 import {getListMindmapLineColors, getListMindmapNodeColors, getListMindmapNodeColorMenu} from "./colors";
 import {normalizeInlineStyles} from "../../toolbar/inlineStyle";
 
@@ -64,10 +64,9 @@ test("six built-in pairs precede scrolling colors while preserving hidden entrie
 });
 
 test("desktop and mobile node settings open all three existing color managers from the palette anchor", () => {
-    const source = createSourceFile("index.ts", readFileSync("src/protyle/render/listMindmap/index.ts", "utf8"),
-        ScriptTarget.ES2021, true);
+    const source = createSourceFile("index.ts", readFileSync("src/protyle/render/listMindmap/index.ts", "utf8"));
     let callback = "";
-    const visit = (node: import("typescript").Node) => {
+    const visit = (node: import("../../../testSupport/typescript.mjs").Node) => {
         if (isPropertyAssignment(node) && node.name.getText(source) === "onManageNodeColors") {
             callback = node.initializer.getText(source);
         }

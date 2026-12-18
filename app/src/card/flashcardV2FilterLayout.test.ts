@@ -3,7 +3,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {runInNewContext} from "node:vm";
 import {compile, Logger} from "sass";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {canRunBrowser, runBrowserCase} from "../datePicker/test/browser";
 import {escapeAttr, escapeHtml} from "../util/escape";
 

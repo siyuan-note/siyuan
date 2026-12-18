@@ -446,7 +446,7 @@ const runElectron = async () => {
     const win = new BrowserWindow({show: false, webPreferences: {nodeIntegration: true, contextIsolation: false}});
     let exitCode = 0;
     try {
-        const ts = require("typescript");
+        const ts = require("../src/testSupport/typescript.mts");
         const ifdef = require("ifdef-loader");
         for (const mobile of [false, true]) {
             const sources = Object.fromEntries(Object.entries({template: "render/av/newItemTemplate", primary: "render/av/primaryFocus",

@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isClassDeclaration, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 import * as sass from "sass";
 
 const browserCases = async (chatSource: string, styles: string[]) => {
@@ -54,10 +54,10 @@ const browserCases = async (chatSource: string, styles: string[]) => {
 };
 
 test("notification targets focus and highlight cards without submitting drafts or approvals", {timeout: 30000}, async () => {
-    const source = createSourceFile("AgentChat.ts", readFileSync("src/layout/dock/agent/AgentChat.ts", "utf8"), ScriptTarget.Latest, true);
+    const source = createSourceFile("AgentChat.ts", readFileSync("src/layout/dock/agent/AgentChat.ts", "utf8"));
     const declaration = source.statements.find(node => isClassDeclaration(node) && node.name?.text === "AgentChat");
     assert.ok(declaration && isClassDeclaration(declaration));
-    const method = declaration.members.find(node => node.name?.getText(source) === "highlightNotificationCard");
+    const method = declaration.members.find(node => getNameOfDeclaration(node)?.getText(source) === "highlightNotificationCard");
     assert.ok(method);
     const chat = transpileModule(`class Chat { ${method.getText(source)} } exported.Chat = Chat;`, {
         compilerOptions: {target: ScriptTarget.ES2022},

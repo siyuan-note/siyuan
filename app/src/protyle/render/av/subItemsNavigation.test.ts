@@ -3,7 +3,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {runInNewContext} from "node:vm";
-import * as ts from "typescript";
+import * as ts from "../../../testSupport/typescript.mjs";
 import {clampGroupTableVirtualData, getTableRowBudget, GROUP_TABLE_INITIAL_ROW_BUDGET} from "./groupTableVirtual";
 
 it("folding a repeated group row restores that occurrence, preserves its viewport anchor and resets stale virtual windows", () => {
@@ -69,7 +69,7 @@ it("targets the current group and the correct parent from a row or the end of it
 });
 
 it("expanded table/list data uses the row window budget even when its root page is small", () => {
-    const source = ts.createSourceFile("render.ts", readFileSync(join(__dirname, "render.ts"), "utf8"), ts.ScriptTarget.ES2022, true);
+    const source = ts.createSourceFile("render.ts", readFileSync(join(__dirname, "render.ts"), "utf8"));
     const statement = source.statements.find(node => ts.isVariableStatement(node) &&
         node.declarationList.declarations.some(declaration => declaration.name.getText(source) === "getTableHTMLs"));
     assert.ok(statement);

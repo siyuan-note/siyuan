@@ -4,17 +4,16 @@ const path = require("node:path");
 const os = require("node:os");
 
 const makeSources = () => {
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     const transpile = text => ts.transpileModule(text, {
         compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022},
     }).outputText;
     const extract = (name, file) => {
-        const source = ts.createSourceFile(file, readFileSync(path.join(__dirname, file), "utf8"),
-            ts.ScriptTarget.ES2022, true);
+        const source = ts.createSourceFile(file, readFileSync(path.join(__dirname, file), "utf8"));
         let declaration;
         const visit = node => {
             if (ts.isVariableDeclaration(node) && node.name.getText(source) === name) declaration = node;
-            ts.forEachChild(node, visit);
+            node.forEachChild(visit);
         };
         visit(source);
         assert.ok(declaration, `Missing declaration ${name} in ${file}`);

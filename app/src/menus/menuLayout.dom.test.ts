@@ -6,7 +6,7 @@ import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {compile, Logger} from "sass";
-import {ModuleKind, ScriptTarget, createSourceFile, forEachChild, isMethodDeclaration, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, createSourceFile, isMethodDeclaration, transpileModule} from "../testSupport/typescript.mjs";
 
 const browserCases = async (sources: Record<string, string>, css: string,
                             themeLabels: {language: string, labels: Record<string, string>}[]) => {
@@ -1149,13 +1149,13 @@ test("menus adapt to layout changes and optional whole-menu mouse scrolling", {
     const background = readFileSync(path.join(__dirname, "../protyle/header/Background.ts"), "utf8");
     const {parse} = require("ifdef-loader/preprocessor");
     for (const mobile of [false, true]) {
-        const source = createSourceFile("Background.ts", parse(background, {MOBILE: mobile, BROWSER: true}), ScriptTarget.Latest, true);
+        const source = createSourceFile("Background.ts", parse(background, {MOBILE: mobile, BROWSER: true}));
         let openTag: string;
-        const findOpenTag = (node: import("typescript").Node) => {
+        const findOpenTag = (node: import("../testSupport/typescript.mjs").Node) => {
             if (isMethodDeclaration(node) && node.name.getText(source) === "openTag") {
                 openTag = node.getText(source);
             }
-            forEachChild(node, findOpenTag);
+            node.forEachChild(findOpenTag);
         };
         findOpenTag(source);
         assert.ok(openTag);

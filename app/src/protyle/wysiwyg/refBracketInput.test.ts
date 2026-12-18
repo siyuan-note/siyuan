@@ -3,9 +3,9 @@ import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, forEachChild, isCallExpression, Node, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isCallExpression, Node, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
-const file = createSourceFile("index.ts", readFileSync(join(__dirname, "index.ts"), "utf8"), ScriptTarget.Latest, true);
+const file = createSourceFile("index.ts", readFileSync(join(__dirname, "index.ts"), "utf8"));
 const listeners = new Map<string, string>();
 const visit = (node: Node) => {
     if (isCallExpression(node) && node.expression.getText(file) === "this.element.addEventListener" &&
@@ -14,7 +14,7 @@ const visit = (node: Node) => {
             compilerOptions: {target: ScriptTarget.ES2020},
         }).outputText);
     }
-    forEachChild(node, visit);
+    node.forEachChild(visit);
 };
 visit(file);
 

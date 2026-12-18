@@ -4,8 +4,8 @@ import {join} from "node:path";
 import test from "node:test";
 import {runInNewContext} from "node:vm";
 import {
-    createSourceFile, forEachChild, isMethodDeclaration, ModuleKind, ScriptTarget, transpileModule,
-} from "typescript";
+    createSourceFile, isMethodDeclaration, ModuleKind, ScriptTarget, transpileModule,
+} from "../testSupport/typescript.mjs";
 import * as scrollRequest from "../protyle/scroll/scrollRequest";
 
 const constants = {
@@ -20,10 +20,10 @@ const loaderSource = compile(read("editor.ts"));
 const scrollSource = compile(read("../protyle/scroll/saveScroll.ts"));
 
 // 执行构造器实际的恢复分支，避免替身自行读取页签参数而掩盖调用链中的参数遗漏。
-const protyleSource = createSourceFile("index.ts", read("../protyle/index.ts"), ScriptTarget.ES2021, true);
+const protyleSource = createSourceFile("index.ts", read("../protyle/index.ts"));
 let restoreSource: string;
 let getDocSource: string;
-const findRestore = (node: import("typescript").Node) => {
+const findRestore = (node: import("../testSupport/typescript.mjs").Node) => {
     if (isMethodDeclaration(node) && node.name.getText(protyleSource) === "loadInitialDoc") {
         restoreSource = node.body.getText(protyleSource).slice(1, -1);
     }
@@ -31,7 +31,7 @@ const findRestore = (node: import("typescript").Node) => {
         getDocSource = `exports.getDoc = function (${node.parameters.map(item => item.getText(protyleSource)).join(",")}) ` +
             node.body.getText(protyleSource);
     }
-    forEachChild(node, findRestore);
+    node.forEachChild(findRestore);
 };
 findRestore(protyleSource);
 assert.ok(restoreSource);

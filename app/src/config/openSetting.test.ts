@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {resolve} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const {parse} = require("ifdef-loader/preprocessor");
 
@@ -13,7 +13,7 @@ const fixture = (browser = false, mobile = false) => {
     const system: Record<string, unknown> = {settingsWindow: false};
     const config = {bazaar: {trust: true}, system};
     const index = createSourceFile("index.ts", parse(readFileSync(resolve(process.cwd(), "src/config/index.ts"), "utf8"),
-        {BROWSER: browser, MOBILE: mobile}, false, true), ScriptTarget.ES2021, true);
+        {BROWSER: browser, MOBILE: mobile}, false, true));
     const declarations = index.statements.filter(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(item => ["openSetting", "openBazaarReadme"].includes(item.name.getText(index))));
     const entry = {} as {openSetting: (app: unknown, tab?: string, options?: {aiProvider?: "chatgpt"}) => void;

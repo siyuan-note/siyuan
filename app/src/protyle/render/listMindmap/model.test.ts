@@ -84,12 +84,11 @@ test("default sibling packing reduces height while preserving node sizes and con
 });
 
 test("compact view spacing retains draggable relations without expanding unrelated siblings", () => {
-    const typescript = require("typescript") as typeof import("typescript");
-    const source = typescript.createSourceFile("view.ts", readFileSync(path.join(__dirname, "view.ts"), "utf8"),
-        typescript.ScriptTarget.ES2021, true);
+    const typescript = require("../../../testSupport/typescript.mjs") as typeof import("../../../testSupport/typescript.mjs");
+    const source = typescript.createSourceFile("view.ts", readFileSync(path.join(__dirname, "view.ts"), "utf8"));
     const declaration = source.statements.find(typescript.isClassDeclaration);
     const methods = declaration.members.filter(member =>
-        ["refreshLayout", "positionNodes", "resizeViewport", "getViewportAnchorY"].includes(member.name?.getText(source)));
+        ["refreshLayout", "positionNodes", "resizeViewport", "getViewportAnchorY"].includes(typescript.getNameOfDeclaration(member)?.getText(source)));
     assert.equal(methods.length, 4);
     const compiled = typescript.transpileModule(`class View {${methods.map(member => member.getText(source)).join("\n")}} globalThis.View = View;`, {
         compilerOptions: {target: typescript.ScriptTarget.ES2021},
@@ -6164,7 +6163,7 @@ test("list mindmap mutations preserve block data in the real DOM and Lute", {
 }, async () => {
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-mindmap-view-test-"));
     const script = path.join(temporary, "run.cjs");
-    const typescript = require("typescript") as typeof import("typescript");
+    const typescript = require("../../../testSupport/typescript.mjs") as typeof import("../../../testSupport/typescript.mjs");
     const compile = (file: string) => typescript.transpileModule(
         readFileSync(file, "utf8").replace(/^import [\s\S]*?;\r?\n/gm, "").replace(/^export /gm, ""), {
             compilerOptions: {target: typescript.ScriptTarget.ES2021},
@@ -6178,8 +6177,7 @@ test("list mindmap mutations preserve block data in the real DOM and Lute", {
         // 选区计算与编辑器选区操作共用模块作用域，保留拆分函数之间的调用关系。
         const files = file === "../../util/selection.ts" ? ["../../util/selectionOffsets.ts", file] : [file];
         const names = files.flatMap(file => {
-            const module = typescript.createSourceFile(file, readFileSync(path.join(__dirname, file), "utf8"),
-                typescript.ScriptTarget.ES2021, true);
+            const module = typescript.createSourceFile(file, readFileSync(path.join(__dirname, file), "utf8"));
             return module.statements.filter(typescript.isVariableStatement).filter(statement =>
                 statement.modifiers?.some(modifier => modifier.kind === typescript.SyntaxKind.ExportKeyword))
                 .flatMap(statement => statement.declarationList.declarations.map(declaration => declaration.name.getText(module)));
@@ -6187,38 +6185,35 @@ test("list mindmap mutations preserve block data in the real DOM and Lute", {
         const code = files.map(file => compile(path.join(__dirname, file))).join("\n");
         return `const {${names.join(", ")}} = (() => {${code}\nreturn {${names.join(", ")}};})();\n`;
     }).join("\n");
-    const editorSource = typescript.createSourceFile("editor.ts", readFileSync(path.join(__dirname, "editor.ts"), "utf8"),
-        typescript.ScriptTarget.ES2021, true);
-    const listItemCapabilities: import("typescript").PropertyAssignment[] = [];
-    const findListItemCapability = (node: import("typescript").Node) => {
+    const editorSource = typescript.createSourceFile("editor.ts", readFileSync(path.join(__dirname, "editor.ts"), "utf8"));
+    const listItemCapabilities: import("../../../testSupport/typescript.mjs").PropertyAssignment[] = [];
+    const findListItemCapability = (node: import("../../../testSupport/typescript.mjs").Node) => {
         if (typescript.isPropertyAssignment(node) && node.name.getText(editorSource) === "listItemFragment") {
             listItemCapabilities.push(node);
         }
-        typescript.forEachChild(node, findListItemCapability);
+        node.forEachChild(findListItemCapability);
     };
     findListItemCapability(editorSource);
     assert.equal(listItemCapabilities.length, 1);
     inputSource += `\nconst configureListItemInput = (protyle) => {
         registerProtyleRuntimeCapabilities(protyle, {${listItemCapabilities.map(item => item.getText(editorSource)).join(",\n")}});
     };`;
-    const keydownSource = typescript.createSourceFile("keydown.ts", readFileSync(path.join(__dirname, "../../wysiwyg/keydown.ts"), "utf8"),
-        typescript.ScriptTarget.ES2021, true);
-    const shortcutStatements: import("typescript").Node[] = [];
-    const findShortcut = (node: import("typescript").Node) => {
+    const keydownSource = typescript.createSourceFile("keydown.ts", readFileSync(path.join(__dirname, "../../wysiwyg/keydown.ts"), "utf8"));
+    const shortcutStatements: import("../../../testSupport/typescript.mjs").Node[] = [];
+    const findShortcut = (node: import("../../../testSupport/typescript.mjs").Node) => {
         if ((typescript.isVariableStatement(node) && node.declarationList.declarations.some(item =>
             ["isMatchList", "isMatchOList", "isMatchCheck", "isMatchQuote"].includes(item.name.getText(keydownSource)))) ||
             (typescript.isIfStatement(node) && ["isProtyleListItemFragment(", "isMatchList", "isMatchOList", "isMatchCheck"]
                 .every(name => node.expression.getText(keydownSource).includes(name)))) {
             shortcutStatements.push(node);
         }
-        typescript.forEachChild(node, findShortcut);
+        node.forEachChild(findShortcut);
     };
     findShortcut(keydownSource);
     assert.equal(shortcutStatements.length, 5);
-    const hintSource = typescript.createSourceFile("hint.ts", readFileSync(path.join(__dirname, "../../hint/index.ts"), "utf8"),
-        typescript.ScriptTarget.ES2021, true);
+    const hintSource = typescript.createSourceFile("hint.ts", readFileSync(path.join(__dirname, "../../hint/index.ts"), "utf8"));
     const hint = hintSource.statements.filter(typescript.isClassDeclaration).find(item => item.name?.text === "Hint");
-    const fill = hint.members.find(item => item.name?.getText(hintSource) === "fill");
+    const fill = hint.members.find(item => typescript.getNameOfDeclaration(item)?.getText(hintSource) === "fill");
     inputSource += typescript.transpileModule(`\nconst listShortcut = (protyle, nodeElement, event) => {
         ${shortcutStatements.map(item => item.getText(keydownSource)).join("\n")}
     };
@@ -6248,10 +6243,9 @@ test("list mindmap mutations preserve block data in the real DOM and Lute", {
         require("sass").compile(path.resolve(__dirname, "../../../assets/scss/protyle/_mindmap-view.scss")).css;
     const taskCSS = require("sass").compile(path.resolve(__dirname, "../../../assets/scss/protyle/_wysiwyg.scss")).css +
         require("sass").compile(path.resolve(__dirname, "../../../assets/scss/component/_typography.scss")).css;
-    const indexSource = typescript.createSourceFile("index.ts", readFileSync(path.join(__dirname, "index.ts"), "utf8"),
-        typescript.ScriptTarget.Latest, true);
+    const indexSource = typescript.createSourceFile("index.ts", readFileSync(path.join(__dirname, "index.ts"), "utf8"));
     const transactionSource = typescript.createSourceFile("transaction.ts",
-        readFileSync(path.join(__dirname, "../../wysiwyg/transaction.ts"), "utf8"), typescript.ScriptTarget.Latest, true);
+        readFileSync(path.join(__dirname, "../../wysiwyg/transaction.ts"), "utf8"));
     const updateTransaction = transactionSource.statements.find(statement => typescript.isVariableStatement(statement) &&
         statement.declarationList.declarations.some(item => item.name.getText(transactionSource) === "updateTransaction"));
     const controllerSource = compile(path.join(__dirname, "viewport.ts")) + compile(path.join(__dirname, "foldMenu.ts")) +
@@ -6262,9 +6256,8 @@ test("list mindmap mutations preserve block data in the real DOM and Lute", {
         }).outputText;
     const controller = indexSource.statements.find(typescript.isClassDeclaration);
     const taskMethods = controller.members.filter(member => ["setTask", "setTabTask", "queueTask", "change"]
-        .includes(member.name?.getText(indexSource)));
-    const listSource = typescript.createSourceFile("list.ts", readFileSync(path.join(__dirname, "../../wysiwyg/list.ts"), "utf8"),
-        typescript.ScriptTarget.Latest, true);
+        .includes(typescript.getNameOfDeclaration(member)?.getText(indexSource)));
+    const listSource = typescript.createSourceFile("list.ts", readFileSync(path.join(__dirname, "../../wysiwyg/list.ts"), "utf8"));
     const setter = listSource.statements.filter(typescript.isVariableStatement).find(statement =>
         statement.declarationList.declarations.some(item => item.name.getText(listSource) === "setTaskListItemMarker"));
     const taskSource = compile(path.join(__dirname, "../../wysiwyg/taskListMarker.ts")) +
@@ -6273,15 +6266,15 @@ test("list mindmap mutations preserve block data in the real DOM and Lute", {
                 compilerOptions: {target: typescript.ScriptTarget.ES2021},
             }).outputText;
     const wysiwygSource = typescript.createSourceFile("index.ts",
-        readFileSync(path.join(__dirname, "../../wysiwyg/index.ts"), "utf8"), typescript.ScriptTarget.Latest, true);
-    let mouseDownBinding: import("typescript").CallExpression;
-    const findMouseDown = (node: import("typescript").Node) => {
+        readFileSync(path.join(__dirname, "../../wysiwyg/index.ts"), "utf8"));
+    let mouseDownBinding: import("../../../testSupport/typescript.mjs").CallExpression;
+    const findMouseDown = (node: import("../../../testSupport/typescript.mjs").Node) => {
         if (typescript.isCallExpression(node) && node.expression.getText(wysiwygSource) === "this.element.addEventListener" &&
             node.arguments[0]?.getText(wysiwygSource) === '"mousedown"' && node.arguments.length === 2) {
             assert.equal(mouseDownBinding, undefined);
             mouseDownBinding = node;
         }
-        typescript.forEachChild(node, findMouseDown);
+        node.forEachChild(findMouseDown);
     };
     findMouseDown(wysiwygSource);
     assert.ok(mouseDownBinding);

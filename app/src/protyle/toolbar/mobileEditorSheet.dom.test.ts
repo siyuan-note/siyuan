@@ -6,7 +6,7 @@ import {join} from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {compile} from "sass";
-import {createSourceFile, isClassDeclaration, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const browserCases = async (sources: Record<string, string>, css: string) => {
     const check: typeof assert = require("node:assert/strict");
@@ -306,11 +306,11 @@ const transpile = (source: string) => transpileModule(source, {
 }).outputText;
 
 const loadMethods = (path: string, className: string, names: string[], fields = "") => {
-    const file = createSourceFile(path, readFileSync(path, "utf8"), ScriptTarget.Latest, true);
+    const file = createSourceFile(path, readFileSync(path, "utf8"));
     const declaration = file.statements.find(item => isClassDeclaration(item) && item.name?.text === className);
     assert.ok(declaration && isClassDeclaration(declaration));
     const methods = names.map(name => {
-        const method = declaration.members.find(member => member.name?.getText(file) === name);
+        const method = declaration.members.find(member => getNameOfDeclaration(member)?.getText(file) === name);
         assert.ok(method, name);
         return method.getText(file);
     });

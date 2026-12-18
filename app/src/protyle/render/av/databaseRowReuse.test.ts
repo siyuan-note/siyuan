@@ -2,14 +2,14 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 import type {IDatabaseRowOpenData} from "./openDatabaseRow";
 
 const {parse} = require("ifdef-loader/preprocessor");
 const compile = (source: string) => transpileModule(source, {
     compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
 }).outputText;
-const utilSource = createSourceFile("util.ts", readFileSync("src/editor/util.ts", "utf8"), ScriptTarget.ES2021, true);
+const utilSource = createSourceFile("util.ts", readFileSync("src/editor/util.ts", "utf8"));
 const utilCode = compile(utilSource.statements.filter(statement => isVariableStatement(statement) &&
     statement.declarationList.declarations.some(item => ["openFile", "isSameCustomTab", "getUnInitTab"]
         .includes(item.name.getText(utilSource)))).map(statement => statement.getText(utilSource)).join("\n"));
@@ -193,7 +193,7 @@ for (const restored of [false, true]) {
         }
     });
     test(`bound ${restored ? "restored" : "loaded"} preview lookup rejects cross-domain and unknown twins`, () => {
-        const source = createSourceFile("openDatabaseRow.ts", readFileSync("src/protyle/render/av/openDatabaseRow.ts", "utf8"), ScriptTarget.ES2021, true);
+        const source = createSourceFile("openDatabaseRow.ts", readFileSync("src/protyle/render/av/openDatabaseRow.ts", "utf8"));
         const code = compile(source.statements.filter(statement => isVariableStatement(statement) &&
             statement.declarationList.declarations.some(item => item.name.getText(source) === "getDatabaseRowPreviewTab"))
             .map(statement => statement.getText(source)).join("\n") + "\nexports.find = getDatabaseRowPreviewTab;");

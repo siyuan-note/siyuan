@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
-import {ModuleKind, transpileModule} from "typescript";
+import {ModuleKind, transpileModule} from "../testSupport/typescript.mjs";
 
 const source = transpileModule(readFileSync(new URL("./adaptiveWindowLayout.ts", import.meta.url), "utf8"), {
     compilerOptions: {module: ModuleKind.CommonJS},

@@ -3,13 +3,13 @@ import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const {parse} = require("ifdef-loader/preprocessor");
 
 const setup = (mobile: boolean, disabled = false, hidden = false) => {
     const source = createSourceFile("protyle.ts", parse(readFileSync(join(__dirname, "protyle.ts"), "utf8"),
-        {MOBILE: mobile, BROWSER: true}, false, true, "protyle.ts"), ScriptTarget.Latest, true);
+        {MOBILE: mobile, BROWSER: true}, false, true, "protyle.ts"));
     const declaration = source.statements.filter(isVariableStatement).flatMap(statement =>
         Array.from(statement.declarationList.declarations)).find(item => item.name.getText(source) === "refMenu");
     const code = transpileModule("const refMenu = " + declaration.initializer.getText(source) + "; refMenu(protyle, element);",

@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {FlashcardV2ManagementView} from "./flashcardV2ManagementView";
 import {notifyFlashcardV2ReviewChange, onFlashcardV2ReviewChange} from "./flashcardV2ReviewChanges";
 

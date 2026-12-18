@@ -64,7 +64,7 @@ const runElectron = async () => {
     const win = new BrowserWindow({show: false, webPreferences: {nodeIntegration: true, contextIsolation: false}});
     try {
         await win.loadURL("data:text/html,<html><body></body></html>");
-        const ts = require("typescript");
+        const ts = require("../src/testSupport/typescript.mts");
         const source = readFileSync(path.join(__dirname, "../src/protyle/render/av/render.ts"), "utf8");
         const renderer = ts.transpileModule(source, {
             compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022},

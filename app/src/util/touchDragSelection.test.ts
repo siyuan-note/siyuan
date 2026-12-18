@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const browserFixture = (bridgeSource: string, coreSource: string, gutterVisibilitySource: string,
                         keyboardSource: string, touchSelectionSource: string) => {
@@ -125,8 +125,7 @@ test("native mobile gutter gestures preserve taps and scrolling while excluding 
     const core = compile("src/util/touchDragBridgeCore.ts");
     const visibility = compile("src/protyle/ui/gutterVisibility.ts");
     const touchSelection = compile("src/mobile/util/touchSelection.ts");
-    const keyboardFile = createSourceFile("keyboardToolbar.ts", readFileSync("src/mobile/util/keyboardToolbar.ts", "utf8"),
-        ScriptTarget.Latest, true);
+    const keyboardFile = createSourceFile("keyboardToolbar.ts", readFileSync("src/mobile/util/keyboardToolbar.ts", "utf8"));
     const keyboardDeclaration = keyboardFile.statements.find(node => isVariableStatement(node) &&
         node.declarationList.declarations.some(item => item.name.getText(keyboardFile) === "hideKeyboardToolbarByApp"));
     assert.ok(keyboardDeclaration);

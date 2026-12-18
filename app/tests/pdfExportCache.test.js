@@ -3,7 +3,7 @@ const {readFileSync, mkdtempSync, rmSync} = require("node:fs");
 const http = require("node:http");
 const path = require("node:path");
 const os = require("node:os");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
 const createPreview = mode => {
     const source = readFileSync(path.join(__dirname, "../src/protyle/export/index.ts"), "utf8");

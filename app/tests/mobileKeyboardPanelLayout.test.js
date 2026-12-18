@@ -58,10 +58,9 @@ const runElectron = async () => {
         webPreferences: {nodeIntegration: true, contextIsolation: false, offscreen: true}});
     let code = 0;
     try {
-        const ts = require("typescript");
+        const ts = require("../src/testSupport/typescript.mts");
         const compileDeclaration = (file, name) => {
-            const source = ts.createSourceFile(file, readFileSync(path.join(__dirname, file), "utf8"),
-                ts.ScriptTarget.Latest, true);
+            const source = ts.createSourceFile(file, readFileSync(path.join(__dirname, file), "utf8"));
             const declaration = source.statements.find(node => ts.isVariableStatement(node) &&
                 node.declarationList.declarations.some(item => item.name.getText(source) === name));
             assert.ok(declaration, name);

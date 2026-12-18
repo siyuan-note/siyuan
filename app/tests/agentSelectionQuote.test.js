@@ -6,7 +6,7 @@ const path = require("node:path");
 const {test} = require("node:test");
 const {promisify} = require("node:util");
 const sass = require("sass");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
 function checkGestures(source) {
     document.body.innerHTML = "<style>.agent-chat__selection-quote {position: absolute}</style>" +

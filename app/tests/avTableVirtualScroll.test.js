@@ -220,10 +220,9 @@ const runElectron = async () => {
     app.setPath("userData", process.argv.at(-1));
     app.commandLine.appendSwitch("disable-gpu");
     await app.whenReady();
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     const extract = (name, file) => {
-        const source = ts.createSourceFile(file, readFileSync(path.join(__dirname, file), "utf8"),
-            ts.ScriptTarget.ES2022, true);
+        const source = ts.createSourceFile(file, readFileSync(path.join(__dirname, file), "utf8"));
         const statement = source.statements.find(node => ts.isVariableStatement(node) &&
             node.declarationList.declarations.some(declaration => declaration.name.getText(source) === name));
         assert.ok(statement);

@@ -2,12 +2,12 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isIfStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isIfStatement, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const branch = (file: string, condition: string) => {
-    const source = createSourceFile(file, readFileSync(file, "utf8"), ScriptTarget.Latest, true);
+    const source = createSourceFile(file, readFileSync(file, "utf8"));
     let body: string;
-    const visit = (node: import("typescript").Node) => {
+    const visit = (node: import("../testSupport/typescript.mjs").Node) => {
         if (isIfStatement(node) && node.expression.getText(source).includes(condition)) {
             body = node.thenStatement.getText(source);
         }

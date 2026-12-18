@@ -4,7 +4,7 @@ import {test} from "node:test";
 import {compile, Logger} from "sass";
 import {browserSources, canRunBrowser, runBrowserCase} from "../datePicker/test/browser";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {FlashcardV2ManagementView} from "./flashcardV2ManagementView";
 import {countFlashcardManagementPage, fillFlashcardDeckCell, flashcardManagementColumns, normalizeFlashcardManagementColumns, normalizeFlashcardManagementSort, renderFlashcardManagementTagTree} from "./flashcardV2ManagementLayout";
 import {escapeAttr, escapeHtml} from "../util/escape";

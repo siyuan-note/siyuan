@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {buildFlashcardV2TagAssignmentGroups, getFlashcardV2TagSelection} from "./flashcardV2State";
 
 test("source tag editing loads the selected source's direct tags and ignores a closed or read-only editor", () => {

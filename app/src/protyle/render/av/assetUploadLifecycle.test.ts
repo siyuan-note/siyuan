@@ -3,7 +3,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {join, posix} from "node:path";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 import {DOMFixture, DOMElement} from "./testDOM";
 import * as insertPosition from "../../upload/insertPosition";
 import * as uploadResult from "../../upload/uploadResult";

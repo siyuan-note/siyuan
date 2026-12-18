@@ -1,6 +1,6 @@
 import * as assert from "node:assert/strict";
 import {describe, it} from "node:test";
-import {ScriptTarget} from "typescript";
+import {ScriptTarget} from "../../../testSupport/typescript.mjs";
 import {loadModule} from "../../../testSupport/loadModule";
 
 const continuous = loadModule<typeof import("./continuousInput")>("src/protyle/render/av/continuousInput.ts", {require: () => ({})});

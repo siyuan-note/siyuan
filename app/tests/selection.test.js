@@ -2,12 +2,11 @@ const assert = require("node:assert/strict");
 const {mkdtempSync, readFileSync, rmSync} = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
 const selectionSource = () => {
     const extract = (file, names) => {
-        const source = ts.createSourceFile(file, readFileSync(path.join(__dirname, "../src", file + ".ts"), "utf8"),
-            ts.ScriptTarget.Latest, true);
+        const source = ts.createSourceFile(file, readFileSync(path.join(__dirname, "../src", file + ".ts"), "utf8"));
         const declarations = source.statements.filter(statement => ts.isVariableStatement(statement) &&
             statement.declarationList.declarations.some(declaration => names.includes(declaration.name.getText(source))));
         assert.equal(declarations.length, names.length);

@@ -4,7 +4,7 @@ const path = require("node:path");
 const os = require("node:os");
 
 const sources = () => {
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     return Object.fromEntries(["relatedView", "host"].map(name => [name,
         ts.transpileModule(readFileSync(path.join(__dirname, "../src/protyle/render/av", name + ".ts"), "utf8"), {
             compilerOptions: {target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS},

@@ -6,7 +6,7 @@ import {test} from "node:test";
 import * as path from "node:path";
 import {promisify} from "node:util";
 import {compile as compileSass} from "sass";
-import {createSourceFile, isIfStatement, Node, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isIfStatement, Node, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const browserCases = async () => {
     const check = require("node:assert/strict");
@@ -169,7 +169,7 @@ test("restores tab title editing after asynchronous collection-removal focus sus
         "src/protyle/render/tabsAttributes.ts", "src/protyle/render/tabsVisibility.ts",
         "src/protyle/render/tabsRender.ts", "src/protyle/util/editorFocus.ts"];
     const transactionFile = "src/protyle/wysiwyg/transaction.ts";
-    const ast = createSourceFile(transactionFile, readFileSync(transactionFile, "utf8"), ScriptTarget.ES2021, true);
+    const ast = createSourceFile(transactionFile, readFileSync(transactionFile, "utf8"));
     let restoreBranch: string;
     const visit = (node: Node) => {
         if (isIfStatement(node) && node.expression.getText(ast).includes("canRestoreEditorFocus(editor)")) {

@@ -69,7 +69,7 @@ const checkLayout = (source, languages, {native, narrow}) => {
 
 if (process.versions.electron && process.type === "browser") {
     const {app, BrowserWindow} = require("electron");
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     app.setPath("userData", process.argv[2]);
     app.disableHardwareAcceleration();
     app.on("window-all-closed", () => {});

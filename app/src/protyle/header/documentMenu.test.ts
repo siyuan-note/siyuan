@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {posix} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {getEntryCatalogChildren} from "../../config/entryVisibility/catalog";
 const {loadMenuToggle} = require("../../../tests/menu-toggle-fixture.cjs");
 

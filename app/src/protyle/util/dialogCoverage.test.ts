@@ -1,7 +1,7 @@
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
-import {createSourceFile, forEachChild, isCallExpression, isNewExpression, ScriptTarget, Node} from "typescript";
+import {createSourceFile, isCallExpression, isNewExpression, Node} from "../../testSupport/typescript.mjs";
 
 const coverage: Record<string, Record<string, number>> = {
     "protyle/breadcrumb/index.ts": {
@@ -148,14 +148,14 @@ const coverage: Record<string, Record<string, number>> = {
 
 test("editor, AI and card business dialog entries opt into mobile adapters explicitly", () => {
     for (const [file, expected] of Object.entries(coverage)) {
-        const source = createSourceFile(file, readFileSync("src/" + file, "utf8"), ScriptTarget.Latest, true);
+        const source = createSourceFile(file, readFileSync("src/" + file, "utf8"));
         const actual: Record<string, number> = {};
         const visit = (node: Node) => {
             if (isCallExpression(node) || isNewExpression(node)) {
                 const name = node.expression.getText(source);
                 if (name in expected) actual[name] = (actual[name] || 0) + 1;
             }
-            forEachChild(node, visit);
+            node.forEachChild(visit);
         };
         visit(source);
         assert.deepEqual(actual, expected, file);

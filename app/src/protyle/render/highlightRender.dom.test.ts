@@ -6,7 +6,7 @@ import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {createContext, runInContext} from "node:vm";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const highlightDir = path.resolve(__dirname, "../../../stage/protyle/js/highlight.js");
 const zigSource = 'const std = @import("std");\npub fn main() void {\n    // Zig comment\n    const n: u32 = 42;\n}\n';

@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const {readFileSync} = require("node:fs");
 const path = require("node:path");
 const {test} = require("node:test");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
 test("mobile system links wait for startup and use the shared URI dispatcher", () => {
     const source = readFileSync(path.join(__dirname, "../src/mobile/util/systemUri.ts"), "utf8");

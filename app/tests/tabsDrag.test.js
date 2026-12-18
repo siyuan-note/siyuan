@@ -4,10 +4,9 @@ const path = require("node:path");
 const os = require("node:os");
 
 const sources = () => {
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     const extract = (file, names) => {
-        const source = ts.createSourceFile(file, readFileSync(path.join(__dirname, "../src", file), "utf8"),
-            ts.ScriptTarget.Latest, true);
+        const source = ts.createSourceFile(file, readFileSync(path.join(__dirname, "../src", file), "utf8"));
         const statements = source.statements.filter(statement => ts.isVariableStatement(statement) &&
             statement.declarationList.declarations.some(declaration => names.includes(declaration.name.getText(source))));
         assert.equal(statements.length, names.length);
@@ -23,7 +22,7 @@ const sources = () => {
         extract("protyle/wysiwyg/getBlock.ts", ["getParentBlock", "getPreviousBlockSibling", "getNextBlockSibling", "getTopAloneElement", "getSbChildBlockCount"]),
         (() => {
             const file = ts.createSourceFile("tabsRender.ts", readFileSync(path.join(__dirname,
-                "../src/protyle/render/tabsRender.ts"), "utf8"), ts.ScriptTarget.Latest, true);
+                "../src/protyle/render/tabsRender.ts"), "utf8"));
             return ts.transpileModule(file.statements.filter(statement => !ts.isImportDeclaration(statement))
                 .map(statement => statement.getText(file)).join("\n").replace(/^export /gm, ""), {
                 compilerOptions: {target: ts.ScriptTarget.ES2021},

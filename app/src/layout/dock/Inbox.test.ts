@@ -3,7 +3,7 @@ import test from "node:test";
 import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {runInNewContext} from "node:vm";
-import * as ts from "typescript";
+import * as ts from "../../testSupport/typescript.mjs";
 import {escapeHtmlTextAndAttr, escapeMarkdownPlainText} from "../../util/escape";
 import {isExternalURLAllowed} from "../../util/hostCapabilities";
 import {documentCreateRequest} from "../../util/documentCreate";

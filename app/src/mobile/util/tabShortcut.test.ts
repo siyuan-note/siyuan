@@ -3,7 +3,7 @@ import {join} from "node:path";
 import {runInNewContext} from "node:vm";
 import {it} from "node:test";
 import * as assert from "node:assert/strict";
-import * as ts from "typescript";
+import * as ts from "../../testSupport/typescript.mjs";
 import {DATABASE_ROW_COMMANDS} from "../../command/databaseRowNavigation";
 
 it("does not consume the desktop tab menu binding on mobile", () => {

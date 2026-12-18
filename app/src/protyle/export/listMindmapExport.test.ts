@@ -3,13 +3,13 @@ import {readFileSync} from "node:fs";
 import {resolve} from "node:path";
 import test from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {toScriptLiteral} from "./scriptLiteral";
 
 const exportSource = readFileSync(resolve(process.cwd(), "src/protyle/export/index.ts"), "utf8");
 
 test("mind map export labels preserve localized text without closing the generated script", () => {
-    const source = createSourceFile("export.ts", exportSource, ScriptTarget.Latest, true);
+    const source = createSourceFile("export.ts", exportSource);
     const declaration = source.statements.filter(isVariableStatement)
         .flatMap(statement => Array.from(statement.declarationList.declarations))
         .find(item => item.name.getText(source) === "getExportLanguages");

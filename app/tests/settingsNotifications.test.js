@@ -2,9 +2,9 @@ const assert = require("node:assert/strict");
 const {readFileSync} = require("node:fs");
 const {test} = require("node:test");
 const {runInNewContext} = require("node:vm");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
-const sourceFile = file => ts.createSourceFile(file, readFileSync(file, "utf8"), ts.ScriptTarget.ES2021, true);
+const sourceFile = file => ts.createSourceFile(file, readFileSync(file, "utf8"));
 const compile = source => ts.transpileModule(source, {
     compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2021},
 }).outputText;
@@ -28,7 +28,7 @@ for (const [file, expectedCalls] of [
             if (ts.isCaseClause(node) && ts.isStringLiteral(node.expression) && storageCommands.includes(node.expression.text)) {
                 clauses.push(node.getText(source));
             }
-            ts.forEachChild(node, visit);
+            node.forEachChild(visit);
         };
         visit(source);
         assert.equal(clauses.length, storageCommands.length);

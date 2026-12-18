@@ -1,23 +1,23 @@
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {getProtyleTransactionOwner, registerProtyleRuntimeCapabilities} from "../runtimeCapabilities";
 
-const source = createSourceFile("transaction.ts", readFileSync(__dirname + "/transaction.ts", "utf8"), ScriptTarget.Latest, true);
+const source = createSourceFile("transaction.ts", readFileSync(__dirname + "/transaction.ts", "utf8"));
 const declarations = source.statements.filter(isVariableStatement).flatMap(statement => Array.from(statement.declarationList.declarations));
 const compiled = transpileModule(["pendingCollectionRemovals", "transaction"].map(name => {
     const declaration = declarations.find(item => item.name.getText(source) === name);
     return `const ${name} = ${declaration.initializer.getText(source)};`;
 }).join("\n"), {compilerOptions: {target: ScriptTarget.ES2022}}).outputText;
-const onGetSource = createSourceFile("onGet.ts", readFileSync(__dirname + "/../util/onGet.ts", "utf8"), ScriptTarget.Latest, true);
+const onGetSource = createSourceFile("onGet.ts", readFileSync(__dirname + "/../util/onGet.ts", "utf8"));
 const readonlyDeclaration = onGetSource.statements.filter(isVariableStatement)
     .flatMap(statement => Array.from(statement.declarationList.declarations))
     .find(item => item.name.getText(onGetSource) === "disabledProtyle");
 const compiledReadonly = transpileModule(`const disabledProtyle = ${readonlyDeclaration.initializer.getText(onGetSource)};`,
     {compilerOptions: {target: ScriptTarget.ES2022}}).outputText;
 
-const focusSource = createSourceFile("editorFocus.ts", readFileSync(__dirname + "/../util/editorFocus.ts", "utf8"), ScriptTarget.Latest, true);
+const focusSource = createSourceFile("editorFocus.ts", readFileSync(__dirname + "/../util/editorFocus.ts", "utf8"));
 const focusDeclaration = focusSource.statements.filter(isVariableStatement)
     .flatMap(statement => Array.from(statement.declarationList.declarations))
     .find(item => item.name.getText(focusSource) === "canRestoreEditorFocus");

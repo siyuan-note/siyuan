@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isClassDeclaration, isExpressionStatement, isFunctionDeclaration, isMethodDeclaration, isObjectLiteralExpression, isReturnStatement, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, isExpressionStatement, isFunctionDeclaration, isMethodDeclaration, isObjectLiteralExpression, isReturnStatement, isVariableStatement, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 
 const browserCases = async (source: string) => {
     const check: typeof assert = require("node:assert/strict");
@@ -399,7 +399,7 @@ test("mobile commands, atomic skills, inline quotes, block references and phrase
     timeout: 45000,
 }, async () => {
     const read = (file: string) => readFileSync(path.resolve(__dirname, file), "utf8");
-    const composer = createSourceFile("composer.ts", read("AgentComposer.ts"), ScriptTarget.Latest, true);
+    const composer = createSourceFile("composer.ts", read("AgentComposer.ts"));
     const selected = new Set(["skillHintRequestIDs", "skillSlashCommands", "prepareAgentHint", "isSkillHintEnabled", "hintSkill"]);
     const composerSource = composer.statements.filter(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(declaration => selected.has(declaration.name.getText(composer))))
@@ -408,11 +408,11 @@ test("mobile commands, atomic skills, inline quotes, block references and phrase
     assert.ok(mount && isFunctionDeclaration(mount));
     const handle = mount.body.statements.find(isReturnStatement)?.expression;
     assert.ok(handle && isObjectLiteralExpression(handle));
-    const phrase = handle.properties.find(property => property.name?.getText(composer) === "applyPhrase");
-    const quote = handle.properties.find(property => property.name?.getText(composer) === "insertQuote");
-    const mentions = handle.properties.find(property => property.name?.getText(composer) === "insertMentions");
+    const phrase = handle.properties.find(property => getNameOfDeclaration(property)?.getText(composer) === "applyPhrase");
+    const quote = handle.properties.find(property => getNameOfDeclaration(property)?.getText(composer) === "insertQuote");
+    const mentions = handle.properties.find(property => getNameOfDeclaration(property)?.getText(composer) === "insertMentions");
     assert.ok(phrase && quote && mentions);
-    const chat = createSourceFile("chat.ts", read("AgentChat.ts"), ScriptTarget.Latest, true);
+    const chat = createSourceFile("chat.ts", read("AgentChat.ts"));
     const quoteTarget = chat.statements.find(isClassDeclaration).members.find(member =>
         isMethodDeclaration(member) && member.name.getText(chat) === "insertQuote");
     const inputBindings = mount.body.statements.filter(statement => {
@@ -422,7 +422,7 @@ test("mobile commands, atomic skills, inline quotes, block references and phrase
         }
         return isExpressionStatement(statement) && /^wysiwyg\.element\.addEventListener\("(?:beforeinput|keydown|keyup)"/.test(statement.getText(composer));
     }).map(statement => statement.getText(composer)).join("\n");
-    const hint = createSourceFile("hint.ts", read("../../../protyle/hint/index.ts"), ScriptTarget.Latest, true);
+    const hint = createSourceFile("hint.ts", read("../../../protyle/hint/index.ts"));
     const hintSource = hint.statements.find(isClassDeclaration).members.filter(member => isMethodDeclaration(member) &&
         ["fill", "getHTMLByData", "consumeRefBracketClose"].includes(member.name.getText(hint))).map(member => member.getText(hint)).join("\n");
     const source = transpileModule([read("../../../protyle/hint/builtinSlash.ts"),

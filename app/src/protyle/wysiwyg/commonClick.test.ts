@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 test("title backlink contexts open their source title editor on desktop and mobile", async () => {
     const source = transpileModule(readFileSync(join(__dirname, "commonClick.ts"), "utf8"), {

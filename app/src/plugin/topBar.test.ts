@@ -3,7 +3,7 @@ import test from "node:test";
 import {readFileSync} from "node:fs";
 import {resolve} from "node:path";
 import {runInNewContext} from "node:vm";
-import * as ts from "typescript";
+import * as ts from "../testSupport/typescript.mjs";
 import {setTopBarContextMenu, fillTopBarContextMenu} from "./topBarContextMenu";
 import {getLegacyPluginTopBarEntryKey, getPluginTopBarEntryKey} from "./topBarKey";
 const {loadMenuToggle} = require("../../tests/menu-toggle-fixture.cjs");

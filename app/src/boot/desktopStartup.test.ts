@@ -1,7 +1,7 @@
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {completeStartup, guardStartup, reportStartupError, setStartupLanguage, setStartupStage} from "./startupError";
 
 const source = readFileSync("src/index.ts", "utf8");

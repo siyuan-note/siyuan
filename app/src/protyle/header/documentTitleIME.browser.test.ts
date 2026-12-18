@@ -6,17 +6,17 @@ import {join, resolve} from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, forEachChild, isCallExpression, Node, transpileModule, ScriptTarget} from "typescript";
+import {createSourceFile, isCallExpression, Node, transpileModule, ScriptTarget} from "../../testSupport/typescript.mjs";
 
 test("composition deletion and reinsertion pass through WYSIWYG handlers without structural mutation", async () => {
-    const source = createSourceFile("index.ts", readFileSync(join(__dirname, "../wysiwyg/index.ts"), "utf8"), ScriptTarget.Latest, true);
+    const source = createSourceFile("index.ts", readFileSync(join(__dirname, "../wysiwyg/index.ts"), "utf8"));
     const listeners = new Map<string, string>();
     const visit = (node: Node) => {
         if (isCallExpression(node) && node.expression.getText(source) === "this.element.addEventListener" &&
             ['"beforeinput"', '"input"'].includes(node.arguments[0]?.getText(source))) {
             listeners.set(JSON.parse(node.arguments[0].getText(source)), node.arguments[1].getText(source));
         }
-        forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(source);
     const helpers = ["nativeInputUndo.ts", "multilineInput.ts", "compositionInput.ts"].map(file =>

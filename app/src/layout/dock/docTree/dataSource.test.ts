@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
-import ts from "typescript";
+import * as ts from "../../../testSupport/typescript.mjs";
 
 const load = (fetch: (route: string, request: unknown) => Promise<unknown>, messages: string[] = []) => {
     const source = ts.transpileModule(readFileSync(new URL("./dataSource.ts", import.meta.url), "utf8"), {

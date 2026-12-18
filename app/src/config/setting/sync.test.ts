@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isClassDeclaration, isMethodDeclaration, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isClassDeclaration, isMethodDeclaration, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {getAgentDefaultModelID, getUsableAgentModels} from "../../layout/dock/agent/agentModel";
 import {mergeRecordByDottedPath} from "../util/dotPath";
 import {createSectionRuntime, type Reaction} from "../util/sectionRuntime";
@@ -390,8 +390,7 @@ for (const mobile of [false, true]) {
         let next = ai("new-model");
         let changed = 0;
         let models: string[] = [];
-        const agentSource = createSourceFile("AgentChat.ts", readFileSync("src/layout/dock/agent/AgentChat.ts", "utf8"),
-            ScriptTarget.ES2021, true);
+        const agentSource = createSourceFile("AgentChat.ts", readFileSync("src/layout/dock/agent/AgentChat.ts", "utf8"));
         const agentClass = agentSource.statements.find(statement => isClassDeclaration(statement) && statement.name.text === "AgentChat");
         assert.ok(isClassDeclaration(agentClass));
         const checkConfig = agentClass.members.find(member => isMethodDeclaration(member) && member.name.getText(agentSource) === "checkConfigChanged");
@@ -562,7 +561,7 @@ for (const mobile of [false, true]) {
         };
         const window = {siyuan: {config, languages: {syncNow: "Sync now", accountSync: "Account sync"}}};
         const systemSource = createSourceFile("processSystem.ts", parse(readFileSync("src/dialog/processSystem.ts", "utf8"),
-            {MOBILE: mobile, BROWSER: mobile}, false, true), ScriptTarget.ES2021, true);
+            {MOBILE: mobile, BROWSER: mobile}, false, true));
         const processSync = systemSource.statements.filter(statement => isVariableStatement(statement) &&
             statement.declarationList.declarations.some(item => ["lastSyncResult", "processSync"].includes(item.name.getText(systemSource))))
             .map(statement => statement.getText(systemSource)).join("\n");

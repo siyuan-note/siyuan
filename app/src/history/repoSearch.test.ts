@@ -2,7 +2,7 @@ import {it} from "node:test";
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {join} from "node:path";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 it("detects snapshot IDs and falls back to file search without a mode switch", async () => {
     const source = readFileSync(join(__dirname, "history.ts"), "utf8");

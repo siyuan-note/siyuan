@@ -3,7 +3,7 @@ import test from "node:test";
 import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {runInNewContext} from "node:vm";
-import * as ts from "typescript";
+import * as ts from "../../testSupport/typescript.mjs";
 import {getPinnedDropPosition} from "../../util/pinnedDocsDrop";
 import {ParentDocClick} from "./parentDocClick";
 import {setTimeout as delay} from "node:timers/promises";
@@ -228,8 +228,7 @@ test("pinned long press drags consume moves and releases without closing the sid
 });
 
 function loadMobileTreeGestures(pinned = false) {
-    const source = ts.createSourceFile("MobileFiles.ts", readFileSync(join(__dirname, "../../mobile/dock/MobileFiles.ts"), "utf8"),
-        ts.ScriptTarget.Latest, true);
+    const source = ts.createSourceFile("MobileFiles.ts", readFileSync(join(__dirname, "../../mobile/dock/MobileFiles.ts"), "utf8"));
     const bodies: Record<string, string> = {};
     const visit = (node: ts.Node) => {
         if (ts.isCallExpression(node) && node.arguments.length >= 2 &&
@@ -247,7 +246,7 @@ function loadMobileTreeGestures(pinned = false) {
             node.initializer && ts.isArrowFunction(node.initializer)) {
             bodies.cancel = node.initializer.body.getText(source);
         }
-        ts.forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(source);
     const events = ["touchstart", "touchmove", "touchend", "scroll", "cancel"];
@@ -556,11 +555,11 @@ test("document action updates refresh existing pinned icons without reloading th
     panel.list = {querySelectorAll: () => rows};
     expansions.add("parent");
     const file = "Files.ts";
-    const source = ts.createSourceFile(file, readFileSync(join(__dirname, file), "utf8"), ts.ScriptTarget.Latest, true);
+    const source = ts.createSourceFile(file, readFileSync(join(__dirname, file), "utf8"));
     let method: ts.MethodDeclaration;
     const visit = (node: ts.Node) => {
         if (ts.isMethodDeclaration(node) && node.name.getText(source) === "updateDocActions") { method = node; }
-        ts.forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(source);
     assert.ok(method?.body);

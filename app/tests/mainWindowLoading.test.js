@@ -183,7 +183,7 @@ if (process.versions.electron && process.type === "browser") {
             app.exit(1);
         }, 100000);
         const sources = {};
-        const ts = require("typescript");
+        const ts = require("../src/testSupport/typescript.mts");
         for (const [key, file] of Object.entries({host: "boot/onGetConfig.ts", browserHost: "boot/onGetConfig.ts",
             loading: "boot/loading.ts", paint: "util/windowPaint.ts", controls: "boot/windowControls.ts",
             overlay: "boot/windowControlsOverlay.ts", harmonyControls: "boot/harmonyWindowControls.ts",
@@ -198,7 +198,7 @@ if (process.versions.electron && process.type === "browser") {
         for (const [name, browser] of [["app", false], ["browser", true]]) {
             const source = require("ifdef-loader/preprocessor").parse(fs.readFileSync(path.join(__dirname, "../src/index.ts"), "utf8"),
                 {BROWSER: browser, MOBILE: false}, false, true);
-            const entry = ts.createSourceFile("index.ts", source, ts.ScriptTarget.Latest, true);
+            const entry = ts.createSourceFile("index.ts", source);
             assert.doesNotMatch(entry.statements.filter(statement => !ts.isClassDeclaration(statement))
                 .map(statement => statement.getText(entry)).join("\n"), /ipcRenderer\.send\(Constants\.SIYUAN_READY_TO_SHOW/,
             "module evaluation must not show a window while its loading screen is present");

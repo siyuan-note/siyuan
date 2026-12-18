@@ -5,7 +5,7 @@ const path = require("node:path");
 const {test} = require("node:test");
 const {runInNewContext} = require("node:vm");
 const sass = require("sass");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
 const stylesheet = name => sass.compile(path.join(__dirname, `../src/assets/scss/${name}.scss`), {
     logger: sass.Logger.silent,

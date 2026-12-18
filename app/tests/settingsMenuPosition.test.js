@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const {readFileSync} = require("node:fs");
 const {test} = require("node:test");
 const {runInNewContext} = require("node:vm");
-const {ModuleKind, ScriptTarget, transpileModule} = require("typescript");
+const {ModuleKind, ScriptTarget, transpileModule} = require("../src/testSupport/typescript.mts");
 
 for (const [width, height] of [[1000, 760], [493, 376]]) {
     for (const anchored of [true, false]) {

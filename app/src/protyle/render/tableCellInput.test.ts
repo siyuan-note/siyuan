@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, forEachChild, isCallExpression, isClassDeclaration, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isCallExpression, isClassDeclaration, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const browserCases = async (source: string, queueSource: string, editorSource: string, menuSource: string,
                             transactionSource: string, copyPlainSource: string, gutterSource: string, mouseDownSource: string,
@@ -1332,18 +1332,18 @@ test("table cell editors preserve input, viewport and alignment, and consume tab
     const compile = (source: string) => transpileModule(source.replace(/^import [\s\S]*?;\r?\n/gm, "")
         .replace(/^export (?:type )?\{[\s\S]*?\}(?: from "[^"]+")?;\r?\n/gm, "")
         .replace(/^export /gm, ""), {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
-    const selection = createSourceFile("selection.ts", read("../util/selection.ts") + "\n" + read("../util/selectionOffsets.ts"), ScriptTarget.Latest, true);
+    const selection = createSourceFile("selection.ts", read("../util/selection.ts") + "\n" + read("../util/selectionOffsets.ts"));
     const selectionSource = selection.statements.filter(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(declaration =>
             ["focusByWbr", "focusByOffset", "getSelectionOffset", "selectIsEditor", "searchNode", "setLastNodeRange", "getDOMOffset", "createRangeByOffsets"]
                 .includes(declaration.name.getText(selection))))
         .map(statement => statement.getText(selection)).join("\n");
-    const list = createSourceFile("list.ts", read("../wysiwyg/list.ts"), ScriptTarget.Latest, true);
+    const list = createSourceFile("list.ts", read("../wysiwyg/list.ts"));
     const taskSource = list.statements.filter(isVariableStatement).filter(statement =>
         statement.declarationList.declarations.some(declaration =>
             declaration.name.getText(list) === "setTaskListItemMarker"))
         .map(statement => statement.getText(list)).join("\n");
-    const tableHeight = createSourceFile("tableHeight.ts", read("../util/tableHeight.ts"), ScriptTarget.Latest, true);
+    const tableHeight = createSourceFile("tableHeight.ts", read("../util/tableHeight.ts"));
     const scrollTableRow = tableHeight.statements.filter(isVariableStatement).find(statement =>
         statement.declarationList.declarations.some(declaration => declaration.name.getText(tableHeight) === "scrollTableRowIntoView"));
     assert.ok(scrollTableRow);
@@ -1356,10 +1356,10 @@ test("table cell editors preserve input, viewport and alignment, and consume tab
         "../wysiwyg/input.ts", "../wysiwyg/nativeTextMenu.ts", "tableCellRich.ts"]
         .map(file => compile(read(file))).join("\n") + "\n" + compile(selectionSource) + "\n" + compile(taskSource) +
         "\n" + compile(scrollTableRow.getText(tableHeight));
-    const wysiwyg = createSourceFile("wysiwyg.ts", read("../wysiwyg/index.ts"), ScriptTarget.Latest, true);
-    const tableControl = createSourceFile("tableControl.ts", read("../util/tableControl.ts"), ScriptTarget.Latest, true);
+    const wysiwyg = createSourceFile("wysiwyg.ts", read("../wysiwyg/index.ts"));
+    const tableControl = createSourceFile("tableControl.ts", read("../util/tableControl.ts"));
     const columnResize = tableControl.statements.find(isClassDeclaration).members.find(member =>
-        member.name?.getText(tableControl) === "startColumnResize");
+        getNameOfDeclaration(member)?.getText(tableControl) === "startColumnResize");
     const isTableFitWidth = tableControl.statements.filter(isVariableStatement).find(statement =>
         statement.declarationList.declarations.some(declaration => declaration.name.getText(tableControl) === "isTableFitWidth"));
     assert.ok(columnResize && isTableFitWidth);
@@ -1367,12 +1367,12 @@ test("table cell editors preserve input, viewport and alignment, and consume tab
         "\nclass ColumnResizeController {" + columnResize.getText(tableControl) + "}");
     const members = wysiwyg.statements.find(isClassDeclaration).members.filter(member =>
         ["inputTimeout", "pendingInputTimeouts", "runningInputTasks", "scheduleInput", "runInput", "flushPendingInput"]
-            .includes(member.name?.getText(wysiwyg)));
+            .includes(getNameOfDeclaration(member)?.getText(wysiwyg)));
     const queue = compile("class InputQueue {" + members.map(member => member.getText(wysiwyg)).join("\n") + "}");
     const menu = read("../../menus/protyle.ts");
     const menuStart = menu.indexOf("const insertMenus = [];", menu.indexOf("export const tableMenu"));
     const menuSource = compile(menu.substring(menuStart, menu.indexOf("menus.push(...insertMenus);", menuStart)));
-    const transactionFile = createSourceFile("transaction.ts", read("../wysiwyg/transaction.ts"), ScriptTarget.Latest, true);
+    const transactionFile = createSourceFile("transaction.ts", read("../wysiwyg/transaction.ts"));
     const transactionSource = compile(transactionFile.statements.filter(isVariableStatement).filter(statement =>
         statement.declarationList.declarations.some(declaration =>
             ["updateTransaction", "promiseTransaction"].includes(declaration.name.getText(transactionFile))))
@@ -1381,7 +1381,7 @@ test("table cell editors preserve input, viewport and alignment, and consume tab
         ["../../boot/globalEvent/keydown.ts", "editKeydown"], ["../../command/context.ts", "getBlockContext"],
         ["../../command/context.ts", "captureCommandContext"], ["../../command/contextTargets.ts", "getCommandBlocks"],
         ["../../command/contextTargets.ts", "hasCommandEditorTarget"]].map(([file, name]) => {
-        const parsed = createSourceFile(file, read(file), ScriptTarget.Latest, true);
+        const parsed = createSourceFile(file, read(file));
         return compile(parsed.statements.filter(isVariableStatement).filter(statement =>
             statement.declarationList.declarations.some(declaration => declaration.name.getText(parsed) === name))
             .map(statement => statement.getText(parsed)).join("\n"));
@@ -1390,24 +1390,24 @@ test("table cell editors preserve input, viewport and alignment, and consume tab
     const copyEnd = wysiwygSource.indexOf("copyPlainText(textPlain.slice(0, -1));") + "copyPlainText(textPlain.slice(0, -1));".length;
     const copyStart = wysiwygSource.lastIndexOf('let textPlain = "";', copyEnd);
     const copyPlainSource = compile(wysiwygSource.substring(copyStart, copyEnd));
-    const gutterFile = createSourceFile("gutter.ts", read("../gutter/index.ts"), ScriptTarget.Latest, true);
+    const gutterFile = createSourceFile("gutter.ts", read("../gutter/index.ts"));
     const gutterClass = gutterFile.statements.find(node => isClassDeclaration(node) && node.name.text === "Gutter");
     assert.ok(isClassDeclaration(gutterClass));
-    const gutterRender = gutterClass.members.find(member => member.name?.getText(gutterFile) === "render");
+    const gutterRender = gutterClass.members.find(member => getNameOfDeclaration(member)?.getText(gutterFile) === "render");
     const gutterText = gutterRender.getText(gutterFile);
     const gutterStart = gutterText.indexOf("const cellFragment");
     const gutterEnd = gutterText.indexOf("// https://github.com/siyuan-note/siyuan/issues/4659", gutterStart);
     assert.ok(gutterStart >= 0 && gutterEnd > gutterStart);
     const gutterSource = compile("function render(protyle, element, target) {" +
         gutterText.substring(gutterStart, gutterEnd) + "return element; }");
-    let mouseDownBinding: import("typescript").CallExpression;
-    const findMouseDown = (node: import("typescript").Node) => {
+    let mouseDownBinding: import("../../testSupport/typescript.mjs").CallExpression;
+    const findMouseDown = (node: import("../../testSupport/typescript.mjs").Node) => {
         if (isCallExpression(node) && node.expression.getText(wysiwyg) === "this.element.addEventListener" &&
             node.arguments[0]?.getText(wysiwyg) === '"mousedown"' && node.arguments.length === 2) {
             assert.equal(mouseDownBinding, undefined);
             mouseDownBinding = node;
         }
-        forEachChild(node, findMouseDown);
+        node.forEachChild(findMouseDown);
     };
     findMouseDown(wysiwyg);
     assert.ok(mouseDownBinding);

@@ -1,7 +1,7 @@
 import * as assert from "node:assert/strict";
 import * as path from "node:path";
 import {test} from "node:test";
-import {ScriptTarget} from "typescript";
+import {ScriptTarget} from "../testSupport/typescript.mjs";
 import {loadModule} from "../testSupport/loadModule";
 import * as escape from "./escape";
 import * as mergePathSegments from "./mergePathSegments";

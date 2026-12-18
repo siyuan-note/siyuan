@@ -3,7 +3,7 @@ const {readFileSync, writeFileSync, mkdtempSync, readdirSync, mkdirSync, rmSync}
 const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 const {savePDF} = require("../src/protyle/export/savePDF.ts");
 
 const source = readFileSync(path.join(__dirname, "../src/boot/onGetConfig.ts"), "utf8");

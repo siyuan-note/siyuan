@@ -3,15 +3,14 @@ const {readFileSync} = require("node:fs");
 const path = require("node:path");
 const {test} = require("node:test");
 const {runInNewContext} = require("node:vm");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
 const directory = path.join(__dirname, "../src/protyle/render/av");
 const compile = source => ts.transpileModule(source, {
     compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022},
 }).outputText;
 const rangeSource = compile(readFileSync(path.join(directory, "rangeSelect.ts"), "utf8"));
-const cellSource = ts.createSourceFile("cell.ts", readFileSync(path.join(directory, "cell.ts"), "utf8"),
-    ts.ScriptTarget.ES2022, true);
+const cellSource = ts.createSourceFile("cell.ts", readFileSync(path.join(directory, "cell.ts"), "utf8"));
 const fillSource = cellSource.statements.find(statement => ts.isVariableStatement(statement) &&
     statement.declarationList.declarations.some(item => item.name.getText(cellSource) === "dragFillCellsValue"));
 

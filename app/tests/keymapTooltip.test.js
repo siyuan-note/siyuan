@@ -10,10 +10,10 @@ const {promisify} = require("node:util");
 const appDir = path.resolve(__dirname, "..");
 
 const buildRenderer = () => {
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     const read = name => readFileSync(path.join(appDir, "src/config/tabs", name), "utf8");
-    const ui = ts.createSourceFile("keymapUi.ts", read("keymapUi.ts"), ts.ScriptTarget.ES2022, true);
-    const row = ts.createSourceFile("keymapRow.ts", read("keymapRow.ts"), ts.ScriptTarget.ES2022, true);
+    const ui = ts.createSourceFile("keymapUi.ts", read("keymapUi.ts"));
+    const row = ts.createSourceFile("keymapRow.ts", read("keymapRow.ts"));
     const binder = ui.statements.filter(ts.isVariableStatement).flatMap(statement => [...statement.declarationList.declarations])
         .find(declaration => declaration.name.getText(ui) === "bindKeymapList");
     const names = new Set(["recording", "outsideRecording", "cancelRecording", "refreshBindings", "saveRow"]);

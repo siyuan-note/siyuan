@@ -1,9 +1,9 @@
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
-import {createSourceFile, isArrowFunction, isBlock, isIfStatement, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isArrowFunction, isBlock, isIfStatement, isVariableStatement, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
-const source = createSourceFile("protyle.ts", readFileSync("src/menus/protyle.ts", "utf8"), ScriptTarget.ES2021, true);
+const source = createSourceFile("protyle.ts", readFileSync("src/menus/protyle.ts", "utf8"));
 const menu = source.statements.filter(isVariableStatement).flatMap(statement => [...statement.declarationList.declarations])
     .find(declaration => declaration.name.getText(source) === "imgMenu").initializer;
 assert.ok(isArrowFunction(menu) && isBlock(menu.body));

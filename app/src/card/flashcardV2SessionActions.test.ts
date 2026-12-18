@@ -2,11 +2,11 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {mock, test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, forEachChild, isCallExpression, ModuleKind, ScriptTarget, transpileModule, type Node} from "typescript";
+import {createSourceFile, isCallExpression, ModuleKind, ScriptTarget, transpileModule, type Node} from "../testSupport/typescript.mjs";
 
 const harness = (id: string, buried = false) => {
     const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
-    const file = createSourceFile("session.ts", source, ScriptTarget.Latest);
+    const file = createSourceFile("session.ts", source);
     let action = "";
     const find = (node: Node) => {
         if (isCallExpression(node) && node.expression.getText(file) === "menu.addItem" &&
@@ -14,7 +14,7 @@ const harness = (id: string, buried = false) => {
             action = node.getText(file);
             return;
         }
-        forEachChild(node, find);
+        node.forEachChild(find);
     };
     find(file);
     assert.ok(action, id);

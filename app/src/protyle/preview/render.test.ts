@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
 import {compile, Logger} from "sass";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {browserSources, canRunBrowser, runBrowserCase} from "../../datePicker/test/browser";
 
 test("preview keeps keyboard focus separate from device selection on a narrow toolbar", {

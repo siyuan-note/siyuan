@@ -6,7 +6,7 @@ import {join} from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {compile} from "sass";
-import {createSourceFile, isClassDeclaration, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {FLASHCARD_SLASH_TYPES, type IFlashcardV2ClozeDraft, type IFlashcardV2SlashDraft, type TFlashcardAuthoringMode} from "./flashcardV2AuthoringTypes";
 import {matchShortcut} from "../util/shortcut";
 
@@ -427,10 +427,10 @@ const blockReferenceFocusCase = (hintProgram: string, selectionProgram: string, 
 };
 
 test("reference insertion returns keyboard focus to the inline flashcard editor", async () => {
-    const source = createSourceFile("index.ts", readFileSync("src/protyle/hint/index.ts", "utf8"), ScriptTarget.Latest);
+    const source = createSourceFile("index.ts", readFileSync("src/protyle/hint/index.ts", "utf8"));
     const declaration = source.statements.find(node => isClassDeclaration(node) && node.name.text === "Hint");
     assert.ok(declaration && isClassDeclaration(declaration));
-    const fill = declaration.members.find(member => member.name?.getText(source) === "fill");
+    const fill = declaration.members.find(member => getNameOfDeclaration(member)?.getText(source) === "fill");
     const hint = transpileModule(`return new class { source = "search"; splitChar = "(("; lastIndex = -1;
         consumeRefBracketClose() {} ${fill.getText(source)} };`, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
     const programs = [hint, authoringSource("../util/newFileSelection.ts"), authoringSource("../util/blockReferenceFocus.ts"),

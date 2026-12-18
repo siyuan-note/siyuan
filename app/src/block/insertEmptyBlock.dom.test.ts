@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const browserCases = async (source: string) => {
     const check: typeof assert = require("node:assert/strict");
@@ -163,7 +163,7 @@ test("folded list insertion creates visible siblings with stable focus and undo 
     timeout: 45000,
 }, async () => {
     const extract = (file: string, names: string[]) => {
-        const ast = createSourceFile(file, readFileSync(file, "utf8"), ScriptTarget.Latest, true);
+        const ast = createSourceFile(file, readFileSync(file, "utf8"));
         return names.map(name => {
             const declaration = ast.statements.filter(isVariableStatement).flatMap(statement =>
                 Array.from(statement.declarationList.declarations)).find(item => item.name.getText(ast) === name);

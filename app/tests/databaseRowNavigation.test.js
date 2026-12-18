@@ -5,7 +5,7 @@ const os = require("node:os");
 const path = require("node:path");
 const {test} = require("node:test");
 const {promisify} = require("node:util");
-const {ModuleKind, ScriptTarget, transpileModule} = require("typescript");
+const {ModuleKind, ScriptTarget, transpileModule} = require("../src/testSupport/typescript.mts");
 const sass = require("sass");
 
 const runCases = async (sources, css, touch) => {

@@ -4,7 +4,7 @@ const path = require("node:path");
 const os = require("node:os");
 const {test} = require("node:test");
 const {runInNewContext} = require("node:vm");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 const sass = require("sass");
 
 const settingsHTML = () => {

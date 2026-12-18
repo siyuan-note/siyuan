@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const compile = (source: string) => transpileModule(source
     .replace(/^import [\s\S]*?;\r?\n/gm, "").replace(/^export /gm, ""), {
@@ -60,7 +60,7 @@ const browserCases = (source: string) => {
 
 test("pasted tabs keep their active page before rendering and do not persist premature switches", {timeout: 30000}, async () => {
     const selectionFile = "src/protyle/util/selection.ts";
-    const ast = createSourceFile(selectionFile, readFileSync(selectionFile, "utf8"), ScriptTarget.Latest, true);
+    const ast = createSourceFile(selectionFile, readFileSync(selectionFile, "utf8"));
     const names = ["focusBlock", "getEditorRange", "setFirstNodeRange"];
     const selection = ast.statements.filter(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(declaration => names.includes(declaration.name.getText(ast))));

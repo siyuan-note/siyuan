@@ -2,9 +2,9 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
-const source = createSourceFile("util.ts", readFileSync("src/layout/util.ts", "utf8"), ScriptTarget.Latest);
+const source = createSourceFile("util.ts", readFileSync("src/layout/util.ts", "utf8"));
 const selected = new Set(["layoutSavingSuspended", "saveRetryTimeout", "saveCount", "suspendLayoutSaving", "exportLayout"]);
 const code = transpileModule(source.statements.filter(statement => isVariableStatement(statement) &&
     statement.declarationList.declarations.some(declaration => selected.has(declaration.name.getText(source))))

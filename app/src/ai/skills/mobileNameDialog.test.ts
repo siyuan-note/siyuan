@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {transpileModule, ScriptTarget} from "typescript";
+import {transpileModule, ScriptTarget} from "../../testSupport/typescript.mjs";
 
 test("mobile skill naming awaits an explicit API success without discarding a failed draft", async () => {
     const source = readFileSync("src/ai/skills/manager.ts", "utf8");

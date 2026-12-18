@@ -1,6 +1,6 @@
 import * as assert from "node:assert/strict";
 import {test} from "node:test";
-import {ScriptTarget} from "typescript";
+import {ScriptTarget} from "../../testSupport/typescript.mjs";
 import {compileModule, evaluateModule} from "../../testSupport/loadModule";
 import * as shortcut from "../../util/shortcut";
 import * as keymapBindings from "../../util/keymapBindings";

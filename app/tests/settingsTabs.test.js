@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const {readFileSync} = require("node:fs");
 const {test} = require("node:test");
 const {runInNewContext} = require("node:vm");
-const {ModuleKind, ScriptTarget, transpileModule} = require("typescript");
+const {ModuleKind, ScriptTarget, transpileModule} = require("../src/testSupport/typescript.mts");
 const preprocess = require("ifdef-loader/preprocessor").parse;
 
 for (const mobile of [false, true]) {

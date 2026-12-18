@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const {readFileSync, mkdtempSync, rmSync} = require("node:fs");
 const path = require("node:path");
 const os = require("node:os");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
 const browserCases = async (renderSource, persistSource) => {
     const check = require("node:assert/strict");

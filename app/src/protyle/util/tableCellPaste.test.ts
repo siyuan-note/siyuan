@@ -4,7 +4,7 @@ import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
-import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {promisify} from "node:util";
 
 
@@ -259,7 +259,7 @@ test("table clipboard fills the outer grid while a cell editor is active", {time
     const compile = (source: string) => transpileModule(source.replace(/^import [\s\S]*?;\r?\n/gm, "")
         .replace(/^export (?:type )?\{[\s\S]*?\}(?: from "[^"]+")?;\r?\n/gm, "")
         .replace(/^export /gm, ""), {compilerOptions: {target: ScriptTarget.ES2022}}).outputText;
-    const insert = createSourceFile("insertHTML.ts", read("insertHTML.ts"), ScriptTarget.Latest, true);
+    const insert = createSourceFile("insertHTML.ts", read("insertHTML.ts"));
     const processTable = insert.statements.filter(isVariableStatement).filter(statement =>
         statement.declarationList.declarations.some(declaration =>
             ["getTablePasteTarget", "processTable"].includes(declaration.name.getText(insert))))

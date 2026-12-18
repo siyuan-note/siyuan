@@ -2,17 +2,17 @@ const assert = require("node:assert/strict");
 const {readFileSync} = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
 const file = path.join(__dirname, "inlineMathSelection.test.js");
-const source = ts.createSourceFile(file, readFileSync(file, "utf8"), ts.ScriptTarget.Latest, true);
+const source = ts.createSourceFile(file, readFileSync(file, "utf8"));
 const extract = name => {
     let implementation;
     const visit = node => {
         if (ts.isVariableDeclaration(node) && node.name.getText(source) === name) {
             implementation = node.initializer.getText(source);
         }
-        ts.forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(source);
     assert.ok(implementation, name);

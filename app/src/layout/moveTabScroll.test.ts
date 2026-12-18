@@ -3,7 +3,7 @@ import {join} from "node:path";
 import {runInNewContext} from "node:vm";
 import {describe, it} from "node:test";
 import * as assert from "node:assert/strict";
-import * as ts from "typescript";
+import * as ts from "../testSupport/typescript.mjs";
 
 const loadModule = (file: string, dependencies: Record<string, object>) => {
     const exports: Record<string, any> = {};

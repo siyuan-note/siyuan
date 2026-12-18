@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {createRequire} from "node:module";
 import * as path from "node:path";
 import test from "node:test";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 import {isListConversionType} from "../../wysiwyg/listContext";
 import {LIST_MINDMAP_CONNECTOR_STYLES} from "./connectors";
 
@@ -131,7 +131,7 @@ const tabsSource = transpileModule(readFileSync(path.join(__dirname, "../../wysi
 }).outputText;
 const completeSource = new Function(tabsSource + "; return completeTabsListSource;")();
 const transactionSource = createSourceFile("transaction.ts", readFileSync(path.join(__dirname,
-    "../../wysiwyg/transaction.ts"), "utf8"), ScriptTarget.ES2021, true);
+    "../../wysiwyg/transaction.ts"), "utf8"));
 const updateDeclaration = transactionSource.statements.filter(isVariableStatement).find(statement =>
     statement.declarationList.declarations.some(item => item.name.getText(transactionSource) === "updateTransaction"));
 const updateSource = transpileModule(updateDeclaration.getText(transactionSource).replace(/^export /, ""), {

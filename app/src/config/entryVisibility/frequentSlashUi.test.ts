@@ -3,7 +3,7 @@ import {readFileSync, readdirSync} from "node:fs";
 import {resolve} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, transpileModule} from "typescript";
+import {ModuleKind, transpileModule} from "../../testSupport/typescript.mjs";
 import * as dockOrder from "./dockOrder";
 import * as profileHelpers from "./profile";
 import * as orderHelpers from "./order";

@@ -5,10 +5,10 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import * as ts from "typescript";
+import * as ts from "../../../testSupport/typescript.mjs";
 
 const declarations = (file: string, names: string[]) => {
-    const source = ts.createSourceFile(file, readFileSync(path.join(__dirname, file), "utf8"), ts.ScriptTarget.ES2022, true);
+    const source = ts.createSourceFile(file, readFileSync(path.join(__dirname, file), "utf8"));
     return names.map(name => source.statements.find(node => ts.isVariableStatement(node) &&
         node.declarationList.declarations.some(declaration => declaration.name.getText(source) === name))
         .getText(source).replace(/^export /, "")).join("\n");

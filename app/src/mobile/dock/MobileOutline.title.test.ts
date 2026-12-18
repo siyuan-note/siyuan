@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import * as path from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import * as ts from "typescript";
+import * as ts from "../../testSupport/typescript.mjs";
 import * as escape from "../../util/escape";
 
 const compile = (source: string) => ts.transpileModule(source, {
@@ -15,10 +15,9 @@ runInNewContext(compile(readFileSync("src/util/pathName.ts", "utf8")), {
     window: {siyuan: {languages: {_kernel: {16: "Untitled"}}}},
     require: (id: string) => id === "path" ? path : id === "./escape" ? escape : {},
 });
-const source = ts.createSourceFile("MobileOutline.ts", readFileSync("src/mobile/dock/MobileOutline.ts", "utf8"),
-    ts.ScriptTarget.Latest, true);
+const source = ts.createSourceFile("MobileOutline.ts", readFileSync("src/mobile/dock/MobileOutline.ts", "utf8"));
 const declaration = source.statements.find(ts.isClassDeclaration);
-const method = declaration.members.find(member => member.name?.getText(source) === "updateDocTitle") as ts.MethodDeclaration;
+const method = declaration.members.find(member => ts.getNameOfDeclaration(member)?.getText(source) === "updateDocTitle") as ts.MethodDeclaration;
 const renderer = {} as {render: (this: unknown, ial?: Record<string, string>, count?: number) => void};
 runInNewContext(compile(`exports.render = function(ial, count) ${method.body.getText(source)};`), {
     exports: renderer,

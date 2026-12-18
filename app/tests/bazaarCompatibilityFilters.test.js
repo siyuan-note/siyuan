@@ -8,11 +8,11 @@ const {promisify} = require("node:util");
 const read = file => readFileSync(path.join(__dirname, "..", file), "utf8");
 
 const compileSources = () => {
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     const compile = text => ts.transpileModule(text, {
         compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2021},
     }).outputText;
-    const parse = file => ts.createSourceFile(file, read(file), ts.ScriptTarget.Latest, true);
+    const parse = file => ts.createSourceFile(file, read(file));
     const declaration = (source, name) => {
         const node = source.statements.find(node => ts.isVariableStatement(node) &&
             node.declarationList.declarations.some(item => item.name.getText(source) === name));

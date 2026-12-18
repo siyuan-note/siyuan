@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import test from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isImportDeclaration, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isImportDeclaration, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const browserCases = async (sources: Record<string, string>, css: string) => {
     const check: typeof assert = require("node:assert/strict");
@@ -231,7 +231,7 @@ test("folded containers defer components and resume without changing source cont
         plantuml: "plantumlRender.ts", mermaid: "mermaidRender.ts", av: "av/render.ts", block: "blockRender.ts"};
     const sources = Object.fromEntries(Object.entries(files).map(([key, file]) => {
         const text = readFileSync(path.resolve(__dirname, file), "utf8");
-        const source = createSourceFile(file, text, ScriptTarget.Latest, true).statements
+        const source = createSourceFile(file, text).statements
             .filter(statement => !isImportDeclaration(statement)).map(statement => statement.getText()).join("\n");
         return [key, transpileModule(source.replace(/^export /gm, ""), {
             compilerOptions: {target: ScriptTarget.ES2021},

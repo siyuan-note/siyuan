@@ -5,10 +5,10 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import * as ts from "typescript";
+import * as ts from "../../testSupport/typescript.mjs";
 
 const {parse} = require("ifdef-loader/preprocessor");
-const source = ts.createSourceFile("index.ts", readFileSync("src/protyle/wysiwyg/index.ts", "utf8"), ts.ScriptTarget.Latest, true);
+const source = ts.createSourceFile("index.ts", readFileSync("src/protyle/wysiwyg/index.ts", "utf8"));
 const handlers = new Map<string, ts.ArrowFunction>();
 const visit = (node: ts.Node) => {
     if (ts.isCallExpression(node) && node.expression.getText(source) === "this.element.addEventListener" &&
@@ -23,17 +23,17 @@ const clickBody = handlers.get("click").body;
 assert.ok(ts.isBlock(clickBody));
 const preventClick = clickBody.statements.find(node => ts.isIfStatement(node) && node.expression.getText(source) === "this.preventClick");
 assert.ok(preventClick);
-const action = ts.createSourceFile("action.ts", readFileSync("src/protyle/render/av/action.ts", "utf8"), ts.ScriptTarget.Latest, true);
+const action = ts.createSourceFile("action.ts", readFileSync("src/protyle/render/av/action.ts", "utf8"));
 const avClick = action.statements.find(node => ts.isVariableStatement(node) &&
     node.declarationList.declarations.some(declaration => declaration.name.getText(action) === "avClick"));
 assert.ok(avClick);
-const rowSource = ts.createSourceFile("row.ts", readFileSync("src/protyle/render/av/row.ts", "utf8"), ts.ScriptTarget.Latest, true);
-const selectionSource = ts.createSourceFile("selection.ts", readFileSync("src/protyle/util/selection.ts", "utf8"), ts.ScriptTarget.Latest, true);
-const keydownSource = ts.createSourceFile("keydown.ts", readFileSync("src/protyle/render/av/keydown.ts", "utf8"), ts.ScriptTarget.Latest, true);
-const avSelectionSource = ts.createSourceFile("selectionState.ts", readFileSync("src/protyle/render/av/selectionState.ts", "utf8"), ts.ScriptTarget.Latest, true);
-const cellSource = ts.createSourceFile("cell.ts", readFileSync("src/protyle/render/av/cell.ts", "utf8"), ts.ScriptTarget.Latest, true);
-const cellValueSource = ts.createSourceFile("cellValue.ts", readFileSync("src/protyle/render/av/cellValue.ts", "utf8"), ts.ScriptTarget.Latest, true);
-const richTextValueSource = ts.createSourceFile("richTextValue.ts", readFileSync("src/protyle/render/av/richTextValue.ts", "utf8"), ts.ScriptTarget.Latest, true);
+const rowSource = ts.createSourceFile("row.ts", readFileSync("src/protyle/render/av/row.ts", "utf8"));
+const selectionSource = ts.createSourceFile("selection.ts", readFileSync("src/protyle/util/selection.ts", "utf8"));
+const keydownSource = ts.createSourceFile("keydown.ts", readFileSync("src/protyle/render/av/keydown.ts", "utf8"));
+const avSelectionSource = ts.createSourceFile("selectionState.ts", readFileSync("src/protyle/render/av/selectionState.ts", "utf8"));
+const cellSource = ts.createSourceFile("cell.ts", readFileSync("src/protyle/render/av/cell.ts", "utf8"));
+const cellValueSource = ts.createSourceFile("cellValue.ts", readFileSync("src/protyle/render/av/cellValue.ts", "utf8"));
+const richTextValueSource = ts.createSourceFile("richTextValue.ts", readFileSync("src/protyle/render/av/richTextValue.ts", "utf8"));
 const closestSource = readFileSync("src/protyle/util/hasClosest.ts", "utf8").replace(/^export /gm, "");
 const declaration = (file: ts.SourceFile, name: string) => {
     const statement = file.statements.find(node => ts.isVariableStatement(node) &&

@@ -2,9 +2,9 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isPropertyAssignment, Node, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isPropertyAssignment, Node, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
-const source = createSourceFile("tabs.ts", readFileSync("src/protyle/wysiwyg/tabs.ts", "utf8"), ScriptTarget.ES2021, true);
+const source = createSourceFile("tabs.ts", readFileSync("src/protyle/wysiwyg/tabs.ts", "utf8"));
 let activate: string;
 const visit = (node: Node) => {
     if (isPropertyAssignment(node) && node.name.getText(source) === "activate") {

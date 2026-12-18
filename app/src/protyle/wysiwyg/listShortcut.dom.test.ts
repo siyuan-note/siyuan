@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isImportDeclaration, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isImportDeclaration, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const browserCases = async (source: string) => {
     const check = require("node:assert/strict");
@@ -150,7 +150,7 @@ test("keyboard and gutter selection route all three mindmap list shortcuts to th
 }, async () => {
     const read = (name: string) => readFileSync(path.join(__dirname, name + ".ts"), "utf8");
     const extract = (file: string, names?: string[]) => {
-        const source = createSourceFile(file, read(file), ScriptTarget.Latest, true);
+        const source = createSourceFile(file, read(file));
         if (names) {
             return names.map(name => {
                 const declaration = source.statements.filter(isVariableStatement).flatMap(statement =>

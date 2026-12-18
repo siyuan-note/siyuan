@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
 import {compile, Logger} from "sass";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {canRunBrowser, runBrowserCase} from "../datePicker/test/browser";
 const source = readFileSync("src/card/flashcardV2.ts", "utf8");
 const script = source.slice(source.indexOf("const flashcardTagPath ="), source.indexOf("const renderFlashcardTagChoices =")) +

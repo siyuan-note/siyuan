@@ -2,7 +2,7 @@ import {test} from "node:test";
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {runInNewContext} from "node:vm";
-import {transpileModule, ScriptTarget} from "typescript";
+import {transpileModule, ScriptTarget} from "../testSupport/typescript.mjs";
 import {escapeAttr, escapeHtml} from "../util/escape";
 
 const source = readFileSync("src/card/flashcardV2.ts", "utf8");

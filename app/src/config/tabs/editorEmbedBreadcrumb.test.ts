@@ -2,13 +2,13 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 for (const mobile of [false, true]) {
     test(`embed breadcrumb settings use standard switches in the shared embeds group (mobile=${mobile})`, () => {
         const text = require("ifdef-loader/preprocessor").parse(readFileSync("src/config/tabs/editorTab.ts", "utf8"),
             {MOBILE: mobile, BROWSER: true}, false, true);
-        const source = createSourceFile("editorTab.ts", text, ScriptTarget.ES2021, true);
+        const source = createSourceFile("editorTab.ts", text);
         const declaration = source.statements.find(node => node.getText(source).startsWith("const registerEditorEmbedsGroup ="));
         assert.ok(declaration);
         const rows: Array<{kind: string; id: string; options: {title: string; desc: string; save?: unknown}}> = [];

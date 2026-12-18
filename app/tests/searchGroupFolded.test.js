@@ -2,10 +2,10 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const {test} = require("node:test");
 const vm = require("node:vm");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 const {parseFragment} = require("parse5");
 
-const source = file => ts.createSourceFile(file, fs.readFileSync(file, "utf8"), ts.ScriptTarget.Latest, true);
+const source = file => ts.createSourceFile(file, fs.readFileSync(file, "utf8"));
 const compile = code => ts.transpileModule(code, {compilerOptions: {target: ts.ScriptTarget.ES2021,
     module: ts.ModuleKind.CommonJS}}).outputText;
 const declaration = (file, name) => {
@@ -110,7 +110,7 @@ const click = (file, condition, context) => {
     let body;
     const visit = node => {
         if (ts.isIfStatement(node) && node.expression.getText(tree) === condition) body = node.thenStatement.getText(tree);
-        ts.forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(tree);
     assert.ok(body, condition);

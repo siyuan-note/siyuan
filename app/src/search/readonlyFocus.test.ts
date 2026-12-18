@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, transpileModule} from "typescript";
+import {ModuleKind, transpileModule} from "../testSupport/typescript.mjs";
 
 test("locking a focusable search preview retains shortcut focus without stealing another panel's focus", () => {
     const source = readFileSync("src/protyle/util/onGet.ts", "utf8");

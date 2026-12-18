@@ -2,14 +2,14 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
 const read = name => fs.readFileSync(path.join(__dirname, "..", name), "utf8");
 const compile = source => ts.transpileModule(source, {
     compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2021},
 }).outputText;
 const declarations = (file, names) => {
-    const source = ts.createSourceFile(file, read(file), ts.ScriptTarget.Latest, true);
+    const source = ts.createSourceFile(file, read(file));
     return source.statements.filter(statement => ts.isVariableStatement(statement) &&
         statement.declarationList.declarations.some(item => names.includes(item.name.getText(source))))
         .map(statement => statement.getText(source)).join("\n");
@@ -261,7 +261,7 @@ if (process.versions.electron && process.type === "browser") {
                     {logger: require("sass").Logger.silent}).css]));
             const themes = {light: read("appearance/themes/daylight/theme.css"), dark: read("appearance/themes/midnight/theme.css")};
             const bazaarText = read("src/config/bazaar.ts");
-            const bazaarAST = ts.createSourceFile("bazaar.ts", bazaarText, ts.ScriptTarget.Latest, true);
+            const bazaarAST = ts.createSourceFile("bazaar.ts", bazaarText);
             const bazaarObject = bazaarAST.statements.find(statement => ts.isVariableStatement(statement) &&
                 statement.declarationList.declarations.some(item => item.name.getText(bazaarAST) === "bazaar"))
                 .declarationList.declarations[0].initializer;

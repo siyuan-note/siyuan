@@ -2,12 +2,12 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isClassDeclaration, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isClassDeclaration, ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import type {Menu} from "./Menu";
 import {getMobileSheetDragAction, getMobileSheetHeight} from "../mobile/util/mobileSheetGesture";
 import {getVisibleSheetViewport} from "./sheetOpen";
 
-const source = createSourceFile("Menu.ts", readFileSync("src/menus/Menu.ts", "utf8"), ScriptTarget.ES2021, true);
+const source = createSourceFile("Menu.ts", readFileSync("src/menus/Menu.ts", "utf8"));
 const declaration = source.statements.find(statement => isClassDeclaration(statement) && statement.name?.text === "Menu");
 const compiled = transpileModule(declaration.getText(source), {
     compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},

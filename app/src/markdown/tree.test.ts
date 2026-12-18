@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import * as path from "node:path";
 import {test} from "node:test";
-import {transpileModule, ScriptTarget} from "typescript";
+import {transpileModule, ScriptTarget} from "../testSupport/typescript.mjs";
 
 const source = readFileSync(path.join(__dirname, "tree.ts"), "utf8");
 const start = source.indexOf("    const syncSelection =");

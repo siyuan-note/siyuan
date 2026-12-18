@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {promisify} from "node:util";
 import {test} from "node:test";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const compile = (source: string) => transpileModule(source.replace(/^import [\s\S]*?;\r?\n/gm, "")
     .replace(/^export /gm, ""), {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
@@ -319,8 +319,8 @@ test("embed conversion preserves content and order, supports undo, and guards un
     timeout: 90000,
 }, async () => {
     const source = compile(readFileSync(path.join(__dirname, "embedConversion.ts"), "utf8"));
-    const clear = createSourceFile("clear.ts", readFileSync(path.join(__dirname, "../util/clear.ts"), "utf8"), ScriptTarget.Latest, true);
-    const transactionsSource = createSourceFile("transaction.ts", readFileSync(path.join(__dirname, "../wysiwyg/transaction.ts"), "utf8"), ScriptTarget.Latest, true);
+    const clear = createSourceFile("clear.ts", readFileSync(path.join(__dirname, "../util/clear.ts"), "utf8"));
+    const transactionsSource = createSourceFile("transaction.ts", readFileSync(path.join(__dirname, "../wysiwyg/transaction.ts"), "utf8"));
     const replay = transactionsSource.statements.find(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(declaration => declaration.name.getText(transactionsSource) === "onTransaction"));
     const helpers = compile(replay.getText(transactionsSource)) +

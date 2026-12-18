@@ -210,7 +210,7 @@ const runCases = async sources => {
 
 if (process.versions.electron && process.type === "browser") {
     const {app, BrowserWindow} = require("electron");
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     app.setPath("userData", process.argv[2]);
     app.commandLine.appendSwitch("disable-gpu");
     app.whenReady().then(async () => {
@@ -236,7 +236,7 @@ if (process.versions.electron && process.type === "browser") {
                 compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2021},
             }).outputText;
             const bazaarSource = ts.createSourceFile("bazaar.ts", fs.readFileSync(path.join(__dirname,
-                "../src/config/bazaar.ts"), "utf8"), ts.ScriptTarget.ES2021, true);
+                "../src/config/bazaar.ts"), "utf8"));
             const declaration = bazaarSource.statements.find(statement => ts.isVariableStatement(statement) &&
                 statement.declarationList.declarations.some(item => item.name.getText(bazaarSource) === "bazaar"));
             const method = declaration.declarationList.declarations[0].initializer.properties.find(property =>

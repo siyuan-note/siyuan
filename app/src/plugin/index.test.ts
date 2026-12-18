@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import * as path from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {ContractFormData} from "../util/contractFormData";
 import * as mergePathSegments from "../util/mergePathSegments";
 import * as colorPickerOwners from "../colorPicker/owners";

@@ -6,7 +6,7 @@ import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {compileString} from "sass";
-import {createSourceFile, isIfStatement, ModuleKind, Node, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isIfStatement, ModuleKind, Node, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const browserCases = (sources: {css: string, handler: string, sizing: string, lute: string}, mobile: boolean) => {
     const check: typeof assert = require("node:assert/strict");
@@ -128,7 +128,7 @@ test("super block column dragging preserves widths across release, repeated chan
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 60000,
 }, async () => {
-    const source = createSourceFile("index.ts", readFileSync("src/protyle/wysiwyg/index.ts", "utf8"), ScriptTarget.ES2021, true);
+    const source = createSourceFile("index.ts", readFileSync("src/protyle/wysiwyg/index.ts", "utf8"));
     const find = (node: Node): Node | undefined => {
         if (isIfStatement(node) && node.expression.getText(source) === '!protyle.disabled && target.classList.contains("sb__resize")') {
             return node;

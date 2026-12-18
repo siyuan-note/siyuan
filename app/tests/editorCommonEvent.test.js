@@ -4,9 +4,8 @@ const path = require("node:path");
 const os = require("node:os");
 
 const sources = () => {
-    const ts = require("typescript");
-    const read = file => ts.createSourceFile(file, readFileSync(path.join(__dirname, "../src", file), "utf8"),
-        ts.ScriptTarget.Latest, true);
+    const ts = require("../src/testSupport/typescript.mts");
+    const read = file => ts.createSourceFile(file, readFileSync(path.join(__dirname, "../src", file), "utf8"));
     const compile = code => ts.transpileModule(code.replace(/export const /g, "const "), {
         compilerOptions: {target: ts.ScriptTarget.ES2021},
     }).outputText;
@@ -27,7 +26,7 @@ const sources = () => {
         if (ts.isIfStatement(node) && node.expression.getText(source).startsWith("!window.siyuan.dragElement &&")) {
             externalDropBranches.push(node.thenStatement.getText(source));
         }
-        ts.forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(source);
     assert.equal(dropBranches.length, 1);

@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {compile} from "sass";
 
 const browserCases = async (sources: string[], lutePath: string, styles: string[]) => {
@@ -523,7 +523,7 @@ test("native document title DOM preserves content, layout, readonly handoff and 
         {file: "../util/hasClosest.ts", name: "hasClosestByClassName"},
     ].map(({file, name}) => {
         const text = readFileSync(path.join(__dirname, file), "utf8");
-        const ast = createSourceFile(file, text, ScriptTarget.ES2021, true);
+        const ast = createSourceFile(file, text);
         const statement = ast.statements.find(node => isVariableStatement(node) &&
             node.declarationList.declarations.some(item => item.name.getText(ast) === name));
         assert.ok(statement, name);

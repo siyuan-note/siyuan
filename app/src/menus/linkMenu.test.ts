@@ -3,11 +3,11 @@ import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {escapeHtmlTextAndAttr} from "../util/escape";
 import {getBlockLinkID} from "../util/nodeID";
 
-const source = createSourceFile("protyle.ts", readFileSync(join(__dirname, "protyle.ts"), "utf8"), ScriptTarget.Latest, true);
+const source = createSourceFile("protyle.ts", readFileSync(join(__dirname, "protyle.ts"), "utf8"));
 const declaration = source.statements.filter(isVariableStatement).flatMap(statement =>
     Array.from(statement.declarationList.declarations)).find(item => item.name.getText(source) === "linkMenu");
 const code = transpileModule("const linkMenu = " + declaration.initializer.getText(source) + "; linkMenu(protyle, linkElement);",

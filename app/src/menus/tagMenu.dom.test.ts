@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const browserCases = (sources: Record<string, string>, tagSource: string, focusSource: string) => {
     const check: typeof assert = require("node:assert/strict");
@@ -142,7 +142,7 @@ test("tag menu deletion removes structural boundaries and preserves surrounding 
     }).outputText;
     const read = (name: string) => readFileSync(path.join(__dirname, "..", name + ".ts"), "utf8");
     const extract = (file: string, name: string) => {
-        const source = createSourceFile(file, read(file), ScriptTarget.Latest, true);
+        const source = createSourceFile(file, read(file));
         const declaration = source.statements.filter(isVariableStatement).flatMap(statement =>
             Array.from(statement.declarationList.declarations)).find(item => item.name.getText(source) === name);
         return compile(`const ${name} = ${declaration.initializer.getText(source)};`);

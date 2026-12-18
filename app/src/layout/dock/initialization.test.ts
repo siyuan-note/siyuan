@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {test} from "node:test";
-import {transpileModule, ScriptTarget} from "typescript";
+import {transpileModule, ScriptTarget} from "../../testSupport/typescript.mjs";
 
 test("restoring a layout with an empty right dock registers the agent panel", () => {
     const source = readFileSync(join(__dirname, "../util.ts"), "utf8");

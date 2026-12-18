@@ -2,9 +2,9 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
-const source = createSourceFile("search.ts", readFileSync("src/mobile/menu/search.ts", "utf8"), ScriptTarget.ES2021, true);
+const source = createSourceFile("search.ts", readFileSync("src/mobile/menu/search.ts", "utf8"));
 const declarations = source.statements.filter(isVariableStatement).flatMap(statement =>
     Array.from(statement.declarationList.declarations));
 const declaration = declarations.find(item => item.name.getText(source) === "openSearchResult");

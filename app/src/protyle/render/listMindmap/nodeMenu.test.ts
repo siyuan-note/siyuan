@@ -2,14 +2,13 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isPropertyAssignment, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isPropertyAssignment, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 import {getListMindmapNodeStyleMenuItems} from "./nodeStyleMenu";
 
 test("desktop and mobile node menus keep clipboard and task actions and expose editable node styles", () => {
-    const source = createSourceFile("index.ts", readFileSync("src/protyle/render/listMindmap/index.ts", "utf8"),
-        ScriptTarget.ES2021, true);
+    const source = createSourceFile("index.ts", readFileSync("src/protyle/render/listMindmap/index.ts", "utf8"));
     let callback = "";
-    const visit = (node: import("typescript").Node) => {
+    const visit = (node: import("../../../testSupport/typescript.mjs").Node) => {
         if (isPropertyAssignment(node) && node.name.getText(source) === "onNodeMenu") {
             callback = node.initializer.getText(source);
         }

@@ -12,7 +12,7 @@ const runElectron = async () => {
     const win = new BrowserWindow({show: false, width: 1000, height: 800});
     let exitCode = 0;
     try {
-        const ts = require("typescript");
+        const ts = require("../src/testSupport/typescript.mts");
         const moduleExports = {};
         const source = readFileSync(path.join(__dirname, "../src/util/emojiFont.ts"), "utf8");
         new Function("exports", ts.transpileModule(source, {

@@ -3,7 +3,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {resolve} from "node:path";
 import {runInNewContext} from "node:vm";
-import * as ts from "typescript";
+import * as ts from "../testSupport/typescript.mjs";
 
 it("defers plugin API dependency reads and shares the initialized API", () => {
     const source = readFileSync(resolve(process.cwd(), "src/plugin/API.ts"), "utf8");

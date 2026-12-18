@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 // 执行完整粘贴入口及真实 DOM，检查内核存在性结果对复制、剪切和失败中止的影响。
 const browserCases = async (sources: Record<string, string>, lutePath: string) => {

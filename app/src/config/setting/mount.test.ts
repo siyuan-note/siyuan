@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {resolve} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 test("mobile authentication settings refresh after focus leaves and preserve scroll", async () => {
     const code = transpileModule(readFileSync("src/config/setting/mount.ts", "utf8"), {

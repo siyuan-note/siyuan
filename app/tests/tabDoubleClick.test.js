@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const {readFileSync} = require("node:fs");
 const path = require("node:path");
 const {test} = require("node:test");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
 const setup = (closeTabOnDoubleClick = true) => {
     const source = readFileSync(path.join(__dirname, "../src/layout/Wnd.ts"), "utf8");

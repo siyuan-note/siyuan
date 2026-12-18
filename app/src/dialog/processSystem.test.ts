@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, transpileModule} from "typescript";
+import {ModuleKind, transpileModule} from "../testSupport/typescript.mjs";
 import {withFetchTimeout} from "../util/fetchTimeout";
 
 const source = transpileModule(readFileSync(join(__dirname, "processSystem.ts"), "utf8"), {

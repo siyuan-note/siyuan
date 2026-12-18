@@ -2,9 +2,9 @@ const assert = require("node:assert/strict");
 const {readFileSync} = require("node:fs");
 const {test} = require("node:test");
 const {runInNewContext} = require("node:vm");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
-const source = ts.createSourceFile("bazaar.ts", readFileSync("src/config/bazaar.ts", "utf8"), ts.ScriptTarget.ES2021, true);
+const source = ts.createSourceFile("bazaar.ts", readFileSync("src/config/bazaar.ts", "utf8"));
 const declaration = source.statements.find(statement => ts.isVariableStatement(statement) &&
     statement.declarationList.declarations.some(item => item.name.getText(source) === "bazaar"));
 const object = declaration.declarationList.declarations[0].initializer;
@@ -44,7 +44,7 @@ test("update cards keep rating before funding and updating as the final action",
 });
 
 test("directory actions delegate to the owner and preserve installed-package and storage eligibility", () => {
-    const events = ts.createSourceFile("events.ts", readFileSync("src/config/bazaar/events.ts", "utf8"), ts.ScriptTarget.ES2021, true);
+    const events = ts.createSourceFile("events.ts", readFileSync("src/config/bazaar/events.ts", "utf8"));
     const handlers = events.statements.find(statement => ts.isVariableStatement(statement) &&
         statement.declarationList.declarations.some(item => item.name.getText(events) === "ACTION_HANDLERS"));
     const actions = ts.transpileModule("export " + handlers.getText(events), {

@@ -2,17 +2,17 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, forEachChild, isIfStatement, ModuleKind, Node, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isIfStatement, ModuleKind, Node, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 import {loadModule} from "../../../testSupport/loadModule";
 
-const source = createSourceFile("cell.ts", readFileSync("src/protyle/render/av/cell.ts", "utf8"), ScriptTarget.ES2022, true);
+const source = createSourceFile("cell.ts", readFileSync("src/protyle/render/av/cell.ts", "utf8"));
 let loading: string;
 const visit = (node: Node) => {
     if (isIfStatement(node) && node.expression.getText(source) === 'type === "template"' &&
         node.thenStatement.getText(source).includes('fetchPost("/api/av/renderAttributeView"')) {
         loading = node.thenStatement.getText(source);
     }
-    forEachChild(node, visit);
+    node.forEachChild(visit);
 };
 visit(source);
 assert.ok(loading);

@@ -2,14 +2,14 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isIfStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isIfStatement, ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const {parse} = require("ifdef-loader/preprocessor");
 
 test("embedded list markers retain task actions without focusing another document", () => {
-    const source = createSourceFile("index.ts", readFileSync("src/protyle/wysiwyg/index.ts", "utf8"), ScriptTarget.Latest, true);
+    const source = createSourceFile("index.ts", readFileSync("src/protyle/wysiwyg/index.ts", "utf8"));
     let branch = "";
-    const visit = (node: import("typescript").Node) => {
+    const visit = (node: import("../../testSupport/typescript.mjs").Node) => {
         if (isIfStatement(node) && node.expression.getText(source) === 'actionElement.parentElement.classList.contains("li")') {
             branch = node.thenStatement.getText(source);
         }

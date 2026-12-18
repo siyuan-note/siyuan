@@ -225,11 +225,11 @@ if (process.versions.electron && process.type === "browser") {
         win.show();
         win.focus();
         assert.deepEqual(await win.webContents.executeJavaScript("[innerWidth, innerHeight]"), [1000, 900]);
-        const ts = require("typescript");
+        const ts = require("../src/testSupport/typescript.mts");
         const compile = value => ts.transpileModule(value, {
             compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2021},
         }).outputText;
-        const parsed = ts.createSourceFile("index.ts", readFileSync(path.join(__dirname, "../src/emoji/index.ts"), "utf8"), ts.ScriptTarget.Latest, true);
+        const parsed = ts.createSourceFile("index.ts", readFileSync(path.join(__dirname, "../src/emoji/index.ts"), "utf8"));
         const source = compile(parsed.statements.filter(node => ts.isVariableStatement(node) &&
             node.declarationList.declarations.some(item => ["openEmojiPanel", "genWeekdayOptions"].includes(item.name.getText(parsed))))
             .map(node => node.getText(parsed).replace(/^export /, "")).join("\n"));

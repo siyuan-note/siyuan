@@ -1163,7 +1163,7 @@ if (process.versions.electron && process.type === "browser") {
                 await new Promise(resolve => setTimeout(resolve, 150));
                 fs.writeFileSync(path.join(process.env.SIYUAN_AUTOMATION_CAPTURE_DIR, name + ".png"), (await win.webContents.capturePage()).toPNG());
             });
-            const ts = require("typescript");
+            const ts = require("../src/testSupport/typescript.mts");
             const sass = require("sass");
             const sources = {lunarData: JSON.parse(fs.readFileSync(path.join(__dirname, "../../kernel/av/lunar_calendar_data.json"), "utf8")), icons: fs.readFileSync(path.join(__dirname, "../appearance/icons/litheness/icon.js"), "utf8"),
                 languages: JSON.parse(fs.readFileSync(path.join(__dirname, "../appearance/langs/zh-CN.json"), "utf8"))};

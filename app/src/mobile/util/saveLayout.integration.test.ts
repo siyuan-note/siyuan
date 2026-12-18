@@ -3,12 +3,11 @@ import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import test from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, forEachChild, isCallExpression, isVariableDeclaration, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isCallExpression, isVariableDeclaration, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const {parse} = require("ifdef-loader/preprocessor");
 const readSource = (file: string, mobile = true) => createSourceFile(file,
-    parse(readFileSync(join(__dirname, "../../", file), "utf8"), {MOBILE: mobile, BROWSER: true}, false, true),
-    ScriptTarget.ES2021, true);
+    parse(readFileSync(join(__dirname, "../../", file), "utf8"), {MOBILE: mobile, BROWSER: true}, false, true));
 const loadFunction = (file: string, name: string, dependencies: Record<string, unknown>, mobile = true) => {
     const source = readSource(file, mobile);
     const declaration = source.statements.filter(isVariableStatement).flatMap(item => Array.from(item.declarationList.declarations))
@@ -101,12 +100,12 @@ test("mobile lock screen logs out after save completion even when saving fails",
 test("hidden, pagehide and beforeunload use the unified mobile save entry", () => {
     const source = readSource("mobile/index.ts");
     const registrations: string[] = [];
-    const findListeners = (node: import("typescript").Node) => {
+    const findListeners = (node: import("../../testSupport/typescript.mjs").Node) => {
         if (isCallExpression(node) && ["window.addEventListener", "document.addEventListener"].includes(node.expression.getText(source)) &&
             ["\"beforeunload\"", "\"pagehide\"", "\"visibilitychange\""].includes(node.arguments[0]?.getText(source))) {
             registrations.push(node.getText(source));
         }
-        forEachChild(node, findListeners);
+        node.forEachChild(findListeners);
     };
     findListeners(source);
     assert.equal(registrations.length, 3);
@@ -131,11 +130,11 @@ test("hidden, pagehide and beforeunload use the unified mobile save entry", () =
 test("mobile loader distinguishes early failures from a partially changed editor", () => {
     const source = readSource("mobile/editor.ts");
     let failSource: string;
-    const visit = (node: import("typescript").Node) => {
+    const visit = (node: import("../../testSupport/typescript.mjs").Node) => {
         if (isVariableDeclaration(node) && node.name.getText(source) === "fail") {
             failSource = node.initializer.getText(source);
         }
-        forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(source);
     assert.ok(failSource);

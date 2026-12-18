@@ -4,31 +4,31 @@ import {test} from "node:test";
 import {setImmediate} from "node:timers/promises";
 import {runInNewContext} from "node:vm";
 import {
-    createSourceFile, forEachChild, isClassDeclaration, isConstructorDeclaration, isPropertyAssignment,
+    createSourceFile, getNameOfDeclaration, isClassDeclaration, isConstructorDeclaration, isPropertyAssignment,
     isVariableStatement, ScriptTarget, transpileModule,
-} from "typescript";
+} from "../testSupport/typescript.mjs";
 
 const getDeclarations = (path: string, names: string[]) => {
-    const source = createSourceFile(path, readFileSync(path, "utf8"), ScriptTarget.ES2021, true);
+    const source = createSourceFile(path, readFileSync(path, "utf8"));
     return source.statements.filter(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(item => names.includes(item.name.getText(source))))
         .map(statement => statement.getText(source).replace(/^export /, "")).join("\n");
 };
-const outlineSource = createSourceFile("Outline.ts", readFileSync("src/layout/dock/Outline.ts", "utf8"), ScriptTarget.ES2021, true);
+const outlineSource = createSourceFile("Outline.ts", readFileSync("src/layout/dock/Outline.ts", "utf8"));
 const outlineClass = outlineSource.statements.find(isClassDeclaration);
 const methods = outlineClass.members.filter(member =>
-    ["setCurrent", "setCurrentById", "invalidateCurrent", "selectHeading"].includes(member.name?.getText(outlineSource)));
+    ["setCurrent", "setCurrentById", "invalidateCurrent", "selectHeading"].includes(getNameOfDeclaration(member)?.getText(outlineSource)));
 let clickSource: string;
-const findClick = (node: import("typescript").Node) => {
+const findClick = (node: import("../testSupport/typescript.mjs").Node) => {
     if (!clickSource && isPropertyAssignment(node) && node.name.getText(outlineSource) === "click") {
         clickSource = node.initializer.getText(outlineSource);
     }
-    forEachChild(node, findClick);
+    node.forEachChild(findClick);
 };
 findClick(outlineClass.members.find(isConstructorDeclaration));
-const protyleSource = createSourceFile("Protyle.ts", readFileSync("src/protyle/index.ts", "utf8"), ScriptTarget.ES2021, true);
+const protyleSource = createSourceFile("Protyle.ts", readFileSync("src/protyle/index.ts", "utf8"));
 const afterOnGet = protyleSource.statements.find(isClassDeclaration).members.find(member =>
-    member.name?.getText(protyleSource) === "afterOnGet");
+    getNameOfDeclaration(member)?.getText(protyleSource) === "afterOnGet");
 const compiled = transpileModule(getDeclarations("src/editor/util.ts", [
     "outlineRequests", "invalidateOutlineRequest", "syncOutlineCurrent", "updateOutline", "switchEditor",
     "updatePanelByEditor", "openFileById",

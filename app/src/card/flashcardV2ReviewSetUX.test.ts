@@ -2,8 +2,8 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, forEachChild, isVariableStatement, ModuleKind, ScriptTarget, transpileModule, type Node,
-    type VariableStatement} from "typescript";
+import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule, type Node,
+    type VariableStatement} from "../testSupport/typescript.mjs";
 import {canRunBrowser, runBrowserCase} from "../datePicker/test/browser";
 import {loadModule} from "../testSupport/loadModule";
 
@@ -90,13 +90,13 @@ test("review-set actions remain visible and use native keyboard-activatable butt
 });
 
 test("summary refresh restores the focused action without stealing focus outside the row", () => {
-    const file = createSourceFile("flashcardV2.ts", source, ScriptTarget.ES2021, true);
+    const file = createSourceFile("flashcardV2.ts", source);
     const findRefreshReviewSet = (node: Node): VariableStatement | undefined => {
         if (isVariableStatement(node) && node.declarationList.declarations.some(declaration =>
             declaration.name.getText(file) === "refreshReviewSet")) {
             return node;
         }
-        return forEachChild(node, findRefreshReviewSet);
+        return node.forEachChild(findRefreshReviewSet);
     };
     const statement = findRefreshReviewSet(file);
     assert.ok(statement);

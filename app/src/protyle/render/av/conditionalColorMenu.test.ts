@@ -1,7 +1,7 @@
 import * as capabilities from "./capabilities";
 import * as assert from "node:assert/strict";
 import {test} from "node:test";
-import {ScriptTarget} from "typescript";
+import {ScriptTarget} from "../../../testSupport/typescript.mjs";
 import {loadModule} from "../../../testSupport/loadModule";
 import {moveConditionalColorRule} from "./conditionalColor";
 import * as filterDropdown from "./filterDropdown";

@@ -4,7 +4,7 @@ import {join} from "node:path";
 import {test} from "node:test";
 import {setImmediate} from "node:timers";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const constants = {LOCAL_MOBILE_TABS: "local-mobile-tabs", LOCAL_FILEPOSITION: "local-fileposition"};
 const source = (path: string) => transpileModule(readFileSync(join(__dirname, path), "utf8"), {

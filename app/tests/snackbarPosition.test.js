@@ -114,7 +114,7 @@ if (process.versions.electron && process.type === "browser") {
             webPreferences: {nodeIntegration: true, contextIsolation: false, offscreen: true, backgroundThrottling: false}});
         ipcMain.handle("resize", (_event, width) => win.setContentSize(width, 600));
         await win.loadURL("data:text/html,<html><body></body></html>");
-        const ts = require("typescript");
+        const ts = require("../src/testSupport/typescript.mts");
         const source = ts.transpileModule(readFileSync(path.join(__dirname, "../src/dialog/message.ts"), "utf8")
             .replace(/^import .*;\r?\n/gm, "").replace(/^export /gm, ""),
         {compilerOptions: {target: ts.ScriptTarget.ES2021}}).outputText;

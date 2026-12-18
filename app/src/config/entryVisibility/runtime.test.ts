@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {resolve} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, transpileModule} from "typescript";
+import {ModuleKind, transpileModule} from "../../testSupport/typescript.mjs";
 import {reorderEntrySlots, resolveEntryOrder} from "./order";
 import {resetEntryProfileOrder} from "./profile";
 import * as catalog from "./catalog";

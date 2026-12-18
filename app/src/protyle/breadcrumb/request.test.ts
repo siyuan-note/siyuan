@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {isInEmbedBlock} from "../util/hasClosest";
 
 const compiled = transpileModule(readFileSync("src/protyle/breadcrumb/index.ts", "utf8"), {

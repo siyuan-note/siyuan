@@ -2,7 +2,7 @@ import {describe, it} from "node:test";
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, forEachChild, isVariableDeclaration, ScriptTarget, transpileModule, type Node} from "typescript";
+import {createSourceFile, isVariableDeclaration, ScriptTarget, transpileModule, type Node} from "../../../testSupport/typescript.mjs";
 import {
     queueDatabaseRowRefresh,
     queueDatabaseRowRefreshForOperations,
@@ -13,13 +13,13 @@ const waitForRefresh = () => new Promise((resolve) => setTimeout(resolve, 150));
 
 describe("database row refresh", () => {
     it("refreshes the initiating panel after the binding transaction is acknowledged", async () => {
-        const source = createSourceFile("transaction.ts", readFileSync("src/protyle/wysiwyg/transaction.ts", "utf8"), ScriptTarget.ES2022, true);
+        const source = createSourceFile("transaction.ts", readFileSync("src/protyle/wysiwyg/transaction.ts", "utf8"));
         let code: string;
         const visit = (node: Node) => {
             if (isVariableDeclaration(node) && node.name.getText(source) === "applied") {
                 code = node.initializer.getText(source);
             }
-            forEachChild(node, visit);
+            node.forEachChild(visit);
         };
         visit(source);
         assert.ok(code);

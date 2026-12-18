@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, forEachChild, isMethodDeclaration, isNewExpression, isVariableDeclaration, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isMethodDeclaration, isNewExpression, isVariableDeclaration, ModuleKind, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 import type * as GreetingModule from "./AgentWelcomeGreeting";
 
 const compiled = transpileModule(readFileSync("src/layout/dock/agent/AgentWelcomeGreeting.ts", "utf8"), {
@@ -139,12 +139,11 @@ test("hidden session deletion and late initialization do not select unseen greet
 });
 
 test("AgentChat welcome rerenders retain the greeting across model configuration changes", () => {
-    const source = createSourceFile("AgentChat.ts", readFileSync("src/layout/dock/agent/AgentChat.ts", "utf8"),
-        ScriptTarget.Latest, true);
+    const source = createSourceFile("AgentChat.ts", readFileSync("src/layout/dock/agent/AgentChat.ts", "utf8"));
     let body: string;
-    const visit = (node: import("typescript").Node) => {
+    const visit = (node: import("../../../testSupport/typescript.mjs").Node) => {
         if (isMethodDeclaration(node) && node.name.getText(source) === "showWelcome") body = node.body.getText(source);
-        forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(source);
     assert.ok(body);
@@ -192,14 +191,13 @@ test("missing and failing storage do not interrupt greetings or allow consecutiv
 });
 
 test("desktop observer ignores edge-adjacent hidden panels and repeated layout notifications", () => {
-    const source = createSourceFile("AgentChat.ts", readFileSync("src/layout/dock/agent/AgentChat.ts", "utf8"),
-        ScriptTarget.Latest, true);
+    const source = createSourceFile("AgentChat.ts", readFileSync("src/layout/dock/agent/AgentChat.ts", "utf8"));
     let observerArguments: string;
-    const visit = (node: import("typescript").Node) => {
+    const visit = (node: import("../../../testSupport/typescript.mjs").Node) => {
         if (isNewExpression(node) && node.expression.getText(source) === "IntersectionObserver") {
             observerArguments = node.arguments.map(argument => argument.getText(source)).join(",");
         }
-        forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(source);
     assert.ok(observerArguments);
@@ -239,14 +237,13 @@ test("desktop observer ignores edge-adjacent hidden panels and repeated layout n
 });
 
 test("mobile records only committed opens, preserving canceled swipes and model rerenders", () => {
-    const source = createSourceFile("MobileAgentChat.ts", readFileSync("src/mobile/agent/MobileAgentChat.ts", "utf8"),
-        ScriptTarget.Latest, true);
+    const source = createSourceFile("MobileAgentChat.ts", readFileSync("src/mobile/agent/MobileAgentChat.ts", "utf8"));
     let initializer: string;
-    const visit = (node: import("typescript").Node) => {
+    const visit = (node: import("../../../testSupport/typescript.mjs").Node) => {
         if (isVariableDeclaration(node) && node.name.getText(source) === "observeWelcomeVisibility") {
             initializer = node.initializer.getText(source);
         }
-        forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(source);
     assert.ok(initializer);

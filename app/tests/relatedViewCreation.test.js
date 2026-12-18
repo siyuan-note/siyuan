@@ -4,7 +4,7 @@ const path = require("node:path");
 const os = require("node:os");
 
 const sources = () => {
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     return Object.fromEntries(["protyle/render/av/relatedViewConfig", "protyle/render/av/relation", "menus/Menu",
         "menus/menuToggle", "util/escape"].map(name => [name, ts.transpileModule(
         readFileSync(path.join(__dirname, "../src", name + ".ts"), "utf8"), {

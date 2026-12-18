@@ -3,7 +3,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import * as path from "node:path";
 import {runInNewContext} from "node:vm";
-import * as ts from "typescript";
+import * as ts from "../../../testSupport/typescript.mjs";
 import * as selectionState from "./selectionState";
 import * as assetUploadTarget from "./assetUploadTarget";
 import {getStoredCellValueByElement, updateAVCachedCellValue} from "./cellValue";

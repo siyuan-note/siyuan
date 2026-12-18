@@ -432,7 +432,7 @@ const runElectron = async () => {
         webPreferences: {nodeIntegration: true, contextIsolation: false, offscreen: true, backgroundThrottling: false}});
     let exitCode = 0;
     try {
-        const ts = require("typescript");
+        const ts = require("../src/testSupport/typescript.mts");
         const modules = ["menus/menuToggle", "mobile/util/keyboardToolbar", "mobile/util/keyboardSelectionScroll", "mobile/util/toolbarActions",
             "mobile/util/toolbarEntries", "mobile/util/mobileAppUtil", "mobile/util/mobileKeyboardChange",
             "mobile/util/touchSelection", "mobile/util/visibleViewport", "protyle/util/hasClosest",
@@ -443,7 +443,7 @@ const runElectron = async () => {
             {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020}}).outputText]));
         // 直接使用移动端 App 的点击与 focus 绑定，避免测试替身漏掉输入抑制逻辑。
         const appSource = ts.createSourceFile("mobile/index.ts",
-            readFileSync(path.join(__dirname, "../src/mobile/index.ts"), "utf8"), ts.ScriptTarget.Latest, true);
+            readFileSync(path.join(__dirname, "../src/mobile/index.ts"), "utf8"));
         const appClass = appSource.statements.find(node => ts.isClassDeclaration(node) && node.name.text === "App");
         const statements = appClass.members.find(ts.isConstructorDeclaration).body.statements;
         const touchBinding = statements.find(node => node.getText(appSource).startsWith('document.addEventListener("touchstart",'));

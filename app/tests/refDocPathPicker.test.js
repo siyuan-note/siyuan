@@ -93,7 +93,7 @@ if (process.versions.electron && process.type === "browser") {
         const win = new BrowserWindow({show: false, webPreferences: {nodeIntegration: true, contextIsolation: false}});
         let code = 0;
         try {
-            const ts = require("typescript");
+            const ts = require("../src/testSupport/typescript.mts");
             const preprocess = require("ifdef-loader/preprocessor").parse;
             for (const mobile of [false, true]) {
                 await win.loadURL("data:text/html,<html><body></body></html>");

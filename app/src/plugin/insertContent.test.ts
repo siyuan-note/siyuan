@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const browserCases = async (sources: Record<string, string>, insertionSource: string) => {
     const check: typeof assert = require("node:assert/strict");
@@ -238,7 +238,7 @@ test("plugin insertion uses the document selection across external UI focus chan
     const read = (name: string) => readFileSync(path.resolve(__dirname, "..", name + ".ts"), "utf8");
     const sources = Object.fromEntries(["plugin/insertContent", "protyle/util/editorFocus",
         "protyle/util/editorFocusMemory"].map(name => [name, compile(read(name))]));
-    const file = createSourceFile("insertHTML.ts", read("protyle/util/insertHTML"), ScriptTarget.Latest, true);
+    const file = createSourceFile("insertHTML.ts", read("protyle/util/insertHTML"));
     const declaration = file.statements.filter(isVariableStatement).flatMap(statement =>
         Array.from(statement.declarationList.declarations)).find(item => item.name.getText(file) === "insertHTML");
     const insertionSource = compile(`const insertHTML = ${declaration.initializer.getText(file)};`);
@@ -278,7 +278,7 @@ app.whenReady().then(async () => {
 
 test("desktop and mobile insertion resolve document editors and honor an explicit target", () => {
     const source = readFileSync(path.join(__dirname, "API.ts"), "utf8");
-    const file = createSourceFile("API.ts", source, ScriptTarget.Latest, true);
+    const file = createSourceFile("API.ts", source);
     const declaration = file.statements.filter(isVariableStatement).flatMap(statement =>
         Array.from(statement.declarationList.declarations)).find(item => item.name.getText(file) === "insertContent");
     for (const mobile of [false, true]) {

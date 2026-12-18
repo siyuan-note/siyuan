@@ -3,12 +3,11 @@ import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {createKeyboardSelectionScroll} from "./keyboardSelectionScroll";
 import {getCaretOverflowDirection, getCaretScrollDelta} from "../../protyle/wysiwyg/caretScrollCore";
 
-const source = createSourceFile("keyboardToolbar.ts", readFileSync(join(__dirname, "keyboardToolbar.ts"), "utf8"),
-    ScriptTarget.Latest, true);
+const source = createSourceFile("keyboardToolbar.ts", readFileSync(join(__dirname, "keyboardToolbar.ts"), "utf8"));
 const declarations = source.statements.filter(node => isVariableStatement(node) &&
     node.declarationList.declarations.some(item =>
         ["scrollKeyboardSelectionIntoView", "scrollKeyboardSelection"].includes(item.name.getText(source))));

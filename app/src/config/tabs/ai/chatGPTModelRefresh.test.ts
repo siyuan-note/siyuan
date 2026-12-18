@@ -2,16 +2,16 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, forEachChild, isCallExpression, isIdentifier, ModuleKind, ScriptTarget, transpileModule, type Node as TSNode} from "typescript";
+import {createSourceFile, isCallExpression, isIdentifier, ModuleKind, transpileModule, type Node as TSNode} from "../../../testSupport/typescript.mjs";
 
 const fixture = (models: Array<{name: string}> = []) => {
-    const source = createSourceFile("aiProviderUi.ts", readFileSync("src/config/tabs/ai/aiProviderUi.ts", "utf8"), ScriptTarget.ES2021, true);
+    const source = createSourceFile("aiProviderUi.ts", readFileSync("src/config/tabs/ai/aiProviderUi.ts", "utf8"));
     let callback: string;
     const visit = (node: TSNode) => {
         if (isCallExpression(node) && isIdentifier(node.expression) && node.expression.text === "mountChatGPTAccount") {
             callback = node.arguments[2].getText(source);
         }
-        forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(source);
     assert.ok(callback);

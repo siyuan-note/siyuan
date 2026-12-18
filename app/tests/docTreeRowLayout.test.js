@@ -4,7 +4,7 @@ const path = require("node:path");
 const os = require("node:os");
 const {test} = require("node:test");
 const sass = require("sass");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
 const rowSource = ts.transpileModule(readFileSync(path.join(__dirname, "../src/layout/dock/docTree/row.ts"), "utf8"), {
     compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2021},

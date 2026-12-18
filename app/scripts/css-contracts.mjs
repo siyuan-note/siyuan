@@ -4,7 +4,7 @@ import {fileURLToPath} from "node:url";
 import * as sass from "sass";
 import selectorParser from "postcss-selector-parser";
 import postcss from "postcss";
-import ts from "typescript";
+import * as ts from "../src/testSupport/typescript.mts";
 import stylelint from "stylelint";
 import stylelintConfig from "../stylelint.config.mjs";
 
@@ -39,7 +39,7 @@ export const literalClasses = (text, file = "sample.ts") => {
         addHTML(text);
         return classes;
     }
-    const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
+    const source = ts.createSourceFile(file, text);
     const literal = node => node && (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node));
     const visit = node => {
         if (literal(node) || ts.isTemplateHead(node) || ts.isTemplateMiddle(node) || ts.isTemplateTail(node)) {
@@ -61,7 +61,7 @@ export const literalClasses = (text, file = "sample.ts") => {
                 addWords(node.arguments[1].text);
             }
         }
-        ts.forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(source);
     return classes;
@@ -74,7 +74,7 @@ export const cssClasses = css => {
 };
 
 export const injectedCSSClasses = text => {
-    const source = ts.createSourceFile("injected.ts", text, ts.ScriptTarget.Latest, true);
+    const source = ts.createSourceFile("injected.ts", text);
     const classes = new Set();
     const visit = node => {
         let value;
@@ -93,7 +93,7 @@ export const injectedCSSClasses = text => {
                 }
             }
         }
-        ts.forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(source);
     return classes;

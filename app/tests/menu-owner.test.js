@@ -1,6 +1,7 @@
 const assert = require("node:assert/strict");
 const {test} = require("node:test");
 const {mkdtempSync, mkdirSync, copyFileSync, writeFileSync, rmSync, realpathSync} = require("node:fs");
+const {pathToFileURL} = require("node:url");
 const {tmpdir} = require("node:os");
 const {join, resolve} = require("node:path");
 const {spawnSync} = require("node:child_process");
@@ -10,8 +11,9 @@ test("menu ownership rejects unowned openings and accepts explicit interaction p
     const directory = mkdtempSync(prefix);
     try {
         mkdirSync(join(directory, "scripts"));
-        mkdirSync(join(directory, "app/src"), {recursive: true});
-        writeFileSync(join(directory, "app/package.json"), "{}", "utf8");
+        mkdirSync(join(directory, "app/src/testSupport"), {recursive: true});
+        const compiler = pathToFileURL(require.resolve("../src/testSupport/typescript.mts")).href;
+        writeFileSync(join(directory, "app/src/testSupport/typescript.mts"), `export * from ${JSON.stringify(compiler)};`, "utf8");
         writeFileSync(join(directory, "scripts/menu-owner-exceptions.json"), "{}", "utf8");
         copyFileSync(join(__dirname, "../../scripts/check-menu-owner.mjs"), join(directory, "scripts/check-menu-owner.mjs"));
         for (const [source, accepted, message] of [
@@ -24,7 +26,7 @@ test("menu ownership rejects unowned openings and accepts explicit interaction p
         ]) {
             writeFileSync(join(directory, "app/src/probe.ts"), source, "utf8");
             const result = spawnSync(process.execPath, [join(directory, "scripts/check-menu-owner.mjs")], {
-                encoding: "utf8", env: {...process.env, NODE_PATH: resolve(__dirname, "../node_modules")},
+                encoding: "utf8",
             });
             assert.equal(result.status, accepted ? 0 : 1, result.stderr);
             if (message) { assert.ok(result.stderr.includes(message), result.stderr); }

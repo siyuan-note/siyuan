@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isClassDeclaration, isMethodDeclaration, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isClassDeclaration, isMethodDeclaration, ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {withFetchTimeout} from "../util/fetchTimeout";
 
 const viewVisibility: {getAVCurrentViewID?: (owner: unknown) => string} = {};
@@ -331,8 +331,7 @@ test("preserved metadata ownership is polled while no response arrives", () => {
 for (const method of ["sync", "invalidate", "invalidateSecurity", "dispose"]) {
     test(`related database ${method} cancels metadata on a still-connected visible host`, () => {
         const state = loadHTTP();
-        const file = createSourceFile("relatedView.ts", readFileSync("src/protyle/render/av/relatedView.ts", "utf8"),
-            ScriptTarget.ES2022, true);
+        const file = createSourceFile("relatedView.ts", readFileSync("src/protyle/render/av/relatedView.ts", "utf8"));
         const declaration = file.statements.find(item => isClassDeclaration(item) && item.name.text === "RelatedAVView");
         assert.ok(declaration && isClassDeclaration(declaration));
         const member = declaration.members.find(item => isMethodDeclaration(item) && item.name.getText(file) === method);

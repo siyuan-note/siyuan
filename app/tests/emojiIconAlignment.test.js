@@ -59,7 +59,7 @@ const SITES = [
 ];
 
 const getFileTreeIconHTML = (iconValue, defaultIcon, className = "", needSpan = false, useSVGDefaultIcon) => {
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     globalThis.window = {siyuan: {config: {fileTree: {useSVGDefaultIcon: false}},
         storage: {"local-images": {note: TREE_ICONS.notebook, folder: "1f4d1", file: TREE_ICONS.file}}}};
     // 该测试只关心几何对齐，Sanitize 用直通实现即可。
@@ -148,7 +148,7 @@ const runElectron = async () => {
     const win = new BrowserWindow({show: false, width: 900, height: 900,
         webPreferences: {nodeIntegration: true, contextIsolation: false}});
     try {
-        const ts = require("typescript");
+        const ts = require("../src/testSupport/typescript.mts");
         const fontModule = {};
         new Function("exports", ts.transpileModule(fs.readFileSync(path.join(root, "src/util/emojiFont.ts"), "utf8"), {
             compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020},

@@ -4,6 +4,7 @@
   // 结构错误——属性不存在、参数个数不符、回调签名漂移，这些会让用例声称的契约与实际不符。
   "extends": "./tsconfig.electron.json",
   "compilerOptions": {
+    "module": "node20",
     "strict": false,
     "noImplicitAny": false
   },

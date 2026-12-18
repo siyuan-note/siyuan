@@ -5,8 +5,8 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, forEachChild, isMethodDeclaration, isVariableStatement,
-    ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isMethodDeclaration, isVariableStatement,
+    ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const browserCases = (sources: Record<string, string>) => {
     const check: typeof assert = require("node:assert/strict");
@@ -98,16 +98,16 @@ test("custom tabs preserve lazy data, retry safely and isolate colliding plugin 
     const compile = (text: string) => transpileModule(text, {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText;
-    const layout = createSourceFile("util.ts", readFileSync("src/layout/util.ts", "utf8"), ScriptTarget.Latest);
+    const layout = createSourceFile("util.ts", readFileSync("src/layout/util.ts", "utf8"));
     const layoutCode = layout.statements.filter(node => isVariableStatement(node) &&
         node.declarationList.declarations.some(item => item.name.getText(layout) === "newModelByInitData"))
         .map(node => node.getText(layout)).join("\n");
     const methods = (file: string, names: string[]) => {
-        const source = createSourceFile(file, readFileSync(file, "utf8"), ScriptTarget.Latest, true);
+        const source = createSourceFile(file, readFileSync(file, "utf8"));
         const selected: string[] = [];
-        const visit = (node: import("typescript").Node) => {
+        const visit = (node: import("../testSupport/typescript.mjs").Node) => {
             if (isMethodDeclaration(node) && names.includes(node.name.getText(source))) selected.push(node.getText(source));
-            forEachChild(node, visit);
+            node.forEachChild(visit);
         };
         visit(source);
         assert.equal(selected.length, names.length);

@@ -4,16 +4,16 @@ const path = require("node:path");
 const os = require("node:os");
 
 const rendererSource = () => {
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     const read = name => readFileSync(path.join(__dirname, "../src/protyle", `${name}.ts`), "utf8");
     const extract = (file, names) => {
-        const source = ts.createSourceFile(file, read(file), ts.ScriptTarget.Latest, true);
+        const source = ts.createSourceFile(file, read(file));
         const statements = source.statements.filter(statement => ts.isVariableStatement(statement) &&
             statement.declarationList.declarations.some(declaration => names.includes(declaration.name.getText(source))));
         assert.equal(statements.length, names.length, file);
         return statements.map(statement => statement.getText(source)).join("\n");
     };
-    const wysiwyg = ts.createSourceFile("index.ts", read("wysiwyg/index"), ts.ScriptTarget.Latest, true);
+    const wysiwyg = ts.createSourceFile("index.ts", read("wysiwyg/index"));
     const handlers = {};
     const inputMethods = [];
     let isAfterInlineMath;
@@ -34,13 +34,13 @@ const rendererSource = () => {
                 persistComposition = node.right.getText(wysiwyg);
             }
         }
-        ts.forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(wysiwyg);
     assert.deepEqual(Object.keys(handlers).sort(), ["compositionend", "compositionstart", "focusout", "input", "keyup"]);
     assert.ok(isAfterInlineMath);
     assert.ok(persistComposition);
-    const mobile = ts.createSourceFile("keyboardToolbar.ts", read("../mobile/util/keyboardToolbar"), ts.ScriptTarget.Latest, true);
+    const mobile = ts.createSourceFile("keyboardToolbar.ts", read("../mobile/util/keyboardToolbar"));
     let mobileInput;
     let mobileSelectionChange;
     const visitMobile = node => {
@@ -52,7 +52,7 @@ const rendererSource = () => {
             node.arguments[0]?.text === "selectionchange" && node.arguments[1].getText(mobile).includes("rememberAndroidTableCellSelectAll")) {
             mobileSelectionChange = node.arguments[1].getText(mobile);
         }
-        ts.forEachChild(node, visitMobile);
+        node.forEachChild(visitMobile);
     };
     visitMobile(mobile);
     assert.ok(mobileInput);

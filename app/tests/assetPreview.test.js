@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const {readFileSync, mkdtempSync, rmSync} = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
-const {transpileModule, ModuleKind, ScriptTarget} = require("typescript");
+const {transpileModule, ModuleKind, ScriptTarget} = require("../src/testSupport/typescript.mts");
 
 const sources = () => {
     const compile = name => transpileModule(readFileSync(path.join(__dirname, "../src", name), "utf8"), {

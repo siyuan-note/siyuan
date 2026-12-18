@@ -218,7 +218,7 @@ if (!process.versions.electron) {
                 if (result.error) throw new Error(result.error);
                 return result.value;
             };
-            const ts = require("typescript");
+            const ts = require("../../src/testSupport/typescript.mjs");
             const compile = name => ts.transpileModule(fs.readFileSync(path.join(__dirname, "../../src", name), "utf8"), {
                 compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020},
             }).outputText;

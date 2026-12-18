@@ -2,19 +2,19 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import test from "node:test";
-import {createSourceFile, isClassDeclaration, isMethodDeclaration, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isClassDeclaration, isMethodDeclaration, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {canRunBrowser, runBrowserCase} from "../../datePicker/test/browser";
 
 test("clicking the readonly document after a file tree menu action restores its shortcut target", {
     timeout: 45000, skip: !canRunBrowser,
 }, async () => {
     const editorPath = join(__dirname, "../../editor/index.ts");
-    const editor = createSourceFile(editorPath, readFileSync(editorPath, "utf8"), ScriptTarget.ES2021, true);
+    const editor = createSourceFile(editorPath, readFileSync(editorPath, "utf8"));
     const editorClass = editor.statements.find(isClassDeclaration);
     const initProtyle = editorClass.members.find(member => isMethodDeclaration(member) && member.name.getText(editor) === "initProtyle");
     assert.ok(initProtyle);
     const keydownPath = join(__dirname, "keydown.ts");
-    const keydown = createSourceFile(keydownPath, readFileSync(keydownPath, "utf8"), ScriptTarget.ES2021, true);
+    const keydown = createSourceFile(keydownPath, readFileSync(keydownPath, "utf8"));
     const dispatch = keydown.statements.find(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(declaration => declaration.name.getText(keydown) === "windowKeyDown"));
     assert.ok(isVariableStatement(dispatch));

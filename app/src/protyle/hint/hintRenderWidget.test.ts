@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const browserCases = async (source: string, contextSource: string, closestSource: string, lutePath: string) => {
     const check: typeof assert = require("node:assert/strict");
@@ -130,7 +130,7 @@ test("widget insertion keeps the visible parent caret and immediate Enter create
         compilerOptions: {target: ScriptTarget.ES2021, module},
     }).outputText;
     const extract = (filename: string, names: string[]) => {
-        const source = createSourceFile(filename, readFileSync(filename, "utf8"), ScriptTarget.Latest);
+        const source = createSourceFile(filename, readFileSync(filename, "utf8"));
         return names.map(name => {
             const declaration = source.statements.find(statement => isVariableStatement(statement) &&
                 statement.declarationList.declarations.some(item => item.name.getText(source) === name));

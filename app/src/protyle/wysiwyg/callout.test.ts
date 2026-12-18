@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isClassDeclaration, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const browserCases = async (sources: string[], luteSource: string, styles: string[]) => {
     const check: typeof assert = require("node:assert/strict");
@@ -501,18 +501,16 @@ test("callout conversion, paragraph exit, folding and focus preserve content and
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 45000,
 }, async () => {
-    const source = createSourceFile("transaction.ts", readFileSync(path.join(__dirname, "transaction.ts"), "utf8"),
-        ScriptTarget.ES2021, true);
+    const source = createSourceFile("transaction.ts", readFileSync(path.join(__dirname, "transaction.ts"), "utf8"));
     const conversionSource = source.statements.filter(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(item => ["turnsOneInto", "updateTransaction", "turnsIntoOneTransaction",
             "turnsIntoGroupsTransaction", "insertEmptyQuoteBlock", "insertEmptyCallout"].includes(item.name.getText(source))))
         .map(statement => statement.getText(source).replace(/^export /, "")).join("\n");
-    const gutter = createSourceFile("index.ts", readFileSync(path.join(__dirname, "../gutter/index.ts"), "utf8"),
-        ScriptTarget.ES2021, true);
+    const gutter = createSourceFile("index.ts", readFileSync(path.join(__dirname, "../gutter/index.ts"), "utf8"));
     const menuSource = gutter.statements.filter(isClassDeclaration).find(item => item.name?.text === "Gutter")
-        .members.find(item => item.name?.getText(gutter) === "calloutTypeMenus").getText(gutter);
+        .members.find(item => getNameOfDeclaration(item)?.getText(gutter) === "calloutTypeMenus").getText(gutter);
     const readDeclarations = (file: string, names: string[]) => {
-        const parsed = createSourceFile(file, readFileSync(path.join(__dirname, file), "utf8"), ScriptTarget.ES2021, true);
+        const parsed = createSourceFile(file, readFileSync(path.join(__dirname, file), "utf8"));
         return parsed.statements.filter(statement => isVariableStatement(statement) &&
             statement.declarationList.declarations.some(item => names.includes(item.name.getText(parsed))))
             .map(statement => statement.getText(parsed).replace(/^export /, "")).join("\n");

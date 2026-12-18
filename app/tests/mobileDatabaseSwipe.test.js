@@ -137,7 +137,7 @@ const runElectron = async () => {
         webPreferences: {nodeIntegration: true, contextIsolation: false}});
     let exitCode = 0;
     try {
-        const ts = require("typescript");
+        const ts = require("../src/testSupport/typescript.mts");
         const files = {touch: "mobile/util/touch", "./touchPanelGesture": "mobile/util/touchPanelGesture",
             "./touchGesture": "mobile/util/touchGesture", "../../protyle/util/hasClosest": "protyle/util/hasClosest"};
         const sources = Object.fromEntries(Object.entries(files).map(([name, file]) => [name,

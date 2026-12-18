@@ -1,9 +1,9 @@
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
-const source = createSourceFile("menu.ts", readFileSync("src/search/menu.ts", "utf8"), ScriptTarget.Latest, true);
+const source = createSourceFile("menu.ts", readFileSync("src/search/menu.ts", "utf8"));
 const declarations = ["removeCriterionData", "saveCriterionData"].map(name => source.statements.find(statement =>
     isVariableStatement(statement) && statement.declarationList.declarations.some(item => item.name.getText(source) === name)).getText(source));
 const code = transpileModule(declarations.join("\n"), {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;

@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import * as ts from "typescript";
+import * as ts from "../../testSupport/typescript.mjs";
 
 const compile = (source: string) => ts.transpileModule(source
     .replace(/^import [\s\S]*?;\r?\n/gm, "").replace(/^export /gm, ""), {
@@ -166,10 +166,10 @@ const browserCases = async (source: string, copyBinding: string, cutBinding: str
 
 test("mind map block copy and cut reach the editor and preserve content on clipboard failure", {timeout: 30000}, async () => {
     const model = readFileSync("src/protyle/render/listMindmap/model.ts", "utf8");
-    const paste = ts.createSourceFile("paste.ts", readFileSync("src/protyle/util/paste.ts", "utf8"), ts.ScriptTarget.Latest, true);
+    const paste = ts.createSourceFile("paste.ts", readFileSync("src/protyle/util/paste.ts", "utf8"));
     const plain = paste.statements.find(statement => ts.isVariableStatement(statement) &&
         statement.declarationList.declarations.some(item => item.name.getText(paste) === "getPlainText"));
-    const wysiwyg = ts.createSourceFile("index.ts", readFileSync("src/protyle/wysiwyg/index.ts", "utf8"), ts.ScriptTarget.Latest, true);
+    const wysiwyg = ts.createSourceFile("index.ts", readFileSync("src/protyle/wysiwyg/index.ts", "utf8"));
     let binding: ts.CallExpression;
     let cutBinding: ts.CallExpression;
     const visit = (node: ts.Node) => {
@@ -186,12 +186,12 @@ test("mind map block copy and cut reach the editor and preserve content on clipb
     visit(wysiwyg);
     assert.ok(binding);
     assert.ok(cutBinding);
-    const gutter = ts.createSourceFile("gutter.ts", readFileSync("src/protyle/gutter/index.ts", "utf8"), ts.ScriptTarget.Latest, true);
+    const gutter = ts.createSourceFile("gutter.ts", readFileSync("src/protyle/gutter/index.ts", "utf8"));
     const cutMenus: string[] = [];
     const visitMenu = (node: ts.Node) => {
         if (ts.isObjectLiteralExpression(node) && node.properties.some(property =>
-            property.name?.getText(gutter) === "id" && ts.isPropertyAssignment(property) && property.initializer.getText(gutter) === '"cut"')) {
-            const click = node.properties.find(property => property.name?.getText(gutter) === "click") as ts.PropertyAssignment;
+            ts.getNameOfDeclaration(property)?.getText(gutter) === "id" && ts.isPropertyAssignment(property) && property.initializer.getText(gutter) === '"cut"')) {
+            const click = node.properties.find(property => ts.getNameOfDeclaration(property)?.getText(gutter) === "click") as ts.PropertyAssignment;
             const text = click.initializer.getText(gutter);
             cutMenus.push(`function ${text.includes("selectsElement") ? "cutMultiple(selectsElement)" : "cutSingle(nodeElement)"} { (${text})(); }`);
         }

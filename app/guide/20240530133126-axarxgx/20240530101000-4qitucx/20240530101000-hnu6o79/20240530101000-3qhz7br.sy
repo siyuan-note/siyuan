@@ -2369,7 +2369,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を押すと段落が削除され、タイトルに戻ります。会議の案内を例に、5 種類のコールアウトを紹介します。末尾の空の段落で "
+					"Data": " を押すと段落が削除され、タイトルに戻ります。本文がなくタイトルも空の場合は、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Backspace"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を押すと、その位置に空の段落が残り、入力を続けられます。会議の案内を例に、5 種類のコールアウトを紹介します。末尾の空の段落で "
 				},
 				{
 					"Type": "NodeTextMark",

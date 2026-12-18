@@ -2222,7 +2222,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 可刪除該段落，回到標題。下面是一份會議通知，用了五種提示區塊。寫完提示後，在末尾的空段落按 "
+					"Data": " 可刪除該段落，回到標題。若沒有內文且標題已空白，按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Backspace"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可將提示區塊轉為空白段落，游標會留在原處。下面是一份會議通知，用了五種提示區塊。寫完提示後，在末尾的空段落按 "
 				},
 				{
 					"Type": "NodeTextMark",

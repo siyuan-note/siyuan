@@ -11,17 +11,12 @@ import {createSourceFile, isIfStatement, isMethodDeclaration, isVariableStatemen
 const browserCases = async (source: string, css: string) => {
     const check = require("node:assert/strict");
     const focused: Element[] = [];
-    const removed: Element[] = [];
-    const api = new Function("focusBlock", "hideElements", "removeBlock", source +
+    const updates: string[] = [];
+    const api = new Function("focusBlock", "hideElements", "updateTransaction", source +
         "\nreturn {tabsRender, destroyTabsRender, titleKeydown, TitleHint, openAddMenu};")(
         (element: Element) => focused.push(element),
         (_types: string[], protyle: IProtyle) => protyle.hint.element.classList.add("fn__none"),
-        async (_protyle: IProtyle, block: Element, range: Range, key: string) => {
-            check.equal(key, "Backspace");
-            check.ok(range.collapsed && block.classList.contains("protyle-wysiwyg--select"));
-            removed.push(block);
-            return false;
-        });
+        (_protyle: IProtyle, _block: Element, oldHTML: string) => updates.push(oldHTML));
     const editor = document.createElement("div");
     editor.className = "protyle-wysiwyg";
     document.body.append(editor);
@@ -139,9 +134,11 @@ const browserCases = async (source: string, css: string) => {
             await new Promise(resolve => setTimeout(resolve, 0));
         }
         api.destroyTabsRender(editor);
-        editor.innerHTML = '<div data-type="NodeCallout" data-node-id="callout"><div class="callout-info">' +
-            '<span class="callout-title" contenteditable="true">字</span></div><div class="callout-content"></div></div>';
-        const callout = editor.firstElementChild;
+        editor.innerHTML = '<div contenteditable="true">before</div>' +
+            '<div class="callout" data-type="NodeCallout" data-subtype="TIP" data-node-id="callout"><div class="callout-info">' +
+            '<span class="callout-title" contenteditable="true">字</span></div><div class="callout-content"></div>' +
+            '<div class="protyle-attr" contenteditable="false"></div></div><div contenteditable="true">after</div>';
+        const callout = editor.children[1];
         const heading = callout.querySelector(".callout-title");
         const body = callout.querySelector(".callout-content");
         const caret = document.createRange();
@@ -172,11 +169,20 @@ const browserCases = async (source: string, css: string) => {
         body.append(document.createElement("div"));
         press();
         body.replaceChildren();
-        check.equal(removed.length, 0);
+        check.equal(updates.length, 0);
+        (heading as HTMLElement).focus();
         check.equal(press(), true);
-        check.deepEqual(removed, [callout]);
-        await Promise.resolve();
-        check.ok(!callout.classList.contains("protyle-wysiwyg--select"), "cancelled removal clears temporary selection");
+        check.equal(updates.length, 1);
+        check.match(updates[0], /NodeCallout.*<wbr>/);
+        const paragraph = editor.children[1];
+        check.equal(paragraph.getAttribute("data-node-id"), "callout");
+        check.equal(paragraph.getAttribute("data-type"), "NodeParagraph");
+        check.equal(paragraph.className, "p");
+        check.equal(paragraph.hasAttribute("data-subtype"), false);
+        check.equal(window.getSelection().anchorNode, paragraph.firstElementChild);
+        check.ok(window.getSelection().isCollapsed);
+        document.execCommand("insertText", false, "new");
+        check.deepEqual(Array.from(editor.children, item => item.textContent), ["before", "new", "after"]);
         for (const titleClass of ["callout-title", "callout-title tab-item-title"]) {
             editor.innerHTML = `<span class="${titleClass}" contenteditable="true">/</span>`;
             const title = editor.firstElementChild;
@@ -256,11 +262,13 @@ test("titles prioritize hint selection and preserve custom emoji and editing bou
     };
     visit(ast);
     assert.ok(handler);
-    const removeFile = "src/protyle/wysiwyg/remove.ts";
-    const removeAst = createSourceFile(removeFile, readFileSync(removeFile, "utf8"), ScriptTarget.ES2021, true);
-    const removeEmptyCallout = removeAst.statements.find(statement => isVariableStatement(statement) &&
-        statement.declarationList.declarations.some(item => item.name.getText(removeAst) === "removeEmptyCallout"));
-    assert.ok(removeEmptyCallout);
+    const declaration = (file: string, name: string) => {
+        const tree = createSourceFile(file, readFileSync(file, "utf8"), ScriptTarget.ES2021, true);
+        const match = tree.statements.find(statement => isVariableStatement(statement) &&
+            statement.declarationList.declarations.some(item => item.name.getText(tree) === name));
+        assert.ok(match, name);
+        return compile(match.getText(tree));
+    };
     const mobileFile = "src/mobile/util/keyboardToolbar.ts";
     const mobileAst = createSourceFile(mobileFile, readFileSync(mobileFile, "utf8"), ScriptTarget.ES2021, true);
     let addHandler: string;
@@ -286,7 +294,11 @@ test("titles prioritize hint selection and preserve custom emoji and editing bou
         "src/util/tabHoverSwitch.ts", "src/protyle/render/tabsState.ts", "src/protyle/render/tabsDrag.ts",
         "src/protyle/render/tabsAttributes.ts", "src/protyle/render/tabsVisibility.ts",
         "src/protyle/render/tabsRender.ts", "src/protyle/wysiwyg/blockSelection.ts"]
-        .map(file => compile(readFileSync(file, "utf8"))).join("\n") + compile(removeEmptyCallout.getText(removeAst)) + compile(`
+        .map(file => compile(readFileSync(file, "utf8"))).join("\n") +
+        declaration("src/protyle/wysiwyg/remove.ts", "removeEmptyCallout") +
+        declaration("src/block/util.ts", "genEmptyElement") +
+        declaration("src/protyle/util/selection.ts", "focusByWbr") + compile(`
+        window.siyuan = {config: {editor: {spellcheck: false}}};
         const hasClosestBlock = title => title.closest("[data-node-id]");
         const matchHotKey = () => false;
         const isNotCtrl = event => !event.ctrlKey && !event.metaKey;

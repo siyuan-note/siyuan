@@ -297,8 +297,7 @@ const runCases = async appDirectory => {
         progress.remove();
     }
     document.documentElement.style.setProperty("--android-navigation-bar-height", "24px");
-    assert.equal(getComputedStyle(document.body, "::after").height, "48px", "document gesture fading remains available");
-    assert.equal(getComputedStyle(document.body, "::after").pointerEvents, "none");
+    assert.equal(getComputedStyle(document.body, "::after").content, "none", "closing a sheet leaves the gesture area unobscured");
     document.documentElement.style.removeProperty("--android-navigation-bar-height");
     document.body.style.removeProperty("--b3-theme-surface");
     for (const [frontend, platform, overlayInset, panelInset] of [

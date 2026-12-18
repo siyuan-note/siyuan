@@ -43,8 +43,12 @@ const browserCases = ({css, mobile, inboxDetailHTML}) => {
                     check.equal(footer.getBoundingClientRect().height, 48 + bottom);
                     check.equal(getComputedStyle(footer).paddingBottom, `${bottom}px`);
                     check.equal(getComputedStyle(keyboard).bottom, `${bottom}px`);
-                    check.equal(getComputedStyle(document.body, "::after").height, `${bottom * 2}px`, "gesture protection follows the native inset");
-                    check.equal(getComputedStyle(document.body, "::after").pointerEvents, "none");
+                    for (const color of ["rgb(255, 255, 255)", "rgb(30, 30, 30)"]) {
+                        document.body.style.setProperty("--b3-theme-background", color);
+                        check.equal(getComputedStyle(document.body, "::after").content, "none",
+                            `no theme overlay covers the gesture area at ${bottom}px with ${color}`);
+                    }
+                    document.body.style.removeProperty("--b3-theme-background");
                     check.equal(getComputedStyle(document.querySelector(".mobile-bottom-bar")).bottom, `${Math.max(24, bottom) + 8}px`);
                     check.equal(getComputedStyle(document.querySelector(".b3-dialog")).paddingBottom, `${bottom}px`);
                     check.equal(getComputedStyle(document.querySelector(".b3-menu__items--menu")).paddingBottom, `${Math.max(16, bottom)}px`);
@@ -110,11 +114,6 @@ const browserCases = ({css, mobile, inboxDetailHTML}) => {
                     }
                 }
                 document.documentElement.style.removeProperty("--android-navigation-bar-height");
-                for (const color of ["rgb(255, 255, 255)", "rgb(30, 30, 30)"]) {
-                    document.body.style.setProperty("--b3-theme-background", color);
-                    check.ok(getComputedStyle(document.body, "::after").backgroundImage.includes(color), "gesture protection follows the theme");
-                }
-                document.body.style.removeProperty("--b3-theme-background");
             } else {
                 check.notEqual(getComputedStyle(document.body).getPropertyValue("--android-navigation-overlay").trim(), "1", label);
             }

@@ -1435,6 +1435,17 @@ func exportMarkdownHTML(id, savePath string, docx, merge bool, mergeHeadingOptio
 						n.ListData.Start = li.ListData.Num
 					}
 				}
+			} else if docx && ast.NodeImage == n.Type {
+				// Pandoc 会将图片两侧用于定位光标的零宽空格各自转换成一个段落。
+				next := n.Next
+				if nil != next && ast.NodeKramdownSpanIAL == next.Type {
+					next = next.Next
+				}
+				for _, sibling := range []*ast.Node{n.Previous, next} {
+					if nil != sibling && ast.NodeText == sibling.Type && 0 == len(bytes.Trim(sibling.Tokens, editor.Zwsp)) {
+						sibling.Tokens = nil
+					}
+				}
 			} else if n.IsTextMarkType("code") {
 				if nil != n.Next && ast.NodeText == n.Next.Type {
 					// 行级代码导出 word 之后会有多余的零宽空格 https://github.com/siyuan-note/siyuan/issues/14825

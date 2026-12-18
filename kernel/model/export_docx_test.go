@@ -17,7 +17,8 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
-func TestExportDocxEmptyParagraphs(t *testing.T) {
+func setupDocxExportTest(t *testing.T) *fileOperationTestFixture {
+	t.Helper()
 	setupAppearancePackagesTest(t)
 	fixture := setupFileOperationTest(t)
 	originalWorkspaceDir := util.WorkspaceDir
@@ -28,7 +29,11 @@ func TestExportDocxEmptyParagraphs(t *testing.T) {
 	Conf.Appearance.Store(conf.NewAppearance())
 	Conf.Search.Store(conf.NewSearch())
 	Conf.System.Store(conf.NewSystem())
+	return fixture
+}
 
+func TestExportDocxEmptyParagraphs(t *testing.T) {
+	fixture := setupDocxExportTest(t)
 	tree := addFileOperationTestDoc(t, fixture, "20261201000000-abcdefg", "Empty paragraphs", false)
 	tree.Root.FirstChild.AppendChild(&ast.Node{Type: ast.NodeText, Tokens: []byte("Before")})
 	for range 2 {
@@ -60,5 +65,39 @@ func TestExportDocxEmptyParagraphs(t *testing.T) {
 	}
 	if strings.Count(content, "\u200d") != 1 {
 		t.Errorf("DOCX HTML must only contain the emoji's zero-width joiner:\n%s", content)
+	}
+}
+
+func TestExportDocxImageBoundarySpaces(t *testing.T) {
+	fixture := setupDocxExportTest(t)
+	tree := addFileOperationTestDoc(t, fixture, "20261218000000-abcdefg", "Image boundaries", false)
+	const asset = "assets/image-20261218000001-abcdefg.png"
+	writeAppearanceTestFile(t, filepath.Join(util.DataDir, asset), "image")
+	const text = "left\u200bright"
+	tree.Root.FirstChild.AppendChild(&ast.Node{Type: ast.NodeText, Tokens: []byte(text)})
+	for _, styled := range []bool{false, true} {
+		paragraph := parse.Parse("", []byte("![photo]("+asset+")"), NewLute().ParseOptions).Root.FirstChild
+		paragraph.PrependChild(&ast.Node{Type: ast.NodeText, Tokens: []byte("\u200b")})
+		if styled {
+			image := paragraph.ChildByType(ast.NodeImage)
+			image.SetIALAttr("style", "width: 50%;")
+			paragraph.AppendChild(&ast.Node{Type: ast.NodeKramdownSpanIAL, Tokens: parse.IAL2Tokens(image.KramdownIAL)})
+		}
+		paragraph.AppendChild(&ast.Node{Type: ast.NodeText, Tokens: []byte("\u200b")})
+		tree.Root.AppendChild(paragraph)
+	}
+	if _, err := filesys.WriteTree(tree); err != nil {
+		t.Fatal(err)
+	}
+
+	_, content, err := exportMarkdownHTML(tree.ID, t.TempDir(), true, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Count(content, "<figure>") != 2 || !strings.Contains(content, "width: 50%;") {
+		t.Fatalf("DOCX export lost an image or its width: %s", content)
+	}
+	if !strings.Contains(content, text) || strings.Count(content, "\u200b") != 1 {
+		t.Fatalf("expected only the zero-width space in the body text: %q", content)
 	}
 }

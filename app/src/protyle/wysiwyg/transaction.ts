@@ -51,7 +51,7 @@ import {countBlockWord} from "../../layout/status";
 import {resize} from "../util/resize";
 import {scrollCenter} from "../../util/highlightById";
 import {isUndoViewportPreserved} from "../undo/viewport";
-import {consumeGutterFoldRestore} from "../ui/gutterVisibility";
+import {consumeGutterFoldRestore, getGutterFoldButton} from "../ui/gutterVisibility";
 import {setFold} from "../util/blockFold";
 import {refreshHeadingFoldIndicators} from "../util/headingFoldIndicator";
 import {queueTransaction, queueTransactionBatch} from "../util/transactionQueue";
@@ -635,10 +635,7 @@ const promiseTransaction = (options: {
             }
             if (operation.action === "setAttrs") {
                 syncBlockAttrs(protyle.wysiwyg.element, operation, protyle);
-                const gutterFoldElement = protyle.gutter.element.querySelector('[data-type="fold"]');
-                if (gutterFoldElement) {
-                    gutterFoldElement.removeAttribute("disabled");
-                }
+                getGutterFoldButton(protyle.gutter.element, operation.id)?.removeAttribute("disabled");
                 // 就地同步列表折叠，保留嵌入内容中的光标节点和布局。
                 protyle.wysiwyg.element.querySelectorAll('[data-type="NodeBlockQueryEmbed"]').forEach((item) => {
                     if (item.querySelector(`[data-node-id="${operation.id}"]`) && !canSyncListFoldInPlace(item, operation)) {
@@ -2855,10 +2852,7 @@ const restoreGutterAfterFold = (protyle: IProtyle, id: string) => {
 
 const processFold = (operation: IOperation, protyle: IProtyle) => {
     if (operation.action === "unfoldHeading" || operation.action === "foldHeading") {
-        const gutterFoldElement = protyle.gutter.element.querySelector('[data-type="fold"]');
-        if (gutterFoldElement) {
-            gutterFoldElement.removeAttribute("disabled");
-        }
+        getGutterFoldButton(protyle.gutter.element, operation.id)?.removeAttribute("disabled");
         if (operation.action === "unfoldHeading") {
             const visibleRetData = typeof operation.retData === "string" ?
                 getVisibleFoldHeadingHTML(operation.retData) : "";

@@ -44,7 +44,7 @@ import {focusBlock, getBlockElementsByRange, getEditorRange, selectBlocksByRange
 import {focusByRange} from "../util/selectionOffsets";
 import {getHeadingConversionElements} from "../wysiwyg/headingConversion";
 import {hideElements} from "../ui/hideElements";
-import {isGutterTouchDragging, markGutterForFoldRestore} from "../ui/gutterVisibility";
+import {getGutterFoldButton, isGutterTouchDragging, markGutterForFoldRestore} from "../ui/gutterVisibility";
 import {highlightRender} from "../render/highlightRender";
 import {blockRender} from "../render/blockRender";
 import {embedBreadcrumbMenu} from "./embedBreadcrumbMenu";
@@ -566,8 +566,7 @@ export class Gutter {
                     hideElements(["gutter"], protyle);
                     return;
                 }
-                const foldButton = buttonElement.nextElementSibling?.getAttribute("data-type") === "fold" ?
-                    buttonElement.nextElementSibling : buttonElement.parentElement.querySelector("[data-type='fold']");
+                const foldButton = getGutterFoldButton(buttonElement.parentElement, foldElement.getAttribute("data-node-id"));
                 const foldArrow = foldButton?.querySelector("svg");
                 if (buttonElement.getAttribute("data-type") === "NodeHeading") {
                     foldHeadingGroup(protyle, foldElement, "siblings");

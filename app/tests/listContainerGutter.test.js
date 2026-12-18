@@ -46,7 +46,7 @@ const sources = (full = false) => {
         render.body.getText(source).split("const shouldRenderInsert")[0] + "return html; }";
     const helpers = ["protyle/gutter/container.ts", "protyle/gutter/hover.ts", "protyle/wysiwyg/getBlock.ts", "protyle/gutter/layout.ts",
         "protyle/util/hasClosest.ts", "protyle/render/autoDirection.ts", "mobile/util/blockSelection.ts",
-        "protyle/ui/padding.ts", "protyle/util/backlinkFontSize.ts"].map(file => {
+        "protyle/ui/padding.ts", "protyle/ui/gutterVisibility.ts", "protyle/util/backlinkFontSize.ts"].map(file => {
         const source = ts.createSourceFile(file, readFileSync(path.join(__dirname, "../src", file), "utf8"),
             ts.ScriptTarget.Latest, true);
         return source.statements.filter(node => ts.isVariableStatement(node) &&
@@ -54,7 +54,7 @@ const sources = (full = false) => {
                 "getSbChildBlockCount", "getParentBlock", "getGutterMarginHeight", "getFixedGutterPosition",
                 "getBacklinkGutterContentTop", "getListGutterAnchorLeft", "getContainerGutterSpace", "isContainerGutterBridge", "getGutterPaneRect",
                 "cancelGutterHover", "renderGutterOnHover", "pendingGutterHovers", "gutterHoverPaths",
-                "getVerticalGutterButton", "resetGutterHover", "bindGutterHover",
+                "getVerticalGutterButton", "resetGutterHover", "bindGutterHover", "getGutterFoldButton",
                 "hasClosestBlock", "isBlockElement", "hasClosestByClassName", "hasTopClosestByClassName", "hasClosestByTag",
                 "hasClosestByAttribute", "getAutoListDirection", "listSelector", "directionAttribute",
                 "getMobileBlockSelectionElement", "getEditorHorizontalPadding",

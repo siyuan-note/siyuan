@@ -37,7 +37,9 @@ export const initFoldedRender = (protyle: IProtyle) => {
                 highlightRender(element);
                 void avRender(element, protyle);
                 blockRender(protyle, element);
-                protyle.contentElement?.dispatchEvent(new Event("scroll"));
+                protyle.contentElement?.dispatchEvent(new CustomEvent("scroll", {
+                    detail: {unfoldedBlockID: element.getAttribute("data-node-id")},
+                }));
             });
         });
     });

@@ -91,6 +91,7 @@ const rendererSource = () => {
         extract("wysiwyg/transaction", ["updateTransaction", "turnsIntoOneTransaction", "refreshSbs"]) +
         extract("wysiwyg/verticalVisibility", ["getFoldedNavigationOwner"]) +
         extract("wysiwyg/remove", ["getOperationParentID", "removeBlock", "removeLi", "moveToPrevious", "hasMeaningfulContent"]) +
+        extract("ui/gutterVisibility", ["getGutterFoldButton"]) +
         extract("util/blockFold", ["applyFoldState", "toggleListFold"]) + `
         ${extract("wysiwyg/transaction", ["canSyncListFoldInPlace", "syncBlockAttrs"])}
         export const syncEmbeddedAttrs = (protyle, operation) => {
@@ -400,7 +401,7 @@ const runCases = async () => {
             const {protyle} = setup(entry === "arrow" ? list("outer", item("parent", "parent", mixed +
                 list("extra", item("extra-folded", "extra", paragraph("extra-child", "child"), true)))) : mixed, viewFold);
             const gutter = document.createElement("div");
-            gutter.innerHTML = '<button></button><button data-type="fold"><svg></svg></button>';
+            gutter.innerHTML = `<button></button><button data-type="fold" data-fold-id="${nodeID("expanded")}"><svg></svg></button>`;
             const button = gutter.firstElementChild;
             const toggle = () => {
                 if (entry === "gutter") {
@@ -457,6 +458,7 @@ const runCases = async () => {
             </div>`);
         protyle.opened = [];
         protyle.gutter = {element: document.createElement("div")};
+        protyle.gutter.element.innerHTML = `<button data-fold-id="other" disabled></button><button data-fold-id="${nodeID("embedded-parent")}" disabled></button>`;
         const action = byID("embedded-leaf").firstElementChild;
         action.innerHTML = "<span>marker</span>";
         if (marker === "task") {
@@ -490,6 +492,8 @@ const runCases = async () => {
                 assert.equal(syncEmbeddedAttrs(protyle, operation).size, 0,
                     "list folding must not schedule a full embed reload after the transaction");
             });
+            assert.equal(protyle.gutter.element.firstElementChild.disabled, true);
+            assert.equal(protyle.gutter.element.lastElementChild.disabled, false, "re-enable the matching arrow even when it comes second");
             assert.equal(byID("embedded-list"), listBeforeSync);
             assert.equal(getSelection().anchorNode, caret);
             assert.equal(getSelection().anchorOffset, 2);

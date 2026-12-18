@@ -402,6 +402,11 @@ type ValueBlock struct {
 	Updated          int64             `json:"updated,omitempty"`
 }
 
+// HasItemIdentity 判断数据库是否仍保留主键。关闭笔记本会移除源块索引，正常删除绑定块则会移除主键。
+func (value *Value) HasItemIdentity() bool {
+	return value != nil && value.Block != nil && (value.IsDetached || ast.IsNodeIDPattern(value.Block.ID))
+}
+
 func (value *Value) NormalizeBlockRefSubtype(avID string, attrs map[string]string) (changed bool) {
 	if nil == value || KeyTypeBlock != value.Type || nil == value.Block {
 		return

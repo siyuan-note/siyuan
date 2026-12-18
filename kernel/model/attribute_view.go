@@ -2703,7 +2703,7 @@ func GetAttributeViewPrimaryKeyValues(avID, keyword string, blockIDs []string, p
 	var values []*av.Value
 	valuesByBlockID := map[string]*av.Value{}
 	for _, kv := range keyValues.Values {
-		if !kv.IsDetached && !treenode.ExistBlockTree(kv.Block.ID) {
+		if !kv.HasItemIdentity() {
 			continue
 		}
 

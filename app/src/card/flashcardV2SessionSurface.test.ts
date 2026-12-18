@@ -528,6 +528,17 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
                 }
                 const left = undo.getBoundingClientRect();
                 const right = later.getBoundingClientRect();
+                const bounds = surface.getBoundingClientRect();
+                const end = schedule.getBoundingClientRect();
+                const actions = surface.querySelector(revealed ? '[data-flashcard-action="ratings"]' :
+                    '[data-flashcard-action="reveal"]').getBoundingClientRect();
+                if (Math.abs(actions.left - bounds.left - (bounds.right - actions.right)) > 1) {
+                    throw Error("Review actions should be centered at " + width);
+                }
+                if (end.width < 44 || bounds.right - end.right < 7 ||
+                    Math.abs(bounds.right - end.right - (left.left - bounds.left)) > 1) {
+                    throw Error("Queue controls need matching side margins at " + width);
+                }
                 undo.disabled = !undo.disabled;
                 if (undo.getBoundingClientRect().left !== left.left || later.getBoundingClientRect().left !== right.left ||
                     left.right >= right.left) { throw Error("Undo and queue controls moved"); }

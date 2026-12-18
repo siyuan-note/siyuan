@@ -149,7 +149,6 @@
   .card__v2-session-footer {
     display: grid;
     grid-template-columns: auto 1fr auto auto;
-    padding-inline: 8px;
     box-shadow: inset 0 1px var(--b3-border-color);
 
     > .card__v2-session-actions {
@@ -174,7 +173,7 @@
 
     > [data-flashcard-undo] {
       grid-column: 1;
-      margin-inline-start: 0;
+      margin-inline-end: 0;
     }
 
     > [data-type="study-later"] {
@@ -536,6 +535,7 @@
     &-footer {
       display: flex;
       align-items: center;
+      padding-inline: 8px;
 
       > [data-flashcard-undo],
       > [data-type="study-later"] {
@@ -545,7 +545,12 @@
       }
 
       > [data-flashcard-undo] {
-        margin-inline-start: 8px;
+        margin-inline-end: 44px;
+      }
+
+      > [data-type="schedule"] {
+        min-inline-size: 44px;
+        justify-content: center;
       }
 
       > .card__v2-session-actions {

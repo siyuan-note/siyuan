@@ -65,7 +65,7 @@ const rendererSource = () => {
         const lineNumberRender = () => {}, clearSelect = () => {}, revealTabsForTarget = () => {};
         const getTextWithoutSemanticMarkers = element => element.textContent;
         const getSemanticMarkerPrefixLengthForNode = () => 0;
-        const getEditorRange = () => getSelection().rangeCount ? getSelection().getRangeAt(0) : document.createRange();
+        const getAtomicVerticalNavigationOwner = () => undefined;
         const cleanListMindmapHTML = html => html, cleanHeadingNumberHTML = html => html;
         const restoreFlashcardV2Badges = () => {};
         const renderImageActions = () => {};
@@ -84,7 +84,7 @@ const rendererSource = () => {
             "getNextBlockSibling", "getLastBlock", "getContenteditableElement", "isContainerBlock",
             "isNotEditBlock", "getTopEmptyElement", "hasPreviousSibling"]) +
         (extract("util/selectionOffsets", ["focusByRange", "setLastNodeRange"]) +
-        extract("util/selection", ["focusByWbr", "focusBlock", "setFirstNodeRange"])) +
+        extract("util/selection", ["focusByWbr", "focusBlock", "setFirstNodeRange", "getEditorRange"])) +
         extract("wysiwyg/list", ["getOrderedListStart", "getOrderedListItemElements", "updateListOrder"]) +
         extract("wysiwyg/listContext", ["getOrderedListMarkerUpdates"]) +
         extract("../block/util", ["refreshSbResize", "genSBElement"]) +
@@ -348,9 +348,16 @@ const runCases = async () => {
         range.collapse(true);
         focusByRange(range);
         await removeBlock(protyle, byID("only"), range, "Backspace");
-        assert.equal(byID("single-callout"), null, "the only paragraph can still exit and remove its callout");
-        assert.ok(byID("only"));
-        assert.deepEqual(protyle.transactions[0].doOperations.map(op => op.action), ["move", "delete"]);
+        const compact = byID("single-callout");
+        assert.equal(byID("only"), null);
+        assert.equal(compact.querySelector(".callout-content").childElementCount, 0);
+        assert.equal(compact.querySelector(".callout-title").textContent, "Note");
+        assert.ok(compact.querySelector(".callout-title").contains(getSelection().anchorNode));
+        const {doOperations, undoOperations} = protyle.transactions[0];
+        assert.deepEqual(doOperations.map(op => [op.action, op.id]), [["delete", nodeID("only")]]);
+        assert.equal(undoOperations[0].parentID, nodeID("single-callout"));
+        assert.equal(undoOperations[0].id, nodeID("only"));
+        assert.ok(undoOperations[0].data.includes("<wbr>"));
         cases++;
     }
     for (const trailing of [false, true]) {

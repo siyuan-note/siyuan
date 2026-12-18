@@ -139,7 +139,7 @@ const focusRestoredBlockSelectionMode = (selectionModeElement?: Element) => {
 const removeTopElement = (updateElement: Element, protyle: IProtyle) => {
     // 移动到其他文档中，该块需移除
     // TODO 文档没有打开时，需要通过后台获取 getTopAloneElement
-    const topAloneElement = getTopAloneElement(updateElement);
+    const topAloneElement = getTopAloneElement(updateElement, true);
     const doOperations: IOperation[] = [];
     if (topAloneElement !== updateElement) {
         updateElement.remove();
@@ -824,8 +824,11 @@ const refreshSbs = (...elements: (Element | undefined | null)[]) => {
 
 const deleteBlock = (updateElements: Element[], id: string, protyle: IProtyle, isUndo: boolean,
                      deferUndoFocus = false) => {
-    if (isUndo && updateElements[0] && !deferUndoFocus) {
-        focusSideBlock(updateElements[0]);
+    const focusTarget = isUndo && !deferUndoFocus ? updateElements[0] : undefined;
+    const content = focusTarget?.parentElement;
+    const focusCallout = content?.classList.contains("callout-content") && content.childElementCount === 1;
+    if (focusTarget && !focusCallout) {
+        focusSideBlock(focusTarget);
     }
     // 删除前记录所在超级块，删除后刷新其拖拽手柄
     const sbParents: Element[] = [];
@@ -839,12 +842,16 @@ const deleteBlock = (updateElements: Element[], id: string, protyle: IProtyle, i
             item.remove();
         } else {
             // 需移除顶层，否则删除唯一的列表项后列表无法清除干净 https://github.com/siyuan-note/siyuan/issues/12326 第一点
-            const topElement = getTopAloneElement(item);
+            const topElement = getTopAloneElement(item, true);
             if (topElement) {
                 topElement.remove();
             }
         }
     });
+    if (focusCallout) {
+        // 重做删除唯一正文块后，不能把选区留在空的正文容器内。
+        focusBlock(content.parentElement, undefined, false);
+    }
     // 更新 ws 嵌入块
     protyle.wysiwyg.element.querySelectorAll('[data-type="NodeBlockQueryEmbed"]').forEach((item) => {
         if (item.querySelector(`[data-node-id="${id}"]`)) {
@@ -1854,7 +1861,7 @@ const insertEmptyQuoteBlock = (protyle: IProtyle, previousElement: HTMLElement, 
     const range = getEditorRange(protyle.wysiwyg.element);
     const undoFocusContext = getUndoFocusContext(protyle.wysiwyg.element, range, true);
     const template = document.createElement("template");
-    template.innerHTML = protyle.lute.SpinBlockDOM(callout ? `> [!${callout.type}]\n> ${Lute.Caret}` : ">" + Lute.Caret);
+    template.innerHTML = protyle.lute.SpinBlockDOM(callout ? `> [!${callout.type}] ${Lute.Caret}` : ">" + Lute.Caret);
     const blockquoteElement = template.content.firstElementChild as HTMLElement;
     if (!blockquoteElement || blockquoteElement.getAttribute("data-type") !== (callout ? "NodeCallout" : "NodeBlockquote")) {
         return;

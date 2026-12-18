@@ -2351,7 +2351,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "会議の案内を例に、5 種類のコールアウトを紹介します。末尾の空の段落で "
+					"Data": "新しいコールアウトでは、タイトルにカーソルが置かれます。タイトルだけでも使えます。本文を追加するには、タイトルの末尾で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を押します。本文が空の段落 1 つだけの場合は、その段落で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Backspace"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を押すと段落が削除され、タイトルに戻ります。会議の案内を例に、5 種類のコールアウトを紹介します。末尾の空の段落で "
 				},
 				{
 					"Type": "NodeTextMark",

@@ -280,6 +280,8 @@ const browserCases = async (sources: string[], luteSource: string, styles: strin
             check.equal(transactions[0].doOperations[0].action, "insert");
             check.equal(transactions[0].doOperations[0].parentID, block.dataset.nodeId);
             check.equal(child.nextElementSibling.getAttribute("data-subtype"), preset.type);
+            check.equal(child.nextElementSibling.querySelector(".callout-content").childElementCount, 0);
+            check.match(String(transactions[0].doOperations[0].data), /class="callout-title"><wbr>/);
         }
     }
     const existing = setup("> [!NOTE] Custom title\n> content\n");
@@ -308,8 +310,10 @@ const browserCases = async (sources: string[], luteSource: string, styles: strin
     rangeBlocks = [];
 
     const editorRange = document.createRange();
+    let focused: Element;
     const enterDependencies = {
         ...dependencies,
+        focusBlock: (block: Element) => { focused = block; },
         getEditorRange: () => editorRange,
         getUndoFocusContext: () => ({
             undoFocusId: (editorRange.startContainer as HTMLElement).parentElement.dataset.nodeId,
@@ -333,7 +337,7 @@ const browserCases = async (sources: string[], luteSource: string, styles: strin
         isMobile: () => false,
     };
     const enterHelpers = new Function(...Object.keys(enterDependencies), sources[5] +
-        "\nreturn {genEmptyElement, insertEmptyBlock, getTopEmptyElement};")(...Object.values(enterDependencies));
+        "\nreturn {genEmptyElement, insertEmptyBlock, getTopEmptyElement, deleteBlock};")(...Object.values(enterDependencies));
     const editor = {} as typeof import("./enter");
     new Function("exports", "require", sources[6])(editor, () => ({...enterDependencies, ...enterHelpers}));
 
@@ -458,6 +462,37 @@ const browserCases = async (sources: string[], luteSource: string, styles: strin
     check.equal(root.querySelectorAll("button[data-callout-action]").length, 2);
     root.querySelector<HTMLButtonElement>('.callout .callout [data-callout-action="fold"]').click();
     check.equal(transactions.length, 2, "restored buttons handle a click once");
+    const compact = setup("> [!tip] Title only");
+    compact.removeAttribute("fold");
+    const body = compact.querySelector(".callout-content");
+    const title = compact.querySelector(".callout-title");
+    editorRange.selectNodeContents(title);
+    editorRange.collapse(false);
+    await Promise.resolve();
+    check.equal(body.childElementCount, 0);
+    check.equal(compact.querySelector("button"), null);
+    check.equal(lute.BlockDOM2StdMd(compact.outerHTML).trim().split("\n").length, 1);
+    const titleActions = {} as typeof import("./callout");
+    new Function("exports", "require", sources[2])(titleActions, () => ({...enterDependencies, ...enterHelpers}));
+    titleActions.enterCalloutBody(protyle, compact);
+    await Promise.resolve();
+    check.equal(body.childElementCount, 1);
+    check.equal(editorRange.startContainer, body.firstElementChild.firstElementChild);
+    check.equal(transactions[0].doOperations[0].parentID, compact.dataset.nodeId);
+    check.equal(transactions[0].undoOperations[0].action, "delete");
+    check.ok(compact.querySelector('[data-callout-action="fold"]'));
+    titleActions.enterCalloutBody(protyle, compact);
+    check.equal(body.childElementCount, 1);
+    // 另一窗口回放删除最后一个正文块的事务时也应保留标题。
+    enterHelpers.deleteBlock([body.firstElementChild], body.firstElementChild.getAttribute("data-node-id"), protyle, false);
+    await Promise.resolve();
+    check.ok(root.contains(compact));
+    check.equal(body.childElementCount, 0);
+    check.equal(compact.querySelector("button"), null);
+    titleActions.enterCalloutBody(protyle, compact);
+    focused = undefined;
+    enterHelpers.deleteBlock([body.firstElementChild], body.firstElementChild.getAttribute("data-node-id"), protyle, true);
+    check.equal(focused, compact);
     dispose();
     return "Callout editor cases passed";
 };
@@ -483,7 +518,8 @@ test("callout conversion, paragraph exit, folding and focus preserve content and
             .map(statement => statement.getText(parsed).replace(/^export /, "")).join("\n");
     };
     const enterHelpersSource = readDeclarations("../../block/util.ts", ["genEmptyElement", "insertEmptyBlock"]) + "\n" +
-        readDeclarations("getBlock.ts", ["getTopEmptyElement"]);
+        readDeclarations("getBlock.ts", ["getTopEmptyElement", "getTopAloneElement"]) + "\n" +
+        readDeclarations("transaction.ts", ["deleteBlock", "refreshSbs"]);
     const sources = [conversionSource, readFileSync(path.join(__dirname, "calloutType.ts"), "utf8"),
         readFileSync(path.join(__dirname, "callout.ts"), "utf8"), `class CalloutMenu { ${menuSource} }`,
         readFileSync(path.join(__dirname, "calloutShortcut.ts"), "utf8"), enterHelpersSource,

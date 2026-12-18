@@ -205,6 +205,7 @@ import {reloadProtyle} from "../util/reload";
 import {nbsp2space, removeZWJ} from "../util/normalizeText";
 import {setFold, toggleListFold} from "../util/blockFold";
 import {bindHeadingFoldIndicators} from "../util/headingFoldIndicator";
+import {enterCalloutBody} from "./callout";
 import {bindCalloutActions} from "./calloutActions";
 import {isEncryptedBox, parseSiYuanUriInfo} from "../../util/pathName";
 import {processSiYuanUri} from "../../util/uri";
@@ -4583,7 +4584,11 @@ export class WYSIWYG {
                 (event.inputType === "insertParagraph" || event.inputType === "insertLineBreak")) {
                 const blockElement = hasClosestBlock(calloutTitleElement);
                 if (blockElement) {
-                    focusBlock(calloutTitleElement.closest(".tab-item") || blockElement);
+                    if (blockElement.dataset.type === "NodeCallout") {
+                        enterCalloutBody(protyle, blockElement);
+                    } else {
+                        focusBlock(calloutTitleElement.closest(".tab-item") || blockElement);
+                    }
                 }
                 event.preventDefault();
                 event.stopPropagation();

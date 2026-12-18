@@ -83,6 +83,7 @@ import {isEmptyParagraph} from "./emptyTextBlock";
 import {isListHeadingContainer} from "./headingConversion";
 import {turnParagraphIntoCode} from "./turnIntoCode";
 import {getBlockquoteContext, shouldCancelBlockquote} from "./blockquote";
+import {enterCalloutBody} from "./callout";
 import {CALLOUT_PRESETS} from "./calloutType";
 import {handleCalloutShortcut} from "./calloutShortcut";
 import {fontEvent} from "../toolbar/Font";
@@ -536,7 +537,11 @@ export const keydown = (protyle: IProtyle, editorElement: HTMLElement) => {
             }
             if (event.key === "Enter" || event.key === "Tab" ||
                 (event.key === "Escape" && calloutTitleElement.classList.contains("tab-item-title"))) {
-                focusBlock(calloutTitleElement.closest(".tab-item") || nodeElement);
+                if (event.key === "Enter" && nodeElement.dataset.type === "NodeCallout") {
+                    enterCalloutBody(protyle, nodeElement);
+                } else {
+                    focusBlock(calloutTitleElement.closest(".tab-item") || nodeElement);
+                }
                 event.preventDefault();
                 event.stopPropagation();
                 return;

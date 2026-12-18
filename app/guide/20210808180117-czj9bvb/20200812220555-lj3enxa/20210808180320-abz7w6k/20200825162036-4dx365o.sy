@@ -2207,7 +2207,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "下面是一份会议通知，用了五种提示块。写完提示后，在末尾的空段落按 "
+					"Data": "新建提示块时，光标位于标题中。只写标题即可。要添加正文，在标题末尾按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。在唯一的空段落中按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Backspace"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可删除该段落，回到标题。下面是一份会议通知，用了五种提示块。写完提示后，在末尾的空段落按 "
 				},
 				{
 					"Type": "NodeTextMark",

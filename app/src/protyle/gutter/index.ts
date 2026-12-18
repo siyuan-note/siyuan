@@ -3766,7 +3766,8 @@ export class Gutter {
                     draggable: !protyle.disabled && !embedContext,
                 }) : "";
                 let foldHTML = "";
-                const calloutFold = calloutHeader && nodeElement === gutterBlockElement;
+                const calloutFold = calloutHeader && nodeElement === gutterBlockElement &&
+                    nodeElement.querySelector(":scope > .callout-content > [data-node-id]");
                 if (type === "NodeListItem" && nodeElement.childElementCount > 3 || type === "NodeHeading" || calloutFold) {
                     const folded = nodeElement.getAttribute("fold") === "1";
                     const label = calloutFold ? (folded ? window.siyuan.languages.expand : window.siyuan.languages.collapse) :

@@ -2204,7 +2204,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "下面是一份會議通知，用了五種提示區塊。寫完提示後，在末尾的空段落按 "
+					"Data": "新增提示區塊時，游標位於標題中。只寫標題即可。若要新增內文，請在標題末尾按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。在唯一的空白段落中按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Backspace"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可刪除該段落，回到標題。下面是一份會議通知，用了五種提示區塊。寫完提示後，在末尾的空段落按 "
 				},
 				{
 					"Type": "NodeTextMark",

@@ -3,13 +3,13 @@ import {mkdtemp, rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
-import type {App, BrowserWindow, IpcMain, MessageBoxOptions} from "electron";
+import type {App, BrowserWindow, IpcMain} from "electron";
 import {mockElectron, resetElectronStub} from "../fixtures/electronStub";
 import {SETTINGS_PAGE} from "../shared/pagePaths";
 import {configureRuntime, paths, resetRuntimeState, state} from "../shared/runtime";
 import type {KernelTarget} from "../shared/types";
 
-test("safe mode requires confirmation for the active local workspace and overrides previous startup requests", async t => {
+test("safe mode requires the confirmed local workspace and overrides previous startup requests", async t => {
     const confDir = await mkdtemp(path.join(tmpdir(), "siyuan-restart-"));
     const previous = {...paths};
     configureRuntime({...paths, confDir, appDir: process.cwd()});
@@ -25,16 +25,10 @@ test("safe mode requires confirmation for the active local workspace and overrid
     const directory = path.join(confDir, "active workspace");
     state.workspaces.push({browserWindow: window, webContentsId: 1, port: target.port, kernelTarget: target,
         workspaceDir: directory, ownsKernel: true});
-    const prompts: MessageBoxOptions[] = [];
-    let response = 0;
     let quits = 0;
     mockElectron(t as Parameters<typeof mockElectron>[0], {
         app: {isPackaged: false, quit: () => quits++} as unknown as App,
         ipcMain: {handle() {}} as unknown as IpcMain,
-        dialog: {showMessageBox: async (_parent: BrowserWindow, options: MessageBoxOptions) => {
-            prompts.push(options);
-            return {response};
-        }},
     });
     const {createConnectionRuntime} = require("./connectionRuntime") as typeof import("./connectionRuntime");
     const runtime = createConnectionRuntime({
@@ -43,23 +37,18 @@ test("safe mode requires confirmation for the active local workspace and overrid
         getWindowPathname: () => SETTINGS_PAGE,
         getWindowKernelTarget: () => target,
     });
-    const restart = () => runtime.restartInSafeMode(window, "en");
+    const restart = () => runtime.restartInSafeMode(window, directory);
     target.ownsKernel = false;
     await restart();
     target.ownsKernel = true;
     target.mode = "remote";
     await restart();
-    assert.equal(prompts.length, 0);
-
     target.mode = "local";
-    await restart();
-    assert.equal(prompts[0].defaultId, 0);
-    assert.equal(prompts[0].cancelId, 0);
-    assert.ok(prompts[0].detail?.endsWith(directory));
+    await runtime.restartInSafeMode(window, path.join(confDir, "other workspace"));
     assert.equal(state.exit.pendingConnectionArgs, undefined);
     assert.equal(quits, 0);
 
-    response = 1;
+    state.markdown.lifecycle = {finish: async () => true} as NonNullable<typeof state.markdown.lifecycle>;
     const stale = restart();
     sender.mainFrame = {};
     await stale;
@@ -74,7 +63,6 @@ test("safe mode requires confirmation for the active local workspace and overrid
 
     await Promise.all([restart(), restart()]);
     await restart();
-    assert.equal(prompts.length, 4);
     assert.equal(quits, 1);
     assert.deepEqual(state.exit.pendingConnectionArgs, ["main.js", "--lang", "en", "--workspace=" + directory, "--safe-mode=true"]);
 });

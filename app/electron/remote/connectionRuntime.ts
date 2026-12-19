@@ -1,18 +1,17 @@
 // 连接管理器的组装。运行期状态读取、可信发送方判定与切换连接后的重启编排集中在这里，
 // 创建时登记为进程内单例，远端启动与错误窗口都从这份登记取用。
 import * as path from "node:path";
-import {app, BrowserWindow, dialog} from "electron";
+import {app, BrowserWindow} from "electron";
 import {paths, state, isSystemShuttingDown, writeLog as defaultWriteLog} from "../shared/runtime";
 import {argName} from "../shared/builtinArgs";
 import {setRemoteErrorPresenter} from "../shared/errorWindow";
-import {loadAppMenuLanguages} from "../shared/language";
 import {APP_INDEX_PAGE, APP_PAGE, SETTINGS_PAGE, WINDOW_PAGE} from "../shared/pagePaths";
 import {createConnectionManager} from "./connectionManager";
 import {closeConnectionWindows, connectionArgs} from "./connectionStore";
 import type {KernelTarget} from "../shared/types";
 
 type ConnectionManager = ReturnType<typeof createConnectionManager> & {
-    restartInSafeMode: (window: BrowserWindow, lang: string) => Promise<void>;
+    restartInSafeMode: (window: BrowserWindow, confirmedDirectory: string) => Promise<void>;
 };
 
 let connectionManager: ConnectionManager | undefined;
@@ -44,9 +43,9 @@ const createConnectionRuntime = ({
             throw error;
         }
     };
-    let confirming = false;
-    const restartInSafeMode = async (window: BrowserWindow, lang: string) => {
-        if (busy() || confirming || window.isDestroyed() || state.startup.remoteKernelTarget) { return; }
+    let restarting = false;
+    const restartInSafeMode = async (window: BrowserWindow, confirmedDirectory: string) => {
+        if (busy() || restarting || window.isDestroyed() || state.startup.remoteKernelTarget) { return; }
         const sender = window.webContents;
         const target = getWindowKernelTarget(sender.id);
         if (!target?.ownsKernel || target.mode !== "local" ||
@@ -54,20 +53,12 @@ const createConnectionRuntime = ({
             new URL(sender.getURL()).origin !== target.origin) { return; }
         const workspace = state.workspaces.find(item => item.ownsKernel && item.kernelTarget.origin === target.origin);
         const directory = workspace?.workspaceDir;
-        if (!workspace || !directory || !path.isAbsolute(directory)) { return; }
+        if (!workspace || !directory || directory !== confirmedDirectory || !path.isAbsolute(directory)) { return; }
         const frame = sender.mainFrame;
         const current = () => !window.isDestroyed() && sender.mainFrame === frame && getWindowKernelTarget(sender.id) === target &&
             state.workspaces.includes(workspace) && workspace.workspaceDir === directory;
-        const text = loadAppMenuLanguages(lang);
-        if (!text.restartInSafeMode || !text.restartInSafeModeConfirm || !text.cancel || !text.restartApp) { return; }
-        confirming = true;
+        restarting = true;
         try {
-            const {response} = await dialog.showMessageBox(window, {
-                type: "warning", title: "SiYuan", message: text.restartInSafeMode,
-                detail: text.restartInSafeModeConfirm + "\n\n" + directory,
-                buttons: [text.cancel, text.restartApp], defaultId: 0, cancelId: 0, noLink: true,
-            });
-            if (response !== 1 || !current() || busy()) { return; }
             // 独立 Markdown 窗口可能取消退出，确认保存后才能登记重启参数。
             if (state.markdown.lifecycle && !await state.markdown.lifecycle.finish()) { return; }
             if (!current()) { return; }
@@ -79,7 +70,7 @@ const createConnectionRuntime = ({
                     launchArguments[index - 1] === "--lang"));
             await restart([...connectionArgs(args, {mode: "local", path: directory}, ""), "--safe-mode=true"]);
         } finally {
-            confirming = false;
+            restarting = false;
         }
     };
     const manager = createConnectionManager({

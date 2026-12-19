@@ -89,8 +89,8 @@ const registerGlobalShortcut = ({data, sender}: CommandContext): void => {
 
 const commands: Record<string, CommandHandler> = {
     restartInSafeMode: ({window, isSenderMainFrame, data}) => {
-        if (window && isSenderMainFrame && typeof data.lang === "string") {
-            void getConnectionManager()?.restartInSafeMode(window, data.lang)
+        if (window && isSenderMainFrame && typeof data.workspaceDir === "string") {
+            void getConnectionManager()?.restartInSafeMode(window, data.workspaceDir)
                 .catch(error => writeLog("safe mode restart failed: " + error));
         }
     },

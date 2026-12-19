@@ -41,12 +41,25 @@ test("About offers a safe mode restart only when owning a local kernel outside s
     const system = {isMicrosoftStore: true, safeMode: false};
     const capabilities = {ownsKernel: false};
     const sent: string[] = [];
-    const languages = {restartInSafeModeTip: "Safe mode description"};
+    const languages = {restartInSafeModeTip: "Safe mode description", restartInSafeModeConfirm: "Warning", restartApp: "Restart"};
+    let confirm: () => void;
+    let focused = "";
     const register = runInNewContext(transpileModule(snippet + "\nregisterAboutVersionGroup;", {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText, {
         window: {siyuan: {config: {system, appearance: {lang: "en"}}, languages}},
         getHostCapabilities: () => capabilities, genAboutVersionHtml() {}, mountAboutVersionSlot() {},
+        fetchPost: async (url: string, _request: unknown, callback: (result: {data: {workspaceDir: string}}) => void) => {
+            assert.equal(url, "/api/system/getWorkspaceInfo");
+            callback({data: {workspaceDir: "notes & docs"}});
+        },
+        escapeHtml: (text: string) => text.replace("&", "&amp;"),
+        confirmDialog: (options: {text: string; confirmLabel: string; confirm: () => void}) => {
+            assert.match(options.text, /Warning.*notes &amp; docs/);
+            assert.equal(options.confirmLabel, "Restart");
+            confirm = options.confirm;
+            return {element: {querySelector: (selector: string) => ({focus: () => { focused = selector; }})}};
+        },
         Constants: {SIYUAN_CMD: "cmd"}, ipcRenderer: {send: (_channel: string, data: unknown) => sent.push(JSON.stringify(data))},
     });
     const buttons: string[] = [];
@@ -56,6 +69,7 @@ test("About offers a safe mode restart only when owning a local kernel outside s
             assert.equal(desc, languages.restartInSafeModeTip);
             buttons.push(id);
             afterMount({querySelector: (selector: string) => selector === "#" + id && {
+                isConnected: true,
                 addEventListener: (event: string, callback: () => void) => {
                     if (event === "click") callback();
                 },
@@ -70,5 +84,8 @@ test("About offers a safe mode restart only when owning a local kernel outside s
     system.safeMode = false;
     register(tab);
     assert.deepEqual(buttons, ["restartInSafeMode"]);
-    assert.deepEqual(sent, [JSON.stringify({cmd: "restartInSafeMode", lang: "en"})]);
+    assert.equal(focused, "#cancelDialogConfirmBtn");
+    assert.deepEqual(sent, []);
+    confirm();
+    assert.deepEqual(sent, [JSON.stringify({cmd: "restartInSafeMode", workspaceDir: "notes & docs"})]);
 });

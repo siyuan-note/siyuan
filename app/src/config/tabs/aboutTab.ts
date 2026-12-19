@@ -11,6 +11,8 @@ import {writeClipboardData} from "../../protyle/util/compatibility";
 import {showMessage} from "../../dialog/message";
 /// #if !BROWSER
 import {ipcRenderer} from "electron";
+import {confirmDialog} from "../../dialog/confirmDialog";
+import {escapeHtml} from "../../util/escape";
 /// #endif
 
 const registerAboutVersionGroup = (tab: SettingTabBuilder) => {
@@ -61,8 +63,28 @@ const registerAboutVersionGroup = (tab: SettingTabBuilder) => {
             label: window.siyuan.languages.restartApp,
             icon: "iconRefresh",
             afterMount: (root) => {
-                root.querySelector("#restartInSafeMode")?.addEventListener("click", () => {
-                    ipcRenderer.send(Constants.SIYUAN_CMD, {cmd: "restartInSafeMode", lang: window.siyuan.config.appearance.lang});
+                const button = root.querySelector<HTMLButtonElement>("#restartInSafeMode");
+                button?.addEventListener("click", () => {
+                    // 独立设置窗口的配置不包含工作空间路径，确认时从当前内核读取。
+                    button.disabled = true;
+                    void fetchPost("/api/system/getWorkspaceInfo", {}, ({data}) => {
+                        if (!button.isConnected) return;
+                        const {workspaceDir} = data;
+                        const {languages} = window.siyuan;
+                        const dialog = confirmDialog({
+                            title: languages.restartInSafeMode,
+                            titleIcon: "iconTriangleAlert",
+                            text: languages.restartInSafeModeConfirm + '<div class="fn__hr"></div><div class="ft__on-surface">' +
+                                escapeHtml(workspaceDir) + "</div>",
+                            confirmLabel: languages.restartApp,
+                            confirm: () => {
+                                ipcRenderer.send(Constants.SIYUAN_CMD, {cmd: "restartInSafeMode", workspaceDir});
+                            },
+                        });
+                        dialog.element.querySelector<HTMLButtonElement>("#cancelDialogConfirmBtn").focus({preventScroll: true});
+                    }).catch(() => showMessage(window.siyuan.languages.confirmActionFailed)).finally(() => {
+                        button.disabled = false;
+                    });
                 });
             },
         });

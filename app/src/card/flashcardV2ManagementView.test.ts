@@ -1098,3 +1098,50 @@ test("image occlusion previews use the matching source image and retain its note
     assert.equal(result.external.front, "Remote diagram");
     assert.equal(result.external.thumbnail, undefined);
 });
+
+test("Anki management summaries follow the card template instead of note field order", {
+    skip: !canRunBrowser, timeout: 45000,
+}, async () => {
+    const sources = browserSources({preview: "src/card/flashcardV2ManagementText.ts", render: "src/card/flashcardV2Render.ts",
+        contract: "src/card/flashcardV2Contract.ts", ordered: "src/card/flashcardV2OrderedSummary.ts"});
+    const output = await runBrowserCase(async data => {
+        new Function("exports", "module", data.purify)(undefined, undefined);
+        const names = ["word", "first", "last", "middle", "empty"];
+        const model = {
+            card: {id: "test", variantKey: "anki-card:1", variantData: {ord: 0}}, source: {sourceType: "anki"},
+            schema: {fields: names.map(id => ({id, name: id}))},
+            references: names.map((id, sort) => ({fieldID: id, entityID: id, entityType: "block", sort, role: "field"})),
+            template: {
+                frontSpec: {type: "anki", fieldIDs: ["word"], markup: "{{word}}"},
+                backSpec: {type: "anki", fieldIDs: names, markup: "{{FrontSide}}<hr>{{first}} {{#empty}}skip{{/empty}}{{middle}} {{last}}"},
+            },
+        };
+        const blocks = new Map([["word", "Question"], ["first", "A"], ["middle", "B"], ["last", "C"], ["empty", ""]]);
+        const dependencies: Record<string, unknown> = {
+            "../constants": {Constants: {ZWSP: "\u200b"}},
+            "../util/escape": {escapeAttr: String},
+            "../util/fetch": {fetchSyncPost: async (route: string, args: {ids: string[]}) => ({code: 0,
+                data: route.endsWith("getRenderModel") ? model : Object.fromEntries(args.ids.map(id => [id, blocks.get(id)]))})},
+        };
+        const load = (source: string) => {
+            const exports = {};
+            new Function("exports", "require", source)(exports, (name: string) => dependencies[name] || {});
+            return exports;
+        };
+        dependencies["./flashcardV2Contract"] = load(data.contract);
+        dependencies["./flashcardV2Render"] = load(data.render);
+        dependencies["./flashcardV2OrderedSummary"] = load(data.ordered);
+        const {loadFlashcardManagementText} = load(data.preview) as typeof import("./flashcardV2ManagementText");
+        const results: string[][] = [];
+        const summarize = () => loadFlashcardManagementText([{card: model.card}], new AbortController().signal, (_, text) => {
+            results.push([text.front, text.back]);
+        });
+        await summarize();
+        blocks.set("word", "One {{c1::two::hint}}");
+        model.template.frontSpec.markup = "{{cloze:word}}";
+        model.template.backSpec.markup = "{{cloze:word}}";
+        await summarize();
+        return JSON.stringify(results);
+    }, {...sources, purify: readFileSync("stage/protyle/js/protyle-html.js", "utf8")}, "", {show: false});
+    assert.deepEqual(JSON.parse(output.trim()), [["Question", "A B C"], ["One hint", "One two"]]);
+});

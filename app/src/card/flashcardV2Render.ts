@@ -870,7 +870,7 @@ const textBoundary = (nodes: Text[], offset: number) => {
     }
 };
 
-export const applyFlashcardV2AnkiCloze = (element: Element, target: number, revealed: boolean) => {
+export const applyFlashcardV2AnkiCloze = (element: Element | DocumentFragment, target: number, revealed: boolean) => {
     const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
     const nodes: Text[] = [];
     let current = walker.nextNode();

@@ -1172,8 +1172,10 @@ const renderFlashcardV2Card = (dialog: IFlashcardSessionSurface,
             const frontIDs = new Set(frontReferences.map((reference) => reference.entityID));
             const answerReferences = backReferences.filter((reference) => !frontIDs.has(reference.entityID));
             const ankiFront = renderFlashcardV2AnkiTemplate(model, "front", doms);
+            // 揭晓时题面仍然可见，背面开头的 FrontSide 不再重复插入题面及其播放器。
             const ankiBack = ankiFront === undefined ? undefined :
-                renderFlashcardV2AnkiTemplate(model, "back", doms, ankiFront);
+                renderFlashcardV2AnkiTemplate(model, "back", doms,
+                    /^\s*{{\s*FrontSide\s*}}/.test(model.template.backSpec?.markup || "") ? "" : ankiFront);
             const specialFront = renderFlashcardV2Choice(model, doms, current.optionOrder || []) ??
                 renderFlashcardV2MultiLine(model, doms);
             let hasRenderedAnswer = specialFront !== undefined ||

@@ -4,6 +4,7 @@ import {test} from "node:test";
 import {runInNewContext} from "node:vm";
 import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {hasFlashcardAnswer, hideFlashcardAnswer} from "./flashcardMode";
+import {renderFlashcardV2AnkiTemplate} from "./flashcardV2Render";
 
 const createPreview = () => {
     const exports: {FlashcardV2DraftPreview?: new () => {
@@ -253,5 +254,30 @@ test("only draft previews offer a back button that closes the preview without su
         assert.equal(html.includes('data-type="back"'), Boolean(draft));
         click({target: {closest: () => ({dataset: {type: "back"}})}});
         assert.equal(closed, draft ? 1 : 0);
+    }
+});
+
+test("revealing an Anki answer keeps the visible front and its audio only once", () => {
+    const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
+    const start = source.indexOf("const ankiFront =");
+    const end = source.indexOf("const specialFront =", start);
+    assert.ok(start > 0 && end > start);
+    const previous = globalThis.window;
+    globalThis.window = {DOMPurify: {sanitize: (html: string) => html}} as Window & typeof globalThis;
+    try {
+        const front = '<audio controls src="assets/question.mp3"></audio>';
+        const model = {source: {sourceType: "anki"}, references: [] as unknown[], template: {
+            frontSpec: {type: "anki", markup: front},
+            backSpec: {type: "anki", markup: "  {{ FrontSide }}<hr>Answer"},
+        }};
+        const render = () => runInNewContext(source.slice(start, end) + "\nankiFront + ankiBack;",
+            {model, doms: {}, renderFlashcardV2AnkiTemplate});
+        assert.equal(render(), front + "  <hr>Answer");
+        model.template.backSpec.markup = "Answer";
+        assert.equal(render(), front + "Answer");
+        model.template.backSpec.markup = "Replay: {{FrontSide}}";
+        assert.equal(render(), front + "Replay: " + front);
+    } finally {
+        globalThis.window = previous;
     }
 });

@@ -8,7 +8,7 @@ const ts = require("../src/testSupport/typescript.mts");
 const directory = path.join(__dirname, "../src/protyle/render/av");
 const source = ts.createSourceFile("cell.ts", readFileSync(path.join(directory, "cell.ts"), "utf8"));
 const functionNames = new Set(["genCellValueByElement", "genCellValue",
-    "hasAVPrimaryTemplate", "getStableTextCells", "createCellInputTarget", "transformCellValue", "popTextCell",
+    "hasAVPrimaryTemplate", "getStableTextCells", "createCellInputTarget", "parseNumberCell", "transformCellValue", "popTextCell",
     "updateCellValueByInput", "updateCellsValue"]);
 const compile = text => ts.transpileModule(text, {
     compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022},

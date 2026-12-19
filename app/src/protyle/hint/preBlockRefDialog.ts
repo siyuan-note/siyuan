@@ -92,8 +92,6 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
         </div>
     </div>
     <div class="pre-ref__group pre-ref__section" data-operations>
-        <button type="button" class="b3-button b3-button--text pre-ref__toggle fn__none" aria-expanded="false">
-            <svg class="b3-list-item__arrow" aria-hidden="true"><use xlink:href="#iconRight"></use></svg><span></span></button>
         <section class="pre-ref__group">${lang.loading}</section>
         <div class="pre-ref__actions">
             <button type="button" class="b3-button b3-button--text" data-action="existing" aria-expanded="false">${lang.preRefExisting}</button>
@@ -117,7 +115,6 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
         dialog.invalidate();
     });
     const section = panel.querySelector("section");
-    const toggle = panel.querySelector<HTMLButtonElement>(".pre-ref__toggle");
     const select = panel.querySelector("select");
     const [title, text, search] = Array.from(panel.querySelectorAll("input"));
     if (!notebooks.some(n => n.id === box)) {
@@ -160,7 +157,6 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
         panel.querySelector("[data-operations]").classList.toggle("fn__none", editing && targetChanged);
         // 仅修改锚文本时允许直接选块，批量操作必须使用已经保存的内容。
         section.classList.toggle("fn__none", editing && changed);
-        toggle.classList.toggle("fn__none", (editing && changed) || !toggle.onclick);
         action("remove").classList.toggle("fn__none", editing);
     };
     const edit = (open: boolean) => {
@@ -234,10 +230,7 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
         if (!current()) return;
         const info = flushed && available(box) && await queryPreRef(notebook, target);
         if (!current()) return;
-        section.before(toggle);
         section.replaceChildren();
-        toggle.classList.add("fn__none");
-        toggle.onclick = null;
         if (!info) {
             button(section, lang.retry, load);
             return;
@@ -245,11 +238,11 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
         const candidates = info.candidates || [];
         if (candidates.length > 1) span.dataset.candidates = String(candidates.length);
         else delete span.dataset.candidates;
-        const sources = new Map<string, {rootID: string, path: string, context: string, anchor: string, count: number}>();
+        const sources = new Map<string, {rootID: string, notebook: string, path: string, context: string, anchor: string, count: number}>();
         for (const s of info.sources || []) {
             const row = sources.get(s.id);
             if (row) row.count++;
-            else sources.set(s.id, {rootID: s.rootID, path: getNotebookName(s.notebook) + s.path, context: s.context, anchor: s.anchor, count: 1});
+            else sources.set(s.id, {rootID: s.rootID, notebook: s.notebook, path: getNotebookName(s.notebook) + s.path, context: s.context, anchor: s.anchor, count: 1});
         }
         // 编辑器尚在合并输入时，本块以当前 DOM 为准。其他来源仍由内核校验。
         const local = Array.from(block.querySelectorAll<HTMLElement>('span[data-type~="pre-block-ref"]')).filter(item =>
@@ -257,18 +250,14 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
         const localID = block.dataset.nodeId;
         const count = (info.sources?.length || 0) - (sources.get(localID)?.count || 0) + local.length;
         const localText = block.innerText.replace(/\u200b/g, "");
-        sources.set(localID, {rootID, path: sources.get(localID)?.path || getNotebookName(notebook) + "/" + (protyle.title?.editElement?.textContent || ""),
+        sources.set(localID, {rootID, notebook, path: sources.get(localID)?.path || getNotebookName(notebook) + "/" + (protyle.title?.editElement?.textContent || ""),
             anchor, context: sourceExcerpt(localText, anchor), count: local.length});
+        const heading = document.createElement("div");
+        heading.textContent = `${lang.preRefSources} (${count})`;
         const list = document.createElement("div");
-        list.className = "b3-list pre-ref__group fn__none";
-        toggle.querySelector("span").textContent = `${lang.preRefSources} (${count})`;
-        const expand = (open: boolean) => {
-            list.classList.toggle("fn__none", !open);
-            toggle.setAttribute("aria-expanded", String(open));
-            toggle.querySelector(".b3-list-item__arrow").classList.toggle("b3-list-item__arrow--open", open);
-        };
-        expand(false);
-        toggle.onclick = () => expand(toggle.getAttribute("aria-expanded") !== "true");
+        list.className = "b3-list pre-ref__group pre-ref__sources";
+        list.setAttribute("role", "group");
+        list.setAttribute("aria-label", heading.textContent);
         edited();
         const checkboxes = new Map<string, HTMLInputElement>();
         for (const [id, row] of sources) {
@@ -286,13 +275,14 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
             });
             link.className = "b3-button b3-button--text pre-ref__link pre-ref__preview popover__block";
             link.dataset.id = id;
+            link.dataset.notebookId = row.notebook;
             const context = row.context || row.anchor;
             const index = context.indexOf(row.anchor);
             link.innerHTML = `<span class="ft__on-surface">${escape(row.path)}${row.count > 1 ? " × " + row.count : ""}</span>
 <span>${index < 0 ? escape(context) : escape(context.slice(0, index)) + "<mark>" + escape(row.anchor) + "</mark>" + escape(context.slice(index + row.anchor.length))}</span>`;
             list.appendChild(line);
         }
-        section.appendChild(list);
+        section.append(heading, list);
         const actions = () => {
             const row = document.createElement("div");
             row.className = "pre-ref__actions";
@@ -360,7 +350,7 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
             label.append(radio, getNotebookName(box) + candidate.path);
             choices.appendChild(label);
         }
-        section.insertBefore(choices, list);
+        section.insertBefore(choices, heading);
         const controls = actions();
         controls.innerHTML = `<label class="pre-ref__actions"><span>${lang.preRefScope}</span>
 <select class="b3-select" disabled>
@@ -368,8 +358,7 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
     <option value="selected">${lang.preRefApply}</option>
     <option value="all">${lang.preRefAll}</option>
 </select></label><span class="fn__flex-1"></span>`;
-        section.insertBefore(controls, list);
-        section.insertBefore(toggle, list);
+        section.insertBefore(controls, heading);
         const scope = controls.querySelector("select");
         const chosen = () => candidates.find(c => c.id === choices.querySelector<HTMLInputElement>("input:checked")?.value);
         const selected = () => Array.from(checkboxes).filter(([, el]) => !el.hidden && el.checked).map(([id]) => id);
@@ -400,10 +389,7 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
             confirm.disabled = !candidate || (scope.value !== "current" && !total);
         };
         for (const el of checkboxes.values()) el.onchange = refresh;
-        scope.onchange = choices.onchange = () => {
-            refresh();
-            expand(scope.value === "selected");
-        };
+        scope.onchange = choices.onchange = refresh;
         refresh();
     };
     action("existing").onclick = () => {

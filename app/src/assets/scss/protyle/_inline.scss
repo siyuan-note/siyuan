@@ -48,18 +48,29 @@
     padding-top: 12px;
   }
 
-  &__toggle {
-    align-self: flex-start;
-    padding-inline: 0;
-    color: var(--b3-theme-on-background);
+  &__sources {
+    --pre-ref-path-size: .875em;
+    max-height: min(13em, 26vh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    .pre-ref__source {
+      flex-shrink: 0;
+    }
   }
 
   &__source {
-    padding-inline-start: 20px;
-
     input {
       margin: 0;
       flex-shrink: 0;
+    }
+
+    // 以路径首行的中心定位，兼容不同字号、移动端复选框尺寸和多行摘要。
+    input[type="checkbox"] {
+      align-self: flex-start;
+      font-size: var(--pre-ref-path-size);
+      margin-block-start: calc(4px + .75em);
+      transform: translateY(-50%);
     }
   }
 
@@ -77,6 +88,8 @@
   }
 
   &__preview {
+    padding-inline: 0;
+    flex: 1;
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
@@ -85,7 +98,7 @@
     color: var(--b3-theme-on-background);
 
     .ft__on-surface {
-      font-size: .875em;
+      font-size: var(--pre-ref-path-size);
     }
   }
 

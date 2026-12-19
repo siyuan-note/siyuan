@@ -54,9 +54,12 @@ const browserCases = async (code: string) => {
     };
     const get = (selector: string) => document.querySelector<HTMLElement>(".pre-ref " + selector);
     const span = await open();
-    get(".pre-ref__toggle").click();
+    check.equal(get(".pre-ref__toggle"), null);
+    check.ok(get(".pre-ref__sources").getBoundingClientRect().height > 0);
     check.equal(get('input[type="checkbox"]:not([hidden])'), null);
     check.equal(get(".pre-ref__preview mark").textContent, "Budget");
+    check.equal(get(".pre-ref__preview.popover__block").dataset.id, "other");
+    check.equal(get(".pre-ref__preview.popover__block").dataset.notebookId, "box");
     get('[data-action="edit"]').click();
     check.ok(get('[data-action="save"]').hasAttribute("disabled"));
     const anchor = document.querySelector<HTMLInputElement>("[data-edit] label:last-of-type input");
@@ -74,6 +77,7 @@ const browserCases = async (code: string) => {
     const scope = document.querySelector<HTMLSelectElement>("section select");
     const confirm = get("section button.b3-button:not(.b3-button--text)");
     check.equal(scope.disabled, true);
+    check.ok(get(".pre-ref__sources").getBoundingClientRect().height > 0);
     get('input[value="target"]').click();
     check.equal(scope.value, "current");
     check.equal(get("input[type=checkbox]:not([hidden])"), null);

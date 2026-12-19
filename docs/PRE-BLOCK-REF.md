@@ -19,14 +19,14 @@ On desktop, in the browser, and on mobile, use the existing `[[`, `【【`, and 
 
 | Action | Result |
 |---|---|
-| Open a pre-reference without a target | Show its title, notebook, and expandable source count. Offer document creation, location selection, search for an existing block, and reference removal. Browsing sources shows no checkboxes |
+| Open a pre-reference without a target | Show its title, notebook, source count, and source list. Offer document creation, location selection, search for an existing block, and reference removal. Browsing sources shows no checkboxes |
 | Open a pre-reference with several candidates | Choose one document by its full path, then choose this occurrence (default), selected source blocks or the entire group. Only the selected sources option shows checkboxes. Exclude occurrences inside the target document from selection and totals. Confirm once |
 | Open a pre-reference that only matches its own document | Explain that the current document is the target. Keep the pre-reference and allow retargeting or removal. Never automatically create a duplicate |
 | Edit the target or anchor text | The pencil reveals the fields. Save stays disabled until something changes. Changing the target affects only this occurrence and hides actions for the old target until saved. An edited anchor is retained when directly choosing an existing block. An empty anchor restores dynamic text |
 | Reference an existing block | Expand the search, optionally change its query and select a document, heading, paragraph or list item. Only this occurrence changes. Ordinary content blocks do not participate in automatic matching |
 | Remove a pre-reference | Keep the displayed text and remove the associated pre-reference data. Removing the last occurrence removes the group |
 
-The plus sign for a missing target and the count for ambiguous matches are UI indicators. Click the label to open the panel. Mobile uses a bottom sheet. Expand sources to see the notebook, document path and an excerpt around the anchor. Hover to preview on desktop or select a row to jump to the block. One row represents all occurrences of the same group in a block, with a count for repeated occurrences. Selecting that block applies to all of them.
+The plus sign for a missing target and the count for ambiguous matches are UI indicators. Click the label to open the panel. Mobile uses a bottom sheet. The source list shows the notebook, document path and an excerpt around the anchor. Scroll within the list when it reaches its maximum height. Checkboxes align with the first line of the path. Hover to preview on desktop or select a row to jump to the block. One row represents all occurrences of the same group in a block, with a count for repeated occurrences. Selecting that block applies to all of them.
 
 Read-only content, code, formulas, embeds, and database bindings that require a real block ID do not offer insertion. Plain text, virtual references, and existing block references never participate in conversion.
 
@@ -139,7 +139,7 @@ Add a `pre_refs` table to the global `siyuan.db` for regular notebooks and to ea
 
 Create a non-unique composite index on `(target_box, kind, target)`. Maintain source rows by `root_id`. The index locates sources. The actual marks in the document determine what to write. Preserve boundaries between occurrences in the same block even when their displayed text is identical.
 
-For example, block A in *Monday journal* has two pre-references to *Opportunity cost*, and block B in *Economics reading notes* has one. “Sources (3)” expands to two rows, with “× 2” on block A. After all three convert, the group has no rows in `pre_refs`. The existing `refs` index deduplicates source and target block pairs, so backlinks show two source blocks.
+For example, block A in *Monday journal* has two pre-references to *Opportunity cost*, and block B in *Economics reading notes* has one. “Sources (3)” appears above two rows, with “× 2” on block A. After all three convert, the group has no rows in `pre_refs`. The existing `refs` index deduplicates source and target block pairs, so backlinks show two source blocks.
 
 ## Editor and interfaces
 

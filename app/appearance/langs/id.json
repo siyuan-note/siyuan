@@ -1,4 +1,9 @@
 {
+	"cloudMCP": "SiYuan Cloud MCP",
+	"cloudMCPTip": "Jika diaktifkan pelanggan dapat mengakses ruang kerja ini lewat relai cloud. Biarkan SiYuan tetap online. Relai dapat membaca isi permintaan dan respons tanpa menyimpannya. Menonaktifkan fitur ini mencabut semua izin Cloud MCP",
+	"cloudMCPConflict": "Konflik ID perangkat. Nonaktifkan lalu aktifkan kembali",
+	"cloudMCPApps": "Aplikasi yang diizinkan",
+	"cloudMCPHistory": "Akses terbaru",
 	"preRefExisting": "Rujuk blok yang ada",
 	"preRefScope": "Cakupan konversi",
 	"preRefDestination": "Dokumen akan dibuat di “${x}”",

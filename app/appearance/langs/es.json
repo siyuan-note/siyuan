@@ -1,4 +1,9 @@
 {
+	"cloudMCP": "SiYuan Cloud MCP",
+	"cloudMCPTip": "Al activarse los suscriptores pueden acceder a este espacio mediante el servicio de retransmisión. Mantén SiYuan en línea. El servicio puede leer el contenido de las solicitudes y respuestas sin guardarlo. Desactivarlo revoca todos los permisos de MCP en la nube",
+	"cloudMCPConflict": "Conflicto de ID de dispositivo. Desactiva y vuelve a activar",
+	"cloudMCPApps": "Aplicaciones autorizadas",
+	"cloudMCPHistory": "Accesos recientes",
 	"preRefExisting": "Referenciar un bloque existente",
 	"preRefScope": "Alcance",
 	"preRefDestination": "Se creará un documento en «${x}»",

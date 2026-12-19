@@ -1,4 +1,9 @@
 {
+	"cloudMCP": "SiYuan Cloud MCP",
+	"cloudMCPTip": "När funktionen är aktiverad kan prenumeranter nå arbetsytan via molnreläet. Håll SiYuan online. Reläet kan läsa men sparar inte innehållet i frågor och svar. Avstängning återkallar alla Cloud MCP-behörigheter",
+	"cloudMCPConflict": "Enhets-ID används redan. Stäng av och slå på igen",
+	"cloudMCPApps": "Godkända appar",
+	"cloudMCPHistory": "Senaste åtkomst",
 	"preRefExisting": "Referera till befintligt block",
 	"preRefScope": "Omfattning",
 	"preRefDestination": "Ett dokument skapas i ”${x}”",

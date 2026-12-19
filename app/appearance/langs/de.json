@@ -1,4 +1,9 @@
 {
+	"cloudMCP": "SiYuan Cloud MCP",
+	"cloudMCPTip": "Wenn aktiviert können Abonnenten über den Cloud-Relay auf diesen Arbeitsbereich zugreifen. SiYuan muss online bleiben. Der Dienst kann Anfragen und Antworten lesen, speichert deren Inhalt aber nicht. Deaktivieren widerruft alle Cloud-MCP-Freigaben",
+	"cloudMCPConflict": "Geräte-ID-Konflikt. Aus- und wieder einschalten",
+	"cloudMCPApps": "Autorisierte Apps",
+	"cloudMCPHistory": "Letzte Zugriffe",
 	"preRefExisting": "Vorhandenen Block referenzieren",
 	"preRefScope": "Umfang",
 	"preRefDestination": "Ein Dokument wird in „${x}“ erstellt",

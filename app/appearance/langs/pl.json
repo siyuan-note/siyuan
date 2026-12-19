@@ -1,4 +1,9 @@
 {
+	"cloudMCP": "SiYuan Cloud MCP",
+	"cloudMCPTip": "Po włączeniu subskrybenci mogą korzystać z obszaru roboczego przez przekaźnik w chmurze. Pozostaw SiYuan online. Przekaźnik może odczytać treść żądań i odpowiedzi, ale jej nie zapisuje. Wyłączenie cofa wszystkie uprawnienia Cloud MCP",
+	"cloudMCPConflict": "Konflikt identyfikatora urządzenia. Wyłącz i włącz ponownie",
+	"cloudMCPApps": "Autoryzowane aplikacje",
+	"cloudMCPHistory": "Ostatni dostęp",
 	"preRefExisting": "Odwołaj się do istniejącego bloku",
 	"preRefScope": "Zakres konwersji",
 	"preRefDestination": "Dokument zostanie utworzony w „${x}”",

@@ -1,4 +1,9 @@
 {
+	"cloudMCP": "思源クラウド MCP",
+	"cloudMCPTip": "有効にするとサブスクライバーはクラウド中継経由でこのワークスペースにアクセスできます。思源をオンラインにしてください。中継サーバーは送受信内容を読み取れますが、本文を保存しません。無効にするとクラウド MCP の全認可が取り消されます",
+	"cloudMCPConflict": "端末 ID が競合しています。一度無効にして再度有効にしてください",
+	"cloudMCPApps": "認可済みアプリ",
+	"cloudMCPHistory": "最近のアクセス",
 	"preRefExisting": "既存のブロックを参照",
 	"preRefScope": "変換範囲",
 	"preRefDestination": "「${x}」にドキュメントを作成します",

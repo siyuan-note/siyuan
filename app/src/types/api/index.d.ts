@@ -1072,6 +1072,12 @@ export type CloseNotebookRequestInput = { "notebook": string; };
 
 export type CloudBackup = { "hSize": string; "saveDir": string; "size": number; "updated": string; };
 
+export type CloudMCPEntry = { "app": string; "id": string; "method": string; "time": number; };
+
+export type CloudMCPRequestInput = { "action": string; "id"?: string; };
+
+export type CloudMCPStatus = { "enabled": boolean; "endpoint": string; "grants": Array<CloudMCPEntry> | null; "history": Array<CloudMCPEntry> | null; "pending": Array<CloudMCPEntry> | null; "state": string; "supported": boolean; };
+
 export type CloudReminderRequestInput = { "content": string; "id": string; "timed": string; };
 
 export type CloudSpaceData = { "backup": CloudBackup | null; "hAssetSize": string; "hExchangeSize": string; "hSize": string; "hTotalSize": string; "hTrafficAPIGet": string; "hTrafficAPIPut": string; "hTrafficDownloadSize": string; "hTrafficUploadSize": string; "sync": CloudSync | null; };
@@ -7910,6 +7916,18 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin","writable"];
     };
     /**
+     * 仅管理员可查看本工作空间的思源云端 MCP 状态、待确认请求、授权和最近访问记录。
+     * 默认关闭，支持桌面与 Docker 订阅用户，独立于云同步和本地 OAuth。时间为 Unix 毫秒，待确认项和授权项为到期时间。
+     * state 为 disabled、connecting、online、offline、conflict、subscription、login 或 error。记录不含参数、正文和令牌。
+     */
+    "/api/mcp/getCloud": {
+        request: EmptyRequestInput;
+        response: { "code": 0; "data": CloudMCPStatus; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "none";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
      * 返回内置 MCP 服务端 OAuth 的公开地址、开关和预注册客户端列表，不返回凭证摘要或客户端密钥。
      * 要求管理员权限；服务端 OAuth 与思源连接外部 MCP 的客户端 OAuth 配置相互独立，默认关闭。
      * OAuth 使用授权码与 PKCE S256，支持 client_secret_basic 和 client_secret_post，不支持动态注册。
@@ -7942,6 +7960,17 @@ export interface APIPOSTRoutes {
     "/api/mcp/setOAuth": {
         request: MCPOAuthConfigInput;
         response: { "code": 0; "data": null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 仅可写管理员可调用。action 为 enable、disable、accept、deny 或 revoke。后三项需要对应的 id。
+     * 每次授权均需本机确认。停用将撤销本机全部云端授权，重新启用需重新确认，不改变本地 MCP 工具开放配置。
+     */
+    "/api/mcp/updateCloud": {
+        request: CloudMCPRequestInput;
+        response: { "code": 0; "data": CloudMCPStatus; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
         body: "json";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated","admin","writable"];

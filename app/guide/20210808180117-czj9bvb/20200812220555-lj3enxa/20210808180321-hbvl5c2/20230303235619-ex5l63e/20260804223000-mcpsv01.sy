@@ -6,7 +6,7 @@
 		"id": "20260804223000-mcpsv01",
 		"title": "MCP 服务",
 		"type": "doc",
-		"updated": "20261217152626"
+		"updated": "20261219202026"
 	},
 	"Children": [
 		{
@@ -106,6 +106,104 @@
 				{
 					"Type": "NodeText",
 					"Data": "根据客户端支持的方式，选择 API token 或 OAuth。两种方式都能调用管理工具。"
+				}
+			]
+		},
+		{
+			"ID": "20261219202026-jwlsu17",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261219202026-jwlsu17",
+				"updated": "20261219202026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "思源云端 MCP"
+				}
+			]
+		},
+		{
+			"ID": "20261219202026-mc1ru4q",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219202026-mc1ru4q",
+				"updated": "20261219202026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "订阅会员可在 Windows、macOS、Linux 或 Docker 上使用思源云端 MCP，无需开启云同步或配置公网访问。一次性付费不包含此服务。"
+				}
+			]
+		},
+		{
+			"ID": "20261219202026-tsxovkv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219202026-tsxovkv",
+				"updated": "20261219202026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在目标工作空间的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "人工智能"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "思源云端 MCP"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中启用服务，复制地址，在 ChatGPT 或 Claude 中添加远程 MCP 服务，选择 OAuth 和动态客户端注册。登录思源账号后选择设备和工作空间，回到选中的思源确认授权。"
+				}
+			]
+		},
+		{
+			"ID": "20261219202026-drhxf5i",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219202026-drhxf5i",
+				"updated": "20261219202026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "应用可使用当前工作空间开放的全部 MCP 工具，包括写入、删除和管理操作。云端中继可读取转发内容，不保存请求和响应正文。第三方应用会收到调用结果。请只授权可信的应用。"
+				}
+			]
+		},
+		{
+			"ID": "20261219202026-4ubkyy0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219202026-4ubkyy0",
+				"updated": "20261219202026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "请保持选中的设备在线。设备离线后请求不会转给其他设备。可在同一设置页查看最近访问记录、撤销单个应用的授权或关闭服务以撤销全部云端 MCP 授权。"
 				}
 			]
 		},

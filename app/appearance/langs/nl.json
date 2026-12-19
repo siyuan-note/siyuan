@@ -1,4 +1,9 @@
 {
+	"cloudMCP": "SiYuan Cloud MCP",
+	"cloudMCPTip": "Wanneer ingeschakeld krijgen abonnees via de cloudrelay toegang tot deze werkruimte. Houd SiYuan online. De relay kan verzoeken en antwoorden lezen maar slaat de inhoud niet op. Uitschakelen trekt alle Cloud MCP-machtigingen in",
+	"cloudMCPConflict": "Apparaat-ID is al in gebruik. Schakel uit en weer in",
+	"cloudMCPApps": "Gemachtigde apps",
+	"cloudMCPHistory": "Recente toegang",
 	"preRefExisting": "Naar bestaand blok verwijzen",
 	"preRefScope": "Bereik",
 	"preRefDestination": "Er wordt een document gemaakt in ‘${x}’",

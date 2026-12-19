@@ -1,4 +1,9 @@
 {
+	"cloudMCP": "SiYuan Cloud MCP",
+	"cloudMCPTip": "When enabled subscribers can access this workspace via the cloud relay. Keep SiYuan online. The relay can read but does not store request and response bodies. Disabling revokes all Cloud MCP grants",
+	"cloudMCPConflict": "Device ID conflict. Turn off and enable again",
+	"cloudMCPApps": "Authorized apps",
+	"cloudMCPHistory": "Recent access",
 	"preRefExisting": "Reference an existing block",
 	"preRefScope": "Convert",
 	"preRefDestination": "A document will be created in “${x}”",

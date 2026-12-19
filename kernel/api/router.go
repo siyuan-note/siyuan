@@ -75,6 +75,8 @@ func registerOauthRoutes(ginServer *gin.Engine) {
 
 // registerMcpRoutes 注册本域的契约路由。
 func registerMcpRoutes(ginServer *gin.Engine) {
+	ginServer.POST("/api/mcp/getCloud", contractRouteHandlers(apicontract.MCPCloudGet, mcpCloudGet)...)
+	ginServer.POST("/api/mcp/updateCloud", contractRouteHandlers(apicontract.MCPCloudUpdate, mcpCloudUpdate)...)
 	ginServer.POST("/api/mcp/getOAuth", contractRouteHandlers(apicontract.MCPOAuthGet, mcpOAuthGet)...)
 	ginServer.POST("/api/mcp/setOAuth", contractRouteHandlers(apicontract.MCPOAuthSet, mcpOAuthSet)...)
 	ginServer.POST("/api/mcp/addOAuthClient", contractRouteHandlers(apicontract.MCPOAuthAddClient, mcpOAuthAddClient)...)

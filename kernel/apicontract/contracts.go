@@ -109,6 +109,15 @@ var MCPOAuthAuthorize = define[EmptyRequest, BinaryContent]("mcpOAuthServerAutho
 // 授权票据绑定登录会话和浏览器。每个会话最多保留 8 个未兑换授权码，超出时替换该会话最早到期的授权码。
 var MCPOAuthConsent = define[MCPOAuthConsentRequest, BinaryContent]("mcpOAuthConsent", "/oauth/mcp/consent", PublicAccess, FormBody, HTTPContentOptions(HTTPContentVariant{Status: 302, ContentType: "text/html"}, HTTPContentVariant{Status: 400, ContentType: "text/html"}), "POST")
 
+// 仅管理员可查看本工作空间的思源云端 MCP 状态、待确认请求、授权和最近访问记录。
+// 默认关闭，支持桌面与 Docker 订阅用户，独立于云同步和本地 OAuth。时间为 Unix 毫秒，待确认项和授权项为到期时间。
+// state 为 disabled、connecting、online、offline、conflict、subscription、login 或 error。记录不含参数、正文和令牌。
+var MCPCloudGet = define[EmptyRequest, CloudMCPStatus]("mcpCloudGet", "/api/mcp/getCloud", AuthenticatedAccess|AdminAccess, NoBody, ResponseOptions{}, "POST")
+
+// 仅可写管理员可调用。action 为 enable、disable、accept、deny 或 revoke。后三项需要对应的 id。
+// 每次授权均需本机确认。停用将撤销本机全部云端授权，重新启用需重新确认，不改变本地 MCP 工具开放配置。
+var MCPCloudUpdate = define[CloudMCPRequest, CloudMCPStatus]("mcpCloudUpdate", "/api/mcp/updateCloud", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
+
 // 返回内置 MCP 服务端 OAuth 的公开地址、开关和预注册客户端列表，不返回凭证摘要或客户端密钥。
 // 要求管理员权限；服务端 OAuth 与思源连接外部 MCP 的客户端 OAuth 配置相互独立，默认关闭。
 // OAuth 使用授权码与 PKCE S256，支持 client_secret_basic 和 client_secret_post，不支持动态注册。

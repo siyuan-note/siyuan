@@ -1,4 +1,9 @@
 {
+	"cloudMCP": "SiYuan Cloud MCP",
+	"cloudMCPTip": "Khi bật người đăng ký có thể truy cập không gian này qua dịch vụ chuyển tiếp đám mây. Giữ SiYuan trực tuyến. Dịch vụ có thể đọc nhưng không lưu nội dung yêu cầu và phản hồi. Tắt sẽ thu hồi mọi quyền Cloud MCP",
+	"cloudMCPConflict": "Trùng ID thiết bị. Hãy tắt rồi bật lại",
+	"cloudMCPApps": "Ứng dụng được cấp quyền",
+	"cloudMCPHistory": "Truy cập gần đây",
 	"preRefExisting": "Tham chiếu khối hiện có",
 	"preRefScope": "Phạm vi chuyển đổi",
 	"preRefDestination": "Tài liệu sẽ được tạo trong “${x}”",

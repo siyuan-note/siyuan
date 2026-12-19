@@ -1,4 +1,9 @@
 {
+	"cloudMCP": "SiYuan Cloud MCP",
+	"cloudMCPTip": "Se attivato gli abbonati possono accedere a questo spazio tramite il relay cloud. Mantieni SiYuan online. Il relay può leggere il contenuto di richieste e risposte senza salvarlo. La disattivazione revoca tutte le autorizzazioni MCP cloud",
+	"cloudMCPConflict": "Conflitto ID dispositivo. Disattiva e riattiva",
+	"cloudMCPApps": "App autorizzate",
+	"cloudMCPHistory": "Accessi recenti",
 	"preRefExisting": "Fai riferimento a un blocco esistente",
 	"preRefScope": "Ambito",
 	"preRefDestination": "Verrà creato un documento in «${x}»",

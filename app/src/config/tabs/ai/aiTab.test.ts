@@ -27,15 +27,22 @@ test("shared AI settings place long-term memory last, immediately after rerank",
         }
         return new Proxy({}, {get: () => (): unknown[] => []});
     };
+    const config = {system: {container: "std"}};
     const exported = {} as {registerAiTab: (tab: unknown) => void};
     runInNewContext(transpileModule(readFileSync("src/config/tabs/ai/aiTab.ts", "utf8"), {
         compilerOptions: {module: ModuleKind.CommonJS},
-    }).outputText, {exports: exported, window: {siyuan: {languages}}, require: requireStub});
+    }).outputText, {exports: exported, window: {siyuan: {languages, config}}, require: requireStub});
     exported.registerAiTab(tab);
     assert.deepEqual(groups, [
         "providers", "editing", "agent", "web", "decision", "skills", "imageGeneration",
-        "mcp", "mcpOAuth", "embedding", "rerank", "memory",
+        "mcp", "cloudMcp", "mcpOAuth", "embedding", "rerank", "memory",
     ]);
+    for (const container of ["docker", "android", "ios", "harmony"]) {
+        groups.length = 0;
+        config.system.container = container;
+        exported.registerAiTab(tab);
+        assert.equal(groups.includes("cloudMcp"), container === "docker");
+    }
 });
 
 test("restricted AI settings keep the fixed provider's API key and the account-gated wallet", async () => {
@@ -86,4 +93,38 @@ test("restricted AI settings keep the fixed provider's API key and the account-g
     assert.deepEqual(JSON.parse(JSON.stringify(saved)), [{
         path: "providers", value: [{...provider, apiKey: "test-input"}],
     }]);
+});
+
+test("Cloud MCP settings separate requests, approved apps and access history", () => {
+    const languages = new Proxy({}, {get: (_target, key) => String(key)});
+    const config = {readonly: false};
+    const exported = {} as {cloudMcpHtml: (status: object, expanded?: boolean) => string};
+    runInNewContext(transpileModule(readFileSync("src/config/tabs/ai/cloudMcp.ts", "utf8"), {
+        compilerOptions: {module: ModuleKind.CommonJS},
+    }).outputText, {
+        exports: exported, window: {siyuan: {languages, config}},
+        require: () => ({escapeHtmlTextAndAttr: (value: string) => value.replaceAll("<", "&lt;")}),
+    });
+    const status = {
+        enabled: true, state: "online", endpoint: "https://cloud.example/apis/siyuan/mcp",
+        pending: [{app: "<pending>", id: "flow"}], grants: [{app: "Claude", id: "grant"}],
+        history: [{app: "ChatGPT", method: "POST", time: 1000}],
+    };
+    const html = exported.cloudMcpHtml(status);
+    assert.match(html, /mcpStatusConnected/);
+    assert.match(html, /data-action="accept" data-id="flow"/);
+    assert.match(html, /data-action="revoke" data-id="grant"/);
+    assert.match(html, /aria-expanded="false"/);
+    assert.doesNotMatch(html, /ChatGPT · POST/);
+    const expanded = exported.cloudMcpHtml(status, true);
+    assert.match(expanded, /aria-expanded="true"/);
+    assert.match(expanded, /b3-list-item__arrow--open/);
+    assert.match(expanded, /ChatGPT · POST/);
+    assert.doesNotMatch(html, /<pending>/);
+    const loggedOut = exported.cloudMcpHtml({state: "login", enabled: false});
+    assert.match(loggedOut, /needLogin/);
+    assert.doesNotMatch(loggedOut, /data-action="copy"/);
+    assert.match(exported.cloudMcpHtml({state: "subscription", enabled: false}), /type="checkbox"[^>]*disabled/);
+    config.readonly = true;
+    assert.match(exported.cloudMcpHtml(status), /data-action="accept"[^>]*disabled/);
 });

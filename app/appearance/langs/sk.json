@@ -1,4 +1,9 @@
 {
+	"cloudMCP": "SiYuan Cloud MCP",
+	"cloudMCPTip": "Po zapnutí majú predplatitelia prístup k tomuto priestoru cez cloudový prenos. Nechajte SiYuan online. Služba môže čítať obsah žiadostí a odpovedí, ale neukladá ho. Vypnutím sa zrušia všetky povolenia Cloud MCP",
+	"cloudMCPConflict": "Konflikt ID zariadenia. Vypnite a znova zapnite",
+	"cloudMCPApps": "Autorizované aplikácie",
+	"cloudMCPHistory": "Posledné prístupy",
 	"preRefExisting": "Odkázať na existujúci blok",
 	"preRefScope": "Rozsah zmeny",
 	"preRefDestination": "Dokument sa vytvorí v „${x}“",

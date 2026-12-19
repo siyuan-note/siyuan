@@ -1,4 +1,9 @@
 {
+	"cloudMCP": "思源雲端 MCP",
+	"cloudMCPTip": "啟用後訂閱會員可透過雲端中繼存取目前的工作空間。請保持思源在線。中繼可讀取轉送內容，不儲存請求與回應本文。關閉會撤銷所有雲端 MCP 授權",
+	"cloudMCPConflict": "裝置識別碼衝突，請關閉後重新啟用",
+	"cloudMCPApps": "已授權的應用程式",
+	"cloudMCPHistory": "最近存取",
 	"preRefExisting": "引用已有區塊",
 	"preRefScope": "轉換範圍",
 	"preRefDestination": "將在「${x}」中新建文件",

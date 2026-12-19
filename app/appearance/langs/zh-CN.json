@@ -1,4 +1,9 @@
 {
+	"cloudMCP": "思源云端 MCP",
+	"cloudMCPTip": "启用后订阅会员可通过云端中继访问当前工作空间。请保持思源在线。中继可读取转发内容，不保存请求和响应正文。关闭会撤销全部云端 MCP 授权",
+	"cloudMCPConflict": "设备标识冲突，请关闭后重新启用",
+	"cloudMCPApps": "已授权应用",
+	"cloudMCPHistory": "最近访问",
 	"preRefExisting": "引用已有块",
 	"preRefScope": "转换范围",
 	"preRefDestination": "将在「${x}」中新建文档",

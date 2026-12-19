@@ -1,4 +1,9 @@
 {
+	"cloudMCP": "SiYuan Cloud MCP",
+	"cloudMCPTip": "Etkinleştirildiğinde aboneler bulut aktarıcısı üzerinden bu çalışma alanına erişebilir. SiYuan çevrimiçi kalmalıdır. Aktarıcı istek ve yanıt gövdelerini okuyabilir ancak saklamaz. Kapatmak tüm Cloud MCP izinlerini iptal eder",
+	"cloudMCPConflict": "Cihaz kimliği çakışıyor. Kapatıp tekrar açın",
+	"cloudMCPApps": "Yetkili uygulamalar",
+	"cloudMCPHistory": "Son erişimler",
 	"preRefExisting": "Var olan bir bloğa başvur",
 	"preRefScope": "Dönüştürme kapsamı",
 	"preRefDestination": "“${x}” içinde bir belge oluşturulacak",

@@ -15,7 +15,7 @@ import (
 func TestNativeModelSchemaPreservesExecutionValidation(t *testing.T) {
 	for _, tool := range []*tools.Tool{tools.DecisionTool, tools.DatabaseTool} {
 		before, _ := json.Marshal(tool.InputSchema)
-		projected := nativeModelSchema(convertSchema(tool.InputSchema))
+		projected := tools.NativeModelSchema(convertSchema(tool.InputSchema))
 		data, _ := json.Marshal(projected)
 		if strings.Contains(string(data), `"$ref"`) || strings.Contains(string(data), `"$defs"`) {
 			t.Fatalf("native schema still requires reference resolution: %s", data)
@@ -73,7 +73,7 @@ func TestNativeModelSchemaPreservesRecursiveReferences(t *testing.T) {
 		t.Fatal(err)
 	}
 	before, _ := json.Marshal(source)
-	after, _ := json.Marshal(nativeModelSchema(source))
+	after, _ := json.Marshal(tools.NativeModelSchema(source))
 	if string(before) != string(after) {
 		t.Fatal("recursive projection lost its reference definitions")
 	}

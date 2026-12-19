@@ -22,6 +22,7 @@ A SiYuan workspace is a **self-describing** directory tree: notebooks, documents
 │   ├── appearance/             # Built-in appearance resources
 │   ├── ca.crt / ca.key / cert.pem / key.pem   # TLS certificates and keys
 │   └── windowState.json        # Desktop window state
+├── local/                      # LocalDir — persistent state for this device only
 ├── data/                       # DataDir — root of all notebook data
 │   ├── .siyuan/                # Workspace-level hidden config
 │   │   ├── syncignore / searchignore / embeddingignore / indexignore / refsearchignore
@@ -70,11 +71,20 @@ Workspace-root entries:
 |---|---|
 | `.lock` | Runtime lock preventing two kernels from opening the same workspace |
 | `conf/` | Workspace-level config, appearance resources, and TLS material |
+| `local/` | Persistent local state and archived copies, excluded from sync and Data exports |
 | `data/` | **All notebook data** (the core of this document) |
 | `repo/` | Data-snapshot repo (used for sync/history) |
 | `history/` | Edit-history archive |
 | `temp/` | Rebuildable indexes, queues, caches, logs, and exports |
 | `corrupted/` | Optional quarantine for corrupted data (auto-created when needed) |
+
+### Local state and migration
+
+Each workspace keeps its own `local/` folder for local storage (`local.json`), recent documents (`recent-doc.json`), reference usage (`ref-used.json`), view state (`view-state.json`) and backups of damaged view state (`view-state-corrupted-*.json`). Sync, repository snapshots and Data exports exclude this folder. To keep these records, close SiYuan and back up the entire workspace.
+
+On each writable startup, the kernel moves these files from the legacy `data/storage/` directory. If the two copies differ, it keeps the current copy and archives the old one in `local/backup/`. Failed migrations retain the originals for the next startup. Read-only sessions can still read the old files. Importing an older Data archive saves its local state in `local/backup/` without activating it, even in an empty workspace.
+
+Sync and snapshots still ignore the old paths in case an older version recreates the files. Existing exclusions for the user guide, its sample databases and the file system checks still apply.
 
 ---
 

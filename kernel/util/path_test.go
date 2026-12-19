@@ -479,6 +479,10 @@ func TestIsSensitivePathWorkspaceSegmentBoundaries(t *testing.T) {
 	}{
 		{"conf", true},
 		{"conf/conf.json", true},
+		{"local", true},
+		{"local/backup/old/local.json", true},
+		{"local-notes/doc.sy", false},
+		{"data/local/note.md", false},
 		{"config/note.md", false},
 		{"templates/daily.md", false},
 		{"temp", true},

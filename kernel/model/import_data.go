@@ -451,7 +451,14 @@ func CommitDataImport(id, mode, password string) (skipped []string, err error) {
 	if err = RevokeAllTemplateHTTPPermissions(); err != nil {
 		return
 	}
+	localBackup, err := archiveImportedLocalState(install)
+	if err != nil {
+		return
+	}
 	if err = applyDataImport(directory, install, copyDataImportFile); err != nil {
+		if localBackup != "" {
+			err = errors.Join(err, os.RemoveAll(localBackup))
+		}
 		return
 	}
 	if nc != nil {

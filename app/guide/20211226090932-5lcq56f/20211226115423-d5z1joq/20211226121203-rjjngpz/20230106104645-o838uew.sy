@@ -730,6 +730,39 @@
 					]
 				},
 				{
+					"ID": "20261219223650-j8hbdtq",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261219223650-j8hbdtq",
+						"updated": "20261219223650"
+					},
+					"Children": [
+						{
+							"ID": "20261219223650-vlwsdtm",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261219223650-vlwsdtm",
+								"updated": "20261219223650"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "local"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 儲存目前工作空間最近開啟的文件記錄、引用使用記錄和檢視狀態等。這些記錄不會同步，也不包含在匯出的 Data 壓縮檔中"
+								}
+							]
+						}
+					]
+				},
+				{
 					"ID": "20230106104714-itghjab",
 					"Type": "NodeListItem",
 					"ListData": {

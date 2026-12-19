@@ -743,7 +743,7 @@ func isSensitivePath(p string, htmlAsset bool) bool {
 	workspaceDir := WorkspaceDir
 	inWorkspace := gulu.File.IsSubPath(workspaceDir, p)
 	if !inWorkspace && workspaceDir != "" {
-		// 静态资源使用解析后的真实路径，工作空间也需采用相同形式判断归属及 conf、temp 目录。
+		// 静态资源使用解析后的真实路径，工作空间也需采用相同形式判断归属及 conf、local、temp 目录。
 		// 仅解析工作空间根目录，不能将指向外部敏感文件的资源符号链接视为工作空间内文件。
 		if resolved, err := ResolveRealPath(workspaceDir); err == nil && gulu.File.IsSubPath(resolved, p) {
 			workspaceDir = resolved
@@ -884,7 +884,7 @@ func isPrivateWorkspacePath(workspaceDir, p string) bool {
 		first = strings.TrimRight(first, ". ")
 	}
 	switch first {
-	case "conf":
+	case "conf", "local":
 		return true
 	case "temp":
 		export, descendants, _ := strings.Cut(rest, sep)

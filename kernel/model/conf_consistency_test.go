@@ -58,6 +58,7 @@ func prepareConfConsistencyTest(t *testing.T) {
 		}
 	})
 	root := t.TempDir()
+	useTestLocalDir(t, filepath.Join(root, "local"))
 	util.ReadOnly, util.ConfDir, util.DataDir = false, root, filepath.Join(root, "data")
 	Conf = NewAppConf()
 }

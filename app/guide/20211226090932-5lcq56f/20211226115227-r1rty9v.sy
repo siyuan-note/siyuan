@@ -1411,7 +1411,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 存放查詢條件、視窗配置和"
+									"Data": " 存放資料庫、查詢條件和"
 								},
 								{
 									"Type": "NodeTextMark",

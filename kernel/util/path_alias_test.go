@@ -23,7 +23,7 @@ func TestSensitivePathAliases(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, layout := range []string{"SiYuan", ".config/SiYuan", "siyuan"} {
-		for _, rel := range []string{"data/emojis/robot.svg", "conf/conf.json", "temp/private.txt", "temp/export/doc.html"} {
+		for _, rel := range []string{"data/emojis/robot.svg", "conf/conf.json", "local/local.json", "temp/private.txt", "temp/export/doc.html"} {
 			p := filepath.Join(realHome, filepath.FromSlash(layout), filepath.FromSlash(rel))
 			if err := os.MkdirAll(filepath.Dir(p), 0755); err != nil {
 				t.Fatal(err)
@@ -48,8 +48,8 @@ func TestSensitivePathAliases(t *testing.T) {
 				t.Fatalf("resolve %q: %v", WorkspaceDir, err)
 			}
 			// 新导出目标尚不存在时也应保留相同的目录访问规则。
-			for _, rel := range []string{"data/emojis/robot.svg", "conf/conf.json", "temp/private.txt", "temp/export/doc.html", "conf/new.json", "temp/export/new.html"} {
-				want := layout == ".config/SiYuan" || rel == "conf/conf.json" || rel == "conf/new.json" || rel == "temp/private.txt"
+			for _, rel := range []string{"data/emojis/robot.svg", "conf/conf.json", "local/local.json", "temp/private.txt", "temp/export/doc.html", "conf/new.json", "temp/export/new.html"} {
+				want := layout == ".config/SiYuan" || rel == "conf/conf.json" || rel == "conf/new.json" || rel == "local/local.json" || rel == "temp/private.txt"
 				for _, home := range []string{alias, realHome} {
 					HomeDir = home
 					if layout == "siyuan" {

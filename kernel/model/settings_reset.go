@@ -119,7 +119,7 @@ func ResetSettings() error {
 		return err
 	}
 	storage := map[string]json.RawMessage{}
-	data, err := filelock.ReadFile(settingsResetPaths()[1])
+	data, _, err := readLocalStateFile("local.json")
 	if err != nil && !os.IsNotExist(err) {
 		return err
 	}
@@ -209,7 +209,7 @@ type settingsResetJournal struct {
 }
 
 func settingsResetPaths() []string {
-	return []string{filepath.Join(util.ConfDir, "conf.json"), filepath.Join(util.DataDir, "storage", "local.json"),
+	return []string{filepath.Join(util.ConfDir, "conf.json"), filepath.Join(util.LocalDir, "local.json"),
 		filepath.Join(util.ConfDir, bootAppearanceConfigName)}
 }
 
@@ -218,7 +218,7 @@ func settingsResetJournalPath() string { return filepath.Join(util.ConfDir, "set
 // writeSettingsReset 只协调三个固定配置文件；恢复日志保存原始磁盘字节，凭据维持已有加密形式。
 func writeSettingsReset(next [][]byte, write func(string, []byte) error) error {
 	paths := settingsResetPaths()
-	journal := settingsResetJournal{Version: 1}
+	journal := settingsResetJournal{Version: 2}
 	for _, path := range paths {
 		data, err := filelock.ReadFile(path)
 		if err != nil && !os.IsNotExist(err) {
@@ -237,7 +237,7 @@ func writeSettingsReset(next [][]byte, write func(string, []byte) error) error {
 		return err
 	}
 	for i, path := range paths {
-		if err = os.MkdirAll(filepath.Dir(path), 0755); err == nil {
+		if err = os.MkdirAll(filepath.Dir(path), 0700); err == nil {
 			err = write(path, next[i])
 		}
 		if err != nil {
@@ -272,8 +272,15 @@ func recoverSettingsReset() error {
 	if err = json.Unmarshal(data, &journal); err != nil {
 		return err
 	}
-	if journal.Version != 1 || len(journal.Files) != len(paths) {
+	// v1 日志按固定顺序记录旧路径的原始内容，必须在本机状态迁移之前原地恢复。
+	if journal.Version == 1 {
+		paths[1] = filepath.Join(util.DataDir, "storage", "local.json")
+	}
+	if (journal.Version != 1 && journal.Version != 2) || len(journal.Files) != len(paths) {
 		return errors.New("unsupported settings reset journal")
+	}
+	if util.IsSymlinkPath(filepath.Dir(paths[1])) || util.IsSymlinkPath(paths[1]) {
+		return errors.New("unexpected settings reset storage link")
 	}
 	for _, original := range journal.Files {
 		if original.Exists && !json.Valid(original.Data) || !original.Exists && len(original.Data) != 0 {

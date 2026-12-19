@@ -135,7 +135,7 @@ func TestConfMigrationRetriesFailedStorageAndLostVersion(t *testing.T) {
 	Conf.ConfVersion = 2
 	profile := &conf.EntryVisibilityProfile{ID: "custom", Name: "Custom", Entries: map[string]bool{}}
 	Conf.Appearance.Load().EntryVisibility.Profiles = append(Conf.Appearance.Load().EntryVisibility.Profiles, profile)
-	storage := filepath.Join(util.DataDir, "storage", "local.json")
+	storage := filepath.Join(util.LocalDir, "local.json")
 	if err := os.MkdirAll(filepath.Dir(storage), 0700); err != nil {
 		t.Fatal(err)
 	}

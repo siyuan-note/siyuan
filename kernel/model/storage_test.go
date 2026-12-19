@@ -17,10 +17,8 @@ import (
 )
 
 func TestLocalStorageIncrementalReadFailure(t *testing.T) {
-	previous := util.DataDir
-	util.DataDir = t.TempDir()
-	t.Cleanup(func() { util.DataDir = previous })
-	path := filepath.Join(util.DataDir, "storage", "local.json")
+	useTestLocalDir(t, t.TempDir())
+	path := filepath.Join(util.LocalDir, "local.json")
 	if err := os.MkdirAll(path, 0700); err != nil {
 		t.Fatal(err)
 	}
@@ -43,9 +41,7 @@ func TestLocalStorageIncrementalReadFailure(t *testing.T) {
 }
 
 func TestLocalStorageIncrementalPreservesState(t *testing.T) {
-	previous := util.DataDir
-	util.DataDir = t.TempDir()
-	t.Cleanup(func() { util.DataDir = previous })
+	useTestLocalDir(t, t.TempDir())
 	if _, err := SetLocalStorageVals(map[string]any{"old": "keep", "remove": "value"}); err != nil {
 		t.Fatal(err)
 	}
@@ -58,7 +54,7 @@ func TestLocalStorageIncrementalPreservesState(t *testing.T) {
 	if got := GetLocalStorage(); !reflect.DeepEqual(got, map[string]any{"old": "keep", "new": "added"}) {
 		t.Fatalf("incremental update lost unrelated state: %v", got)
 	}
-	path := filepath.Join(util.DataDir, "storage", "local.json")
+	path := filepath.Join(util.LocalDir, "local.json")
 	corrupt := []byte(`{"old":"keep",`)
 	if err := os.WriteFile(path, corrupt, 0600); err != nil {
 		t.Fatal(err)
@@ -97,7 +93,7 @@ func TestClearRecentDocs(t *testing.T) {
 		if err = ClearRecentDocs(); err != nil {
 			t.Fatal(err)
 		}
-		data, readErr := os.ReadFile(filepath.Join(util.DataDir, "storage", "recent-doc.json"))
+		data, readErr := os.ReadFile(filepath.Join(util.LocalDir, "recent-doc.json"))
 		if readErr != nil || string(data) != "[]" {
 			t.Fatalf("clear did not persist an empty array: %s, %v", data, readErr)
 		}
@@ -138,15 +134,15 @@ func TestClearRecentDocs(t *testing.T) {
 }
 
 func TestClearRecentDocsMissingStorageAndWriteFailure(t *testing.T) {
-	previousDir, previousConf := util.DataDir, Conf
-	util.DataDir, Conf = t.TempDir(), NewAppConf()
+	previousDir, previousConf := util.LocalDir, Conf
+	util.LocalDir, Conf = filepath.Join(t.TempDir(), "local"), NewAppConf()
 	Conf.FileTree.Store(conf.NormalizeFileTree(conf.NewFileTree()))
-	t.Cleanup(func() { util.DataDir, Conf = previousDir, previousConf })
+	t.Cleanup(func() { util.LocalDir, Conf = previousDir, previousConf })
 	if err := ClearRecentDocs(); err != nil {
 		t.Fatalf("missing storage should be initialized: %v", err)
 	}
-	util.DataDir = t.TempDir()
-	if err := os.WriteFile(filepath.Join(util.DataDir, "storage"), []byte("blocked"), 0600); err != nil {
+	util.LocalDir = filepath.Join(t.TempDir(), "local")
+	if err := os.WriteFile(util.LocalDir, []byte("blocked"), 0600); err != nil {
 		t.Fatal(err)
 	}
 	if err := ClearRecentDocs(); err == nil {

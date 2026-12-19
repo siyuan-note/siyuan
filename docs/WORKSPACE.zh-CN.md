@@ -22,6 +22,7 @@ SiYuan 工作区是一棵**自描述**的目录树：笔记本、文档和资源
 │   ├── appearance/             # 内置外观资源
 │   ├── ca.crt / ca.key / cert.pem / key.pem   # TLS 证书和密钥
 │   └── windowState.json        # 桌面端窗口状态
+├── local/                      # LocalDir — 本机持久化状态，不参与同步
 ├── data/                       # DataDir — 所有笔记本数据的根
 │   ├── .siyuan/                # 工作区级隐藏配置
 │   │   ├── syncignore / searchignore / embeddingignore / indexignore / refsearchignore
@@ -70,11 +71,20 @@ SiYuan 工作区是一棵**自描述**的目录树：笔记本、文档和资源
 |---|---|
 | `.lock` | 防止两个内核同时打开同一工作区的运行时锁 |
 | `conf/` | 工作区级配置、外观资源及 TLS 证书和密钥 |
+| `local/` | 本机持久化状态和旧版状态备份，不参与同步和 Data 导出 |
 | `data/` | **所有笔记本数据**（本文档核心） |
 | `repo/` | 数据快照仓库（用于同步/历史） |
 | `history/` | 编辑历史归档 |
 | `temp/` | 可重建索引、队列、缓存、日志和导出文件 |
 | `corrupted/` | 可选的损坏数据隔离区（需要时由内核自动创建） |
+
+### 本机状态与迁移
+
+每个工作空间的 `local/` 目录独立保存本地存储（`local.json`）、最近打开的文档（`recent-doc.json`）、引用使用记录（`ref-used.json`）、视图状态（`view-state.json`）及损坏备份（`view-state-corrupted-*.json`）。该目录不参与同步、数据仓库快照或 Data 导出。要保留这些记录，请退出思源后备份整个工作空间。
+
+可写方式启动时，内核从旧版 `data/storage/` 迁移这些文件。若新旧文件内容不同，保留当前文件，将旧文件归档到 `local/backup/`。迁移失败时保留原件，下次启动重试。只读方式打开时可直接读取旧文件。导入旧版 Data 包时，其中的本机状态只归档到 `local/backup/`，即使当前工作空间还没有相应记录也不会自动启用。
+
+旧路径仍排除在同步和快照之外，以兼容降级后重新生成的文件。用户指南及其示例数据库、文件系统检查目录和已有忽略规则也继续生效。
 
 ---
 

@@ -761,6 +761,39 @@
 					]
 				},
 				{
+					"ID": "20261219223650-d92xf6w",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261219223650-d92xf6w",
+						"updated": "20261219223650"
+					},
+					"Children": [
+						{
+							"ID": "20261219223650-3k6nyov",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261219223650-3k6nyov",
+								"updated": "20261219223650"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "local"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " には最近開いた文書の履歴、参照の使用履歴、表示状態などが保存されます。これらは同期や Data エクスポートの対象外です"
+								}
+							]
+						}
+					]
+				},
+				{
 					"ID": "20240530101000-loh75vf",
 					"Type": "NodeListItem",
 					"ListData": {

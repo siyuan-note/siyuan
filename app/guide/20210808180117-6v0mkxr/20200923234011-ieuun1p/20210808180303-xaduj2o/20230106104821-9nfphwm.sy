@@ -734,6 +734,39 @@
 					]
 				},
 				{
+					"ID": "20261219223650-ifwd7mb",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261219223650-ifwd7mb",
+						"updated": "20261219223650"
+					},
+					"Children": [
+						{
+							"ID": "20261219223650-agcr7ev",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261219223650-agcr7ev",
+								"updated": "20261219223650"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "local"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " stores recent document history, reference usage and view state for this workspace. These records stay on this device and are excluded from Data exports"
+								}
+							]
+						}
+					]
+				},
+				{
 					"ID": "20230106105213-k855fmm",
 					"Type": "NodeListItem",
 					"ListData": {

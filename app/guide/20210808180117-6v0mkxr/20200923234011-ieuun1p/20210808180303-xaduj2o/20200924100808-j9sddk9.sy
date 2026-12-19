@@ -244,7 +244,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Back up the current workspace and keep the original archive. A Data archive contains only the data folder. Workspace settings, file history and the data repository are stored separately. Importing writes to the current workspace."
+					"Data": "Back up the current workspace and keep the original archive. Importing Data writes files to the current workspace. Data exports include only the data folder and exclude settings, local activity, file history and the data repository. If an older archive contains local activity or view state, SiYuan saves those files in local/backup/ without applying them."
 				}
 			]
 		},

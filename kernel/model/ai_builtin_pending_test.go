@@ -27,6 +27,7 @@ func builtinAgentPendingTestSession(t *testing.T) BuiltinAICloudSession {
 	workspace, data, readonly := util.WorkspaceDir, util.DataDir, util.ReadOnly
 	t.Cleanup(func() { util.WorkspaceDir, util.DataDir, util.ReadOnly = workspace, data, readonly })
 	util.WorkspaceDir = t.TempDir()
+	useTestLocalDir(t, filepath.Join(util.WorkspaceDir, "local"))
 	util.DataDir = filepath.Join(util.WorkspaceDir, "data")
 	util.ReadOnly = false
 	session, err := CurrentBuiltinAICloudSession()
@@ -38,7 +39,7 @@ func builtinAgentPendingTestSession(t *testing.T) BuiltinAICloudSession {
 
 func readBuiltinAgentPendingTestFile(t *testing.T) map[string]map[string]int64 {
 	t.Helper()
-	raw, err := os.ReadFile(filepath.Join(util.DataDir, "storage", "local.json"))
+	raw, err := os.ReadFile(filepath.Join(util.LocalDir, "local.json"))
 	if err != nil {
 		t.Fatal(err)
 	}

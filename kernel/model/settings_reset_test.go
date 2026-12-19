@@ -36,8 +36,9 @@ func settingsResetTestEnvironment(t *testing.T) {
 		}
 	})
 	root := t.TempDir()
+	useTestLocalDir(t, filepath.Join(root, "local"))
 	util.ConfDir, util.DataDir, util.ReadOnly = filepath.Join(root, "conf"), filepath.Join(root, "data"), false
-	for _, dir := range []string{util.ConfDir, filepath.Join(util.DataDir, "storage")} {
+	for _, dir := range []string{util.ConfDir, util.DataDir, util.LocalDir} {
 		if err := os.MkdirAll(dir, 0755); err != nil {
 			t.Fatal(err)
 		}
@@ -239,7 +240,7 @@ func TestSettingsResetRejectsCorruptionAndReadonly(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	journal, err := json.Marshal(settingsResetJournal{Version: 1, Files: []settingsResetFile{
+	journal, err := json.Marshal(settingsResetJournal{Version: 2, Files: []settingsResetFile{
 		{Exists: true, Data: original}, {Exists: true, Data: []byte("corrupt")}, {},
 	}})
 	if err != nil {
@@ -261,11 +262,11 @@ func TestSettingsResetRollbackFailureStopsWrites(t *testing.T) {
 	const rootEnv = "SIYUAN_TEST_SETTINGS_RESET_ROOT"
 	const modeEnv = "SIYUAN_TEST_SETTINGS_RESET_MODE"
 	if root := os.Getenv(rootEnv); root != "" {
-		util.ConfDir, util.DataDir = filepath.Join(root, "conf"), filepath.Join(root, "data")
+		util.ConfDir, util.DataDir, util.LocalDir = filepath.Join(root, "conf"), filepath.Join(root, "data"), filepath.Join(root, "local")
 		Conf = NewAppConf()
 		paths := settingsResetPaths()
 		if os.Getenv(modeEnv) == "pending" {
-			journal := settingsResetJournal{Version: 1}
+			journal := settingsResetJournal{Version: 2}
 			for _, path := range paths {
 				data, err := os.ReadFile(path)
 				if err != nil {

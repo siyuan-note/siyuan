@@ -78,10 +78,8 @@ func RemoveLocalStorageVals(keys []string) (err error) {
 }
 
 func readLocalStorage() (ret map[string]any, err error) {
-	// When local.json is corrupted, clear the file to avoid being unable to enter the main interface https://github.com/siyuan-note/siyuan/issues/7911
 	ret = map[string]any{}
-	lsPath := filepath.Join(util.DataDir, "storage/local.json")
-	data, err := filelock.ReadFile(lsPath)
+	data, _, err := readLocalStateFile("local.json")
 	if os.IsNotExist(err) {
 		return ret, nil
 	}
@@ -98,20 +96,13 @@ func readLocalStorage() (ret map[string]any, err error) {
 }
 
 func setLocalStorage(val map[string]any) (err error) {
-	dirPath := filepath.Join(util.DataDir, "storage")
-	if err = os.MkdirAll(dirPath, 0755); err != nil {
-		logging.LogErrorf("create storage [local] dir failed: %s", err)
-		return
-	}
-
 	data, err := gulu.JSON.MarshalIndentJSON(val, "", "  ")
 	if err != nil {
 		logging.LogErrorf("marshal storage [local] failed: %s", err)
 		return
 	}
 
-	lsPath := filepath.Join(dirPath, "local.json")
-	err = filelock.WriteFile(lsPath, data)
+	err = writeLocalStateFile("local.json", data)
 	if err != nil {
 		logging.LogErrorf("write storage [local] failed: %s", err)
 		return
@@ -478,12 +469,10 @@ func BatchUpdateRecentDocCloseTime(rootIDs []string) (err error) {
 }
 
 func loadRecentDocsRaw() (ret []*RecentDoc, err error) {
-	dataPath := filepath.Join(util.DataDir, "storage/recent-doc.json")
-	if !filelock.IsExist(dataPath) {
-		return
+	data, _, err := readLocalStateFile("recent-doc.json")
+	if os.IsNotExist(err) {
+		return nil, nil
 	}
-
-	data, err := filelock.ReadFile(dataPath)
 	if err != nil {
 		logging.LogErrorf("read storage [recent-doc] failed: %s", err)
 		return
@@ -491,6 +480,9 @@ func loadRecentDocsRaw() (ret []*RecentDoc, err error) {
 
 	if err = gulu.JSON.UnmarshalJSON(data, &ret); err != nil {
 		logging.LogErrorf("unmarshal storage [recent-doc] failed: %s", err)
+		if util.ReadOnly {
+			return []*RecentDoc{}, nil
+		}
 		if err = setRecentDocs([]*RecentDoc{}); err != nil {
 			logging.LogErrorf("reset storage [recent-doc] failed: %s", err)
 		}
@@ -572,7 +564,7 @@ func getRecentDocs(sortBy string) (ret []*RecentDoc, err error) {
 		ret = append(ret, doc)
 	}
 
-	if changed {
+	if changed && !util.ReadOnly {
 		if errSet := setRecentDocs(ret); errSet != nil {
 			logging.LogErrorf("update storage [recent-doc] failed in getRecentDocs: %s", errSet)
 		}
@@ -764,20 +756,13 @@ func normalizeRecentDocs(recentDocs []*RecentDoc) []*RecentDoc {
 func setRecentDocs(recentDocs []*RecentDoc) (err error) {
 	recentDocs = normalizeRecentDocs(recentDocs)
 
-	dirPath := filepath.Join(util.DataDir, "storage")
-	if err = os.MkdirAll(dirPath, 0755); err != nil {
-		logging.LogErrorf("create storage [recent-doc] dir failed: %s", err)
-		return
-	}
-
 	data, err := gulu.JSON.MarshalIndentJSON(recentDocs, "", "  ")
 	if err != nil {
 		logging.LogErrorf("marshal storage [recent-doc] failed: %s", err)
 		return
 	}
 
-	lsPath := filepath.Join(dirPath, "recent-doc.json")
-	err = filelock.WriteFile(lsPath, data)
+	err = writeLocalStateFile("recent-doc.json", data)
 	if err != nil {
 		logging.LogErrorf("write storage [recent-doc] failed: %s", err)
 		return
@@ -836,12 +821,10 @@ func GetRefUsed() (ret map[string]int64) {
 
 func loadRefUsed() (ret map[string]int64) {
 	ret = map[string]int64{}
-	dataPath := filepath.Join(util.DataDir, "storage/ref-used.json")
-	if !filelock.IsExist(dataPath) {
-		return
+	data, _, err := readLocalStateFile("ref-used.json")
+	if os.IsNotExist(err) {
+		return ret
 	}
-
-	data, err := filelock.ReadFile(dataPath)
 	if err != nil {
 		logging.LogErrorf("read storage [ref-used] failed: %s", err)
 		return
@@ -856,20 +839,13 @@ func loadRefUsed() (ret map[string]int64) {
 }
 
 func setRefUsed(used map[string]int64) (err error) {
-	dirPath := filepath.Join(util.DataDir, "storage")
-	if err = os.MkdirAll(dirPath, 0755); err != nil {
-		logging.LogErrorf("create storage [ref-used] dir failed: %s", err)
-		return
-	}
-
 	data, err := gulu.JSON.MarshalIndentJSON(used, "", "  ")
 	if err != nil {
 		logging.LogErrorf("marshal storage [ref-used] failed: %s", err)
 		return
 	}
 
-	dataPath := filepath.Join(dirPath, "ref-used.json")
-	err = filelock.WriteFile(dataPath, data)
+	err = writeLocalStateFile("ref-used.json", data)
 	if err != nil {
 		logging.LogErrorf("write storage [ref-used] failed: %s", err)
 		return

@@ -55,13 +55,12 @@ func TestGetRecentDocsHidesActivityFromReader(t *testing.T) {
 		}
 		treenode.UpsertBlockTree(tree)
 	}
-	storageDir := filepath.Join(util.DataDir, "storage")
-	if err := os.MkdirAll(storageDir, 0o700); err != nil {
-		t.Fatal(err)
-	}
+	oldLocalDir := util.LocalDir
+	util.LocalDir = t.TempDir()
+	t.Cleanup(func() { util.LocalDir = oldLocalDir })
 	records := `[{"rootID":"` + publicID + `","viewedAt":1710000001,"openAt":1710000002,"closedAt":1710000003},` +
 		`{"rootID":"` + hiddenID + `","viewedAt":1710000011,"openAt":1710000012,"closedAt":1710000013}]`
-	if err := os.WriteFile(filepath.Join(storageDir, "recent-doc.json"), []byte(records), 0o600); err != nil {
+	if err := os.WriteFile(filepath.Join(util.LocalDir, "recent-doc.json"), []byte(records), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	if err := model.SetPublishAccess(model.PublishAccess{{ID: hiddenID, Visible: false}}); err != nil {

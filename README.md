@@ -483,17 +483,19 @@ See [Development Guide](https://github.com/siyuan-note/siyuan/blob/master/.githu
 
 ### How does SiYuan store data?
 
-The data is saved in the workspace data folder:
+SiYuan stores notes and attachments in the `data` folder of your workspace.
 
 - `assets` is used to save all inserted assets
 - `emojis` is used to save emoji images
 - `snippets` is used to save code snippets
-- `storage` is used to save query conditions, layouts and flashcards, etc.
+- `storage` stores databases, saved queries and flashcards
 - `templates` is used to save template snippets
 - `widgets` is used to save widgets
 - `plugins` is used to save plugins
 - `public` is used to save public data
 - Notebook folders contain the document data. Ordinary notebooks store `.sy` documents as JSON; encrypted notebooks store them as ciphertext.
+
+The `local` folder sits alongside `data` and holds recent document history, reference usage and view state for this workspace. Sync and Data exports exclude this folder. To keep these records, close SiYuan and back up the entire workspace.
 
 ### Does it support data synchronization through a third-party sync disk?
 

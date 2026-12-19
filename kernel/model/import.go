@@ -1542,6 +1542,9 @@ func copyLegacyDataImport(source string) error {
 	if err = RevokeAllTemplateHTTPPermissions(); err != nil {
 		return err
 	}
+	if _, err = archiveImportedLocalState(source); err != nil {
+		return err
+	}
 	var paths []string
 	if err = archiveWalk(source, func(name, _ string) error {
 		paths = append(paths, name)

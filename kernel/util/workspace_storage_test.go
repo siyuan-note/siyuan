@@ -34,7 +34,7 @@ func TestWorkspaceStorageLocalFiles(t *testing.T) {
 		"data/20260924120000-abcdefg/doc.sy":                                40,
 		"data/plugins/demo/assets/icon.png":                                 50,
 		"data/myassets/file.bin":                                            60,
-		"data/storage/local.json":                                           70,
+		"local/local.json":                                                  70,
 		"repo/objects/01/object":                                            80,
 		"history/snapshot/old.sy":                                           90,
 		"temp/siyuan.db":                                                    100,
@@ -51,7 +51,7 @@ func TestWorkspaceStorageLocalFiles(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := map[string]int64{"data": 280, "repo": 80, "history": 90, "temp": 100, "conf": 110, "other": 250}
+	want := map[string]int64{"data": 210, "repo": 80, "history": 90, "temp": 100, "conf": 110, "other": 320}
 	if !reflect.DeepEqual(got.Directories, want) || got.TotalSize != 910 || got.AssetsSize != 60 || got.CalculatedAt <= 0 {
 		t.Fatalf("unexpected storage: %+v", got)
 	}

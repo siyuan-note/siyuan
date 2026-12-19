@@ -484,17 +484,19 @@ Xem [Hướng dẫn phát triển](https://github.com/siyuan-note/siyuan/blob/ma
 
 ### SiYuan lưu trữ dữ liệu như thế nào?
 
-Dữ liệu được lưu trong thư mục dữ liệu của không gian làm việc:
+SiYuan lưu ghi chú và tệp đính kèm trong thư mục `data` của không gian làm việc.
 
 - `assets` được sử dụng để lưu tất cả các tài nguyên đã chèn
 - `emojis` được sử dụng để lưu các hình ảnh biểu tượng cảm xúc
 - `snippets` được sử dụng để lưu các đoạn mã
-- `storage` được sử dụng để lưu các điều kiện truy vấn, bố cục, thẻ ghi nhớ, v.v.
+- `storage` lưu cơ sở dữ liệu, truy vấn đã lưu và thẻ ghi nhớ
 - `templates` được sử dụng để lưu các đoạn mẫu
 - `widgets` được sử dụng để lưu các tiện ích
 - `plugins` được sử dụng để lưu các plugin
 - `public` được sử dụng để lưu trữ dữ liệu công khai
 - Các thư mục sổ tay (Notebook folders) chứa dữ liệu tài liệu. Các sổ tay (Notebook) thông thường lưu trữ tài liệu `.sy` dưới dạng JSON; các sổ tay (Notebook) được mã hóa lưu trữ chúng dưới dạng văn bản mã hóa (ciphertext).
+
+Thư mục `local` nằm cùng cấp với `data` và lưu lịch sử tài liệu đã mở gần đây, lịch sử sử dụng tham chiếu và trạng thái hiển thị. Thư mục này không được đồng bộ hoặc xuất trong gói Data. Để giữ các bản ghi này, hãy thoát SiYuan rồi sao lưu toàn bộ không gian làm việc.
 
 ### Nó có hỗ trợ đồng bộ hóa dữ liệu thông qua ổ đĩa đồng bộ của bên thứ ba không?
 

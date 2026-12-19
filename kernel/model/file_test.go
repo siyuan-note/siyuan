@@ -48,6 +48,7 @@ func setupFileOperationTest(t testing.TB) *fileOperationTestFixture {
 		"1y": "1 year %s", "2y": "2 years %s", "xy": "%d years %s", "max": "a long while %s",
 	}
 	tempDir := t.TempDir()
+	useTestLocalDir(t, filepath.Join(tempDir, "local"))
 	util.DataDir = filepath.Join(tempDir, "data")
 	util.BlockTreeDBPath = filepath.Join(tempDir, "blocktree.db")
 	util.QueueDir = t.TempDir()

@@ -180,6 +180,7 @@ func TestAIEditorZeroTemperature(t *testing.T) {
 }
 
 func TestAIEditorActionsCRUD(t *testing.T) {
+	useTestLocalDir(t, t.TempDir())
 	oldDataDir := util.DataDir
 	util.DataDir = t.TempDir()
 	t.Cleanup(func() {
@@ -267,6 +268,7 @@ func TestMigrateLegacyAIEditorActions(t *testing.T) {
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
+			useTestLocalDir(t, t.TempDir())
 			oldDataDir := util.DataDir
 			util.DataDir = t.TempDir()
 			defer func() {
@@ -314,6 +316,7 @@ func TestAIEditorActionsInvalidDataIsNotOverwritten(t *testing.T) {
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
+			useTestLocalDir(t, t.TempDir())
 			oldDataDir := util.DataDir
 			util.DataDir = t.TempDir()
 			defer func() {
@@ -346,6 +349,7 @@ func TestAIEditorActionsInvalidDataIsNotOverwritten(t *testing.T) {
 }
 
 func TestAIEditorActionsInvalidLegacyDataIsRetained(t *testing.T) {
+	useTestLocalDir(t, t.TempDir())
 	oldDataDir := util.DataDir
 	util.DataDir = t.TempDir()
 	t.Cleanup(func() {
@@ -364,6 +368,7 @@ func TestAIEditorActionsInvalidLegacyDataIsRetained(t *testing.T) {
 }
 
 func TestAIEditorActionsReadOnlyMigration(t *testing.T) {
+	useTestLocalDir(t, t.TempDir())
 	oldDataDir, oldReadOnly := util.DataDir, util.ReadOnly
 	util.DataDir, util.ReadOnly = t.TempDir(), true
 	t.Cleanup(func() {

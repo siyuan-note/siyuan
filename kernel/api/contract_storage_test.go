@@ -21,12 +21,12 @@ import (
 )
 
 func TestAPIContractClearRecentDocs(t *testing.T) {
-	previousDir, previousConf, previousReadonly := util.DataDir, model.Conf, util.ReadOnly
-	util.DataDir, model.Conf, util.ReadOnly = t.TempDir(), model.NewAppConf(), false
+	previousDir, previousConf, previousReadonly := util.LocalDir, model.Conf, util.ReadOnly
+	util.LocalDir, model.Conf, util.ReadOnly = t.TempDir(), model.NewAppConf(), false
 	model.Conf.FileTree.Store(conf.NormalizeFileTree(conf.NewFileTree()))
-	t.Cleanup(func() { util.DataDir, model.Conf, util.ReadOnly = previousDir, previousConf, previousReadonly })
+	t.Cleanup(func() { util.LocalDir, model.Conf, util.ReadOnly = previousDir, previousConf, previousReadonly })
 	const route = "/api/storage/clearRecentDocs"
-	recordPath := filepath.Join(util.DataDir, "storage", "recent-doc.json")
+	recordPath := filepath.Join(util.LocalDir, "recent-doc.json")
 	if err := os.MkdirAll(filepath.Dir(recordPath), 0700); err != nil {
 		t.Fatal(err)
 	}
@@ -79,8 +79,8 @@ func TestAPIContractClearRecentDocs(t *testing.T) {
 		})
 	}
 	util.ReadOnly = false
-	util.DataDir = t.TempDir()
-	if err := os.WriteFile(filepath.Join(util.DataDir, "storage"), []byte("blocked"), 0600); err != nil {
+	util.LocalDir = filepath.Join(t.TempDir(), "local")
+	if err := os.WriteFile(util.LocalDir, []byte("blocked"), 0600); err != nil {
 		t.Fatal(err)
 	}
 	engine := gin.New()

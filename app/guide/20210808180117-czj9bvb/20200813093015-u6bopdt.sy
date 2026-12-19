@@ -1413,7 +1413,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 存放查询条件、布局和"
+									"Data": " 存放数据库、查询条件和"
 								},
 								{
 									"Type": "NodeTextMark",

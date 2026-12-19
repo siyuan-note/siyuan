@@ -317,6 +317,10 @@ func InitConf() {
 		logging.LogFatalf(logging.ExitCodeFileSysErr, "recover Data.zip import failed: %s", err)
 		return
 	}
+	// 设置重置和 Data 导入的旧版恢复日志都可能还原 data/storage 下的本机状态。
+	if err := migrateLocalState(); err != nil {
+		logging.LogErrorf("migrate workspace local state failed, will retry on next startup: %s", err)
+	}
 	// 先回滚未提交的目录移动，即使配置文件丢失也必须在挂载和同步之前恢复。
 	if err := recoverNotebookArchiveOperations(); err != nil {
 		logging.LogErrorf("recover notebook archive operations failed: %s", err)

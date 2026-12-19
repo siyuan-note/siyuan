@@ -734,6 +734,39 @@
 					]
 				},
 				{
+					"ID": "20261219223650-r5k4bld",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261219223650-r5k4bld",
+						"updated": "20261219223650"
+					},
+					"Children": [
+						{
+							"ID": "20261219223650-wgbt23s",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261219223650-wgbt23s",
+								"updated": "20261219223650"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "local"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " хранит историю открытых документов, сведения об использовании ссылок и состояние представлений. Эти данные не синхронизируются и не включаются в экспорт Data"
+								}
+							]
+						}
+					]
+				},
+				{
 					"ID": "20261122113000-qf5sl95",
 					"Type": "NodeListItem",
 					"ListData": {

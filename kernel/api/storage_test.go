@@ -121,10 +121,10 @@ func TestCriteriaCRUD(t *testing.T) {
 func TestGetLocalStorageByRole(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 
-	oldDataDir := util.DataDir
-	util.DataDir = t.TempDir()
+	oldLocalDir := util.LocalDir
+	util.LocalDir = t.TempDir()
 	t.Cleanup(func() {
-		util.DataDir = oldDataDir
+		util.LocalDir = oldLocalDir
 	})
 
 	if err := model.SetLocalStorage(map[string]any{
@@ -310,10 +310,10 @@ func TestGetOutlineStorageByRole(t *testing.T) {
 func TestGetViewStateByRole(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 
-	oldDataDir := util.DataDir
-	util.DataDir = t.TempDir()
+	oldLocalDir := util.LocalDir
+	util.LocalDir = t.TempDir()
 	t.Cleanup(func() {
-		util.DataDir = oldDataDir
+		util.LocalDir = oldLocalDir
 	})
 
 	const viewKey = "backlink:dock:20260820000000-host"
@@ -368,10 +368,10 @@ func TestGetViewStateByRole(t *testing.T) {
 func TestMutateViewStateByRoleAndReadonly(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 
-	oldDataDir := util.DataDir
-	util.DataDir = t.TempDir()
+	oldLocalDir := util.LocalDir
+	util.LocalDir = t.TempDir()
 	t.Cleanup(func() {
-		util.DataDir = oldDataDir
+		util.LocalDir = oldLocalDir
 	})
 
 	const (
@@ -464,10 +464,10 @@ func TestMutateViewStateByRoleAndReadonly(t *testing.T) {
 func TestViewStateAPIRejectsInvalidArguments(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 
-	oldDataDir := util.DataDir
-	util.DataDir = t.TempDir()
+	oldLocalDir := util.LocalDir
+	util.LocalDir = t.TempDir()
 	t.Cleanup(func() {
-		util.DataDir = oldDataDir
+		util.LocalDir = oldLocalDir
 	})
 
 	tests := []struct {

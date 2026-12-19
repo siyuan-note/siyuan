@@ -841,6 +841,17 @@ func exportData(exportFolder string) (zipPath string, err error) {
 		return
 	}
 
+	// 只读工作空间或尚未完成迁移时，导出副本中也不能包含旧版本机状态。
+	legacy, err := legacyLocalStateFiles(exportFolder)
+	if err != nil {
+		return "", err
+	}
+	for _, file := range legacy {
+		if err = os.Remove(file); err != nil {
+			return "", err
+		}
+	}
+
 	zipPath = exportFolder + ".zip"
 	zip, err := gulu.Zip.Create(zipPath)
 	if err != nil {

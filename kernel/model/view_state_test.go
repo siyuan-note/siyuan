@@ -19,11 +19,7 @@ import (
 )
 
 func TestPatchViewState(t *testing.T) {
-	oldDataDir := util.DataDir
-	util.DataDir = t.TempDir()
-	t.Cleanup(func() {
-		util.DataDir = oldDataDir
-	})
+	useTestLocalDir(t, t.TempDir())
 
 	const key = "backlink:dock:20260820000000-host"
 	if _, err := PatchViewState(key, map[string]any{
@@ -106,11 +102,7 @@ func TestViewStateValidationAndPatchLimits(t *testing.T) {
 }
 
 func TestPatchViewStateConcurrently(t *testing.T) {
-	oldDataDir := util.DataDir
-	util.DataDir = t.TempDir()
-	t.Cleanup(func() {
-		util.DataDir = oldDataDir
-	})
+	useTestLocalDir(t, t.TempDir())
 
 	const key = "backlink:bottom:20260820000000-host"
 	const count = 32
@@ -144,11 +136,7 @@ func TestPatchViewStateConcurrently(t *testing.T) {
 }
 
 func TestGetViewStateReturnsDeepCopy(t *testing.T) {
-	oldDataDir := util.DataDir
-	util.DataDir = t.TempDir()
-	t.Cleanup(func() {
-		util.DataDir = oldDataDir
-	})
+	useTestLocalDir(t, t.TempDir())
 
 	const key = "backlink:local:20260820000000-host"
 	patched, err := PatchViewState(key, map[string]any{
@@ -191,11 +179,7 @@ func TestGetViewStateReturnsDeepCopy(t *testing.T) {
 }
 
 func TestLoadViewStateAppliesLimits(t *testing.T) {
-	oldDataDir := util.DataDir
-	util.DataDir = t.TempDir()
-	t.Cleanup(func() {
-		util.DataDir = oldDataDir
-	})
+	useTestLocalDir(t, t.TempDir())
 
 	views := map[string]*ViewState{}
 	for i := range maxViewStateCount + 2 {
@@ -213,7 +197,7 @@ func TestLoadViewStateAppliesLimits(t *testing.T) {
 		latest.Order = append(latest.Order, key)
 	}
 
-	storageDir := filepath.Join(util.DataDir, "storage")
+	storageDir := util.LocalDir
 	if err := os.MkdirAll(storageDir, 0755); err != nil {
 		t.Fatal(err)
 	}
@@ -245,11 +229,7 @@ func TestLoadViewStateAppliesLimits(t *testing.T) {
 }
 
 func TestSetViewStateStoragePrunesOldestViewBySize(t *testing.T) {
-	oldDataDir := util.DataDir
-	util.DataDir = t.TempDir()
-	t.Cleanup(func() {
-		util.DataDir = oldDataDir
-	})
+	useTestLocalDir(t, t.TempDir())
 
 	storage := oversizedViewStateStorage()
 	if err := setViewStateStorage(storage); err != nil {
@@ -258,7 +238,7 @@ func TestSetViewStateStoragePrunesOldestViewBySize(t *testing.T) {
 	if nil != storage.Views["old"] || nil == storage.Views["new"] {
 		t.Fatalf("storage size pruning did not evict the oldest view: %#v", storage.Views)
 	}
-	info, err := os.Stat(filepath.Join(util.DataDir, "storage", "view-state.json"))
+	info, err := os.Stat(filepath.Join(util.LocalDir, "view-state.json"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -268,13 +248,9 @@ func TestSetViewStateStoragePrunesOldestViewBySize(t *testing.T) {
 }
 
 func TestLoadViewStateStoragePrunesOldestViewBySize(t *testing.T) {
-	oldDataDir := util.DataDir
-	util.DataDir = t.TempDir()
-	t.Cleanup(func() {
-		util.DataDir = oldDataDir
-	})
+	useTestLocalDir(t, t.TempDir())
 
-	storageDir := filepath.Join(util.DataDir, "storage")
+	storageDir := util.LocalDir
 	if err := os.MkdirAll(storageDir, 0755); err != nil {
 		t.Fatal(err)
 	}
@@ -385,13 +361,9 @@ func TestViewStateIsIgnoredBySync(t *testing.T) {
 }
 
 func TestCorruptedViewStateIsBackedUp(t *testing.T) {
-	oldDataDir := util.DataDir
-	util.DataDir = t.TempDir()
-	t.Cleanup(func() {
-		util.DataDir = oldDataDir
-	})
+	useTestLocalDir(t, t.TempDir())
 
-	storageDir := filepath.Join(util.DataDir, "storage")
+	storageDir := util.LocalDir
 	if err := os.MkdirAll(storageDir, 0755); err != nil {
 		t.Fatal(err)
 	}
@@ -423,13 +395,9 @@ func TestCorruptedViewStateIsBackedUp(t *testing.T) {
 }
 
 func TestFutureViewStateVersionIsNotOverwritten(t *testing.T) {
-	oldDataDir := util.DataDir
-	util.DataDir = t.TempDir()
-	t.Cleanup(func() {
-		util.DataDir = oldDataDir
-	})
+	useTestLocalDir(t, t.TempDir())
 
-	storageDir := filepath.Join(util.DataDir, "storage")
+	storageDir := util.LocalDir
 	if err := os.MkdirAll(storageDir, 0755); err != nil {
 		t.Fatal(err)
 	}

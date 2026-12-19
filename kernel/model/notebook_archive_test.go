@@ -29,6 +29,7 @@ func notebookArchiveTestWorkspace(t *testing.T) {
 		util.WorkspaceDir, util.DataDir, util.HistoryDir, util.ConfDir, util.TempDir, util.RepoDir = oldWorkspace, oldData, oldHistory, oldConfig, oldTemp, oldRepo
 	})
 	root := t.TempDir()
+	useTestLocalDir(t, filepath.Join(root, "local"))
 	util.WorkspaceDir = root
 	util.DataDir, util.HistoryDir, util.ConfDir, util.TempDir, util.RepoDir = filepath.Join(root, "data"), filepath.Join(root, "history"), filepath.Join(root, "conf"), filepath.Join(root, "temp"), filepath.Join(root, "repo")
 	for _, dir := range []string{util.DataDir, util.HistoryDir, util.ConfDir, util.TempDir} {

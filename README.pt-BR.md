@@ -482,17 +482,19 @@ Consulte o [Guia de desenvolvimento](https://github.com/siyuan-note/siyuan/blob/
 
 ### Como o SiYuan armazena os dados?
 
-Os dados são salvos na pasta de dados do espaço de trabalho:
+O SiYuan salva notas e anexos na pasta `data` do espaço de trabalho.
 
 - `assets` armazena todos os recursos inseridos
 - `emojis` armazena imagens de emojis
 - `snippets` armazena trechos de código
-- `storage` armazena condições de consulta, layouts, cartões de estudo etc.
+- `storage` armazena bancos de dados, consultas salvas e cartões de estudo
 - `templates` armazena trechos de modelos
 - `widgets` armazena widgets
 - `plugins` armazena plugins
 - `public` armazena dados públicos
 - As pastas dos cadernos contêm os dados dos documentos. Cadernos comuns armazenam documentos `.sy` como JSON; cadernos criptografados os armazenam como texto cifrado.
+
+A pasta `local`, ao lado de `data`, guarda o histórico de documentos recentes, o uso de referências e o estado das visualizações. A sincronização e a exportação no formato Data excluem essa pasta. Para preservar esses registros, feche o SiYuan e faça uma cópia de segurança de todo o espaço de trabalho.
 
 ### Há suporte à sincronização de dados por serviços de sincronização de arquivos de terceiros?
 

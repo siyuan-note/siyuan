@@ -477,17 +477,19 @@ ln -s /Applications/SiYuan.app/Contents/Resources/kernel/siyuan /usr/local/bin/s
 
 ### SiYuan verileri nasıl saklar?
 
-Veriler, çalışma alanı klasöründeki `data` klasöründe saklanır:
+Notlar ve ekler çalışma alanındaki `data` klasöründe saklanır.
 
 - `assets`: eklenen tüm varlıkların (dosya, resim vb.) kaydedildiği klasör  
 - `emojis`: emoji görsellerinin kaydedildiği klasör  
 - `snippets`: kod parçacıklarının kaydedildiği klasör  
-- `storage`: sorgular, düzenler ve ezber kartları gibi verilerin saklandığı klasör  
+- `storage` veritabanlarını, kayıtlı sorguları ve ezber kartlarını saklar
 - `templates`: şablon parçacıklarının kaydedildiği klasör  
 - `widgets`: bileşenlerin kaydedildiği klasör  
 - `plugins`: eklentilerin kaydedildiği klasör  
 - `public`: genel verilerin saklandığı klasör  
 - Not defteri klasörleri belge verilerini saklar. Normal not defterlerinde `.sy` belgeleri JSON olarak, şifreli not defterlerinde ise şifreli veri olarak saklanır.
+
+`data` ile aynı düzeydeki `local` klasörü son açılan belgelerin geçmişini, referans kullanımını ve görünüm durumunu saklar. Bu klasör eşitleme ve Data dışa aktarma işlemlerine dahil edilmez. Bu kayıtları korumak için SiYuan'ı kapatıp tüm çalışma alanını yedekleyin.
 
 ### Üçüncü taraf senkronizasyon diskiyle veri senkronizasyonu destekleniyor mu?
 

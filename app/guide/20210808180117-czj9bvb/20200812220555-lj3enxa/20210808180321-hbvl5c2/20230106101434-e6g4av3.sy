@@ -727,6 +727,39 @@
 					]
 				},
 				{
+					"ID": "20261219223650-lixf145",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261219223650-lixf145",
+						"updated": "20261219223650"
+					},
+					"Children": [
+						{
+							"ID": "20261219223650-xdkozex",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261219223650-xdkozex",
+								"updated": "20261219223650"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "local"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 保存当前工作空间最近打开的文档记录、引用使用记录和视图状态等。这些记录不参与同步，也不包含在导出的 Data 包中"
+								}
+							]
+						}
+					]
+				},
+				{
 					"ID": "20230106103839-9csp7l8",
 					"Type": "NodeListItem",
 					"ListData": {

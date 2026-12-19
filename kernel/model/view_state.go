@@ -17,7 +17,6 @@ import (
 	"time"
 
 	"github.com/88250/gulu"
-	"github.com/siyuan-note/filelock"
 	"github.com/siyuan-note/logging"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
@@ -287,12 +286,10 @@ func getViewStateStorage() (ret *viewStateStorage, err error) {
 		Version: viewStateVersion,
 		Views:   map[string]*ViewState{},
 	}
-	dataPath := filepath.Join(util.DataDir, "storage", "view-state.json")
-	if !filelock.IsExist(dataPath) {
-		return
+	data, dataPath, err := readLocalStateFile("view-state.json")
+	if os.IsNotExist(err) {
+		return ret, nil
 	}
-
-	data, err := filelock.ReadFile(dataPath)
 	if err != nil {
 		logging.LogErrorf("read storage [view-state] failed: %s", err)
 		return nil, err
@@ -335,6 +332,9 @@ func getViewStateStorage() (ret *viewStateStorage, err error) {
 }
 
 func backupCorruptedViewState(dataPath string, parseErr error) (ret *viewStateStorage, err error) {
+	if util.ReadOnly || filepath.Dir(dataPath) != util.LocalDir {
+		return nil, parseErr
+	}
 	backupPath := filepath.Join(filepath.Dir(dataPath), fmt.Sprintf("view-state-corrupted-%d.json", time.Now().UnixMilli()))
 	if err = os.Rename(dataPath, backupPath); nil != err {
 		logging.LogErrorf("backup corrupted storage [view-state] failed: %s", err)
@@ -345,20 +345,13 @@ func backupCorruptedViewState(dataPath string, parseErr error) (ret *viewStateSt
 }
 
 func setViewStateStorage(storage *viewStateStorage) (err error) {
-	storageDir := filepath.Join(util.DataDir, "storage")
-	if err = os.MkdirAll(storageDir, 0755); err != nil {
-		logging.LogErrorf("create storage [view-state] dir failed: %s", err)
-		return err
-	}
-
 	data, err := marshalViewStateStorage(storage)
 	if err != nil {
 		logging.LogErrorf("marshal storage [view-state] failed: %s", err)
 		return err
 	}
 
-	dataPath := filepath.Join(storageDir, "view-state.json")
-	if err = filelock.WriteFile(dataPath, data); err != nil {
+	if err = writeLocalStateFile("view-state.json", data); err != nil {
 		logging.LogErrorf("write storage [view-state] failed: %s", err)
 	}
 	return

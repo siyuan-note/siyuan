@@ -1419,7 +1419,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " stores search queries, layouts, and "
+									"Data": " stores databases, saved queries and "
 								},
 								{
 									"Type": "NodeTextMark",

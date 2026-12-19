@@ -173,6 +173,9 @@ func TestBootHomeDirProcess(t *testing.T) {
 	BootWithFlags(*workspace, *wd, "0", "false", "", "", "prod", false, false, false, false, *fixedPort)
 	defer UnlockWorkspace()
 	fmt.Printf("FIXED_PORT=%t\n", FixedPortEnabled)
+	if LocalDir != filepath.Join(WorkspaceDir, "local") {
+		t.Fatalf("unexpected local directory: %q", LocalDir)
+	}
 	fmt.Printf("HOME_DIR=%s\nWORKSPACE=%s\nWD=%s\n", HomeDir, WorkspaceDir, WorkingDir)
 	cwd, err := os.Getwd()
 	if err != nil {

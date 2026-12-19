@@ -1547,7 +1547,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: クエリ条件、レイアウト、"
+									"Data": "​: データベース、クエリ条件、"
 								},
 								{
 									"Type": "NodeTextMark",

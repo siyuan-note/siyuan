@@ -100,7 +100,7 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
         </div>
         <form class="pre-ref__search fn__none"><input class="b3-text-field fn__flex-1" type="search" aria-label="${escape(lang.search)}" value="${escape(name)}">
             <button class="b3-button b3-button--outline">${lang.search}</button></form>
-        <div class="pre-ref__group" data-results></div>
+        <div class="b3-list b3-list--background" data-results></div>
     </div>
 </div>`,
         destroyCallback: () => {
@@ -414,9 +414,14 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
             if (!available(item.box) || item.id === rootID || item.id === block.dataset.nodeId) continue;
             const label = Lute.UnEscapeHTMLStr(stripSearchMark(item.name || item.refText));
             const path = Lute.UnEscapeHTMLStr(stripSearchMark(item.hPath));
-            button(results, path + " · " + label, () => {
+            const result = button(results, "", () => {
                 if (current() && available(item.box) && (!editing || (title.value.trim() === name && select.value === box))) bind(item.id, label);
-            }).className = "b3-button b3-button--text pre-ref__link";
+            });
+            result.className = "b3-list-item b3-list-item--two pre-ref__result popover__block";
+            result.dataset.id = item.id;
+            result.dataset.notebookId = item.box;
+            result.innerHTML = `<span class="b3-list-item__first"><span class="b3-list-item__text">${escape(label)}</span></span>
+<span class="b3-list-item__meta fn__ellipsis">${escape(item.type === "NodeDocument" ? path.replace(/\/$/, "") : path)}</span>`;
         }
         if (!results.childElementCount) results.textContent = lang.emptyContent;
     };

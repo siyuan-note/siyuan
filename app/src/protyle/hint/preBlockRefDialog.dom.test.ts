@@ -36,7 +36,10 @@ const browserCases = async (code: string) => {
         queryPreRef: async () => ({sources, candidates}),
         showPreRefConversion: (): void => undefined,
         isEncryptedBox: () => false,
-        searchRef: async () => ({blocks: [{box: "box", id: "found", refText: "Label", hPath: "Notebook/Document"}]}),
+        searchRef: async () => ({blocks: [
+            {box: "box", id: "doc", type: "NodeDocument", refText: "Document", hPath: "Notebook/"},
+            {box: "box", id: "found", type: "NodeParagraph", refText: "Label", hPath: "Notebook/Document"},
+        ]}),
         stripSearchMark: (text: string) => text,
         escapeHtmlTextAndAttr: (text: string) => text,
         updateTransaction: (): void => undefined,
@@ -67,7 +70,13 @@ const browserCases = async (code: string) => {
     anchor.dispatchEvent(new Event("input"));
     get('[data-action="existing"]').click();
     await new Promise(resolve => setTimeout(resolve, 0));
-    get("[data-results] button").click();
+    const doc = get('[data-results] button.popover__block[data-id="doc"]');
+    check.equal(doc.querySelector(".b3-list-item__meta").textContent, "Notebook");
+    const result = get('[data-results] button.popover__block[data-id="found"]');
+    check.equal(result.dataset.notebookId, "box");
+    check.equal(result.querySelector(".b3-list-item__text").textContent, "Label");
+    check.equal(result.querySelector(".b3-list-item__meta").textContent, "Notebook/Document");
+    result.querySelector<HTMLElement>(".b3-list-item__text").click();
     check.equal(span.dataset.id, "found");
     check.equal(span.textContent, "My anchor");
     check.equal(span.dataset.subtype, "s");

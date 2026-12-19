@@ -48,6 +48,12 @@
     padding-top: 12px;
   }
 
+  &__result {
+    width: 100%;
+    margin-inline: 0;
+    padding-bottom: 4px;
+  }
+
   &__sources {
     --pre-ref-path-size: .875em;
     max-height: min(13em, 26vh);

@@ -146,14 +146,5 @@ func syncPathFilter(dataDir string, info os.FileInfo, absPath string) (bool, err
 		}
 		return true, nil
 	}
-	if len(parts) == 2 {
-		return matchesLegacyLocalState(dataDir, parts[0], parts[1])
-	}
-	for _, name := range []string{"local.json", "recent-doc.json", "ref-used.json"} {
-		// 保留已发布版本对嵌套路径的排除，避免历史签出删除原本被忽略的文件。
-		if strings.HasSuffix(rel, "data/storage/"+name) {
-			return true, nil
-		}
-	}
 	return false, nil
 }

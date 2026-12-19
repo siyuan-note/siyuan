@@ -1258,9 +1258,6 @@ func loadSyncIgnoreLines() (ret []string, err error) {
 	for _, id := range userGuideIDs {
 		ret = append(ret, id+"/**/*")
 	}
-	// 视图状态仅在当前设备使用，不参与数据同步。
-	ret = append(ret, "/storage/view-state.json")
-	ret = append(ret, "/storage/view-state-corrupted-*.json")
 	// 忽略用户指南的数据库 JSON 文件
 	avNames, err := getAllUserGuideAVJSONFiles()
 	if err != nil {

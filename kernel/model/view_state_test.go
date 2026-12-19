@@ -14,7 +14,6 @@ import (
 	"sync"
 	"testing"
 
-	ignore "github.com/sabhiram/go-gitignore"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
@@ -331,32 +330,6 @@ func TestPruneViewStateFieldsUsesFieldOrder(t *testing.T) {
 	}
 	if _, exists := state.Data["field-00001"]; exists {
 		t.Fatal("second oldest field was not pruned")
-	}
-}
-
-func TestViewStateIsIgnoredBySync(t *testing.T) {
-	oldDataDir := util.DataDir
-	util.DataDir = t.TempDir()
-	t.Cleanup(func() {
-		util.DataDir = oldDataDir
-	})
-
-	ignoreLines := mustSyncIgnoreLines(t)
-	lines := map[string]bool{}
-	for _, line := range ignoreLines {
-		lines[line] = true
-	}
-	if !lines["/storage/view-state.json"] || !lines["/storage/view-state-corrupted-*.json"] {
-		t.Fatalf("view state files are not ignored by sync: %#v", lines)
-	}
-	matcher := ignore.CompileIgnoreLines(ignoreLines...)
-	for _, path := range []string{
-		"/storage/view-state.json",
-		"/storage/view-state-corrupted-20260820000000.json",
-	} {
-		if !matcher.MatchesPath(path) {
-			t.Fatalf("view state path is not ignored by sync: %s", path)
-		}
 	}
 }
 

@@ -34,7 +34,7 @@ func TestPathsAffectSync(t *testing.T) {
 	if err := os.MkdirAll(filepath.Dir(syncIgnorePath), 0755); nil != err {
 		t.Fatal(err)
 	}
-	ignoreData := []byte("/ignored/**/*\n!/ignored/keep.txt\n/ignored-only/**/*\n")
+	ignoreData := []byte("/ignored/**/*\n!/ignored/keep.txt\n/ignored-only/**/*\n/storage/local.json\n/storage/view-state*.json\n")
 	if err := os.WriteFile(syncIgnorePath, ignoreData, 0644); nil != err {
 		t.Fatal(err)
 	}
@@ -77,8 +77,7 @@ func TestPathsAffectSync(t *testing.T) {
 		filepath.Join(util.DataDir, "assets", "upload.tmp"),
 		filepath.Join(util.DataDir, "filesys_status_check", "status"),
 		filepath.Join(util.DataDir, "storage", "local.json"),
-		filepath.Join(util.DataDir, "storage", "recent-doc.json"),
-		filepath.Join(util.DataDir, "storage", "ref-used.json"),
+		filepath.Join(util.DataDir, "storage", "view-state-corrupted-123.json"),
 		filepath.Join(util.DataDir, "storage", "view-state.json"),
 	} {
 		writeSyncPathTestFile(t, ignored)
@@ -109,7 +108,12 @@ func TestPathsAffectSyncMetadata(t *testing.T) {
 		{".hidden/.siyuan/file.json", false},
 		{"notebook/.siyuan/conf.json", true},
 		{".siyuan/recovery.tmp", false},
-		{"storage/view-state-corrupted-20260913000000.json", false},
+		{"storage/local.json", true},
+		{"storage/recent-doc.json", true},
+		{"storage/ref-used.json", true},
+		{"storage/view-state.json", true},
+		{"storage/view-state-corrupted-20260913000000.json", true},
+		{"nested/data/storage/local.json", true},
 	} {
 		t.Run(tc.path, func(t *testing.T) {
 			path := filepath.Join(util.DataDir, filepath.FromSlash(tc.path))

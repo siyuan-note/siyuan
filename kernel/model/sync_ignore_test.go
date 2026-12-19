@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"slices"
 	"sort"
 	"strings"
 	"testing"
@@ -166,7 +167,7 @@ func TestSyncPathFilterUsesBoundRoot(t *testing.T) {
 	for _, tc := range []struct {
 		path    string
 		ignored bool
-	}{{"assets/tracked.txt", false}, {"storage/local.json", true}} {
+	}{{"assets/tracked.txt", false}, {"storage/local.json", false}, {"themes/daylight/theme.css", true}} {
 		p := filepath.Join(root, tc.path)
 		writeSyncPathTestFile(t, p)
 		info, err := os.Stat(p)
@@ -427,14 +428,18 @@ func TestSyncIgnoreRepoCompatibility(t *testing.T) {
 	base := t.TempDir()
 	util.DataDir = filepath.Join(base, "data")
 	t.Cleanup(func() { util.DataDir = oldData })
+	// 旧仓库内置忽略前三类文件和同后缀的嵌套文件，视图状态由旧版内核的规则排除。
+	newlyTracked := []string{
+		"storage/local.json", "storage/recent-doc.json", "storage/ref-used.json", "storage/view-state.json",
+		"storage/view-state-corrupted-20260913000000.json", "nested/data/storage/local.json",
+	}
 	paths := []string{
 		".siyuan/searchignore", ".siyuan/embeddingignore", ".siyuan/indexignore", ".siyuan/refsearchignore",
 		".siyuan/data-crypto-backup.json", ".siyuan/conf.json", "box/.siyuan/conf.json",
 		".hidden/file", "box/.hidden/file", "assets/file.tmp", "assets/tracked.txt",
-		"storage/local.json", "storage/recent-doc.json", "storage/ref-used.json", "storage/view-state.json",
-		"storage/view-state-corrupted-20260913000000.json", "nested/data/storage/local.json",
 		"filesys_status_check/file", ".siyuan/filesys_status_check/file", "20210808180117-6v0mkxr/file.sy",
 	}
+	paths = append(paths, newlyTracked...)
 	for _, path := range paths {
 		writeSyncPathTestFile(t, filepath.Join(util.DataDir, path))
 		if err := os.WriteFile(filepath.Join(util.DataDir, path), []byte(path), 0644); err != nil {
@@ -443,7 +448,8 @@ func TestSyncIgnoreRepoCompatibility(t *testing.T) {
 	}
 	key := []byte("0123456789abcdef0123456789abcdef")
 	lines := mustSyncIgnoreLines(t)
-	legacy, err := dejavu.NewRepo(util.DataDir, filepath.Join(base, "repo"), filepath.Join(base, "history"), filepath.Join(base, "temp"), "device", "device", "windows", key, lines, nil)
+	legacyLines := append(lines, "/storage/view-state.json", "/storage/view-state-corrupted-*.json")
+	legacy, err := dejavu.NewRepo(util.DataDir, filepath.Join(base, "repo"), filepath.Join(base, "history"), filepath.Join(base, "temp"), "device", "device", "windows", key, legacyLines, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -474,19 +480,22 @@ func TestSyncIgnoreRepoCompatibility(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	var oldPaths, newPaths []string
+	var wantPaths, newPaths []string
 	tracked := map[string]bool{}
 	for _, file := range previous {
-		oldPaths = append(oldPaths, file.Path)
+		wantPaths = append(wantPaths, file.Path)
+	}
+	for _, path := range newlyTracked {
+		wantPaths = append(wantPaths, "/"+path)
 	}
 	for _, file := range current {
 		newPaths = append(newPaths, file.Path)
 		tracked[file.Path] = true
 	}
-	sort.Strings(oldPaths)
+	sort.Strings(wantPaths)
 	sort.Strings(newPaths)
-	if !reflect.DeepEqual(oldPaths, newPaths) {
-		t.Fatalf("index changed: %v -> %v", oldPaths, newPaths)
+	if !reflect.DeepEqual(wantPaths, newPaths) {
+		t.Fatalf("expected index %v, got %v", wantPaths, newPaths)
 	}
 	for _, path := range paths {
 		if got := PathsAffectSync(filepath.Join(util.DataDir, path)); got != tracked["/"+path] {
@@ -497,6 +506,10 @@ func TestSyncIgnoreRepoCompatibility(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, path := range paths {
+		if slices.Contains(newlyTracked, path) {
+			checkLocalStateAbsent(t, filepath.Join(util.DataDir, path))
+			continue
+		}
 		data, readErr := os.ReadFile(filepath.Join(util.DataDir, path))
 		if readErr != nil || string(data) != path {
 			t.Fatalf("checkout changed %s: %q %v", path, data, readErr)

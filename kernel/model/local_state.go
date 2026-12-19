@@ -31,35 +31,6 @@ func legacyLocalStateName(name string) string {
 	return ""
 }
 
-// 大小写不同的路径必须指向同一个文件，避免迁移或排除区分大小写的卷上的独立用户文件。
-func matchesLegacyLocalState(root, dir, name string) (bool, error) {
-	if !strings.EqualFold(dir, "storage") {
-		return false, nil
-	}
-	canonical := legacyLocalStateName(name)
-	if canonical == "" {
-		return false, nil
-	}
-	if dir == "storage" && name == canonical {
-		return true, nil
-	}
-	expected, err := os.Lstat(filepath.Join(root, "storage", canonical))
-	if os.IsNotExist(err) {
-		return false, nil
-	}
-	if err != nil {
-		return false, err
-	}
-	actual, err := os.Lstat(filepath.Join(root, dir, name))
-	if os.IsNotExist(err) {
-		return false, nil
-	}
-	if err != nil {
-		return false, err
-	}
-	return os.SameFile(expected, actual), nil
-}
-
 var errLocalStateOccupied = errors.New("local state path occupied")
 
 // 只接受普通文件。单独标识同名文件或目录占位，不能将链接、访问失败误判为文件缺失。
@@ -140,20 +111,27 @@ func legacyLocalStateFiles(root string) ([]string, error) {
 	}
 	var files []string
 	for _, entry := range entries {
-		if entry.IsDir() {
-			continue
-		}
-		match, err := matchesLegacyLocalState(root, "storage", entry.Name())
-		if err != nil {
-			return nil, err
-		}
-		if !match {
+		canonical := legacyLocalStateName(entry.Name())
+		if entry.IsDir() || canonical == "" {
 			continue
 		}
 		path := filepath.Join(dir, entry.Name())
 		info, err := os.Lstat(path)
 		if err != nil {
 			return nil, err
+		}
+		// 大小写不同的路径必须指向同一文件，避免迁移或从 Data 包中排除独立的用户文件。
+		if entry.Name() != canonical {
+			expected, err := os.Lstat(filepath.Join(dir, canonical))
+			if os.IsNotExist(err) {
+				continue
+			}
+			if err != nil {
+				return nil, err
+			}
+			if !os.SameFile(expected, info) {
+				continue
+			}
 		}
 		if !info.Mode().IsRegular() {
 			return nil, fmt.Errorf("expected regular local state file: %s", path)

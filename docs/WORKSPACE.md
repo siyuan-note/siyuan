@@ -86,7 +86,7 @@ On each writable startup, the kernel moves these files from the legacy `data/sto
 
 Read-only sessions can still read unmigrated files. If a regular file blocks the `local/` directory or a directory occupies the destination file's path, the kernel can read the old file and leaves the blocking item untouched. Resolve the conflict and restart to retry. Importing an older Data archive saves its local state in a separate folder under `local/backup/` without activating it, even in an empty workspace.
 
-Sync and snapshots still ignore the old paths in case an older version recreates the files. Existing exclusions for the user guide, its sample databases and the file system checks still apply.
+Sync and snapshots no longer exclude these legacy paths by default. If migration fails or an older version recreates the files, any copies left in `data/storage/` are treated like other data. They may sync to other devices, and checking out an earlier snapshot may overwrite or remove them. User-defined `syncignore` rules and the built-in exclusions for the user guide, its sample databases and file system checks still apply.
 
 ---
 

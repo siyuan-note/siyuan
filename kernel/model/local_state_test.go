@@ -171,6 +171,9 @@ func TestLocalStateBlockedTarget(t *testing.T) {
 			if err := migrateLocalState(); err == nil {
 				t.Fatal("migration accepted a blocked destination")
 			}
+			if !PathsAffectSync(source) {
+				t.Fatal("failed migration left an implicitly ignored file in data")
+			}
 			if storage, err := getLocalStorageWithError(); err != nil || storage["plugin-key"] != "keep" {
 				t.Fatalf("legacy storage unavailable: %v %v", storage, err)
 			}
@@ -358,8 +361,8 @@ func TestLocalStateCaseVariants(t *testing.T) {
 		} else {
 			checkLocalStateFile(t, path, value)
 		}
-		if PathsAffectSync(path) == aliases {
-			t.Errorf("wrong sync decision for %s, aliases=%v", path, aliases)
+		if !PathsAffectSync(path) {
+			t.Errorf("unexpected sync exclusion for %s", path)
 		}
 	}
 	archive, err := exportData(filepath.Join(util.TempDir, "export", "case"))
@@ -441,14 +444,6 @@ func TestLocalStateSyncAndCheckout(t *testing.T) {
 		if err := migrateLocalState(); err != nil {
 			t.Fatal(err)
 		}
-		// 在不区分大小写的卷上，让一端的旧版文件使用不同的大小写，另一端使用标准文件名。
-		_, aliasErr := os.Stat(filepath.Join(data, "STORAGE"))
-		for name := range localStateFixtures {
-			if device == "a" && aliasErr == nil {
-				name = strings.ToUpper(name)
-			}
-			writeLocalStateFixture(t, filepath.Join(data, "storage", name), "legacy-"+device)
-		}
 		repoPath := filepath.Join(root, "repo")
 		backend := cloud.NewLocal(&cloud.BaseCloud{Conf: &cloud.Conf{Dir: "main", RepoPath: repoPath, AvailableSize: 1 << 30, Local: &cloud.ConfLocal{Endpoint: filepath.Join(base, "cloud")}}})
 		repo, err := dejavu.NewRepoWithOptions(dejavu.Options{
@@ -464,21 +459,16 @@ func TestLocalStateSyncAndCheckout(t *testing.T) {
 	}
 	a, b := newRepo("a"), newRepo("b")
 	shared := []string{"storage/av/20261021000000-abcdefg.json", "20261021000000-abcdefg/.siyuan/conf.json"}
+	// 模拟旧版本在迁移后重新写入文件。仍在 data 内的文件应与普通数据库一样参与同步和签出。
+	for name := range localStateFixtures {
+		shared = append(shared, "storage/"+name)
+	}
 	for _, name := range shared {
 		writeCheckoutSourceTestFile(t, a, name, []byte("first"), 10)
 	}
 	before, err := a.Index("first", false, nil)
 	if err != nil {
 		t.Fatal(err)
-	}
-	files, err := a.GetFiles(before)
-	if err != nil {
-		t.Fatal(err)
-	}
-	for _, file := range files {
-		if _, ok := localStateFixtures[strings.ToLower(filepath.Base(file.Path))]; ok {
-			t.Fatalf("indexed local state %s", file.Path)
-		}
 	}
 	for _, name := range shared {
 		writeCheckoutSourceTestFile(t, a, name, []byte("second"), 20)
@@ -501,7 +491,6 @@ func TestLocalStateSyncAndCheckout(t *testing.T) {
 	for _, device := range []string{"a", "b"} {
 		for name, value := range localStateFixtures {
 			checkLocalStateFile(t, filepath.Join(base, device, "local", name), device+value)
-			checkLocalStateFile(t, filepath.Join(base, device, "data", "storage", name), "legacy-"+device)
 		}
 	}
 }

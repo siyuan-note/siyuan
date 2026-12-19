@@ -1,4 +1,5 @@
 {
+	"flashcardSearchOrCreateTag": "Label zoeken of aanmaken",
 	"trustRemoteAppLinks": "Toestaan dat links externe apps openen",
 	"trustRemoteAppLinksTip": "Na inschakeling kunt u op links in externe documenten klikken om Zotero, VS Code, VS Code Insiders of Obsidian op dit apparaat te openen. Schakel dit alleen in als u de inhoud vertrouwt",
 	"repoSyncFailed": "Synchronisatie mislukt",

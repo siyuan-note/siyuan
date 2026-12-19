@@ -74,6 +74,12 @@ test("current card tag search fits the dialog without a horizontal scrollbar", {
             dialog.style.width = width + "px";
             const field = search.getBoundingClientRect();
             const tags = list.getBoundingClientRect();
+            const parent = dialog.querySelector('[data-type="createTagParent"]').getBoundingClientRect();
+            const create = dialog.querySelector('[data-type="createTag"]').getBoundingClientRect();
+            if (parent.width <= 0 || parent.right >= create.left || Math.abs(parent.left - field.left) > 1 ||
+                Math.abs(create.right - field.right) > 1 || Math.abs(parent.bottom - create.bottom) > 1) {
+                throw new Error("Tag creation controls are misaligned at " + width + "px");
+            }
             if (field.width === 0 || Math.abs(field.right - tags.right) > 1 || Math.abs(field.left - tags.left) > 1 ||
                 body.scrollWidth > body.clientWidth || content.scrollWidth > content.clientWidth) {
                 throw new Error("Tag search overflows at " + width + "px: " + JSON.stringify({

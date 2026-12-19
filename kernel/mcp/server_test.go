@@ -5,6 +5,7 @@
 package mcp
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -13,6 +14,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -187,6 +189,83 @@ func TestModernProtocolClient(t *testing.T) {
 	}
 	if !found {
 		t.Fatal("dynamically registered tool was not listed")
+	}
+}
+
+func TestDatabaseEnumCompatibilityOverMCP(t *testing.T) {
+	server, httpServer := newTestHTTPServer(t)
+	database := *tools.DatabaseTool
+	before, err := json.Marshal(database.InputSchema)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// 仅替换写入逻辑，使用实际的数据库工具声明和服务端参数校验。
+	database.BoxLeaseResolver = nil
+	database.OutputSchema = nil
+	database.Handler = func(map[string]any) (tools.CallToolResult, error) {
+		return tools.CallToolResult{Content: []tools.ContentItem{{Type: "text", Text: "accepted"}}}, nil
+	}
+	syncTool(server, database.Name, &database)
+	plugin := database
+	plugin.Name, plugin.Source = "plugin_database", "plugin"
+	syncTool(server, plugin.Name, &plugin)
+
+	client := mcpsdk.NewClient(&mcpsdk.Implementation{Name: "database-test", Version: "1.0.0"}, nil)
+	session, err := client.Connect(t.Context(), &mcpsdk.StreamableClientTransport{Endpoint: httpServer.URL}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { session.Close() })
+	result, err := session.ListTools(t.Context(), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	schemas := map[string]tools.ToolSchema{}
+	for _, tool := range result.Tools {
+		data, err := json.Marshal(tool.InputSchema)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var schema tools.ToolSchema
+		if err = json.Unmarshal(data, &schema); err != nil {
+			t.Fatal(err)
+		}
+		schemas[tool.Name] = schema
+	}
+
+	properties := schemas[database.Name].Properties
+	config := properties["config"].Properties
+	source := database.InputSchema.Properties["config"].Properties
+	checkEnum := func(name string, got, original tools.Property) {
+		t.Helper()
+		values, _ := json.Marshal(original.Enum)
+		if got.Type != "string" || got.Enum != nil || !strings.Contains(got.Description, string(values)) || !strings.Contains(got.Description, original.Description) {
+			t.Errorf("unexpected %s declaration: %+v", name, got)
+		}
+	}
+	checkEnum("numberFormat", config["numberFormat"], source["numberFormat"])
+	checkEnum("dateFormat", config["dateFormat"], source["dateFormat"])
+	checkEnum("rollup.operator", config["rollup"].Properties["operator"], source["rollup"].Properties["operator"])
+	if !slices.Equal(properties["action"].Enum, database.InputSchema.Properties["action"].Enum) {
+		t.Error("ordinary action enum changed")
+	}
+	if !slices.Equal(schemas[plugin.Name].Properties["config"].Properties["dateFormat"].Enum, source["dateFormat"].Enum) {
+		t.Error("plugin enum changed")
+	}
+	if after, err := json.Marshal(database.InputSchema); err != nil || !bytes.Equal(before, after) {
+		t.Fatal("MCP registration mutated the execution schema")
+	}
+	for _, value := range []string{"", "percent", "invented"} {
+		call, err := session.CallTool(t.Context(), &mcpsdk.CallToolParams{
+			Name:      database.Name,
+			Arguments: map[string]any{"action": "key_update", "config": map[string]any{"numberFormat": value}},
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if call.IsError != (value == "invented") {
+			t.Errorf("unexpected validation result for %q: %+v", value, call)
+		}
 	}
 }
 

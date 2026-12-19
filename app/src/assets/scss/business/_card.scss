@@ -1251,6 +1251,19 @@
     }
   }
 
+  &__v2-tag-create {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+
+    > label {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      gap: 6px;
+    }
+  }
+
   &__v2-selected-tags {
     max-height: 25%;
     overflow: auto;

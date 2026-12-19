@@ -1,4 +1,5 @@
 {
+	"flashcardSearchOrCreateTag": "ابحث عن وسم أو أنشئ وسمًا جديدًا",
 	"trustRemoteAppLinks": "السماح للروابط بفتح تطبيقات خارجية",
 	"trustRemoteAppLinksTip": "عند التمكين يمكن للنقر على روابط المستندات البعيدة فتح Zotero أو VS Code أو VS Code Insiders أو Obsidian على هذا الجهاز. فعّل هذا الخيار فقط إذا كنت تثق بمحتوى المستندات",
 	"repoSyncFailed": "فشلت المزامنة",

@@ -1370,6 +1370,7 @@ export const openFlashcardV2Preview = (cardIDs: string[], initialIndex = 0,
 <div class="fn__none" data-flashcard-answer><div class="fn__hr"></div><div class="protyle-wysiwyg" contenteditable="false"></div></div>
 </div>
 <div data-flashcard-action="reveal" class="card__v2-preview-actions">
+${draft ? `<button data-type="back" class="b3-button b3-button--outline">${window.siyuan.languages.back}</button>` : ""}
 <button data-type="reset" class="b3-button b3-button--outline">${window.siyuan.languages.refresh}</button>
 <button data-type="show" class="b3-button b3-button--text" disabled>${window.siyuan.languages.cardShowAnswer}</button>
 <button data-type="retry" class="b3-button b3-button--text fn__none">${window.siyuan.languages.retry}</button>
@@ -1409,6 +1410,10 @@ export const openFlashcardV2Preview = (cardIDs: string[], initialIndex = 0,
     dialog.element.addEventListener("click", (event) => {
         const button = (event.target as HTMLElement).closest<HTMLButtonElement>("button[data-type]");
         if (!button || button.disabled) {
+            return;
+        }
+        if (draft && button.dataset.type === "back") {
+            dialog.destroy();
             return;
         }
         if (button.dataset.type === "show" && rendered) {

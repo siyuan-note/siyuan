@@ -6,7 +6,7 @@
 		"id": "20200828105441-r76vmu5",
 		"title": "内核参数",
 		"type": "doc",
-		"updated": "20261016112115"
+		"updated": "20261219111244"
 	},
 	"Children": [
 		{
@@ -411,7 +411,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220517143906-cd8h1g8",
-				"updated": "20260914011526"
+				"updated": "20261219111244"
 			},
 			"Children": [
 				{
@@ -584,6 +584,15 @@
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
 					"TextMarkTextContent": "sr"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "sv"
 				},
 				{
 					"Type": "NodeText",

@@ -866,3 +866,54 @@ func TestUpgradeSpec5(t *testing.T) {
 		t.Fatalf("empty filters should become empty AND root group")
 	}
 }
+
+func TestNumberFilterEmptyAndZero(t *testing.T) {
+	empty := &Value{Type: KeyTypeNumber, Number: &ValueNumber{}}
+	zero := &Value{Type: KeyTypeNumber, Number: &ValueNumber{IsNotEmpty: true}}
+	for op, threshold := range map[FilterOperator]float64{
+		FilterOperatorIsGreater: -10, FilterOperatorIsGreaterOrEqual: 0,
+		FilterOperatorIsLess: 10, FilterOperatorIsLessOrEqual: 0,
+	} {
+		other := &Value{Type: KeyTypeNumber, Number: &ValueNumber{Content: threshold, IsNotEmpty: true}}
+		if empty.filter(other, nil, nil, op, "") || !zero.filter(other, nil, nil, op, "") {
+			t.Errorf("%s %v should match zero but exclude empty cells", op, threshold)
+		}
+		if !empty.filter(empty, nil, nil, op, "") {
+			t.Errorf("unset threshold should not filter for %s", op)
+		}
+	}
+	if !empty.filter(zero, nil, nil, FilterOperatorIsNotEqual, "") || !empty.filter(nil, nil, nil, FilterOperatorIsEmpty, "") {
+		t.Fatal("an empty cell should remain empty and unequal to zero")
+	}
+}
+
+func TestTemplateFilterComparison(t *testing.T) {
+	for _, tc := range []struct {
+		left, right string
+		op          FilterOperator
+		want        bool
+	}{
+		{"9", "10", FilterOperatorIsGreater, false},
+		{"120", "10", FilterOperatorIsGreater, true},
+		{"12345.5", "5", FilterOperatorIsLess, false},
+		{"-10", "-2", FilterOperatorIsLess, true},
+		{"10", "10.0", FilterOperatorIsGreaterOrEqual, true},
+		{"10.0", "10", FilterOperatorIsLessOrEqual, true},
+		{"10.0", "10", FilterOperatorIsEqual, false},
+		{"v9", "v10", FilterOperatorIsGreater, true},
+		{" 1e2 ", "99", FilterOperatorIsGreater, true},
+		{"apple", "banana", FilterOperatorIsLess, true},
+		{"9", " ", FilterOperatorIsLess, true},
+	} {
+		value := &Value{Type: KeyTypeTemplate, Template: &ValueTemplate{Content: tc.left}}
+		filter := &ViewFilter{Operator: tc.op, Value: &Value{Type: KeyTypeTemplate, Template: &ValueTemplate{Content: tc.right}}}
+		if got := value.Filter(filter, nil, "", nil, nil); got != tc.want {
+			t.Errorf("%q %s %q = %t, want %t", tc.left, tc.op, tc.right, got, tc.want)
+		}
+		filter.ValueSource = ValueSourceRendered
+		rendered := &Value{Type: KeyTypeText, Text: &ValueText{Content: "original"}, RenderedContent: tc.left}
+		if got := evalLeaf(filter, []*Value{rendered}, 0, nil, "item", nil, nil); got != tc.want {
+			t.Errorf("rendered %q %s %q = %t, want %t", tc.left, tc.op, tc.right, got, tc.want)
+		}
+	}
+}

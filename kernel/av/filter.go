@@ -5,6 +5,8 @@
 package av
 
 import (
+	"cmp"
+	"math"
 	"reflect"
 	"slices"
 	"strconv"
@@ -1100,13 +1102,13 @@ func (value *Value) filter(other *Value, relativeDate, relativeDate2 *RelativeDa
 			case FilterOperatorIsNotEqual:
 				return value.Number.Content != other.Number.Content || value.Number.IsNotEmpty != other.Number.IsNotEmpty
 			case FilterOperatorIsGreater:
-				return value.Number.Content > other.Number.Content
+				return value.Number.IsNotEmpty && value.Number.Content > other.Number.Content
 			case FilterOperatorIsGreaterOrEqual:
-				return value.Number.Content >= other.Number.Content
+				return value.Number.IsNotEmpty && value.Number.Content >= other.Number.Content
 			case FilterOperatorIsLess:
-				return value.Number.Content < other.Number.Content
+				return value.Number.IsNotEmpty && value.Number.Content < other.Number.Content
 			case FilterOperatorIsLessOrEqual:
-				return value.Number.Content <= other.Number.Content
+				return value.Number.IsNotEmpty && value.Number.Content <= other.Number.Content
 			}
 		}
 	case KeyTypeDate:
@@ -1266,26 +1268,21 @@ func (value *Value) filter(other *Value, relativeDate, relativeDate2 *RelativeDa
 					return true
 				}
 				return value.Template.Content != other.Template.Content
-			case FilterOperatorIsGreater:
+			case FilterOperatorIsGreater, FilterOperatorIsGreaterOrEqual, FilterOperatorIsLess, FilterOperatorIsLessOrEqual:
 				if "" == strings.TrimSpace(other.Template.Content) {
 					return true
 				}
-				return value.Template.Content > other.Template.Content
-			case FilterOperatorIsGreaterOrEqual:
-				if "" == strings.TrimSpace(other.Template.Content) {
-					return true
+				order := compareTemplateFilterValues(value.Template.Content, other.Template.Content)
+				switch operator {
+				case FilterOperatorIsGreater:
+					return order > 0
+				case FilterOperatorIsGreaterOrEqual:
+					return order >= 0
+				case FilterOperatorIsLess:
+					return order < 0
+				case FilterOperatorIsLessOrEqual:
+					return order <= 0
 				}
-				return value.Template.Content >= other.Template.Content
-			case FilterOperatorIsLess:
-				if "" == strings.TrimSpace(other.Template.Content) {
-					return true
-				}
-				return value.Template.Content < other.Template.Content
-			case FilterOperatorIsLessOrEqual:
-				if "" == strings.TrimSpace(other.Template.Content) {
-					return true
-				}
-				return value.Template.Content <= other.Template.Content
 			case FilterOperatorContains:
 				if "" == strings.TrimSpace(other.Template.Content) {
 					return true
@@ -1332,6 +1329,16 @@ func (value *Value) filter(other *Value, relativeDate, relativeDate2 *RelativeDa
 		}
 	}
 	return false
+}
+
+func compareTemplateFilterValues(left, right string) int {
+	// 仅完整的数值按大小比较，避免把标签、版本号等文本中的数字提取出来参与比较。
+	a, errA := strconv.ParseFloat(strings.TrimSpace(left), 64)
+	b, errB := strconv.ParseFloat(strings.TrimSpace(right), 64)
+	if errA == nil && errB == nil && !math.IsNaN(a) && !math.IsNaN(b) && !math.IsInf(a, 0) && !math.IsInf(b, 0) {
+		return cmp.Compare(a, b)
+	}
+	return strings.Compare(left, right)
 }
 
 func filterTextContent(operator FilterOperator, valueContent, otherValueContent string) bool {

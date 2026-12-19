@@ -6,7 +6,7 @@
 		"id": "20200924100717-yzwzn64",
 		"title": "Kernel parameter",
 		"type": "doc",
-		"updated": "20261016112115"
+		"updated": "20261219111244"
 	},
 	"Children": [
 		{
@@ -358,7 +358,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220517144139-7q5hnts",
-				"updated": "20260914011526"
+				"updated": "20261219111244"
 			},
 			"Children": [
 				{
@@ -531,6 +531,15 @@
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
 					"TextMarkTextContent": "sr"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "sv"
 				},
 				{
 					"Type": "NodeText",

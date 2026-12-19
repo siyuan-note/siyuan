@@ -1,4 +1,5 @@
 {
+	"flashcardSearchOrCreateTag": "Tìm hoặc tạo thẻ mới",
 	"trustRemoteAppLinks": "Cho phép liên kết mở ứng dụng bên ngoài",
 	"trustRemoteAppLinksTip": "Khi bật bạn có thể nhấp vào liên kết trong tài liệu từ xa để mở Zotero, VS Code, VS Code Insiders hoặc Obsidian trên thiết bị này. Chỉ bật nếu bạn tin tưởng nội dung tài liệu",
 	"repoSyncFailed": "Đồng bộ thất bại",

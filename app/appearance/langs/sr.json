@@ -1,4 +1,5 @@
 {
+	"flashcardSearchOrCreateTag": "Претражи или направи нову ознаку",
 	"trustRemoteAppLinks": "Dozvoli otvaranje spoljnih aplikacija putem veza",
 	"trustRemoteAppLinksTip": "Nakon uključivanja klikom na veze u udaljenim dokumentima možete otvoriti Zotero, VS Code, VS Code Insiders ili Obsidian na ovom uređaju. Uključite samo ako verujete sadržaju dokumenata",
 	"repoSyncFailed": "Sinhronizacija nije uspela",

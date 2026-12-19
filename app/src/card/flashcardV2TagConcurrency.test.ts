@@ -123,7 +123,7 @@ const openTags = (target: "card" | "source", ids: string | string[]) => {
     const node = (key: string): any => {
         if (!nodes.has(key)) {
             const classes = new Set<string>();
-            nodes.set(key, {value: key === "[data-tag-name]" ? "new" : "", disabled: false, innerHTML: "",
+            nodes.set(key, {value: "", disabled: false, innerHTML: "",
                 addEventListener: (type: string, handler: (event?: unknown) => void) => handlers.set(`${key}:${type}`, handler),
                 focus() {}, querySelectorAll: (): HTMLButtonElement[] => [],
                 classList: {add: (name: string) => classes.add(name), remove: (name: string) => classes.delete(name),
@@ -138,6 +138,7 @@ const openTags = (target: "card" | "source", ids: string | string[]) => {
     const requests: Array<{tagIDs: string[], targetType: string, operationID: string}> = [];
     let errors = 0;
     let release: () => void;
+    let creationRequest: unknown;
     let creationCallback: (value: unknown) => void;
     let assignmentRelease: (success: boolean) => void;
     let operation = 0;
@@ -153,8 +154,12 @@ const openTags = (target: "card" | "source", ids: string | string[]) => {
             if (options.beforeClose()) {element.isConnected = false; options.destroyCallback();}
         }},
         fetchPost: (url: string, payload: typeof requests[number], callback: (value: unknown) => void) => {
-            if (url.endsWith("listEntities")) {callback({data: {entities: [{entityID: "old", payload: {id: "old"}}]}}); return Promise.resolve();}
-            if (url.endsWith("saveTag")) {creationCallback = callback; return new Promise<void>(resolve => {release = resolve;});}
+            if (url.endsWith("listEntities")) {callback({data: {entities: [{entityID: "old", payload: {id: "old", name: "Old"}}]}}); return Promise.resolve();}
+            if (url.endsWith("saveTag")) {
+                creationRequest = payload;
+                creationCallback = callback;
+                return new Promise<void>(resolve => {release = resolve;});
+            }
             assert.equal(url, "/api/flashcard/setTagAssignments");
             requests.push(payload);
             return new Promise<void>(resolve => {
@@ -190,9 +195,18 @@ const openTags = (target: "card" | "source", ids: string | string[]) => {
     return {
         element, attrs, options, node, edit, requests,
         get childClose() {return childClose;},
+        get creationRequest() {return creationRequest;},
         get creationCallback() {return creationCallback;},
         get refreshes() {return refreshes;},
         get errors() {return errors;},
+        search: (value: string) => {
+            node("[data-tag-search]").value = value;
+            handlers.get("[data-tag-search]:input")();
+        },
+        parent: (value: string) => {
+            node('[data-type="createTagParent"]').value = value;
+            handlers.get('[data-type="createTagParent"]:change')();
+        },
         create: () => handlers.get('[data-type="createTag"]:click')(),
         finishCreation: () => release(),
         finishSave: (success = true) => assignmentRelease(success),
@@ -227,8 +241,9 @@ test("single card saves immediately, coalesces rapid changes and finishes before
 
 test("new source tags save automatically and failed assignments can be retried", async () => {
     const editor = openTags("source", "a");
+    editor.search("new");
     editor.create();
-    editor.creationCallback({data: {entityID: "same", payload: {id: "same"}}});
+    editor.creationCallback({data: {entityID: "same", payload: {id: "same", name: "new"}}});
     editor.finishCreation();
     await flush();
     assert.deepEqual(editor.requests[0].tagIDs, ["same"]);
@@ -265,6 +280,7 @@ test("batch tags require confirmation and serialize creation, editing and assign
     const childClose = editor.childClose;
     childClose();
     assert.equal(attrs.has("aria-busy"), false);
+    editor.search("new");
     create();
     assert.equal(attrs.get("aria-busy"), "true");
     edit();
@@ -305,4 +321,35 @@ test("batch tags require confirmation and serialize creation, editing and assign
     assert.equal(lateRenders, 0);
     assert.equal(editor.refreshes, 1);
     assert.equal(requests.length, 1);
+});
+
+test("tag creation uses the search value and checks siblings when the parent changes", async () => {
+    const editor = openTags("card", "a");
+    assert.doesNotMatch(editor.options.content, /data-tag-name|<details/);
+    const button = editor.node('[data-type="createTag"]');
+    for (const query of ["  ", " old ", "ＯＬＤ"]) {
+        editor.search(query);
+        assert.equal(button.disabled, true);
+        editor.create();
+        assert.equal(editor.creationCallback, undefined);
+    }
+    editor.search("Ol");
+    assert.equal(button.disabled, false);
+    editor.search(" Old ");
+    editor.parent("old");
+    assert.equal(button.disabled, false);
+    editor.create();
+    assert.deepEqual(structuredClone(editor.creationRequest), {
+        operationID: "same", tagID: "same", parentID: "old", name: "Old", updatedAt: 1,
+    });
+    editor.creationCallback({data: {entityID: "same", payload: {id: "same", name: "Old", parentID: "old"}}});
+    editor.finishCreation();
+    await flush();
+    assert.equal(editor.node("[data-tag-search]").value, "");
+    assert.equal(button.disabled, true);
+    assert.deepEqual(editor.requests[0].tagIDs, ["same"]);
+    editor.finishSave();
+    await flush();
+    editor.search("Old");
+    assert.equal(button.disabled, true);
 });

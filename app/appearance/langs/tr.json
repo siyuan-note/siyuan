@@ -1,4 +1,5 @@
 {
+	"flashcardSearchOrCreateTag": "Etiket ara veya yeni etiket oluştur",
 	"trustRemoteAppLinks": "Bağlantıların harici uygulamaları açmasına izin ver",
 	"trustRemoteAppLinksTip": "Etkinleştirildiğinde uzak belgelerdeki bağlantılara tıklayarak bu cihazda Zotero, VS Code, VS Code Insiders veya Obsidian açabilirsiniz. Yalnızca belge içeriğine güveniyorsanız etkinleştirin",
 	"repoSyncFailed": "Eşitleme başarısız",

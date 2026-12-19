@@ -1,4 +1,5 @@
 {
+	"flashcardSearchOrCreateTag": "Vyhľadať alebo vytvoriť značku",
 	"trustRemoteAppLinks": "Povoliť otváranie externých aplikácií cez odkazy",
 	"trustRemoteAppLinksTip": "Po zapnutí môžete kliknutím na odkazy vo vzdialených dokumentoch otvoriť Zotero, VS Code, VS Code Insiders alebo Obsidian na tomto zariadení. Zapnite len vtedy, ak dôverujete obsahu dokumentov",
 	"repoSyncFailed": "Synchronizácia zlyhala",

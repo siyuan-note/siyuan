@@ -2,15 +2,27 @@
 // Copyright (c) 2020-present, b3log.org
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-package agent
+package tools
 
 import (
 	"encoding/json"
 	"strings"
 )
 
-// 模型侧展开本地引用并简化存在性约束；执行仍使用注册时编译的完整 schema 校验。
-func nativeModelSchema(value any) any {
+// NativeModelSchema 在内置智能体侧展开本地引用并简化存在性约束；执行仍使用注册时编译的完整 schema 校验。
+func NativeModelSchema(value any) any {
+	return projectNativeSchema(value, true)
+}
+
+// MCPInputSchema 仅对内置工具声明做空字符串枚举兼容，保留引用、组合约束和插件原始声明。
+func (tool *Tool) MCPInputSchema() any {
+	if tool.Source != "native" && tool.Source != "" {
+		return tool.InputSchema
+	}
+	return projectNativeSchema(tool.InputSchema, false)
+}
+
+func projectNativeSchema(value any, forAgent bool) any {
 	data, err := json.Marshal(value)
 	if err != nil {
 		return value
@@ -26,7 +38,7 @@ func nativeModelSchema(value any) any {
 			complete = false
 			return schema
 		}
-		if ref, ok := schema["$ref"].(string); ok && strings.HasPrefix(ref, "#/$defs/") {
+		if ref, ok := schema["$ref"].(string); forAgent && ok && strings.HasPrefix(ref, "#/$defs/") {
 			defs, _ := root["$defs"].(map[string]any)
 			name := strings.ReplaceAll(strings.ReplaceAll(strings.TrimPrefix(ref, "#/$defs/"), "~1", "/"), "~0", "~")
 			if target, ok := defs[name].(map[string]any); ok {
@@ -52,7 +64,7 @@ func nativeModelSchema(value any) any {
 						presenceOnly = false
 					}
 				}
-				if presenceOnly {
+				if forAgent && presenceOnly {
 					delete(schema, keyword)
 				} else {
 					for i, alternative := range alternatives {
@@ -74,7 +86,11 @@ func nativeModelSchema(value any) any {
 				}
 			}
 		}
-		if properties, ok := schema["properties"].(map[string]any); ok {
+		for _, keyword := range []string{"properties", "$defs"} {
+			if forAgent && keyword == "$defs" {
+				continue
+			}
+			properties, _ := schema[keyword].(map[string]any)
 			for key, value := range properties {
 				if property, ok := value.(map[string]any); ok {
 					properties[key] = project(property, depth+1)
@@ -92,6 +108,8 @@ func nativeModelSchema(value any) any {
 	if !complete {
 		return value
 	}
-	delete(projected, "$defs")
+	if forAgent {
+		delete(projected, "$defs")
+	}
 	return projected
 }

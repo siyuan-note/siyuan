@@ -1,4 +1,5 @@
 {
+	"flashcardSearchOrCreateTag": "חיפוש תגית או יצירת תגית חדשה",
 	"trustRemoteAppLinks": "לאפשר לקישורים לפתוח יישומים חיצוניים",
 	"trustRemoteAppLinksTip": "לאחר ההפעלה לחיצה על קישורים במסמכים מרוחקים יכולה לפתוח במכשיר זה את Zotero,‏ VS Code,‏ VS Code Insiders או Obsidian. יש להפעיל רק אם תוכן המסמכים מהימן",
 	"repoSyncFailed": "הסנכרון נכשל",

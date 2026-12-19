@@ -52,6 +52,7 @@ const resolveAppLanguage = (languageTags?: string[] | null): string => {
         "ru": "ru",
         "sk": "sk",
         "sr": "sr",
+        "sv": "sv",
         "th": "th",
         "tr": "tr",
         "uk": "uk",

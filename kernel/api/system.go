@@ -395,7 +395,7 @@ func normalizeCustomEmojiData(data []byte) (normalized []byte, ext string, err e
 		return data, ext, nil
 	}
 
-	sanitizedSVG, sanitizeErr := util.SanitizeSVG(string(data))
+	sanitizedSVG, sanitizeErr := util.SanitizeEmojiSVG(string(data))
 	if sanitizeErr == nil {
 		return []byte(sanitizedSVG), ".svg", nil
 	}

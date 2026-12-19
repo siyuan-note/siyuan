@@ -120,7 +120,7 @@ func (tx *Transaction) doConvertList(op *Operation) *TxErr {
 			return fail(err)
 		}
 	}
-	if err = saveDocumentConversionHistory(sourceTrees); err != nil {
+	if err = saveListConversionHistory(sourceTrees); err != nil {
 		return fail(err)
 	}
 	for _, tree := range ordered {
@@ -516,7 +516,7 @@ func listConversionResult(state *listConversionState, undo bool) apicontract.Tra
 }
 
 // 历史目录独立于同秒其他操作，文档及数据库快照保持配对；加密数据直接保存经过认证读取的密文。
-func saveDocumentConversionHistory(trees []*parse.Tree) error {
+func saveListConversionHistory(trees []*parse.Tree) error {
 	dir := filepath.Join(util.HistoryDir, time.Now().Format("2006-01-02-150405.000000000")+"-"+HistoryOpFormat)
 	if err := os.MkdirAll(dir, 0755); err != nil {
 		return err

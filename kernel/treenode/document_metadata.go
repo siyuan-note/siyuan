@@ -58,7 +58,6 @@ func ensureDocumentMetadata(database *sql.DB) error {
 			title_format TEXT NOT NULL, source_spec TEXT NOT NULL, revision TEXT NOT NULL,
 			PRIMARY KEY (box_id, id))`,
 		`CREATE INDEX IF NOT EXISTS idx_document_metadata_parent_title ON document_metadata(box_id, parent_id, title_text, id)`,
-		`CREATE INDEX IF NOT EXISTS idx_document_metadata_exact_title ON document_metadata(box_id, trim(title_text, '` + titleSpace + `'), id)`,
 		`CREATE TABLE IF NOT EXISTS document_metadata_state (box_id TEXT PRIMARY KEY, version INTEGER NOT NULL, state TEXT NOT NULL)`,
 		`CREATE TABLE IF NOT EXISTS document_metadata_pending (
 			box_id TEXT NOT NULL, id TEXT NOT NULL, path TEXT NOT NULL, revision TEXT NOT NULL,

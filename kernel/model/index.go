@@ -589,7 +589,6 @@ func subscribeSQLEvents() {
 	})
 
 	eventbus.Subscribe(eventbus.EvtSQLIndexFlushed, func() {
-		preRefIndexChanged.Store(true)
 		Conf.m.Lock()
 		Conf.DataIndexState = 0
 		Conf.m.Unlock()

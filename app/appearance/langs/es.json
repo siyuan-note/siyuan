@@ -1,12 +1,4 @@
 {
-	"preRefCurrent": "Solo esta aparición",
-	"preRefAll": "Convertir todos los orígenes",
-	"preBlockRef": "Referencia anticipada",
-	"preDailyNote": "Referencia anticipada a una nota diaria",
-	"preRefSources": "Orígenes",
-	"preRefSelf": "El destino es este documento. Se ha conservado la referencia anticipada.",
-	"preRefApply": "Convertir los orígenes seleccionados",
-	"preRefPartial": "Se convirtieron ${x} referencias anticipadas. Vuelve a intentarlo con las ${y} restantes.",
 	"restartInSafeModeTip": "El modo seguro desactiva los complementos, los fragmentos de CSS y JS y los scripts de los temas, y restablece los temas e iconos predeterminados",
 	"restartInSafeMode": "Reiniciar en modo seguro",
 	"restartApp": "Reiniciar",

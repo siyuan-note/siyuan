@@ -12,7 +12,7 @@ export const isAndroidWordSelectionPending = (blockElement: Element) => {
 };
 
 const WORD_SELECTION_BOUNDARY = '[contenteditable="false"], a, img, svg, br, input, textarea, select, button, ' +
-    '[data-type~="a"], [data-type~="pre-block-ref"], [data-type~="block-ref"], [data-type~="virtual-block-ref"], [data-type~="code"], ' +
+    '[data-type~="a"], [data-type~="block-ref"], [data-type~="virtual-block-ref"], [data-type~="code"], ' +
     '[data-type~="kbd"], [data-type~="tag"], [data-type~="inline-math"], [data-type~="file-annotation-ref"], ' +
     '[data-type~="inline-memo"], .protyle-action, .protyle-attr';
 

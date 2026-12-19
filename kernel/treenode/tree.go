@@ -142,7 +142,7 @@ const BaseSpec = "2"
 
 const DocumentTitleSpec = "6"
 
-var CurrentSpec = PreBlockRefSpec
+var CurrentSpec = RichDocumentTitleSpec
 
 var ErrSpecTooNew = fmt.Errorf("the document spec is too new")
 
@@ -224,16 +224,6 @@ func UpgradeSpec(tree *parse.Tree) (upgraded bool) {
 		if spec, err := strconv.Atoi(tree.Root.Spec); err == nil && spec < 7 {
 			tree.Root.Spec = RichDocumentTitleSpec
 		}
-	}
-	// 旧客户端不能往返预引用的目标字段，仅提升实际使用该标记的文档。
-	if version, err := strconv.Atoi(tree.Root.Spec); err == nil && version < 8 {
-		ast.Walk(tree.Root, func(n *ast.Node, entering bool) ast.WalkStatus {
-			if entering && IsPreBlockRef(n) {
-				tree.Root.Spec = PreBlockRefSpec
-				return ast.WalkStop
-			}
-			return ast.WalkContinue
-		})
 	}
 	return oldSpec != tree.Root.Spec
 }

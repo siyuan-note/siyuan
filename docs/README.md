@@ -13,7 +13,6 @@
 | Document titles and addressing | [DOCUMENT-ADDRESSING.md](DOCUMENT-ADDRESSING.md) | [DOCUMENT-ADDRESSING.zh-CN.md](DOCUMENT-ADDRESSING.zh-CN.md) |
 | Database sub-items | [DATABASE-SUBITEMS.md](DATABASE-SUBITEMS.md) | [DATABASE-SUBITEMS.zh-CN.md](DATABASE-SUBITEMS.zh-CN.md) |
 | Long-term memory | [LONG-TERM-MEMORY.md](LONG-TERM-MEMORY.md) | [LONG-TERM-MEMORY.zh-CN.md](LONG-TERM-MEMORY.zh-CN.md) |
-| Pre-references | [PRE-BLOCK-REF.md](PRE-BLOCK-REF.md) | [PRE-BLOCK-REF.zh-CN.md](PRE-BLOCK-REF.zh-CN.md) |
 | Pinned documents | [PINNED-DOCUMENTS.md](PINNED-DOCUMENTS.md) | [PINNED-DOCUMENTS.zh-CN.md](PINNED-DOCUMENTS.zh-CN.md) |
 | Performance measurement | [PERFORMANCE.md](PERFORMANCE.md) | [PERFORMANCE.zh-CN.md](PERFORMANCE.zh-CN.md) |
 | Tab blocks | [TAB-BLOCK.md](TAB-BLOCK.md) | [TAB-BLOCK.zh-CN.md](TAB-BLOCK.zh-CN.md) |

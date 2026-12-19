@@ -1,12 +1,4 @@
 {
-	"preRefCurrent": "仅转换此处",
-	"preRefAll": "转换全部来源",
-	"preBlockRef": "预引用",
-	"preDailyNote": "预引用日记",
-	"preRefSources": "来源",
-	"preRefSelf": "目标是当前文档，已保留预引用",
-	"preRefApply": "转换所选来源",
-	"preRefPartial": "已转换 ${x} 处预引用，${y} 处需要重试",
 	"restartInSafeModeTip": "安全模式会禁用插件、CSS 和 JS 代码片段及主题脚本，并将主题和图标恢复为默认设置",
 	"restartInSafeMode": "重启并进入安全模式",
 	"restartApp": "重启",

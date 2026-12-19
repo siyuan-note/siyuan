@@ -1,7 +1,6 @@
 import {processRender} from "./processCode";
 import {highlightRender} from "../render/highlightRender";
 import {avRender} from "../render/av/render";
-import {renderPreRefCounts} from "../hint/preBlockRef";
 import {blockRender} from "../render/blockRender";
 import {beginPerformance} from "./performance";
 
@@ -43,7 +42,6 @@ export const renderContent = (protyle: IProtyle, roots: Element[], beforeAVRende
         }
     };
     const databases = renderDatabases();
-    void renderPreRefCounts(protyle, currentRoots);
     currentRoots.forEach(root => {
         if (canRender(root)) {
             blockRender(protyle, root);

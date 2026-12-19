@@ -23,7 +23,6 @@ test("typing a slash in reference search does not run title replacement or show 
         window: {siyuan: {languages: {newFile: "New document", newSubDoc: "New child", newFileAtPath: "Choose location"}}},
         Constants: {ZWSP: "\u200b"}, Lute: {Caret: "caret", UnEscapeHTMLStr: (text: string) => text},
         getEditorRange: () => ({startContainer: block}), hasClosestBlock: () => block,
-        getPreRefHints: async (): Promise<IHintData[]> => [],
         isEncryptedBox: () => false, getDailyNoteHints: async (): Promise<IHintData[]> => [],
         getConfiguredEntryVisibility: () => true,
         normalizeDocumentTitle: () => assert.fail("typing a query sanitized a document title"),

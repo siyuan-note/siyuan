@@ -1369,18 +1369,6 @@ var CreateDoc = define[FileTreeCreateRequest, FileTreeCreateData]("createDoc", "
 // 选择后的重试仍执行原日记复用、日期属性和正文模板流程，指定 date 时 selection.time 必须属于同一本地日期。
 var CreateDailyNote = define[FileTreeDailyNoteRequest, DailyNoteCreateResult]("createDailyNote", "/api/filetree/createDailyNote", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{DataOnError: true, AdditionalCodes: []int{1}}, "POST")
 
-// GetPreBlockRef 查询预引用候选和来源，不建文、不写入。管理员可在只读模式查看，要求笔记本已打开且索引完整。
-// 加密笔记本仅限本笔记本，查询和响应期间保持访问租约。无匹配返回空数组，权限或索引错误返回 -1。
-var GetPreBlockRef = define[GetPreBlockRefRequest, *PreBlockRefInfo]("getPreBlockRef", "/api/block/getPreBlockRef", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")
-
-// InsertPreBlockRef 向指定笔记本内的段落或标题块末尾追加引用，不自动创建目标。显式非空锚文本为静态。
-// 唯一匹配且非自身时写入正式引用。需要管理员写权限和笔记本访问租约，不支持跨加密边界，参数或写入错误返回 -1。
-var InsertPreBlockRef = define[InsertPreBlockRefRequest, *PreBlockRefResult]("insertPreBlockRef", "/api/block/insertPreBlockRef", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
-
-// ResolvePreBlockRef 在当前候选中选择文档并转换指定来源或整组预引用，跳过目标自身和失效来源。
-// 需要管理员写权限和笔记本访问租约，不支持跨加密边界。无效选择返回 -1，部分失败由 failed 指示。
-var ResolvePreBlockRef = define[ResolvePreBlockRefRequest, *PreBlockRefResult]("resolvePreBlockRef", "/api/block/resolvePreBlockRef", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
-
 // GetDailyNoteInfo 按日期属性预览日记，不创建文档；省略 date、传空串或 null 时查询当天。
 // 多个日期匹配优先选择模板目标，否则按 ID 升序选择；无日期匹配时再检查模板目标。
 // 路径有歧义时仍返回可选择的创建标题和路径，不创建文档；已有日期文档仍按日期属性复用。

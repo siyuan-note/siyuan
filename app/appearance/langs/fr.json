@@ -1,12 +1,4 @@
 {
-	"preRefCurrent": "Cette occurrence uniquement",
-	"preRefAll": "Convertir toutes les sources",
-	"preBlockRef": "Pré-référence",
-	"preDailyNote": "Pré-référence à une note quotidienne",
-	"preRefSources": "Sources",
-	"preRefSelf": "La cible est ce document. La pré-référence est conservée.",
-	"preRefApply": "Convertir les sources sélectionnées",
-	"preRefPartial": "${x} pré-références converties. Réessayez pour les ${y} restantes.",
 	"restartInSafeModeTip": "Le mode sans échec désactive les plugins, les extraits CSS et JS et les scripts des thèmes, puis rétablit les thèmes et les icônes par défaut",
 	"restartInSafeMode": "Redémarrer en mode sans échec",
 	"restartApp": "Redémarrer",

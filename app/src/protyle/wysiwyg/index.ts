@@ -209,7 +209,6 @@ import {bindHeadingFoldIndicators} from "../util/headingFoldIndicator";
 import {enterCalloutBody} from "./callout";
 import {bindCalloutActions} from "./calloutActions";
 import {isEncryptedBox, parseSiYuanUriInfo} from "../../util/pathName";
-import {openPreBlockRef} from "../hint/preBlockRefDialog";
 import {processSiYuanUri} from "../../util/uri";
 import {enhanceRichClipboard, prepareExternalClipboardHTML, prepareRichClipboardHTML} from "../util/richClipboard";
 import {isAndroidBlockCopyEvent} from "../util/blockClipboard";
@@ -756,7 +755,7 @@ export class WYSIWYG {
             !currentTypes.includes("kbd") &&
             !currentTypes.includes("tag") &&
             range.toString() === "" && range.startContainer.nodeType === 3 &&
-            (currentTypes.includes("inline-memo") || currentTypes.includes("block-ref") || currentTypes.includes("pre-block-ref") || currentTypes.includes("file-annotation-ref") || currentTypes.includes("a")) &&
+            (currentTypes.includes("inline-memo") || currentTypes.includes("block-ref") || currentTypes.includes("file-annotation-ref") || currentTypes.includes("a")) &&
             !hasNextSibling(range.startContainer) && range.startContainer.textContent.length === range.startOffset &&
             inlineElement.textContent.length > inputData.length
         ) {
@@ -4017,11 +4016,6 @@ export class WYSIWYG {
                 if (types.length > 0) {
                     removeSearchMark(target);
                 }
-                if (types.includes("pre-block-ref") && !protyle.disabled) {
-                    event.preventDefault();
-                    openPreBlockRef(protyle, target);
-                    return false;
-                }
                 if (types.includes("block-ref")) {
                     event.preventDefault();
                     refMenu(protyle, target);
@@ -5135,14 +5129,6 @@ export class WYSIWYG {
                 hideElements(["gutter"], protyle);
                 event.preventDefault();
                 event.stopPropagation();
-                return;
-            }
-            const preRef = hasClosestByAttribute(event.target, "data-type", "pre-block-ref");
-            if (preRef && !protyle.disabled && !window.getSelection()?.toString()) {
-                event.preventDefault();
-                event.stopPropagation();
-                hideElements(["hint", "toolbar"], protyle);
-                openPreBlockRef(protyle, preRef);
                 return;
             }
             const range = getEditorRange(this.element);

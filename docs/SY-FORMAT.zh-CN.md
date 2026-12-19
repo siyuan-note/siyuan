@@ -2,7 +2,7 @@
 
 [English](SY-FORMAT.md)
 
-> 规范写入基准：普通文档为 Spec `2`，包含页签的文档为 Spec `3`，使用表格单元格富文本的文档为 Spec `4`，包含思维导图节点的文档为 Spec `5`，文档标题包含 ASCII `/` 时为 Spec `6`，文档标题包含完整行级源时为 Spec `7`，含预引用的文档为 Spec `8`。兼容读取器可以升级旧版或缺少 `Spec` 的数据。
+> 规范写入基准：普通文档为 Spec `2`，包含页签的文档为 Spec `3`，使用表格单元格富文本的文档为 Spec `4`，包含思维导图节点的文档为 Spec `5`，文档标题包含 ASCII `/` 时为 Spec `6`，文档标题包含完整行级源时为 Spec `7`；兼容读取器可以升级旧版或缺少 `Spec` 的数据。
 > 核验样本：`20200825162036-4dx365o.sy`（排版元素）、`20200905090211-2vixtlf.sy`（内容块类型）。
 > 本文档所有结论均基于真实样本及当前 Lute / 思源内核源码核验。上述样本包含少量已知的历史遗留数据；样本与当前源码不一致时，规范写入规则以当前源码为准。
 > 本指南描述普通笔记本中的明文 `.sy` JSON，或已解锁加密笔记本的解密后 AST。但加密笔记本磁盘上的 `.sy` 文件是密文，不能当作 JSON 直接编辑。
@@ -75,7 +75,7 @@
 | 顶层键 | 必有 | 说明 |
 |---|---|---|
 | `ID` | ✅ | 文档块 ID，**等于去掉 `.sy` 后的文件名** |
-| `Spec` | ✅ | 普通文档为 `"2"`，页签为 `"3"`，表格单元格富文本为 `"4"`，思维导图节点为 `"5"`，标题包含 ASCII `/` 时为 `"6"`，完整行级标题源为 `"7"`，预引用为 `"8"`。至少采用所用功能要求的最高版本，不降低已有版本 |
+| `Spec` | ✅ | 普通文档为 `"2"`，页签为 `"3"`，表格单元格富文本为 `"4"`，思维导图节点为 `"5"`，标题包含 ASCII `/` 时为 `"6"`，完整行级标题源为 `"7"`；至少采用所用功能要求的最高版本，不降低已有版本 |
 | `Type` | ✅ | `"NodeDocument"` |
 | `Properties` | ✅ | 文档级 IAL，见 §8 |
 | `DocumentTitle` | 可选 | 仅属于根节点的权威行级标题源，要求 Spec `7`，见下文 |
@@ -522,7 +522,6 @@ NodeList                        NodeList
 | `code` | 行内代码 | `TextMarkTextContent` |
 | `tag` | 标签 `#tag#` | `TextMarkTextContent` |
 | `a` | 超链接 | `TextMarkAHref`、`TextMarkTextContent`（可选 `TextMarkATitle`） |
-| `pre-block-ref` | [预引用](PRE-BLOCK-REF.zh-CN.md)，要求 Spec `8`，转换前无目标块 ID | `TextMarkPreBlockRefBox`、`TextMarkPreBlockRefKind`（默认 `document`）、`TextMarkPreBlockRefTarget`（文字标题或 `dailyNote` 的绝对日期 `YYYY-MM-DD`）、`TextMarkBlockRefSubtype`、`TextMarkTextContent` |
 | `block-ref` | 块引用 | `TextMarkBlockRefID`、`TextMarkBlockRefSubtype`、`TextMarkTextContent` |
 | `inline-math` | 行内公式 | `TextMarkInlineMathContent`（**无** `TextMarkTextContent`） |
 | `inline-memo` | 行级备注 | `TextMarkInlineMemoContent`、`TextMarkTextContent` |

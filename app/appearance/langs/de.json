@@ -1,12 +1,4 @@
 {
-	"preRefCurrent": "Nur diese Stelle",
-	"preRefAll": "Alle Quellen umwandeln",
-	"preBlockRef": "Vorverweis",
-	"preDailyNote": "Vorverweis auf Tagesnotiz",
-	"preRefSources": "Quellen",
-	"preRefSelf": "Das Ziel ist dieses Dokument. Der Vorverweis bleibt erhalten.",
-	"preRefApply": "Ausgewählte Quellen umwandeln",
-	"preRefPartial": "${x} Vorverweise umgewandelt. Für ${y} erneut versuchen.",
 	"restartInSafeModeTip": "Der abgesicherte Modus deaktiviert Plugins, CSS- und JS-Snippets sowie Designskripte und setzt Designs und Symbole auf die Standardwerte zurück",
 	"restartInSafeMode": "Im abgesicherten Modus neu starten",
 	"restartApp": "Neu starten",

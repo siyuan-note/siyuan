@@ -36,7 +36,6 @@ const fixture = (pendingCreate = false, hiddenEntries: string[] = [], hideConfig
         Constants: {ZWSP: "\u200b", CUSTOM_SY_AV_STATIC_TEXT: "custom-sy-av-s-text-"},
         getEditorRange: () => ({startContainer: block}), hasClosestBlock: () => block,
         getAVBindingCandidateSubtype,
-        getPreRefHints: async (): Promise<IHintData[]> => [],
         isEncryptedBox: () => false, getDailyNoteHints: async (): Promise<IHintData[]> => [],
         getConfiguredEntryVisibility: (path: string) => !hiddenEntries.includes(path),
         Lute: {Caret: "caret", UnEscapeHTMLStr: (text: string) => text},

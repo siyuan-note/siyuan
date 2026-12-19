@@ -1,12 +1,4 @@
 {
-	"preRefCurrent": "Chỉ lần xuất hiện này",
-	"preRefAll": "Chuyển đổi tất cả nguồn",
-	"preBlockRef": "Tham chiếu trước",
-	"preDailyNote": "Tham chiếu trước đến ghi chú hằng ngày",
-	"preRefSources": "Nguồn",
-	"preRefSelf": "Đích là tài liệu hiện tại. Tham chiếu trước được giữ nguyên.",
-	"preRefApply": "Chuyển đổi nguồn đã chọn",
-	"preRefPartial": "Đã chuyển đổi ${x} tham chiếu trước. Hãy thử lại với ${y} mục còn lại.",
 	"restartInSafeModeTip": "Chế độ an toàn tắt plugin, các đoạn mã CSS và JS cùng tập lệnh của giao diện, đồng thời đặt lại giao diện và biểu tượng về mặc định",
 	"restartInSafeMode": "Khởi động lại ở chế độ an toàn",
 	"restartApp": "Khởi động lại",

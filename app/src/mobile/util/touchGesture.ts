@@ -14,5 +14,5 @@ export const shouldStartLongPressMultiSelect = (
     imageMenuTarget: boolean,
     insideTableCell = false,
 ) => !(tagName === "SPAN" && (dataType || "").split(" ").some(type =>
-    ["block-ref", "pre-block-ref", "file-annotation-ref", "tag", "inline-memo", "a"].includes(type))) &&
+    ["block-ref", "file-annotation-ref", "tag", "inline-memo", "a"].includes(type))) &&
     !insideInlineMath && !imageMenuTarget && !insideTableCell;

@@ -1,12 +1,4 @@
 {
-	"preRefCurrent": "僅轉換此處",
-	"preRefAll": "轉換所有來源",
-	"preBlockRef": "預引用",
-	"preDailyNote": "預引用日記",
-	"preRefSources": "來源",
-	"preRefSelf": "目標是目前文件，已保留預引用",
-	"preRefApply": "轉換所選來源",
-	"preRefPartial": "已轉換 ${x} 處預引用，${y} 處需要重試",
 	"restartInSafeModeTip": "安全模式會停用外掛、CSS 和 JS 程式碼片段及主題指令碼，並將主題和圖示恢復為預設設定",
 	"restartInSafeMode": "重新啟動並進入安全模式",
 	"restartApp": "重新啟動",

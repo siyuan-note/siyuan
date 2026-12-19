@@ -9,7 +9,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"strconv"
-	"strings"
 	"unicode/utf8"
 
 	"github.com/88250/lute/ast"
@@ -25,24 +24,16 @@ const TableCellRichTableAttribute = "custom-sy-table-rich"
 func checkDocumentSpecJSON(data []byte, spec string) error {
 	version, _ := strconv.Atoi(spec)
 	type rawNode struct {
-		Type                                                                                     string
-		TextMarkType, TextMarkPreBlockRefBox, TextMarkPreBlockRefTarget, TextMarkPreBlockRefKind string
-		TextMarkBlockRefID, TextMarkBlockRefSubtype                                              string
-		DocumentTitle                                                                            documentTitleSourceJSON
-		TableCellRich                                                                            json.RawMessage
-		Children                                                                                 []json.RawMessage
+		Type          string
+		DocumentTitle documentTitleSourceJSON
+		TableCellRich json.RawMessage
+		Children      []json.RawMessage
 	}
 	var check func(json.RawMessage, string) error
 	check = func(raw json.RawMessage, context string) error {
 		var node rawNode
 		if err := json.Unmarshal(raw, &node); nil != err {
 			return err
-		}
-		if strings.Contains(node.TextMarkType, PreBlockRef) || node.TextMarkPreBlockRefBox != "" || node.TextMarkPreBlockRefTarget != "" || node.TextMarkPreBlockRefKind != "" {
-			mark := &ast.Node{Type: ast.NodeTextMark, TextMarkType: node.TextMarkType, TextMarkPreBlockRefBox: node.TextMarkPreBlockRefBox, TextMarkPreBlockRefTarget: node.TextMarkPreBlockRefTarget, TextMarkPreBlockRefKind: node.TextMarkPreBlockRefKind, TextMarkBlockRefID: node.TextMarkBlockRefID, TextMarkBlockRefSubtype: node.TextMarkBlockRefSubtype}
-			if _, ok := PreRefKeyOf(mark); !ok || node.Type != "NodeTextMark" || version < 8 {
-				return fmt.Errorf("invalid pre-reference or document spec")
-			}
 		}
 		if node.DocumentTitle.seen && (version < 7 || node.Type != "NodeDocument" || context != "document-root") {
 			return fmt.Errorf("invalid rich document title spec or owner")

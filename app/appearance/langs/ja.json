@@ -1,12 +1,4 @@
 {
-	"preRefCurrent": "この箇所のみ",
-	"preRefAll": "すべての参照元を変換",
-	"preBlockRef": "事前参照",
-	"preDailyNote": "デイリーノートの事前参照",
-	"preRefSources": "参照元",
-	"preRefSelf": "参照先が現在のドキュメントのため、事前参照を保持しました",
-	"preRefApply": "選択した参照元を変換",
-	"preRefPartial": "${x} 件の事前参照を変換しました。残り ${y} 件を再試行してください",
 	"restartInSafeModeTip": "セーフモードではプラグイン、CSS と JS のコードスニペット、テーマのスクリプトを無効にし、テーマとアイコンを既定値に戻します",
 	"restartInSafeMode": "セーフモードで再起動",
 	"restartApp": "再起動",

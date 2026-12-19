@@ -89,7 +89,7 @@ const browserCases = (code: typeof sources) => {
         for (const name of ["invalidateTrackedRanges", "hideElements", "invalidateHeadingNumberRefresh",
             "normalizeHTMLAssetIFrameSources", "updateWidgetCacheVersion", "disposeCustomBlocksInElement",
             "applyPublishFoldStates", "updateDocumentBottomEof", "updateDocumentTopEof", "processRender", "highlightRender", "avRender",
-            "blockRender", "renderPreRefCounts", "renderHeadingNumbers", "setReadonlyByConfig", "setCustomBlockRootReady", "focusElementById"]) {
+            "blockRender", "renderHeadingNumbers", "setReadonlyByConfig", "setCustomBlockRootReady", "focusElementById"]) {
             dependencies[name] = noop;
         }
         const runtime = new Function(...Object.keys(dependencies), code.orientation + code.layout + code.editor + code.loading +

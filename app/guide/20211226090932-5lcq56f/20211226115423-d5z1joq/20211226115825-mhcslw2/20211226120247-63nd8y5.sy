@@ -6,7 +6,7 @@
 		"id": "20211226120247-63nd8y5",
 		"title": "引用內容區塊",
 		"type": "doc",
-		"updated": "20261219162727"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -172,85 +172,6 @@
 				{
 					"Type": "NodeText",
 					"Data": " 指定筆記本或父文件，思源會新增文件並插入引用。所選位置只對本次生效。綁定資料庫條目時也可這樣新增文件，建立成功後才會更改綁定。"
-				}
-			]
-		},
-		{
-			"ID": "20261219162727-tfqr73e",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261219162727-tfqr73e",
-				"updated": "20261219162727"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "### "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "預引用"
-				}
-			]
-		},
-		{
-			"ID": "20261219162727-mdz5r3d",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261219162727-mdz5r3d",
-				"updated": "20261219162727"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "想先寫下「機會成本」，之後再建立文件？輸入 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "[[機會成本"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，在補全清單中選擇「預引用」。內文中的加號表示文件尚未建立，這時文件樹和反向連結都不會增加項目。"
-				}
-			]
-		},
-		{
-			"ID": "20261219162727-ujb7759",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261219162727-ujb7759",
-				"updated": "20261219162727"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在目標筆記本中建立唯一一份同名文件後，其他文件裡的同組預引用會自動變為區塊引用。目標文件裡的同名預引用會保留。若有同名文件，點選預引用可依完整路徑選擇目標，也可以修改目標、查看來源或僅刪除引用。"
-				}
-			]
-		},
-		{
-			"ID": "20261219162727-jtg5vdz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261219162727-jtg5vdz",
-				"updated": "20261219162727"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "輸入 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "[[明天"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 並選擇「預引用日記」，可以提前引用明天的日記。日期在插入時確定，到了當天也不會自動建立日記。加密筆記本解鎖後，只能在該筆記本內使用預引用。"
 				}
 			]
 		},

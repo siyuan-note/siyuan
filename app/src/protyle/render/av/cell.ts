@@ -365,7 +365,19 @@ const getCellValueContent = (value: IAVCellValue): string => {
     }
 };
 
-const transformCellValue = (colType: TAVCol, value: IAVCellValue): IAVCellValue => {
+const parseNumberCell = (value: string): IAVCellValue | undefined => {
+    // 必须完整匹配，避免将格式错误的金额截断或写成零。
+    const text = String(value).trim().replace(/^([+-]?)\p{Sc}\s*/u, "$1");
+    if (!/^[+-]?(?:(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(text)) {
+        return;
+    }
+    const content = Number(text.replaceAll(",", ""));
+    if (Number.isFinite(content)) {
+        return {type: "number", number: {content, isNotEmpty: true}};
+    }
+};
+
+const transformCellValue = (colType: TAVCol, value: IAVCellValue): IAVCellValue | undefined => {
     if (colType === value.type) {
         return value;
     }
@@ -385,10 +397,7 @@ const transformCellValue = (colType: TAVCol, value: IAVCellValue): IAVCellValue 
                 isNotEmpty: value[value.type as "date"].isNotEmpty
             };
         } else {
-            newValue.number = {
-                content: parseFloat(getCellValueContent(value)) || 0,
-                isNotEmpty: true
-            };
+            return parseNumberCell(getCellValueContent(value));
         }
     } else if (isAVTextType(colType)) {
         newValue[colType as "text"] = {
@@ -448,13 +457,7 @@ export const genCellValue = (colType: TAVCol, value: string | any, dateFormat: T
         if (colType === "location") {
             cellValue = {type: colType, location: createAVLocationFromText(value)};
         } else if (colType === "number") {
-            cellValue = {
-                type: colType,
-                number: {
-                    content: parseFloat(value) || 0,
-                    isNotEmpty: true
-                }
-            };
+            cellValue = parseNumberCell(value) || genEmptyAVCellValue(colType);
         } else if (isAVTextType(colType)) {
             cellValue = {
                 type: colType,
@@ -1513,10 +1516,14 @@ export const updateCellsValue = async (protyle: IProtyle, nodeElement: HTMLEleme
         let cellValue: IAVCellValue;
         if (typeof newValue === "object" && newValue.type) {
             cellValue = transformCellValue(type, newValue);
+            if (!cellValue) {
+                continue;
+            }
         } else {
             cellValue = genCellValue(type, newValue, column?.dateFormat);
-            // 非空文本解析失败时跳过该单元格，空文本和清空操作仍可删除日期。
-            if (type === "date" && typeof newValue === "string" && newValue.trim() && !cellValue.date.isNotEmpty) {
+            // 非空文本解析失败时跳过该单元格，空文本和清空操作仍可删除原值。
+            if (typeof newValue === "string" && newValue && ((type === "number" && !cellValue.number.isNotEmpty) ||
+                (type === "date" && newValue.trim() && !cellValue.date.isNotEmpty))) {
                 continue;
             }
         }

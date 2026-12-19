@@ -6,7 +6,7 @@
 		"id": "20261122113000-9thjz6g",
 		"title": "Параметры ядра",
 		"type": "doc",
-		"updated": "20261126150544"
+		"updated": "20261219111244"
 	},
 	"Children": [
 		{
@@ -411,7 +411,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-k1epz7f",
-				"updated": "20261126150544"
+				"updated": "20261219111244"
 			},
 			"Children": [
 				{
@@ -584,6 +584,15 @@
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
 					"TextMarkTextContent": "sr"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "sv"
 				},
 				{
 					"Type": "NodeText",

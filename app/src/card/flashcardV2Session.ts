@@ -62,6 +62,7 @@ import {
     flashcardV2ReferenceHTML,
     makeFlashcardV2ContentReadOnly,
     selectFlashcardV2References,
+    prepareFlashcardV2AnkiLayout,
     prepareFlashcardV2Choice,
     prepareFlashcardV2Reveal,
     prepareFlashcardV2TypedAnswers,
@@ -1144,6 +1145,9 @@ const renderFlashcardV2Card = (dialog: IFlashcardSessionSurface,
                 return;
             }
             dialog.element.querySelector("[data-flashcard-template-style]")?.remove();
+            if (model.source.sourceType === "anki") {
+                model = prepareFlashcardV2AnkiLayout(model);
+            }
             const templateStyle = createFlashcardV2TemplateStyle(model.template.style || "", contentElement);
             if (templateStyle) {
                 dialog.element.appendChild(templateStyle);
@@ -1178,6 +1182,7 @@ const renderFlashcardV2Card = (dialog: IFlashcardSessionSurface,
                     /^\s*{{\s*FrontSide\s*}}/.test(model.template.backSpec?.markup || "") ? "" : ankiFront);
             const specialFront = renderFlashcardV2Choice(model, doms, current.optionOrder || []) ??
                 renderFlashcardV2MultiLine(model, doms);
+            contentElement.classList.toggle("card__v2-anki-face", ankiFront !== undefined);
             let hasRenderedAnswer = specialFront !== undefined ||
                 (ankiBack !== undefined ? ankiBack.trim() !== "" : answerReferences.length > 0);
             frontElement.innerHTML = specialFront === undefined ?

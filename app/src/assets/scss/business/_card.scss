@@ -343,6 +343,31 @@
     }
   }
 
+  &__v2-anki-face {
+    [data-flashcard-front],
+    [data-flashcard-answer] > .protyle-wysiwyg {
+      padding: 8px;
+    }
+
+    [data-flashcard-answer] > .protyle-wysiwyg > hr {
+      width: 100%;
+      margin: 0 0 16px;
+      border: 0;
+      border-bottom: 1px solid currentColor;
+      opacity: .2;
+    }
+  }
+
+  &__v2-anki-field {
+    overflow-wrap: anywhere;
+
+    > audio {
+      max-width: 100%;
+      width: 220px;
+      vertical-align: middle;
+    }
+  }
+
   &__v2-source-history {
     min-height: 0;
     gap: 12px;

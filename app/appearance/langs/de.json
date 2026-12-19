@@ -1,6 +1,11 @@
 {
 	"cloudMCP": "SiYuan Cloud MCP",
-	"cloudMCPTip": "Wenn aktiviert können Abonnenten über den Cloud-Relay auf diesen Arbeitsbereich zugreifen. SiYuan muss online bleiben. Der Dienst kann Anfragen und Antworten lesen, speichert deren Inhalt aber nicht. Deaktivieren widerruft alle Cloud-MCP-Freigaben",
+	"cloudMCPEnable": "Cloud-MCP aktivieren",
+	"cloudMCPTip": "Wenn aktiviert können Abonnenten über den Cloud-Relay auf diesen Arbeitsbereich zugreifen. SiYuan muss online bleiben",
+	"cloudMCPPrivacy": "Der Dienst kann Anfragen und Antworten lesen, speichert deren Inhalt aber nicht. Deaktivieren widerruft alle Cloud-MCP-Freigaben",
+	"cloudMCPTools": "Diesem Client die Nutzung aller freigegebenen MCP-Werkzeuge dieses Arbeitsbereichs erlauben, einschließlich Lesen, Schreiben, Löschen und Verwaltung.",
+	"cloudMCPLimits": "Im schreibgeschützten Modus kann MCP keine Notizen ändern. MCP kann den Inhalt gesperrter verschlüsselter Notizbücher nicht lesen.",
+	"cloudMCPRequest": "Darf ${app} auf diesen Arbeitsbereich zugreifen?",
 	"cloudMCPConflict": "Geräte-ID-Konflikt. Aus- und wieder einschalten",
 	"cloudMCPApps": "Autorisierte Apps",
 	"cloudMCPHistory": "Letzte Zugriffe",

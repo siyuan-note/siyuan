@@ -1,6 +1,11 @@
 {
 	"cloudMCP": "SiYuan Cloud MCP",
-	"cloudMCPTip": "Wanneer ingeschakeld krijgen abonnees via de cloudrelay toegang tot deze werkruimte. Houd SiYuan online. De relay kan verzoeken en antwoorden lezen maar slaat de inhoud niet op. Uitschakelen trekt alle Cloud MCP-machtigingen in",
+	"cloudMCPEnable": "Cloud-MCP inschakelen",
+	"cloudMCPTip": "Wanneer ingeschakeld krijgen abonnees via de cloudrelay toegang tot deze werkruimte. Houd SiYuan online",
+	"cloudMCPPrivacy": "De relay kan verzoeken en antwoorden lezen maar slaat de inhoud niet op. Uitschakelen trekt alle Cloud MCP-machtigingen in",
+	"cloudMCPTools": "Deze client toestaan alle beschikbaar gestelde MCP-tools in deze werkruimte te gebruiken, inclusief lezen, schrijven, verwijderen en beheer.",
+	"cloudMCPLimits": "In de alleen-lezenmodus kan MCP geen notities wijzigen. MCP kan de inhoud van vergrendelde versleutelde notitieboeken niet lezen.",
+	"cloudMCPRequest": "Mag ${app} deze werkruimte openen?",
 	"cloudMCPConflict": "Apparaat-ID is al in gebruik. Schakel uit en weer in",
 	"cloudMCPApps": "Gemachtigde apps",
 	"cloudMCPHistory": "Recente toegang",

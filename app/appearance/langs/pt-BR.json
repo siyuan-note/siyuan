@@ -1,6 +1,11 @@
 {
 	"cloudMCP": "SiYuan Cloud MCP",
-	"cloudMCPTip": "Quando ativado os assinantes podem acessar este espaço pelo retransmissor na nuvem. Mantenha o SiYuan online. O serviço pode ler o conteúdo das solicitações e respostas sem salvá-lo. Desativar revoga todas as permissões do MCP na nuvem",
+	"cloudMCPEnable": "Ativar MCP na nuvem",
+	"cloudMCPTip": "Quando ativado os assinantes podem acessar este espaço pelo retransmissor na nuvem. Mantenha o SiYuan online",
+	"cloudMCPPrivacy": "O serviço pode ler o conteúdo das solicitações e respostas sem salvá-lo. Desativar revoga todas as permissões do MCP na nuvem",
+	"cloudMCPTools": "Permitir que este cliente use todas as ferramentas MCP expostas neste espaço de trabalho, incluindo suas funções de leitura, escrita, exclusão e administração.",
+	"cloudMCPLimits": "No modo somente leitura, o MCP não pode alterar notas. O MCP não pode ler o conteúdo de cadernos criptografados bloqueados.",
+	"cloudMCPRequest": "Permitir que ${app} acesse este espaço de trabalho?",
 	"cloudMCPConflict": "Conflito de ID do dispositivo. Desative e reative",
 	"cloudMCPApps": "Aplicativos autorizados",
 	"cloudMCPHistory": "Acessos recentes",

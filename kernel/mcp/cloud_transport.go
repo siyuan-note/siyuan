@@ -19,15 +19,15 @@ import (
 
 // 仅承载 /mcp 的协议字段，不接收目标地址、Cookie 或本机鉴权头。
 type frame struct {
-	Grants                           []string `json:",omitempty"`
-	Kind                             string
-	ID, Grant, App                   string      `json:",omitempty"`
-	Until                            int64       `json:",omitempty"`
-	Workspace, Device, Kernel, Label string      `json:",omitempty"`
-	Method                           string      `json:",omitempty"`
-	Header                           http.Header `json:",omitempty"`
-	Body                             []byte      `json:",omitempty"`
-	Status                           int         `json:",omitempty"`
+	Grants           []string `json:",omitempty"`
+	Kind             string
+	ID, Grant, App   string      `json:",omitempty"`
+	Until            int64       `json:",omitempty"`
+	Workspace, Label string      `json:",omitempty"`
+	Method           string      `json:",omitempty"`
+	Header           http.Header `json:",omitempty"`
+	Body             []byte      `json:",omitempty"`
+	Status           int         `json:",omitempty"`
 }
 
 func protocolHeaders(src http.Header) http.Header {
@@ -42,14 +42,7 @@ func protocolHeaders(src http.Header) http.Header {
 }
 
 func (s *cloudSocket) send(m frame) error {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	_ = s.SetWriteDeadline(time.Now().Add(5 * time.Second))
-	err := s.WriteJSON(m)
-	if err != nil {
-		_ = s.Close()
-	}
-	return err
+	return s.Send("mcp", m)
 }
 
 type cloudWriter struct {

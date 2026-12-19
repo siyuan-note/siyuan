@@ -1,6 +1,11 @@
 {
 	"cloudMCP": "SiYuan Cloud MCP",
-	"cloudMCPTip": "Po zapnutí majú predplatitelia prístup k tomuto priestoru cez cloudový prenos. Nechajte SiYuan online. Služba môže čítať obsah žiadostí a odpovedí, ale neukladá ho. Vypnutím sa zrušia všetky povolenia Cloud MCP",
+	"cloudMCPEnable": "Zapnúť cloudové MCP",
+	"cloudMCPTip": "Po zapnutí majú predplatitelia prístup k tomuto priestoru cez cloudový prenos. Nechajte SiYuan online",
+	"cloudMCPPrivacy": "Služba môže čítať obsah žiadostí a odpovedí, ale neukladá ho. Vypnutím sa zrušia všetky povolenia Cloud MCP",
+	"cloudMCPTools": "Povoliť tomuto klientovi používať všetky sprístupnené nástroje MCP v tomto pracovnom priestore vrátane čítania, zápisu, mazania a správy.",
+	"cloudMCPLimits": "V režime iba na čítanie nemôže MCP meniť poznámky. MCP nemôže čítať obsah uzamknutých šifrovaných zápisníkov.",
+	"cloudMCPRequest": "Povoliť aplikácii ${app} prístup k tomuto pracovnému priestoru?",
 	"cloudMCPConflict": "Konflikt ID zariadenia. Vypnite a znova zapnite",
 	"cloudMCPApps": "Autorizované aplikácie",
 	"cloudMCPHistory": "Posledné prístupy",

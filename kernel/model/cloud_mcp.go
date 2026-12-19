@@ -4,7 +4,11 @@
 
 package model
 
-import "github.com/siyuan-note/siyuan/kernel/util"
+import (
+	"time"
+
+	"github.com/siyuan-note/siyuan/kernel/util"
+)
 
 // CloudMCPAccount 在同一把锁下读取区域和账号，避免切换区域时将旧令牌发送到另一区域。
 func CloudMCPAccount() (server, uid, token string, subscriber bool) {
@@ -19,7 +23,7 @@ func CloudMCPAccount() (server, uid, token string, subscriber bool) {
 	u := Conf.User
 	if u != nil && Conf.builtinAIUserRegion == Conf.CloudRegion {
 		uid, token = u.UserId, u.UserToken
-		subscriber = (u.UserSiYuanProExpireTime == -1 || u.UserSiYuanProExpireTime > 0) && u.UserSiYuanSubscriptionStatus == 0
+		subscriber = (u.UserSiYuanProExpireTime == -1 || u.UserSiYuanProExpireTime > float64(time.Now().UnixMilli())) && u.UserSiYuanSubscriptionStatus == 0
 	}
 	return
 }

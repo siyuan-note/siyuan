@@ -1,6 +1,11 @@
 {
 	"cloudMCP": "SiYuan Cloud MCP",
-	"cloudMCPTip": "활성화하면 구독자가 클라우드 중계를 통해 이 작업 공간에 접근할 수 있습니다. SiYuan을 온라인 상태로 유지하세요. 중계 서버는 요청과 응답 본문을 읽을 수 있지만 저장하지 않습니다. 끄면 모든 클라우드 MCP 권한이 취소됩니다",
+	"cloudMCPEnable": "클라우드 MCP 활성화",
+	"cloudMCPTip": "활성화하면 구독자가 클라우드 중계를 통해 이 작업 공간에 접근할 수 있습니다. SiYuan을 온라인 상태로 유지하세요",
+	"cloudMCPPrivacy": "중계 서버는 요청과 응답 본문을 읽을 수 있지만 저장하지 않습니다. 끄면 모든 클라우드 MCP 권한이 취소됩니다",
+	"cloudMCPTools": "이 클라이언트가 이 작업 공간에서 공개된 모든 MCP 도구의 읽기, 쓰기, 삭제 및 관리 기능을 사용하도록 허용합니다.",
+	"cloudMCPLimits": "읽기 전용 모드에서는 MCP가 노트를 수정할 수 없습니다. 암호화된 노트북이 잠겨 있으면 MCP가 내용을 읽을 수 없습니다.",
+	"cloudMCPRequest": "${app}의 현재 작업 공간 접근을 허용하시겠습니까?",
 	"cloudMCPConflict": "기기 ID 충돌. 껐다가 다시 켜세요",
 	"cloudMCPApps": "승인된 앱",
 	"cloudMCPHistory": "최근 접근",

@@ -87,6 +87,7 @@ type TextBlockSpec = TextSpec & {
 };
 type SlotSpec = {
     key: string;
+    searchAvailability?: () => SettingItemSearchAvailability;
     keywords: string[];
     html: () => string;
     afterMount?: (root: HTMLElement) => void | Promise<void>;
@@ -404,6 +405,7 @@ class SettingGroupBuilder<TId extends string> {
             groupId: this.groupId,
             kind: "render",
             html: spec.html,
+            searchAvailability: spec.searchAvailability,
             searchTexts: () => [...spec.keywords],
             afterMount: spec.afterMount,
         } as RegisterSettingItem);
@@ -416,6 +418,7 @@ class SettingGroupBuilder<TId extends string> {
     composite(spec: CompositeSpec) {
         this.slot({
             key: spec.key,
+            searchAvailability: spec.searchAvailability,
             keywords: spec.keywords,
             html: spec.html,
             afterMount: spec.afterMount,

@@ -35,7 +35,7 @@ import {isAgentStreamingMarkdownEnabled, setAgentStreamingMarkdownEnabled} from 
 import {openSkillManager} from "../../../ai/skills/manager";
 import {openAgentInstructions} from "./aiInstructions";
 import {genDecisionCardsHtml, mountDecisionCards} from "./aiDecisionUi";
-import {genCloudMcpHtml, mountCloudMcp} from "./cloudMcp";
+import {canUseCloudMcp, genCloudMcpHtml, mountCloudMcp} from "./cloudMcp";
 import {genMcpOAuthHtml, mountMcpOAuth} from "./mcpOAuthUi";
 import {registerAiWebGroup} from "./aiWeb";
 import {registerAiMemoryGroup} from "./aiMemory";
@@ -257,7 +257,8 @@ const registerAiMcpGroup = (tab: SettingTabBuilder) => {
     if (["std", "docker"].includes(window.siyuan.config.system.container)) {
         tab.group("cloudMcp", window.siyuan.languages.cloudMCP).slot({
             key: "cloudMcp",
-            keywords: [window.siyuan.languages.cloudMCP, "MCP", "OAuth", "ChatGPT", "Claude"],
+            searchAvailability: () => ({available: canUseCloudMcp()}),
+            keywords: [window.siyuan.languages.cloudMCP, window.siyuan.languages.cloudMCPEnable, "MCP", "OAuth", "ChatGPT", "Claude"],
             html: genCloudMcpHtml,
             afterMount: mountCloudMcp,
         });

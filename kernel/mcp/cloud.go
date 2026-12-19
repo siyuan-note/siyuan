@@ -22,6 +22,7 @@ import (
 	"github.com/88250/gulu"
 	"github.com/gorilla/websocket"
 	"github.com/siyuan-note/siyuan/kernel/apicontract"
+	"github.com/siyuan-note/siyuan/kernel/cloudsocket"
 	"github.com/siyuan-note/siyuan/kernel/model"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
@@ -68,8 +69,7 @@ type activeCall struct {
 	cancel context.CancelFunc
 }
 type cloudSocket struct {
-	*websocket.Conn
-	mu      sync.Mutex
+	*cloudsocket.Conn
 	account cloudAccount
 }
 
@@ -155,12 +155,37 @@ func (c *cloudManager) save(next cloudState) error {
 	c.state = next
 	return nil
 }
+
+// 仅给一个已就绪的主窗口发送待确认请求 ID，其他窗口只刷新设置列表。
+// 前端仍通过管理员接口读取请求详情和提交决定。
+func notifyCloudMCP(id string) {
+	event := util.NewResult()
+	event.Cmd = "cloudMCPChanged"
+	changed := event.Bytes()
+	for _, session := range util.SessionsByType("main") {
+		if !util.RevalidatePushChannel(session) {
+			continue
+		}
+		if id != "" && util.IsSessionReady(session) {
+			event.Data = id
+			if session.Write(event.Bytes()) == nil {
+				id = ""
+			}
+			continue
+		}
+		_ = session.Write(changed)
+	}
+}
+
 func (c *cloudManager) disconnect() {
 	if c.conn != nil {
 		_ = c.conn.Close()
 		c.conn = nil
 	}
-	clear(c.pending)
+	if len(c.pending) != 0 {
+		clear(c.pending)
+		notifyCloudMCP("")
+	}
 	for id, call := range c.calls {
 		call.cancel()
 		delete(c.calls, id)
@@ -231,6 +256,7 @@ func (c *cloudManager) update(req apicontract.CloudMCPRequest) error {
 			}
 		}
 		delete(c.pending, req.ID)
+		notifyCloudMCP("")
 		return c.conn.send(frame{Kind: req.Action, Grant: p.Grant, ID: req.ID})
 	}
 	return errUnavailable
@@ -295,7 +321,9 @@ func (c *cloudManager) run() {
 func (c *cloudManager) connect(a cloudAccount, id string) string {
 	ctx, cancel := context.WithTimeout(context.Background(), 12*time.Second)
 	defer cancel()
-	ws, resp, err := c.dialer.DialContext(ctx, "wss"+strings.TrimPrefix(a.origin, "https")+cloudPath+"/ws", http.Header{"Authorization": {"Bearer " + a.token}})
+	dialer := *c.dialer
+	dialer.Subprotocols = []string{cloudsocket.Protocol}
+	ws, resp, err := dialer.DialContext(ctx, "wss"+strings.TrimPrefix(a.origin, "https")+cloudsocket.Path, http.Header{"Authorization": {"Bearer " + a.token}})
 	if err != nil {
 		if resp != nil {
 			_ = resp.Body.Close()
@@ -308,8 +336,17 @@ func (c *cloudManager) connect(a cloudAccount, id string) string {
 		}
 		return "offline"
 	}
-	socket := &cloudSocket{Conn: ws, account: a}
 	defer ws.Close()
+	// 老服务可能接受 WebSocket 升级但不会确认子协议，不能把 MCP 信息发给旧的同步广播处理器。
+	if ws.Subprotocol() != cloudsocket.Protocol {
+		return "offline"
+	}
+	socket := &cloudSocket{Conn: cloudsocket.New(ws), account: a}
+	if socket.Send("session", cloudsocket.Hello{Device: a.device, Kernel: model.KernelID}) != nil {
+		return "offline"
+	}
+	channel := model.RegisterCloudSync(socket.Conn, a.uid, a.origin)
+	defer channel.Detach()
 	c.mu.Lock()
 	if c.account() != a || c.state.Workspace != id {
 		c.mu.Unlock()
@@ -323,12 +360,15 @@ func (c *cloudManager) connect(a cloudAccount, id string) string {
 	c.mu.Unlock()
 	ws.SetReadLimit(6 << 20)
 	label := model.Conf.System.Load().Name + " / " + filepath.Base(util.WorkspaceDir) + " (" + id[:min(6, len(id))] + ")"
-	if socket.send(frame{Kind: "hello", Grants: grants, Workspace: id, Device: a.device, Kernel: model.KernelID, Label: label}) != nil {
+	if socket.send(frame{Kind: "hello", Grants: grants, Workspace: id, Label: label}) != nil {
 		return "offline"
 	}
 	done := make(chan struct{})
-	defer close(done)
+	ready := make(chan struct{})
+	stopped := make(chan struct{})
+	defer func() { close(done); <-stopped }()
 	go func() {
+		defer close(stopped)
 		ticker := time.NewTicker(time.Second)
 		defer ticker.Stop()
 		for {
@@ -340,17 +380,19 @@ func (c *cloudManager) connect(a cloudAccount, id string) string {
 					_ = ws.Close()
 					return
 				}
+				select {
+				case <-ready:
+					channel.Refresh()
+				default:
+				}
 			}
 		}
 	}()
 	_ = ws.SetReadDeadline(time.Now().Add(75 * time.Second))
 	ping := ws.PingHandler()
 	ws.SetPingHandler(func(data string) error { _ = ws.SetReadDeadline(time.Now().Add(75 * time.Second)); return ping(data) })
-	for {
-		var m frame
-		if ws.ReadJSON(&m) != nil {
-			return "offline"
-		}
+	status := "offline"
+	cloudsocket.Handle(socket.Conn, "mcp", func(m frame) bool {
 		if m.Kind == "conflict" {
 			c.mu.Lock()
 			if c.conn == socket {
@@ -360,12 +402,25 @@ func (c *cloudManager) connect(a cloudAccount, id string) string {
 				_ = c.save(next)
 			}
 			c.mu.Unlock()
-			return "conflict"
+			status = "conflict"
+			return false
 		}
 		if !c.receive(socket, m) {
-			return "offline"
+			return false
 		}
-	}
+		if m.Kind == "ready" {
+			select {
+			case <-ready:
+				return false
+			default:
+			}
+			channel.Refresh()
+			close(ready)
+		}
+		return true
+	})
+	socket.Serve()
+	return status
 }
 
 func (c *cloudManager) receive(socket *cloudSocket, m frame) bool {
@@ -386,7 +441,10 @@ func (c *cloudManager) receive(socket *cloudSocket, m frame) bool {
 		if len(c.pending) >= 16 || len(m.Grant) != 43 || m.ID == "" || m.App == "" {
 			return false
 		}
-		c.pending[m.ID] = m
+		if _, exists := c.pending[m.ID]; !exists {
+			c.pending[m.ID] = m
+			notifyCloudMCP(m.ID)
+		}
 	case "active":
 		// 仅延长本机已确认的授权。未兑换的授权码最多保留到确认窗口结束后一分钟。
 		now := time.Now()

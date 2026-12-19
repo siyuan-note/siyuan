@@ -30,7 +30,7 @@ test("settings, sync and pre-references use the shared mobile dialog adapter", (
     }
     assert.deepEqual(original.sort(), ["config/index.ts:Dialog"]);
     assert.equal(adapters.filter(file => file === preRefPanel).length, 2, "pre-reference panel and destination selector");
-    assert.equal(adapters.filter(file => file !== preRefPanel).length, 76);
+    assert.equal(adapters.filter(file => file !== preRefPanel).length, 77);
 });
 
 test("settings reuse shared viewport, delayed focus and pending save contracts", () => {

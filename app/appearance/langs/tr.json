@@ -1,6 +1,11 @@
 {
 	"cloudMCP": "SiYuan Cloud MCP",
-	"cloudMCPTip": "Etkinleştirildiğinde aboneler bulut aktarıcısı üzerinden bu çalışma alanına erişebilir. SiYuan çevrimiçi kalmalıdır. Aktarıcı istek ve yanıt gövdelerini okuyabilir ancak saklamaz. Kapatmak tüm Cloud MCP izinlerini iptal eder",
+	"cloudMCPEnable": "Bulut MCP'yi etkinleştir",
+	"cloudMCPTip": "Etkinleştirildiğinde aboneler bulut aktarıcısı üzerinden bu çalışma alanına erişebilir. SiYuan çevrimiçi kalmalıdır",
+	"cloudMCPPrivacy": "Aktarıcı istek ve yanıt gövdelerini okuyabilir ancak saklamaz. Kapatmak tüm Cloud MCP izinlerini iptal eder",
+	"cloudMCPTools": "Bu istemcinin bu çalışma alanındaki tüm kullanıma açık MCP araçlarını okuma, yazma, silme ve yönetim yetenekleriyle kullanmasına izin verin.",
+	"cloudMCPLimits": "Salt okunur modda MCP notları değiştiremez. MCP kilitli şifreli not defterlerinin içeriğini okuyamaz.",
+	"cloudMCPRequest": "${app} uygulamasının bu çalışma alanına erişmesine izin verilsin mi?",
 	"cloudMCPConflict": "Cihaz kimliği çakışıyor. Kapatıp tekrar açın",
 	"cloudMCPApps": "Yetkili uygulamalar",
 	"cloudMCPHistory": "Son erişimler",

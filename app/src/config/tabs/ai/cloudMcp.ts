@@ -4,33 +4,42 @@ import {writeText} from "../../../protyle/util/compatibility";
 import {escapeHtmlTextAndAttr} from "../../../util/escape";
 import {fetchSyncPost} from "../../../util/fetch";
 
+export const canUseCloudMcp = () => {
+    const user = window.siyuan.user;
+    return user?.userSiYuanSubscriptionStatus === 0 &&
+        (user.userSiYuanProExpireTime === -1 || user.userSiYuanProExpireTime > Date.now());
+};
+
 export const genCloudMcpHtml = () => '<div class="b3-label config-item config-cloud-mcp" data-cloud-mcp></div>';
 
 const historyHtml = (history: CloudMCPStatus["history"]) => (history || []).map(item =>
     `<div class="config-cloud-mcp__row"><time>${escapeHtmlTextAndAttr(new Date(item.time).toLocaleString())}</time><span>${escapeHtmlTextAndAttr(item.app)} · ${escapeHtmlTextAndAttr(item.method)}</span></div>`).join("");
 
 export const cloudMcpHtml = (status: CloudMCPStatus, expanded = false) => {
+    if (status.state === "login" || status.state === "subscription" || status.supported === false) {
+        return "";
+    }
     const lang = window.siyuan.languages;
     const escape = escapeHtmlTextAndAttr;
     const states: Record<string, string> = {
-        login: lang.needLogin, subscription: lang.account4, online: lang.mcpStatusConnected,
+        online: lang.mcpStatusConnected,
         offline: lang.mcpStatusFailed, connecting: lang.mcpStatusConnecting,
         conflict: lang.cloudMCPConflict, error: lang.confirmActionFailed, disabled: "",
     };
     const locked = window.siyuan.config.readonly;
-    const disabled = locked || (!status.enabled && ["login", "subscription"].includes(status.state));
     const button = (action: string, name: string, id = "") =>
-        `<button type="button" class="b3-button b3-button--outline" data-action="${action}" data-id="${escape(id)}" ${locked && action !== "copy" ? "disabled" : ""}>${escape(name)}</button>`;
+        `<button type="button" class="b3-button ${action === "deny" ? "b3-button--remove" : "b3-button--outline"}" data-action="${action}" data-id="${escape(id)}" ${locked && action !== "copy" ? "disabled" : ""}>${escape(name)}</button>`;
     const section = (title: string, items: string[]) => items.length ?
         `<div class="config-cloud-mcp__section"><div class="config-name">${escape(title)}</div>${items.join("")}</div>` : "";
     const state = states[status.state] ?? lang.confirmActionFailed;
     return `<label class="fn__flex">
     <div class="config-item__main fn__flex-1">
-        <span class="config-name">${escape(lang.enable)}</span>
+        <span class="config-name">${escape(lang.cloudMCPEnable)}</span>
         ${state ? `<span class="fn__space"></span><span class="ft__on-surface ft__smaller" role="status">${escape(state)}</span>` : ""}
         <div class="b3-label__text">${escape(lang.cloudMCPTip)}</div>
+        <div class="b3-label__text">${escape(lang.cloudMCPPrivacy)}</div>
     </div>
-    <input type="checkbox" class="b3-switch" ${status.enabled ? "checked" : ""} ${disabled ? "disabled" : ""}>
+    <input type="checkbox" class="b3-switch" ${status.enabled ? "checked" : ""} ${locked ? "disabled" : ""}>
 </label>
 ${status.enabled ? `<div class="config-cloud-mcp__row">
     <input readonly class="b3-text-field fn__flex-1" aria-label="${escape(lang.mcpOAuthEndpoint)}" value="${escape(status.endpoint)}">
@@ -38,7 +47,7 @@ ${status.enabled ? `<div class="config-cloud-mcp__row">
 </div>` : ""}
 ${section(lang.aiBuiltinPending, (status.pending || []).map(item =>
         `<div class="config-cloud-mcp__row">
-    <div class="config-cloud-mcp__main">${escape(item.app)}<div class="b3-label__text">${escape(lang.mcpOAuthConsentTip)}</div></div>
+    <div class="config-cloud-mcp__main">${escape(item.app)}<div class="b3-label__text">${escape(lang.cloudMCPTools)}</div><div class="b3-label__text">${escape(lang.cloudMCPLimits)}</div></div>
     <div class="config-cloud-mcp__actions">${button("deny", lang.agentConfirmReject, item.id)}${button("accept", lang.mcpAuthorize, item.id)}</div>
 </div>`))}
 ${section(lang.cloudMCPApps, (status.grants || []).map(item =>
@@ -54,11 +63,21 @@ ${status.history?.length ? `<div class="config-cloud-mcp__section">
 </div>` : ""}`;
 };
 
+const cloudViews = new WeakMap<HTMLElement, (force: boolean) => void>();
+
+export const refreshCloudMcp = (root: ParentNode, force = false) => {
+    root.querySelectorAll<HTMLElement>("[data-cloud-mcp]").forEach(block => {
+        cloudViews.get(block)?.(force);
+    });
+};
+
 export const mountCloudMcp = (root: HTMLElement) => {
     const block = root.querySelector<HTMLElement>("[data-cloud-mcp]");
     if (!block) {
         return;
     }
+    const group = block.closest<HTMLElement>("[data-config-group-id]");
+    let owner: string;
     let version = 0;
     let last = "";
     let history: CloudMCPStatus["history"] = [];
@@ -67,6 +86,10 @@ export const mountCloudMcp = (root: HTMLElement) => {
     let polling = false;
     const refresh = async (action?: string, id?: string) => {
         if (!block.isConnected) {
+            return;
+        }
+        if (!canUseCloudMcp() || owner !== window.siyuan.user?.userId) {
+            syncAccount();
             return;
         }
         window.clearTimeout(timer);
@@ -81,6 +104,10 @@ export const mountCloudMcp = (root: HTMLElement) => {
             if (current !== version || !block.isConnected) {
                 return;
             }
+            if (!canUseCloudMcp() || owner !== window.siyuan.user?.userId) {
+                syncAccount();
+                return;
+            }
             if (response.code !== 0) {
                 showMessage(response.msg);
                 if (!action) {
@@ -89,10 +116,11 @@ export const mountCloudMcp = (root: HTMLElement) => {
                 return;
             }
             const status = response.data;
-            polling = status.enabled;
+            const html = cloudMcpHtml(status);
+            group?.classList.toggle("fn__none", !html);
+            polling = Boolean(html && status.enabled);
             history = status.history || [];
             // 访问记录频繁变化，单独刷新列表，保留当前控件的焦点和展开状态。
-            const html = cloudMcpHtml(status);
             if (last !== html) {
                 expanded = expanded && history.length > 0;
                 block.innerHTML = expanded ? cloudMcpHtml(status, true) : html;
@@ -143,5 +171,28 @@ export const mountCloudMcp = (root: HTMLElement) => {
             void refresh(target.dataset.action, target.dataset.id);
         }
     });
-    void refresh();
+    // 设置项的注册和 DOM 都会被复用，账号变化后清空旧记录并按新账号重新判断。
+    const syncAccount = (force = false) => {
+        const next = canUseCloudMcp() ? window.siyuan.user.userId : "";
+        if (next === owner) {
+            if (force && owner) {
+                void refresh();
+            }
+            return;
+        }
+        window.clearTimeout(timer);
+        version++;
+        polling = false;
+        expanded = false;
+        history = [];
+        owner = next;
+        last = "";
+        block.replaceChildren();
+        group?.classList.add("fn__none");
+        if (owner) {
+            void refresh();
+        }
+    };
+    cloudViews.set(block, syncAccount);
+    syncAccount();
 };

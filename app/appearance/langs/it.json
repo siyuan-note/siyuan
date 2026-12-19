@@ -1,6 +1,11 @@
 {
 	"cloudMCP": "SiYuan Cloud MCP",
-	"cloudMCPTip": "Se attivato gli abbonati possono accedere a questo spazio tramite il relay cloud. Mantieni SiYuan online. Il relay può leggere il contenuto di richieste e risposte senza salvarlo. La disattivazione revoca tutte le autorizzazioni MCP cloud",
+	"cloudMCPEnable": "Attiva MCP nel cloud",
+	"cloudMCPTip": "Se attivato gli abbonati possono accedere a questo spazio tramite il relay cloud. Mantieni SiYuan online",
+	"cloudMCPPrivacy": "Il relay può leggere il contenuto di richieste e risposte senza salvarlo. La disattivazione revoca tutte le autorizzazioni MCP cloud",
+	"cloudMCPTools": "Consenti a questo client di usare tutti gli strumenti MCP esposti in questo spazio di lavoro, comprese le funzioni di lettura, scrittura, eliminazione e amministrazione.",
+	"cloudMCPLimits": "In modalità di sola lettura MCP non può modificare le note. MCP non può leggere il contenuto dei taccuini crittografati bloccati.",
+	"cloudMCPRequest": "Consentire a ${app} di accedere a questo spazio di lavoro?",
 	"cloudMCPConflict": "Conflitto ID dispositivo. Disattiva e riattiva",
 	"cloudMCPApps": "App autorizzate",
 	"cloudMCPHistory": "Accessi recenti",

@@ -175,7 +175,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Copy the address and add a remote MCP server in ChatGPT or Claude. Choose OAuth and dynamic client registration. Sign in to your SiYuan account, select a device and workspace, then confirm the request in SiYuan on that device."
+					"Data": ". Copy the address and add a remote MCP server in ChatGPT or Claude. Choose OAuth and dynamic client registration. Sign in to your SiYuan account, select a device and workspace, then confirm the request in the SiYuan dialog on that device. If you close the dialog, you can still handle the pending request in the same settings section before it expires."
 				}
 			]
 		},

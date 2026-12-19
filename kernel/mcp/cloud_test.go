@@ -16,24 +16,73 @@ import (
 	"time"
 
 	"github.com/gorilla/websocket"
+	"github.com/olahol/melody"
 	"github.com/siyuan-note/siyuan/kernel/apicontract"
+	"github.com/siyuan-note/siyuan/kernel/cloudsocket"
 	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/model"
+	"github.com/siyuan-note/siyuan/kernel/util"
 )
+
+func TestCloudMCPPromptOneWindow(t *testing.T) {
+	hub := melody.New()
+	connected := make(chan struct{}, 1)
+	hub.HandleConnect(func(session *melody.Session) {
+		util.AddPushChan(session)
+		connected <- struct{}{}
+	})
+	hub.HandleDisconnect(util.RemovePushChan)
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_ = hub.HandleRequest(w, r)
+	}))
+	defer server.Close()
+	defer hub.Close()
+	var windows []*websocket.Conn
+	for _, name := range []string{"first", "second", "loading&ready=false"} {
+		ws, _, err := websocket.DefaultDialer.Dial("ws"+strings.TrimPrefix(server.URL, "http")+"/ws?type=main&id=main&app=cloud-mcp-"+name, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer ws.Close()
+		<-connected
+		windows = append(windows, ws)
+	}
+	for _, id := range []string{"pending", ""} {
+		notifyCloudMCP(id)
+		prompts := 0
+		for i, ws := range windows {
+			_ = ws.SetReadDeadline(time.Now().Add(5 * time.Second))
+			var event struct{ Cmd, Data string }
+			if err := ws.ReadJSON(&event); err != nil || event.Cmd != "cloudMCPChanged" {
+				t.Fatal("missing cloud update", err)
+			}
+			if event.Data != "" {
+				if event.Data != id || i == 2 {
+					t.Fatal("prompt in unready window or after decision")
+				}
+				prompts++
+			}
+		}
+		if id != "" && prompts != 1 {
+			t.Fatalf("expected exactly one prompt, got %d", prompts)
+		}
+	}
+}
 
 func TestCloudDeviceConsentAndMCP(t *testing.T) {
 	old := model.Conf
 	model.Conf = model.NewAppConf()
 	model.Conf.System.Store(&conf.System{ID: "device", Name: "NAS"})
 	model.Conf.AI.Store(conf.NewAI())
+	model.Conf.Sync.Store(conf.NewSync())
 	t.Cleanup(func() { model.Conf = old })
 	devices := make(chan *websocket.Conn, 1)
 	ts := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path != cloudPath+"/ws" || r.Header.Get("Authorization") != "Bearer browser-independent" {
+		if r.URL.Path != cloudsocket.Path || r.Header.Get("Authorization") != "Bearer browser-independent" {
 			w.WriteHeader(403)
 			return
 		}
-		up := websocket.Upgrader{}
+		up := websocket.Upgrader{Subprotocols: []string{cloudsocket.Protocol}}
 		ws, err := up.Upgrade(w, r, nil)
 		if err == nil {
 			devices <- ws
@@ -63,22 +112,30 @@ func TestCloudDeviceConsentAndMCP(t *testing.T) {
 	}
 	defer func() { ws.Close(); <-done }()
 	_ = ws.SetReadDeadline(time.Now().Add(15 * time.Second))
+	peer := cloudsocket.New(ws)
 	read := func() frame {
 		t.Helper()
 		var m frame
-		if err := ws.ReadJSON(&m); err != nil {
+		if err := peer.Read("mcp", &m); err != nil {
 			t.Fatal(err)
 		}
 		return m
 	}
 	send := func(m frame) {
 		t.Helper()
-		if err := ws.WriteJSON(m); err != nil {
+		if err := peer.Send("mcp", m); err != nil {
 			t.Fatal(err)
 		}
 	}
-	if hello := read(); hello.Workspace != id || hello.Device != "device" || hello.Kernel == "" {
+	var identity cloudsocket.Hello
+	if err := peer.Read("session", &identity); err != nil || identity.Device != "device" || identity.Kernel == "" {
+		t.Fatal("missing kernel identity", err)
+	}
+	if hello := read(); hello.Workspace != id {
 		t.Fatal(hello)
+	}
+	if err := peer.Send("future", map[string]string{"Kind": "conflict"}); err != nil {
+		t.Fatal(err)
 	}
 	send(frame{Kind: "ready"})
 	grant := strings.Repeat("a", 43)
@@ -146,5 +203,34 @@ func TestCloudHeaders(t *testing.T) {
 	h := protocolHeaders(http.Header{"Cookie": {"secret"}, "Authorization": {"token"}, "Mcp-Session-Id": {"abc"}, "Set-Cookie": {"no"}, "X-Forwarded-For": {"no"}})
 	if len(h) != 1 || h.Get("Mcp-Session-Id") != "abc" {
 		t.Fatal(h)
+	}
+}
+
+func TestCloudMCPRequiresProtocolAcknowledgement(t *testing.T) {
+	frames := make(chan bool, 1)
+	server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		// 旧服务允许升级，但没有确认新版子协议。
+		ws, err := (&websocket.Upgrader{}).Upgrade(w, r, nil)
+		if err != nil {
+			t.Error(err)
+			return
+		}
+		defer ws.Close()
+		_ = ws.SetReadDeadline(time.Now().Add(3 * time.Second))
+		_, _, err = ws.ReadMessage()
+		frames <- err == nil
+	}))
+	defer server.Close()
+	c := &cloudManager{dialer: &websocket.Dialer{TLSClientConfig: server.Client().Transport.(*http.Transport).TLSClientConfig}}
+	if status := c.connect(cloudAccount{origin: server.URL, token: "test"}, "test"); status != "offline" {
+		t.Fatal(status)
+	}
+	select {
+	case received := <-frames:
+		if received {
+			t.Fatal("MCP frame sent to legacy server")
+		}
+	case <-time.After(5 * time.Second):
+		t.Fatal("old server was not reached")
 	}
 }

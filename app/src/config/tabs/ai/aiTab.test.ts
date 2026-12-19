@@ -98,11 +98,12 @@ test("restricted AI settings keep the fixed provider's API key and the account-g
 test("Cloud MCP settings separate requests, approved apps and access history", () => {
     const languages = new Proxy({}, {get: (_target, key) => String(key)});
     const config = {readonly: false};
-    const exported = {} as {cloudMcpHtml: (status: object, expanded?: boolean) => string};
+    const siyuan = {languages, config, user: {userSiYuanSubscriptionStatus: 0, userSiYuanProExpireTime: -1, userSiYuanOneTimePayStatus: 0}};
+    const exported = {} as {canUseCloudMcp: () => boolean, cloudMcpHtml: (status: object, expanded?: boolean) => string};
     runInNewContext(transpileModule(readFileSync("src/config/tabs/ai/cloudMcp.ts", "utf8"), {
         compilerOptions: {module: ModuleKind.CommonJS},
     }).outputText, {
-        exports: exported, window: {siyuan: {languages, config}},
+        exports: exported, window: {siyuan},
         require: () => ({escapeHtmlTextAndAttr: (value: string) => value.replaceAll("<", "&lt;")}),
     });
     const status = {
@@ -112,6 +113,8 @@ test("Cloud MCP settings separate requests, approved apps and access history", (
     };
     const html = exported.cloudMcpHtml(status);
     assert.match(html, /mcpStatusConnected/);
+    assert.match(html, /b3-button--remove" data-action="deny"/);
+    assert.match(html, /b3-button--outline" data-action="accept"/);
     assert.match(html, /data-action="accept" data-id="flow"/);
     assert.match(html, /data-action="revoke" data-id="grant"/);
     assert.match(html, /aria-expanded="false"/);
@@ -121,10 +124,21 @@ test("Cloud MCP settings separate requests, approved apps and access history", (
     assert.match(expanded, /b3-list-item__arrow--open/);
     assert.match(expanded, /ChatGPT · POST/);
     assert.doesNotMatch(html, /<pending>/);
-    const loggedOut = exported.cloudMcpHtml({state: "login", enabled: false});
-    assert.match(loggedOut, /needLogin/);
-    assert.doesNotMatch(loggedOut, /data-action="copy"/);
-    assert.match(exported.cloudMcpHtml({state: "subscription", enabled: false}), /type="checkbox"[^>]*disabled/);
+    assert.match(html, /cloudMCPEnable/);
+    assert.match(html, /cloudMCPPrivacy/);
+    assert.match(html, /cloudMCPTools<\/div><div class="b3-label__text">cloudMCPLimits/);
+    for (const state of ["login", "subscription"]) {
+        assert.equal(exported.cloudMcpHtml({state, enabled: false}), "");
+    }
+    assert.ok(exported.canUseCloudMcp());
+    siyuan.user.userSiYuanProExpireTime = Date.now() + 60000;
+    assert.ok(exported.canUseCloudMcp());
+    siyuan.user.userSiYuanProExpireTime = Date.now() - 1;
+    assert.equal(exported.canUseCloudMcp(), false);
+    siyuan.user = {userSiYuanSubscriptionStatus: -1, userSiYuanProExpireTime: -1, userSiYuanOneTimePayStatus: 1};
+    assert.equal(exported.canUseCloudMcp(), false);
+    siyuan.user = null;
+    assert.equal(exported.canUseCloudMcp(), false);
     config.readonly = true;
     assert.match(exported.cloudMcpHtml(status), /data-action="accept"[^>]*disabled/);
 });

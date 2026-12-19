@@ -164,14 +164,14 @@ test("port allocation failure does not load or show the boot window", async (t) 
     assert.deepEqual(events, ["create"]);
 });
 
-test("hidden startup stays minimized and destroyed windows are not shown", async (t) => {
+test("hidden startup keeps the boot window off the taskbar and destroyed windows are not shown", async (t) => {
     const hiddenEvents: unknown[] = [];
     const hiddenWindow = fakeWindow(hiddenEvents);
     const hidden = setup(t, {
         openAsHidden: true, BrowserWindow: creatingWindows(hiddenEvents, hiddenWindow),
     });
     await hidden.boot.prepareLocalKernelBoot().ready;
-    assert.deepEqual(hiddenEvents, ["create", ["load", 7421], "minimize"]);
+    assert.deepEqual(hiddenEvents, ["create", ["load", 7421]]);
 
     const destroyedEvents: unknown[] = [];
     const destroyedWindow = fakeWindow(destroyedEvents);

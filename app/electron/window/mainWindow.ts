@@ -12,7 +12,7 @@ import * as windowOverlay from "./windowControlsOverlay";
 import {APP_PAGE, CHECK_AUTH_PAGE} from "../shared/pagePaths";
 import {kernelWindowPreferences} from "./windowPreferences";
 import {rememberWindowKernelTarget as rememberKernelTargetForWindow} from "./windowLifecycle";
-import {addWorkspace, getCurrentBootWindow, isWindowInitialized} from "./windowRegistry";
+import {addWorkspace, findWorkspaceByWebContents, getCurrentBootWindow, isWindowInitialized} from "./windowRegistry";
 import * as sessionHeaders from "../remote/sessionHeaders";
 import * as language from "../shared/language";
 import * as appExit from "./appExit";
@@ -238,18 +238,24 @@ const attachMainWindowReady = ({
             }
         }
     }, 60000);
-    const readyToShow = (event: IpcMainEvent): void => {
+    const readyToShow = (event: IpcMainEvent, minimizeToTray = false): void => {
         if (event.sender !== currentWindow.webContents) return;
         ipcMain.removeListener(Channel.SIYUAN_READY_TO_SHOW, readyToShow);
         cancelTimer(readyToShowTimeout); // 正常收到信号则取消超时兜底
         if (isOpenAsHidden()) {
-            if (windowState.isMaximized) {
-                // 隐藏启动时延迟到首次还原再最大化，避免最大化操作提前显示窗口。
-                currentWindow.once("restore", () => {
-                    currentWindow.maximize();
-                });
+            // 托盘就绪后才允许保持窗口隐藏，否则用户需要从任务栏还原窗口。
+            const tray = minimizeToTray && findWorkspaceByWebContents(event.sender.id)?.tray;
+            if (tray && !tray.isDestroyed()) {
+                // 最大化会显示窗口，等用户首次打开时再恢复。
+                if (windowState.isMaximized) {
+                    currentWindow.once("show", () => currentWindow.maximize());
+                }
+            } else {
+                if (windowState.isMaximized) {
+                    currentWindow.once("restore", () => currentWindow.maximize());
+                }
+                currentWindow.minimize();
             }
-            currentWindow.minimize();
         } else {
             // X11/EGL 下先释放启动页 surface，避免新窗口显示后立即销毁旧 surface 导致黑窗。
             // https://github.com/siyuan-note/siyuan/issues/21490

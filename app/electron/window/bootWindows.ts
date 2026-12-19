@@ -126,9 +126,6 @@ const showLocalBootWindow = (currentBootWindow: BootWindow = getCurrentBootWindo
         });
     }
     loadBootWindow({window: currentBootWindow, port, lang});
-    if (state.startup.openAsHidden) {
-        currentBootWindow.minimize();
-    }
 };
 
 const prepareLocalKernelBoot = (): PreparedBoot => {

@@ -30,7 +30,7 @@ const start = (failure?: string, render: (target: EventTarget) => Promise<void> 
                     _headers?: unknown, onError?: (error: unknown) => unknown) => {
             if (!callback) return;
             if (failure === url) return onError({msg: url, code: 500});
-            return callback({data: {conf: {appearance: {lang: "zh-CN", notifications: {browserCompatibility: false}}}}});
+            return callback({data: {conf: {appearance: {lang: "zh-CN", closeButtonBehavior: 1, notifications: {browserCompatibility: false}}}}});
         },
         startupRequestFailed: (response: IWebSocketData) => reportStartupError(new Error(response.msg)),
         ensureLute: async (options: {reloadOnFailure: boolean}) => {
@@ -54,7 +54,11 @@ const start = (failure?: string, render: (target: EventTarget) => Promise<void> 
         },
         initWindowWithLoading: async (callback: () => Promise<void>) => { await callback(); calls.push("rendered"); },
         onGetConfig: async () => { fail("interface"); await render(window); }, setTabPosition() {},
-        ipcRenderer: {send: () => calls.push("shown")}, onSetaccount() {}, setTitle() {}, initMessage() {},
+        ipcRenderer: {send: (channel: string, minimizeToTray: boolean) => {
+            assert.equal(channel, "show");
+            assert.equal(minimizeToTray, true);
+            calls.push("shown");
+        }}, onSetaccount() {}, setTitle() {}, initMessage() {},
         isInMobileApp: () => false, isIOSDevice: () => false, isChromeBrowser: () => true, showMessage() {},
         mainWs: {flushMainMessages: () => calls.push("flushed")}, bootSync() {}, exitAfterSettingsReset() {},
         watchAdaptiveWindowLayout() {},

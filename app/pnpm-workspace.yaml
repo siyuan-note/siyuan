@@ -33,9 +33,15 @@ minimumReleaseAgeExclude:
   - '@typescript/typescript-win32-arm64@7.1.2'
   - '@typescript/typescript-win32-x64@7.1.2'
   - typescript@7.1.2
+  - minimatch@11.0.19
+  - tar@8.1.10
 overrides:
   # 锁定 4.0.3:app-builder-lib@26.15.x 代码访问 @electron/get 的 ElectronDownloadCacheMode.ReadWrite,
   # 该导出仅在 @electron/get@4.x 存在(3.x 为 CacheMode,5.x 由 electron@42 引入且 API 不兼容),
   # 故强制统一到 4.0.3 消除多版本碎片化,修复 electron-builder 打包时的 "Cannot read properties of
   # undefined (reading 'ReadWrite')" 错误。
   '@electron/get': 4.0.3
+  # app-builder-lib 使用文件方式解压，待上游升级到 tar 8.0.2 及以上版本后移除。
+  app-builder-lib>tar: 8.1.10
+  # node-gyp 12 使用 tar 8 已移除的流式解压接口，需升级到已适配的版本。
+  '@electron/rebuild>node-gyp': 13.2.0

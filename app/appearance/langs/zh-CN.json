@@ -1,4 +1,7 @@
 {
+	"restartInSafeMode": "重启并进入安全模式",
+	"restartApp": "重启",
+	"restartInSafeModeConfirm": "思源将关闭所有工作空间，仅重新打开当前工作空间。安全模式会禁用插件、CSS 和 JS 代码片段及主题脚本，并将浅色主题、深色主题和图标恢复为默认值。下次正常启动时仍需手动恢复这些设置。",
 	"flashcardSearchOrCreateTag": "搜索或新建标签",
 	"trustRemoteAppLinks": "允许打开外部应用链接",
 	"trustRemoteAppLinksTip": "启用后点击远程文档中的链接可在本机打开 Zotero、VS Code、VS Code Insiders 或 Obsidian，请仅在信任文档内容时启用",

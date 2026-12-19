@@ -1,4 +1,7 @@
 {
+	"restartInSafeMode": "Restart in safe mode",
+	"restartApp": "Restart",
+	"restartInSafeModeConfirm": "SiYuan will close all workspaces and reopen only this one. Safe mode disables plugins, CSS and JS snippets and theme scripts, and resets both themes and icons to their defaults. You must restore these settings manually.",
 	"flashcardSearchOrCreateTag": "Search or create a new tag",
 	"trustRemoteAppLinks": "Allow links to open external apps",
 	"trustRemoteAppLinksTip": "When enabled clicking links in remote documents can open Zotero, VS Code, VS Code Insiders or Obsidian on this device. Enable only if you trust the document contents",

@@ -1,4 +1,7 @@
 {
+	"restartInSafeMode": "Im abgesicherten Modus neu starten",
+	"restartApp": "Neu starten",
+	"restartInSafeModeConfirm": "SiYuan schließt alle Arbeitsbereiche und öffnet nur diesen erneut. Der abgesicherte Modus deaktiviert Plugins, CSS- und JS-Snippets sowie Designskripte und setzt das helle und dunkle Design sowie die Symbole auf die Standardwerte zurück. Sie müssen diese Einstellungen manuell wiederherstellen.",
 	"flashcardSearchOrCreateTag": "Tag suchen oder erstellen",
 	"trustRemoteAppLinks": "Links in externen Apps öffnen lassen",
 	"trustRemoteAppLinksTip": "Nach der Aktivierung können Sie per Klick auf Links in entfernten Dokumenten Zotero, VS Code, VS Code Insiders oder Obsidian auf diesem Gerät öffnen. Nur aktivieren, wenn Sie den Dokumentinhalten vertrauen",

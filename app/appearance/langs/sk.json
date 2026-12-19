@@ -1,4 +1,7 @@
 {
+	"restartInSafeMode": "Reštartovať v núdzovom režime",
+	"restartApp": "Reštartovať",
+	"restartInSafeModeConfirm": "SiYuan zatvorí všetky pracovné priestory a znova otvorí iba aktuálny. Núdzový režim vypne doplnky, úryvky CSS a JS a skripty tém a obnoví predvolené svetlé a tmavé témy a ikony. Pôvodné nastavenia musíte obnoviť ručne.",
 	"flashcardSearchOrCreateTag": "Vyhľadať alebo vytvoriť značku",
 	"trustRemoteAppLinks": "Povoliť otváranie externých aplikácií cez odkazy",
 	"trustRemoteAppLinksTip": "Po zapnutí môžete kliknutím na odkazy vo vzdialených dokumentoch otvoriť Zotero, VS Code, VS Code Insiders alebo Obsidian na tomto zariadení. Zapnite len vtedy, ak dôverujete obsahu dokumentov",

@@ -1,4 +1,7 @@
 {
+	"restartInSafeMode": "안전 모드로 다시 시작",
+	"restartApp": "다시 시작",
+	"restartInSafeModeConfirm": "모든 작업 공간을 닫고 현재 작업 공간만 다시 엽니다. 안전 모드에서는 플러그인, CSS 및 JS 코드 조각과 테마 스크립트를 비활성화하고 밝은 테마, 어두운 테마와 아이콘을 기본값으로 재설정합니다. 이전 설정은 직접 복원해야 합니다.",
 	"flashcardSearchOrCreateTag": "태그 검색 또는 새 태그 만들기",
 	"trustRemoteAppLinks": "링크로 외부 앱 열기 허용",
 	"trustRemoteAppLinksTip": "활성화하면 원격 문서의 링크를 클릭하여 이 기기에서 Zotero, VS Code, VS Code Insiders 또는 Obsidian을 열 수 있습니다. 문서 내용을 신뢰하는 경우에만 활성화하세요",

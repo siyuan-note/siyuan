@@ -1,4 +1,7 @@
 {
+	"restartInSafeMode": "セーフモードで再起動",
+	"restartApp": "再起動",
+	"restartInSafeModeConfirm": "すべてのワークスペースを閉じ、現在のワークスペースだけを開き直します。プラグイン、CSS と JS のコードスニペット、テーマのスクリプトを無効にし、ライトテーマ、ダークテーマ、アイコンを既定値に戻します。元の設定に戻すには手動での変更が必要です。",
 	"flashcardSearchOrCreateTag": "タグを検索または新規作成",
 	"trustRemoteAppLinks": "外部アプリのリンクを開くことを許可",
 	"trustRemoteAppLinksTip": "有効にするとリモート文書内のリンクをクリックして、この端末で Zotero、VS Code、VS Code Insiders、Obsidian を開けます。文書の内容を信頼できる場合のみ有効にしてください",

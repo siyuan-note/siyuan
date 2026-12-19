@@ -1,4 +1,7 @@
 {
+	"restartInSafeMode": "Riavvia in modalità provvisoria",
+	"restartApp": "Riavvia",
+	"restartInSafeModeConfirm": "SiYuan chiuderà tutti gli spazi di lavoro e riaprirà solo quello attuale. La modalità provvisoria disattiva i plugin, i frammenti CSS e JS e gli script dei temi e ripristina i temi chiaro e scuro e le icone predefinite. Dovrai ripristinare le impostazioni manualmente.",
 	"flashcardSearchOrCreateTag": "Cerca o crea un tag",
 	"trustRemoteAppLinks": "Consenti ai link di aprire app esterne",
 	"trustRemoteAppLinksTip": "Dopo l’attivazione puoi aprire Zotero, VS Code, VS Code Insiders o Obsidian su questo dispositivo facendo clic sui link nei documenti remoti. Attiva solo se ritieni attendibile il contenuto",

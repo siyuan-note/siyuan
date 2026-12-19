@@ -1,4 +1,7 @@
 {
+	"restartInSafeMode": "Reiniciar no modo de segurança",
+	"restartApp": "Reiniciar",
+	"restartInSafeModeConfirm": "O SiYuan fechará todos os espaços de trabalho e reabrirá apenas o atual. O modo de segurança desativa os plugins, os trechos de CSS e JS e os scripts dos temas e redefine os temas claro e escuro e os ícones para os padrões. Você precisará restaurar essas configurações manualmente.",
 	"flashcardSearchOrCreateTag": "Pesquisar ou criar uma etiqueta",
 	"trustRemoteAppLinks": "Permitir que links abram aplicativos externos",
 	"trustRemoteAppLinksTip": "Ao ativar esta opção você poderá abrir o Zotero, o VS Code, o VS Code Insiders ou o Obsidian neste dispositivo clicando em links de documentos remotos. Ative apenas se confiar no conteúdo",

@@ -1,4 +1,7 @@
 {
+	"restartInSafeMode": "Redémarrer en mode sans échec",
+	"restartApp": "Redémarrer",
+	"restartInSafeModeConfirm": "SiYuan fermera tous les espaces de travail et ne rouvrira que celui-ci. Le mode sans échec désactive les extensions, les extraits CSS et JS et les scripts de thème. Il rétablit les thèmes clair et sombre et les icônes par défaut. Vous devrez restaurer vos réglages manuellement.",
 	"flashcardSearchOrCreateTag": "Rechercher ou créer une étiquette",
 	"trustRemoteAppLinks": "Autoriser les liens à ouvrir des applications externes",
 	"trustRemoteAppLinksTip": "Après activation un clic sur un lien dans un document distant peut ouvrir Zotero, VS Code, VS Code Insiders ou Obsidian sur cet appareil. Activez cette option uniquement si vous faites confiance au contenu",

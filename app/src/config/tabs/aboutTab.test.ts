@@ -34,3 +34,39 @@ test("runtime info reports effective customization settings without disclosing n
     capabilities.plugins = capabilities.customAppearance = false;
     assert.deepEqual([...info()], ["Code snippets: CSS disabled (0 loaded), JS disabled (0 loaded)", "Plugins: disabled (0 loaded)", "Theme: default (dark)"]);
 });
+
+test("About offers a safe mode restart only when owning a local kernel outside safe mode", () => {
+    const source = readFileSync("src/config/tabs/aboutTab.ts", "utf8");
+    const snippet = source.slice(source.indexOf("const registerAboutVersionGroup ="), source.indexOf("const genAboutVersionHtml ="));
+    const system = {isMicrosoftStore: true, safeMode: false};
+    const capabilities = {ownsKernel: false};
+    const sent: string[] = [];
+    const register = runInNewContext(transpileModule(snippet + "\nregisterAboutVersionGroup;", {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText, {
+        window: {siyuan: {config: {system, appearance: {lang: "en"}}, languages: {}}},
+        getHostCapabilities: () => capabilities, genAboutVersionHtml() {}, mountAboutVersionSlot() {},
+        Constants: {SIYUAN_CMD: "cmd"}, ipcRenderer: {send: (_channel: string, data: unknown) => sent.push(JSON.stringify(data))},
+    });
+    const buttons: string[] = [];
+    const tab = {group: () => ({
+        slot() {},
+        button: ({id, afterMount}: {id: string; afterMount: (root: unknown) => void}) => {
+            buttons.push(id);
+            afterMount({querySelector: (selector: string) => selector === "#" + id && {
+                addEventListener: (event: string, callback: () => void) => {
+                    if (event === "click") callback();
+                },
+            }});
+        },
+    })};
+    register(tab);
+    capabilities.ownsKernel = true;
+    system.safeMode = true;
+    register(tab);
+    assert.deepEqual(buttons, []);
+    system.safeMode = false;
+    register(tab);
+    assert.deepEqual(buttons, ["restartInSafeMode"]);
+    assert.deepEqual(sent, [JSON.stringify({cmd: "restartInSafeMode", lang: "en"})]);
+});

@@ -1,4 +1,7 @@
 {
+	"restartInSafeMode": "Opnieuw starten in veilige modus",
+	"restartApp": "Opnieuw starten",
+	"restartInSafeModeConfirm": "SiYuan sluit alle werkruimten en opent alleen deze opnieuw. De veilige modus schakelt plug-ins, CSS- en JS-fragmenten en themascripts uit en herstelt de standaardwaarden voor beide thema’s en de pictogrammen. U moet uw instellingen handmatig herstellen.",
 	"flashcardSearchOrCreateTag": "Label zoeken of aanmaken",
 	"trustRemoteAppLinks": "Toestaan dat links externe apps openen",
 	"trustRemoteAppLinksTip": "Na inschakeling kunt u op links in externe documenten klikken om Zotero, VS Code, VS Code Insiders of Obsidian op dit apparaat te openen. Schakel dit alleen in als u de inhoud vertrouwt",

@@ -53,6 +53,19 @@ const registerAboutVersionGroup = (tab: SettingTabBuilder) => {
             save: (value) => sendAppSetting("system.downloadInstallPkg", value),
         });
     }
+    if (getHostCapabilities().ownsKernel && !window.siyuan.config.system.safeMode) {
+        group.button({
+            id: "restartInSafeMode",
+            title: window.siyuan.languages.restartInSafeMode,
+            label: window.siyuan.languages.restartApp,
+            icon: "iconRefresh",
+            afterMount: (root) => {
+                root.querySelector("#restartInSafeMode")?.addEventListener("click", () => {
+                    ipcRenderer.send(Constants.SIYUAN_CMD, {cmd: "restartInSafeMode", lang: window.siyuan.config.appearance.lang});
+                });
+            },
+        });
+    }
     /// #endif
 };
 

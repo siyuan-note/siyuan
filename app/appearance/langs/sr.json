@@ -1,4 +1,7 @@
 {
+	"restartInSafeMode": "Поново покрени у безбедном режиму",
+	"restartApp": "Поново покрени",
+	"restartInSafeModeConfirm": "SiYuan ће затворити све радне просторе и поново отворити само тренутни. Безбедни режим искључује додатке, исечке CSS и JS кода и скрипте тема и враћа подразумевану светлу и тамну тему и иконе. Ранија подешавања морате вратити ручно.",
 	"flashcardSearchOrCreateTag": "Претражи или направи нову ознаку",
 	"trustRemoteAppLinks": "Dozvoli otvaranje spoljnih aplikacija putem veza",
 	"trustRemoteAppLinksTip": "Nakon uključivanja klikom na veze u udaljenim dokumentima možete otvoriti Zotero, VS Code, VS Code Insiders ili Obsidian na ovom uređaju. Uključite samo ako verujete sadržaju dokumenata",

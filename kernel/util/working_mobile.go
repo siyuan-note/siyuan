@@ -49,7 +49,7 @@ func BootMobile(container, appDir, workspaceBaseDir, lang string) {
 	}
 
 	initWorkspaceDirMobile(workspaceBaseDir)
-	clearMobileWorkspaceSwitch()
+	recordMobileWorkspaceUse()
 
 	initPathDir()
 	bootBanner := figure.NewFigure("SiYuan", "", true)

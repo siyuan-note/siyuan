@@ -252,3 +252,37 @@ func TestMobileWorkspaceSelectionContract(t *testing.T) {
 	check("get", "", false, false)
 	check("set", `{"enabled":true}`, false, false)
 }
+
+func TestMobileWorkspaceCreateKeepsRecent(t *testing.T) {
+	_, base := prepareMobileWorkspaceBaseDirTest(t)
+	util.WorkspaceDir = filepath.Join(base, "笔记")
+	for _, dir := range []string{filepath.Join(util.HomeDir, ".config", "siyuan"), util.WorkspaceDir} {
+		if err := os.MkdirAll(dir, 0755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := util.WriteWorkspacePaths([]string{util.WorkspaceDir}); err != nil {
+		t.Fatal(err)
+	}
+	if err := util.SetMobileWorkspaceSelection(true); err != nil {
+		t.Fatal(err)
+	}
+	target := filepath.Join(base, "组", "笔记")
+	router := gin.New()
+	router.POST("/api/system/createWorkspaceDir", createWorkspaceDir)
+	result := httptest.NewRecorder()
+	req := httptest.NewRequest(http.MethodPost, "/api/system/createWorkspaceDir",
+		strings.NewReader(`{"path":"`+filepath.ToSlash(target)+`"}`))
+	req.Header.Set("Content-Type", "application/json")
+	router.ServeHTTP(result, req)
+	if got := util.MobileWorkspaceChoices(util.Container, base); got != `[{"name":"笔记","recent":true},{"name":"组/笔记","recent":false}]` {
+		t.Fatalf("unexpected choices %s after create: %s", got, result.Body.String())
+	}
+	if !util.ChooseMobileWorkspace(util.Container, base, "组/笔记") {
+		t.Fatal("cannot choose newly registered workspace")
+	}
+	paths, err := util.ReadWorkspacePaths()
+	if err != nil || len(paths) != 2 || paths[1] != target {
+		t.Fatalf("wrong workspace %v: %v", paths, err)
+	}
+}

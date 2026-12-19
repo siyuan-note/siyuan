@@ -28,10 +28,12 @@ test("pasting formatted numbers updates valid cells only and preserves undo", as
     const column: IAVColumn = {id: "cost", name: "Cost", type: "number"};
     const selected: IAVSelectedCell = {groupID: "", rowID: "row", colID: column.id, rowIndex: 0, colIndex: 0, column,
         cell: {id: stored.id, value: stored, valueType: "number", bgColor: "", color: ""}};
-    const paste = (value: string | IAVCellValue) => exports.updateCellsValue({} as IProtyle, block, value, undefined,
+    const paste = (value: string | IAVCellValue | undefined) => exports.updateCellsValue({} as IProtyle, block, value, undefined,
         [column], undefined, true, false, false, [selected], false);
     const inputs = (content: string): Array<string | IAVCellValue> => [content, {type: "text", text: {content}}];
-    for (const [text, expected] of [["1,250.00", 1250], ["$8.99", 8.99], ["-€ 1,000", -1000], ["0", 0], [".5e2", 50]] as const) {
+    for (const [text, expected] of [["1,250.00", 1250], ["$8.99", 8.99], ["-€ 1,000", -1000],
+        [" -€1 234.5 ", -1234.5], ["1\u00a0234\u00a0567", 1234567], ["1\u202f234", 1234],
+        ["42", 42], ["-0.5", -0.5], ["1e3", 1000], ["0", 0], [".5e2", 50]] as const) {
         for (const input of inputs(text)) {
             const result = await paste(input);
             const number = result.doOperations.find(isCellUpdate).data.number;
@@ -40,12 +42,13 @@ test("pasting formatted numbers updates valid cells only and preserves undo", as
             assert.equal(result.undoOperations.find(isCellUpdate).data.number.content, 3.5);
         }
     }
-    for (const input of ["N/A", "12x", "1,25", "$", "1e999", " "].flatMap(inputs)) {
+    const invalid = ["N/A", "12x", "12abc", "1,25", "1.2.3", "0x10", "1 2", "1$2", "1,234 567", "1\t234", "$", "1e999", " "];
+    for (const input of invalid.flatMap(inputs)) {
         const result = await paste(input);
         assert.equal(result.doOperations.length, 0);
         assert.equal(result.undoOperations.length, 0);
     }
-    for (const input of inputs("")) {
+    for (const input of [undefined, ...inputs("")]) {
         assert.equal((await paste(input)).doOperations.find(isCellUpdate).data.number.isNotEmpty, false);
     }
     assert.equal(stored.number.content, 3.5);

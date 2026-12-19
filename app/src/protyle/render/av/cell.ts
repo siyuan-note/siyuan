@@ -366,12 +366,15 @@ const getCellValueContent = (value: IAVCellValue): string => {
 };
 
 const parseNumberCell = (value: string): IAVCellValue | undefined => {
-    // 必须完整匹配，避免将格式错误的金额截断或写成零。
-    const text = String(value).trim().replace(/^([+-]?)\p{Sc}\s*/u, "$1");
-    if (!/^[+-]?(?:(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(text)) {
+    // 仅移除合法的千位分隔符，避免把混有空格或货币符号的多段数字拼成一个金额。
+    let text = String(value).trim().replace(/^([+-]?)\p{Sc}\s*/u, "$1");
+    if (/^[+-]?\d{1,3}(?:(?:,\d{3})+|(?:[ \u00a0\u202f]\d{3})+)(?:\.\d*)?(?:[eE][+-]?\d+)?$/.test(text)) {
+        text = text.replace(/[,\s]/g, "");
+    }
+    if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(text)) {
         return;
     }
-    const content = Number(text.replaceAll(",", ""));
+    const content = Number(text);
     if (Number.isFinite(content)) {
         return {type: "number", number: {content, isNotEmpty: true}};
     }

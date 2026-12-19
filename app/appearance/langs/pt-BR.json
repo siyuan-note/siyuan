@@ -1,4 +1,5 @@
 {
+	"flashcardSearchOrCreateTag": "Pesquisar ou criar uma etiqueta",
 	"trustRemoteAppLinks": "Permitir que links abram aplicativos externos",
 	"trustRemoteAppLinksTip": "Ao ativar esta opção você poderá abrir o Zotero, o VS Code, o VS Code Insiders ou o Obsidian neste dispositivo clicando em links de documentos remotos. Ative apenas se confiar no conteúdo",
 	"repoSyncFailed": "Falha na sincronização",

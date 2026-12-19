@@ -1,4 +1,5 @@
 {
+	"flashcardSearchOrCreateTag": "Знайти або створити тег",
 	"trustRemoteAppLinks": "Дозволити відкривати зовнішні застосунки за посиланнями",
 	"trustRemoteAppLinksTip": "Після ввімкнення за посиланнями у віддалених документах можна відкривати Zotero, VS Code, VS Code Insiders або Obsidian на цьому пристрої. Вмикайте лише тоді, коли довіряєте вмісту документів",
 	"repoSyncFailed": "Помилка синхронізації",

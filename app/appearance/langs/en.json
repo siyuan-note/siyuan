@@ -1,4 +1,5 @@
 {
+	"flashcardSearchOrCreateTag": "Search or create a new tag",
 	"trustRemoteAppLinks": "Allow links to open external apps",
 	"trustRemoteAppLinksTip": "When enabled clicking links in remote documents can open Zotero, VS Code, VS Code Insiders or Obsidian on this device. Enable only if you trust the document contents",
 	"repoSyncFailed": "Sync failed",

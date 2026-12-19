@@ -1,4 +1,5 @@
 {
+	"flashcardSearchOrCreateTag": "搜尋或新增標籤",
 	"trustRemoteAppLinks": "允許開啟外部應用程式連結",
 	"trustRemoteAppLinksTip": "啟用後點選遠端文件中的連結可在本機開啟 Zotero、VS Code、VS Code Insiders 或 Obsidian，請僅在信任文件內容時啟用",
 	"repoSyncFailed": "同步失敗",

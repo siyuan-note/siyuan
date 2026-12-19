@@ -1,4 +1,5 @@
 {
+	"flashcardSearchOrCreateTag": "Sök eller skapa en ny tagg",
 	"trustRemoteAppLinks": "Tillåt länkar att öppna externa appar",
 	"trustRemoteAppLinksTip": "När detta är aktiverat kan klick på länkar i fjärrdokument öppna Zotero, VS Code, VS Code Insiders eller Obsidian på den här enheten. Aktivera endast om du litar på dokumentinnehållet",
 	"repoSyncFailed": "Synkronisering misslyckades",

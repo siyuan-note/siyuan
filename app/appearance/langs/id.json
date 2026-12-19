@@ -1,4 +1,5 @@
 {
+	"flashcardSearchOrCreateTag": "Cari atau buat tag baru",
 	"trustRemoteAppLinks": "Izinkan tautan membuka aplikasi eksternal",
 	"trustRemoteAppLinksTip": "Saat diaktifkan Anda dapat membuka Zotero, VS Code, VS Code Insiders, atau Obsidian di perangkat ini dengan mengeklik tautan dalam dokumen jarak jauh. Aktifkan hanya jika Anda memercayai isi dokumen",
 	"repoSyncFailed": "Sinkronisasi gagal",

@@ -1906,14 +1906,13 @@ export const openFlashcardV2Tags = (targetType: "source" | "card" | "definitions
             height: "70vh",
             content: `<div class="b3-dialog__content card__v2-panel card__v2-panel--with-actions">
 ${inheritedTagIDs === undefined ? "" : `<div data-inherited-tags>${renderFlashcardInheritedTags(tags, inheritedTagIDs)}</div>`}
-<input data-tag-search type="search" class="b3-text-field" placeholder="${escapeAttr(lang.search)}" aria-label="${escapeAttr(lang.search)}">
+<input data-tag-search type="search" class="b3-text-field" placeholder="${escapeAttr(lang.flashcardSearchOrCreateTag)}" aria-label="${escapeAttr(lang.flashcardSearchOrCreateTag)}">
 ${definitionsOnly ? "" : `<div data-selected-tags class="b3-chips card__v2-selected-tags">${renderFlashcardSelectedTags(tags, selected)}</div>`}
 <div data-tag-list class="b3-list b3-list--background fn__flex-1 card__v2-panel-list">${renderFlashcardTagChoices(tags, selected, mixed, definitionsOnly)}</div>
-<details class="card__v2-details card__v2-disclosure"><summary>${flashcardV2DisclosureIcon}<span>${window.siyuan.languages.newTag}</span></summary>
-<div class="card__v2-panel-toolbar"><input data-tag-name class="b3-text-field fn__flex-1" placeholder="${window.siyuan.languages.newTag}">
-<button data-type="createTag" class="b3-button b3-button--outline"><svg><use xlink:href="#iconAdd"></use></svg>${window.siyuan.languages.new}</button></div>
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardParentTag}</div><select data-type="createTagParent" class="b3-select fn__block">${flashcardTagParentOptions(tags)}</select></label>
-</details></div>
+<div class="card__v2-tag-create">
+<label class="fn__flex-1">${lang.flashcardParentTag}<select data-type="createTagParent" class="b3-select fn__block">${flashcardTagParentOptions(tags)}</select></label>
+<button data-type="createTag" class="b3-button b3-button--outline" disabled><svg aria-hidden="true"><use xlink:href="#iconAdd"></use></svg>${lang.new}</button>
+</div></div>
 <div class="b3-dialog__action">
     <button class="b3-button b3-button--cancel">${definitionsOnly || autoSave ? lang.close : lang.cancel}</button>
     ${definitionsOnly ? "" : `<div class="fn__space"></div><button class="b3-button b3-button--text${autoSave ? " fn__none" : ""}">${autoSave ? lang.retry : lang.confirm}</button>`}
@@ -1922,6 +1921,14 @@ ${definitionsOnly ? "" : `<div data-selected-tags class="b3-chips card__v2-selec
         const unavailable = () => closed || !dialog.element.isConnected ||
             dialog.element.getAttribute("aria-busy") === "true";
         const searchInput = dialog.element.querySelector<HTMLInputElement>("[data-tag-search]");
+        const parent = dialog.element.querySelector<HTMLSelectElement>('[data-type="createTagParent"]');
+        const createButton = dialog.element.querySelector<HTMLButtonElement>('[data-type="createTag"]');
+        const updateCreateButton = () => {
+            const name = searchInput.value.trim().normalize("NFKC").toLowerCase();
+            createButton.disabled = unavailable() || autoSaving || !name || tags.some(tag =>
+                (tag.parentID || "") === parent.value && tag.name.normalize("NFKC").toLowerCase() === name);
+        };
+        parent.addEventListener("change", updateCreateButton);
         const tagList = dialog.element.querySelector<HTMLElement>("[data-tag-list]");
         const selectedTags = dialog.element.querySelector<HTMLElement>("[data-selected-tags]");
         const inheritedTags = dialog.element.querySelector<HTMLElement>("[data-inherited-tags]");
@@ -1978,6 +1985,7 @@ ${definitionsOnly ? "" : `<div data-selected-tags class="b3-chips card__v2-selec
                 return;
             }
             autoSaving = true;
+            updateCreateButton();
             buttons[1].classList.add("fn__none");
             // 接口按完整标签集合替换，连续选择时只在上一次请求结束后提交最新集合。
             let saved = false;
@@ -1991,6 +1999,7 @@ ${definitionsOnly ? "" : `<div data-selected-tags class="b3-chips card__v2-selec
                 }
             } while (queued && !closed);
             autoSaving = false;
+            updateCreateButton();
             if (closed || !dialog.element.isConnected) {
                 return;
             }
@@ -2023,10 +2032,10 @@ ${definitionsOnly ? "" : `<div data-selected-tags class="b3-chips card__v2-selec
             if (inheritedTags) {
                 inheritedTags.innerHTML = renderFlashcardInheritedTags(tags, inheritedTagIDs);
             }
-            const parent = dialog.element.querySelector('[data-type="createTagParent"]') as HTMLSelectElement;
             const parentID = parent.value;
             parent.innerHTML = flashcardTagParentOptions(tags);
             parent.value = tags.some((tag) => tag.id === parentID) ? parentID : "";
+            updateCreateButton();
         };
         applyMixedState();
         inheritedTags?.addEventListener("click", (event) => {
@@ -2049,6 +2058,7 @@ ${definitionsOnly ? "" : `<div data-selected-tags class="b3-chips card__v2-selec
         searchInput.addEventListener("input", () => {
             if (!unavailable()) {
                 refreshChoices();
+                updateCreateButton();
             }
         });
         selectedTags?.addEventListener("click", (event) => {
@@ -2119,17 +2129,13 @@ ${definitionsOnly ? "" : `<div data-selected-tags class="b3-chips card__v2-selec
                 tags[tagIndex] = saved.payload;
             }, () => { release(); refreshTags(); }, () => { refreshOnClose = true; });
         });
-        dialog.element.querySelector('[data-type="createTag"]').addEventListener("click", () => {
-            if (unavailable()) {
+        createButton.addEventListener("click", () => {
+            updateCreateButton();
+            if (createButton.disabled) {
                 return;
             }
-            const input = dialog.element.querySelector<HTMLInputElement>("[data-tag-name]");
-            const name = input.value.trim();
-            if (!name) {
-                input.focus();
-                return;
-            }
-            const parentID = (dialog.element.querySelector('[data-type="createTagParent"]') as HTMLSelectElement).value;
+            const name = searchInput.value.trim();
+            const parentID = parent.value;
             const operation = createOperationFor({name, parentID});
             const tagID = operation.operationID;
             const release = beginAuxiliary();
@@ -2156,10 +2162,13 @@ ${definitionsOnly ? "" : `<div data-selected-tags class="b3-chips card__v2-selec
                 if (!definitionsOnly) {
                     setTagSelection(tagID, true);
                 }
-                input.value = "";
+                searchInput.value = "";
             }, undefined, undefined, undefined, 30000).finally(() => {
                 release();
                 refreshTags();
+                if (!closed && dialog.element.isConnected) {
+                    searchInput.focus();
+                }
                 if (!saved && !closed && dialog.element.isConnected) {
                     showMessage(window.siyuan.languages.flashcardSaveFailed);
                 }

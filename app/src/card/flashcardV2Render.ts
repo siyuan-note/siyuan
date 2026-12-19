@@ -620,6 +620,8 @@ export const renderFlashcardV2AnkiTemplate = (model: IFlashcardV2RenderModel, si
     const sanitize = (html: string) => window.DOMPurify.sanitize(html, {
         FORBID_TAGS: ["script", "style", "iframe", "frame", "frameset", "object", "embed"],
         FORBID_ATTR: ["style"],
+        // Anki 导入的 controls="controls" 是布尔属性，不能按媒体地址过滤。
+        ADD_URI_SAFE_ATTR: ["controls"],
         ALLOWED_URI_REGEXP: flashcardV2TemplateURI,
     });
     const fields = new Map((model.schema?.fields || []).map((field) => [field.name, field.id]));

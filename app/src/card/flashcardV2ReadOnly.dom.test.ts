@@ -33,7 +33,8 @@ const browserCase = async (source: string, luteSource: string, reviewCSS: string
         new Function("exports", "require", script)(exports, (id: string) => modules[id]);
         return exports;
     };
-    const {makeFlashcardV2ContentReadOnly: protect, prepareFlashcardV2Reveal, flashcardV2ReferenceHTML, selectFlashcardV2References} =
+    const {makeFlashcardV2ContentReadOnly: protect, prepareFlashcardV2Reveal, flashcardV2ReferenceHTML,
+        selectFlashcardV2References, renderFlashcardV2AnkiTemplate} =
         load(source, {"../util/escape": {escapeAttr: String}}) as typeof import("./flashcardV2Render");
     for (const label of ["front", "back", "context", "explanation"]) {
         const surface = mount();
@@ -121,6 +122,29 @@ const browserCase = async (source: string, luteSource: string, reviewCSS: string
     const mode = {} as typeof import("./flashcardMode");
     new Function("exports", modeSource)(mode);
     new Function("exports", "module", purifySource)(undefined, undefined);
+    const anki = {
+        card: {id: "card", variantKey: "anki-card:1"},
+        source: {sourceType: "anki"},
+        schema: {fields: [{id: "sound", name: "Sound"}]},
+        references: [{fieldID: "sound", entityID: "clip", entityType: "block", role: "field", sort: 1}],
+        template: {
+            frontSpec: {type: "anki", markup: "{{#Sound}}{{Sound}}{{/Sound}}"},
+            backSpec: {type: "anki", markup: '{{FrontSide}}<audio controls="controls" src="https://example.org/audio.mp3"></audio>'},
+        },
+    };
+    const fields = {clip: '<audio controls="controls" src="assets/anki-test.mp3" onplay="alert(1)"></audio>'};
+    const questionHTML = renderFlashcardV2AnkiTemplate(anki, "front", fields);
+    const answerHTML = renderFlashcardV2AnkiTemplate(anki, "back", fields, questionHTML);
+    const face = document.createElement("template");
+    for (const html of [questionHTML, answerHTML]) {
+        face.innerHTML = html;
+        const audio = face.content.querySelector("audio");
+        check.equal(audio.controls, true);
+        check.equal(audio.getAttribute("src"), "assets/anki-test.mp3");
+        check.equal(audio.hasAttribute("onplay"), false);
+    }
+    check.equal(face.content.querySelectorAll("audio")[1].hasAttribute("src"), false);
+
     const query = '<div data-type="NodeBlockQueryEmbed" data-node-id="query" data-content="select">';
     const sourceDOM = `<div data-node-id="source">${query}</div>` +
         '<div data-type="NodeBlockQueryEmbed" data-node-id="js" data-content="//!js"></div></div>';

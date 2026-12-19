@@ -106,6 +106,23 @@ const genAboutVersionActions = (showCheckUpdate: boolean) => `<div class="fn__fl
     </button>
 </div>`;
 
+const runtimeCustomizationInfo = () => {
+    const {config, ws} = window.siyuan;
+    const {customAppearance, plugins} = getHostCapabilities();
+    const {themeMode, darkTheme, lightTheme} = document.documentElement.dataset;
+    const dark = themeMode === "dark";
+    const theme = dark ? darkTheme : lightTheme;
+    const isDefault = theme === (dark ? "midnight" : "daylight");
+    const state = (enabled: boolean, count: number) => `${enabled ? "enabled" : "disabled"} (${count} loaded)`;
+    const css = state(customAppearance && config.snippet.enabledCSS, document.head.querySelectorAll('style[id^="snippetCSS"]').length);
+    const js = state(customAppearance && config.snippet.enabledJS, document.head.querySelectorAll('script[id^="snippetJS"]').length);
+    return [
+        `Code snippets: CSS ${css}, JS ${js}`,
+        `Plugins: ${state(plugins && !config.bazaar.petalDisabled, ws.app.plugins.length)}`,
+        `Theme: ${isDefault ? "default" : "custom"} (${themeMode})`,
+    ];
+};
+
 const mountAboutVersionSlot = (root: HTMLElement) => {
     let runtimeInfoClicks = 0;
     root.querySelector("#viewRuntimeInfoBtn")?.addEventListener("click", () => {
@@ -126,7 +143,8 @@ const mountAboutVersionSlot = (root: HTMLElement) => {
         fetchPost("/api/system/getRuntimeInfo", {}, (response) => {
             received = true;
             logStage("response");
-            const lines = [response.data.text, `Frontend: ${Constants.SIYUAN_VERSION}`, `User agent: ${navigator.userAgent}`];
+            const lines = [response.data.text, `Frontend: ${Constants.SIYUAN_VERSION}`, ...runtimeCustomizationInfo(),
+                `User agent: ${navigator.userAgent}`];
             /// #if !BROWSER
             if (typeof process !== "undefined" && process.versions?.electron) {
                 lines.push(`Electron: ${process.versions.electron}`, `Chromium: ${process.versions.chrome}`, `Node.js: ${process.versions.node}`);

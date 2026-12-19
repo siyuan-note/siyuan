@@ -7,12 +7,14 @@
 package model
 
 import (
+	"strings"
 	"testing"
 	"time"
 
 	"github.com/88250/lute/ast"
 	"github.com/88250/lute/parse"
 	"github.com/siyuan-note/siyuan/kernel/apicontract"
+	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/filesys"
 	"github.com/siyuan-note/siyuan/kernel/sql"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
@@ -45,6 +47,74 @@ func insertPreRef(t *testing.T, box, block, title, anchor, want string) {
 		t.Fatalf("insert: %+v, %v", res, err)
 	}
 	sql.FlushQueue()
+}
+
+func TestPreBlockRefHintGroupsAndSourceContext(t *testing.T) {
+	f := setupPreRef(t)
+	box := f.box.ID
+	insertPreRef(t, box, f.childID, "机会成本", "别名", "pre-block-ref")
+	insertPreRef(t, box, f.childID, "机会成本", "", "pre-block-ref")
+	title := apicontract.PreBlockRefTarget{Title: "机会成本"}
+	request := apicontract.GetPreBlockRefRequest{Notebook: box, Target: apicontract.PreBlockRefTarget{Title: "机会"}, Hints: &apicontract.PreBlockRefHints{Related: true}}
+	info, err := GetPreBlockRef(request)
+	if err != nil || len(info.Sources) != 0 || len(info.Candidates) != 0 || len(info.Hints) != 2 ||
+		info.Hints[0].Value != "机会" || info.Hints[0].Count != 0 || info.Hints[1].Value != title.Title || info.Hints[1].Count != 2 {
+		t.Fatalf("suggestions: %+v %v", info, err)
+	}
+	request.Hints.Additional = []apicontract.PreBlockRefTarget{title, title, {Title: "Source"}}
+	info, err = GetPreBlockRef(request)
+	if err != nil || len(info.Hints) != 3 || info.Hints[2].Matches != 1 || info.Hints[2].UniqueID != f.sourceID {
+		t.Fatalf("deduplicated batch: %+v %v", info, err)
+	}
+	info, err = GetPreBlockRef(apicontract.GetPreBlockRefRequest{Notebook: box, Target: title})
+	if err != nil || len(info.Sources) != 2 || !strings.Contains(info.Sources[0].Context, "别名") || len(info.Hints) != 0 {
+		t.Fatalf("source context: %+v %v", info, err)
+	}
+	excerpt := preRefContext(strings.Repeat("一", 130)+"别名"+strings.Repeat("二", 100), "别名")
+	if !strings.Contains(excerpt, "别名") || len([]rune(excerpt)) != 102 {
+		t.Fatalf("unexpected excerpt %s", excerpt)
+	}
+}
+
+func TestPreBlockRefExplicitCrossNotebook(t *testing.T) {
+	f := setupPreRef(t)
+	box := f.box.ID
+	other := &Box{ID: ast.NewNodeID()}
+	cfg := conf.NewBoxConf()
+	cfg.Name = "Destination"
+	cfg.Closed = false
+	if err := other.SaveConf(cfg); err != nil {
+		t.Fatal(err)
+	}
+	if err := treenode.SetDocumentMetadataState(other.ID, "ready"); err != nil {
+		t.Fatal(err)
+	}
+	key, _ := treenode.NewPreRefKey(box, "document", "Budget")
+	insertPreRef(t, box, f.childID, key.Target, "Original", "pre-block-ref")
+	insertPreRef(t, box, f.childID, key.Target, "", "pre-block-ref")
+	dest := addFileOperationTestDoc(t, &fileOperationTestFixture{box: other}, ast.NewNodeID(), key.Target, false)
+	request := apicontract.ResolvePreBlockRefRequest{Notebook: box, Destination: other.ID, Target: apicontract.PreBlockRefTarget{Title: key.Target}, ID: dest.ID, BlockIDs: []string{f.childID}}
+	if _, err := ResolvePreBlockRef(request); err == nil {
+		t.Fatal("implicit redirect")
+	}
+	request.BlockIDs = nil
+	request.All = true
+	request.ID = f.sourceID
+	if _, err := ResolvePreBlockRef(request); err == nil {
+		t.Fatal("foreign document ID accepted")
+	}
+	checkPreRefCount(t, key, 2)
+	request.ID = dest.ID
+	r, err := ResolvePreBlockRef(request)
+	if err != nil || r.Converted != 2 || r.Failed != 0 {
+		t.Fatalf("redirect: %+v %v", r, err)
+	}
+	// 通知出现时即可打开反链，无需额外刷新索引。
+	checkPreRefCount(t, key, 0)
+	last := readPreRefTree(t, box, f.sourcePath).Root.FirstChild.LastChild
+	if last.TextMarkBlockRefID != dest.ID || last.Previous.TextMarkTextContent != "Original" {
+		t.Fatal("target or anchor changed")
+	}
 }
 
 func checkPreRefCount(t *testing.T, key treenode.PreRefKey, expected int) {

@@ -761,7 +761,7 @@ export const hintRef = (key: string, protyle: IProtyle, source: THintSource): IH
             }
             return;
         }
-        return Promise.all([createTarget.promise, dailyNotes, preRefs]).then(([hideConfiguredCreate, dateHints, preHints]) => {
+        return Promise.all([createTarget.promise, dailyNotes]).then(([hideConfiguredCreate, dateHints]) => {
             if (!createTarget.isCurrent()) {
                 return;
             }
@@ -800,8 +800,6 @@ export const hintRef = (key: string, protyle: IProtyle, source: THintSource): IH
                     createItemCount++;
                 }
             }
-            dataList.push(...preHints);
-            createItemCount += preHints.length;
             const avStaticTextKey = "av" === source && nodeElement ?
                 Constants.CUSTOM_SY_AV_STATIC_TEXT + (nodeElement.getAttribute("data-av-id") || "") : "";
             response.blocks.forEach((item: IBlock) => {
@@ -840,6 +838,24 @@ export const hintRef = (key: string, protyle: IProtyle, source: THintSource): IH
                 dataList[createItemCount].focus = true;
             }
             protyle.hint.genHTML(dataList, protyle, true, source, source === "av" ? key : undefined);
+            // 先展示普通搜索结果。补全返回后保留已有键盘焦点，过期的请求不重新打开菜单。
+            void preRefs.then(items => {
+                if (!items.length || !createTarget.isCurrent()) return;
+                const active = protyle.hint.element.querySelector<HTMLElement>(".b3-list-item--focus");
+                const focused = active?.dataset.value;
+                const scrolled = active?.parentElement.scrollTop > 0;
+                const offset = scrolled ? active.offsetTop - active.parentElement.scrollTop : 0;
+                const merged = createItemCount + response.blocks.length ? dataList.slice() : [];
+                if (focused) {
+                    merged.forEach(item => item.focus = encodeURIComponent(item.value) === focused);
+                }
+                merged.splice(createItemCount, 0, ...items);
+                protyle.hint.genHTML(merged, protyle, true, source);
+                if (scrolled) {
+                    const next = protyle.hint.element.querySelector<HTMLElement>(".b3-list-item--focus");
+                    if (next) next.parentElement.scrollTop = next.offsetTop - offset;
+                }
+            });
         });
     }).catch(() => {
         if (createTarget.isCurrent()) {

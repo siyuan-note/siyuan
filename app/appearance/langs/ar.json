@@ -1,4 +1,10 @@
 {
+	"preRefExisting": "الإشارة إلى كتلة موجودة",
+	"preRefScope": "نطاق التحويل",
+	"preRefDestination": "سيتم إنشاء مستند في «${x}»",
+	"preRefConverted": "تم تحويل ${x} من المراجع المسبقة إلى مراجع كتل",
+	"preRefView": "عرض المصادر",
+	"preRefTarget": "اختر المستند الهدف",
 	"preRefCount": "عدد الإحالات المسبقة الحالية: ${x}",
 	"preRefCurrent": "هذه الإحالة فقط",
 	"preRefAll": "تحويل كل المصادر",

@@ -1,4 +1,10 @@
 {
+	"preRefExisting": "Odwołaj się do istniejącego bloku",
+	"preRefScope": "Zakres konwersji",
+	"preRefDestination": "Dokument zostanie utworzony w „${x}”",
+	"preRefConverted": "Liczba wstępnych odwołań zamienionych na odwołania do bloków wynosi ${x}",
+	"preRefView": "Pokaż źródła",
+	"preRefTarget": "Wybierz dokument docelowy",
 	"preRefCount": "Liczba odwołań wstępnych: ${x}",
 	"preRefCurrent": "Tylko to wystąpienie",
 	"preRefAll": "Konwertuj wszystkie źródła",

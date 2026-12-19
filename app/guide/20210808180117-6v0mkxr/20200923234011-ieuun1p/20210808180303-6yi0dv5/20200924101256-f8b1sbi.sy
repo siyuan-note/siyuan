@@ -231,7 +231,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and choose Pre-reference. A plus sign appears beside the text. The document tree and backlinks stay unchanged."
+					"Data": " and choose Pre-reference. A plus sign appears beside the text. The document tree and backlinks stay unchanged. Type part of a title to reuse a pre-reference. The number shows how often it is used."
 				}
 			]
 		},
@@ -245,7 +245,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When exactly one document in the target notebook has that title, matching pre-references in other documents become block references. Those inside the target document stay as they are. If titles match more than one document, click the pre-reference to choose a path. You can also change the target, view sources, or remove the reference and keep its text."
+					"Data": "When exactly one document in the target notebook has that title, matching pre-references in other documents become block references. Those inside the target document stay as they are. Open a pre-reference to browse its sources. Use the pencil to edit its target or anchor. For duplicate titles, choose a path and confirm whether to convert this occurrence, selected source blocks or all sources. Selecting a block converts every matching occurrence in it. Creating in another regular notebook affects only this occurrence unless you choose all sources."
 				}
 			]
 		},

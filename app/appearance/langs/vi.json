@@ -1,4 +1,10 @@
 {
+	"preRefExisting": "Tham chiếu khối hiện có",
+	"preRefScope": "Phạm vi chuyển đổi",
+	"preRefDestination": "Tài liệu sẽ được tạo trong “${x}”",
+	"preRefConverted": "Đã chuyển ${x} tham chiếu trước thành tham chiếu khối",
+	"preRefView": "Xem nguồn",
+	"preRefTarget": "Chọn tài liệu đích",
 	"preRefCount": "Số tham chiếu trước hiện có: ${x}",
 	"preRefCurrent": "Chỉ lần xuất hiện này",
 	"preRefAll": "Chuyển đổi tất cả nguồn",

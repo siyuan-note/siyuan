@@ -15,18 +15,20 @@ A pre-reference lets users refer to a document that does not yet exist or shares
 
 ### Inserting and managing pre-references
 
-On desktop, in the browser, and on mobile, use the existing `[[`, `【【`, and `((` completion menus. When a nonempty query has no unique document eligible for automatic linking, offer “Pre-reference” after the document creation actions. Show the target notebook. If there are existing pre-references, display their count on the right and explain it in a tooltip when the pointer hovers over the number. Hide the count when it is zero. Preserve the default selection, order, and shortcuts of existing entries. A contiguous plain text selection within one block can also open the reference picker. Canceling preserves the selection.
+On desktop, in the browser, and on mobile, use the existing `[[`, `【【`, and `((` completion menus. Typing `[[Opp` offers both the typed title and existing groups such as *Opportunity cost*. Each group appears once with its target notebook. A nonzero count on the right shows how many occurrences already exist. Hover over it for details. Partial titles only retrieve suggestions. Automatic matching still requires a full match. Omit the pre-reference entry for a unique document eligible for direct linking. Preserve the default selection, order and shortcuts of existing entries. A contiguous plain text selection within one block can also open the reference picker. Canceling preserves the selection.
 
 | Action | Result |
 |---|---|
-| Open a pre-reference without a target | Create and reference a document, choose where to create it, link to an existing block, or view sources. Show the number of affected occurrences before creation |
-| Open a pre-reference with several candidates | Show notebooks and full paths. Apply a choice to this occurrence, selected sources, or explicitly to the whole group. Canceling leaves all occurrences unchanged |
+| Open a pre-reference without a target | Show its title, notebook, and expandable source count. Offer document creation, location selection, search for an existing block, and reference removal. Browsing sources shows no checkboxes |
+| Open a pre-reference with several candidates | Choose one document by its full path, then choose this occurrence (default), selected source blocks or the entire group. Only the selected sources option shows checkboxes. Exclude occurrences inside the target document from selection and totals. Confirm once |
 | Open a pre-reference that only matches its own document | Explain that the current document is the target. Keep the pre-reference and allow retargeting or removal. Never automatically create a duplicate |
-| Edit the target or anchor text | Changing the target moves only this occurrence to another group. Editing static anchor text leaves the lookup criteria intact |
-| Reference an existing block | Choose a document, heading, paragraph, or list item. Convert only the selected sources. Automatic title matching excludes ordinary content blocks |
+| Edit the target or anchor text | The pencil reveals the fields. Save stays disabled until something changes. Changing the target affects only this occurrence and hides actions for the old target until saved. An edited anchor is retained when directly choosing an existing block. An empty anchor restores dynamic text |
+| Reference an existing block | Expand the search, optionally change its query and select a document, heading, paragraph or list item. Only this occurrence changes. Ordinary content blocks do not participate in automatic matching |
 | Remove a pre-reference | Keep the displayed text and remove the associated pre-reference data. Removing the last occurrence removes the group |
 
-The plus sign for a missing target and the count for ambiguous matches are UI indicators. The entire label is actionable. Desktop supports keyboard selection and dismissal. Tapping the label opens the mobile action sheet. Read-only content, code, formulas, embeds, and database bindings that require a real block ID do not offer insertion. Plain text, virtual references, and existing block references never participate in conversion.
+The plus sign for a missing target and the count for ambiguous matches are UI indicators. Click the label to open the panel. Mobile uses a bottom sheet. Expand sources to see the notebook, document path and an excerpt around the anchor. Hover to preview on desktop or select a row to jump to the block. One row represents all occurrences of the same group in a block, with a count for repeated occurrences. Selecting that block applies to all of them.
+
+Read-only content, code, formulas, embeds, and database bindings that require a real block ID do not offer insertion. Plain text, virtual references, and existing block references never participate in conversion.
 
 ### Automatic closing
 
@@ -67,9 +69,9 @@ Check the affected group when inserting or editing a pre-reference. After creati
 3. Convert eligible marks to block references, preserving inline formatting and each anchor policy. Dynamic anchors take the current target title. Static anchors keep the user's text.
 4. Save each source through a document transaction. Update both indexes and open editors after success. Regular modification times, file history, and sync rules apply to these edits.
 
-Creation from a pre-reference uses the existing location picker and document creation plan. Recheck for an existing target before committing. On repeated clicks, retries, or uncertain responses, verify the result against the creation plan's identity to prevent duplicates. When switching explicitly to another regular notebook, show the sources being redirected. Unaffected groups keep their original criteria.
+Use the existing location picker and document creation plan. The same target notebook follows the automatic unique-match rule. Only when the plan resolves to a different regular notebook does the user see the destination and scope before creation. Default to this occurrence. Redirect the original group only when the user explicitly selects all sources. Canceling creates nothing. Stop a group redirect if the original notebook now has a candidate or the new title differs. Other groups stay unchanged.
 
-A completion message such as “Converted 2 pre-references to block references” may offer “View sources”. The conversion record should identify the affected occurrences so users can redirect them or remove the references while preserving the text. Corrections must leave the target and pre-existing block references intact. Deleting the target uses existing broken-reference handling. Never rebind by its former title.
+Show a brief message after converting multiple occurrences. A single success is silent. Report the successful and pending counts separately on partial failure. “View sources” opens the target’s backlinks, including earlier references. Deleting the target uses existing broken-reference handling. Never rebind by its former title.
 
 ## Documents and indexes
 
@@ -137,7 +139,7 @@ Add a `pre_refs` table to the global `siyuan.db` for regular notebooks and to ea
 
 Create a non-unique composite index on `(target_box, kind, target)`. Maintain source rows by `root_id`. The index locates sources. The actual marks in the document determine what to write. Preserve boundaries between occurrences in the same block even when their displayed text is identical.
 
-For example, block A in *Monday journal* has two pre-references to *Opportunity cost*, and block B in *Economics reading notes* has one. “View sources” shows 3 occurrences, 2 blocks, and 2 documents. After all three convert, the group has no rows in `pre_refs`. The existing `refs` index deduplicates source and target block pairs, so backlinks show 2 source blocks.
+For example, block A in *Monday journal* has two pre-references to *Opportunity cost*, and block B in *Economics reading notes* has one. “Sources (3)” expands to two rows, with “× 2” on block A. After all three convert, the group has no rows in `pre_refs`. The existing `refs` index deduplicates source and target block pairs, so backlinks show two source blocks.
 
 ## Editor and interfaces
 
@@ -149,7 +151,9 @@ The frontend exposes the action in [reference completion](../app/src/protyle/hin
 
 ### Structured writes
 
-`POST /api/block/getPreBlockRef` accepts the source `notebook` and a `target` and returns candidates and sources. The target notebook defaults to the source notebook. `POST /api/block/resolvePreBlockRef` also requires a candidate document `id` and either selected source `blockIDs` or `all: true` for the entire group.
+`POST /api/block/getPreBlockRef` accepts the source `notebook` and a `target` and returns candidates and sources with plain text `context` excerpts. The target notebook defaults to the source notebook. For suggestions and inline counts, pass `hints` with up to 127 `additional` targets. `related: true` adds up to six title groups containing the keyword. This mode returns only group keys, occurrence counts, match counts and unique match IDs. It skips source paths and content. Show ordinary search results first and ignore stale responses.
+
+`POST /api/block/resolvePreBlockRef` also requires a candidate document `id` and either selected source `blockIDs` or `all: true` for the entire group. Pass `destination` to explicitly redirect an entire group to a different regular notebook. Look up the original group and recheck the new notebook, full title and ID. Daily notes and encrypted notebooks do not allow this redirect.
 
 `POST /api/block/insertPreBlockRef` appends to the paragraph or heading specified by `id`. Send each object below as a separate request.
 
@@ -197,7 +201,10 @@ Suppose device B creates *Medical report* in the same encrypted notebook while d
 
 | Scenario | Expected result |
 |---|---|
-| Insert, remove, and edit anchors on desktop, in the browser, and on mobile | Keyboard or touch controls work. Removal keeps visible text. Anchor edits leave the target intact |
+| Type a partial title and receive ordinary search results first | Show both the typed title and the matching group. Late responses preserve focus and automatic matching rules |
+| Browse sources, edit the anchor and choose an existing block | No checkboxes while browsing. Preserve the new anchor and change only this occurrence |
+| Choose one source block with two occurrences for an ambiguous target | Confirm two occurrences, convert both and preserve other sources |
+| Create in a different regular notebook | Cancel creates nothing. Only this occurrence changes by default. Explicitly selecting all affects only the original group. A batch conversion links to the target’s backlinks |
 | Three occurrences in two source documents, including two in one block | Reopening and rebuilding retain three pre-reference rows without placeholders, broken references, or backlinks. With source editors closed, creating one matching document produces three block references and two backlink source blocks |
 | One source becomes the unique target, or the current document and another have the same title | In the first case retain its own marks and rows and convert the other sources. In the second keep the ambiguity without selecting the other document |
 | Import two same-title documents together, then move one away | Do not convert prematurely. Convert eligible sources when only one remains. Renaming the target preserves static anchors and updates dynamic ones |

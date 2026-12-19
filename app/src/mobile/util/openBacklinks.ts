@@ -8,7 +8,7 @@ import {bindBottomSheetDialog} from "./bindBottomSheetDialog";
 let currentDialog: MobileEditorDialog;
 let openVersion = 0;
 
-export const openMobileBacklinks = async (protyle: IProtyle, blockId: string) => {
+export const openMobileBacklinks = async (protyle: IProtyle, blockId: string, targetNotebook?: string) => {
     const version = ++openVersion;
     activeBlur(true);
     window.siyuan.menus.menu.remove();
@@ -44,8 +44,8 @@ export const openMobileBacklinks = async (protyle: IProtyle, blockId: string) =>
         app: protyle.app,
         element: dialog.element.querySelector(".mobile-backlinks-content"),
         blockId,
-        rootId: protyle.block.rootID,
-        notebookId: protyle.notebookId,
+        rootId: targetNotebook ? blockId : protyle.block.rootID,
+        notebookId: targetNotebook || protyle.notebookId,
         type: "local",
         surface: "mobile-sheet",
         onlyBacklinks: true,

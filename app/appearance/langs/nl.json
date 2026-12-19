@@ -1,4 +1,10 @@
 {
+	"preRefExisting": "Naar bestaand blok verwijzen",
+	"preRefScope": "Bereik",
+	"preRefDestination": "Er wordt een document gemaakt in ‘${x}’",
+	"preRefConverted": "${x} voorlopige verwijzingen omgezet in blokverwijzingen",
+	"preRefView": "Bronnen bekijken",
+	"preRefTarget": "Doeldocument kiezen",
 	"preRefCount": "Voorlopige verwijzingen: ${x}",
 	"preRefCurrent": "Alleen deze verwijzing",
 	"preRefAll": "Alle bronnen omzetten",

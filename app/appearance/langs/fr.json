@@ -1,4 +1,10 @@
 {
+	"preRefExisting": "Référencer un bloc existant",
+	"preRefScope": "Portée",
+	"preRefDestination": "Un document sera créé dans « ${x} »",
+	"preRefConverted": "${x} pré-références converties en références de bloc",
+	"preRefView": "Voir les sources",
+	"preRefTarget": "Choisir le document cible",
 	"preRefCount": "Pré-références existantes : ${x}",
 	"preRefCurrent": "Cette occurrence uniquement",
 	"preRefAll": "Convertir toutes les sources",

@@ -1,4 +1,10 @@
 {
+	"preRefExisting": "Referenciar um bloco existente",
+	"preRefScope": "Escopo",
+	"preRefDestination": "Um documento será criado em “${x}”",
+	"preRefConverted": "${x} pré-referências convertidas em referências de bloco",
+	"preRefView": "Ver origens",
+	"preRefTarget": "Selecionar documento de destino",
 	"preRefCount": "Pré-referências existentes: ${x}",
 	"preRefCurrent": "Somente esta ocorrência",
 	"preRefAll": "Converter todas as origens",

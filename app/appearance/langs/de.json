@@ -1,4 +1,10 @@
 {
+	"preRefExisting": "Vorhandenen Block referenzieren",
+	"preRefScope": "Umfang",
+	"preRefDestination": "Ein Dokument wird in „${x}“ erstellt",
+	"preRefConverted": "${x} Vorabreferenzen in Blockreferenzen umgewandelt",
+	"preRefView": "Quellen anzeigen",
+	"preRefTarget": "Zieldokument auswählen",
 	"preRefCount": "Vorhandene Vorverweise: ${x}",
 	"preRefCurrent": "Nur diese Stelle",
 	"preRefAll": "Alle Quellen umwandeln",

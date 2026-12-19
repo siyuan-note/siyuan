@@ -1,4 +1,10 @@
 {
+	"preRefExisting": "Var olan bir bloğa başvur",
+	"preRefScope": "Dönüştürme kapsamı",
+	"preRefDestination": "“${x}” içinde bir belge oluşturulacak",
+	"preRefConverted": "${x} ön başvuru blok başvurusuna dönüştürüldü",
+	"preRefView": "Kaynakları göster",
+	"preRefTarget": "Hedef belgeyi seç",
 	"preRefCount": "Mevcut ön başvuru sayısı: ${x}",
 	"preRefCurrent": "Yalnız bu başvuru",
 	"preRefAll": "Tüm kaynakları dönüştür",

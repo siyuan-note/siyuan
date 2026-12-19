@@ -1,4 +1,10 @@
 {
+	"preRefExisting": "मौजूदा ब्लॉक का संदर्भ दें",
+	"preRefScope": "रूपांतरण का दायरा",
+	"preRefDestination": "“${x}” में दस्तावेज़ बनाया जाएगा",
+	"preRefConverted": "${x} पूर्व-संदर्भ ब्लॉक संदर्भों में बदले गए",
+	"preRefView": "स्रोत देखें",
+	"preRefTarget": "लक्ष्य दस्तावेज़ चुनें",
 	"preRefCount": "मौजूदा पूर्व-संदर्भों की संख्या: ${x}",
 	"preRefCurrent": "केवल यह संदर्भ",
 	"preRefAll": "सभी स्रोत बदलें",

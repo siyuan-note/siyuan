@@ -314,6 +314,7 @@ export const newFileAtPath = (options: {
     notebookId: string;
     name: string;
     isValid: () => boolean;
+    beforeCreate?: (notebook: string) => Promise<boolean>;
     restoreFocus?: () => void;
     onCreated: (id: string, title: string) => void;
 }) => {
@@ -331,16 +332,20 @@ export const newFileAtPath = (options: {
                 options.restoreFocus?.();
             }
         },
-        cb(paths, notebooks) {
+        async cb(paths, notebooks) {
             if (submitted || !paths[0] || !notebooks[0] || !options.isValid() ||
                 !isMoveTargetAllowed([options.notebookId], notebooks[0])) {
                 return;
             }
             submitted = true;
+            const targetNotebookId = notebooks[0];
+            const parentPath = paths[0];
+            if (options.beforeCreate && (!await options.beforeCreate(targetNotebookId) ||
+                !options.isValid() || !isMoveTargetAllowed([options.notebookId], targetNotebookId))) return;
             createRefDocAsSubDoc({
                 kind: "subDoc",
-                targetNotebookId: notebooks[0],
-                parentPath: paths[0],
+                targetNotebookId,
+                parentPath,
                 title,
             }, (id) => {
                 if (options.isValid()) {

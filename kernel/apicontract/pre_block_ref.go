@@ -13,7 +13,24 @@ type PreBlockRefTarget struct {
 	Date     string `json:"date" api:"optional"`
 }
 
+// PreBlockRefHints 仅查询紧凑计数。Additional 为同批附加目标，Related 允许按标题关键词复用已有分组。
+// 关键词仅用于建议，不改变自动转换使用的完整标题。无权访问或尚未就绪的附加目标不返回。
+type PreBlockRefHints struct {
+	Additional []PreBlockRefTarget `json:"additional" api:"optional"`
+	Related    bool                `json:"related" api:"optional"`
+}
+
+type PreBlockRefHint struct {
+	Notebook string `json:"notebook"`
+	Kind     string `json:"kind"`
+	Value    string `json:"value"`
+	Count    int    `json:"count"`
+	Matches  int    `json:"matches"`
+	UniqueID string `json:"uniqueID"`
+}
+
 type GetPreBlockRefRequest struct {
+	Hints    *PreBlockRefHints `json:"hints,omitempty" api:"optional"`
 	Notebook string            `json:"notebook"`
 	Target   PreBlockRefTarget `json:"target"`
 }
@@ -26,12 +43,14 @@ type InsertPreBlockRefRequest struct {
 }
 
 // ResolvePreBlockRefRequest 将指定来源块中的同组标记绑定到选定文档。处理整组必须显式设置 all。
+// 跨普通笔记本新建后仅可通过 all 和 destination 显式改向整组，目标必须是新笔记本内同名的文档。
 type ResolvePreBlockRefRequest struct {
-	Notebook string            `json:"notebook"`
-	Target   PreBlockRefTarget `json:"target"`
-	ID       string            `json:"id"`
-	BlockIDs []string          `json:"blockIDs" api:"optional"`
-	All      bool              `json:"all" api:"optional"`
+	Destination string            `json:"destination" api:"optional"`
+	Notebook    string            `json:"notebook"`
+	Target      PreBlockRefTarget `json:"target"`
+	ID          string            `json:"id"`
+	BlockIDs    []string          `json:"blockIDs" api:"optional"`
+	All         bool              `json:"all" api:"optional"`
 }
 
 type PreBlockRefCandidate struct {
@@ -40,7 +59,9 @@ type PreBlockRefCandidate struct {
 	Path  string `json:"path"`
 }
 
+// Context 为来源块中锚文本附近的纯文本，缺少正文时为空。
 type PreBlockRefSource struct {
+	Context  string `json:"context"`
 	Notebook string `json:"notebook"`
 	ID       string `json:"id"`
 	RootID   string `json:"rootID"`
@@ -50,6 +71,7 @@ type PreBlockRefSource struct {
 
 // PreBlockRefInfo 中每处预引用保留一行来源。同一来源块可重复出现，返回的是查询或写入前的快照。
 type PreBlockRefInfo struct {
+	Hints      []PreBlockRefHint      `json:"hints,omitempty"`
 	Candidates []PreBlockRefCandidate `json:"candidates"`
 	Sources    []PreBlockRefSource    `json:"sources"`
 }

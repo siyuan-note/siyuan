@@ -1,4 +1,10 @@
 {
+	"preRefExisting": "Referera till befintligt block",
+	"preRefScope": "Omfattning",
+	"preRefDestination": "Ett dokument skapas i ”${x}”",
+	"preRefConverted": "${x} förhandsreferenser omvandlade till blockreferenser",
+	"preRefView": "Visa källor",
+	"preRefTarget": "Välj måldokument",
 	"preRefCount": "Befintliga förhandsreferenser: ${x}",
 	"preRefCurrent": "Bara denna förekomst",
 	"preRefAll": "Konvertera alla källor",

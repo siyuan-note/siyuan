@@ -1,4 +1,10 @@
 {
+	"preRefExisting": "Odkázať na existujúci blok",
+	"preRefScope": "Rozsah zmeny",
+	"preRefDestination": "Dokument sa vytvorí v „${x}“",
+	"preRefConverted": "Počet predbežných odkazov zmenených na odkazy na bloky je ${x}",
+	"preRefView": "Zobraziť zdroje",
+	"preRefTarget": "Vybrať cieľový dokument",
 	"preRefCount": "Počet predbežných odkazov: ${x}",
 	"preRefCurrent": "Iba tento výskyt",
 	"preRefAll": "Previesť všetky zdroje",

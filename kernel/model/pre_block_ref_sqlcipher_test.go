@@ -79,6 +79,13 @@ func TestPreBlockRefEncrypted(t *testing.T) {
 			t.Fatal("boundary error", err)
 		}
 	}
+	info, err := GetPreBlockRef(apicontract.GetPreBlockRefRequest{Notebook: box, Target: apicontract.PreBlockRefTarget{Title: "Private"}, Hints: &apicontract.PreBlockRefHints{Related: true, Additional: []apicontract.PreBlockRefTarget{{Notebook: other, Title: "Not allowed"}}}})
+	if err != nil || len(info.Hints) != 2 || info.Hints[1].Notebook != box || info.Hints[1].Count != 1 {
+		t.Fatalf("encrypted hints: %+v, %v", info, err)
+	}
+	if _, err = ResolvePreBlockRef(apicontract.ResolvePreBlockRefRequest{Notebook: box, Target: apicontract.PreBlockRefTarget{Title: key.Target}, Destination: other, ID: target.ID, All: true}); err != errPreRefTarget {
+		t.Fatal("encrypted redirect", err)
+	}
 	mark := preRefMark(key, "Visible")
 	mark.TextMarkType += " strong"
 	if degradeCrossBoundaryBlockRefs(mark, other) != 1 || mark.TextMarkType != "strong" || mark.TextMarkTextContent != "Visible" || mark.TextMarkPreBlockRefTarget != "" {

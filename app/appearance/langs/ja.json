@@ -1,4 +1,10 @@
 {
+	"preRefExisting": "既存のブロックを参照",
+	"preRefScope": "変換範囲",
+	"preRefDestination": "「${x}」にドキュメントを作成します",
+	"preRefConverted": "${x} 件の事前参照をブロック参照に変換しました",
+	"preRefView": "参照元を表示",
+	"preRefTarget": "対象のドキュメントを選択",
 	"preRefCount": "既存の事前参照は ${x} 件です",
 	"preRefCurrent": "この箇所のみ",
 	"preRefAll": "すべての参照元を変換",

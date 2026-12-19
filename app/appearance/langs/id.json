@@ -1,4 +1,10 @@
 {
+	"preRefExisting": "Rujuk blok yang ada",
+	"preRefScope": "Cakupan konversi",
+	"preRefDestination": "Dokumen akan dibuat di “${x}”",
+	"preRefConverted": "${x} prareferensi diubah menjadi referensi blok",
+	"preRefView": "Lihat sumber",
+	"preRefTarget": "Pilih dokumen tujuan",
 	"preRefCount": "Jumlah prareferensi saat ini: ${x}",
 	"preRefCurrent": "Hanya referensi ini",
 	"preRefAll": "Konversi semua sumber",

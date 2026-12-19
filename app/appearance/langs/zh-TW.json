@@ -1,4 +1,10 @@
 {
+	"preRefExisting": "引用已有區塊",
+	"preRefScope": "轉換範圍",
+	"preRefDestination": "將在「${x}」中新建文件",
+	"preRefConverted": "已將 ${x} 處預引用轉為區塊引用",
+	"preRefView": "檢視來源",
+	"preRefTarget": "選擇目標文件",
 	"preRefCount": "已有 ${x} 處預引用",
 	"preRefCurrent": "僅轉換此處",
 	"preRefAll": "轉換所有來源",

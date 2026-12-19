@@ -31,7 +31,7 @@ func ensurePreRefs(database *sql.DB) error {
 }
 
 type PreRefSource struct {
-	Box, RootID, BlockID, Content, Subtype string
+	Box, RootID, BlockID, Content, Subtype, Context string
 }
 
 // 文档使用预引用后不降低规格，最后一处删除时也需要清空旧行。
@@ -80,8 +80,58 @@ func PreRefGroups(scope string) (keys []treenode.PreRefKey, err error) {
 	return keys, rows.Err()
 }
 
+// 补全仅取计数，不逐处读取文档路径和来源正文。
+func PreRefCount(key treenode.PreRefKey) (int, error) {
+	rows, err := queryForBox(key.Box, "SELECT count(*) FROM pre_refs WHERE target_box=? AND kind=? AND target=?", key.Box, key.Kind, key.Target)
+	if err != nil {
+		return 0, err
+	}
+	defer rows.Close()
+	var count int
+	if rows.Next() {
+		err = rows.Scan(&count)
+	}
+	if err != nil {
+		return 0, err
+	}
+	return count, rows.Err()
+}
+
+// 只查来源所在的索引库。优先同名、当前笔记本及已多次使用的分组，保留大小写不同的独立标题。
+func RelatedPreRefs(key treenode.PreRefKey) ([]treenode.PreRefKey, error) {
+	rows, err := queryForBox(key.Box, `SELECT target_box, target FROM pre_refs
+ WHERE kind='document' AND instr(lower(target),lower(?))>0 AND NOT (target_box=? AND target=?)
+ GROUP BY target_box,target ORDER BY (target=?) DESC,(target_box=?) DESC,count(*) DESC,target,target_box LIMIT 24`,
+		key.Target, key.Box, key.Target, key.Target, key.Box)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var keys []treenode.PreRefKey
+	for rows.Next() {
+		other := treenode.PreRefKey{Kind: "document"}
+		if err = rows.Scan(&other.Box, &other.Target); err != nil {
+			return nil, err
+		}
+		keys = append(keys, other)
+	}
+	return keys, rows.Err()
+}
+
 func PreRefSources(key treenode.PreRefKey) (sources []PreRefSource, err error) {
-	rows, err := queryForBox(key.Box, `SELECT box,root_id,block_id,content,subtype FROM pre_refs
+	return preRefSources(key, false)
+}
+
+func PreRefSourcesWithContext(key treenode.PreRefKey) ([]PreRefSource, error) {
+	return preRefSources(key, true)
+}
+
+func preRefSources(key treenode.PreRefKey, context bool) (sources []PreRefSource, err error) {
+	column := "''"
+	if context {
+		column = `coalesce((SELECT content FROM blocks b WHERE b.id=p.block_id AND b.box=p.box AND b.root_id=p.root_id),'')`
+	}
+	rows, err := queryForBox(key.Box, `SELECT box,root_id,block_id,content,subtype,`+column+` FROM pre_refs p
  WHERE target_box=? AND kind=? AND target=? ORDER BY box,root_id,rowid`, key.Box, key.Kind, key.Target)
 	if err != nil {
 		return nil, err
@@ -89,7 +139,7 @@ func PreRefSources(key treenode.PreRefKey) (sources []PreRefSource, err error) {
 	defer rows.Close()
 	for rows.Next() {
 		var s PreRefSource
-		if err = rows.Scan(&s.Box, &s.RootID, &s.BlockID, &s.Content, &s.Subtype); err != nil {
+		if err = rows.Scan(&s.Box, &s.RootID, &s.BlockID, &s.Content, &s.Subtype, &s.Context); err != nil {
 			return nil, err
 		}
 		sources = append(sources, s)

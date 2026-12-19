@@ -49,6 +49,7 @@
   }
 
   &__toggle {
+    align-self: flex-start;
     padding-inline: 0;
     color: var(--b3-theme-on-background);
   }
@@ -75,6 +76,23 @@
     max-width: 100%;
   }
 
+  &__preview {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    color: var(--b3-theme-on-background);
+
+    .ft__on-surface {
+      font-size: .875em;
+    }
+  }
+
+  .b3-select {
+    max-width: 100%;
+  }
+
   [data-results]:empty {
     display: none;
   }
@@ -84,6 +102,11 @@ html[data-frontend="mobile"] .pre-ref,
 html[data-frontend="browser-mobile"] .pre-ref {
   gap: 14px;
   max-height: none;
+
+  .pre-ref__source,
+  [data-action="edit"] {
+    min-height: 36px;
+  }
 
   .pre-ref__source input {
     width: 18px;

@@ -40536,6 +40536,16 @@
     "GetPreBlockRefRequestInput": {
       "type": "object",
       "properties": {
+        "hints": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PreBlockRefHintsInput"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "notebook": {
           "type": "string"
         },
@@ -48748,6 +48758,53 @@
       ],
       "additionalProperties": false
     },
+    "PreBlockRefHint": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "matches": {
+          "type": "integer"
+        },
+        "notebook": {
+          "type": "string"
+        },
+        "uniqueID": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "count",
+        "kind",
+        "matches",
+        "notebook",
+        "uniqueID",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "PreBlockRefHintsInput": {
+      "type": "object",
+      "properties": {
+        "additional": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PreBlockRefTargetInput"
+          }
+        },
+        "related": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
     "PreBlockRefInfo": {
       "type": "object",
       "properties": {
@@ -48763,6 +48820,12 @@
               "type": "null"
             }
           ]
+        },
+        "hints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PreBlockRefHint"
+          }
         },
         "sources": {
           "anyOf": [
@@ -48825,6 +48888,9 @@
         "anchor": {
           "type": "string"
         },
+        "context": {
+          "type": "string"
+        },
         "id": {
           "type": "string"
         },
@@ -48840,6 +48906,7 @@
       },
       "required": [
         "anchor",
+        "context",
         "id",
         "notebook",
         "path",
@@ -51151,6 +51218,9 @@
           "items": {
             "type": "string"
           }
+        },
+        "destination": {
+          "type": "string"
         },
         "id": {
           "type": "string"

@@ -1,4 +1,10 @@
 {
+	"preRefExisting": "הפניה לבלוק קיים",
+	"preRefScope": "טווח ההמרה",
+	"preRefDestination": "ייווצר מסמך ב־„${x}”",
+	"preRefConverted": "${x} הפניות מקדימות הומרו להפניות לבלוקים",
+	"preRefView": "הצגת המקורות",
+	"preRefTarget": "בחירת מסמך היעד",
 	"preRefCount": "מספר ההפניות מראש הקיימות: ${x}",
 	"preRefCurrent": "רק מופע זה",
 	"preRefAll": "המרת כל המקורות",

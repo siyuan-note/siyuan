@@ -11,9 +11,11 @@ const code = transpileModule(readFileSync(join(__dirname, "preBlockRef.ts"), "ut
     compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2020},
 }).outputText;
 
+type Target = {notebook: string, kind: string, title?: string, date?: string};
+
 const fixture = () => {
     const calls: string[] = [];
-    const options = {visible: true, candidates: [] as string[], code: 0, sources: [{}, {}]};
+    const options = {requests: 0, related: "", visible: true, candidates: [] as string[], code: 0, sources: [{}, {}]};
     const siyuan = {languages: {dailyNote: "Daily Note", preBlockRef: "Pre-ref", preRefCount: "Existing pre-references: ${x}"}, config: {readonly: false},
         notebooks: ["source", "target", "secret", "closed"].map(id => ({id, name: id + "<", closed: id === "closed"}))};
     const mocks: Record<string, unknown> = {
@@ -21,10 +23,16 @@ const fixture = () => {
         "../../util/pathName": {isEncryptedBox: (id: string) => id === "secret"},
         "../../util/dailyNote": {canReferenceDailyNoteNotebook},
         "../../util/escape": {escapeHtmlTextAndAttr},
-        "../../util/fetch": {fetchSyncPost: async (path: string, request: {target: {notebook: string}}) => {
+        "../../util/fetch": {fetchSyncPost: async (path: string, request: {target: Target, hints: {additional: Target[], related: boolean}}) => {
             assert.equal(path, "/api/block/getPreBlockRef");
-            calls.push(request.target.notebook);
-            return {code: options.code, data: {candidates: options.candidates.map(id => ({id})), sources: options.sources}};
+            options.requests++;
+            const hints = [request.target, ...request.hints.additional].map(t => {
+                calls.push(t.notebook);
+                return {notebook: t.notebook, kind: t.kind, value: t.title || t.date, count: options.sources.length,
+                    matches: options.candidates.length, uniqueID: options.candidates[0]};
+            });
+            if (request.hints.related && options.related) hints.push({...hints[0], notebook: "target", value: options.related});
+            return {code: options.code, data: {hints}};
         }},
     };
     const exports: Record<string, unknown> = {};
@@ -62,6 +70,17 @@ test("pre-reference counts appear only for existing sources and explain the numb
             }
         }
     }
+});
+
+test("one compact query keeps the typed title, daily note and existing keyword group in their own notebooks", async () => {
+    const {methods, options, protyle} = fixture();
+    options.related = "Opportunity cost";
+    const rows = await methods.getPreRefHints("Opp", protyle, [{value: "daily-note:2031-08-09:target"}]);
+    assert.equal(options.requests, 1);
+    assert.equal(rows.length, 3);
+    assert.match(rows[0].value, /data-target="Opp"/);
+    assert.match(rows[2].value, /data-notebook="target" data-target="Opportunity cost"/);
+    assert.match(rows[2].html, /Existing pre-references: 2/);
 });
 
 test("a date used as a title and as a daily note shares the action label but keeps distinct targets", async () => {

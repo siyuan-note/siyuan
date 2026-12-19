@@ -1080,7 +1080,7 @@ export class Hint {
                 showEmpty();
                 return;
             }
-            return Promise.all([promise, preRefs]).then(([hideConfiguredCreate, preHints]) => {
+            return promise.then(hideConfiguredCreate => {
                 if (!isCurrent()) {
                     return;
                 }
@@ -1103,10 +1103,7 @@ export class Hint {
 <span class="b3-list-item__text">${window.siyuan.languages.newFileAtPath} <mark>${response.k}</mark></span></div></button>`;
                     }
                 }
-                preHints.forEach(item => {
-                    const focus = !searchHTML && !response.blocks.length ? " b3-list-item--focus" : "";
-                    searchHTML += `<button class="b3-list-item b3-list-item--two${focus}" data-value="${encodeURIComponent(item.value)}">${item.html}</button>`;
-                });
+                const createHTML = searchHTML;
                 const avStaticTextKey = "av" === source && nodeElement ?
                     Constants.CUSTOM_SY_AV_STATIC_TEXT + (nodeElement.getAttribute("data-av-id") || "") : "";
                 response.blocks.forEach((item: IBlock, index: number) => {
@@ -1131,6 +1128,18 @@ ${genHintItemHTML(item)}
                     searchHTML = `<button style="width: calc(100% - 16px)" class="b3-list-item b3-list-item--two" data-value="">${window.siyuan.languages.emptyContent}</button>`;
                 }
                 list.innerHTML = searchHTML;
+                void preRefs.then(items => {
+                    if (!items.length || !isCurrent() || searchElement.value !== searchParam.k) return;
+                    const before = response.blocks.length ? list.children[list.children.length - response.blocks.length] : undefined;
+                    if (!createHTML && !before) list.replaceChildren();
+                    const html = items.map((item, i) => {
+                        const focus = !i && !createHTML && !before ? " b3-list-item--focus" : "";
+                        return `<button class="b3-list-item b3-list-item--two${focus}" data-value="${encodeURIComponent(item.value)}">${item.html}</button>`;
+                    }).join("");
+                    if (before) before.insertAdjacentHTML("beforebegin", html);
+                    else list.insertAdjacentHTML("beforeend", html);
+                    if (!sheet) setPosition(this.element, parseInt(this.element.style.left), parseInt(this.element.style.right));
+                });
                 if (!sheet) setPosition(this.element, parseInt(this.element.style.left), parseInt(this.element.style.right));
             });
         }).catch(showEmpty);

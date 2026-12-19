@@ -1,4 +1,10 @@
 {
+	"preRefExisting": "기존 블록 참조",
+	"preRefScope": "변환 범위",
+	"preRefDestination": "‘${x}’에 문서를 만듭니다",
+	"preRefConverted": "사전 참조 ${x}개를 블록 참조로 변환했습니다",
+	"preRefView": "출처 보기",
+	"preRefTarget": "대상 문서 선택",
 	"preRefCount": "기존 사전 참조 ${x}개",
 	"preRefCurrent": "이 참조만",
 	"preRefAll": "모든 출처 변환",

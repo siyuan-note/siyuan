@@ -1,4 +1,10 @@
 {
+	"preRefExisting": "引用已有块",
+	"preRefScope": "转换范围",
+	"preRefDestination": "将在「${x}」中新建文档",
+	"preRefConverted": "已将 ${x} 处预引用转为块引用",
+	"preRefView": "查看来源",
+	"preRefTarget": "选择目标文档",
 	"preRefCount": "已有 ${x} 处预引用",
 	"preRefCurrent": "仅转换此处",
 	"preRefAll": "转换全部来源",

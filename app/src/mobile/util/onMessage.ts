@@ -3,6 +3,7 @@ import {refreshSettingConfig} from "../../config/setting/sync";
 import {closeNotebookHistoryDialogs} from "../../history/notebookDialogs";
 import {closeDocumentTitleDialogs} from "../../protyle/header/documentTitleDialogs";
 import {closePreRefPanels} from "../../protyle/hint/preBlockRef";
+import {showPreRefConversion} from "../../protyle/hint/preBlockRefNotice";
 import {clearDocumentCreationPlans} from "../../util/configuredDocument";
 import {closeNotebookLivePhotos} from "../../protyle/preview/livePhoto";
 import {
@@ -125,6 +126,9 @@ export const onMessage = (app: App, data: IWebSocketData) => {
             case "setPublish":
                 window.siyuan.config.publish = data.data;
                 setPublish();
+                break;
+            case "preRefConverted":
+                showPreRefConversion(app, data.data);
                 break;
             case "reloaddoc":
                 reloadSync(this, {upsertRootIDs: [data.data], removeRootIDs: []}, false, false, true);

@@ -3,7 +3,7 @@ import {fetchSyncPost} from "../../util/fetch";
 import {escapeHtmlTextAndAttr as escape} from "../../util/escape";
 import {canReferenceDailyNoteNotebook} from "../../util/dailyNote";
 import {isEncryptedBox} from "../../util/pathName";
-import type {PreBlockRefTargetInput} from "../../types/api";
+import type {PreBlockRefHint, PreBlockRefTargetInput} from "../../types/api";
 
 const panels = new Map<() => void, string>();
 
@@ -18,7 +18,7 @@ export const closePreRefPanels = (notebook: string) => {
     });
 };
 
-export const preRefNotebooks = (source: string) => window.siyuan.notebooks.filter(n => !n.closed &&
+export const preRefNotebooks = (source: string) => window.siyuan.notebooks.filter(n => !n.closed && (!n.encrypted || n.unlocked) &&
     canReferenceDailyNoteNotebook(source, n.id, isEncryptedBox(source), isEncryptedBox(n.id)));
 
 export const preRefTarget = (notebook: string, text: string, daily = false): PreBlockRefTargetInput =>
@@ -31,8 +31,20 @@ export const preRefSpan = (target: PreBlockRefTargetInput, anchor = "") => {
 };
 
 export const queryPreRef = async (notebook: string, target: PreBlockRefTargetInput) => {
-    const response = await fetchSyncPost("/api/block/getPreBlockRef", {notebook, target}, undefined, false);
-    return response.code === 0 ? response.data : undefined;
+    const response = await fetchSyncPost("/api/block/getPreBlockRef", {notebook, target}, undefined, false).catch((): undefined => undefined);
+    return response?.code === 0 ? response.data : undefined;
+};
+
+// 计数、日记和关键词建议复用一次查询。正文超过单次上限时分批，避免逐处读取来源路径。
+const queryHints = async (notebook: string, targets: PreBlockRefTargetInput[], related: boolean) => {
+    const items: PreBlockRefHint[] = [];
+    for (let i = 0; i < targets.length; i += 128) {
+        const response = await fetchSyncPost("/api/block/getPreBlockRef", {
+            notebook, target: targets[i], hints: {additional: targets.slice(i + 1, i + 128), related: related && i === 0},
+        }, undefined, false).catch((): undefined => undefined);
+        if (response?.code === 0 && response.data?.hints) items.push(...response.data.hints);
+    }
+    return items;
 };
 
 // 按目标合并同一批次的请求。只更新仍在原编辑器中的标记，不持久化候选提示。
@@ -49,15 +61,15 @@ export const renderPreRefCounts = async (protyle: IProtyle, roots: Element[]) =>
         if (!groups.has(key)) groups.set(key, {target, spans: []});
         groups.get(key).spans.push(span);
     }));
-    for (const {target, spans} of groups.values()) {
-        if (protyle.block.rootID !== rootID || protyle.notebookId !== notebook || !protyle.wysiwyg.element.isConnected) return;
-        const info = await queryPreRef(notebook, target);
-        if (protyle.block.rootID !== rootID || protyle.notebookId !== notebook) return;
-        if (!info) continue;
-        spans.forEach(span => {
-            if (!protyle.wysiwyg.element.contains(span) || span.dataset.target !== (target.title || target.date) ||
-                span.dataset.notebook !== target.notebook) return;
-            if (info.candidates?.length > 1) span.dataset.candidates = String(info.candidates.length);
+    if (!groups.size || !protyle.wysiwyg.element.isConnected) return;
+    const hints = await queryHints(notebook, Array.from(groups.values(), group => group.target), false);
+    if (protyle.block.rootID !== rootID || protyle.notebookId !== notebook) return;
+    for (const hint of hints) {
+        const target = preRefTarget(hint.notebook, hint.value, hint.kind === "dailyNote");
+        groups.get(JSON.stringify(target))?.spans.forEach(span => {
+            if (!protyle.wysiwyg.element.contains(span) || span.dataset.target !== hint.value ||
+                span.dataset.notebook !== hint.notebook || (span.dataset.kind || "document") !== hint.kind) return;
+            if (hint.matches > 1) span.dataset.candidates = String(hint.matches);
             else delete span.dataset.candidates;
         });
     }
@@ -69,6 +81,7 @@ export const getPreRefHints = async (key: string, protyle: IProtyle, dailyNotes:
         return [];
     }
     const notebook = protyle.notebookId;
+    const rootID = protyle.block.rootID;
     const targets = [preRefTarget(notebook, key)];
     for (const hint of dailyNotes) {
         const [kind, date, box] = hint.value.split(":");
@@ -76,20 +89,19 @@ export const getPreRefHints = async (key: string, protyle: IProtyle, dailyNotes:
             targets.push(preRefTarget(box, date, true));
         }
     }
+    const allowedBoxes = preRefNotebooks(notebook);
+    const allowed = (target: PreBlockRefTargetInput) => allowedBoxes.some(n => n.id === target.notebook);
+    const hints = await queryHints(notebook, targets.filter(allowed), true);
+    if (notebook !== protyle.notebookId || rootID !== protyle.block.rootID) return [];
     const notebooks = preRefNotebooks(notebook);
     const rows: IHintData[] = [];
     const lang = window.siyuan.languages;
-    for (const target of targets) {
-        const box = notebooks.find(item => item.id === target.notebook);
-        if (!box) {
-            continue;
-        }
-        const info = await queryPreRef(notebook, target);
-        if (!info || (info.candidates?.length === 1 && info.candidates[0].id !== protyle.block.rootID)) {
-            continue;
-        }
+    for (const hint of hints) {
+        const box = notebooks.find(item => item.id === hint.notebook);
+        if (!box || (hint.matches === 1 && hint.uniqueID !== protyle.block.rootID)) continue;
+        const target = preRefTarget(box.id, hint.value, hint.kind === "dailyNote");
         const dailyLabel = target.date ? `<span>${escape(lang.dailyNote)}</span><span class="fn__space"></span>` : "";
-        const count = info.sources?.length;
+        const count = hint.count;
         const countHTML = count ? `<span class="counter b3-tooltips b3-tooltips__w" aria-label="${escape(lang.preRefCount.replace("${x}", String(count)))}">${count}</span>` : "";
         rows.push({
             value: preRefSpan(target, anchor),

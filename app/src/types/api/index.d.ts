@@ -1832,7 +1832,7 @@ export type GetMirrorDatabaseBlocksRequestInput = { "avID": string; };
 
 export type GetPluginSnapshotsRequestInput = { "name": string; "page": number; };
 
-export type GetPreBlockRefRequestInput = { "notebook": string; "target": PreBlockRefTargetInput; };
+export type GetPreBlockRefRequestInput = { "hints"?: PreBlockRefHintsInput | null; "notebook": string; "target": PreBlockRefTargetInput; };
 
 export type GetRepoDocHistoryRequestInput = { "id": string; "page": number; };
 
@@ -2248,11 +2248,15 @@ export type PluginSnapshotsData = { "pageCount": number; "snapshots": Array<Plug
 
 export type PreBlockRefCandidate = { "id": string; "path": string; "title": string; };
 
-export type PreBlockRefInfo = { "candidates": Array<PreBlockRefCandidate> | null; "sources": Array<PreBlockRefSource> | null; };
+export type PreBlockRefHint = { "count": number; "kind": string; "matches": number; "notebook": string; "uniqueID": string; "value": string; };
+
+export type PreBlockRefHintsInput = { "additional"?: Array<PreBlockRefTargetInput>; "related"?: boolean; };
+
+export type PreBlockRefInfo = { "candidates": Array<PreBlockRefCandidate> | null; "hints"?: Array<PreBlockRefHint>; "sources": Array<PreBlockRefSource> | null; };
 
 export type PreBlockRefResult = { "converted": number; "failed": number; "id": string; "info": PreBlockRefInfo | null; "type": string; };
 
-export type PreBlockRefSource = { "anchor": string; "id": string; "notebook": string; "path": string; "rootID": string; };
+export type PreBlockRefSource = { "anchor": string; "context": string; "id": string; "notebook": string; "path": string; "rootID": string; };
 
 export type PreBlockRefTargetInput = { "date"?: string; "kind"?: string; "notebook"?: string; "title"?: string; };
 
@@ -2402,7 +2406,7 @@ export type ResolveDocPathRequestInput = { "notebook": string; "segments": Array
 
 export type ResolveDocPathResult = (ResolvedDocumentPathData & { "reason"?: never; }) | (DocumentAddressingFailure & { "candidates"?: never; "candidatesTruncated"?: never; "nameConditions"?: never; "nextIndex"?: never; "resolved"?: never; "start"?: never; "status"?: never; });
 
-export type ResolvePreBlockRefRequestInput = { "all"?: boolean; "blockIDs"?: Array<string>; "id": string; "notebook": string; "target": PreBlockRefTargetInput; };
+export type ResolvePreBlockRefRequestInput = { "all"?: boolean; "blockIDs"?: Array<string>; "destination"?: string; "id": string; "notebook": string; "target": PreBlockRefTargetInput; };
 
 export type ResolvedDocumentPathData = { "candidates": Array<DocumentPath> | null; "candidatesTruncated": boolean; "nameConditions": Array<DocumentNameCondition> | null; "nextIndex": number; "resolved": DocumentPath | null; "start": DocumentLocation; "status": "resolved" | "missing" | "ambiguous"; };
 
@@ -5791,6 +5795,8 @@ export interface APIPOSTRoutes {
     /**
      * 查询预引用候选和来源，不建文、不写入。管理员可在只读模式查看，要求笔记本已打开且索引完整。
      * 加密笔记本仅限本笔记本，查询和响应期间保持访问租约。无匹配返回空数组，权限或索引错误返回 -1。
+     * 省略 hints 时返回候选和逐处来源（含 context 上下文）。传 hints 时仅返回主目标和 additional 的计数与匹配信息，
+     * related 为 true 时额外返回至多 6 个包含标题关键词的已有分组，忽略不可访问或未就绪的目标，不用于自动转换。
      */
     "/api/block/getPreBlockRef": {
         request: GetPreBlockRefRequestInput;
@@ -5938,6 +5944,7 @@ export interface APIPOSTRoutes {
     /**
      * 在当前候选中选择文档并转换指定来源或整组预引用，跳过目标自身和失效来源。
      * 需要管理员写权限和笔记本访问租约，不支持跨加密边界。无效选择返回 -1，部分失败由 failed 指示。
+     * 默认目标必须位于原笔记本。仅在跨普通笔记本创建同名文档并改向整组时指定 destination 和 all。
      */
     "/api/block/resolvePreBlockRef": {
         request: ResolvePreBlockRefRequestInput;

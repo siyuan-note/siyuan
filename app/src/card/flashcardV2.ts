@@ -34,7 +34,7 @@ import {FlashcardV2TagSave} from "./flashcardV2TagSave";
 import {notifyFlashcardV2ReviewChange} from "./flashcardV2ReviewChanges";
 import {flashcardV2ReviewDay} from "./flashcardV2Calendar";
 import {notifyFlashcardReviewManagementChange} from "./flashcardV2ManagementWindow";
-import {markFlashcardV2SourceBlock} from "./flashcardV2Badge";
+import {markFlashcardV2SourceBlock, refreshFlashcardV2Badges} from "./flashcardV2Badge";
 import {readFlashcardV2RenderModel} from "./flashcardV2Render";
 import {captureFlashcardManagementScroll, FlashcardV2ManagementView, type IFlashcardManagementScroll} from "./flashcardV2ManagementView";
 import {
@@ -1162,7 +1162,7 @@ ${!grouped && "sortable" in column ? `<button type="button" data-type="sortColum
     }).join("")}</li>`;
 };
 
-export const confirmFlashcardSourceRemoval = async (sourceID: string, refresh: () => void, signal?: AbortSignal,
+export const confirmFlashcardSourceRemoval = async (sourceID: string, refresh?: () => void, signal?: AbortSignal,
     canRemove = () => true) => {
     if (!canRemove()) { return; }
     const lang = window.siyuan.languages;
@@ -1192,7 +1192,8 @@ export const confirmFlashcardSourceRemoval = async (sourceID: string, refresh: (
             const result = await fetchSyncPost("/api/flashcard/manageSourceLifecycle",
                 {operationID, sourceID, action: "delete", changedAt});
             if (result.code !== 0) { return false; }
-            refresh();
+            void refreshFlashcardV2Badges();
+            refresh?.();
             return true;
         },
     });
@@ -4550,8 +4551,8 @@ const confirmFlashcardV2ScopeRemoval = (field: "rootID" | "primaryBlockID", ids:
         {operator: "predicate", field, comparator: "in", value: scope},
         {operator: "predicate", field: "generationStatus", comparator: "notEqual", value: "deleted"},
     ]}};
-    const load = async (includeInactive: boolean) => {
-        const options = {now: Date.now(), includeInactive, includeSuspended: true, includeBuried: true,
+    const load = async () => {
+        const options = {now: Date.now(), includeInactive: true, includeSuspended: true, includeBuried: true,
             includePaused: true, includeConflicts: true, limit: 200};
         const cards = new Map<string, QueryFlashcardsData["cards"][number]>();
         for (let offset = 0; ; offset += options.limit) {
@@ -4566,7 +4567,7 @@ const confirmFlashcardV2ScopeRemoval = (field: "rootID" | "primaryBlockID", ids:
     ensureFlashcardV2(() => {
         if (!canRemove()) { return; }
         const lang = window.siyuan.languages;
-        void load(true).then(cards => {
+        void load().then(cards => {
             if (!canRemove()) { return; }
             if (!cards || cards.some(item => typeof item.hasUnresolvedConflict !== "boolean")) {
                 showMessage(lang.flashcardLoadFailed);
@@ -4585,7 +4586,6 @@ const confirmFlashcardV2ScopeRemoval = (field: "rootID" | "primaryBlockID", ids:
             const payload = {operationID: genUUID(), action: "remove", changedAt: Date.now(),
                 cardIDs: removable.map(item => item.card.id), expectedStateRevisions: Object.fromEntries(
                     removable.map(item => [item.card.id, item.reviewState.stateRevisionID]))};
-            const blocks = new Set(removable.map(item => item.sourceBlockID).filter(Boolean));
             confirmDialog({
                 title: lang.removeCard,
                 text: `<p>${escapeHtml(lang.selected)} ${removable.length}</p>` + (skipped ?
@@ -4600,14 +4600,7 @@ const confirmFlashcardV2ScopeRemoval = (field: "rootID" | "primaryBlockID", ids:
                         showMessage(escapeHtml(response.msg || lang.flashcardSaveFailed), 6000, "error");
                         return false;
                     }
-                    if (blocks.size > 0) {
-                        void load(false).then(remaining => {
-                            if (!remaining) { return; }
-                            const active = new Set(remaining.filter(item => item.sourceStatus === "active" &&
-                                item.card.generationStatus === "active").map(item => item.sourceBlockID));
-                            blocks.forEach(blockID => markFlashcardV2SourceBlock(blockID, active.has(blockID)));
-                        }).catch(error => console.error("Flashcard badge refresh failed", error));
-                    }
+                    void refreshFlashcardV2Badges();
                     return true;
                 },
             });
@@ -5070,7 +5063,7 @@ export const openFlashcardV2BasicSource = (blockIDs: string[]) => {
                         saved = true;
                         committed = true;
                         if (direction !== "closed") {
-                            markFlashcardV2SourceBlock(blockIDs[0]);
+                            blockIDs.forEach(id => markFlashcardV2SourceBlock(id));
                         }
                         dialog.destroy();
                     });
@@ -5401,7 +5394,7 @@ ${modes.length ? `<button class="b3-button b3-button--text" data-type="save" dis
         void confirmMarkReview(edit.sourceID, blockID, selected.mode, selected.label,
             () => isCurrent() && dialog.element.isConnected && dialog.element.dataset.dialogClosing !== "true", () => {
                 dialog.destroy();
-                void refreshFlashcardV2BadgeAfterRemoval(blockID);
+                void refreshFlashcardV2Badges();
                 if (isCurrent()) { refreshed?.(); }
             }).finally(() => {
                 select.disabled = false;
@@ -7321,7 +7314,8 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                         const onSaved = () => {
                             saved = true;
                             allowClose = true;
-                            markFlashcardV2SourceBlock(payload.blockIDs[0]);
+                            payload.blockIDs.forEach(id => markFlashcardV2SourceBlock(id));
+                            if (edit) { void refreshFlashcardV2Badges(); }
                             if (!edit && payload.imageConfig) {
                                 const showOther = payload.imageConfig.frontMode === "hideCurrent";
                                 if (showOther !== !!window.siyuan.config.flashcard.showOtherImageMasks) {
@@ -7440,17 +7434,6 @@ export const openFlashcardV2ImageSource = (blockID: string, asset: string) => {
     });
 };
 
-const refreshFlashcardV2BadgeAfterRemoval = async (blockID: string) => {
-    const result = await fetchFlashcardV2Data<{cards: IFlashcardSearchResult[]}>("/api/flashcard/queryCards", {
-        query: {version: 1, root: {operator: "predicate", field: "primaryBlockID", comparator: "equal", value: blockID}},
-        options: {now: Date.now(), includeSuspended: true, includeBuried: true, includePaused: true,
-            includeConflicts: true},
-    });
-    if (!result) { return; }
-    markFlashcardV2SourceBlock(blockID, result.cards.some(card =>
-        card.sourceBlockID === blockID && card.sourceStatus === "active" && card.card.generationStatus === "active"));
-};
-
 export const getFlashcardV2BadgeMenuItems = async (blocks: ReadonlyMap<string, Element>, writable: boolean,
     isCurrent: () => boolean): Promise<IMenu[]> => {
     const lang = window.siyuan.languages;
@@ -7460,7 +7443,7 @@ export const getFlashcardV2BadgeMenuItems = async (blocks: ReadonlyMap<string, E
         data: await fetchFlashcardV2Data<{cards: IFlashcardSearchResult[]}>("/api/flashcard/queryCards", {
             query: {
                 version: 1,
-                root: {operator: "predicate", field: "primaryBlockID", comparator: "equal", value: blockID},
+                root: {operator: "predicate", field: "blockID", comparator: "equal", value: blockID},
             },
             options: {
                 now, includeInactive: true, includeSuspended: true, includeBuried: true,
@@ -7471,17 +7454,22 @@ export const getFlashcardV2BadgeMenuItems = async (blocks: ReadonlyMap<string, E
     const menuItems: IMenu[] = [];
     const showImageMasks = isMobile() || window.matchMedia("(any-pointer: coarse)").matches;
     const sources = new Map<string, IFlashcardSearchResult[]>();
+    const sourceBlocks = new Map<string, string>();
     for (const {blockID, data} of results) {
         for (const card of data?.cards || []) {
-            if (card.sourceBlockID !== blockID || card.sourceStatus !== "active" ||
+            if (card.sourceStatus !== "active" ||
                 !["active", "disabledByTemplate"].includes(card.card.generationStatus)) {
                 continue;
             }
             const sourceID = card.card.sourceID;
             if (!sources.has(sourceID)) {
                 sources.set(sourceID, []);
+                sourceBlocks.set(sourceID, blockID);
             }
-            sources.get(sourceID).push(card);
+            // 同行合并的多个来源块可能引用同一卡源，只保留首个命中块的查询结果。
+            if (sourceBlocks.get(sourceID) === blockID) {
+                sources.get(sourceID).push(card);
+            }
         }
     }
     const typeLabels = flashcardV2SourceTypeLabels();
@@ -7491,7 +7479,7 @@ export const getFlashcardV2BadgeMenuItems = async (blocks: ReadonlyMap<string, E
         const context: IFlashcardQueryExpression = {operator: "predicate", field: "sourceID", comparator: "in", value: ids};
         const scopeSwitch: IFlashcardManagementScopeSwitch | undefined = blockID ? {
             label: "flashcardIncludeOtherBlockSources", expanded: false, narrow: context,
-            wide: {operator: "predicate", field: "primaryBlockID", comparator: "equal", value: blockID},
+            wide: {operator: "predicate", field: "blockID", comparator: "equal", value: blockID},
         } : undefined;
         openFlashcardManagement("", lang.flashcardManageCards, `sources:${[...ids].sort().join(",")}`, {context},
             undefined, undefined, scopeSwitch);
@@ -7503,6 +7491,7 @@ export const getFlashcardV2BadgeMenuItems = async (blocks: ReadonlyMap<string, E
             continue;
         }
         const {sourceType} = cards[0];
+        const matchedBlock = sourceBlocks.get(sourceID);
         const items: IMenu[] = [{
             label: lang.flashcardPreview,
             icon: "iconPreview",
@@ -7510,8 +7499,8 @@ export const getFlashcardV2BadgeMenuItems = async (blocks: ReadonlyMap<string, E
         }, {
             label: lang.flashcardViewInManagement,
             icon: "iconList",
-            click: () => openSources([sourceID], activeSources.some(([id, results]) =>
-                id !== sourceID && results[0].sourceBlockID === cards[0].sourceBlockID) ? cards[0].sourceBlockID : undefined),
+            click: () => openSources([sourceID], activeSources.some(([id]) =>
+                id !== sourceID && sourceBlocks.get(id) === matchedBlock) ? matchedBlock : undefined),
         }];
         if (showImageMasks && sourceType === "image-occlusion") {
             items.push({
@@ -7549,7 +7538,7 @@ export const getFlashcardV2BadgeMenuItems = async (blocks: ReadonlyMap<string, E
             }});
             if (["block", "cloze"].includes(sourceType) && cards[0].sourceBlockID) {
                 items.push(markReviewMenu(sourceID, cards[0].sourceBlockID, isCurrent,
-                    () => { void refreshFlashcardV2BadgeAfterRemoval(cards[0].sourceBlockID); }, active[0].card.variantData));
+                    () => { void refreshFlashcardV2Badges(); }, active[0].card.variantData));
             }
             if (sourceType === "qa") {
                 const directions = [
@@ -7624,14 +7613,11 @@ export const getFlashcardV2BadgeMenuItems = async (blocks: ReadonlyMap<string, E
             items.push({label: lang.flashcardSourceTags, icon: "iconTag",
                 click: () => openFlashcardV2SourceTags(sourceID, isCurrent)});
             items.push({label: lang.flashcardRemoveSource, icon: "iconTrashcan", click: () => {
-                const blockID = cards[0].sourceBlockID;
-                void confirmFlashcardSourceRemoval(sourceID, () => {
-                    void refreshFlashcardV2BadgeAfterRemoval(blockID);
-                }, undefined, () => isCurrent() && !window.siyuan.config.readonly);
+                void confirmFlashcardSourceRemoval(sourceID, undefined, undefined, () => isCurrent() && !window.siyuan.config.readonly);
             }});
         }
         if (activeSources.length > 1) {
-            const number = blocks.size > 1 ? blockNumbers.get(cards[0].sourceBlockID) : ++position;
+            const number = blocks.size > 1 ? blockNumbers.get(matchedBlock) : ++position;
             menuItems.push({label: `${number}. ${escapeHtml(typeLabels[sourceType] || sourceType)}`, submenu: items});
         } else {
             menuItems.push(...items);
@@ -7738,7 +7724,7 @@ const createQuickFlashcardV2ClozeGroup = async (draft: IFlashcardV2ClozeDraft, e
             }
             if (!restored) { return false; }
             if (message.isConnected) { hideMessage(messageID); }
-            await refreshFlashcardV2BadgeAfterRemoval(draft.blockID);
+            await refreshFlashcardV2Badges();
             return true;
         });
     });
@@ -7779,7 +7765,7 @@ const createQuickFlashcardV2TextSource = async (blockIDs: string[], mode: Exclud
         return;
     }
     let revisionID = response.data.sourceRevision.revisionID;
-    markFlashcardV2SourceBlock(blockIDs[0]);
+    blockIDs.forEach(id => markFlashcardV2SourceBlock(id));
     const messageID = "flashcard-quick-text";
     const message = showFlashcardV2CreationMessage(messageID, lang.flashcardQuickTextCreated, !!draft.bindPoints);
     if (!message) { return; }
@@ -7789,6 +7775,7 @@ const createQuickFlashcardV2TextSource = async (blockIDs: string[], mode: Exclud
         const updated = await retry(() => fetchSyncPost("/api/flashcard/updateAdvancedSource", request));
         if (updated.code !== 0) { throw new Error(lang.flashcardSaveFailed); }
         revisionID = updated.data.sourceRevision.revisionID;
+        ids.forEach(id => markFlashcardV2SourceBlock(id));
     }, () => hideMessage(messageID));
     const lifecycle = (action: "delete" | "restore", expectedRevision: string) => {
         const request = {sourceID, action, expectedRevision, operationID: genUUID(), changedAt: Date.now()};
@@ -7807,7 +7794,7 @@ const createQuickFlashcardV2TextSource = async (blockIDs: string[], mode: Exclud
                 throw error;
             }
             if (message.isConnected) { hideMessage(messageID); }
-            await refreshFlashcardV2BadgeAfterRemoval(blockIDs[0]);
+            await refreshFlashcardV2Badges();
             return true;
         });
     });
@@ -7821,7 +7808,7 @@ const createQuickFlashcardV2TextSource = async (blockIDs: string[], mode: Exclud
             if (!result?.cards.length || !message.isConnected || !draft.isCurrent()) { return false; }
             if (mode === "qa") {
                 hideMessage(messageID);
-                openFlashcardV2Direction(sourceID, result.cards, () => { void refreshFlashcardV2BadgeAfterRemoval(blockIDs[0]); });
+                openFlashcardV2Direction(sourceID, result.cards, () => { void refreshFlashcardV2Badges(); });
                 return true;
             }
             const candidate = await loadFlashcardV2AdvancedCandidate(result.cards[0]);

@@ -510,11 +510,13 @@ const clozeAuthoringCase = async (program: string, occlusion: string, form: stri
     let saved: {blockIDs: string[], contextBlockIDs?: string[], inlineOcclusions: {id: string}[],
         clozeGroups: {id: string, occlusionIDs: string[], blockIDs: string[]}[]};
     let previewed: typeof saved;
+    const marked: string[] = [];
     const deps = {
         ...load(occlusion), ...load(form), genUUID, Lute: {NewNodeID: genUUID},
         ensureFlashcardV2: (ready: () => void) => ready(), listFlashcardV2PluginTypes: (): never[] => [],
         flashcardV2ImageSource: (): undefined => undefined, escapeAttr: String, escapeHtml: String, isMobile: () => false,
-        markFlashcardV2SourceBlock: (): void => undefined,
+        markFlashcardV2SourceBlock: (id: string) => marked.push(id),
+        refreshFlashcardV2Badges: () => {},
         FlashcardV2DraftPreview: class {
             invalidate() {}
             run(request: () => Promise<unknown>) { return request(); }
@@ -601,7 +603,7 @@ const clozeAuthoringCase = async (program: string, occlusion: string, form: stri
     confirm().click();
     await new Promise(resolve => setTimeout(resolve, 0));
     return {defaults, groupCount, split, ids, written, reopened, separated, inlineBlocked,
-        blockDefaults, formulaLabel, emptyBlocked, clozePreview, orderedPreview: previewed, created, reopenedBlocks, updated: saved};
+        marked, blockDefaults, formulaLabel, emptyBlocked, clozePreview, orderedPreview: previewed, created, reopenedBlocks, updated: saved};
 };
 
 test("cloze groups keep adjacent marks together and allow whole blocks to stay visible across edits", async () => {
@@ -621,6 +623,7 @@ test("cloze groups keep adjacent marks together and allow whole blocks to stay v
     assert.deepEqual(result.reopened, result.split);
     assert.deepEqual(result.separated, [0, 1, 1, 1, 2, 2, 2, 3, 3, 3]);
     assert.equal(result.inlineBlocked, true);
+    assert.deepEqual(result.marked.slice(-6), ["heading", "formula", "note", "heading", "formula", "note"]);
     assert.deepEqual(result.blockDefaults, [0, 1, 2]);
     assert.equal(result.formulaLabel, "A=xy");
     assert.equal(result.emptyBlocked, true);
@@ -653,7 +656,7 @@ const quickClozeCase = async (program: string) => {
     let rejectSource = false;
     const action = new Function("deps", `
 const {genUUID, fetchSyncPost, showMessage, hideMessage, escapeHtml, submitFlashcardV2Form,
-    markFlashcardV2SourceBlock, refreshFlashcardV2BadgeAfterRemoval, loadFlashcardV2AdvancedCandidates,
+    markFlashcardV2SourceBlock, refreshFlashcardV2Badges, loadFlashcardV2AdvancedCandidates,
     openFlashcardV2AdvancedSourceEditor} = deps;
 ${program}
 return createQuickFlashcardV2ClozeGroup;
@@ -672,7 +675,7 @@ return createQuickFlashcardV2ClozeGroup;
         escapeHtml: String,
         submitFlashcardV2Form: (_message: HTMLElement, submit: () => Promise<boolean>) => submit(),
         markFlashcardV2SourceBlock: (): void => undefined,
-        refreshFlashcardV2BadgeAfterRemoval: (): void => undefined,
+        refreshFlashcardV2Badges: (): void => undefined,
         loadFlashcardV2AdvancedCandidates: async () => [{edit: {sourceID: "existing"}}],
         openFlashcardV2AdvancedSourceEditor: (...args: unknown[]) => {
             if (args[5]) {
@@ -765,6 +768,7 @@ const quickTextCase = async (program: string) => {
     const adjusted: string[] = [];
     let id = 0;
     let restored = 0;
+    const marked: string[] = [];
     let removed = 0;
     let failRestore = false;
     let undoFailed = false;
@@ -784,8 +788,8 @@ const quickTextCase = async (program: string) => {
         loadFlashcardV2AdvancedCandidate: async ({card}: {card: {sourceID: string}}) => ({edit: {sourceID: card.sourceID, references: [{entityID: "q"}, {entityID: "a"}]}}),
         openFlashcardV2Direction: (sourceID: string) => adjusted.push(sourceID),
         openFlashcardV2AdvancedSourceEditor: (_ids: string[], edit: {sourceID: string}) => adjusted.push(edit.sourceID),
-        markFlashcardV2SourceBlock: () => {},
-        refreshFlashcardV2BadgeAfterRemoval: () => { removed++; },
+        markFlashcardV2SourceBlock: (id: string) => marked.push(id),
+        refreshFlashcardV2Badges: () => { removed++; },
         submitFlashcardV2Form: async (_message: HTMLElement, submit: () => Promise<boolean>) => {
             try { return await submit(); } catch { undoFailed = true; return false; }
         },
@@ -813,7 +817,7 @@ const quickTextCase = async (program: string) => {
     await click("undoFlashcardSource");
     failRestore = false;
     await click("undoFlashcardSource");
-    return {requests, adjusted, restored, removed, undoFailed};
+    return {requests, adjusted, restored, removed, undoFailed, marked};
 };
 
 test("slash creation uses type defaults and adjusts or undoes only the new card source", async () => {
@@ -825,6 +829,8 @@ test("slash creation uses type defaults and adjusts or undoes only the new card 
         "window.siyuan={languages:{undo:'Undo',flashcardQuickTextCreated:'Created'}};(" +
         quickTextCase.toString() + ")(" + JSON.stringify(script) + ");");
     const [qa, multiLine, second, third, typed, undoTyped, single, multiple, undoMultiple, restoreMultiple, retryMultiple] = result.requests;
+    assert.deepEqual(result.marked.slice(0, 4), ["q", "a", "q", "a"]);
+    assert.ok(result.marked.includes("c"));
     assert.equal(qa[0], "createBasicSource");
     assert.equal(qa[1].direction, "forward");
     assert.equal(multiLine[0], "createAdvancedSource");
@@ -1615,7 +1621,8 @@ const pendingBadgeCase = async (badgeSource: string) => {
     };
     const exports = {};
     new Function("exports", "require", badgeSource)(exports, (name: keyof typeof modules) => modules[name]);
-    const {renderFlashcardV2Badges} = exports as typeof import("./flashcardV2Badge");
+    const {renderFlashcardV2Badges, markFlashcardV2SourceBlock, refreshFlashcardV2Badges} =
+        exports as typeof import("./flashcardV2Badge");
     const editor = document.querySelector(".protyle-wysiwyg");
     const editable = editor.querySelector<HTMLElement>("[contenteditable]");
     renderFlashcardV2Badges(editor);
@@ -1627,12 +1634,20 @@ const pendingBadgeCase = async (badgeSource: string) => {
 
     deliver({code: 0, data: ["card", "changed"]});
     await new Promise(resolve => setTimeout(resolve, 0));
+    const keptNewerMarker = editor.querySelector('[data-node-id="changed"]').getAttribute("data-flashcard-source");
+    markFlashcardV2SourceBlock("changed");
+    const refresh = refreshFlashcardV2Badges();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    markFlashcardV2SourceBlock("changed");
+    deliver({code: 0, data: []});
+    await refresh;
     return {
+        marked: editor.querySelector('[data-flashcard-source="true"]')?.getAttribute("data-node-id"),
         requests,
         labels: Array.from(editor.querySelectorAll("[data-flashcard-badge]")).map(badge => badge.getAttribute("aria-label")),
         text: editable.textContent,
         keptFocus: document.activeElement === editable,
-        keptNewerMarker: editor.querySelector('[data-node-id="changed"]').getAttribute("data-flashcard-source"),
+        keptNewerMarker,
     };
 };
 
@@ -1640,7 +1655,7 @@ test("pending source markers update in place after startup without overwriting n
     const result = await runInAuthoringBrowser("window.siyuan={config:{},languages:{riffCard:'Cards'}};(" +
         pendingBadgeCase.toString() + ")(" + JSON.stringify(authoringSource("flashcardV2Badge.ts")) + ");");
     assert.deepEqual(result, {
-        requests: [["card", "changed"]], labels: ["Cards"], text: "Edited before flashcards were ready",
+        marked: "changed", requests: [["card", "changed"], ["card", "changed"]], labels: ["Cards"], text: "Edited before flashcards were ready",
         keptFocus: true, keptNewerMarker: "false",
     });
 });

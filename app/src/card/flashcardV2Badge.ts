@@ -11,7 +11,12 @@ const badgeSources = new WeakMap<HTMLButtonElement, ReadonlyMap<string, Element>
 const pendingSourceBlocks = new Set<Element>();
 const requestedSourceBlocks = new WeakSet<Element>();
 
-const resolveSourceMarkers = async (blocks: Element[]) => {
+const markerRequests = new WeakMap<Element, symbol>();
+
+const resolveSourceMarkers = async (blocks: Element[], selector: string) => {
+    if (!blocks.length) { return; }
+    const request = Symbol();
+    blocks.forEach(block => markerRequests.set(block, request));
     const {fetchSyncPost} = await import("../util/fetch");
     const blocksByID = new Map<string, Element[]>();
     for (const block of blocks) {
@@ -29,7 +34,7 @@ const resolveSourceMarkers = async (blocks: Element[]) => {
         for (const id of blockIDs) {
             for (const block of blocksByID.get(id)) {
                 // 加载期间可能已完成编辑、制卡或切换文档，只更新仍在等待的原块。
-                if (block.getAttribute("data-node-id") === id && block.matches(pendingSourceSelector)) {
+                if (block.getAttribute("data-node-id") === id && block.matches(selector) && markerRequests.get(block) === request) {
                     updateSourceMarker(block, markedIDs.has(id));
                 }
             }
@@ -45,12 +50,17 @@ const queueSourceMarker = (block: Element) => {
         queueMicrotask(() => {
             const blocks = Array.from(pendingSourceBlocks);
             pendingSourceBlocks.clear();
-            void resolveSourceMarkers(blocks).catch((): undefined => undefined).finally(() => {
+            void resolveSourceMarkers(blocks, pendingSourceSelector).catch((): undefined => undefined).finally(() => {
                 blocks.forEach(item => requestedSourceBlocks.delete(item));
             });
         });
     }
 };
+
+// 一个卡源可能引用多个块，同一块也可能属于其他卡源。移除后按当前标记批量复核。
+export const refreshFlashcardV2Badges = () => resolveSourceMarkers(
+    Array.from(document.querySelectorAll(`.protyle-title${sourceSelector}, .protyle-wysiwyg ${sourceSelector}`)), sourceSelector)
+    .catch(error => console.error("Flashcard badge refresh failed", error));
 
 const firstAlignedBlock = (block: Element) => {
     if (block.matches('[data-type="NodeList"]')) {
@@ -154,6 +164,7 @@ export const restoreFlashcardV2Badges = (source: Element, replacements: readonly
 };
 
 const updateSourceMarker = (element: Element, marked: boolean) => {
+    markerRequests.delete(element);
     if (marked || element.hasAttribute(Constants.CUSTOM_RIFF_DECKS)) {
         element.setAttribute(Constants.DATA_FLASHCARD_SOURCE, String(marked));
     } else {

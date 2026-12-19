@@ -146,7 +146,7 @@ const documentRemoval = () => {
         [item("conflict", "other-block", true), item("same-block-conflict", "kept-block", true), item("removable", "kept-block", false)]];
     const searches: Array<{query: unknown, options: {includeInactive: boolean, offset: number}}> = [];
     const changes: unknown[] = [];
-    const badges: Array<[string, boolean]> = [];
+    const badges: boolean[] = [];
     const messages: string[] = [];
     const dialogs: Array<{isDelete: boolean; text: string; confirm: () => Promise<boolean>}> = [];
     const config = {readonly: false};
@@ -159,7 +159,7 @@ const documentRemoval = () => {
         ensureFlashcardV2: (ready: () => void) => ready(),
         withFetchTimeout: (request: () => Promise<unknown>) => request(),
         showMessage: (message: string) => messages.push(message),
-        markFlashcardV2SourceBlock: (id: string, active: boolean) => badges.push([id, active]),
+        refreshFlashcardV2Badges: () => badges.push(true),
         confirmDialog: (dialog: typeof dialogs[number]) => dialogs.push(dialog),
         fetchSyncPost: async (url: string, payload: typeof searches[number]) => {
             if (url === "/api/flashcard/queryCards") {
@@ -208,7 +208,7 @@ test("document removal previews all pages and retries only the confirmed cards",
         cardIDs: [...h.preview[0].map(item => item.card.id), "removable"],
         expectedStateRevisions: Object.fromEntries([...h.preview[0], h.preview[1][2]]
             .map(item => [item.card.id, item.reviewState.stateRevisionID]))});
-    assert.deepEqual(h.badges, [["removed-block", false], ["kept-block", true]]);
+    assert.deepEqual(h.badges, [true]);
 });
 
 test("document removal does not confirm empty scopes or incomplete conflict information", async () => {

@@ -263,6 +263,14 @@ func TestUpdateAdvancedSourceReactivatesRemovedVariantWithItsSchedule(t *testing
 	if err != nil {
 		t.Fatal(err)
 	}
+	checkMarkers := func(want ...string) {
+		t.Helper()
+		got, err := store.Projection().ActiveSourceBlockIDs(ctx, []string{"block-second", "unrelated", "block-first", "block-second"})
+		if err != nil || !equalStrings(got, want) {
+			t.Fatalf("unexpected source markers: got %v, want %v, err %v", got, want, err)
+		}
+	}
+	checkMarkers("block-first", "block-second")
 	stepID := DeterministicID("advanced-ordered-step", sourceID, "block-second")
 	cardID := GeneratedCardID(sourceID, advancedOrderedCardsTemplateID, "step:"+stepID)
 	if _, err = store.ManageCards(ctx, CardManagementRequest{OperationID: "advanced-reactivate-schedule",
@@ -277,6 +285,7 @@ func TestUpdateAdvancedSourceReactivatesRemovedVariantWithItsSchedule(t *testing
 	if err != nil {
 		t.Fatal(err)
 	}
+	checkMarkers("block-first")
 	cardRevision, found, err := store.Projection().CurrentEntity(ctx, EntityCard, cardID)
 	if err != nil || !found {
 		t.Fatalf("removed variant was not retained: found=%v err=%v", found, err)
@@ -293,6 +302,7 @@ func TestUpdateAdvancedSourceReactivatesRemovedVariantWithItsSchedule(t *testing
 	if err != nil {
 		t.Fatal(err)
 	}
+	checkMarkers("block-first", "block-second")
 	if !containsString(restored.Cards.Updated, cardID) {
 		t.Fatalf("restored variant did not reuse its stable card: %+v", restored.Cards)
 	}

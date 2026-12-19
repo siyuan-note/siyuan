@@ -19,6 +19,7 @@ test("removing a source lists its cards and review counts before a single source
         escapeAttr: (text: string) => text,
         escapeHtml: (text: string) => text,
         flashcardV2SourceTypeLabels: () => ({qa: "Q&A"}),
+        refreshFlashcardV2Badges: () => {},
         genUUID: () => "operation",
         confirmDialog: (value: typeof dialog) => { dialog = value; },
         fetchSyncPost: async (url: string, data: any) => {

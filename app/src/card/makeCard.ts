@@ -5,7 +5,7 @@ import {fetchPost} from "../util/fetch";
 import {genUUID} from "../util/genID";
 import {toggleMenu} from "../menus/menuToggle";
 import {transaction} from "../protyle/wysiwyg/transaction";
-import {renderFlashcardV2Badge} from "./flashcardV2Badge";
+import {markFlashcardV2SourceBlock} from "./flashcardV2Badge";
 import {
     openFlashcardV2AdvancedSource,
     openFlashcardV2BasicSource,
@@ -59,19 +59,7 @@ const createBlockFlashcards = (blockIDs: string[]) => {
         }, (response) => {
             if (response.data.markedBlockIDs) {
                 const marked = new Set(response.data.markedBlockIDs);
-                for (const id of blockIDs) {
-                    const block = `[data-node-id="${CSS.escape(id)}"]`;
-                    document.querySelectorAll(`.protyle-title${block}, .protyle-wysiwyg ${block}`).forEach(element => {
-                        if (marked.has(id)) {
-                            element.setAttribute(Constants.DATA_FLASHCARD_SOURCE, "true");
-                        } else if (element.hasAttribute(Constants.CUSTOM_RIFF_DECKS)) {
-                            element.setAttribute(Constants.DATA_FLASHCARD_SOURCE, "false");
-                        } else {
-                            element.removeAttribute(Constants.DATA_FLASHCARD_SOURCE);
-                        }
-                        renderFlashcardV2Badge(element);
-                    });
-                }
+                blockIDs.forEach(id => markFlashcardV2SourceBlock(id, marked.has(id)));
             }
             if (response.data.action === "removed") {
                 showMessage(window.siyuan.languages.quickMakeCardCanceled);

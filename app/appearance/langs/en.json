@@ -1,4 +1,12 @@
 {
+	"preRefCurrent": "This occurrence only",
+	"preRefAll": "Convert all sources",
+	"preBlockRef": "Pre-reference",
+	"preDailyNote": "Pre-reference daily note",
+	"preRefSources": "Sources",
+	"preRefSelf": "The target is this document. The pre-reference has been kept.",
+	"preRefApply": "Convert selected sources",
+	"preRefPartial": "Converted ${x} pre-references. Retry ${y} remaining.",
 	"restartInSafeModeTip": "Safe mode disables plugins, CSS and JS snippets, and theme scripts, and resets themes and icons to their defaults",
 	"restartInSafeMode": "Restart in safe mode",
 	"restartApp": "Restart",

@@ -25,6 +25,7 @@ import {FLASHCARD_SLASH_TYPES} from "../../card/flashcardV2AuthoringTypes";
 import {getFrequentSlashItems, recordSlashExecution} from "./frequentSlashStorage";
 import {escapeAttr} from "../../util/escape";
 import {createDailyNoteReference} from "./dailyNote";
+import {getPreRefHints} from "./preBlockRef";
 import {captureDailyNoteSelection, insertDailyNoteReference} from "./dailyNoteSelection";
 import {
     getBlockRefAnchorText,
@@ -1072,12 +1073,14 @@ export class Hint {
         if (isEncryptedBox(protyle.notebookId)) {
             searchParam.notebook = protyle.notebookId;
         }
+        const preRefs = source === "search" ? getPreRefHints(searchParam.k, protyle, [], oldValue).catch((): IHintData[] => []) :
+            Promise.resolve([] as IHintData[]);
         searchRef(searchParam).then((response) => {
             if (!response) {
                 showEmpty();
                 return;
             }
-            return promise.then((hideConfiguredCreate) => {
+            return Promise.all([promise, preRefs]).then(([hideConfiguredCreate, preHints]) => {
                 if (!isCurrent()) {
                     return;
                 }
@@ -1100,6 +1103,10 @@ export class Hint {
 <span class="b3-list-item__text">${window.siyuan.languages.newFileAtPath} <mark>${response.k}</mark></span></div></button>`;
                     }
                 }
+                preHints.forEach(item => {
+                    const focus = !searchHTML && !response.blocks.length ? " b3-list-item--focus" : "";
+                    searchHTML += `<button class="b3-list-item b3-list-item--two${focus}" data-value="${encodeURIComponent(item.value)}">${item.html}</button>`;
+                });
                 const avStaticTextKey = "av" === source && nodeElement ?
                     Constants.CUSTOM_SY_AV_STATIC_TEXT + (nodeElement.getAttribute("data-av-id") || "") : "";
                 response.blocks.forEach((item: IBlock, index: number) => {
@@ -1435,6 +1442,15 @@ ${genHintItemHTML(item)}
                 if (dynamicTexts.length === 2) {
                     tempElement.innerText = dynamicTexts[1];
                 }
+            }
+            if (tempElement.dataset.type === "pre-block-ref") {
+                if (this.source === "search") {
+                    tempElement.dataset.subtype = "s";
+                }
+                protyle.toolbar.range = range;
+                focusByRange(range);
+                insertHTML(tempElement.outerHTML, protyle, false, true, false, undefined, undoContext);
+                return;
             }
             const refElement = protyle.toolbar.setInlineMark(protyle, "block-ref", "range", {
                 type: "id",

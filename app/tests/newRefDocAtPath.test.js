@@ -44,6 +44,7 @@ const fixture = () => {
     let picker;
     const deps = {
         "./dailyNote": {getDailyNoteHints: async () => []},
+        "./preBlockRef": {getPreRefHints: async () => []},
         hasClosestBlock: node => node.block,
         Constants: {ZWSP: "\u200b", BLOCK_HINT_KEYS: ["((", "[[", "（（", "【【"]},
         fetchPost: (url, data, cb) => requests.push({url, data, cb}),

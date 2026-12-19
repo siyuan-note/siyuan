@@ -1,0 +1,82 @@
+import * as assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {join} from "node:path";
+import {test} from "node:test";
+import {runInNewContext} from "node:vm";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
+import {canReferenceDailyNoteNotebook} from "../../util/dailyNote";
+import {escapeHtmlTextAndAttr} from "../../util/escape";
+
+const code = transpileModule(readFileSync(join(__dirname, "preBlockRef.ts"), "utf8"), {
+    compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2020},
+}).outputText;
+
+const fixture = () => {
+    const calls: string[] = [];
+    const options = {visible: true, candidates: [] as string[], code: 0};
+    const siyuan = {languages: {preDailyNote: "Diary", preBlockRef: "Pre-ref"}, config: {readonly: false},
+        notebooks: ["source", "target", "secret", "closed"].map(id => ({id, name: id + "<", closed: id === "closed"}))};
+    const mocks: Record<string, unknown> = {
+        "../../config/entryVisibility/runtime": {getConfiguredEntryVisibility: () => options.visible},
+        "../../util/pathName": {isEncryptedBox: (id: string) => id === "secret"},
+        "../../util/dailyNote": {canReferenceDailyNoteNotebook},
+        "../../util/escape": {escapeHtmlTextAndAttr},
+        "../../util/fetch": {fetchSyncPost: async (path: string, request: {target: {notebook: string}}) => {
+            assert.equal(path, "/api/block/getPreBlockRef");
+            calls.push(request.target.notebook);
+            return {code: options.code, data: {candidates: options.candidates.map(id => ({id})), sources: [{}, {}]}};
+        }},
+    };
+    const exports: Record<string, unknown> = {};
+    runInNewContext(code, {exports, window: {siyuan}, require: (path: string) => mocks[path]});
+    const protyle = {notebookId: "source", block: {rootID: "current"}, options: {}, disabled: false};
+    return {calls, options, protyle, methods: exports as {
+        getPreRefHints: (key: string, editor: typeof protyle, daily?: {value: string}[], anchor?: string) => Promise<IHintData[]>,
+        registerPreRefPanel: (box: string, close: () => void) => () => void,
+        closePreRefPanels: (box: string) => void,
+    }};
+};
+
+test("pre-references preserve literal targets and anchor text, including a separate absolute diary date", async () => {
+    const {calls, methods, protyle} = fixture();
+    const rows = await methods.getPreRefHints(' A/B & "<" ', protyle, [{value: "daily-note:2031-08-09:target"}], "X < Y");
+    assert.equal(rows.length, 2);
+    assert.match(rows[0].value, /data-target="A\/B &amp; &quot;&lt;&quot;"/);
+    assert.match(rows[0].value, /data-subtype="s">X &lt; Y/);
+    assert.match(rows[0].html, />2<\/span>/);
+    assert.match(rows[1].value, /data-target="2031-08-09" data-kind="dailyNote"/);
+    assert.deepEqual(calls, ["source", "target"]);
+});
+
+test("pre-reference hints keep self and ambiguous matches, suppress unique external matches and unavailable indexes", async () => {
+    const {options, methods, protyle, calls} = fixture();
+    for (const ids of [[], ["current"], ["current", "other"], ["other"]]) {
+        options.candidates = ids;
+        const rows = await methods.getPreRefHints("Example", protyle);
+        assert.equal(rows.length, ids.length === 1 && ids[0] === "other" ? 0 : 1);
+    }
+    options.code = -1;
+    options.candidates = [];
+    assert.equal((await methods.getPreRefHints("Example", protyle)).length, 0);
+    options.visible = false;
+    await methods.getPreRefHints("Example", protyle);
+    options.visible = true;
+    protyle.disabled = true;
+    await methods.getPreRefHints("Example", protyle);
+    assert.equal(calls.length, 5);
+});
+
+test("pre-reference lookups do not cross notebook encryption boundaries and locking clears the matching panel", async () => {
+    const {methods, calls, protyle} = fixture();
+    await methods.getPreRefHints("Title", protyle, [{value: "daily-note:2031-08-09:secret"}]);
+    protyle.notebookId = "secret";
+    await methods.getPreRefHints("Title", protyle, [{value: "daily-note:2031-08-09:target"}]);
+    assert.deepEqual(calls, ["source", "secret"]);
+    const closed: string[] = [];
+    methods.registerPreRefPanel("source", () => closed.push("source"));
+    const unregister = methods.registerPreRefPanel("secret", () => closed.push("secret"));
+    methods.closePreRefPanels("secret");
+    unregister();
+    methods.closePreRefPanels("secret");
+    assert.deepEqual(closed, ["secret"]);
+});

@@ -1832,6 +1832,8 @@ export type GetMirrorDatabaseBlocksRequestInput = { "avID": string; };
 
 export type GetPluginSnapshotsRequestInput = { "name": string; "page": number; };
 
+export type GetPreBlockRefRequestInput = { "notebook": string; "target": PreBlockRefTargetInput; };
+
 export type GetRepoDocHistoryRequestInput = { "id": string; "page": number; };
 
 export type GetRepoFileRequestInput = { "id": string; };
@@ -1977,6 +1979,8 @@ export type InsertBlockRequestInput = { "data": string; "dataType": string; "nex
 export type InsertCoverRequestInput = { "id": string; "name": string; };
 
 export type InsertLocalAssetsRequestInput = { "assetPaths": Array<string>; "fromHTMLPaste"?: boolean | null; "id"?: string | null; "isUpload"?: boolean | null; };
+
+export type InsertPreBlockRefRequestInput = { "anchor"?: string; "id": string; "notebook": string; "target": PreBlockRefTargetInput; };
 
 export type InstallBazaarIconRequestInput = { "keyword"?: string | null; "packageName": string; "repoHash": string; "repoRef"?: string | null; "repoURL": string; };
 
@@ -2242,6 +2246,16 @@ export type PluginSnapshotStat = { "count": number; "size": number; };
 
 export type PluginSnapshotsData = { "pageCount": number; "snapshots": Array<PluginSnapshot | null> | null; "totalCount": number; };
 
+export type PreBlockRefCandidate = { "id": string; "path": string; "title": string; };
+
+export type PreBlockRefInfo = { "candidates": Array<PreBlockRefCandidate> | null; "sources": Array<PreBlockRefSource> | null; };
+
+export type PreBlockRefResult = { "converted": number; "failed": number; "id": string; "info": PreBlockRefInfo | null; "type": string; };
+
+export type PreBlockRefSource = { "anchor": string; "id": string; "notebook": string; "path": string; "rootID": string; };
+
+export type PreBlockRefTargetInput = { "date"?: string; "kind"?: string; "notebook"?: string; "title"?: string; };
+
 export type PrepareNotebookArchiveRequestInput = { "notebooks": Array<string>; };
 
 export type PreparePasteAssetsRequestInput = { "assets": Array<string>; "notebook": string; };
@@ -2387,6 +2401,8 @@ export type ResetSettingsRequestInput = { "exit"?: boolean; };
 export type ResolveDocPathRequestInput = { "notebook": string; "segments": Array<string>; "start": DocumentPathStartInput; };
 
 export type ResolveDocPathResult = (ResolvedDocumentPathData & { "reason"?: never; }) | (DocumentAddressingFailure & { "candidates"?: never; "candidatesTruncated"?: never; "nameConditions"?: never; "nextIndex"?: never; "resolved"?: never; "start"?: never; "status"?: never; });
+
+export type ResolvePreBlockRefRequestInput = { "all"?: boolean; "blockIDs"?: Array<string>; "id": string; "notebook": string; "target": PreBlockRefTargetInput; };
 
 export type ResolvedDocumentPathData = { "candidates": Array<DocumentPath> | null; "candidatesTruncated": boolean; "nameConditions": Array<DocumentNameCondition> | null; "nextIndex": number; "resolved": DocumentPath | null; "start": DocumentLocation; "status": "resolved" | "missing" | "ambiguous"; };
 
@@ -5772,6 +5788,17 @@ export interface APIPOSTRoutes {
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated","admin"];
     };
+    /**
+     * 查询预引用候选和来源，不建文、不写入。管理员可在只读模式查看，要求笔记本已打开且索引完整。
+     * 加密笔记本仅限本笔记本，查询和响应期间保持访问租约。无匹配返回空数组，权限或索引错误返回 -1。
+     */
+    "/api/block/getPreBlockRef": {
+        request: GetPreBlockRefRequestInput;
+        response: { "code": 0; "data": PreBlockRefInfo | null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
     "/api/block/getRecentUpdatedBlocks": {
         request: EmptyRequestInput;
         response: { "code": 0; "data": Array<SearchBlock | null> | null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
@@ -5843,6 +5870,17 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin","writable"];
     };
     /**
+     * 向指定笔记本内的段落或标题块末尾追加引用，不自动创建目标。显式非空锚文本为静态。
+     * 唯一匹配且非自身时写入正式引用。需要管理员写权限和笔记本访问租约，不支持跨加密边界，参数或写入错误返回 -1。
+     */
+    "/api/block/insertPreBlockRef": {
+        request: InsertPreBlockRefRequestInput;
+        response: { "code": 0; "data": PreBlockRefResult | null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
      * 要求管理员身份，保留只读保护及加密笔记本请求租约；请求必须提供文档 id 和 notebook。
      * 保存历史后在一次可撤销事务中转换能够完整解析的旧 mindmap 列表，返回 converted 数量与文档脑图的
      * 权威 blocks（id、dom）。重复请求返回当前块内容而不重复转换，不完整的原文保持不变。
@@ -5893,6 +5931,17 @@ export interface APIPOSTRoutes {
     "/api/block/prependDailyNoteBlock": {
         request: DailyNoteBlockRequestInput;
         response: { "code": 0; "data": Array<BlockTransaction | null> | null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 在当前候选中选择文档并转换指定来源或整组预引用，跳过目标自身和失效来源。
+     * 需要管理员写权限和笔记本访问租约，不支持跨加密边界。无效选择返回 -1，部分失败由 failed 指示。
+     */
+    "/api/block/resolvePreBlockRef": {
+        request: ResolvePreBlockRefRequestInput;
+        response: { "code": 0; "data": PreBlockRefResult | null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
         body: "json";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated","admin","writable"];

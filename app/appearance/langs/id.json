@@ -1,4 +1,12 @@
 {
+	"preRefCurrent": "Hanya referensi ini",
+	"preRefAll": "Konversi semua sumber",
+	"preBlockRef": "Prareferensi",
+	"preDailyNote": "Prareferensi catatan harian",
+	"preRefSources": "Sumber",
+	"preRefSelf": "Tujuannya adalah dokumen ini. Prareferensi dipertahankan.",
+	"preRefApply": "Konversi sumber terpilih",
+	"preRefPartial": "${x} prareferensi dikonversi. Coba lagi untuk ${y} sisanya.",
 	"restartInSafeModeTip": "Mode aman menonaktifkan plugin, cuplikan CSS dan JS, serta skrip tema dan mengembalikan tema serta ikon ke bawaan",
 	"restartInSafeMode": "Mulai ulang dalam mode aman",
 	"restartApp": "Mulai ulang",

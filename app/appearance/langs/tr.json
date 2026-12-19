@@ -1,4 +1,12 @@
 {
+	"preRefCurrent": "Yalnız bu başvuru",
+	"preRefAll": "Tüm kaynakları dönüştür",
+	"preBlockRef": "Ön başvuru",
+	"preDailyNote": "Günlük nota ön başvuru",
+	"preRefSources": "Kaynaklar",
+	"preRefSelf": "Hedef bu belgedir. Ön başvuru korundu.",
+	"preRefApply": "Seçili kaynakları dönüştür",
+	"preRefPartial": "${x} ön başvuru dönüştürüldü. Kalan ${y} için yeniden deneyin.",
 	"restartInSafeModeTip": "Güvenli mod eklentileri, CSS ve JS kod parçacıklarını ve tema betiklerini devre dışı bırakır, temaları ve simgeleri varsayılan değerlerine döndürür",
 	"restartInSafeMode": "Güvenli modda yeniden başlat",
 	"restartApp": "Yeniden başlat",

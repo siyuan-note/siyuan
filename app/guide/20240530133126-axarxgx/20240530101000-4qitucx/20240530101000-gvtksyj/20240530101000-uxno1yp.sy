@@ -7,7 +7,7 @@
 		"id": "20240530101000-uxno1yp",
 		"title": "コンテンツブロックの参照",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261219162727"
 	},
 	"Children": [
 		{
@@ -185,6 +185,81 @@
 				{
 					"Type": "NodeText",
 					"Data": "データベースの項目に文書を関連付けるときも、この方法で新規作成できます。文書が作成されるまでは元の関連付けが保たれます。"
+				}
+			]
+		},
+		{
+			"ID": "20261219162727-w45pinl",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261219162727-w45pinl",
+				"updated": "20261219162727"
+			},
+			"Children": [
+				{
+					"Type": "NodeHeadingC8hMarker",
+					"Data": "### "
+				},
+				{
+					"Type": "NodeText",
+					"Data": "事前参照"
+				}
+			]
+		},
+		{
+			"ID": "20261219162727-snub5f5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219162727-snub5f5",
+				"updated": "20261219162727"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ドキュメントを作成する前に参照するには、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[[機会費用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " と入力して「事前参照」を選択します。文字の横にプラス記号が付きます。ドキュメントツリーとバックリンクは変わりません。"
+				}
+			]
+		},
+		{
+			"ID": "20261219162727-l2zt4jj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219162727-l2zt4jj",
+				"updated": "20261219162727"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "対象のノートブックで同じタイトルのドキュメントが 1 件になると、ほかのドキュメント内の事前参照が自動的にブロック参照に変わります。参照先自身の事前参照は残ります。同名の候補が複数ある場合は、事前参照をクリックし、パスを確認して対象を選択します。参照先の変更、参照元の確認、テキストを残して参照だけを削除することもできます。"
+				}
+			]
+		},
+		{
+			"ID": "20261219162727-h84hy7s",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219162727-h84hy7s",
+				"updated": "20261219162727"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[[明日"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " と入力して「デイリーノートの事前参照」を選択すると、明日の日付が保存されます。日付は変わらず、当日になってもノートは自動作成されません。暗号化されたノートブックでは、ロック解除後に同じノートブック内でのみ事前参照を使えます。"
 				}
 			]
 		},

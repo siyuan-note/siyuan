@@ -6,7 +6,7 @@
 		"id": "20200813013559-sgbzl5k",
 		"title": "引用内容块",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261219162727"
 	},
 	"Children": [
 		{
@@ -176,6 +176,85 @@
 				{
 					"Type": "NodeText",
 					"Data": " 指定笔记本或父文档，思源会新建文档并插入引用。所选位置只对本次生效。绑定数据库条目时也可这样新建文档，创建成功后才会更改绑定。"
+				}
+			]
+		},
+		{
+			"ID": "20261219162727-beybdpo",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261219162727-beybdpo",
+				"updated": "20261219162727"
+			},
+			"Children": [
+				{
+					"Type": "NodeHeadingC8hMarker",
+					"Data": "### "
+				},
+				{
+					"Type": "NodeText",
+					"Data": "预引用"
+				}
+			]
+		},
+		{
+			"ID": "20261219162727-j82v61f",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219162727-j82v61f",
+				"updated": "20261219162727"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "想先写下「机会成本」，以后再建文档？输入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[[机会成本"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，在补全列表中选择「预引用」。正文中的加号表示文档尚未创建，这时文档树和反链都不会增加条目。"
+				}
+			]
+		},
+		{
+			"ID": "20261219162727-t4iey08",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219162727-t4iey08",
+				"updated": "20261219162727"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在目标笔记本中创建唯一一篇同名文档后，其他文档里的同组预引用会自动变为块引用。目标文档里的同名预引用会保留。若有重名，点击预引用可按完整路径选择目标，也可以修改目标、查看来源或仅删除引用。"
+				}
+			]
+		},
+		{
+			"ID": "20261219162727-pb0lj6f",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219162727-pb0lj6f",
+				"updated": "20261219162727"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "输入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[[明天"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 并选择「预引用日记」，可以提前引用明天的日记。日期在插入时确定，到当天也不会自动创建日记。加密笔记本解锁后，只能在本笔记本内使用预引用。"
 				}
 			]
 		},

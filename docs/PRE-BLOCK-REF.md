@@ -147,12 +147,14 @@ The frontend exposes the action in [reference completion](../app/src/protyle/hin
 
 ### Structured writes
 
-API and AI clients can specify a title or date in the context of a source block. The target notebook defaults to the source notebook. The following proposal illustrates the inputs without defining a new endpoint.
+`POST /api/block/getPreBlockRef` accepts the source `notebook` and a `target` and returns candidates and sources. The target notebook defaults to the source notebook. `POST /api/block/resolvePreBlockRef` also requires a candidate document `id` and either selected source `blockIDs` or `all: true` for the entire group.
+
+`POST /api/block/insertPreBlockRef` appends to the paragraph or heading specified by `id`. Send each object below as a separate request.
 
 ```json
 [
-  { "kind": "document", "title": "机会成本", "anchor": "放弃的收益" },
-  { "kind": "dailyNote", "date": "2026-12-20" }
+  { "notebook": "20250101000000-abc1234", "id": "20250101000001-abc1234", "target": { "kind": "document", "title": "机会成本" }, "anchor": "放弃的收益" },
+  { "notebook": "20250101000000-abc1234", "id": "20250101000002-abc1234", "target": { "kind": "dailyNote", "date": "2026-12-20" } }
 ]
 ```
 

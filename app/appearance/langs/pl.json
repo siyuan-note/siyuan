@@ -1,4 +1,12 @@
 {
+	"preRefCurrent": "Tylko to wystąpienie",
+	"preRefAll": "Konwertuj wszystkie źródła",
+	"preBlockRef": "Odwołanie wstępne",
+	"preDailyNote": "Wstępne odwołanie do dziennika",
+	"preRefSources": "Źródła",
+	"preRefSelf": "Celem jest bieżący dokument. Pozostawiono odwołanie wstępne.",
+	"preRefApply": "Konwertuj wybrane źródła",
+	"preRefPartial": "Przekonwertowano ${x} odwołań wstępnych. Spróbuj ponownie dla pozostałych ${y}.",
 	"restartInSafeModeTip": "Tryb awaryjny wyłącza wtyczki, fragmenty CSS i JS oraz skrypty motywów i przywraca domyślne motywy i ikony",
 	"restartInSafeMode": "Uruchom ponownie w trybie awaryjnym",
 	"restartApp": "Uruchom ponownie",

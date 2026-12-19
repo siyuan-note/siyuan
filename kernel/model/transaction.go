@@ -2448,6 +2448,14 @@ func degradeCrossBoundaryBlockRefsWithAllowed(root *ast.Node, srcBox string, res
 			return ast.WalkContinue
 		}
 
+		if treenode.IsPreBlockRef(n) {
+			key, valid := treenode.PreRefKeyOf(n)
+			if !valid || !IsSameCryptoBoundary(srcBox, key.Box) {
+				replacePreRef(n, "", "")
+				degraded++
+			}
+			return ast.WalkContinue
+		}
 		if ast.NodeTextMark == n.Type && n.IsTextMarkType("block-ref") {
 			if _, local := localBlockIDs[n.TextMarkBlockRefID]; local {
 				return ast.WalkContinue
@@ -3728,6 +3736,7 @@ func FlushUpdateRefTextRenameDocJob() {
 	sql.WaitFlushTx()
 	flushUpdateRefTextRenameDoc()
 	flushDynamicRefTextRetries()
+	flushPreBlockRefs()
 }
 
 func flushUpdateRefTextRenameDoc() {

@@ -2,7 +2,7 @@
 
 [中文](SY-FORMAT.zh-CN.md)
 
-> Canonical Spec baseline: `2` for ordinary documents, `3` for documents containing tabs, `4` for documents using table-cell rich text, `5` for documents containing mind map nodes, `6` for document titles containing ASCII `/`, and `7` for document titles with a complete inline source; compatible readers may upgrade older or missing versions.
+> Canonical Spec baseline: `2` for ordinary documents, `3` for documents containing tabs, `4` for documents using table-cell rich text, `5` for documents containing mind map nodes, `6` for document titles containing ASCII `/`, `7` for document titles with a complete inline source, and `8` for pre-references. Compatible readers may upgrade older or missing versions.
 > Verified against samples: `20200825162036-4dx365o.sy` (formatting elements), `20200905090211-2vixtlf.sy` (block types).
 > All conclusions are based on real samples and the current Lute / SiYuan kernel source. The cited samples contain a few known legacy artifacts; canonical write rules follow the current source when a sample differs.
 > This guide describes plaintext `.sy` JSON in an ordinary notebook, or the decrypted AST of an unlocked encrypted notebook. An encrypted notebook's on-disk `.sy` file is ciphertext and must not be edited as JSON.
@@ -75,7 +75,7 @@ Division of labor among the four paths:
 | Top-level key | Required | Meaning |
 |---|---|---|
 | `ID` | ✅ | Document block ID. **Equals the filename without `.sy`** |
-| `Spec` | ✅ | `"2"` for ordinary documents, `"3"` for tabs, `"4"` for table-cell rich text, `"5"` for mind map nodes, `"6"` for titles containing ASCII `/`, `"7"` for a complete inline title source; use at least the highest required feature version and never lower an existing version |
+| `Spec` | ✅ | `"2"` for ordinary documents, `"3"` for tabs, `"4"` for table-cell rich text, `"5"` for mind map nodes, `"6"` for titles containing ASCII `/`, `"7"` for a complete inline title source, `"8"` for pre-references. Use at least the highest required feature version and never lower an existing version |
 | `Type` | ✅ | `"NodeDocument"` |
 | `Properties` | ✅ | Document-level IAL — see §8 |
 | `DocumentTitle` | Optional | Authoritative inline title source, only on the root; requires Spec `7`, as described below |
@@ -524,6 +524,7 @@ In `.sy` files, bold/italic/link/inline-code/block-ref etc. are **almost all** `
 | `code` | inline code | `TextMarkTextContent` |
 | `tag` | tag `#tag#` | `TextMarkTextContent` |
 | `a` | hyperlink | `TextMarkAHref`, `TextMarkTextContent` (optional `TextMarkATitle`) |
+| `pre-block-ref` | [Pre-reference](PRE-BLOCK-REF.md), Spec `8`. No block ID until resolved | `TextMarkPreBlockRefBox`, `TextMarkPreBlockRefKind` (defaults to `document`), `TextMarkPreBlockRefTarget` (literal title or absolute `YYYY-MM-DD` date for `dailyNote`), `TextMarkBlockRefSubtype`, `TextMarkTextContent` |
 | `block-ref` | block reference | `TextMarkBlockRefID`, `TextMarkBlockRefSubtype`, `TextMarkTextContent` |
 | `inline-math` | inline math | `TextMarkInlineMathContent` (**no** `TextMarkTextContent`) |
 | `inline-memo` | inline note | `TextMarkInlineMemoContent`, `TextMarkTextContent` |

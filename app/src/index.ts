@@ -4,6 +4,7 @@ import {registerDatePickerWindow} from "./datePicker/panel";
 import {refreshSettingConfig} from "./config/setting/sync";
 import {closeNotebookHistoryDialogs} from "./history/notebookDialogs";
 import {closeDocumentTitleDialogs} from "./protyle/header/documentTitleDialogs";
+import {closePreRefPanels} from "./protyle/hint/preBlockRef";
 import {clearDocumentCreationPlans} from "./util/configuredDocument";
 import {closeNotebookLivePhotos} from "./protyle/preview/livePhoto";
 import {systemConfig} from "./config/systemConfig";
@@ -230,6 +231,7 @@ export class App {
                         case "removeBox":
                             closeDocumentTitleDialogs({notebookId: data.data.box});
                             closeNotebookHistoryDialogs(data.data.box);
+                            closePreRefPanels(data.data.box);
                             clearDocumentCreationPlans(data.data.box);
                             closeNotebookLivePhotos(data.data.box);
                             removeBlockPanelEditors({notebookId: data.data.box});

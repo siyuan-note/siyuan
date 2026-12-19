@@ -986,6 +986,7 @@ export const entryCatalog: IEntryCatalogSection[] = [
             node("newFile", lang("newFile"), true, undefined, false),
             node("newSubDoc", lang("newSubDoc"), true, undefined, false),
             node("newFileAtPath", lang("newFileAtPath"), true, undefined, false),
+            node("preBlockRef", lang("preBlockRef"), true, undefined, false),
         ],
     },
     {

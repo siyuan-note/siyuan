@@ -1,3 +1,102 @@
+.pre-ref {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: auto;
+  max-height: 70vh;
+  overflow-wrap: anywhere;
+
+  > * {
+    flex-shrink: 0;
+  }
+
+  &__footer {
+    gap: 8px;
+  }
+
+  &__field {
+    display: grid;
+    grid-template-columns: minmax(5em, 20%) minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__actions,
+  &__source,
+  &__search {
+    display: flex;
+    gap: 8px;
+  }
+
+  &__actions,
+  &__source {
+    align-items: center;
+  }
+
+  &__actions {
+    flex-wrap: wrap;
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__section {
+    border-top: 1px solid var(--b3-theme-surface-lighter);
+    padding-top: 12px;
+  }
+
+  &__toggle {
+    padding-inline: 0;
+    color: var(--b3-theme-on-background);
+  }
+
+  &__source {
+    padding-inline-start: 20px;
+
+    input {
+      margin: 0;
+      flex-shrink: 0;
+    }
+  }
+
+  &__link {
+    min-width: 0;
+    max-width: 100%;
+    text-align: start;
+    justify-content: flex-start;
+    word-break: normal;
+  }
+
+  .b3-button {
+    white-space: normal;
+    max-width: 100%;
+  }
+
+  [data-results]:empty {
+    display: none;
+  }
+}
+
+html[data-frontend="mobile"] .pre-ref,
+html[data-frontend="browser-mobile"] .pre-ref {
+  gap: 14px;
+  max-height: none;
+
+  .pre-ref__source input {
+    width: 18px;
+    height: 18px;
+  }
+
+  .b3-button,
+  .b3-select,
+  .b3-text-field {
+    min-height: 36px;
+  }
+}
+
 @mixin interactive-marks {
   span[data-inline-wrap="token"],
   span[data-inline-wrap][data-type~="code"],
@@ -44,6 +143,27 @@
 
     &:hover {
       border-color: var(--b3-theme-on-background);
+    }
+  }
+
+  span[data-type~="pre-block-ref"] {
+    color: var(--b3-protyle-inline-blockref-color);
+    cursor: pointer;
+    border-bottom: 1px dotted currentColor;
+
+    &::after {
+      content: "+";
+      font-size: .75em;
+      vertical-align: super;
+      margin-inline-start: 2px;
+    }
+
+    &[data-candidates]::after {
+      content: attr(data-candidates);
+    }
+
+    &:hover {
+      background-color: var(--b3-list-hover);
     }
   }
 

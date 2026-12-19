@@ -1,4 +1,12 @@
 {
+	"preRefCurrent": "Somente esta ocorrência",
+	"preRefAll": "Converter todas as origens",
+	"preBlockRef": "Pré-referência",
+	"preDailyNote": "Pré-referência à nota diária",
+	"preRefSources": "Origens",
+	"preRefSelf": "O destino é este documento. A pré-referência foi mantida.",
+	"preRefApply": "Converter origens selecionadas",
+	"preRefPartial": "${x} pré-referências convertidas. Tente novamente para as ${y} restantes.",
 	"restartInSafeModeTip": "O modo de segurança desativa os plugins, os trechos de CSS e JS e os scripts dos temas e restaura os temas e ícones padrão",
 	"restartInSafeMode": "Reiniciar no modo de segurança",
 	"restartApp": "Reiniciar",

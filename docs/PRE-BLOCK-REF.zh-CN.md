@@ -147,12 +147,14 @@ Lute 负责在编辑器 BlockDOM、语法树与思源内部 Markdown 之间保�
 
 ### 结构化写入
 
-API 和 AI 调用方可以在已有来源块的上下文中按标题或日期写入，目标笔记本默认取来源笔记本。以下为拟议的输入示例，不声明新的接口路径。
+`POST /api/block/getPreBlockRef` 接受来源笔记本 `notebook` 和目标 `target`，返回候选和来源。`target.notebook` 默认取来源笔记本。`POST /api/block/resolvePreBlockRef` 还需传入候选文档 `id`，通过 `blockIDs` 指定来源块，或显式传入 `all: true` 处理整组。
+
+`POST /api/block/insertPreBlockRef` 追加到段落或标题块 `id` 末尾。以下两个请求体分别提交。
 
 ```json
 [
-  { "kind": "document", "title": "机会成本", "anchor": "放弃的收益" },
-  { "kind": "dailyNote", "date": "2026-12-20" }
+  { "notebook": "20250101000000-abc1234", "id": "20250101000001-abc1234", "target": { "kind": "document", "title": "机会成本" }, "anchor": "放弃的收益" },
+  { "notebook": "20250101000000-abc1234", "id": "20250101000002-abc1234", "target": { "kind": "dailyNote", "date": "2026-12-20" } }
 ]
 ```
 

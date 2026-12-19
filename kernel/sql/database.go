@@ -115,6 +115,9 @@ func initDatabase(forceRebuild bool) {
 			if err := ensureSearchMetadataIndex(db); err != nil {
 				logging.LogFatalf(logging.ExitCodeUnavailableDatabase, "create search metadata index failed: %s", err)
 			}
+			if err := ensurePreRefs(db); err != nil {
+				logging.LogFatalf(logging.ExitCodeUnavailableDatabase, "create pre_refs failed: %s", err)
+			}
 			if err := ensureRefsDefIndexes(db); err != nil {
 				logging.LogFatalf(logging.ExitCodeUnavailableDatabase, "create refs definition indexes failed: %s", err)
 			}
@@ -282,6 +285,12 @@ func initDBTables() {
 		logging.LogFatalf(logging.ExitCodeUnavailableDatabase, "create daily note attributes index failed: %s", err)
 	}
 
+	if _, err = db.Exec("DROP TABLE IF EXISTS pre_refs"); err != nil {
+		logging.LogFatalf(logging.ExitCodeUnavailableDatabase, "drop pre_refs failed: %s", err)
+	}
+	if err = ensurePreRefs(db); err != nil {
+		logging.LogFatalf(logging.ExitCodeUnavailableDatabase, "create pre_refs failed: %s", err)
+	}
 	_, err = db.Exec("DROP TABLE IF EXISTS refs")
 	if err != nil {
 		logging.LogFatalf(logging.ExitCodeUnavailableDatabase, "drop table [refs] failed: %s", err)
@@ -2159,6 +2168,9 @@ func initEncryptedDBTables(boxDB *sql.DB) (err error) {
 		return
 	}
 	if err = ensureRecentUpdatedBlocksIndexes(boxDB); err != nil {
+		return
+	}
+	if err = ensurePreRefs(boxDB); err != nil {
 		return
 	}
 	if err = ensureRefsDefIndexes(boxDB); err != nil {

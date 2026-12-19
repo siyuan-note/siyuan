@@ -1,4 +1,12 @@
 {
+	"preRefCurrent": "이 참조만",
+	"preRefAll": "모든 출처 변환",
+	"preBlockRef": "사전 참조",
+	"preDailyNote": "일일 노트 사전 참조",
+	"preRefSources": "참조 출처",
+	"preRefSelf": "대상이 현재 문서이므로 사전 참조를 유지했습니다",
+	"preRefApply": "선택한 출처 변환",
+	"preRefPartial": "사전 참조 ${x}개를 변환했습니다. 나머지 ${y}개를 다시 시도하세요",
 	"restartInSafeModeTip": "안전 모드에서는 플러그인, CSS 및 JS 코드 조각과 테마 스크립트를 비활성화하고 테마와 아이콘을 기본값으로 되돌립니다",
 	"restartInSafeMode": "안전 모드로 다시 시작",
 	"restartApp": "다시 시작",

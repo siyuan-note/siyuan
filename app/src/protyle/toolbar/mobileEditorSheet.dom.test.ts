@@ -97,6 +97,7 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
         hideElements: (_types: string[], protyle: IProtyle) => protyle.hint.element.classList.add("fn__none"),
         isConfiguredCreateTargetCurrentSubDoc: async (): Promise<boolean> => false,
         stripSemanticMarkersFromRangeText: (range: Range) => range.toString(), getUndoFocusContext() {},
+        getPreRefHints: async (): Promise<IHintData[]> => [],
         getConfiguredEntryVisibility: () => true, genHintItemHTML: (item: {id: string}) => item.id,
         escapeAttr: escape, escapeHtml: escape, escapeHtmlTextAndAttr: escape,
         encodeInlineMemoContent: (value: string) => escape(value),

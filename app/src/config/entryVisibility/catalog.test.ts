@@ -60,9 +60,9 @@ test("card creation is an optional keyboard action in the no-selection context",
 
 test("reference creation visibility has stable paths and preserves existing defaults", () => {
     const path = "editor.ref";
-    assert.deepEqual(getEntryCatalogChildren(path).map(item => item.key), ["newFile", "newSubDoc", "newFileAtPath"]);
+    assert.deepEqual(getEntryCatalogChildren(path).map(item => item.key), ["newFile", "newSubDoc", "newFileAtPath", "preBlockRef"]);
     assert.equal(isEntryOrderSortable(path), false);
-    for (const key of ["newFile", "newSubDoc", "newFileAtPath"]) {
+    for (const key of ["newFile", "newSubDoc", "newFileAtPath", "preBlockRef"]) {
         const entryPath = `${path}.${key}`;
         const entry = getEntryCatalogNode(entryPath);
         assert.equal(entry.type, "entry");

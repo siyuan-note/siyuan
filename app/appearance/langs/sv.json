@@ -1,4 +1,12 @@
 {
+	"preRefCurrent": "Bara denna förekomst",
+	"preRefAll": "Konvertera alla källor",
+	"preBlockRef": "Förhandsreferens",
+	"preDailyNote": "Förhandsreferens till daganteckning",
+	"preRefSources": "Källor",
+	"preRefSelf": "Målet är det här dokumentet. Förhandsreferensen har behållits.",
+	"preRefApply": "Konvertera valda källor",
+	"preRefPartial": "${x} förhandsreferenser konverterades. Försök igen med återstående ${y}.",
 	"restartInSafeModeTip": "Felsäkert läge inaktiverar insticksprogram, CSS- och JS-kodavsnitt samt temaskript och återställer teman och ikoner till standardvärdena",
 	"restartInSafeMode": "Starta om i säkert läge",
 	"restartApp": "Starta om",

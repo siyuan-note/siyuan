@@ -62,6 +62,7 @@ import {countBlockWord} from "../../layout/status";
 import {genTemplateDocTreePlanHTML} from "../../template/docTree";
 import {guardTemplateHTTPRequest} from "../../template/http";
 import {getDailyNoteHints} from "./dailyNote";
+import {getPreRefHints} from "./preBlockRef";
 import {isTitleSlashContext, TITLE_INLINE_SLASH_IDS} from "./titleSlash";
 
 const slashBuiltinStyleIDs: Partial<Record<string, TBuiltinInlineStyleID>> = {
@@ -751,6 +752,8 @@ export const hintRef = (key: string, protyle: IProtyle, source: THintSource): IH
         refParam.exactDocTitle = true;
     }
     const dailyNotes = source === "hint" ? getDailyNoteHints(key, protyle).catch((): IHintData[] => []) : Promise.resolve([] as IHintData[]);
+    const preRefs = source === "hint" && !closeContext && key.trim() ?
+        dailyNotes.then(notes => getPreRefHints(key, protyle, notes)).catch((): IHintData[] => []) : Promise.resolve([] as IHintData[]);
     searchRef(refParam).then((response) => {
         if (!response) {
             if (createTarget.isCurrent()) {
@@ -758,7 +761,7 @@ export const hintRef = (key: string, protyle: IProtyle, source: THintSource): IH
             }
             return;
         }
-        return Promise.all([createTarget.promise, dailyNotes]).then(([hideConfiguredCreate, dateHints]) => {
+        return Promise.all([createTarget.promise, dailyNotes, preRefs]).then(([hideConfiguredCreate, dateHints, preHints]) => {
             if (!createTarget.isCurrent()) {
                 return;
             }
@@ -797,6 +800,8 @@ export const hintRef = (key: string, protyle: IProtyle, source: THintSource): IH
                     createItemCount++;
                 }
             }
+            dataList.push(...preHints);
+            createItemCount += preHints.length;
             const avStaticTextKey = "av" === source && nodeElement ?
                 Constants.CUSTOM_SY_AV_STATIC_TEXT + (nodeElement.getAttribute("data-av-id") || "") : "";
             response.blocks.forEach((item: IBlock) => {

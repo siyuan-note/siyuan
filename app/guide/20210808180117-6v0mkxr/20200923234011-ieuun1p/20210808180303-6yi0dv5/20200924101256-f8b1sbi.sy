@@ -6,7 +6,7 @@
 		"id": "20200924101256-f8b1sbi",
 		"title": "Reference content blocks",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261219162727"
 	},
 	"Children": [
 		{
@@ -190,6 +190,85 @@
 				{
 					"Type": "NodeText",
 					"Data": "You can also create a document this way when linking a database entry. The existing link stays in place until the new document is created."
+				}
+			]
+		},
+		{
+			"ID": "20261219162727-uxc77yh",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261219162727-uxc77yh",
+				"updated": "20261219162727"
+			},
+			"Children": [
+				{
+					"Type": "NodeHeadingC8hMarker",
+					"Data": "### "
+				},
+				{
+					"Type": "NodeText",
+					"Data": "Pre-references"
+				}
+			]
+		},
+		{
+			"ID": "20261219162727-je2e8lw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219162727-je2e8lw",
+				"updated": "20261219162727"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To refer to a document before creating it, type "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[[Opportunity cost"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and choose Pre-reference. A plus sign appears beside the text. The document tree and backlinks stay unchanged."
+				}
+			]
+		},
+		{
+			"ID": "20261219162727-37ewlw0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219162727-37ewlw0",
+				"updated": "20261219162727"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "When exactly one document in the target notebook has that title, matching pre-references in other documents become block references. Those inside the target document stay as they are. If titles match more than one document, click the pre-reference to choose a path. You can also change the target, view sources, or remove the reference and keep its text."
+				}
+			]
+		},
+		{
+			"ID": "20261219162727-zjbgs2e",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219162727-zjbgs2e",
+				"updated": "20261219162727"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Type "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[[tomorrow"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and choose Pre-reference daily note to save tomorrow’s date. The date stays fixed. SiYuan will not create the note when that date arrives. In an unlocked encrypted notebook, pre-references are limited to that notebook."
 				}
 			]
 		},

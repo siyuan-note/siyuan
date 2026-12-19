@@ -124,6 +124,17 @@ test("Cloud MCP settings separate requests, approved apps and access history", (
     assert.match(expanded, /b3-list-item__arrow--open/);
     assert.match(expanded, /ChatGPT · POST/);
     assert.doesNotMatch(html, /<pending>/);
+    assert.match(html, /mcp-clients\/claude\.svg/);
+    assert.match(expanded, /mcp-clients\/openai\.svg/);
+    assert.doesNotMatch(html, /cloudMCPLocalClient/);
+    for (const [app, icon] of [["千问办公", "qwen"], ["豆包工作", "doubao"], ["WorkBuddy", "workbuddy"]]) {
+        const local = exported.cloudMcpHtml({...status, pending: [{app: app + " · [::1]:4000", id: "flow"}]});
+        assert.ok(local.includes("/stage/images/mcp-clients/" + icon + ".svg"));
+        assert.match(local, /cloudMCPLocalClient/);
+    }
+    const unknown = exported.cloudMcpHtml({state: "online", pending: [{app: "unknown.example", id: "test"}]});
+    assert.match(unknown, /unknown\.example/);
+    assert.doesNotMatch(unknown, /<img|cloudMCPLocalClient/);
     assert.match(html, /cloudMCPEnable/);
     assert.match(html, /cloudMCPPrivacy/);
     assert.match(html, /cloudMCPTools<\/div><div class="b3-label__text">cloudMCPLimits/);

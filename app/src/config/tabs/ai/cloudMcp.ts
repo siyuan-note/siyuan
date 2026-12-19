@@ -12,8 +12,62 @@ export const canUseCloudMcp = () => {
 
 export const genCloudMcpHtml = () => '<div class="b3-label config-item config-cloud-mcp" data-cloud-mcp></div>';
 
+// 仅从内置资源加载图标，兼容旧授权记录中仅有客户端名称的情况。
+const clientIcons = new Map([
+    ["ChatGPT", "openai.svg"],
+    ["Claude", "claude.svg"],
+    ["Claude Code", "claude.svg"],
+    ["Codex", "codex.svg"],
+    ["OpenCode", "opencode.svg"],
+    ["千问办公", "qwen.svg"],
+    ["豆包工作", "doubao.svg"],
+    ["WorkBuddy", "workbuddy.svg"],
+    ["CodeBuddy", "codebuddy.svg"],
+    ["Qwen Code", "qwen.svg"],
+    ["Gemini", "gemini.svg"],
+    ["Gemini CLI", "gemini.svg"],
+    ["VS Code", "vscode.png"],
+    ["GitHub Copilot", "githubcopilot.svg"],
+    ["Cursor", "cursor.svg"],
+    ["Windsurf", "windsurf.svg"],
+    ["Cline", "cline.svg"],
+    ["Kilo Code", "kilocode.svg"],
+    ["Kiro", "kiro.svg"],
+    ["Antigravity", "antigravity.svg"],
+    ["TRAE", "trae.svg"],
+    ["Qoder", "qoder.svg"],
+    ["Kimi", "kimi.svg"],
+    ["Kimi CLI", "kimi.svg"],
+    ["Cherry Studio", "cherrystudio.svg"],
+    ["OpenClaw", "openclaw.svg"],
+    ["Goose", "goose.svg"],
+    ["LobeHub", "lobehub.svg"],
+    ["Coze", "coze.svg"],
+    ["Dify", "dify.svg"],
+    ["Manus", "manus.svg"],
+    ["Perplexity", "perplexity.svg"],
+    ["Grok", "grok.svg"],
+]);
+
+export const cloudMcpClientHtml = (app: string, question = false, method = "") => {
+    const [name, host] = app.split(" · ");
+    const icon = clientIcons.get(name);
+    const label = question ? window.siyuan.languages.cloudMCPRequest.replace("${app}", () => name) : name;
+    const escape = escapeHtmlTextAndAttr;
+    return `<span class="config-cloud-mcp__client">
+    ${icon ? `<img alt="" src="/stage/images/mcp-clients/${icon}">` : ""}
+    <span>${escape(label)}${host ? ` <bdi class="ft__on-surface ft__smaller">${escape(host)}</bdi>` : ""}${method ? " · " + escape(method) : ""}</span>
+</span>`;
+};
+
+export const cloudMcpWarningHtml = (app: string) => {
+    const host = app.split(" · ").pop();
+    return /^(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/i.test(host) ?
+        `<div class="config-cloud-mcp__warning">${escapeHtmlTextAndAttr(window.siyuan.languages.cloudMCPLocalClient)}</div>` : "";
+};
+
 const historyHtml = (history: CloudMCPStatus["history"]) => (history || []).map(item =>
-    `<div class="config-cloud-mcp__row"><time>${escapeHtmlTextAndAttr(new Date(item.time).toLocaleString())}</time><span>${escapeHtmlTextAndAttr(item.app)} · ${escapeHtmlTextAndAttr(item.method)}</span></div>`).join("");
+    `<div class="config-cloud-mcp__row"><time>${escapeHtmlTextAndAttr(new Date(item.time).toLocaleString())}</time>${cloudMcpClientHtml(item.app, false, item.method)}</div>`).join("");
 
 export const cloudMcpHtml = (status: CloudMCPStatus, expanded = false) => {
     if (status.state === "login" || status.state === "subscription" || status.supported === false) {
@@ -47,11 +101,11 @@ ${status.enabled ? `<div class="config-cloud-mcp__row">
 </div>` : ""}
 ${section(lang.aiBuiltinPending, (status.pending || []).map(item =>
         `<div class="config-cloud-mcp__row">
-    <div class="config-cloud-mcp__main">${escape(item.app)}<div class="b3-label__text">${escape(lang.cloudMCPTools)}</div><div class="b3-label__text">${escape(lang.cloudMCPLimits)}</div></div>
+    <div class="config-cloud-mcp__main">${cloudMcpClientHtml(item.app)}${cloudMcpWarningHtml(item.app)}<div class="b3-label__text">${escape(lang.cloudMCPTools)}</div><div class="b3-label__text">${escape(lang.cloudMCPLimits)}</div></div>
     <div class="config-cloud-mcp__actions">${button("deny", lang.agentConfirmReject, item.id)}${button("accept", lang.mcpAuthorize, item.id)}</div>
 </div>`))}
 ${section(lang.cloudMCPApps, (status.grants || []).map(item =>
-        `<div class="config-cloud-mcp__row"><span class="config-cloud-mcp__app">${escape(item.app)}</span>${button("revoke", lang.mcpDisconnectAuthorization, item.id)}</div>`))}
+        `<div class="config-cloud-mcp__row"><span class="config-cloud-mcp__app">${cloudMcpClientHtml(item.app)}</span>${button("revoke", lang.mcpDisconnectAuthorization, item.id)}</div>`))}
 ${status.history?.length ? `<div class="config-cloud-mcp__section">
     <div class="config-cloud-mcp__row">
         <div class="config-name fn__flex-1">${escape(lang.cloudMCPHistory)}</div>

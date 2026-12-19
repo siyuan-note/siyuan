@@ -16,7 +16,7 @@ const loadPrompts = () => {
     const state = {subscribed: true, failed: false, refreshes: 0};
     const siyuan = {
         config: {readonly: false}, user: {userId: "alice"},
-        languages: {cloudMCPRequest: "Allow ${app}?", cloudMCPTools: "full access", cloudMCPLimits: "limits", agentConfirmReject: "deny", mcpAuthorize: "accept"},
+        languages: {cloudMCPRequest: "Allow ${app}?", cloudMCPLocalClient: "unverified local client", cloudMCPTools: "full access", cloudMCPLimits: "limits", agentConfirmReject: "deny", mcpAuthorize: "accept"},
     };
     class Dialog {
         element = {
@@ -47,6 +47,11 @@ const loadPrompts = () => {
             }
         }
     }
+    const clientHtml = {};
+    const escapeHtmlTextAndAttr = (value: string) => value.replaceAll("<", "&lt;");
+    runInNewContext(transpileModule(readFileSync("src/config/tabs/ai/cloudMcp.ts", "utf8"), {
+        compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
+    }).outputText, {exports: clientHtml, window: {siyuan}, require: () => ({escapeHtmlTextAndAttr})});
     runInNewContext(transpileModule(readFileSync("src/config/tabs/ai/cloudMcpPrompt.ts", "utf8"), {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText, {
@@ -56,9 +61,9 @@ const loadPrompts = () => {
             addEventListener: () => {}, removeEventListener: () => {},
         },
         require: () => ({
-            AdaptiveDialog: Dialog, isMobile: () => false, canUseCloudMcp: () => state.subscribed,
+            ...clientHtml, AdaptiveDialog: Dialog, isMobile: () => false, canUseCloudMcp: () => state.subscribed,
             refreshCloudMcp: () => { state.refreshes++; },
-            escapeHtmlTextAndAttr: (value: string) => value.replaceAll("<", "&lt;"),
+            escapeHtmlTextAndAttr,
             showMessage: (message: string) => messages.push(message),
             fetchSyncPost: async (url: string, data: {action: string, id: string}) => {
                 if (url === "/api/mcp/getCloud") {
@@ -129,4 +134,15 @@ test("cloud MCP closes stale prompts without granting access", async () => {
     ui.siyuan.user.userId = "bob";
     await ui.click("accept");
     assert.deepEqual(ui.updates, []);
+});
+
+test("local MCP prompts pair a built-in logo with the actual callback host and an identity warning", async () => {
+    const ui = loadPrompts();
+    ui.pending[0].app = "OpenCode · 127.0.0.1:19876";
+    await ui.notify("first");
+    const html = ui.dialogs[0].options.content;
+    assert.match(html, /opencode\.svg/);
+    assert.match(html, /Allow OpenCode\?/);
+    assert.match(html, /127\.0\.0\.1:19876/);
+    assert.match(html, /unverified local client/);
 });

@@ -1,4 +1,5 @@
 {
+	"cloudMCPLocalClient": "Um retorno de chamada local não permite verificar a identidade do cliente. Confirme que você iniciou a conexão.",
 	"cloudMCP": "SiYuan Cloud MCP",
 	"cloudMCPEnable": "Ativar MCP na nuvem",
 	"cloudMCPTip": "Quando ativado os assinantes podem acessar este espaço pelo retransmissor na nuvem. Mantenha o SiYuan online",

@@ -5,7 +5,7 @@ import {escapeHtmlTextAndAttr} from "../../../util/escape";
 import {fetchSyncPost} from "../../../util/fetch";
 import {isMobile} from "../../../util/functions";
 import {CLOUD_USER_CHANGED_EVENT} from "../cloudUser";
-import {canUseCloudMcp, refreshCloudMcp} from "./cloudMcp";
+import {canUseCloudMcp, cloudMcpClientHtml, cloudMcpWarningHtml, refreshCloudMcp} from "./cloudMcp";
 
 const requests = new Set<string>();
 let current: {id: string, dialog: AdaptiveDialog};
@@ -14,7 +14,6 @@ let version = 0;
 const showPrompt = (entry: CloudMCPEntry) => {
     const lang = window.siyuan.languages;
     const escape = escapeHtmlTextAndAttr;
-    const question = lang.cloudMCPRequest.replace("${app}", () => entry.app);
     const owner = window.siyuan.user.userId;
     const mobile = isMobile();
     const close = () => dialog.destroy();
@@ -22,7 +21,8 @@ const showPrompt = (entry: CloudMCPEntry) => {
         title: lang.cloudMCP,
         titleIcon: "iconHelp",
         content: `<div class="b3-dialog__content ft__breakword">
-    <div>${escape(question)}</div>
+    ${cloudMcpClientHtml(entry.app, true)}
+    ${cloudMcpWarningHtml(entry.app)}
     <div class="fn__hr"></div>
     <div class="ft__on-surface">${escape(lang.cloudMCPTools)}</div>
     <div class="fn__hr"></div>

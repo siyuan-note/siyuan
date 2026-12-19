@@ -1,4 +1,5 @@
 {
+	"cloudMCPLocalClient": "Un rappel local ne permet pas de vérifier l’identité du client. Vérifiez que vous avez lancé la connexion.",
 	"cloudMCP": "SiYuan Cloud MCP",
 	"cloudMCPEnable": "Activer le MCP cloud",
 	"cloudMCPTip": "Une fois activé les abonnés peuvent accéder à cet espace via le relais cloud. Gardez SiYuan en ligne",

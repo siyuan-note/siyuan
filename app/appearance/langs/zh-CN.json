@@ -1,4 +1,5 @@
 {
+	"cloudMCPLocalClient": "客户端使用本机回调，身份未经验证。请确认是你发起的连接。",
 	"cloudMCP": "思源云端 MCP",
 	"cloudMCPEnable": "启用云端 MCP",
 	"cloudMCPTip": "启用后已授权的客户端可通过云端中继访问当前工作空间，请保持思源在线",

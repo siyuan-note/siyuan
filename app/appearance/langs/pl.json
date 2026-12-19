@@ -1,4 +1,5 @@
 {
+	"cloudMCPLocalClient": "Lokalne przekierowanie nie pozwala potwierdzić tożsamości klienta. Upewnij się, że to Ty nawiązujesz połączenie.",
 	"cloudMCP": "SiYuan Cloud MCP",
 	"cloudMCPEnable": "Włącz MCP w chmurze",
 	"cloudMCPTip": "Po włączeniu subskrybenci mogą korzystać z obszaru roboczego przez przekaźnik w chmurze. Pozostaw SiYuan online",

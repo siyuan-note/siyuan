@@ -1,4 +1,5 @@
 {
+	"cloudMCPLocalClient": "用戶端使用本機回呼，身分未經驗證。請確認是你發起的連線。",
 	"cloudMCP": "思源雲端 MCP",
 	"cloudMCPEnable": "啟用雲端 MCP",
 	"cloudMCPTip": "啟用後已授權的用戶端可透過雲端中繼存取目前的工作空間，請保持思源在線",

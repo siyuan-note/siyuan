@@ -1,4 +1,5 @@
 {
+	"cloudMCPLocalClient": "Pri lokálnom presmerovaní sa nedá overiť identita klienta. Uistite sa, že ste pripojenie spustili.",
 	"cloudMCP": "SiYuan Cloud MCP",
 	"cloudMCPEnable": "Zapnúť cloudové MCP",
 	"cloudMCPTip": "Po zapnutí majú predplatitelia prístup k tomuto priestoru cez cloudový prenos. Nechajte SiYuan online",

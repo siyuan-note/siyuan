@@ -1,4 +1,5 @@
 {
+	"cloudMCPLocalClient": "Una redirección local no permite verificar la identidad del cliente. Confirma que iniciaste la conexión.",
 	"cloudMCP": "SiYuan Cloud MCP",
 	"cloudMCPEnable": "Activar MCP en la nube",
 	"cloudMCPTip": "Al activarse los suscriptores pueden acceder a este espacio mediante el servicio de retransmisión. Mantén SiYuan en línea",

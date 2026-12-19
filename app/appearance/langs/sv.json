@@ -1,4 +1,5 @@
 {
+	"cloudMCPLocalClient": "En lokal omdirigering kan inte verifiera klientens identitet. Kontrollera att du själv startade anslutningen.",
 	"cloudMCP": "SiYuan Cloud MCP",
 	"cloudMCPEnable": "Aktivera MCP i molnet",
 	"cloudMCPTip": "När funktionen är aktiverad kan prenumeranter nå arbetsytan via molnreläet. Håll SiYuan online",

@@ -1,4 +1,5 @@
 {
+	"cloudMCPLocalClient": "This client uses a local callback. Its identity is unverified. Confirm that you started this connection.",
 	"cloudMCP": "SiYuan Cloud MCP",
 	"cloudMCPEnable": "Enable Cloud MCP",
 	"cloudMCPTip": "When enabled authorized clients can access this workspace through the cloud relay. Keep SiYuan online on this device",

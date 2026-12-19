@@ -1,4 +1,5 @@
 {
+	"cloudMCPLocalClient": "Panggilan balik lokal tidak dapat memverifikasi identitas klien. Pastikan Anda memulai koneksi ini.",
 	"cloudMCP": "SiYuan Cloud MCP",
 	"cloudMCPEnable": "Aktifkan Cloud MCP",
 	"cloudMCPTip": "Jika diaktifkan pelanggan dapat mengakses ruang kerja ini lewat relai cloud. Biarkan SiYuan tetap online",

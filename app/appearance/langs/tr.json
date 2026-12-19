@@ -1,4 +1,5 @@
 {
+	"cloudMCPLocalClient": "Yerel geri çağrıyla istemcinin kimliği doğrulanamaz. Bu bağlantıyı sizin başlattığınızdan emin olun.",
 	"cloudMCP": "SiYuan Cloud MCP",
 	"cloudMCPEnable": "Bulut MCP'yi etkinleştir",
 	"cloudMCPTip": "Etkinleştirildiğinde aboneler bulut aktarıcısı üzerinden bu çalışma alanına erişebilir. SiYuan çevrimiçi kalmalıdır",

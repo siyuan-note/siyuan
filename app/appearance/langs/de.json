@@ -1,4 +1,5 @@
 {
+	"cloudMCPLocalClient": "Bei einem lokalen Rückruf lässt sich die Identität des Clients nicht prüfen. Vergewissere dich, dass du die Verbindung gestartet hast.",
 	"cloudMCP": "SiYuan Cloud MCP",
 	"cloudMCPEnable": "Cloud-MCP aktivieren",
 	"cloudMCPTip": "Wenn aktiviert können Abonnenten über den Cloud-Relay auf diesen Arbeitsbereich zugreifen. SiYuan muss online bleiben",

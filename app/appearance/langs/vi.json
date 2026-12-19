@@ -1,4 +1,5 @@
 {
+	"cloudMCPLocalClient": "Lệnh gọi lại cục bộ không thể xác minh danh tính của máy khách. Hãy đảm bảo bạn đã bắt đầu kết nối này.",
 	"cloudMCP": "SiYuan Cloud MCP",
 	"cloudMCPEnable": "Bật MCP đám mây",
 	"cloudMCPTip": "Khi bật người đăng ký có thể truy cập không gian này qua dịch vụ chuyển tiếp đám mây. Giữ SiYuan trực tuyến",

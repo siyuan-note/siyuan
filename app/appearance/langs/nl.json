@@ -1,4 +1,5 @@
 {
+	"cloudMCPLocalClient": "Bij een lokale terugkoppeling kan de identiteit van de client niet worden geverifieerd. Controleer of je deze verbinding zelf hebt gestart.",
 	"cloudMCP": "SiYuan Cloud MCP",
 	"cloudMCPEnable": "Cloud-MCP inschakelen",
 	"cloudMCPTip": "Wanneer ingeschakeld krijgen abonnees via de cloudrelay toegang tot deze werkruimte. Houd SiYuan online",

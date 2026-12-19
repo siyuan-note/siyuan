@@ -6,7 +6,7 @@
 		"id": "20260804223002-mcpsv03",
 		"title": "MCP Service",
 		"type": "doc",
-		"updated": "20261219202026"
+		"updated": "20261219221823"
 	},
 	"Children": [
 		{
@@ -115,7 +115,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261219202026-a52zmig",
-				"updated": "20261219202026"
+				"updated": "20261219221823"
 			},
 			"Children": [
 				{
@@ -143,7 +143,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261219202026-r4n4thf",
-				"updated": "20261219202026"
+				"updated": "20261219221823"
 			},
 			"Children": [
 				{
@@ -175,7 +175,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Copy the address and add a remote MCP server in ChatGPT or Claude. Choose OAuth and dynamic client registration. Sign in to your SiYuan account, select a device and workspace, then confirm the request in the SiYuan dialog on that device. If you close the dialog, you can still handle the pending request in the same settings section before it expires."
+					"Data": ". Copy the address and add a remote MCP server in a client such as ChatGPT, Claude or OpenCode. Choose OAuth and dynamic client registration. Check the callback address before granting access. For local callbacks, the name and icon do not verify the client’s identity. Sign in to your SiYuan account, select a device and workspace, then confirm the request in the SiYuan dialog on that device. If you close the dialog, you can still handle the pending request in the same settings section before it expires."
 				}
 			]
 		},

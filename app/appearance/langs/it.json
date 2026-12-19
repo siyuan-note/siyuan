@@ -1,4 +1,5 @@
 {
+	"cloudMCPLocalClient": "Un callback locale non consente di verificare l’identità del client. Assicurati di aver avviato la connessione.",
 	"cloudMCP": "SiYuan Cloud MCP",
 	"cloudMCPEnable": "Attiva MCP nel cloud",
 	"cloudMCPTip": "Se attivato gli abbonati possono accedere a questo spazio tramite il relay cloud. Mantieni SiYuan online",

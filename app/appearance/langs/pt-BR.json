@@ -1,4 +1,6 @@
 {
+	"refCloseAction": "Quando nenhum documento for encontrado",
+	"insertPreBlockRef": "Inserir pré-referência",
 	"cloudMCPLocalClient": "Um retorno de chamada local não permite verificar a identidade do cliente. Confirme que você iniciou a conexão.",
 	"cloudMCP": "SiYuan Cloud MCP",
 	"cloudMCPEnable": "Ativar MCP na nuvem",
@@ -929,7 +931,7 @@
 	"ocrNoText": "Sem texto OCR",
 	"ocrFailed": "Falha no reconhecimento OCR",
 	"autoCloseRefBrackets": "Fechar <code class='fn__code'>[[</code> ou <code class='fn__code'>【【</code> automaticamente",
-	"autoCloseRefBracketsTip": "Ao ativar esta opção digitar <code class='fn__code'>[[</code> ou <code class='fn__code'>【【</code> insere <code class='fn__code'>]]</code> ou <code class='fn__code'>】】</code> automaticamente; digitar <code class='fn__code'>]]</code> ou <code class='fn__code'>】】</code> completa a referência ao documento com título exatamente igual ou cria um novo documento",
+	"autoCloseRefBracketsTip": "Quando ativado digitar <code class='fn__code'>[[</code> ou <code class='fn__code'>【【</code> adiciona <code class='fn__code'>]]</code> ou <code class='fn__code'>】】</code> automaticamente. Digite <code class='fn__code'>]]</code> ou <code class='fn__code'>】】</code> para concluir a referência",
 	"exitWaiting": "Encerrando, aguarde...",
 	"exitWaitFailed": "Não foi possível confirmar a conclusão do encerramento. Você pode tentar novamente ou fechar esta caixa de diálogo e continuar aguardando",
 	"previousExitWaiting": "Aguardando a conclusão do encerramento anterior...",

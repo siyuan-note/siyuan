@@ -1,4 +1,6 @@
 {
+	"refCloseAction": "عند عدم العثور على مستند",
+	"insertPreBlockRef": "إدراج إحالة مسبقة",
 	"cloudMCPLocalClient": "لا يمكن التحقق من هوية العميل عبر إعادة توجيه محلية. تأكد من أنك بدأت هذا الاتصال.",
 	"cloudMCP": "SiYuan Cloud MCP",
 	"cloudMCPEnable": "تفعيل MCP السحابي",
@@ -929,7 +931,7 @@
 	"ocrNoText": "لا يوجد نص OCR",
 	"ocrFailed": "فشل التعرف على النص باستخدام OCR",
 	"autoCloseRefBrackets": "إغلاق <code class='fn__code'>[[</code> أو <code class='fn__code'>【【</code> تلقائيًا",
-	"autoCloseRefBracketsTip": "عند التمكين عند الكتابة <code class='fn__code'>[[</code> أو <code class='fn__code'>【【</code> يُضاف <code class='fn__code'>]]</code> أو <code class='fn__code'>】】</code> تلقائيًا، وكتابة <code class='fn__code'>]]</code> أو <code class='fn__code'>】】</code> تُكمل المرجع إلى المستند الذي يطابق عنوانه تمامًا أو تُنشئ مستندًا جديدًا",
+	"autoCloseRefBracketsTip": "عند التفعيل يُضاف <code class='fn__code'>]]</code> أو <code class='fn__code'>】】</code> تلقائيًا عند كتابة <code class='fn__code'>[[</code> أو <code class='fn__code'>【【</code>. اكتب <code class='fn__code'>]]</code> أو <code class='fn__code'>】】</code> لإكمال المرجع",
 	"exitWaiting": "جارٍ الخروج، يُرجى الانتظار...",
 	"exitWaitFailed": "تعذّر التأكد من اكتمال الإغلاق. يمكنك إعادة المحاولة أو إغلاق مربع الحوار هذا ومتابعة الانتظار",
 	"previousExitWaiting": "في انتظار اكتمال الإغلاق السابق...",

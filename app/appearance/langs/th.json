@@ -1,4 +1,6 @@
 {
+	"refCloseAction": "เมื่อไม่พบเอกสาร",
+	"insertPreBlockRef": "แทรกการอ้างอิงล่วงหน้า",
 	"cloudMCPLocalClient": "ไม่สามารถยืนยันตัวตนของไคลเอนต์ผ่านการเรียกกลับในเครื่องได้ โปรดตรวจสอบว่าคุณเป็นผู้เริ่มการเชื่อมต่อนี้",
 	"cloudMCP": "SiYuan Cloud MCP",
 	"cloudMCPEnable": "เปิดใช้งาน MCP บนคลาวด์",
@@ -929,7 +931,7 @@
 	"ocrNoText": "ไม่มีข้อความ OCR",
 	"ocrFailed": "การรู้จำ OCR ล้มเหลว",
 	"autoCloseRefBrackets": "ปิด <code class='fn__code'>[[</code> หรือ <code class='fn__code'>【【</code> อัตโนมัติ",
-	"autoCloseRefBracketsTip": "เมื่อเปิดใช้งาน เมื่อพิมพ์ <code class='fn__code'>[[</code> หรือ <code class='fn__code'>【【</code> จะเติม <code class='fn__code'>]]</code> หรือ <code class='fn__code'>】】</code> ให้อัตโนมัติ และเมื่อพิมพ์ <code class='fn__code'>]]</code> หรือ <code class='fn__code'>】】</code> จะอ้างอิงเอกสารที่ชื่อตรงกันทุกตัวอักษร หรือสร้างเอกสารใหม่",
+	"autoCloseRefBracketsTip": "เมื่อเปิดใช้งาน การพิมพ์ <code class='fn__code'>[[</code> หรือ <code class='fn__code'>【【</code> จะเพิ่ม <code class='fn__code'>]]</code> หรือ <code class='fn__code'>】】</code> โดยอัตโนมัติ พิมพ์ <code class='fn__code'>]]</code> หรือ <code class='fn__code'>】】</code> เพื่อจบการอ้างอิง",
 	"exitWaiting": "กำลังออกจากแอป โปรดรอสักครู่...",
 	"exitWaitFailed": "ไม่สามารถยืนยันได้ว่าการปิดเสร็จสิ้นแล้ว คุณสามารถลองอีกครั้ง หรือปิดกล่องโต้ตอบนี้แล้วรอต่อไปได้",
 	"previousExitWaiting": "กำลังรอให้การปิดครั้งก่อนเสร็จสิ้น...",

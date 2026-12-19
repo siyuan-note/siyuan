@@ -1,4 +1,6 @@
 {
+	"refCloseAction": "Als er geen document is gevonden",
+	"insertPreBlockRef": "Voorlopige verwijzing invoegen",
 	"cloudMCPLocalClient": "Bij een lokale terugkoppeling kan de identiteit van de client niet worden geverifieerd. Controleer of je deze verbinding zelf hebt gestart.",
 	"cloudMCP": "SiYuan Cloud MCP",
 	"cloudMCPEnable": "Cloud-MCP inschakelen",
@@ -929,7 +931,7 @@
 	"ocrNoText": "Geen OCR-tekst",
 	"ocrFailed": "OCR-herkenning mislukt",
 	"autoCloseRefBrackets": "<code class='fn__code'>[[</code> of <code class='fn__code'>【【</code> automatisch sluiten",
-	"autoCloseRefBracketsTip": "Na inschakeling wordt bij het typen van <code class='fn__code'>[[</code> of <code class='fn__code'>【【</code> <code class='fn__code'>]]</code> of <code class='fn__code'>】】</code> automatisch ingevoegd; het typen van <code class='fn__code'>]]</code> of <code class='fn__code'>】】</code> voltooit de verwijzing naar het document met exact dezelfde titel of maakt een nieuw document aan",
+	"autoCloseRefBracketsTip": "Wanneer ingeschakeld wordt <code class='fn__code'>]]</code> of <code class='fn__code'>】】</code> automatisch toegevoegd bij het typen van <code class='fn__code'>[[</code> of <code class='fn__code'>【【</code>. Typ <code class='fn__code'>]]</code> of <code class='fn__code'>】】</code> om de verwijzing te voltooien",
 	"exitWaiting": "Afsluiten, even geduld...",
 	"exitWaitFailed": "Het is niet bevestigd dat het afsluiten is voltooid. Probeer het opnieuw of sluit dit dialoogvenster en blijf wachten",
 	"previousExitWaiting": "Wachten tot het vorige afsluitproces is voltooid...",

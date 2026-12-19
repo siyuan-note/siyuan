@@ -15,7 +15,7 @@ type Target = {notebook: string, kind: string, title?: string, date?: string};
 
 const fixture = () => {
     const calls: string[] = [];
-    const options = {requests: 0, related: "", visible: true, candidates: [] as string[], code: 0, sources: [{}, {}]};
+    const options = {requests: 0, busy: 0, related: "", visible: true, candidates: [] as string[], code: 0, sources: [{}, {}]};
     const siyuan = {languages: {dailyNote: "Daily Note", preBlockRef: "Pre-ref", preRefCount: "Existing pre-references: ${x}"}, config: {readonly: false},
         notebooks: ["source", "target", "secret", "closed"].map(id => ({id, name: id + "<", closed: id === "closed"}))};
     const mocks: Record<string, unknown> = {
@@ -26,6 +26,13 @@ const fixture = () => {
         "../../util/fetch": {fetchSyncPost: async (path: string, request: {target: Target, hints: {additional: Target[], related: boolean}}) => {
             assert.equal(path, "/api/block/getPreBlockRef");
             options.requests++;
+            if (options.busy > 0) {
+                options.busy--;
+                return {code: -1};
+            }
+            if (!request.hints) {
+                return {code: options.code, data: {candidates: options.candidates.map(id => ({id, title: request.target.title, path: "/" + id + "/A"}))}};
+            }
             const hints = [request.target, ...request.hints.additional].map(t => {
                 calls.push(t.notebook);
                 return {notebook: t.notebook, kind: t.kind, value: t.title || t.date, count: options.sources.length,
@@ -36,10 +43,12 @@ const fixture = () => {
         }},
     };
     const exports: Record<string, unknown> = {};
-    runInNewContext(code, {exports, window: {siyuan}, require: (path: string) => mocks[path]});
+    runInNewContext(code, {exports, window: {siyuan, setTimeout}, require: (path: string) => mocks[path]});
     const protyle = {notebookId: "source", block: {rootID: "current"}, options: {}, disabled: false};
     return {calls, options, protyle, methods: exports as {
+        renderPreRefCounts: (editor: typeof protyle & {wysiwyg: {element: unknown}}, roots: unknown[]) => Promise<void>,
         getPreRefHints: (key: string, editor: typeof protyle, daily?: {value: string}[], anchor?: string) => Promise<IHintData[]>,
+        getPreRefCloseItems: (editor: typeof protyle, key: string) => Promise<IHintData[]>,
         registerPreRefPanel: (box: string, close: () => void) => () => void,
         closePreRefPanels: (box: string) => void,
     }};
@@ -53,6 +62,47 @@ test("pre-references preserve literal targets and anchor text, including a separ
     assert.match(rows[0].value, /data-subtype="s">X &lt; Y/);
     assert.match(rows[1].value, /data-target="2031-08-09" data-kind="dailyNote"/);
     assert.deepEqual(calls, ["source", "target"]);
+});
+
+test("manual bracket completion preserves self references and offers paths instead of guessing between titles", async () => {
+    const {methods, options, protyle} = fixture();
+    const close = () => methods.getPreRefCloseItems(protyle, " A & B ");
+    for (const ids of [[], ["current"]]) {
+        options.candidates = ids;
+        const rows = await close();
+        assert.equal(rows.length, 1);
+        assert.match(rows[0].value, /data-type="pre-block-ref" data-notebook="source" data-target="A &amp; B"/);
+    }
+    options.candidates = ["other"];
+    assert.match((await close())[0].value, /data-type="block-ref" data-id="other"/);
+    options.candidates = ["current", "other"];
+    const ambiguous = await close();
+    assert.equal(ambiguous.length, 2);
+    assert.match(ambiguous[0].html, /\/other\/A/);
+    assert.match(ambiguous[1].value, /pre-block-ref/);
+    options.candidates = ["first", "second"];
+    assert.equal((await close()).length, 3);
+    options.code = -1;
+    assert.equal((await close()).length, 0);
+});
+
+test("inline counts recover after a busy index and return to a plus when a second reference is undone", async () => {
+    const {methods, options, protyle} = fixture();
+    const dataset: Record<string, string> = {notebook: "source", target: "Budget"};
+    const span = {dataset, closest: (): null => null};
+    const element = {isConnected: true, contains: (node: unknown) => node === span, querySelectorAll: () => [span]};
+    const render = () => methods.renderPreRefCounts({...protyle, wysiwyg: {element}}, [element]);
+    options.busy = 1;
+    options.candidates = ["a", "b", "c"];
+    await render();
+    assert.equal(options.requests, 2);
+    assert.equal(dataset.preRefCount, "2");
+    options.sources.pop();
+    await render();
+    assert.equal(dataset.preRefCount, undefined);
+    options.busy = 3;
+    await render();
+    assert.equal(options.busy, 1);
 });
 
 test("pre-reference counts appear only for existing sources and explain the number on hover", async () => {

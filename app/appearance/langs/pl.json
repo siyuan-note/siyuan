@@ -1,4 +1,6 @@
 {
+	"refCloseAction": "Gdy nie znaleziono dokumentu",
+	"insertPreBlockRef": "Wstaw odwołanie wstępne",
 	"cloudMCPLocalClient": "Lokalne przekierowanie nie pozwala potwierdzić tożsamości klienta. Upewnij się, że to Ty nawiązujesz połączenie.",
 	"cloudMCP": "SiYuan Cloud MCP",
 	"cloudMCPEnable": "Włącz MCP w chmurze",
@@ -929,7 +931,7 @@
 	"ocrNoText": "Brak tekstu OCR",
 	"ocrFailed": "Rozpoznawanie OCR nie powiodło się",
 	"autoCloseRefBrackets": "Automatyczne zamykanie <code class='fn__code'>[[</code> lub <code class='fn__code'>【【</code>",
-	"autoCloseRefBracketsTip": "Po włączeniu wpisanie <code class='fn__code'>[[</code> lub <code class='fn__code'>【【</code> automatycznie dodaje <code class='fn__code'>]]</code> lub <code class='fn__code'>】】</code>; wpisanie <code class='fn__code'>]]</code> lub <code class='fn__code'>】】</code> kończy odwołanie do dokumentu o dokładnie pasującym tytule lub tworzy nowy dokument",
+	"autoCloseRefBracketsTip": "Po włączeniu wpisanie <code class='fn__code'>[[</code> lub <code class='fn__code'>【【</code> automatycznie dodaje <code class='fn__code'>]]</code> lub <code class='fn__code'>】】</code>. Wpisz <code class='fn__code'>]]</code> lub <code class='fn__code'>】】</code>, aby zakończyć odwołanie",
 	"exitWaiting": "Zamykanie, proszę czekać...",
 	"exitWaitFailed": "Nie można potwierdzić zakończenia zamykania. Możesz spróbować ponownie lub zamknąć to okno dialogowe i nadal czekać",
 	"previousExitWaiting": "Oczekiwanie na zakończenie poprzedniego zamykania...",

@@ -231,7 +231,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and choose Pre-reference. A plus sign appears beside the text. The document tree and backlinks stay unchanged. Type part of a title to reuse a pre-reference. The number shows how often it is used."
+					"Data": " and choose Pre-reference. You can reuse the title by typing its first few letters. The first occurrence shows a plus sign. From the second occurrence on, the number shows how often you have used that title. Hover over it on desktop to see the sources. Click the text to create a document, create a child document or choose a location."
 				}
 			]
 		},
@@ -994,7 +994,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When you type ]] or 】】 to finish a reference, SiYuan looks for an exact title match, then ignores case, then checks daily notes. If nothing matches, it creates a document in the default location for new references."
+					"Data": "By default, when you type ]] or 】】 to finish a reference, SiYuan looks for an exact title match, then ignores case, then checks daily notes. If nothing matches, it creates a document in the default location for new references. To defer creation, set "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "When no document is found"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Insert a pre-reference"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Type the closing brackets to insert a pre-reference if the current notebook has no exact match. For duplicate titles, choose a path or leave a pre-reference."
 				}
 			]
 		},

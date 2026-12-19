@@ -1680,6 +1680,7 @@ var SetFlashcard = define[SetFlashcardRequest, *SettingFlashcard]("setFlashcard"
 // 单独提交非空 rtl 时固定方向，rtlFollowLang 为 null 时恢复跟随界面语言。
 // 锚文本长度 1–5120 保持不变，小于 1 回退 64；字体大小超出 9–72 回退 16。
 // backlinkGlobalSort、backlinkBlockSort、floatWindowMode、headingEmbedMode 仅接受 0、1、2，越界值回退 0。
+// 自动闭合开启时，手动输入闭合符按 refCloseAction 处理。0 沿用原引用及新建流程，1 在当前笔记本按标题匹配，缺失时插入预引用，重名时供选择。省略保留原值，null 或越界恢复默认 0。
 // databaseAttrClickMode、databaseAttrViewMode 仅接受 0、1；codeTabSpaces 仅接受 0、2、4、6、8，越界值回退 0。
 // 只提交 fontFamily、fontWeight 时按新的首选字体重建 fontFamilies；显式提交 fontFamilies 时以该列表为准。
 // hideBreadcrumbIcons 隐藏面包屑中有文字的路径项图标，独立于 globalBreadcrumb，默认关闭，null 恢复默认。

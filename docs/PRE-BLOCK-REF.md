@@ -9,8 +9,8 @@ A pre-reference lets users refer to a document that does not yet exist or shares
 ## User workflow
 
 1. In *Monday journal*, type `[[Opportunity cost` and select “Pre-reference ‘Opportunity cost’”. The paragraph shows “Opportunity cost” with a plus sign. The document tree stays unchanged.
-2. Select the same entry in *Economics reading notes*. Each group occupies one row in the completion menu. Users can now view both sources from either occurrence.
-3. Create *Opportunity cost* in the target notebook's document tree. Once the title is committed, both plus signs disappear if no other document has that title. The new document's backlinks show the two source blocks.
+2. Select the same entry in *Economics reading notes*. Each group occupies one row in the completion menu. Both occurrences now show a superscript 2. Hover over the number on desktop to see the two sources.
+3. Create *Opportunity cost* in the target notebook's document tree. Once the title is committed, both superscripts disappear if no other document has that title. The new document's backlinks show the two source blocks.
 4. Rename the target to *Opportunity cost and choice*. Both references still point to it. Creating another *Opportunity cost* leaves them intact.
 
 ### Inserting and managing pre-references
@@ -19,20 +19,26 @@ On desktop, in the browser, and on mobile, use the existing `[[`, `【【`, and 
 
 | Action | Result |
 |---|---|
-| Open a pre-reference without a target | Show its title, notebook, source count, and source list. Offer document creation, location selection, search for an existing block, and reference removal. Browsing sources shows no checkboxes |
-| Open a pre-reference with several candidates | Choose one document by its full path, then choose this occurrence (default), selected source blocks or the entire group. Only the selected sources option shows checkboxes. Exclude occurrences inside the target document from selection and totals. Confirm once |
+| Open a pre-reference without a target | The panel shows the target and notebook. Ordinary documents use the creation commands and visibility settings from the `[[` menu. Create a document, create a child document or choose a location. Duplicate locations share one entry. The child option is unavailable for another target notebook. Below these commands, review sources, reference an existing block or remove the reference |
+| Open a pre-reference with several candidates | Check the candidate count and choose one document by its full path, then choose this occurrence (default), selected source blocks or the entire group. Only the selected sources option shows checkboxes. Exclude occurrences inside the target document from selection and totals. Confirm once |
 | Open a pre-reference that only matches its own document | Explain that the current document is the target. Keep the pre-reference and allow retargeting or removal. Never automatically create a duplicate |
 | Edit the target or anchor text | The pencil reveals the fields. Save stays disabled until something changes. Changing the target affects only this occurrence and hides actions for the old target until saved. An edited anchor is retained when directly choosing an existing block. An empty anchor restores dynamic text |
 | Reference an existing block | The search starts with the target name. You can change the query. On desktop, hover over a result to preview the block. Selecting a document, heading, paragraph or list item converts only this occurrence. Ordinary content blocks do not participate in automatic matching |
 | Remove a pre-reference | Keep the displayed text and remove the associated pre-reference data. Removing the last occurrence removes the group |
 
-The plus sign for a missing target and the count for ambiguous matches are UI indicators. Click the label to open the panel. Mobile uses a bottom sheet. The source list shows the notebook, document path and an excerpt around the anchor. Scroll within the list when it reaches its maximum height. Checkboxes align with the first line of the path. Hover to preview on desktop or select a row to jump to the block. One row represents all occurrences of the same group in a block, with a count for repeated occurrences. Selecting that block applies to all of them.
+The inline superscript counts occurrences in the same group, including repeats in one block. A single occurrence shows a plus sign. Two or more show the count. On desktop, hover over the number to see a scrollable list of sources and select one to open it. Counts are transient. Only the panel shows the number of matching documents.
+
+Browsing sources shows no checkboxes. Click the label to open the panel. Mobile uses a bottom sheet. The source list shows the notebook, document path and an excerpt around the anchor. Scroll within the list when it reaches its maximum height. Checkboxes align with the first line of the path. Hover to preview on desktop or select a row to jump to the block. One row represents all occurrences of the same group in a block, with a count for repeated occurrences. Selecting that block applies to all of them.
 
 Read-only content, code, formulas, embeds, and database bindings that require a real block ID do not offer insertion. Plain text, virtual references, and existing block references never participate in conversion.
 
 ### Automatic closing
 
-The initial release supports explicit insertion from the completion menu. With automatic closing enabled, manually completing `[[title]]` or `【【title】】` still creates a document by default when none matches. A subsequent “When no document matches” preference under “Settings - Editor - Bidirectional Links” will allow “Insert pre-reference”. It applies only when automatic closing is enabled and the user types the closing delimiters. In pre-reference mode, multiple candidates keep the picker open. Brackets in pasted, imported, or existing text do not trigger this behavior.
+Enable automatic closing under “Settings - Editor - Bidirectional Links” to choose “When no document is found”. This preference applies only when typing the closing brackets of `[[title]]` or `【【title】】` by hand. Disabling automatic closing preserves the preference. Pasted, imported and existing bracketed text stays unchanged.
+
+- Create a document (default) keeps the existing behavior. Try an exact title, then a case-insensitive title and then a daily note. If none matches, follow the existing creation settings
+- Insert a pre-reference matches the full title in the current notebook. Insert a pre-reference if no document matches or the current document is the only match. Reference a unique other document directly. For duplicates, show paths and allow either explicit selection or a pre-reference. A failed lookup or moved caret prevents automatic insertion
+- An explicit choice in the completion menu takes precedence. For a future daily note, select the pre-reference with the calendar icon. In pre-reference mode, closing `[[tomorrow]]` manually uses the literal title “tomorrow”
 
 ## Matching targets
 

@@ -1,4 +1,6 @@
 {
+	"refCloseAction": "When no document is found",
+	"insertPreBlockRef": "Insert a pre-reference",
 	"cloudMCPLocalClient": "This client uses a local callback. Its identity is unverified. Confirm that you started this connection.",
 	"cloudMCP": "SiYuan Cloud MCP",
 	"cloudMCPEnable": "Enable Cloud MCP",
@@ -929,7 +931,7 @@
 	"ocrNoText": "No OCR text",
 	"ocrFailed": "OCR recognition failed",
 	"autoCloseRefBrackets": "Auto-close <code class='fn__code'>[[</code> or <code class='fn__code'>【【</code>",
-	"autoCloseRefBracketsTip": "When enabled typing <code class='fn__code'>[[</code> or <code class='fn__code'>【【</code> automatically inserts <code class='fn__code'>]]</code> or <code class='fn__code'>】】</code>; typing <code class='fn__code'>]]</code> or <code class='fn__code'>】】</code> completes the reference to the document with an exactly matching title, or creates a new document",
+	"autoCloseRefBracketsTip": "When enabled typing <code class='fn__code'>[[</code> or <code class='fn__code'>【【</code> automatically inserts <code class='fn__code'>]]</code> or <code class='fn__code'>】】</code>. Type <code class='fn__code'>]]</code> or <code class='fn__code'>】】</code> to complete the reference",
 	"exitWaiting": "Exiting, please wait...",
 	"exitWaitFailed": "Could not confirm that shutdown has completed. You can retry or close this dialog and continue waiting",
 	"previousExitWaiting": "Waiting for the previous shutdown to finish...",

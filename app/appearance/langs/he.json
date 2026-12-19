@@ -1,4 +1,6 @@
 {
+	"refCloseAction": "כשלא נמצא מסמך",
+	"insertPreBlockRef": "הוספת הפניה מראש",
 	"cloudMCPLocalClient": "לא ניתן לאמת את זהות הלקוח בהפניה מקומית. יש לוודא שהחיבור הופעל על ידך.",
 	"cloudMCP": "SiYuan Cloud MCP",
 	"cloudMCPEnable": "הפעלת MCP בענן",
@@ -929,7 +931,7 @@
 	"ocrNoText": "אין טקסט OCR",
 	"ocrFailed": "זיהוי OCR נכשל",
 	"autoCloseRefBrackets": "סגירה אוטומטית של <code class='fn__code'>[[</code> או <code class='fn__code'>【【</code>",
-	"autoCloseRefBracketsTip": "לאחר ההפעלה הקלדת <code class='fn__code'>[[</code> או <code class='fn__code'>【【</code> מוסיפה <code class='fn__code'>]]</code> או <code class='fn__code'>】】</code> אוטומטית; הקלדת <code class='fn__code'>]]</code> או <code class='fn__code'>】】</code> משלימה את ההפניה למסמך שכותרתו תואמת בדיוק, או יוצרת מסמך חדש",
+	"autoCloseRefBracketsTip": "כאשר האפשרות מופעלת הקלדת <code class='fn__code'>[[</code> או <code class='fn__code'>【【</code> מוסיפה <code class='fn__code'>]]</code> או <code class='fn__code'>】】</code> באופן אוטומטי. הקלידו <code class='fn__code'>]]</code> או <code class='fn__code'>】】</code> כדי להשלים את ההפניה",
 	"exitWaiting": "היישום נסגר, נא להמתין...",
 	"exitWaitFailed": "לא ניתן לאשר שהסגירה הושלמה. אפשר לנסות שוב או לסגור את תיבת הדו־שיח ולהמשיך להמתין",
 	"previousExitWaiting": "ממתין להשלמת הסגירה הקודמת...",

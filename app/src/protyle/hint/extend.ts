@@ -62,7 +62,7 @@ import {countBlockWord} from "../../layout/status";
 import {genTemplateDocTreePlanHTML} from "../../template/docTree";
 import {guardTemplateHTTPRequest} from "../../template/http";
 import {getDailyNoteHints} from "./dailyNote";
-import {getPreRefHints} from "./preBlockRef";
+import {getPreRefCloseItems, getPreRefHints} from "./preBlockRef";
 import {isTitleSlashContext, TITLE_INLINE_SLASH_IDS} from "./titleSlash";
 
 const slashBuiltinStyleIDs: Partial<Record<string, TBuiltinInlineStyleID>> = {
@@ -748,6 +748,21 @@ export const hintRef = (key: string, protyle: IProtyle, source: THintSource): IH
     const closeContext = source === "hint" && !protyle.lite && ["[[", "【【"].includes(protyle.hint.splitChar) && key.trim() !== "" &&
         protyle.hint.closeKeyTyped && window.siyuan.config.editor?.autoCloseRefBrackets &&
         protyle.hint.getRefCloseContext(protyle);
+    if (closeContext && window.siyuan.config.editor.refCloseAction === 1) {
+        void getPreRefCloseItems(protyle, key).then(items => {
+            if (!createTarget.isCurrent()) return;
+            if (!protyle.hint.isRefCloseContextCurrent(protyle, closeContext) || window.siyuan.config.editor.refCloseAction !== 1) {
+                protyle.hint.genHTML([], protyle, true, source);
+                return;
+            }
+            if (items.length === 1) {
+                protyle.hint.fillRefClose(items[0].value, protyle, closeContext);
+            } else {
+                protyle.hint.genHTML(items, protyle, true, source);
+            }
+        });
+        return [];
+    }
     if (closeContext) {
         refParam.exactDocTitle = true;
     }

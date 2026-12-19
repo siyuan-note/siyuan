@@ -209,7 +209,7 @@ import {bindHeadingFoldIndicators} from "../util/headingFoldIndicator";
 import {enterCalloutBody} from "./callout";
 import {bindCalloutActions} from "./calloutActions";
 import {isEncryptedBox, parseSiYuanUriInfo} from "../../util/pathName";
-import {openPreBlockRef} from "../hint/preBlockRefDialog";
+import {bindPreRefHover, openPreBlockRef} from "../hint/preBlockRefDialog";
 import {processSiYuanUri} from "../../util/uri";
 import {enhanceRichClipboard, prepareExternalClipboardHTML, prepareRichClipboardHTML} from "../util/richClipboard";
 import {isAndroidBlockCopyEvent} from "../util/blockClipboard";
@@ -564,6 +564,9 @@ export class WYSIWYG {
         this.protyle = protyle;
         this.element = document.createElement("div");
         this.element.className = "protyle-wysiwyg";
+        /// #if !MOBILE
+        bindPreRefHover(protyle, this.element);
+        /// #endif
         /// #if !BROWSER
         bindEditorHistory(protyle, this.element);
         /// #endif

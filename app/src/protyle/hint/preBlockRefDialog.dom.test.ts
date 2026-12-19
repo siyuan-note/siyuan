@@ -27,6 +27,8 @@ const browserCases = async (code: string) => {
         registerPreRefPanel: () => () => false,
         preRefTarget: () => ({notebook: "box", title: "Budget"}),
         preRefNotebooks: () => [notebook],
+        getConfiguredEntryVisibility: () => true,
+        isConfiguredCreateTargetCurrentSubDoc: async () => false,
         getNotebookName: () => notebook.name,
         hasClosestBlock: (span: HTMLElement) => span.parentElement,
         fetchSyncPost: async (url: string, request: typeof requests[number]) => {
@@ -58,6 +60,9 @@ const browserCases = async (code: string) => {
     const get = (selector: string) => document.querySelector<HTMLElement>(".pre-ref " + selector);
     const span = await open();
     check.equal(get(".pre-ref__toggle"), null);
+    check.equal(span.dataset.preRefCount, "3");
+    check.deepEqual(Array.from(document.querySelectorAll(".pre-ref__create button"), item => item.textContent.trim()),
+        ["newFile Budget", "newSubDoc Budget", "newFileAtPath Budget"]);
     check.ok(get(".pre-ref__sources").getBoundingClientRect().height > 0);
     check.equal(get('input[type="checkbox"]:not([hidden])'), null);
     check.equal(get(".pre-ref__preview mark").textContent, "Budget");

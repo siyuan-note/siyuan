@@ -861,6 +861,11 @@ declare namespace Config {
          */
         autoCloseRefBrackets: boolean;
         /**
+         * When closing auto-paired brackets manually, 0 (default) keeps the existing document, daily note or creation
+         * behavior. 1 matches the title in the current notebook, inserts a pre-reference if missing and prompts on duplicates.
+         */
+        refCloseAction: number;
+        /**
          * PlantUML rendering service address
          */
         plantUMLServePath: string;

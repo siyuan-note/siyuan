@@ -1,4 +1,6 @@
 {
+	"refCloseAction": "När inget dokument hittas",
+	"insertPreBlockRef": "Infoga en förhandsreferens",
 	"cloudMCPLocalClient": "En lokal omdirigering kan inte verifiera klientens identitet. Kontrollera att du själv startade anslutningen.",
 	"cloudMCP": "SiYuan Cloud MCP",
 	"cloudMCPEnable": "Aktivera MCP i molnet",
@@ -929,7 +931,7 @@
 	"ocrNoText": "Ingen OCR-text",
 	"ocrFailed": "Textigenkänningen misslyckades",
 	"autoCloseRefBrackets": "Stäng <code class='fn__code'>[[</code> eller <code class='fn__code'>【【</code> automatiskt",
-	"autoCloseRefBracketsTip": "När detta är aktiverat infogas <code class='fn__code'>]]</code> eller <code class='fn__code'>】】</code> automatiskt när du skriver <code class='fn__code'>[[</code> eller <code class='fn__code'>【【</code>; att skriva <code class='fn__code'>]]</code> eller <code class='fn__code'>】】</code> slutför referensen till dokumentet med exakt matchande titel eller skapar ett nytt dokument",
+	"autoCloseRefBracketsTip": "När funktionen är aktiverad läggs <code class='fn__code'>]]</code> eller <code class='fn__code'>】】</code> till automatiskt när du skriver <code class='fn__code'>[[</code> eller <code class='fn__code'>【【</code>. Skriv <code class='fn__code'>]]</code> eller <code class='fn__code'>】】</code> för att slutföra referensen",
 	"exitWaiting": "Avslutar, vänta...",
 	"exitWaitFailed": "Kunde inte bekräfta att avslutningen slutförts. Du kan försöka igen eller stänga den här dialogrutan och fortsätta vänta",
 	"previousExitWaiting": "Väntar på att föregående avslutning ska slutföras...",

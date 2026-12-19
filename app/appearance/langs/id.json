@@ -1,4 +1,6 @@
 {
+	"refCloseAction": "Jika dokumen tidak ditemukan",
+	"insertPreBlockRef": "Sisipkan prareferensi",
 	"cloudMCPLocalClient": "Panggilan balik lokal tidak dapat memverifikasi identitas klien. Pastikan Anda memulai koneksi ini.",
 	"cloudMCP": "SiYuan Cloud MCP",
 	"cloudMCPEnable": "Aktifkan Cloud MCP",
@@ -929,7 +931,7 @@
 	"ocrNoText": "Tidak ada teks OCR",
 	"ocrFailed": "Pengenalan OCR gagal",
 	"autoCloseRefBrackets": "Tutup <code class='fn__code'>[[</code> atau <code class='fn__code'>【【</code> otomatis",
-	"autoCloseRefBracketsTip": "Saat diaktifkan mengetik <code class='fn__code'>[[</code> atau <code class='fn__code'>【【</code> otomatis menyisipkan <code class='fn__code'>]]</code> atau <code class='fn__code'>】】</code>; mengetik <code class='fn__code'>]]</code> atau <code class='fn__code'>】】</code> melengkapi referensi ke dokumen dengan judul yang sama persis, atau membuat dokumen baru",
+	"autoCloseRefBracketsTip": "Saat diaktifkan mengetik <code class='fn__code'>[[</code> atau <code class='fn__code'>【【</code> otomatis menambahkan <code class='fn__code'>]]</code> atau <code class='fn__code'>】】</code>. Ketik <code class='fn__code'>]]</code> atau <code class='fn__code'>】】</code> untuk menyelesaikan referensi",
 	"exitWaiting": "Menutup aplikasi, harap tunggu...",
 	"exitWaitFailed": "Tidak dapat memastikan bahwa proses penutupan telah selesai. Anda dapat mencoba lagi atau menutup dialog ini dan terus menunggu",
 	"previousExitWaiting": "Menunggu proses penutupan sebelumnya selesai...",

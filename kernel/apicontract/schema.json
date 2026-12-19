@@ -55208,6 +55208,16 @@
             }
           ]
         },
+        "refCloseAction": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "rtl": {
           "anyOf": [
             {
@@ -59859,6 +59869,9 @@
         "readOnly": {
           "type": "boolean"
         },
+        "refCloseAction": {
+          "type": "integer"
+        },
         "rtl": {
           "type": "boolean"
         },
@@ -59983,6 +59996,7 @@
         "pasteURLAutoConvert",
         "plantUMLServePath",
         "readOnly",
+        "refCloseAction",
         "rtl",
         "rtlFollowLang",
         "spellcheck",
@@ -60814,6 +60828,16 @@
           "anyOf": [
             {
               "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "refCloseAction": {
+          "anyOf": [
+            {
+              "type": "integer"
             },
             {
               "type": "null"

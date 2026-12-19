@@ -1,4 +1,6 @@
 {
+	"refCloseAction": "Khi không tìm thấy tài liệu",
+	"insertPreBlockRef": "Chèn tham chiếu trước",
 	"cloudMCPLocalClient": "Lệnh gọi lại cục bộ không thể xác minh danh tính của máy khách. Hãy đảm bảo bạn đã bắt đầu kết nối này.",
 	"cloudMCP": "SiYuan Cloud MCP",
 	"cloudMCPEnable": "Bật MCP đám mây",
@@ -1080,7 +1082,7 @@
 	"ocrNoText": "Chưa có văn bản OCR",
 	"ocrFailed": "Nhận dạng OCR thất bại",
 	"autoCloseRefBrackets": "Tự động đóng <code class='fn__code'>[[</code> hoặc <code class='fn__code'>【【</code>",
-	"autoCloseRefBracketsTip": "Khi bật khi gõ <code class='fn__code'>[[</code> hoặc <code class='fn__code'>【【</code>, hệ thống tự chèn <code class='fn__code'>]]</code> hoặc <code class='fn__code'>】】</code>. Khi gõ <code class='fn__code'>]]</code> hoặc <code class='fn__code'>】】</code>, hệ thống tạo tham chiếu đến tài liệu có tiêu đề khớp chính xác hoặc tạo tài liệu mới nếu không có tài liệu khớp",
+	"autoCloseRefBracketsTip": "Khi bật việc nhập <code class='fn__code'>[[</code> hoặc <code class='fn__code'>【【</code> sẽ tự động thêm <code class='fn__code'>]]</code> hoặc <code class='fn__code'>】】</code>. Nhập <code class='fn__code'>]]</code> hoặc <code class='fn__code'>】】</code> để hoàn tất tham chiếu",
 	"exitWaiting": "Đang thoát, vui lòng đợi...",
 	"exitWaitFailed": "Chưa xác nhận được ứng dụng đã thoát. Bạn có thể thử lại hoặc đóng thông báo này và tiếp tục chờ",
 	"previousExitWaiting": "Đang chờ ứng dụng hoàn tất lần thoát trước...",

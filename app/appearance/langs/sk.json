@@ -1,4 +1,6 @@
 {
+	"refCloseAction": "Ak sa dokument nenájde",
+	"insertPreBlockRef": "Vložiť predbežný odkaz",
 	"cloudMCPLocalClient": "Pri lokálnom presmerovaní sa nedá overiť identita klienta. Uistite sa, že ste pripojenie spustili.",
 	"cloudMCP": "SiYuan Cloud MCP",
 	"cloudMCPEnable": "Zapnúť cloudové MCP",
@@ -929,7 +931,7 @@
 	"ocrNoText": "Žiadny text OCR",
 	"ocrFailed": "Rozpoznávanie OCR zlyhalo",
 	"autoCloseRefBrackets": "Automaticky uzavrieť <code class='fn__code'>[[</code> alebo <code class='fn__code'>【【</code>",
-	"autoCloseRefBracketsTip": "Po zapnutí pri písaní <code class='fn__code'>[[</code> alebo <code class='fn__code'>【【</code> sa automaticky vloží <code class='fn__code'>]]</code> alebo <code class='fn__code'>】】</code>; napísanie <code class='fn__code'>]]</code> alebo <code class='fn__code'>】】</code> dokončí odkaz na dokument s presne zhodným názvom alebo vytvorí nový dokument",
+	"autoCloseRefBracketsTip": "Po zapnutí sa po zadaní <code class='fn__code'>[[</code> alebo <code class='fn__code'>【【</code> automaticky doplní <code class='fn__code'>]]</code> alebo <code class='fn__code'>】】</code>. Zadaním <code class='fn__code'>]]</code> alebo <code class='fn__code'>】】</code> dokončíte odkaz",
 	"exitWaiting": "Ukončovanie, čakajte...",
 	"exitWaitFailed": "Nepodarilo sa potvrdiť dokončenie ukončovania. Môžete to skúsiť znova alebo zavrieť toto dialógové okno a ďalej čakať",
 	"previousExitWaiting": "Čaká sa na dokončenie predchádzajúceho ukončovania...",

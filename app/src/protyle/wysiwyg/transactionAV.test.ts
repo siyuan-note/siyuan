@@ -48,6 +48,7 @@ const fixture = () => {
         countBlockWord: (): void => undefined,
         handleViewFoldSourceOperation: () => false,
         queueHeadingNumberRefresh: (): void => undefined,
+        queuePreRefCounts: (): void => undefined,
         queueDatabaseRowRefreshForOperations: (): void => undefined,
         refreshHeadingFoldIndicators: (): void => undefined,
         applyViewFoldStates: (): void => undefined,

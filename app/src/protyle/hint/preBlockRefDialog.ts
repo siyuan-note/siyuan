@@ -4,7 +4,10 @@ import {createConfiguredDocument} from "../../util/configuredDocument";
 import {documentParentID} from "../../util/documentCreate";
 import {escapeHtmlTextAndAttr as escape, stripSearchMark} from "../../util/escape";
 import {fetchSyncPost} from "../../util/fetch";
-import {newFileAtPath} from "../../util/newFile";
+import {getConfiguredEntryVisibility} from "../../config/entryVisibility/runtime";
+import type {PreBlockRefSource} from "../../types/api";
+import {setPosition} from "../../util/setPosition";
+import {isConfiguredCreateTargetCurrentSubDoc, newFileAtPath, newSubDocByRefHint} from "../../util/newFile";
 import {getNotebookName, isEncryptedBox} from "../../util/pathName";
 import {processSiYuanUri} from "../../util/uri";
 import {hasClosestBlock} from "../util/hasClosest";
@@ -51,6 +54,149 @@ const sourceExcerpt = (text: string, anchor: string) => {
     return (start ? "…" : "") + text.slice(start, end) + (end < text.length ? "…" : "");
 };
 
+const renderSources = (protyle: IProtyle, span: HTMLElement, block: HTMLElement, section: HTMLElement, rows: PreBlockRefSource[], selectable: boolean, close: () => void) => {
+    const {target: name, notebook: box, kind} = span.dataset;
+    const anchor = span.textContent;
+    const notebook = protyle.notebookId;
+    const rootID = protyle.block.rootID;
+    const lang = window.siyuan.languages;
+    const sources = new Map<string, {rootID: string, notebook: string, path: string, context: string, anchor: string, count: number}>();
+    for (const s of rows) {
+        const row = sources.get(s.id);
+        if (row) row.count++;
+        else sources.set(s.id, {rootID: s.rootID, notebook: s.notebook, path: getNotebookName(s.notebook) + s.path, context: s.context, anchor: s.anchor, count: 1});
+    }
+    // 编辑器尚在合并输入时，本块以当前 DOM 为准。其他来源仍由内核校验。
+    const local = Array.from(block.querySelectorAll<HTMLElement>('span[data-type~="pre-block-ref"]')).filter(item =>
+        item.dataset.target === name && item.dataset.notebook === box && item.dataset.kind === kind);
+    const localID = block.dataset.nodeId;
+    const count = rows.length - (sources.get(localID)?.count || 0) + local.length;
+    const localText = block.innerText.replace(/\u200b/g, "");
+    sources.set(localID, {rootID, notebook, path: sources.get(localID)?.path || getNotebookName(notebook) + "/" + (protyle.title?.editElement?.textContent || ""),
+        anchor, context: sourceExcerpt(localText, anchor), count: local.length});
+    for (const item of local) {
+        if (count > 1) item.dataset.preRefCount = String(count);
+        else delete item.dataset.preRefCount;
+    }
+    const heading = document.createElement("div");
+    heading.textContent = `${lang.preRefSources} (${count})`;
+    const list = document.createElement("div");
+    list.className = "b3-list pre-ref__group pre-ref__sources";
+    list.setAttribute("role", "group");
+    list.setAttribute("aria-label", heading.textContent);
+    const checkboxes = new Map<string, HTMLInputElement>();
+    for (const [id, row] of sources) {
+        const line = document.createElement("div");
+        line.className = "pre-ref__source";
+        if (selectable) {
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.hidden = true;
+            checkbox.setAttribute("aria-label", row.path + " · " + row.anchor);
+            checkboxes.set(id, checkbox);
+            line.appendChild(checkbox);
+        }
+        const link = document.createElement("button");
+        link.onclick = () => {
+            close();
+            processSiYuanUri(protyle.app, "siyuan://blocks/" + id);
+        };
+        line.appendChild(link);
+        link.className = "b3-button b3-button--text pre-ref__link pre-ref__preview" + (selectable ? " popover__block" : "");
+        link.dataset.id = id;
+        link.dataset.notebookId = row.notebook;
+        const context = row.context || row.anchor;
+        const index = context.indexOf(row.anchor);
+        link.innerHTML = `<span class="ft__on-surface">${escape(row.path)}${row.count > 1 ? " × " + row.count : ""}</span>
+<span>${index < 0 ? escape(context) : escape(context.slice(0, index)) + "<mark>" + escape(row.anchor) + "</mark>" + escape(context.slice(index + row.anchor.length))}</span>`;
+        list.appendChild(line);
+    }
+    section.append(heading, list);
+    return {heading, sources, count, checkboxes};
+};
+
+// 角标由 ::after 绘制，避免在可编辑文本中插入额外的字符或节点。
+export const bindPreRefHover = (protyle: IProtyle, editor: HTMLElement) => {
+    editor.addEventListener("pointerover", event => {
+        const span = event.target;
+        if (event.pointerType !== "mouse" || !(span instanceof HTMLElement) || !span.dataset.preRefCount ||
+            !span.matches('span[data-type~="pre-block-ref"]') || protyle.disabled || protyle.lite ||
+            window.siyuan.config.readonly || window.siyuan.isPublish || protyle.options.history?.created ||
+            protyle.options.history?.snapshot || span.closest('[data-type="NodeBlockQueryEmbed"], [data-type="NodeAttributeView"]')) return;
+        const block = hasClosestBlock(span);
+        if (!block) return;
+        const notebook = protyle.notebookId;
+        const rootID = protyle.block.rootID;
+        const {notebook: box, target: name, kind} = span.dataset;
+        const doc = editor.ownerDocument;
+        const controller = new AbortController();
+        const {signal} = controller;
+        const panel = doc.createElement("div");
+        panel.className = "b3-menu pre-ref pre-ref__popover";
+        let timer: number;
+        let leave: number;
+        let entered = false;
+        const close = () => {
+            clearTimeout(timer);
+            clearTimeout(leave);
+            controller.abort();
+            panel.remove();
+            unregister();
+        };
+        const unregister = registerPreRefPanel(notebook, close);
+        const valid = () => !signal.aborted && span.isConnected && editor.contains(span) && !!span.dataset.preRefCount &&
+            protyle.notebookId === notebook && protyle.block.rootID === rootID && span.dataset.target === name &&
+            span.dataset.notebook === box && span.dataset.kind === kind && block.contains(span) &&
+            preRefNotebooks(notebook).some(n => n.id === box);
+        const show = async () => {
+            if (!valid()) return close();
+            const info = await queryPreRef(notebook, preRefTarget(box, name, kind === "dailyNote"));
+            if (!info || !entered || !valid()) return close();
+            const {count} = renderSources(protyle, span, block, panel, info.sources || [], false, close);
+            if (count < 2) return close();
+            const rects = span.getClientRects();
+            const rect = rects[rects.length - 1];
+            if (!rect) return close();
+            panel.style.zIndex = String(++window.siyuan.zIndex);
+            doc.body.appendChild(panel);
+            setPosition(panel, rect.right - 16, rect.bottom + 4, rect.height + 8);
+        };
+        const move = (e: PointerEvent) => {
+            if (e.buttons || window.siyuan.dragElement || !span.dataset.preRefCount) return close();
+            const rects = span.getClientRects();
+            const rect = rects[rects.length - 1];
+            if (!rect) return close();
+            const style = getComputedStyle(span);
+            const distance = style.direction === "rtl" ? e.clientX - rect.left : rect.right - e.clientX;
+            const over = e.clientY >= rect.top && distance >= 0 && distance <=
+                parseFloat(style.fontSize) * (.5 * span.dataset.preRefCount.length + .25);
+            if (over === entered) return;
+            entered = over;
+            clearTimeout(timer);
+            if (over) timer = window.setTimeout(show, window.siyuan.config.editor.floatWindowDelay);
+            else if (panel.isConnected) close();
+        };
+        const hide = () => {
+            entered = false;
+            if (!panel.isConnected) return close();
+            leave = window.setTimeout(close, 240);
+        };
+        span.addEventListener("pointermove", move, {signal});
+        span.addEventListener("pointerleave", hide, {signal});
+        panel.addEventListener("pointerenter", () => clearTimeout(leave), {signal});
+        panel.addEventListener("pointerleave", hide, {signal});
+        doc.addEventListener("pointerdown", e => {
+            if (!panel.contains(e.target as Node)) close();
+        }, {signal, capture: true});
+        doc.addEventListener("scroll", e => {
+            if (!panel.contains(e.target as Node)) close();
+        }, {signal, capture: true});
+        doc.addEventListener("keydown", close, {signal});
+        window.addEventListener("blur", close, {signal});
+        move(event);
+    });
+};
+
 export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
     const block = hasClosestBlock(span);
     const notebook = protyle.notebookId;
@@ -73,7 +219,7 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
     const dialog = new AdaptiveDialog({
         title: lang.preBlockRef,
         width: "520px",
-        mobileSheet: {initiallyExpanded: Number(span.dataset.candidates) > 1},
+        mobileSheet: {initiallyExpanded: Number(span.dataset.candidates) > 1 || Number(span.dataset.preRefCount) > 1},
         content: `<div class="b3-dialog__content pre-ref">
     <div class="pre-ref__actions" data-summary>
         <div class="fn__flex-1"><strong>${escape(name)}</strong><div class="ft__on-surface">${escape(getNotebookName(box) || box)}</div></div>
@@ -137,7 +283,7 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
     let editing = false;
     const bind = (id = "", label = "") => change(() => {
         const types = span.dataset.type.split(" ").filter(t => t !== "pre-block-ref");
-        for (const attr of ["target", "notebook", "kind", "candidates", "subtype"]) delete span.dataset[attr];
+        for (const attr of ["target", "notebook", "kind", "candidates", "preRefCount", "subtype"]) delete span.dataset[attr];
         if (id) {
             types.push("block-ref");
             span.dataset.id = id;
@@ -194,6 +340,7 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
                 span.dataset.notebook = select.value;
             }
             delete span.dataset.candidates;
+            delete span.dataset.preRefCount;
             span.dataset.subtype = text.value ? "s" : "d";
             span.textContent = text.value || unique?.title || value;
         });
@@ -238,51 +385,8 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
         const candidates = info.candidates || [];
         if (candidates.length > 1) span.dataset.candidates = String(candidates.length);
         else delete span.dataset.candidates;
-        const sources = new Map<string, {rootID: string, notebook: string, path: string, context: string, anchor: string, count: number}>();
-        for (const s of info.sources || []) {
-            const row = sources.get(s.id);
-            if (row) row.count++;
-            else sources.set(s.id, {rootID: s.rootID, notebook: s.notebook, path: getNotebookName(s.notebook) + s.path, context: s.context, anchor: s.anchor, count: 1});
-        }
-        // 编辑器尚在合并输入时，本块以当前 DOM 为准。其他来源仍由内核校验。
-        const local = Array.from(block.querySelectorAll<HTMLElement>('span[data-type~="pre-block-ref"]')).filter(item =>
-            item.dataset.target === name && item.dataset.notebook === box && item.dataset.kind === kind);
-        const localID = block.dataset.nodeId;
-        const count = (info.sources?.length || 0) - (sources.get(localID)?.count || 0) + local.length;
-        const localText = block.innerText.replace(/\u200b/g, "");
-        sources.set(localID, {rootID, notebook, path: sources.get(localID)?.path || getNotebookName(notebook) + "/" + (protyle.title?.editElement?.textContent || ""),
-            anchor, context: sourceExcerpt(localText, anchor), count: local.length});
-        const heading = document.createElement("div");
-        heading.textContent = `${lang.preRefSources} (${count})`;
-        const list = document.createElement("div");
-        list.className = "b3-list pre-ref__group pre-ref__sources";
-        list.setAttribute("role", "group");
-        list.setAttribute("aria-label", heading.textContent);
+        const {heading, sources, count, checkboxes} = renderSources(protyle, span, block, section, info.sources || [], true, () => dialog.destroy());
         edited();
-        const checkboxes = new Map<string, HTMLInputElement>();
-        for (const [id, row] of sources) {
-            const line = document.createElement("div");
-            line.className = "pre-ref__source";
-            const checkbox = document.createElement("input");
-            checkbox.type = "checkbox";
-            checkbox.hidden = true;
-            checkbox.setAttribute("aria-label", row.path + " · " + row.anchor);
-            checkboxes.set(id, checkbox);
-            line.appendChild(checkbox);
-            const link = button(line, "", () => {
-                dialog.destroy();
-                processSiYuanUri(protyle.app, "siyuan://blocks/" + id);
-            });
-            link.className = "b3-button b3-button--text pre-ref__link pre-ref__preview popover__block";
-            link.dataset.id = id;
-            link.dataset.notebookId = row.notebook;
-            const context = row.context || row.anchor;
-            const index = context.indexOf(row.anchor);
-            link.innerHTML = `<span class="ft__on-surface">${escape(row.path)}${row.count > 1 ? " × " + row.count : ""}</span>
-<span>${index < 0 ? escape(context) : escape(context.slice(0, index)) + "<mark>" + escape(row.anchor) + "</mark>" + escape(context.slice(index + row.anchor.length))}</span>`;
-            list.appendChild(line);
-        }
-        section.append(heading, list);
         const actions = () => {
             const row = document.createElement("div");
             row.className = "pre-ref__actions";
@@ -290,7 +394,7 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
             return row;
         };
         if (candidates.length === 0) {
-            const create = async (atPath: boolean) => {
+            const create = async (mode: "configured" | "child" | "path") => {
                 if (!current() || !available(box)) return;
                 const fresh = await queryPreRef(notebook, target);
                 if (!current()) return;
@@ -321,13 +425,30 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
                     await resolve(id, destination);
                 };
                 if (daily) createDailyNoteReference(protyle, name, box, onCreated);
-                else if (atPath) newFileAtPath({notebookId: box, name, isValid, beforeCreate, onCreated});
+                else if (mode === "child" && box === notebook) newSubDocByRefHint(protyle, name, onCreated);
+                else if (mode === "path") newFileAtPath({notebookId: box, name, isValid, beforeCreate, onCreated});
                 else void createConfiguredDocument({notebook: box, title: name, purpose: "reference",
                     contextID: box === notebook ? documentParentID(protyle.path) : null, reuse: true}, {isValid, beforeCreate, onCreated});
             };
-            const row = actions();
-            button(row, daily ? lang.fileTree11 : lang.newFileRef, () => create(false));
-            if (!daily) button(row, lang.newFileAtPath, () => create(true));
+            if (daily) {
+                button(actions(), lang.fileTree11, () => create("configured"));
+                return;
+            }
+            const allowChild = box === notebook && getConfiguredEntryVisibility("editor.ref.newSubDoc");
+            const sameLocation = allowChild && await isConfiguredCreateTargetCurrentSubDoc(protyle, "ref").catch(() => false);
+            if (!current() || !available(box)) return;
+            const menu = document.createElement("div");
+            menu.className = "b3-list b3-list--background pre-ref__create";
+            const add = (mode: "configured" | "child" | "path", label: string) => {
+                const item = button(menu, "", () => create(mode));
+                item.className = "b3-list-item pre-ref__result";
+                item.innerHTML = `<svg class="b3-list-item__graphic"><use xlink:href="#${mode === "path" ? "iconFolder" : "iconFile"}"></use></svg>
+<span class="b3-list-item__text">${escape(label)} <mark>${escape(name)}</mark></span>`;
+            };
+            if (!sameLocation && getConfiguredEntryVisibility("editor.ref.newFile")) add("configured", lang.newFile);
+            if (allowChild) add("child", lang.newSubDoc);
+            if (getConfiguredEntryVisibility("editor.ref.newFileAtPath")) add("path", lang.newFileAtPath);
+            if (menu.childElementCount) section.insertBefore(menu, heading);
             return;
         }
         if (candidates.length === 1) {
@@ -338,7 +459,7 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
         }
         const choices = document.createElement("form");
         choices.className = "pre-ref__group";
-        choices.append(lang.preRefTarget);
+        choices.append(`${lang.preRefTarget} (${candidates.length})`);
         for (const candidate of candidates) {
             const label = document.createElement("label");
             label.className = "pre-ref__source";

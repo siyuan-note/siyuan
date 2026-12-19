@@ -338,7 +338,9 @@ type SettingEditor struct {
 	SpellcheckLanguages []string `json:"spellcheckLanguages" api:"optional,nullable"`
 	HashTagSearch       *bool    `json:"hashTagSearch" api:"optional,nullable"`
 	OnlySearchForDoc    bool     `json:"onlySearchForDoc" api:"optional,nullable"`
-	// AutoCloseRefBrackets 默认关闭；启用后输入 [[ 自动补全 ]]，输入 ]] 时引用同名文档、日记或新建文档。
+	// RefCloseAction 仅适用于手动完成自动闭合的双括号。0（默认）沿用同名文档、日记或新建文档；1 在目标笔记本内按标题匹配，未找到时插入预引用，重名时手选。其他值和 null 恢复默认。
+	RefCloseAction int `json:"refCloseAction" api:"optional,nullable"`
+	// AutoCloseRefBrackets 默认关闭；启用后自动补全 ]] 或 】】，手动键入闭合符时按 RefCloseAction 完成引用。
 	AutoCloseRefBrackets    bool   `json:"autoCloseRefBrackets" api:"optional,nullable"`
 	BacklinkExpandCount     int    `json:"backlinkExpandCount" api:"optional,nullable"`
 	BackmentionExpandCount  int    `json:"backmentionExpandCount" api:"optional,nullable"`

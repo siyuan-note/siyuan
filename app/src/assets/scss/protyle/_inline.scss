@@ -54,6 +54,15 @@
     padding-bottom: 4px;
   }
 
+  &__create .pre-ref__result {
+    padding-block: 2px;
+  }
+
+  &__popover {
+    width: min(360px, calc(100vw - 16px));
+    padding: 12px;
+  }
+
   &__sources {
     --pre-ref-path-size: .875em;
     max-height: min(13em, 26vh);
@@ -123,6 +132,7 @@ html[data-frontend="browser-mobile"] .pre-ref {
   max-height: none;
 
   .pre-ref__source,
+  .pre-ref__create .pre-ref__result,
   [data-action="edit"] {
     min-height: 36px;
   }
@@ -200,8 +210,8 @@ html[data-frontend="browser-mobile"] .pre-ref {
       margin-inline-start: 2px;
     }
 
-    &[data-candidates]::after {
-      content: attr(data-candidates);
+    &[data-pre-ref-count]::after {
+      content: attr(data-pre-ref-count);
     }
 
     &:hover {

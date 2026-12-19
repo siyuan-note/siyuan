@@ -29,9 +29,9 @@ const browserCases = async (source: string, helpers: string) => {
         refExpired: "Missing source", embedToBlocks: "Convert to regular blocks", embedToReferences: "Convert to references",
     }} as unknown as typeof window.siyuan;
     let replayReloads = 0;
-    const copiedHelpers = new Function("Constants", "BLOCK_SELECTION_MODE_CLASS", "reloadProtyle", helpers +
+    const copiedHelpers = new Function("Constants", "BLOCK_SELECTION_MODE_CLASS", "reloadProtyle", "queuePreRefCounts", helpers +
         "; return {clearBlockElement, remapTabsDOMIDs, wrapPastedTabItems, removeFoldHeading, onTransaction};")(
-        constants, "block-selection-mode", () => replayReloads++);
+        constants, "block-selection-mode", () => replayReloads++, () => {});
     let context: {allowChildOperation: boolean; targetElement: Element} | undefined;
     let hook: () => void;
     let pending: Promise<void> = Promise.resolve();

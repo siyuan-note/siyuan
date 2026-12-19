@@ -166,7 +166,7 @@ test("database attribute updates restore the flashcard badge after rebuilding bl
         Constants: {ZWSP: "\u200b"}, invalidateTrackedRangesByOperations: noop, invalidateViewFoldRequests: noop,
         handleViewFoldSourceOperation: noop, syncBlockDirection: noop, applyViewFoldStates: noop,
         isUndoViewportPreserved: noop, queueHeadingNumberRefresh: noop, refreshHeadingFoldIndicators: noop,
-        shouldReloadForEmbedConversion: noop, shouldReloadForHeadingBatch: noop, MERMAID_LAYOUT_ATTR: "mermaid-layout",
+        queuePreRefCounts: noop, shouldReloadForEmbedConversion: noop, shouldReloadForHeadingBatch: noop, MERMAID_LAYOUT_ATTR: "mermaid-layout",
     };
     runInNewContext(transpileModule([applyDeclaration, onTransaction].map(item => item.getText(source).replace(/^export /, "")).join("\n") +
         "\nglobalThis.onTransaction = onTransaction;", {compilerOptions: {target: ScriptTarget.ES2021}}).outputText, sandbox);

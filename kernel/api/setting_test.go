@@ -59,12 +59,20 @@ func TestSetEditorNullRestoresDefault(t *testing.T) {
 	model.Conf.Editor.Load().DisplayBookmarkIcon = false
 	model.Conf.Editor.Load().Emoji = []string{"1f600"}
 
-	code, message, _ := settingContractRequest(t, "setEditor", setEditor, `{"displayBookmarkIcon":null,"emoji":null}`)
+	code, message, _ := settingContractRequest(t, "setEditor", setEditor, `{"refCloseAction":1}`)
+	if code != 0 || model.Conf.Editor.Load().RefCloseAction != 1 {
+		t.Fatalf("saving pre-reference mode failed: %s", message)
+	}
+	code, message, _ = settingContractRequest(t, "setEditor", setEditor, `{"autoCloseRefBrackets":true}`)
+	if code != 0 || model.Conf.Editor.Load().RefCloseAction != 1 {
+		t.Fatalf("omitting refCloseAction changed the preference: %s", message)
+	}
+	code, message, _ = settingContractRequest(t, "setEditor", setEditor, `{"displayBookmarkIcon":null,"emoji":null,"refCloseAction":null}`)
 	if code != 0 {
 		t.Fatalf("save failed: %s", message)
 	}
 	editor := model.Conf.Editor.Load()
-	if !editor.DisplayBookmarkIcon || !reflect.DeepEqual(editor.Emoji, conf.NewEditor().Emoji) {
+	if !editor.DisplayBookmarkIcon || editor.RefCloseAction != 0 || !reflect.DeepEqual(editor.Emoji, conf.NewEditor().Emoji) {
 		t.Fatalf("null did not restore editor defaults: %+v", editor)
 	}
 }

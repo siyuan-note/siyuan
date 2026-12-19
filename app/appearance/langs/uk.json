@@ -1,4 +1,6 @@
 {
+	"refCloseAction": "Якщо документ не знайдено",
+	"insertPreBlockRef": "Вставити попереднє посилання",
 	"cloudMCPLocalClient": "Локальне перенаправлення не дає змоги перевірити справжність клієнта. Переконайтеся, що ви самі почали підключення.",
 	"cloudMCP": "SiYuan Cloud MCP",
 	"cloudMCPEnable": "Увімкнути хмарний MCP",
@@ -929,7 +931,7 @@
 	"ocrNoText": "Немає тексту OCR",
 	"ocrFailed": "Помилка розпізнавання OCR",
 	"autoCloseRefBrackets": "Автозакриття <code class='fn__code'>[[</code> або <code class='fn__code'>【【</code>",
-	"autoCloseRefBracketsTip": "Після ввімкнення під час введення <code class='fn__code'>[[</code> або <code class='fn__code'>【【</code> автоматично додається <code class='fn__code'>]]</code> або <code class='fn__code'>】】</code>; введення <code class='fn__code'>]]</code> або <code class='fn__code'>】】</code> завершує посилання на документ із точно збіжною назвою або створює новий документ",
+	"autoCloseRefBracketsTip": "Коли ввімкнено введення <code class='fn__code'>[[</code> або <code class='fn__code'>【【</code> автоматично додає <code class='fn__code'>]]</code> або <code class='fn__code'>】】</code>. Введіть <code class='fn__code'>]]</code> або <code class='fn__code'>】】</code>, щоб завершити посилання",
 	"exitWaiting": "Завершення роботи, зачекайте...",
 	"exitWaitFailed": "Не вдалося підтвердити завершення роботи. Повторіть спробу або закрийте це діалогове вікно й продовжуйте чекати",
 	"previousExitWaiting": "Очікування завершення попереднього сеансу...",

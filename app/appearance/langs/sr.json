@@ -1,4 +1,6 @@
 {
+	"refCloseAction": "Када документ није пронађен",
+	"insertPreBlockRef": "Уметни прелиминарну референцу",
 	"cloudMCPLocalClient": "Локално преусмеравање не омогућава проверу идентитета клијента. Уверите се да сте ви покренули везу.",
 	"cloudMCP": "SiYuan Cloud MCP",
 	"cloudMCPEnable": "Омогући MCP у облаку",
@@ -929,7 +931,7 @@
 	"ocrNoText": "Нема OCR текста",
 	"ocrFailed": "OCR препознавање није успело",
 	"autoCloseRefBrackets": "Аутоматски затвори <code class='fn__code'>[[</code> или <code class='fn__code'>【【</code>",
-	"autoCloseRefBracketsTip": "Nakon uključivanja kucanje <code class='fn__code'>[[</code> ili <code class='fn__code'>【【</code> automatski dodaje <code class='fn__code'>]]</code> ili <code class='fn__code'>】】</code>; kucanje <code class='fn__code'>]]</code> ili <code class='fn__code'>】】</code> dovršava referencu na dokument sa tačno istim naslovom ili pravi novi dokument",
+	"autoCloseRefBracketsTip": "Када је омогућено унос <code class='fn__code'>[[</code> или <code class='fn__code'>【【</code> аутоматски додаје <code class='fn__code'>]]</code> или <code class='fn__code'>】】</code>. Унесите <code class='fn__code'>]]</code> или <code class='fn__code'>】】</code> да бисте довршили референцу",
 	"exitWaiting": "Затварање, сачекајте...",
 	"exitWaitFailed": "Није могуће потврдити да је затварање завршено. Покушајте поново или затворите овај дијалог и наставите да чекате",
 	"previousExitWaiting": "Чека се завршетак претходног затварања...",

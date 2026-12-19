@@ -1,3 +1,4 @@
+import {getAllEditor} from "../../layout/getAll";
 import {getConfiguredEntryVisibility} from "../../config/entryVisibility/runtime";
 import {fetchSyncPost} from "../../util/fetch";
 import {escapeHtmlTextAndAttr as escape} from "../../util/escape";
@@ -35,19 +36,55 @@ export const queryPreRef = async (notebook: string, target: PreBlockRefTargetInp
     return response?.code === 0 ? response.data : undefined;
 };
 
+// 手动闭合时只匹配当前笔记本内的完整标题。普通引用搜索只返回首个精确匹配，不能判断重名。
+export const getPreRefCloseItems = async (protyle: IProtyle, key: string): Promise<IHintData[]> => {
+    const notebook = protyle.notebookId;
+    const rootID = protyle.block.rootID;
+    const target = preRefTarget(notebook, key);
+    if (!target.title || !rootID || protyle.options.history?.created || protyle.options.history?.snapshot ||
+        !preRefNotebooks(notebook).some(n => n.id === notebook)) return [];
+    const info = await queryPreRef(notebook, target);
+    if (!info || protyle.notebookId !== notebook || protyle.block.rootID !== rootID ||
+        !preRefNotebooks(notebook).some(n => n.id === notebook)) return [];
+    const candidates = info.candidates || [];
+    const items: IHintData[] = [];
+    for (const candidate of candidates) {
+        if (candidate.id === rootID) continue;
+        const title = escape(candidate.title);
+        items.push({
+            value: `<span data-type="block-ref" data-id="${escape(candidate.id)}" data-subtype="d">${title}</span>`,
+            html: `<div class="b3-list-item__first"><svg class="b3-list-item__graphic popover__block" data-id="${escape(candidate.id)}" data-notebook-id="${escape(notebook)}"><use xlink:href="#iconFile"></use></svg><span class="b3-list-item__text">${title}</span></div>
+<div class="b3-list-item__meta b3-list-item__showall">${escape(candidate.path)}</div>`,
+        });
+    }
+    if (candidates.length !== 1 || !items.length) {
+        items.push({
+            value: preRefSpan(target),
+            html: `<div class="b3-list-item__first"><svg class="b3-list-item__graphic"><use xlink:href="#iconRef"></use></svg><span class="b3-list-item__text">${window.siyuan.languages.preBlockRef} <mark>${escape(target.title)}</mark></span></div>`,
+        });
+    }
+    return items;
+};
+
 // 计数、日记和关键词建议复用一次查询。正文超过单次上限时分批，避免逐处读取来源路径。
 const queryHints = async (notebook: string, targets: PreBlockRefTargetInput[], related: boolean) => {
     const items: PreBlockRefHint[] = [];
     for (let i = 0; i < targets.length; i += 128) {
-        const response = await fetchSyncPost("/api/block/getPreBlockRef", {
+        const read = () => fetchSyncPost("/api/block/getPreBlockRef", {
             notebook, target: targets[i], hints: {additional: targets.slice(i + 1, i + 128), related: related && i === 0},
         }, undefined, false).catch((): undefined => undefined);
+        let response = await read();
+        // 索引锁可能正由其他窗口持有。仅正文角标延迟重试一次，补全菜单不等待。
+        if (!related && response?.code === -1) {
+            await new Promise(resolve => window.setTimeout(resolve, 180));
+            response = await read();
+        }
         if (response?.code === 0 && response.data?.hints) items.push(...response.data.hints);
     }
     return items;
 };
 
-// 按目标合并同一批次的请求。只更新仍在原编辑器中的标记，不持久化候选提示。
+// 按目标合并同一批次的请求。只更新仍在原编辑器中的标记，不持久化角标。
 export const renderPreRefCounts = async (protyle: IProtyle, roots: Element[]) => {
     const notebook = protyle.notebookId;
     const rootID = protyle.block.rootID;
@@ -69,10 +106,38 @@ export const renderPreRefCounts = async (protyle: IProtyle, roots: Element[]) =>
         groups.get(JSON.stringify(target))?.spans.forEach(span => {
             if (!protyle.wysiwyg.element.contains(span) || span.dataset.target !== hint.value ||
                 span.dataset.notebook !== hint.notebook || (span.dataset.kind || "document") !== hint.kind) return;
+            if (hint.count > 1) span.dataset.preRefCount = String(hint.count);
+            else delete span.dataset.preRefCount;
             if (hint.matches > 1) span.dataset.candidates = String(hint.matches);
             else delete span.dataset.candidates;
         });
     }
+};
+
+let countTimer: number;
+
+// 本地写入不会重新渲染当前段落。合并连续输入，移除最后一个标记时通过撤销数据识别原有预引用。
+export const queuePreRefCounts = (protyle: IProtyle, operations: IOperation[], undo?: IOperation[]) => {
+    const containsMark = (op: IOperation) => "data" in op && typeof op.data === "string" && op.data.includes("pre-block-ref");
+    if (!operations.some(containsMark) && !undo?.some(containsMark)) {
+        // 远端和撤销回放没有原始 HTML，替换前检查当前视图中即将移除的标记。
+        if (undo) return;
+        const replaced = new Set(operations.filter(op => op.action === "delete" || op.action === "update").map(op => op.id));
+        if (!replaced.size || !Array.from(protyle.wysiwyg.element.querySelectorAll('span[data-type~="pre-block-ref"]'))
+            .some(span => replaced.has(span.closest<HTMLElement>("[data-node-id]")?.dataset.nodeId))) return;
+    }
+    clearTimeout(countTimer);
+    countTimer = window.setTimeout(async () => {
+        const open = new Set([protyle, ...getAllEditor().map(editor => editor?.protyle)]);
+        const affected = Array.from(open).filter(editor => editor?.wysiwyg?.element?.isConnected &&
+            editor.wysiwyg.element.querySelector('span[data-type~="pre-block-ref"]'));
+        if (!affected.length) return;
+        await fetchSyncPost("/api/sqlite/flushTransaction", {}, undefined, false).catch(() => false);
+        // 内核以 TryLock 保护索引，同时请求会使部分页签拿不到计数。
+        for (const editor of affected) {
+            if (editor.wysiwyg?.element?.isConnected) await renderPreRefCounts(editor, [editor.wysiwyg.element]);
+        }
+    }, 350);
 };
 
 export const getPreRefHints = async (key: string, protyle: IProtyle, dailyNotes: IHintData[] = [], anchor = ""): Promise<IHintData[]> => {

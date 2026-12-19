@@ -154,6 +154,57 @@ func TestLocalStateMigrationLocked(t *testing.T) {
 	checkLocalStateAbsent(t, util.LocalDir)
 }
 
+func TestLocalStateBlockedTarget(t *testing.T) {
+	for _, parent := range []bool{false, true} {
+		t.Run(map[bool]string{false: "directory-at-file", true: "file-at-directory"}[parent], func(t *testing.T) {
+			notebookArchiveTestWorkspace(t)
+			source := filepath.Join(util.DataDir, "storage", "local.json")
+			target := filepath.Join(util.LocalDir, "local.json")
+			writeLocalStateFixture(t, source, localStateFixtures["local.json"])
+			blocked := target
+			if parent {
+				blocked = util.LocalDir
+				writeLocalStateFixture(t, blocked, "unrelated")
+			} else if err := os.MkdirAll(blocked, 0700); err != nil {
+				t.Fatal(err)
+			}
+			if err := migrateLocalState(); err == nil {
+				t.Fatal("migration accepted a blocked destination")
+			}
+			if storage, err := getLocalStorageWithError(); err != nil || storage["plugin-key"] != "keep" {
+				t.Fatalf("legacy storage unavailable: %v %v", storage, err)
+			}
+			if _, err := SetLocalStorageVals(map[string]any{"new": true}); err == nil {
+				t.Fatal("wrote through blocked destination")
+			}
+			journal, err := json.Marshal(settingsResetJournal{Version: 2, Files: make([]settingsResetFile, 3)})
+			if err != nil {
+				t.Fatal(err)
+			}
+			writeLocalStateFixture(t, settingsResetJournalPath(), string(journal))
+			if err := recoverSettingsReset(); err == nil {
+				t.Fatal("reset recovery removed a blocked destination")
+			}
+			checkLocalStateFile(t, settingsResetJournalPath(), string(journal))
+			checkLocalStateFile(t, source, localStateFixtures["local.json"])
+			if parent {
+				checkLocalStateFile(t, blocked, "unrelated")
+			}
+			if err := os.Remove(blocked); err != nil {
+				t.Fatal(err)
+			}
+			if err := recoverSettingsReset(); err != nil {
+				t.Fatal(err)
+			}
+			if err := migrateLocalState(); err != nil {
+				t.Fatal(err)
+			}
+			checkLocalStateFile(t, target, localStateFixtures["local.json"])
+			checkLocalStateAbsent(t, source)
+		})
+	}
+}
+
 func TestLocalStateMigrationRetry(t *testing.T) {
 	notebookArchiveTestWorkspace(t)
 	source := filepath.Join(util.DataDir, "storage", "local.json")
@@ -174,6 +225,27 @@ func TestLocalStateMigrationRetry(t *testing.T) {
 		t.Fatal(err)
 	}
 	checkLocalStateAbsent(t, source)
+	checkLocalStateFile(t, target, "current")
+
+	// 模拟归档已落盘但原件删除失败，下次启动应复用已核验的副本。
+	writeLocalStateFixture(t, source, "old")
+	if err := migrateLocalState(); err != nil {
+		t.Fatal(err)
+	}
+	backups, err := os.ReadDir(blocked)
+	if err != nil || len(backups) != 1 {
+		t.Fatalf("duplicate conflict backups: %v %v", backups, err)
+	}
+	archived := filepath.Join(blocked, backups[0].Name(), "local.json")
+	checkLocalStateFile(t, archived, "old")
+	checkLocalStateAbsent(t, source)
+	writeLocalStateFixture(t, source, "old")
+	writeLocalStateFixture(t, archived, "changed")
+	if err := migrateLocalState(); err == nil {
+		t.Fatal("trusted an altered backup")
+	}
+	checkLocalStateFile(t, archived, "changed")
+	checkLocalStateFile(t, source, "old")
 	checkLocalStateFile(t, target, "current")
 }
 
@@ -247,6 +319,81 @@ func TestLocalStateDataImport(t *testing.T) {
 	}
 }
 
+func TestLocalStateCaseVariants(t *testing.T) {
+	zeroAndClear(dataImportTestWorkspace(t))
+	source := t.TempDir()
+	for name, value := range localStateFixtures {
+		writeLocalStateFixture(t, filepath.Join(source, "storage", strings.ToUpper(name)), value)
+	}
+	// 同一组路径在大小写敏感的卷上是独立用户文件，在不敏感的卷上则是旧版状态。
+	_, err := os.Stat(filepath.Join(source, "storage", "local.json"))
+	if err != nil && !os.IsNotExist(err) {
+		t.Fatal(err)
+	}
+	aliases := err == nil
+	plan, err := PrepareDataImport(dataImportTestZip(t, source))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = CommitDataImport(plan.ID, "skip", ""); err != nil {
+		t.Fatal(err)
+	}
+	if GetLocalStorage()["plugin-key"] != nil {
+		t.Error("activated imported local storage")
+	}
+	if aliases {
+		backups, err := os.ReadDir(filepath.Join(util.LocalDir, "backup"))
+		if err != nil || len(backups) != 1 {
+			t.Fatalf("missing imported backup: %v %v", backups, err)
+		}
+		for name, value := range localStateFixtures {
+			checkLocalStateFile(t, filepath.Join(util.LocalDir, "backup", backups[0].Name(), strings.ToUpper(name)), value)
+			checkLocalStateAbsent(t, filepath.Join(util.DataDir, "storage", name))
+		}
+	}
+	for name, value := range localStateFixtures {
+		path := filepath.Join(util.DataDir, "storage", strings.ToUpper(name))
+		if aliases {
+			writeLocalStateFixture(t, path, value)
+		} else {
+			checkLocalStateFile(t, path, value)
+		}
+		if PathsAffectSync(path) == aliases {
+			t.Errorf("wrong sync decision for %s, aliases=%v", path, aliases)
+		}
+	}
+	archive, err := exportData(filepath.Join(util.TempDir, "export", "case"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	reader, err := zip.OpenReader(archive)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer reader.Close()
+	exported := map[string]bool{}
+	for _, file := range reader.File {
+		exported[strings.ToLower(filepath.Base(file.Name))] = true
+	}
+	if err = migrateLocalState(); err != nil {
+		t.Fatal(err)
+	}
+	for name, value := range localStateFixtures {
+		if exported[name] == aliases {
+			t.Errorf("wrong export decision for %s, aliases=%v", name, aliases)
+		}
+		old := filepath.Join(util.DataDir, "storage", strings.ToUpper(name))
+		current := filepath.Join(util.LocalDir, name)
+		if aliases {
+			checkLocalStateFile(t, current, value)
+			checkLocalStateAbsent(t, old)
+		} else {
+			checkLocalStateFile(t, old, value)
+			checkLocalStateAbsent(t, current)
+		}
+	}
+}
+
 func TestLocalStateDataExport(t *testing.T) {
 	notebookArchiveTestWorkspace(t)
 	for name, data := range localStateFixtures {
@@ -294,7 +441,12 @@ func TestLocalStateSyncAndCheckout(t *testing.T) {
 		if err := migrateLocalState(); err != nil {
 			t.Fatal(err)
 		}
+		// 在不区分大小写的卷上，让一端的旧版文件使用不同的大小写，另一端使用标准文件名。
+		_, aliasErr := os.Stat(filepath.Join(data, "STORAGE"))
 		for name := range localStateFixtures {
+			if device == "a" && aliasErr == nil {
+				name = strings.ToUpper(name)
+			}
 			writeLocalStateFixture(t, filepath.Join(data, "storage", name), "legacy-"+device)
 		}
 		repoPath := filepath.Join(root, "repo")
@@ -324,7 +476,7 @@ func TestLocalStateSyncAndCheckout(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, file := range files {
-		if _, ok := localStateFixtures[filepath.Base(file.Path)]; ok {
+		if _, ok := localStateFixtures[strings.ToLower(filepath.Base(file.Path))]; ok {
 			t.Fatalf("indexed local state %s", file.Path)
 		}
 	}

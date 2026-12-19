@@ -82,7 +82,9 @@ Workspace-root entries:
 
 Each workspace keeps its own `local/` folder for local storage (`local.json`), recent documents (`recent-doc.json`), reference usage (`ref-used.json`), view state (`view-state.json`) and backups of damaged view state (`view-state-corrupted-*.json`). Sync, repository snapshots and Data exports exclude this folder. To keep these records, close SiYuan and back up the entire workspace.
 
-On each writable startup, the kernel moves these files from the legacy `data/storage/` directory. If the two copies differ, it keeps the current copy and archives the old one in `local/backup/`. Failed migrations retain the originals for the next startup. Read-only sessions can still read the old files. Importing an older Data archive saves its local state in `local/backup/` without activating it, even in an empty workspace.
+On each writable startup, the kernel moves these files from the legacy `data/storage/` directory. Paths that differ in case count as legacy state only if they refer to the same file. If the two copies differ, the kernel keeps the current copy and archives the old one in `local/backup/<SHA-256 of the old file>/`. Failed migrations retain the originals for the next startup. On retry, the kernel verifies existing backups before reusing them.
+
+Read-only sessions can still read unmigrated files. If a regular file blocks the `local/` directory or a directory occupies the destination file's path, the kernel can read the old file and leaves the blocking item untouched. Resolve the conflict and restart to retry. Importing an older Data archive saves its local state in a separate folder under `local/backup/` without activating it, even in an empty workspace.
 
 Sync and snapshots still ignore the old paths in case an older version recreates the files. Existing exclusions for the user guide, its sample databases and the file system checks still apply.
 

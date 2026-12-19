@@ -17,37 +17,108 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
-// 只匹配旧版 data/storage 直属的本机文件，插件和笔记本中的同名文件仍是用户数据。
-func isLegacyLocalState(name string) bool {
-	switch name {
+// 旧版状态只位于 data/storage 直属目录。损坏备份保留原有的标识部分。
+func legacyLocalStateName(name string) string {
+	lower := strings.ToLower(name)
+	switch lower {
 	case "local.json", "recent-doc.json", "ref-used.json", "view-state.json":
-		return true
+		return lower
 	}
-	return strings.HasPrefix(name, "view-state-corrupted-") && strings.HasSuffix(name, ".json")
+	const prefix, suffix = "view-state-corrupted-", ".json"
+	if strings.HasPrefix(lower, prefix) && strings.HasSuffix(lower, suffix) {
+		return prefix + name[len(prefix):len(name)-len(suffix)] + suffix
+	}
+	return ""
 }
 
-// 只读打开旧工作空间或上次迁移失败时，仍可读取未迁移的原件。写入始终使用新路径。
+// 大小写不同的路径必须指向同一个文件，避免迁移或排除区分大小写的卷上的独立用户文件。
+func matchesLegacyLocalState(root, dir, name string) (bool, error) {
+	if !strings.EqualFold(dir, "storage") {
+		return false, nil
+	}
+	canonical := legacyLocalStateName(name)
+	if canonical == "" {
+		return false, nil
+	}
+	if dir == "storage" && name == canonical {
+		return true, nil
+	}
+	expected, err := os.Lstat(filepath.Join(root, "storage", canonical))
+	if os.IsNotExist(err) {
+		return false, nil
+	}
+	if err != nil {
+		return false, err
+	}
+	actual, err := os.Lstat(filepath.Join(root, dir, name))
+	if os.IsNotExist(err) {
+		return false, nil
+	}
+	if err != nil {
+		return false, err
+	}
+	return os.SameFile(expected, actual), nil
+}
+
+var errLocalStateOccupied = errors.New("local state path occupied")
+
+// 只接受普通文件。单独标识同名文件或目录占位，不能将链接、访问失败误判为文件缺失。
+func validateLocalStateFile(path string) error {
+	dir := filepath.Dir(path)
+	parent, err := os.Lstat(dir)
+	if err != nil {
+		return err
+	}
+	if parent.Mode().IsRegular() {
+		return &os.PathError{Op: "open", Path: dir, Err: errLocalStateOccupied}
+	}
+	if !parent.IsDir() {
+		return fmt.Errorf("invalid local state directory: %s", dir)
+	}
+	info, err := os.Lstat(path)
+	if err != nil {
+		return err
+	}
+	if info.IsDir() {
+		return &os.PathError{Op: "open", Path: path, Err: errLocalStateOccupied}
+	}
+	if !info.Mode().IsRegular() {
+		return fmt.Errorf("invalid local state target: %s", path)
+	}
+	return nil
+}
+
+func checkLocalStateTarget(path string) error {
+	err := validateLocalStateFile(path)
+	if os.IsNotExist(err) {
+		return nil
+	}
+	return err
+}
+
+// 只读或迁移受阻时可读旧文件。新文件已存在但读取失败时仍返回原错误，避免使用过期状态。
 func readLocalStateFile(name string) (data []byte, path string, err error) {
 	path = filepath.Join(util.LocalDir, name)
-	if util.IsSymlinkPath(util.LocalDir) || util.IsSymlinkPath(path) {
-		return nil, path, fmt.Errorf("unexpected local state link: %s", path)
-	}
-	data, err = filelock.ReadFile(path)
-	if !os.IsNotExist(err) {
-		return
-	}
-	legacy := filepath.Join(util.DataDir, "storage", name)
-	if info, statErr := os.Lstat(legacy); statErr == nil && info.Mode().IsRegular() && !util.IsSymlinkPath(filepath.Dir(legacy)) {
-		data, err = filelock.ReadFile(legacy)
+	if err = validateLocalStateFile(path); err != nil {
+		if !os.IsNotExist(err) && !errors.Is(err, errLocalStateOccupied) {
+			return
+		}
+		legacy := filepath.Join(util.DataDir, "storage", name)
+		if legacyErr := validateLocalStateFile(legacy); os.IsNotExist(legacyErr) {
+			return
+		} else if legacyErr != nil {
+			return nil, legacy, legacyErr
+		}
 		path = legacy
 	}
+	data, err = filelock.ReadFile(path)
 	return
 }
 
 func writeLocalStateFile(name string, data []byte) error {
 	path := filepath.Join(util.LocalDir, name)
-	if util.IsSymlinkPath(util.LocalDir) || util.IsSymlinkPath(path) {
-		return fmt.Errorf("unexpected local state link: %s", path)
+	if err := checkLocalStateTarget(path); err != nil {
+		return err
 	}
 	if err := os.MkdirAll(util.LocalDir, 0700); err != nil {
 		return err
@@ -69,7 +140,14 @@ func legacyLocalStateFiles(root string) ([]string, error) {
 	}
 	var files []string
 	for _, entry := range entries {
-		if entry.IsDir() || !isLegacyLocalState(entry.Name()) {
+		if entry.IsDir() {
+			continue
+		}
+		match, err := matchesLegacyLocalState(root, "storage", entry.Name())
+		if err != nil {
+			return nil, err
+		}
+		if !match {
 			continue
 		}
 		path := filepath.Join(dir, entry.Name())
@@ -85,8 +163,7 @@ func legacyLocalStateFiles(root string) ([]string, error) {
 	return files, nil
 }
 
-// 每批归档独立保存，保留原文件名和字节，包括无法解析的损坏备份。
-func newLocalStateBackup() (string, error) {
+func localStateBackupRoot() (string, error) {
 	dir := filepath.Join(util.LocalDir, "backup")
 	if util.IsSymlinkPath(util.LocalDir) || util.IsSymlinkPath(dir) {
 		return "", fmt.Errorf("unexpected local backup link: %s", dir)
@@ -94,7 +171,7 @@ func newLocalStateBackup() (string, error) {
 	if err := os.MkdirAll(dir, 0700); err != nil {
 		return "", err
 	}
-	return os.MkdirTemp(dir, util.CurrentTimeSecondsStr()+"-")
+	return dir, nil
 }
 
 // 每次启动检查旧路径，兼容降级后重新生成的文件。
@@ -128,19 +205,14 @@ func migrateLocalState() error {
 }
 
 func moveLocalStateFile(source string) error {
-	name := filepath.Base(source)
+	name := legacyLocalStateName(filepath.Base(source))
 	target := filepath.Join(util.LocalDir, name)
-	if util.IsSymlinkPath(util.LocalDir) {
-		return fmt.Errorf("unexpected local state link: %s", util.LocalDir)
-	}
 	original, err := dataImportFingerprint(source)
 	if err != nil {
 		return err
 	}
-	if info, statErr := os.Lstat(target); statErr == nil {
-		if !info.Mode().IsRegular() {
-			return fmt.Errorf("invalid local state target: %s", target)
-		}
+	statErr := validateLocalStateFile(target)
+	if statErr == nil {
 		current, err := dataImportFingerprint(target)
 		if err != nil {
 			return err
@@ -148,18 +220,22 @@ func moveLocalStateFile(source string) error {
 		if current == original {
 			return os.Remove(source)
 		}
-		backup, err := newLocalStateBackup()
+		backup, err := localStateBackupRoot()
 		if err != nil {
 			return err
 		}
-		target = filepath.Join(backup, name)
+		// 归档成功后删除原件仍可能失败。重试时按内容定位副本，复核两端后再删除原件。
+		target = filepath.Join(backup, original.SHA256, name)
+		statErr = validateLocalStateFile(target)
 		logging.LogWarnf("local state conflict, keeping current file and archiving [%s] to [%s]", source, target)
-	} else if !os.IsNotExist(statErr) {
-		return statErr
 	}
-	// data 可能单独挂载。先在目标目录刷盘并原子安装，核对副本后才删除旧文件。
-	if err = copyDataImportFile(source, target); err != nil {
-		return err
+	if os.IsNotExist(statErr) {
+		// data 可能单独挂载。先在目标目录刷盘并原子安装，不覆盖已有备份。
+		if err = copyDataImportFile(source, target); err != nil {
+			return err
+		}
+	} else if statErr != nil {
+		return statErr
 	}
 	copied, err := dataImportFingerprint(target)
 	if err != nil {
@@ -181,7 +257,12 @@ func archiveImportedLocalState(root string) (string, error) {
 	if err != nil || len(files) == 0 {
 		return "", err
 	}
-	backup, err := newLocalStateBackup()
+	dir, err := localStateBackupRoot()
+	if err != nil {
+		return "", err
+	}
+	// 导入的每批归档独立保存，保留原文件名和字节，包括无法解析的损坏备份。
+	backup, err := os.MkdirTemp(dir, util.CurrentTimeSecondsStr()+"-")
 	if err != nil {
 		return "", err
 	}

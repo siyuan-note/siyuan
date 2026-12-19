@@ -218,6 +218,9 @@ func settingsResetJournalPath() string { return filepath.Join(util.ConfDir, "set
 // writeSettingsReset 只协调三个固定配置文件；恢复日志保存原始磁盘字节，凭据维持已有加密形式。
 func writeSettingsReset(next [][]byte, write func(string, []byte) error) error {
 	paths := settingsResetPaths()
+	if err := checkLocalStateTarget(paths[1]); err != nil {
+		return err
+	}
 	journal := settingsResetJournal{Version: 2}
 	for _, path := range paths {
 		data, err := filelock.ReadFile(path)
@@ -279,8 +282,8 @@ func recoverSettingsReset() error {
 	if (journal.Version != 1 && journal.Version != 2) || len(journal.Files) != len(paths) {
 		return errors.New("unsupported settings reset journal")
 	}
-	if util.IsSymlinkPath(filepath.Dir(paths[1])) || util.IsSymlinkPath(paths[1]) {
-		return errors.New("unexpected settings reset storage link")
+	if err = checkLocalStateTarget(paths[1]); err != nil {
+		return err
 	}
 	for _, original := range journal.Files {
 		if original.Exists && !json.Valid(original.Data) || !original.Exists && len(original.Data) != 0 {

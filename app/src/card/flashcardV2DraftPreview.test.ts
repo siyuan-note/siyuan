@@ -227,3 +227,31 @@ test("draft renderer consumes its snapshot without model, block, context, or ses
     assert.equal(rendered.length, 1);
     assert.equal(JSON.stringify(model), before);
 });
+
+test("only draft previews offer a back button that closes the preview without submitting", () => {
+    const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
+    const preview = source.slice(source.indexOf("export const openFlashcardV2Preview ="), source.indexOf("export const openFlashcardV2SourceEditor ="));
+    const script = transpileModule(preview, {compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021}}).outputText;
+    for (const draft of [undefined, {models: [{}], doms: {}}]) {
+        let html = "";
+        let closed = 0;
+        let click: (event: unknown) => void;
+        const element = {
+            addEventListener: (_type: string, handler: typeof click) => {click = handler;},
+            querySelector: () => ({classList: {add() {}, remove() {}}}),
+        };
+        const exports = {} as {openFlashcardV2Preview: (ids: string[], index: number, data: unknown) => void};
+        runInNewContext(script, {
+            exports, window: {siyuan: {languages: {back: "Back"}, ws: {}}},
+            createSessionSurface: ({content}: {content: string}) => {
+                html = content;
+                return {element, destroy: () => {closed++;}};
+            },
+            bindFlashcardSourcePath() {}, renderFlashcardV2Card() {},
+        });
+        exports.openFlashcardV2Preview(["card"], 0, draft);
+        assert.equal(html.includes('data-type="back"'), Boolean(draft));
+        click({target: {closest: () => ({dataset: {type: "back"}})}});
+        assert.equal(closed, draft ? 1 : 0);
+    }
+});

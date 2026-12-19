@@ -220,3 +220,35 @@ func prepareMobileWorkspaceBaseDirTest(t *testing.T) (packageDir, workspaceBaseD
 	})
 	return packageDir, workspaceBaseDir
 }
+
+func TestMobileWorkspaceSelectionContract(t *testing.T) {
+	prepareMobileWorkspaceBaseDirTest(t)
+	if err := os.MkdirAll(filepath.Join(util.HomeDir, ".config", "siyuan"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	router := gin.New()
+	router.POST("/api/system/getMobileWorkspaceSelection", getMobileWorkspaceSelection)
+	router.POST("/api/system/setMobileWorkspaceSelection", setMobileWorkspaceSelection)
+	check := func(action, body string, wantSuccess, enabled bool) {
+		t.Helper()
+		result := httptest.NewRecorder()
+		req := httptest.NewRequest(http.MethodPost, "/api/system/"+action+"MobileWorkspaceSelection", strings.NewReader(body))
+		req.Header.Set("Content-Type", "application/json")
+		router.ServeHTTP(result, req)
+		var response struct {
+			Code int
+			Data apicontract.SystemMobileWorkspaceSelection
+		}
+		if err := json.Unmarshal(result.Body.Bytes(), &response); err != nil || (response.Code == 0) != wantSuccess || (wantSuccess && response.Data.Enabled != enabled) {
+			t.Fatalf("%s %s: %s", action, body, result.Body.String())
+		}
+	}
+	check("get", "", true, false)
+	check("set", `{"enabled":true}`, true, true)
+	check("set", `{}`, false, false)
+	check("get", "", true, true)
+	check("set", `{"enabled":false}`, true, false)
+	util.Container = util.ContainerStd
+	check("get", "", false, false)
+	check("set", `{"enabled":true}`, false, false)
+}

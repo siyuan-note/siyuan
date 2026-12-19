@@ -462,9 +462,13 @@ func RemoveWorkspacePath(paths []string, target string) []string {
 	return result
 }
 
-func ReadWorkspacePaths() (ret []string, err error) {
+func ReadWorkspacePaths() ([]string, error) {
+	return readWorkspacePaths(Container, HomeDir)
+}
+
+func readWorkspacePaths(container, home string) (ret []string, err error) {
 	ret = []string{}
-	workspaceConf := filepath.Join(HomeDir, ".config", "siyuan", "workspace.json")
+	workspaceConf := filepath.Join(home, ".config", "siyuan", "workspace.json")
 	data, err := os.ReadFile(workspaceConf)
 	if err != nil {
 		msg := fmt.Sprintf("read workspace conf [%s] failed: %s", workspaceConf, err)
@@ -481,9 +485,9 @@ func ReadWorkspacePaths() (ret []string, err error) {
 	}
 
 	var tmp []string
-	workspaceBaseDir := filepath.Dir(HomeDir)
+	workspaceBaseDir := filepath.Dir(home)
 	for _, d := range ret {
-		if ContainerIOS == Container && strings.Contains(d, "/Documents/") {
+		if ContainerIOS == container && strings.Contains(d, "/Documents/") {
 			// iOS 端沙箱路径会变化，需要转换为相对路径再拼接当前沙箱中的工作空间基路径
 			d = d[strings.Index(d, "/Documents/")+len("/Documents/"):]
 			d = filepath.Join(workspaceBaseDir, d)
@@ -502,9 +506,13 @@ func ReadWorkspacePaths() (ret []string, err error) {
 	return
 }
 
-func WriteWorkspacePaths(workspacePaths []string) (err error) {
+func WriteWorkspacePaths(workspacePaths []string) error {
+	return writeWorkspacePaths(HomeDir, workspacePaths)
+}
+
+func writeWorkspacePaths(home string, workspacePaths []string) (err error) {
 	workspacePaths = DeduplicateWorkspacePaths(workspacePaths)
-	workspaceConf := filepath.Join(HomeDir, ".config", "siyuan", "workspace.json")
+	workspaceConf := filepath.Join(home, ".config", "siyuan", "workspace.json")
 	data, err := gulu.JSON.MarshalJSON(workspacePaths)
 	if err != nil {
 		msg := fmt.Sprintf("marshal workspace conf [%s] failed: %s", workspaceConf, err)

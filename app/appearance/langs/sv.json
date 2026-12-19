@@ -23,7 +23,7 @@
 	"flashcardQASlash": "Repetera framåt, bakåt eller åt båda håll",
 	"flashcardMultiLineSlash": "En fråga, visa en huvudpunkt i taget",
 	"workspaceSelection": "Välj arbetsyta vid start",
-	"workspaceSelectionTip": "När detta är aktiverat ber skrivbordsappen dig välja en arbetsyta vid start. När det är inaktiverat öppnas den senast använda arbetsytan. Inställningen gäller alla arbetsytor på den här enheten",
+	"workspaceSelectionTip": "När detta är aktiverat ber appen dig välja en arbetsyta vid start. När det är inaktiverat öppnas den senast använda arbetsytan. Inställningen gäller alla arbetsytor på den här enheten",
 	"workspaceSelectionError": "Det gick inte att läsa eller spara inställningen för val av arbetsyta vid start",
 	"avSubItemsFilterScope": "Filteromfång",
 	"avSubItemsAll": "Alla poster",

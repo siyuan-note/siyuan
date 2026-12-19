@@ -3000,6 +3000,10 @@ export type SystemLoginAuthRequestInput = { "authCode": string; "captcha"?: stri
 
 export type SystemMessageData = { "msg": string; };
 
+export type SystemMobileWorkspaceSelection = { "enabled": boolean; };
+
+export type SystemMobileWorkspaceSelectionInput = { "enabled": boolean; };
+
 export type SystemNetworkProxy = { "host": string; "port": string; "scheme": string; };
 
 export type SystemNotebookCrypto = { "autoLockMinutes": number; "backupID"?: string; "checksum"?: string; "createdAt"?: number; "enabled": boolean; "historyKEKs"?: Array<string | null>; "kdfParams": SystemArgon2Params; "kekMAC"?: string; "kekVerifier": string | null; "masterSalt": string | null; "spec": number; "verifierNonce": string | null; };
@@ -10006,6 +10010,16 @@ export interface APIPOSTRoutes {
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated"];
     };
+    /**
+     * 读取移动端启动时是否选择工作空间。仅限移动端管理员，未设置时为关闭。
+     */
+    "/api/system/getMobileWorkspaceSelection": {
+        request: EmptyRequestInput;
+        response: { "code": 0; "data": SystemMobileWorkspaceSelection; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "none";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
     "/api/system/getMobileWorkspaces": {
         request: EmptyRequestInput;
         response: { "code": 0; "data": Array<string> | null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
@@ -10264,6 +10278,16 @@ export interface APIPOSTRoutes {
     "/api/system/setFollowSystemLockScreen": {
         request: LockScreenRequestInput;
         response: { "code": 0; "data": null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 设置移动端冷启动时是否选择工作空间。仅限可写移动端管理员，对本机所有工作空间生效，不同步。应用内主动切换会跳过一次选择。
+     */
+    "/api/system/setMobileWorkspaceSelection": {
+        request: SystemMobileWorkspaceSelectionInput;
+        response: { "code": 0; "data": SystemMobileWorkspaceSelection; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
         body: "json";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated","admin","writable"];

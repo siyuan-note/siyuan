@@ -178,6 +178,27 @@ var removeWorkspaceDirPhysically = contractHandler(apicontract.SystemRemoveWorks
 
 type Workspace = apicontract.SystemWorkspace
 
+var getMobileWorkspaceSelection = contractHandler(apicontract.SystemGetMobileWorkspaceSelection, func(c *gin.Context, request apicontract.EmptyRequest) apicontract.Response[apicontract.SystemMobileWorkspaceSelection] {
+	if !util.IsMobileContainer() {
+		return apicontract.Failure[apicontract.SystemMobileWorkspaceSelection](-1, "Only available on mobile")
+	}
+	enabled, err := util.MobileWorkspaceSelectionEnabled()
+	if err != nil {
+		return apicontract.Failure[apicontract.SystemMobileWorkspaceSelection](-1, err.Error())
+	}
+	return apicontract.Success(apicontract.SystemMobileWorkspaceSelection{Enabled: enabled})
+})
+
+var setMobileWorkspaceSelection = contractHandler(apicontract.SystemSetMobileWorkspaceSelection, func(c *gin.Context, request apicontract.SystemMobileWorkspaceSelection) apicontract.Response[apicontract.SystemMobileWorkspaceSelection] {
+	if !util.IsMobileContainer() {
+		return apicontract.Failure[apicontract.SystemMobileWorkspaceSelection](-1, "Only available on mobile")
+	}
+	if err := util.SetMobileWorkspaceSelection(request.Enabled); err != nil {
+		return apicontract.Failure[apicontract.SystemMobileWorkspaceSelection](-1, err.Error())
+	}
+	return apicontract.Success(request)
+})
+
 var getMobileWorkspaces = contractHandler(apicontract.SystemGetMobileWorkspaces, func(c *gin.Context, request apicontract.EmptyRequest) (ret apicontract.Response[[]string]) {
 	ret = apicontract.Success([]string(nil))
 
@@ -301,6 +322,9 @@ var setWorkspaceDir = contractHandler(apicontract.SystemSetWorkspaceDir, func(c 
 	}
 
 	if util.IsMobileContainer() {
+		if err := util.RememberMobileWorkspaceSwitch(path); err != nil {
+			logging.LogWarnf("remember mobile workspace switch failed: %s", err)
+		}
 		util.PushMsg(model.Conf.Language(42), 1000*15)
 		time.Sleep(2 * time.Second)
 	}

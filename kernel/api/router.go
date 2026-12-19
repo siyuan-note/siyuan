@@ -122,6 +122,8 @@ func registerSystemRoutes(ginServer *gin.Engine) {
 	ginServer.Handle("POST", "/api/system/setNetworkProxy", contractRouteHandlers(apicontract.SetNetworkProxy, setNetworkProxy)...)
 	ginServer.Handle("POST", "/api/system/setWorkspaceDir", contractRouteHandlers(apicontract.SystemSetWorkspaceDir, setWorkspaceDir)...)
 	ginServer.Handle("POST", "/api/system/getWorkspaces", contractRouteHandlers(apicontract.SystemGetWorkspaces, getWorkspaces)...)
+	ginServer.Handle("POST", "/api/system/getMobileWorkspaceSelection", contractRouteHandlers(apicontract.SystemGetMobileWorkspaceSelection, getMobileWorkspaceSelection)...)
+	ginServer.Handle("POST", "/api/system/setMobileWorkspaceSelection", contractRouteHandlers(apicontract.SystemSetMobileWorkspaceSelection, setMobileWorkspaceSelection)...)
 	ginServer.Handle("POST", "/api/system/getMobileWorkspaces", contractRouteHandlers(apicontract.SystemGetMobileWorkspaces, getMobileWorkspaces)...)
 	ginServer.Handle("POST", "/api/system/checkWorkspaceDir", contractRouteHandlers(apicontract.SystemCheckWorkspaceDir, checkWorkspaceDir)...)
 	ginServer.Handle("POST", "/api/system/createWorkspaceDir", contractRouteHandlers(apicontract.SystemCreateWorkspaceDir, createWorkspaceDir)...)

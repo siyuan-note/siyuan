@@ -23,7 +23,7 @@
 	"flashcardQASlash": "Review forward, in reverse, or both ways",
 	"flashcardMultiLineSlash": "One question, reveal key points one at a time",
 	"workspaceSelection": "Choose a workspace at startup",
-	"workspaceSelectionTip": "When enabled the desktop app asks you to choose a workspace at startup. When disabled it opens the last workspace you used. This setting applies to all workspaces on this device",
+	"workspaceSelectionTip": "When enabled the app asks you to choose a workspace at startup. When disabled it opens the last workspace you used. This setting applies to all workspaces on this device",
 	"workspaceSelectionError": "Unable to read or save the workspace startup setting",
 	"avSubItemsFilterScope": "Filter scope",
 	"avSubItemsAll": "All items",

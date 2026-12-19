@@ -23,7 +23,7 @@
 	"flashcardQASlash": "支援正向、反向或雙向複習",
 	"flashcardMultiLineSlash": "一個問題對應多個要點，可逐項揭示",
 	"workspaceSelection": "啟動時選擇工作空間",
-	"workspaceSelectionTip": "啟用後每次啟動桌面版時先選擇工作空間。停用時自動開啟上次使用的工作空間。此設定適用於本機所有工作空間",
+	"workspaceSelectionTip": "啟用後每次啟動應用程式時先選擇工作空間。停用時自動開啟上次使用的工作空間。此設定適用於本機所有工作空間",
 	"workspaceSelectionError": "無法讀取或儲存啟動時選擇工作空間的設定",
 	"avSubItemsFilterScope": "篩選範圍",
 	"avSubItemsAll": "所有條目",

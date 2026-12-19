@@ -5,6 +5,7 @@
 package model
 
 import (
+	"archive/zip"
 	"path/filepath"
 	"regexp"
 	"strings"
@@ -30,6 +31,66 @@ func setupDocxExportTest(t *testing.T) *fileOperationTestFixture {
 	Conf.Search.Store(conf.NewSearch())
 	Conf.System.Store(conf.NewSystem())
 	return fixture
+}
+
+func TestExportDocxParagraphIndent(t *testing.T) {
+	fixture := setupDocxExportTest(t)
+	tree := addFileOperationTestDoc(t, fixture, "20261219000000-abcdefg", "Indent", false)
+	const text = "\u3000正文"
+	tree.Root.FirstChild.AppendChild(&ast.Node{Type: ast.NodeText, Tokens: []byte(text)})
+	if _, err := filesys.WriteTree(tree); err != nil {
+		t.Fatal(err)
+	}
+
+	export := conf.NewExport()
+	export.ParagraphBeginningSpace = true
+	Conf.Export.Store(export)
+	for _, docx := range []bool{true, false} {
+		_, content, err := exportMarkdownHTML(tree.ID, t.TempDir(), docx, false)
+		if err != nil {
+			t.Fatal(err)
+		}
+		want := text
+		if !docx {
+			want = "\u3000\u3000" + text
+		}
+		if !strings.Contains(content, ">"+want+"</p>") {
+			t.Errorf("unexpected paragraph indentation for docx=%v: %q", docx, content)
+		}
+	}
+}
+
+func TestPandocDocxTemplateIndent(t *testing.T) {
+	template := filepath.Join("..", "..", "app", "pandoc", "pandoc-resources", "pandoc-template.docx")
+	dir := t.TempDir()
+	for _, indent := range []bool{false, true} {
+		args, err := appendPandocDocxTemplate(nil, dir, template, indent)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(args) != 2 || args[0] != "--reference-doc" || (args[1] == template) != indent {
+			t.Fatalf("unexpected template for indent=%v: %v", indent, args)
+		}
+		archive, err := zip.OpenReader(args[1])
+		if err != nil {
+			t.Fatal(err)
+		}
+		styles := readNestedArchiveFile(t, &archive.Reader, "word/styles.xml")
+		archive.Close()
+		first := regexp.MustCompile(`(?s)w:styleId="FirstParagraph".*?</w:style>`).FindString(styles)
+		if first == "" || strings.Contains(first, `w:firstLineChars="200"`) != indent || strings.Contains(first, `w:firstLine="480"`) != indent {
+			t.Errorf("unexpected First Paragraph style for indent=%v: %s", indent, first)
+		}
+		if !strings.Contains(styles, `w:hangingChars="200"`) {
+			t.Error("lost bibliography hanging indent")
+		}
+
+		const custom = "--reference-doc=custom.docx"
+		args, err = appendPandocDocxTemplate([]string{custom}, dir, template, indent)
+		if err != nil || len(args) != 1 || args[0] != custom {
+			t.Fatalf("custom template changed: %v, %v", args, err)
+		}
+	}
 }
 
 func TestExportDocxEmptyParagraphs(t *testing.T) {

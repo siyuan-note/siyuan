@@ -12,12 +12,25 @@ import {pathPosix} from "../../util/pathName";
 export const canManageMobileWorkspaces = () =>
     isInMobileApp() && !window.siyuan.config.readonly && !window.siyuan.isPublish && getHostCapabilities().workspaces;
 
+// 与原生启动选择器一致，保留分组名以区分同名工作空间。
+export const mobileWorkspaceName = (path: string) => {
+    const {homeDir} = window.siyuan.config.system;
+    const paths = pathPosix();
+    if (homeDir) {
+        const name = paths.relative(paths.dirname(homeDir), path);
+        if (name && name !== ".." && !name.startsWith("../")) {
+            return name;
+        }
+    }
+    return paths.basename(path);
+};
+
 export const confirmMobileWorkspaceSwitch = (path: string) => {
     if (!canManageMobileWorkspaces() || path === window.siyuan.config.system.workspaceDir) {
         return;
     }
     const {languages} = window.siyuan;
-    const name = escapeHtmlTextAndAttr(pathPosix().basename(path));
+    const name = escapeHtmlTextAndAttr(mobileWorkspaceName(path));
     confirmDialog({
         titleIcon: "iconWorkspace",
         title: languages.mobileWorkspaceSwitchTitle.replace("${x}", () => name),
@@ -42,7 +55,7 @@ const renderWorkspaceList = (workspaceDirElement: Element) => {
         let html = "";
         (response.data ?? []).forEach(item => {
             html += `<li data-path="${escapeHtmlTextAndAttr(item.path)}" class="b3-list-item b3-list-item--narrow${window.siyuan.config.system.workspaceDir === item.path ? " b3-list-item--focus" : ""}">
-    <span class="b3-list-item__text">${escapeHtmlTextAndAttr(pathPosix().basename(item.path))}</span>
+    <span class="b3-list-item__text">${escapeHtmlTextAndAttr(mobileWorkspaceName(item.path))}</span>
     <span data-type="remove" class="b3-list-item__action">
         <svg><use xlink:href="#iconMin"></use></svg>
     </span>
@@ -72,7 +85,7 @@ export const mountMobileWorkspaceManager = (root: HTMLElement) => {
                     }
                     let selectHTML = "";
                     (response.data ?? []).forEach((item, index) => {
-                        selectHTML += `<option value="${escapeHtmlTextAndAttr(item)}"${index === 0 ? " selected" : ""}>${escapeHtmlTextAndAttr(pathPosix().basename(item))}</option>`;
+                        selectHTML += `<option value="${escapeHtmlTextAndAttr(item)}"${index === 0 ? " selected" : ""}>${escapeHtmlTextAndAttr(mobileWorkspaceName(item))}</option>`;
                     });
                     const openWorkspaceDialog = new AdaptiveDialog({
                         titleIcon: "iconOpen",

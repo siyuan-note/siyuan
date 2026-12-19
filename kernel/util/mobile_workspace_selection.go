@@ -74,20 +74,23 @@ func RememberMobileWorkspaceSwitch(target string) error {
 	return saveMobileSelection(HomeDir, setting)
 }
 
-// 记录实际启动的工作空间。新建目录也会追加到 workspace.json，不能用列表末项推断上次使用记录。
-func recordMobileWorkspaceUse() {
+// 手动切换只跳过一次选择，即使初始化失败也要清掉。仅在内核就绪后才更新上次使用记录。
+func updateMobileWorkspaceUse(booted bool) {
 	mobileSelectionLock.Lock()
 	defer mobileSelectionLock.Unlock()
 	setting, err := readMobileSelection(HomeDir)
 	if err != nil || !setting.Enabled {
 		return
 	}
-	last := mobileWorkspaceName(filepath.Dir(HomeDir), WorkspaceDir)
-	if setting.Last == last && setting.Next == "" {
+	previous := setting
+	if booted {
+		setting.Last = mobileWorkspaceName(filepath.Dir(HomeDir), WorkspaceDir)
+	} else {
+		setting.Next = ""
+	}
+	if setting == previous {
 		return
 	}
-	setting.Next = ""
-	setting.Last = last
 	if err = saveMobileSelection(HomeDir, setting); err != nil {
 		logging.LogWarnf("record mobile workspace use failed: %s", err)
 	}
@@ -119,6 +122,18 @@ func mobileWorkspaceName(base, path string) string {
 	return name
 }
 
+// 普通分组允许多级路径，已登记但尚未初始化的工作空间同样不能用作分组。
+func selectableMobileWorkspace(base, path string, paths []string) string {
+	name := mobileWorkspaceName(base, path)
+	if name == "" || WorkspaceAncestor(path, paths, base) != "" {
+		return ""
+	}
+	if ContainsWorkspace(path, paths) && !IsWorkspaceDir(path) {
+		return ""
+	}
+	return name
+}
+
 // 只读探测，不初始化全局路径，不在用户做出选择前启动数据库或同步。
 func MobileWorkspaceChoices(container, base string) string {
 	home := filepath.Join(base, "home")
@@ -132,7 +147,7 @@ func MobileWorkspaceChoices(container, base string) string {
 	}
 	choices := make([]mobileWorkspaceChoice, 0, len(paths))
 	for i := len(paths) - 1; i >= 0; i-- {
-		name := mobileWorkspaceName(base, paths[i])
+		name := selectableMobileWorkspace(base, paths[i], paths)
 		if name == "" {
 			continue
 		}
@@ -161,7 +176,7 @@ func ChooseMobileWorkspace(container, base, name string) bool {
 		return false
 	}
 	for _, target := range paths {
-		if mobileWorkspaceName(base, target) == name {
+		if selectableMobileWorkspace(base, target, paths) == name {
 			return writeWorkspacePaths(home, append(RemoveWorkspacePath(paths, target), target)) == nil
 		}
 	}

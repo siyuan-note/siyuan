@@ -1,4 +1,5 @@
 import * as assert from "node:assert/strict";
+import {posix} from "node:path";
 import {test} from "node:test";
 import {loadModule} from "../../testSupport/loadModule";
 import {escapeHtmlTextAndAttr} from "../../util/escape";
@@ -16,7 +17,7 @@ test("the workspace management sheet mounts the list and preserves removal seman
     let sheet: {title: string; content: string; destroyCallback: () => void};
     let closed = false;
     const manager = loadModule<typeof import("./workspaceManager")>("src/mobile/menu/workspaceManager.ts", {
-        window: {siyuan: {config: {system: {workspaceDir: current}},
+        window: {siyuan: {config: {system: {workspaceDir: current, homeDir: "/temporary/home"}},
             languages: {workspaceList: "Workspaces", openBy: "Open", new: "New", removeWorkspacePhysically: "Delete ${x}"}}},
         require: (name: string) => {
             if (name === "../../dialog/adaptiveDialog") return {AdaptiveDialog: class {
@@ -25,13 +26,14 @@ test("the workspace management sheet mounts the list and preserves removal seman
             }};
             if (name === "../../protyle/util/compatibility") return {isInMobileApp: () => true};
             if (name === "../../util/hostCapabilities") return {getHostCapabilities: () => ({workspaces: true})};
+            if (name === "../../util/pathName") return {pathPosix: () => posix};
             if (name === "../../util/escape") return {escapeHtmlTextAndAttr};
             if (name === "../../dialog/confirmDialog") return {
                 confirmDialog: (options: typeof confirmation) => { confirmation = options; },
             };
             if (name === "../../util/fetch") return {
                 fetchPost: (url: string, data: {path: string}, callback?: (response: unknown) => void) => {
-                    if (url.endsWith("getWorkspaces")) { reads++; callback?.({data: []}); }
+                    if (url.endsWith("getWorkspaces")) { reads++; callback?.({data: [{path: "/temporary/A/笔记"}, {path: "/temporary/B/笔记"}]}); }
                     else { requests.push({url, path: data.path}); callback?.({code: 0}); }
                 },
                 fetchSyncPost: (url: string, data: {path: string}) => {
@@ -43,6 +45,9 @@ test("the workspace management sheet mounts the list and preserves removal seman
         },
     });
     manager.openMobileWorkspaceManager(() => { closed = true; });
+    assert.match(list.innerHTML, />A\/笔记</);
+    assert.match(list.innerHTML, />B\/笔记</);
+    assert.equal(manager.mobileWorkspaceName("/temporary-extra/notes"), "notes");
     assert.equal(sheet.title, "Workspaces");
     const actions = sheet.content.match(/<div class="fn__flex">([\s\S]*?)<\/div>\s*<div class="fn__hr--small"><\/div>\s*<ul data-workspace-list/)?.[1];
     assert.ok(actions, "workspace-level actions share the row above the list");

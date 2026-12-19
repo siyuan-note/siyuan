@@ -1,7 +1,6 @@
 import {escapeHtmlTextAndAttr} from "../../util/escape";
 import {fetchPost} from "../../util/fetch";
-import {pathPosix} from "../../util/pathName";
-import {canManageMobileWorkspaces} from "./workspaceManager";
+import {canManageMobileWorkspaces, mobileWorkspaceName} from "./workspaceManager";
 
 export const mountMobileWorkspaceMenu = (menuElement: HTMLElement, onRender: () => void) => {
     const list = menuElement.querySelector("#mobile-menu-group-workspaces");
@@ -15,7 +14,7 @@ export const mountMobileWorkspaceMenu = (menuElement: HTMLElement, onRender: () 
             const current = path === currentPath;
             return `<button type="button" class="b3-menu__item${current ? " b3-menu__item--selected" : ""}" ${current ? 'disabled aria-current="true"' : `data-workspace-path="${escapeHtmlTextAndAttr(path)}"`}>
     <svg class="b3-menu__icon" aria-hidden="true"><use xlink:href="#iconFolder"></use></svg>
-    <span class="b3-menu__label">${escapeHtmlTextAndAttr(pathPosix().basename(path))}</span>
+    <span class="b3-menu__label">${escapeHtmlTextAndAttr(mobileWorkspaceName(path))}</span>
     ${current ? '<svg class="b3-menu__icon b3-menu__icon--small" aria-hidden="true"><use xlink:href="#iconSelect"></use></svg>' : ""}
 </button>`;
         }).join("");

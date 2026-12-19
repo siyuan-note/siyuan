@@ -78,13 +78,20 @@ func TestMobileWorkspaceSelection(t *testing.T) {
 				t.Fatal(err)
 			}
 			check("[]")
-			recordMobileWorkspaceUse()
+			updateMobileWorkspaceUse(false)
 			check(`[{"name":"分组/第一个","recent":true},{"name":"新建 + 2","recent":false},{"name":"第一个","recent":false}]`)
 			if !ChooseMobileWorkspace(container, base, "第一个") {
 				t.Fatal("choose sibling failed")
 			}
 			WorkspaceDir = second
-			recordMobileWorkspaceUse()
+			if err := RememberMobileWorkspaceSwitch(second); err != nil {
+				t.Fatal(err)
+			}
+			check("[]")
+			// 目录选定后初始化中断，切换标记已消费，但上次成功启动的工作空间不变。
+			updateMobileWorkspaceUse(false)
+			check(`[{"name":"分组/第一个","recent":true},{"name":"第一个","recent":false},{"name":"新建 + 2","recent":false}]`)
+			updateMobileWorkspaceUse(true)
 			check(`[{"name":"第一个","recent":true},{"name":"分组/第一个","recent":false},{"name":"新建 + 2","recent":false}]`)
 			if err := os.Remove(second); err != nil {
 				t.Fatal(err)
@@ -128,4 +135,44 @@ func TestMobileWorkspaceNameRejectsInvalidAncestors(t *testing.T) {
 			t.Fatalf("accepted %q", path)
 		}
 	}
+}
+
+func TestMobileWorkspaceNesting(t *testing.T) {
+	base := t.TempDir()
+	home := filepath.Join(base, "home")
+	parent := filepath.Join(base, "A")
+	child := filepath.Join(parent, "B")
+	sibling := filepath.Join(base, "AA", "B")
+	for _, dir := range []string{filepath.Join(home, ".config", "siyuan"), child, sibling} {
+		if err := os.MkdirAll(dir, 0755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := saveMobileSelection(home, mobileWorkspaceSelection{Enabled: true, Next: "A/B"}); err != nil {
+		t.Fatal(err)
+	}
+	check := func(paths []string, want string) {
+		t.Helper()
+		if err := writeWorkspacePaths(home, paths); err != nil {
+			t.Fatal(err)
+		}
+		if got := MobileWorkspaceChoices(ContainerAndroid, base); got != want {
+			t.Fatalf("unexpected choices %s, want %s", got, want)
+		}
+		if ChooseMobileWorkspace(ContainerAndroid, base, "A/B") {
+			t.Fatal("accepted a nested workspace")
+		}
+		if got := mobileBootWorkspace(base, paths); got != sibling {
+			t.Fatalf("automatic boot chose %q", got)
+		}
+	}
+	check([]string{parent, sibling, child}, `[{"name":"AA/B","recent":false}]`)
+	if err := os.Mkdir(filepath.Join(parent, "conf"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(parent, "conf", "conf.json"), []byte(`{"kernelVersion":"3.9.0"}`), 0600); err != nil {
+		t.Fatal(err)
+	}
+	check([]string{sibling, child}, `[{"name":"AA/B","recent":false}]`)
+	check([]string{parent, sibling, child}, `[{"name":"AA/B","recent":false},{"name":"A","recent":false}]`)
 }

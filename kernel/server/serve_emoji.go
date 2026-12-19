@@ -37,7 +37,7 @@ func serveCustomEmojiFile(c *gin.Context, target string) {
 			c.Status(http.StatusRequestEntityTooLarge)
 			return
 		}
-		sanitized, err := util.SanitizeSVG(string(data))
+		sanitized, err := util.SanitizeEmojiSVG(string(data))
 		if err != nil {
 			c.Status(http.StatusUnprocessableEntity)
 			return

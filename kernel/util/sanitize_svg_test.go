@@ -133,3 +133,30 @@ func TestSanitizeSVGRejectsInvalidInput(t *testing.T) {
 		}
 	}
 }
+
+func TestSanitizeEmojiSVG(t *testing.T) {
+	const input = `<svg><path><animateTransform attributeName="transform" type="rotate" values="0;360" dur="1s"/>
+        <animate attributeName="stroke-dashoffset" values="60;0" onbegin="ignored"/>
+        <animate attributeName="d" to="M1 1"/>
+        <animate attributeName="opacity" values="0;1"/></path></svg>`
+	got, err := SanitizeEmojiSVG(input)
+	if err != nil || strings.Count(got, "<animate") != 4 || strings.Contains(got, "onbegin") {
+		t.Fatalf("unexpected emoji: %s, %v", got, err)
+	}
+	if again, err := SanitizeEmojiSVG(got); err != nil || again != got {
+		t.Fatalf("emoji changed on second pass: %s, %v", again, err)
+	}
+	if static, err := SanitizeSVG(input); err != nil || strings.Contains(static, "<animate") {
+		t.Fatalf("unexpected static SVG: %s, %v", static, err)
+	}
+	for _, animation := range []string{
+		`<animate attributeName="href"/>`, `<animate attributeName="style"/>`,
+		`<animate attributeName="opacity" href="#other"/>`, `<animate attributeName="opacity" xlink:href="#other"/>`,
+		`<animate attributeName="opacity" attributeName="href"/>`, `<animateTransform attributeName="href"/>`,
+		`<set attributeName="opacity"/>`, `<animateMotion/>`, `<animate attributeName="onload"/>`,
+	} {
+		if got, err := SanitizeEmojiSVG("<svg>" + animation + "</svg>"); err != nil || got != "<svg></svg>" {
+			t.Errorf("unexpected result for %s: %s, %v", animation, got, err)
+		}
+	}
+}

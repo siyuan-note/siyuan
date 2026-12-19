@@ -866,3 +866,23 @@ func TestUpgradeSpec5(t *testing.T) {
 		t.Fatalf("empty filters should become empty AND root group")
 	}
 }
+
+func TestNumberFilterEmptyAndZero(t *testing.T) {
+	empty := &Value{Type: KeyTypeNumber, Number: &ValueNumber{}}
+	zero := &Value{Type: KeyTypeNumber, Number: &ValueNumber{IsNotEmpty: true}}
+	for op, threshold := range map[FilterOperator]float64{
+		FilterOperatorIsGreater: -10, FilterOperatorIsGreaterOrEqual: 0,
+		FilterOperatorIsLess: 10, FilterOperatorIsLessOrEqual: 0,
+	} {
+		other := &Value{Type: KeyTypeNumber, Number: &ValueNumber{Content: threshold, IsNotEmpty: true}}
+		if empty.filter(other, nil, nil, op, "") || !zero.filter(other, nil, nil, op, "") {
+			t.Errorf("%s %v should match zero but exclude empty cells", op, threshold)
+		}
+		if !empty.filter(empty, nil, nil, op, "") {
+			t.Errorf("unset threshold should not filter for %s", op)
+		}
+	}
+	if !empty.filter(zero, nil, nil, FilterOperatorIsNotEqual, "") || !empty.filter(nil, nil, nil, FilterOperatorIsEmpty, "") {
+		t.Fatal("an empty cell should remain empty and unequal to zero")
+	}
+}

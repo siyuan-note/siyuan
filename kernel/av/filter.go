@@ -1100,13 +1100,13 @@ func (value *Value) filter(other *Value, relativeDate, relativeDate2 *RelativeDa
 			case FilterOperatorIsNotEqual:
 				return value.Number.Content != other.Number.Content || value.Number.IsNotEmpty != other.Number.IsNotEmpty
 			case FilterOperatorIsGreater:
-				return value.Number.Content > other.Number.Content
+				return value.Number.IsNotEmpty && value.Number.Content > other.Number.Content
 			case FilterOperatorIsGreaterOrEqual:
-				return value.Number.Content >= other.Number.Content
+				return value.Number.IsNotEmpty && value.Number.Content >= other.Number.Content
 			case FilterOperatorIsLess:
-				return value.Number.Content < other.Number.Content
+				return value.Number.IsNotEmpty && value.Number.Content < other.Number.Content
 			case FilterOperatorIsLessOrEqual:
-				return value.Number.Content <= other.Number.Content
+				return value.Number.IsNotEmpty && value.Number.Content <= other.Number.Content
 			}
 		}
 	case KeyTypeDate:

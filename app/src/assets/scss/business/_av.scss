@@ -3058,12 +3058,20 @@ img.av__cellassetimg {
     white-space: nowrap;
   }
 
-  .av__relation-table-check {
-    background-color: var(--b3-menu-background);
-    left: 0;
-    padding: 8px;
+  .av__relation-table-check,
+  .av__relation-table-primary {
+    // 主题菜单和单元格底色可能半透明，固定列需要不透明的底层遮住滚动内容。
+    --b3-av-cell-background: var(--b3-menu-background);
+    background-color: Canvas;
+    background-image: linear-gradient(var(--b3-av-cell-background), var(--b3-av-cell-background)),
+      linear-gradient(var(--b3-theme-background), var(--b3-theme-background));
     position: sticky;
     z-index: 2;
+  }
+
+  .av__relation-table-check {
+    left: 0;
+    padding: 8px;
 
     svg {
       height: 16px;
@@ -3072,10 +3080,7 @@ img.av__cellassetimg {
   }
 
   .av__relation-table-primary {
-    background-color: var(--b3-menu-background);
     left: 32px;
-    position: sticky;
-    z-index: 2;
 
     .fn__grab {
       cursor: grab;

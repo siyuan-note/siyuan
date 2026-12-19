@@ -92,6 +92,34 @@ for (const surface of ["attributes", "calendar"]) {
 }
 
 for (const [entry, theme, width] of [["base", "daylight", 620], ["mobile", "midnight", 320]] as const) {
+    test("pinned relation columns mask scrolling fields with a translucent menu in " + entry, {
+        timeout: 45000, skip: !canRunBrowser,
+    }, async () => {
+        const css = readFileSync("appearance/themes/" + theme + "/theme.css", "utf8") +
+            compile("src/assets/scss/" + entry + ".scss", {logger: Logger.silent}).css;
+        const result = await runBrowserCase(async (_sources, css) => {
+            document.head.innerHTML = `<style>${css}</style>`;
+            const row = (type: string) => `<div class="av__relation-table-${type === "header" ? "header" : "row"}" data-relation-type="${type}" style="grid-template-columns:32px 160px 200px 200px">
+<span class="av__relation-table-check"></span><span class="av__relation-table-cell av__relation-table-primary">Title</span>
+<span class="av__relation-table-cell" style="background:red">Other field</span><span>Last field</span></div>`;
+            document.body.innerHTML = `<div class="av__relation-panel" style="width:320px;--b3-menu-background:rgba(120,120,120,.5)">
+<div class="av__relation-table">${row("header")}${row("selected")}${row("candidate")}</div></div>`;
+            return "ready";
+        }, {}, css, {show: false, interact: async win => {
+            const capture = async () => {
+                await win.webContents.executeJavaScript("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))");
+                return (await win.webContents.capturePage({x: 4, y: 4, width: 184, height: 96})).toBitmap();
+            };
+            const before = await capture();
+            await win.webContents.executeJavaScript(`const table = document.querySelector(".av__relation-table");
+                table.scrollLeft = 180;
+                if (table.scrollLeft !== 180) throw Error("Expected horizontal scrolling");`);
+            if (!before.equals(await capture())) throw Error("Fields show through pinned relation columns");
+            return "Pinned columns passed";
+        }});
+        assert.match(result, /Pinned columns passed/);
+    });
+
     test("database properties align multiline primary and relation values in " + entry, {
         timeout: 45000, skip: !canRunBrowser,
     }, async () => {

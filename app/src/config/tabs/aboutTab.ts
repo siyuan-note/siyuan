@@ -57,6 +57,7 @@ const registerAboutVersionGroup = (tab: SettingTabBuilder) => {
         group.button({
             id: "restartInSafeMode",
             title: window.siyuan.languages.restartInSafeMode,
+            desc: window.siyuan.languages.restartInSafeModeTip,
             label: window.siyuan.languages.restartApp,
             icon: "iconRefresh",
             afterMount: (root) => {

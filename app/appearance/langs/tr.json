@@ -1,4 +1,5 @@
 {
+	"restartInSafeModeTip": "Güvenli mod eklentileri, CSS ve JS kod parçacıklarını ve tema betiklerini devre dışı bırakır, temaları ve simgeleri varsayılan değerlerine döndürür",
 	"restartInSafeMode": "Güvenli modda yeniden başlat",
 	"restartApp": "Yeniden başlat",
 	"restartInSafeModeConfirm": "SiYuan tüm çalışma alanlarını kapatıp yalnızca geçerli olanı yeniden açacak. Güvenli mod eklentileri, CSS ve JS kod parçacıklarını ve tema betiklerini devre dışı bırakır. Açık ve koyu temalar ile simgeleri varsayılan değerlerine döndürür. Ayarlarınızı elle geri yüklemeniz gerekir.",

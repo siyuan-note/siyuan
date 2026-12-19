@@ -1,4 +1,5 @@
 {
+	"restartInSafeModeTip": "Der abgesicherte Modus deaktiviert Plugins, CSS- und JS-Snippets sowie Designskripte und setzt Designs und Symbole auf die Standardwerte zurück",
 	"restartInSafeMode": "Im abgesicherten Modus neu starten",
 	"restartApp": "Neu starten",
 	"restartInSafeModeConfirm": "SiYuan schließt alle Arbeitsbereiche und öffnet nur diesen erneut. Der abgesicherte Modus deaktiviert Plugins, CSS- und JS-Snippets sowie Designskripte und setzt das helle und dunkle Design sowie die Symbole auf die Standardwerte zurück. Sie müssen diese Einstellungen manuell wiederherstellen.",

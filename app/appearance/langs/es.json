@@ -1,4 +1,5 @@
 {
+	"restartInSafeModeTip": "El modo seguro desactiva los complementos, los fragmentos de CSS y JS y los scripts de los temas, y restablece los temas e iconos predeterminados",
 	"restartInSafeMode": "Reiniciar en modo seguro",
 	"restartApp": "Reiniciar",
 	"restartInSafeModeConfirm": "SiYuan cerrará todos los espacios de trabajo y volverá a abrir solo este. El modo seguro desactiva los complementos, los fragmentos de CSS y JS y los scripts del tema. Restablece los temas claro y oscuro y los iconos predeterminados. Tendrás que restaurar estos ajustes manualmente.",

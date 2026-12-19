@@ -1,4 +1,5 @@
 {
+	"restartInSafeModeTip": "安全模式会禁用插件、CSS 和 JS 代码片段及主题脚本，并将主题和图标恢复为默认设置",
 	"restartInSafeMode": "重启并进入安全模式",
 	"restartApp": "重启",
 	"restartInSafeModeConfirm": "思源将关闭所有工作空间，仅重新打开当前工作空间。安全模式会禁用插件、CSS 和 JS 代码片段及主题脚本，并将浅色主题、深色主题和图标恢复为默认值。下次正常启动时仍需手动恢复这些设置。",

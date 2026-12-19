@@ -1,4 +1,5 @@
 {
+	"restartInSafeModeTip": "O modo de segurança desativa os plugins, os trechos de CSS e JS e os scripts dos temas e restaura os temas e ícones padrão",
 	"restartInSafeMode": "Reiniciar no modo de segurança",
 	"restartApp": "Reiniciar",
 	"restartInSafeModeConfirm": "O SiYuan fechará todos os espaços de trabalho e reabrirá apenas o atual. O modo de segurança desativa os plugins, os trechos de CSS e JS e os scripts dos temas e redefine os temas claro e escuro e os ícones para os padrões. Você precisará restaurar essas configurações manualmente.",

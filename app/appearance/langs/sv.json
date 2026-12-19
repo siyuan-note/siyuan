@@ -1,4 +1,5 @@
 {
+	"restartInSafeModeTip": "Felsäkert läge inaktiverar insticksprogram, CSS- och JS-kodavsnitt samt temaskript och återställer teman och ikoner till standardvärdena",
 	"restartInSafeMode": "Starta om i säkert läge",
 	"restartApp": "Starta om",
 	"restartInSafeModeConfirm": "SiYuan stänger alla arbetsytor och öppnar bara den här igen. Säkert läge inaktiverar tillägg, CSS- och JS-kodavsnitt och temaskript och återställer ljust och mörkt tema samt ikoner till standardvärdena. Du måste återställa dina inställningar manuellt.",

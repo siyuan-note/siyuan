@@ -1,4 +1,5 @@
 {
+	"restartInSafeModeTip": "De veilige modus schakelt plug-ins, CSS- en JS-fragmenten en themascripts uit en herstelt de standaardthema’s en -pictogrammen",
 	"restartInSafeMode": "Opnieuw starten in veilige modus",
 	"restartApp": "Opnieuw starten",
 	"restartInSafeModeConfirm": "SiYuan sluit alle werkruimten en opent alleen deze opnieuw. De veilige modus schakelt plug-ins, CSS- en JS-fragmenten en themascripts uit en herstelt de standaardwaarden voor beide thema’s en de pictogrammen. U moet uw instellingen handmatig herstellen.",

@@ -1,4 +1,5 @@
 {
+	"restartInSafeModeTip": "La modalità provvisoria disattiva i plugin, i frammenti CSS e JS e gli script dei temi e ripristina i temi e le icone predefiniti",
 	"restartInSafeMode": "Riavvia in modalità provvisoria",
 	"restartApp": "Riavvia",
 	"restartInSafeModeConfirm": "SiYuan chiuderà tutti gli spazi di lavoro e riaprirà solo quello attuale. La modalità provvisoria disattiva i plugin, i frammenti CSS e JS e gli script dei temi e ripristina i temi chiaro e scuro e le icone predefinite. Dovrai ripristinare le impostazioni manualmente.",

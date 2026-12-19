@@ -1,4 +1,5 @@
 {
+	"restartInSafeModeTip": "Tryb awaryjny wyłącza wtyczki, fragmenty CSS i JS oraz skrypty motywów i przywraca domyślne motywy i ikony",
 	"restartInSafeMode": "Uruchom ponownie w trybie awaryjnym",
 	"restartApp": "Uruchom ponownie",
 	"restartInSafeModeConfirm": "SiYuan zamknie wszystkie obszary robocze i otworzy ponownie tylko bieżący. Tryb awaryjny wyłączy wtyczki, fragmenty CSS i JS oraz skrypty motywów i przywróci domyślne motywy jasny i ciemny oraz ikony. Poprzednie ustawienia trzeba przywrócić ręcznie.",

@@ -1,4 +1,5 @@
 {
+	"restartInSafeModeTip": "Núdzový režim vypne doplnky, úryvky CSS a JS a skripty motívov a obnoví predvolené motívy a ikony",
 	"restartInSafeMode": "Reštartovať v núdzovom režime",
 	"restartApp": "Reštartovať",
 	"restartInSafeModeConfirm": "SiYuan zatvorí všetky pracovné priestory a znova otvorí iba aktuálny. Núdzový režim vypne doplnky, úryvky CSS a JS a skripty tém a obnoví predvolené svetlé a tmavé témy a ikony. Pôvodné nastavenia musíte obnoviť ručne.",

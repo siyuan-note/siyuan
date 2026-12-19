@@ -41,17 +41,19 @@ test("About offers a safe mode restart only when owning a local kernel outside s
     const system = {isMicrosoftStore: true, safeMode: false};
     const capabilities = {ownsKernel: false};
     const sent: string[] = [];
+    const languages = {restartInSafeModeTip: "Safe mode description"};
     const register = runInNewContext(transpileModule(snippet + "\nregisterAboutVersionGroup;", {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText, {
-        window: {siyuan: {config: {system, appearance: {lang: "en"}}, languages: {}}},
+        window: {siyuan: {config: {system, appearance: {lang: "en"}}, languages}},
         getHostCapabilities: () => capabilities, genAboutVersionHtml() {}, mountAboutVersionSlot() {},
         Constants: {SIYUAN_CMD: "cmd"}, ipcRenderer: {send: (_channel: string, data: unknown) => sent.push(JSON.stringify(data))},
     });
     const buttons: string[] = [];
     const tab = {group: () => ({
         slot() {},
-        button: ({id, afterMount}: {id: string; afterMount: (root: unknown) => void}) => {
+        button: ({id, desc, afterMount}: {id: string; desc: string; afterMount: (root: unknown) => void}) => {
+            assert.equal(desc, languages.restartInSafeModeTip);
             buttons.push(id);
             afterMount({querySelector: (selector: string) => selector === "#" + id && {
                 addEventListener: (event: string, callback: () => void) => {

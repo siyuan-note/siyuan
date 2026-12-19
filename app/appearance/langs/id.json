@@ -1,4 +1,5 @@
 {
+	"restartInSafeModeTip": "Mode aman menonaktifkan plugin, cuplikan CSS dan JS, serta skrip tema dan mengembalikan tema serta ikon ke bawaan",
 	"restartInSafeMode": "Mulai ulang dalam mode aman",
 	"restartApp": "Mulai ulang",
 	"restartInSafeModeConfirm": "SiYuan akan menutup semua ruang kerja dan hanya membuka kembali ruang kerja ini. Mode aman menonaktifkan plugin, cuplikan CSS dan JS serta skrip tema, lalu mengembalikan tema terang, tema gelap, dan ikon ke pengaturan bawaan. Anda harus memulihkan pengaturan ini secara manual.",

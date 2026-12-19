@@ -82,7 +82,7 @@ export const cloudMcpHtml = (status: CloudMCPStatus, expanded = false) => {
     };
     const locked = window.siyuan.config.readonly;
     const button = (action: string, name: string, id = "") =>
-        `<button type="button" class="b3-button ${action === "deny" ? "b3-button--remove" : "b3-button--outline"}" data-action="${action}" data-id="${escape(id)}" ${locked && action !== "copy" ? "disabled" : ""}>${escape(name)}</button>`;
+        `<button type="button" class="b3-button ${action === "deny" ? "b3-button--remove" : "b3-button--outline"}" data-action="${action}" data-id="${escape(id)}" ${locked && action === "accept" ? "disabled" : ""}>${escape(name)}</button>`;
     const section = (title: string, items: string[]) => items.length ?
         `<div class="config-cloud-mcp__section"><div class="config-name">${escape(title)}</div>${items.join("")}</div>` : "";
     const state = states[status.state] ?? lang.confirmActionFailed;
@@ -93,7 +93,7 @@ export const cloudMcpHtml = (status: CloudMCPStatus, expanded = false) => {
         <div class="b3-label__text">${escape(lang.cloudMCPTip)}</div>
         <div class="b3-label__text">${escape(lang.cloudMCPPrivacy)}</div>
     </div>
-    <input type="checkbox" class="b3-switch" ${status.enabled ? "checked" : ""} ${locked ? "disabled" : ""}>
+    <input type="checkbox" class="b3-switch" ${status.enabled ? "checked" : ""} ${locked && !status.enabled ? "disabled" : ""}>
 </label>
 ${status.enabled ? `<div class="config-cloud-mcp__row">
     <input readonly class="b3-text-field fn__flex-1" aria-label="${escape(lang.mcpOAuthEndpoint)}" value="${escape(status.endpoint)}">
@@ -172,7 +172,7 @@ export const mountCloudMcp = (root: HTMLElement) => {
             const status = response.data;
             const html = cloudMcpHtml(status);
             group?.classList.toggle("fn__none", !html);
-            polling = Boolean(html && status.enabled);
+            polling = Boolean(status.enabled);
             history = status.history || [];
             // 访问记录频繁变化，单独刷新列表，保留当前控件的焦点和展开状态。
             if (last !== html) {

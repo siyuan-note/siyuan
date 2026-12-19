@@ -151,5 +151,9 @@ test("Cloud MCP settings separate requests, approved apps and access history", (
     siyuan.user = null;
     assert.equal(exported.canUseCloudMcp(), false);
     config.readonly = true;
-    assert.match(exported.cloudMcpHtml(status), /data-action="accept"[^>]*disabled/);
+    const readonly = exported.cloudMcpHtml(status);
+    assert.match(readonly, /data-action="accept"[^>]*disabled/);
+    assert.doesNotMatch(readonly, /data-action="(?:deny|revoke)"[^>]*disabled/);
+    assert.doesNotMatch(readonly, /type="checkbox"[^>]*disabled/);
+    assert.match(exported.cloudMcpHtml({...status, enabled: false}), /type="checkbox"[^>]*disabled/);
 });

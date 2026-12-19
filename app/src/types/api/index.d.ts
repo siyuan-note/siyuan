@@ -7965,7 +7965,8 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin","writable"];
     };
     /**
-     * 仅可写管理员可调用。action 为 enable、disable、accept、deny 或 revoke。后三项需要对应的 id。
+     * 仅管理员可调用。action 为 enable、disable、accept、deny 或 revoke。后三项需要对应的 id。
+     * 只读时仅允许拒绝、撤销和停用。撤销立即在本机生效，离线时将在原账号恢复连接后补发。
      * 每次授权均需本机确认。停用将撤销本机全部云端授权，重新启用需重新确认，不改变本地 MCP 工具开放配置。
      */
     "/api/mcp/updateCloud": {
@@ -7973,7 +7974,7 @@ export interface APIPOSTRoutes {
         response: { "code": 0; "data": CloudMCPStatus; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
         body: "json";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
-        authorization?: readonly ["authenticated","admin","writable"];
+        authorization?: readonly ["authenticated","admin"];
     };
     /**
      * URL、TLS 和 Cookie 诊断对象包含标准库的原始 JSON。

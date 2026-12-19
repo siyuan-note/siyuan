@@ -5,7 +5,7 @@
 	"cloudMCPTip": "Khi bật người đăng ký có thể truy cập không gian này qua dịch vụ chuyển tiếp đám mây. Giữ SiYuan trực tuyến",
 	"cloudMCPPrivacy": "Dịch vụ có thể đọc nhưng không lưu nội dung yêu cầu và phản hồi. Tắt sẽ thu hồi mọi quyền Cloud MCP",
 	"cloudMCPTools": "Cho phép ứng dụng khách này sử dụng tất cả công cụ MCP được mở cho bên ngoài trong không gian làm việc này, bao gồm quyền đọc, ghi, xóa và quản trị.",
-	"cloudMCPLimits": "Ở chế độ chỉ đọc, MCP không thể chỉnh sửa ghi chú. MCP không thể đọc nội dung của sổ tay đã mã hóa đang bị khóa.",
+	"cloudMCPLimits": "Ở chế độ chỉ đọc, MCP không thể gọi công cụ. MCP không thể đọc nội dung của sổ tay đã mã hóa đang bị khóa.",
 	"cloudMCPRequest": "Cho phép ${app} truy cập không gian làm việc này?",
 	"cloudMCPConflict": "Trùng ID thiết bị. Hãy tắt rồi bật lại",
 	"cloudMCPApps": "Ứng dụng được cấp quyền",

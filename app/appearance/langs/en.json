@@ -5,7 +5,7 @@
 	"cloudMCPTip": "When enabled authorized clients can access this workspace through the cloud relay. Keep SiYuan online on this device",
 	"cloudMCPPrivacy": "The relay can read but does not store request and response bodies. Disabling revokes all Cloud MCP grants",
 	"cloudMCPTools": "Authorization grants the client access to all MCP tools exposed by this workspace, including read, write, delete and administrative operations.",
-	"cloudMCPLimits": "MCP cannot edit notes in read-only mode or read the contents of locked encrypted notebooks.",
+	"cloudMCPLimits": "MCP cannot call tools in read-only mode or read the contents of locked encrypted notebooks.",
 	"cloudMCPRequest": "Allow ${app} to access this workspace?",
 	"cloudMCPConflict": "Device ID conflict. Turn off and enable again",
 	"cloudMCPApps": "Authorized apps",

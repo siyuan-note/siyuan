@@ -203,7 +203,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Keep that device online. Requests do not switch to another device if it goes offline. In the same settings panel, review recent access, revoke individual apps or turn off the service to revoke all Cloud MCP grants."
+					"Data": "Keep that device online. Requests do not switch to another device if it goes offline. In the same settings panel, review recent access, revoke individual apps or turn off the service to revoke all Cloud MCP grants. In read-only mode you can list tools, deny requests, revoke access or turn off the service, but you cannot run tools. Offline revocations take effect locally immediately and are sent to the cloud when the original account reconnects. If you copy a Docker workspace, enable the service again and authorize the copy separately."
 				}
 			]
 		},

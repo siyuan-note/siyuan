@@ -15,10 +15,13 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/modelcontextprotocol/go-sdk/auth"
 	"github.com/siyuan-note/siyuan/kernel/model"
+	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
 // 仅承载 /mcp 的协议字段，不接收目标地址、Cookie 或本机鉴权头。
 type frame struct {
+	DeviceRevoke     bool     `json:",omitempty"`
+	Window           int      `json:",omitempty"`
 	Grants           []string `json:",omitempty"`
 	Kind             string
 	ID, Grant, App   string      `json:",omitempty"`
@@ -46,6 +49,7 @@ func (s *cloudSocket) send(m frame) error {
 }
 
 type cloudWriter struct {
+	window  chan struct{}
 	id      string
 	ctx     context.Context
 	send    func(frame) error
@@ -73,6 +77,14 @@ func (w *cloudWriter) Write(data []byte) (int, error) {
 		if err := w.ctx.Err(); err != nil {
 			return n, err
 		}
+		// 只等待当前请求的分块确认，不持有连接写锁。旧服务没有协商窗口时保持原协议。
+		if w.window != nil {
+			select {
+			case w.window <- struct{}{}:
+			case <-w.ctx.Done():
+				return n, w.ctx.Err()
+			}
+		}
 		end := min(n+48*1024, len(data))
 		if err := w.send(frame{Kind: "chunk", ID: w.id, Body: data[n:end]}); err != nil {
 			w.err = err
@@ -97,13 +109,22 @@ var cloudEngine = sync.OnceValue(func() *gin.Engine {
 	}, model.CheckAdminRole)
 	handler := serveHTTP(getHTTPHandler())
 	engine.GET("/mcp", handler)
-	engine.POST("/mcp", model.CheckReadonly, handler)
-	engine.DELETE("/mcp", model.CheckReadonly, handler)
+	// 允许只读时握手、枚举和结束会话。每次执行工具仍须通过 AcquireMCPToolWrite，
+	// 不使用客户端或扩展提供的只读提示作为权限依据。
+	check := func(c *gin.Context) {
+		if util.ReadOnly && model.IsAdminRoleContext(c) {
+			c.Next()
+			return
+		}
+		model.CheckReadonly(c)
+	}
+	engine.POST("/mcp", check, handler)
+	engine.DELETE("/mcp", check, handler)
 	return engine
 })
 
-func serveCloudCall(ctx context.Context, socket *cloudSocket, m frame) {
-	w := &cloudWriter{ctx: ctx, id: m.ID, header: make(http.Header), send: socket.send}
+func serveCloudCall(ctx context.Context, socket *cloudSocket, m frame, window chan struct{}) {
+	w := &cloudWriter{window: window, ctx: ctx, id: m.ID, header: make(http.Header), send: socket.send}
 	defer func() {
 		kind := "end"
 		if recover() != nil || w.err != nil || ctx.Err() != nil {

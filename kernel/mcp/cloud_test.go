@@ -157,6 +157,9 @@ func TestCloudDeviceConsentAndMCP(t *testing.T) {
 	headers := http.Header{"Content-Type": {"application/json"}, "Accept": {"application/json, text/event-stream"}, "Mcp-Protocol-Version": {protocolVersion20260728}, "Mcp-Method": {"tools/list"}}
 	body := `{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{}}}}`
 	call := frame{Kind: "call", ID: "request", Method: "POST", Grant: grant, Header: headers, Body: []byte(body)}
+	previous := util.ReadOnly
+	util.ReadOnly = true
+	defer func() { util.ReadOnly = previous }()
 	send(call)
 	if response := read(); response.Status != 200 {
 		t.Fatal("MCP response", response)
@@ -175,6 +178,7 @@ func TestCloudDeviceConsentAndMCP(t *testing.T) {
 	if !json.Valid(result.Bytes()) || !strings.Contains(result.String(), `"search"`) {
 		t.Fatalf("tools not returned: %.200s", result.String())
 	}
+	util.ReadOnly = previous
 	if grants := c.snapshot().Grants; len(grants) != 1 || grants[0].Time != until*1000 {
 		t.Fatal("authorization lifetime")
 	}

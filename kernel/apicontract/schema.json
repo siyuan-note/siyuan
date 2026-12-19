@@ -183784,8 +183784,7 @@
       "handler": "mcpCloudUpdate",
       "authorization": [
         "authenticated",
-        "admin",
-        "writable"
+        "admin"
       ],
       "body": "json",
       "request": {

@@ -114,9 +114,10 @@ var MCPOAuthConsent = define[MCPOAuthConsentRequest, BinaryContent]("mcpOAuthCon
 // state 为 disabled、connecting、online、offline、conflict、subscription、login 或 error。记录不含参数、正文和令牌。
 var MCPCloudGet = define[EmptyRequest, CloudMCPStatus]("mcpCloudGet", "/api/mcp/getCloud", AuthenticatedAccess|AdminAccess, NoBody, ResponseOptions{}, "POST")
 
-// 仅可写管理员可调用。action 为 enable、disable、accept、deny 或 revoke。后三项需要对应的 id。
+// 仅管理员可调用。action 为 enable、disable、accept、deny 或 revoke。后三项需要对应的 id。
+// 只读时仅允许拒绝、撤销和停用。撤销立即在本机生效，离线时将在原账号恢复连接后补发。
 // 每次授权均需本机确认。停用将撤销本机全部云端授权，重新启用需重新确认，不改变本地 MCP 工具开放配置。
-var MCPCloudUpdate = define[CloudMCPRequest, CloudMCPStatus]("mcpCloudUpdate", "/api/mcp/updateCloud", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
+var MCPCloudUpdate = define[CloudMCPRequest, CloudMCPStatus]("mcpCloudUpdate", "/api/mcp/updateCloud", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")
 
 // 返回内置 MCP 服务端 OAuth 的公开地址、开关和预注册客户端列表，不返回凭证摘要或客户端密钥。
 // 要求管理员权限；服务端 OAuth 与思源连接外部 MCP 的客户端 OAuth 配置相互独立，默认关闭。

@@ -5,7 +5,7 @@
 	"cloudMCPTip": "Al activarse los suscriptores pueden acceder a este espacio mediante el servicio de retransmisión. Mantén SiYuan en línea",
 	"cloudMCPPrivacy": "El servicio puede leer el contenido de las solicitudes y respuestas sin guardarlo. Desactivarlo revoca todos los permisos de MCP en la nube",
 	"cloudMCPTools": "Permitir que este cliente use todas las herramientas MCP expuestas en este espacio de trabajo, incluidas sus funciones de lectura, escritura, eliminación y administración.",
-	"cloudMCPLimits": "En modo de solo lectura, MCP no puede modificar notas. MCP tampoco puede leer el contenido de cuadernos cifrados bloqueados.",
+	"cloudMCPLimits": "En modo de solo lectura, MCP no puede invocar herramientas. MCP tampoco puede leer el contenido de cuadernos cifrados bloqueados.",
 	"cloudMCPRequest": "¿Permitir que ${app} acceda a este espacio de trabajo?",
 	"cloudMCPConflict": "Conflicto de ID de dispositivo. Desactiva y vuelve a activar",
 	"cloudMCPApps": "Aplicaciones autorizadas",

@@ -5,7 +5,7 @@
 	"cloudMCPTip": "Po włączeniu subskrybenci mogą korzystać z obszaru roboczego przez przekaźnik w chmurze. Pozostaw SiYuan online",
 	"cloudMCPPrivacy": "Przekaźnik może odczytać treść żądań i odpowiedzi, ale jej nie zapisuje. Wyłączenie cofa wszystkie uprawnienia Cloud MCP",
 	"cloudMCPTools": "Zezwól temu klientowi na korzystanie ze wszystkich udostępnionych narzędzi MCP w tym obszarze roboczym, w tym odczytu, zapisu, usuwania i administracji.",
-	"cloudMCPLimits": "W trybie tylko do odczytu MCP nie może zmieniać notatek. MCP nie może odczytać zawartości zablokowanych zaszyfrowanych notatników.",
+	"cloudMCPLimits": "W trybie tylko do odczytu MCP nie może wywoływać narzędzi. MCP nie może odczytać zawartości zablokowanych zaszyfrowanych notatników.",
 	"cloudMCPRequest": "Zezwolić aplikacji ${app} na dostęp do tego obszaru roboczego?",
 	"cloudMCPConflict": "Konflikt identyfikatora urządzenia. Wyłącz i włącz ponownie",
 	"cloudMCPApps": "Autoryzowane aplikacje",

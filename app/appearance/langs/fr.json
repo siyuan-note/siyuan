@@ -5,7 +5,7 @@
 	"cloudMCPTip": "Une fois activé les abonnés peuvent accéder à cet espace via le relais cloud. Gardez SiYuan en ligne",
 	"cloudMCPPrivacy": "Le relais peut lire les requêtes et réponses sans en conserver le contenu. La désactivation révoque toutes les autorisations MCP cloud",
 	"cloudMCPTools": "Autoriser ce client à utiliser tous les outils MCP exposés dans cet espace de travail, notamment leurs fonctions de lecture, écriture, suppression et administration.",
-	"cloudMCPLimits": "En mode lecture seule, MCP ne peut pas modifier les notes. MCP ne peut pas lire le contenu des carnets chiffrés verrouillés.",
+	"cloudMCPLimits": "En mode lecture seule, MCP ne peut pas appeler des outils. MCP ne peut pas lire le contenu des carnets chiffrés verrouillés.",
 	"cloudMCPRequest": "Autoriser ${app} à accéder à cet espace de travail ?",
 	"cloudMCPConflict": "Conflit d’identifiant d’appareil. Désactivez puis réactivez",
 	"cloudMCPApps": "Applications autorisées",

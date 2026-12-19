@@ -18,7 +18,7 @@ import (
 )
 
 func TestChatGPTRequestCapabilitiesAndToolReplay(t *testing.T) {
-	data, err := chatGPTRequestBody([]byte(`{"model":"model","input":[{"type":"message","role":"system","content":"rules"},{"type":"function_call","call_id":"c","name":"query","arguments":"{}"},{"type":"function_call_output","call_id":"c","output":"ok"}],"tools":[{"type":"function","name":"query","parameters":{"type":"object"}}],"temperature":1,"top_p":0.5,"max_output_tokens":100,"user":"user","previous_response_id":"response"}`))
+	data, err := ChatGPTRequestBody([]byte(`{"model":"model","input":[{"type":"message","role":"system","content":"rules"},{"type":"function_call","call_id":"c","name":"query","arguments":"{}"},{"type":"function_call_output","call_id":"c","output":"ok"}],"tools":[{"type":"function","name":"query","parameters":{"type":"object"}}],"temperature":1,"top_p":0.5,"max_output_tokens":100,"user":"user","previous_response_id":"response"}`))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -46,7 +46,7 @@ func TestChatGPTRequestCapabilitiesAndToolReplay(t *testing.T) {
 	if functions, ok := tool["tools"].([]any); !ok || len(functions) != 1 || functions[0].(map[string]any)["name"] != "query" {
 		t.Fatal("namespaced tool definitions were not preserved")
 	}
-	if _, err = chatGPTRequestBody([]byte(`{"input":[],"tools":[{"type":"image_generation"}]}`)); err == nil {
+	if _, err = ChatGPTRequestBody([]byte(`{"input":[],"tools":[{"type":"image_generation"}]}`)); err == nil {
 		t.Fatal("unsupported hosted tool accepted")
 	}
 }

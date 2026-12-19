@@ -36,6 +36,18 @@ func setBuiltinAICloudTestUser(t *testing.T, id, token string) {
 	Conf.SetUser(&conf.User{UserId: id, UserToken: token})
 }
 
+// BuiltinAISessionForTest 供依赖内置工具注册表的外部测试包拦截请求，不连接云端。
+func BuiltinAISessionForTest(t *testing.T, transport cloudAuthTestTransport) BuiltinAICloudSession {
+	t.Helper()
+	setBuiltinAICloudTestUser(t, "test-user", "test-session")
+	builtinAICloudHTTP = newBuiltinAIHTTPClient(transport)
+	session, err := CurrentBuiltinAICloudSession()
+	if err != nil {
+		t.Fatal(err)
+	}
+	return session
+}
+
 func TestBuiltinAICompletionLimits(t *testing.T) {
 	setBuiltinAICloudTestUser(t, "test-user", "test-session")
 	session, err := CurrentBuiltinAICloudSession()

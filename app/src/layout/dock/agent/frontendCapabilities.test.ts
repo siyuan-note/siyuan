@@ -73,7 +73,12 @@ for (const platform of ["desktop", "browser", "mobile"]) {
             return "# Rendered";
         }})}, Event: class {}, InputEvent: class {}, setTimeout: (callback: () => void) => delayed.push(callback)});
         const capability = (name: string) => exports.lookupCapability("native/frontend/" + name);
-        assert.equal(exports.listCapabilityManifests().length, platform === "desktop" ? 5 : 4);
+        // 内核离线协议测试使用同一份声明，新增工具或修改参数时同步更新夹具。
+        const inputs = exports.listCapabilityManifests().map(({id, inputSchema}) => ({id, inputSchema}))
+            .sort((a, b) => a.id.localeCompare(b.id));
+        const fixture: typeof inputs = JSON.parse(readFileSync("../kernel/agent/testdata/native_frontend_tools.json", "utf8"));
+        assert.deepEqual(JSON.parse(JSON.stringify(inputs)), fixture.filter(({id}) =>
+            platform === "desktop" || id !== "native/frontend/web_page_fetch"));
         const fetchPage = capability("web_page_fetch");
         if (platform !== "desktop") {
             assert.equal(fetchPage, undefined);

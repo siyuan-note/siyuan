@@ -14,11 +14,38 @@ const browserCases = async () => {
         tabsRender: (root: HTMLElement, options: {readonly: () => boolean}) => void;
         destroyTabsRender: (root: HTMLElement) => void;
         suspendTabTitleEditingExit: (item: HTMLElement) => () => void;
-        restorePendingFocus: (root: HTMLElement, id: string, range: Range, restored: boolean, removed: boolean) => number;
+        restorePendingFocus: (root: HTMLElement, id: string, range: Range, restored: boolean, removed: boolean,
+                              update?: () => void) => number;
         canRestoreEditorFocus: (root: HTMLElement) => boolean;
         getEditorFocusRange: (root: HTMLElement, range: Range) => Range;
         restoreEditorFocusRange: (root: HTMLElement, range: Range) => boolean;
     }}).focusTest;
+    // 删除句中引用后预检没有匹配的收集项，提交时仍可能替换段落。
+    for (const nested of [false, true]) {
+        const editor = document.createElement("div");
+        editor.contentEditable = "true";
+        document.body.append(editor);
+        try {
+            const paragraph = '<div data-node-id="p"><div contenteditable="true">前文后文</div></div>';
+            editor.innerHTML = nested ? '<div data-node-id="list-item">' + paragraph + "</div>" :
+                '<div class="protyle-breadcrumb__bar" contenteditable="false"></div>' + paragraph;
+            const block = editor.querySelector<HTMLElement>('[data-node-id="p"]');
+            const range = document.createRange();
+            range.setStart(block.firstChild.firstChild, 2);
+            range.collapse(true);
+            const saved = api.getEditorFocusRange(editor, range);
+            check.equal(api.restorePendingFocus(editor, undefined, saved, false, false), 0);
+            check.equal(getSelection().anchorOffset, 2);
+            check.equal(api.restorePendingFocus(editor, undefined, saved, false, false, () => {
+                getSelection().removeAllRanges();
+                const parent = block.parentNode;
+                block.replaceWith(block.cloneNode(true));
+                check.equal(saved.startContainer, parent);
+            }), 1, "use the saved block offset when the live range moves to the parent");
+        } finally {
+            editor.remove();
+        }
+    }
     for (const wrapped of [false, true]) {
         for (const empty of [false, true]) {
             const editor = document.createElement("div");
@@ -164,7 +191,7 @@ const browserCases = async () => {
     return "tab-title-focus-restored";
 };
 
-test("restores tab title editing after asynchronous collection-removal focus suspension", {timeout: 45000}, async () => {
+test("restores paragraph and tab title focus after asynchronous collection removal", {timeout: 45000}, async () => {
     const files = ["src/util/escape.ts", "src/util/tabHoverSwitch.ts", "src/protyle/render/tabsState.ts", "src/protyle/render/tabsDrag.ts",
         "src/protyle/render/tabsAttributes.ts", "src/protyle/render/tabsVisibility.ts",
         "src/protyle/render/tabsRender.ts", "src/protyle/util/editorFocus.ts"];
@@ -179,11 +206,13 @@ test("restores tab title editing after asynchronous collection-removal focus sus
     };
     visit(ast);
     assert.ok(restoreBranch);
-    const pendingSource = transpileModule(`const restorePendingFocus = (editor, focusTitleItemID, focusRange, sourceRestored, entriesRemoved) => {
+    const pendingSource = transpileModule(`const restorePendingFocus = (editor, focusTitleItemID, focusRange, sourceRestored, entriesRemoved, update) => {
         let calls = 0; const protyle = {disabled: false, wysiwyg: {element: editor}};
         const wasDisabled = false, wasInert = false, isCurrent = () => true;
         const keyboard = undefined;
         const focusContext = {undoFocusId: "item"}; const restoreUndoFocus = () => calls++;
+        const focusStart = focusRange?.startContainer, focusEnd = focusRange?.endContainer;
+        update?.();
         ${restoreBranch}
         return calls;
     };`, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;

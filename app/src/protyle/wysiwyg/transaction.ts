@@ -2694,8 +2694,9 @@ export const transaction = (protyle: IProtyle, doOperations: IOperation[], undoO
             const selection = getSelection();
             const focusRange = getEditorFocusRange(protyle.wysiwyg.element,
                 selection.rangeCount ? selection.getRangeAt(0) : undefined);
-            const focusElement = focusRange?.startContainer.nodeType === Node.ELEMENT_NODE ?
-                focusRange.startContainer as Element : focusRange?.startContainer.parentElement;
+            const focusStart = focusRange?.startContainer;
+            const focusEnd = focusRange?.endContainer;
+            const focusElement = focusStart?.nodeType === Node.ELEMENT_NODE ? focusStart as Element : focusStart?.parentElement;
             const focusTitleItemID = focusElement?.closest(".tab-item-title")?.closest<HTMLElement>(".tab-item")?.dataset.nodeId;
             let focusContext = getUndoFocusContext(protyle.wysiwyg.element, focusRange, true);
             const operationFocus = (operations?: IOperation[]) => {
@@ -2759,7 +2760,10 @@ export const transaction = (protyle: IProtyle, doOperations: IOperation[], undoO
                             const titleItem = focusTitleItemID && editor.querySelector<HTMLElement>(`.tab-item[data-node-id="${focusTitleItemID}"]`);
                             // 标题可能在预检期间被切换、重载或转为只读，两条恢复路径共用同一许可。
                             const canRestoreTitle = !focusTitleItemID || (titleItem && restoreTabTitleEditing(titleItem));
-                            if (canRestoreTitle && (sourceRestored || entriesRemoved || !restoreEditorFocusRange(protyle.wysiwyg.element, focusRange)) && focusContext) {
+                            // 预检后替换段落会让克隆的 Range 端点移到父节点，即使仍在编辑器内也要按原块和偏移恢复。
+                            const rangeMoved = focusRange?.startContainer !== focusStart || focusRange?.endContainer !== focusEnd;
+                            if (canRestoreTitle && (sourceRestored || entriesRemoved || (rangeMoved && focusContext) ||
+                                !restoreEditorFocusRange(editor, focusRange)) && focusContext) {
                                 protyle.wysiwyg.element.focus({preventScroll: true});
                                 restoreUndoFocus(protyle, [{action: "update", id: focusContext.undoFocusId, context: focusContext}]);
                             }

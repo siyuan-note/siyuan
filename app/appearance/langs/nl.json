@@ -1,4 +1,5 @@
 {
+	"preRefCount": "Voorlopige verwijzingen: ${x}",
 	"preRefCurrent": "Alleen deze verwijzing",
 	"preRefAll": "Alle bronnen omzetten",
 	"preBlockRef": "Voorlopige verwijzing",

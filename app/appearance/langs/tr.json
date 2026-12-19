@@ -1,4 +1,5 @@
 {
+	"preRefCount": "Mevcut ön başvuru sayısı: ${x}",
 	"preRefCurrent": "Yalnız bu başvuru",
 	"preRefAll": "Tüm kaynakları dönüştür",
 	"preBlockRef": "Ön başvuru",

@@ -1,4 +1,5 @@
 {
+	"preRefCount": "Počet predbežných odkazov: ${x}",
 	"preRefCurrent": "Iba tento výskyt",
 	"preRefAll": "Previesť všetky zdroje",
 	"preBlockRef": "Predbežný odkaz",

@@ -1,4 +1,5 @@
 {
+	"preRefCount": "Befintliga förhandsreferenser: ${x}",
 	"preRefCurrent": "Bara denna förekomst",
 	"preRefAll": "Konvertera alla källor",
 	"preBlockRef": "Förhandsreferens",

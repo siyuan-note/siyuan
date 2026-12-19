@@ -89,10 +89,11 @@ export const getPreRefHints = async (key: string, protyle: IProtyle, dailyNotes:
             continue;
         }
         const dailyLabel = target.date ? `<span>${escape(lang.dailyNote)}</span><span class="fn__space"></span>` : "";
-        const count = info.sources?.length || 0;
+        const count = info.sources?.length;
+        const countHTML = count ? `<span class="counter b3-tooltips b3-tooltips__w" aria-label="${escape(lang.preRefCount.replace("${x}", String(count)))}">${count}</span>` : "";
         rows.push({
             value: preRefSpan(target, anchor),
-            html: `<div class="b3-list-item__first"><svg class="b3-list-item__graphic"><use xlink:href="#${target.date ? "iconCalendar" : "iconRef"}"></use></svg><span class="b3-list-item__text">${escape(lang.preBlockRef)} <mark>${escape(target.date || target.title)}</mark></span><span class="b3-menu__accelerator">${count}</span></div>
+            html: `<div class="b3-list-item__first"><svg class="b3-list-item__graphic"><use xlink:href="#${target.date ? "iconCalendar" : "iconRef"}"></use></svg><span class="b3-list-item__text">${escape(lang.preBlockRef)} <mark>${escape(target.date || target.title)}</mark></span>${countHTML}</div>
 <div class="b3-list-item__meta">${dailyLabel}${escape(box.name)}</div>`,
         });
     }

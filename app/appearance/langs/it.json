@@ -1,4 +1,5 @@
 {
+	"preRefCount": "Preriferimenti esistenti: ${x}",
 	"preRefCurrent": "Solo questa occorrenza",
 	"preRefAll": "Converti tutte le origini",
 	"preBlockRef": "Preriferimento",

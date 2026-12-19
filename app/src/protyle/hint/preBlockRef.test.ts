@@ -13,8 +13,8 @@ const code = transpileModule(readFileSync(join(__dirname, "preBlockRef.ts"), "ut
 
 const fixture = () => {
     const calls: string[] = [];
-    const options = {visible: true, candidates: [] as string[], code: 0};
-    const siyuan = {languages: {dailyNote: "Daily Note", preBlockRef: "Pre-ref"}, config: {readonly: false},
+    const options = {visible: true, candidates: [] as string[], code: 0, sources: [{}, {}]};
+    const siyuan = {languages: {dailyNote: "Daily Note", preBlockRef: "Pre-ref", preRefCount: "Existing pre-references: ${x}"}, config: {readonly: false},
         notebooks: ["source", "target", "secret", "closed"].map(id => ({id, name: id + "<", closed: id === "closed"}))};
     const mocks: Record<string, unknown> = {
         "../../config/entryVisibility/runtime": {getConfiguredEntryVisibility: () => options.visible},
@@ -24,7 +24,7 @@ const fixture = () => {
         "../../util/fetch": {fetchSyncPost: async (path: string, request: {target: {notebook: string}}) => {
             assert.equal(path, "/api/block/getPreBlockRef");
             calls.push(request.target.notebook);
-            return {code: options.code, data: {candidates: options.candidates.map(id => ({id})), sources: [{}, {}]}};
+            return {code: options.code, data: {candidates: options.candidates.map(id => ({id})), sources: options.sources}};
         }},
     };
     const exports: Record<string, unknown> = {};
@@ -43,9 +43,25 @@ test("pre-references preserve literal targets and anchor text, including a separ
     assert.equal(rows.length, 2);
     assert.match(rows[0].value, /data-target="A\/B &amp; &quot;&lt;&quot;"/);
     assert.match(rows[0].value, /data-subtype="s">X &lt; Y/);
-    assert.match(rows[0].html, />2<\/span>/);
     assert.match(rows[1].value, /data-target="2031-08-09" data-kind="dailyNote"/);
     assert.deepEqual(calls, ["source", "target"]);
+});
+
+test("pre-reference counts appear only for existing sources and explain the number on hover", async () => {
+    const {methods, options, protyle} = fixture();
+    for (const count of [0, 1, 12]) {
+        options.sources = Array.from({length: count}, () => ({}));
+        const rows = await methods.getPreRefHints("Tomorrow", protyle, [{value: "daily-note:2031-08-09:source"}]);
+        assert.equal(rows.length, 2);
+        for (const row of rows) {
+            if (count) {
+                assert.match(row.html, /class="counter b3-tooltips b3-tooltips__w"/);
+                assert.ok(row.html.includes(`aria-label="Existing pre-references: ${count}">${count}</span>`));
+            } else {
+                assert.doesNotMatch(row.html, /counter|b3-menu__accelerator|>0<\/span>/);
+            }
+        }
+    }
 });
 
 test("a date used as a title and as a daily note shares the action label but keeps distinct targets", async () => {

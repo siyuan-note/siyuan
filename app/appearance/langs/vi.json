@@ -1,4 +1,5 @@
 {
+	"preRefCount": "Số tham chiếu trước hiện có: ${x}",
 	"preRefCurrent": "Chỉ lần xuất hiện này",
 	"preRefAll": "Chuyển đổi tất cả nguồn",
 	"preBlockRef": "Tham chiếu trước",

@@ -1,4 +1,5 @@
 {
+	"preRefCount": "기존 사전 참조 ${x}개",
 	"preRefCurrent": "이 참조만",
 	"preRefAll": "모든 출처 변환",
 	"preBlockRef": "사전 참조",

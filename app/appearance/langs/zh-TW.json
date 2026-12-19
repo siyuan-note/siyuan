@@ -1,4 +1,5 @@
 {
+	"preRefCount": "已有 ${x} 處預引用",
 	"preRefCurrent": "僅轉換此處",
 	"preRefAll": "轉換所有來源",
 	"preBlockRef": "預引用",

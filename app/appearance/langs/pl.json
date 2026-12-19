@@ -1,4 +1,5 @@
 {
+	"preRefCount": "Liczba odwołań wstępnych: ${x}",
 	"preRefCurrent": "Tylko to wystąpienie",
 	"preRefAll": "Konwertuj wszystkie źródła",
 	"preBlockRef": "Odwołanie wstępne",

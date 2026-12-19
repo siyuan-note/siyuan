@@ -1,4 +1,5 @@
 {
+	"preRefCount": "מספר ההפניות מראש הקיימות: ${x}",
 	"preRefCurrent": "רק מופע זה",
 	"preRefAll": "המרת כל המקורות",
 	"preBlockRef": "הפניה מראש",

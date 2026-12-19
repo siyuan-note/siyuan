@@ -15,7 +15,7 @@ A pre-reference lets users refer to a document that does not yet exist or shares
 
 ### Inserting and managing pre-references
 
-On desktop, in the browser, and on mobile, use the existing `[[`, `【【`, and `((` completion menus. When a nonempty query has no unique document eligible for automatic linking, offer “Pre-reference” after the document creation actions. Show the target notebook and existing occurrence count. Preserve the default selection, order, and shortcuts of existing entries. A contiguous plain text selection within one block can also open the reference picker. Canceling preserves the selection.
+On desktop, in the browser, and on mobile, use the existing `[[`, `【【`, and `((` completion menus. When a nonempty query has no unique document eligible for automatic linking, offer “Pre-reference” after the document creation actions. Show the target notebook. If there are existing pre-references, display their count on the right and explain it in a tooltip when the pointer hovers over the number. Hide the count when it is zero. Preserve the default selection, order, and shortcuts of existing entries. A contiguous plain text selection within one block can also open the reference picker. Canceling preserves the selection.
 
 | Action | Result |
 |---|---|

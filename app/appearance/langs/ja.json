@@ -1,4 +1,5 @@
 {
+	"preRefCount": "既存の事前参照は ${x} 件です",
 	"preRefCurrent": "この箇所のみ",
 	"preRefAll": "すべての参照元を変換",
 	"preBlockRef": "事前参照",

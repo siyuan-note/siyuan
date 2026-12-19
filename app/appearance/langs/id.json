@@ -1,4 +1,5 @@
 {
+	"preRefCount": "Jumlah prareferensi saat ini: ${x}",
 	"preRefCurrent": "Hanya referensi ini",
 	"preRefAll": "Konversi semua sumber",
 	"preBlockRef": "Prareferensi",

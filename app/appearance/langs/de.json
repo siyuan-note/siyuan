@@ -1,4 +1,5 @@
 {
+	"preRefCount": "Vorhandene Vorverweise: ${x}",
 	"preRefCurrent": "Nur diese Stelle",
 	"preRefAll": "Alle Quellen umwandeln",
 	"preBlockRef": "Vorverweis",

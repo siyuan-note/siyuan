@@ -429,6 +429,7 @@ export abstract class Constants {
         nl: "20210808180117-6v0mkxr",
         sk: "20210808180117-6v0mkxr",
         sr: "20210808180117-6v0mkxr",
+        sv: "20210808180117-6v0mkxr",
         tr: "20210808180117-6v0mkxr",
         uk: "20210808180117-6v0mkxr",
         vi: "20210808180117-6v0mkxr",

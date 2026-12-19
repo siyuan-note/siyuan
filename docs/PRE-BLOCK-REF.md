@@ -1,0 +1,204 @@
+# Pre-references
+
+[中文](PRE-BLOCK-REF.zh-CN.md)
+
+This document defines the intended behavior and implementation requirements for pre-references. See the [request for references to future documents and daily notes](https://ld246.com/article/1797662099758).
+
+A pre-reference lets users refer to a document that does not yet exist or shares its title with other documents. Users can specify a notebook and a title or daily note date as they write, then decide where to create the document later. Once exactly one document matches, SiYuan automatically converts every pre-reference in the group in other documents to a block reference to that document ID. There are only two states, a pre-reference and a block reference. Users do not have to reopen the sources or confirm the conversion.
+
+## User workflow
+
+1. In *Monday journal*, type `[[Opportunity cost` and select “Pre-reference ‘Opportunity cost’”. The paragraph shows “Opportunity cost” with a plus sign. The document tree stays unchanged.
+2. Select the same entry in *Economics reading notes*. Each group occupies one row in the completion menu. Users can now view both sources from either occurrence.
+3. Create *Opportunity cost* in the target notebook's document tree. Once the title is committed, both plus signs disappear if no other document has that title. The new document's backlinks show the two source blocks.
+4. Rename the target to *Opportunity cost and choice*. Both references still point to it. Creating another *Opportunity cost* leaves them intact.
+
+### Inserting and managing pre-references
+
+On desktop, in the browser, and on mobile, use the existing `[[`, `【【`, and `((` completion menus. When a nonempty query has no unique document eligible for automatic linking, offer “Pre-reference” after the document creation actions. Show the target notebook and existing occurrence count. Preserve the default selection, order, and shortcuts of existing entries. A contiguous plain text selection within one block can also open the reference picker. Canceling preserves the selection.
+
+| Action | Result |
+|---|---|
+| Open a pre-reference without a target | Create and reference a document, choose where to create it, link to an existing block, or view sources. Show the number of affected occurrences before creation |
+| Open a pre-reference with several candidates | Show notebooks and full paths. Apply a choice to this occurrence, selected sources, or explicitly to the whole group. Canceling leaves all occurrences unchanged |
+| Open a pre-reference that only matches its own document | Explain that the current document is the target. Keep the pre-reference and allow retargeting or removal. Never automatically create a duplicate |
+| Edit the target or anchor text | Changing the target moves only this occurrence to another group. Editing static anchor text leaves the lookup criteria intact |
+| Reference an existing block | Choose a document, heading, paragraph, or list item. Convert only the selected sources. Automatic title matching excludes ordinary content blocks |
+| Remove a pre-reference | Keep the displayed text and remove the associated pre-reference data. Removing the last occurrence removes the group |
+
+The plus sign for a missing target and the count for ambiguous matches are UI indicators. The entire label is actionable. Desktop supports keyboard selection and dismissal. Tapping the label opens the mobile action sheet. Read-only content, code, formulas, embeds, and database bindings that require a real block ID do not offer insertion. Plain text, virtual references, and existing block references never participate in conversion.
+
+### Automatic closing
+
+The initial release supports explicit insertion from the completion menu. With automatic closing enabled, manually completing `[[title]]` or `【【title】】` still creates a document by default when none matches. A subsequent “When no document matches” preference under “Settings - Editor - Bidirectional Links” will allow “Insert pre-reference”. It applies only when automatic closing is enabled and the user types the closing delimiters. In pre-reference mode, multiple candidates keep the picker open. Brackets in pasted, imported, or existing text do not trigger this behavior.
+
+## Matching targets
+
+A group consists of a target notebook, a target kind, and a target value. The target notebook ID defaults to that of the source. Users in a regular notebook may explicitly choose another regular notebook. Automatic matching only searches the designated target notebook. Moving the source or changing anchor text does not change the saved target.
+
+### Document titles
+
+Compare the complete plain text summary of the [document title](DOCUMENT-ADDRESSING.md) case-sensitively after trimming leading and trailing whitespace. A `/` in the title is literal. Paths, aliases, block names, anchor text, and body text are excluded from automatic matching. Manual completion retains its existing search behavior.
+
+| Matches in the target notebook | Result |
+|---|---|
+| None | Keep the pre-reference without creating a document |
+| One, in a different document from the source | Insert a block reference directly for a new occurrence and convert existing pre-references in the group |
+| One, in the source document itself | Keep the pre-references inside that document. Convert occurrences in other documents in the same group |
+| Two or more | Keep the pre-references and allow manual selection. Check again when only one candidate remains |
+| Unknown | If indexes are unavailable, results incomplete, or access temporarily unavailable, preserve the marks and retry when possible |
+
+Determine uniqueness across the entire target scope before comparing each source document ID with the target document ID. If renaming *Monday journal* to *Opportunity cost* makes it the only match, its own pre-reference stays in place and the one in *Economics reading notes* converts. If another document already has the title, both count. Excluding the current document first would incorrectly select the other one.
+
+### Future daily notes
+
+Offer “Pre-reference daily note” beside “New daily note” in the existing date suggestions. Show the notebook and absolute date. The same input can also be used as an ordinary title. If the local date is 2026-12-19, choosing the daily note suggestion for `[[tomorrow` fixes the target at `2026-12-20`. Show the absolute date by default. Users can set “tomorrow” as static anchor text. Midnight, device changes, and language changes never reinterpret the date.
+
+Look up the daily note date attribute in the target notebook first. If no date matches, consult the configured daily note location and naming rules. Multiple notes for one date or an ambiguous path must leave the pre-reference intact. A matching title alone is insufficient. Apply the same uniqueness and self-reference rules. Reaching the date does not create a note. Explicit creation uses the current location and template, and must not reapply a template to an existing note.
+
+## Automatic conversion and correction
+
+Check the affected group when inserting or editing a pre-reference. After creation, rename, move, deletion, recovery, import, or sync, check the groups affected by both the old and new values. Wait for the title commit and the end of the batch to avoid matching a partially typed title or the first document received during sync. Include sources that are closed in the editor.
+
+1. The kernel checks the scope and permissions, confirms exactly one target, and obtains its real document block ID. It locates sources by group in the pre-reference index and batches them by source document.
+2. Read the latest source. Recheck uniqueness, notebook membership, the source revision, and each mark before writing. Skip the target itself and marks that were removed, renamed, or redirected. Reread after concurrent edits and preserve unrelated content.
+3. Convert eligible marks to block references, preserving inline formatting and each anchor policy. Dynamic anchors take the current target title. Static anchors keep the user's text.
+4. Save each source through a document transaction. Update both indexes and open editors after success. Regular modification times, file history, and sync rules apply to these edits.
+
+Creation from a pre-reference uses the existing location picker and document creation plan. Recheck for an existing target before committing. On repeated clicks, retries, or uncertain responses, verify the result against the creation plan's identity to prevent duplicates. When switching explicitly to another regular notebook, show the sources being redirected. Unaffected groups keep their original criteria.
+
+A completion message such as “Converted 2 pre-references to block references” may offer “View sources”. The conversion record should identify the affected occurrences so users can redirect them or remove the references while preserving the text. Corrections must leave the target and pre-existing block references intact. Deleting the target uses existing broken-reference handling. Never rebind by its former title.
+
+## Documents and indexes
+
+### Inline mark
+
+Each occurrence lives in the source document's [`.sy` file](SY-FORMAT.md). Reuse `NodeTextMark` with the new mark type `pre-block-ref`. Inline marks have no block ID. Omit `TextMarkBlockRefID` until the target is known. No placeholder document, placeholder block, or separate group file is needed.
+
+In the following Chinese example, “放弃的收益” (forgone benefits) in the sentence “决策时要考虑放弃的收益” refers to the future document “机会成本” (opportunity cost). The proposed inline node is part of the paragraph's `Children` array. All IDs are illustrative.
+
+```json
+{
+  "Type": "NodeTextMark",
+  "TextMarkType": "pre-block-ref",
+  "TextMarkPreBlockRefBox": "20250101000000-abc1234",
+  "TextMarkPreBlockRefTarget": "机会成本",
+  "TextMarkBlockRefSubtype": "s",
+  "TextMarkTextContent": "放弃的收益"
+}
+```
+
+| Field | Purpose |
+|---|---|
+| `TextMarkPreBlockRefBox` | New. ID of the designated target notebook |
+| `TextMarkPreBlockRefKind` | New. Defaults to `document` when omitted. Store `dailyNote` for a daily note |
+| `TextMarkPreBlockRefTarget` | New. Full target title or local Gregorian date in `YYYY-MM-DD` format |
+| `TextMarkBlockRefSubtype` | Existing. Defaults to `d` for dynamic text. Use `s` for static text |
+| `TextMarkTextContent` | Existing. Displayed text, independent of the target value |
+
+A daily note pre-reference with the static anchor “明天” (tomorrow) uses the same structure.
+
+```json
+{
+  "Type": "NodeTextMark",
+  "TextMarkType": "pre-block-ref",
+  "TextMarkPreBlockRefBox": "20250101000000-abc1234",
+  "TextMarkPreBlockRefKind": "dailyNote",
+  "TextMarkPreBlockRefTarget": "2026-12-20",
+  "TextMarkBlockRefSubtype": "s",
+  "TextMarkTextContent": "明天"
+}
+```
+
+When “机会成本” becomes the unique target, remove all pre-reference fields and write the existing `block-ref` structure.
+
+```json
+{
+  "Type": "NodeTextMark",
+  "TextMarkType": "block-ref",
+  "TextMarkBlockRefID": "20261219153000-xyz7890",
+  "TextMarkBlockRefSubtype": "s",
+  "TextMarkTextContent": "放弃的收益"
+}
+```
+
+### Rebuildable index
+
+Add a `pre_refs` table to the global `siyuan.db` for regular notebooks and to each encrypted notebook's own encrypted SQLite database. Store one row per occurrence. Rebuild this index from source documents. It does not sync separately. Never insert a row without a target ID into `refs`.
+
+| Columns | Purpose |
+|---|---|
+| `id` | Index row ID. It can change on rebuild and is never written back to the document |
+| `box`, `root_id`, `block_id` | Source notebook, document, and block IDs |
+| `target_box`, `kind`, `target` | Target notebook ID, kind, and title or date. Normalize an omitted kind to `document` in the index |
+| `content`, `subtype` | Displayed text and anchor policy for this occurrence |
+
+Create a non-unique composite index on `(target_box, kind, target)`. Maintain source rows by `root_id`. The index locates sources. The actual marks in the document determine what to write. Preserve boundaries between occurrences in the same block even when their displayed text is identical.
+
+For example, block A in *Monday journal* has two pre-references to *Opportunity cost*, and block B in *Economics reading notes* has one. “View sources” shows 3 occurrences, 2 blocks, and 2 documents. After all three convert, the group has no rows in `pre_refs`. The existing `refs` index deduplicates source and target block pairs, so backlinks show 2 source blocks.
+
+## Editor and interfaces
+
+### Lute and the kernel
+
+Lute must preserve the target, displayed text, and anchor policy of `<span data-type="pre-block-ref">` across editor BlockDOM, the syntax tree, and internal SiYuan Markdown. Current round trips for unknown marks preserve only the type and text. Adding DOM attributes alone loses the target. Cover combined formatting, adjacent marks, escaping, and copy and paste. Upgrade the frontend Lute bundle and the kernel dependency together. No separate AST node or global Markdown syntax change is required.
+
+The frontend exposes the action in [reference completion](../app/src/protyle/hint/extend.ts). The kernel handles authorization, queries, conversion, and index maintenance. The [existing exact title lookup](../kernel/sql/encrypted_query.go), `QueryExactDocTitleIDInBox`, excludes the current document and returns a single result. It cannot establish uniqueness. Count zero, one, or multiple distinct document IDs matching the complete case-sensitive title in the target notebook. [Daily note lookup](../kernel/model/daily_note.go) must also distinguish no match, one match, ambiguity, and query failure.
+
+### Structured writes
+
+API and AI clients can specify a title or date in the context of a source block. The target notebook defaults to the source notebook. The following proposal illustrates the inputs without defining a new endpoint.
+
+```json
+[
+  { "kind": "document", "title": "机会成本", "anchor": "放弃的收益" },
+  { "kind": "dailyNote", "date": "2026-12-20" }
+]
+```
+
+Callers need no target block ID. An explicit anchor is static. When automatic conversion applies, write a block reference directly and process other occurrences in the group. Otherwise keep a pre-reference without implicitly creating a document. Return the actual mark type, the bound target ID if present, and the candidates the caller can access. Permission errors must not count as missing targets. Existing APIs keep their interpretation of plain brackets.
+
+## Encrypted notebooks
+
+The initial release supports [encrypted notebooks](ENCRYPTED-NOTEBOOK.md) without a separate switch. After unlocking, users can pre-reference documents and future daily notes, view sources, resolve ambiguity, and use automatic conversion within that notebook.
+
+| Source and target | Scope |
+|---|---|
+| Same regular notebook | Default scope |
+| Different regular notebooks | Only match in the explicitly selected target notebook |
+| Same unlocked encrypted notebook | Query and update only that notebook's documents and encrypted index |
+| Regular and encrypted notebooks, or two different encrypted notebooks | Prohibited in both directions, even when all are unlocked. Never show candidates, sources, or counts across the boundary |
+
+A pre-reference has no target block ID. The kernel must derive the notebook ID from the actual source and validate the target notebook on write. On conversion, repeat the [boundary check](../kernel/model/transaction.go) with the real block ID. For cross-boundary marks introduced by paste, drag and drop, import, or an API, keep only the visible text in an authorized destination. Remove pre-reference attributes without retargeting to a local document of the same name. If access cannot be established, stop processing. Never fall back to the global database.
+
+The document's encryption covers its inline marks. Target names, dates, anchor text, sources, counts, and conversion records must stay out of global plaintext indexes, logs, persistent caches, and retry queues. Encrypted content remains excluded from global search, the global graph, and publishing.
+
+| Event | Behavior |
+|---|---|
+| Unlocked with complete indexes | Hold the existing notebook access lease through queries, conversion, and result delivery. Background matching must not reset the idle timer |
+| Lock begins | Stop admitting tasks. Cancel or drain operations under the existing lifecycle rules. Clear candidates, source panels, and caches. No late result publication or database reopening after lock |
+| Sync while locked | Sync ciphertext only. Do not read titles, unlock automatically, match, or convert |
+| Unlock again | Wait for mounting and a complete index rebuild before checking remaining pre-references. Rebuilding itself must not rewrite sources. Preserve marks on failure or incomplete results |
+
+Suppose device B creates *Medical report* in the same encrypted notebook while device A has it locked. After unlocking, A keeps any block references already converted by B. It converts remaining pre-references if the target is unique. If two documents share that title after sync, the remaining pre-references stay in place.
+
+## Compatibility and recovery
+
+- Do not mass-rewrite existing documents, ordinary text, or broken block references. SiYuan-format round trips must preserve pre-reference semantics. An allowed copy creates a new occurrence at the destination. Plain text copies and ordinary Markdown exports keep visible text only.
+- Before enabling writes, test opening, editing, and saving with older clients and mixed versions. If an older writer loses fields, first ensure round-trip compatibility or introduce effective version protection. Preserve unsupported originals and prevent silent downgrades on save.
+- For partial failures, keep the created target and completed block references. Report converted and outstanding counts. Retry only marks that still qualify. Wait for read-only or unavailable sources to become writable. Recheck uniqueness if candidates change. If two offline devices write different target IDs, follow existing sync conflict rules. A title match must never overwrite a binding.
+- Retain existing ciphertext formats, authenticated reads, key management, history, backups, and snapshot recovery. Preserve existing data and recovery material. On authentication failure, corruption, or unsupported versions, refuse writes and preserve originals. Recovery and index rebuilding must not depend on plaintext copies of source files.
+
+## Verification
+
+| Scenario | Expected result |
+|---|---|
+| Insert, remove, and edit anchors on desktop, in the browser, and on mobile | Keyboard or touch controls work. Removal keeps visible text. Anchor edits leave the target intact |
+| Three occurrences in two source documents, including two in one block | Reopening and rebuilding retain three pre-reference rows without placeholders, broken references, or backlinks. With source editors closed, creating one matching document produces three block references and two backlink source blocks |
+| One source becomes the unique target, or the current document and another have the same title | In the first case retain its own marks and rows and convert the other sources. In the second keep the ambiguity without selecting the other document |
+| Import two same-title documents together, then move one away | Do not convert prematurely. Convert eligible sources when only one remains. Renaming the target preserves static anchors and updates dynamic ones |
+| Midnight passes and an ordinary title coincides with a daily note date | The date stays fixed, groups remain separate, and templates are not reapplied |
+| Structured writes, partial failures, and retries after disconnection | No target ID is required up front. Do not create duplicates or overwrite removed or redirected marks |
+| Simultaneous unlocks, cross-boundary paste, and sync while locked | No cross-boundary lookup or reference writes. No encrypted source data in plaintext databases or logs. Discard late results and convert only eligible marks after unlocking and indexing |
+| Adjacent marks, combined formatting, escaping, and older clients | Preserve target fields, occurrence counts, formatting, and anchor policies. Existing documents and encrypted history remain recoverable. Block unsupported writes |
+| Automatic closing preference and existing features | A missing target creates a document by default and only a mark in pre-reference mode. Disabling automatic closing disables the shortcut. Ordinary references, virtual references, embeds, database bindings, and Markdown import retain their behavior |

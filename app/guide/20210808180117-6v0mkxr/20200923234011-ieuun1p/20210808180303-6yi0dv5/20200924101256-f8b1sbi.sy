@@ -268,7 +268,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and choose Pre-reference daily note to save tomorrow’s date. The date stays fixed. SiYuan will not create the note when that date arrives. In an unlocked encrypted notebook, pre-references are limited to that notebook."
+					"Data": " and choose Pre-reference with the calendar icon to save tomorrow’s date. The date stays fixed. SiYuan will not create the note when that date arrives. In an unlocked encrypted notebook, pre-references are limited to that notebook."
 				}
 			]
 		},

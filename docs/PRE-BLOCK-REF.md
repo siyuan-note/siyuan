@@ -52,7 +52,9 @@ Determine uniqueness across the entire target scope before comparing each source
 
 ### Future daily notes
 
-Offer “Pre-reference daily note” beside “New daily note” in the existing date suggestions. Show the notebook and absolute date. The same input can also be used as an ordinary title. If the local date is 2026-12-19, choosing the daily note suggestion for `[[tomorrow` fixes the target at `2026-12-20`. Show the absolute date by default. Users can set “tomorrow” as static anchor text. Midnight, device changes, and language changes never reinterpret the date.
+Use “Pre-reference” for both the completion action and the editing panel for documents and daily notes. Use the existing date parser. The date suggestion shows a calendar icon and the exact date, with “Daily Note” and the target notebook on the second line. The title suggestion shows the reference icon and the title as typed. The selected suggestion determines how SiYuan matches the target, even when the title and date look identical.
+
+On 2026-12-19, typing `[[tomorrow` and choosing “Pre-reference 2026-12-20” with the calendar icon fixes the daily note date. Choosing “Pre-reference tomorrow” matches the document title “tomorrow”. The daily note shows the exact date by default. Users can set “tomorrow” as static anchor text. Midnight, device changes, and language changes never reinterpret the date.
 
 Look up the daily note date attribute in the target notebook first. If no date matches, consult the configured daily note location and naming rules. Multiple notes for one date or an ambiguous path must leave the pre-reference intact. A matching title alone is insufficient. Apply the same uniqueness and self-reference rules. Reaching the date does not create a note. Explicit creation uses the current location and template, and must not reapply a template to an existing note.
 
@@ -199,6 +201,7 @@ Suppose device B creates *Medical report* in the same encrypted notebook while d
 | Three occurrences in two source documents, including two in one block | Reopening and rebuilding retain three pre-reference rows without placeholders, broken references, or backlinks. With source editors closed, creating one matching document produces three block references and two backlink source blocks |
 | One source becomes the unique target, or the current document and another have the same title | In the first case retain its own marks and rows and convert the other sources. In the second keep the ambiguity without selecting the other document |
 | Import two same-title documents together, then move one away | Do not convert prematurely. Convert eligible sources when only one remains. Renaming the target preserves static anchors and updates dynamic ones |
+| The input can be a title or a daily note date | Both actions and panels use “Pre-reference”. Icons and the second line distinguish the suggestions. Each selection matches by title or date as appropriate |
 | Midnight passes and an ordinary title coincides with a daily note date | The date stays fixed, groups remain separate, and templates are not reapplied |
 | Structured writes, partial failures, and retries after disconnection | No target ID is required up front. Do not create duplicates or overwrite removed or redirected marks |
 | Simultaneous unlocks, cross-boundary paste, and sync while locked | No cross-boundary lookup or reference writes. No encrypted source data in plaintext databases or logs. Discard late results and convert only eligible marks after unlocking and indexing |

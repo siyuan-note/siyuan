@@ -14,7 +14,7 @@ const code = transpileModule(readFileSync(join(__dirname, "preBlockRef.ts"), "ut
 const fixture = () => {
     const calls: string[] = [];
     const options = {visible: true, candidates: [] as string[], code: 0};
-    const siyuan = {languages: {preDailyNote: "Diary", preBlockRef: "Pre-ref"}, config: {readonly: false},
+    const siyuan = {languages: {dailyNote: "Daily Note", preBlockRef: "Pre-ref"}, config: {readonly: false},
         notebooks: ["source", "target", "secret", "closed"].map(id => ({id, name: id + "<", closed: id === "closed"}))};
     const mocks: Record<string, unknown> = {
         "../../config/entryVisibility/runtime": {getConfiguredEntryVisibility: () => options.visible},
@@ -46,6 +46,23 @@ test("pre-references preserve literal targets and anchor text, including a separ
     assert.match(rows[0].html, />2<\/span>/);
     assert.match(rows[1].value, /data-target="2031-08-09" data-kind="dailyNote"/);
     assert.deepEqual(calls, ["source", "target"]);
+});
+
+test("a date used as a title and as a daily note shares the action label but keeps distinct targets", async () => {
+    const {methods, protyle} = fixture();
+    const date = "2031-08-09";
+    const rows = await methods.getPreRefHints(date, protyle, [{value: `daily-note:${date}:source`}]);
+    assert.equal(rows.length, 2);
+    for (const row of rows) {
+        assert.ok(row.html.includes(`Pre-ref <mark>${date}</mark>`));
+        assert.ok(row.html.includes("source&lt;"));
+    }
+    assert.match(rows[0].html, /#iconRef/);
+    assert.doesNotMatch(rows[0].html, /Daily Note/);
+    assert.doesNotMatch(rows[0].value, /data-kind=/);
+    assert.match(rows[1].html, /#iconCalendar/);
+    assert.match(rows[1].html, /b3-list-item__meta.*Daily Note/);
+    assert.match(rows[1].value, /data-kind="dailyNote"/);
 });
 
 test("pre-reference hints keep self and ambiguous matches, suppress unique external matches and unavailable indexes", async () => {

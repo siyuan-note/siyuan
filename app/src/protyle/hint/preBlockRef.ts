@@ -78,6 +78,7 @@ export const getPreRefHints = async (key: string, protyle: IProtyle, dailyNotes:
     }
     const notebooks = preRefNotebooks(notebook);
     const rows: IHintData[] = [];
+    const lang = window.siyuan.languages;
     for (const target of targets) {
         const box = notebooks.find(item => item.id === target.notebook);
         if (!box) {
@@ -87,11 +88,12 @@ export const getPreRefHints = async (key: string, protyle: IProtyle, dailyNotes:
         if (!info || (info.candidates?.length === 1 && info.candidates[0].id !== protyle.block.rootID)) {
             continue;
         }
-        const label = target.date ? window.siyuan.languages.preDailyNote : window.siyuan.languages.preBlockRef;
+        const dailyLabel = target.date ? `<span>${escape(lang.dailyNote)}</span><span class="fn__space"></span>` : "";
         const count = info.sources?.length || 0;
         rows.push({
             value: preRefSpan(target, anchor),
-            html: `<div class="b3-list-item__first"><svg class="b3-list-item__graphic"><use xlink:href="#${target.date ? "iconCalendar" : "iconRef"}"></use></svg><span class="b3-list-item__text">${escape(label)} <mark>${escape(target.date || target.title)}</mark></span><span class="b3-menu__accelerator">${count}</span></div><div class="b3-list-item__meta">${escape(box.name)}</div>`,
+            html: `<div class="b3-list-item__first"><svg class="b3-list-item__graphic"><use xlink:href="#${target.date ? "iconCalendar" : "iconRef"}"></use></svg><span class="b3-list-item__text">${escape(lang.preBlockRef)} <mark>${escape(target.date || target.title)}</mark></span><span class="b3-menu__accelerator">${count}</span></div>
+<div class="b3-list-item__meta">${dailyLabel}${escape(box.name)}</div>`,
         });
     }
     return rows;

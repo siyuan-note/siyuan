@@ -2,7 +2,6 @@
 	"preRefCurrent": "僅轉換此處",
 	"preRefAll": "轉換所有來源",
 	"preBlockRef": "預引用",
-	"preDailyNote": "預引用日記",
 	"preRefSources": "來源",
 	"preRefSelf": "目標是目前文件，已保留預引用",
 	"preRefApply": "轉換所選來源",

@@ -2,7 +2,6 @@
 	"preRefCurrent": "이 참조만",
 	"preRefAll": "모든 출처 변환",
 	"preBlockRef": "사전 참조",
-	"preDailyNote": "일일 노트 사전 참조",
 	"preRefSources": "참조 출처",
 	"preRefSelf": "대상이 현재 문서이므로 사전 참조를 유지했습니다",
 	"preRefApply": "선택한 출처 변환",

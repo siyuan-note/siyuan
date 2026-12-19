@@ -2,7 +2,6 @@
 	"preRefCurrent": "この箇所のみ",
 	"preRefAll": "すべての参照元を変換",
 	"preBlockRef": "事前参照",
-	"preDailyNote": "デイリーノートの事前参照",
 	"preRefSources": "参照元",
 	"preRefSelf": "参照先が現在のドキュメントのため、事前参照を保持しました",
 	"preRefApply": "選択した参照元を変換",

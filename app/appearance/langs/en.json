@@ -2,7 +2,6 @@
 	"preRefCurrent": "This occurrence only",
 	"preRefAll": "Convert all sources",
 	"preBlockRef": "Pre-reference",
-	"preDailyNote": "Pre-reference daily note",
 	"preRefSources": "Sources",
 	"preRefSelf": "The target is this document. The pre-reference has been kept.",
 	"preRefApply": "Convert selected sources",

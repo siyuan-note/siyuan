@@ -33,7 +33,7 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
     const options = notebooks.map(n => `<option value="${escape(n.id)}"${n.id === box ? " selected" : ""}>${escape(n.name)}</option>`).join("");
     let closed = false;
     const dialog = new AdaptiveDialog({
-        title: daily ? lang.preDailyNote : lang.preBlockRef,
+        title: lang.preBlockRef,
         width: "520px",
         content: `<div class="b3-dialog__content pre-ref">
     <label class="pre-ref__field"><span>${lang.targetNotebook}</span><select class="b3-select fn__block">${options}</select></label>

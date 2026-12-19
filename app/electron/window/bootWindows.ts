@@ -2,7 +2,7 @@
 import {join} from "node:path";
 import {createServer} from "node:net";
 import {app, BrowserWindow, screen} from "electron";
-import {getArg, paths, state, writeLog} from "../shared/runtime";
+import {getArg, paths, state, useExternalDevKernel, writeLog} from "../shared/runtime";
 import {resolveAppLanguage} from "../shared/language";
 import {errorMessage} from "../shared/errors";
 import {appIconPath} from "../shared/desktopDefaults";
@@ -74,7 +74,7 @@ const createBootWindow = (): BootWindow => {
 };
 
 const getAvailablePort = (port?: string | number,
-    useDevKernel = paths.isDevEnv && state.workspaces.length === 0): Promise<string | number> => {
+    useDevKernel = useExternalDevKernel(getArg("--safe-mode") === "true")): Promise<string | number> => {
     if (useDevKernel) {
         return Promise.resolve(state.kernel.port);
     }

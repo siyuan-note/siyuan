@@ -555,7 +555,7 @@ const createKernelBoot = ({
             run: {exited: false, started: false},
         };
         const cmds: string[] = ["serve", "--port", kernelPort.toString(), "--wd", paths.appDir, "--attach-ui"];
-        if (!startup.ownsKernel) {
+        if (!startup.ownsKernel || (paths.isDevEnv && request.safeMode)) {
             cmds.push("--mode", "dev");
         }
         if (startup.workspace && "" !== startup.workspace) {
@@ -587,8 +587,7 @@ const createKernelBoot = ({
 
     // 拉起内核分四步：定位工作空间 - 复用已运行窗口 - 登记启动并挂取消 - 带锁冲突重试执行。
     const initKernel: InitKernel = async (request) => {
-        // port 与 safeMode 只经由 request 转交给单次尝试，这里只取回退逻辑与重试提示需要的字段。
-        const {workspace, lang, preparedBoot} = request;
+        const {workspace, lang} = request;
         // 命令行、SIYUAN_WORKSPACE_PATH 与上次工作空间依次回退，三者都没有时无法确定工作空间。
         const targetWorkspace = [workspace, process.env.SIYUAN_WORKSPACE_PATH, state.startup.lastWorkspacePath]
             .find((item): item is string => typeof item === "string" && item !== "");
@@ -607,7 +606,7 @@ const createKernelBoot = ({
             showWindow(runningWindow);
             return undefined;
         }
-        const startup = createKernelStartup(targetWorkspace, preparedBoot);
+        const startup = createKernelStartup(targetWorkspace, request);
         state.kernel.startups.set(key, startup);
         const cancelStartup = createStartupCanceller(startup, key);
         app.on("before-quit", cancelStartup);
@@ -632,10 +631,10 @@ const createKernelBoot = ({
 
     // 启动页与启动记录必须在首次异步等待前就位，否则会重复启动或因为没有窗口而退出应用。
     const createKernelStartup = (targetWorkspace: string,
-        preparedBoot: KernelStartRequest["preparedBoot"]): KernelStartup => ({
+        {preparedBoot, safeMode}: KernelStartRequest): KernelStartup => ({
         workspace: targetWorkspace,
         window: preparedBoot ? preparedBoot.window : createBootWindow(),
-        ownsKernel: !paths.isDevEnv || state.workspaces.length > 0 || state.kernel.startups.size > 0,
+        ownsKernel: !runtime.useExternalDevKernel(safeMode),
         devPort: state.kernel.port,
     });
 

@@ -176,3 +176,93 @@ func TestMobileWorkspaceNesting(t *testing.T) {
 	check([]string{sibling, child}, `[{"name":"AA/B","recent":false}]`)
 	check([]string{parent, sibling, child}, `[{"name":"AA/B","recent":false},{"name":"A","recent":false}]`)
 }
+
+func TestChooseDefaultMobileWorkspace(t *testing.T) {
+	for _, container := range []string{ContainerAndroid, ContainerIOS, ContainerHarmony} {
+		t.Run(container, func(t *testing.T) {
+			base := filepath.Join(t.TempDir(), "Documents")
+			home := filepath.Join(base, "home")
+			confDir := filepath.Join(home, ".config", "siyuan")
+			other := filepath.Join(base, "other")
+			target := filepath.Join(base, "siyuan")
+			for _, dir := range []string{confDir, other} {
+				if err := os.MkdirAll(dir, 0755); err != nil {
+					t.Fatal(err)
+				}
+			}
+			if err := saveMobileSelection(home, mobileWorkspaceSelection{Enabled: true, Last: "other"}); err != nil {
+				t.Fatal(err)
+			}
+			if err := writeWorkspacePaths(home, []string{other}); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.Remove(other); err != nil {
+				t.Fatal(err)
+			}
+			if ChooseMobileWorkspace(container, base, "other") || ChooseMobileWorkspace(container, base, "siyuan") {
+				t.Fatal("regular selection must not create a workspace")
+			}
+			if _, err := os.Stat(target); !os.IsNotExist(err) {
+				t.Fatal("created the default workspace without confirmation")
+			}
+			if !ChooseDefaultMobileWorkspace(container, base) {
+				t.Fatal("default recovery failed")
+			}
+			check := func(count int) {
+				t.Helper()
+				paths, err := readWorkspacePaths(container, home)
+				if err != nil || len(paths) != count || mobileBootWorkspace(base, paths) != target {
+					t.Fatalf("unexpected boot paths %v, %v", paths, err)
+				}
+			}
+			check(1)
+			if err := os.Mkdir(other, 0755); err != nil {
+				t.Fatal(err)
+			}
+			if err := writeWorkspacePaths(home, []string{target, other}); err != nil {
+				t.Fatal(err)
+			}
+			if !ChooseDefaultMobileWorkspace(container, base) {
+				t.Fatal("cannot reopen existing default workspace")
+			}
+			check(2)
+			setting, err := readMobileSelection(home)
+			if err != nil || !setting.Enabled || setting.Last != "other" {
+				t.Fatalf("selection changed before boot: %+v, %v", setting, err)
+			}
+		})
+	}
+}
+
+func TestChooseDefaultMobileWorkspaceFailure(t *testing.T) {
+	base := t.TempDir()
+	conf := filepath.Join(base, "home", ".config", "siyuan", "workspace.json")
+	if err := os.MkdirAll(filepath.Dir(conf), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(conf, []byte("{"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if ChooseDefaultMobileWorkspace(ContainerAndroid, base) {
+		t.Fatal("must not overwrite an unreadable registry")
+	}
+	if data, err := os.ReadFile(conf); err != nil || string(data) != "{" {
+		t.Fatalf("registry changed: %s, %v", data, err)
+	}
+	if err := os.Remove(conf); err != nil {
+		t.Fatal(err)
+	}
+	target := filepath.Join(base, "siyuan")
+	if err := os.WriteFile(target, []byte("file"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if ChooseDefaultMobileWorkspace(ContainerAndroid, base) {
+		t.Fatal("accepted a file as the default workspace")
+	}
+	if err := os.Remove(target); err != nil {
+		t.Fatal(err)
+	}
+	if !ChooseDefaultMobileWorkspace(ContainerAndroid, base) {
+		t.Fatal("missing registry could not be recreated")
+	}
+}

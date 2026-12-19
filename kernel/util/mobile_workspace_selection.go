@@ -182,3 +182,34 @@ func ChooseMobileWorkspace(container, base, name string) bool {
 	}
 	return false
 }
+
+// ChooseDefaultMobileWorkspace 仅用于用户在选择失败后主动打开默认工作空间。
+// 重新读取登记列表，避免等待期间恢复的其他工作空间被覆盖或代替默认工作空间启动。
+func ChooseDefaultMobileWorkspace(container, base string) bool {
+	if base == "" {
+		return false
+	}
+	home := filepath.Join(base, "home")
+	confDir := filepath.Join(home, ".config", "siyuan")
+	var paths []string
+	if _, err := os.Stat(filepath.Join(confDir, "workspace.json")); err == nil {
+		paths, err = readWorkspacePaths(container, home)
+		if err != nil {
+			return false
+		}
+	} else if !errors.Is(err, os.ErrNotExist) {
+		return false
+	}
+
+	target := filepath.Join(base, "siyuan")
+	if err := os.Mkdir(target, 0755); err != nil && !errors.Is(err, os.ErrExist) {
+		return false
+	}
+	if selectableMobileWorkspace(base, target, paths) == "" {
+		return false
+	}
+	if err := os.MkdirAll(confDir, 0755); err != nil {
+		return false
+	}
+	return writeWorkspacePaths(home, append(RemoveWorkspacePath(paths, target), target)) == nil
+}

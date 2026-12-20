@@ -1902,7 +1902,7 @@
 	"focusBreadcrumb": "Fokusera länkstig",
 	"tableRectangleSelectionRequired": "Kräver en rektangulär markering",
 	"updateChannel": "Uppdateringskanal",
-	"updateChannelTip": "Beta tar emot stabila versioner, RC- och betaversioner; Alpha tar emot alla versioner. Kontroll av testversioner kräver åtkomst till GitHub",
+	"updateChannelTip": "Beta tar emot stabila versioner, RC- och Beta-versioner; Alpha tar emot alla versioner. Kontroll av testversioner kräver åtkomst till GitHub",
 	"updateChannelStable": "Stabil",
 	"updateChannelBeta": "Beta",
 	"updateChannelAlpha": "Alpha",

@@ -30,7 +30,7 @@ const assertCompleteConfig = (config: ReturnType<typeof normalizeMobileSidePanel
 };
 
 describe("mobile side panel config", () => {
-    it("migrates version 3 with only the new pre-reference panel hidden", () => {
+    it("adds a visible pre-reference tab after backlinks when migrating version 3", () => {
         const stored = {
             version: 3,
             left: ["inbox", "pluginRight", "file", "bookmark", "tag"],
@@ -41,15 +41,17 @@ describe("mobile side panel config", () => {
         assert.deepEqual(config.left, stored.left);
         assert.deepEqual(config.right, ["outline", "backlink", "preRef", "agent"]);
         assert.deepEqual(config.pluginDockIds, stored.pluginDockIds);
-        assert.deepEqual(config.hidden, ["preRef"]);
+        assert.deepEqual(config.hidden, []);
     });
 
-    it("keeps the pre-reference panel visible after moving and reloading it", () => {
+    it("shows pre-references by default and preserves explicit hiding and placement on reload", () => {
         const initial = createDefaultMobileSidePanelConfig();
-        const enabled = reduceMobileSidePanelConfig(initial, {type: "visibility", id: "preRef", visible: true});
-        const moved = reduceMobileSidePanelConfig(enabled, {type: "move", id: "preRef", side: "left", index: 0});
+        assert.deepEqual(initial.hidden, []);
+        assert.equal(initial.right.indexOf("preRef"), initial.right.indexOf("backlink") + 1);
+        const hidden = reduceMobileSidePanelConfig(initial, {type: "visibility", id: "preRef", visible: false});
+        const moved = reduceMobileSidePanelConfig(hidden, {type: "move", id: "preRef", side: "left", index: 0});
         const restored = normalizeMobileSidePanelConfig(JSON.stringify(moved));
-        assert.deepEqual(restored.hidden, []);
+        assert.deepEqual(restored.hidden, ["preRef"]);
         assert.equal(restored.left[0], "preRef");
         assertCompleteConfig(restored);
     });
@@ -63,7 +65,7 @@ describe("mobile side panel config", () => {
         assert.deepEqual(config.left, initial.left);
         assert.deepEqual(config.right, initial.right);
         assert.deepEqual(config.hidden, [...initial.left, ...initial.right]);
-        assert.deepEqual(initial.hidden, ["preRef"]);
+        assert.deepEqual(initial.hidden, []);
         config = normalizeMobileSidePanelConfig(JSON.stringify(config), pluginDocks);
         config = reduceMobileSidePanelConfig(config, {type: "visibility", id: "inbox", visible: true}, pluginDocks);
         assert.equal(config.hidden.includes("inbox"), false);
@@ -76,11 +78,11 @@ describe("mobile side panel config", () => {
             type: "visibility", id: "pluginLeft", visible: false,
         }, pluginDocks);
         const missing = normalizeMobileSidePanelConfig(config);
-        assert.deepEqual(missing.hidden, ["preRef", "pluginLeft"]);
+        assert.deepEqual(missing.hidden, ["pluginLeft"]);
         config = reduceMobileSidePanelConfig(missing, {
             type: "move", id: "pluginLeft", side: "right", index: 0,
         }, pluginDocks);
-        assert.deepEqual(config.hidden, ["preRef", "pluginLeft"]);
+        assert.deepEqual(config.hidden, ["pluginLeft"]);
         assert.equal(config.right[0], "pluginLeft");
         const normalized = normalizeMobileSidePanelConfig({...config, hidden: ["pluginLeft", "pluginLeft", "unknown", null]});
         assert.deepEqual(normalized.hidden, ["pluginLeft"]);

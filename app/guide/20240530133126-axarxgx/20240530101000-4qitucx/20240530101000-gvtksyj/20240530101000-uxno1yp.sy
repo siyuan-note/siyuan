@@ -249,7 +249,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "未変換の事前参照を一覧で確認するには、デスクトップでは右側のドックの "
+					"Data": "デスクトップでは右側のドックで "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -258,7 +258,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " アイコンを右クリックし、"
+					"Data": " の下にある "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -267,43 +267,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " にチェックを入れて、表示されたアイコンをクリックします。モバイルでは "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "スタイル"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "左右のサイドバーのレイアウト"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "事前参照"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を有効にし、右側のサイドバーから開きます。すべての事前参照が一つの一覧に表示されます。各行にはタイトルまたは日付、参照先のノートブック、参照箇所の数が表示されます。行を選択すると、参照元の確認、ドキュメントの作成、既存のブロックへの参照ができます。暗号化されたノートブックの事前参照は、そのノートブック内でのみ確認できます。"
+					"Data": " アイコンをクリックします。モバイルでは右側のサイドバーから開きます。すべての事前参照が一つの一覧に表示されます。各行にはタイトルまたは日付、参照先のノートブック、参照箇所の数が表示されます。行を選択すると、参照元の確認、ドキュメントの作成、既存のブロックへの参照ができます。暗号化されたノートブックの事前参照は、そのノートブック内でのみ確認できます。"
 				}
 			]
 		},

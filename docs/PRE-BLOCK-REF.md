@@ -36,7 +36,7 @@ Read-only content, code, formulas, embeds, and database bindings that require a 
 
 ### Pre-reference panel
 
-Open the Pre-reference panel to find a concept without remembering which document mentioned it. The panel is hidden by default. On desktop, right-click the Backlinks icon in the right dock, enable Pre-reference and click its icon below Backlinks. On mobile, enable Pre-reference under Settings - Appearance - Left and right sidebar layout and open it from the right sidebar. Both use the existing controls for placement, order and visibility.
+Open the Pre-reference panel to find a concept without remembering which document mentioned it. By default, the Pre-reference icon appears below Backlinks in the right dock on desktop. Click it to open the panel. On mobile, open it from the right sidebar. Older layouts gain the missing entry in its default position while preserving saved visibility and order.
 
 The counter next to the heading shows the number of groups in the current list and matches the Backlinks panel. A group shares a target notebook, kind and exact title or journal date. Five mentions of one target across three notes appear as one group with a count of 5. Identical titles in different target notebooks have separate rows. The panel includes only open regular notebooks with available indexes. Sources in encrypted notebooks remain accessible only inside their own unlocked notebook.
 
@@ -226,7 +226,7 @@ Suppose device B creates *Medical report* in the same encrypted notebook while d
 | Scenario | Expected result |
 |---|---|
 | Select text and use Ref or its shortcut | Offer pre-references on first open. Changing the query keeps the original text and the panel counts the occurrence under the chosen target. Discard late results after dismissal, document switches or query changes |
-| Enable the panel in an older layout | Existing positions and visibility are preserved. Identical titles in different notebooks have separate rows. Filtering and sorting retain accurate group and occurrence counts. Unlocked encrypted notebooks remain excluded |
+| Start with a new layout or upgrade an older one | The icon is visible by default without opening the panel. Saved visibility and custom placement are preserved. Identical titles in different notebooks have separate rows. Filtering and sorting retain accurate group and occurrence counts. Unlocked encrypted notebooks remain excluded |
 | Select an existing block in the panel | Nothing changes until confirmation. The remaining counts update and unlisted source blocks stay untouched |
 | Type a partial title and receive ordinary search results first | Show both the typed title and the matching group. Late responses preserve focus and automatic matching rules |
 | Hover over a pre-reference, move into the popover and then move away | The popover lists sources and the total count without moving or wrapping the text. The list stays open while scrolling and closes when the pointer leaves |

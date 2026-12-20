@@ -735,9 +735,7 @@ const dockBuiltinChildren = [
     node("bookmark", lang("bookmark")),
     node("tag", lang("tag")),
     node("backlink", lang("backlinks")),
-    node("preRef", lang("preBlockRef"), false, undefined, undefined, {
-        defaultVisible: () => false, customDefaultVisible: false,
-    }),
+    node("preRef", lang("preBlockRef")),
     node("agentChat", lang("ai")),
     node("inbox", lang("inbox"), false),
     node("graph", lang("graphView"), false),

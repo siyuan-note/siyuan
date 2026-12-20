@@ -240,7 +240,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "想集中查看还没转换的预引用？桌面端右键单击右侧停靠栏的 "
+					"Data": "想集中查看还没转换的预引用？桌面端点击右侧停靠栏中 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -249,7 +249,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 图标，勾选 "
+					"Data": " 下方的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -258,43 +258,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，再点击下方的预引用图标。移动端在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "设置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "外观"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "左右栏布局"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中启用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "预引用"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，从右侧栏打开。所有预引用平铺在同一列表中，每行显示标题或日期、目标笔记本和引用处数。点击一行可查看来源、新建文档或引用已有块。加密笔记本中的预引用仅在原笔记本内查看。"
+					"Data": " 图标，移动端从右侧栏打开。所有预引用平铺在同一列表中，每行显示标题或日期、目标笔记本和引用处数。点击一行可查看来源、新建文档或引用已有块。加密笔记本中的预引用仅在原笔记本内查看。"
 				}
 			]
 		},

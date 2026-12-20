@@ -91,7 +91,7 @@ export const createDefaultMobileSidePanelConfig = (
         left: [...DEFAULT_MOBILE_SIDE_PANEL_LEFT],
         right: [...DEFAULT_MOBILE_SIDE_PANEL_RIGHT],
         pluginDockIds: [],
-        hidden: ["preRef"],
+        hidden: [],
     };
     normalizePluginDocks(pluginDocks).forEach((dock) => {
         config[dock.side].push(dock.id);
@@ -173,7 +173,6 @@ export const normalizeMobileSidePanelConfig = (
     const used = new Set<MobileSidePanelDockId>();
     addValidDockIds(config.left, record.left, validPluginDockIds, used);
     addValidDockIds(config.right, record.right, validPluginDockIds, used);
-    const hadPreRef = used.has("preRef");
     DEFAULT_MOBILE_SIDE_PANEL_LEFT.forEach((id) => {
         if (!used.has(id)) {
             config.left.push(id);
@@ -209,7 +208,6 @@ export const normalizeMobileSidePanelConfig = (
     if (record.version === MOBILE_SIDE_PANEL_CONFIG_VERSION && Array.isArray(record.hidden)) {
         config.hidden = [...new Set(record.hidden.filter((id): id is string => typeof id === "string" && used.has(id)))];
     }
-    if (!hadPreRef && !config.hidden.includes("preRef")) config.hidden.push("preRef");
     moveDefaultDockToEmptySide(config, "left");
     moveDefaultDockToEmptySide(config, "right");
     return config;

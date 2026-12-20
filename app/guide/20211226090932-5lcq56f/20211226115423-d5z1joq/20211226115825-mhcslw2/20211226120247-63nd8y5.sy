@@ -236,7 +236,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "想集中查看還沒轉換的預引用嗎？桌面端在右側停駐列的 "
+					"Data": "想集中查看還沒轉換的預引用嗎？桌面端點選右側停駐列中 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -245,7 +245,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 圖示上按右鍵，勾選 "
+					"Data": " 下方的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -254,43 +254,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，再點選下方的預引用圖示。行動裝置在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "外觀"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "左右欄佈局"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中啟用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "預引用"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，從右側欄開啟。所有預引用平鋪顯示在同一份清單中，每列顯示標題或日期、目標筆記本和引用次數。點選一列可查看來源、建立文件或引用已有區塊。加密筆記本中的預引用僅能在原筆記本內查看。"
+					"Data": " 圖示，行動裝置從右側欄開啟。所有預引用平鋪顯示在同一份清單中，每列顯示標題或日期、目標筆記本和引用次數。點選一列可查看來源、建立文件或引用已有區塊。加密筆記本中的預引用僅能在原筆記本內查看。"
 				}
 			]
 		},

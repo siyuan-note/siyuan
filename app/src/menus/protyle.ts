@@ -43,7 +43,7 @@ import {transaction, updateTransaction} from "../protyle/wysiwyg/transaction";
 import {openMenu} from "./commonMenuItem";
 import {fetchPost, fetchSyncPost} from "../util/fetch";
 import {Constants} from "../constants";
-import {copyPlainText, isIOSDevice, isPhablet, setStorageVal, updateHotkeyTip, writeText} from "../protyle/util/compatibility";
+import {copyPlainText, isDisabledFeature, isIOSDevice, isPhablet, setStorageVal, updateHotkeyTip, writeText} from "../protyle/util/compatibility";
 import {usesNativeTextMenu} from "../protyle/wysiwyg/nativeTextMenu";
 import {onGet} from "../protyle/util/onGet";
 import {getAllModels} from "../layout/getAll";
@@ -78,7 +78,7 @@ import {insertHTML} from "../protyle/util/insertHTML";
 import {upDownHint} from "../util/upDownHint";
 import {hintRenderAssets} from "../protyle/hint/extend";
 import {Menu} from "../plugin/Menu";
-import {getFirstBlock} from "../protyle/wysiwyg/getBlock";
+import {getContenteditableElement, getFirstBlock} from "../protyle/wysiwyg/getBlock";
 import {popSearch} from "../mobile/menu/search";
 import {showMessage} from "../dialog/message";
 import {img3115} from "../boot/compatibleVersion";
@@ -855,6 +855,20 @@ export const contentMenu = (protyle: IProtyle, nodeElement: Element) => {
         }).element);
         if (protyle.disabled || captionElement) {
             return;
+        }
+        if (nodeElement.classList.contains("code-block") && getContenteditableElement(nodeElement)?.contains(range.commonAncestorContainer) &&
+            range.toString().replaceAll(Constants.ZWSP, "").trim() && protyle.block.rootID && !isInEmbedBlock(nodeElement) &&
+            !isEncryptedBox(protyle.notebookId) && !isDisabledFeature("ai") && !window.siyuan.config.readonly && !window.siyuan.isPublish) {
+            const selection = range.cloneRange();
+            window.siyuan.menus.menu.append(new MenuItem({
+                id: "agentQuote",
+                icon: "iconQuote",
+                label: window.siyuan.languages.agentQuote,
+                async click() {
+                    const {quoteEditorSelection} = await import("../ai/editorAgent");
+                    await quoteEditorSelection(protyle, selection);
+                }
+            }).element);
         }
         window.siyuan.menus.menu.append(new MenuItem({
             id: "cut",

@@ -473,8 +473,25 @@ test("toolbar catalog follows the default toolbar declaration", () => {
         ["font-family", "font-size", "sup", "sub", "kbd", "inline-math"]);
 });
 
-test("inline text paste entries follow the menu order", () => {
+test("inline text quote and paste entries follow the menu order", t => {
     const keys = getEntryCatalogChildren("inline.text").map((item) => item.key);
+    const quote = getEntryCatalogNode("inline.text.agentQuote");
+    assert.equal(quote.type, "entry");
+    assert.equal(quote.simple, true);
+    assert.equal(getEntryCatalogDefaultVisibility("inline.text.agentQuote"), true);
+    assert.equal(getEntryParentPath("inline.text.agentQuote"), "inline.text");
+    const index = keys.indexOf("agentQuote");
+    assert.deepEqual(keys.slice(index - 1, index + 2), ["copyPlainText", "agentQuote", "cut"]);
+    const descriptor = Object.getOwnPropertyDescriptor(globalThis, "window");
+    Object.defineProperty(globalThis, "window", {configurable: true, value: {siyuan: {languages: {agentQuote: "Quote"}}}});
+    t.after(() => {
+        if (descriptor) {
+            Object.defineProperty(globalThis, "window", descriptor);
+        } else {
+            Reflect.deleteProperty(globalThis, "window");
+        }
+    });
+    assert.equal(quote.label(), "Quote");
     const pasteIndex = keys.indexOf("paste");
     assert.deepEqual(keys.slice(pasteIndex, pasteIndex + 3), [
         "paste",

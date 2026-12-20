@@ -12,8 +12,10 @@ export const AGENT_QUOTE_SELECTOR = '[data-type~="text"][custom-agent-quote]';
 export const createAgentQuote = ({source, text, markdown}: AgentQuote) => {
     const mark = document.createElement("span");
     mark.setAttribute("data-type", "text");
-    // Markdown 符号和 HTML 属性需要经过块 DOM 的解析与重建。
-    mark.setAttribute("custom-agent-quote", JSON.stringify({...source, markdownBase64: markdown ? encodeBase64(markdown) : undefined}));
+    // 块 DOM 重建时会合并行内标记里的空行并去掉缩进，保留多行选区原文用于发送和回跳校验。
+    mark.setAttribute("custom-agent-quote", JSON.stringify({...source,
+        textBase64: source.kind === "selection" && text.includes("\n") ? encodeBase64(text) : undefined,
+        markdownBase64: markdown ? encodeBase64(markdown) : undefined}));
     mark.contentEditable = "false";
     mark.title = text;
     mark.textContent = text;
@@ -27,14 +29,17 @@ export const readAgentQuote = (element: Element): AgentQuote | undefined => {
         if (!data || !validID(data.id) || !element.textContent) {
             return;
         }
-        const {markdownBase64, ...source} = data;
+        const {textBase64, markdownBase64, ...source} = data;
         const offset = (n: number) => Number.isSafeInteger(n) && n >= 0;
         if (source.kind === "selection" && validID(source.endID) && offset(source.start) && offset(source.end) &&
             (source.startCell === undefined || offset(source.startCell)) && (source.endCell === undefined || offset(source.endCell)) ||
             (source.kind === "user" || source.kind === "assistant") && validID(source.sessionID) &&
             typeof source.whole === "boolean") {
-            const quote: AgentQuote = {source, text: element.textContent};
-            if (typeof markdownBase64 === "string" && /^[a-zA-Z0-9+/]+={0,2}$/.test(markdownBase64) && markdownBase64.length % 4 === 0) {
+            const validBase64 = (value: unknown): value is string => typeof value === "string" &&
+                /^[a-zA-Z0-9+/]+={0,2}$/.test(value) && value.length % 4 === 0;
+            const text = source.kind === "selection" && validBase64(textBase64) ? decodeBase64(textBase64) : element.textContent;
+            const quote: AgentQuote = {source, text};
+            if (validBase64(markdownBase64)) {
                 quote.markdown = decodeBase64(markdownBase64);
             }
             return quote;

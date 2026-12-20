@@ -278,6 +278,15 @@ const browserCases = async (source: string) => {
     check.deepEqual(JSON.parse(refs[0].title), {startOffset: 2, endBlockID: "note", endOffset: 9, excerpt: "old new"});
     check.equal(refs[1].messageID, "reply");
     check.equal(api.quotePreview(sent, refs), "“" + markdown + "” vs “Line one\nLine two” vs “" + excerpt + "” vs “a<&b”");
+    const snippet = "    if (a < b && ok) {\n\trun(`code`);\n\n    }";
+    const code = document.createElement("div");
+    code.innerHTML = lute.SpinBlockDOM('<div data-node-id="20260921000000-abcdefg" data-type="NodeParagraph">' +
+        '<div contenteditable="true">' + api.createAgentQuote({text: snippet, source: {
+            kind: "selection", id: "code", endID: "code", start: 7, end: 7 + snippet.length,
+        }}) + "</div></div>");
+    check.equal(api.readAgentQuote(code.querySelector(api.AGENT_QUOTE_SELECTOR)).text, snippet);
+    api.projectAgentQuotes(code, []);
+    check.equal(lute.BlockDOM2StdMd(code.innerHTML).replaceAll("\u200b", "").trim(), "“" + snippet + "”");
     const spanning = document.createElement("div");
     spanning.innerHTML = api.createAgentQuote({text: "across cells", source: {
         kind: "selection", id: "first", endID: "last", start: 2, end: 4, startCell: 1, endCell: 3,

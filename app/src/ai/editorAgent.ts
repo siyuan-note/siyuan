@@ -113,7 +113,8 @@ export const quoteEditorSelection = async (editor: IProtyle, range: Range) => {
         const last = parts[parts.length - 1];
         const cellIndex = (part: typeof first) => part.editableElement.matches("th, td") ?
             Array.from(part.blockElement.querySelectorAll("th, td")).indexOf(part.editableElement) : undefined;
-        const markdown = parts.map(part => rangeMarkdown(editor.lute, part.range, part.editableElement)).join("\n");
+        const markdown = parts.map(part => part.blockElement.dataset.type === "NodeCodeBlock" ?
+            part.range.toString() : rangeMarkdown(editor.lute, part.range, part.editableElement)).join("\n");
         quote = {text, markdown: markdown.trim() !== text.trim() ? markdown : undefined,
             source: {kind: "selection", id: first.blockElement.dataset.nodeId,
             endID: last.blockElement.dataset.nodeId, start: first.start, end: last.end,

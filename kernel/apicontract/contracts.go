@@ -1646,6 +1646,7 @@ var SetVariables = define[SetVariablesRequest, *SettingVariables]("setVariables"
 // showOtherImageMasks 仅为新建图片遮挡卡提供默认值，省略时保留当前偏好，null 恢复为 false。
 // reviewMode 仅接受 0、1、2，越界值回退 0。
 // SetFlashcard 更新闪卡设置，preferredReviewSetID 为顶栏左键复习的卡包 ID，空字符串或 null 清除该设置。
+// documentReviewMode 记忆文档树自定义复习上次确认的模式 normal（默认）或 reinforcement，省略保留原值，null 或未知值恢复 normal。
 // 文档树自定义复习分别使用 documentNormalOrder 和 documentReinforcementOrder 记忆间隔复习和强化练习的排序。
 // 可选 default、due、difficulty、lapses 或 random，省略保留原值，null 或未知值恢复 default。
 var SetFlashcard = define[SetFlashcardRequest, *SettingFlashcard]("setFlashcard", "/api/setting/setFlashcard", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "flashcard", Merge: true}}, "POST")

@@ -246,6 +246,7 @@ type SettingFlashcard struct {
 	// 空字符串或 null 清除首选卡包，顶栏左键打开卡包选择器。
 	PreferredReviewSetID string `json:"preferredReviewSetID" api:"optional,nullable"`
 	// 文档树自定义复习的排序偏好。未知字符串和 null 恢复 default，省略时保留原值。
+	DocumentReviewMode         string  `json:"documentReviewMode" api:"optional,nullable"`
 	DocumentNormalOrder        string  `json:"documentNormalOrder" api:"optional,nullable"`
 	DocumentReinforcementOrder string  `json:"documentReinforcementOrder" api:"optional,nullable"`
 	OpenMode                   int     `json:"openMode" api:"optional,nullable"`

@@ -55615,6 +55615,16 @@
             }
           ]
         },
+        "documentReviewMode": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "heading": {
           "anyOf": [
             {
@@ -61761,6 +61771,9 @@
         "documentReinforcementOrder": {
           "type": "string"
         },
+        "documentReviewMode": {
+          "type": "string"
+        },
         "heading": {
           "type": "boolean"
         },
@@ -61810,6 +61823,7 @@
         "deck",
         "documentNormalOrder",
         "documentReinforcementOrder",
+        "documentReviewMode",
         "heading",
         "list",
         "mark",
@@ -61900,6 +61914,16 @@
           ]
         },
         "documentReinforcementOrder": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "documentReviewMode": {
           "anyOf": [
             {
               "type": "string"

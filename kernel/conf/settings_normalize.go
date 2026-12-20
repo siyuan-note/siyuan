@@ -276,6 +276,9 @@ func NormalizeFlashcard(flashcard *Flashcard) (*Flashcard, string) {
 	if flashcard.ReviewMode < 0 || flashcard.ReviewMode > 2 {
 		flashcard.ReviewMode = defaults.ReviewMode
 	}
+	if flashcard.DocumentReviewMode != "reinforcement" {
+		flashcard.DocumentReviewMode = defaults.DocumentReviewMode
+	}
 	flashcard.DocumentNormalOrder = normalizeFlashcardOrder(flashcard.DocumentNormalOrder, defaults.DocumentNormalOrder)
 	flashcard.DocumentReinforcementOrder = normalizeFlashcardOrder(flashcard.DocumentReinforcementOrder, defaults.DocumentReinforcementOrder)
 	if flashcard.NewCardLimit < 0 {

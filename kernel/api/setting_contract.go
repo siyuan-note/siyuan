@@ -362,6 +362,7 @@ func settingFlashcardPayload(value *conf.Flashcard) *apicontract.SettingFlashcar
 	result.AnkiConnectNotebook = value.AnkiConnectNotebook
 	result.ShowOtherImageMasks = value.ShowOtherImageMasks
 	result.PreferredReviewSetID = value.PreferredReviewSetID
+	result.DocumentReviewMode = value.DocumentReviewMode
 	result.DocumentNormalOrder = value.DocumentNormalOrder
 	result.DocumentReinforcementOrder = value.DocumentReinforcementOrder
 	result.OpenMode = value.OpenMode

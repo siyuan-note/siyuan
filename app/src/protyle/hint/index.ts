@@ -884,10 +884,9 @@ export class Hint {
         if (this.source === "hint" && this.element.closest("#keyboardToolbar")) {
             return getLiteSlashMenuHTML(data, !!isInAndroid());
         }
-        let hintsHTML = '<div style="flex: 1;overflow:auto;">';
-        if (this.source !== "hint") {
-            hintsHTML = '<input spellcheck="false" style="margin:0 8px 4px 8px" class="b3-text-field"><div style="flex: 1;overflow:auto;">';
-        }
+        let hintsHTML = this.source === "hint" ? "" :
+            '<input spellcheck="false" style="margin:0 8px 4px 8px" class="b3-text-field">';
+        hintsHTML += '<div class="protyle-hint__list">';
         const focusIndex = data.findIndex(item => item.focus);
         data.forEach((hintData, i) => {
             // https://github.com/siyuan-note/siyuan/issues/1229 提示时，新建文件不应默认选中
@@ -896,7 +895,7 @@ export class Hint {
                 hintsHTML += `<button data-id="${hintData.id || ""}" class="b3-menu__separator"></button>`;
             } else {
                 const entryKey = getSlashEntryKey(hintData);
-                hintsHTML += `<button data-id="${hintData.id || ""}"${entryKey ? ` data-slash-entry-key="${escapeAttr(entryKey)}"` : ""} style="width: calc(100% - 16px)" class="b3-list-item b3-list-item--two${focusClass}" data-value="${encodeURIComponent(hintData.value)}">${hintData.html}</button>`;
+                hintsHTML += `<button data-id="${hintData.id || ""}"${entryKey ? ` data-slash-entry-key="${escapeAttr(entryKey)}"` : ""} class="b3-list-item b3-list-item--two${focusClass}" data-value="${encodeURIComponent(hintData.value)}">${hintData.html}</button>`;
             }
         });
         return `${hintsHTML}</div>`;
@@ -997,7 +996,7 @@ export class Hint {
         const sheet = openMobileEditorSheet(protyle, window.siyuan.languages.ref,
             `<div class="b3-dialog__content editor-tool-sheet__content">
     ${mobileEditorSearchInput()}
-    <div class="b3-list b3-list--background editor-tool-sheet__list"></div>
+    <div class="b3-list b3-list--background editor-tool-sheet__list protyle-hint__list"></div>
 </div>${mobileEditorSheetActions()}`, {range});
         if (!sheet) return;
         const input = sheet.dialog.element.querySelector("input");
@@ -1087,19 +1086,19 @@ export class Hint {
                 let searchHTML = "";
                 if (response.newDoc && !hideConfiguredCreate && getConfiguredEntryVisibility("editor.ref.newFile")) {
                     const blockRefText = `((newFile "${oldValue}"${Constants.ZWSP}'${response.k}${Lute.Caret}'))`;
-                    searchHTML += `<button style="width: calc(100% - 16px)" class="b3-list-item b3-list-item--two${response.blocks.length === 0 ? " b3-list-item--focus" : ""}" data-value="${encodeURIComponent(blockRefText)}"><div class="b3-list-item__first"><svg class="b3-list-item__graphic"><use xlink:href="#iconFile"></use></svg>
+                    searchHTML += `<button class="b3-list-item b3-list-item--two${response.blocks.length === 0 ? " b3-list-item--focus" : ""}" data-value="${encodeURIComponent(blockRefText)}"><div class="b3-list-item__first"><svg class="b3-list-item__graphic"><use xlink:href="#iconFile"></use></svg>
 <span class="b3-list-item__text">${window.siyuan.languages.newFile} <mark>${response.k}</mark></span></div></button>`;
                 }
                 if (response.newDoc) {
                     const newFileName = Lute.UnEscapeHTMLStr(response.k);
                     if (getConfiguredEntryVisibility("editor.ref.newSubDoc")) {
                         const subDocRefText = `((newSubDoc "${oldValue}"${Constants.ZWSP}'${newFileName}${Lute.Caret}'))`;
-                        searchHTML += `<button style="width: calc(100% - 16px)" class="b3-list-item b3-list-item--two${searchHTML === "" && response.blocks.length === 0 ? " b3-list-item--focus" : ""}" data-value="${encodeURIComponent(subDocRefText)}"><div class="b3-list-item__first"><svg class="b3-list-item__graphic"><use xlink:href="#iconFile"></use></svg>
+                        searchHTML += `<button class="b3-list-item b3-list-item--two${searchHTML === "" && response.blocks.length === 0 ? " b3-list-item--focus" : ""}" data-value="${encodeURIComponent(subDocRefText)}"><div class="b3-list-item__first"><svg class="b3-list-item__graphic"><use xlink:href="#iconFile"></use></svg>
 <span class="b3-list-item__text">${window.siyuan.languages.newSubDoc} <mark>${response.k}</mark></span></div></button>`;
                     }
                     if (getConfiguredEntryVisibility("editor.ref.newFileAtPath")) {
                         const pathRefText = `((newFileAtPath "${oldValue}"${Constants.ZWSP}'${newFileName}${Lute.Caret}'))`;
-                        searchHTML += `<button style="width: calc(100% - 16px)" class="b3-list-item b3-list-item--two${searchHTML === "" && response.blocks.length === 0 ? " b3-list-item--focus" : ""}" data-value="${encodeURIComponent(pathRefText)}"><div class="b3-list-item__first"><svg class="b3-list-item__graphic"><use xlink:href="#iconFolder"></use></svg>
+                        searchHTML += `<button class="b3-list-item b3-list-item--two${searchHTML === "" && response.blocks.length === 0 ? " b3-list-item--focus" : ""}" data-value="${encodeURIComponent(pathRefText)}"><div class="b3-list-item__first"><svg class="b3-list-item__graphic"><use xlink:href="#iconFolder"></use></svg>
 <span class="b3-list-item__text">${window.siyuan.languages.newFileAtPath} <mark>${response.k}</mark></span></div></button>`;
                     }
                 }
@@ -1120,12 +1119,12 @@ export class Hint {
                         const text = escapeHtml(oldValue);
                         blockRefHTML = `<span data-type="block-ref" data-id="${item.id}" data-subtype="s">${text}</span>`;
                     }
-                    searchHTML += `<button style="width: calc(100% - 16px)" class="b3-list-item b3-list-item--two${index === 0 ? " b3-list-item--focus" : ""}" data-value="${encodeURIComponent(blockRefHTML)}">
+                    searchHTML += `<button class="b3-list-item b3-list-item--two${index === 0 ? " b3-list-item--focus" : ""}" data-value="${encodeURIComponent(blockRefHTML)}">
 ${genHintItemHTML(item)}
 </button>`;
                 });
                 if (searchHTML === "") {
-                    searchHTML = `<button style="width: calc(100% - 16px)" class="b3-list-item b3-list-item--two" data-value="">${window.siyuan.languages.emptyContent}</button>`;
+                    searchHTML = `<button class="b3-list-item b3-list-item--two" data-value="">${window.siyuan.languages.emptyContent}</button>`;
                 }
                 list.innerHTML = searchHTML;
                 void preRefs.then(items => {

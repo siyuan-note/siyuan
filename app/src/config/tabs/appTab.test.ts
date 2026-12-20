@@ -35,9 +35,9 @@ const getAppSlot = (browser: boolean, mobile: boolean, invoke?: Invoke, slotKey 
                 return {Constants: {SIYUAN_GET: "siyuan-get"}};
             }
             if (name === "../../mobile/menu/workspaceManager") return {canManageMobileWorkspaces: () => workspaces};
-            if (name === "../../util/fetch") {
-                return {fetchSyncPost: async (url: string, data?: {enabled: boolean}) =>
-                    ({code: 0, data: await invoke(url, {cmd: url, enabled: data?.enabled})})};
+            if (name === "../util/resourceConfig") {
+                return {requestMobileWorkspaceSelection: (enabled?: boolean) =>
+                    invoke("workspaceSelection", {cmd: "workspaceSelection", enabled})};
             }
             if (name === "../../util/hostCapabilities") {
                 return {getHostCapabilities: () => ({importExport: false, workspaces})};
@@ -254,11 +254,10 @@ test("save failures restore the previous choice and allow retry", async () => {
 
 test("mobile workspace selection follows workspace permissions and persists both switch values", async () => {
     let enabled = false;
-    const invoke: Invoke = async (url, data) => {
-        if (url === "/api/system/setMobileWorkspaceSelection") {
+    const invoke: Invoke = async (key, data) => {
+        assert.equal(key, "workspaceSelection");
+        if (data.enabled !== undefined) {
             enabled = data.enabled;
-        } else {
-            assert.equal(url, "/api/system/getMobileWorkspaceSelection");
         }
         return {enabled};
     };

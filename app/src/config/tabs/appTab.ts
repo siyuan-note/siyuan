@@ -1,4 +1,4 @@
-import {importConfiguration} from "../util/resourceConfig";
+import {importConfiguration, requestMobileWorkspaceSelection} from "../util/resourceConfig";
 import {config as configApi} from "../util/configApi";
 /// #if !BROWSER
 import {ipcRenderer} from "electron";
@@ -7,7 +7,7 @@ import * as path from "path";
 import type {SettingTabBuilder} from "../setting/builder";
 import {confirmResetSettings} from "../setting/reset";
 import {Constants} from "../../constants";
-import {fetchPost, fetchSyncPost} from "../../util/fetch";
+import {fetchPost} from "../../util/fetch";
 import {exportSystemLog} from "../../util/exportSystemLog";
 /// #if !MOBILE
 import {reloadUI} from "../../layout/util";
@@ -33,15 +33,7 @@ const registerAppWorkspaceGroup = (tab: SettingTabBuilder) => {
         return;
     }
     const group = tab.group("workspace", window.siyuan.languages.workspaceList);
-    group.slot(startupSwitch("workspaceSelection", async enabled => {
-        const result = enabled === undefined ?
-            await fetchSyncPost("/api/system/getMobileWorkspaceSelection") :
-            await fetchSyncPost("/api/system/setMobileWorkspaceSelection", {enabled});
-        if (result.code !== 0) {
-            throw new Error(result.msg);
-        }
-        return result.data;
-    }));
+    group.slot(startupSwitch("workspaceSelection", requestMobileWorkspaceSelection));
 
     group.slot({
         key: "workspaceList",

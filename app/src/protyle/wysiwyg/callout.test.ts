@@ -460,8 +460,21 @@ const browserCases = async (sources: string[], luteSource: string, styles: strin
     check.equal(arrow.getAttribute("aria-label"), "Expand");
     check.equal(outer.hasAttribute("fold"), false);
     const style = document.head.appendChild(document.createElement("style"));
+    const nested = document.body.appendChild(document.createElement("div"));
+    nested.className = "protyle-wysiwyg";
+    nested.innerHTML = lute.Md2BlockDOM("> [!IMPORTANT] Outer\n> > [!NOTE] Inner\n> > > [!WARNING] Nested\n");
+    nested.style.setProperty("--b3-callout-important", "purple");
+    nested.style.setProperty("--b3-callout-note", "blue");
+    nested.style.setProperty("--b3-callout-warning", "orange");
+    const blocks = nested.querySelectorAll(".callout");
+    check.equal(blocks.length, 3);
     for (const css of styles) {
         style.textContent = css + "\nbutton[data-callout-action] { transition: none; }";
+        for (const block of blocks) {
+            const title = block.querySelector(":scope > .callout-info > .callout-title");
+            check.equal(getComputedStyle(title).color, getComputedStyle(block, "::before").backgroundColor,
+                `${title.textContent} title matches its own callout border`);
+        }
         check.equal(getComputedStyle(arrow).opacity, "1", "collapsed callouts always show the arrow");
         const outerArrow = outer.querySelector<HTMLButtonElement>('[data-callout-action="fold"]');
         const outerTitle = outer.querySelector(".callout-title");
@@ -491,6 +504,7 @@ const browserCases = async (sources: string[], luteSource: string, styles: strin
             check.equal(arrow.getBoundingClientRect().right, bounds.right);
         }
     }
+    nested.remove();
     check.equal(transactions[0].doOperations[0].id, child.dataset.nodeId);
     check.equal(transactions[0].undoOperations[0].data, JSON.stringify({fold: ""}));
     child.removeAttribute("fold");

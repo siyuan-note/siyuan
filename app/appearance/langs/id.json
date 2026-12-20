@@ -1,4 +1,8 @@
 {
+	"flashcardBuryCurrent": "Tunda kartu flash saat ini",
+	"flashcardSuspendCurrent": "Tangguhkan kartu flash saat ini",
+	"flashcardResetCurrent": "Setel ulang kartu flash saat ini",
+	"flashcardRemoveCurrent": "Hapus kartu flash saat ini",
 	"restartInSafeModeTip": "Mode aman menonaktifkan plugin, cuplikan CSS dan JS, serta skrip tema dan mengembalikan tema serta ikon ke bawaan",
 	"restartInSafeMode": "Mulai ulang dalam mode aman",
 	"restartApp": "Mulai ulang",

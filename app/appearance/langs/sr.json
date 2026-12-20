@@ -1,4 +1,8 @@
 {
+	"flashcardBuryCurrent": "Привремено сакриј тренутну картицу",
+	"flashcardSuspendCurrent": "Паузирај тренутну картицу",
+	"flashcardResetCurrent": "Ресетуј тренутну картицу",
+	"flashcardRemoveCurrent": "Уклони тренутну картицу",
 	"restartInSafeModeTip": "Безбедни режим искључује додатке, исечке CSS и JS кода и скрипте тема и враћа подразумеване теме и иконе",
 	"restartInSafeMode": "Поново покрени у безбедном режиму",
 	"restartApp": "Поново покрени",

@@ -1,4 +1,8 @@
 {
+	"flashcardBuryCurrent": "הטמנת הכרטיסון הנוכחי",
+	"flashcardSuspendCurrent": "השהיית הכרטיסון הנוכחי",
+	"flashcardResetCurrent": "איפוס הכרטיסון הנוכחי",
+	"flashcardRemoveCurrent": "הסרת הכרטיסון הנוכחי",
 	"restartInSafeModeTip": "מצב בטוח משבית תוספים, קטעי קוד CSS ו־JS וסקריפטים של ערכות נושא, ומחזיר את ערכות הנושא והסמלים לברירות המחדל",
 	"restartInSafeMode": "הפעלה מחדש במצב בטוח",
 	"restartApp": "הפעלה מחדש",

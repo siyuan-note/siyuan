@@ -5,8 +5,9 @@ import {it} from "node:test";
 import * as assert from "node:assert/strict";
 import * as ts from "../../testSupport/typescript.mjs";
 import {DATABASE_ROW_COMMANDS} from "../../command/databaseRowNavigation";
+import {flashcardV2CurrentCardShortcuts} from "../../card/flashcardV2State";
 
-it("does not consume the desktop tab menu binding on mobile", () => {
+it("mobile global shortcuts leave the desktop tab menu and review-only bindings to their own contexts", () => {
     const calls: string[] = [];
     const exports: any = {};
     const source = ts.transpileModule(readFileSync(join(__dirname, "keydown.ts"), "utf8"), {
@@ -18,12 +19,14 @@ it("does not consume the desktop tab menu binding on mobile", () => {
         "../../command/executor": {execByCommand: () => calls.push("native")},
         "../../command/databaseRowShortcut": {handleDatabaseRowShortcut: () => false},
         "../../command/databaseRowNavigation": {DATABASE_ROW_COMMANDS},
+        "../../card/flashcardV2State": {flashcardV2CurrentCardShortcuts},
         "../editor": {getCurrentEditor: () => ({protyle: {toolbar: {}, element: {contains: () => false}}})},
         "../../command/shortcutRuntime": {dispatchPluginShortcut: () => calls.push("plugin")},
     };
+    const general = Object.fromEntries(["switchTab", ...flashcardV2CurrentCardShortcuts].map(key => [key, {custom: "F8"}]));
     runInNewContext(source, {
         exports,
-        window: {siyuan: {config: {keymap: {general: {switchTab: {custom: "F8"}}}}}},
+        window: {siyuan: {config: {keymap: {general}}}},
         require: (name: string) => dependencies[name] || {},
     });
     exports.mobileKeydown({}, {key: "F8", preventDefault: () => calls.push("prevent")});

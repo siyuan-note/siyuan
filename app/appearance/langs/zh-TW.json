@@ -1,4 +1,8 @@
 {
+	"flashcardBuryCurrent": "擱置目前的閃卡",
+	"flashcardSuspendCurrent": "暫停目前的閃卡",
+	"flashcardResetCurrent": "重設目前的閃卡",
+	"flashcardRemoveCurrent": "移除目前的閃卡",
 	"restartInSafeModeTip": "安全模式會停用外掛、CSS 和 JS 程式碼片段及主題指令碼，並將主題和圖示恢復為預設設定",
 	"restartInSafeMode": "重新啟動並進入安全模式",
 	"restartApp": "重新啟動",

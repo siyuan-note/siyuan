@@ -8,7 +8,7 @@
 		"id": "20240530101000-ynpmvl7",
 		"title": "フラッシュカード",
 		"type": "doc",
-		"updated": "20261218100545"
+		"updated": "20261220100121"
 	},
 	"Children": [
 		{
@@ -2419,12 +2419,39 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128173559-n9tx7la",
-				"updated": "20261211131818"
+				"updated": "20261220100121"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "復習中はカードにフラグやタグを付けたり、後で編集する印を付けたりできます。その他のメニューから今回のキューの表示、同じソースのカードへの操作ができます。同じソースのカードへの操作は別のデッキにも及ぶため、確定前に対象枚数を確認してください。デスクトップのショートカットはボタンのヒントやメニューに表示されます。 読み上げボタンでカードを聞けます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ショートカット"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "一般"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で、復習中のカードを埋める、一時停止する、リセットする、削除する操作にそれぞれショートカットを割り当てられます。リセットと削除には確認が必要です。"
 				}
 			]
 		},

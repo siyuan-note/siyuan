@@ -1,4 +1,8 @@
 {
+	"flashcardBuryCurrent": "ฝังแฟลชการ์ดปัจจุบัน",
+	"flashcardSuspendCurrent": "พักแฟลชการ์ดปัจจุบัน",
+	"flashcardResetCurrent": "รีเซ็ตแฟลชการ์ดปัจจุบัน",
+	"flashcardRemoveCurrent": "ลบแฟลชการ์ดปัจจุบัน",
 	"restartInSafeModeTip": "โหมดปลอดภัยจะปิดปลั๊กอิน ส่วนย่อยของโค้ด CSS และ JS และสคริปต์ของธีม พร้อมรีเซ็ตธีมและไอคอนเป็นค่าเริ่มต้น",
 	"restartInSafeMode": "เริ่มใหม่ในโหมดปลอดภัย",
 	"restartApp": "เริ่มใหม่",

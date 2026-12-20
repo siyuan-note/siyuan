@@ -1,4 +1,8 @@
 {
+	"flashcardBuryCurrent": "Enfouir la carte flash actuelle",
+	"flashcardSuspendCurrent": "Suspendre la carte flash actuelle",
+	"flashcardResetCurrent": "Réinitialiser la carte flash actuelle",
+	"flashcardRemoveCurrent": "Supprimer la carte flash actuelle",
 	"restartInSafeModeTip": "Le mode sans échec désactive les plugins, les extraits CSS et JS et les scripts des thèmes, puis rétablit les thèmes et les icônes par défaut",
 	"restartInSafeMode": "Redémarrer en mode sans échec",
 	"restartApp": "Redémarrer",

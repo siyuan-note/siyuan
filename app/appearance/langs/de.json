@@ -1,4 +1,8 @@
 {
+	"flashcardBuryCurrent": "Aktuelle Lernkarte ausblenden",
+	"flashcardSuspendCurrent": "Aktuelle Lernkarte aussetzen",
+	"flashcardResetCurrent": "Aktuelle Lernkarte zurücksetzen",
+	"flashcardRemoveCurrent": "Aktuelle Lernkarte entfernen",
 	"restartInSafeModeTip": "Der abgesicherte Modus deaktiviert Plugins, CSS- und JS-Snippets sowie Designskripte und setzt Designs und Symbole auf die Standardwerte zurück",
 	"restartInSafeMode": "Im abgesicherten Modus neu starten",
 	"restartApp": "Neu starten",

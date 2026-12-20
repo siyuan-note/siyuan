@@ -1,4 +1,8 @@
 {
+	"flashcardBuryCurrent": "현재 플래시카드 묻기",
+	"flashcardSuspendCurrent": "현재 플래시카드 일시 중지",
+	"flashcardResetCurrent": "현재 플래시카드 재설정",
+	"flashcardRemoveCurrent": "현재 플래시카드 제거",
 	"restartInSafeModeTip": "안전 모드에서는 플러그인, CSS 및 JS 코드 조각과 테마 스크립트를 비활성화하고 테마와 아이콘을 기본값으로 되돌립니다",
 	"restartInSafeMode": "안전 모드로 다시 시작",
 	"restartApp": "다시 시작",

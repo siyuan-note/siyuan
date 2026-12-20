@@ -1,4 +1,8 @@
 {
+	"flashcardBuryCurrent": "Tạm ẩn thẻ ghi nhớ hiện tại",
+	"flashcardSuspendCurrent": "Tạm dừng thẻ ghi nhớ hiện tại",
+	"flashcardResetCurrent": "Đặt lại thẻ ghi nhớ hiện tại",
+	"flashcardRemoveCurrent": "Xóa thẻ ghi nhớ hiện tại",
 	"restartInSafeModeTip": "Chế độ an toàn tắt plugin, các đoạn mã CSS và JS cùng tập lệnh của giao diện, đồng thời đặt lại giao diện và biểu tượng về mặc định",
 	"restartInSafeMode": "Khởi động lại ở chế độ an toàn",
 	"restartApp": "Khởi động lại",

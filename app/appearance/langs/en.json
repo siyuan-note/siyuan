@@ -1,4 +1,8 @@
 {
+	"flashcardBuryCurrent": "Bury current flashcard",
+	"flashcardSuspendCurrent": "Suspend current flashcard",
+	"flashcardResetCurrent": "Reset current flashcard",
+	"flashcardRemoveCurrent": "Remove current flashcard",
 	"restartInSafeModeTip": "Safe mode disables plugins, CSS and JS snippets, and theme scripts, and resets themes and icons to their defaults",
 	"restartInSafeMode": "Restart in safe mode",
 	"restartApp": "Restart",

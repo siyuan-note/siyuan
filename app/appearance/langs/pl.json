@@ -1,4 +1,8 @@
 {
+	"flashcardBuryCurrent": "Zakop bieżącą fiszkę",
+	"flashcardSuspendCurrent": "Wstrzymaj bieżącą fiszkę",
+	"flashcardResetCurrent": "Zresetuj bieżącą fiszkę",
+	"flashcardRemoveCurrent": "Usuń bieżącą fiszkę",
 	"restartInSafeModeTip": "Tryb awaryjny wyłącza wtyczki, fragmenty CSS i JS oraz skrypty motywów i przywraca domyślne motywy i ikony",
 	"restartInSafeMode": "Uruchom ponownie w trybie awaryjnym",
 	"restartApp": "Uruchom ponownie",

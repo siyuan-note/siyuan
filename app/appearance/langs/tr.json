@@ -1,4 +1,8 @@
 {
+	"flashcardBuryCurrent": "Geçerli bilgi kartını göm",
+	"flashcardSuspendCurrent": "Geçerli bilgi kartını askıya al",
+	"flashcardResetCurrent": "Geçerli bilgi kartını sıfırla",
+	"flashcardRemoveCurrent": "Geçerli bilgi kartını kaldır",
 	"restartInSafeModeTip": "Güvenli mod eklentileri, CSS ve JS kod parçacıklarını ve tema betiklerini devre dışı bırakır, temaları ve simgeleri varsayılan değerlerine döndürür",
 	"restartInSafeMode": "Güvenli modda yeniden başlat",
 	"restartApp": "Yeniden başlat",

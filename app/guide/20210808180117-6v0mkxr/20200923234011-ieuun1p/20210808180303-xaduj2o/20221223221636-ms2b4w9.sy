@@ -7,7 +7,7 @@
 		"id": "20221223221636-ms2b4w9",
 		"title": "Flashcards",
 		"type": "doc",
-		"updated": "20261218100545"
+		"updated": "20261220100116"
 	},
 	"Children": [
 		{
@@ -2418,12 +2418,39 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128173559-xuit9cg",
-				"updated": "20261211131818"
+				"updated": "20261220100116"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "During review, you can flag or tag a card, or mark it for later editing. Use More to view the current queue, or act on cards from the same source. Actions on sibling cards can reach other decks, so check the count before confirming. On desktop, button tooltips and menus show shortcuts. Use Read aloud to hear the card."
+					"Data": "During review, you can flag or tag a card, or mark it for later editing. Use More to view the current queue, or act on cards from the same source. Actions on sibling cards can reach other decks, so check the count before confirming. On desktop, button tooltips and menus show shortcuts. Use Read aloud to hear the card. To assign shortcuts for burying, suspending, resetting or removing the current flashcard, go to "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Keymap"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "General"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Resetting or removing a card requires confirmation."
 				}
 			]
 		},

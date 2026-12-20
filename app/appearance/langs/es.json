@@ -1,4 +1,8 @@
 {
+	"flashcardBuryCurrent": "Enterrar la tarjeta actual",
+	"flashcardSuspendCurrent": "Suspender la tarjeta actual",
+	"flashcardResetCurrent": "Reiniciar la tarjeta actual",
+	"flashcardRemoveCurrent": "Eliminar la tarjeta actual",
 	"restartInSafeModeTip": "El modo seguro desactiva los complementos, los fragmentos de CSS y JS y los scripts de los temas, y restablece los temas e iconos predeterminados",
 	"restartInSafeMode": "Reiniciar en modo seguro",
 	"restartApp": "Reiniciar",

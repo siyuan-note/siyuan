@@ -1,4 +1,8 @@
 {
+	"flashcardBuryCurrent": "Skjut upp aktuellt studiekort",
+	"flashcardSuspendCurrent": "Stäng av aktuellt studiekort",
+	"flashcardResetCurrent": "Återställ aktuellt studiekort",
+	"flashcardRemoveCurrent": "Ta bort aktuellt studiekort",
 	"restartInSafeModeTip": "Felsäkert läge inaktiverar insticksprogram, CSS- och JS-kodavsnitt samt temaskript och återställer teman och ikoner till standardvärdena",
 	"restartInSafeMode": "Starta om i säkert läge",
 	"restartApp": "Starta om",

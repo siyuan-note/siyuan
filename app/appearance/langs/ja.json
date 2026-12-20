@@ -1,4 +1,8 @@
 {
+	"flashcardBuryCurrent": "現在のフラッシュカードを埋める",
+	"flashcardSuspendCurrent": "現在のフラッシュカードを一時停止",
+	"flashcardResetCurrent": "現在のフラッシュカードをリセット",
+	"flashcardRemoveCurrent": "現在のフラッシュカードを削除",
 	"restartInSafeModeTip": "セーフモードではプラグイン、CSS と JS のコードスニペット、テーマのスクリプトを無効にし、テーマとアイコンを既定値に戻します",
 	"restartInSafeMode": "セーフモードで再起動",
 	"restartApp": "再起動",

@@ -1,4 +1,8 @@
 {
+	"flashcardBuryCurrent": "Seppellisci la flashcard corrente",
+	"flashcardSuspendCurrent": "Sospendi la flashcard corrente",
+	"flashcardResetCurrent": "Reimposta la flashcard corrente",
+	"flashcardRemoveCurrent": "Rimuovi la flashcard corrente",
 	"restartInSafeModeTip": "La modalità provvisoria disattiva i plugin, i frammenti CSS e JS e gli script dei temi e ripristina i temi e le icone predefiniti",
 	"restartInSafeMode": "Riavvia in modalità provvisoria",
 	"restartApp": "Riavvia",

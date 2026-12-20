@@ -1,4 +1,8 @@
 {
+	"flashcardBuryCurrent": "دفن البطاقة التعليمية الحالية",
+	"flashcardSuspendCurrent": "تعليق البطاقة التعليمية الحالية",
+	"flashcardResetCurrent": "إعادة تعيين البطاقة التعليمية الحالية",
+	"flashcardRemoveCurrent": "إزالة البطاقة التعليمية الحالية",
 	"restartInSafeModeTip": "يعطّل الوضع الآمن المكونات الإضافية ومقتطفات CSS وJS وبرامج السمات النصية ويعيد السمات والأيقونات إلى قيمها الافتراضية",
 	"restartInSafeMode": "إعادة التشغيل في الوضع الآمن",
 	"restartApp": "إعادة التشغيل",

@@ -1,4 +1,8 @@
 {
+	"flashcardBuryCurrent": "वर्तमान फ़्लैशकार्ड स्थगित करें",
+	"flashcardSuspendCurrent": "वर्तमान फ़्लैशकार्ड निलंबित करें",
+	"flashcardResetCurrent": "वर्तमान फ़्लैशकार्ड रीसेट करें",
+	"flashcardRemoveCurrent": "वर्तमान फ़्लैशकार्ड हटाएँ",
 	"restartInSafeModeTip": "सुरक्षित मोड प्लगइन, CSS और JS कोड स्निपेट और थीम स्क्रिप्ट को बंद करके थीम और आइकन को डिफ़ॉल्ट पर रीसेट कर देता है",
 	"restartInSafeMode": "सुरक्षित मोड में पुनः आरंभ करें",
 	"restartApp": "पुनः आरंभ करें",

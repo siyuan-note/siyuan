@@ -83,6 +83,7 @@ import {openFlashcardV2ReviewConfig} from "./flashcardV2ReviewConfig";
 import {flashcardV2ReinforcementAvailability} from "./flashcardV2ReinforceScope";
 import {
     canUseFlashcardV2ReviewActions,
+    flashcardV2CurrentCardShortcuts,
     getFlashcardV2ReviewShortcutAction,
     shouldLoadFlashcardV2HeadingChildren,
 } from "./flashcardV2State";
@@ -2568,16 +2569,46 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                     if (alive()) { dialog.element.focus({preventScroll: true}); }
                 }, suspended: current.reviewState.suspended}).finally(() => { requestPending = false; });
             };
-            const resetCurrentCard = (current: IFlashcardV2SessionQueueCard) => {
+            const runCurrentCardAction = (current: IFlashcardV2SessionQueueCard, action: typeof flashcardV2CurrentCardShortcuts[number]) => {
+                const canApply = () => canUseReviewActions() && !window.siyuan.config.readonly && dialog.element.isConnected &&
+                    dialog.element.dataset.dialogClosing !== "true" && queue[index]?.card.id === current.card.id;
+                if (!canApply()) { return; }
+                const ids = [current.card.id];
+                if (action === "flashcardBuryCurrent") {
+                    if ((current.reviewState.buriedUntil || 0) > Date.now()) {
+                        manageWithoutSkipping(ids, "unbury", {});
+                    } else {
+                        manageAndSkip(ids, "bury", {buriedUntil: nextLocalDay(Date.now()), reason: "user"}, "userBuried");
+                    }
+                    return;
+                }
+                if (action === "flashcardSuspendCurrent") {
+                    if (current.reviewState.suspended) {
+                        manageWithoutSkipping(ids, "resume", {});
+                    } else {
+                        manageAndSkip(ids, "suspend", {}, "userSuspended");
+                    }
+                    return;
+                }
+                const lang = window.siyuan.languages;
+                if (action === "flashcardResetCurrent") {
+                    confirmDialog({
+                        titleIcon: "iconRestore",
+                        title: lang.reset,
+                        text: lang.resetCardTip.replace("${x}", "1"),
+                        confirm: () => {
+                            if (canApply()) { manageAndSkip(ids, "reset", {}, "userReset"); }
+                        },
+                    });
+                    return;
+                }
                 confirmDialog({
-                    titleIcon: "iconRestore",
-                    title: window.siyuan.languages.reset,
-                    text: window.siyuan.languages.resetCardTip.replace("${x}", "1"),
+                    title: lang.flashcardReviewRemoveCard,
+                    text: `${escapeHtml(lang.selected)} 1`,
+                    confirmLabel: lang.flashcardReviewRemoveCard,
+                    isDelete: true,
                     confirm: () => {
-                        if (!window.siyuan.config.readonly && !sessionFinished && dialog.element.isConnected && !requestPending &&
-                            queue[index]?.card.id === current.card.id) {
-                            manageAndSkip([current.card.id], "reset", {}, "userReset");
-                        }
+                        if (canApply()) { manageAndSkip(ids, "remove", {}, "userRemoved"); }
                     },
                 });
             };
@@ -2796,7 +2827,9 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                                 click: () => void setCurrentDue(),
                             });
                             menu.addItem({id: "flashcardV2Reset", icon: "iconRefresh", label: lang.reset,
-                                ...reviewActionTip(lang.reset, lang.flashcardReviewResetTip), click: () => resetCurrentCard(current)});
+                                ...reviewActionTip(lang.reset, lang.flashcardReviewResetTip),
+                                accelerator: window.siyuan.config.keymap.general.flashcardResetCurrent?.custom,
+                                disabled: window.siyuan.config.readonly, click: () => runCurrentCardAction(current, "flashcardResetCurrent")});
                         } else {
                             menu.addItem({
                                 id: "flashcardV2ReviewHistory",
@@ -2821,15 +2854,9 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                                 icon: "iconClock",
                                 label: buryLabel,
                                 ...reviewActionTip(buryLabel, buried ? lang.flashcardReviewUnburyTip : lang.flashcardReviewBuryTip),
-                                click: () => {
-                                    if (buried) {
-                                        manageWithoutSkipping([current.card.id], "unbury", {});
-                                        return;
-                                    }
-                                    manageAndSkip([current.card.id], "bury", {
-                                        buriedUntil: nextLocalDay(Date.now()), reason: "user",
-                                    }, "userBuried");
-                                },
+                                accelerator: window.siyuan.config.keymap.general.flashcardBuryCurrent?.custom,
+                                disabled: window.siyuan.config.readonly,
+                                click: () => runCurrentCardAction(current, "flashcardBuryCurrent"),
                             });
                             menu.addItem({id: "flashcardV2BurySource", label: lang.flashcardBurySource, icon: "iconClock",
                                 disabled: window.siyuan.config.readonly, click: () => manageSource(current, "bury", lang.flashcardBurySource)});
@@ -2839,14 +2866,16 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                                 icon: current.reviewState.suspended ? "iconPlay" : "iconPause",
                                 label: suspendLabel,
                                 ...reviewActionTip(suspendLabel, current.reviewState.suspended ? lang.flashcardResumeReview : lang.flashcardReviewSuspendTip),
-                                click: () => current.reviewState.suspended ?
-                                    manageWithoutSkipping([current.card.id], "resume", {}) :
-                                    manageAndSkip([current.card.id], "suspend", {}, "userSuspended"),
+                                accelerator: window.siyuan.config.keymap.general.flashcardSuspendCurrent?.custom,
+                                disabled: window.siyuan.config.readonly,
+                                click: () => runCurrentCardAction(current, "flashcardSuspendCurrent"),
                             });
                             menu.addItem({id: "flashcardV2SuspendSource", label: lang.flashcardSuspendSource, icon: "iconPause",
                                 disabled: window.siyuan.config.readonly, click: () => manageSource(current, "suspend", lang.flashcardSuspendSource)});
                             menu.addItem({id: "flashcardV2Reset", icon: "iconRefresh", label: lang.reset,
-                                ...reviewActionTip(lang.reset, lang.flashcardReviewResetTip), click: () => resetCurrentCard(current)});
+                                ...reviewActionTip(lang.reset, lang.flashcardReviewResetTip),
+                                accelerator: window.siyuan.config.keymap.general.flashcardResetCurrent?.custom,
+                                disabled: window.siyuan.config.readonly, click: () => runCurrentCardAction(current, "flashcardResetCurrent")});
                             menu.addItem({id: "flashcardV2ResetSource", label: lang.flashcardResetSource, icon: "iconRefresh",
                                 disabled: window.siyuan.config.readonly, click: () => manageSource(current, "reset", lang.flashcardResetSource)});
                             menu.addSeparator();
@@ -2855,24 +2884,9 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                                 icon: "iconTrashcan",
                                 label: lang.flashcardReviewRemoveCard,
                                 ...reviewActionTip(lang.flashcardReviewRemoveCard, lang.flashcardReviewRemoveTip),
+                                accelerator: window.siyuan.config.keymap.general.flashcardRemoveCurrent?.custom,
                                 disabled: window.siyuan.config.readonly,
-                                click: () => {
-                                    const canRemove = () => !window.siyuan.config.readonly && !sessionFinished && !requestPending &&
-                                        dialog.element.isConnected && dialog.element.dataset.dialogClosing !== "true" &&
-                                        queue[index]?.card.id === current.card.id;
-                                    if (!canRemove()) { return; }
-                                    confirmDialog({
-                                        title: lang.flashcardReviewRemoveCard,
-                                        text: `${escapeHtml(lang.selected)} 1`,
-                                        confirmLabel: lang.flashcardReviewRemoveCard,
-                                        isDelete: true,
-                                        confirm: () => {
-                                            if (canRemove()) {
-                                                manageAndSkip([current.card.id], "remove", {}, "userRemoved");
-                                            }
-                                        },
-                                    });
-                                },
+                                click: () => runCurrentCardAction(current, "flashcardRemoveCurrent"),
                             });
                             menu.addItem({id: "flashcardV2RemoveSourceCards", label: lang.flashcardRemoveSourceCards, icon: "iconTrashcan",
                                 disabled: window.siyuan.config.readonly, click: () => manageSource(current, "remove", lang.flashcardRemoveSourceCards)});
@@ -3361,9 +3375,18 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                     event.stopPropagation();
                     return;
                 }
+                const editing = Boolean(eventTarget.closest("input,textarea,select,[contenteditable=true]"));
+                if (!editing && !event.repeat && !sourcePanel && !outlineSourceOpen && canUseReviewActions()) {
+                    const shortcut = flashcardV2CurrentCardShortcuts.find(key => matchHotKey(window.siyuan.config.keymap.general[key], event));
+                    if (shortcut) {
+                        runCurrentCardAction(queue[index], shortcut);
+                        event.preventDefault();
+                        event.stopPropagation();
+                        return;
+                    }
+                }
                 const action = getFlashcardV2ReviewShortcutAction(event.key, event);
                 if (!action) { return; }
-                const editing = Boolean(eventTarget.closest("input,textarea,select,[contenteditable=true]"));
                 if (reinforcement && !editing && (action === "hard" || action === "easy")) {
                     event.preventDefault();
                     event.stopPropagation();

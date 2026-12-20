@@ -1600,6 +1600,14 @@ declare namespace Config {
         riffCard?: IKey;
         /** 继续上次未完成的闪卡复习，默认未绑定。没有可恢复的进度或复习已打开时不执行。 */
         flashcardResumePreviousReview?: IKey;
+        /** 复习时搁置当前闪卡或取消搁置，默认未绑定。 */
+        flashcardBuryCurrent?: IKey;
+        /** 复习时暂停或恢复当前闪卡，默认未绑定。 */
+        flashcardSuspendCurrent?: IKey;
+        /** 复习时确认后重置当前闪卡，默认未绑定。 */
+        flashcardResetCurrent?: IKey;
+        /** 复习时确认后移除当前闪卡，默认未绑定。 */
+        flashcardRemoveCurrent?: IKey;
         /** 打开管理闪卡，默认未绑定。 */
         flashcardManageCards?: IKey;
         config?: IKey;

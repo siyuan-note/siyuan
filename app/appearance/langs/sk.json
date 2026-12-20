@@ -1,4 +1,8 @@
 {
+	"flashcardBuryCurrent": "Pochovať aktuálnu kartičku",
+	"flashcardSuspendCurrent": "Pozastaviť aktuálnu kartičku",
+	"flashcardResetCurrent": "Resetovať aktuálnu kartičku",
+	"flashcardRemoveCurrent": "Odstrániť aktuálnu kartičku",
 	"restartInSafeModeTip": "Núdzový režim vypne doplnky, úryvky CSS a JS a skripty motívov a obnoví predvolené motívy a ikony",
 	"restartInSafeMode": "Reštartovať v núdzovom režime",
 	"restartApp": "Reštartovať",

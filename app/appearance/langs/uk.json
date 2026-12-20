@@ -1,4 +1,8 @@
 {
+	"flashcardBuryCurrent": "Приховати поточну картку до завтра",
+	"flashcardSuspendCurrent": "Призупинити повторення поточної картки",
+	"flashcardResetCurrent": "Скинути поточну картку",
+	"flashcardRemoveCurrent": "Видалити поточну картку",
 	"restartInSafeModeTip": "Безпечний режим вимикає плагіни, фрагменти CSS і JS та скрипти тем і відновлює стандартні теми та піктограми",
 	"restartInSafeMode": "Перезапустити в безпечному режимі",
 	"restartApp": "Перезапустити",

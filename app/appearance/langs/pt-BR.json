@@ -1,4 +1,8 @@
 {
+	"flashcardBuryCurrent": "Enterrar o cartão de memorização atual",
+	"flashcardSuspendCurrent": "Suspender o cartão de memorização atual",
+	"flashcardResetCurrent": "Redefinir o cartão de memorização atual",
+	"flashcardRemoveCurrent": "Remover o cartão de memorização atual",
 	"restartInSafeModeTip": "O modo de segurança desativa os plugins, os trechos de CSS e JS e os scripts dos temas e restaura os temas e ícones padrão",
 	"restartInSafeMode": "Reiniciar no modo de segurança",
 	"restartApp": "Reiniciar",

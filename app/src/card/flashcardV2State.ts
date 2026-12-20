@@ -11,6 +11,9 @@ export interface IFlashcardV2TagAssignmentGroup {
     tagIDs: string[];
 }
 
+export const flashcardV2CurrentCardShortcuts = ["flashcardBuryCurrent", "flashcardSuspendCurrent",
+    "flashcardResetCurrent", "flashcardRemoveCurrent"] as const;
+
 export type TFlashcardV2ReviewShortcutAction = "revealOrGood" | "again" | "hard" | "good" | "easy" |
     "skip" | "undo" | "edit" | "editLater" | "readAloud" | "studyLater" | "setDue" | "manage";
 

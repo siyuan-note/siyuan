@@ -5,8 +5,8 @@ import {createRequire} from "node:module";
 // 在启动并行测试前完成 Electron 安装，避免多个子进程同时解压同一运行时。
 createRequire(import.meta.url)("electron");
 
-// 按可用核心数并行执行，限制上限以避免多个 Electron 子进程耗尽运行资源。
-const concurrency = Math.min(4, availableParallelism());
+// Windows 上多个工作树同时跑全量测试时，密集启动 Electron 会导致用例超时。仍可通过 --test-concurrency 覆盖默认值。
+const concurrency = Math.min(process.platform === "win32" ? 2 : 4, availableParallelism());
 // --experimental-test-module-mocks 供 electron 替身使用：纯 Node 下 require("electron") 只得到可执行文件路径，
 // 主进程模块因此靠 `t.mock.module` 把这个依赖换掉，见 electron/fixtures/electronStub.ts。
 const result = spawnSync(process.execPath, [

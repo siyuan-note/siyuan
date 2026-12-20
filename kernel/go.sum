@@ -14,12 +14,6 @@ github.com/88250/go-sqlite3 v1.14.13-0.20261023044249-ae36e402e11a h1:iLZDK9lOrG
 github.com/88250/go-sqlite3 v1.14.13-0.20261023044249-ae36e402e11a/go.mod h1:6JTjA44L93a0QCyJef5YvlPoKXntQPjzWv5gtm9sB6w=
 github.com/88250/gulu v1.2.3-0.20261027015724-890e40ac7f1c h1:e3b1FDTF3QSXYL4Ts7SNHM0k6pF1oheUltSIfAZI/5I=
 github.com/88250/gulu v1.2.3-0.20261027015724-890e40ac7f1c/go.mod h1:+ynqZu9Ep0aCc/wxiKIN2q0EXthGVNN94HlUNIZEVTY=
-github.com/88250/lute v1.7.9-0.20261210152827-4cbd23bc9142 h1:0NxFT4HYTnboNqlT3fC1PA7yBKoD9qCiR1W/rwXRNuI=
-github.com/88250/lute v1.7.9-0.20261210152827-4cbd23bc9142/go.mod h1:h/ggQpM7i6cXwck2SUocUSfu12zW39vOgYETtt7pALA=
-github.com/88250/lute v1.7.9-0.20261215125610-6889084ba1d6 h1:WCm0v6HnAfdWNjJtVgUzGrZAAcPd/am7e19QgWBZj6w=
-github.com/88250/lute v1.7.9-0.20261215125610-6889084ba1d6/go.mod h1:h/ggQpM7i6cXwck2SUocUSfu12zW39vOgYETtt7pALA=
-github.com/88250/lute v1.7.9-0.20261217070322-3d78d4096c10 h1:J70jsd7Xql39MY6vlmcm7ozxotu2sraw7LpTtbd9xLA=
-github.com/88250/lute v1.7.9-0.20261217070322-3d78d4096c10/go.mod h1:h/ggQpM7i6cXwck2SUocUSfu12zW39vOgYETtt7pALA=
 github.com/88250/lute v1.7.9-0.20261218063012-3c8854e9adbd h1:ulLDAJ0Nq8v5Qo38zr4zdFZzjOmmlH25121m6Uubcfg=
 github.com/88250/lute v1.7.9-0.20261218063012-3c8854e9adbd/go.mod h1:h/ggQpM7i6cXwck2SUocUSfu12zW39vOgYETtt7pALA=
 github.com/88250/pdfcpu v0.3.14-0.20250424122812-f10e8d9d8d46 h1:Bq1JsDfVbHKUxNL/B2JXd8cC/1h6aFjrlXpGycnh0Hk=
@@ -412,8 +406,8 @@ github.com/sabhiram/go-gitignore v0.0.0-20210923224102-525f6e181f06 h1:OkMGxebDj
 github.com/sabhiram/go-gitignore v0.0.0-20210923224102-525f6e181f06/go.mod h1:+ePHsJ1keEjQtpvf9HHw0f4ZeJ0TLRsxhunSI2hYJSs=
 github.com/samber/lo v1.53.0 h1:t975lj2py4kJPQ6haz1QMgtId2gtmfktACxIXArw3HM=
 github.com/samber/lo v1.53.0/go.mod h1:4+MXEGsJzbKGaUEQFKBq2xtfuznW9oz/WrgyzMzRoM0=
-github.com/sashabaranov/go-openai v1.42.0 h1:fgeZx7/D8dRT//PwXAGe9ylOMtj6vrs999uWF71K+f8=
-github.com/sashabaranov/go-openai v1.42.0/go.mod h1:lj5b/K+zjTSFxVLijLSTDZuP7adOgerWeFyZLUhAKRg=
+github.com/sashabaranov/go-openai v1.44.0 h1:wC3U/UMuaeuHSwQ4I1dg2oQJAx2NFUJ82th3NOAjIvc=
+github.com/sashabaranov/go-openai v1.44.0/go.mod h1:lj5b/K+zjTSFxVLijLSTDZuP7adOgerWeFyZLUhAKRg=
 github.com/scylladb/termtables v0.0.0-20191203121021-c4c0b6d42ff4/go.mod h1:C1a7PQSMz9NShzorzCiG2fk9+xuCgLkPeCvMHYR2OWg=
 github.com/segmentio/asm v1.2.1 h1:DTNbBqs57ioxAD4PrArqftgypG4/qNpXoJx8TVXxPR0=
 github.com/segmentio/asm v1.2.1/go.mod h1:BqMnlJP91P8d+4ibuonYZw9mfnzI9HfxselHZr5aAcs=

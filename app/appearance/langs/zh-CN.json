@@ -1,5 +1,4 @@
 {
-	"preRefGroupByNotebook": "按笔记本分组",
 	"preRefGroups": "共 ${x} 组预引用",
 	"refCloseAction": "未找到文档时",
 	"insertPreBlockRef": "插入预引用",

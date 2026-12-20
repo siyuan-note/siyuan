@@ -1,5 +1,4 @@
 {
-	"preRefGroupByNotebook": "नोटबुक के अनुसार समूह बनाएँ",
 	"preRefGroups": "पूर्व-संदर्भ समूह: ${x}",
 	"refCloseAction": "दस्तावेज़ न मिलने पर",
 	"insertPreBlockRef": "पूर्व-संदर्भ डालें",

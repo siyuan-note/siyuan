@@ -1,5 +1,4 @@
 {
-	"preRefGroupByNotebook": "Групиши по свесци",
 	"preRefGroups": "Групе прелиминарних референци: ${x}",
 	"refCloseAction": "Када документ није пронађен",
 	"insertPreBlockRef": "Уметни прелиминарну референцу",

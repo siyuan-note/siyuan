@@ -1,5 +1,4 @@
 {
-	"preRefGroupByNotebook": "Gruppera efter anteckningsbok",
 	"preRefGroups": "Grupper med förhandsreferenser: ${x}",
 	"refCloseAction": "När inget dokument hittas",
 	"insertPreBlockRef": "Infoga en förhandsreferens",

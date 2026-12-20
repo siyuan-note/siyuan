@@ -299,7 +299,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and open it from the right sidebar. The panel groups entries by target notebook and shows the number of occurrences on each row. Select a row to see its sources, create a document or reference an existing block. Pre-references in encrypted notebooks are visible only within those notebooks."
+					"Data": " and open it from the right sidebar. All pre-references appear in one list. Each row shows the title or date, target notebook and number of occurrences. Select a row to see its sources, create a document or reference an existing block. Pre-references in encrypted notebooks are visible only within those notebooks."
 				}
 			]
 		},

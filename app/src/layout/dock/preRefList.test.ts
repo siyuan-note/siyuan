@@ -14,18 +14,17 @@ const groups = [
     {notebook: "d", kind: "document", value: "Project 12", count: 51},
 ];
 
-test("the dock counts distinct groups and preserves daily note and notebook identity", () => {
-    const {count, sections} = getPreRefGroups(groups, notebooks, "", "refCountDESC", true);
-    assert.equal(count, 5);
-    assert.deepEqual(sections.map(s => [s.id, s.rows.length]), [["a", 4], ["b", 1]]);
-    assert.deepEqual(sections[0].rows.map(r => r.group), [groups[2], groups[0], groups[4], groups[3]]);
+test("the dock lists targets from all open regular notebooks together and preserves their identity", () => {
+    const rows = getPreRefGroups(groups, notebooks, "", "refCountDESC");
+    assert.deepEqual(rows.map(row => row.group), [groups[1], groups[2], groups[0], groups[4], groups[3]]);
+    assert.deepEqual(rows.filter(row => row.group.value === "Project 10").map(row => row.notebook), ["Research", "Work"]);
 });
 
 test("the flat list filters titles and supports count and natural name sorting", () => {
     const flat = (sort: Parameters<typeof getPreRefGroups>[3]) =>
-        getPreRefGroups(groups, notebooks, "PROJEct", sort, false).sections[0].rows.map(r => r.group);
+        getPreRefGroups(groups, notebooks, "PROJEct", sort).map(r => r.group);
     assert.deepEqual(flat("refCountDESC"), [groups[1], groups[2], groups[0]]);
     assert.deepEqual(flat("fileNameNatASC"), [groups[2], groups[1], groups[0]]);
     assert.deepEqual(flat("fileNameNatDESC"), [groups[1], groups[0], groups[2]]);
-    assert.equal(getPreRefGroups(groups, notebooks, "Project 12", "refCountDESC", true).count, 0);
+    assert.equal(getPreRefGroups(groups, notebooks, "Project 12", "refCountDESC").length, 0);
 });

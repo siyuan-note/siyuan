@@ -1,5 +1,4 @@
 {
-	"preRefGroupByNotebook": "Nhóm theo sổ tay",
 	"preRefGroups": "Nhóm tham chiếu trước: ${x}",
 	"refCloseAction": "Khi không tìm thấy tài liệu",
 	"insertPreBlockRef": "Chèn tham chiếu trước",

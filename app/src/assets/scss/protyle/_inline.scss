@@ -7,18 +7,11 @@
   .b3-list-item {
     width: calc(100% - 8px);
     margin-inline: 4px;
+    padding-inline-start: 12px;
   }
 
   .b3-list-item__meta {
     max-width: 36%;
-  }
-
-  .pre-ref-dock__flat .b3-list-item {
-    padding-inline-start: 12px;
-  }
-
-  .pre-ref-dock__group .b3-list-item {
-    padding-inline-start: 36px;
   }
 }
 

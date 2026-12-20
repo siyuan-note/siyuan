@@ -13,8 +13,6 @@ import {getPreRefGroups, type PreRefSort} from "./preRefList";
 
 export class PreRef extends Model {
     private groups: PreBlockRefGroup[] = [];
-    private readonly folded = new Set<string>();
-    private grouped = true;
     private sort: PreRefSort = "refCountDESC";
     private revision = 0;
     private lastView: string;
@@ -101,15 +99,6 @@ export class PreRef extends Model {
         toggleMenu({
             target,
             build: (menu, session) => {
-                menu.addItem({label: lang.groupMethod, icon: "iconList", type: "submenu",
-                    submenu: [true, false].map(grouped => ({
-                        label: grouped ? lang.preRefGroupByNotebook : lang.avFlatDisplay,
-                        checked: this.grouped === grouped,
-                        click: () => {
-                            this.grouped = grouped;
-                            this.render();
-                        },
-                    }))});
                 menu.addItem({label: lang.sort, icon: "iconSort", type: "submenu",
                     submenu: (["refCountDESC", "fileNameNatASC", "fileNameNatDESC"] as const).map(sort => ({
                         label: lang[sort], checked: this.sort === sort,
@@ -129,9 +118,10 @@ export class PreRef extends Model {
     private render(refresh = false) {
         const lang = window.siyuan.languages;
         const keyword = this.input.value.trim();
-        const {sections, count} = getPreRefGroups(this.groups, window.siyuan.notebooks, keyword, this.sort, this.grouped);
+        const rows = getPreRefGroups(this.groups, window.siyuan.notebooks, keyword, this.sort);
+        const count = rows.length;
         // 内核按组汇总，返回顺序不固定。只比较排好序的可见结果，避免索引刷新打断已打开的菜单。
-        const view = JSON.stringify(sections);
+        const view = JSON.stringify(rows);
         if (refresh && this.lastView === view) return;
         this.lastView = view;
         this.rows.abort();
@@ -140,39 +130,15 @@ export class PreRef extends Model {
         this.count.classList.toggle("fn__none", count === 0);
         this.count.title = lang.preRefGroups.replace("${x}", String(count));
         const content = document.createDocumentFragment();
-        for (const section of sections) {
-            const items = document.createElement("div");
-            if (this.grouped) {
-                const header = document.createElement("button");
-                header.className = "b3-list-item";
-                header.innerHTML = `<span class="b3-list-item__toggle"><svg class="b3-list-item__arrow"><use xlink:href="#iconRight"></use></svg></span>
-<span class="b3-list-item__text">${escape(section.name)}</span><span class="counter">${section.rows.length}</span>`;
-                const expand = (open: boolean) => {
-                    header.setAttribute("aria-expanded", String(open));
-                    header.querySelector("svg").classList.toggle("b3-list-item__arrow--open", open);
-                    items.classList.toggle("fn__none", !open);
-                };
-                expand(!!keyword || !this.folded.has(section.id));
-                header.onclick = () => {
-                    const open = items.classList.contains("fn__none");
-                    if (open) this.folded.delete(section.id);
-                    else this.folded.add(section.id);
-                    expand(open);
-                };
-                content.appendChild(header);
-            }
-            items.classList.add(this.grouped ? "pre-ref-dock__group" : "pre-ref-dock__flat");
-            for (const {group, notebook} of section.rows) {
-                const row = document.createElement("button");
-                row.className = "b3-list-item";
-                row.innerHTML = `<span class="b3-list-item__text">${escape(group.value)}</span>
-${this.grouped ? "" : '<span class="b3-list-item__meta fn__ellipsis">' + escape(notebook) + "</span>"}
+        for (const {group, notebook} of rows) {
+            const row = document.createElement("button");
+            row.className = "b3-list-item";
+            row.innerHTML = `<span class="b3-list-item__text">${escape(group.value)}</span>
+<span class="b3-list-item__meta fn__ellipsis">${escape(notebook)}</span>
 <span class="counter">${group.count}</span>`;
-                row.querySelector<HTMLElement>(".counter").title = lang.preRefCount.replace("${x}", String(group.count));
-                bindPreRefGroup(this.app, row, group, this.rows.signal);
-                items.appendChild(row);
-            }
-            content.appendChild(items);
+            row.querySelector<HTMLElement>(".counter").title = lang.preRefCount.replace("${x}", String(group.count));
+            bindPreRefGroup(this.app, row, group, this.rows.signal);
+            content.appendChild(row);
         }
         if (count) this.list.replaceChildren(content);
         else this.list.innerHTML = `<div class="b3-list--empty">${lang.emptyContent}</div>`;

@@ -1,5 +1,4 @@
 {
-	"preRefGroupByNotebook": "노트북별로 그룹화",
 	"preRefGroups": "사전 참조 그룹 ${x}개",
 	"refCloseAction": "문서를 찾을 수 없을 때",
 	"insertPreBlockRef": "사전 참조 삽입",

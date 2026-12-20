@@ -1,5 +1,4 @@
 {
-	"preRefGroupByNotebook": "Group by notebook",
 	"preRefGroups": "Pre-reference groups: ${x}",
 	"refCloseAction": "When no document is found",
 	"insertPreBlockRef": "Insert a pre-reference",

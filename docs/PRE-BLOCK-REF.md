@@ -38,8 +38,8 @@ Open the Pre-reference panel to find a concept without remembering which documen
 
 The counter next to the heading shows the number of groups in the current list and matches the Backlinks panel. A group shares a target notebook, kind and exact title or journal date. Five mentions of one target across three notes appear as one group with a count of 5. Identical titles in different target notebooks have separate rows. The panel includes only open regular notebooks with available indexes. Sources in encrypted notebooks remain accessible only inside their own unlocked notebook.
 
-- Rows start grouped by target notebook. Use the arrow to collapse or expand a section. Rows with more occurrences come first, with ties sorted by natural name order
-- Search by title or date. Use More to switch to a flat list, sort by name in either direction or refresh. Flat rows include the target notebook
+- All targets appear in one flat list. Each row shows the title or date, target notebook and occurrence count. By default, rows with more occurrences come first, with ties sorted by natural name order
+- Search by title or date. Use More to sort by name in either direction or refresh the list
 - On desktop, hover over a row to see sources and click a source to open it. Click the row for actions or tap it on mobile to open a bottom sheet. Create a missing document or choose its location. Journals retain their date. A unique match converts automatically. For duplicate titles, select a path and confirm
 - The panel has no current occurrence. To reference an existing block, search for a target, select it and confirm the occurrence count. Only the listed source blocks in this group are included. Custom anchors are preserved. Open the original text to edit an anchor, remove one occurrence or create a child document
 - Counts update after insertion, removal and conversion. Groups disappear when their last occurrence is gone. There are no bulk actions across groups
@@ -223,7 +223,7 @@ Suppose device B creates *Medical report* in the same encrypted notebook while d
 
 | Scenario | Expected result |
 |---|---|
-| Enable the panel in an older layout | Existing positions and visibility are preserved. Filtering, grouping and sorting retain accurate group and occurrence counts. Unlocked encrypted notebooks remain excluded |
+| Enable the panel in an older layout | Existing positions and visibility are preserved. Identical titles in different notebooks have separate rows. Filtering and sorting retain accurate group and occurrence counts. Unlocked encrypted notebooks remain excluded |
 | Select an existing block in the panel | Nothing changes until confirmation. The remaining counts update and unlisted source blocks stay untouched |
 | Type a partial title and receive ordinary search results first | Show both the typed title and the matching group. Late responses preserve focus and automatic matching rules |
 | Hover over a pre-reference, move into the popover and then move away | The popover lists sources and the total count without moving or wrapping the text. The list stays open while scrolling and closes when the pointer leaves |

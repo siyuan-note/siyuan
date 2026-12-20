@@ -1,5 +1,4 @@
 {
-	"preRefGroupByNotebook": "تجميع حسب دفتر الملاحظات",
 	"preRefGroups": "مجموعات الإحالات المسبقة: ${x}",
 	"refCloseAction": "عند عدم العثور على مستند",
 	"insertPreBlockRef": "إدراج إحالة مسبقة",

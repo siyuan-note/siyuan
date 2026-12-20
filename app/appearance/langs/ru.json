@@ -1,5 +1,4 @@
 {
-	"preRefGroupByNotebook": "Группировать по блокнотам",
 	"preRefGroups": "Групп предварительных ссылок: ${x}",
 	"refCloseAction": "Если документ не найден",
 	"insertPreBlockRef": "Вставить предварительную ссылку",

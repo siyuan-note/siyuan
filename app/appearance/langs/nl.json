@@ -1,5 +1,4 @@
 {
-	"preRefGroupByNotebook": "Groeperen op notitieboek",
 	"preRefGroups": "Groepen voorverwijzingen: ${x}",
 	"refCloseAction": "Als er geen document is gevonden",
 	"insertPreBlockRef": "Voorlopige verwijzing invoegen",

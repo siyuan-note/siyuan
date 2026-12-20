@@ -1,5 +1,4 @@
 {
-	"preRefGroupByNotebook": "Grouper par carnet",
 	"preRefGroups": "Groupes de pré-références : ${x}",
 	"refCloseAction": "Si aucun document n’est trouvé",
 	"insertPreBlockRef": "Insérer une pré-référence",

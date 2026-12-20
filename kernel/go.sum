@@ -14,12 +14,6 @@ github.com/88250/go-sqlite3 v1.14.13-0.20261023044249-ae36e402e11a h1:iLZDK9lOrG
 github.com/88250/go-sqlite3 v1.14.13-0.20261023044249-ae36e402e11a/go.mod h1:6JTjA44L93a0QCyJef5YvlPoKXntQPjzWv5gtm9sB6w=
 github.com/88250/gulu v1.2.3-0.20261027015724-890e40ac7f1c h1:e3b1FDTF3QSXYL4Ts7SNHM0k6pF1oheUltSIfAZI/5I=
 github.com/88250/gulu v1.2.3-0.20261027015724-890e40ac7f1c/go.mod h1:+ynqZu9Ep0aCc/wxiKIN2q0EXthGVNN94HlUNIZEVTY=
-github.com/88250/lute v1.7.9-0.20261210152827-4cbd23bc9142 h1:0NxFT4HYTnboNqlT3fC1PA7yBKoD9qCiR1W/rwXRNuI=
-github.com/88250/lute v1.7.9-0.20261210152827-4cbd23bc9142/go.mod h1:h/ggQpM7i6cXwck2SUocUSfu12zW39vOgYETtt7pALA=
-github.com/88250/lute v1.7.9-0.20261215125610-6889084ba1d6 h1:WCm0v6HnAfdWNjJtVgUzGrZAAcPd/am7e19QgWBZj6w=
-github.com/88250/lute v1.7.9-0.20261215125610-6889084ba1d6/go.mod h1:h/ggQpM7i6cXwck2SUocUSfu12zW39vOgYETtt7pALA=
-github.com/88250/lute v1.7.9-0.20261217070322-3d78d4096c10 h1:J70jsd7Xql39MY6vlmcm7ozxotu2sraw7LpTtbd9xLA=
-github.com/88250/lute v1.7.9-0.20261217070322-3d78d4096c10/go.mod h1:h/ggQpM7i6cXwck2SUocUSfu12zW39vOgYETtt7pALA=
 github.com/88250/lute v1.7.9-0.20261218063012-3c8854e9adbd h1:ulLDAJ0Nq8v5Qo38zr4zdFZzjOmmlH25121m6Uubcfg=
 github.com/88250/lute v1.7.9-0.20261218063012-3c8854e9adbd/go.mod h1:h/ggQpM7i6cXwck2SUocUSfu12zW39vOgYETtt7pALA=
 github.com/88250/pdfcpu v0.3.14-0.20250424122812-f10e8d9d8d46 h1:Bq1JsDfVbHKUxNL/B2JXd8cC/1h6aFjrlXpGycnh0Hk=
@@ -178,8 +172,8 @@ github.com/fsnotify/fsnotify v1.10.1 h1:b0/UzAf9yR5rhf3RPm9gf3ehBPpf0oZKIjtpKrx5
 github.com/fsnotify/fsnotify v1.10.1/go.mod h1:TLheqan6HD6GBK6PrDWyDPBaEV8LspOxvPSjC+bVfgo=
 github.com/gabriel-vasile/mimetype v1.4.15 h1:05iP/CYtZ/w455R/KZM6rZ5ieAdh99UPtd+d3YzLmaI=
 github.com/gabriel-vasile/mimetype v1.4.15/go.mod h1:azpTcoLcDZRNgFou5j+APrqQx9HqVPWa6ijYQIIVswQ=
-github.com/gen2brain/h265 v0.1.1 h1:S+EtCOYeOZ4UQpwzXKCSv37fQ546y4eHHnXye1L236s=
-github.com/gen2brain/h265 v0.1.1/go.mod h1:kefpLxLhGpNCUG/q/aabJcD6GqB9Nhet3fNi9xX9Wzw=
+github.com/gen2brain/h265 v0.3.3 h1:6AnRhBPl6QwHZy9S4q2Oi/AzhAjC94D1KYbcQD/Mxys=
+github.com/gen2brain/h265 v0.3.3/go.mod h1:xR/WG8zUmzFC4GpeiRwBX/ERtlu3hamQcAgD76/8rcI=
 github.com/gigawattio/window v0.0.0-20180317192513-0f5467e35573 h1:u8AQ9bPa9oC+8/A/jlWouakhIvkFfuxgIIRjiy8av7I=
 github.com/gigawattio/window v0.0.0-20180317192513-0f5467e35573/go.mod h1:eBvb3i++NHDH4Ugo9qCvMw8t0mTSctaEa5blJbWcNxs=
 github.com/gin-contrib/gzip v1.2.3 h1:dAhT722RuEG330ce2agAs75z7yB+NKvX/ZM1r8w0u2U=

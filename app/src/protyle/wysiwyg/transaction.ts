@@ -2589,7 +2589,14 @@ export const turnsOneInto = async (options: {
         template.innerHTML = newHTML;
         const calloutElement = template.content.firstElementChild as HTMLElement;
         calloutElement.dataset.subtype = options.callout.type;
-        calloutElement.querySelector(".callout-title").textContent = options.callout.title;
+        const title = calloutElement.querySelector(":scope > .callout-info > .callout-title");
+        const paragraph = calloutElement.querySelector(":scope > .callout-content > :only-child");
+        if (paragraph && isEmptyParagraph(paragraph)) {
+            // 只移动光标，保留空段落的 ID、属性和引用，回车时直接进入该段落。
+            title.replaceChildren(paragraph.querySelector("wbr") || document.createElement("wbr"));
+        } else {
+            title.textContent = options.callout.title;
+        }
         calloutElement.querySelector(".callout-icon").textContent = options.callout.icon;
         newHTML = calloutElement.outerHTML;
     }

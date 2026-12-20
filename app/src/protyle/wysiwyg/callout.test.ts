@@ -85,11 +85,13 @@ const browserCases = async (sources: string[], luteSource: string, styles: strin
         },
         focusByRange: () => {},
     };
+    const emptyBlock = {} as typeof import("./emptyTextBlock");
+    new Function("exports", "require", sources[10])(emptyBlock, () => dependencies);
     const presets = {} as typeof import("./calloutType");
     new Function("exports", sources[1])(presets);
-    const conversions = new Function(...Object.keys(dependencies), "CALLOUT_PRESETS", sources[0] +
+    const conversions = new Function(...Object.keys(dependencies), "isEmptyParagraph", "CALLOUT_PRESETS", sources[0] +
         "\nreturn {turnsOneInto, turnsIntoOneTransaction, turnsIntoGroupsTransaction, insertEmptyCallout};")(
-        ...Object.values(dependencies), presets.CALLOUT_PRESETS);
+        ...Object.values(dependencies), emptyBlock.isEmptyParagraph, presets.CALLOUT_PRESETS);
     const callouts = {} as typeof import("./callout");
     new Function("exports", "require", sources[2])(callouts, () => ({...dependencies, ...conversions, ...presets}));
     const shortcuts = {} as typeof import("./calloutShortcut");
@@ -149,6 +151,39 @@ const browserCases = async (sources: string[], luteSource: string, styles: strin
         restored.querySelector("wbr")?.remove();
         check.equal(restored.outerHTML, originalHTML);
         check.equal(update(doOperations[0]).outerHTML, converted.outerHTML.replace(' data-editing="true"', ""));
+    }
+
+    // 空白引述块转换后从标题开始输入，撤销、重做都保留原段落和指向它的引用。
+    for (const type of ["calloutTip", "calloutCustom"]) {
+        const quote = setup("> \u200b\n");
+        quote.removeAttribute("fold");
+        const paragraph = quote.querySelector<HTMLElement>('[data-type="NodeParagraph"]');
+        paragraph.setAttribute("custom-note", "keep");
+        const originalIDs = ids(quote);
+        const original = quote.outerHTML;
+        menus().find(item => item.id === type).click(null, null);
+        if (type === "calloutCustom") {
+            inputOptions.onConfirm("CUSTOM", dialog);
+            await pending;
+        }
+        check.equal(transactions.length, 1);
+        const {doOperations, undoOperations} = transactions[0];
+        check.equal(doOperations.length, 1);
+        check.equal(undoOperations.length, 1);
+        check.match(String(doOperations[0].data), /class="callout-title"><wbr><\/span>/);
+        check.equal(String(doOperations[0].data).match(/<wbr>/g)?.length, 1);
+        const converted = root.firstElementChild as HTMLElement;
+        check.equal(converted.dataset.subtype, type === "calloutTip" ? "TIP" : "CUSTOM");
+        check.equal(converted.querySelector(".callout-title").textContent, "");
+        check.equal(converted.getAttribute("custom-test"), "kept");
+        check.deepEqual(ids(converted), originalIDs);
+        check.equal(converted.querySelector(".callout-content > div").getAttribute("custom-note"), "keep");
+        const restored = update(undoOperations[0]);
+        check.equal(restored.outerHTML, original);
+        const redone = update(doOperations[0]);
+        check.deepEqual(ids(redone), originalIDs);
+        check.equal(redone.querySelector(".callout-title").textContent, "");
+        check.equal(redone.querySelector(".callout-content > div").getAttribute("custom-note"), "keep");
     }
 
     // 自定义输入确认前不修改原块，空值和取消也不产生事务。
@@ -522,7 +557,8 @@ test("callout conversion, paragraph exit, folding and focus preserve content and
         readFileSync(path.join(__dirname, "callout.ts"), "utf8"), `class CalloutMenu { ${menuSource} }`,
         readFileSync(path.join(__dirname, "calloutShortcut.ts"), "utf8"), enterHelpersSource,
         readFileSync(path.join(__dirname, "enter.ts"), "utf8"), readFileSync(path.join(__dirname, "calloutActions.ts"), "utf8"),
-        readFileSync(path.join(__dirname, "../util/blockFold.ts"), "utf8"), readFileSync(path.join(__dirname, "../util/focusFold.ts"), "utf8")]
+        readFileSync(path.join(__dirname, "../util/blockFold.ts"), "utf8"), readFileSync(path.join(__dirname, "../util/focusFold.ts"), "utf8"),
+        readFileSync(path.join(__dirname, "emptyTextBlock.ts"), "utf8")]
         .map(text => transpileModule(text, {compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021}}).outputText);
     const luteSource = readFileSync("stage/protyle/js/lute/lute.min.js", "utf8");
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-callout-test-"));

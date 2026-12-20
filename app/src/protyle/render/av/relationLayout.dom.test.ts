@@ -107,8 +107,13 @@ for (const [entry, theme, width] of [["base", "daylight", 620], ["mobile", "midn
             return "ready";
         }, {}, css, {show: false, interact: async win => {
             const capture = async () => {
-                await win.webContents.executeJavaScript("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))");
-                return (await win.webContents.capturePage({x: 4, y: 4, width: 184, height: 96})).toBitmap();
+                // 隐藏窗口的首帧可能仍是空白。固定列包含标题和选中行，只比较已经绘制出内容的截图。
+                for (let attempt = 0; attempt < 10; attempt++) {
+                    await win.webContents.executeJavaScript("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))");
+                    const bitmap = (await win.webContents.capturePage({x: 4, y: 4, width: 184, height: 96})).toBitmap();
+                    if (bitmap.some((byte, index) => byte !== bitmap[index % 4])) return bitmap;
+                }
+                throw Error("Pinned relation columns did not paint");
             };
             const before = await capture();
             await win.webContents.executeJavaScript(`const table = document.querySelector(".av__relation-table");

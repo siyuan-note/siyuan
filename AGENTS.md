@@ -129,9 +129,3 @@ Use the user's language in chat. Make published messages stand alone with verifi
 - Include authorized labels where supported. Submission completes label-only requests. For title, body, state or base changes, read back and verify identity and requested values. Compare text including whitespace after normalizing line endings. Check remote state before retrying failed writes.
 - For non-ASCII writes on Windows or when encoding is uncertain, pass a unique temporary UTF-8 JSON file to `gh api --method <method> "<endpoint>" --input "<path>"`. Remove it after read-back verification.
 - Capture UTF-8 output directly with Node or Python, or handle the PowerShell 5.1 BOM. For single text fields use `--jq` and trim only the final newline.
-
-### ld246.com 和 liuyun.io
-
-- Use [`ld246`](https://github.com/88250/ld246-cli) (`ld246 --help`). Pass an `ld246.com` or `liuyun.io` URL. Without a URL, LD246 is the default. Use `--site liuyun` for Liuyun. Use `-F FILE` for the UTF-8 body, `--image FILE` for images and `--file FILE` for attachments.
-- Download an attachment with `ld246 download "URL" -o FILE` or all attachments with `ld246 article view "URL" --all --download-dir DIR`.
-- Publish or edit only when authorized. If verification fails, check the target before retrying.

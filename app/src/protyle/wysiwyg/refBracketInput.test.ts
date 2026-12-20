@@ -27,6 +27,7 @@ test("reference bracket input waits for IME commit and avoids saving duplicate c
             const consumed = data.startsWith("】");
             const context: Record<string, unknown> = {
                 lineBreakUndoContext: undefined, forwardDeleteUndoContext: undefined,
+                windowsSpaceDeletion: undefined, isWindows: () => false,
                 isComposition: type === "compositionend", recoveredComposition: false,
                 crossBlockComposition: undefined, inlineMathComposition: undefined, beforeInputCompositionHandled: false,
                 compositionSnapshot: undefined, compositionRange: undefined,

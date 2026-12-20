@@ -31,6 +31,7 @@ test("composition deletion and reinsertion pass through WYSIWYG handlers without
                 listeners.get(eventName) + ";}).call(receiver)", {compilerOptions: {target: ScriptTarget.ES2021}}).outputText, {
                 receiver, isComposition: true, crossBlockComposition: undefined,
                 compositionInputText: "", lineBreakUndoContext: undefined, forwardDeleteUndoContext: undefined,
+                windowsSpaceDeletion: undefined,
                 hasClosestByClassName: () => false, isInAndroid: () => false, isMac: () => true,
                 getSelection: () => ({rangeCount: 1}), getAVTemplateInteractiveElement: () => false,
                 hideElements: () => {}, protyle: {hint: {}},

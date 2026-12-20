@@ -121,11 +121,9 @@ Use the user's language in chat. Make published messages stand alone with verifi
 ### GitHub
 
 - Security reviews and vulnerability reports must follow the scope, exclusions, exceptions, and disclosure process in the [security policy](.github/SECURITY.md).
-- Use `gh` or `gh api` for GitHub operations. Exclude GitHub connectors. Verify issue and PR destinations independently. Follow other repositories' own templates. Fork contributors use the [issue forms](.github/ISSUE_TEMPLATE), choosing Feature Request for documentation or workflow suggestions.
+- Verify issue and PR destinations independently. Follow other repositories' own templates. Fork contributors use the [issue forms](.github/ISSUE_TEMPLATE), choosing Feature Request for documentation or workflow suggestions.
 - File issues for SiYuan-maintained dependencies in `siyuan-note/siyuan`. Implement and test changes in the dependency repository and link commits or PRs back. Obtain authorization before moving an issue.
 - Use plain English issue and PR titles. State bug symptoms objectively. Describe the final change in PR titles. Prefer `Improve ...` for improvements and `Support ...` for new capabilities.
 - For SiYuan maintainer issues, write a Chinese body starting with a Chinese title. Cover the problem, evidence, compatibility decisions and acceptance criteria. When renaming an issue, prepend its old title and a blank line to the body.
 - Reply in Chinese and the discussion language if different. Put English first in English–Chinese replies. Include relevant conclusions and evidence.
-- Include authorized labels where supported. Submission completes label-only requests. For title, body, state or base changes, read back and verify identity and requested values. Compare text including whitespace after normalizing line endings. Check remote state before retrying failed writes.
-- For non-ASCII writes on Windows or when encoding is uncertain, pass a unique temporary UTF-8 JSON file to `gh api --method <method> "<endpoint>" --input "<path>"`. Remove it after read-back verification.
-- Capture UTF-8 output directly with Node or Python, or handle the PowerShell 5.1 BOM. For single text fields use `--jq` and trim only the final newline.
+- Apply authorized labels where supported.

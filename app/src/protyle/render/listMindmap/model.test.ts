@@ -5279,6 +5279,19 @@ const browserCases = async (sourceCode: string, css: string, taskSource: string,
         "tab buttons do not trigger the mindmap toolbar tooltip");
     tabButton.dispatchEvent(new FocusEvent("focusin", {bubbles: true}));
     check.equal(tabHost.querySelector<HTMLElement>('[role="tooltip"]').hidden, true);
+    const queryRoot = document.createElement("div");
+    queryRoot.innerHTML = `<div id="first" data-type="NodeMindmap"></div>
+        <div id="list" data-type="NodeList"><div id="nested" data-type="NodeMindmap"></div></div>
+        <div id="last" data-type="NodeMindmap"></div>`;
+    const queryList = queryRoot.children[1];
+    const mindmapIDs = (root: Element) => api.getListMindmapElements(root).map((item: Element) => item.id);
+    check.deepEqual(mindmapIDs(queryRoot), ["first", "nested", "last"]);
+    queryList.setAttribute("custom-sy-list-mindmap", "1");
+    check.deepEqual(mindmapIDs(queryRoot), ["first", "list", "last"]);
+    check.deepEqual(mindmapIDs(queryList), ["list"]);
+    queryList.removeAttribute("custom-sy-list-mindmap");
+    check.deepEqual(mindmapIDs(queryRoot), ["first", "nested", "last"]);
+
     const fragmentHost = document.createElement("div");
     fragmentHost.className = "mindmap-view";
     const fragmentRoot = document.createElement("div");

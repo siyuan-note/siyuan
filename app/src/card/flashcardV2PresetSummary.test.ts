@@ -133,6 +133,37 @@ test("the source chooser shows document inheritance without selecting a stale Al
     assert.equal(explicit.mutation.defaultPresetID, "old");
 });
 
+test("new presets disable sibling burying while copies and edits keep both switches", () => {
+    const start = source.indexOf("let openingFlashcardV2Presets");
+    const end = source.indexOf("\nconst openFlashcardV2ReviewSetSession", start);
+    const script = transpileModule(source.slice(start, end).replace("export const", "const") +
+        "\nopenFlashcardV2Presets();", {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
+    const payload = {name: "Preset", newLimit: 17, buryNewSiblings: true, buryReviewSiblings: true};
+    const revision = {entityID: "preset", payload};
+    let click: (event: object) => void;
+    const values: typeof payload[] = [];
+    runInNewContext(script, {
+        window: {siyuan: {config: {}, languages: {}}},
+        ensureFlashcardV2: (ready: () => void) => ready(),
+        fetchPost: async (_url: string, _body: unknown, done: (data: unknown) => void) =>
+            done({data: {defaultPresetID: "preset", entities: [revision]}}),
+        readFlashcardV2Revision: () => revision, isFlashcardPreset: () => true,
+        renderFlashcardV2Preset: () => "", isMobile: () => false,
+        openFlashcardV2PresetEditor: (current: typeof revision, _save: unknown, _weights: number[], initial: typeof payload) =>
+            values.push(current?.payload ?? initial),
+        Dialog: class {
+            element = {addEventListener: (_type: string, handler: typeof click) => { click = handler; }};
+        },
+    });
+    for (const type of ["create", "copy", "edit"]) {
+        const target = {dataset: {type}, closest: () => ({dataset: {id: "preset"}})};
+        click({target: {closest: () => target}});
+    }
+    assert.deepEqual(structuredClone(values), [
+        {...payload, name: "", buryNewSiblings: false, buryReviewSiblings: false}, {...payload, name: ""}, payload,
+    ]);
+});
+
 test("settings preset entry ignores repeated, read-only and closed sources", async () => {
     const start = source.indexOf("let openingFlashcardV2Presets");
     const end = source.indexOf("\nconst openFlashcardV2ReviewSetSession", start);

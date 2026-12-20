@@ -936,8 +936,8 @@ const openFlashcardV2PresetEditor = (revision: IFlashcardEntityRevision<IFlashca
 <div class="fn__hr"></div>
 <div class="card__v2-form-section">
 <div class="ft__on-surface">${lang.flashcardBurySiblingsTip}</div>
-<label class="b3-label fn__flex-center"><input data-type="buryNew" class="b3-switch fn__flex-center" type="checkbox"${current?.buryNewSiblings === false ? "" : " checked"}><span class="fn__space"></span>${lang.flashcardBuryNewSiblings}</label>
-<label class="b3-label fn__flex-center"><input data-type="buryReview" class="b3-switch fn__flex-center" type="checkbox"${current?.buryReviewSiblings === false ? "" : " checked"}><span class="fn__space"></span>${lang.flashcardBuryReviewSiblings}</label>
+<label class="b3-label fn__flex-center"><input data-type="buryNew" class="b3-switch fn__flex-center" type="checkbox"${current?.buryNewSiblings ? " checked" : ""}><span class="fn__space"></span>${lang.flashcardBuryNewSiblings}</label>
+<label class="b3-label fn__flex-center"><input data-type="buryReview" class="b3-switch fn__flex-center" type="checkbox"${current?.buryReviewSiblings ? " checked" : ""}><span class="fn__space"></span>${lang.flashcardBuryReviewSiblings}</label>
 </div>
 </div></details>
 </div><div class="b3-dialog__action"><button class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div><button class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button></div>`,
@@ -1053,6 +1053,8 @@ export const openFlashcardV2Presets = (source?: HTMLElement) => {
                     }, defaultPresetWeights, {
                         ...(revisions.find((entry) => entry.entityID === defaultPresetID) || revisions[0])?.payload,
                         name: "",
+                        buryNewSiblings: false,
+                        buryReviewSiblings: false,
                     });
                     return;
                 }

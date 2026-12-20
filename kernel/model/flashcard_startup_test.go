@@ -50,6 +50,25 @@ func TestFlashcardStartupDoesNotHoldDocumentReadsOrWrites(t *testing.T) {
 	}
 }
 
+func TestFlashcardStartupDefaultPresetKeepsSiblingsAvailable(t *testing.T) {
+	prepareSyncDirectoryTest(t)
+	Conf.Flashcard.Store(conf.NewFlashcard())
+	Conf.System.Load().ID = "default-preset-test"
+	t.Cleanup(closeFlashcardV2Store)
+	ctx := t.Context()
+	if _, err := autoMigrateLegacyFlashcards(ctx); err != nil {
+		t.Fatal(err)
+	}
+	page, err := ListFlashcardV2Entities(ctx, flashcard.EntitySchedulerPreset, flashcard.EntityListOptions{Limit: 10})
+	if err != nil || len(page.Entities) != 1 || page.Entities[0].EntityID != page.DefaultPresetID {
+		t.Fatalf("unexpected default preset: %+v, %v", page, err)
+	}
+	var preset flashcard.SchedulerPreset
+	if err := json.Unmarshal(page.Entities[0].Payload, &preset); err != nil || preset.BuryNewSiblings || preset.BuryReviewSiblings {
+		t.Fatalf("unexpected sibling settings: %+v, %v", preset, err)
+	}
+}
+
 func TestFlashcardMigrationNotifiesOnceAfterStartup(t *testing.T) {
 	prepareSyncDirectoryTest(t)
 	Conf.Flashcard.Store(conf.NewFlashcard())

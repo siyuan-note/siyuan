@@ -14,6 +14,10 @@ import (
 
 // 外部写入在事务内检查身份；已删除的节点可在同一事务中重新插入，更新只允许复用被替换子树的身份。
 func (tx *Transaction) validateBlockWriteIDs(root *ast.Node, tree *parse.Tree, replaced *ast.Node) error {
+	return tx.validateBlockWriteIDsForBatch(root, tree, replaced, nil)
+}
+
+func (tx *Transaction) validateBlockWriteIDsForBatch(root *ast.Node, tree *parse.Tree, replaced *ast.Node, batch *paragraphInsertBatch) error {
 	if !tx.fromAPI || tx.isReplay {
 		return nil
 	}
@@ -27,18 +31,24 @@ func (tx *Transaction) validateBlockWriteIDs(root *ast.Node, tree *parse.Tree, r
 		})
 	}
 	seen := map[string]bool{}
-	existing := map[string]bool{}
 	encrypted := IsEncryptedBox(tree.Box)
-	for _, current := range tx.trees {
-		if current.Box != tree.Box && (encrypted || IsEncryptedBox(current.Box)) {
-			continue
-		}
-		ast.Walk(current.Root, func(n *ast.Node, entering bool) ast.WalkStatus {
-			if entering && n.IsBlock() && n.ID != "" {
-				existing[n.ID] = true
+	var existing map[string]bool
+	if batch != nil {
+		existing = batch.existing
+	}
+	if existing == nil {
+		existing = map[string]bool{}
+		for _, current := range tx.trees {
+			if current.Box != tree.Box && (encrypted || IsEncryptedBox(current.Box)) {
+				continue
 			}
-			return ast.WalkContinue
-		})
+			ast.Walk(current.Root, func(n *ast.Node, entering bool) ast.WalkStatus {
+				if entering && n.IsBlock() && n.ID != "" {
+					existing[n.ID] = true
+				}
+				return ast.WalkContinue
+			})
+		}
 	}
 	var err error
 	ast.Walk(root, func(n *ast.Node, entering bool) ast.WalkStatus {
@@ -73,5 +83,11 @@ func (tx *Transaction) validateBlockWriteIDs(root *ast.Node, tree *parse.Tree, r
 		seen[n.ID] = true
 		return ast.WalkContinue
 	})
+	if batch != nil && err == nil {
+		for id := range seen {
+			existing[id] = true
+		}
+		batch.existing = existing
+	}
 	return err
 }

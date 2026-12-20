@@ -297,6 +297,73 @@ const insertTransactionHTML = (element: Element, position: "beforebegin" | "afte
     return inserted;
 };
 
+const BULK_BLOCK_THRESHOLD = 32;
+
+// 粘贴已把同一锚点的段落全部插入正文，空段落锚点还会在事务末尾删除。
+// 仅在无需补插副本或清理折叠状态时跳过逐块同步，其他事务仍按操作顺序读取最新 DOM。
+const hasLocalParagraphBatch = (editor: HTMLElement, operations: IOperation[]) => {
+    const first = operations[0];
+    const last = operations[operations.length - 1];
+    const removeAnchor = last.action === "delete";
+    const count = operations.length - (removeAnchor ? 1 : 0);
+    if (count < BULK_BLOCK_THRESHOLD || first.action !== "insert") {
+        return false;
+    }
+    const anchor = first.previousID || first.nextID;
+    if (!anchor || (first.previousID && first.nextID) || (removeAnchor && last.id !== anchor)) {
+        return false;
+    }
+    const ids = new Set<string>();
+    for (let i = 0; i < count; i++) {
+        const op = operations[i];
+        if (op.action !== "insert" || op.previousID !== first.previousID || op.nextID !== first.nextID ||
+            op.parentID || op.context?.ignoreProcess === "true" || !op.id || op.id === anchor || ids.has(op.id)) {
+            return false;
+        }
+        ids.add(op.id);
+    }
+    if (editor.querySelector('[data-type="NodeBlockQueryEmbed"], [data-type="NodeHeading"] > [spin="1"], [parent-heading]')) {
+        return false;
+    }
+    const found = new Set<string>();
+    for (const element of editor.querySelectorAll("[data-node-id]")) {
+        const id = element.getAttribute("data-node-id");
+        if (id !== anchor && !ids.has(id)) {
+            continue;
+        }
+        if (element.parentElement !== editor || found.has(id) || element.getAttribute("data-type") !== "NodeParagraph") {
+            return false;
+        }
+        found.add(id);
+    }
+    return removeAnchor ? !found.has(anchor) && found.size === count : found.size === count + 1;
+};
+
+// 提交期间同 ID 的元素可能已替换，按响应顺序收集当前正文中的所有副本。
+const collectTransactionAVRoots = (editor: HTMLElement, operations: IOperation[], pending: Set<Element>) => {
+    if (operations.length < BULK_BLOCK_THRESHOLD) {
+        operations.forEach(operation => {
+            if (operation.action === "insert" || operation.action === "update") {
+                editor.querySelectorAll(`[data-node-id="${operation.id}"]`).forEach(item => pending.add(item));
+            }
+        });
+        return;
+    }
+    if (!editor.querySelector('[data-type="NodeAttributeView"]')) {
+        return;
+    }
+    const roots = new Map<string, Element[]>();
+    for (const operation of operations) {
+        if (operation.action === "insert" || operation.action === "update") {
+            roots.set(operation.id, []);
+        }
+    }
+    if (roots.size) {
+        editor.querySelectorAll("[data-node-id]").forEach(item => roots.get(item.getAttribute("data-node-id"))?.push(item));
+        roots.forEach(items => items.forEach(item => pending.add(item)));
+    }
+};
+
 // 用于执行操作，外加处理当前编辑器中块引用、嵌入块的更新
 const promiseTransaction = (options: {
     protyle: IProtyle,
@@ -322,6 +389,9 @@ const promiseTransaction = (options: {
     const editingEmbedElement = embedChildOperationContext &&
         (isInEmbedBlock(embedChildOperationContext.resultElement, false) || undefined);
     if (!options.skipSync) {
+        const localParagraphs = options.doOperations.length >= BULK_BLOCK_THRESHOLD &&
+            !protyle.options.backlinkData && !isEmbedChildOperation &&
+            hasLocalParagraphBatch(protyle.wysiwyg.element, options.doOperations);
         options.doOperations.forEach((operation: IOperation) => {
             if (operation.action === "update") {
                 // 当前编辑器中的其他块
@@ -504,7 +574,7 @@ const promiseTransaction = (options: {
                 return;
             }
             if (operation.action === "insert") {
-                if (operation.context?.ignoreProcess === "true") {
+                if (localParagraphs || operation.context?.ignoreProcess === "true") {
                     return;
                 }
                 const visibleData = getVisibleFoldHeadingHTML(operation.data);
@@ -683,13 +753,7 @@ const promiseTransaction = (options: {
         },
         callback: (responseTransaction: {doOperations: IOperation[]}) => {
             // 新增和更新的数据库载体必须在事务成功后渲染，确保内核已登记块及其笔记本归属。
-            responseTransaction.doOperations.forEach(operation => {
-                if (operation.action === "insert" || operation.action === "update") {
-                    protyle.wysiwyg.element.querySelectorAll(`[data-node-id="${operation.id}"]`).forEach(item => {
-                        pendingAVElements.add(item);
-                    });
-                }
-            });
+            collectTransactionAVRoots(protyle.wysiwyg.element, responseTransaction.doOperations, pendingAVElements);
             const avElements = new Set<Element>();
             pendingAVElements.forEach(item => {
                 if (item.getAttribute("data-type") === "NodeAttributeView") {

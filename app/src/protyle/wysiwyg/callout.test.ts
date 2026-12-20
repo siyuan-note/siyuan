@@ -62,7 +62,12 @@ const browserCases = async (sources: string[], luteSource: string, styles: strin
         getNextBlockSibling: (element: Element) => element.nextElementSibling,
         getBlockOperationElements: () => [...selectedBlocks],
         getBlockElementsByRange: () => rangeBlocks,
-        getUndoFocusContext: (): undefined => undefined,
+        getUndoFocusContext: (_editor: Element, range: Range) => {
+            if (range?.startContainer instanceof Element && range.startContainer.classList.contains("callout-title")) {
+                return {undoFocusId: range.startContainer.closest<HTMLElement>("[data-node-id]").dataset.nodeId,
+                    undoFocusStart: "0", undoFocusEnd: String(range.toString().length), undoFocusCalloutTitle: "true"};
+            }
+        },
         restoreFocusContext: () => {},
         isInEmbedBlock: (element: Element) => !!element.closest('[data-type="NodeBlockQueryEmbed"]'),
         setFold: () => ({}),
@@ -83,7 +88,10 @@ const browserCases = async (sources: string[], luteSource: string, styles: strin
             destroyed = false;
             return dialog;
         },
-        focusByRange: () => {},
+        focusByRange: (range: Range) => {
+            window.getSelection().removeAllRanges();
+            window.getSelection().addRange(range);
+        },
     };
     const emptyBlock = {} as typeof import("./emptyTextBlock");
     new Function("exports", "require", sources[10])(emptyBlock, () => dependencies);
@@ -153,8 +161,10 @@ const browserCases = async (sources: string[], luteSource: string, styles: strin
         check.equal(update(doOperations[0]).outerHTML, converted.outerHTML.replace(' data-editing="true"', ""));
     }
 
-    // 空白引述块转换后从标题开始输入，撤销、重做都保留原段落和指向它的引用。
-    for (const type of ["calloutTip", "calloutCustom"]) {
+    // 空白引述块转换后选中预设标题，重做时恢复选区，原段落及其引用不变。
+    for (const type of [...presets.CALLOUT_PRESETS.map(item => item.id), "calloutCustom"]) {
+        const preset = presets.CALLOUT_PRESETS.find(item => item.id === type);
+        const title = preset?.title || "";
         const quote = setup("> \u200b\n");
         quote.removeAttribute("fold");
         const paragraph = quote.querySelector<HTMLElement>('[data-type="NodeParagraph"]');
@@ -170,11 +180,16 @@ const browserCases = async (sources: string[], luteSource: string, styles: strin
         const {doOperations, undoOperations} = transactions[0];
         check.equal(doOperations.length, 1);
         check.equal(undoOperations.length, 1);
-        check.match(String(doOperations[0].data), /class="callout-title"><wbr><\/span>/);
-        check.equal(String(doOperations[0].data).match(/<wbr>/g)?.length, 1);
+        check.equal(String(doOperations[0].data).includes("<wbr>"), !preset);
         const converted = root.firstElementChild as HTMLElement;
-        check.equal(converted.dataset.subtype, type === "calloutTip" ? "TIP" : "CUSTOM");
-        check.equal(converted.querySelector(".callout-title").textContent, "");
+        check.equal(converted.dataset.subtype, preset?.type || "CUSTOM");
+        check.equal(converted.querySelector(".callout-title").textContent, title);
+        if (preset) {
+            check.equal(window.getSelection().toString(), title);
+            check.equal(window.getSelection().anchorNode, converted.querySelector(".callout-title"));
+            check.deepEqual(doOperations[0].context, {undoFocusId: originalIDs[0], undoFocusStart: "0",
+                undoFocusEnd: String(title.length), undoFocusCalloutTitle: "true"});
+        }
         check.equal(converted.getAttribute("custom-test"), "kept");
         check.deepEqual(ids(converted), originalIDs);
         check.equal(converted.querySelector(".callout-content > div").getAttribute("custom-note"), "keep");
@@ -182,7 +197,7 @@ const browserCases = async (sources: string[], luteSource: string, styles: strin
         check.equal(restored.outerHTML, original);
         const redone = update(doOperations[0]);
         check.deepEqual(ids(redone), originalIDs);
-        check.equal(redone.querySelector(".callout-title").textContent, "");
+        check.equal(redone.querySelector(".callout-title").textContent, title);
         check.equal(redone.querySelector(".callout-content > div").getAttribute("custom-note"), "keep");
     }
 
@@ -316,7 +331,9 @@ const browserCases = async (sources: string[], luteSource: string, styles: strin
             check.equal(transactions[0].doOperations[0].parentID, block.dataset.nodeId);
             check.equal(child.nextElementSibling.getAttribute("data-subtype"), preset.type);
             check.equal(child.nextElementSibling.querySelector(".callout-content").childElementCount, 0);
-            check.match(String(transactions[0].doOperations[0].data), /class="callout-title"><wbr>/);
+            check.equal(child.nextElementSibling.querySelector(".callout-title").textContent, preset.title);
+            check.equal(window.getSelection().toString(), preset.title);
+            check.equal(transactions[0].doOperations[0].context.undoFocusId, child.nextElementSibling.getAttribute("data-node-id"));
         }
     }
     const existing = setup("> [!NOTE] Custom title\n> content\n");
@@ -539,7 +556,7 @@ test("callout conversion, paragraph exit, folding and focus preserve content and
     const source = createSourceFile("transaction.ts", readFileSync(path.join(__dirname, "transaction.ts"), "utf8"));
     const conversionSource = source.statements.filter(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(item => ["turnsOneInto", "updateTransaction", "turnsIntoOneTransaction",
-            "turnsIntoGroupsTransaction", "insertEmptyQuoteBlock", "insertEmptyCallout"].includes(item.name.getText(source))))
+            "turnsIntoGroupsTransaction", "insertEmptyQuoteBlock", "insertEmptyCallout", "selectNewCalloutTitle"].includes(item.name.getText(source))))
         .map(statement => statement.getText(source).replace(/^export /, "")).join("\n");
     const gutter = createSourceFile("index.ts", readFileSync(path.join(__dirname, "../gutter/index.ts"), "utf8"));
     const menuSource = gutter.statements.filter(isClassDeclaration).find(item => item.name?.text === "Gutter")

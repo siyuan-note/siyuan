@@ -1,3 +1,4 @@
+import {focusByRange} from "../util/selectionOffsets";
 import {suspendTabTitleEditingExit} from "../render/tabsRender";
 import {escapeHtmlTextAndAttr} from "../../util/escape";
 import {refreshBreadcrumbForIconChanges} from "../breadcrumb/iconRefresh";
@@ -1913,6 +1914,17 @@ export const turnsIntoOneTransaction = async (options: {
     hideElements(["gutter"], options.protyle);
 };
 
+export const selectNewCalloutTitle = (protyle: IProtyle, block: Element, range: Range) => {
+    const title = block.querySelector(":scope > .callout-info > .callout-title");
+    if (!title) {
+        return;
+    }
+    title.querySelector("wbr")?.remove();
+    range.selectNodeContents(title);
+    focusByRange(range);
+    return getUndoFocusContext(protyle.wysiwyg.element, range, true);
+};
+
 const insertEmptyQuoteBlock = (protyle: IProtyle, previousElement: HTMLElement, options?: {
     updateElement: HTMLElement,
     oldHTML: string,
@@ -1925,7 +1937,7 @@ const insertEmptyQuoteBlock = (protyle: IProtyle, previousElement: HTMLElement, 
     const range = getEditorRange(protyle.wysiwyg.element);
     const undoFocusContext = getUndoFocusContext(protyle.wysiwyg.element, range, true);
     const template = document.createElement("template");
-    template.innerHTML = protyle.lute.SpinBlockDOM(callout ? `> [!${callout.type}] ${Lute.Caret}` : ">" + Lute.Caret);
+    template.innerHTML = protyle.lute.SpinBlockDOM(callout ? `> [!${callout.type}] ${callout.title}${Lute.Caret}` : ">" + Lute.Caret);
     const blockquoteElement = template.content.firstElementChild as HTMLElement;
     if (!blockquoteElement || blockquoteElement.getAttribute("data-type") !== (callout ? "NodeCallout" : "NodeBlockquote")) {
         return;
@@ -1973,8 +1985,13 @@ const insertEmptyQuoteBlock = (protyle: IProtyle, previousElement: HTMLElement, 
     }
 
     previousElement.insertAdjacentElement("afterend", blockquoteElement);
+    if (callout) {
+        doOperations[0].context = selectNewCalloutTitle(protyle, blockquoteElement, range);
+    }
     transaction(protyle, doOperations, undoOperations);
-    focusByWbr(blockquoteElement, range);
+    if (!callout) {
+        focusByWbr(blockquoteElement, range);
+    }
     hideElements(["gutter"], protyle);
 };
 
@@ -2584,6 +2601,7 @@ export const turnsOneInto = async (options: {
         // @ts-ignore
         newHTML = listHTML ?? options.protyle.lute[options.type](sourceHTML, options.level);
     }
+    let selectTitle = false;
     if (options.type === "Blockquote2Callout" && options.callout) {
         const template = document.createElement("template");
         template.innerHTML = newHTML;
@@ -2592,8 +2610,10 @@ export const turnsOneInto = async (options: {
         const title = calloutElement.querySelector(":scope > .callout-info > .callout-title");
         const paragraph = calloutElement.querySelector(":scope > .callout-content > :only-child");
         if (paragraph && isEmptyParagraph(paragraph)) {
-            // 只移动光标，保留空段落的 ID、属性和引用，回车时直接进入该段落。
-            title.replaceChildren(paragraph.querySelector("wbr") || document.createElement("wbr"));
+            // 保留原段落及其引用。自定义类型没有预设标题，仍从空标题开始输入。
+            const preset = CALLOUT_PRESETS.find(item => item.type === options.callout.type);
+            selectTitle = !!preset;
+            title.replaceChildren(preset?.title || "", paragraph.querySelector("wbr") || document.createElement("wbr"));
         } else {
             title.textContent = options.callout.title;
         }
@@ -2661,10 +2681,15 @@ export const turnsOneInto = async (options: {
         const doFoldOperations = foldOperations.map((operation) => ({...operation}));
         const undoFoldOperations = foldOperations.map((operation) => ({...operation}));
         transaction(options.protyle, doOperations.concat(doFoldOperations), undoOperations.concat(undoFoldOperations));
+    } else if (selectTitle && !options.awaitUpdate) {
+        const context = selectNewCalloutTitle(options.protyle, options.nodeElement, getEditorRange(options.protyle.wysiwyg.element));
+        updateTransaction(options.protyle, options.nodeElement, oldHTML, undefined, {context, doOperations: [], undoOperations: []});
     } else if (!options.awaitUpdate) {
         updateTransaction(options.protyle, options.nodeElement, oldHTML);
     }
-    focusByWbr(options.protyle.wysiwyg.element, getEditorRange(options.protyle.wysiwyg.element));
+    if (!selectTitle || options.awaitUpdate) {
+        focusByWbr(options.protyle.wysiwyg.element, getEditorRange(options.protyle.wysiwyg.element));
+    }
     options.protyle.wysiwyg.element.querySelectorAll('[data-type~="block-ref"]').forEach(item => {
         if (item.textContent === "") {
             fetchPost("/api/block/getRefText", {id: item.getAttribute("data-id")}, (response) => {

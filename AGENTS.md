@@ -9,7 +9,7 @@ Read the relevant [code and product conventions](#code-and-product-conventions) 
 - For maintainers, authorized implementation includes review, validation, signed commit, local `dev` integration, push, remote verification and cleanup within the user's scope. PR or head-push permission covers only that action. Merge commits need separate authorization.
 - Check the branch before committing. Preserve identity, signing and published history. Commit only task changes. Append full URLs for related issues or PRs to the English gitmoji subject.
 - Coordinate and serialize shared writes. Re-fetch before integration, reconcile advances and prefer fast-forward. Verify the signature and destination before pushing, then check local `dev` and the pushed remote separately.
-- Stop only task-owned processes. Remove unused task resources after preserving or integrating the work. Delete remote branches only if tips still match verified commits.
+- After saving work, clean up only this task's processes and unused resources. Delete remote branches only if their verified tips are unchanged.
 
 ## Implementation and compatibility
 

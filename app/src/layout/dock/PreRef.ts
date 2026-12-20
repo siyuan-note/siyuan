@@ -37,7 +37,7 @@ export class PreRef extends Model {
     <div class="block__logo block__logo--counter fn__flex-1"><span class="fn__ellipsis">${lang.preBlockRef}</span><span class="counter fn__flex-shrink fn__none"></span></div>
     <input type="search" spellcheck="false" class="b3-text-field search__label fn__none fn__size200" aria-label="${lang.search}" placeholder="${lang.searchPlaceholder}">
     ${icon("search", lang.search, "iconSearch")}<span class="fn__space"></span>
-    ${icon("options", lang.more, "iconMore")}
+    ${icon("sort", lang.sort, "iconSort")}
     ${minimize ? '<span class="fn__space"></span>' + icon("min", lang.min, "iconMin") : ""}
 </div>
 <div class="fn__flex-1 b3-list b3-list--background"></div>`;
@@ -54,10 +54,10 @@ export class PreRef extends Model {
             showSearch();
             /// #endif
         };
-        const options = element.querySelector<HTMLButtonElement>('[data-type="options"]');
-        options.onclick = event => {
+        const sort = element.querySelector<HTMLElement>('[data-type="sort"]');
+        sort.onclick = event => {
             event.stopPropagation();
-            this.options(options);
+            this.showSortMenu(sort);
         };
         if (minimize) element.querySelector<HTMLButtonElement>('[data-type="min"]').onclick = minimize;
         element.addEventListener("preRefChanged", () => this.schedule(), {signal: this.signal.signal});
@@ -87,28 +87,29 @@ export class PreRef extends Model {
             this.groups = [];
             this.lastView = undefined;
             this.count.classList.add("fn__none");
-            this.list.innerHTML = `<div class="b3-list--empty">${window.siyuan.languages.retry}</div>`;
+            this.list.innerHTML = `<div class="b3-list--empty"><button type="button" class="b3-button b3-button--text">${window.siyuan.languages.retry}</button></div>`;
+            this.list.querySelector("button").onclick = () => this.refresh();
             return;
         }
         this.groups = response.data;
         this.render(true);
     }
 
-    private options(target: HTMLElement) {
+    private showSortMenu(target: HTMLElement) {
         const lang = window.siyuan.languages;
         toggleMenu({
             target,
             build: (menu, session) => {
-                menu.addItem({label: lang.sort, icon: "iconSort", type: "submenu",
-                    submenu: (["refCountDESC", "fileNameNatASC", "fileNameNatDESC"] as const).map(sort => ({
-                        label: lang[sort], checked: this.sort === sort,
+                for (const sort of ["refCountDESC", "fileNameNatASC", "fileNameNatDESC"] as const) {
+                    menu.addItem({
+                        label: lang[sort],
+                        checked: this.sort === sort,
                         click: () => {
                             this.sort = sort;
                             this.render();
                         },
-                    }))});
-                menu.addItem({type: "separator"});
-                menu.addItem({label: lang.refresh, icon: "iconRefresh", click: () => this.refresh()});
+                    });
+                }
                 const rect = target.getBoundingClientRect();
                 session.show(() => menu.popup({x: rect.left, y: rect.bottom, h: rect.height}));
             },

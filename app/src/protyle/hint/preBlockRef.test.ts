@@ -15,11 +15,12 @@ type Target = {notebook: string, kind: string, title?: string, date?: string};
 
 const fixture = () => {
     const calls: string[] = [];
-    const options = {requests: 0, busy: 0, related: "", visible: true, candidates: [] as string[], code: 0, sources: [{}, {}]};
+    const options = {mobile: false, requests: 0, busy: 0, related: "", visible: true, candidates: [] as string[], code: 0, sources: [{}, {}]};
     const siyuan = {languages: {dailyNote: "Daily Note", preBlockRef: "Pre-ref", preRefCount: "Existing pre-references: ${x}"}, config: {readonly: false},
         notebooks: ["source", "target", "secret", "closed"].map(id => ({id, name: id + "<", closed: id === "closed"}))};
     const mocks: Record<string, unknown> = {
         "../../config/entryVisibility/runtime": {getConfiguredEntryVisibility: () => options.visible},
+        "../../util/functions": {isMobile: () => options.mobile},
         "../../util/pathName": {isEncryptedBox: (id: string) => id === "secret"},
         "../../util/dailyNote": {canReferenceDailyNoteNotebook},
         "../../util/escape": {escapeHtmlTextAndAttr},
@@ -86,12 +87,15 @@ test("manual bracket completion preserves self references and offers paths inste
     assert.equal((await close()).length, 0);
 });
 
-test("inline counts recover after a busy index and clear the cached count after undoing the second reference", async () => {
+test("only mobile preloads counts for sheet height and retries once when the index is busy", async () => {
     const {methods, options, protyle} = fixture();
     const dataset: Record<string, string> = {notebook: "source", target: "Budget"};
     const span = {dataset, closest: (): null => null};
     const element = {isConnected: true, contains: (node: unknown) => node === span, querySelectorAll: () => [span]};
     const render = () => methods.renderPreRefCounts({...protyle, wysiwyg: {element}}, [element]);
+    await render();
+    assert.equal(options.requests, 0);
+    options.mobile = true;
     options.busy = 1;
     options.candidates = ["a", "b", "c"];
     await render();

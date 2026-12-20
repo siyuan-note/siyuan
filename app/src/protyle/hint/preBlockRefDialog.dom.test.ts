@@ -16,12 +16,14 @@ const browserCases = async (code: string) => {
     }));
     const requests: {blockIDs: string[], id: string}[] = [];
     let mobile = true;
+    const openings: string[] = [];
     let position: {x: number, y: number, h: number};
     const menu = {
         element: document.createElement("div"),
         removeCB: undefined as (() => void) | undefined,
         append: (item: HTMLElement) => menu.element.appendChild(item),
         popup: (point: typeof position) => {
+            openings.push(menu.element.textContent);
             position = point;
             document.body.appendChild(menu.element);
         },
@@ -35,8 +37,8 @@ const browserCases = async (code: string) => {
     const mock = {
         isMobile: () => mobile,
         setPosition: (): void => undefined,
-        toggleMenu: (options: {build: (target: typeof menu, session: {show: (render: () => void) => void}) => void}) =>
-            options.build(menu, {show: render => render()}),
+        toggleMenu: (options: {build: (target: typeof menu, session: {isCurrent: () => boolean, show: (render: () => void) => void}) => void}) =>
+            options.build(menu, {isCurrent: () => true, show: render => render()}),
         AdaptiveDialog: class {
             element = document.createElement("div");
             constructor(options: {content: string}) {
@@ -70,8 +72,8 @@ const browserCases = async (code: string) => {
     const module = {};
     const siyuan = {menus: {menu}, languages: new Proxy({}, {get: (_, key) => key}), config: {editor: {floatWindowDelay: 0}}, zIndex: 0};
     new Function("require", "exports", "window", "Lute", code)(() => mock, module, {siyuan, setTimeout: window.setTimeout.bind(window), addEventListener: window.addEventListener.bind(window)}, {UnEscapeHTMLStr: (t: string) => t});
-    const open = async (hover = false) => {
-        document.body.innerHTML = '<div data-node-id="current"><span data-type="pre-block-ref" data-target="Budget" data-notebook="box" data-subtype="d">Budget</span></div>';
+    const open = async (hover = false, reuse = false) => {
+        if (!reuse) document.body.innerHTML = '<div data-node-id="current"><span data-type="pre-block-ref" data-target="Budget" data-notebook="box" data-subtype="d">Budget</span></div>';
         const span = document.querySelector("span");
         const protyle = {notebookId: "box", options: {}, block: {rootID: "current"}, wysiwyg: {element: document.body}};
         const actions = module as typeof import("./preBlockRefDialog");
@@ -115,17 +117,32 @@ const browserCases = async (code: string) => {
     check.equal(span.dataset.subtype, "s");
 
     mobile = false;
-    const marker = await open(true);
-    const counter = document.querySelector<HTMLButtonElement>(".pre-ref__counter");
-    check.equal(counter.textContent, "1");
-    check.ok(!marker.parentElement.contains(counter));
-    counter.dispatchEvent(new PointerEvent("pointerenter", {pointerType: "mouse"}));
-    await new Promise(resolve => setTimeout(resolve, 10));
-    check.equal(counter.textContent, "3");
+    const hovered = await open(true);
+    check.equal(document.querySelector(".pre-ref__counter"), null);
     check.equal(document.querySelectorAll(".pre-ref__popover .pre-ref__source").length, 2);
-    counter.click();
+    hovered.dispatchEvent(new PointerEvent("pointerdown", {bubbles: true}));
+    check.ok(document.querySelector(".pre-ref__popover"));
+
+    let finish: () => void;
+    const pending = new Promise<void>(resolve => finish = resolve);
+    mock.queryPreRef = async () => {
+        await pending;
+        return {sources, candidates};
+    };
+    await open(false, true);
+    check.ok(document.querySelector(".pre-ref__popover"));
+    check.equal(openings.length, 0);
+    document.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape"}));
+    check.equal(document.querySelector(".pre-ref__popover"), null);
+    finish();
     await new Promise(resolve => setTimeout(resolve, 0));
-    check.equal(document.querySelector(".pre-ref__counter, .pre-ref__popover"), null);
+    check.equal(openings.length, 0);
+
+    const marker = await open();
+    check.equal(openings.length, 1);
+    check.doesNotMatch(openings[0], /loading/);
+    check.match(openings[0], /newFile Budget/);
+    check.match(openings[0], /Check Budget/);
     const panel = menu.element.querySelector<HTMLElement>(".pre-ref--menu");
     check.ok(panel);
     check.ok(!panel.closest(".b3-dialog"));

@@ -117,7 +117,7 @@ const renderSources = (protyle: IProtyle, span: HTMLElement, block: HTMLElement,
     return {heading, sources, count, checkboxes};
 };
 
-// 角标挂在编辑器外。悬停时不改变行宽、光标位置或写入文档的 HTML。
+// 同一时间只显示一组来源。鼠标可从预引用文字移入浮窗。
 let activeHover: {span: HTMLElement, close: () => void} | undefined;
 
 export const bindPreRefHover = (protyle: IProtyle, editor: HTMLElement) => {
@@ -129,9 +129,7 @@ export const bindPreRefHover = (protyle: IProtyle, editor: HTMLElement) => {
             protyle.options.history?.created || protyle.options.history?.snapshot ||
             span.closest('[data-type="NodeBlockQueryEmbed"], [data-type="NodeAttributeView"]')) return;
         const block = hasClosestBlock(span);
-        const rects = span.getClientRects();
-        const rect = rects[rects.length - 1];
-        if (!block || !rect || window.siyuan.menus.menu.data === span) return;
+        if (!block || window.siyuan.menus.menu.data === span) return;
         activeHover?.close();
         const notebook = protyle.notebookId;
         const rootID = protyle.block.rootID;
@@ -141,20 +139,6 @@ export const bindPreRefHover = (protyle: IProtyle, editor: HTMLElement) => {
         const {signal} = controller;
         const panel = doc.createElement("div");
         panel.className = "b3-menu pre-ref pre-ref__popover";
-        const badge = doc.createElement("button");
-        badge.className = "b3-button b3-button--outline b3-button--overlay pre-ref__counter";
-        badge.tabIndex = -1;
-        const setCount = (count: string) => {
-            badge.textContent = count;
-            badge.setAttribute("aria-label", window.siyuan.languages.preRefCount.replace("${x}", count));
-        };
-        setCount(span.dataset.preRefCount || "1");
-        badge.style.zIndex = String(++window.siyuan.zIndex);
-        doc.body.appendChild(badge);
-        const rtl = getComputedStyle(span).direction === "rtl";
-        const x = rtl ? rect.left : rect.right;
-        setPosition(badge, Math.max(0, x - badge.offsetWidth / 2), rect.top - badge.offsetHeight + 3);
-        let timer: number;
         let leave: number;
         const close = () => {
             if (signal.aborted) return;
@@ -162,7 +146,6 @@ export const bindPreRefHover = (protyle: IProtyle, editor: HTMLElement) => {
             clearTimeout(leave);
             controller.abort();
             panel.remove();
-            badge.remove();
             activeHover = undefined;
             unregister();
         };
@@ -172,40 +155,33 @@ export const bindPreRefHover = (protyle: IProtyle, editor: HTMLElement) => {
             protyle.notebookId === notebook && protyle.block.rootID === rootID && span.dataset.target === name &&
             span.dataset.notebook === box && span.dataset.kind === kind && block.contains(span) &&
             preRefNotebooks(notebook).some(n => n.id === box);
-        let loading = false;
         const show = async () => {
-            if (loading || panel.isConnected) return;
             if (!valid()) return close();
-            loading = true;
             const info = await queryPreRef(notebook, preRefTarget(box, name, kind === "dailyNote"));
-            loading = false;
             if (!info || !valid()) return close();
-            const {count} = renderSources(protyle, span, block, panel, info.sources || [], false, close);
-            setCount(String(count));
+            const rects = Array.from(span.getClientRects());
+            const rect = rects.find(r => event.clientY >= r.top && event.clientY <= r.bottom) || rects[0];
+            if (!rect) return close();
+            renderSources(protyle, span, block, panel, info.sources || [], false, close);
             panel.style.zIndex = String(++window.siyuan.zIndex);
             doc.body.appendChild(panel);
-            setPosition(panel, Math.max(0, rtl ? x - panel.offsetWidth + 16 : x - 16), rect.bottom + 4,
-                rect.height + badge.offsetHeight + 8);
+            const x = getComputedStyle(span).direction === "rtl" ? rect.right - panel.offsetWidth : rect.left;
+            setPosition(panel, Math.max(0, x), rect.bottom + 4, rect.height + 8);
         };
         const hide = () => {
-            clearTimeout(timer);
+            if (!panel.isConnected) return close();
             clearTimeout(leave);
             leave = window.setTimeout(close, 220);
         };
-        for (const el of [badge, panel, span]) {
+        for (const el of [panel, span]) {
             el.addEventListener("pointerenter", () => clearTimeout(leave), {signal});
             el.addEventListener("pointerleave", hide, {signal});
         }
-        badge.addEventListener("pointerenter", () => {
-            timer = window.setTimeout(show, window.siyuan.config.editor.floatWindowDelay);
-        }, {signal});
-        badge.onclick = e => {
-            e.stopPropagation();
-            close();
-            openPreBlockRef(protyle, span);
-        };
+        const timer = window.setTimeout(show, window.siyuan.config.editor.floatWindowDelay);
         doc.addEventListener("pointerdown", e => {
-            if (e.target !== badge && !panel.contains(e.target as Node)) close();
+            // 点击文字时保留已显示的来源，菜单就绪后在同一帧替换，避免中间出现空白。
+            if (e.button === 0 && e.target === span && panel.isConnected) return;
+            if (!panel.contains(e.target as Node)) close();
         }, {signal, capture: true});
         doc.addEventListener("scroll", e => {
             if (!panel.contains(e.target as Node)) close();
@@ -222,6 +198,7 @@ const openPreRefMenu = (span: HTMLElement, content: string, onClose: () => void)
     panel.tabIndex = -1;
     panel.innerHTML = content;
     const menu = window.siyuan.menus.menu;
+    let show: () => void;
     const destroy = () => {
         if (menu.element.contains(panel)) menu.remove();
     };
@@ -230,24 +207,38 @@ const openPreRefMenu = (span: HTMLElement, content: string, onClose: () => void)
         target: span,
         toggle: false,
         build: (menu, session) => {
-            const rect = span.getBoundingClientRect();
-            const focus = span.ownerDocument.activeElement;
             menu.append(panel);
-            const position = {x: rect.left, y: rect.bottom + 4, h: rect.height + 8};
-            const observer = new ResizeObserver(() => {
-                if (!span.isConnected) return destroy();
-                const anchor = span.getBoundingClientRect();
-                position.x = anchor.left;
-                position.y = anchor.bottom + 4;
-                position.h = anchor.height + 8;
-                menu.resetPosition();
-            });
-            observer.observe(panel);
-            observer.observe(span.parentElement);
+            const controller = new AbortController();
+            const {signal} = controller;
+            let observer: ResizeObserver;
             menu.removeCB = () => {
-                observer.disconnect();
+                controller.abort();
+                observer?.disconnect();
                 onClose();
             };
+            // 菜单显示前按 Esc 或点击别处时取消这次打开，防止迟到的查询重新弹出菜单。
+            span.ownerDocument.addEventListener("pointerdown", destroy, {signal, capture: true});
+            span.ownerDocument.addEventListener("keydown", destroy, {signal, capture: true});
+            show = () => {
+                if (!session.isCurrent() || !menu.element.contains(panel)) return;
+                controller.abort();
+                const rect = span.getBoundingClientRect();
+                const position = {x: rect.left, y: rect.bottom + 4, h: rect.height + 8};
+                session.show(() => menu.popup(position, session.isCurrent));
+                if (!session.isCurrent()) return;
+                observer = new ResizeObserver(() => {
+                    if (!span.isConnected) return destroy();
+                    const anchor = span.getBoundingClientRect();
+                    position.x = anchor.left;
+                    position.y = anchor.bottom + 4;
+                    position.h = anchor.height + 8;
+                    menu.resetPosition();
+                });
+                observer.observe(panel);
+                observer.observe(span.parentElement);
+                panel.focus({preventScroll: true});
+            };
+            const focus = span.ownerDocument.activeElement;
             panel.addEventListener("keydown", event => {
                 if (event.isComposing) return;
                 if (event.key === "Escape") {
@@ -275,15 +266,12 @@ const openPreRefMenu = (span: HTMLElement, content: string, onClose: () => void)
                     buttons[(Math.max(index, 0) + step + buttons.length) % buttons.length].focus();
                 }
             });
-            session.show(() => menu.popup(position, session.isCurrent));
-            panel.focus({preventScroll: true});
         },
     });
-    return {element: menu.element, destroy, invalidate: destroy};
+    return {element: menu.element, destroy, invalidate: destroy, show};
 };
 
 export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
-    activeHover?.close();
     const block = hasClosestBlock(span);
     const notebook = protyle.notebookId;
     const rootID = protyle.block.rootID;
@@ -299,6 +287,8 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
     if (!name || !box || !block || !valid() || span.closest('[data-type="NodeBlockQueryEmbed"], [data-type="NodeAttributeView"]')) {
         return;
     }
+    if (activeHover?.span !== span) activeHover?.close();
+    const preview = activeHover;
     const notebooks = preRefNotebooks(notebook);
     const options = notebooks.map(n => `<option value="${escape(n.id)}"${n.id === box ? " selected" : ""}>${escape(n.name)}</option>`).join("");
     let closed = false;
@@ -335,16 +325,18 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
         dialog.invalidate();
     });
     const onClose = () => {
+        preview?.close();
         closed = true;
         unregister();
     };
-    const dialog = isMobile() ? new AdaptiveDialog({
+    const desktop = isMobile() ? undefined : openPreRefMenu(span, content, onClose);
+    const dialog = desktop || new AdaptiveDialog({
         title: lang.preBlockRef,
         width: "520px",
         mobileSheet: {initiallyExpanded: Number(span.dataset.candidates) > 1 || Number(span.dataset.preRefCount) > 1},
         content: `<div class="b3-dialog__content pre-ref">${content}</div>`,
         destroyCallback: onClose,
-    }) : openPreRefMenu(span, content, onClose);
+    });
     if (closed) return;
     const panel = dialog.element.querySelector<HTMLElement>(".pre-ref");
     const section = panel.querySelector("section");
@@ -635,5 +627,11 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
         if (!results.childElementCount) results.textContent = lang.emptyContent;
     };
     search.oninput = () => results.replaceChildren();
-    void load();
+    // 桌面端按完整内容测量并一次定位，避免加载占位、来源和新建选项分三次撑开菜单。
+    void load().then(() => {
+        if (!desktop) return;
+        preview?.close();
+        if (current()) desktop.show();
+        else desktop.destroy();
+    });
 };

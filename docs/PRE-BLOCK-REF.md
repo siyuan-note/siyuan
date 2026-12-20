@@ -9,7 +9,7 @@ A pre-reference lets users refer to a document that does not yet exist or shares
 ## User workflow
 
 1. In *Monday journal*, type `[[Opportunity cost` and select “Pre-reference ‘Opportunity cost’”. The paragraph shows “Opportunity cost” in a lighter color with a dotted underline. The document tree stays unchanged.
-2. Select the same entry in *Economics reading notes*. Each group occupies one row in the completion menu. On desktop, hover over either occurrence to see a 2 in the upper corner. Move the pointer onto the number to see the two sources.
+2. Select the same entry in *Economics reading notes*. Each group occupies one row in the completion menu. On desktop, hover over either occurrence to see both sources in a popover.
 3. Create *Opportunity cost* in the target notebook's document tree. Once the title is committed, both pre-references become block references if no other document has that title. The new document's backlinks show the two source blocks.
 4. Rename the target to *Opportunity cost and choice*. Both references still point to it. Creating another *Opportunity cost* leaves them intact.
 
@@ -26,9 +26,9 @@ On desktop, in the browser, and on mobile, use the existing `[[`, `【【`, and 
 | Reference an existing block | The search starts with the target name. You can change the query. On desktop, hover over a result to preview the block. Selecting a document, heading, paragraph or list item converts only this occurrence. Ordinary content blocks do not participate in automatic matching |
 | Remove a pre-reference | Keep the displayed text and remove the associated pre-reference data. Removing the last occurrence removes the group |
 
-The text normally appears without a badge. On desktop, hovering over the text reveals the count in the upper corner, starting at 1. As in the completion menu, the count includes repeated occurrences in the same block. The badge does not change the text layout or the stored document. Hover over the number to see the sources. Move into the list to scroll or select a source to open it. Moving away hides the list and the badge.
+The editor shows only the pre-reference text. On desktop, hover over it to see the sources after the configured popover delay. The count beside Sources includes repeated occurrences in the same block, just as in the completion menu. Move into the list to scroll or click a source to open it. Moving away from both the text and the popover dismisses the list.
 
-Click the text or number on desktop to open a menu below the pre-reference. The menu can open above it when space is limited. Click outside or press Esc to dismiss it without changing the text. On mobile, tap the text to open a bottom sheet. Both show the occurrence count beside Sources and list the number of matching documents separately for ambiguous titles. Browsing sources shows no checkboxes. The source list shows the notebook, document path and an excerpt around the anchor. Scroll within the list when it reaches its maximum height. Checkboxes align with the first line of the path. Hover to preview on desktop or select a row to jump to the block. One row represents all occurrences of the same group in a block, with a count for repeated occurrences. Selecting that block applies to all of them.
+Click the text on desktop to open the menu below the pre-reference. The menu appears in full once the sources and available actions are ready. The menu can open above it when space is limited. Click outside or press Esc to dismiss it without changing the text. On mobile, tap the text to open a bottom sheet. Both show the occurrence count beside Sources and list the number of matching documents separately for ambiguous titles. Browsing sources shows no checkboxes. The source list shows the notebook, document path and an excerpt around the anchor. Scroll within the list when it reaches its maximum height. When browsing, paths and excerpts align with the Sources heading, with padding on both sides of the highlighted row. When selecting sources, checkboxes align with the first line of the path. Hover to preview on desktop or select a row to jump to the block. One row represents all occurrences of the same group in a block, with a count for repeated occurrences. Selecting that block applies to all of them.
 
 Read-only content, code, formulas, embeds, and database bindings that require a real block ID do not offer insertion. Plain text, virtual references, and existing block references never participate in conversion.
 
@@ -157,7 +157,7 @@ The frontend exposes the action in [reference completion](../app/src/protyle/hin
 
 ### Structured writes
 
-`POST /api/block/getPreBlockRef` accepts the source `notebook` and a `target` and returns candidates and sources with plain text `context` excerpts. The target notebook defaults to the source notebook. For suggestions and inline counts, pass `hints` with up to 127 `additional` targets. `related: true` adds up to six title groups containing the keyword. This mode returns only group keys, occurrence counts, match counts and unique match IDs. It skips source paths and content. Show ordinary search results first and ignore stale responses.
+`POST /api/block/getPreBlockRef` accepts the source `notebook` and a `target` and returns candidates and sources with plain text `context` excerpts. The target notebook defaults to the source notebook. For suggestions and counts used to size the mobile sheet, pass `hints` with up to 127 `additional` targets. `related: true` adds up to six title groups containing the keyword. This mode returns only group keys, occurrence counts, match counts and unique match IDs. It skips source paths and content. Show ordinary search results first and ignore stale responses.
 
 `POST /api/block/resolvePreBlockRef` also requires a candidate document `id` and either selected source `blockIDs` or `all: true` for the entire group. Pass `destination` to explicitly redirect an entire group to a different regular notebook. Look up the original group and recheck the new notebook, full title and ID. Daily notes and encrypted notebooks do not allow this redirect.
 
@@ -208,8 +208,8 @@ Suppose device B creates *Medical report* in the same encrypted notebook while d
 | Scenario | Expected result |
 |---|---|
 | Type a partial title and receive ordinary search results first | Show both the typed title and the matching group. Late responses preserve focus and automatic matching rules |
-| Hover over a pre-reference, move onto the number and then move away | The badge counts occurrences without moving or wrapping the text. The source list stays open while the pointer is inside. Both disappear when the pointer leaves |
-| Open a pre-reference and cancel | The desktop menu stays beside the text and leaves the line visible. Mobile retains the bottom sheet. Dismissing either leaves the text unchanged |
+| Hover over a pre-reference, move into the popover and then move away | The popover lists sources and the total count without moving or wrapping the text. The list stays open while scrolling and closes when the pointer leaves |
+| Open a pre-reference and cancel | The desktop menu appears in full without flickering or covering the line. Canceling while it loads prevents it from opening later. Mobile retains the bottom sheet. Dismissing either leaves the text unchanged |
 | Browse sources, edit the anchor and choose an existing block | No checkboxes while browsing. Preserve the new anchor and change only this occurrence |
 | Choose one source block with two occurrences for an ambiguous target | Confirm two occurrences, convert both and preserve other sources |
 | Create in a different regular notebook | Cancel creates nothing. Only this occurrence changes by default. Explicitly selecting all affects only the original group. A batch conversion links to the target’s backlinks |

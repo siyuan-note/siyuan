@@ -1,5 +1,6 @@
 import {getAllEditor} from "../../layout/getAll";
 import {getConfiguredEntryVisibility} from "../../config/entryVisibility/runtime";
+import {isMobile} from "../../util/functions";
 import {fetchSyncPost} from "../../util/fetch";
 import {escapeHtmlTextAndAttr as escape} from "../../util/escape";
 import {canReferenceDailyNoteNotebook} from "../../util/dailyNote";
@@ -74,7 +75,7 @@ const queryHints = async (notebook: string, targets: PreBlockRefTargetInput[], r
             notebook, target: targets[i], hints: {additional: targets.slice(i + 1, i + 128), related: related && i === 0},
         }, undefined, false).catch((): undefined => undefined);
         let response = await read();
-        // 索引锁可能正由其他窗口持有。仅正文角标延迟重试一次，补全菜单不等待。
+        // 索引锁可能正由其他窗口持有。仅移动端预取延迟重试一次，补全菜单不等待。
         if (!related && response?.code === -1) {
             await new Promise(resolve => window.setTimeout(resolve, 180));
             response = await read();
@@ -84,11 +85,11 @@ const queryHints = async (notebook: string, targets: PreBlockRefTargetInput[], r
     return items;
 };
 
-// 按目标合并同一批次的请求。只更新仍在原编辑器中的标记，不持久化角标。
+// 移动端根据来源和候选数决定抽屉初始高度。桌面端在悬停或点击时按需查询。
 export const renderPreRefCounts = async (protyle: IProtyle, roots: Element[]) => {
     const notebook = protyle.notebookId;
     const rootID = protyle.block.rootID;
-    if (!notebook || protyle.lite || window.siyuan.isPublish || protyle.options.history?.created || protyle.options.history?.snapshot) return;
+    if (!isMobile() || !notebook || protyle.lite || window.siyuan.isPublish || protyle.options.history?.created || protyle.options.history?.snapshot) return;
     const groups = new Map<string, {target: PreBlockRefTargetInput, spans: HTMLElement[]}>();
     roots.forEach(root => root.querySelectorAll<HTMLElement>('span[data-type~="pre-block-ref"]').forEach(span => {
         const {notebook: box, kind, target: value} = span.dataset;

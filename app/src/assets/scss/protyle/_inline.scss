@@ -85,13 +85,6 @@
     }
   }
 
-  &__counter {
-    position: fixed;
-    padding: 0 5px;
-    min-width: 20px;
-    font-size: 12px;
-  }
-
   &__popover {
     width: min(360px, calc(100vw - 16px));
     padding: 12px;
@@ -99,11 +92,13 @@
 
   &__sources {
     --pre-ref-path-size: .875em;
+    margin-inline: -8px;
     max-height: min(13em, 26vh);
     overflow-y: auto;
     overscroll-behavior: contain;
 
     .pre-ref__source {
+      gap: 0;
       flex-shrink: 0;
     }
   }
@@ -119,6 +114,7 @@
       align-self: flex-start;
       font-size: var(--pre-ref-path-size);
       margin-block-start: calc(4px + .75em);
+      margin-inline-start: 8px;
       transform: translateY(-50%);
     }
   }
@@ -137,7 +133,7 @@
   }
 
   &__preview {
-    padding-inline: 0;
+    padding-inline: 8px;
     flex: 1;
     flex-direction: column;
     align-items: flex-start;

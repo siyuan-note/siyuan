@@ -32,7 +32,7 @@ const render = (summary?: {cards: number, due: number, included: number, exclude
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText;
     return runInNewContext(script, {
-        window: {siyuan: {languages: new Proxy({}, {get: (_, key) => String(key)})}},
+        window: {siyuan: {config: {}, languages: new Proxy({}, {get: (_, key) => String(key)})}},
         escapeAttr: (value: string) => value,
         escapeHtml: (value: string) => value.replace(/</g, "&lt;"),
         revision: {entityID: "set", revisionID: "revision", payload: {...deck, defaultReviewMode: "normal"}},
@@ -162,7 +162,7 @@ test("creating a deck keeps the selection and waits for membership confirmation"
             createFlashcardV2MembershipSubmission: () => ({submit: (...args: unknown[]) => submissions.push(args.slice(0, 3))}),
             submitFlashcardV2Form: (_element: HTMLElement, submit: () => void) => submit(),
             readFlashcardV2Revision: (revision: unknown) => revision,
-            isFlashcardReviewSet: () => true,
+            isFlashcardReviewSet: () => true, sortFlashcardDecks: (items: unknown[]) => items,
             getFlashcardDeckDisplayName: (deck: {name: string}) => deck.name,
             escapeAttr: (value: string) => value,
             escapeHtml: (value: string) => value,

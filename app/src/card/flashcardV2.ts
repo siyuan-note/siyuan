@@ -485,24 +485,36 @@ export const ensureFlashcardV2 = (callback: () => void, readiness?: IFlashcardV2
         .finally(() => { if (!statusReceived) readiness?.cancelled(); });
 };
 
+const sortFlashcardDecks = <T extends {entityID: string} | {id: string}>(decks: T[]) => {
+    const order: unknown = window.siyuan.storage[Constants.LOCAL_FLASHCARD]?.deckOrder;
+    if (!Array.isArray(order) || !order.length) { return decks; }
+    // 新卡包沿用管理界面的置顶行为，其余卡包按 ID 排序，改名不影响顺序。
+    const positions = new Map(order.map((id, index) => [id, index]));
+    const position = (deck: T) => positions.get("entityID" in deck ? deck.entityID : deck.id) ?? -1;
+    return decks.sort((a, b) => position(a) - position(b));
+};
+
 const renderReviewSet = (revision: IFlashcardEntityRevision<IReviewSet>, summary?: IFlashcardReviewSetSummary | null) => {
     const lang = window.siyuan.languages;
     const summaryHTML = summary ? `<span class="b3-list-item__meta">${lang.riffCard} ${summary.cards}</span>
 <span class="b3-list-item__meta">${lang.flashcardDueCard} ${summary.due}</span>` : "";
     const reviewAction = summary === null ?
         `<button type="button" data-type="reviewSetConflict" class="b3-button b3-button--text" title="${escapeAttr(lang.flashcardConflictTip)}" aria-description="${escapeAttr(lang.flashcardConflictTip)}">${escapeHtml(lang.conflict)}</button>` :
-        `<button type="button" data-type="review" class="b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${lang.continueReview1}"><svg><use xlink:href="#iconPlayOutline"></use></svg></button>`;
+        `<button type="button" data-type="review" class="b3-list-item__action b3-list-item__action--touch b3-tooltips b3-tooltips__w" aria-label="${lang.continueReview1}"><svg><use xlink:href="#iconPlayOutline"></use></svg></button>`;
     return `<li class="b3-list-item b3-list-item--narrow card__v2-review-set" data-id="${escapeAttr(revision.entityID)}" data-revision="${escapeAttr(revision.revisionID)}" data-review-mode="${escapeAttr(revision.payload.defaultReviewMode || "normal")}">
 <svg class="b3-list-item__graphic"><use xlink:href="#iconRiffCard"></use></svg>
 <button type="button" data-type="cards" class="b3-list-item__text">${escapeHtml(getFlashcardDeckDisplayName(revision.payload))}</button>
 <span class="b3-list-item__meta">${revision.payload.defaultReviewMode === "reinforcement" ? window.siyuan.languages.flashcardReviewReinforcement : window.siyuan.languages.flashcardReviewNormal}</span>
 ${revision.payload.queryAST ? `<span class="b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.filter}"><svg><use xlink:href="#iconFilter"></use></svg></span>` : ""}
 ${summaryHTML}
+<span class="card__v2-review-set-actions">
+${window.siyuan.config.readonly ? "" : `<button type="button" data-type="deckUp" class="b3-list-item__action b3-list-item__action--touch b3-tooltips b3-tooltips__w" aria-label="${escapeAttr(lang.moveToUp)}"><svg><use xlink:href="#iconUp"></use></svg></button>
+<button type="button" data-type="deckDown" class="b3-list-item__action b3-list-item__action--touch b3-tooltips b3-tooltips__w" aria-label="${escapeAttr(lang.moveToDown)}"><svg><use xlink:href="#iconDown"></use></svg></button>`}
 ${reviewAction}
-<button type="button" data-type="statistics" class="b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.flashcardStatistics}"><svg><use xlink:href="#iconChartColumnIncreasing"></use></svg></button>
-<button type="button" data-type="edit" class="b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.edit}"><svg><use xlink:href="#iconEdit"></use></svg></button>
-<button type="button" data-type="delete" class="b3-list-item__action b3-list-item__action--warning b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.delete}"><svg><use xlink:href="#iconTrashcan"></use></svg></button>
-</li>`;
+<button type="button" data-type="statistics" class="b3-list-item__action b3-list-item__action--touch b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.flashcardStatistics}"><svg><use xlink:href="#iconChartColumnIncreasing"></use></svg></button>
+<button type="button" data-type="edit" class="b3-list-item__action b3-list-item__action--touch b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.edit}"><svg><use xlink:href="#iconEdit"></use></svg></button>
+<button type="button" data-type="delete" class="b3-list-item__action b3-list-item__action--touch b3-list-item__action--warning b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.delete}"><svg><use xlink:href="#iconTrashcan"></use></svg></button>
+</span></li>`;
 };
 
 const loadFlashcardV2ReviewSetSummaries = (reviewSetIDs: string[],
@@ -1358,7 +1370,7 @@ const openFlashcardV2Membership = (cardIDs: string | string[], callback: () => v
         entityType: "reviewSet",
         options: {limit: 1000, offset: 0},
     }, (response) => {
-        const reviewSets = response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardReviewSet));
+        const reviewSets = sortFlashcardDecks(response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardReviewSet)));
         const dialog = new Dialog({
             titleIcon: "iconRiffCard",
             title: window.siyuan.languages.flashcardReviewSet,
@@ -4722,7 +4734,7 @@ export const openFlashcardV2ReviewPicker = (app: App, mode: "choose" | "preferre
                 entityType: "reviewSet",
                 options: {limit: 1000, offset: 0},
             }, (response) => {
-                const revisions = response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardReviewSet));
+                const revisions = sortFlashcardDecks(response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardReviewSet)));
                 const resumable = availableFlashcardV2ReviewResume();
                 let multiple = false;
                 let next: (() => void) | undefined;
@@ -4844,7 +4856,7 @@ const showFlashcardV2ReviewSets = (app: App, owner?: {
         }, (response) => {
             if (owner && !owner.canOpen()) { return; }
             const revisions: IFlashcardEntityRevision<IReviewSet>[] =
-                response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardReviewSet));
+                sortFlashcardDecks(response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardReviewSet)));
             const summaries = new Map<string, IFlashcardReviewSetSummary | null>();
             let changed = false;
             let selectedID: string;
@@ -4911,6 +4923,27 @@ const showFlashcardV2ReviewSets = (app: App, owner?: {
                         return;
                     }
                     const item = target.closest(".b3-list-item") as HTMLElement;
+                    if ((type === "deckUp" || type === "deckDown") && item) {
+                        const from = revisions.findIndex(entry => entry.entityID === item.dataset.id);
+                        const up = type === "deckUp";
+                        const to = from + (up ? -1 : 1);
+                        const neighbor = up ? item.previousElementSibling : item.nextElementSibling;
+                        if (from < 0 || !neighbor || !revisions[to] || window.siyuan.config.readonly) { return; }
+                        [revisions[from], revisions[to]] = [revisions[to], revisions[from]];
+                        if (up) {
+                            neighbor.before(item);
+                        } else {
+                            neighbor.after(item);
+                        }
+                        changed = true;
+                        const layout = {...window.siyuan.storage[Constants.LOCAL_FLASHCARD], deckOrder: revisions.map(entry => entry.entityID)};
+                        window.siyuan.storage[Constants.LOCAL_FLASHCARD] = layout;
+                        void setStorageVal(Constants.LOCAL_FLASHCARD, layout);
+                        const nextAction = !item.previousElementSibling ? "deckDown" : !item.nextElementSibling ? "deckUp" : type;
+                        item.querySelector<HTMLButtonElement>(`[data-type="${nextAction}"]`).focus();
+                        item.scrollIntoView({block: "nearest"});
+                        return;
+                    }
                     if (type === "reviewSetConflict" && item) {
                         const button = target as HTMLButtonElement;
                         const reviewSetID = item.dataset.id;
@@ -5013,7 +5046,7 @@ export const openFlashcardV2BasicSource = (blockIDs: string[]) => {
             entityType: "reviewSet",
             options: {limit: 1000, offset: 0},
         }, (response) => {
-            const revisions = response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardReviewSet));
+            const revisions = sortFlashcardDecks(response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardReviewSet)));
             let committed = false;
             const dialog = new Dialog({
                 titleIcon: "iconRiffCard",
@@ -6732,7 +6765,7 @@ const openFlashcardV2AdvancedSourceEditor = (blockIDs: string[], edit?: IFlashca
             options: {limit: 1000, offset: 0},
         }, (response) => {
             if (clozeDraft && !clozeDraft.isCurrent()) { return; }
-            const revisions = response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardReviewSet));
+            const revisions = sortFlashcardDecks(response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardReviewSet)));
             const openDialog = (doms: Record<string, string>, imageSource?: { assetID: string, blockID: string }) => {
                 const pluginTypes = listFlashcardV2PluginTypes().filter((item) => item.registration.create);
                 const preparedInline = prepareFlashcardV2InlineOcclusions(blockIDs,
@@ -8156,7 +8189,7 @@ const loadFlashcardDeckOptions = async (signal?: AbortSignal, withCounts = false
         })));
         if (response.data.entities.length < limit) { break; }
     }
-    return decks;
+    return sortFlashcardDecks(decks);
 };
 
 const flashcardDeckMode = (input: HTMLInputElement) =>

@@ -2220,9 +2220,22 @@
     min-width: 120px;
   }
 
-  > button:focus-visible {
+  button:focus-visible {
     @include mixin.focus-ring(2px, -2px);
   }
+
+  &:first-child [data-type="deckUp"],
+  &:last-child [data-type="deckDown"] {
+    visibility: hidden;
+  }
+}
+
+.card__v2-review-set-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  margin-inline-start: auto;
 }
 
 .card__v2-context-block {

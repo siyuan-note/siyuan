@@ -513,6 +513,7 @@ const clozeAuthoringCase = async (program: string, occlusion: string, form: stri
     const marked: string[] = [];
     const deps = {
         ...load(occlusion), ...load(form), genUUID, Lute: {NewNodeID: genUUID},
+        sortFlashcardDecks: (items: unknown[]) => items,
         ensureFlashcardV2: (ready: () => void) => ready(), listFlashcardV2PluginTypes: (): never[] => [],
         flashcardV2ImageSource: (): undefined => undefined, escapeAttr: String, escapeHtml: String, isMobile: () => false,
         markFlashcardV2SourceBlock: (id: string) => marked.push(id),

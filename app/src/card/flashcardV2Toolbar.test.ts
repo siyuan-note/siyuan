@@ -2,6 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
+import {canRunBrowser, runBrowserCase} from "../datePicker/test/browser";
 import {ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const source = readFileSync("src/card/flashcardV2.ts", "utf8");
@@ -29,7 +30,7 @@ const launcher = (preferredReviewSetID?: string) => {
         ensureFlashcardV2: (callback: () => void) => callback(),
         readFlashcardV2Revision: (value: unknown) => value,
         getFlashcardDeckDisplayName: (payload: {name: string}) => payload.name,
-        isFlashcardReviewSet: () => true,
+        isFlashcardReviewSet: () => true, sortFlashcardDecks: (items: unknown[]) => items,
         availableFlashcardV2ReviewResume: (): undefined => undefined,
         flashcardV2ReviewOptionsHTML: () => "",
         flashcardV2StudyOrderHTML: () => "",
@@ -120,6 +121,61 @@ test("global review uses a valid preferred deck and falls back to all cards with
     }
 });
 
+test("moving decks preserves preferences and restores the order for revisions and deck options", {
+    skip: !canRunBrowser, timeout: 45000,
+}, async () => {
+    const program = source.slice(source.indexOf("const sortFlashcardDecks ="), source.indexOf("const editableReviewSetPredicates:")) +
+        source.slice(source.indexOf("const showFlashcardV2ReviewSets ="), end);
+    const result = await runBrowserCase(async data => {
+        const storage = {card: {fullscreen: true}};
+        const writes: unknown[] = [];
+        const entities = ["a", "b", "c"].map(entityID => ({entityID, payload: {name: entityID}}));
+        const handlers = {
+            window: {siyuan: {storage, config: {}, languages: JSON.parse(data.lang)}},
+            Constants: {LOCAL_FLASHCARD: "card"},
+            setStorageVal: (_key: string, value: unknown) => writes.push(value),
+            isMobile: () => false,
+            escapeHtml: String, escapeAttr: String,
+            readFlashcardV2Revision: (item: unknown) => item,
+            isFlashcardReviewSet: () => true,
+            getFlashcardDeckDisplayName: (deck: {name: string}) => deck.name,
+            fetchPost: (url: string, _params: unknown, done: (response: object) => void) =>
+                done({data: url.endsWith("listEntities") ? {entities} : {}}),
+            Dialog: class {
+                element = document.createElement("div");
+                constructor({content}: {content: string}) {
+                    this.element.innerHTML = content;
+                    document.body.replaceChildren(this.element);
+                }
+            },
+        };
+        const {show, sort} = new Function(...Object.keys(handlers), data.script)(...Object.values(handlers));
+        show();
+        const move = (id: string, type: string) =>
+            document.querySelector<HTMLButtonElement>(`[data-id="${id}"] [data-type="${type}"]`).click();
+        move("a", "deckUp");
+        move("c", "deckDown");
+        move("b", "deckUp");
+        const focused = (document.activeElement as HTMLElement).dataset.type;
+        move("a", "deckDown");
+        const order = () => [...document.querySelectorAll<HTMLElement>("[data-id]")].map(item => item.dataset.id);
+        const moved = order();
+        entities[1].payload.name = "Renamed";
+        show();
+        return JSON.stringify({writes, focused, moved, reopened: order(),
+            options: sort([{id: "a"}, {id: "new"}, {id: "b"}])});
+    }, {
+        lang: readFileSync("appearance/langs/en.json", "utf8"),
+        script: transpileModule(program + "\nreturn {show: showFlashcardV2ReviewSets, sort: sortFlashcardDecks};",
+            {compilerOptions: {target: ScriptTarget.ES2021}}).outputText,
+    }, "", {width: 360, show: false});
+    assert.deepEqual(JSON.parse(result), {
+        writes: [{fullscreen: true, deckOrder: ["b", "a", "c"]}, {fullscreen: true, deckOrder: ["b", "c", "a"]}],
+        focused: "deckDown", moved: ["b", "c", "a"], reopened: ["b", "c", "a"],
+        options: [{id: "new"}, {id: "b"}, {id: "a"}],
+    });
+});
+
 test("deck management shows healthy counts and refreshes only the deck whose conflict was resolved", () => {
     const renderStart = source.indexOf("const renderReviewSet =");
     const renderEnd = source.indexOf("const editableReviewSetPredicates:");
@@ -133,14 +189,14 @@ test("deck management shows healthy counts and refreshes only the deck whose con
     let resolve: () => void;
     let resolved = false;
     const show = runInNewContext(management, {
-        window: {siyuan: {languages: JSON.parse(readFileSync("appearance/langs/en.json", "utf8"))}},
+        window: {siyuan: {config: {}, languages: JSON.parse(readFileSync("appearance/langs/en.json", "utf8"))}},
         document: {activeElement: null},
         isMobile: () => false,
         escapeHtml: (value: string) => value,
         escapeAttr: (value: string) => value,
         readFlashcardV2Revision: (value: unknown) => value,
         getFlashcardDeckDisplayName: (payload: {name: string}) => payload.name,
-        isFlashcardReviewSet: () => true,
+        isFlashcardReviewSet: () => true, sortFlashcardDecks: (items: unknown[]) => items,
         Dialog: class {
             element = {isConnected: true, querySelectorAll: () => rows,
                 addEventListener: (_event: string, listener: typeof click) => { click = listener; }};

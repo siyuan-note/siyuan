@@ -527,6 +527,15 @@
         background-color: var(--b3-list-icon-hover);
       }
 
+      &--touch {
+        [data-frontend="mobile"] &,
+        [data-frontend="browser-mobile"] & {
+          min-width: 36px;
+          min-height: 44px;
+          justify-content: center;
+        }
+      }
+
       &--warning:hover {
         color: var(--b3-theme-error);
       }

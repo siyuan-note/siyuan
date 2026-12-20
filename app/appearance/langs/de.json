@@ -1,4 +1,5 @@
 {
+	"lockAllEncryptedNotebooks": "Alle verschlüsselten Notizbücher sperren",
 	"flashcardBuryCurrent": "Aktuelle Lernkarte ausblenden",
 	"flashcardSuspendCurrent": "Aktuelle Lernkarte aussetzen",
 	"flashcardResetCurrent": "Aktuelle Lernkarte zurücksetzen",

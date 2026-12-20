@@ -1,4 +1,5 @@
 {
+	"lockAllEncryptedNotebooks": "锁定所有加密笔记本",
 	"flashcardBuryCurrent": "搁置当前闪卡",
 	"flashcardSuspendCurrent": "暂停当前闪卡",
 	"flashcardResetCurrent": "重置当前闪卡",

@@ -1616,6 +1616,8 @@ declare namespace Config {
         dataHistory?: IKey;
         toggleWin?: IKey;
         lockScreen?: IKey;
+        /** 锁定当前工作空间的所有加密笔记本，默认未绑定。 */
+        lockAllEncryptedNotebooks?: IKey;
         recentDocs?: IKey;
         goToTab1?: IKey;
         goToTab2?: IKey;

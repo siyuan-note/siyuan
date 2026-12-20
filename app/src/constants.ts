@@ -571,6 +571,7 @@ export abstract class Constants {
             dataHistory: {default: "⌥H", custom: "⌥H"},
             toggleWin: {default: "⌥M", custom: "⌥M"},
             lockScreen: {default: "⌥N", custom: "⌥N"},
+            lockAllEncryptedNotebooks: {default: "", custom: ""},
             recentDocs: {default: "⌘E", custom: "⌘E"},
             goToTab1: {default: "⌘1", custom: "⌘1"},
             goToTab2: {default: "⌘2", custom: "⌘2"},

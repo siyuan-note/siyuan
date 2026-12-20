@@ -1,4 +1,5 @@
 {
+	"lockAllEncryptedNotebooks": "Bloquear todos los cuadernos cifrados",
 	"flashcardBuryCurrent": "Enterrar la tarjeta actual",
 	"flashcardSuspendCurrent": "Suspender la tarjeta actual",
 	"flashcardResetCurrent": "Reiniciar la tarjeta actual",

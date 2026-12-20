@@ -1,4 +1,5 @@
 {
+	"lockAllEncryptedNotebooks": "鎖定所有加密筆記本",
 	"flashcardBuryCurrent": "擱置目前的閃卡",
 	"flashcardSuspendCurrent": "暫停目前的閃卡",
 	"flashcardResetCurrent": "重設目前的閃卡",

@@ -295,6 +295,7 @@ func registerNotebookRoutes(ginServer *gin.Engine) {
 	ginServer.Handle("POST", "/api/notebook/disableEncryptedNotebooks", contractRouteHandlers(apicontract.DisableEncryptedNotebooks, disableEncryptedNotebooks)...)
 	ginServer.Handle("POST", "/api/notebook/createEncryptedNotebook", contractRouteHandlers(apicontract.CreateEncryptedNotebook, createEncryptedNotebook)...)
 	ginServer.Handle("POST", "/api/notebook/unlockNotebook", contractRouteHandlers(apicontract.UnlockNotebook, unlockNotebook)...)
+	ginServer.Handle("POST", "/api/notebook/lockAllEncryptedNotebooks", contractRouteHandlers(apicontract.LockAllEncryptedNotebooks, lockAllEncryptedNotebooks)...)
 	ginServer.Handle("POST", "/api/notebook/lockNotebook", contractRouteHandlers(apicontract.LockNotebook, lockNotebook)...)
 	ginServer.Handle("POST", "/api/notebook/unlockAndOpenNotebook", contractRouteHandlers(apicontract.UnlockAndOpenNotebook, unlockAndOpenNotebook)...)
 	ginServer.Handle("POST", "/api/notebook/changeMasterPassword", contractRouteHandlers(apicontract.ChangeMasterPassword, changeMasterPassword)...)

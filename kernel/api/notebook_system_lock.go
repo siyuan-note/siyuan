@@ -16,6 +16,11 @@ var setEncryptedNotebookFollowSystemLock = contractHandler(apicontract.SetEncryp
 	return apicontract.Success(apicontract.Null{})
 })
 
+var lockAllEncryptedNotebooks = contractHandler(apicontract.LockAllEncryptedNotebooks, func(c *gin.Context, request apicontract.EmptyRequest) apicontract.Response[apicontract.Null] {
+	model.LockAllEncryptedNotebooks()
+	return apicontract.Success(apicontract.Null{})
+})
+
 var lockEncryptedNotebooksOnSystemLock = contractHandler(apicontract.LockEncryptedNotebooksOnSystemLock, func(c *gin.Context, request apicontract.EmptyRequest) apicontract.Response[apicontract.Null] {
 	model.LockEncryptedNotebooksOnSystemLock()
 	return apicontract.Success(apicontract.Null{})

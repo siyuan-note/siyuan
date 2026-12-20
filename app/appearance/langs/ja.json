@@ -1,4 +1,5 @@
 {
+	"lockAllEncryptedNotebooks": "すべての暗号化ノートブックをロック",
 	"flashcardBuryCurrent": "現在のフラッシュカードを埋める",
 	"flashcardSuspendCurrent": "現在のフラッシュカードを一時停止",
 	"flashcardResetCurrent": "現在のフラッシュカードをリセット",

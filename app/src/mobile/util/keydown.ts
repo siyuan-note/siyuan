@@ -32,8 +32,11 @@ export const mobileKeydown = (app: App, event: KeyboardEvent) => {
             return false;
         }
         if (matchHotKey(window.siyuan.config.keymap.general[key], event)) {
+            if (key === "lockAllEncryptedNotebooks" && event.repeat) {
+                return true;
+            }
             const protyle = getCurrentEditor()?.protyle;
-            if (protyle || key === "flashcardManageCards") {
+            if (protyle || key === "flashcardManageCards" || key === "lockAllEncryptedNotebooks") {
                 execByCommand({command: key, app, protyle, previousRange: protyle?.toolbar.range});
             }
             return true;

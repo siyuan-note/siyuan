@@ -13,6 +13,42 @@ const exportSource = transpileModule(readFileSync(join(__dirname, "../util/expor
     compilerOptions: {module: ModuleKind.CommonJS},
 }).outputText;
 
+test("manual notebook lock flushes encrypted editors once and retries after a failed save", async () => {
+    const calls: string[] = [];
+    const exports = {} as typeof import("./processSystem");
+    const siyuan = {config: {readonly: true}, isPublish: false, languages: {confirmActionFailed: "failed"}};
+    let fail = true;
+    const editors = ["plain", "encrypted"].map(notebookId => ({
+        protyle: {notebookId, wysiwyg: {}},
+        flushPendingTransactions: async () => {
+            calls.push(notebookId);
+            if (fail) throw new Error("save failed");
+        },
+    }));
+    runInNewContext(source, {exports, window: {siyuan}, require: (id: string) => ({
+        "./hostQuit": {createHostQuitGuard: () => ({})},
+        "../layout/getAll": {getAllEditor: () => editors},
+        "../util/pathName": {isEncryptedBox: (id: string) => id === "encrypted"},
+        "../util/fetch": {fetchSyncPost: async (url: string) => calls.push(url)},
+        "./message": {showMessage: (msg: string) => calls.push(msg)},
+    }[id] ?? {})});
+    await exports.lockAllEncryptedNotebooks();
+    siyuan.config.readonly = false;
+    siyuan.isPublish = true;
+    await exports.lockAllEncryptedNotebooks();
+    assert.deepEqual(calls, []);
+    siyuan.isPublish = false;
+    await exports.lockAllEncryptedNotebooks();
+    assert.deepEqual(calls, ["encrypted", "failed"]);
+    fail = false;
+    await Promise.all([exports.lockAllEncryptedNotebooks(), exports.lockAllEncryptedNotebooks()]);
+    assert.deepEqual(calls.slice(2), ["encrypted", "/api/notebook/lockAllEncryptedNotebooks"]);
+    editors.length = 0;
+    await exports.lockAllEncryptedNotebooks();
+    assert.equal(calls.length, 5);
+    assert.equal(calls[4], "/api/notebook/lockAllEncryptedNotebooks");
+});
+
 const loadDialog = (importExport: boolean, isMobile: boolean, request: () => Promise<unknown>) => {
     const saved: string[] = [];
     const errors: unknown[] = [];

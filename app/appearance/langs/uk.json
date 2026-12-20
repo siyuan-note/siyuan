@@ -1,4 +1,5 @@
 {
+	"lockAllEncryptedNotebooks": "Заблокувати всі зашифровані записники",
 	"flashcardBuryCurrent": "Приховати поточну картку до завтра",
 	"flashcardSuspendCurrent": "Призупинити повторення поточної картки",
 	"flashcardResetCurrent": "Скинути поточну картку",

@@ -32,3 +32,24 @@ it("mobile global shortcuts leave the desktop tab menu and review-only bindings 
     exports.mobileKeydown({}, {key: "F8", preventDefault: () => calls.push("prevent")});
     assert.deepEqual(calls, ["plugin"]);
 });
+
+it("can lock all encrypted notebooks without a mobile editor and ignores key repeat", () => {
+    const calls: string[] = [];
+    const exports = {} as {mobileKeydown(app: object, event: Partial<KeyboardEvent>): void};
+    const general = {lockAllEncryptedNotebooks: {custom: "F8"}};
+    const source = ts.transpileModule(readFileSync(join(__dirname, "keydown.ts"), "utf8"), {
+        compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020},
+    }).outputText;
+    runInNewContext(source, {
+        exports, window: {siyuan: {config: {keymap: {general}}}},
+        require: () => ({
+            filterHotkey: () => false, handleDatabaseRowShortcut: () => false, getCurrentEditor: (): undefined => undefined,
+            DATABASE_ROW_COMMANDS, flashcardV2CurrentCardShortcuts, matchHotKey: () => true,
+            execByCommand: ({command}: {command: string}) => calls.push(command),
+        }),
+    });
+    for (const repeat of [false, true]) {
+        exports.mobileKeydown({}, {key: "F8", repeat, preventDefault: () => calls.push("prevent")});
+    }
+    assert.deepEqual(calls, ["lockAllEncryptedNotebooks", "prevent", "prevent"]);
+});

@@ -4,6 +4,7 @@ export const DESKTOP_COMMAND_PANEL_GENERAL_KEYS = [
     "closeUnmodified", "config", "dataHistory", "editReadonly", "enter", "enterBack", "globalSearch", "goBack",
     "goForward", "goToEditTabNext", "goToEditTabPrev", "goToTab1", "goToTab2", "goToTab3", "goToTab4",
     "goToTab5", "goToTab6", "goToTab7", "goToTab8", "goToTab9", "goToTabNext", "goToTabPrev", "lockScreen",
+    "lockAllEncryptedNotebooks",
     "mainMenu", "move", "newFile", "recentDocs", "replace", "riffCard", "flashcardReviewAll", "flashcardResumePreviousReview",
     "flashcardManageCards", "search", "selectOpen1", "syncNow",
     "splitLR", "splitMoveB", "splitMoveR", "splitTB", "switchLeftDock", "switchRightDock", "switchBottomDock",
@@ -14,7 +15,8 @@ export const DESKTOP_COMMAND_PANEL_GENERAL_KEYS = [
 
 export const MOBILE_COMMAND_PANEL_GENERAL_KEYS = [
     "addToDatabase", "fileTree", "outline", "bookmark", "tag", "dailyNote", "inbox", "backlinks",
-    "dataHistory", "editReadonly", "enter", "enterBack", "globalSearch", "lockScreen", "mainMenu", "move",
+    "dataHistory", "editReadonly", "enter", "enterBack", "globalSearch", "lockScreen",
+    "lockAllEncryptedNotebooks", "mainMenu", "move",
     "newFile", "recentDocs", "replace", "riffCard", "flashcardReviewAll", "flashcardResumePreviousReview",
     "flashcardManageCards", "search", "selectOpen1", "syncNow", "increaseEditorFontSize",
     "decreaseEditorFontSize", "resetEditorFontSize", "previousDatabaseRow", "nextDatabaseRow",

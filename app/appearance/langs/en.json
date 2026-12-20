@@ -1,4 +1,5 @@
 {
+	"lockAllEncryptedNotebooks": "Lock all encrypted notebooks",
 	"flashcardBuryCurrent": "Bury current flashcard",
 	"flashcardSuspendCurrent": "Suspend current flashcard",
 	"flashcardResetCurrent": "Reset current flashcard",

@@ -1,4 +1,5 @@
 {
+	"lockAllEncryptedNotebooks": "Заблокировать все зашифрованные блокноты",
 	"flashcardBuryCurrent": "Скрыть текущую флеш-карточку до завтра",
 	"flashcardSuspendCurrent": "Приостановить повторение текущей флеш-карточки",
 	"flashcardResetCurrent": "Сбросить текущую флеш-карточку",

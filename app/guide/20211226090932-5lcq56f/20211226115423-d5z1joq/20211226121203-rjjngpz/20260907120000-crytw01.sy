@@ -551,6 +551,70 @@
 					]
 				},
 				{
+					"ID": "20261220202648-5ieaorb",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261220202648-5ieaorb",
+						"updated": "20261220202648"
+					},
+					"Children": [
+						{
+							"ID": "20261220202648-x4fj4bm",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261220202648-x4fj4bm",
+								"updated": "20261220202648"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "在 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "設定"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "快速鍵"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "通用"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "鎖定所有加密筆記本"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 中設定快速鍵，即可同時鎖定目前工作空間的所有加密筆記本，包括已展開或有文件開啟的筆記本"
+								}
+							]
+						}
+					]
+				},
+				{
 					"ID": "20260907120000-tw00028",
 					"Type": "NodeListItem",
 					"ListData": {

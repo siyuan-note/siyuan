@@ -1,4 +1,6 @@
 {
+	"fixPinnedDocs": "קיבוע אזור המסמכים הנעוצים למעלה",
+	"unfixPinnedDocs": "גלילת אזור המסמכים הנעוצים עם עץ המסמכים",
 	"lockAllEncryptedNotebooks": "נעילת כל המחברות המוצפנות",
 	"flashcardBuryCurrent": "הטמנת הכרטיסון הנוכחי",
 	"flashcardSuspendCurrent": "השהיית הכרטיסון הנוכחי",

@@ -1,4 +1,6 @@
 {
+	"fixPinnedDocs": "تثبيت قسم المستندات المثبتة في الأعلى",
+	"unfixPinnedDocs": "تمرير قسم المستندات المثبتة مع شجرة المستندات",
 	"lockAllEncryptedNotebooks": "قفل جميع دفاتر الملاحظات المشفرة",
 	"flashcardBuryCurrent": "دفن البطاقة التعليمية الحالية",
 	"flashcardSuspendCurrent": "تعليق البطاقة التعليمية الحالية",

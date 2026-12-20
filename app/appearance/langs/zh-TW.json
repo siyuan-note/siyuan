@@ -1,4 +1,6 @@
 {
+	"fixPinnedDocs": "固定置頂區域",
+	"unfixPinnedDocs": "取消固定置頂區域",
 	"lockAllEncryptedNotebooks": "鎖定所有加密筆記本",
 	"flashcardBuryCurrent": "擱置目前的閃卡",
 	"flashcardSuspendCurrent": "暫停目前的閃卡",

@@ -1,4 +1,6 @@
 {
+	"fixPinnedDocs": "ピン留め領域を上部に固定",
+	"unfixPinnedDocs": "ピン留め領域の固定を解除",
 	"lockAllEncryptedNotebooks": "すべての暗号化ノートブックをロック",
 	"flashcardBuryCurrent": "現在のフラッシュカードを埋める",
 	"flashcardSuspendCurrent": "現在のフラッシュカードを一時停止",

@@ -5,15 +5,52 @@ import {resolve} from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {compile} from "sass";
+import {transpileModule, ModuleKind, ScriptTarget} from "../../testSupport/typescript.mjs";
 
-const checkLayout = (markup: string, mobile: boolean) => {
+const checkLayout = (markup: string, mobile: boolean, source: string) => {
     const check = require("node:assert/strict");
     document.body.innerHTML = markup;
     const panel = document.querySelector<HTMLElement>(".file-tree, [data-type='sidebar-file']");
     const scroll = panel.querySelector<HTMLElement>("[data-file-tree-scroll]");
+    const files = panel.querySelector<HTMLElement>(".file-tree__items");
+    const key = mobile ? "mobileFixedPinnedDocs" : "fixedPinnedDocs";
+    const fileTree = {[mobile ? "fixedPinnedDocs" : "mobileFixedPinnedDocs"]: false};
+    const viewport = {scrollElement: scroll, getScrollAnchor() {}, restoreScrollAnchor() {}};
+    const dependencies = {
+        getDocTreeController: () => viewport,
+        DocTreeController: class { setScrollElement() {} },
+        ParentDocClick: class { cancel() {} },
+        createDocTreeSelectionProgress: () => ({}),
+        setFileTreeVisibility: (list: HTMLElement, visible: boolean) => list.classList.toggle("fn__none", !visible),
+        fileConfigApi: {patch: (name: string, fixed: boolean) => {
+            check.equal(name, key);
+            fileTree[name] = fixed;
+            instance.updateLayout();
+        }},
+        Constants: {LOCAL_PINNED_DOC_TREE_STATE: "pins"},
+        globalClickHideMenu() {},
+        setStorageVal() {},
+    };
+    const runtime = {siyuan: {config: {fileTree}, isPublish: true, storage: {pins: {version: 2, expanded: new Array<string>(), collapsed: false}},
+        languages: {pinnedDocs: "Pinned", fixPinnedDocs: "Fix", unfixPinnedDocs: "Unfix"}}};
+    const moduleExports = {};
+    const PinnedDocs = new Function("require", "exports", "window", source + "\nreturn exports.PinnedDocs;");
+    const Panel = PinnedDocs(() => dependencies, moduleExports, runtime);
+    const instance = new Panel({}, files, () => {}, mobile);
     const pins = panel.querySelector<HTMLElement>(".file-tree__pins");
     const pinned = pins.querySelector<HTMLElement>("[data-pin-list]");
-    const files = pins.nextElementSibling as HTMLElement;
+    pins.classList.remove("fn__none");
+    document.documentElement.dataset.frontend = mobile ? "mobile" : "desktop";
+    const heading = pins.querySelector<HTMLElement>("[data-pin-heading]");
+    check.ok(pins.classList.contains("file-tree__pins--fixed"));
+    const button = heading.querySelector<HTMLButtonElement>("[data-pin-layout]");
+    check.equal(button.offsetWidth > 0, mobile, "desktop hides the action until hover or focus");
+    const titleButton = heading.querySelector("button");
+    check.equal(titleButton.dispatchEvent(new MouseEvent("mousedown", {cancelable: true})), false,
+        "mouse clicks do not keep the action visible after leaving the row");
+    titleButton.focus();
+    check.ok(button.offsetWidth > 0, "keyboard users can reach the action");
+    if (mobile) { check.ok(button.offsetWidth >= 36 && button.offsetHeight >= 44); }
     const closed = scroll.nextElementSibling as HTMLElement;
     closed.style.transition = "none";
     const rows = (element: HTMLElement, count: number) => {
@@ -27,6 +64,46 @@ const checkLayout = (markup: string, mobile: boolean) => {
 
     rows(pinned, 40);
     rows(files, 40);
+    check.equal(button.getAttribute("aria-label"), "Unfix");
+    check.equal(button.querySelector("use").getAttribute("href"), "#iconPanelBottom");
+    check.equal(pins.nextElementSibling, scroll);
+    const fixedTop = top(heading);
+    const fixedHeight = pinned.clientHeight;
+    check.ok(fixedHeight > 0 && scrolls(scroll) && scrolls(pinned), "both long lists scroll independently");
+    scroll.scrollTop = scroll.scrollHeight;
+    check.equal(top(heading), fixedTop);
+    check.equal(pinned.scrollTop, 0);
+    pinned.scrollTop = pinned.scrollHeight;
+    check.equal(top(heading), fixedTop);
+    check.ok(bottom(pinned.querySelector("li:last-child")) <= bottom(pinned) + 1);
+    check.ok(bottom(files.querySelector("li:last-child")) <= bottom(scroll) + 1);
+    rows(files, 1);
+    check.ok(pinned.clientHeight > fixedHeight, "short notebook list gives spare space to pins");
+    checkFooter();
+    rows(files, 40);
+    rows(pinned, 1);
+    check.ok(!scrolls(pinned) && pinned.clientHeight < fixedHeight, "a single pin uses only its own height");
+    checkFooter();
+    titleButton.click();
+    check.ok(pinned.classList.contains("fn__none"));
+    check.ok(top(scroll) >= bottom(heading), "the heading remains visible after collapse");
+    pins.classList.add("fn__none");
+    check.ok(top(scroll) <= fixedTop + 1, "no space reserved without pins");
+    pins.classList.remove("fn__none");
+    button.click();
+    check.equal(fileTree[key], false);
+    check.equal(button.getAttribute("aria-label"), "Fix");
+    check.equal(button.querySelector("use").getAttribute("href"), "#iconPanelBottomDashed");
+    check.equal(pins.nextElementSibling, files);
+    check.ok(pinned.classList.contains("fn__none"), "layout button preserves collapse state");
+    titleButton.click();
+    check.ok(!pinned.classList.contains("fn__none"));
+    button.click();
+    check.equal(fileTree[key], true);
+    check.equal(pins.nextElementSibling, scroll);
+    button.click();
+    rows(pinned, 40);
+    scroll.scrollTop = 0;
     check.ok(top(files) > bottom(scroll), "long pinned content moves notebooks below the viewport");
     check.equal(scrolls(scroll), true);
     check.equal(scrolls(pinned), false);
@@ -73,17 +150,17 @@ const checkLayout = (markup: string, mobile: boolean) => {
     check.ok(title.clientWidth > 0 && row.scrollWidth <= row.clientWidth + 1, "deep rows do not push actions outside the panel");
 };
 
-test("pinned documents and notebooks move through the same document panel viewport", {
+test("desktop and mobile document panels support fixed and scrolling pinned sections", {
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY && !process.env.SIYUAN_ELECTRON_HEADLESS,
     timeout: 30000,
 }, async () => {
-    const pinned = readFileSync(resolve(__dirname, "PinnedDocs.ts"), "utf8").match(/this\.element\.innerHTML = `([^`]+)`;/)[1]
-        .replace("${window.siyuan.languages.pinnedDocs}", "Pinned");
+    const pinned = transpileModule(readFileSync(resolve(__dirname, "PinnedDocs.ts"), "utf8"), {
+        compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
+    }).outputText;
     const layouts = [false, true].map(mobile => {
         const source = readFileSync(resolve(__dirname, mobile ? "../../mobile/dock/MobileFiles.ts" : "Files.ts"), "utf8");
         const sections = source.match(/<div class="fn__flex-1" data-file-tree-scroll>[\s\S]*?<\/ul>\r?\n<\/ul>/)[0]
-            .replace("${window.siyuan.languages.closeNotebook}", "Closed notebooks")
-            .replace('<div class="file-tree__items"', `<div class="file-tree__pins">${pinned}</div><div class="file-tree__items"`);
+            .replace("${window.siyuan.languages.closeNotebook}", "Closed notebooks");
         const content = `<div style="height:40px;flex-shrink:0"></div>${sections}`;
         const markup = mobile ? `<div class="side-panel"><div class="b3-list--mobile" style="width:340px;height:620px">
             <div class="fn__flex-column" data-type="sidebar-file">${content}</div></div></div>` :
@@ -105,7 +182,7 @@ app.whenReady().then(async () => {
         for (const {markup, css, mobile} of ${JSON.stringify(layouts)}) {
             const failure = await win.webContents.executeJavaScript("document.head.innerHTML = '<style>' + " + JSON.stringify(css) + " + '</style>';" +
                 "(() => { const __name = value => value; try { (" + ${JSON.stringify(checkLayout.toString())} + ")(" +
-                JSON.stringify(markup) + "," + mobile + "); } catch (error) { return error.stack; } })()");
+                JSON.stringify(markup) + "," + mobile + "," + JSON.stringify(${JSON.stringify(pinned)}) + "); } catch (error) { return error.stack; } })()");
             if (failure) throw new Error((mobile ? "Mobile: " : "Desktop: ") + failure);
         }
         win.destroy(); app.exit(0);

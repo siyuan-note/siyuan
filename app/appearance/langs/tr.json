@@ -1,4 +1,6 @@
 {
+	"fixPinnedDocs": "Sabitlenmiş belgeler bölümünü üstte tut",
+	"unfixPinnedDocs": "Sabitlenmiş belgeler bölümünü belge ağacıyla birlikte kaydır",
 	"lockAllEncryptedNotebooks": "Tüm şifreli not defterlerini kilitle",
 	"flashcardBuryCurrent": "Geçerli bilgi kartını göm",
 	"flashcardSuspendCurrent": "Geçerli bilgi kartını askıya al",

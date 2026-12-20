@@ -13,6 +13,7 @@ interface IPanelHarness {
     parentDocClick: ParentDocClick;
     element: unknown;
     heading: unknown;
+    expandButton: unknown;
     sourceTree: unknown;
     clearSelection(): void;
     updateDocActions(): void;
@@ -91,6 +92,7 @@ const loadPanel = (fetchCode = 0) => {
             remove() { calls.push({kind: "removeGhost", args: [this]}); },
         })},
         require: (name: string) => {
+            if (name.endsWith("/DocTreeController")) { return {getDocTreeController: () => ({scrollElement: {getBoundingClientRect: () => ({})}})}; }
             if (name.endsWith("/rowData")) { return {getDocTreeItem: (row: {item?: unknown}) => row?.item,
                 isEncryptedDocTreeItem: () => false}; }
             if (name.endsWith("/row")) { return {renderDocTreeRow: (item: {id: string, occurrenceKey: string, unavailable?: boolean}, options: {mobile: boolean}) => ({
@@ -435,9 +437,9 @@ test("collapse clears controller expansion and persists the closed section", () 
     const states: unknown[] = [];
     panel.list = {classList: {toggle: (name: string, value: boolean) => states.push([name, value])}};
     let expanded = "true";
-    panel.heading = {getAttribute: () => expanded,
-        setAttribute: (_name: string, value: string) => { expanded = value; },
-        querySelector: () => ({classList: {toggle() {}}})};
+    panel.expandButton = {getAttribute: () => expanded,
+        setAttribute: (_name: string, value: string) => { expanded = value; }};
+    panel.heading = {querySelector: () => ({classList: {toggle() {}}})};
     panel.collapse();
     assert.equal(expansions.size, 0);
     assert.equal(JSON.stringify(runtime.storage["local-pinned-doc-tree-state"]), JSON.stringify({version: 2, collapsed: true, expanded: []}));

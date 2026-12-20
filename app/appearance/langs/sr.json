@@ -1,4 +1,6 @@
 {
+	"fixPinnedDocs": "Задржи одељак закачених докумената на врху",
+	"unfixPinnedDocs": "Померај закачене документе заједно са стаблом докумената",
 	"lockAllEncryptedNotebooks": "Закључај све шифроване свеске",
 	"flashcardBuryCurrent": "Привремено сакриј тренутну картицу",
 	"flashcardSuspendCurrent": "Паузирај тренутну картицу",

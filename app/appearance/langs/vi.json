@@ -1,4 +1,6 @@
 {
+	"fixPinnedDocs": "Cố định phần tài liệu đã ghim ở trên cùng",
+	"unfixPinnedDocs": "Cuộn phần đã ghim cùng cây tài liệu",
 	"lockAllEncryptedNotebooks": "Khóa tất cả sổ tay được mã hóa",
 	"flashcardBuryCurrent": "Tạm ẩn thẻ ghi nhớ hiện tại",
 	"flashcardSuspendCurrent": "Tạm dừng thẻ ghi nhớ hiện tại",

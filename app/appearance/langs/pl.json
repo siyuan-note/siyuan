@@ -1,4 +1,6 @@
 {
+	"fixPinnedDocs": "Zablokuj sekcję przypiętych dokumentów u góry",
+	"unfixPinnedDocs": "Przewijaj przypięte dokumenty razem z drzewem dokumentów",
 	"lockAllEncryptedNotebooks": "Zablokuj wszystkie zaszyfrowane notatniki",
 	"flashcardBuryCurrent": "Zakop bieżącą fiszkę",
 	"flashcardSuspendCurrent": "Wstrzymaj bieżącą fiszkę",

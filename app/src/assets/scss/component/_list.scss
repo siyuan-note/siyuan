@@ -67,6 +67,37 @@
   margin-bottom: 6px;
   border-bottom: 1px solid var(--b3-border-color);
 
+  &--fixed {
+    display: flex;
+    flex-direction: column;
+    flex: 2 1 0px;
+    max-height: max-content;
+    min-height: calc(var(--b3-ui-list-height, 28px) + 10px);
+    overflow: hidden;
+
+    > .b3-list {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    [data-pin-list] {
+      min-height: 0;
+      overflow: auto;
+    }
+  }
+
+  // 置顶区和普通文档树按 2:3 分配空间，内容较短的一侧让出多余高度。
+  &--fixed:not(.fn__none) + [data-file-tree-scroll] {
+    flex: 3 1 0px;
+    max-height: max-content;
+    margin-bottom: auto;
+  }
+
+  [data-pin-layout] svg {
+    transform: rotate(180deg);
+  }
+
   [data-pin-heading] {
     --file-toggle-width: 22px;
 
@@ -327,6 +358,7 @@
         display: none;
       }
 
+      &:focus-within > [data-pin-layout],
       &:hover > .b3-list-item__action,
       &:hover > .fn__space {
         display: flex;

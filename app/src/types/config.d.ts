@@ -1101,6 +1101,10 @@ declare namespace Config {
          */
         closeWindowOnLastTabClosed: boolean;
         restoreDocPosition: boolean;
+        /** Keep pinned documents in a separate scrolling area on desktop. Defaults to true. */
+        fixedPinnedDocs: boolean;
+        /** Keep pinned documents in a separate scrolling area on mobile. Defaults to true. */
+        mobileFixedPinnedDocs: boolean;
         /**
          * The storage path of the new document created using block references
          */

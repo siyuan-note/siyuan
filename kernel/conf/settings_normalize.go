@@ -23,6 +23,12 @@ func NormalizeFileTree(fileTree *FileTree) *FileTree {
 	if fileTree.RestoreDocPosition == nil {
 		fileTree.RestoreDocPosition = NewFileTree().RestoreDocPosition
 	}
+	if fileTree.FixedPinnedDocs == nil {
+		fileTree.FixedPinnedDocs = new(true)
+	}
+	if fileTree.MobileFixedPinnedDocs == nil {
+		fileTree.MobileFixedPinnedDocs = new(true)
+	}
 	if fileTree.MaxListCount < 1 {
 		fileTree.MaxListCount = 512
 	}

@@ -1,4 +1,6 @@
 {
+	"fixPinnedDocs": "Fissa in alto la sezione dei documenti appuntati",
+	"unfixPinnedDocs": "Scorri la sezione dei documenti appuntati insieme all’albero",
 	"lockAllEncryptedNotebooks": "Blocca tutti i quaderni crittografati",
 	"flashcardBuryCurrent": "Seppellisci la flashcard corrente",
 	"flashcardSuspendCurrent": "Sospendi la flashcard corrente",

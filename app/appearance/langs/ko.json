@@ -1,4 +1,6 @@
 {
+	"fixPinnedDocs": "고정 문서 영역을 상단에 고정",
+	"unfixPinnedDocs": "고정 문서 영역을 문서 트리와 함께 스크롤",
 	"lockAllEncryptedNotebooks": "모든 암호화된 노트북 잠금",
 	"flashcardBuryCurrent": "현재 플래시카드 묻기",
 	"flashcardSuspendCurrent": "현재 플래시카드 일시 중지",

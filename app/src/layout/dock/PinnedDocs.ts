@@ -1,3 +1,4 @@
+import {fileConfigApi} from "../../config/tabs/fileRuntime";
 import {renderDocTreeRow} from "./docTree/row";
 import {getDocTreeItem, isEncryptedDocTreeItem} from "./docTree/rowData";
 import {DocTreeController, getDocTreeController} from "./docTree/DocTreeController";
@@ -35,6 +36,8 @@ export class PinnedDocs {
     private initialState: {version: 2, expanded: string[], collapsed: boolean};
     private list: HTMLElement;
     private heading: HTMLElement;
+    private expandButton: HTMLButtonElement;
+    private layoutButton: HTMLButtonElement;
 
     private generation = 0;
     private refreshTimer: number;
@@ -72,20 +75,31 @@ export class PinnedDocs {
                 private mobile = false, private parentDocClick = new ParentDocClick()) {
         this.element = document.createElement("div");
         this.element.className = "file-tree__pins fn__none";
-        this.element.innerHTML = `<ul class="b3-list b3-list--background"><li class="b3-list-item" tabindex="0" role="button" data-pin-heading="true"><span class="b3-list-item__toggle"><svg class="b3-list-item__arrow"><use xlink:href="#iconRight"></use></svg></span><span class="b3-list-item__icon"><svg><use xlink:href="#iconPin"></use></svg></span><span class="b3-list-item__text">${window.siyuan.languages.pinnedDocs}</span></li><ul data-pin-list></ul></ul>`;
-        this.heading = this.element.firstElementChild.firstElementChild as HTMLElement;
-        this.list = this.heading.nextElementSibling as HTMLElement;
-        this.heading.addEventListener("keydown", event => {
-            if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                event.stopPropagation();
-                this.heading.click();
-            }
+        this.element.innerHTML = `<ul class="b3-list b3-list--background">
+<li class="b3-list-item" data-pin-heading="true">
+    <span class="b3-list-item__toggle"><svg class="b3-list-item__arrow"><use xlink:href="#iconRight"></use></svg></span>
+    <span class="b3-list-item__icon"><svg><use xlink:href="#iconPin"></use></svg></span>
+    <button type="button" class="b3-list-item__text">${window.siyuan.languages.pinnedDocs}</button>
+    <button type="button" class="b3-list-item__action b3-list-item__action--touch ariaLabel" data-pin-layout><svg><use></use></svg></button>
+</li><ul data-pin-list></ul></ul>`;
+        this.heading = this.element.querySelector("[data-pin-heading]");
+        this.heading.classList.toggle("b3-list-item--hide-action", !this.mobile);
+        this.list = this.element.querySelector("[data-pin-list]");
+        this.expandButton = this.heading.querySelector(".b3-list-item__text");
+        // 鼠标点击标题后移出该行应隐藏操作按钮，键盘聚焦时仍可用 Tab 切换到按钮。
+        this.expandButton.addEventListener("mousedown", event => event.preventDefault());
+        this.layoutButton = this.heading.querySelector("[data-pin-layout]");
+        this.layoutButton.addEventListener("click", event => {
+            event.stopPropagation();
+            this.parentDocClick.cancel();
+            const key = this.mobile ? "mobileFixedPinnedDocs" : "fixedPinnedDocs";
+            void fileConfigApi.patch(key, window.siyuan.config.fileTree[key] === false);
         });
-        sourceTree.before(this.element);
+        const viewport = getDocTreeController(sourceTree).scrollElement;
+        const fixed = this.applyLayout(viewport);
         this.docTree = new DocTreeController({
             element: this.list,
-            scrollElement: getDocTreeController(sourceTree)?.options.scrollElement,
+            scrollElement: fixed ? undefined : viewport,
             renderRow: item => this.renderRow(item),
             onSelectionChange: () => {
                 if (this.docTree.getSelectedItems().length) { getDocTreeController(this.sourceTree)?.clearSelection(); }
@@ -180,6 +194,32 @@ export class PinnedDocs {
         this.refresh();
     }
 
+    private applyLayout(viewport: HTMLElement) {
+        const config = window.siyuan.config.fileTree;
+        const fixed = (this.mobile ? config.mobileFixedPinnedDocs : config.fixedPinnedDocs) !== false;
+        const button = this.layoutButton;
+        button.disabled = window.siyuan.config.readonly;
+        button.setAttribute("aria-label", fixed ? window.siyuan.languages.unfixPinnedDocs : window.siyuan.languages.fixPinnedDocs);
+        button.querySelector("use").setAttribute("href", fixed ? "#iconPanelBottom" : "#iconPanelBottomDashed");
+        const focused = document.activeElement === button && button.matches(":focus-visible");
+        this.element.classList.toggle("file-tree__pins--fixed", fixed);
+        (fixed ? viewport : this.sourceTree).before(this.element);
+        if (focused) { button.focus({preventScroll: true}); }
+        return fixed;
+    }
+
+    public updateLayout() {
+        const source = getDocTreeController(this.sourceTree);
+        const anchor = source.getScrollAnchor();
+        const fixed = this.applyLayout(source.scrollElement);
+        this.docTree.setScrollElement(fixed ? undefined : source.scrollElement);
+        if (fixed) {
+            source.restoreScrollAnchor(anchor);
+        } else {
+            source.scrollElement.scrollTop = 0;
+        }
+    }
+
     public destroy() {
         this.parentDocClick.cancel();
         this.disposed = true;
@@ -227,7 +267,7 @@ export class PinnedDocs {
 
     private setCollapsed(collapsed: boolean, animate = false) {
         setFileTreeVisibility(this.list, !collapsed, animate);
-        this.heading.setAttribute("aria-expanded", String(!collapsed));
+        this.expandButton.setAttribute("aria-expanded", String(!collapsed));
         this.heading.querySelector("svg").classList.toggle("b3-list-item__arrow--open", !collapsed);
     }
 
@@ -285,7 +325,7 @@ export class PinnedDocs {
 
     private saveState() {
         if (this.restoring || !this.restored) { return; }
-        const state = {version: 2, collapsed: this.heading.getAttribute("aria-expanded") !== "true",
+        const state = {version: 2, collapsed: this.expandButton.getAttribute("aria-expanded") !== "true",
             expanded: this.docTree.getExpandedItems().filter(item =>
                 !window.siyuan.notebooks.find(notebook => notebook.id === item.notebookId)?.encrypted)
                 .map(item => item.occurrenceKey)};
@@ -338,7 +378,7 @@ export class PinnedDocs {
         }
         if (target.closest("[data-pin-heading]")) {
             this.parentDocClick.cancel();
-            const collapsed = this.heading.getAttribute("aria-expanded") === "true";
+            const collapsed = this.expandButton.getAttribute("aria-expanded") === "true";
             this.setCollapsed(collapsed, true);
             this.saveState();
             return;
@@ -476,7 +516,7 @@ export class PinnedDocs {
             (position === "inside" ? window.siyuan.languages.dragTipMoveChild :
                 position === "before" ? window.siyuan.languages.dragTipMoveBefore : window.siyuan.languages.dragTipMoveAfter);
         showDragTip(window.siyuan.dragTitle || "", action, x, y, name);
-        const scrollElement = this.docTree.scrollElement;
+        const scrollElement = source ? getDocTreeController(this.sourceTree).scrollElement : this.docTree.scrollElement;
         dragOverScroll({clientY: y} as MouseEvent, scrollElement.getBoundingClientRect(), scrollElement);
         return true;
     }

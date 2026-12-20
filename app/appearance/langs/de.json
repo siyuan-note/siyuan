@@ -1,4 +1,6 @@
 {
+	"fixPinnedDocs": "Angeheftete Dokumente oben fixieren",
+	"unfixPinnedDocs": "Angeheftete Dokumente mit dem Dokumentbaum scrollen",
 	"lockAllEncryptedNotebooks": "Alle verschlüsselten Notizbücher sperren",
 	"flashcardBuryCurrent": "Aktuelle Lernkarte ausblenden",
 	"flashcardSuspendCurrent": "Aktuelle Lernkarte aussetzen",

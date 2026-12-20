@@ -1,4 +1,6 @@
 {
+	"fixPinnedDocs": "Fijar la sección de documentos anclados arriba",
+	"unfixPinnedDocs": "Desplazar la sección de documentos anclados con el árbol",
 	"lockAllEncryptedNotebooks": "Bloquear todos los cuadernos cifrados",
 	"flashcardBuryCurrent": "Enterrar la tarjeta actual",
 	"flashcardSuspendCurrent": "Suspender la tarjeta actual",

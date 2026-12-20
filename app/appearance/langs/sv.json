@@ -1,4 +1,6 @@
 {
+	"fixPinnedDocs": "Lås avsnittet med fästa dokument högst upp",
+	"unfixPinnedDocs": "Rulla fästa dokument tillsammans med dokumentträdet",
 	"lockAllEncryptedNotebooks": "Lås alla krypterade anteckningsböcker",
 	"flashcardBuryCurrent": "Skjut upp aktuellt studiekort",
 	"flashcardSuspendCurrent": "Stäng av aktuellt studiekort",

@@ -1,4 +1,6 @@
 {
+	"fixPinnedDocs": "Manter a seção de documentos fixados no topo",
+	"unfixPinnedDocs": "Rolar a seção de documentos fixados com a árvore de documentos",
 	"lockAllEncryptedNotebooks": "Bloquear todos os cadernos criptografados",
 	"flashcardBuryCurrent": "Enterrar o cartão de memorização atual",
 	"flashcardSuspendCurrent": "Suspender o cartão de memorização atual",

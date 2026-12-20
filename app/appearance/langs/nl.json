@@ -1,4 +1,6 @@
 {
+	"fixPinnedDocs": "Vastgemaakte documenten bovenaan vastzetten",
+	"unfixPinnedDocs": "Vastgemaakte documenten met de documentboom laten scrollen",
 	"lockAllEncryptedNotebooks": "Alle versleutelde notitieboeken vergrendelen",
 	"flashcardBuryCurrent": "Huidige flitskaart begraven",
 	"flashcardSuspendCurrent": "Huidige flitskaart opschorten",

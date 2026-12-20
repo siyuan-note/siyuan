@@ -1,4 +1,6 @@
 {
+	"fixPinnedDocs": "Fix pinned section at the top",
+	"unfixPinnedDocs": "Scroll pinned section with the document tree",
 	"lockAllEncryptedNotebooks": "Lock all encrypted notebooks",
 	"flashcardBuryCurrent": "Bury current flashcard",
 	"flashcardSuspendCurrent": "Suspend current flashcard",

@@ -55309,6 +55309,16 @@
             }
           ]
         },
+        "fixedPinnedDocs": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "largeFileWarningSize": {
           "anyOf": [
             {
@@ -55333,6 +55343,16 @@
           "anyOf": [
             {
               "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mobileFixedPinnedDocs": {
+          "anyOf": [
+            {
+              "type": "boolean"
             },
             {
               "type": "null"
@@ -61307,6 +61327,16 @@
             }
           ]
         },
+        "fixedPinnedDocs": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "largeFileWarningSize": {
           "type": "integer"
         },
@@ -61315,6 +61345,16 @@
         },
         "maxOpenTabCount": {
           "type": "integer"
+        },
+        "mobileFixedPinnedDocs": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "noSplitScreenWhenOpenTab": {
           "type": "boolean"
@@ -61406,9 +61446,11 @@
         "docCreateTemplatePath",
         "docIconClickMode",
         "docTreeBatchSize",
+        "fixedPinnedDocs",
         "largeFileWarningSize",
         "maxListCount",
         "maxOpenTabCount",
+        "mobileFixedPinnedDocs",
         "noSplitScreenWhenOpenTab",
         "openFilesUseCurrentTab",
         "parentDocTitleClickMode",
@@ -61551,6 +61593,16 @@
             }
           ]
         },
+        "fixedPinnedDocs": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "largeFileWarningSize": {
           "anyOf": [
             {
@@ -61575,6 +61627,16 @@
           "anyOf": [
             {
               "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mobileFixedPinnedDocs": {
+          "anyOf": [
+            {
+              "type": "boolean"
             },
             {
               "type": "null"

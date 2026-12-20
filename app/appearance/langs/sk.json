@@ -1,4 +1,6 @@
 {
+	"fixPinnedDocs": "Upevniť sekciu pripnutých dokumentov navrchu",
+	"unfixPinnedDocs": "Posúvať pripnuté dokumenty spolu so stromom dokumentov",
 	"lockAllEncryptedNotebooks": "Uzamknúť všetky šifrované zápisníky",
 	"flashcardBuryCurrent": "Pochovať aktuálnu kartičku",
 	"flashcardSuspendCurrent": "Pozastaviť aktuálnu kartičku",

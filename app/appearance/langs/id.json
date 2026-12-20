@@ -1,4 +1,6 @@
 {
+	"fixPinnedDocs": "Tetapkan bagian tersemat di atas",
+	"unfixPinnedDocs": "Gulir bagian tersemat bersama pohon dokumen",
 	"lockAllEncryptedNotebooks": "Kunci semua buku catatan terenkripsi",
 	"flashcardBuryCurrent": "Tunda kartu flash saat ini",
 	"flashcardSuspendCurrent": "Tangguhkan kartu flash saat ini",

@@ -87,7 +87,7 @@ export class Files extends Model {
         return (getActiveDocTreeController(this.parent.panelElement) || this.docTree).getSelectionElements();
     }
     private actionsElement: HTMLElement;
-    private pinnedDocs: PinnedDocs;
+    public readonly pinnedDocs: PinnedDocs;
     private parentDocClick = new ParentDocClick();
     private reloadNotebookInfoTimeout: number;
     private publishAccessTimeout: number;

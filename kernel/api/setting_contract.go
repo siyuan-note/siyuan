@@ -568,6 +568,8 @@ func settingFileTreePayload(value *conf.FileTree) *apicontract.SettingFileTree {
 	result.CloseTabOnDoubleClick = value.CloseTabOnDoubleClick
 	result.CloseWindowOnLastTabClosed = value.CloseWindowOnLastTabClosed
 	result.RestoreDocPosition = value.RestoreDocPosition
+	result.FixedPinnedDocs = value.FixedPinnedDocs
+	result.MobileFixedPinnedDocs = value.MobileFixedPinnedDocs
 	result.DocIconClickMode = value.DocIconClickMode
 	result.ParentDocTitleClickMode = value.ParentDocTitleClickMode
 	boxDocEnabled := value.BoxDocEnabled

@@ -24,9 +24,11 @@ const code = transpileModule(`${searchSource}\n${functions.join("\n")}\nclass Hi
 
 const fixture = (pendingCreate = false, hiddenEntries: string[] = [], hideConfiguredCreate = false) => {
     const requests: Array<{params: unknown, callback: (response: unknown) => void, resolve: () => void, reject: (error: Error) => void}> = [];
+    const preRefs: Array<{key: string, anchor: string, resolve: (items: IHintData[]) => void}> = [];
+    const additions: Array<{hasCreate: boolean, count: number, items: IHintData[]}> = [];
     const search = {value: "", select() {}, addEventListener() {}};
     const element = {lastElementChild: {innerHTML: ""}, style: {left: "0", right: "0"},
-        classList: {add() {}, remove() {}}, querySelector: (selector: string) => selector === "input.b3-text-field" ? search : null};
+        classList: {add() {}, remove() {}}, querySelector: (selector: string) => selector.startsWith("input") ? search : null};
     const block = {getAttribute: () => "block"};
     let generation = 0;
     let hidden = false;
@@ -36,7 +38,11 @@ const fixture = (pendingCreate = false, hiddenEntries: string[] = [], hideConfig
         Constants: {ZWSP: "\u200b", CUSTOM_SY_AV_STATIC_TEXT: "custom-sy-av-s-text-"},
         getEditorRange: () => ({startContainer: block}), hasClosestBlock: () => block,
         getAVBindingCandidateSubtype,
-        getPreRefHints: async (): Promise<IHintData[]> => [],
+        getPreRefHints: (key: string, _editor: IProtyle, _notes: IHintData[], anchor: string) =>
+            new Promise<IHintData[]>(resolve => preRefs.push({key, anchor, resolve})),
+        appendPreRefSearchItems: (_editor: IProtyle, _list: Element, items: IHintData[], hasCreate: boolean, count: number) =>
+            additions.push({hasCreate, count, items}),
+        getSelectionPosition: () => ({left: 0, top: 0}),
         isEncryptedBox: () => false, getDailyNoteHints: async (): Promise<IHintData[]> => [],
         getConfiguredEntryVisibility: (path: string) => !hiddenEntries.includes(path),
         Lute: {Caret: "caret", UnEscapeHTMLStr: (text: string) => text},
@@ -57,22 +63,23 @@ const fixture = (pendingCreate = false, hiddenEntries: string[] = [], hideConfig
         },
         genLoading() { hidden = false; element.lastElementChild.innerHTML = "loading"; },
         cancelLoadingAnimation() {}, destroyEmojiPanel() {}, bindUploadEvent() {},
+        getMobileSelectionBounds: () => ({top: 0, bottom: 0}), setMobilePosition() {},
         getHTMLByData: () => "results",
         genHTML(data: IHintData[], protyle: IProtyle, hide: boolean, source: string, searchQuery?: string) {
             rendered.push(data);
             hidden = data.length === 0;
             element.lastElementChild.innerHTML = hidden ? "hidden" : "results";
-            if (source === "av" && !hidden) {
+            if ((source === "av" || source === "search") && !hidden) {
                 api.Hint.prototype.genHTML.call(hint, data, protyle, hide, source, searchQuery);
             }
         },
     });
     const protyle = {notebookId: "box", element: {clientWidth: 320}, block: {rootID: "root"},
         toolbar: {range: {startContainer: block}}, wysiwyg: {element: {}}, hint};
-    return {requests, element, rendered, search,
+    return {requests, element, rendered, search, preRefs, additions,
         start(source = "hint", searchInput = false, key = "") {
             if (searchInput) {
-                hint.genSearchHTML(protyle, {value: ""}, block, "Original anchor", source);
+                hint.genSearchHTML(protyle, {value: key}, block, "Original anchor", source);
             } else {
                 api.hintRef(key, protyle, source);
             }
@@ -86,6 +93,38 @@ const fixture = (pendingCreate = false, hiddenEntries: string[] = [], hideConfig
         },
     };
 };
+
+test("selected text offers pre-references immediately without replacing the input or changing the focused block", async () => {
+    const f = fixture();
+    const title = "A & B";
+    f.start("search", false, title);
+    await f.respond({code: 0, data: {k: "A &amp; B", newDoc: true, blocks: [
+        {id: "target", type: "NodeDocument", refText: "Other", name: "", ial: {}, content: "Other", hPath: "/"},
+    ]}});
+    assert.equal(f.search.value, title);
+    assert.equal(f.preRefs[0].key, title);
+    assert.equal(f.preRefs[0].anchor, title);
+    assert.ok(f.rendered[0].find(item => item.focus)?.value.includes('data-id="target"'));
+    const items = [{value: "pre", html: "Pre-reference"}];
+    f.preRefs[0].resolve(items);
+    await setImmediate();
+    assert.deepEqual(f.additions, [{hasCreate: true, count: 1, items}]);
+    assert.equal(f.rendered.length, 1);
+});
+
+test("changing a selection query discards late suggestions and keeps the original anchor", async () => {
+    const f = fixture();
+    f.start("search", false, "Original anchor");
+    await f.respond({code: 0, data: {k: "Original anchor", newDoc: false, blocks: []}});
+    f.start("search", true, "Other title");
+    await f.respond({code: 0, data: {k: "Other title", newDoc: false, blocks: []}}, 1);
+    assert.equal(f.preRefs[1].anchor, "Original anchor");
+    assert.equal(f.preRefs[1].key, "Other title");
+    f.preRefs[0].resolve([{value: "old", html: "Old"}]);
+    f.preRefs[1].resolve([{value: "current", html: "Current"}]);
+    await setImmediate();
+    assert.deepEqual(f.additions.map(entry => entry.items[0].value), ["current"]);
+});
 
 test("database binding prefills the complete query even when candidates contain no highlights", async () => {
     const f = fixture(false, ["editor.ref.newFile", "editor.ref.newSubDoc", "editor.ref.newFileAtPath"]);

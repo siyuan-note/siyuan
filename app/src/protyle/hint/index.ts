@@ -25,7 +25,7 @@ import {FLASHCARD_SLASH_TYPES} from "../../card/flashcardV2AuthoringTypes";
 import {getFrequentSlashItems, recordSlashExecution} from "./frequentSlashStorage";
 import {escapeAttr} from "../../util/escape";
 import {createDailyNoteReference} from "./dailyNote";
-import {getPreRefHints} from "./preBlockRef";
+import {appendPreRefSearchItems, getPreRefHints} from "./preBlockRef";
 import {captureDailyNoteSelection, insertDailyNoteReference} from "./dailyNoteSelection";
 import {
     getBlockRefAnchorText,
@@ -1117,7 +1117,7 @@ export class Hint {
                         }
                         blockRefHTML = `<span data-type="block-ref" data-id="${item.id}" data-subtype="${getAVBindingCandidateSubtype(item.ial, avStaticTextKey)}">${refText}</span>`;
                     } else {
-                        const text = sheet ? escapeHtml(oldValue) : oldValue;
+                        const text = escapeHtml(oldValue);
                         blockRefHTML = `<span data-type="block-ref" data-id="${item.id}" data-subtype="s">${text}</span>`;
                     }
                     searchHTML += `<button style="width: calc(100% - 16px)" class="b3-list-item b3-list-item--two${index === 0 ? " b3-list-item--focus" : ""}" data-value="${encodeURIComponent(blockRefHTML)}">
@@ -1130,15 +1130,7 @@ ${genHintItemHTML(item)}
                 list.innerHTML = searchHTML;
                 void preRefs.then(items => {
                     if (!items.length || !isCurrent() || searchElement.value !== searchParam.k) return;
-                    const before = response.blocks.length ? list.children[list.children.length - response.blocks.length] : undefined;
-                    if (!createHTML && !before) list.replaceChildren();
-                    const html = items.map((item, i) => {
-                        const focus = !i && !createHTML && !before ? " b3-list-item--focus" : "";
-                        return `<button class="b3-list-item b3-list-item--two${focus}" data-value="${encodeURIComponent(item.value)}">${item.html}</button>`;
-                    }).join("");
-                    if (before) before.insertAdjacentHTML("beforebegin", html);
-                    else list.insertAdjacentHTML("beforeend", html);
-                    if (!sheet) setPosition(this.element, parseInt(this.element.style.left), parseInt(this.element.style.right));
+                    appendPreRefSearchItems(protyle, list, items, !!createHTML, response.blocks.length);
                 });
                 if (!sheet) setPosition(this.element, parseInt(this.element.style.left), parseInt(this.element.style.right));
             });

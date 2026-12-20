@@ -231,7 +231,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and choose Pre-reference. You can reuse the title by typing its first few letters. On desktop, hover over the pre-reference to see all its sources. Click a source to open it. Click the text to open the menu, or tap it on mobile to open the bottom sheet. You can create a document, create a child document or choose a location."
+					"Data": " and choose Pre-reference. Alternatively, select text in one block, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ref"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on the toolbar, then select the pre-reference. You can change the search term to target a different title without changing the selected text. You can reuse the title by typing its first few letters. On desktop, hover over the pre-reference to see all its sources. Click a source to open it. Click the text to open the menu, or tap it on mobile to open the bottom sheet. You can create a document, create a child document or choose a location."
 				}
 			]
 		},

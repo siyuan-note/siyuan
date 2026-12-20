@@ -15,7 +15,9 @@ A pre-reference lets users refer to a document that does not yet exist or shares
 
 ### Inserting and managing pre-references
 
-On desktop, in the browser, and on mobile, use the existing `[[`, `【【`, and `((` completion menus. Typing `[[Opp` offers both the typed title and existing groups such as *Opportunity cost*. Each group appears once with its target notebook. A nonzero count on the right shows how many occurrences already exist. Hover over it for details. Partial titles only retrieve suggestions. Automatic matching still requires a full match. Omit the pre-reference entry for a unique document eligible for direct linking. Preserve the default selection, order and shortcuts of existing entries. A contiguous plain text selection within one block can also open the reference picker. Canceling preserves the selection.
+On desktop, in the browser, and on mobile, use the existing `[[`, `【【`, and `((` completion menus. Typing `[[Opp` offers both the typed title and existing groups such as *Opportunity cost*. Each group appears once with its target notebook. A nonzero count on the right shows how many occurrences already exist. Hover over it for details. Partial titles only retrieve suggestions. Automatic matching still requires a full match. Omit the pre-reference entry for a unique document eligible for direct linking. Preserve the default selection, order and shortcuts of existing entries.
+
+Select contiguous plain text in one block and choose Ref on the floating toolbar, or use the default desktop shortcut `Alt+[` (`⌥[` on macOS). On mobile, tap Ref to open the bottom sheet. The picker looks up pre-references for the selection immediately. Suggestions appear after the creation actions and before existing blocks without changing the default choice. Selecting a pre-reference keeps the original text as a static anchor. For example, select “this investment”, search for “Sunk cost” and choose its pre-reference. The text still reads “this investment” and the panel lists the occurrence under “Sunk cost”. Canceling preserves the selection.
 
 | Action | Result |
 |---|---|
@@ -223,6 +225,7 @@ Suppose device B creates *Medical report* in the same encrypted notebook while d
 
 | Scenario | Expected result |
 |---|---|
+| Select text and use Ref or its shortcut | Offer pre-references on first open. Changing the query keeps the original text and the panel counts the occurrence under the chosen target. Discard late results after dismissal, document switches or query changes |
 | Enable the panel in an older layout | Existing positions and visibility are preserved. Identical titles in different notebooks have separate rows. Filtering and sorting retain accurate group and occurrence counts. Unlocked encrypted notebooks remain excluded |
 | Select an existing block in the panel | Nothing changes until confirmation. The remaining counts update and unlisted source blocks stay untouched |
 | Type a partial title and receive ordinary search results first | Show both the typed title and the matching group. Late responses preserve focus and automatic matching rules |

@@ -1,5 +1,7 @@
 import {getAllEditor} from "../../layout/getAll";
 import {getConfiguredEntryVisibility} from "../../config/entryVisibility/runtime";
+import {getSelectionPosition} from "../util/selection";
+import {setPosition} from "../../util/setPosition";
 import {isMobile} from "../../util/functions";
 import {fetchSyncPost} from "../../util/fetch";
 import {escapeHtmlTextAndAttr as escape} from "../../util/escape";
@@ -146,6 +148,22 @@ export const queuePreRefCounts = (protyle: IProtyle, operations: IOperation[], u
             if (editor.wysiwyg?.element?.isConnected) await renderPreRefCounts(editor, [editor.wysiwyg.element]);
         }
     }, 350);
+};
+
+// 划选后首次打开与修改关键词共用插入位置。只补入新候选，保留搜索框选区和已有的键盘焦点。
+export const appendPreRefSearchItems = (protyle: IProtyle, list: Element, items: IHintData[], hasCreate: boolean, blockCount: number) => {
+    const before = blockCount ? list.children[list.children.length - blockCount] : undefined;
+    if (!hasCreate && !before) list.replaceChildren();
+    const html = items.map((item, i) => {
+        const focus = !i && !hasCreate && !before ? " b3-list-item--focus" : "";
+        return `<button class="b3-list-item b3-list-item--two${focus}" data-value="${encodeURIComponent(item.value)}">${item.html}</button>`;
+    }).join("");
+    if (before) before.insertAdjacentHTML("beforebegin", html);
+    else list.insertAdjacentHTML("beforeend", html);
+    if (list.parentElement === protyle.hint.element) {
+        const position = getSelectionPosition(protyle.wysiwyg.element, protyle.toolbar.range);
+        setPosition(protyle.hint.element, position.left, position.top + 26, 30);
+    }
 };
 
 export const getPreRefHints = async (key: string, protyle: IProtyle, dailyNotes: IHintData[] = [], anchor = ""): Promise<IHintData[]> => {

@@ -1,4 +1,6 @@
 {
+	"preRefGroupByNotebook": "Agrupar por cuaderno",
+	"preRefGroups": "Grupos de referencias previas: ${x}",
 	"refCloseAction": "Si no se encuentra el documento",
 	"insertPreBlockRef": "Insertar una referencia anticipada",
 	"cloudMCPLocalClient": "Una redirección local no permite verificar la identidad del cliente. Confirma que iniciaste la conexión.",

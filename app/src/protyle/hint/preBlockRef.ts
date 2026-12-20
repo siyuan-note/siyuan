@@ -7,6 +7,13 @@ import {canReferenceDailyNoteNotebook} from "../../util/dailyNote";
 import {isEncryptedBox} from "../../util/pathName";
 import type {PreBlockRefHint, PreBlockRefTargetInput} from "../../types/api";
 
+export const notifyPreRefDocks = (cmd: string) => {
+    if (cmd === "preRefChanged" || cmd === "preRefConverted" || cmd === "removeDoc" || cmd === "syncMergeResult" ||
+        cmd === "closeBox" || cmd === "openBox" || cmd === "notebookSortChanged" || cmd === "renameBox") {
+        document.querySelectorAll(".sy__preRef").forEach(panel => panel.dispatchEvent(new Event("preRefChanged")));
+    }
+};
+
 const panels = new Map<() => void, string>();
 
 export const registerPreRefPanel = (notebook: string, close: () => void) => {

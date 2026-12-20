@@ -83,7 +83,7 @@ const cases = async (source) => {
         "focusBlock", "focusByRange", "queueTransaction", "fetchPost", "openAttr", "processRender", "avRender",
         "getSelectAllBlockAction", "countBlockWord", "getTaskStatusItems", "replayDeps",
         "const {invalidateTrackedRangesByOperations, invalidateViewFoldRequests, handleViewFoldSourceOperation, " +
-        "updateBlock, syncTrackedRanges, applyViewFoldStates, queueHeadingNumberRefresh, refreshHeadingFoldIndicators} = replayDeps;" +
+        "updateBlock, syncTrackedRanges, applyViewFoldStates, queueHeadingNumberRefresh, queuePreRefCounts, refreshHeadingFoldIndicators} = replayDeps;" +
         source + "; return {initEditorTabs, openTabsMenu, changeTabs, selectAll, destroyTabsRender, onTransaction, bindTitleKeydown};")(
         {CB_GET_HISTORY: "history", ATTRIBUTE_EDITING: "data-editing"}, Menu, () => [],
         (_protyle, forward, undo) => { transactions.push({forward, undo}); },
@@ -102,7 +102,8 @@ const cases = async (source) => {
         () => "expand", ids => { selectedIDs = ids; }, () => [], {
             invalidateTrackedRangesByOperations: () => {}, invalidateViewFoldRequests: () => {},
             handleViewFoldSourceOperation: () => false, syncTrackedRanges: () => {},
-            applyViewFoldStates: () => {}, queueHeadingNumberRefresh: () => {}, refreshHeadingFoldIndicators: () => {},
+            applyViewFoldStates: () => {}, queueHeadingNumberRefresh: () => {}, queuePreRefCounts: () => {},
+            refreshHeadingFoldIndicators: () => {},
             updateBlock: (items, _protyle, operation) => items.forEach(item => { item.outerHTML = operation.data; }),
         });
 

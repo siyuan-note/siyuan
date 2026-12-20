@@ -1,4 +1,6 @@
 {
+	"preRefGroupByNotebook": "Groeperen op notitieboek",
+	"preRefGroups": "Groepen voorverwijzingen: ${x}",
 	"refCloseAction": "Als er geen document is gevonden",
 	"insertPreBlockRef": "Voorlopige verwijzing invoegen",
 	"cloudMCPLocalClient": "Bij een lokale terugkoppeling kan de identiteit van de client niet worden geverifieerd. Controleer of je deze verbinding zelf hebt gestart.",

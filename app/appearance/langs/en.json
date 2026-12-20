@@ -1,4 +1,6 @@
 {
+	"preRefGroupByNotebook": "Group by notebook",
+	"preRefGroups": "Pre-reference groups: ${x}",
 	"refCloseAction": "When no document is found",
 	"insertPreBlockRef": "Insert a pre-reference",
 	"cloudMCPLocalClient": "This client uses a local callback. Its identity is unverified. Confirm that you started this connection.",

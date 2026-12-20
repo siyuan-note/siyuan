@@ -1,4 +1,6 @@
 {
+	"preRefGroupByNotebook": "依筆記本分組",
+	"preRefGroups": "共 ${x} 組預引用",
 	"refCloseAction": "未找到文件時",
 	"insertPreBlockRef": "插入預引用",
 	"cloudMCPLocalClient": "用戶端使用本機回呼，身分未經驗證。請確認是你發起的連線。",

@@ -102,6 +102,8 @@ test("tag panels virtualize the complete tree and reorder only siblings", {timeo
                 await tree.update();
                 await waitForPaint();
                 const firstCount = panel.querySelectorAll("li").length;
+                const plainRows = !panel.querySelector(".b3-list-item__graphic") &&
+                    row("Project/A").querySelector(".counter")?.textContent === "1";
                 const toggle = row("Project").querySelector<HTMLElement>(".b3-list-item__toggle");
                 let clickedInsidePanel = false;
                 shell.addEventListener("click", event => { clickedInsidePanel = panel.contains(event.target as Node); }, {once: true});
@@ -138,7 +140,7 @@ test("tag panels virtualize the complete tree and reorder only siblings", {timeo
                         window.siyuan.config.readonly = true;
                         await tree.update();
                         const readOnly = !panel.querySelector('[draggable="true"]');
-                        return {full, firstCount, collapsed, clickedInsidePanel, expanded, filtered, restored, last, lastCount, activated, requests, order,
+                        return {full, firstCount, plainRows, collapsed, clickedInsidePanel, expanded, filtered, restored, last, lastCount, activated, requests, order,
                             readOnly, checkedSort, leadingCheck};
                     }
                 }});
@@ -182,6 +184,7 @@ test("tag panels virtualize the complete tree and reorder only siblings", {timeo
             });
             const report = JSON.parse(result.trim());
             assert.equal(report.full, true);
+            assert.equal(report.plainRows, true);
             assert.equal(report.collapsed && report.clickedInsidePanel && report.expanded, true);
             assert.equal(report.filtered && report.restored, true);
             assert.equal(report.last, true);

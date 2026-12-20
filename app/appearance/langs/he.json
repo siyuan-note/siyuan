@@ -1,4 +1,6 @@
 {
+	"preRefGroupByNotebook": "קיבוץ לפי מחברת",
+	"preRefGroups": "קבוצות של הפניות מקדימות: ${x}",
 	"refCloseAction": "כשלא נמצא מסמך",
 	"insertPreBlockRef": "הוספת הפניה מראש",
 	"cloudMCPLocalClient": "לא ניתן לאמת את זהות הלקוח בהפניה מקומית. יש לוודא שהחיבור הופעל על ידך.",

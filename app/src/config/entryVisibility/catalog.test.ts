@@ -571,6 +571,15 @@ test("dock catalog refreshes unique plugin docks and removes unloaded entries", 
     assert.equal(getDockEntryPosition(firstKey), undefined);
 });
 
+test("the pre-reference panel is a hidden built-in dock below backlinks", () => {
+    const keys = getEntryCatalogChildren("dock").map(item => item.key);
+    assert.equal(keys.indexOf("preRef"), keys.indexOf("backlink") + 1);
+    assert.equal(getEntryParentPath("dock.preRef"), "dock");
+    assert.equal(getEntryCatalogNode("dock.preRef").simple, false);
+    assert.equal(getEntryCatalogDefaultVisibility("dock.preRef"), false);
+    assert.equal(getEntryCatalogCustomDefaultVisibility("dock.preRef"), false);
+});
+
 test("dock catalog exposes the built-in default positions", () => {
     const positions = {
         file: "LeftTop",
@@ -578,6 +587,7 @@ test("dock catalog exposes the built-in default positions", () => {
         bookmark: "LeftBottom",
         tag: "LeftBottom",
         backlink: "RightBottom",
+        preRef: "RightBottom",
         agentChat: "RightTop",
         inbox: "LeftTop",
         graph: "RightTop",

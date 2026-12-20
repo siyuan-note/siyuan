@@ -1,4 +1,6 @@
 {
+	"preRefGroupByNotebook": "Not defterine göre grupla",
+	"preRefGroups": "Ön başvuru grupları: ${x}",
 	"refCloseAction": "Belge bulunamadığında",
 	"insertPreBlockRef": "Ön başvuru ekle",
 	"cloudMCPLocalClient": "Yerel geri çağrıyla istemcinin kimliği doğrulanamaz. Bu bağlantıyı sizin başlattığınızdan emin olun.",

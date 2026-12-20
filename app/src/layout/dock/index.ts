@@ -7,6 +7,7 @@ import {Files} from "./Files";
 import {Outline} from "./Outline";
 import {getAllModels, getAllTabs} from "../getAll";
 import {Bookmark} from "./Bookmark";
+import {PreRef} from "./PreRef";
 import {Tag} from "./Tag";
 import {Graph} from "./Graph";
 import {Model} from "../Model";
@@ -37,7 +38,7 @@ import {isTouchHoverInput} from "../../util/hoverInput";
 import {getDockBarWidth, isDockBarPointerOver, setDockBarHover, setDockBarPointerOver,
     syncDockBarVisibility} from "./barVisibility";
 
-const TYPES = ["file", "outline", "inbox", "bookmark", "tag", "graph", "globalGraph", "backlink", "agentChat"];
+const TYPES = ["file", "outline", "inbox", "bookmark", "tag", "graph", "globalGraph", "backlink", "preRef", "agentChat"];
 const DEFAULT_DOCK_SIZE = 232;
 const WIDE_DOCK_SIZE = 320;
 const WIDE_DOCK_TYPES = ["graph", "globalGraph", "backlink", "inbox"];
@@ -862,6 +863,12 @@ export class Dock {
                             callback: (tab: Tab) => {
                                 tab.addModel(new Bookmark(this.app, tab));
                             }
+                        });
+                        break;
+                    case "preRef":
+                        tab = new Tab({
+                            callback: (tab: Tab) => tab.addModel(new PreRef(this.app, tab.panelElement,
+                                () => this.toggleModel("preRef", false, true))),
                         });
                         break;
                     case "tag":

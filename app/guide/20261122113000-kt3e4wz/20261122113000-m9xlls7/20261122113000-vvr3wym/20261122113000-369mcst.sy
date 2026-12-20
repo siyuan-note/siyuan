@@ -222,6 +222,74 @@
 			]
 		},
 		{
+			"ID": "20261220152315-o6v7f3v",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261220152315-o6v7f3v",
+				"updated": "20261220152315"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Чтобы увидеть все ещё не преобразованные ссылки, на компьютере щёлкните правой кнопкой мыши по значку "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Обратные ссылки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " на правой боковой панели, включите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Предварительная ссылка"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и нажмите на появившийся значок. На мобильном устройстве включите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Предварительная ссылка"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " в разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Внешний вид"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Расположение левой и правой боковых панелей"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и откройте панель из правого бокового меню. Ссылки сгруппированы по целевым блокнотам. Число в конце строки показывает, сколько раз встречается ссылка. Выберите строку, чтобы увидеть источники, создать документ или сослаться на существующий блок. Предварительные ссылки из зашифрованных блокнотов видны только внутри этих блокнотов."
+				}
+			]
+		},
+		{
 			"ID": "20261219162727-3e8wj69",
 			"Type": "NodeParagraph",
 			"Properties": {

@@ -1,3 +1,27 @@
+.sy__preRef {
+  .b3-list {
+    overflow: auto;
+    padding-block: 4px 8px;
+  }
+
+  .b3-list-item {
+    width: calc(100% - 8px);
+    margin-inline: 4px;
+  }
+
+  .b3-list-item__meta {
+    max-width: 36%;
+  }
+
+  .pre-ref-dock__flat .b3-list-item {
+    padding-inline-start: 12px;
+  }
+
+  .pre-ref-dock__group .b3-list-item {
+    padding-inline-start: 36px;
+  }
+}
+
 .pre-ref {
   display: flex;
   flex-direction: column;
@@ -8,6 +32,11 @@
 
   > * {
     flex-shrink: 0;
+  }
+
+  &__count {
+    display: inline-flex;
+    align-items: center;
   }
 
   &__footer {

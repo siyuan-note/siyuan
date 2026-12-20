@@ -7,7 +7,7 @@ import {test} from "node:test";
 import {promisify} from "node:util";
 import {ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
-const browserCases = async (code: string) => {
+const browserCases = async (code: string, groupCode: string) => {
     const check: typeof assert = require("node:assert/strict");
     const notebook = {id: "box", name: "Notebook"};
     const candidates: {id: string, path: string}[] = [];
@@ -70,7 +70,7 @@ const browserCases = async (code: string) => {
         updateTransaction: (): void => undefined,
     };
     const module = {};
-    const siyuan = {menus: {menu}, languages: new Proxy({}, {get: (_, key) => key}), config: {editor: {floatWindowDelay: 0}}, zIndex: 0};
+    const siyuan = {notebooks: [notebook], menus: {menu}, languages: new Proxy({}, {get: (_, key) => key}), config: {editor: {floatWindowDelay: 0}}, zIndex: 0};
     new Function("require", "exports", "window", "Lute", code)(() => mock, module, {siyuan, setTimeout: window.setTimeout.bind(window), addEventListener: window.addEventListener.bind(window)}, {UnEscapeHTMLStr: (t: string) => t});
     const open = async (hover = false, reuse = false) => {
         if (!reuse) document.body.innerHTML = '<div data-node-id="current"><span data-type="pre-block-ref" data-target="Budget" data-notebook="box" data-subtype="d">Budget</span></div>';
@@ -149,7 +149,8 @@ const browserCases = async (code: string) => {
     check.equal(position.x, marker.getBoundingClientRect().left);
     check.ok(position.y > marker.getBoundingClientRect().bottom);
     check.equal(marker.textContent, "Budget");
-    check.equal(panel.querySelector(".pre-ref__sources").getAttribute("aria-label"), "preRefSources (3)");
+    check.equal(panel.querySelector(".pre-ref__sources").getAttribute("aria-label"), "preRefSources 3");
+    check.equal(panel.querySelector(".pre-ref__count .counter").textContent, "3");
     panel.dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowDown", bubbles: true}));
     check.equal(document.activeElement, panel.querySelector(".pre-ref__create button"));
     panel.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape", bubbles: true}));
@@ -169,11 +170,40 @@ const browserCases = async (code: string) => {
     check.ok(confirm.hasAttribute("disabled"));
     check.equal(document.querySelectorAll("input[type=checkbox]:not([hidden])").length, 1);
     get("input[type=checkbox]:not([hidden])").click();
-    check.match(confirm.textContent, /\(2\)/);
+    check.equal(confirm.querySelector(".counter").textContent, "2");
     confirm.click();
     check.equal(requests.length, 1);
     check.equal(requests[0].id, "current");
     check.deepEqual(requests[0].blockIDs, ["other"]);
+    await new Promise(resolve => setTimeout(resolve, 0));
+    menu.remove();
+    candidates.length = 0;
+    const group = {} as typeof import("./preRefGroup");
+    const search: {id: string, rootID: string}[] = [];
+    const deps = {...mock, ...module,
+        searchRef: async (input: typeof search[number]) => {
+            search.push(input);
+            return mock.searchRef();
+        },
+        confirmDialog: (options: {confirm: () => void}) => options.confirm(),
+    };
+    new Function("require", "exports", "window", groupCode)(() => deps, group, {siyuan});
+    const row = document.createElement("button");
+    document.body.appendChild(row);
+    group.bindPreRefGroup({} as import("../../index").App, row,
+        {notebook: "box", kind: "document", value: "Budget", count: 3}, new AbortController().signal);
+    row.click();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    check.equal(get(".pre-ref__create").childElementCount, 2);
+    check.equal(get(".pre-ref__count .counter").textContent, "3");
+    get('button[aria-expanded="false"]').click();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    check.equal(search[0].id, "");
+    check.equal(search[0].rootID, "");
+    get('button[data-id="found"]').click();
+    check.equal(requests.length, 2);
+    check.equal(requests[1].id, "found");
+    check.deepEqual(requests[1].blockIDs, ["other", "current"]);
     return "Pre-reference panel passed";
 };
 
@@ -181,12 +211,12 @@ test("pre-reference panel separates browsing, editing and explicit source select
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 45000,
 }, async () => {
-    const source = transpileModule(readFileSync(path.join(__dirname, "preBlockRefDialog.ts"), "utf8"), {
+    const compile = (name: string) => transpileModule(readFileSync(path.join(__dirname, name), "utf8"), {
         compilerOptions: {target: ScriptTarget.ES2021, module: ModuleKind.CommonJS},
     }).outputText;
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-pre-ref-"));
     const script = path.join(temporary, "run.cjs");
-    const expression = `const __name = value => value; (${browserCases.toString()})(${JSON.stringify(source)})`;
+    const expression = `const __name = value => value; (${browserCases.toString()})(${JSON.stringify(compile("preBlockRefDialog.ts"))}, ${JSON.stringify(compile("preRefGroup.ts"))})`;
     writeFileSync(script, `const {app, BrowserWindow} = require("electron");
 app.setPath("userData", ${JSON.stringify(path.join(temporary, "profile"))});
 app.commandLine.appendSwitch("disable-gpu");

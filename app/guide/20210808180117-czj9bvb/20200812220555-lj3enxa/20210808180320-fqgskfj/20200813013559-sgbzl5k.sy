@@ -222,6 +222,74 @@
 			]
 		},
 		{
+			"ID": "20261220152315-bj6rk6e",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261220152315-bj6rk6e",
+				"updated": "20261220152315"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "想集中查看还没转换的预引用？桌面端右键单击右侧停靠栏的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "反向链接"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 图标，勾选 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "预引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，再点击下方的预引用图标。移动端在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "外观"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "左右栏布局"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中启用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "预引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，从右侧栏打开。面板按目标笔记本分组，行尾数字表示引用处数。点击一行可查看来源、新建文档或引用已有块。加密笔记本中的预引用仅在原笔记本内查看。"
+				}
+			]
+		},
+		{
 			"ID": "20261219162727-t4iey08",
 			"Type": "NodeParagraph",
 			"Properties": {

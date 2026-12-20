@@ -59,7 +59,7 @@ test("side panel layout selects initial defaults, remembers activated tabs and f
             bookmark: {update: () => {}}, backlink: {update: () => {}},
         }}}},
         document: {
-            getElementById: (id: string) => id === "sidebar" ? left : right,
+            getElementById: (id: string) => id === "sidebar" ? left : id === "sidebarRight" ? right : null,
             querySelectorAll: (): DockElement[] => [],
             querySelector: (selector: string) => {
                 const type = selector.match(/sidebar-(.*?)(-tab)?"/);

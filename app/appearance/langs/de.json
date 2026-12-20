@@ -1,4 +1,6 @@
 {
+	"preRefGroupByNotebook": "Nach Notizbuch gruppieren",
+	"preRefGroups": "Gruppen von Vorabverweisen: ${x}",
 	"refCloseAction": "Wenn kein Dokument gefunden wird",
 	"insertPreBlockRef": "Vorverweis einfügen",
 	"cloudMCPLocalClient": "Bei einem lokalen Rückruf lässt sich die Identität des Clients nicht prüfen. Vergewissere dich, dass du die Verbindung gestartet hast.",

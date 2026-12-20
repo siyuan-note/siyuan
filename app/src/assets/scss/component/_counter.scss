@@ -1,19 +1,32 @@
 .counter {
-  margin-left: 4px;
-  line-height: 22px;
-  padding: 0 8px;
-  color: var(--b3-theme-on-surface-light);
-  border-radius: var(--b3-border-radius);
+  display: inline-block;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  align-self: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  margin-inline-start: 4px;
+  border-radius: var(--b3-border-radius-s);
+  color: var(--b3-theme-on-surface);
   font-size: 12px;
+  font-weight: normal;
+  font-variant-numeric: tabular-nums;
+  line-height: 20px;
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+  unicode-bidi: isolate;
   user-select: none;
-  height: 22px;
 
-  &--right {
-    width: 32px;
-    text-align: right;
+  &:not(:empty),
+  &--compact,
+  &--bg {
+    background-color: var(--b3-list-hover);
   }
 
-  &--bg {
-    background-color: var(--b3-theme-surface);
+  &--right {
+    min-width: 32px;
+    text-align: right;
   }
 }

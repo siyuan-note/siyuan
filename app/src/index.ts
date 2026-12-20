@@ -4,7 +4,7 @@ import {registerDatePickerWindow} from "./datePicker/panel";
 import {refreshSettingConfig} from "./config/setting/sync";
 import {closeNotebookHistoryDialogs} from "./history/notebookDialogs";
 import {closeDocumentTitleDialogs} from "./protyle/header/documentTitleDialogs";
-import {closePreRefPanels} from "./protyle/hint/preBlockRef";
+import {closePreRefPanels, notifyPreRefDocks} from "./protyle/hint/preBlockRef";
 import {showPreRefConversion} from "./protyle/hint/preBlockRefNotice";
 import {clearDocumentCreationPlans} from "./util/configuredDocument";
 import {closeNotebookLivePhotos} from "./protyle/preview/livePhoto";
@@ -115,6 +115,7 @@ export class App {
             msgCallback: (data) => {
                 emitToPlugins("ws-main", data);
                 if (data) {
+                    notifyPreRefDocks(data.cmd);
                     switch (data.cmd) {
                         case "logoutAuth":
                             redirectToCheckAuth();

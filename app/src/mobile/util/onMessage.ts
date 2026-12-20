@@ -2,7 +2,7 @@ import {openMobileFileById} from "../editor";
 import {refreshSettingConfig} from "../../config/setting/sync";
 import {closeNotebookHistoryDialogs} from "../../history/notebookDialogs";
 import {closeDocumentTitleDialogs} from "../../protyle/header/documentTitleDialogs";
-import {closePreRefPanels} from "../../protyle/hint/preBlockRef";
+import {closePreRefPanels, notifyPreRefDocks} from "../../protyle/hint/preBlockRef";
 import {showPreRefConversion} from "../../protyle/hint/preBlockRefNotice";
 import {clearDocumentCreationPlans} from "../../util/configuredDocument";
 import {closeNotebookLivePhotos} from "../../protyle/preview/livePhoto";
@@ -49,6 +49,7 @@ const dispatchMobileSidePanelConfigChange = () => {
 
 export const onMessage = (app: App, data: IWebSocketData) => {
     if (data) {
+        notifyPreRefDocks(data.cmd);
         switch (data.cmd) {
             case "syncPending":
                 document.getElementById("toolbarSync").classList.toggle("fn__none", !(data.data === true &&

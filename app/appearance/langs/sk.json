@@ -1,4 +1,6 @@
 {
+	"preRefGroupByNotebook": "Zoskupiť podľa zápisníka",
+	"preRefGroups": "Skupiny predbežných odkazov: ${x}",
 	"refCloseAction": "Ak sa dokument nenájde",
 	"insertPreBlockRef": "Vložiť predbežný odkaz",
 	"cloudMCPLocalClient": "Pri lokálnom presmerovaní sa nedá overiť identita klienta. Uistite sa, že ste pripojenie spustili.",

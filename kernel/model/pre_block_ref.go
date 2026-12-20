@@ -101,7 +101,7 @@ func preRefContext(text, anchor string) string {
 	return excerpt
 }
 
-// 批量读取补全和正文角标。传入的目标和建议都必须重新校验笔记本边界，不返回任何来源内容。
+// 批量读取补全和移动端抽屉计数。传入的目标和建议都必须重新校验笔记本边界，不返回任何来源内容。
 func preRefHints(source string, first treenode.PreRefKey, options *apicontract.PreBlockRefHints) (*apicontract.PreBlockRefInfo, error) {
 	if len(options.Additional) > 127 {
 		return nil, errPreRefTarget
@@ -187,6 +187,46 @@ func preRefInfo(key treenode.PreRefKey) (*apicontract.PreBlockRefInfo, error) {
 	return ret, nil
 }
 
+// 全局面板不枚举加密库。每个普通笔记本在本次查询中只检查一次，避免按行读取来源文档。
+func ListPreBlockRefs() ([]apicontract.PreBlockRefGroup, error) {
+	if !syncLock.TryLock() {
+		return nil, errPreRefBusy
+	}
+	defer syncLock.Unlock()
+	if !databaseIndexDataLock.TryLock() {
+		return nil, errPreRefBusy
+	}
+	defer databaseIndexDataLock.Unlock()
+	groups, err := sql.CountPreRefGroups()
+	if err != nil {
+		return nil, errPreRefBusy
+	}
+	allowed := map[string]bool{}
+	visible := func(box string) bool {
+		if ok, found := allowed[box]; found {
+			return ok
+		}
+		allowed[box] = !IsEncryptedBox(box) && checkDocumentPathNotebook(box) == nil
+		return allowed[box]
+	}
+	ret := make([]apicontract.PreBlockRefGroup, 0, len(groups))
+	for key, sources := range groups {
+		if !visible(key.Box) {
+			continue
+		}
+		count := 0
+		for box, n := range sources {
+			if visible(box) {
+				count += n
+			}
+		}
+		if count > 0 {
+			ret = append(ret, apicontract.PreBlockRefGroup{Notebook: key.Box, Kind: key.Kind, Value: key.Target, Count: count})
+		}
+	}
+	return ret, nil
+}
+
 func GetPreBlockRef(request apicontract.GetPreBlockRefRequest) (*apicontract.PreBlockRefInfo, error) {
 	if !syncLock.TryLock() {
 		return nil, errPreRefBusy
@@ -261,8 +301,16 @@ func convertPreRefMarks(tree *parse.Tree, key treenode.PreRefKey, id, title stri
 	return
 }
 
+type preRefMatch int
+
+const (
+	preRefAutomatic preRefMatch = iota
+	preRefSelectedDocument
+	preRefSelectedBlock
+)
+
 // 每篇文档只保存一次。比较认证源快照，避免用索引生成时的旧内容覆盖并发编辑。
-func savePreRefSource(tree *parse.Tree, original []byte, key treenode.PreRefKey, targetID string, manual bool) error {
+func savePreRefSource(tree *parse.Tree, original []byte, key treenode.PreRefKey, targetID string, match preRefMatch) error {
 	if util.ReadOnly || util.IsExiting.Load() || !IsSameCryptoBoundary(tree.Box, key.Box) {
 		return errPreRefBusy
 	}
@@ -277,8 +325,15 @@ func savePreRefSource(tree *parse.Tree, original []byte, key treenode.PreRefKey,
 			if treenode.GetBlockTreeInExactBox(targetID, key.Box) == nil {
 				return errPreRefBusy
 			}
+			// 仅明确选取已有块时跳过同名检查，写入前仍须验证目标确实位于指定普通笔记本。
+			if match == preRefSelectedBlock {
+				if IsEncryptedBox(key.Box) || checkDocumentPathNotebook(key.Box) != nil {
+					return errPreRefBusy
+				}
+				return nil
+			}
 			ids, err := preRefTargetIDs(key)
-			if err != nil || !slices.Contains(ids, targetID) || !manual && len(ids) != 1 {
+			if err != nil || !slices.Contains(ids, targetID) || match == preRefAutomatic && len(ids) != 1 {
 				return errPreRefBusy
 			}
 		}
@@ -295,7 +350,7 @@ func savePreRefSource(tree *parse.Tree, original []byte, key treenode.PreRefKey,
 	return nil
 }
 
-func resolvePreRefSources(key, destination treenode.PreRefKey, target apicontract.PreBlockRefCandidate, selected map[string]bool, manual bool, result *apicontract.PreBlockRefResult) error {
+func resolvePreRefSources(key, destination treenode.PreRefKey, target apicontract.PreBlockRefCandidate, selected map[string]bool, match preRefMatch, result *apicontract.PreBlockRefResult) error {
 	rows, err := sql.PreRefSources(key)
 	if err != nil {
 		return errPreRefBusy
@@ -326,7 +381,7 @@ func resolvePreRefSources(key, destination treenode.PreRefKey, target apicontrac
 		if count == 0 {
 			continue
 		}
-		if err = savePreRefSource(tree, original, destination, target.ID, manual); err != nil {
+		if err = savePreRefSource(tree, original, destination, target.ID, match); err != nil {
 			result.Failed += count
 			continue
 		}
@@ -389,12 +444,12 @@ func InsertPreBlockRef(request apicontract.InsertPreBlockRefRequest) (result *ap
 		}
 		block.AppendChild(n)
 		treenode.RefreshUpdated(block)
-		if err = savePreRefSource(tree, original, key, result.ID, false); err != nil {
+		if err = savePreRefSource(tree, original, key, result.ID, preRefAutomatic); err != nil {
 			return err
 		}
 		if len(info.Candidates) == 1 {
 			// 追加已成功，不能因其他来源暂时无法写入而引导调用方再次追加。
-			if err = resolvePreRefSources(key, key, info.Candidates[0], nil, false, result); err != nil {
+			if err = resolvePreRefSources(key, key, info.Candidates[0], nil, preRefAutomatic, result); err != nil {
 				result.Failed = len(info.Sources)
 			}
 		}
@@ -426,6 +481,34 @@ func ResolvePreBlockRef(request apicontract.ResolvePreBlockRefRequest) (result *
 				selected[id] = true
 			}
 		}
+		if request.ExistingBlock {
+			// 面板没有当前光标，确认只覆盖已列出的来源块。不得把并发新增的其他来源也改向。
+			if request.All || IsEncryptedBox(key.Box) || !ast.IsNodeIDPattern(request.ID) || selected[request.ID] {
+				return errPreRefTarget
+			}
+			destination := key
+			if request.Destination != "" {
+				destination.Box = request.Destination
+			}
+			if IsEncryptedBox(destination.Box) || checkDocumentPathNotebook(destination.Box) != nil {
+				return errPreRefTarget
+			}
+			bt := treenode.GetBlockTreeInExactBox(request.ID, destination.Box)
+			if bt == nil {
+				return errPreRefTarget
+			}
+			tree, _, readErr := filesys.LoadTreeSnapshot(destination.Box, bt.Path, util.NewLute())
+			if readErr != nil || tree.ID != bt.RootID {
+				return errPreRefBusy
+			}
+			node := treenode.GetNodeInTree(tree, request.ID)
+			if node == nil || !node.IsBlock() {
+				return errPreRefTarget
+			}
+			candidate := apicontract.PreBlockRefCandidate{ID: request.ID, Title: getNodeRefText(node)}
+			result = &apicontract.PreBlockRefResult{Type: "block-ref", ID: request.ID, Info: info}
+			return resolvePreRefSources(key, destination, candidate, selected, preRefSelectedBlock, result)
+		}
 		// 仅显式整组改向时允许另一个普通笔记本。来源仍按原分组读取，写入前按新分组复核目标。
 		destination := key
 		candidates := info.Candidates
@@ -451,7 +534,7 @@ func ResolvePreBlockRef(request apicontract.ResolvePreBlockRefRequest) (result *
 		for _, c := range candidates {
 			if c.ID == request.ID {
 				result = &apicontract.PreBlockRefResult{Type: "block-ref", ID: c.ID, Info: info}
-				return resolvePreRefSources(key, destination, c, selected, true, result)
+				return resolvePreRefSources(key, destination, c, selected, preRefSelectedDocument, result)
 			}
 		}
 		return errPreRefTarget
@@ -517,7 +600,7 @@ func flushPreRefScope(scope string) {
 				return err
 			}
 			result := &apicontract.PreBlockRefResult{ID: meta.ID}
-			if err := resolvePreRefSources(key, key, apicontract.PreBlockRefCandidate{ID: meta.ID, Title: meta.Title.Text}, nil, false, result); err != nil {
+			if err := resolvePreRefSources(key, key, apicontract.PreBlockRefCandidate{ID: meta.ID, Title: meta.Title.Text}, nil, preRefAutomatic, result); err != nil {
 				return err
 			}
 			// 仅广播目标标识和实际写入的处数，不把标题、路径或来源正文传给其他窗口。

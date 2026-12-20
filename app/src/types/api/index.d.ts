@@ -2254,6 +2254,8 @@ export type PluginSnapshotsData = { "pageCount": number; "snapshots": Array<Plug
 
 export type PreBlockRefCandidate = { "id": string; "path": string; "title": string; };
 
+export type PreBlockRefGroup = { "count": number; "kind": string; "notebook": string; "value": string; };
+
 export type PreBlockRefHint = { "count": number; "kind": string; "matches": number; "notebook": string; "uniqueID": string; "value": string; };
 
 export type PreBlockRefHintsInput = { "additional"?: Array<PreBlockRefTargetInput>; "related"?: boolean; };
@@ -2412,7 +2414,7 @@ export type ResolveDocPathRequestInput = { "notebook": string; "segments": Array
 
 export type ResolveDocPathResult = (ResolvedDocumentPathData & { "reason"?: never; }) | (DocumentAddressingFailure & { "candidates"?: never; "candidatesTruncated"?: never; "nameConditions"?: never; "nextIndex"?: never; "resolved"?: never; "start"?: never; "status"?: never; });
 
-export type ResolvePreBlockRefRequestInput = { "all"?: boolean; "blockIDs"?: Array<string>; "destination"?: string; "id": string; "notebook": string; "target": PreBlockRefTargetInput; };
+export type ResolvePreBlockRefRequestInput = { "all"?: boolean; "blockIDs"?: Array<string>; "destination"?: string; "existingBlock"?: boolean; "id": string; "notebook": string; "target": PreBlockRefTargetInput; };
 
 export type ResolvedDocumentPathData = { "candidates": Array<DocumentPath> | null; "candidatesTruncated": boolean; "nameConditions": Array<DocumentNameCondition> | null; "nextIndex": number; "resolved": DocumentPath | null; "start": DocumentLocation; "status": "resolved" | "missing" | "ambiguous"; };
 
@@ -5893,6 +5895,17 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin","writable"];
     };
     /**
+     * 列出已打开的普通笔记本中的预引用分组和处数。只读，管理员可用，无请求参数。
+     * 不含加密笔记本、来源上下文和候选文档。没有分组时返回空数组，索引忙时返回 -1。
+     */
+    "/api/block/listPreBlockRefs": {
+        request: EmptyRequestInput;
+        response: { "code": 0; "data": Array<PreBlockRefGroup> | null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "none";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
      * 要求管理员身份，保留只读保护及加密笔记本请求租约；请求必须提供文档 id 和 notebook。
      * 保存历史后在一次可撤销事务中转换能够完整解析的旧 mindmap 列表，返回 converted 数量与文档脑图的
      * 权威 blocks（id、dom）。重复请求返回当前块内容而不重复转换，不完整的原文保持不变。
@@ -5950,7 +5963,8 @@ export interface APIPOSTRoutes {
     /**
      * 在当前候选中选择文档并转换指定来源或整组预引用，跳过目标自身和失效来源。
      * 需要管理员写权限和笔记本访问租约，不支持跨加密边界。无效选择返回 -1，部分失败由 failed 指示。
-     * 默认目标必须位于原笔记本。仅在跨普通笔记本创建同名文档并改向整组时指定 destination 和 all。
+     * 默认目标必须位于原笔记本。跨普通笔记本创建同名文档并改向整组时指定 destination 和 all。
+     * existingBlock 仅限普通笔记本，必须明确指定来源 blockIDs，允许选择非同名文档或内容块。
      */
     "/api/block/resolvePreBlockRef": {
         request: ResolvePreBlockRefRequestInput;

@@ -1,4 +1,6 @@
 {
+	"preRefGroupByNotebook": "Grupuj według notatnika",
+	"preRefGroups": "Grupy wstępnych odwołań: ${x}",
 	"refCloseAction": "Gdy nie znaleziono dokumentu",
 	"insertPreBlockRef": "Wstaw odwołanie wstępne",
 	"cloudMCPLocalClient": "Lokalne przekierowanie nie pozwala potwierdzić tożsamości klienta. Upewnij się, że to Ty nawiązujesz połączenie.",

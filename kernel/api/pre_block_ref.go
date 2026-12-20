@@ -10,6 +10,14 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/model"
 )
 
+var listPreBlockRefs = contractHandler(apicontract.ListPreBlockRefs, func(c *gin.Context, _ apicontract.EmptyRequest) apicontract.Response[[]apicontract.PreBlockRefGroup] {
+	groups, err := model.ListPreBlockRefs()
+	if err != nil {
+		return apicontract.Failure[[]apicontract.PreBlockRefGroup](-1, err.Error())
+	}
+	return apicontract.Success(groups)
+})
+
 var getPreBlockRef = contractHandler(apicontract.GetPreBlockRef, func(c *gin.Context, request apicontract.GetPreBlockRefRequest) apicontract.Response[*apicontract.PreBlockRefInfo] {
 	if err := holdEncryptedBoxRequest(c, request.Notebook); err != nil {
 		return apicontract.Failure[*apicontract.PreBlockRefInfo](-1, model.Conf.Language(314))

@@ -218,6 +218,74 @@
 			]
 		},
 		{
+			"ID": "20261220152315-8njfjow",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261220152315-8njfjow",
+				"updated": "20261220152315"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "想集中查看還沒轉換的預引用嗎？桌面端在右側停駐列的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "反向連結"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 圖示上按右鍵，勾選 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "預引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，再點選下方的預引用圖示。行動裝置在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "外觀"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "左右欄佈局"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中啟用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "預引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，從右側欄開啟。面板依目標筆記本分組，列尾數字表示引用次數。點選一列可查看來源、建立文件或引用已有區塊。加密筆記本中的預引用僅能在原筆記本內查看。"
+				}
+			]
+		},
+		{
 			"ID": "20261219162727-ujb7759",
 			"Type": "NodeParagraph",
 			"Properties": {

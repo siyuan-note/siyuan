@@ -1,4 +1,6 @@
 {
+	"preRefGroupByNotebook": "Raggruppa per taccuino",
+	"preRefGroups": "Gruppi di riferimenti preliminari: ${x}",
 	"refCloseAction": "Se non viene trovato alcun documento",
 	"insertPreBlockRef": "Inserisci un preriferimento",
 	"cloudMCPLocalClient": "Un callback locale non consente di verificare l’identità del client. Assicurati di aver avviato la connessione.",

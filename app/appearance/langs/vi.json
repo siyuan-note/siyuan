@@ -1,4 +1,6 @@
 {
+	"preRefGroupByNotebook": "Nhóm theo sổ tay",
+	"preRefGroups": "Nhóm tham chiếu trước: ${x}",
 	"refCloseAction": "Khi không tìm thấy tài liệu",
 	"insertPreBlockRef": "Chèn tham chiếu trước",
 	"cloudMCPLocalClient": "Lệnh gọi lại cục bộ không thể xác minh danh tính của máy khách. Hãy đảm bảo bạn đã bắt đầu kết nối này.",

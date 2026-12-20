@@ -1,4 +1,6 @@
 {
+	"preRefGroupByNotebook": "Agrupar por caderno",
+	"preRefGroups": "Grupos de pré-referências: ${x}",
 	"refCloseAction": "Quando nenhum documento for encontrado",
 	"insertPreBlockRef": "Inserir pré-referência",
 	"cloudMCPLocalClient": "Um retorno de chamada local não permite verificar a identidade do cliente. Confirme que você iniciou a conexão.",

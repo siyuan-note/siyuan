@@ -735,6 +735,9 @@ const dockBuiltinChildren = [
     node("bookmark", lang("bookmark")),
     node("tag", lang("tag")),
     node("backlink", lang("backlinks")),
+    node("preRef", lang("preBlockRef"), false, undefined, undefined, {
+        defaultVisible: () => false, customDefaultVisible: false,
+    }),
     node("agentChat", lang("ai")),
     node("inbox", lang("inbox"), false),
     node("graph", lang("graphView"), false),
@@ -747,6 +750,7 @@ const dockBuiltinPositions = new Map<string, TPluginDockPosition>([
     ["bookmark", "LeftBottom"],
     ["tag", "LeftBottom"],
     ["backlink", "RightBottom"],
+    ["preRef", "RightBottom"],
     ["agentChat", "RightTop"],
     ["inbox", "LeftTop"],
     ["graph", "RightTop"],

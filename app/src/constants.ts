@@ -884,6 +884,12 @@ export abstract class Constants {
                     show: false,
                     icon: "iconLink",
                     hotkeyLangId: "backlinks",
+                }, {
+                    type: "preRef",
+                    size: {width: 280, height: 0},
+                    show: false,
+                    icon: "iconRef",
+                    hotkeyLangId: "preBlockRef",
                 }]
             ]
         }

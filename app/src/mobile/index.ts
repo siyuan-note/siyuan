@@ -136,6 +136,7 @@ class App {
                     outline: null,
                     file: null,
                     bookmark: null,
+                    preRef: null,
                     tag: null,
                     backlink: null,
                     inbox: null,

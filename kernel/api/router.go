@@ -453,6 +453,7 @@ func registerSearchRoutes(ginServer *gin.Engine) {
 
 // registerBlockRoutes 注册本域的契约路由。
 func registerBlockRoutes(ginServer *gin.Engine) {
+	ginServer.Handle("POST", "/api/block/listPreBlockRefs", contractRouteHandlers(apicontract.ListPreBlockRefs, listPreBlockRefs)...)
 	ginServer.Handle("POST", "/api/block/getPreBlockRef", contractRouteHandlers(apicontract.GetPreBlockRef, getPreBlockRef)...)
 	ginServer.Handle("POST", "/api/block/insertPreBlockRef", contractRouteHandlers(apicontract.InsertPreBlockRef, insertPreBlockRef)...)
 	ginServer.Handle("POST", "/api/block/resolvePreBlockRef", contractRouteHandlers(apicontract.ResolvePreBlockRef, resolvePreBlockRef)...)

@@ -6,6 +6,7 @@ package sql
 
 import (
 	"database/sql"
+	"sync/atomic"
 
 	"github.com/88250/lute/ast"
 	"github.com/88250/lute/parse"
@@ -34,10 +35,20 @@ type PreRefSource struct {
 	Box, RootID, BlockID, Content, Subtype, Context string
 }
 
+// 面板只订阅普通笔记本的索引变化。待 SQL 事务提交后合并通知，不向窗口发送标题或来源。
+var preRefDockChanged atomic.Bool
+
+func TakePreRefDockChange() bool {
+	return preRefDockChanged.Swap(false)
+}
+
 // 文档使用预引用后不降低规格，最后一处删除时也需要清空旧行。
 func replacePreRefs(tx *sql.Tx, tree *parse.Tree) (err error) {
 	if tree.Root.Spec != treenode.PreBlockRefSpec {
 		return nil
+	}
+	if IsEncryptedBoxFn != nil && !IsEncryptedBoxFn(tree.Box) {
+		preRefDockChanged.Store(true)
 	}
 	if _, err = tx.Exec("DELETE FROM pre_refs WHERE root_id=?", tree.ID); err != nil {
 		return err
@@ -61,6 +72,29 @@ func replacePreRefs(tx *sql.Tx, tree *parse.Tree) (err error) {
 		return ast.WalkContinue
 	})
 	return
+}
+
+// 按来源笔记本分开计数，便于汇总前剔除已关闭或不可见的来源。空作用域只访问普通索引。
+func CountPreRefGroups() (map[treenode.PreRefKey]map[string]int, error) {
+	rows, err := queryForBox("", "SELECT target_box,kind,target,box,count(*) FROM pre_refs GROUP BY target_box,kind,target,box")
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	groups := map[treenode.PreRefKey]map[string]int{}
+	for rows.Next() {
+		var key treenode.PreRefKey
+		var box string
+		var count int
+		if err = rows.Scan(&key.Box, &key.Kind, &key.Target, &box, &count); err != nil {
+			return nil, err
+		}
+		if groups[key] == nil {
+			groups[key] = map[string]int{}
+		}
+		groups[key][box] = count
+	}
+	return groups, rows.Err()
 }
 
 // 每个加密库单独查询。普通笔记本共享全局库，只需枚举一次。

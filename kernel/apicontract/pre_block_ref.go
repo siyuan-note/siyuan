@@ -29,6 +29,15 @@ type PreBlockRefHint struct {
 	UniqueID string `json:"uniqueID"`
 }
 
+// PreBlockRefGroup 是普通笔记本中按目标笔记本、类别和完整标题或日期汇总的预引用。
+// Count 按出现次数统计，同一来源块内的重复标记分别计数。
+type PreBlockRefGroup struct {
+	Notebook string `json:"notebook"`
+	Kind     string `json:"kind"`
+	Value    string `json:"value"`
+	Count    int    `json:"count"`
+}
+
 type GetPreBlockRefRequest struct {
 	Hints    *PreBlockRefHints `json:"hints,omitempty" api:"optional"`
 	Notebook string            `json:"notebook"`
@@ -44,13 +53,16 @@ type InsertPreBlockRefRequest struct {
 
 // ResolvePreBlockRefRequest 将指定来源块中的同组标记绑定到选定文档。处理整组必须显式设置 all。
 // 跨普通笔记本新建后仅可通过 all 和 destination 显式改向整组，目标必须是新笔记本内同名的文档。
+// ExistingBlock 默认为 false。显式选择已有块时只转换指定 blockIDs 中的同组标记，
+// 目标必须在打开的普通笔记本中，跨普通笔记本时用 destination 指定目标笔记本。
 type ResolvePreBlockRefRequest struct {
-	Destination string            `json:"destination" api:"optional"`
-	Notebook    string            `json:"notebook"`
-	Target      PreBlockRefTarget `json:"target"`
-	ID          string            `json:"id"`
-	BlockIDs    []string          `json:"blockIDs" api:"optional"`
-	All         bool              `json:"all" api:"optional"`
+	ExistingBlock bool              `json:"existingBlock" api:"optional"`
+	Destination   string            `json:"destination" api:"optional"`
+	Notebook      string            `json:"notebook"`
+	Target        PreBlockRefTarget `json:"target"`
+	ID            string            `json:"id"`
+	BlockIDs      []string          `json:"blockIDs" api:"optional"`
+	All           bool              `json:"all" api:"optional"`
 }
 
 type PreBlockRefCandidate struct {

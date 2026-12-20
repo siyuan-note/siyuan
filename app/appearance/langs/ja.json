@@ -1,4 +1,6 @@
 {
+	"preRefGroupByNotebook": "ノートブック別にグループ化",
+	"preRefGroups": "事前参照のグループ数：${x}",
 	"refCloseAction": "文書が見つからない場合",
 	"insertPreBlockRef": "事前参照を挿入",
 	"cloudMCPLocalClient": "ローカルコールバックではクライアントの身元を確認できません。ご自身が開始した接続かどうかを確認してください。",

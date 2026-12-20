@@ -1,4 +1,6 @@
 {
+	"preRefGroupByNotebook": "Kelompokkan menurut buku catatan",
+	"preRefGroups": "Grup prareferensi: ${x}",
 	"refCloseAction": "Jika dokumen tidak ditemukan",
 	"insertPreBlockRef": "Sisipkan prareferensi",
 	"cloudMCPLocalClient": "Panggilan balik lokal tidak dapat memverifikasi identitas klien. Pastikan Anda memulai koneksi ini.",

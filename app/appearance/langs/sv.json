@@ -1,4 +1,6 @@
 {
+	"preRefGroupByNotebook": "Gruppera efter anteckningsbok",
+	"preRefGroups": "Grupper med förhandsreferenser: ${x}",
 	"refCloseAction": "När inget dokument hittas",
 	"insertPreBlockRef": "Infoga en förhandsreferens",
 	"cloudMCPLocalClient": "En lokal omdirigering kan inte verifiera klientens identitet. Kontrollera att du själv startade anslutningen.",

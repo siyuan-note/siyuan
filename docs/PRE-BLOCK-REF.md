@@ -32,6 +32,18 @@ Click the text on desktop to open the menu below the pre-reference. The menu app
 
 Read-only content, code, formulas, embeds, and database bindings that require a real block ID do not offer insertion. Plain text, virtual references, and existing block references never participate in conversion.
 
+### Pre-reference panel
+
+Open the Pre-reference panel to find a concept without remembering which document mentioned it. The panel is hidden by default. On desktop, right-click the Backlinks icon in the right dock, enable Pre-reference and click its icon below Backlinks. On mobile, enable Pre-reference under Settings - Appearance - Left and right sidebar layout and open it from the right sidebar. Both use the existing controls for placement, order and visibility.
+
+The counter next to the heading shows the number of groups in the current list and matches the Backlinks panel. A group shares a target notebook, kind and exact title or journal date. Five mentions of one target across three notes appear as one group with a count of 5. Identical titles in different target notebooks have separate rows. The panel includes only open regular notebooks with available indexes. Sources in encrypted notebooks remain accessible only inside their own unlocked notebook.
+
+- Rows start grouped by target notebook. Use the arrow to collapse or expand a section. Rows with more occurrences come first, with ties sorted by natural name order
+- Search by title or date. Use More to switch to a flat list, sort by name in either direction or refresh. Flat rows include the target notebook
+- On desktop, hover over a row to see sources and click a source to open it. Click the row for actions or tap it on mobile to open a bottom sheet. Create a missing document or choose its location. Journals retain their date. A unique match converts automatically. For duplicate titles, select a path and confirm
+- The panel has no current occurrence. To reference an existing block, search for a target, select it and confirm the occurrence count. Only the listed source blocks in this group are included. Custom anchors are preserved. Open the original text to edit an anchor, remove one occurrence or create a child document
+- Counts update after insertion, removal and conversion. Groups disappear when their last occurrence is gone. There are no bulk actions across groups
+
 ### Automatic closing
 
 Enable automatic closing under “Settings - Editor - Bidirectional Links” to choose “When no document is found”. This preference applies only when typing the closing brackets of `[[title]]` or `【【title】】` by hand. Disabling automatic closing preserves the preference. Pasted, imported and existing bracketed text stays unchanged.
@@ -145,7 +157,7 @@ Add a `pre_refs` table to the global `siyuan.db` for regular notebooks and to ea
 
 Create a non-unique composite index on `(target_box, kind, target)`. Maintain source rows by `root_id`. The index locates sources. The actual marks in the document determine what to write. Preserve boundaries between occurrences in the same block even when their displayed text is identical.
 
-For example, block A in *Monday journal* has two pre-references to *Opportunity cost*, and block B in *Economics reading notes* has one. “Sources (3)” appears above two rows, with “× 2” on block A. After all three convert, the group has no rows in `pre_refs`. The existing `refs` index deduplicates source and target block pairs, so backlinks show two source blocks.
+For example, block A in *Monday journal* has two pre-references to *Opportunity cost*, and block B in *Economics reading notes* has one. The counter next to “Sources” shows 3 above two rows, with “× 2” on block A. After all three convert, the group has no rows in `pre_refs`. The existing `refs` index deduplicates source and target block pairs, so backlinks show two source blocks.
 
 ## Editor and interfaces
 
@@ -157,9 +169,13 @@ The frontend exposes the action in [reference completion](../app/src/protyle/hin
 
 ### Structured writes
 
+`POST /api/block/listPreBlockRefs` takes no body. This read-only administrator query returns `notebook`, `kind`, `value` and `count` for each group or an empty array. It reads only the ordinary notebook index and omits source content and candidates. The visible panel coalesces refreshes after index changes.
+
 `POST /api/block/getPreBlockRef` accepts the source `notebook` and a `target` and returns candidates and sources with plain text `context` excerpts. The target notebook defaults to the source notebook. For suggestions and counts used to size the mobile sheet, pass `hints` with up to 127 `additional` targets. `related: true` adds up to six title groups containing the keyword. This mode returns only group keys, occurrence counts, match counts and unique match IDs. It skips source paths and content. Show ordinary search results first and ignore stale responses.
 
 `POST /api/block/resolvePreBlockRef` also requires a candidate document `id` and either selected source `blockIDs` or `all: true` for the entire group. Pass `destination` to explicitly redirect an entire group to a different regular notebook. Look up the original group and recheck the new notebook, full title and ID. Daily notes and encrypted notebooks do not allow this redirect.
+
+When the user explicitly selects an existing block in the panel, pass `existingBlock: true`, its ID and the confirmed source `blockIDs` to `resolvePreBlockRef`. This option excludes `all: true` and is limited to open regular notebooks. It accepts a differently titled document or a content block. Omitting the option retains candidate validation.
 
 `POST /api/block/insertPreBlockRef` appends to the paragraph or heading specified by `id`. Send each object below as a separate request.
 
@@ -207,6 +223,8 @@ Suppose device B creates *Medical report* in the same encrypted notebook while d
 
 | Scenario | Expected result |
 |---|---|
+| Enable the panel in an older layout | Existing positions and visibility are preserved. Filtering, grouping and sorting retain accurate group and occurrence counts. Unlocked encrypted notebooks remain excluded |
+| Select an existing block in the panel | Nothing changes until confirmation. The remaining counts update and unlisted source blocks stay untouched |
 | Type a partial title and receive ordinary search results first | Show both the typed title and the matching group. Late responses preserve focus and automatic matching rules |
 | Hover over a pre-reference, move into the popover and then move away | The popover lists sources and the total count without moving or wrapping the text. The list stays open while scrolling and closes when the pointer leaves |
 | Open a pre-reference and cancel | The desktop menu appears in full without flickering or covering the line. Canceling while it loads prevents it from opening later. Mobile retains the bottom sheet. Dismissing either leaves the text unchanged |

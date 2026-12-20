@@ -65,6 +65,9 @@ func TestPreBlockRefEncrypted(t *testing.T) {
 	}
 	key, _ := treenode.NewPreRefKey(box, "document", "Private pre-reference title")
 	insertPreRef(t, box, f.childID, key.Target, "", "pre-block-ref")
+	if groups, listErr := ListPreBlockRefs(); listErr != nil || len(groups) != 0 {
+		t.Fatalf("encrypted group in global list: %d %v", len(groups), listErr)
+	}
 	checkPreRefCount(t, key, 1)
 	if groups, err := sql.PreRefGroups(""); err != nil || len(groups) != 0 {
 		t.Fatalf("plaintext index leaked: %v %v", groups, err)

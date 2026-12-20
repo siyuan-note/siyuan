@@ -5,7 +5,8 @@ import {documentParentID} from "../../util/documentCreate";
 import {escapeHtmlTextAndAttr as escape, stripSearchMark} from "../../util/escape";
 import {fetchSyncPost} from "../../util/fetch";
 import {getConfiguredEntryVisibility} from "../../config/entryVisibility/runtime";
-import type {PreBlockRefSource} from "../../types/api";
+import type {PreBlockRefSource, SearchBlock} from "../../types/api";
+import type {App} from "../../index";
 import {toggleMenu} from "../../menus/menuToggle";
 import {isMobile} from "../../util/functions";
 import {setPosition} from "../../util/setPosition";
@@ -19,6 +20,9 @@ import {preRefNotebooks, preRefTarget, queryPreRef, registerPreRefPanel} from ".
 import {showPreRefConversion} from "./preBlockRefNotice";
 import {searchRef} from "./searchRef";
 
+export const preRefCountLabel = (label: string, count: number) =>
+    `<span class="pre-ref__count">${escape(label)} <span class="counter">${count}</span></span>`;
+
 const chooseDestinationScope = (notebook: string, destination: string, count: number) => new Promise<"current" | "all" | undefined>(resolve => {
     const lang = window.siyuan.languages;
     const dialog = new AdaptiveDialog({
@@ -26,10 +30,11 @@ const chooseDestinationScope = (notebook: string, destination: string, count: nu
         width: "440px",
         content: `<div class="b3-dialog__content pre-ref">
     <div>${escape(lang.preRefDestination.replace("${x}", () => getNotebookName(destination)))}</div>
+    <div>${preRefCountLabel(lang.preRefSources, count)}</div>
     <label class="pre-ref__field"><span>${lang.preRefScope}</span>
         <select class="b3-select fn__block">
             <option value="current">${lang.preRefCurrent}</option>
-            <option value="all">${lang.preRefAll} (${count})</option>
+            <option value="all">${lang.preRefAll}</option>
         </select></label>
 </div>
 <div class="b3-dialog__action pre-ref__footer">
@@ -56,11 +61,11 @@ const sourceExcerpt = (text: string, anchor: string) => {
     return (start ? "…" : "") + text.slice(start, end) + (end < text.length ? "…" : "");
 };
 
-const renderSources = (protyle: IProtyle, span: HTMLElement, block: HTMLElement, section: HTMLElement, rows: PreBlockRefSource[], selectable: boolean, close: () => void) => {
-    const {target: name, notebook: box, kind} = span.dataset;
-    const anchor = span.textContent;
-    const notebook = protyle.notebookId;
-    const rootID = protyle.block.rootID;
+const renderSources = (protyle: IProtyle, span: HTMLElement, block: HTMLElement, section: HTMLElement, rows: PreBlockRefSource[], selectable: boolean, close: () => void) =>
+    renderPreRefSources(protyle.app, section, rows, selectable, close, {protyle, span, block});
+
+export const renderPreRefSources = (app: App, section: HTMLElement, rows: PreBlockRefSource[], selectable: boolean, close: () => void,
+                                    editor?: {protyle: IProtyle, span: HTMLElement, block: HTMLElement}) => {
     const lang = window.siyuan.languages;
     const sources = new Map<string, {rootID: string, notebook: string, path: string, context: string, anchor: string, count: number}>();
     for (const s of rows) {
@@ -68,20 +73,28 @@ const renderSources = (protyle: IProtyle, span: HTMLElement, block: HTMLElement,
         if (row) row.count++;
         else sources.set(s.id, {rootID: s.rootID, notebook: s.notebook, path: getNotebookName(s.notebook) + s.path, context: s.context, anchor: s.anchor, count: 1});
     }
-    // 编辑器尚在合并输入时，本块以当前 DOM 为准。其他来源仍由内核校验。
-    const local = Array.from(block.querySelectorAll<HTMLElement>('span[data-type~="pre-block-ref"]')).filter(item =>
-        item.dataset.target === name && item.dataset.notebook === box && item.dataset.kind === kind);
-    const localID = block.dataset.nodeId;
-    const count = rows.length - (sources.get(localID)?.count || 0) + local.length;
-    const localText = block.innerText.replace(/\u200b/g, "");
-    sources.set(localID, {rootID, notebook, path: sources.get(localID)?.path || getNotebookName(notebook) + "/" + (protyle.title?.editElement?.textContent || ""),
-        anchor, context: sourceExcerpt(localText, anchor), count: local.length});
-    for (const item of local) {
-        if (count > 1) item.dataset.preRefCount = String(count);
-        else delete item.dataset.preRefCount;
+    let count = rows.length;
+    if (editor) {
+        const {protyle, span, block} = editor;
+        const {target: name, notebook: box, kind} = span.dataset;
+        const anchor = span.textContent;
+        const notebook = protyle.notebookId;
+        const rootID = protyle.block.rootID;
+        // 编辑器尚在合并输入时，本块以当前 DOM 为准。其他来源仍由内核校验。
+        const local = Array.from(block.querySelectorAll<HTMLElement>('span[data-type~="pre-block-ref"]')).filter(item =>
+            item.dataset.target === name && item.dataset.notebook === box && item.dataset.kind === kind);
+        const localID = block.dataset.nodeId;
+        count = rows.length - (sources.get(localID)?.count || 0) + local.length;
+        const localText = block.innerText.replace(/\u200b/g, "");
+        sources.set(localID, {rootID, notebook, path: sources.get(localID)?.path || getNotebookName(notebook) + "/" + (protyle.title?.editElement?.textContent || ""),
+            anchor, context: sourceExcerpt(localText, anchor), count: local.length});
+        for (const item of local) {
+            if (count > 1) item.dataset.preRefCount = String(count);
+            else delete item.dataset.preRefCount;
+        }
     }
     const heading = document.createElement("div");
-    heading.textContent = `${lang.preRefSources} (${count})`;
+    heading.innerHTML = preRefCountLabel(lang.preRefSources, count);
     const list = document.createElement("div");
     list.className = "b3-list pre-ref__group pre-ref__sources";
     list.setAttribute("role", "group");
@@ -101,7 +114,7 @@ const renderSources = (protyle: IProtyle, span: HTMLElement, block: HTMLElement,
         const link = document.createElement("button");
         link.onclick = () => {
             close();
-            processSiYuanUri(protyle.app, "siyuan://blocks/" + id);
+            processSiYuanUri(app, "siyuan://blocks/" + id);
         };
         line.appendChild(link);
         link.className = "b3-button b3-button--text pre-ref__link pre-ref__preview" + (selectable ? " popover__block" : "");
@@ -192,7 +205,35 @@ export const bindPreRefHover = (protyle: IProtyle, editor: HTMLElement) => {
     });
 };
 
-const openPreRefMenu = (span: HTMLElement, content: string, onClose: () => void) => {
+const button = (parent: HTMLElement, label: string, action: () => void) => {
+    const el = document.createElement("button");
+    el.className = "b3-button b3-button--outline";
+    el.textContent = label;
+    el.onclick = action;
+    parent.appendChild(el);
+    return el;
+};
+
+export const renderPreRefResults = (results: HTMLElement, blocks: SearchBlock[], available: (box: string, id: string) => boolean,
+                                   select: (id: string, label: string, notebook: string) => void) => {
+    results.replaceChildren();
+    for (const item of blocks) {
+        if (!available(item.box, item.id)) continue;
+        const label = Lute.UnEscapeHTMLStr(stripSearchMark(item.name || item.refText));
+        const path = Lute.UnEscapeHTMLStr(stripSearchMark(item.hPath));
+        const result = button(results, "", () => {
+            if (available(item.box, item.id)) select(item.id, label, item.box);
+        });
+        result.className = "b3-list-item b3-list-item--two pre-ref__result popover__block";
+        result.dataset.id = item.id;
+        result.dataset.notebookId = item.box;
+        result.innerHTML = `<span class="b3-list-item__first"><span class="b3-list-item__text">${escape(label)}</span></span>
+<span class="b3-list-item__meta fn__ellipsis">${escape(item.type === "NodeDocument" ? path.replace(/\/$/, "") : path)}</span>`;
+    }
+    if (!results.childElementCount) results.textContent = window.siyuan.languages.emptyContent;
+};
+
+export const openPreRefMenu = (span: HTMLElement, content: string, onClose: () => void) => {
     const panel = span.ownerDocument.createElement("div");
     panel.className = "pre-ref pre-ref--menu";
     panel.tabIndex = -1;
@@ -424,14 +465,6 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
             span.textContent = text.value || unique?.title || value;
         });
     };
-    const button = (parent: HTMLElement, label: string, action: () => void) => {
-        const el = document.createElement("button");
-        el.className = "b3-button b3-button--outline";
-        el.textContent = label;
-        el.onclick = action;
-        parent.appendChild(el);
-        return el;
-    };
     const resolve = async (id: string, destination: string, blockIDs?: string[]) => {
         if (busy || !valid() || !available(box) || !available(destination)) return;
         busy = true;
@@ -538,7 +571,7 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
         }
         const choices = document.createElement("form");
         choices.className = "pre-ref__group";
-        choices.append(`${lang.preRefTarget} (${candidates.length})`);
+        choices.innerHTML = preRefCountLabel(lang.preRefTarget, candidates.length);
         for (const candidate of candidates) {
             const label = document.createElement("label");
             label.className = "pre-ref__source";
@@ -585,7 +618,7 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
                 if (!eligible) el.checked = false;
                 if (eligible && (scope.value === "all" || el.checked)) total += row.count;
             }
-            confirm.textContent = scope.value === "current" ? lang.confirm : `${lang.confirm} (${total})`;
+            confirm.innerHTML = scope.value === "current" ? escape(lang.confirm) : preRefCountLabel(lang.confirm, total);
             confirm.disabled = !candidate || (scope.value !== "current" && !total);
         };
         for (const el of checkboxes.values()) el.onchange = refresh;
@@ -610,21 +643,11 @@ export const openPreBlockRef = (protyle: IProtyle, span: HTMLElement) => {
         const response = await searchRef({k, id: block.dataset.nodeId, rootID, beforeLen: 48, isDatabase: false,
             notebook: isEncryptedBox(notebook) ? notebook : undefined});
         if (!current() || search.value.trim() !== k || form.classList.contains("fn__none")) return;
-        results.replaceChildren();
-        for (const item of response?.blocks || []) {
-            if (!available(item.box) || item.id === rootID || item.id === block.dataset.nodeId) continue;
-            const label = Lute.UnEscapeHTMLStr(stripSearchMark(item.name || item.refText));
-            const path = Lute.UnEscapeHTMLStr(stripSearchMark(item.hPath));
-            const result = button(results, "", () => {
-                if (current() && available(item.box) && (!editing || (title.value.trim() === name && select.value === box))) bind(item.id, label);
+        renderPreRefResults(results, response?.blocks || [],
+            (notebook, id) => available(notebook) && id !== rootID && id !== block.dataset.nodeId,
+            (id, label) => {
+                if (current() && (!editing || (title.value.trim() === name && select.value === box))) bind(id, label);
             });
-            result.className = "b3-list-item b3-list-item--two pre-ref__result popover__block";
-            result.dataset.id = item.id;
-            result.dataset.notebookId = item.box;
-            result.innerHTML = `<span class="b3-list-item__first"><span class="b3-list-item__text">${escape(label)}</span></span>
-<span class="b3-list-item__meta fn__ellipsis">${escape(item.type === "NodeDocument" ? path.replace(/\/$/, "") : path)}</span>`;
-        }
-        if (!results.childElementCount) results.textContent = lang.emptyContent;
     };
     search.oninput = () => results.replaceChildren();
     // 桌面端按完整内容测量并一次定位，避免加载占位、来源和新建选项分三次撑开菜单。

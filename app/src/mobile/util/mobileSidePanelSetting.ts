@@ -29,6 +29,8 @@ const getBuiltInDockLabel = (dockId: MobileSidePanelBuiltInDockId) => {
             return window.siyuan.languages.outline;
         case "bookmark":
             return window.siyuan.languages.bookmark;
+        case "preRef":
+            return window.siyuan.languages.preBlockRef;
         case "tag":
             return window.siyuan.languages.tag;
         case "backlink":
@@ -48,6 +50,8 @@ const getBuiltInDockIcon = (dockId: MobileSidePanelBuiltInDockId) => {
             return "iconOutline";
         case "bookmark":
             return "iconBookmark";
+        case "preRef":
+            return "iconRef";
         case "tag":
             return "iconTag";
         case "backlink":

@@ -49,6 +49,37 @@ func insertPreRef(t *testing.T, box, block, title, anchor, want string) {
 	sql.FlushQueue()
 }
 
+func TestPreBlockRefDock(t *testing.T) {
+	f := setupPreRef(t)
+	box := f.box.ID
+	second := readPreRefTree(t, box, f.targetPath).Root.FirstChild.ID
+	title := "Economics"
+	insertPreRef(t, box, f.childID, title, "A & B", "pre-block-ref")
+	insertPreRef(t, box, f.childID, title, "", "pre-block-ref")
+	groups, err := ListPreBlockRefs()
+	if err != nil || len(groups) != 1 || groups[0] != (apicontract.PreBlockRefGroup{Notebook: box, Kind: "document", Value: title, Count: 2}) {
+		t.Fatalf("unexpected groups: %+v, %v", groups, err)
+	}
+	req := apicontract.ResolvePreBlockRefRequest{Notebook: box, Target: apicontract.PreBlockRefTarget{Title: title}, ID: second, BlockIDs: []string{f.childID}}
+	if _, err = ResolvePreBlockRef(req); err == nil {
+		t.Fatal("non-candidate accepted without explicit selection")
+	}
+	req.ExistingBlock = true
+	req.ID = f.childID
+	if _, err = ResolvePreBlockRef(req); err == nil {
+		t.Fatal("self reference allowed")
+	}
+	req.ID = second
+	result, err := ResolvePreBlockRef(req)
+	if err != nil || result.Converted != 2 {
+		t.Fatalf("existing block: %+v %v", result, err)
+	}
+	sql.FlushQueue()
+	if groups, err = ListPreBlockRefs(); err != nil || groups == nil || len(groups) != 0 {
+		t.Fatalf("resolved groups: %+v %v", groups, err)
+	}
+}
+
 func TestPreBlockRefHintGroupsAndSourceContext(t *testing.T) {
 	f := setupPreRef(t)
 	box := f.box.ID

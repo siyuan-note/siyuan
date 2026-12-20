@@ -1379,6 +1379,10 @@ var CreateDoc = define[FileTreeCreateRequest, FileTreeCreateData]("createDoc", "
 // 选择后的重试仍执行原日记复用、日期属性和正文模板流程，指定 date 时 selection.time 必须属于同一本地日期。
 var CreateDailyNote = define[FileTreeDailyNoteRequest, DailyNoteCreateResult]("createDailyNote", "/api/filetree/createDailyNote", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{DataOnError: true, AdditionalCodes: []int{1}}, "POST")
 
+// ListPreBlockRefs 列出已打开的普通笔记本中的预引用分组和处数。只读，管理员可用，无请求参数。
+// 不含加密笔记本、来源上下文和候选文档。没有分组时返回空数组，索引忙时返回 -1。
+var ListPreBlockRefs = define[EmptyRequest, []PreBlockRefGroup]("listPreBlockRefs", "/api/block/listPreBlockRefs", AuthenticatedAccess|AdminAccess, NoBody, ResponseOptions{}, "POST")
+
 // GetPreBlockRef 查询预引用候选和来源，不建文、不写入。管理员可在只读模式查看，要求笔记本已打开且索引完整。
 // 加密笔记本仅限本笔记本，查询和响应期间保持访问租约。无匹配返回空数组，权限或索引错误返回 -1。
 // 省略 hints 时返回候选和逐处来源（含 context 上下文）。传 hints 时仅返回主目标和 additional 的计数与匹配信息，
@@ -1391,7 +1395,8 @@ var InsertPreBlockRef = define[InsertPreBlockRefRequest, *PreBlockRefResult]("in
 
 // ResolvePreBlockRef 在当前候选中选择文档并转换指定来源或整组预引用，跳过目标自身和失效来源。
 // 需要管理员写权限和笔记本访问租约，不支持跨加密边界。无效选择返回 -1，部分失败由 failed 指示。
-// 默认目标必须位于原笔记本。仅在跨普通笔记本创建同名文档并改向整组时指定 destination 和 all。
+// 默认目标必须位于原笔记本。跨普通笔记本创建同名文档并改向整组时指定 destination 和 all。
+// existingBlock 仅限普通笔记本，必须明确指定来源 blockIDs，允许选择非同名文档或内容块。
 var ResolvePreBlockRef = define[ResolvePreBlockRefRequest, *PreBlockRefResult]("resolvePreBlockRef", "/api/block/resolvePreBlockRef", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 
 // GetDailyNoteInfo 按日期属性预览日记，不创建文档；省略 date、传空串或 null 时查询当天。

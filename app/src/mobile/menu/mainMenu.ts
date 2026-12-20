@@ -92,7 +92,7 @@ export const MOBILE_MAIN_MENU_GROUPS: IMobileMainMenuGroup[] = [{
         dockItem("menuBookmark", "bookmark", "iconBookmark", lang("bookmark")),
         dockItem("menuTag", "tag", "iconTag", lang("tag")),
         dockItem("menuBacklink", "backlink", "iconLink", lang("backlinks")),
-        {...dockItem("menuPreRef", "preRef", "iconRef", lang("preBlockRef")),
+        {...dockItem("menuPreRef", "preRef", "iconPreRef", lang("preBlockRef")),
             hidden: () => window.siyuan.isPublish || !document.querySelector('[data-type="sidebar-preRef-tab"]:not(.fn__none)')},
         dockItem("menuInbox", "inbox", "iconInbox", lang("inbox")),
         {

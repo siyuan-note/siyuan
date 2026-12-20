@@ -72,7 +72,7 @@ Determine uniqueness across the entire target scope before comparing each source
 
 ### Future daily notes
 
-Use “Pre-reference” for both the completion action and the editing panel for documents and daily notes. Use the existing date parser. The date suggestion shows a calendar icon and the exact date, with “Daily Note” and the target notebook on the second line. The title suggestion shows the reference icon and the title as typed. The selected suggestion determines how SiYuan matches the target, even when the title and date look identical.
+Use “Pre-reference” for both the completion action and the editing panel for documents and daily notes. Use the existing date parser. The date suggestion shows a calendar icon and the exact date, with “Daily Note” and the target notebook on the second line. The title suggestion shows the dashed pre-reference icon and the title as typed. The selected suggestion determines how SiYuan matches the target, even when the title and date look identical.
 
 On 2026-12-19, typing `[[tomorrow` and choosing “Pre-reference 2026-12-20” with the calendar icon fixes the daily note date. Choosing “Pre-reference tomorrow” matches the document title “tomorrow”. The daily note shows the exact date by default. Users can set “tomorrow” as static anchor text. Midnight, device changes, and language changes never reinterpret the date.
 

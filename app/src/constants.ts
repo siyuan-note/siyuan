@@ -888,7 +888,7 @@ export abstract class Constants {
                     type: "preRef",
                     size: {width: 280, height: 0},
                     show: false,
-                    icon: "iconRef",
+                    icon: "iconPreRef",
                     hotkeyLangId: "preBlockRef",
                 }]
             ]

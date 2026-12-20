@@ -104,6 +104,7 @@ export class PreRef extends Model {
                     menu.addItem({
                         label: lang[sort],
                         checked: this.sort === sort,
+                        iconHTML: "",
                         click: () => {
                             this.sort = sort;
                             this.render();

@@ -51,7 +51,7 @@ const getBuiltInDockIcon = (dockId: MobileSidePanelBuiltInDockId) => {
         case "bookmark":
             return "iconBookmark";
         case "preRef":
-            return "iconRef";
+            return "iconPreRef";
         case "tag":
             return "iconTag";
         case "backlink":

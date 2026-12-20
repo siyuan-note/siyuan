@@ -146,7 +146,7 @@ test("a date used as a title and as a daily note shares the action label but kee
         assert.ok(row.html.includes(`Pre-ref <mark>${date}</mark>`));
         assert.ok(row.html.includes("source&lt;"));
     }
-    assert.match(rows[0].html, /#iconRef/);
+    assert.match(rows[0].html, /#iconPreRef/);
     assert.doesNotMatch(rows[0].html, /Daily Note/);
     assert.doesNotMatch(rows[0].value, /data-kind=/);
     assert.match(rows[1].html, /#iconCalendar/);

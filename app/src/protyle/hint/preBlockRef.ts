@@ -68,7 +68,7 @@ export const getPreRefCloseItems = async (protyle: IProtyle, key: string): Promi
     if (candidates.length !== 1 || !items.length) {
         items.push({
             value: preRefSpan(target),
-            html: `<div class="b3-list-item__first"><svg class="b3-list-item__graphic"><use xlink:href="#iconRef"></use></svg><span class="b3-list-item__text">${window.siyuan.languages.preBlockRef} <mark>${escape(target.title)}</mark></span></div>`,
+            html: `<div class="b3-list-item__first"><svg class="b3-list-item__graphic"><use xlink:href="#iconPreRef"></use></svg><span class="b3-list-item__text">${window.siyuan.languages.preBlockRef} <mark>${escape(target.title)}</mark></span></div>`,
         });
     }
     return items;
@@ -178,7 +178,7 @@ export const getPreRefHints = async (key: string, protyle: IProtyle, dailyNotes:
         const countHTML = count ? `<span class="counter b3-tooltips b3-tooltips__w" aria-label="${escape(lang.preRefCount.replace("${x}", String(count)))}">${count}</span>` : "";
         rows.push({
             value: preRefSpan(target, anchor),
-            html: `<div class="b3-list-item__first"><svg class="b3-list-item__graphic"><use xlink:href="#${target.date ? "iconCalendar" : "iconRef"}"></use></svg><span class="b3-list-item__text">${escape(lang.preBlockRef)} <mark>${escape(target.date || target.title)}</mark></span>${countHTML}</div>
+            html: `<div class="b3-list-item__first"><svg class="b3-list-item__graphic"><use xlink:href="#${target.date ? "iconCalendar" : "iconPreRef"}"></use></svg><span class="b3-list-item__text">${escape(lang.preBlockRef)} <mark>${escape(target.date || target.title)}</mark></span>${countHTML}</div>
 <div class="b3-list-item__meta">${dailyLabel}${escape(box.name)}</div>`,
         });
     }

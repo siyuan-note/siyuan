@@ -1293,6 +1293,8 @@ export class Dock {
                 item.icon = "iconOutline";
             } else if (item.type === "tags") {
                 item.icon = "iconTag";
+            } else if (item.type === "preRef" && item.icon === "iconRef") {
+                item.icon = "iconPreRef";
             }
             const hotkey = getDockHotkey(item);
             html += `<span data-height="${item.size.height}" data-width="${item.size.width}" data-type="${item.type}"${item.entryId ? ` data-entry-id="${item.entryId}"` : ""} data-index="${index}" data-hotkeylangid="${item.hotkeyLangId || ""}" data-title="${item.title}" data-position="${tooltipPosition}" class="dock__item${item.show ? " dock__item--active" : ""} ariaLabel" aria-label="<span style='white-space:pre'>${item.title} ${hotkey ? updateHotkeyTip(hotkey) : ""}${window.siyuan.languages.dockTip}</span>">

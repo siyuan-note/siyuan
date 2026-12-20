@@ -1375,7 +1375,8 @@ test("table cell editors preserve input, viewport and alignment, and consume tab
     const transactionFile = createSourceFile("transaction.ts", read("../wysiwyg/transaction.ts"));
     const transactionSource = compile(transactionFile.statements.filter(isVariableStatement).filter(statement =>
         statement.declarationList.declarations.some(declaration =>
-            ["updateTransaction", "promiseTransaction"].includes(declaration.name.getText(transactionFile))))
+            ["BULK_BLOCK_THRESHOLD", "hasLocalParagraphBatch", "collectTransactionAVRoots", "updateTransaction", "promiseTransaction"]
+                .includes(declaration.name.getText(transactionFile))))
         .map(statement => statement.getText(transactionFile)).join("\n"));
     const commandSource = [["../wysiwyg/commonHotkey.ts", "commonHotkey"],
         ["../../boot/globalEvent/keydown.ts", "editKeydown"], ["../../command/context.ts", "getBlockContext"],

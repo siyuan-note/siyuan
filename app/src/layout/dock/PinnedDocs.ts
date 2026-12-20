@@ -80,7 +80,7 @@ export class PinnedDocs {
     <span class="b3-list-item__toggle"><svg class="b3-list-item__arrow"><use xlink:href="#iconRight"></use></svg></span>
     <span class="b3-list-item__icon"><svg><use xlink:href="#iconPin"></use></svg></span>
     <button type="button" class="b3-list-item__text">${window.siyuan.languages.pinnedDocs}</button>
-    <button type="button" class="b3-list-item__action b3-list-item__action--touch ariaLabel" data-pin-layout><svg><use></use></svg></button>
+    <button type="button" class="b3-list-item__action b3-list-item__action--touch ariaLabel" data-position="north" data-pin-layout><svg><use></use></svg></button>
 </li><ul data-pin-list></ul></ul>`;
         this.heading = this.element.querySelector("[data-pin-heading]");
         this.heading.classList.toggle("b3-list-item--hide-action", !this.mobile);

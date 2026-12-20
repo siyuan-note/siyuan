@@ -44,6 +44,7 @@ const checkLayout = (markup: string, mobile: boolean, source: string) => {
     const heading = pins.querySelector<HTMLElement>("[data-pin-heading]");
     check.ok(pins.classList.contains("file-tree__pins--fixed"));
     const button = heading.querySelector<HTMLButtonElement>("[data-pin-layout]");
+    check.equal(button.dataset.position, "north");
     check.equal(button.offsetWidth > 0, mobile, "desktop hides the action until hover or focus");
     const titleButton = heading.querySelector("button");
     check.equal(titleButton.dispatchEvent(new MouseEvent("mousedown", {cancelable: true})), false,

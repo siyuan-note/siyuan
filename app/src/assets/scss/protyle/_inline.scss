@@ -58,6 +58,40 @@
     padding-block: 2px;
   }
 
+  &--menu {
+    box-sizing: border-box;
+    width: min(372px, calc(100vw - 24px));
+    padding: 2px 4px;
+    max-height: none;
+    overflow: visible;
+    gap: 8px;
+
+    [data-summary] .fn__flex-1 {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    [data-summary] strong,
+    [data-summary] .ft__on-surface {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .pre-ref__section {
+      padding-top: 8px;
+    }
+  }
+
+  &__counter {
+    position: fixed;
+    padding: 0 5px;
+    min-width: 20px;
+    font-size: 12px;
+  }
+
   &__popover {
     width: min(360px, calc(100vw - 16px));
     padding: 12px;
@@ -199,23 +233,14 @@ html[data-frontend="browser-mobile"] .pre-ref {
   }
 
   span[data-type~="pre-block-ref"] {
-    color: var(--b3-protyle-inline-blockref-color);
+    color: color-mix(in srgb, var(--b3-protyle-inline-blockref-color) 68%, var(--b3-theme-on-surface));
     cursor: pointer;
     border-bottom: 1px dotted currentColor;
 
-    &::after {
-      content: "+";
-      font-size: .75em;
-      vertical-align: super;
-      margin-inline-start: 2px;
-    }
-
-    &[data-pre-ref-count]::after {
-      content: attr(data-pre-ref-count);
-    }
-
     &:hover {
+      color: var(--b3-protyle-inline-blockref-color);
       background-color: var(--b3-list-hover);
+      border-radius: 2px;
     }
   }
 

@@ -86,7 +86,7 @@ test("manual bracket completion preserves self references and offers paths inste
     assert.equal((await close()).length, 0);
 });
 
-test("inline counts recover after a busy index and return to a plus when a second reference is undone", async () => {
+test("inline counts recover after a busy index and clear the cached count after undoing the second reference", async () => {
     const {methods, options, protyle} = fixture();
     const dataset: Record<string, string> = {notebook: "source", target: "Budget"};
     const span = {dataset, closest: (): null => null};

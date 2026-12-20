@@ -231,7 +231,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and choose Pre-reference. You can reuse the title by typing its first few letters. The first occurrence shows a plus sign. From the second occurrence on, the number shows how often you have used that title. Hover over it on desktop to see the sources. Click the text to create a document, create a child document or choose a location."
+					"Data": " and choose Pre-reference. You can reuse the title by typing its first few letters. On desktop, hover over the pre-reference to see how often it appears, then move the pointer onto the number to see the sources. Click the text to open the menu, or tap it on mobile to open the bottom sheet. You can create a document, create a child document or choose a location."
 				}
 			]
 		},

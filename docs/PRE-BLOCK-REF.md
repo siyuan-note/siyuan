@@ -8,9 +8,9 @@ A pre-reference lets users refer to a document that does not yet exist or shares
 
 ## User workflow
 
-1. In *Monday journal*, type `[[Opportunity cost` and select “Pre-reference ‘Opportunity cost’”. The paragraph shows “Opportunity cost” with a plus sign. The document tree stays unchanged.
-2. Select the same entry in *Economics reading notes*. Each group occupies one row in the completion menu. Both occurrences now show a superscript 2. Hover over the number on desktop to see the two sources.
-3. Create *Opportunity cost* in the target notebook's document tree. Once the title is committed, both superscripts disappear if no other document has that title. The new document's backlinks show the two source blocks.
+1. In *Monday journal*, type `[[Opportunity cost` and select “Pre-reference ‘Opportunity cost’”. The paragraph shows “Opportunity cost” in a lighter color with a dotted underline. The document tree stays unchanged.
+2. Select the same entry in *Economics reading notes*. Each group occupies one row in the completion menu. On desktop, hover over either occurrence to see a 2 in the upper corner. Move the pointer onto the number to see the two sources.
+3. Create *Opportunity cost* in the target notebook's document tree. Once the title is committed, both pre-references become block references if no other document has that title. The new document's backlinks show the two source blocks.
 4. Rename the target to *Opportunity cost and choice*. Both references still point to it. Creating another *Opportunity cost* leaves them intact.
 
 ### Inserting and managing pre-references
@@ -26,9 +26,9 @@ On desktop, in the browser, and on mobile, use the existing `[[`, `【【`, and 
 | Reference an existing block | The search starts with the target name. You can change the query. On desktop, hover over a result to preview the block. Selecting a document, heading, paragraph or list item converts only this occurrence. Ordinary content blocks do not participate in automatic matching |
 | Remove a pre-reference | Keep the displayed text and remove the associated pre-reference data. Removing the last occurrence removes the group |
 
-The inline superscript counts occurrences in the same group, including repeats in one block. A single occurrence shows a plus sign. Two or more show the count. On desktop, hover over the number to see a scrollable list of sources and select one to open it. Counts are transient. Only the panel shows the number of matching documents.
+The text normally appears without a badge. On desktop, hovering over the text reveals the count in the upper corner, starting at 1. As in the completion menu, the count includes repeated occurrences in the same block. The badge does not change the text layout or the stored document. Hover over the number to see the sources. Move into the list to scroll or select a source to open it. Moving away hides the list and the badge.
 
-Browsing sources shows no checkboxes. Click the label to open the panel. Mobile uses a bottom sheet. The source list shows the notebook, document path and an excerpt around the anchor. Scroll within the list when it reaches its maximum height. Checkboxes align with the first line of the path. Hover to preview on desktop or select a row to jump to the block. One row represents all occurrences of the same group in a block, with a count for repeated occurrences. Selecting that block applies to all of them.
+Click the text or number on desktop to open a menu below the pre-reference. The menu can open above it when space is limited. Click outside or press Esc to dismiss it without changing the text. On mobile, tap the text to open a bottom sheet. Both show the occurrence count beside Sources and list the number of matching documents separately for ambiguous titles. Browsing sources shows no checkboxes. The source list shows the notebook, document path and an excerpt around the anchor. Scroll within the list when it reaches its maximum height. Checkboxes align with the first line of the path. Hover to preview on desktop or select a row to jump to the block. One row represents all occurrences of the same group in a block, with a count for repeated occurrences. Selecting that block applies to all of them.
 
 Read-only content, code, formulas, embeds, and database bindings that require a real block ID do not offer insertion. Plain text, virtual references, and existing block references never participate in conversion.
 
@@ -208,6 +208,8 @@ Suppose device B creates *Medical report* in the same encrypted notebook while d
 | Scenario | Expected result |
 |---|---|
 | Type a partial title and receive ordinary search results first | Show both the typed title and the matching group. Late responses preserve focus and automatic matching rules |
+| Hover over a pre-reference, move onto the number and then move away | The badge counts occurrences without moving or wrapping the text. The source list stays open while the pointer is inside. Both disappear when the pointer leaves |
+| Open a pre-reference and cancel | The desktop menu stays beside the text and leaves the line visible. Mobile retains the bottom sheet. Dismissing either leaves the text unchanged |
 | Browse sources, edit the anchor and choose an existing block | No checkboxes while browsing. Preserve the new anchor and change only this occurrence |
 | Choose one source block with two occurrences for an ambiguous target | Confirm two occurrences, convert both and preserve other sources |
 | Create in a different regular notebook | Cancel creates nothing. Only this occurrence changes by default. Explicitly selecting all affects only the original group. A batch conversion links to the target’s backlinks |

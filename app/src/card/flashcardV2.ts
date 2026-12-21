@@ -3548,11 +3548,12 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                 const card = visibleCards.get(id) || owner.crossPageCards?.get(id);
                 return card ? [card] : [];
             });
-            const applyBatchAction = (batchAction: string, target: HTMLButtonElement) => {
+            const applyBatchAction = (batchAction: string, target: HTMLElement, singleCard?: IFlashcardSearchResult) => {
                 if (isBatchPending() || listenerOptions.signal.aborted ||
                     !dialog.element.isConnected || dialog.element.dataset.dialogClosing === "true") { return; }
                 const [action, value] = batchAction.split(":");
-                const matching = selectedManagementCards();
+                if (action === "remove" && window.siyuan.config.readonly) { return; }
+                const matching = singleCard ? [singleCard] : selectedManagementCards();
                 const selectedCards = matching.filter(card => !card.hasUnresolvedConflict);
                 const selected = selectedCards.map((card) => card.card.id);
                 if (matching.length > selected.length) {
@@ -3611,7 +3612,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     if (started || owner.batchPending !== token) { return; }
                     started = true;
                     if (listenerOptions.signal.aborted || !dialog.element.isConnected ||
-                        dialog.element.dataset.dialogClosing === "true") {
+                        dialog.element.dataset.dialogClosing === "true" || (action === "remove" && window.siyuan.config.readonly)) {
                         release();
                         return;
                     }
@@ -3661,10 +3662,11 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                         cancel: release,
                     });
                 } else if (action === "remove") {
+                    const label = singleCard ? lang.flashcardReviewRemoveCard : lang.removeCard;
                     confirmDialog({
-                        title: window.siyuan.languages.removeCard,
-                        text: `${escapeHtml(window.siyuan.languages.selected)} ${selected.length}`,
-                        confirmLabel: window.siyuan.languages.removeCard,
+                        title: label,
+                        text: singleCard ? escapeHtml(lang.flashcardReviewRemoveTip) : `${escapeHtml(lang.selected)} ${selected.length}`,
+                        confirmLabel: label,
                         isDelete: true,
                         confirm: () => { void execute(); },
                         cancel: release,
@@ -3828,6 +3830,15 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                             addAction("flashcardV2Membership", lang.flashcardReviewSet, "membership", "iconDeck");
                         }
                         addElementAction("flashcardV2Reset", "reset", "iconUndo");
+                        if (card.card.generationStatus !== "deleted") {
+                            menu.addItem({
+                                id: "flashcardV2RemoveCard",
+                                icon: "iconTrashcan",
+                                label: lang.flashcardReviewRemoveCard,
+                                disabled: window.siyuan.config.readonly || card.hasUnresolvedConflict,
+                                click: () => applyBatchAction("remove", target, card),
+                            });
+                        }
                         if (card.sourceStatus !== "deleted") {
                             menu.addItem({icon: "iconTrashcan", label: window.siyuan.languages.flashcardRemoveSource,
                                 click: () => { void confirmFlashcardSourceRemoval(card.card.sourceID, reloadPage, listenerOptions.signal); }});

@@ -1,4 +1,6 @@
 {
+	"flashcardSearchOrCreateDeck": "Kartenstapel suchen oder erstellen",
+	"flashcardNoDecksFound": "Keine Kartenstapel gefunden",
 	"fixPinnedDocs": "Angeheftete Dokumente oben fixieren",
 	"unfixPinnedDocs": "Angeheftete Dokumente mit dem Dokumentbaum scrollen",
 	"lockAllEncryptedNotebooks": "Alle verschlüsselten Notizbücher sperren",

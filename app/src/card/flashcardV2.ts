@@ -494,6 +494,21 @@ const sortFlashcardDecks = <T extends {entityID: string} | {id: string}>(decks: 
     return decks.sort((a, b) => position(a) - position(b));
 };
 
+const filterFlashcardDecks = (root: HTMLElement, value: string) => {
+    const query = value.trim().toLowerCase();
+    let found = false;
+    let exact = false;
+    root.querySelectorAll<HTMLElement>("[data-deck-name]").forEach(row => {
+        const name = row.dataset.deckName.trim().toLowerCase();
+        const matches = name.includes(query);
+        row.classList.toggle("fn__none", !matches);
+        found ||= matches;
+        exact ||= name === query;
+    });
+    root.querySelector("[data-deck-empty]").classList.toggle("fn__none", found);
+    return {found, exact};
+};
+
 const renderReviewSet = (revision: IFlashcardEntityRevision<IReviewSet>, summary?: IFlashcardReviewSetSummary | null) => {
     const lang = window.siyuan.languages;
     const summaryHTML = summary ? `<span class="b3-list-item__meta">${lang.riffCard} ${summary.cards}</span>
@@ -501,7 +516,7 @@ const renderReviewSet = (revision: IFlashcardEntityRevision<IReviewSet>, summary
     const reviewAction = summary === null ?
         `<button type="button" data-type="reviewSetConflict" class="b3-button b3-button--text" title="${escapeAttr(lang.flashcardConflictTip)}" aria-description="${escapeAttr(lang.flashcardConflictTip)}">${escapeHtml(lang.conflict)}</button>` :
         `<button type="button" data-type="review" class="b3-list-item__action b3-list-item__action--touch b3-tooltips b3-tooltips__w" aria-label="${lang.continueReview1}"><svg><use xlink:href="#iconPlayOutline"></use></svg></button>`;
-    return `<li class="b3-list-item b3-list-item--narrow card__v2-review-set" data-id="${escapeAttr(revision.entityID)}" data-revision="${escapeAttr(revision.revisionID)}" data-review-mode="${escapeAttr(revision.payload.defaultReviewMode || "normal")}">
+    return `<li class="b3-list-item b3-list-item--narrow card__v2-review-set" data-deck-name="${escapeAttr(getFlashcardDeckDisplayName(revision.payload))}" data-id="${escapeAttr(revision.entityID)}" data-revision="${escapeAttr(revision.revisionID)}" data-review-mode="${escapeAttr(revision.payload.defaultReviewMode || "normal")}">
 <svg class="b3-list-item__graphic"><use xlink:href="#iconRiffCard"></use></svg>
 <button type="button" data-type="cards" class="b3-list-item__text">${escapeHtml(getFlashcardDeckDisplayName(revision.payload))}</button>
 <span class="b3-list-item__meta">${revision.payload.defaultReviewMode === "reinforcement" ? window.siyuan.languages.flashcardReviewReinforcement : window.siyuan.languages.flashcardReviewNormal}</span>
@@ -4870,12 +4885,21 @@ const showFlashcardV2ReviewSets = (app: App, owner?: {
                 height: "70vh",
                 content: `<div class="b3-dialog__content card__v2-panel${owner ? " card__v2-panel--with-actions" : ""}">
 <div class="card__v2-panel-toolbar">
-    <input class="b3-text-field fn__flex-1" placeholder="${window.siyuan.languages.flashcardReviewSet}">
+    <input type="search" class="b3-text-field fn__flex-1" placeholder="${escapeAttr(window.siyuan.languages.flashcardSearchOrCreateDeck)}" aria-label="${escapeAttr(window.siyuan.languages.flashcardSearchOrCreateDeck)}">
     <button data-type="create" class="b3-button b3-button--text"><svg><use xlink:href="#iconAdd"></use></svg>${window.siyuan.languages.new}</button>
 </div>
+<span data-deck-empty role="status" class="ft__on-surface fn__none">${escapeHtml(window.siyuan.languages.flashcardNoDecksFound)}</span>
 <ul class="b3-list b3-list--background fn__flex-1 card__v2-panel-list">${revisions.map((revision) => renderReviewSet(revision)).join("")}</ul>
 </div>${owner ? `<div class="b3-dialog__action"><button type="button" data-type="closeDeckSettings" class="b3-button b3-button--cancel">${escapeHtml(window.siyuan.languages.close)}</button></div>` : ""}`,
             });
+            const input = dialog.element.querySelector<HTMLInputElement>('input[type="search"]');
+            const create = dialog.element.querySelector<HTMLButtonElement>('[data-type="create"]');
+            const filter = () => {
+                const {exact} = filterFlashcardDecks(dialog.element, input.value);
+                create.disabled = !input.value.trim() || exact || window.siyuan.config.readonly;
+            };
+            input.addEventListener("input", filter);
+            filter();
             const refreshReviewSet = (revision: IFlashcardEntityRevision<IReviewSet>) => {
                 const item = [...dialog.element.querySelectorAll<HTMLElement>(".b3-list-item")]
                     .find((element) => element.dataset.id === revision.entityID);
@@ -4898,6 +4922,7 @@ const showFlashcardV2ReviewSets = (app: App, owner?: {
                         summaries.set(revision.entityID, Object.hasOwn(loaded, revision.entityID) ? loaded[revision.entityID] : null);
                         refreshReviewSet(revision);
                     });
+                    filter();
                 });
             };
             dialog.element.addEventListener("click", (event) => {
@@ -4910,7 +4935,7 @@ const showFlashcardV2ReviewSets = (app: App, owner?: {
                         return;
                     }
                     if (type === "create") {
-                        const input = dialog.element.querySelector("input") as HTMLInputElement;
+                        if (create.disabled) { return; }
                         const initialName = input.value.trim();
                         openFlashcardV2ReviewSetEditor(undefined, (saved) => {
                             changed = true;
@@ -4918,6 +4943,7 @@ const showFlashcardV2ReviewSets = (app: App, owner?: {
                             dialog.element.querySelector(".b3-list").insertAdjacentHTML("afterbegin",
                                 renderReviewSet(saved));
                             input.value = "";
+                            filter();
                             refreshReviewSetSummaries([saved]);
                         }, initialName);
                         return;
@@ -4958,6 +4984,7 @@ const showFlashcardV2ReviewSets = (app: App, owner?: {
                                     revisions.splice(index, 1);
                                     summaries.delete(reviewSetID);
                                     item.remove();
+                                    filter();
                                     return;
                                 }
                                 const revision = readFlashcardV2Revision(latest.data.revision, isFlashcardReviewSet);
@@ -4974,6 +5001,7 @@ const showFlashcardV2ReviewSets = (app: App, owner?: {
                                 changed = true;
                                 revisions[index] = saved;
                                 refreshReviewSet(saved);
+                                filter();
                                 refreshReviewSetSummaries([saved]);
                             });
                         }
@@ -5009,6 +5037,7 @@ const showFlashcardV2ReviewSets = (app: App, owner?: {
                                     item.remove();
                                     const index = revisions.findIndex(revision => revision.entityID === item.dataset.id);
                                     if (index >= 0) { revisions.splice(index, 1); }
+                                    filter();
                                     changed = true;
                                     removed = true;
                                 });

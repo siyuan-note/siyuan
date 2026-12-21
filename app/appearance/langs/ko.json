@@ -1,4 +1,6 @@
 {
+	"flashcardSearchOrCreateDeck": "덱 검색 또는 새 덱 만들기",
+	"flashcardNoDecksFound": "덱을 찾을 수 없습니다",
 	"fixPinnedDocs": "고정 문서 영역을 상단에 고정",
 	"unfixPinnedDocs": "고정 문서 영역을 문서 트리와 함께 스크롤",
 	"lockAllEncryptedNotebooks": "모든 암호화된 노트북 잠금",

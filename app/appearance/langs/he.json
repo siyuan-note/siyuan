@@ -1,4 +1,6 @@
 {
+	"flashcardSearchOrCreateDeck": "חיפוש חפיסת כרטיסים או יצירת חפיסה חדשה",
+	"flashcardNoDecksFound": "לא נמצאו חפיסות כרטיסים",
 	"fixPinnedDocs": "קיבוע אזור המסמכים הנעוצים למעלה",
 	"unfixPinnedDocs": "גלילת אזור המסמכים הנעוצים עם עץ המסמכים",
 	"lockAllEncryptedNotebooks": "נעילת כל המחברות המוצפנות",

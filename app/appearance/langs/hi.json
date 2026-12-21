@@ -1,4 +1,6 @@
 {
+	"flashcardSearchOrCreateDeck": "डेक खोजें या नया बनाएँ",
+	"flashcardNoDecksFound": "कोई डेक नहीं मिला",
 	"fixPinnedDocs": "पिन किए गए दस्तावेज़ों का अनुभाग ऊपर स्थिर रखें",
 	"unfixPinnedDocs": "पिन किए गए अनुभाग को दस्तावेज़ ट्री के साथ स्क्रॉल करें",
 	"lockAllEncryptedNotebooks": "सभी एन्क्रिप्टेड नोटबुक लॉक करें",

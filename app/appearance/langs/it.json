@@ -1,4 +1,6 @@
 {
+	"flashcardSearchOrCreateDeck": "Cerca un mazzo o creane uno nuovo",
+	"flashcardNoDecksFound": "Nessun mazzo trovato",
 	"fixPinnedDocs": "Fissa in alto la sezione dei documenti appuntati",
 	"unfixPinnedDocs": "Scorri la sezione dei documenti appuntati insieme all’albero",
 	"lockAllEncryptedNotebooks": "Blocca tutti i quaderni crittografati",

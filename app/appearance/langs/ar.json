@@ -1,4 +1,6 @@
 {
+	"flashcardSearchOrCreateDeck": "ابحث عن حزمة بطاقات أو أنشئ حزمة جديدة",
+	"flashcardNoDecksFound": "لم يتم العثور على حزم بطاقات",
 	"fixPinnedDocs": "تثبيت قسم المستندات المثبتة في الأعلى",
 	"unfixPinnedDocs": "تمرير قسم المستندات المثبتة مع شجرة المستندات",
 	"lockAllEncryptedNotebooks": "قفل جميع دفاتر الملاحظات المشفرة",

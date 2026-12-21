@@ -1,4 +1,6 @@
 {
+	"flashcardSearchOrCreateDeck": "Tìm bộ thẻ hoặc tạo mới",
+	"flashcardNoDecksFound": "Không tìm thấy bộ thẻ",
 	"fixPinnedDocs": "Cố định phần tài liệu đã ghim ở trên cùng",
 	"unfixPinnedDocs": "Cuộn phần đã ghim cùng cây tài liệu",
 	"lockAllEncryptedNotebooks": "Khóa tất cả sổ tay được mã hóa",

@@ -1,4 +1,6 @@
 {
+	"flashcardSearchOrCreateDeck": "Rechercher ou créer un paquet",
+	"flashcardNoDecksFound": "Aucun paquet trouvé",
 	"fixPinnedDocs": "Fixer la section des documents épinglés en haut",
 	"unfixPinnedDocs": "Faire défiler la section épinglée avec l’arborescence",
 	"lockAllEncryptedNotebooks": "Verrouiller tous les carnets chiffrés",

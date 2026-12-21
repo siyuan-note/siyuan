@@ -1,4 +1,6 @@
 {
+	"flashcardSearchOrCreateDeck": "ค้นหาสำรับหรือสร้างสำรับใหม่",
+	"flashcardNoDecksFound": "ไม่พบสำรับ",
 	"fixPinnedDocs": "ตรึงส่วนเอกสารที่ปักหมุดไว้ด้านบน",
 	"unfixPinnedDocs": "เลื่อนส่วนที่ปักหมุดไปพร้อมกับแผนผังเอกสาร",
 	"lockAllEncryptedNotebooks": "ล็อกสมุดบันทึกที่เข้ารหัสทั้งหมด",

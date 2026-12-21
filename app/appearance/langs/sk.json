@@ -1,4 +1,6 @@
 {
+	"flashcardSearchOrCreateDeck": "Vyhľadať alebo vytvoriť balíček",
+	"flashcardNoDecksFound": "Nenašli sa žiadne balíčky",
 	"fixPinnedDocs": "Upevniť sekciu pripnutých dokumentov navrchu",
 	"unfixPinnedDocs": "Posúvať pripnuté dokumenty spolu so stromom dokumentov",
 	"lockAllEncryptedNotebooks": "Uzamknúť všetky šifrované zápisníky",

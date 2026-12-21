@@ -1,4 +1,6 @@
 {
+	"flashcardSearchOrCreateDeck": "Kaartenset zoeken of aanmaken",
+	"flashcardNoDecksFound": "Geen kaartensets gevonden",
 	"fixPinnedDocs": "Vastgemaakte documenten bovenaan vastzetten",
 	"unfixPinnedDocs": "Vastgemaakte documenten met de documentboom laten scrollen",
 	"lockAllEncryptedNotebooks": "Alle versleutelde notitieboeken vergrendelen",

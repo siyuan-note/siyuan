@@ -1,4 +1,6 @@
 {
+	"flashcardSearchOrCreateDeck": "搜尋或新增卡包",
+	"flashcardNoDecksFound": "找不到卡包",
 	"fixPinnedDocs": "固定置頂區域",
 	"unfixPinnedDocs": "取消固定置頂區域",
 	"lockAllEncryptedNotebooks": "鎖定所有加密筆記本",

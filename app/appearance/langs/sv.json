@@ -1,4 +1,6 @@
 {
+	"flashcardSearchOrCreateDeck": "Sök efter en kortlek eller skapa en ny",
+	"flashcardNoDecksFound": "Inga kortlekar hittades",
 	"fixPinnedDocs": "Lås avsnittet med fästa dokument högst upp",
 	"unfixPinnedDocs": "Rulla fästa dokument tillsammans med dokumentträdet",
 	"lockAllEncryptedNotebooks": "Lås alla krypterade anteckningsböcker",

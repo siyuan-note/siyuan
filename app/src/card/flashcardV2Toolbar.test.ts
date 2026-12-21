@@ -151,6 +151,15 @@ test("moving decks preserves preferences and restores the order for revisions an
         };
         const {show, sort} = new Function(...Object.keys(handlers), data.script)(...Object.values(handlers));
         show();
+        const input = document.querySelector<HTMLInputElement>('input[type="search"]');
+        const search = (text: string) => {
+            input.value = text;
+            input.dispatchEvent(new Event("input"));
+            return [document.querySelector<HTMLButtonElement>('[data-type="create"]').disabled,
+                document.querySelectorAll("[data-deck-name]:not(.fn__none)").length,
+                document.querySelector("[data-deck-empty]").classList.contains("fn__none")];
+        };
+        const results = [search(" B "), search("new"), search("")];
         const move = (id: string, type: string) =>
             document.querySelector<HTMLButtonElement>(`[data-id="${id}"] [data-type="${type}"]`).click();
         move("a", "deckUp");
@@ -162,7 +171,7 @@ test("moving decks preserves preferences and restores the order for revisions an
         const moved = order();
         entities[1].payload.name = "Renamed";
         show();
-        return JSON.stringify({writes, focused, moved, reopened: order(),
+        return JSON.stringify({results, writes, focused, moved, reopened: order(),
             options: sort([{id: "a"}, {id: "new"}, {id: "b"}])});
     }, {
         lang: readFileSync("appearance/langs/en.json", "utf8"),
@@ -170,6 +179,7 @@ test("moving decks preserves preferences and restores the order for revisions an
             {compilerOptions: {target: ScriptTarget.ES2021}}).outputText,
     }, "", {width: 360, show: false});
     assert.deepEqual(JSON.parse(result), {
+        results: [[true, 1, true], [false, 0, false], [true, 3, true]],
         writes: [{fullscreen: true, deckOrder: ["b", "a", "c"]}, {fullscreen: true, deckOrder: ["b", "c", "a"]}],
         focused: "deckDown", moved: ["b", "c", "a"], reopened: ["b", "c", "a"],
         options: [{id: "new"}, {id: "b"}, {id: "a"}],
@@ -177,7 +187,7 @@ test("moving decks preserves preferences and restores the order for revisions an
 });
 
 test("deck management shows healthy counts and refreshes only the deck whose conflict was resolved", () => {
-    const renderStart = source.indexOf("const renderReviewSet =");
+    const renderStart = source.indexOf("const filterFlashcardDecks =");
     const renderEnd = source.indexOf("const editableReviewSetPredicates:");
     const managementStart = source.indexOf("const showFlashcardV2ReviewSets =");
     const management = transpileModule(source.slice(renderStart, renderEnd) + source.slice(managementStart, end) +
@@ -198,7 +208,8 @@ test("deck management shows healthy counts and refreshes only the deck whose con
         getFlashcardDeckDisplayName: (payload: {name: string}) => payload.name,
         isFlashcardReviewSet: () => true, sortFlashcardDecks: (items: unknown[]) => items,
         Dialog: class {
-            element = {isConnected: true, querySelectorAll: () => rows,
+            element = {isConnected: true, querySelectorAll: (selector: string) => selector === "[data-deck-name]" ? [] : rows,
+                querySelector: () => ({value: "", addEventListener() {}, classList: {toggle() {}}}),
                 addEventListener: (_event: string, listener: typeof click) => { click = listener; }};
         },
         fetchPost: (url: string, params: {reviewSetIDs?: string[]; entityID?: string}, callback: (r: object) => void) => {

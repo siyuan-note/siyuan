@@ -552,7 +552,7 @@ const renderReviewSet = (revision: IFlashcardEntityRevision<IReviewSet>, summary
         `<button type="button" data-type="reviewSetConflict" class="b3-button b3-button--text" title="${escapeAttr(lang.flashcardConflictTip)}" aria-description="${escapeAttr(lang.flashcardConflictTip)}">${escapeHtml(lang.conflict)}</button>` :
         `<button type="button" data-type="review" class="b3-list-item__action b3-list-item__action--touch b3-tooltips b3-tooltips__w" aria-label="${lang.continueReview1}"><svg><use xlink:href="#iconPlayOutline"></use></svg></button>`;
     return `<li class="b3-list-item b3-list-item--narrow card__v2-review-set" data-deck-name="${escapeAttr(getFlashcardDeckDisplayName(revision.payload))}" data-id="${escapeAttr(revision.entityID)}" data-revision="${escapeAttr(revision.revisionID)}" data-review-mode="${escapeAttr(revision.payload.defaultReviewMode || "normal")}">
-<svg class="b3-list-item__graphic"><use xlink:href="#iconRiffCard"></use></svg>
+<svg class="b3-list-item__graphic"><use xlink:href="#iconDeck"></use></svg>
 <button type="button" data-type="cards" class="b3-list-item__text">${escapeHtml(getFlashcardDeckDisplayName(revision.payload))}</button>
 <span class="b3-list-item__meta">${revision.payload.defaultReviewMode === "reinforcement" ? window.siyuan.languages.flashcardReviewReinforcement : window.siyuan.languages.flashcardReviewNormal}</span>
 ${revision.payload.queryAST ? `<span class="b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.filter}"><svg><use xlink:href="#iconFilter"></use></svg></span>` : ""}
@@ -842,7 +842,7 @@ const openFlashcardV2ReviewSetEditor = async (original: IFlashcardEntityRevision
         const priorityOptions = ["exam", "learning", "retaining", "paused"]
             .map((priority) => `<option value="${priority}">${escapeHtml(priorityLabel(priority))}</option>`).join("");
         const dialog = new Dialog({
-            titleIcon: "iconRiffCard",
+            titleIcon: "iconDeck",
             title: revision ? lang.flashcardEditDeck : lang.createDeck,
             width: isMobile() ? "92vw" : "560px",
             height: "82vh",
@@ -1451,7 +1451,7 @@ const flashcardDeckChoice = (id: string, name: string, checked = false) =>
 const openFlashcardV2Membership = (cardIDs: string | string[], callback: () => void) => {
     return loadFlashcardDeckRevisions(reviewSets => {
         const dialog = new Dialog({
-            titleIcon: "iconRiffCard",
+            titleIcon: "iconDeck",
             title: window.siyuan.languages.flashcardApplyDeck,
             width: isMobile() ? "92vw" : "460px",
             content: `<div class="b3-dialog__content card__v2-form">
@@ -3102,13 +3102,14 @@ ${escapeHtml(lang.more)}</button></li></ul>
 <button type="button" data-type="drawerDue" class="b3-button b3-button--outline">${escapeHtml(lang.setDueTime)}</button>
 <button type="button" data-type="drawerMore" class="b3-button b3-button--outline ariaLabel" aria-label="${escapeAttr(lang.more)}" aria-haspopup="menu"><svg aria-hidden="true"><use xlink:href="#iconMore"></use></svg></button>
 </div></aside></div></div></div>`;
+            const titleIcon = reviewSetID ? "iconDeck" : "iconRiffCard";
             if (owner.dialog) {
                 owner.dialog.element.querySelector(".card__v2-management").outerHTML = content;
             } else if (owner.mount) {
                 owner.mount.element.innerHTML = content;
                 owner.dialog = {element: owner.mount.element, destroy: owner.mount.close};
             } else {
-                owner.dialog = new AdaptiveDialog({titleIcon: "iconRiffCard", title: escapeHtml(name), width: "min(1320px, 96vw)", height: "min(960px, 94vh)",
+                owner.dialog = new AdaptiveDialog({titleIcon, title: escapeHtml(name), width: "min(1320px, 96vw)", height: "min(960px, 94vh)",
                     containerClassName: "card__dashboard-dialog", mobileSheet: {initiallyExpanded: true},
                     content, beforeClose: () => { owner.view.close(); return true; },
                     destroyCallback: () => owner.view.close()});
@@ -3123,7 +3124,7 @@ ${escapeHtml(lang.more)}</button></li></ul>
             if (owner.mount) {
                 owner.mount.setTitle?.(name);
             } else {
-                dialog.element.querySelector(".b3-dialog__header").innerHTML = renderDialogTitle(escapeHtml(name), "iconRiffCard");
+                dialog.element.querySelector(".b3-dialog__header").innerHTML = renderDialogTitle(escapeHtml(name), titleIcon);
             }
             const listenerOptions = owner.view.bind();
             const list = dialog.element.querySelector<HTMLElement>(".card__v2-management-list");
@@ -3273,7 +3274,7 @@ ${escapeHtml(lang.more)}</button></li></ul>
                     button.dataset.type = "managementDeck";
                     button.dataset.deckId = item.id;
                     button.setAttribute("aria-pressed", String(filters.deckIDs?.length ? filters.deckIDs.includes(item.id) : item.id === reviewSetID));
-                    button.innerHTML = `<svg aria-hidden="true"><use xlink:href="#iconDatabase"></use></svg><span>${escapeHtml(item.name)}</span>`;
+                    button.innerHTML = `<svg aria-hidden="true"><use xlink:href="#${item.id ? "iconDeck" : "iconRiffCard"}"></use></svg><span>${escapeHtml(item.name)}</span>`;
                     if (item.count !== undefined) {
                         const count = document.createElement("small");
                         count.textContent = item.count.toLocaleString();
@@ -3683,7 +3684,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     menu.element.classList.add("b3-menu--compact-icons");
                     menu.addItem(option("tags", lang.tag, "iconTag"));
                     menu.addItem(option("editLater", lang.flashcardEditLater, "iconClock"));
-                    menu.addItem(option("membership", reviewSetID ? lang.remove : lang.flashcardReviewSet, reviewSetID ? "iconClose" : "iconDatabase"));
+                    menu.addItem(option("membership", reviewSetID ? lang.remove : lang.flashcardReviewSet, reviewSetID ? "iconClose" : "iconDeck"));
                     menu.addItem({label: lang.flashcardReviewState, icon: "iconPause", submenu: [
                         option("suspend", lang.flashcardReviewSuspend, "iconPause", lang.flashcardSuspendUntilResumed),
                         option("resume", lang.flashcardResumeReview, "iconPlayOutline"),
@@ -3824,7 +3825,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                         if (reviewSetID) {
                             addElementAction("flashcardV2Exclude", "exclude", "iconClose");
                         } else {
-                            addAction("flashcardV2Membership", lang.flashcardReviewSet, "membership", "iconDatabase");
+                            addAction("flashcardV2Membership", lang.flashcardReviewSet, "membership", "iconDeck");
                         }
                         addElementAction("flashcardV2Reset", "reset", "iconUndo");
                         if (card.sourceStatus !== "deleted") {
@@ -4853,7 +4854,7 @@ export const openFlashcardV2ToolbarMenu = (app: App, target: HTMLElement) => {
                 menu.addItem({icon: "iconPlayOutline", label: lang.flashcardResumePreviousReview, click: () => resumePreviousFlashcardReview(app)});
             }
             menu.addItem({icon: "iconRiffCard", label: lang.flashcardReviewAll, click: () => startAllFlashcardV2Review(app)});
-            menu.addItem({icon: "iconList", label: lang.flashcardChooseDeck, click: () => openFlashcardV2ReviewPicker(app)});
+            menu.addItem({icon: "iconDeck", label: lang.flashcardChooseDeck, click: () => openFlashcardV2ReviewPicker(app)});
             menu.addItem({icon: "iconEdit", label: lang.flashcardPendingEdits, click: () => openFlashcardV2PendingEdits()});
             if (decks.length > 0 || selected) {
                 menu.addItem({label: lang.flashcardPreferredDeck, icon: "iconSettings", submenu: [
@@ -5023,7 +5024,7 @@ const showFlashcardV2ReviewSets = (app: App, owner?: {
             let changed = false;
             let selectedID: string;
             const dialog = new Dialog({
-                titleIcon: "iconRiffCard",
+                titleIcon: "iconDeck",
                 title: window.siyuan.languages.flashcardManageDecks,
                 destroyCallback: () => {
                     if (changed || selectedID) { owner?.onClose(revisions, selectedID); }
@@ -8406,7 +8407,7 @@ export const openFlashcardV2CardDecks = async (cardID: string, signal: AbortSign
     let changed = false;
     let saving = false;
     const dialog = new Dialog({
-        titleIcon: "iconDatabase", title: lang.flashcardReviewSet, width: isMobile() ? "92vw" : "460px",
+        titleIcon: "iconDeck", title: lang.flashcardReviewSet, width: isMobile() ? "92vw" : "460px",
         beforeClose: () => !saving || signal.aborted,
         destroyCallback: () => {
             if (changed) { notifyFlashcardV2ReviewChange("flashcard-review-decks-changed"); }

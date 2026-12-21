@@ -15,6 +15,11 @@ document.body.insertAdjacentHTML('afterbegin', `<svg id="iconsLitheness" style="
     <path d="m6 21 5-5" />
     <circle cx="9" cy="9" r="2" />
   </symbol>
+  <symbol id="iconDeck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 2h10" />
+    <path d="M5 6h14" />
+    <rect width="18" height="12" x="3" y="10" rx="2" />
+  </symbol>
   <symbol id="iconPlayOutline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
     <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>
   </symbol>

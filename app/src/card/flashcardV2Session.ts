@@ -978,7 +978,7 @@ const sessionContent = (mobile: boolean, name: string, reinforcement: boolean, e
     const lang = window.siyuan.languages;
     const iconButton = (type: string, label: string, icon: string, attrs = "", classes = toolbarClasses) =>
         `<button data-type="${type}" class="${classes}" aria-label="${escapeAriaLabel(label)}" ${attrs}><svg aria-hidden="true"><use xlink:href="#${icon}"></use></svg></button>`;
-    const decks = iconButton("card-decks", lang.flashcardReviewSet, "iconDatabase", 'aria-haspopup="dialog" disabled',
+    const decks = iconButton("card-decks", lang.flashcardReviewSet, "iconDeck", 'aria-haspopup="dialog" disabled',
         mobile ? actionClasses + " block__icon--touch" : actionClasses);
     const marks = iconButton("flag", lang.flashcardFlag, "iconFlag", 'aria-haspopup="menu" disabled') +
         iconButton("card-tags", lang.flashcardCurrentCardTags, "iconTag", "disabled") + (mobile ? "" : decks) +

@@ -111,7 +111,7 @@ test("batch menu shows the prototype icons and a short pause label with its expl
     for (const mobile of [false, true]) {
         const {items, lang, apply, requests} = harness("", mobile);
         for (const [label, icon] of [[lang.tag, "iconTag"], [lang.flashcardEditLater, "iconClock"],
-            [lang.flashcardReviewSet, "iconDatabase"], [lang.flashcardReviewState, "iconPause"], [lang.setDueTime, "iconCalendar"],
+            [lang.flashcardReviewSet, "iconDeck"], [lang.flashcardReviewState, "iconPause"], [lang.setDueTime, "iconCalendar"],
             [lang.flashcardFlag, "iconFlag"], [lang.flashcardPreset, "iconSettings"], [lang.flashcardPriority, "iconUp"],
             [lang.removeCard, "iconTrashcan"], [lang.cancel, "iconClose"]]) {
             assert.equal(items.get(label)?.icon, icon, label);

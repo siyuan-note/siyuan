@@ -145,7 +145,8 @@ const rangeFixture = (types: TAVCol[] = ["number", "text", "url"], rowCount = 2)
         colID: cell.dataset.colId});
     const current = () => group.querySelector(`.av__row[data-id="${selection.input.rowID}"]`)
         .querySelector(`.av__cell[data-col-id="${selection.input.colID}"]`);
-    const start = () => methods.openAVRangeInput(protyle as unknown as IProtyle, block as unknown as HTMLElement, open);
+    const start = (fromAnchor = false) =>
+        methods.openAVRangeInput(protyle as unknown as IProtyle, block as unknown as HTMLElement, open, fromAnchor);
     const prepare = () => methods.prepareAVContinuousInput(protyle as unknown as IProtyle, block as unknown as HTMLElement,
         [current() as unknown as HTMLElement], open, true);
     return {dom, block, group, columns, rows, points, data, opened, rendered, config, protyle, document, start, prepare, redraw,
@@ -172,6 +173,13 @@ test("preselected rows, columns and rectangles follow row-major order and stop a
         assert.deepEqual(f.opened, f.points);
         assert.ok(f.rendered.length >= f.points.length);
     }
+});
+
+test("typing starts at the highlighted anchor even when dragging backwards", () => {
+    const f = rangeFixture(["number"], 3);
+    f.start(true);
+    assert.deepEqual(f.opened, [f.selection.anchor]);
+    assert.deepEqual({...f.selection.input}, f.selection.anchor);
 });
 
 test("range input skips readonly, bound primary and dedicated panel fields", () => {

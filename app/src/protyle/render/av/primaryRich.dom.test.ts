@@ -48,6 +48,24 @@ const cases = async (sources: Record<string, string>, styles: Record<string, str
     const textPreview = document.createElement("template");
     textPreview.innerHTML = modules.richText.getAVRichTextPreviewHTML(savedText.markdown);
     check.equal(textPreview.content.querySelector("img")?.getAttribute("src"), "assets/photo.png");
+    // 属性解码后含有 HTML 标签的备注会被清空，保留标注的正文和链接文字。
+    const unsafeMemo = '<span data-type="inline-memo" data-inline-memo-content="' +
+        "&lt;img src=x onerror=alert(1)&gt;&lt;span data-type=file-annotation-ref " +
+        'data-id=javascript:alert(1)&gt;spoof&lt;/span&gt;">memo</span>\n\n' +
+        "[unsafe](javascript:alert(1))";
+    textPreview.innerHTML = modules.richText.getAVRichTextPreviewHTML(unsafeMemo);
+    check.deepEqual(Array.from(textPreview.content.querySelectorAll("p"), p => p.textContent), ["memo", "unsafe"]);
+    check.equal(textPreview.content.querySelector("sup, img, script, iframe, [data-type='file-annotation-ref'], [href], [data-href]"), null);
+    check.doesNotMatch(textPreview.innerHTML, /\son\w+=|javascript:/i);
+
+    // 已转义的标签按字面显示，不能在预览中生成子元素。
+    for (const [content, expected] of [["plain memo", "plain memo"], ["&amp;lt;em&amp;gt;literal&amp;lt;/em&amp;gt;", "<em>literal</em>"]]) {
+        textPreview.innerHTML = modules.richText.getAVRichTextPreviewHTML(
+            `<span data-type="inline-memo" data-inline-memo-content="${content}">note</span>`);
+        const memo = textPreview.content.querySelector("sup");
+        check.equal(memo?.textContent, `(${expected})`);
+        check.equal(memo.childElementCount, 0);
+    }
     const primary = load("primaryRich");
     const position = load("insertPosition");
     const runtime = load("runtimeCapabilities");

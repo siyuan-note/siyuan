@@ -1,4 +1,6 @@
 {
+	"flashcardApplyDeck": "تطبيق حزمة بطاقات",
+	"flashcardCreateMissingDeck": "لم يتم العثور على حزمة. انقر على «${x}» لإضافتها",
 	"flashcardSearchOrCreateDeck": "ابحث عن حزمة بطاقات أو أنشئ حزمة جديدة",
 	"flashcardNoDecksFound": "لم يتم العثور على حزم بطاقات",
 	"fixPinnedDocs": "تثبيت قسم المستندات المثبتة في الأعلى",

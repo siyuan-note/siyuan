@@ -1,4 +1,6 @@
 {
+	"flashcardApplyDeck": "Aplicar mazo a las tarjetas",
+	"flashcardCreateMissingDeck": "No se encontraron mazos. Haz clic en ${x} para añadir uno",
 	"flashcardSearchOrCreateDeck": "Buscar un mazo o crear uno nuevo",
 	"flashcardNoDecksFound": "No se encontraron mazos",
 	"fixPinnedDocs": "Fijar la sección de documentos anclados arriba",

@@ -1,4 +1,6 @@
 {
+	"flashcardApplyDeck": "카드에 덱 적용",
+	"flashcardCreateMissingDeck": "덱을 찾을 수 없습니다. ${x}를 클릭하여 추가하세요",
 	"flashcardSearchOrCreateDeck": "덱 검색 또는 새 덱 만들기",
 	"flashcardNoDecksFound": "덱을 찾을 수 없습니다",
 	"fixPinnedDocs": "고정 문서 영역을 상단에 고정",

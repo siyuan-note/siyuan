@@ -1,4 +1,6 @@
 {
+	"flashcardApplyDeck": "Примени шпил на картице",
+	"flashcardCreateMissingDeck": "Ниједан шпил није пронађен. Кликните на „${x}“ да бисте га додали",
 	"flashcardSearchOrCreateDeck": "Пронађите шпил или направите нови",
 	"flashcardNoDecksFound": "Ниједан шпил није пронађен",
 	"fixPinnedDocs": "Задржи одељак закачених докумената на врху",

@@ -1,4 +1,6 @@
 {
+	"flashcardApplyDeck": "Áp dụng bộ thẻ cho các thẻ",
+	"flashcardCreateMissingDeck": "Không tìm thấy bộ thẻ. Nhấn ${x} để thêm mới",
 	"flashcardSearchOrCreateDeck": "Tìm bộ thẻ hoặc tạo mới",
 	"flashcardNoDecksFound": "Không tìm thấy bộ thẻ",
 	"fixPinnedDocs": "Cố định phần tài liệu đã ghim ở trên cùng",

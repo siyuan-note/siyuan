@@ -1,4 +1,6 @@
 {
+	"flashcardApplyDeck": "为闪卡设置卡包",
+	"flashcardCreateMissingDeck": "未找到卡包，点击「${x}」即可新建",
 	"flashcardSearchOrCreateDeck": "搜索或新建卡包",
 	"flashcardNoDecksFound": "未找到卡包",
 	"fixPinnedDocs": "固定置顶区域",

@@ -1,4 +1,6 @@
 {
+	"flashcardApplyDeck": "Apply deck to cards",
+	"flashcardCreateMissingDeck": "No decks found. Click ${x} to create one",
 	"flashcardSearchOrCreateDeck": "Search decks or create a new one",
 	"flashcardNoDecksFound": "No decks found",
 	"fixPinnedDocs": "Fix pinned section at the top",

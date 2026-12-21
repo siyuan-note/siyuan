@@ -1,4 +1,6 @@
 {
+	"flashcardApplyDeck": "Kaartenset toepassen op kaarten",
+	"flashcardCreateMissingDeck": "Geen kaartensets gevonden. Klik op ${x} om er een toe te voegen",
 	"flashcardSearchOrCreateDeck": "Kaartenset zoeken of aanmaken",
 	"flashcardNoDecksFound": "Geen kaartensets gevonden",
 	"fixPinnedDocs": "Vastgemaakte documenten bovenaan vastzetten",

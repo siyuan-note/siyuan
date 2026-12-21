@@ -1,4 +1,6 @@
 {
+	"flashcardApplyDeck": "ใช้สำรับกับบัตร",
+	"flashcardCreateMissingDeck": "ไม่พบสำรับ คลิก${x}เพื่อเพิ่มสำรับใหม่",
 	"flashcardSearchOrCreateDeck": "ค้นหาสำรับหรือสร้างสำรับใหม่",
 	"flashcardNoDecksFound": "ไม่พบสำรับ",
 	"fixPinnedDocs": "ตรึงส่วนเอกสารที่ปักหมุดไว้ด้านบน",

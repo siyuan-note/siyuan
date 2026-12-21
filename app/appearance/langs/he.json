@@ -1,4 +1,6 @@
 {
+	"flashcardApplyDeck": "החלת חפיסה על הכרטיסים",
+	"flashcardCreateMissingDeck": "לא נמצאו חפיסות. לחצו על ${x} כדי להוסיף חפיסה",
 	"flashcardSearchOrCreateDeck": "חיפוש חפיסת כרטיסים או יצירת חפיסה חדשה",
 	"flashcardNoDecksFound": "לא נמצאו חפיסות כרטיסים",
 	"fixPinnedDocs": "קיבוע אזור המסמכים הנעוצים למעלה",

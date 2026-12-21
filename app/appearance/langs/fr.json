@@ -1,4 +1,6 @@
 {
+	"flashcardApplyDeck": "Appliquer un paquet aux cartes",
+	"flashcardCreateMissingDeck": "Aucun paquet trouvé. Cliquez sur « ${x} » pour en ajouter un",
 	"flashcardSearchOrCreateDeck": "Rechercher ou créer un paquet",
 	"flashcardNoDecksFound": "Aucun paquet trouvé",
 	"fixPinnedDocs": "Fixer la section des documents épinglés en haut",

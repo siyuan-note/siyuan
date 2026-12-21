@@ -1,4 +1,6 @@
 {
+	"flashcardApplyDeck": "Tillämpa kortlek på kort",
+	"flashcardCreateMissingDeck": "Inga kortlekar hittades. Klicka på ${x} för att lägga till en",
 	"flashcardSearchOrCreateDeck": "Sök efter en kortlek eller skapa en ny",
 	"flashcardNoDecksFound": "Inga kortlekar hittades",
 	"fixPinnedDocs": "Lås avsnittet med fästa dokument högst upp",

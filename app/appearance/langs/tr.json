@@ -1,4 +1,6 @@
 {
+	"flashcardApplyDeck": "Desteyi kartlara uygula",
+	"flashcardCreateMissingDeck": "Deste bulunamadı. Yeni deste eklemek için ${x}’a tıklayın",
 	"flashcardSearchOrCreateDeck": "Deste ara veya yeni deste oluştur",
 	"flashcardNoDecksFound": "Deste bulunamadı",
 	"fixPinnedDocs": "Sabitlenmiş belgeler bölümünü üstte tut",

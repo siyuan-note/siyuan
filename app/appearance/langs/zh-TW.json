@@ -1,4 +1,6 @@
 {
+	"flashcardApplyDeck": "為閃卡設定卡包",
+	"flashcardCreateMissingDeck": "找不到卡包，點選「${x}」即可新增",
 	"flashcardSearchOrCreateDeck": "搜尋或新增卡包",
 	"flashcardNoDecksFound": "找不到卡包",
 	"fixPinnedDocs": "固定置頂區域",

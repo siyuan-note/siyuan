@@ -515,11 +515,11 @@ const flashcardDeckSearch = () => `<div class="b3-form__icon card__v2-deck-searc
 <input data-deck-search type="search" class="b3-text-field b3-form__icon-input fn__flex-1" placeholder="${escapeAttr(window.siyuan.languages.search)}" aria-label="${escapeAttr(window.siyuan.languages.flashcardReviewSet)}">
 </div>`;
 
-const bindFlashcardDeckSearch = (root: HTMLElement, update?: (found: boolean) => void) => {
+const bindFlashcardDeckSearch = (root: HTMLElement, update?: (found: boolean, value: string) => void) => {
     const input = root.querySelector<HTMLInputElement>("[data-deck-search]");
     const filter = () => {
         const {found} = filterFlashcardDecks(root, input.value);
-        update?.(found);
+        update?.(found, input.value.trim());
     };
     addClearButton({inputElement: input, right: 8, className: "b3-form__icon-clear fn__flex-center", clearCB: filter});
     input.addEventListener("input", filter);
@@ -1398,6 +1398,9 @@ const createFlashcardV2MembershipSubmission = () => {
     };
 };
 
+const flashcardDeckChoice = (id: string, name: string, checked = false) =>
+    `<label class="card__v2-checkbox" data-deck-name="${escapeAttr(name)}"><input type="checkbox" data-deck-choice value="${escapeAttr(id)}"${checked ? " checked" : ""}><span>${escapeHtml(name)}</span></label>`;
+
 const openFlashcardV2Membership = (cardIDs: string | string[], callback: () => void) => {
     fetchPost("/api/flashcard/listEntities", {
         entityType: "reviewSet",
@@ -1406,18 +1409,23 @@ const openFlashcardV2Membership = (cardIDs: string | string[], callback: () => v
         const reviewSets = sortFlashcardDecks(response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardReviewSet)));
         const dialog = new Dialog({
             titleIcon: "iconRiffCard",
-            title: window.siyuan.languages.flashcardReviewSet,
+            title: window.siyuan.languages.flashcardApplyDeck,
             width: isMobile() ? "92vw" : "460px",
             content: `<div class="b3-dialog__content card__v2-form">
 <div class="b3-label">
 <div class="fn__flex"><span class="b3-label__text fn__flex-1 fn__flex-center">${window.siyuan.languages.flashcardReviewSet}</span>
 <button type="button" data-type="createDeck" class="b3-button b3-button--outline">${window.siyuan.languages.createDeck}</button></div>
-<select data-type="reviewSet" class="b3-select fn__block" aria-label="${escapeAttr(window.siyuan.languages.flashcardReviewSet)}">${reviewSets.map((revision) => `<option value="${escapeAttr(revision.entityID)}">${escapeHtml(getFlashcardDeckDisplayName(revision.payload))}</option>`).join("")}</select>
+${flashcardDeckSearch()}
+<div class="card__v2-filter-tags" data-deck-list>
+${reviewSets.map((revision, index) => flashcardDeckChoice(revision.entityID, getFlashcardDeckDisplayName(revision.payload), index === 0)).join("")}
+<span data-deck-empty class="ft__on-surface" role="status"></span>
+</div>
 </div>
 <label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.manage}</div><select data-type="mode" class="b3-select fn__block"><option value="include">${window.siyuan.languages.addDeck}</option><option value="exclude">${window.siyuan.languages.removeDeck}</option><option value="automatic">${window.siyuan.languages.flashcardMembershipAutomatic}</option></select><div data-type="automaticTip" class="b3-label__text ft__on-surface fn__none">${window.siyuan.languages.flashcardMembershipAutomaticTip}</div></label>
 </div><div class="b3-dialog__action"><button class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div><button class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button></div>`,
         });
-        const deckSelect = dialog.element.querySelector<HTMLSelectElement>('[data-type="reviewSet"]');
+        const list = dialog.element.querySelector<HTMLElement>("[data-deck-list]");
+        const selected = () => list.querySelector<HTMLInputElement>("[data-deck-choice]:checked");
         const modeSelect = dialog.element.querySelector<HTMLSelectElement>('[data-type="mode"]');
         const automaticTip = dialog.element.querySelector<HTMLElement>('[data-type="automaticTip"]');
         const updateAutomaticTip = () => automaticTip.classList.toggle("fn__none", modeSelect.value !== "automatic");
@@ -1427,31 +1435,49 @@ const openFlashcardV2Membership = (cardIDs: string | string[], callback: () => v
         const buttons = dialog.element.querySelectorAll<HTMLButtonElement>(".b3-dialog__action .b3-button");
         const createDeck = dialog.element.querySelector<HTMLButtonElement>('[data-type="createDeck"]');
         const isOpen = () => dialog.element.isConnected && dialog.element.dataset.dialogClosing !== "true";
-        if (!reviewSets.length) {
-            deckSelect.add(new Option(window.siyuan.languages.emptyContent, ""));
-            deckSelect.disabled = modeSelect.disabled = buttons[1].disabled = true;
-        }
+        let opening = false;
+        const updateSelection = () => {
+            modeSelect.disabled = buttons[1].disabled = opening || !selected();
+        };
+        list.addEventListener("change", event => {
+            const choice = event.target as HTMLInputElement;
+            if (choice.checked) {
+                list.querySelectorAll<HTMLInputElement>("[data-deck-choice]").forEach(input => input.checked = input === choice);
+            }
+            updateSelection();
+        });
+        const search = bindFlashcardDeckSearch(dialog.element, (found, typed) => {
+            createDeck.disabled = opening || !typed || found;
+            list.querySelector("[data-deck-empty]").textContent = typed ?
+                window.siyuan.languages.flashcardCreateMissingDeck.replace("${x}", window.siyuan.languages.createDeck) : window.siyuan.languages.flashcardNoDecksFound;
+            const choice = selected();
+            if (choice?.closest(".fn__none")) { choice.checked = false; }
+            updateSelection();
+        });
         createDeck.addEventListener("click", async () => {
             if (createDeck.disabled || !isOpen()) { return; }
-            createDeck.disabled = true;
+            opening = createDeck.disabled = true;
+            updateSelection();
             try {
                 await openFlashcardV2ReviewSetEditor(undefined, (saved, canContinue) => {
                     if (!canContinue || !isOpen()) { return; }
-                    if (deckSelect.disabled) { deckSelect.replaceChildren(); }
-                    deckSelect.add(new Option(getFlashcardDeckDisplayName(saved.payload), saved.entityID, false, true));
-                    deckSelect.disabled = modeSelect.disabled = buttons[1].disabled = false;
+                    list.insertAdjacentHTML("afterbegin", flashcardDeckChoice(saved.entityID, getFlashcardDeckDisplayName(saved.payload), true));
+                    search.value = "";
+                    search.dispatchEvent(new Event("input"));
+                    list.scrollTop = 0;
                     modeSelect.value = "include";
                     updateAutomaticTip();
-                }, "", undefined, isOpen);
+                }, search.value.trim(), undefined, isOpen);
             } finally {
-                createDeck.disabled = false;
+                opening = false;
+                search.dispatchEvent(new Event("input"));
             }
         });
         buttons[0].addEventListener("click", () => dialog.destroy());
         buttons[1].addEventListener("click", () => {
-            const reviewSetID = deckSelect.value;
+            const reviewSetID = selected()?.value;
             const mode = modeSelect.value as "include" | "exclude" | "automatic";
-            if (!reviewSetID || !isOpen() || createDeck.disabled) {
+            if (!reviewSetID || !isOpen() || opening) {
                 return;
             }
             void submitFlashcardV2Form(dialog.element, () => submission.submit(reviewSetID, cardIDs, mode, () => {

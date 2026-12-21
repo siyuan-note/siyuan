@@ -1,4 +1,6 @@
 {
+	"flashcardApplyDeck": "Použiť balíček na karty",
+	"flashcardCreateMissingDeck": "Nenašli sa žiadne balíčky. Kliknutím na ${x} pridáte nový",
 	"flashcardSearchOrCreateDeck": "Vyhľadať alebo vytvoriť balíček",
 	"flashcardNoDecksFound": "Nenašli sa žiadne balíčky",
 	"fixPinnedDocs": "Upevniť sekciu pripnutých dokumentov navrchu",

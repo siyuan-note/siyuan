@@ -1,4 +1,6 @@
 {
+	"flashcardApplyDeck": "Застосувати колоду до карток",
+	"flashcardCreateMissingDeck": "Колод не знайдено. Натисніть «${x}», щоб додати нову",
 	"flashcardSearchOrCreateDeck": "Знайти колоду або створити нову",
 	"flashcardNoDecksFound": "Колод не знайдено",
 	"fixPinnedDocs": "Зафіксувати розділ закріплених документів угорі",

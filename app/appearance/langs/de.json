@@ -1,4 +1,6 @@
 {
+	"flashcardApplyDeck": "Kartenstapel anwenden",
+	"flashcardCreateMissingDeck": "Kein Kartenstapel gefunden. Klicke auf „${x}“, um ihn anzulegen",
 	"flashcardSearchOrCreateDeck": "Kartenstapel suchen oder erstellen",
 	"flashcardNoDecksFound": "Keine Kartenstapel gefunden",
 	"fixPinnedDocs": "Angeheftete Dokumente oben fixieren",

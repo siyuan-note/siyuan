@@ -1,4 +1,6 @@
 {
+	"flashcardApplyDeck": "Zastosuj talię do kart",
+	"flashcardCreateMissingDeck": "Nie znaleziono talii. Kliknij ${x}, aby ją dodać",
 	"flashcardSearchOrCreateDeck": "Wyszukaj talię lub utwórz nową",
 	"flashcardNoDecksFound": "Nie znaleziono talii",
 	"fixPinnedDocs": "Zablokuj sekcję przypiętych dokumentów u góry",

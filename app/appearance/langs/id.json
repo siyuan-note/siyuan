@@ -1,4 +1,6 @@
 {
+	"flashcardApplyDeck": "Terapkan dek ke kartu",
+	"flashcardCreateMissingDeck": "Dek tidak ditemukan. Klik ${x} untuk menambahkannya",
 	"flashcardSearchOrCreateDeck": "Cari dek atau buat dek baru",
 	"flashcardNoDecksFound": "Dek tidak ditemukan",
 	"fixPinnedDocs": "Tetapkan bagian tersemat di atas",

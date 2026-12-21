@@ -1,4 +1,6 @@
 {
+	"flashcardApplyDeck": "Aplicar baralho aos cartões",
+	"flashcardCreateMissingDeck": "Nenhum baralho encontrado. Clique em ${x} para adicionar um",
 	"flashcardSearchOrCreateDeck": "Buscar baralho ou criar um novo",
 	"flashcardNoDecksFound": "Nenhum baralho encontrado",
 	"fixPinnedDocs": "Manter a seção de documentos fixados no topo",

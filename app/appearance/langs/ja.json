@@ -1,4 +1,6 @@
 {
+	"flashcardApplyDeck": "カードにデッキを適用",
+	"flashcardCreateMissingDeck": "デッキが見つかりません。「${x}」をクリックして作成できます",
 	"flashcardSearchOrCreateDeck": "デッキを検索または新規作成",
 	"flashcardNoDecksFound": "デッキが見つかりません",
 	"fixPinnedDocs": "ピン留め領域を上部に固定",

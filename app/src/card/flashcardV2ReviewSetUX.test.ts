@@ -142,7 +142,8 @@ test("advanced source choices reuse keyboard-accessible picker controls", () => 
 test("creating a deck keeps the selection and waits for membership confirmation", {
     skip: !canRunBrowser, timeout: 45000,
 }, async () => {
-    const snippet = source.slice(source.indexOf("const openFlashcardV2Membership ="),
+    const snippet = source.slice(source.indexOf("const filterFlashcardDecks ="), source.indexOf("const renderReviewSet =")) +
+        source.slice(source.indexOf("const flashcardDeckChoice ="),
         source.indexOf("const basicSourceDirection ="));
     const result = await runBrowserCase(async (data) => {
         const languages = JSON.parse(data.languages);
@@ -165,8 +166,10 @@ test("creating a deck keeps the selection and waits for membership confirmation"
             isFlashcardReviewSet: () => true, sortFlashcardDecks: (items: unknown[]) => items,
             getFlashcardDeckDisplayName: (deck: {name: string}) => deck.name,
             escapeAttr: (value: string) => value,
-            escapeHtml: (value: string) => value,
-            openFlashcardV2ReviewSetEditor: (_revision: unknown, callback: typeof save) => {
+            escapeHtml: (value: string) => value.replaceAll("<", "&lt;"),
+            addClearButton() {},
+            openFlashcardV2ReviewSetEditor: (_revision: unknown, callback: typeof save, initialName: string) => {
+                if (initialName !== "<New>") { throw Error("Missing initial name"); }
                 opened++;
                 save = callback;
             },
@@ -175,13 +178,21 @@ test("creating a deck keeps the selection and waits for membership confirmation"
             const entities = existing ? [{entityID: "old", payload: {name: "Old"}}] : [];
             const fetchPost = (_url: string, _data: unknown, callback: (response: unknown) => void) => callback({data: {entities}});
             new Function(...Object.keys(handlers), "fetchPost", data.script)(...Object.values(handlers), fetchPost);
-            const deck = element.querySelector<HTMLSelectElement>('[data-type="reviewSet"]');
+            const search = element.querySelector<HTMLInputElement>("[data-deck-search]");
+            const type = (value: string) => {
+                search.value = value;
+                search.dispatchEvent(new Event("input"));
+            };
             const mode = element.querySelector<HTMLSelectElement>('[data-type="mode"]');
             const create = element.querySelector<HTMLButtonElement>('[data-type="createDeck"]');
             const [cancel, confirm] = element.querySelectorAll<HTMLButtonElement>(".b3-dialog__action button");
-            if (confirm.disabled === existing || deck.disabled === existing) { throw Error("Invalid initial state"); }
+            if (confirm.disabled === existing || mode.disabled === existing || !create.disabled) { throw Error("Invalid initial state"); }
             mode.value = "automatic";
             mode.dispatchEvent(new Event("change"));
+            type("oL");
+            if (create.disabled !== existing) { throw Error("Partial match"); }
+            type(" <New> ");
+            if (!confirm.disabled || create.disabled) { throw Error("Hidden selection"); }
             const before = opened;
             create.click();
             create.click();
@@ -189,9 +200,15 @@ test("creating a deck keeps the selection and waits for membership confirmation"
             if (opened !== before + 1) { throw Error("Duplicate editor"); }
             const revision = {entityID: "new", payload: {name: "<New>"}};
             save(revision, false);
-            if (deck.value !== (existing ? "old" : "")) { throw Error("Late save changed selection"); }
+            if (element.querySelector("[data-deck-choice]:checked")) { throw Error("Late save changed selection"); }
             save(revision, true);
-            if (deck.selectedOptions[0].text !== "<New>" || deck.options.length !== entities.length + 1 ||
+            const decks = element.querySelectorAll<HTMLInputElement>("[data-deck-choice]");
+            if (existing) {
+                decks[1].click();
+                if (decks[0].checked || !decks[1].checked) { throw Error("Multiple decks checked"); }
+                decks[0].click();
+            }
+            if (!decks[0].checked || decks[0].parentElement.textContent !== "<New>" || decks.length !== entities.length + 1 ||
                 mode.disabled || confirm.disabled || !element.querySelector('[data-type="automaticTip"]').classList.contains("fn__none") ||
                 submissions.length !== before || closed !== before) { throw Error("Incorrect state after creation"); }
             confirm.click();

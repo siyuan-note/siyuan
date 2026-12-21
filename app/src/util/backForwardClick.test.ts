@@ -1,14 +1,10 @@
 import * as assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
+import {navigationSource} from "../testSupport/navigationHistory";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
-const source = createSourceFile("backForward.ts", readFileSync("src/util/backForward.ts", "utf8"));
-const declarations = source.statements.filter(statement => isVariableStatement(statement) &&
-    statement.declarationList.declarations.some(item =>
-        ["pushBackByClick", "pushBack", "goBack", "goForward", "forwardStack", "previousIsBack"].includes(item.name.getText(source))));
-const compiled = transpileModule(declarations.map(item => item.getText(source)).join("\n"), {
+const compiled = transpileModule(navigationSource(), {
     compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
 }).outputText;
 

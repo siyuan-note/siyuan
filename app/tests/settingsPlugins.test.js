@@ -148,6 +148,8 @@ const runCases = async sources => {
         check.deepEqual(first.commands, []);
         check.deepEqual(first.docks, {});
         check.deepEqual(first.statusBarIcons, []);
+        check.equal(first.pushNavigationHistory({tabId: "tab", state: null}), false);
+        check.equal(first.replaceNavigationHistory({tabId: "tab", state: null}), false);
         events.emitToPlugins("ws-main", {cmd: "setLocalStorageVal"});
         check.equal(window.pluginMessages, 1);
         preferences = {color: "blue"};

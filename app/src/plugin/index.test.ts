@@ -43,6 +43,12 @@ const loadPlugin = (flags = {MOBILE: false, BROWSER: false},
     return {plugin, requests, window, dispose: () => exports.markPluginDisposed(plugin)};
 };
 
+test("mobile plugin tab navigation is unavailable without loading desktop modules", () => {
+    const {plugin} = loadPlugin({MOBILE: true, BROWSER: true});
+    assert.equal(plugin.pushNavigationHistory({tabId: "tab", state: null}), false);
+    assert.equal(plugin.replaceNavigationHistory({tabId: "tab", state: null}), false);
+});
+
 test("plugin storage rejects names without a file segment before sending requests", async () => {
     for (const storageName of ["..", "../", "..\\", "./..", ".", "", "/"]) {
         const {plugin, requests} = loadPlugin();

@@ -30,8 +30,8 @@ const browserCases = (sources: Record<string, string>) => {
         }
     }
     const PluginHarness = new Function("Custom", "setCustomTabOwner", "resolveCustomTabOwner", "getAllModels",
-        "isPluginDisposed", "isSettingsWindow", sources.plugin)(Custom, owner.setCustomTabOwner,
-        owner.resolveCustomTabOwner, () => ({custom: models}), () => false, () => false);
+        "isPluginDisposed", "isSettingsWindow", "registerTabHistory", sources.plugin)(Custom, owner.setCustomTabOwner,
+        owner.resolveCustomTabOwner, () => ({custom: models}), () => false, () => false, () => {});
     const app = {plugins: []} as unknown as import("../index").App;
     const plugin = new PluginHarness();
     Object.assign(plugin, {name: "foo", models: {}, app});

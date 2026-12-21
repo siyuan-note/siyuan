@@ -1687,7 +1687,7 @@ export const windowKeyDown = (app: App, event: KeyboardEvent) => {
             }
         }
         const lastBackStack = window.siyuan.backStack[window.siyuan.backStack.length - 1];
-        if (lastBackStack && lastBackStack.protyle.toolbar.range) {
+        if (lastBackStack?.protyle?.toolbar.range) {
             focusByRange(lastBackStack.protyle.toolbar.range);
         } else {
             const editor = getAllModels().editor[0];

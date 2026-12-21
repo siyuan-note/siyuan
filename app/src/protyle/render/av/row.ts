@@ -511,15 +511,7 @@ style="${isList ? "" : `width: ${item.style.width};`}"${colType === "block" ? ' 
     });
 };
 
-const applyFixedClip = (el: HTMLElement, scrollEl: HTMLElement) => {
-    const scrollLeft = scrollEl.scrollLeft;
-    const clientWidth = scrollEl.clientWidth;
-    const scrollWidth = scrollEl.scrollWidth;
-    const right = Math.max(0, scrollWidth - scrollLeft - clientWidth);
-    applyFixedViewportClip(el, scrollWidth > clientWidth ? scrollLeft : 0, right);
-};
-
-const applyFixedViewportClip = (el: HTMLElement, left = 0, right = 0) => {
+const getFixedViewportClip = (el: HTMLElement, left = 0, right = 0) => {
     // 固定栏按编辑器、浮窗与分屏的交集裁剪，避免覆盖相邻编辑区。
     const viewport = el.closest(".protyle-content");
     const panel = el.closest(".block__content");
@@ -537,7 +529,24 @@ const applyFixedViewportClip = (el: HTMLElement, left = 0, right = 0) => {
         left = Math.max(left, bounds.left - rect.left);
         right = Math.max(right, rect.right - bounds.right);
     });
-    el.style.clipPath = `inset(${top}px ${right}px ${bottom}px ${left}px)`;
+    return `inset(${top}px ${right}px ${bottom}px ${left}px)`;
+};
+
+const applyFixedClips = (rows: HTMLElement[], scrollEl: HTMLElement, views?: HTMLElement) => {
+    // 工具栏和所有固定行定位完成后，统一读取实际边界，再写入裁剪范围。
+    const viewsClip = views && getFixedViewportClip(views);
+    if (rows.length && scrollEl) {
+        const {scrollLeft, clientWidth, scrollWidth} = scrollEl;
+        const left = scrollWidth > clientWidth ? scrollLeft : 0;
+        const right = Math.max(0, scrollWidth - scrollLeft - clientWidth);
+        const clips = rows.map(row => getFixedViewportClip(row, left, right));
+        rows.forEach((row, index) => {
+            row.style.clipPath = clips[index];
+        });
+    }
+    if (views) {
+        views.style.clipPath = viewsClip;
+    }
 };
 
 const stickyScrollElMap = new WeakMap<HTMLElement, HTMLElement>();
@@ -553,10 +562,10 @@ const bindHeaderScrollSync = (blockElement: HTMLElement, scrollEl: HTMLElement) 
     }
     stickyScrollElMap.set(blockElement, scrollEl);
     const syncHeaders = () => {
-        blockElement.querySelectorAll(".av__row--header--fixed, .av__row--footer--fixed").forEach((el: HTMLElement) => {
-            syncFixedRowScroll(el, scrollEl.scrollLeft);
-            applyFixedClip(el, scrollEl);
-        });
+        const rows = Array.from(blockElement.querySelectorAll<HTMLElement>(".av__row--header--fixed, .av__row--footer--fixed"));
+        const scrollLeft = scrollEl.scrollLeft;
+        rows.forEach(row => syncFixedRowScroll(row, scrollLeft));
+        applyFixedClips(rows, scrollEl);
     };
     scrollEl.addEventListener("scroll", syncHeaders, {passive: true});
     if (scrollEl.scrollLeft > 0) {
@@ -602,13 +611,10 @@ const removeFixedRow = (item: HTMLElement, fixedClass: string, placeholderClass:
     }
 };
 
-const syncFixedRowPos = (item: HTMLElement, bodyRect: DOMRect, scrollLeft: number, scrollEl: HTMLElement) => {
+const syncFixedRowPos = (item: HTMLElement, bodyRect: DOMRect, scrollLeft: number) => {
     item.style.left = Math.round(bodyRect.left + scrollLeft) + "px";
     item.style.width = Math.round(bodyRect.width) + "px";
     syncFixedRowScroll(item, scrollLeft);
-    if (scrollEl) {
-        applyFixedClip(item, scrollEl);
-    }
 };
 
 export const stickyRow = (blockElement: HTMLElement, scrollElement: HTMLElement, status: "top" | "bottom" | "all") => {
@@ -695,16 +701,12 @@ export const stickyRow = (blockElement: HTMLElement, scrollElement: HTMLElement,
         bodyRect: DOMRect;
         headerH: number;
         shouldFix: boolean;
-        scrollLeft: number;
-        scrollEl: HTMLElement;
     }> = [];
     const footerTasks: Array<{
         item: HTMLElement;
         bodyRect: DOMRect;
         footerH: number;
         shouldFix: boolean;
-        scrollLeft: number;
-        scrollEl: HTMLElement;
     }> = [];
     if (doTop && isTable) {
         blockElement.querySelectorAll(".av__row--header").forEach((item: HTMLElement) => {
@@ -716,8 +718,6 @@ export const stickyRow = (blockElement: HTMLElement, scrollElement: HTMLElement,
                 bodyRect,
                 headerH,
                 shouldFix: bodyRect.top < headerStickyTop && bodyRect.bottom > headerStickyTop,
-                scrollLeft,
-                scrollEl,
             });
         });
     }
@@ -738,13 +738,12 @@ export const stickyRow = (blockElement: HTMLElement, scrollElement: HTMLElement,
                 bodyRect,
                 footerH,
                 shouldFix: scrollTop < bottomOffset && footerDist < bodyH - footerH,
-                scrollLeft,
-                scrollEl,
             });
         });
     }
 
-    // 第二遍：应用固定栏位置，并按定位后的实际边界裁剪。
+    // 第二遍：应用固定栏位置。
+    const fixedRows: HTMLElement[] = [];
     const stickyBottom = Math.round(window.innerHeight - elementRect.bottom);
     if (viewsTask) {
         if (viewsTask.shouldFix) {
@@ -754,7 +753,6 @@ export const stickyRow = (blockElement: HTMLElement, scrollElement: HTMLElement,
             viewsTask.element.style.left = viewsTask.left + "px";
             viewsTask.element.style.top = viewsTask.top + "px";
             viewsTask.element.style.width = viewsTask.width + "px";
-            applyFixedViewportClip(viewsTask.element);
         } else {
             removeFixedRow(viewsTask.element, "av__views--fixed", "av__views-placeholder");
         }
@@ -768,7 +766,8 @@ export const stickyRow = (blockElement: HTMLElement, scrollElement: HTMLElement,
             item.style.top = bodyRect.bottom < headerStickyTop + headerH
                 ? Math.round(bodyRect.bottom - headerH) + "px"
                 : headerStickyTop + "px";
-            syncFixedRowPos(item, bodyRect, task.scrollLeft, task.scrollEl);
+            syncFixedRowPos(item, bodyRect, scrollLeft);
+            fixedRows.push(item);
         } else {
             removeFixedRow(item, "av__row--header--fixed", "av__row--header-placeholder");
         }
@@ -780,11 +779,13 @@ export const stickyRow = (blockElement: HTMLElement, scrollElement: HTMLElement,
                 addFixedRow(item, "av__row--footer--fixed", "av__row--footer--placeholder", footerH, Math.round(bodyRect.width));
             }
             item.style.bottom = stickyBottom + "px";
-            syncFixedRowPos(item, bodyRect, task.scrollLeft, task.scrollEl);
+            syncFixedRowPos(item, bodyRect, scrollLeft);
+            fixedRows.push(item);
         } else {
             removeFixedRow(item, "av__row--footer--fixed", "av__row--footer--placeholder");
         }
     });
+    applyFixedClips(fixedRows, scrollEl, viewsTask?.shouldFix ? viewsTask.element : undefined);
 };
 
 const updatePageSize = (options: {

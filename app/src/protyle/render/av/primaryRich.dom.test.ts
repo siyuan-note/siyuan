@@ -15,8 +15,10 @@ const cases = async (sources: Record<string, string>, styles: Record<string, str
         escapeHtmlTextAndAttr: (value: string) => dependencies.escapeHtml(value), escapeAttr: (value: string) => dependencies.escapeHtml(value),
         sanitizeKernelHTML: (html: string) => html, restoreInlineElementBoundaries() {},
         Constants: {CUSTOM_SY_CODE_TAB_SPACES: "custom-sy-code-tab-spaces"}, CODE_TAB_SPACE_VALUES: [2, 4, 8],
-        getAgentLute: () => {
+        getLuteInstance: (): undefined => undefined,
+        getAgentLute: (options: ILuteOptions) => {
             const lute = Lute.New();
+            lute.PutEmojis(options.emojis);
             lute.SetTextMark(true);
             lute.SetProtyleWYSIWYG(true);
             lute.SetHTMLTag2TextMark(true);
@@ -268,6 +270,34 @@ const cases = async (sources: Record<string, string>, styles: Record<string, str
         (window as any).siyuan.config.editor.markdown = {inlineAsterisk: true, inlineUnderscore: true,
             inlineSup: true, inlineSub: true, inlineTag: true, inlineMath: true, inlineStrikethrough: true,
             inlineFullWidthStrikethrough: true, inlineMark: true};
+        Object.assign(window.siyuan, {emojis: [{items: [{keywords: "1/b3log", unicode: "1/b3log.png"}]}]});
+        const input = parser.createAVRichTextEditorLute();
+        const selector = 'img.emoji[src="/emojis/1/b3log.png"]';
+        const inserted = input.SpinBlockDOM(":1/b3log::1/b3log: 😀");
+        template.innerHTML = inserted;
+        check.ok(template.content.querySelector(selector), entry);
+        parser.configureAVRichTextEditorLute(input);
+        const edited = input.SpinBlockDOM(inserted);
+        const richText = modules.richText;
+        const saved = richText.serializeAVRichTextBlockDOM(edited);
+        check.equal(saved.markdown, '![1/b3log](/emojis/1/b3log.png "1/b3log")'.repeat(2) + " 😀");
+        const text = richText.createAVRichTextValue(saved.markdown, saved.plainText);
+        const updatedPrimary = primary.createAVPrimaryEditValue(edited, plain);
+        const storedPrimary = {...updatedPrimary, block: {...updatedPrimary.block, rich: text.text.rich}};
+        for (const html of [richText.getAVRichTextBlockDOM(saved.markdown), primary.getAVPrimaryInitialDOM(updatedPrimary),
+            primary.getAVPrimaryInitialDOM(storedPrimary)]) {
+            template.innerHTML = html;
+            check.equal(template.content.querySelectorAll(selector).length, 2, html);
+            check.equal(richText.serializeAVRichTextBlockDOM(input.SpinBlockDOM(html)).markdown, saved.markdown);
+        }
+        for (const value of [text, updatedPrimary, storedPrimary]) {
+            template.innerHTML = cell.renderCell(value, 0, false, "table");
+            check.equal(template.content.querySelectorAll(selector).length, 2, template.innerHTML);
+            check.ok(template.content.textContent.includes("😀"));
+        }
+        template.innerHTML = richText.getAVRichTextPreviewHTML(":1/b3log: ![photo](assets/photo.png)");
+        check.equal(template.content.querySelector(".emoji"), null);
+        check.ok(template.content.textContent.includes(":1/b3log:"));
         const lute = parser.configureAVRichTextEditorLute(Lute.New());
         lute.SetTextMark(true);
         lute.SetProtyleWYSIWYG(true);

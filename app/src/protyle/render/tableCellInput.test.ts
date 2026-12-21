@@ -63,7 +63,7 @@ const browserCases = async (source: string, queueSource: string, editorSource: s
         },
     };
     const api = new Function(...Object.keys(dependencies), source + "\nreturn {input, insertRow, insertRowAbove, insertColumn, " +
-        "getAgentLute, configureAVRichTextLute, getTableCellEditorLute, getAVRichTextLute, " +
+        "getAgentLute, configureAVRichTextLute, getTableCellEditorLute, getAVRichTextLute, getTableCellInputLute, " +
         "getTableCellRichBlockDOM, serializeTableCellRich, cleanTableCellRichHTML, renderTableCellRich, renderTableCellRichElements, buildTableGrid, " +
         "setTableCellRich, getTableCellInlineHTML, getTableCellPlainText, getSelectionOffset, focusByOffset, getTableBlockHTML, updateTableCellEditingValue, fixTable, isNativeTextSelectionHandleTouch, " +
         "updateTableCellContentLayout, captureRichCellSelection, captureRichCellSelectionAtPoint, restoreRichCellSelection, setTableCellRichEventTarget, " +
@@ -125,6 +125,7 @@ const browserCases = async (source: string, queueSource: string, editorSource: s
     let adjacentCell: HTMLTableCellElement;
     const caretScrolls: {owner: IProtyle, direction: string}[] = [];
     let serializations = 0;
+    let cellRuntime: {lute: Lute, restoreLuteMarkdownSyntax: (lute: Lute) => void};
     const editorDependencies = {
         ...dependencies, ...api, TABLE_CELL_INLINE_ATTRIBUTE: "data-sy-table-cell-inline",
         scheduleCaretScroll: (owner: IProtyle, direction: string) => caretScrolls.push({owner, direction}),
@@ -170,7 +171,10 @@ const browserCases = async (source: string, queueSource: string, editorSource: s
             return {undoFocusId: table.getAttribute("data-node-id"), undoFocusIndex: "0", undoFocusStart: "0", undoFocusEnd: "0"};
         },
         showMessage: (message: string) => { throw new Error(message); },
-        mountProtyleLiteFragment: (host: HTMLElement, options: {initialBlockHTML: string, onChange: () => void}) => {
+        mountProtyleLiteFragment: (host: HTMLElement, options: {
+            initialBlockHTML: string, onChange: () => void, runtimeCapabilities: typeof cellRuntime,
+        }) => {
+            cellRuntime = options.runtimeCapabilities;
             // 保留会被 Lute 误读为正文的界面，验证输入任务与实际挂载边界的交接。
             host.innerHTML = '<div class="protyle-content"><div class="protyle-wysiwyg"></div></div>' +
                 '<div class="protyle-preview">DesktopTabletMobile</div>' +
@@ -272,6 +276,36 @@ const browserCases = async (source: string, queueSource: string, editorSource: s
 
     for (const platform of [false, true]) {
         mobile = platform;
+        for (const tag of ["th", "td"] as const) {
+            const {owner, element, table} = fixture();
+            owner.lute.PutEmojis({"1/b3log": "/emojis/1/b3log.png"});
+            const cell = table.querySelector(tag);
+            if (tag === "td") {
+                api.setTableCellRich(cell, "First\n\nSecond");
+            }
+            await open(owner, cell);
+            const editor = cell.querySelector(".protyle-wysiwyg");
+            const selector = 'img.emoji[src="/emojis/1/b3log.png"]';
+            const inserted = document.createElement("div");
+            inserted.innerHTML = cellRuntime.lute.SpinBlockDOM(":1/b3log: ");
+            check.ok(inserted.querySelector(selector), "the emoji picker resolves a custom alias in " + tag);
+            cellRuntime.restoreLuteMarkdownSyntax(cellRuntime.lute);
+            editor.querySelector('[contenteditable="true"]').append(inserted.querySelector(selector), "😀");
+            editor.innerHTML = cellRuntime.lute.SpinBlockDOM(editor.innerHTML);
+            editor.dispatchEvent(new Event("input", {bubbles: true}));
+            check.equal(changes.length, 1);
+            const saved = document.createElement("div");
+            saved.innerHTML = operationHTML(changes[0].doOperations[0]);
+            api.renderTableCellRichElements(saved);
+            check.ok(saved.querySelector(tag).querySelector(selector), "the saved cell displays the emoji");
+            await open(owner, table.querySelector("th:last-child"));
+            await open(owner, cell);
+            check.equal(cell.querySelectorAll(selector).length, 1);
+            check.ok(cell.textContent.includes("😀"));
+            check.ok(cell.textContent.includes(tag === "th" ? "Hello" : "Second"));
+            check.ok(api.getAVRichTextLute().SpinBlockDOM(":1/b3log: ").includes(":1/b3log:"));
+            await finish(element);
+        }
         for (const nesting of [0, 1, 2]) {
             const {owner, element, table} = fixture();
             const tabs: HTMLElement[] = [];

@@ -146,7 +146,12 @@ const checkLayout = (markup: string, mobile: boolean, source: string) => {
     pinned.innerHTML = files.innerHTML;
     check.equal(pinned.querySelector(".b3-list-item__text").clientWidth, width, "pinned and ordinary documents use the same indent");
     row.classList.remove("b3-list-item--hide-action");
-    check.equal(title.clientWidth, width, "showing actions does not reflow the document name");
+    if (mobile) {
+        check.equal(title.clientWidth, width, "mobile actions remain visible");
+    } else {
+        check.ok(title.clientWidth < width, "hidden desktop actions leave their space to the document name");
+        check.ok(title.clientWidth >= 70, "the title remains readable with both actions visible");
+    }
     row.style.setProperty("--file-tree-depth", "30");
     check.ok(title.clientWidth > 0 && row.scrollWidth <= row.clientWidth + 1, "deep rows do not push actions outside the panel");
 };

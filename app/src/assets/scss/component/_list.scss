@@ -47,11 +47,6 @@
   .file-tree__row {
     --file-tree-indent: clamp(8px, 25cqi - 50px, 16px);
     --file-tree-offset: min(calc(var(--file-tree-depth) * var(--file-tree-indent)), max(0px, 100cqi - 174px));
-
-    &.b3-list-item--hide-action:not(:hover) > .b3-list-item__action {
-      display: flex;
-      visibility: hidden;
-    }
   }
 }
 

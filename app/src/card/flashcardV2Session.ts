@@ -2863,7 +2863,7 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                             const suspendLabel = current.reviewState.suspended ? lang.flashcardResumeReview : lang.flashcardReviewSuspend;
                             menu.addItem({
                                 id: "flashcardV2Suspend",
-                                icon: current.reviewState.suspended ? "iconPlay" : "iconPause",
+                                icon: current.reviewState.suspended ? "iconPlayOutline" : "iconPause",
                                 label: suspendLabel,
                                 ...reviewActionTip(suspendLabel, current.reviewState.suspended ? lang.flashcardResumeReview : lang.flashcardReviewSuspendTip),
                                 accelerator: window.siyuan.config.keymap.general.flashcardSuspendCurrent?.custom,

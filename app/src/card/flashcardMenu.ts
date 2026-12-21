@@ -17,7 +17,7 @@ export const flashcardMenuActions: {id: string; label: string; icon: string; run
     {id: "spaceRepetition", label: "flashcardReviewPreferredDeck", icon: "iconPlayOutline", keymap: "riffCard", run: app => openCard(app)},
     {id: "flashcardReviewAll", label: "flashcardReviewAll", icon: "iconRiffCard", keymap: "flashcardReviewAll",
         run: app => openAllFlashcards(app)},
-    {id: "resumeReview", label: "flashcardResumePreviousReview", icon: "iconPlay", keymap: "flashcardResumePreviousReview",
+    {id: "resumeReview", label: "flashcardResumePreviousReview", icon: "iconPlayOutline", keymap: "flashcardResumePreviousReview",
         run: app => resumePreviousFlashcardReview(app), hidden: () => !availableFlashcardV2ReviewResume()},
     {id: "chooseDeck", label: "flashcardChooseDeck", icon: "iconList", run: app => openFlashcardV2ReviewPicker(app), mobileOnly: true},
     {id: "manage", label: "flashcardManageCards", icon: "iconList", keymap: "flashcardManageCards",

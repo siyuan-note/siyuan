@@ -1894,6 +1894,22 @@
     }
   }
 
+  &__v2-deck-search {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    flex-shrink: 0;
+  }
+
+  &__v2-disclosure > &__v2-deck-search {
+    margin-bottom: 8px;
+  }
+
+  &__v2-checkbox[data-deck-name] {
+    min-height: 24px;
+    overflow-wrap: anywhere;
+  }
+
   &__v2-picker-resume {
     max-width: 40%;
     overflow: hidden;

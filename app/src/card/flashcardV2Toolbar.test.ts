@@ -32,6 +32,9 @@ const launcher = (preferredReviewSetID?: string) => {
         getFlashcardDeckDisplayName: (payload: {name: string}) => payload.name,
         isFlashcardReviewSet: () => true, sortFlashcardDecks: (items: unknown[]) => items,
         availableFlashcardV2ReviewResume: (): undefined => undefined,
+        flashcardDeckSearch: () => "",
+        bindFlashcardDeckSearch() {},
+        escapeHtml: String,
         flashcardV2ReviewOptionsHTML: () => "",
         flashcardV2StudyOrderHTML: () => "",
         bindFlashcardV2ReviewOptions: () => () => ({}),
@@ -250,4 +253,30 @@ test("deck management shows healthy counts and refreshes only the deck whose con
     assert.match(rows[1].outerHTML, /__meta">[^<]+ 5</);
     assert.match(rows[1].outerHTML, /data-type="review"/);
     assert.doesNotMatch(rows[1].outerHTML, /reviewSetConflict/);
+});
+
+test("deck search hides only unmatched rows and keeps checked decks until cleared", {skip: !canRunBrowser}, async () => {
+    const search = source.slice(source.indexOf("const filterFlashcardDecks ="), source.indexOf("const renderReviewSet ="));
+    const result = await runBrowserCase(async data => {
+        const root = document.body;
+        root.innerHTML = '<input data-deck-search><button data-type="all"></button><button data-type="resume"></button>' +
+            '<label data-deck-name="Math"><input type="checkbox" checked></label><label data-deck-name="English"></label><span data-deck-empty></span>';
+        let clear: () => void;
+        const bind = new Function("addClearButton", data.script)((options: {clearCB: () => void}) => { clear = options.clearCB; });
+        const input = bind(root);
+        const visible = () => root.querySelectorAll("[data-deck-name]:not(.fn__none)").length;
+        const counts = [visible()];
+        for (const query of [" GLI ", "absent"]) {
+            input.value = query;
+            input.dispatchEvent(new Event("input"));
+            counts.push(visible());
+        }
+        const empty = root.querySelector("[data-deck-empty]").className;
+        input.value = "";
+        clear();
+        return JSON.stringify([counts, empty, visible(), root.querySelectorAll(":checked").length, root.querySelectorAll("button.fn__none").length]);
+    }, {script: transpileModule(search + "\nreturn bindFlashcardDeckSearch;", {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText}, "", {show: false});
+    assert.deepEqual(JSON.parse(result), [[2, 1, 0], "", 2, 1, 0]);
 });

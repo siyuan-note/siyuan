@@ -992,6 +992,24 @@
     &__content {
       margin: 1px 16px;
 
+      &[data-custom-order="false"] .config-bazaar__drag,
+      &[data-filtered="true"] .config-bazaar__drag {
+        display: none;
+      }
+
+      .config-bazaar__drag {
+        cursor: grab;
+        touch-action: none;
+      }
+
+      .b3-card.dragover__top {
+        box-shadow: inset 0 2px var(--b3-theme-primary);
+      }
+
+      .b3-card.dragover__bottom {
+        box-shadow: inset 0 -2px var(--b3-theme-primary);
+      }
+
       > .b3-list > .b3-list--empty {
         padding-inline: 0;
       }

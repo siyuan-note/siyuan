@@ -10,6 +10,7 @@ test("marketplace searching is debounced while typing, submits immediately on En
     const root = {
         firstElementChild: new EventTarget(),
         isConnected: true,
+        querySelector: () => new EventTarget(),
         querySelectorAll: (selector: string) => selector.endsWith(".b3-text-field") ? [input] : [],
     };
     const calls: string[] = [];

@@ -23,6 +23,7 @@ const compileSources = () => {
     const object = declaration(source, "bazaar").declarationList.declarations[0].initializer;
     const methods = ["_activateMount", "_invalidateMount", "_captureMount", "_beginBazaarRequest",
         "_isMountCurrent", "_isBazaarRequestCurrent", "genHTML", "_genCardHTML", "_genPackageIconHTML",
+        "_sortDownloadedPackages", "_preserveDownloadedOrder", "_reorderDownloadedCards",
         "_genFundingHTML", "_genIncompatibleChipHTML", "_genDeprecatedChipHTML", "_genUpdateButtonHTML",
         "_genUpdateButtonAriaLabel", "_cacheBazaarDeprecations", "_initBazaarPanel", "_getDetailKey",
         "_getPackageDetail", "_stopBazaarCardWatcher", "_disposeBazaarCardRender", "_isBazaarCardRenderCurrent",
@@ -384,6 +385,38 @@ const runInteractionCases = async () => {
     bazaar._fillBazaarCard(currentState, container.querySelector("[data-bazaar-index]"));
     assert.equal(names("widgets").at(-1), "package-48");
     assert.equal(currentState.cursor, 25);
+    const list = bazaar.element.querySelector("#configBazaarDownloaded");
+    const sort = bazaar.element.querySelector('[data-type="downloaded-sort"]');
+    const plugins = ["alpha", "beta", "gamma"].map(name => ({name}));
+    bazaar._data.downloadedType = "plugins";
+    bazaar._data.downloadedDefault = plugins;
+    list.dataset.filtered = "false";
+    list.innerHTML = plugins.map(({name}) => `<div class="b3-card" data-name="${name}"><button class="config-bazaar__drag" draggable="true"></button></div>`).join("");
+    const changeSort = value => {
+        sort.value = value;
+        sort.dispatchEvent(new Event("change"));
+    };
+    changeSort("7");
+    const handle = list.lastElementChild.firstElementChild;
+    const transfer = new DataTransfer();
+    const drag = (element, type) => element.dispatchEvent(new DragEvent(type, {bubbles: true, cancelable: true,
+        dataTransfer: transfer, clientY: -1}));
+    drag(handle, "dragstart");
+    drag(list.firstElementChild, "dragover");
+    assert.ok(list.firstElementChild.classList.contains("dragover__top"));
+    drag(list.firstElementChild, "drop");
+    assert.deepEqual(writes.at(-1).value.pluginOrder, ["gamma", "alpha", "beta"]);
+    assert.equal(list.firstElementChild.firstElementChild, handle);
+    handle.dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowDown", bubbles: true}));
+    assert.deepEqual(writes.at(-1).value.pluginOrder, ["alpha", "gamma", "beta"]);
+    list.dataset.filtered = "true";
+    handle.dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowDown", bubbles: true}));
+    assert.deepEqual(writes.at(-1).value.pluginOrder, ["alpha", "gamma", "beta"]);
+    changeSort("0");
+    assert.deepEqual(bazaar._data.downloaded, plugins);
+    changeSort("7");
+    assert.deepEqual(bazaar._sortDownloadedPackages([{name: "new"}, {name: "beta", enabled: true},
+        {name: "gamma", updateTime: 2}], "7").map(item => item.name), ["gamma", "beta", "new"]);
     return {types: types.length, writes: writes.length, mobile: f.mobile};
 };
 

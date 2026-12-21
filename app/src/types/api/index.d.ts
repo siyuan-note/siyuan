@@ -3196,9 +3196,11 @@ export type TransactionUndoStateRequestInput = { "rootID": string; };
 
 export type TransferBlockRefRequestInput = { "fromID": string; "refIDs"?: Array<string> | null; "reloadUI"?: boolean | null; "toID": string; };
 
-export type TreeStatData = { "containsEmbed"?: boolean; "embedStat"?: EmbedStat | null; "reqId": JSONValue; "stat": BlockStat | null; "statWithEmbed"?: BlockStat | null; };
+export type TreeStatData = { "containsEmbed"?: boolean; "embedStat"?: EmbedStat | null; "locations"?: Array<TreeStatLocation>; "reqId": JSONValue; "stat": BlockStat | null; "statWithEmbed"?: BlockStat | null; };
 
-export type TreeStatRequestInput = { "id": string; "ids"?: Array<string> | null; "includeEmbed"?: boolean | null; "notebook"?: string | null; "reqId"?: JSONValue | null; };
+export type TreeStatLocation = { "blockID": string; "kind": string; "text": string; };
+
+export type TreeStatRequestInput = { "id": string; "ids"?: Array<string> | null; "includeEmbed"?: boolean | null; "includeLocations"?: boolean | null; "notebook"?: string | null; "reqId"?: JSONValue | null; };
 
 export type TrimmedIDRequestInput = { "id": string; };
 
@@ -5815,7 +5817,9 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin"];
     };
     /**
-     * 发布只读会话只统计文档正文，响应省略 statWithEmbed 和 embedStat。
+     * includeLocations 默认为 false。启用后按文档顺序列出正文和数据库的引用 (ref) 和图片 (image)，重复项保留。
+     * blockID 指向来源块或数据库块，text 为显示文本。无条目时省略 locations，嵌入查询结果不计入明细。
+     * 发布只读会话只统计文档正文，响应省略 locations、statWithEmbed 和 embedStat。
      */
     "/api/block/getTreeStat": {
         request: TreeStatRequestInput;

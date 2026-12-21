@@ -138410,6 +138410,12 @@
             }
           ]
         },
+        "locations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TreeStatLocation"
+          }
+        },
         "reqId": {
           "$ref": "#/$defs/JSONValue"
         },
@@ -138440,6 +138446,26 @@
       ],
       "additionalProperties": false
     },
+    "TreeStatLocation": {
+      "type": "object",
+      "properties": {
+        "blockID": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "blockID",
+        "kind",
+        "text"
+      ],
+      "additionalProperties": false
+    },
     "TreeStatRequestInput": {
       "type": "object",
       "properties": {
@@ -138460,6 +138486,16 @@
           ]
         },
         "includeEmbed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "includeLocations": {
           "anyOf": [
             {
               "type": "boolean"

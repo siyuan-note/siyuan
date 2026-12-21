@@ -10,11 +10,72 @@ import (
 
 	"github.com/88250/lute/ast"
 	"github.com/88250/lute/parse"
+	"github.com/siyuan-note/siyuan/kernel/av"
 	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/filesys"
 	"github.com/siyuan-note/siyuan/kernel/sql"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
+
+func TestDocumentStatLocations(t *testing.T) {
+	setDocumentStatTestConf(t)
+	p := documentStatTestParagraph("source", "notes")
+	for range 2 {
+		p.AppendChild(&ast.Node{Type: ast.NodeTextMark, TextMarkType: "strong block-ref", TextMarkBlockRefID: "target", TextMarkTextContent: "a < b"})
+	}
+	p.AppendChild(&ast.Node{Type: ast.NodeTextMark, TextMarkType: "file-annotation-ref", TextMarkTextContent: "mark"})
+	image := &ast.Node{Type: ast.NodeImage}
+	image.AppendChild(&ast.Node{Type: ast.NodeLinkDest, Tokens: []byte("assets/sample.png")})
+	q := documentStatTestParagraph("second", "")
+	q.AppendChild(image)
+	legacy := &ast.Node{Type: ast.NodeBlockRef}
+	legacy.AppendChild(&ast.Node{Type: ast.NodeBlockRefID, Tokens: []byte("legacy")})
+	q.AppendChild(legacy)
+	tree := documentStatTestTree("root", p, q)
+	stat, locations := filesys.StatTreeWithLocations(tree)
+	if *stat != *filesys.StatTreeFromTree(tree) || stat.RefCount != 4 || stat.ImageCount != 1 || len(locations) != 5 {
+		t.Fatalf("unexpected counts: %+v, %+v", stat, locations)
+	}
+	for i, want := range []filesys.StatLocation{
+		{BlockID: "source", Kind: "ref", Text: "a < b"},
+		{BlockID: "source", Kind: "ref", Text: "a < b"},
+		{BlockID: "source", Kind: "ref", Text: "mark"},
+		{BlockID: "second", Kind: "image", Text: "assets/sample.png"},
+		{BlockID: "second", Kind: "ref", Text: "legacy"},
+	} {
+		if locations[i] != want {
+			t.Fatalf("location %d: got %+v, want %+v", i, locations[i], want)
+		}
+	}
+}
+
+func TestDocumentStatDatabaseLocations(t *testing.T) {
+	fixture := setupDatabaseBlockTransactionTest(t, true)
+	view := fixture.attrView
+	primary := view.KeyValues[0]
+	row, key := ast.NewNodeID(), ast.NewNodeID()
+	primary.Values = []*av.Value{
+		{ID: ast.NewNodeID(), KeyID: primary.Key.ID, BlockID: row, Type: av.KeyTypeBlock,
+			Block: &av.ValueBlock{ID: ast.NewNodeID(), Content: "Bound"}},
+		{ID: ast.NewNodeID(), KeyID: primary.Key.ID, BlockID: ast.NewNodeID(), Type: av.KeyTypeBlock,
+			IsDetached: true, Block: &av.ValueBlock{Content: "Detached"}},
+	}
+	view.KeyValues = append(view.KeyValues, &av.KeyValues{
+		Key: &av.Key{ID: key, Name: "Cover", Type: av.KeyTypeMAsset},
+		Values: []*av.Value{{ID: ast.NewNodeID(), KeyID: key, BlockID: row, Type: av.KeyTypeMAsset,
+			MAsset: []*av.ValueAsset{{Type: av.AssetTypeImage, Content: "assets/cover.png", Name: "Cover"}}}},
+	})
+	if err := av.SaveAttributeView(view); err != nil {
+		t.Fatal(err)
+	}
+	id := fixture.tree.Root.FirstChild.ID
+	stat, locations := filesys.StatTreeWithLocations(fixture.tree)
+	if stat.RefCount != 1 || stat.ImageCount != 1 || len(locations) != 2 ||
+		locations[0] != (filesys.StatLocation{BlockID: id, Kind: "ref", Text: "Bound"}) ||
+		locations[1] != (filesys.StatLocation{BlockID: id, Kind: "image", Text: "Cover"}) {
+		t.Fatalf("unexpected database locations: %+v, %+v", stat, locations)
+	}
+}
 
 func TestDocumentEmbedStatCountsRepeatedResults(t *testing.T) {
 	setDocumentStatTestConf(t)

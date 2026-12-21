@@ -192,8 +192,66 @@ func statTree(tree *parse.Tree) (ret *util.BlockStatResult) {
 	return StatTreeFromTree(tree)
 }
 
+// StatLocation 记录一次引用或图片出现的位置，BlockID 指向来源块。
+type StatLocation struct {
+	BlockID string
+	Kind    string
+	Text    string
+}
+
+// StatTreeWithLocations 只在请求明细时收集位置，数据库沿用计数时读取的同一份数据。
+func StatTreeWithLocations(tree *parse.Tree) (*util.BlockStatResult, []StatLocation) {
+	if tree == nil || tree.Root == nil {
+		return nil, nil
+	}
+	database := make(map[string][]StatLocation)
+	stat := statNodes(tree, []*ast.Node{tree.Root}, database)
+	var locations []StatLocation
+	ast.Walk(tree.Root, func(n *ast.Node, entering bool) ast.WalkStatus {
+		if !entering {
+			return ast.WalkContinue
+		}
+		var kind, text string
+		// 与 Lute Node.Stat 的计数范围一致，保留重复出现的条目及文档顺序。
+		switch {
+		case ast.NodeAttributeView == n.Type:
+			locations = append(locations, database[n.ID]...)
+			return ast.WalkContinue
+		case ast.NodeImage == n.Type:
+			kind, text = "image", n.Text()
+			if dest := n.ChildByType(ast.NodeLinkDest); "" == text && nil != dest {
+				text = dest.TokensStr()
+			}
+		case treenode.IsBlockRef(n):
+			kind, text = "ref", n.Text()
+			if "" == text {
+				text = n.TextMarkBlockRefID
+				if id := n.ChildByType(ast.NodeBlockRefID); nil != id {
+					text = id.TokensStr()
+				}
+			}
+		case ast.NodeTextMark == n.Type && n.IsTextMarkType("file-annotation-ref"):
+			kind, text = "ref", n.TextMarkTextContent
+			if "" == text {
+				text = n.TextMarkFileAnnotationRefID
+			}
+		default:
+			return ast.WalkContinue
+		}
+		if block := treenode.ParentBlock(n); nil != block {
+			locations = append(locations, StatLocation{BlockID: block.ID, Kind: kind, Text: text})
+		}
+		return ast.WalkContinue
+	})
+	return stat, locations
+}
+
 // StatNodes 统计指定节点及其子节点。
 func StatNodes(tree *parse.Tree, nodes []*ast.Node) (ret *util.BlockStatResult) {
+	return statNodes(tree, nodes, nil)
+}
+
+func statNodes(tree *parse.Tree, nodes []*ast.Node, database map[string][]StatLocation) (ret *util.BlockStatResult) {
 	if nil == tree {
 		return
 	}
@@ -256,6 +314,13 @@ func StatNodes(tree *parse.Tree, nodes []*ast.Node) (ret *util.BlockStatResult) 
 					for _, asset := range v.MAsset {
 						if av.AssetTypeImage == asset.Type {
 							dbImgCnt++
+							if database != nil {
+								text := asset.Name
+								if text == "" {
+									text = asset.Content
+								}
+								database[n.ID] = append(database[n.ID], StatLocation{BlockID: n.ID, Kind: "image", Text: text})
+							}
 						}
 					}
 				case av.KeyTypeBlock:
@@ -265,6 +330,9 @@ func StatNodes(tree *parse.Tree, nodes []*ast.Node) (ret *util.BlockStatResult) 
 
 					if !v.IsDetached {
 						dbRefCnt++
+						if database != nil {
+							database[n.ID] = append(database[n.ID], StatLocation{BlockID: n.ID, Kind: "ref", Text: v.Block.Content})
+						}
 					}
 					content.WriteString(v.Block.Content)
 				case av.KeyTypeText:

@@ -13,6 +13,31 @@ import (
 	"testing"
 )
 
+func TestLargeCardIDFilterBeforePagination(t *testing.T) {
+	ctx := t.Context()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	const now = int64(1786431600000)
+	setupQueryFixtures(t, ctx, store, now)
+	ids := make([]string, 40000)
+	for i := range ids {
+		ids[i] = "card-query-1"
+	}
+	ids[len(ids)-1] = "card-query-3"
+	data, err := json.Marshal(ids)
+	if err != nil {
+		t.Fatal(err)
+	}
+	query := predicateQuery("cardID", QueryIn, data)
+	rows, err := store.Projection().SearchCards(ctx, &query, CardSearchOptions{
+		Now: now, IncludeBuried: true, IncludeSuspended: true, Limit: 1, Offset: 1,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	assertSearchCardIDs(t, rows, []string{"card-query-3"})
+}
+
 func TestPrimaryBlockQueryFiltersBeforePagination(t *testing.T) {
 	ctx := t.Context()
 	store := newGenerationTestStore(t, ctx)

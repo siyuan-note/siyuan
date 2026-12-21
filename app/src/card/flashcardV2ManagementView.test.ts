@@ -241,7 +241,7 @@ test("opening review queue management loads the current card ahead of the first 
         (_id: string, _name: string, offset: number, filters: {context: unknown}, _options: unknown, _grouped: boolean,
             owner: unknown, preserve: boolean) => { input = {offset, filters, owner, preserve}; });
     const load = new Function("offset", "owner", "preserve", "isCurrent", "options", "listQuery", "orderedCardIDs", "queryPage",
-        "fetchSyncPost", "renderCards", compileSnippet(page));
+        "fetchSyncPost", "renderCards", "const filters = {}; " + compileSnippet(page));
     openManagement({cardID: "current", sourceID: "source", queue: true, queueCardIDs: ["first", "current"]});
     assert.ok(input);
     assert.equal(input.preserve, false);
@@ -642,7 +642,7 @@ test("management restores filters per entry and clearing them keeps the fixed sc
     const helpers = source.slice(source.indexOf("const openFlashcardManagement ="), source.indexOf("export const mountFlashcardManagement =")) +
         source.slice(source.indexOf("const saveFlashcardManagementFilters ="), source.indexOf("const openFlashcardV2ReviewSetCards ="));
     const storage = {flashcards: {groupBySource: true, managementSort: {sortBy: "createdAt", sortDescending: true}, managementFilters: {
-        global: {flag: "2"},
+        global: {flag: "2", deckIDs: ["a", "b"]},
         "notebook:fixed": {content: "find me", notebookID: "other"},
     }}};
     let filters: Record<string, unknown>;
@@ -666,6 +666,11 @@ test("management restores filters per entry and clearing them keeps the fixed sc
     assert.equal(storage.flashcards.managementFilters["notebook:fixed"], undefined);
     assert.equal(storage.flashcards.managementFilters.global.flag, "2");
     assert.equal(storage.flashcards.groupBySource, true);
+    open("", "Manage", "global");
+    assert.deepEqual(filters.deckIDs, ["a", "b"]);
+    open("c", "Deck", "global");
+    assert.equal(filters.deckIDs, undefined);
+    assert.deepEqual(storage.flashcards.managementFilters.global.deckIDs, ["a", "b"]);
     open("", "Manage", "notebook:fixed", {notebookID: "fixed"});
     assert.deepEqual((owner as {sort?: unknown}).sort, {sortBy: "createdAt", sortDescending: true});
     assert.equal(filters.content, undefined);
@@ -695,7 +700,7 @@ test("the source preview ignores a superseded request and a response after the m
         sourceDetails: {innerHTML: ""}, management: {dataset: {}}, owner: {showAnswer: true}, escapeHtml, reviewStateLabel: () => "Review",
         lang: {loading: "Loading", flashcardInheritedPreset: "Inherit: ${name}", default: "Default"},
         managementOptions: {presets: []}, tagNames: new Map(),
-        deck: {querySelector: (): null => null}, loadFlashcardManagementText() {},
+        deck: {querySelectorAll: (): never[] => []}, loadFlashcardManagementText() {},
         listenerOptions: {signal: controller.signal},
         window: {siyuan: {languages: {loading: "Loading", emptyContent: "Empty"}},
             DOMPurify: {sanitize: (value: string) => { sanitized = value; return value; }}},

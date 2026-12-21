@@ -22,7 +22,7 @@ test("filter template keeps related fields together in DOM navigation order", ()
         "generationStatus", "reviewState", "editLater", "priority", "suspended", "buried", "dueFrom", "dueTo",
     ]);
     assert.match(basic, /<label class="b3-label card__v2-form-field--wide">[^\n]+data-filter="content"/);
-    assert.equal((basic.match(/card__v2-form-field--wide/g) || []).length, 1);
+    assert.equal((basic.match(/card__v2-form-field--wide/g) || []).length, 2);
 });
 
 test("filter grid declares its own spacing and wide field spans either column count", () => {
@@ -90,4 +90,26 @@ test("the tag filter searches paths and keeps hidden selections in the query", {
         return JSON.stringify(filter.values());
     }, {html, binding}, css, {width: 520, height: 650, show: false});
     assert.deepEqual(JSON.parse(result), {tagIDs: ["a", "b"], tagScope: "", tagMatch: "none"});
+});
+
+test("deck filters union memberships before intersecting other criteria and do not widen empty results", async () => {
+    const snippet = source.slice(source.indexOf("const flashcardDeckScope ="), end);
+    const requests: string[] = [];
+    const {scope, combine} = runInNewContext(transpileModule(snippet +
+        "\n({scope: flashcardDeckScope, combine: withFlashcardDeckScope});", {compilerOptions: {target: ScriptTarget.ES2021}}).outputText, {
+        fetchSyncPost: async (route: string, request: {reviewSetID: string, options: {includeSuspended: boolean}}) => {
+            assert.equal(route, "/api/flashcard/previewReviewSet");
+            assert.ok(request.options.includeSuspended);
+            requests.push(request.reviewSetID);
+            return {code: 0, data: {cardIDs: request.reviewSetID === "empty" ? null : ["shared", request.reviewSetID]}};
+        },
+    });
+    const result = await scope(["first", "second"], 123, () => true);
+    const filter = {operator: "predicate", field: "suspended", comparator: "equal", value: true};
+    assert.deepEqual(JSON.parse(JSON.stringify(combine({version: 1, root: filter}, result))), {version: 1, root: {
+        operator: "and", children: [{operator: "predicate", field: "cardID", comparator: "in", value: ["shared", "first", "second"]}, filter],
+    }});
+    assert.deepEqual(JSON.parse(JSON.stringify(await scope(["empty"], 123, () => true))), {operator: "not", children: [{operator: "matchAll"}]});
+    await scope(["cancelled"], 123, () => false);
+    assert.deepEqual(requests, ["first", "second", "empty"]);
 });

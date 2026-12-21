@@ -910,6 +910,10 @@ func compileQueryPredicate(expression *QueryExpression, now int64) (compiledQuer
 			values[index] = text
 		}
 	}
+	// 多个卡包合并后的卡片 ID 可能超过 SQLite 的绑定参数上限，校验类型后将整个数组作为一个参数传入。
+	if expression.Field == "cardID" && expression.Comparator == QueryIn {
+		return compiledQuery{sql: "c.id IN (SELECT value FROM json_each(?))", args: []any{string(expression.Value)}}, nil
+	}
 	return compileColumnComparison(column, expression.Comparator, values)
 }
 

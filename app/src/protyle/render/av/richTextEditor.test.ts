@@ -63,7 +63,7 @@ const createEditorFixture = (settings: {primary?: boolean; mobile?: boolean; cha
         value: settings.primary ? primaryValues[0] :
             {type: "text", text: {content: "initial"}},
         stableCells: [] as import("./selectionState").IAVSelectedCell[],
-        allowSingleCellConfirm: !settings.primary && settings.tableInput === true,
+        allowSingleCellConfirm: settings.tableInput === true,
         initialInput: settings.initialInput,
         onSave: (value: IAVCellValue) => { saved.push(value); lifecycle.push("save"); return settings.save?.(); },
         onDestroy: () => lifecycle.push("callback"),
@@ -347,12 +347,8 @@ const createEditorFixture = (settings: {primary?: boolean; mobile?: boolean; cha
                 assert.equal(editor.lifecycle.includes("save"), false);
                 editor.enter(mobile ? {ctrlKey: true} : {metaKey: true});
                 await editor.settle();
-                if (primary) {
-                    assert.deepEqual(editor.lifecycle, []);
-                    return;
-                }
                 assert.equal(editor.saved.length, 1);
-                assert.equal(editor.saved[0].text.content, "updated");
+                assert.equal(primary ? editor.saved[0].block.content : editor.saved[0].text.content, "updated");
                 assert.equal(editor.lifecycle.includes("destroy"), true);
                 assert.equal(editor.lifecycle.includes("focus"), !mobile);
                 assert.equal(editor.lifecycle.includes("next"), false);

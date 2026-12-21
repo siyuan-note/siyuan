@@ -1,4 +1,8 @@
 {
+	"flashcardDeckNameTaken": "같은 이름의 덱이 이미 있습니다",
+	"flashcardEditDeck": "덱 편집",
+	"flashcardDeckExists": "이미 존재하는 덱입니다. 설정을 편집하려면 선택하세요",
+	"flashcardDeckCreateHint": "${x} 버튼을 클릭하여 덱을 만드세요",
 	"flashcardApplyDeck": "카드에 덱 적용",
 	"flashcardCreateMissingDeck": "덱을 찾을 수 없습니다. ${x}를 클릭하여 추가하세요",
 	"flashcardSearchOrCreateDeck": "덱 검색 또는 새 덱 만들기",

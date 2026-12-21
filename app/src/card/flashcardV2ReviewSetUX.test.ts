@@ -176,8 +176,8 @@ test("creating a deck keeps the selection and waits for membership confirmation"
         };
         for (const existing of [false, true]) {
             const entities = existing ? [{entityID: "old", payload: {name: "Old"}}] : [];
-            const fetchPost = (_url: string, _data: unknown, callback: (response: unknown) => void) => callback({data: {entities}});
-            new Function(...Object.keys(handlers), "fetchPost", data.script)(...Object.values(handlers), fetchPost);
+            const fetchSyncPost = async () => ({code: 0, data: {entities}});
+            await new Function(...Object.keys(handlers), "fetchSyncPost", data.script)(...Object.values(handlers), fetchSyncPost);
             const search = element.querySelector<HTMLInputElement>("[data-deck-search]");
             const type = (value: string) => {
                 search.value = value;
@@ -216,7 +216,7 @@ test("creating a deck keeps the selection and waits for membership confirmation"
         }
         return JSON.stringify({submissions, closed});
     }, {
-        script: transpileModule(snippet + '\nopenFlashcardV2Membership(["a", "b"], () => {});', {
+        script: transpileModule(snippet + '\nreturn openFlashcardV2Membership(["a", "b"], () => {});', {
             compilerOptions: {target: ScriptTarget.ES2021},
         }).outputText,
         languages: readFileSync("appearance/langs/en.json", "utf8"),
@@ -246,4 +246,56 @@ test("a late review-set save still refreshes data but cannot continue closed UI"
         assert.equal(mayContinue, state.isConnected && !state.closing);
         assert.equal(closed, mayContinue ? 1 : 0);
     }
+});
+
+test("a duplicate deck name requires explicit selection before updating its settings", {skip: !canRunBrowser}, async () => {
+    const program = source.slice(source.indexOf("const filterFlashcardDecks ="), source.indexOf("const renderReviewSet =")) +
+        source.slice(source.indexOf("const flashcardDeckChoice ="), source.indexOf("const openFlashcardV2Membership =")) +
+        source.slice(source.indexOf("const openFlashcardV2ReviewSetEditor ="), source.indexOf("const renderFlashcardV2Preset ="));
+    const result = await runBrowserCase(async data => {
+        const element = document.body;
+        const deck = {entityID: "id", revisionID: "rev", payload: {name: "Math", newLimit: 7, reviewLimit: 34,
+            defaultReviewMode: "reinforcement", order: {mode: "added"}}};
+        let mutation: unknown;
+        const handlers = {
+            window: {siyuan: {languages: JSON.parse(data.lang), notebooks: [] as never[], config: {flashcard: {newCardLimit: 1, reviewCardLimit: 2}}}},
+            fetchSyncPost: async () => ({code: 0, data: {entities: [deck]}}),
+            fetchPost: (url: string, params: {mutations: unknown[]}, callback: (res: object) => void) => {
+                if (url.endsWith("listEntities")) { callback({data: {entities: []}}); }
+                else { mutation = params.mutations[0]; }
+            },
+            Dialog: class {
+                element = element;
+                constructor(options: {content: string}) { element.innerHTML = options.content; }
+                destroy() { element.replaceChildren(); }
+            },
+            sortFlashcardDecks: (items: unknown[]) => items, isFlashcardReviewSet() {}, genUUID: () => "new",
+            readFlashcardV2Revision: (value: unknown) => value, getFlashcardDeckDisplayName: (payload: {name: string}) => payload.name,
+            isMobile: () => false, escapeHtml: String, escapeAttr: String, priorityLabel: String,
+            reviewSetPredicateValues: () => ({}), reviewSetTagValues: () => ({}),
+            flashcardTagFilterFields: () => "", bindFlashcardTagFilter() {}, validateFlashcardV2Fields: () => true,
+            createFlashcardV2Operation: () => () => ({}), toFlashcardV2JSON: (value: unknown) => value,
+            submitFlashcardV2Form: (_root: HTMLElement, save: () => void) => save(),
+        };
+        await new Function(...Object.keys(handlers), data.script)(...Object.values(handlers));
+        const confirm = () => element.querySelector<HTMLButtonElement>(".b3-dialog__action button:last-child");
+        const states = [confirm().disabled];
+        const name = element.querySelector<HTMLInputElement>('[data-type="name"]');
+        for (const value of ["ma", " mAtH "]) {
+            name.value = value;
+            name.dispatchEvent(new Event("input"));
+            states.push(confirm().disabled);
+        }
+        element.querySelector<HTMLInputElement>("[data-deck-choice]").click();
+        states.push(confirm().disabled);
+        confirm().click();
+        return JSON.stringify({states, mutation});
+    }, {lang: readFileSync("appearance/langs/en.json", "utf8"),
+        script: transpileModule(program + "\nreturn openFlashcardV2ReviewSetEditor(undefined, () => {});", {
+            compilerOptions: {target: ScriptTarget.ES2021},
+        }).outputText}, "", {show: false});
+    assert.deepEqual(JSON.parse(result), {states: [true, false, true, false], mutation: {
+        entityType: "reviewSet", entityID: "id", expectedRevisionID: "rev", requireAbsent: false,
+        payload: {id: "id", name: "Math", newLimit: 7, reviewLimit: 34, defaultReviewMode: "reinforcement", order: {mode: "added"}},
+    }});
 });

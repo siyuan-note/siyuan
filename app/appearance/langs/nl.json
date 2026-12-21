@@ -1,4 +1,8 @@
 {
+	"flashcardDeckNameTaken": "Er bestaat al een kaartenset met deze naam",
+	"flashcardEditDeck": "Kaartenset bewerken",
+	"flashcardDeckExists": "Deze kaartenset bestaat al. Selecteer deze om de instellingen te bewerken",
+	"flashcardDeckCreateHint": "Klik op ${x} om deze kaartenset te maken",
 	"flashcardApplyDeck": "Kaartenset toepassen op kaarten",
 	"flashcardCreateMissingDeck": "Geen kaartensets gevonden. Klik op ${x} om er een toe te voegen",
 	"flashcardSearchOrCreateDeck": "Kaartenset zoeken of aanmaken",

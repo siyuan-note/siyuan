@@ -1,4 +1,8 @@
 {
+	"flashcardDeckNameTaken": "Balíček s týmto názvom už existuje",
+	"flashcardEditDeck": "Upraviť balíček",
+	"flashcardDeckExists": "Tento balíček už existuje. Vyberte ho a upravte jeho nastavenia",
+	"flashcardDeckCreateHint": "Kliknutím na ${x} vytvoríte tento balíček",
 	"flashcardApplyDeck": "Použiť balíček na karty",
 	"flashcardCreateMissingDeck": "Nenašli sa žiadne balíčky. Kliknutím na ${x} pridáte nový",
 	"flashcardSearchOrCreateDeck": "Vyhľadať alebo vytvoriť balíček",

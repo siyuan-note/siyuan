@@ -1,4 +1,8 @@
 {
+	"flashcardDeckNameTaken": "Đã có bộ thẻ trùng tên",
+	"flashcardEditDeck": "Chỉnh sửa bộ thẻ",
+	"flashcardDeckExists": "Bộ thẻ này đã tồn tại. Chọn để chỉnh sửa cài đặt",
+	"flashcardDeckCreateHint": "Nhấn ${x} để tạo bộ thẻ này",
 	"flashcardApplyDeck": "Áp dụng bộ thẻ cho các thẻ",
 	"flashcardCreateMissingDeck": "Không tìm thấy bộ thẻ. Nhấn ${x} để thêm mới",
 	"flashcardSearchOrCreateDeck": "Tìm bộ thẻ hoặc tạo mới",

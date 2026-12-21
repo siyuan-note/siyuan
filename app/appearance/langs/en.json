@@ -1,4 +1,8 @@
 {
+	"flashcardDeckNameTaken": "A deck with this name already exists",
+	"flashcardEditDeck": "Edit deck",
+	"flashcardDeckExists": "This deck already exists. Select it to edit its settings",
+	"flashcardDeckCreateHint": "Click ${x} to create this deck",
 	"flashcardApplyDeck": "Apply deck to cards",
 	"flashcardCreateMissingDeck": "No decks found. Click ${x} to create one",
 	"flashcardSearchOrCreateDeck": "Search decks or create a new one",

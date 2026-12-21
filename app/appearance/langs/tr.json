@@ -1,4 +1,8 @@
 {
+	"flashcardDeckNameTaken": "Bu adda bir deste zaten var",
+	"flashcardEditDeck": "Desteyi düzenle",
+	"flashcardDeckExists": "Bu deste zaten var. Ayarlarını düzenlemek için seçin",
+	"flashcardDeckCreateHint": "Bu desteyi oluşturmak için ${x} düğmesine tıklayın",
 	"flashcardApplyDeck": "Desteyi kartlara uygula",
 	"flashcardCreateMissingDeck": "Deste bulunamadı. Yeni deste eklemek için ${x}’a tıklayın",
 	"flashcardSearchOrCreateDeck": "Deste ara veya yeni deste oluştur",

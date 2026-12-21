@@ -1,4 +1,8 @@
 {
+	"flashcardDeckNameTaken": "Ein Kartenstapel mit diesem Namen existiert bereits",
+	"flashcardEditDeck": "Kartenstapel bearbeiten",
+	"flashcardDeckExists": "Dieser Kartenstapel existiert bereits. Wähle ihn zum Bearbeiten aus",
+	"flashcardDeckCreateHint": "Klicke auf „${x}“, um den Kartenstapel zu erstellen",
 	"flashcardApplyDeck": "Kartenstapel anwenden",
 	"flashcardCreateMissingDeck": "Kein Kartenstapel gefunden. Klicke auf „${x}“, um ihn anzulegen",
 	"flashcardSearchOrCreateDeck": "Kartenstapel suchen oder erstellen",

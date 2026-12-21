@@ -1,4 +1,8 @@
 {
+	"flashcardDeckNameTaken": "Det finns redan en kortlek med det namnet",
+	"flashcardEditDeck": "Redigera kortlek",
+	"flashcardDeckExists": "Kortleken finns redan. Välj den för att redigera inställningarna",
+	"flashcardDeckCreateHint": "Klicka på ${x} för att skapa kortleken",
 	"flashcardApplyDeck": "Tillämpa kortlek på kort",
 	"flashcardCreateMissingDeck": "Inga kortlekar hittades. Klicka på ${x} för att lägga till en",
 	"flashcardSearchOrCreateDeck": "Sök efter en kortlek eller skapa en ny",

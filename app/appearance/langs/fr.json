@@ -1,4 +1,8 @@
 {
+	"flashcardDeckNameTaken": "Un paquet porte déjà ce nom",
+	"flashcardEditDeck": "Modifier le paquet",
+	"flashcardDeckExists": "Ce paquet existe déjà. Sélectionnez-le pour modifier ses paramètres",
+	"flashcardDeckCreateHint": "Cliquez sur « ${x} » pour créer ce paquet",
 	"flashcardApplyDeck": "Appliquer un paquet aux cartes",
 	"flashcardCreateMissingDeck": "Aucun paquet trouvé. Cliquez sur « ${x} » pour en ajouter un",
 	"flashcardSearchOrCreateDeck": "Rechercher ou créer un paquet",

@@ -1,4 +1,8 @@
 {
+	"flashcardDeckNameTaken": "Ya existe un mazo con este nombre",
+	"flashcardEditDeck": "Editar mazo",
+	"flashcardDeckExists": "Este mazo ya existe. Selecciónalo para editarlo",
+	"flashcardDeckCreateHint": "Haz clic en ${x} para crear este mazo",
 	"flashcardApplyDeck": "Aplicar mazo a las tarjetas",
 	"flashcardCreateMissingDeck": "No se encontraron mazos. Haz clic en ${x} para añadir uno",
 	"flashcardSearchOrCreateDeck": "Buscar un mazo o crear uno nuevo",

@@ -1,4 +1,8 @@
 {
+	"flashcardDeckNameTaken": "已有同名卡包",
+	"flashcardEditDeck": "編輯卡包",
+	"flashcardDeckExists": "卡包已存在，選取後可編輯其設定",
+	"flashcardDeckCreateHint": "點選「${x}」建立此卡包",
 	"flashcardApplyDeck": "為閃卡設定卡包",
 	"flashcardCreateMissingDeck": "找不到卡包，點選「${x}」即可新增",
 	"flashcardSearchOrCreateDeck": "搜尋或新增卡包",

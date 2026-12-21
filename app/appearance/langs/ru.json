@@ -1,4 +1,8 @@
 {
+	"flashcardDeckNameTaken": "Колода с таким названием уже существует",
+	"flashcardEditDeck": "Изменить колоду",
+	"flashcardDeckExists": "Такая колода уже есть. Выберите её, чтобы изменить настройки",
+	"flashcardDeckCreateHint": "Нажмите «${x}», чтобы создать колоду",
 	"flashcardApplyDeck": "Применить колоду к карточкам",
 	"flashcardCreateMissingDeck": "Колоды не найдены. Нажмите «${x}», чтобы добавить новую",
 	"flashcardSearchOrCreateDeck": "Найти или создать колоду",

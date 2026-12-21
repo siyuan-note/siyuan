@@ -1,4 +1,8 @@
 {
+	"flashcardDeckNameTaken": "同じ名前のデッキが既に存在します",
+	"flashcardEditDeck": "デッキを編集",
+	"flashcardDeckExists": "このデッキは既に存在します。選択して設定を編集できます",
+	"flashcardDeckCreateHint": "「${x}」をクリックしてデッキを作成します",
 	"flashcardApplyDeck": "カードにデッキを適用",
 	"flashcardCreateMissingDeck": "デッキが見つかりません。「${x}」をクリックして作成できます",
 	"flashcardSearchOrCreateDeck": "デッキを検索または新規作成",

@@ -1,4 +1,8 @@
 {
+	"flashcardDeckNameTaken": "כבר קיימת חפיסה בשם זה",
+	"flashcardEditDeck": "עריכת חפיסה",
+	"flashcardDeckExists": "החפיסה כבר קיימת. בחרו בה כדי לערוך את הגדרותיה",
+	"flashcardDeckCreateHint": "לחצו על ${x} כדי ליצור את החפיסה",
 	"flashcardApplyDeck": "החלת חפיסה על הכרטיסים",
 	"flashcardCreateMissingDeck": "לא נמצאו חפיסות. לחצו על ${x} כדי להוסיף חפיסה",
 	"flashcardSearchOrCreateDeck": "חיפוש חפיסת כרטיסים או יצירת חפיסה חדשה",

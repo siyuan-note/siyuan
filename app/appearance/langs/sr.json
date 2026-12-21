@@ -1,4 +1,8 @@
 {
+	"flashcardDeckNameTaken": "Шпил са овим називом већ постоји",
+	"flashcardEditDeck": "Уреди шпил",
+	"flashcardDeckExists": "Овај шпил већ постоји. Изаберите га да бисте изменили подешавања",
+	"flashcardDeckCreateHint": "Кликните на „${x}“ да бисте направили шпил",
 	"flashcardApplyDeck": "Примени шпил на картице",
 	"flashcardCreateMissingDeck": "Ниједан шпил није пронађен. Кликните на „${x}“ да бисте га додали",
 	"flashcardSearchOrCreateDeck": "Пронађите шпил или направите нови",

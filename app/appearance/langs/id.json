@@ -1,4 +1,8 @@
 {
+	"flashcardDeckNameTaken": "Dek dengan nama ini sudah ada",
+	"flashcardEditDeck": "Edit dek",
+	"flashcardDeckExists": "Dek ini sudah ada. Pilih untuk mengedit pengaturannya",
+	"flashcardDeckCreateHint": "Klik ${x} untuk membuat dek ini",
 	"flashcardApplyDeck": "Terapkan dek ke kartu",
 	"flashcardCreateMissingDeck": "Dek tidak ditemukan. Klik ${x} untuk menambahkannya",
 	"flashcardSearchOrCreateDeck": "Cari dek atau buat dek baru",

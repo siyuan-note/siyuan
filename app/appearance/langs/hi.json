@@ -1,4 +1,8 @@
 {
+	"flashcardDeckNameTaken": "इस नाम का डेक पहले से मौजूद है",
+	"flashcardEditDeck": "डेक संपादित करें",
+	"flashcardDeckExists": "यह डेक पहले से मौजूद है। सेटिंग बदलने के लिए इसे चुनें",
+	"flashcardDeckCreateHint": "डेक बनाने के लिए ${x} पर क्लिक करें",
 	"flashcardApplyDeck": "कार्ड पर डेक लागू करें",
 	"flashcardCreateMissingDeck": "कोई डेक नहीं मिला। नया डेक बनाने के लिए ${x} पर क्लिक करें",
 	"flashcardSearchOrCreateDeck": "डेक खोजें या नया बनाएँ",

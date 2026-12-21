@@ -1,4 +1,8 @@
 {
+	"flashcardDeckNameTaken": "Talia o tej nazwie już istnieje",
+	"flashcardEditDeck": "Edytuj talię",
+	"flashcardDeckExists": "Ta talia już istnieje. Wybierz ją, aby edytować ustawienia",
+	"flashcardDeckCreateHint": "Kliknij ${x}, aby utworzyć tę talię",
 	"flashcardApplyDeck": "Zastosuj talię do kart",
 	"flashcardCreateMissingDeck": "Nie znaleziono talii. Kliknij ${x}, aby ją dodać",
 	"flashcardSearchOrCreateDeck": "Wyszukaj talię lub utwórz nową",

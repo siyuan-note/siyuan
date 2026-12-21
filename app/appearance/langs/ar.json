@@ -1,4 +1,8 @@
 {
+	"flashcardDeckNameTaken": "توجد حزمة بهذا الاسم بالفعل",
+	"flashcardEditDeck": "تعديل حزمة بطاقات",
+	"flashcardDeckExists": "هذه الحزمة موجودة بالفعل. حددها لتعديل إعداداتها",
+	"flashcardDeckCreateHint": "انقر على «${x}» لإنشاء الحزمة",
 	"flashcardApplyDeck": "تطبيق حزمة بطاقات",
 	"flashcardCreateMissingDeck": "لم يتم العثور على حزمة. انقر على «${x}» لإضافتها",
 	"flashcardSearchOrCreateDeck": "ابحث عن حزمة بطاقات أو أنشئ حزمة جديدة",

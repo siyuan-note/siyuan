@@ -506,7 +506,7 @@ const filterFlashcardDecks = (root: HTMLElement, value: string) => {
         found ||= matches;
         exact ||= name === query;
     });
-    root.querySelector("[data-deck-empty]").classList.toggle("fn__none", found);
+    root.querySelector("[data-deck-empty]")?.classList.toggle("fn__none", found);
     return {found, exact};
 };
 
@@ -525,6 +525,22 @@ const bindFlashcardDeckSearch = (root: HTMLElement, update?: (found: boolean, va
     input.addEventListener("input", filter);
     filter();
     return input;
+};
+
+const loadFlashcardDeckRevisions = async (open: (decks: IFlashcardEntityRevision<IReviewSet>[]) => void | Promise<void>,
+    canOpen = () => true) => {
+    const decks: IFlashcardEntityRevision<IReviewSet>[] = [];
+    const limit = 1000;
+    while (canOpen()) {
+        const page = await fetchSyncPost("/api/flashcard/listEntities", {
+            entityType: "reviewSet", options: {limit, offset: decks.length},
+        });
+        if (page.code !== 0 || !canOpen()) { return; }
+        decks.push(...page.data.entities.map(item => readFlashcardV2Revision(item, isFlashcardReviewSet)));
+        if (page.data.entities.length < limit) {
+            return open(sortFlashcardDecks(decks));
+        }
+    }
 };
 
 const renderReviewSet = (revision: IFlashcardEntityRevision<IReviewSet>, summary?: IFlashcardReviewSetSummary | null) => {
@@ -810,30 +826,34 @@ const flashcardManagementFilterCount = (filters: IFlashcardManagementFilters) =>
         !["blockIDs", "rootIDs", "documentTree", "context", "tagScope", "tagMatch"].includes(key) &&
         (Array.isArray(value) ? value.length > 0 : value !== undefined && value !== "")).length;
 
-const openFlashcardV2ReviewSetEditor = (revision: IFlashcardEntityRevision<IReviewSet> | undefined,
+const openFlashcardV2ReviewSetEditor = async (original: IFlashcardEntityRevision<IReviewSet> | undefined,
     callback: (saved: IFlashcardEntityRevision<IReviewSet>, canContinue: boolean) => void, initialName = "",
     initialQuery?: IFlashcardQueryAST, canOpen = () => true) => {
-    return fetchPost("/api/flashcard/listEntities", {
-        entityType: "tag",
-        options: {limit: 1000, offset: 0},
-    }, (response) => {
-        if (!canOpen()) { return; }
-        const tags = (response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardTag)))
-            .map((item) => item.payload);
+    const lang = window.siyuan.languages;
+    const showEditor = (revision: IFlashcardEntityRevision<IReviewSet> | undefined,
+        decks: IFlashcardEntityRevision<IReviewSet>[], tags: IFlashcardTag[]) => {
         const current = revision?.payload;
         const displayName = (current && getFlashcardDeckDisplayName(current)) || initialName;
         const filters = reviewSetPredicateValues(current?.queryAST || initialQuery);
+        const entityID = revision?.entityID || genUUID();
         const tagFilters = reviewSetTagValues(current?.queryAST || initialQuery);
         const notebooks = window.siyuan.notebooks.filter((notebook) => !notebook.closed && !notebook.encrypted);
         const priorityOptions = ["exam", "learning", "retaining", "paused"]
             .map((priority) => `<option value="${priority}">${escapeHtml(priorityLabel(priority))}</option>`).join("");
         const dialog = new Dialog({
             titleIcon: "iconRiffCard",
-            title: window.siyuan.languages.flashcardReviewSet,
+            title: revision ? lang.flashcardEditDeck : lang.createDeck,
             width: isMobile() ? "92vw" : "560px",
             height: "82vh",
             content: `<div class="b3-dialog__content card__v2-form">
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.name}</div><input data-type="name" required class="b3-text-field fn__block" value="${escapeAttr(displayName)}"></label>
+<div class="b3-label">
+<label class="b3-label__text" for="deck-${escapeAttr(entityID)}">${lang.name}</label>
+<input id="deck-${escapeAttr(entityID)}" data-type="name" required class="b3-text-field fn__block" value="${escapeAttr(displayName)}" placeholder="${escapeAttr(current ? lang.name : lang.flashcardSearchOrCreateDeck)}">
+<div class="card__v2-filter-tags" data-existing-decks>
+${decks.map(deck => flashcardDeckChoice(deck.entityID, getFlashcardDeckDisplayName(deck.payload), revision?.entityID === deck.entityID)).join("")}
+</div>
+<span data-name-hint role="status" class="ft__on-surface"></span>
+</div>
 <div class="card__v2-filter">
 <label class="card__v2-filter-toggle">
 <span class="card__v2-filter-copy"><span class="card__v2-filter-title">${window.siyuan.languages.flashcardDynamicFilter}</span><span class="card__v2-filter-tip">${window.siyuan.languages.flashcardDynamicFilterTip}</span></span>
@@ -872,9 +892,29 @@ ${flashcardTagFilterFields(tags, tagFilters)}
         let tagsChanged = false;
         const tagFilter = bindFlashcardTagFilter(dialog.element, () => { filtersChanged = tagsChanged = true; });
         filterElements.forEach((element) => element.addEventListener("change", () => filtersChanged = true));
-        const entityID = revision?.entityID || genUUID();
         const operationFor = createFlashcardV2Operation();
         const buttons = dialog.element.querySelectorAll<HTMLButtonElement>(".b3-dialog__action .b3-button");
+        const input = dialog.element.querySelector<HTMLInputElement>('[data-type="name"]');
+        const list = dialog.element.querySelector<HTMLElement>("[data-existing-decks]");
+        const hint = dialog.element.querySelector<HTMLElement>("[data-name-hint]");
+        const updateName = () => {
+            const value = input.value.trim();
+            const {found, exact} = filterFlashcardDecks(list, value);
+            const duplicate = exact && (!current || value.toLowerCase() !== displayName.trim().toLowerCase());
+            buttons[1].disabled = !value || duplicate;
+            list.classList.toggle("fn__none", !found || !!initialQuery);
+            hint.textContent = duplicate ? (initialQuery ? lang.flashcardDeckNameTaken : lang.flashcardDeckExists) :
+                value && !current ? lang.flashcardDeckCreateHint.replace("${x}", lang.confirm) : "";
+            hint.classList.toggle("fn__none", !hint.textContent);
+        };
+        input.addEventListener("input", updateName);
+        updateName();
+        list.addEventListener("change", event => {
+            const choice = event.target as HTMLInputElement;
+            const selected = choice.checked ? decks.find(deck => deck.entityID === choice.value) : undefined;
+            dialog.destroy();
+            showEditor(selected, decks, tags);
+        });
         buttons[0].addEventListener("click", () => dialog.destroy());
         buttons[1].addEventListener("click", () => {
             if (!validateFlashcardV2Fields(dialog.element)) {
@@ -921,8 +961,14 @@ ${flashcardTagFilterFields(tags, tagFilters)}
                 return saved;
             });
         });
-        (dialog.element.querySelector('[data-type="name"]') as HTMLInputElement).focus();
-    });
+        input.focus();
+    };
+    return loadFlashcardDeckRevisions(decks => fetchPost("/api/flashcard/listEntities", {
+        entityType: "tag", options: {limit: 1000, offset: 0},
+    }, response => {
+        if (!canOpen()) { return; }
+        showEditor(original, decks, response.data.entities.map(item => readFlashcardV2Revision(item, isFlashcardTag).payload));
+    }), canOpen);
 };
 
 const renderFlashcardV2Preset = (revision: IFlashcardEntityRevision<IFlashcardPreset>, defaultPresetID?: string) => {
@@ -1402,11 +1448,7 @@ const flashcardDeckChoice = (id: string, name: string, checked = false) =>
     `<label class="card__v2-checkbox" data-deck-name="${escapeAttr(name)}"><input type="checkbox" data-deck-choice value="${escapeAttr(id)}"${checked ? " checked" : ""}><span>${escapeHtml(name)}</span></label>`;
 
 const openFlashcardV2Membership = (cardIDs: string | string[], callback: () => void) => {
-    fetchPost("/api/flashcard/listEntities", {
-        entityType: "reviewSet",
-        options: {limit: 1000, offset: 0},
-    }, (response) => {
-        const reviewSets = sortFlashcardDecks(response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardReviewSet)));
+    return loadFlashcardDeckRevisions(reviewSets => {
         const dialog = new Dialog({
             titleIcon: "iconRiffCard",
             title: window.siyuan.languages.flashcardApplyDeck,
@@ -1461,6 +1503,10 @@ ${reviewSets.map((revision, index) => flashcardDeckChoice(revision.entityID, get
             try {
                 await openFlashcardV2ReviewSetEditor(undefined, (saved, canContinue) => {
                     if (!canContinue || !isOpen()) { return; }
+                    for (const choice of list.querySelectorAll<HTMLInputElement>("[data-deck-choice]")) {
+                        if (choice.value === saved.entityID) { choice.parentElement.remove(); }
+                        choice.checked = false;
+                    }
                     list.insertAdjacentHTML("afterbegin", flashcardDeckChoice(saved.entityID, getFlashcardDeckDisplayName(saved.payload), true));
                     search.value = "";
                     search.dispatchEvent(new Event("input"));
@@ -4789,11 +4835,7 @@ export const openFlashcardV2ReviewPicker = (app: App, mode: "choose" | "preferre
                 }
                 return;
             }
-            await fetchPost("/api/flashcard/listEntities", {
-                entityType: "reviewSet",
-                options: {limit: 1000, offset: 0},
-            }, (response) => {
-                const revisions = sortFlashcardDecks(response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardReviewSet)));
+            await loadFlashcardDeckRevisions(revisions => {
                 const resumable = availableFlashcardV2ReviewResume();
                 let multiple = false;
                 let next: (() => void) | undefined;
@@ -4912,13 +4954,7 @@ const showFlashcardV2ReviewSets = (app: App, owner?: {
     canOpen: () => boolean;
     onClose: (revisions: IFlashcardEntityRevision<IReviewSet>[], selectedID?: string) => void;
 }) =>
-        fetchPost("/api/flashcard/listEntities", {
-            entityType: "reviewSet",
-            options: {limit: 1000, offset: 0},
-        }, (response) => {
-            if (owner && !owner.canOpen()) { return; }
-            const revisions: IFlashcardEntityRevision<IReviewSet>[] =
-                sortFlashcardDecks(response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardReviewSet)));
+        loadFlashcardDeckRevisions(revisions => {
             const summaries = new Map<string, IFlashcardReviewSetSummary | null>();
             let changed = false;
             let selectedID: string;
@@ -4972,6 +5008,20 @@ const showFlashcardV2ReviewSets = (app: App, owner?: {
                     filter();
                 });
             };
+            const onSave = (saved: IFlashcardEntityRevision<IReviewSet>) => {
+                changed = true;
+                const index = revisions.findIndex(deck => deck.entityID === saved.entityID);
+                if (index < 0) {
+                    revisions.unshift(saved);
+                    dialog.element.querySelector(".b3-list").insertAdjacentHTML("afterbegin", renderReviewSet(saved));
+                    input.value = "";
+                } else {
+                    revisions[index] = saved;
+                    refreshReviewSet(saved);
+                }
+                filter();
+                refreshReviewSetSummaries([saved]);
+            };
             dialog.element.addEventListener("click", (event) => {
                 let target = event.target as HTMLElement;
                 const actionTarget = target.closest("[data-type]");
@@ -4983,16 +5033,7 @@ const showFlashcardV2ReviewSets = (app: App, owner?: {
                     }
                     if (type === "create") {
                         if (create.disabled) { return; }
-                        const initialName = input.value.trim();
-                        openFlashcardV2ReviewSetEditor(undefined, (saved) => {
-                            changed = true;
-                            revisions.unshift(saved);
-                            dialog.element.querySelector(".b3-list").insertAdjacentHTML("afterbegin",
-                                renderReviewSet(saved));
-                            input.value = "";
-                            filter();
-                            refreshReviewSetSummaries([saved]);
-                        }, initialName);
+                        openFlashcardV2ReviewSetEditor(undefined, onSave, input.value.trim());
                         return;
                     }
                     const item = target.closest(".b3-list-item") as HTMLElement;
@@ -5044,13 +5085,7 @@ const showFlashcardV2ReviewSets = (app: App, owner?: {
                     if (type === "edit" && item) {
                         const index = revisions.findIndex((entry) => entry.entityID === item.dataset.id);
                         if (index >= 0) {
-                            openFlashcardV2ReviewSetEditor(revisions[index], (saved) => {
-                                changed = true;
-                                revisions[index] = saved;
-                                refreshReviewSet(saved);
-                                filter();
-                                refreshReviewSetSummaries([saved]);
-                            });
+                            openFlashcardV2ReviewSetEditor(revisions[index], onSave);
                         }
                         return;
                     }
@@ -5106,8 +5141,10 @@ const showFlashcardV2ReviewSets = (app: App, owner?: {
                     target = target.parentElement;
                 }
             });
-            refreshReviewSetSummaries([...revisions]);
-        });
+            for (let offset = 0; offset < revisions.length; offset += 1000) {
+                refreshReviewSetSummaries(revisions.slice(offset, offset + 1000));
+            }
+        }, owner?.canOpen);
 
 export const openFlashcardV2ReviewSets = (app: App) => {
     ensureFlashcardV2(() => { void showFlashcardV2ReviewSets(app); });
@@ -8371,7 +8408,12 @@ aria-label="${escapeAttr(lang.flashcardMembershipAutomatic)}"><svg><use xlink:hr
         try {
             await openFlashcardV2ReviewSetEditor(undefined, (saved, canContinue) => {
                 if (!canContinue || !alive()) { return; }
-                const input = add(saved.entityID, getFlashcardDeckDisplayName(saved.payload));
+                const previous = [...inputs.keys()].find(input => input.value === saved.entityID);
+                const name = getFlashcardDeckDisplayName(saved.payload);
+                const input = previous || add(saved.entityID, name);
+                input.nextElementSibling.textContent = name;
+                input.indeterminate = false;
+                input.closest("div").querySelector("button").setAttribute("aria-pressed", "false");
                 input.checked = true;
                 search.value = "";
                 filter();

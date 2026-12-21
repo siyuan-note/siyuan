@@ -1,4 +1,8 @@
 {
+	"flashcardDeckNameTaken": "มีสำรับชื่อนี้อยู่แล้ว",
+	"flashcardEditDeck": "แก้ไขสำรับ",
+	"flashcardDeckExists": "มีสำรับนี้อยู่แล้ว เลือกเพื่อแก้ไขการตั้งค่า",
+	"flashcardDeckCreateHint": "คลิก ${x} เพื่อสร้างสำรับนี้",
 	"flashcardApplyDeck": "ใช้สำรับกับบัตร",
 	"flashcardCreateMissingDeck": "ไม่พบสำรับ คลิก${x}เพื่อเพิ่มสำรับใหม่",
 	"flashcardSearchOrCreateDeck": "ค้นหาสำรับหรือสร้างสำรับใหม่",

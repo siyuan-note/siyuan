@@ -163,7 +163,8 @@ export class BlockPanel {
                         }
                     } else if (type === "open") {
                         /// #if !BROWSER
-                        openNewWindowById(this.refDefs[0].refID);
+                        const id = this.refDefs[0].refID;
+                        checkReferenceFold(id, zoomIn => openNewWindowById(id, {zoomIn}));
                         /// #endif
                     } else if (type === "stickTab") {
                         checkReferenceFold(this.refDefs[0].refID, (zoomIn, action) => {

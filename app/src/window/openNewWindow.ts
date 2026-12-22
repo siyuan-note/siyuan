@@ -56,7 +56,7 @@ export const openNewWindow = (tab: Tab, options: windowOptions = {}) => {
     tab.parent.removeTab(tab.id);
 };
 
-export const openNewWindowById = async (id: string | string[], options: windowOptions = {}) => {
+export const openNewWindowById = async (id: string | string[], options: windowOptions & {zoomIn?: boolean} = {}) => {
     let ids = id;
     if (typeof ids === "string") {
         ids = [ids];
@@ -71,6 +71,9 @@ export const openNewWindowById = async (id: string | string[], options: windowOp
         if (response.code !== 0) {
             return;
         }
+        const isRoot = response.data.rootID === ids[i];
+        // 仅在引用跳转明确要求保留上下文时调整定位，其他调用仍默认聚焦非文档块。
+        const inContext = !isRoot && options.zoomIn === false;
         json.push({
             title: response.data.rootTitle,
             docIcon: response.data.rootIcon,
@@ -84,7 +87,8 @@ export const openNewWindowById = async (id: string | string[], options: windowOp
                 rootId: response.data.rootID,
                 mode: "wysiwyg",
                 instance: "Editor",
-                action: response.data.rootID === ids[i] ? Constants.CB_GET_SCROLL : Constants.CB_GET_ALL
+                scrollPosition: inContext ? "start" : undefined,
+                action: isRoot ? Constants.CB_GET_SCROLL : (inContext ? Constants.CB_GET_CONTEXT : Constants.CB_GET_ALL)
             }
         });
     }

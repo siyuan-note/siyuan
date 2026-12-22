@@ -156,14 +156,10 @@ html[data-frontend="browser-desktop"] body:not(.body--toolbar-hide):not(.body--w
   &__actions {
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-end;
+    justify-content: flex-start;
     align-items: center;
     gap: 8px;
     min-width: 0;
-
-    &--start {
-      justify-content: flex-start;
-    }
   }
 
   &__actions > span {

@@ -306,17 +306,17 @@ const cases = async (source: string, styles: string[], themes: string[], notific
                         check.ok(notificationContent.getBoundingClientRect().right <= width,
                             `notification stays in the viewport: ${notification.dataset.id}`);
                         if (body) {
-                            buttons.forEach(button => check.ok(button.getBoundingClientRect().top >=
-                                body.getBoundingClientRect().bottom + 7, "actions start below the body"));
-                        }
-                        const last = buttons.at(-1);
-                        if (last && body) {
-                            if (parent.classList.contains("b3-snackbar__actions--start")) {
-                                check.ok(Math.abs(buttons[0].getBoundingClientRect().left - body.getBoundingClientRect().left) < 1,
-                                    "repository actions start below the reason");
-                            } else {
-                                check.ok(Math.abs(last.getBoundingClientRect().right - body.getBoundingClientRect().right) < 1,
-                                    "the final action is aligned to the right edge");
+                            const bounds = body.getBoundingClientRect();
+                            let previous = bounds;
+                            for (const button of buttons) {
+                                const action = button.getBoundingClientRect();
+                                if (previous === bounds || action.top >= previous.bottom) {
+                                    check.ok(action.top >= previous.bottom + 7, "action rows retain vertical spacing");
+                                    check.ok(Math.abs(action.left - bounds.left) < 1, "each action row aligns with the body");
+                                } else {
+                                    check.ok(action.left >= previous.right + 7, "adjacent actions retain horizontal spacing");
+                                }
+                                previous = action;
                             }
                         }
                         const compactText = parent?.querySelector<HTMLElement>(":scope > span");

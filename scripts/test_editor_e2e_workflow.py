@@ -326,8 +326,8 @@ class EditorWorkflowTests(unittest.TestCase):
         build = job("build_android")
         step = build.split("- name: Building Android App\n", 1)[1].split("      - ", 1)[0]
         self.assertIn("if [ -f scripts/verify-build.gradle ]; then", step)
-        self.assertIn("./gradlew --init-script scripts/verify-build.gradle :app:verifyBuildConfiguration", step)
-        self.assertLess(step.index(":app:verifyBuildConfiguration"), step.index("./gradlew assembleOfficialRelease"))
+        self.assertIn("--init-script scripts/verify-build.gradle :app:verifyBuildConfiguration", step)
+        self.assertLess(step.index(":app:verifyBuildConfiguration"), step.index("assembleOfficialRelease"))
         self.assertIn("mv siyuan-*-official-release.apk siyuan-${{ needs.prepare.outputs.version }}.apk", step)
 
     def test_independent_editor_runners_and_serial_workers(self):

@@ -155,7 +155,8 @@ func toContractAVAutomationConfig(value *av.AutomationConfig) *apicontract.AVAut
 					return nil
 				}
 				return &apicontract.AVAutomationAction{Type: action.Type, Target: action.Target, AvID: action.AvID,
-					PrimaryKeyIcon: action.PrimaryKeyIcon, RelationKeyID: action.RelationKeyID, Filters: avContractSlice(action.Filters, toContractAVViewFilter),
+					PrimaryKeyIcon: action.PrimaryKeyIcon, UpdateBoundIcon: action.UpdateBoundIcon,
+					RelationKeyID: action.RelationKeyID, Filters: avContractSlice(action.Filters, toContractAVViewFilter),
 					Fields: avContractMap(action.Fields, func(field *av.AutomationValue) *apicontract.AVAutomationValue {
 						if field == nil {
 							return nil

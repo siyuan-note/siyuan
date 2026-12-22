@@ -1,4 +1,6 @@
 {
+	"automationUpdateBoundIcon": "Ook pictogrammen van gekoppelde documenten en blokken wijzigen",
+	"automationUpdateBoundIconTip": "Indien ingeschakeld wordt de wijziging van het bronpictogram in alle gekoppelde databases weergegeven",
 	"flashcardDeckSelectedHint": "Kaartenset geselecteerd. Je kunt de naam of de onderstaande instellingen wijzigen",
 	"flashcardDeckRenameHint": "De naam van de kaartenset verandert van ‘${x}’ in ‘${y}’. Klik op ${z} om op te slaan",
 	"automationPrimaryKeyIcon": "Pictogram van primaire sleutel",

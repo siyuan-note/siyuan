@@ -1,4 +1,6 @@
 {
+	"automationUpdateBoundIcon": "تحديث أيقونات المستندات والكتل المرتبطة أيضًا",
+	"automationUpdateBoundIconTip": "عند التفعيل تتغير أيقونة المصدر في جميع قواعد البيانات المرتبطة به",
 	"flashcardDeckSelectedHint": "تم تحديد الحزمة. يمكنك تغيير اسمها أو تعديل الإعدادات أدناه",
 	"flashcardDeckRenameHint": "سيتغير اسم الحزمة من «${x}» إلى «${y}». انقر على «${z}» للحفظ",
 	"automationPrimaryKeyIcon": "أيقونة المفتاح الأساسي",

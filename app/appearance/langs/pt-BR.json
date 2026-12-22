@@ -1,4 +1,6 @@
 {
+	"automationUpdateBoundIcon": "Atualizar também os ícones de documentos e blocos vinculados",
+	"automationUpdateBoundIconTip": "Quando ativado, a alteração do ícone original aparece em todos os bancos de dados vinculados",
 	"flashcardDeckSelectedHint": "Baralho selecionado. Você pode renomeá-lo ou ajustar as configurações abaixo",
 	"flashcardDeckRenameHint": "O baralho “${x}” será renomeado para “${y}”. Clique em ${z} para salvar",
 	"automationPrimaryKeyIcon": "Ícone da chave primária",

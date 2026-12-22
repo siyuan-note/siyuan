@@ -1,4 +1,6 @@
 {
+	"automationUpdateBoundIcon": "紐づけた文書やブロックのアイコンも変更する",
+	"automationUpdateBoundIconTip": "有効にすると元のアイコンの変更が紐づけ先のすべてのデータベースに反映されます",
 	"flashcardDeckSelectedHint": "デッキを選択しました。名前や以下の設定を変更できます",
 	"flashcardDeckRenameHint": "デッキ名を「${x}」から「${y}」に変更します。「${z}」をクリックして保存してください",
 	"automationPrimaryKeyIcon": "主キーのアイコン",

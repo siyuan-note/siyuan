@@ -215,6 +215,7 @@ export const openAutomationMenu = async (options: {
         }
         updateStatus();
         onResize();
+        const updatesBoundIcons = rules.some(rule => rule.actions.some(action => action.updateBoundIcon));
         const usesIcons = rules.some(rule => rule.actions.some(action => action.primaryKeyIcon != null));
         const usesTemplates = rules.some(rule => rule.actions.some(action => Object.values(action.fields).some(value => value.mode === "template")));
         const usesSourceOptions = rules.some(rule => rule.blockSource?.types?.some(type => type.includes(":")) ||
@@ -226,7 +227,7 @@ export const openAutomationMenu = async (options: {
         const excludesSelectedDocuments = rules.some(rule => rule.blockSource?.includeSelectedDocuments === false);
         const usesReferences = rules.some(rule => !!rule.blockSource?.referenceID);
         const usesManual = rules.some(rule => rule.trigger === "manual");
-        const next = {spec: Math.max(previous.spec, ...rules.map(automationTemplateSpec), usesIcons ? 11 : usesManual ? 9 : usesReferences ? 8 : excludesSelectedDocuments ? 7 : usesAttributeNameMatch ? 6 : usesDocumentDepth ? 5 : usesTagTarget ? 4 : usesSourceOptions ? 3 : usesTemplates ? 2 : 1), rules: clone(rules)};
+        const next = {spec: Math.max(previous.spec, ...rules.map(automationTemplateSpec), updatesBoundIcons ? 12 : usesIcons ? 11 : usesManual ? 9 : usesReferences ? 8 : excludesSelectedDocuments ? 7 : usesAttributeNameMatch ? 6 : usesDocumentDepth ? 5 : usesTagTarget ? 4 : usesSourceOptions ? 3 : usesTemplates ? 2 : 1), rules: clone(rules)};
         if (JSON.stringify(next) === JSON.stringify(previous)) {
             return;
         }
@@ -392,9 +393,13 @@ ${target ? `${action.type === "edit" && action.target !== "current" ? `<div clas
                 const icon = action.primaryKeyIcon;
                 fieldsHost.innerHTML = `<div class="av__automation-field" data-field-id="primaryKeyIcon">
 <div class="av__automation-assignment av__automation-icon-row"><span>${lang.automationPrimaryKeyIcon}</span>
-<button type="button" class="b3-button b3-button--outline b3-button--wrap" data-action="choose-icon">${icon ? unicode2Emoji(icon, "av__automation-icon", true) + lang.changeIcon : lang.clear}</button>
-<span class="ft__on-surface ft__smaller">${lang.automationUnboundOnly}</span></div>
-${iconButton("remove-icon", "iconClose", lang.delete, true, true)}</div>`;
+<button type="button" class="b3-button b3-button--outline b3-button--wrap ft__smaller" data-action="choose-icon">${icon ? unicode2Emoji(icon, "av__automation-icon", true) + lang.changeIcon : lang.clear}</button>
+${action.type === "add" ? `<span class="ft__on-surface ft__smaller">${lang.automationUnboundOnly}</span>` : ""}</div>
+${iconButton("remove-icon", "iconClose", lang.delete, true, true)}
+${action.type === "edit" ? `<label class="av__automation-bound-icon">
+<span>${lang.automationUpdateBoundIcon}</span>
+<input type="checkbox" class="b3-switch" data-update-bound-icon${action.updateBoundIcon ? " checked" : ""}>
+<span class="ft__on-surface ft__smaller">${lang.automationUpdateBoundIconTip}</span></label>` : ""}</div>`;
             }
             Object.entries(action.fields).forEach(([keyID, value]) => {
                 const field = fieldsOf(target).find(field => field.id === keyID);
@@ -438,6 +443,14 @@ ${iconButton("remove-field", "iconClose", lang.delete, true, true)}`;
             rule.notifyOnSuccess = target.checked;
             save(null);
             return;
+        } else if (target.matches("[data-update-bound-icon]")) {
+            if (target.checked) {
+                action.updateBoundIcon = true;
+            } else {
+                delete action.updateBoundIcon;
+            }
+            save();
+            return;
         } else if (target.matches("[data-enabled]")) {
             rule.enabled = target.checked;
             save();
@@ -462,15 +475,18 @@ ${iconButton("remove-field", "iconClose", lang.delete, true, true)}`;
             return;
         } else if (target.matches("[data-action-type]")) {
             action.type = target.value === "add" ? "add" : "edit";
+            delete action.updateBoundIcon;
         } else if (target.matches("[data-target]")) {
             action.target = target.value === "related" ? "related" : target.value === "filtered" ? "filtered" : "current";
             action.fields = {};
             delete action.primaryKeyIcon;
+            delete action.updateBoundIcon;
             action.filters = [];
         } else if (target.matches("[data-relation]")) {
             action.relationKeyID = target.value;
             action.fields = {};
             delete action.primaryKeyIcon;
+            delete action.updateBoundIcon;
             action.filters = [];
         } else if (target.matches("[data-mode]")) {
             const keyID = target.closest<HTMLElement>("[data-field-id]").dataset.fieldId;
@@ -614,6 +630,7 @@ ${iconButton("remove-field", "iconClose", lang.delete, true, true)}`;
                 return;
             case "remove-icon":
                 delete action.primaryKeyIcon;
+                delete action.updateBoundIcon;
                 break;
             case "remove-field":
                 delete action.fields[target.closest<HTMLElement>("[data-field-id]").dataset.fieldId];
@@ -630,6 +647,7 @@ ${iconButton("remove-field", "iconClose", lang.delete, true, true)}`;
                     action.avID = element.dataset.avId;
                     action.fields = {};
                     delete action.primaryKeyIcon;
+                    delete action.updateBoundIcon;
                     action.filters = [];
                     save();
                     void render();

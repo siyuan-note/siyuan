@@ -1,4 +1,6 @@
 {
+	"automationUpdateBoundIcon": "लिंक किए गए दस्तावेज़ों और ब्लॉक के आइकन भी बदलें",
+	"automationUpdateBoundIconTip": "सक्षम होने पर मूल आइकन में बदलाव उससे जुड़े सभी डेटाबेस में दिखाई देगा",
 	"flashcardDeckSelectedHint": "डेक चुना गया है। आप इसका नाम या नीचे दी गई सेटिंग बदल सकते हैं",
 	"flashcardDeckRenameHint": "डेक का नाम “${x}” से बदलकर “${y}” हो जाएगा। सहेजने के लिए “${z}” पर क्लिक करें",
 	"automationPrimaryKeyIcon": "प्राथमिक कुंजी का आइकन",

@@ -1,4 +1,6 @@
 {
+	"automationUpdateBoundIcon": "Bağlı belge ve blokların simgelerini de güncelle",
+	"automationUpdateBoundIconTip": "Etkinleştirildiğinde kaynak simgedeki değişiklik tüm bağlı veritabanlarına yansır",
 	"flashcardDeckSelectedHint": "Deste seçildi. Adını değiştirebilir veya aşağıdaki ayarları düzenleyebilirsiniz",
 	"flashcardDeckRenameHint": "“${x}” destesinin adı “${y}” olarak değiştirilecek. Kaydetmek için “${z}” düğmesine tıklayın",
 	"automationPrimaryKeyIcon": "Birincil anahtar simgesi",

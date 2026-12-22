@@ -8614,6 +8614,9 @@
             "edit",
             "collect"
           ]
+        },
+        "updateBoundIcon": {
+          "type": "boolean"
         }
       },
       "required": [
@@ -8683,6 +8686,9 @@
             "edit",
             "collect"
           ]
+        },
+        "updateBoundIcon": {
+          "type": "boolean"
         }
       },
       "required": [

@@ -1,4 +1,6 @@
 {
+	"automationUpdateBoundIcon": "Actualizar también los iconos de documentos y bloques vinculados",
+	"automationUpdateBoundIconTip": "Al activar esta opción, el icono original cambia en todas las bases de datos vinculadas",
 	"flashcardDeckSelectedHint": "Mazo seleccionado. Puedes cambiarle el nombre o ajustar la configuración de abajo",
 	"flashcardDeckRenameHint": "El mazo «${x}» pasará a llamarse «${y}». Haz clic en ${z} para guardar",
 	"automationPrimaryKeyIcon": "Icono de clave primaria",

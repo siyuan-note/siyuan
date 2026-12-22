@@ -1,4 +1,6 @@
 {
+	"automationUpdateBoundIcon": "อัปเดตไอคอนของเอกสารและบล็อกที่เชื่อมโยงด้วย",
+	"automationUpdateBoundIconTip": "เมื่อเปิดใช้งาน การเปลี่ยนไอคอนต้นฉบับจะปรากฏในทุกฐานข้อมูลที่เชื่อมโยง",
 	"flashcardDeckSelectedHint": "เลือกสำรับแล้ว คุณสามารถเปลี่ยนชื่อหรือปรับการตั้งค่าด้านล่างได้",
 	"flashcardDeckRenameHint": "ชื่อสำรับจะเปลี่ยนจาก “${x}” เป็น “${y}” คลิก ${z} เพื่อบันทึก",
 	"automationPrimaryKeyIcon": "ไอคอนคีย์หลัก",

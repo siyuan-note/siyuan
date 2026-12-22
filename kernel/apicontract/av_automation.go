@@ -25,7 +25,7 @@ type AVAutomationRunFailure struct {
 }
 
 // AVAutomationConfig 通过 setAttrViewAutomations 事务操作整体保存，所有镜像和视图共享。
-// spec 为 1 至 11；模板赋值至少使用 2，块子类型至少使用 3，标签收集对象至少使用 4，有限文档深度至少使用 5。
+// spec 为 1 至 12；模板赋值至少使用 2，块子类型至少使用 3，标签收集对象至少使用 4，有限文档深度至少使用 5。
 // manual 触发至少使用 9，仅显式执行时取数并写入普通字段；存量版本 1–8 保持兼容。
 // printf、urlquery、dict、toString 及事件模板中的 httpGet/fromJson 至少使用 10；存量停用模板原样读取。
 // 属性名包含或正则匹配至少使用 6；缺省或 equals 保持既有的精确匹配。
@@ -117,16 +117,18 @@ type AVAutomationBlockAttribute struct {
 // add 创建非绑定条目，edit 修改选中的条目。fields 中的主键赋值只修改文本并保留已有绑定。
 // primaryKeyIcon 需要版本 11，仅 add 和 edit 可用，可单独使用（fields 为空对象）或同时设置其他字段。
 // 省略或 null 保留图标，空字符串清除图标，其他值使用主键图标格式（含自定义表情文件名）。
-// 绑定条目跳过图标赋值，其他字段照常更新，不修改原文档或块的图标。
+// 默认仅修改非绑定条目的图标。格式 12 的 edit 动作设置 primaryKeyIcon 时可指定 updateBoundIcon 为 true，
+// 同时修改绑定的原文档或块图标，影响所有引用该来源的数据库。省略、null 或 false 保留原图标。
 // collect 仅用于 block 触发器，target 必须为 current，fields 可为空，支持固定值、触发时间和模板，不含主键。
 type AVAutomationAction struct {
-	Type           string                        `json:"type" api:"enum=add|edit|collect"`
-	Target         string                        `json:"target" api:"enum=current|related|filtered"`
-	AvID           string                        `json:"avID,omitempty" api:"optional"`
-	RelationKeyID  string                        `json:"relationKeyID,omitempty" api:"optional"`
-	Filters        []*AVViewFilter               `json:"filters,omitempty" api:"optional"`
-	PrimaryKeyIcon *string                       `json:"primaryKeyIcon,omitempty" api:"optional"`
-	Fields         map[string]*AVAutomationValue `json:"fields"`
+	Type            string                        `json:"type" api:"enum=add|edit|collect"`
+	Target          string                        `json:"target" api:"enum=current|related|filtered"`
+	AvID            string                        `json:"avID,omitempty" api:"optional"`
+	RelationKeyID   string                        `json:"relationKeyID,omitempty" api:"optional"`
+	Filters         []*AVViewFilter               `json:"filters,omitempty" api:"optional"`
+	PrimaryKeyIcon  *string                       `json:"primaryKeyIcon,omitempty" api:"optional"`
+	UpdateBoundIcon bool                          `json:"updateBoundIcon,omitempty" api:"optional"`
+	Fields          map[string]*AVAutomationValue `json:"fields"`
 }
 
 // AVAutomationValue 以固定值、源字段、触发时间或触发条目填充目标字段。

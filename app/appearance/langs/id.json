@@ -1,4 +1,6 @@
 {
+	"automationUpdateBoundIcon": "Perbarui juga ikon dokumen dan blok tertaut",
+	"automationUpdateBoundIconTip": "Jika diaktifkan, perubahan ikon sumber terlihat di semua basis data yang tertaut",
 	"flashcardDeckSelectedHint": "Dek dipilih. Anda dapat mengganti namanya atau menyesuaikan pengaturan di bawah",
 	"flashcardDeckRenameHint": "Nama dek akan berubah dari “${x}” menjadi “${y}”. Klik ${z} untuk menyimpan",
 	"automationPrimaryKeyIcon": "Ikon kunci utama",

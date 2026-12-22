@@ -1,4 +1,6 @@
 {
+	"automationUpdateBoundIcon": "同时修改绑定文档和块的图标",
+	"automationUpdateBoundIconTip": "启用后会修改原文档或块的图标，所有绑定它的数据库都会显示新图标",
 	"flashcardDeckSelectedHint": "已选中卡包，可修改名称或调整下方设置",
 	"flashcardDeckRenameHint": "卡包「${x}」将重命名为「${y}」，点击「${z}」保存",
 	"automationPrimaryKeyIcon": "主键图标",

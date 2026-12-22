@@ -1,4 +1,6 @@
 {
+	"automationUpdateBoundIcon": "Zmieniaj też ikony powiązanych dokumentów i bloków",
+	"automationUpdateBoundIconTip": "Po włączeniu zmiana ikony źródła będzie widoczna we wszystkich powiązanych bazach danych",
 	"flashcardDeckSelectedHint": "Wybrano talię. Możesz zmienić jej nazwę lub dostosować poniższe ustawienia",
 	"flashcardDeckRenameHint": "Nazwa talii zmieni się z „${x}” na „${y}”. Kliknij „${z}”, aby zapisać",
 	"automationPrimaryKeyIcon": "Ikona klucza głównego",

@@ -1,4 +1,6 @@
 {
+	"automationUpdateBoundIcon": "同時修改綁定文件和區塊的圖示",
+	"automationUpdateBoundIconTip": "啟用後會修改原文件或區塊的圖示，所有綁定它的資料庫都會顯示新圖示",
 	"flashcardDeckSelectedHint": "已選取卡包，可修改名稱或調整下方設定",
 	"flashcardDeckRenameHint": "卡包「${x}」將重新命名為「${y}」，點選「${z}」儲存",
 	"automationPrimaryKeyIcon": "主鍵圖示",

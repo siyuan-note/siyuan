@@ -1,4 +1,6 @@
 {
+	"automationUpdateBoundIcon": "Symbole verknüpfter Dokumente und Blöcke ebenfalls ändern",
+	"automationUpdateBoundIconTip": "Wenn aktiviert, wird das Quellsymbol in allen verknüpften Datenbanken geändert",
 	"flashcardDeckSelectedHint": "Kartenstapel ausgewählt. Du kannst ihn umbenennen oder die Einstellungen unten ändern",
 	"flashcardDeckRenameHint": "Der Kartenstapel „${x}“ wird in „${y}“ umbenannt. Klicke zum Speichern auf „${z}“",
 	"automationPrimaryKeyIcon": "Primärschlüsselsymbol",

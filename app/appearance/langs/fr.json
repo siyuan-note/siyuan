@@ -1,4 +1,6 @@
 {
+	"automationUpdateBoundIcon": "Modifier aussi les icônes des documents et blocs liés",
+	"automationUpdateBoundIconTip": "Si cette option est activée, la modification de l’icône source apparaît dans toutes les bases de données liées",
 	"flashcardDeckSelectedHint": "Paquet sélectionné. Vous pouvez le renommer ou modifier les paramètres ci-dessous",
 	"flashcardDeckRenameHint": "Le paquet « ${x} » sera renommé « ${y} ». Cliquez sur « ${z} » pour enregistrer",
 	"automationPrimaryKeyIcon": "Icône de clé primaire",

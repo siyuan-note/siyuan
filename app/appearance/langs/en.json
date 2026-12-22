@@ -1,4 +1,6 @@
 {
+	"automationUpdateBoundIcon": "Also update icons of bound documents and blocks",
+	"automationUpdateBoundIconTip": "When enabled, changes to the source icon appear in every database linked to it",
 	"flashcardDeckSelectedHint": "Deck selected. You can rename it or adjust the settings below",
 	"flashcardDeckRenameHint": "The deck “${x}” will be renamed to “${y}”. Click ${z} to save",
 	"automationPrimaryKeyIcon": "Primary key icon",

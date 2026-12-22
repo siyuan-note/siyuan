@@ -1,4 +1,6 @@
 {
+	"automationUpdateBoundIcon": "עדכון גם של סמלי מסמכים ובלוקים מקושרים",
+	"automationUpdateBoundIconTip": "כאשר האפשרות מופעלת השינוי בסמל המקור מופיע בכל מסדי הנתונים המקושרים אליו",
 	"flashcardDeckSelectedHint": "החפיסה נבחרה. אפשר לשנות את שמה או לערוך את ההגדרות למטה",
 	"flashcardDeckRenameHint": "שם החפיסה ישתנה מ־„${x}” ל־„${y}”. לחצו על „${z}” לשמירה",
 	"automationPrimaryKeyIcon": "סמל המפתח הראשי",

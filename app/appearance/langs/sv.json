@@ -1,4 +1,6 @@
 {
+	"automationUpdateBoundIcon": "Ändra även ikoner för länkade dokument och block",
+	"automationUpdateBoundIconTip": "När detta är aktiverat visas ändringen av källans ikon i alla länkade databaser",
 	"flashcardDeckSelectedHint": "Kortlek vald. Du kan byta namn på den eller ändra inställningarna nedan",
 	"flashcardDeckRenameHint": "Kortleken ”${x}” får namnet ”${y}”. Klicka på ${z} för att spara",
 	"automationPrimaryKeyIcon": "Primärnyckelns ikon",

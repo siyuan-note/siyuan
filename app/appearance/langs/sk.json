@@ -1,4 +1,6 @@
 {
+	"automationUpdateBoundIcon": "Zmeniť aj ikony prepojených dokumentov a blokov",
+	"automationUpdateBoundIconTip": "Po zapnutí sa zmena ikony zdroja prejaví vo všetkých prepojených databázach",
 	"flashcardDeckSelectedHint": "Balíček je vybratý. Môžete ho premenovať alebo upraviť nastavenia nižšie",
 	"flashcardDeckRenameHint": "Balíček „${x}“ sa premenuje na „${y}“. Zmeny uložíte kliknutím na „${z}“",
 	"automationPrimaryKeyIcon": "Ikona primárneho kľúča",

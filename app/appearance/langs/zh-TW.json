@@ -3109,7 +3109,7 @@
 	"ltr": "從左到右（LTR）",
 	"height": "高度",
 	"deactivateUser": "註銷帳號",
-	"deactivateUserTip": "<ul class='fn__list'><li>帳號一旦停用就無法恢復，請不要隨意嘗試</li><li>用戶名會被 <code>someone101</code> 填充（後面的數字是用戶編號），密碼會被隨機數重置</li><li>清空用戶暱稱、自我標籤、URL、簡介、頭像、站點連接等資訊</li><li>所有隱私設定開關將恢復預設的公開狀態</li><li>解綁關聯的第三方社交帳號、手機</li><li>用戶名、電子郵件地址、手機號、綁定的第三方帳號以後將不能再次被使用</li><li>用戶狀態被置為停用，禁止登入</li></ul>",
+	"deactivateUserTip": "<ul class='fn__list'><li>帳號一旦停用就無法恢復，請不要隨意嘗試</li><li>用戶名會被 <code>someone101</code> 填充（後面的數字是用戶編號），密碼會被隨機數重置</li><li>清空用戶暱稱、自我標籤、URL、簡介、頭像、站點連接等資訊</li><li>所有隱私設定開關將恢復預設的公開狀態</li><li>解綁關聯的第三方社交帳號、手機</li><li><strong>用戶名、電子郵件地址、手機號、綁定的第三方帳號以後將不能再次被使用</strong></li><li>用戶狀態被置為停用，禁止登入</li></ul>",
 	"mergeCell": "合併單元格",
 	"cancelMerged": "拆分單元格",
 	"useDefaultWidth": "使用預設列寬",
